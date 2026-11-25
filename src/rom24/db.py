@@ -1,7 +1,10 @@
+from __future__ import annotations
+
 import json
 import os
 import time
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -21,8 +24,15 @@ from rom24 import music
 from rom24 import notes
 from rom24 import stock_rng
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
+    from rom24.living import Living
+    from rom24.world_classes import Area, Exit, Reset
 
-def boot_db():
+
+def boot_db() -> None:
     from rom24 import handler_npc
     from rom24 import handler_room
     from rom24 import world_classes
@@ -82,7 +92,7 @@ def boot_db():
     logger.info("-----------------------------------------")
 
 
-def init_instance():
+def init_instance() -> None:
     # First lets add the bad terms we dont want to pass during instancing, while copying attributes
     instance.not_to_instance.append("instance_id")
     instance.not_to_instance.append("act")
@@ -134,7 +144,7 @@ MAX_PFILE_ID = instance.MAX_PFILE_ID
 PFILE_ID_WARN = MAX_PFILE_ID - 10**12
 
 
-def _max_pfile_instance_id(player_dir):
+def _max_pfile_instance_id(player_dir: str) -> int:
     """The highest instance id a pfile holds: each player's own id (its
     login stub's "instance_id") and each carried object's (its file,
     <id>-item.json, under inventory/ or equipment/). 0 when there is none.
@@ -178,14 +188,14 @@ def _max_pfile_instance_id(player_dir):
     return highest
 
 
-def fix_exits():
+def fix_exits() -> None:
     """Stock db.c fix_exits (1100-1165). The exit's to_room is set later,
     by object_creator.setup_exits (an exit to a vnum that is not a room
     leads nowhere). Here: a room with no exit to a real room gets
     ROOM_NO_MOB, and an exit whose far room does not lead back is a bug()
     line, except from Valhalla (1200-1299)."""
 
-    def leads_to(pexit):
+    def leads_to(pexit: Exit | None) -> int | None:
         vnum = pexit.to_room_vnum if pexit else None
         if vnum is None or vnum <= 0 or vnum not in instance.room_templates:
             return None
@@ -218,7 +228,7 @@ def fix_exits():
 
 
 # * Repopulate areas periodically.
-def area_update():
+def area_update() -> None:
     for area in instance.areas.values():
         area.age += 1
         if area.age < 3:
@@ -248,15 +258,15 @@ def area_update():
 # create_mobile/create_object add one and extract_char/extract_obj take one
 # away. The port already tracks every live instance by vnum (instance_setup /
 # instance_destructor), so the reset limits count those lists.
-def npc_count(vnum):
+def npc_count(vnum: int) -> int:
     return len(instance.instances_by_npc.get(vnum, ()))
 
 
-def item_count(vnum):
+def item_count(vnum: int) -> int:
     return len(instance.instances_by_item.get(vnum, ()))
 
 
-def m_reset(pReset, last, level, npc):
+def m_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
     if pReset.arg1 not in instance.npc_templates.keys():
         logger.error("Reset_area: 'M': bad vnum %d.", pReset.arg1)
         return last, level, npc
@@ -268,7 +278,7 @@ def m_reset(pReset, last, level, npc):
         return last, level, npc
     else:
         roomInstance_id = instance.instances_by_room[pReset.arg3][0]
-        roomInstance = instance.global_instances[roomInstance_id]
+        roomInstance = cast("Room", instance.global_instances[roomInstance_id])  # instances_by_room holds room ids
 
     if npc_count(npcTemplate.vnum) >= pReset.arg2:
         last = False
@@ -278,13 +288,13 @@ def m_reset(pReset, last, level, npc):
     # out, and a later 'G' or 'E' gives to that mob.
     count = 0
     npc = None
-    for occupant_id in roomInstance.people[:]:  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
-        occupant = instance.global_instances[occupant_id]
-        if occupant.is_npc() and occupant.vnum == npcTemplate.vnum:  # ty: ignore[missing-union-attribute] an occupant is a character, and vnum is read only for an NPC (is_npc() first); Row 14 types db.py
+    for occupant_id in roomInstance.people[:]:
+        occupant = cast("Living", instance.global_instances[occupant_id])  # a room's people are character ids
+        if occupant.is_npc() and cast("Npc", occupant).vnum == npcTemplate.vnum:  # is_npc() first: ACT_IS_NPC set means an Npc (Living.is_npc)
             count += 1
             if count >= pReset.arg4:
                 last = False
-                npc = occupant
+                npc = cast("Npc", occupant)  # is_npc() above: ACT_IS_NPC set means an Npc (Living.is_npc)
                 break
 
     if count >= pReset.arg4:
@@ -296,10 +306,10 @@ def m_reset(pReset, last, level, npc):
     # * Check for pet shop.
     # */
 
-    if roomInstance.vnum - 1 in instance.room_templates.keys():  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
-        prevRoomInstance_id = instance.instances_by_room[roomInstance.vnum - 1][0]  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
-        prevRoomInstance = instance.global_instances[prevRoomInstance_id]
-        if state_checks.IS_SET(prevRoomInstance.room_flags, merc.ROOM_PET_SHOP):  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+    if roomInstance.vnum - 1 in instance.room_templates.keys():
+        prevRoomInstance_id = instance.instances_by_room[roomInstance.vnum - 1][0]
+        prevRoomInstance = cast("Room", instance.global_instances[prevRoomInstance_id])  # instances_by_room holds room ids
+        if state_checks.IS_SET(prevRoomInstance.room_flags, merc.ROOM_PET_SHOP):
             npc.act.set_bit(merc.ACT_PET)
 
     # set area */
@@ -311,7 +321,7 @@ def m_reset(pReset, last, level, npc):
     return last, level, npc
 
 
-def o_reset(pArea, pReset, last, level, npc):
+def o_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
     item = None
     if pReset.arg1 not in instance.item_templates.keys():
         logger.error("Reset_area: 'O': bad vnum %d.", pReset.arg1)
@@ -324,11 +334,11 @@ def o_reset(pArea, pReset, last, level, npc):
         return last, level, npc
     else:
         roomInstance_id = instance.instances_by_room[pReset.arg3][0]
-        roomInstance = instance.global_instances[roomInstance_id]
+        roomInstance = cast("Room", instance.global_instances[roomInstance_id])  # instances_by_room holds room ids
 
     if (
         pArea.player_count > 0
-        or handler_item.count_obj_list(itemTemplate, roomInstance.items) > 0  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+        or handler_item.count_obj_list(itemTemplate, roomInstance.items) > 0
     ):
         last = False
         return last, level, npc
@@ -345,7 +355,7 @@ def o_reset(pArea, pReset, last, level, npc):
     return last, level, npc
 
 
-def p_reset(pArea, pReset, last, level, npc):
+def p_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
     item = None
     if pReset.arg1 not in instance.item_templates.keys():
         logger.error("Reset_area: 'P': bad vnum %d.", pReset.arg1)
@@ -369,7 +379,7 @@ def p_reset(pArea, pReset, last, level, npc):
     item_to = None
     item_to_list = instance.instances_by_item.get(item_toTemplate.vnum, None)
     if item_to_list:
-        item_to = instance.global_instances[item_to_list[-1]]
+        item_to = cast("handler_item.Items", instance.global_instances[item_to_list[-1]])  # instances_by_item holds object ids
 
     # Stock obj_to->in_room (db.c 1344) is set only for an object lying in
     # a room (obj_to_room, handler.c 1773-1781); a carried or contained
@@ -380,14 +390,14 @@ def p_reset(pArea, pReset, last, level, npc):
         or not item_to
         or (not (item_to.environment is not None and item_to.environment.is_room) and not last)
         or (item_count(itemTemplate.vnum) >= limit and game_utils.number_range(0, 4) != 0)
-        or handler_item.count_obj_list(itemTemplate, item_to.inventory) > pReset.arg4  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+        or handler_item.count_obj_list(itemTemplate, item_to.inventory) > pReset.arg4
     ):
         last = False
         return last, level, npc
-    count = handler_item.count_obj_list(itemTemplate, item_to.inventory)  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+    count = handler_item.count_obj_list(itemTemplate, item_to.inventory)
     while count < pReset.arg4:
         item = object_creator.create_item(
-            itemTemplate, game_utils.number_fuzzy(item_to.level)  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+            itemTemplate, game_utils.number_fuzzy(item_to.level)
         )
         item_to.put(item)
         item = None
@@ -396,12 +406,12 @@ def p_reset(pArea, pReset, last, level, npc):
             break
 
     # fix object lock state! */
-    item_to.value[1] = item_toTemplate.value[1]  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+    item_to.value[1] = item_toTemplate.value[1]
     last = True
     return last, level, npc
 
 
-def g_e_reset(pReset, last, level, npc):
+def g_e_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
     item = None
     if pReset.arg1 not in instance.item_templates.keys():
         logger.error("Reset_area: 'E' or 'G': bad vnum %d.", pReset.arg1)
@@ -474,14 +484,14 @@ def g_e_reset(pReset, last, level, npc):
     return last, level, npc
 
 
-def d_reset(pReset, last, level, npc):
+def d_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
     if pReset.arg1 not in instance.room_templates.keys():
         logger.error("Reset_area: 'D': bad vnum %d.", pReset.arg1)
         return last, level, npc
     else:
         roomInstance_id = instance.instances_by_room[pReset.arg1][0]
-        roomInstance = instance.global_instances[roomInstance_id]
-        pexit = roomInstance.exit[pReset.arg2]  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+        roomInstance = cast("Room", instance.global_instances[roomInstance_id])  # instances_by_room holds room ids
+        pexit = roomInstance.exit[pReset.arg2]
     if not pexit:
         return last, level, npc
 
@@ -498,22 +508,22 @@ def d_reset(pReset, last, level, npc):
     return last, level, npc
 
 
-def r_reset(pReset, last, level, npc):
+def r_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
     if pReset.arg1 not in instance.room_templates.keys():
         logger.error("Reset_area: 'R': bad vnum %d.", pReset.arg1)
         return last, level, npc
     else:
         roomInstance_id = instance.instances_by_room[pReset.arg1][0]
-        roomInstance = instance.global_instances[roomInstance_id]
+        roomInstance = cast("Room", instance.global_instances[roomInstance_id])  # instances_by_room holds room ids
     for d0 in range(pReset.arg2 - 1):
         d1 = game_utils.number_range(d0, pReset.arg2 - 1)
-        pexit = roomInstance.exit[d0]  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
-        roomInstance.exit[d0] = roomInstance.exit[d1]  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
-        roomInstance.exit[d1] = pexit  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+        pexit = roomInstance.exit[d0]
+        roomInstance.exit[d0] = roomInstance.exit[d1]
+        roomInstance.exit[d1] = pexit
     return last, level, npc
 
 
-def reset_area(pArea):
+def reset_area(pArea: Area) -> None:
     npc = None
     last = True
     level = 0
@@ -541,7 +551,7 @@ def reset_area(pArea):
 #
 # * Clear a new character.
 # */
-def clear_char(ch):
+def clear_char(ch: Pc | Npc) -> None:
     """Stock db.c clear_char (2018-2047). Stock calls it nowhere (new_char
     in recycle.c sets up a character); kept as stock has it."""
     ch.name = ""
@@ -567,7 +577,7 @@ def clear_char(ch):
     return
 
 
-def init_mm():
+def init_mm() -> None:
     """Stock db.c init_mm (3027-3051): `srandom(time(NULL)^getpid())`.
 
     The harness patch (tools/stock_c/patches/0002-harness.patch) seeds
@@ -583,7 +593,7 @@ def init_mm():
         stock_rng.srandom(int(time.time()) ^ os.getpid())
 
 
-def init_time():
+def init_time() -> None:
     # Stock boot_db 262-263 reads current_time, the clock main() stamped
     # before boot (the virtual epoch under the harness clock), not a
     # fresh wall-clock read.

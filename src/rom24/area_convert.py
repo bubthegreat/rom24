@@ -8,37 +8,44 @@ This is the migration tool used to produce ``src/areas``. It reuses the legacy
 loader only indirectly (via an already-booted world), so it must run before the
 legacy `.are` loader is removed.
 """
+
+from __future__ import annotations
+
 import json
 import logging
 import os
+from typing import TYPE_CHECKING, cast
 
 from rom24 import instance, settings, merc
+
+if TYPE_CHECKING:
+    from rom24.world_classes import Area
 
 logger = logging.getLogger(__name__)
 
 
-def _dump(obj):
+def _dump(obj: object) -> object:
     """Round-trip an object to plain JSON-able data via the shared codec."""
     return json.loads(json.dumps(obj, default=instance.to_json))
 
 
-def _write(folder, fname, blob):
+def _write(folder: str, fname: str, blob: object) -> None:
     with open(os.path.join(folder, fname), "w") as fp:
         json.dump(blob, fp, indent=2, sort_keys=True)
 
 
-def _safe_name(name):
+def _safe_name(name: str) -> str:
     return "".join(c if c.isalnum() else "_" for c in name).strip("_").lower()
 
 
-def _area_instance_for(name):
+def _area_instance_for(name: str) -> Area | None:
     for inst in instance.areas.values():
         if getattr(inst, "name", None) == name:
             return inst
     return None
 
 
-def convert_all(out_dir=None):
+def convert_all(out_dir: str | None = None) -> dict[str, int]:
     out_dir = out_dir or settings.AREAS_DIR
     os.makedirs(out_dir, exist_ok=True)
     summary = {"areas": 0, "rooms": 0, "mobiles": 0, "objects": 0, "shops": 0, "resets": 0}
@@ -54,7 +61,7 @@ def convert_all(out_dir=None):
             s
             for s in instance.shop_templates.values()
             if instance.npc_templates.get(s.keeper) is not None
-            and instance.npc_templates[s.keeper].area == name
+            and instance.npc_templates[cast("int", s.keeper)].area == name  # the get() above found it, so the keeper is a vnum
         ]
 
         area_inst = _area_instance_for(name)

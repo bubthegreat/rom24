@@ -1,9 +1,15 @@
+from __future__ import annotations
+
 import json
 import logging
 import os
+from typing import TYPE_CHECKING
 
 from rom24 import const, settings
 from rom24.database.tracker import tables
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 logger = logging.getLogger(__name__)
 
@@ -12,14 +18,14 @@ logger = logging.getLogger(__name__)
 _SPELL_FUN = const.skill_type._fields.index("spell_fun")
 
 
-def _default_locs():
+def _default_locs() -> list[str]:
     from rom24 import packs
 
     ordered = packs.resolve_load_order(packs.discover_packs())
     return [p.data_dir for p in ordered]
 
 
-def read_tables(listener=None, locs=None, extn=settings.DATA_EXTN):
+def read_tables(listener: Living | None = None, locs: list[str] | None = None, extn: str = settings.DATA_EXTN) -> None:
     if locs is None:
         locs = _default_locs()
 
@@ -38,7 +44,7 @@ def read_tables(listener=None, locs=None, extn=settings.DATA_EXTN):
 
     logger.info("    Loading Tables from %d location(s).", len(locs))
     for tok in tables:
-        seen_source = {}  # key -> loc that first supplied it
+        seen_source: dict[str | int, str] = {}  # key -> loc that first supplied it
         for loc in locs:
             path = "%s%s" % (os.path.join(loc, tok.name), extn)
             if not os.path.isfile(path):

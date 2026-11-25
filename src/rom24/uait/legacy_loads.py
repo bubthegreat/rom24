@@ -1,7 +1,11 @@
+from __future__ import annotations
+
 import os
 import pickle
 import sys
 import logging
+from typing import TYPE_CHECKING
+
 from rom24 import interp
 from rom24 import save
 
@@ -19,11 +23,24 @@ from rom24 import world_classes
 from rom24 import merc
 from rom24 import state_checks
 
-serializer_list: list = []
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.living import Living
+    from rom24.world_classes import Area, Reset, Shop
+
+serializer_list: list[AREA_SERIALIZER] = []
 
 
 class AREA_SERIALIZER:
-    def __init__(self):
+    area_name: str
+    area: list[Area]
+    rooms: list[handler_room.Room]
+    mobiles: list[Npc]
+    objects: list[handler_item.Items]
+    resets: list[Reset]
+    shops: list[Shop]
+
+    def __init__(self) -> None:
         self.area_name = ""
         self.area = []
         self.rooms = []
@@ -32,7 +49,7 @@ class AREA_SERIALIZER:
         self.resets = []
         self.shops = []
 
-    def to_Pickle(self):
+    def to_Pickle(self) -> None:
         area_save_dir = settings.LEGACY_AREA_DIR + "/" + self.area_name
         room_save_dir = area_save_dir + "/rooms"
         obj_save_dir = area_save_dir + "/mobiles"
@@ -75,16 +92,16 @@ class AREA_SERIALIZER:
                 pickle.dump(reset, ref, pickle.HIGHEST_PROTOCOL)
 
 
-def do_apickle(ch, argument):
+def do_apickle(ch: Living, argument: str) -> None:
     ch.send("Saving areas to pickle format..\n\n")
-    save.area_pickler(ch)
+    save.area_pickler(ch)  # ty: ignore[too-many-positional-arguments] dead loader (nothing imports it): save.area_pickler takes no argument, so this raises TypeError, as before
     open(
-        os.path.join(settings.LEGACY_AREA_DIR, settings.PAREA_LIST), "w"
+        os.path.join(settings.LEGACY_AREA_DIR, settings.PAREA_LIST), "w"  # ty: ignore[missing-attribute] dead loader (nothing imports it): settings has no PAREA_LIST, so this raises AttributeError, as before
     ).close()  # lets write a clean list
     open(os.path.join(settings.LEGACY_AREA_DIR, settings.SOCIAL_LIST), "w").close()
-    with open(os.path.join(settings.LEGACY_AREA_DIR, settings.PAREA_LIST), "a") as alf:
+    with open(os.path.join(settings.LEGACY_AREA_DIR, settings.PAREA_LIST), "a") as alf:  # ty: ignore[missing-attribute] dead loader (nothing imports it): settings has no PAREA_LIST, so this raises AttributeError, as before
         ch.send("Writing Area List...\n\n")
-        for area in merc.area_list:
+        for area in merc.area_list:  # ty: ignore[missing-attribute] dead loader (nothing imports it): merc has no area_list, so this raises AttributeError, as before
             alf.write(area.name)
         alf.write("$")
         alf.close()
@@ -121,8 +138,8 @@ interp.register_command(
 #     print("All Done..\n\n")
 
 
-def to_Pickle():
-    for area_serial in world_classes.serializer_list:
+def to_Pickle() -> None:
+    for area_serial in world_classes.serializer_list:  # ty: ignore[missing-attribute] dead loader (nothing imports it): world_classes has no serializer_list, so this raises AttributeError, as before
         area_save_dir = settings.LEGACY_AREA_DIR + "/" + area_serial.area_name
         room_save_dir = area_save_dir + "/rooms"
         obj_save_dir = area_save_dir + "/mobiles"
@@ -261,9 +278,9 @@ def to_Pickle():
 #     slf.close()
 
 
-def load_areas():
+def load_areas() -> None:
     logger.info("Loading Areas...")
-    parea_list = os.path.join(settings.LEGACY_AREA_DIR, settings.PAREA_LIST)
+    parea_list = os.path.join(settings.LEGACY_AREA_DIR, settings.PAREA_LIST)  # ty: ignore[missing-attribute] dead loader (nothing imports it): settings has no PAREA_LIST, so this raises AttributeError, as before
     fp = open(settings.AREA_LIST_FILE, "r")
     area = fp.readline().strip()
     while area != "$":
@@ -279,7 +296,7 @@ def load_areas():
             os.path.join(settings.LEGACY_AREA_DIR, parea, parea + ".pickle"), "rb"
         ) as ff:
             zarea = pickle.load(ff)
-            merc.area_list.append(zarea)
+            merc.area_list.append(zarea)  # ty: ignore[missing-attribute] dead loader (nothing imports it): merc has no area_list, so this raises AttributeError, as before
             parea = fp.readline().strip()
             print(zarea.name, "loaded area name from pickle")
         ff.close()
@@ -287,8 +304,8 @@ def load_areas():
     logger.info("Done. (loading areas)")
 
 
-def load_area(area):
-    if not area.strip():
+def load_area(area: str | None) -> None:
+    if not area.strip():  # ty: ignore[missing-union-attribute] dead loader (nothing imports it): load_areas passes a file's text, never None
         return
 
     area, w = game_utils.read_word(area, False)
@@ -296,11 +313,11 @@ def load_area(area):
     while area:
         if w == "#AREA":
             pArea = world_classes.Area()
-            area, pArea.file_name = game_utils.read_string(area)
-            area, pArea.name = game_utils.read_string(area)
-            area, pArea.credits = game_utils.read_string(area)
-            area, pArea.min_vnum = game_utils.read_int(area)
-            area, pArea.max_vnum = game_utils.read_int(area)
+            area, pArea.file_name = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, pArea.name = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, pArea.credits = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, pArea.min_vnum = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, pArea.max_vnum = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             logger.info("    Loading %s", pArea)
 
         elif w == "#HELPS":
@@ -327,17 +344,17 @@ def load_area(area):
         area, w = game_utils.read_word(area, False)
 
 
-def load_helps(area):
+def load_helps(area: str | None) -> str | None:
     while True:
         nhelp = handler_game.HELP_DATA()
-        area, nhelp.level = game_utils.read_int(area)
-        area, nhelp.keyword = game_utils.read_string(area)
+        area, nhelp.level = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, nhelp.keyword = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
 
         if nhelp.keyword == "$":
             del nhelp
             break
 
-        area, nhelp.text = game_utils.read_string(area)
+        area, nhelp.text = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
 
         if nhelp.keyword == "GREETING":
             merc.greeting_list.append(nhelp)
@@ -346,20 +363,20 @@ def load_helps(area):
     return area
 
 
-def load_mobiles(area, pArea):
+def load_mobiles(area: str | None, pArea: Area | None) -> str | None:
     area, w = game_utils.read_word(area, False)
     w = w[1:]  # strip the pound
 
     while w != "0":
-        mob = handler_ch.Mobile()
+        mob = handler_ch.Mobile()  # ty: ignore[missing-attribute] dead loader (nothing imports it): handler_ch has no Mobile, so this raises AttributeError, as before
         mob.vnum = int(w)
-        instance.npc_templates[mob.vnum] = mob
+        instance.npc_templates[mob.vnum] = mob  # ty: ignore[unresolved-reference] dead loader (nothing imports it): the module never imports instance, so this raises NameError, as before
         area, mob.name = game_utils.read_string(area)
         area, mob.short_descr = game_utils.read_string(area)
         area, mob.long_descr = game_utils.read_string(area)
         area, mob.description = game_utils.read_string(area)
         area, mob.race = game_utils.read_string(area)
-        mob.race = const.race_table[mob.race]
+        mob.race = const.race_table[mob.race]  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): a read gives None only past the end of the area text, and then this raises KeyError, as before
         area, mob.act = game_utils.read_flags(area)
         mob.act = mob.act | merc.ACT_IS_NPC | mob.race.act  # ty: ignore[unsupported-operator] dead loader (nothing imports it): read_flags gives None only at the end of the area text, and then this raises TypeError, as before
         area, mob.affected_by = game_utils.read_flags(area)
@@ -369,19 +386,19 @@ def load_mobiles(area, pArea):
         area, mob.level = game_utils.read_int(area)
         area, mob.hitroll = game_utils.read_int(area)
         area, mob.hit_dice[0] = game_utils.read_int(area)
-        area = game_utils.read_forward(area)
+        area = game_utils.read_forward(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
         area, mob.hit_dice[1] = game_utils.read_int(area)
-        area = game_utils.read_forward(area)
+        area = game_utils.read_forward(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
         area, mob.hit_dice[2] = game_utils.read_int(area)
         area, mob.mana_dice[0] = game_utils.read_int(area)
-        area = game_utils.read_forward(area)
+        area = game_utils.read_forward(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
         area, mob.mana_dice[1] = game_utils.read_int(area)
-        area = game_utils.read_forward(area)
+        area = game_utils.read_forward(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
         area, mob.mana_dice[2] = game_utils.read_int(area)
         area, mob.dam_dice[0] = game_utils.read_int(area)
-        area = game_utils.read_forward(area)
+        area = game_utils.read_forward(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
         area, mob.dam_dice[1] = game_utils.read_int(area)
-        area = game_utils.read_forward(area)
+        area = game_utils.read_forward(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
         area, mob.dam_dice[2] = game_utils.read_int(area)
         area, mob.dam_type = game_utils.read_word(area, False)
         mob.dam_type = state_checks.name_lookup(const.attack_table, mob.dam_type)
@@ -420,76 +437,76 @@ def load_mobiles(area, pArea):
             area, word = game_utils.read_word(area, False)
             area, vector = game_utils.read_flags(area)
             area, w = game_utils.read_word(area, False)
-        pArea.mobile_dict[mob.vnum] = mob
+        pArea.mobile_dict[mob.vnum] = mob  # ty: ignore[missing-attribute] dead loader (nothing imports it): Area has no mobile_dict, so this raises AttributeError, as before
         w = w[1:]  # strip the pound
     return area
 
 
-def load_objects(area, pArea):
+def load_objects(area: str | None, pArea: Area | None) -> str | None:
     area, w = game_utils.read_word(area, False)
     w = w[1:]  # strip the pound
     while w != "0":
         obj = handler_item.Items()
         obj.vnum = int(w)
-        instance.item_templates[obj.vnum] = obj
-        area, obj.name = game_utils.read_string(area)
-        area, obj.short_descr = game_utils.read_string(area)
+        instance.item_templates[obj.vnum] = obj  # ty: ignore[unresolved-reference] dead loader (nothing imports it): the module never imports instance, so this raises NameError, as before
+        area, obj.name = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, obj.short_descr = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
 
-        area, obj.description = game_utils.read_string(area)
-        area, obj.material = game_utils.read_string(area)
+        area, obj.description = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, obj.material = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
         area, item_type = game_utils.read_word(area, False)
-        area, obj.extra_flags = game_utils.read_flags(area)
-        area, obj.wear_flags = game_utils.read_flags(area)
+        area, obj.extra_flags = game_utils.read_flags(area)  # ty: ignore[missing-attribute] dead loader (nothing imports it): Items declares no extra_flags or wear_flags (the port keeps an object's flags in item.flags); this sets a stray attribute, as before
+        area, obj.wear_flags = game_utils.read_flags(area)  # ty: ignore[missing-attribute] dead loader (nothing imports it): Items declares no extra_flags or wear_flags (the port keeps an object's flags in item.flags); this sets a stray attribute, as before
         obj.item_type = item_type
 
         if obj.item_type == merc.ITEM_WEAPON:
             area, obj.value[0] = game_utils.read_word(area, False)
-            area, obj.value[1] = game_utils.read_int(area)
-            area, obj.value[2] = game_utils.read_int(area)
+            area, obj.value[1] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[2] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             area, obj.value[3] = game_utils.read_word(area, False)
-            obj.value[3] = state_checks.name_lookup(const.attack_table, obj.value[3])
-            area, obj.value[4] = game_utils.read_flags(area)
+            obj.value[3] = state_checks.name_lookup(const.attack_table, obj.value[3])  # ty: ignore[invalid-argument-type, invalid-assignment] dead loader (nothing imports it): value[3] was just read as a word (a str); name_lookup gives None for an unknown name, and this line handles it as before
+            area, obj.value[4] = game_utils.read_flags(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
         elif obj.item_type == merc.ITEM_CONTAINER:
-            area, obj.value[0] = game_utils.read_int(area)
-            area, obj.value[1] = game_utils.read_flags(area)
-            area, obj.value[2] = game_utils.read_int(area)
-            area, obj.value[3] = game_utils.read_int(area)
-            area, obj.value[4] = game_utils.read_int(area)
+            area, obj.value[0] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[1] = game_utils.read_flags(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[2] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[3] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[4] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
         elif (
             obj.item_type == merc.ITEM_DRINK_CON or obj.item_type == merc.ITEM_FOUNTAIN
         ):
-            area, obj.value[0] = game_utils.read_int(area)
-            area, obj.value[1] = game_utils.read_int(area)
+            area, obj.value[0] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[1] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             area, obj.value[2] = game_utils.read_word(area, False)
-            area, obj.value[3] = game_utils.read_int(area)
-            area, obj.value[4] = game_utils.read_int(area)
+            area, obj.value[3] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[4] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
         elif obj.item_type == merc.ITEM_WAND or obj.item_type == merc.ITEM_STAFF:
-            area, obj.value[0] = game_utils.read_int(area)
-            area, obj.value[1] = game_utils.read_int(area)
-            area, obj.value[2] = game_utils.read_int(area)
+            area, obj.value[0] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[1] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[2] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             area, obj.value[3] = game_utils.read_word(area, False)
-            area, obj.value[4] = game_utils.read_int(area)
+            area, obj.value[4] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
         elif (
             obj.item_type == merc.ITEM_POTION
             or obj.item_type == merc.ITEM_SCROLL
             or obj.item_type == merc.ITEM_PILL
         ):
-            area, obj.value[0] = game_utils.read_int(area)
+            area, obj.value[0] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             area, obj.value[1] = game_utils.read_word(area, False)
             area, obj.value[2] = game_utils.read_word(area, False)
             area, obj.value[3] = game_utils.read_word(area, False)
             area, obj.value[4] = game_utils.read_word(area, False)
         else:
-            area, obj.value[0] = game_utils.read_flags(area)
-            area, obj.value[1] = game_utils.read_flags(area)
-            area, obj.value[2] = game_utils.read_flags(area)
-            area, obj.value[3] = game_utils.read_flags(area)
-            area, obj.value[4] = game_utils.read_flags(area)
+            area, obj.value[0] = game_utils.read_flags(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[1] = game_utils.read_flags(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[2] = game_utils.read_flags(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[3] = game_utils.read_flags(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+            area, obj.value[4] = game_utils.read_flags(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
 
-        area, obj.level = game_utils.read_int(area)
-        area, obj.weight = game_utils.read_int(area)
-        area, obj.cost = game_utils.read_int(area)
-        area, obj.condition = game_utils.read_word(area, False)
+        area, obj.level = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, obj.weight = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, obj.cost = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, obj.condition = game_utils.read_word(area, False)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): the condition letter is stored first, then its number just below
         if obj.condition == "P":
             obj.condition = 100
         elif obj.condition == "G":
@@ -520,20 +537,20 @@ def load_objects(area, pArea):
                 area, number = game_utils.read_int(area)
             elif w == "E":
                 ed = world_classes.ExtraDescrData()
-                area, ed.keyword = game_utils.read_string(area)
-                area, ed.description = game_utils.read_string(area)
+                area, ed.keyword = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+                area, ed.description = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
                 obj.extra_descr.append(ed)
 
             area, w = game_utils.read_word(area, False)
 
-        pArea.object_dict[obj.vnum] = obj
+        pArea.object_dict[obj.vnum] = obj  # ty: ignore[missing-attribute] dead loader (nothing imports it): Area has no object_dict, so this raises AttributeError, as before
         w = w[1:]  # strip the pound
     return area
 
 
-def load_resets(area, pArea):
+def load_resets(area: str | None, pArea: Area | None) -> str | None:
     while True:
-        area, letter = game_utils.read_letter(area)
+        area, letter = game_utils.read_letter(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
         if letter == "S":
             break
 
@@ -544,65 +561,65 @@ def load_resets(area, pArea):
         reset = world_classes.Reset()
         reset.command = letter
         area, number = game_utils.read_int(area)  # if_flag
-        area, reset.arg1 = game_utils.read_int(area)
-        area, reset.arg2 = game_utils.read_int(area)
-        area, reset.arg3 = (
+        area, reset.arg1 = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, reset.arg2 = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, reset.arg3 = (  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             (area, 0) if letter == "G" or letter == "R" else game_utils.read_int(area)
         )
-        area, reset.arg4 = (
+        area, reset.arg4 = (  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             game_utils.read_int(area) if letter == "P" or letter == "M" else (area, 0)
         )
-        area, t = game_utils.read_to_eol(area)
-        pArea.reset_list.append(reset)
-        merc.reset_list.append(reset)
-        pArea.reset_dict[reset] = reset
+        area, t = game_utils.read_to_eol(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
+        pArea.reset_list.append(reset)  # ty: ignore[missing-union-attribute] dead loader (nothing imports it): a section before #AREA passes None, and then this raises AttributeError, as before
+        merc.reset_list.append(reset)  # ty: ignore[missing-attribute] dead loader (nothing imports it): merc has no reset_list, so this raises AttributeError, as before
+        pArea.reset_dict[reset] = reset  # ty: ignore[missing-attribute] dead loader (nothing imports it): Area has no reset_dict, so this raises AttributeError, as before
     return area
 
 
-def load_rooms(area, pArea):
+def load_rooms(area: str | None, pArea: Area | None) -> str | None:
     area, w = game_utils.read_word(area, False)
     w = w[1:]  # strip the pound
     while w != "0":
         room = handler_room.Room()
         room.vnum = int(w)
-        if room.vnum in instance.room_templates:
+        if room.vnum in instance.room_templates:  # ty: ignore[unresolved-reference] dead loader (nothing imports it): the module never imports instance, so this raises NameError, as before
             logger.critical("Dupicate room Vnum: %d", room.vnum)
             sys.exit(1)
 
-        instance.room_templates[room.vnum] = room
-        room.area = pArea
-        area, room.name = game_utils.read_string(area)
-        area, room.description = game_utils.read_string(area)
+        instance.room_templates[room.vnum] = room  # ty: ignore[unresolved-reference] dead loader (nothing imports it): the module never imports instance, so this raises NameError, as before
+        room.area = pArea  # ty: ignore[invalid-assignment] dead loader (nothing imports it): the port keeps a room's area name there; this stores the Area, as before
+        area, room.name = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, room.description = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
         area, number = game_utils.read_int(area)  # area number
-        area, room.room_flags = game_utils.read_flags(area)
-        area, room.sector_type = game_utils.read_int(area)
+        area, room.room_flags = game_utils.read_flags(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, room.sector_type = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
         while True:
-            area, letter = game_utils.read_letter(area)
+            area, letter = game_utils.read_letter(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
 
             if letter == "S":
                 break
             elif letter == "H":  # Healing Room
-                area, room.heal_rate = game_utils.read_int(area)
+                area, room.heal_rate = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             elif letter == "M":  # Mana Room
-                area, room.mana_rate = game_utils.read_int(area)
+                area, room.mana_rate = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             elif letter == "C":  # Clan
                 area, room.clan = game_utils.read_string(area)
             elif letter == "D":  # exit
                 nexit = world_classes.Exit()
                 area, door = game_utils.read_int(area)
-                area, nexit.description = game_utils.read_string(area)
-                area, nexit.keyword = game_utils.read_string(area)
+                area, nexit.description = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+                area, nexit.keyword = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
                 area, locks = game_utils.read_int(area)
                 area, nexit.key = game_utils.read_int(area)
                 area, nexit.to_room = game_utils.read_int(area)
-                room.exit[door] = nexit
+                room.exit[door] = nexit  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             elif letter == "E":
                 ed = world_classes.ExtraDescrData()
-                area, ed.keyword = game_utils.read_string(area)
-                area, ed.description = game_utils.read_string(area)
+                area, ed.keyword = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+                area, ed.description = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
                 room.extra_descr.append(ed)
             elif letter == "O":
-                area, room.owner = game_utils.read_string(area)
+                area, room.owner = game_utils.read_string(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
             else:
                 logger.critical(
                     "RoomIndexData(%d) has flag other than SHMCDEO: %s",
@@ -611,11 +628,11 @@ def load_rooms(area, pArea):
                 sys.exit(1)
         area, w = game_utils.read_word(area, False)
         w = w[1:]  # strip the pound
-        pArea.room_dict[room.vnum] = room
+        pArea.room_dict[room.vnum] = room  # ty: ignore[missing-attribute] dead loader (nothing imports it): Area has no room_dict, so this raises AttributeError, as before
     return area
 
 
-def load_shops(area, pArea):
+def load_shops(area: str | None, pArea: Area | None) -> str | None:
     while True:
         area, keeper = game_utils.read_int(area)
 
@@ -624,19 +641,19 @@ def load_shops(area, pArea):
         shop = world_classes.Shop()
         shop.keeper = keeper
         for r in range(merc.MAX_TRADE):
-            area, shop.buy_type[r] = game_utils.read_int(area)
-        area, shop.profit_buy = game_utils.read_int(area)
-        area, shop.profit_sell = game_utils.read_int(area)
-        area, shop.open_hour = game_utils.read_int(area)
-        area, shop.close_hour = game_utils.read_int(area)
-        area, t = game_utils.read_to_eol(area)
-        instance.npc_templates[keeper].pShop = shop
+            area, shop.buy_type[r] = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, shop.profit_buy = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, shop.profit_sell = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, shop.open_hour = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, shop.close_hour = game_utils.read_int(area)  # ty: ignore[invalid-assignment] dead loader (nothing imports it): a read gives None only past the end of the area text, and this line handles it as before
+        area, t = game_utils.read_to_eol(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
+        instance.npc_templates[keeper].pShop = shop  # ty: ignore[unresolved-reference] dead loader (nothing imports it): the module never imports instance, so this raises NameError, as before
         merc.shop_list.append(shop)
-        pArea.shop_dict[shop.keeper] = shop
+        pArea.shop_dict[shop.keeper] = shop  # ty: ignore[missing-attribute] dead loader (nothing imports it): Area has no shop_dict, so this raises AttributeError, as before
     return area
 
 
-def load_socials(area):
+def load_socials(area: str | None) -> str | None:
     while True:
         area, word = game_utils.read_word(area, False)
 
@@ -731,9 +748,9 @@ def load_socials(area):
     return area
 
 
-def load_specials(area):
+def load_specials(area: str | None) -> str | None:
     while True:
-        area, letter = game_utils.read_letter(area)
+        area, letter = game_utils.read_letter(area)  # ty: ignore[invalid-argument-type] dead loader (nothing imports it): the text is None only past its end, and then this raises, as before
 
         if letter == "*":
             area, t = game_utils.read_to_eol(area)
@@ -742,7 +759,7 @@ def load_specials(area):
             return area
         elif letter == "M":
             area, vnum = game_utils.read_int(area)
-            area, instance.npc_templates[vnum].spec_fun = game_utils.read_word(
+            area, instance.npc_templates[vnum].spec_fun = game_utils.read_word(  # ty: ignore[unresolved-reference] dead loader (nothing imports it): the module never imports instance, so this raises NameError, as before
                 area, False
             )
         else:

@@ -7,17 +7,21 @@ instance each room, append resets to the area instance, and relink shop
 back-references. Downstream boot steps (``area_update`` -> ``reset_area``,
 ``setup_exits``) then run unchanged.
 """
+
+from __future__ import annotations
+
 import importlib.util
 import json
 import logging
 import os
+from typing import Any
 
 from rom24 import instance, settings, merc, object_creator, prog_triggers
 
 logger = logging.getLogger(__name__)
 
 
-def _load_progs(area_dir):
+def _load_progs(area_dir: str) -> None:
     """Import an area's progs.py (if present); its decorators self-register."""
     progs_path = os.path.join(area_dir, "progs.py")
     if not os.path.isfile(progs_path):
@@ -38,13 +42,13 @@ def _load_progs(area_dir):
         logger.exception("Failed to load progs for area %s", area_dir)
 
 
-def _load(path):
+def _load(path: str) -> Any:  # noqa: ANN401 the JSON codec: from_json rebuilds the saved objects the file holds (an Area, or a list of rooms, mobs, objects, resets, shops, helps or socials)
     with open(path, "r") as fp:
         return json.load(fp, object_hook=instance.from_json)
 
 
-def _area_dirs(areas_dir):
-    dirs = []
+def _area_dirs(areas_dir: str) -> list[str]:
+    dirs: list[str] = []
     for name in sorted(os.listdir(areas_dir)):
         d = os.path.join(areas_dir, name)
         if name == "_global" or not os.path.isdir(d):
@@ -55,7 +59,7 @@ def _area_dirs(areas_dir):
     return sorted(dirs, key=lambda d: getattr(_load(os.path.join(d, "area.json")), "index", 0))
 
 
-def _load_globals(areas_dir):
+def _load_globals(areas_dir: str) -> None:
     gdir = os.path.join(areas_dir, "_global")
 
     # Stock db.c load_helps (428-455): each help joins the end of the list
@@ -79,7 +83,7 @@ def _load_globals(areas_dir):
         instance.socials[social.name] = social
 
 
-def load_areas_json(areas_dir=None):
+def load_areas_json(areas_dir: str | None = None) -> None:
     # world_classes is imported here: at the top, when this module was the
     # first engine module imported, it started the cycle world_classes ->
     # environment -> handler_game -> ... -> handler_room, which subclasses
@@ -90,6 +94,10 @@ def load_areas_json(areas_dir=None):
     areas_dir = areas_dir or settings.AREAS_DIR
     prog_triggers.clear()  # start clean so a re-load does not stack handlers
 
+    # Each file holds the saved objects its name says (from_json rebuilds
+    # each one's class): area.json an Area; rooms.json, mobiles.json,
+    # objects.json, resets.json and shops.json a list of Room, Npc, Items,
+    # Reset and Shop.
     for d in _area_dirs(areas_dir):
         area_tmpl = _load(os.path.join(d, "area.json"))
         instance.area_templates[area_tmpl.name] = area_tmpl

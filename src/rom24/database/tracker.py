@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, NamedTuple
+
 from rom24.const import (
     liq_table,
     wiznet_table,
@@ -49,13 +53,30 @@ from rom24.tables import (
     vuln_flags,
 )
 
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
-def skill_filter(table):
+
+def skill_filter(table: dict[str, skill_type]) -> dict[str, skill_type]:
     return {k: v for k, v in table.items() if not v.spell_fun}
 
 
 class SaveToken:
-    def __init__(self, name, table, tupletype, filter=None):
+    name: str
+    # The JSON table codec: one token holds any of the tables below (a dict
+    # by name or by number, or size_table's list), and read_tables and
+    # write_tables treat each one alike, through JSON.
+    table: Any
+    tupletype: type[NamedTuple] | None
+    filter: Callable[[dict[str, skill_type]], dict[str, skill_type]] | None
+
+    def __init__(
+        self,
+        name: str,
+        table: Any,  # noqa: ANN401 the JSON table codec: any of the tables below (a dict by name or by number, or a list)
+        tupletype: type[NamedTuple] | None,
+        filter: Callable[[dict[str, skill_type]], dict[str, skill_type]] | None = None,
+    ) -> None:
         self.name = name
         self.table = table
         self.tupletype = tupletype
