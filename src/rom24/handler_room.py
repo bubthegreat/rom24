@@ -1,9 +1,12 @@
+from __future__ import annotations
+
 import copy
 import os
 import json
 import hashlib
 import time
 import logging
+from typing import TYPE_CHECKING, Any, Self, cast, overload, override
 
 logger = logging.getLogger(__name__)
 
@@ -17,6 +20,13 @@ from rom24 import inventory
 from rom24 import type_bypass
 from rom24 import settings
 
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from rom24.handler_item import Items
+    from rom24.living import Living
+    from rom24.world_classes import Exit, ExtraDescrData
+
 
 class Room(
     instance.Instancer,
@@ -26,8 +36,24 @@ class Room(
 ):
     template_count = 0
     instance_count = 0
+    vnum: int
+    extra_descr: list[ExtraDescrData]
+    exit: list[Exit | None]  # by door number (merc.DIR_*)
+    old_exit: list[None]  # never set but here; still saved
+    name: str
+    description: str
+    owner: str
+    room_flags: int
+    sector_type: int
+    heal_rate: int
+    mana_rate: int
+    clan: str | None  # None in rooms.json; the dead legacy loader read a name
+    # A saved room's contents as (instance id, "module.Class") pairs.
+    special_inventory: list[tuple[int, str]]
+    _last_saved: float | None  # time.time() of the last save
+    _md5: str | None  # the md5 of the last saved JSON
 
-    def __init__(self, template=None, **kwargs):
+    def __init__(self, template: Room | None = None, **kwargs: object) -> None:
         super().__init__()
         self.is_room = True
         self.vnum = 0
@@ -77,9 +103,9 @@ class Room(
         self._last_saved = None
         self._md5 = None
 
-    def __del__(self):
+    def __del__(self) -> None:
         try:
-            logger.trace("Freeing %s" % str(self))
+            logger.trace("Freeing %s" % str(self))  # ty: ignore[missing-attribute] logging.Logger has no trace, so this raises and the except returns: the body never runs (wave-7 backlog, "Every __del__ stops at its first line")
             if self.instance_id:
                 Room.instance_count -= 1
                 if instance.rooms.get(self.instance_id, None):
@@ -89,7 +115,8 @@ class Room(
         except:
             return
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         if not self.instance_id:
             return "<Room Template: %d>" % self.vnum
         else:
@@ -98,11 +125,19 @@ class Room(
                 self.vnum,
             )
 
-    def put(self, instance_object):
+    if TYPE_CHECKING:
+        # A room holds characters as well as objects; each comes back as it went in.
+        @overload
+        def put(self, instance_object: Items) -> Items: ...
+        @overload
+        def put(self, instance_object: Living) -> Living: ...
+
+    @override
+    def put(self, instance_object: Items | Living) -> Items | Living:
         if not instance_object.instance_id in self.inventory:
             # Stock char_to_room / obj_to_room (handler.c) prepend to
             # room->people / room->contents: the newest arrival is first.
-            self.inventory.insert(0, instance_object.instance_id)
+            self.inventory.insert(0, instance_object.instance_id)  # ty: ignore[invalid-argument-type] an object or character put in a room is registered, with an id; a None id would be listed, as before
             instance_object._room_vnum = self.vnum
         else:
             raise ValueError(
@@ -110,11 +145,13 @@ class Room(
                 % instance_object.instance_id
             )
         if instance_object.is_living:
-            if not instance_object.is_npc():
-                self.in_area.add_pc(instance_object)  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
+            # Only a Living sets is_living.
+            if not cast("Living", instance_object).is_npc():
+                self.in_area.add_pc(cast("Living", instance_object))  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
             if (
-                instance_object.slots.light
-                and instance_object.slots.light.value[2] != 0
+                cast("Living", instance_object).slots.light
+                # The test above found a light.
+                and cast("Items", cast("Living", instance_object).slots.light).value[2] != 0
             ):
                 self.available_light += 1
         # Stock handler.c obj_to_room 1773-1781 never changes room->light:
@@ -128,11 +165,19 @@ class Room(
         # Stock char_to_room links the character into the room first and
         # spreads the plague last. Spreading earlier left the carrier's
         # in_room unset, and the "shivers" act() crashed on it.
-        if instance_object.is_living and instance_object.is_affected(merc.AFF_PLAGUE):
-            self.spread_plague(instance_object)
+        if instance_object.is_living and cast("Living", instance_object).is_affected(merc.AFF_PLAGUE):
+            self.spread_plague(cast("Living", instance_object))
         return instance_object
 
-    def get(self, instance_object):
+    if TYPE_CHECKING:
+
+        @overload
+        def get(self, instance_object: Items) -> Items: ...
+        @overload
+        def get(self, instance_object: Living) -> Living: ...
+
+    @override
+    def get(self, instance_object: Items | Living) -> Items | Living:
         if instance_object.instance_id in self.inventory:
             self.inventory.remove(instance_object.instance_id)
             instance_object._room_vnum = None
@@ -142,11 +187,13 @@ class Room(
                 % instance_object.instance_id
             )
         if instance_object.is_living:
-            if not instance_object.is_npc():
-                self.in_area.remove_pc(instance_object)  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
+            # Only a Living sets is_living.
+            if not cast("Living", instance_object).is_npc():
+                self.in_area.remove_pc(cast("Living", instance_object))  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
             if (
-                instance_object.slots.light
-                and instance_object.slots.light.value[2] != 0
+                cast("Living", instance_object).slots.light
+                # The test above found a light.
+                and cast("Items", cast("Living", instance_object).slots.light).value[2] != 0
                 and self.available_light > 0
             ):
                 self.available_light -= 1
@@ -175,20 +222,21 @@ class Room(
             pass
         return instance_object
 
-    def instance_setup(self):
-        instance.global_instances[self.instance_id] = self
-        instance.rooms[self.instance_id] = self
+    def instance_setup(self) -> None:
+        # Only __init__ calls this, and only once the room has an id.
+        instance.global_instances[cast(int, self.instance_id)] = self
+        instance.rooms[cast(int, self.instance_id)] = self
         if self.vnum not in instance.instances_by_room.keys():
-            instance.instances_by_room[self.vnum] = [self.instance_id]
+            instance.instances_by_room[self.vnum] = [cast(int, self.instance_id)]
         else:
-            instance.instances_by_room[self.vnum] += [self.instance_id]  # ty: ignore[unsupported-operator] instance_setup runs only with an id (__init__ checks it first); a None id would be listed, as before
+            instance.instances_by_room[self.vnum] += [cast(int, self.instance_id)]
 
-    def instance_destructor(self):
-        instance.instances_by_room[self.vnum].remove(self.instance_id)
-        del instance.rooms[self.instance_id]
-        del instance.global_instances[self.instance_id]
+    def instance_destructor(self) -> None:
+        instance.instances_by_room[self.vnum].remove(self.instance_id)  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError here, as before
+        del instance.rooms[self.instance_id]  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError above, as before
+        del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError above, as before
 
-    def is_dark(room_instance):
+    def is_dark(room_instance) -> bool:
         if room_instance.available_light > 0:
             return False
         if state_checks.IS_SET(room_instance.room_flags, merc.ROOM_DARK):
@@ -206,7 +254,7 @@ class Room(
         return False
 
     # * True if room is private.
-    def is_private(room_instance):
+    def is_private(room_instance) -> bool:
         if room_instance.owner:
             return True
         count = len(room_instance.people)
@@ -225,13 +273,13 @@ class Room(
         return False
 
     # Serialization
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 10).
             outer_encoder = instance.to_json
 
-        tmp_dict = {}
+        tmp_dict: dict[str, object] = {}
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
@@ -249,7 +297,8 @@ class Room(
                     elif i in instance.areas:
                         pass
                     else:
-                        tmp_dict[t].append(
+                        # tmp_dict[t] is the list made above.
+                        cast("list[tuple[int, str]]", tmp_dict[t]).append(
                             tuple(
                                 (
                                     i,
@@ -266,7 +315,9 @@ class Room(
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 10).
@@ -278,7 +329,7 @@ class Room(
             return cls(**tmp_data)
         return data
 
-    def save(self, force: bool = False):
+    def save(self, force: bool = False) -> None:
         if self._last_saved is None:
             self._last_saved = time.time() - settings.SAVE_LIMITER - 2
         if not force and time.time() < self._last_saved + settings.SAVE_LIMITER:
@@ -317,7 +368,7 @@ class Room(
                 item.save(in_inventory=True, force=force)
 
     @classmethod
-    def load(cls, vnum: int = None, instance_id: int = None):
+    def load(cls, vnum: int | None = None, instance_id: int | None = None) -> Room | None:
         if instance_id:
             if instance_id in instance.rooms:
                 logger.warning("Instance %d of room already loaded!", instance_id)
@@ -351,12 +402,12 @@ class Room(
             return None
 
 
-def get_room_by_vnum(vnum):
+def get_room_by_vnum(vnum: int) -> Room:
     room_id = instance.instances_by_room[vnum][0]
     return instance.rooms[room_id]
 
 
-def get_random_room(ch):
+def get_random_room(ch: Living) -> Room:
     # Stock act_enter.c get_random_room: pick a random vnum in 0..65535 and
     # retry until one exists and passes the filters below. random.choice
     # can't operate on instance.rooms.values() (a dict_values, not a
@@ -387,7 +438,7 @@ def get_random_room(ch):
     return room
 
 
-def find_door(ch, arg):
+def find_door(ch: Living, arg: str) -> int:
     if arg == "n" or arg == "north":
         door = 0
     elif arg == "e" or arg == "east":
@@ -404,7 +455,7 @@ def find_door(ch, arg):
         # Stock act_move.c find_door (300-305): doors 0 through 5, and
         # is_name(arg, pexit->keyword), a prefix of a keyword word.
         for door in range(0, 6):
-            pexit = ch.in_room.exit[door]
+            pexit = ch.in_room.exit[door]  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError, as before: stock find_door (act_move.c 302) dereferences the NULL in_room
             if (
                 pexit
                 and pexit.exit_info.is_set(merc.EX_ISDOOR)
@@ -414,7 +465,7 @@ def find_door(ch, arg):
                 return door
         handler_game.act("I see no $T here.", ch, None, arg, merc.TO_CHAR)
         return -1
-    pexit = ch.in_room.exit[door]
+    pexit = ch.in_room.exit[door]  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError, as before: stock find_door (act_move.c 312) dereferences the NULL in_room
     if not pexit:
         handler_game.act("I see no door $T here.", ch, None, arg, merc.TO_CHAR)
         return -1

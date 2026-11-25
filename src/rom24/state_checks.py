@@ -2,7 +2,7 @@ from __future__ import annotations
 
 __author__ = "syn"
 import logging
-from typing import TYPE_CHECKING, TypeVar, overload
+from typing import TYPE_CHECKING, TypeVar, cast, overload
 
 logger = logging.getLogger(__name__)
 
@@ -197,14 +197,16 @@ def CAN_WEAR(item: _HasWearFlags, part: int) -> int:
 
 
 def IS_WEAPON_STAT(item: Items, stat: int) -> int:
-    return IS_SET(item.value[4], stat)  # ty: ignore[unsound-return] Items is untyped until Row 10: item.value reads as Unknown
+    return IS_SET(item.value[4], stat)  # ty: ignore[no-matching-overload, unsound-return] a weapon's value[4] is its flag bits (handler_item.ItemValue), but ty reads any value[4] as int | str, so no IS_SET overload matches and the result reads as Unknown; another object's spell name there raises TypeError, as before (nothing calls this today)
 
 
 def WEIGHT_MULT(item: Items) -> int:
     # merc.h WEIGHT_MULT: a container's value[4], else 100. Compare the type
     # with ==: a type string read from an area file is not the same object
     # as merc.ITEM_CONTAINER, so `is` made every container 100.
-    return item.value[4] if item.item_type == merc.ITEM_CONTAINER else 100
+    # A container's value[4] is a number (only a weapon's class, a spell or
+    # a liquid is a name: handler_item._SPELL_VALUES, _LIQUID_TYPES).
+    return cast(int, item.value[4]) if item.item_type == merc.ITEM_CONTAINER else 100
 
 
 def check_blind(ch: Living) -> bool:

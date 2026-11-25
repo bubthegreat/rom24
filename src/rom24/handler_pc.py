@@ -662,16 +662,18 @@ class Pc(living.Living):
             copies=copies,
         )
         if fresh:
-            # Items.load recorded the copy in copies.
-            self._follow_copy(item_id, obj.instance_id)
+            # Items.load recorded the copy in copies. A fresh load gives the
+            # copy back, with its new id: Items.load returns None only for
+            # an id already live that it does not copy.
+            self._follow_copy(item_id, cast(int, cast("Items", obj).instance_id))
             logger.info(
                 "Pc.__init__: %s's item %d is also %s's; loaded as %d.",
                 self.name,
                 item_id,
                 holder,
-                obj.instance_id,
+                cast("Items", obj).instance_id,
             )
-        return obj  # ty: ignore[unsound-return] Items.load is untyped until Row 10 types handler_item; it gives back an Items or None
+        return obj
 
     def _take_from_earlier_login(self, item_id: int) -> None:
         """A kept object (_load_pfile_object) passes to this Pc. The Pc of

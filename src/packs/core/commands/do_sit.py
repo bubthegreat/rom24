@@ -34,7 +34,7 @@ def do_sit(ctx):
         ):
             ch.send("You can't sit on that.\n")
             return
-        if ch.on != obj.instance_id and obj.count_users() >= obj.value[0]:
+        if ch.on != obj.instance_id and obj.count_users() >= obj.value[0]:  # ty: ignore[unsupported-operator] furniture's value[0] is how many it holds, a number; a name raises TypeError, as before
             handler_game.act(
                 "There's no more room on $p.",
                 ch,

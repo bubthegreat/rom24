@@ -53,14 +53,14 @@ def do_drop(ctx):
                 gold += 1
                 item.extract()
             elif item.vnum == merc.OBJ_VNUM_SILVER_SOME:
-                silver += item.value[0]
+                silver += item.value[0]  # ty: ignore[unsupported-operator] money's value[0] and value[1] are its silver and gold, numbers; a name raises TypeError, as before
                 item.extract()
             elif item.vnum == merc.OBJ_VNUM_GOLD_SOME:
-                gold += item.value[1]
+                gold += item.value[1]  # ty: ignore[unsupported-operator] money's value[0] and value[1] are its silver and gold, numbers; a name raises TypeError, as before
                 item.extract()
             elif item.vnum == merc.OBJ_VNUM_COINS:
-                silver += item.value[0]
-                gold += item.value[1]
+                silver += item.value[0]  # ty: ignore[unsupported-operator] money's value[0] and value[1] are its silver and gold, numbers; a name raises TypeError, as before
+                gold += item.value[1]  # ty: ignore[unsupported-operator] money's value[0] and value[1] are its silver and gold, numbers; a name raises TypeError, as before
                 item.extract()
         # Stock act_obj.c do_drop 578: obj_to_room(create_money(...)).
         ch.in_room.put(object_creator.create_money(gold, silver))

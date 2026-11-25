@@ -539,8 +539,8 @@ def char_update():
 
             if not ch.is_npc() and ch.level < merc.LEVEL_IMMORTAL:
                 item = ch.get_eq("light")
-                if item and item.item_type == merc.ITEM_LIGHT and item.value[2] > 0:
-                    item.value[2] -= 1
+                if item and item.item_type == merc.ITEM_LIGHT and item.value[2] > 0:  # ty: ignore[unsupported-operator] a light's value[2] is its hours, a number; a name raises TypeError, as before
+                    item.value[2] -= 1  # ty: ignore[unsupported-operator] a light's value[2] is its hours, a number; a name raises TypeError, as before
                     if item.value[2] == 0 and ch.in_room is not None:
                         ch.in_room.available_light -= 1
                         handler_game.act("$p goes out.", ch, item, None, merc.TO_ROOM)
@@ -548,7 +548,7 @@ def char_update():
                             "$p flickers and goes out.", ch, item, None, merc.TO_CHAR
                         )
                         item.extract()
-                    elif item.value[2] <= 5 and ch.in_room:
+                    elif item.value[2] <= 5 and ch.in_room:  # ty: ignore[unsupported-operator] a light's value[2] is its hours, a number; a name raises TypeError, as before
                         handler_game.act("$p flickers.", ch, item, None, merc.TO_CHAR)
 
                 if ch.is_immortal():

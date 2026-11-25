@@ -23,7 +23,7 @@ def do_drink(ctx):
             if f.item_type == merc.ITEM_FOUNTAIN:
                 obj = f
                 break
-        if not obj:  # ty: ignore[redundant-condition] Items.item_type reads as int until Row 10 declares it (it holds a type name such as "fountain"), so ty reads the match above as never true
+        if not obj:
             ch.send("Drink what?\n")
             return
     else:
@@ -48,7 +48,7 @@ def do_drink(ctx):
             liquid = obj.value[2] = "water"
         amount = const.liq_table[liquid].ssize * 3
     elif obj.item_type == merc.ITEM_DRINK_CON:
-        if obj.value[1] <= 0:
+        if obj.value[1] <= 0:  # ty: ignore[unsupported-operator] a drink container's value[1] is its amount, a number (only value[2], its liquid, is a name); a name raises TypeError, as before
             ch.send("It is already empty.\n")
             return
         liquid = obj.value[2]
@@ -103,8 +103,8 @@ def do_drink(ctx):
         af.modifier = 0
         af.bitvector = merc.AFF_POISON
         ch.affect_join(af)
-    if obj.value[0] > 0:
-        obj.value[1] -= amount
+    if obj.value[0] > 0:  # ty: ignore[unsupported-operator] value[0] and value[1] of a fountain or drink container are numbers (only value[2], the liquid, is a name); a name raises TypeError, as before
+        obj.value[1] -= amount  # ty: ignore[unsupported-operator] value[0] and value[1] of a fountain or drink container are numbers (only value[2], the liquid, is a name); a name raises TypeError, as before
     return
 
 

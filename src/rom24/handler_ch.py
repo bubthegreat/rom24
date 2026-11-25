@@ -330,6 +330,8 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
         buf += terminal.as_typed(cast("Pc", victim).title)  # Pc: not victim.is_npc() above (see Living.is_npc)
 
     # A missing furniture id reads as no furniture (stock never has one).
+    # Only furniture is sat on (do_sit, do_rest, do_sleep, do_stand), and its
+    # value[2] is its position bits (a number).
     on_item = instance.items.get(victim.on) if victim.on else None
     on_short = terminal.as_typed(on_item.short_descr) if on_item else ""
     if victim.position == merc.POS_DEAD:
@@ -342,9 +344,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
         buf += " is lying here stunned."
     elif victim.position == merc.POS_SLEEPING:
         if on_item:
-            if state_checks.IS_SET(on_item.value[2], merc.SLEEP_AT):
+            if state_checks.IS_SET(cast(int, on_item.value[2]), merc.SLEEP_AT):
                 buf += " is sleeping at %s." % on_short
-            elif state_checks.IS_SET(on_item.value[2], merc.SLEEP_ON):
+            elif state_checks.IS_SET(cast(int, on_item.value[2]), merc.SLEEP_ON):
                 buf += " is sleeping on %s." % on_short
             else:
                 buf += " is sleeping in %s." % on_short
@@ -352,9 +354,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
             buf += " is sleeping here."
     elif victim.position == merc.POS_RESTING:
         if on_item:
-            if state_checks.IS_SET(on_item.value[2], merc.REST_AT):
+            if state_checks.IS_SET(cast(int, on_item.value[2]), merc.REST_AT):
                 buf += " is resting at %s." % on_short
-            elif state_checks.IS_SET(on_item.value[2], merc.REST_ON):
+            elif state_checks.IS_SET(cast(int, on_item.value[2]), merc.REST_ON):
                 buf += " is resting on %s." % on_short
             else:
                 buf += " is resting in %s." % on_short
@@ -362,9 +364,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
             buf += " is resting here."
     elif victim.position == merc.POS_SITTING:
         if on_item:
-            if state_checks.IS_SET(on_item.value[2], merc.SIT_AT):
+            if state_checks.IS_SET(cast(int, on_item.value[2]), merc.SIT_AT):
                 buf += " is sitting at %s." % on_short
-            elif state_checks.IS_SET(on_item.value[2], merc.SIT_ON):
+            elif state_checks.IS_SET(cast(int, on_item.value[2]), merc.SIT_ON):
                 buf += " is sitting on %s." % on_short
             else:
                 buf += " is sitting in %s." % on_short
@@ -372,9 +374,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
             buf += " is sitting here."
     elif victim.position == merc.POS_STANDING:
         if on_item:
-            if state_checks.IS_SET(on_item.value[2], merc.STAND_AT):
+            if state_checks.IS_SET(cast(int, on_item.value[2]), merc.STAND_AT):
                 buf += " is standing at %s." % on_short
-            elif state_checks.IS_SET(on_item.value[2], merc.STAND_ON):
+            elif state_checks.IS_SET(cast(int, on_item.value[2]), merc.STAND_ON):
                 buf += " is standing on %s." % on_short
             else:
                 buf += " is standing in %s." % on_short

@@ -1,8 +1,11 @@
+from __future__ import annotations
+
 __author__ = "syn"
 
 import copy
 import sys
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -17,8 +20,28 @@ from rom24 import special
 from rom24 import state_checks
 from rom24 import instance
 
+if TYPE_CHECKING:
+    from typing import TypedDict
 
-def create_room(room_template):
+    from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.handler_room import Room
+    from rom24.world_classes import Shop
+
+    class IndexFields(TypedDict):
+        """index_fields' result: what create_object(index, -1) gives the
+        fields fwrite_obj writes only when they differ."""
+
+        name: str
+        short_descr: str
+        description: str
+        item_type: str | int
+        weight: int
+        level: int
+        value: list[int | str]
+
+
+def create_room(room_template: Room) -> Room:
     if room_template is None:
         logger.critical("Create_room: No roomTemplate given.")
         sys.exit(1)
@@ -27,18 +50,18 @@ def create_room(room_template):
     return room
 
 
-def clone_room(parent, clone):
+def clone_room(parent: Room, clone: Room) -> None:
     if not parent or not clone:
         return
     """Clone a room, minus contents and exits"""
     clone = handler_room.Room(parent)
-    clone.inventory = None
-    clone.people = None
+    clone.inventory = None  # ty: ignore[invalid-assignment] dead code (no caller): a Room's people is a read-only property, so the line below raises AttributeError, as before (wave-7 backlog, dead code)
+    clone.people = None  # ty: ignore[invalid-assignment] dead code (no caller): a Room's people is a read-only property, so the line below raises AttributeError, as before (wave-7 backlog, dead code)
     clone.inventory = []
-    clone.people = []
+    clone.people = []  # ty: ignore[invalid-assignment] dead code (no caller): a Room's people is a read-only property, so the line below raises AttributeError, as before (wave-7 backlog, dead code)
 
 
-def setup_exits():
+def setup_exits() -> None:
     for room in instance.rooms.values():
         if room.exit:
             for door, pexit in enumerate(room.exit):
@@ -47,30 +70,30 @@ def setup_exits():
                     room.exit[door] = iexit
 
 
-def create_shop(shopTemplate, keeper, room):
+def create_shop(shopTemplate: Shop, keeper: Npc, room: Room) -> None:
     shop = world_classes.Shop()
-    shop.buy_type = shopTemplate.template_buy_type
-    shop.mobTemplate = shopTemplate.template_keeper
-    shop.keeper_instance = keeper.instance_id
-    shop.room_instance = room.instance_id
-    shop.close_hour = shopTemplate.template_close_hour
-    shop.open_hour = shopTemplate.template_open_hour
-    shop.profit_buy = shopTemplate.template_profit_buy
-    shop.profit_sell = shopTemplate.template_profit_sell
+    shop.buy_type = shopTemplate.template_buy_type  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_buy_type, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    shop.mobTemplate = shopTemplate.template_keeper  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_keeper or mobTemplate, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    shop.keeper_instance = keeper.instance_id  # ty: ignore[missing-attribute] dead code (no caller): Shop has no keeper_instance, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    shop.room_instance = room.instance_id  # ty: ignore[missing-attribute] dead code (no caller): Shop has no room_instance, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    shop.close_hour = shopTemplate.template_close_hour  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_close_hour, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    shop.open_hour = shopTemplate.template_open_hour  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_open_hour, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    shop.profit_buy = shopTemplate.template_profit_buy  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_profit_buy, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    shop.profit_sell = shopTemplate.template_profit_sell  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_profit_sell, so this raises AttributeError, as before (wave-7 backlog, dead code)
 
 
-def clone_shop(parent, clone, room, keeper):
+def clone_shop(parent: Shop, clone: Shop, room: Room, keeper: Npc) -> None:
     clone.buy_type = parent.buy_type
-    clone.mobTemplate = parent.keeper
-    clone.keeper_instance = keeper.instance_id
-    clone.room_instance = room.instance_id
+    clone.mobTemplate = parent.keeper  # ty: ignore[missing-attribute] dead code (no caller): Shop has no mobTemplate, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    clone.keeper_instance = keeper.instance_id  # ty: ignore[missing-attribute] dead code (no caller): Shop has no keeper_instance, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    clone.room_instance = room.instance_id  # ty: ignore[missing-attribute] dead code (no caller): Shop has no room_instance, so this raises AttributeError, as before (wave-7 backlog, dead code)
     clone.close_hour = parent.close_hour
     clone.open_hour = parent.open_hour
     clone.profit_buy = parent.profit_buy
     clone.profit_sell = parent.profit_sell
 
 
-def create_mobile(npc_template):
+def create_mobile(npc_template: Npc) -> Npc:
     if npc_template is None:
         logger.critical("Create_mobile: None pMobIndex.")
         sys.exit(1)
@@ -78,7 +101,8 @@ def create_mobile(npc_template):
     npc = handler_npc.Npc(npc_template)
     npc.id = game_utils.get_mob_id()
     if npc_template.spec_fun:
-        npc.spec_fun = special.spec_table[npc_template.spec_fun]
+        # A template holds the spec's name (Npc.spec_fun's note).
+        npc.spec_fun = special.spec_table[cast(str, npc_template.spec_fun)]
     npc.prompt = None
 
     if npc_template.wealth == 0:
@@ -185,7 +209,7 @@ def create_mobile(npc_template):
         # let's get some spell action */
         if npc.is_affected(merc.AFF_SANCTUARY):
             af.where = merc.TO_AFFECTS
-            af.type = "sanctuary"
+            af.type = "sanctuary"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_NONE
@@ -195,7 +219,7 @@ def create_mobile(npc_template):
 
         if npc.is_affected(merc.AFF_HASTE):
             af.where = merc.TO_AFFECTS
-            af.type = "haste"
+            af.type = "haste"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_DEX
@@ -205,7 +229,7 @@ def create_mobile(npc_template):
 
         if npc.is_affected(merc.AFF_PROTECT_EVIL):
             af.where = merc.TO_AFFECTS
-            af.type = "protection evil"
+            af.type = "protection evil"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_SAVES
@@ -215,7 +239,7 @@ def create_mobile(npc_template):
 
         if npc.is_affected(merc.AFF_PROTECT_GOOD):
             af.where = merc.TO_AFFECTS
-            af.type = "protection good"
+            af.type = "protection good"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_SAVES
@@ -271,7 +295,7 @@ def create_mobile(npc_template):
 
 
 # duplicate a mobile exactly -- except inventory */
-def clone_mobile(parent, clone):
+def clone_mobile(parent: Npc, clone: Npc) -> None:
     if not parent or not clone or not state_checks.IS_NPC(parent):
         return
 
@@ -308,8 +332,8 @@ def clone_mobile(parent, clone):
     clone.invis_level = parent.invis_level
     clone.affected_by = copy.copy(parent.affected_by)
     clone.position = parent.position
-    clone.practice = getattr(parent, "practice", 0)  # PC-only fields
-    clone.train = getattr(parent, "train", 0)
+    clone.practice = getattr(parent, "practice", 0)  # ty: ignore[invalid-assignment] a PC-only field: stock clone_mobile copies practice (db.c 1783); the port's Npc has none until this sets it on the clone
+    clone.train = getattr(parent, "train", 0)  # ty: ignore[invalid-assignment] a PC-only field: stock clone_mobile copies train (db.c 1784); the port's Npc has none until this sets it on the clone
     clone.saving_throw = parent.saving_throw
     clone.alignment = parent.alignment
     clone.hitroll = parent.hitroll
@@ -341,14 +365,14 @@ def clone_mobile(parent, clone):
 
 
 # * Create an instance of an object.
-def index_fields(item_template):
+def index_fields(item_template: Items) -> IndexFields:
     """What stock db.c create_object(pObjIndex, -1) (1824-1966) gives the
     fields save.c fwrite_obj writes only when they differ (433-467: Name,
     ShD, Desc, Ityp, Wt, Lev and Val; ExtF and WeaF are the index's flags).
     fread_obj starts from create_object(index, -1) (save.c 1375), so these
     are what a field the pfile did not write reads as. Level -1 draws no
     random number: no fuzzed level, cost or value."""
-    value = list(item_template.value)
+    value: list[int | str] = list(item_template.value)
     if item_template.item_type == merc.ITEM_LIGHT:
         # db.c 1877-1880.
         if value[2] == 999:
@@ -371,7 +395,7 @@ def index_fields(item_template):
     }
 
 
-def create_item(item_template, level, prev_instance_id: int = None):
+def create_item(item_template: Items, level: int, prev_instance_id: int | None = None) -> Items:
     if not item_template:
         logger.critical("Create_object: No objTemplate.")
         sys.exit(1)
@@ -435,13 +459,16 @@ def create_item(item_template, level, prev_instance_id: int = None):
         pass
     elif item.item_type == merc.ITEM_JUKEBOX:
         item.value = [-1 for i in range(5)]
+    # value[0] of a scroll, wand, staff, potion or pill is its level, and
+    # value[1] of a wand or staff its charges: numbers (only value[1..4] of
+    # a scroll, potion or pill and value[3] of a wand or staff are spells).
     elif item.item_type == merc.ITEM_SCROLL:
         if level != -1 and not item_template.new_format:
-            item.value[0] = game_utils.number_fuzzy(item.value[0])
+            item.value[0] = game_utils.number_fuzzy(cast(int, item.value[0]))
     elif item.item_type == merc.ITEM_WAND or item.item_type == merc.ITEM_STAFF:
         if level != -1 and not item_template.new_format:
-            item.value[0] = game_utils.number_fuzzy(item.value[0])
-            item.value[1] = game_utils.number_fuzzy(item.value[1])
+            item.value[0] = game_utils.number_fuzzy(cast(int, item.value[0]))
+            item.value[1] = game_utils.number_fuzzy(cast(int, item.value[1]))
             item.value[2] = item.value[1]
         if not item_template.new_format:
             item.cost *= 2
@@ -461,7 +488,7 @@ def create_item(item_template, level, prev_instance_id: int = None):
     elif item.item_type == merc.ITEM_POTION or item.item_type == merc.ITEM_PILL:
         if level != -1 and not item_template.new_format:
             item.value[0] = game_utils.number_fuzzy(
-                game_utils.number_fuzzy(item.value[0])
+                game_utils.number_fuzzy(cast(int, item.value[0]))
             )
     elif item.item_type == merc.ITEM_MONEY:
         if not item_template.new_format:
@@ -482,7 +509,7 @@ def create_item(item_template, level, prev_instance_id: int = None):
 
 
 # duplicate an object exactly -- except contents */
-def clone_item(parent, clone):
+def clone_item(parent: Items, clone: Items) -> None:
     """Stock db.c clone_object (1969-2011): fill `clone` in place with the
     parent's values. It used to build a new Items(parent) and return it,
     and every caller threw that away: the clone kept its template's
@@ -543,7 +570,7 @@ def clone_item(parent, clone):
 
 
 # * Create a 'money' obj.
-def create_money(gold, silver):
+def create_money(gold: int, silver: int) -> Items:
     if gold < 0 or silver < 0 or (gold == 0 and silver == 0):
         logger.warning("BUG: Create_money: zero or negative money. %d ", min(gold, silver))
         gold = max(1, gold)

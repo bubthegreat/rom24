@@ -375,15 +375,11 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/rom24/database/tracker.py" = ["ANN"]
 "src/rom24/database/write/write_tables.py" = ["ANN"]
 "src/rom24/db.py" = ["ANN"]
-"src/rom24/effects.py" = ["ANN"]
 "src/rom24/fight.py" = ["ANN"]
 "src/rom24/handler_game.py" = ["ANN"]
-"src/rom24/handler_item.py" = ["ANN"]
 "src/rom24/handler_magic.py" = ["ANN"]
-"src/rom24/handler_room.py" = ["ANN"]
 "src/rom24/hotfix.py" = ["ANN"]
 "src/rom24/interp.py" = ["ANN"]
-"src/rom24/item_flags.py" = ["ANN"]
 "src/rom24/lifecycle.py" = ["ANN"]
 "src/rom24/miniboa/asyncio.py" = ["ANN"]
 "src/rom24/miniboa/telnet.py" = ["ANN"]
@@ -392,7 +388,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/rom24/nanny.py" = ["ANN"]
 "src/rom24/notes.py" = ["ANN"]
 "src/rom24/notify.py" = ["ANN"]
-"src/rom24/object_creator.py" = ["ANN"]
 "src/rom24/packs.py" = ["ANN"]
 "src/rom24/pet_persist.py" = ["ANN"]
 "src/rom24/prog_context.py" = ["ANN"]
@@ -403,7 +398,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/rom24/special.py" = ["ANN"]
 "src/rom24/uait/legacy_loads.py" = ["ANN"]
 "src/rom24/update.py" = ["ANN"]
-"src/rom24/world_classes.py" = ["ANN"]
 "tools/difftest/__main__.py" = ["ANN"]
 "tools/difftest/allowlist.py" = ["ANN"]
 "tools/difftest/client.py" = ["ANN"]
@@ -853,15 +847,11 @@ include = [
     "src/rom24/database/tracker.py",
     "src/rom24/database/write/write_tables.py",
     "src/rom24/db.py",
-    "src/rom24/effects.py",
     "src/rom24/fight.py",
     "src/rom24/handler_game.py",
-    "src/rom24/handler_item.py",
     "src/rom24/handler_magic.py",
-    "src/rom24/handler_room.py",
     "src/rom24/hotfix.py",
     "src/rom24/interp.py",
-    "src/rom24/item_flags.py",
     "src/rom24/lifecycle.py",
     "src/rom24/miniboa/asyncio.py",
     "src/rom24/miniboa/telnet.py",
@@ -870,7 +860,6 @@ include = [
     "src/rom24/nanny.py",
     "src/rom24/notes.py",
     "src/rom24/notify.py",
-    "src/rom24/object_creator.py",
     "src/rom24/packs.py",
     "src/rom24/pet_persist.py",
     "src/rom24/prog_context.py",
@@ -881,7 +870,6 @@ include = [
     "src/rom24/special.py",
     "src/rom24/uait/legacy_loads.py",
     "src/rom24/update.py",
-    "src/rom24/world_classes.py",
 ]
 [tool.ty.overrides.rules]
 # The 13 rules the pre-wave-7 config ignored.

@@ -67,10 +67,10 @@ def do_compare(ctx):
     else:
         if obj1.item_type == merc.ITEM_ARMOR:
             value1 = obj1.value[0] + obj1.value[1] + obj1.value[2]
-            value2 = obj2.value[0] + obj2.value[1] + obj2.value[2]
+            value2 = obj2.value[0] + obj2.value[1] + obj2.value[2]  # ty: ignore[unsupported-operator] an armor's value[0..2] are its AC numbers (only a weapon's class, a spell or a liquid is a name); a name raises TypeError, as before
         elif obj1.item_type == merc.ITEM_WEAPON:
             value1 = (1 + obj1.value[2]) * obj1.value[1]
-            value2 = (1 + obj2.value[2]) * obj2.value[1]
+            value2 = (1 + obj2.value[2]) * obj2.value[1]  # ty: ignore[unsupported-operator] a weapon's value[1] and value[2] are its dice numbers (only value[0], its class, is a name); a name raises TypeError, as before
         else:
             msg = "You can't compare $p and $P."
     if msg is None:

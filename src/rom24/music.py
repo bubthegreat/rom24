@@ -154,11 +154,11 @@ def _jukebox_song_update():
     # Stock music.c 99 walks object_list, which create_object fills at its
     # head: the newest object first (instance.items reversed, as obj_update).
     for item in reversed(list(instance.items.values())):
-        if item.item_type != merc.ITEM_JUKEBOX or item.value[1] < 0:
+        if item.item_type != merc.ITEM_JUKEBOX or item.value[1] < 0:  # ty: ignore[unsupported-operator] a jukebox's value[0..4] are numbers (its line and its queued songs, stock music.c song_update); a name raises TypeError, as before
             continue
 
         # An index past the loaded songs ends the song, as >= MAX_SONGS does.
-        if item.value[1] >= MAX_SONGS or item.value[1] >= len(song_table):
+        if item.value[1] >= MAX_SONGS or item.value[1] >= len(song_table):  # ty: ignore[unsupported-operator] a jukebox's value[0..4] are numbers (its line and its queued songs, stock music.c song_update); a name raises TypeError, as before
             item.value[1] = -1
             continue
 
@@ -175,9 +175,9 @@ def _jukebox_song_update():
             continue
 
         song = song_table[item.value[1]]
-        anchor = instance.characters[room.people[0]] if room.people else None
+        anchor = instance.characters[room.people[0]] if room.people else None  # ty: ignore[missing-union-attribute] room is a Room here: only a Room sets is_room, and in_room gives a Room (the tests above)
 
-        if item.value[0] < 0:
+        if item.value[0] < 0:  # ty: ignore[unsupported-operator] a jukebox's value[0..4] are numbers (its line and its queued songs, stock music.c song_update); a name raises TypeError, as before
             if anchor:
                 handler_game.act(
                     "$p starts playing %s, %s." % (song.group, song.name),
@@ -189,7 +189,7 @@ def _jukebox_song_update():
             item.value[0] = 0
             continue
 
-        if item.value[0] >= MAX_LINES or item.value[0] >= song.lines:
+        if item.value[0] >= MAX_LINES or item.value[0] >= song.lines:  # ty: ignore[unsupported-operator] a jukebox's value[0..4] are numbers (its line and its queued songs, stock music.c song_update); a name raises TypeError, as before
             item.value[0] = -1
             item.value[1] = item.value[2]
             item.value[2] = item.value[3]
@@ -198,7 +198,7 @@ def _jukebox_song_update():
             continue
 
         line = song.lyrics[item.value[0]]
-        item.value[0] += 1
+        item.value[0] += 1  # ty: ignore[unsupported-operator] a jukebox's value[0..4] are numbers (its line and its queued songs, stock music.c song_update); a name raises TypeError, as before
 
         if anchor:
             handler_game.act("$p bops: '%s'" % line, anchor, item, None, merc.TO_ALL)

@@ -1,5 +1,7 @@
 """All item handlers we could ever need."""
 
+from __future__ import annotations
+
 import collections.abc
 import json
 import os
@@ -8,6 +10,7 @@ import hashlib
 import time
 import logging
 import types
+from typing import TYPE_CHECKING, Any, Self, cast, overload, override
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +29,22 @@ from rom24 import merc
 from rom24.miniboa import terminal
 from rom24 import state_checks
 from rom24 import item_flags
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable, Sequence
+    from typing import Protocol, TypeVar
+
+    from rom24.living import Living
+    from rom24.world_classes import ExtraDescrData
+
+    # An extra-description entry: an ExtraDescrData, or what a caller's own
+    # key and text read (tools/pfile_scan.py passes a pfile's raw dicts).
+    _Entry = TypeVar("_Entry")
+
+    class _Flagged(Protocol):
+        """What has an ItemFlags: an object, or _index_flags' stand-in."""
+
+        flags: item_flags.ItemFlags
 
 # Equip "Flags":
 # Keyword: internal identifier
@@ -97,7 +116,7 @@ weapon_attribute_strings = {
 }
 
 
-def saved_affect(paf):
+def saved_affect(paf: handler_game.AFFECT_DATA) -> bool:
     """Stock save.c writes an affect only when `0 <= paf->type < MAX_SKILL`
     (fwrite_char 311, fwrite_pet 389, fwrite_obj 507). The port's affect
     type is a skill name; an int type is 0 (sn 0, "reserved", which stock
@@ -109,7 +128,7 @@ def saved_affect(paf):
     return paf.type in const.skill_table
 
 
-class ItemValue(collections.abc.Sequence):
+class ItemValue(collections.abc.Sequence["int | str"]):
     """An object's value[0..4] (stock obj->value), a view of its own list.
 
     Stock keeps a weapon's flags in value[4] (merc.h IS_WEAPON_STAT reads
@@ -122,30 +141,48 @@ class ItemValue(collections.abc.Sequence):
     list entry."""
 
     __slots__ = ("_item",)
+    _item: Items
 
-    def __init__(self, item):
+    def __init__(self, item: Items) -> None:
         self._item = item
 
-    def _weapon_flags_at(self, index):
+    def _weapon_flags_at(self, index: int) -> bool:
         if self._item.item_type != merc.ITEM_WEAPON:
             return False
         raw = self._item._value
         return (index + len(raw) if index < 0 else index) == 4 and len(raw) == 5
 
-    def __len__(self):
+    @override
+    def __len__(self) -> int:
         return len(self._item._value)
 
-    def __getitem__(self, index):
+    if TYPE_CHECKING:
+
+        @overload
+        def __getitem__(self, index: int) -> int | str: ...
+        @overload
+        def __getitem__(self, index: slice) -> list[int | str]: ...
+
+    @override
+    def __getitem__(self, index: int | slice) -> int | str | list[int | str]:
         if isinstance(index, slice):
             return [self[i] for i in range(*index.indices(len(self)))]
         if self._weapon_flags_at(index):
             return stock_weapon_flags(self._item)
         return self._item._value[index]
 
-    def __setitem__(self, index, value):
+    if TYPE_CHECKING:
+
+        @overload
+        def __setitem__(self, index: int, value: int | str) -> None: ...
+        @overload
+        def __setitem__(self, index: slice, value: Iterable[int | str]) -> None: ...
+
+    def __setitem__(self, index: int | slice, value: int | str | Iterable[int | str]) -> None:
         if isinstance(index, slice):
             positions = range(*index.indices(len(self)))
-            values = list(value)
+            # A slice takes an iterable of values (the overloads above).
+            values = list(cast("Iterable[int | str]", value))
             if len(values) != len(positions):
                 raise ValueError("an object's value list keeps its length")
             for i, item_value in zip(positions, values):
@@ -153,12 +190,15 @@ class ItemValue(collections.abc.Sequence):
             return
         if self._weapon_flags_at(index):
             _apply_weapon_flags(self._item.flags, value)
-        self._item._value[index] = value
+        # An index takes one value (the overloads above).
+        self._item._value[index] = cast("int | str", value)
 
-    def __iter__(self):
+    @override
+    def __iter__(self) -> collections.abc.Iterator[int | str]:
         return (self[i] for i in range(len(self)))
 
-    def __eq__(self, other):
+    @override
+    def __eq__(self, other: object) -> bool:
         if isinstance(other, ItemValue):
             other = list(other)
         if isinstance(other, list):
@@ -167,33 +207,54 @@ class ItemValue(collections.abc.Sequence):
 
     __hash__ = None
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         return repr(list(self))
 
-    def copy(self):
+    def copy(self) -> list[int | str]:
         return list(self)
 
-    def __copy__(self):
+    def __copy__(self) -> list[int | str]:
         return list(self)
 
-    def __deepcopy__(self, memo):
+    def __deepcopy__(self, memo: dict[int, object]) -> list[int | str]:
         return copy.deepcopy(list(self), memo)
 
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> list[int | str] | list[object]:
         if outer_encoder is None:
             return list(self)
         return [outer_encoder(v) for v in self]
 
 
-def _ed_keyword(ed):
+def _ed_keyword(ed: ExtraDescrData) -> str:
     return ed.keyword
 
 
-def _ed_text(ed):
+def _ed_text(ed: ExtraDescrData) -> str:
     return ed.description
 
 
-def split_index_tail(entries, index_entries, key=_ed_keyword, text=_ed_text):
+if TYPE_CHECKING:
+
+    @overload
+    def split_index_tail(
+        entries: Sequence[ExtraDescrData], index_entries: Sequence[ExtraDescrData]
+    ) -> tuple[list[ExtraDescrData], list[ExtraDescrData]]: ...
+    @overload
+    def split_index_tail(
+        entries: Sequence[_Entry],
+        index_entries: Sequence[_Entry],
+        key: Callable[[_Entry], object],
+        text: Callable[[_Entry], str],
+    ) -> tuple[list[_Entry], list[_Entry]]: ...
+
+
+def split_index_tail(
+    entries: Sequence[Any],
+    index_entries: Sequence[Any],
+    key: Callable[[Any], object] = _ed_keyword,
+    text: Callable[[Any], str] = _ed_text,
+) -> tuple[list[Any], list[Any]]:
     """(own, tail) of an object's extra descriptions. Stock keeps an
     object's own list (obj->extra_descr) and reads the index's
     (pIndexData->extra_descr) live. The port copies the index's list into
@@ -222,7 +283,7 @@ def split_index_tail(entries, index_entries, key=_ed_keyword, text=_ed_text):
     return head, tail
 
 
-def index_copy_unknown(own, tail, index_entries):
+def index_copy_unknown(own: Sequence[object], tail: Sequence[object], index_entries: Sequence[object]) -> bool:
     """True when an object's extra descriptions may hold a stale copy of
     its index's that split_index_tail cannot find: the index has some,
     no tail matches them, and there are entries that could be one."""
@@ -236,7 +297,7 @@ _ITEM_KEY = "__class__/" + __name__ + ".Items"
 _INDEX_FIELDS = ("name", "short_descr", "description", "item_type", "weight", "level", "value")
 
 
-def _same_flags(one, other):
+def _same_flags(one: item_flags.ItemFlags, other: item_flags.ItemFlags) -> bool:
     return (
         one._equips_to == other._equips_to
         and one._item_attributes == other._item_attributes
@@ -245,7 +306,13 @@ def _same_flags(one, other):
     )
 
 
-def _index_flags(template, item_type, extra_bits, wear_bits, value):
+def _index_flags(
+    template: Items,
+    item_type: str | int,
+    extra_bits: int | None,
+    wear_bits: int | None,
+    value: Sequence[int | str] | None,
+) -> item_flags.ItemFlags:
     """The flags stock fread_obj ends with: create_object's copy of the
     index's extra_flags, wear_flags and (a weapon's) value[4] (db.c
     1853-1859), then ExtF, WeaF and Val when the pfile wrote them (save.c
@@ -261,7 +328,7 @@ def _index_flags(template, item_type, extra_bits, wear_bits, value):
     return flags
 
 
-def _drop_index_fields(item, fields):
+def _drop_index_fields(item: Items, fields: dict[str, object]) -> None:
     """Stock save.c fwrite_obj 433-467: in a pfile, Name, ShD, Desc, ExtF,
     WeaF, Ityp, Wt, Lev and Val are written only when they differ from the
     index, and fread_obj (1375) reads each one left out from the index as
@@ -320,7 +387,7 @@ def _drop_index_fields(item, fields):
         fields["ed_own_only"] = True
 
 
-def pfile_keeps(ch, item):
+def pfile_keeps(ch: Living, item: Items) -> bool:
     """Stock save.c fwrite_obj 420-423, "Castrate storage characters": a
     pfile holds no key, no map whose value[0] is 0, and nothing but a
     container more than two levels above the character. What such an
@@ -344,8 +411,30 @@ class Items(
 ):
     template_count = 0
     instance_count = 0
+    vnum: int
+    count: int
+    reset_num: int
+    extra_descr: list[ExtraDescrData]
+    affected: list[handler_game.AFFECT_DATA]
+    valid: bool
+    enchanted: bool
+    new_format: bool
+    owner: str
+    # A type name (merc.ITEM_*: "weapon", "fountain"); 0 until a template
+    # or saved fields set it.
+    item_type: str | int
+    cost: int
+    level: int
+    condition: int
+    timer: int
+    # Stock value[0..4]: numbers, and the port's names (a weapon's class, a
+    # spell, a liquid). Read it through value (ItemValue).
+    _value: list[int | str]
+    flags: item_flags.ItemFlags
+    _last_saved: float | None  # time.time() of the last save
+    _md5: str | None  # the md5 of the last saved JSON
 
-    def __init__(self, template=None, **kwargs):
+    def __init__(self, template: Items | None = None, **kwargs: Any) -> None:  # noqa: ANN401 the JSON codec: from_json passes each saved field, of any JSON type
         super().__init__()
         self.is_item = True
         self.vnum = 0
@@ -395,9 +484,9 @@ class Items(
         self._last_saved = None
         self._md5 = None
 
-    def __del__(self):
+    def __del__(self) -> None:
         try:
-            logger.trace("Freeing %s" % str(self))
+            logger.trace("Freeing %s" % str(self))  # ty: ignore[missing-attribute] logging.Logger has no trace, so this raises and the except returns: the body never runs (wave-7 backlog, "Every __del__ stops at its first line")
             if self.instance_id:
                 Items.instance_count -= 1
                 if instance.items.get(self.instance_id, None):
@@ -407,7 +496,8 @@ class Items(
         except:
             return
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         if not self.instance_id:
             return "<Item Template: %s : %d>" % (self.short_descr, self.vnum)
         else:
@@ -418,13 +508,13 @@ class Items(
             )
 
     @property
-    def value(self):
+    def value(self) -> ItemValue:
         """Stock obj->value[0..4]: a list-like view (ItemValue) in which a
         weapon's value[4] is its flags (wave-4 backlog item 5)."""
         return ItemValue(self)
 
     @value.setter
-    def value(self, values):
+    def value(self, values: Iterable[int | str]) -> None:
         """`obj->value[0..4] = ...`: a weapon's value[4] sets its flags."""
         self._value = list(values)
         if self.item_type == merc.ITEM_WEAPON and len(self._value) == 5:
@@ -432,7 +522,7 @@ class Items(
 
     # Equipped/Equips To
     @property
-    def equipped_to(self):
+    def equipped_to(self) -> str | None:
         """
         Find the slot this item is equipped to on a character and return str name, or return None
 
@@ -446,7 +536,7 @@ class Items(
             return None
 
     @property
-    def equips_to_names(self):
+    def equips_to_names(self) -> str:
         """
         return equips_to flags as string
 
@@ -454,7 +544,7 @@ class Items(
         :return: :rtype: str
         """
         check_occupied: bool = False
-        things = set({})
+        things: set[str] = set({})
         used = self.equipped_to if check_occupied else None
         for name in self.equips_to:
             if used == name:
@@ -463,7 +553,7 @@ class Items(
         return ", ".join(name for name in things)
 
     @property
-    def equips_to(self):
+    def equips_to(self) -> set[str]:
         """
         Equips To getter
 
@@ -473,12 +563,12 @@ class Items(
         if self.is_item:
             return self.flags._equips_to
         else:
-            return None
+            return None  # ty: ignore[invalid-explicit-return] dead: Items.__init__ sets is_item True, and nothing clears it
 
     @equips_to.setter
     # Default of the equippable flag is True, because the
     # caller will either want to set or clear that status.
-    def equips_to(self, slots):
+    def equips_to(self, slots: Iterable[str]) -> None:
         """
         Clear, and re-set wear slot(s)
 
@@ -490,7 +580,7 @@ class Items(
 
     # Item Attributes
     @property
-    def item_attributes(self):
+    def item_attributes(self) -> set[str]:
         # Item Attribute getter
         """
         return the item_attributes set
@@ -500,7 +590,7 @@ class Items(
         return self.flags._item_attributes
 
     @item_attributes.setter
-    def item_attributes(self, attr_set):
+    def item_attributes(self, attr_set: Iterable[str]) -> None:
         """
         Clear and re-set the attribute set.
 
@@ -513,19 +603,19 @@ class Items(
 
     # Restrictions
     @property
-    def item_restriction_names(self):
+    def item_restriction_names(self) -> str:
         """
         return restriction flags as string
 
         :return: :rtype: str
         """
-        restrictions = set({})
+        restrictions: set[str] = set({})
         for rstring in self.item_restrictions:
             restrictions.add(item_restriction_strings[rstring])
         return ", ".join(name for name in restrictions)
 
     @property
-    def item_restrictions(self):
+    def item_restrictions(self) -> set[str]:
         # Item Restrictions getter
         """
         return item_restriction flags as set
@@ -535,7 +625,7 @@ class Items(
         return self.flags._item_restrictions
 
     @item_restrictions.setter
-    def item_restrictions(self, restrictions):
+    def item_restrictions(self, restrictions: Iterable[str]) -> None:
         """
         clear and re-set the restriction set
 
@@ -547,19 +637,19 @@ class Items(
 
     # Weapons
     @property
-    def weapon_attribute_names(self):
+    def weapon_attribute_names(self) -> str:
         """
         return weapon_attribute flags as str
 
         :return: :rtype: str
         """
-        attributes = set({})
+        attributes: set[str] = set({})
         for wstring in self.item_restrictions:
             attributes.add(weapon_attribute_strings[wstring])
         return ", ".join(name for name in attributes)
 
     @property
-    def weapon_attributes(self):
+    def weapon_attributes(self) -> set[str]:
         """
         return weapon_attributes flags as set
 
@@ -568,7 +658,7 @@ class Items(
         return self.flags._weapon_attributes
 
     @weapon_attributes.setter
-    def weapon_attributes(self, weap_attr):
+    def weapon_attributes(self, weap_attr: Iterable[str]) -> None:
         """
         Clear and re-set weapon_attribute flags
 
@@ -578,7 +668,7 @@ class Items(
             self.flags._weapon_attributes.clear()
         self.flags._weapon_attributes |= set(weap_attr)
 
-    def _carrier_and_container(self):
+    def _carrier_and_container(self) -> tuple[Living, Items] | tuple[None, None]:
         """Stock obj_to_obj / obj_from_obj walk `for (; obj_to != NULL;
         obj_to = obj_to->in_obj)` and charge `carried_by` where it is set:
         only the outermost container has it, when a character carries it.
@@ -587,11 +677,14 @@ class Items(
         while container is not None and getattr(container, "is_item", False):
             holder = container.environment
             if holder is not None and getattr(holder, "is_living", False):
-                return holder, container
+                # Only a Living sets is_living, and only an Items is_item
+                # (the loop's test).
+                return cast("Living", holder), cast("Items", container)
             container = holder
         return None, None
 
-    def get(self, instance_object):
+    @override
+    def get(self, instance_object: Items) -> Items:
         if instance_object.is_item and instance_object.instance_id in self.inventory:
             self.inventory.remove(instance_object.instance_id)
             # Stock handler.c obj_from_obj 1853-1861: the carrier of the
@@ -601,7 +694,8 @@ class Items(
             if carrier is not None:
                 carrier.carry_number -= instance_object.get_number()
                 carrier.carry_weight -= game_utils.c_div(
-                    instance_object.get_weight() * state_checks.WEIGHT_MULT(container), 100
+                    # A carrier comes with its container (_carrier_and_container).
+                    instance_object.get_weight() * state_checks.WEIGHT_MULT(cast("Items", container)), 100
                 )
             instance_object.environment = None
             return instance_object
@@ -611,14 +705,15 @@ class Items(
                 % instance_object.instance_id
             )
 
-    def put(self, instance_object):
+    @override
+    def put(self, instance_object: Items) -> Items:
         if (
             instance_object.is_item
             and instance_object.instance_id not in self.inventory
         ):
             # Stock obj_to_obj (handler.c) prepends to obj_to->contains:
             # the newest item is first.
-            self.inventory.insert(0, instance_object.instance_id)
+            self.inventory.insert(0, instance_object.instance_id)  # ty: ignore[invalid-argument-type] an object put in a container is registered, with an id; a None id would be listed, as before
             instance_object.environment = self.instance_id
             # Stock handler.c obj_to_obj 1795-1796.
             if self.vnum == merc.OBJ_VNUM_PIT:
@@ -631,7 +726,8 @@ class Items(
             if carrier is not None:
                 carrier.carry_number += instance_object.get_number()
                 carrier.carry_weight += game_utils.c_div(
-                    instance_object.get_weight() * state_checks.WEIGHT_MULT(container), 100
+                    # A carrier comes with its container (_carrier_and_container).
+                    instance_object.get_weight() * state_checks.WEIGHT_MULT(cast("Items", container)), 100
                 )
             return instance_object
         else:
@@ -640,21 +736,22 @@ class Items(
                 "%d, %r" % (instance_object.instance_id, type(instance_object))
             )
 
-    def instance_setup(self):
-        instance.items[self.instance_id] = self
-        instance.global_instances[self.instance_id] = self
+    def instance_setup(self) -> None:
+        # Only __init__ calls this, and only once the object has an id.
+        instance.items[cast(int, self.instance_id)] = self
+        instance.global_instances[cast(int, self.instance_id)] = self
         if self.vnum not in instance.instances_by_item.keys():
-            instance.instances_by_item[self.vnum] = [self.instance_id]
+            instance.instances_by_item[self.vnum] = [cast(int, self.instance_id)]
         else:
-            instance.instances_by_item[self.vnum] += [self.instance_id]  # ty: ignore[unsupported-operator] instance_setup runs only with an id (__init__ checks it first); a None id would be listed, as before
+            instance.instances_by_item[self.vnum] += [cast(int, self.instance_id)]
 
-    def instance_destructor(self):
-        instance.instances_by_item[self.vnum].remove(self.instance_id)
-        del instance.items[self.instance_id]
-        del instance.global_instances[self.instance_id]
+    def instance_destructor(self) -> None:
+        instance.instances_by_item[self.vnum].remove(self.instance_id)  # ty: ignore[invalid-argument-type] a registered object has an id; an unregistered one raises ValueError here, as before
+        del instance.items[self.instance_id]  # ty: ignore[invalid-argument-type] a registered object has an id; an unregistered one raises ValueError above, as before
+        del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] a registered object has an id; an unregistered one raises ValueError above, as before
         # Remove an object.
 
-    def apply_ac(self, ac_position):
+    def apply_ac(self, ac_position: int) -> int:
         if self.item_type != merc.ITEM_ARMOR:
             return 0
         # Stock handler.c apply_ac: an explicit multiplier per wear
@@ -676,10 +773,13 @@ class Items(
             "right_wrist": 1,
             "held": 1,  # stock WEAR_HOLD
         }
-        return multi.get(self.equipped_to, 0) * self.value[ac_position]
+        # An armor's value[0..3] are its AC numbers: only a weapon's class, a
+        # spell or a liquid is a name (_WEAPON_CLASSES, _SPELL_VALUES,
+        # _LIQUID_TYPES).
+        return multi.get(self.equipped_to, 0) * cast(int, self.value[ac_position])
 
     # enchanted stuff for eq */
-    def affect_enchant(self):
+    def affect_enchant(self) -> None:
         # okay, move all the old flags into new vectors if we have to
         if not self.enchanted:
             self.enchanted = True
@@ -699,7 +799,7 @@ class Items(
     # given a bitvector of extra/weapon flags, apply or clear the matching
     # named flags on self.flags (mirrors stock's SET_BIT/REMOVE_BIT on
     # obj->extra_flags / obj->value[4], but the port stores flags as names).
-    def _set_bitvector_flags(self, bitvector, in_type, want_set):
+    def _set_bitvector_flags(self, bitvector: int, in_type: str, want_set: bool) -> None:
         out_data = types.SimpleNamespace(
             attributes=set(), restrictions=set(), weapon=set(), slots=set()
         )
@@ -709,7 +809,7 @@ class Items(
 
     # give an affect to an object */
 
-    def affect_add(self, paf):
+    def affect_add(self, paf: handler_game.AFFECT_DATA) -> None:
         paf_new = handler_game.AFFECT_DATA()
         paf_new.where = paf.where
         paf_new.type = paf.type
@@ -732,7 +832,7 @@ class Items(
                     # value[4] is a view of these flags (ItemValue).
                     self._set_bitvector_flags(paf.bitvector, "weapon flags", True)
 
-    def affect_remove(self, paf):
+    def affect_remove(self, paf: handler_game.AFFECT_DATA) -> None:
         if not self.affected:
             print("BUG: Affect_remove_object: no affect.")
             return
@@ -767,7 +867,7 @@ class Items(
         return
 
     # Extract an obj from the world.
-    def extract(self):
+    def extract(self) -> None:
         # Stock extract_obj: leave wherever it is (a wearer unequips it on
         # the way out), then extract the contents whether or not it was
         # anywhere.
@@ -786,7 +886,7 @@ class Items(
         self.instance_destructor()
 
     # Return the number of players "on" an object.
-    def count_users(self):
+    def count_users(self) -> int:
         total = 0
         if self.in_room:
             for person_id in self.in_room.people[:]:
@@ -797,13 +897,13 @@ class Items(
 
         # Serialization
 
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 10).
             outer_encoder = instance.to_json
 
-        tmp_dict = {}
+        tmp_dict: dict[str, object] = {}
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
@@ -820,7 +920,12 @@ class Items(
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None, player_name=None):
+    def from_json(
+        cls,
+        data: dict[str, Any],
+        outer_decoder: Callable[[Any], Any] | None = None,
+        player_name: str | None = None,
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 10).
@@ -836,10 +941,10 @@ class Items(
         self,
         is_equipped: bool = False,
         in_inventory: bool = False,
-        player_name: str = None,
+        player_name: str | None = None,
         force: bool = False,
-        keep=None,
-    ):
+        keep: Callable[[Items], bool] | None = None,
+    ) -> None:
         """Write this object and its contents. With a player_name it is part
         of a pfile (stock save.c fwrite_obj): it is always written, and
         `keep` (handler_item.pfile_keeps for the saving character) picks
@@ -856,12 +961,12 @@ class Items(
             else:
                 top_dir = settings.AREA_DIR
                 number = self.vnum
-            if self.in_area.instance_id:
-                area_number = self.in_area.instance_id
+            if self.in_area.instance_id:  # ty: ignore[missing-union-attribute] the world save (no player_name) saves an object in an area's room; one in no area raises AttributeError, as before
+                area_number = self.in_area.instance_id  # ty: ignore[missing-union-attribute] the world save (no player_name) saves an object in an area's room; one in no area raises AttributeError, as before
             else:
-                area_number = self.in_area.index
+                area_number = self.in_area.index  # ty: ignore[missing-union-attribute] the world save (no player_name) saves an object in an area's room; one in no area raises AttributeError, as before
             pathname = os.path.join(
-                top_dir, "%d-%s" % (area_number, self.in_area.name), "items"
+                top_dir, "%d-%s" % (area_number, self.in_area.name), "items"  # ty: ignore[missing-union-attribute] the world save (no player_name) saves an object in an area's room; one in no area raises AttributeError, as before
             )
         else:
             # handler_pc.pfile_dir raises ValueError if the resolved path
@@ -902,7 +1007,8 @@ class Items(
                 if item_id in instance.items
                 and (keep is None or keep(instance.items[item_id]))
             ]
-            data = instance.to_json(self)
+            # An object's to_json: {class key: its fields}.
+            data = cast("dict[str, dict[str, object]]", instance.to_json(self))
             fields = next(iter(data.values()))
             fields["inventory"] = list(contents)
             fields["affected"] = instance.to_json(
@@ -925,26 +1031,28 @@ class Items(
             if item_id not in instance.global_instances:
                 # logger.error('Item %d is in Item %d\'s inventory, but does not exist?', item_id, self.instance_id)
                 continue
-            item = instance.global_instances[item_id]
-            item.save(  # ty: ignore[missing-union-attribute] an object holds only objects, and an id is never reused, so item is an Items here
-                is_equipped=is_equipped,  # ty: ignore[unknown-argument] an object holds only objects, and an id is never reused, so item is an Items here
-                in_inventory=in_inventory,  # ty: ignore[unknown-argument] an object holds only objects, and an id is never reused, so item is an Items here
-                player_name=player_name,  # ty: ignore[unknown-argument] an object holds only objects, and an id is never reused, so item is an Items here
+            # An object holds only objects (Items.put takes only an Items),
+            # and an id is never reused.
+            item = cast("Items", instance.global_instances[item_id])
+            item.save(
+                is_equipped=is_equipped,
+                in_inventory=in_inventory,
+                player_name=player_name,
                 force=force,
-                keep=keep,  # ty: ignore[unknown-argument] an object holds only objects, and an id is never reused, so item is an Items here
+                keep=keep,
             )
 
     @classmethod
     def load(
         cls,
-        instance_id: int = None,
-        vnum: int = None,
-        player_name: str = None,
+        instance_id: int | None = None,
+        vnum: int | None = None,
+        player_name: str | None = None,
         oldest_first: bool = False,
         fresh_id: bool = False,
-        live_before=None,
-        copies=None,
-    ):
+        live_before: set[int] | None = None,
+        copies: dict[int, int] | None = None,
+    ) -> Items | None:
         """Load an item and its contents. ``oldest_first`` marks a pfile
         written before Task 2 (handler_pc.LIST_ORDER): its contents lists
         are reversed once into stock's newest-first order.
@@ -1017,42 +1125,45 @@ class Items(
         if not filename:
             raise ValueError("Cannot find %s" % target_file)
 
-        saved = []
+        saved: list[set[str]] = []
 
-        def object_hook(data):
+        def object_hook(data: dict[str, Any]) -> object:
             # The keys the object's own file holds (an Items dict is
             # decoded last, after the values inside it).
             if _ITEM_KEY in data:
                 saved.append(set(data[_ITEM_KEY]))
             return instance.from_json(data)
 
+        # The fresh copy is made in the file's own branch, so each branch
+        # sets obj (wave 7 Task 10: it was a second `if fresh:` after the
+        # with, which ty cannot match with this one).
         with open(filename) as fp:
             if fresh:
                 raw = json.load(fp)
+                # Decoding builds the object with Items(**fields), which
+                # registers it under the id it holds: the saved id would put
+                # this copy in place of the live object. Give the file's
+                # object its new id before it is decoded (Pc.load does the
+                # same with a raw pfile).
+                fields = raw.get(_ITEM_KEY) if isinstance(raw, dict) else None
+                if not isinstance(fields, dict):
+                    raise TypeError("Could not load instance %r!" % number)
+                ticket = instance.Instancer()
+                ticket.instancer()
+                fields["instance_id"] = ticket.instance_id
+                # The copy is not in the live object's holder; the caller
+                # gives it its own.
+                fields["_environment"] = None
+                # Record the copy before its contents load. A content that
+                # names this id again (two files that list each other, left by
+                # a save cut short) is then a repeat inside this pfile, and the
+                # first holder keeps it; copying it again would recurse
+                # without end. A fresh load has copies (set above, as it has
+                # live_before), and instancer() gave the ticket an id.
+                cast("dict[int, int]", copies)[instance_id] = cast(int, ticket.instance_id)
+                obj = json.loads(json.dumps(raw), object_hook=object_hook)
             else:
                 obj = json.load(fp, object_hook=object_hook)
-        if fresh:
-            # Decoding builds the object with Items(**fields), which
-            # registers it under the id it holds: the saved id would put
-            # this copy in place of the live object. Give the file's
-            # object its new id before it is decoded (Pc.load does the
-            # same with a raw pfile).
-            fields = raw.get(_ITEM_KEY) if isinstance(raw, dict) else None
-            if not isinstance(fields, dict):
-                raise TypeError("Could not load instance %r!" % number)
-            ticket = instance.Instancer()
-            ticket.instancer()
-            fields["instance_id"] = ticket.instance_id
-            # The copy is not in the live object's holder; the caller
-            # gives it its own.
-            fields["_environment"] = None
-            # Record the copy before its contents load. A content that
-            # names this id again (two files that list each other, left by
-            # a save cut short) is then a repeat inside this pfile, and the
-            # first holder keeps it; copying it again would recurse
-            # without end.
-            copies[instance_id] = ticket.instance_id
-            obj = json.loads(json.dumps(raw), object_hook=object_hook)
         if not isinstance(obj, Items):
             raise TypeError("Could not load instance %r!" % number)
         if player_name:
@@ -1071,7 +1182,7 @@ class Items(
                 obj.environment.put(obj)
         return obj
 
-    def _read_from_pfile(self, saved_keys=None):
+    def _read_from_pfile(self, saved_keys: set[str] | None = None) -> None:
         """Stock save.c fread_obj (1344-1664) for an object in a pfile.
 
         A vnum with no index is bugged and the object freed (1369-1372,
@@ -1171,11 +1282,11 @@ class Items(
 
     def load_inventory(
         self,
-        player_name: str = None,
+        player_name: str | None = None,
         oldest_first: bool = False,
-        live_before=None,
-        copies=None,
-    ):
+        live_before: set[int] | None = None,
+        copies: dict[int, int] | None = None,
+    ) -> None:
         """Load what this container holds. ``live_before`` and ``copies``
         are Items.load's: a content another holder had before this pfile
         began to load loads as a copy with a fresh id (stock fread_obj,
@@ -1241,7 +1352,8 @@ class Items(
                 raise TypeError("Could not load instance %r!" % number)
             if fresh:
                 # Items.load recorded the copy in copies.
-                self.inventory[self.inventory.index(number)] = obj.instance_id
+                # Items.load gave the copy its new id (fresh_id).
+                self.inventory[self.inventory.index(number)] = cast(int, obj.instance_id)
                 logger.info(
                     "Items.load_inventory: %s's item %d in container %d is also %s's; loaded as %d.",
                     player_name,
@@ -1254,7 +1366,7 @@ class Items(
                 obj._environment = self.instance_id
 
 
-def holder_name(item):
+def holder_name(item: Items) -> str:
     """Who holds a live object, for a log line: the character that carries
     it (or carries its container), else the room it lies in."""
     living = item.in_living
@@ -1266,7 +1378,7 @@ def holder_name(item):
     return "no one"
 
 
-def get_item(ch, item, this_container):
+def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
     # variables for AUTOSPLIT
     if not item.flags.take:
         ch.send("You can't take that.\n")
@@ -1329,22 +1441,23 @@ def get_item(ch, item, this_container):
     else:
         handler_game.act("You get $p.", ch, item, this_container, merc.TO_CHAR)
         handler_game.act("$n gets $p.", ch, item, this_container, merc.TO_ROOM)
-        ch.in_room.get(item)
+        ch.in_room.get(item)  # ty: ignore[missing-union-attribute] a character takes a floor object from its own room (do_get finds it there); a None raises AttributeError, as before
 
     if item.item_type == merc.ITEM_MONEY:
-        ch.silver += item.value[0]
-        ch.gold += item.value[1]
+        # Money's value[0] and value[1] are its silver and gold (numbers).
+        ch.silver += cast(int, item.value[0])
+        ch.gold += cast(int, item.value[1])
         if ch.act.is_set(merc.PLR_AUTOSPLIT):
             # AUTOSPLIT code
             members = len(
                 [
                     gch
-                    for gch in ch.in_room.people[:]
+                    for gch in ch.in_room.people[:]  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError, as before: stock get_obj (act_obj.c 167) walks the NULL in_room's people
                     if not instance.characters[gch].is_affected(merc.AFF_CHARM)
                     and instance.characters[gch].is_same_group(ch)
                 ]
             )
-            if members > 1 and (item.value[0] > 1 or item.value[1]):
+            if members > 1 and (cast(int, item.value[0]) > 1 or item.value[1]):
                 ch.do_split("%d %d" % (item.value[0], item.value[1]))
         ch.get(item)
         item.extract()
@@ -1354,7 +1467,7 @@ def get_item(ch, item, this_container):
 
 
 # trust levels for load and clone
-def item_check(ch, obj):
+def item_check(ch: Living, obj: Items) -> bool:
     # Stock act_wiz.c obj_check (2281-2291): GOD, IMMORTAL, DEMI, ANGEL and
     # AVATAR are merc.h MAX_LEVEL - 4 .. MAX_LEVEL - 8 (L4 .. L8).
     if (
@@ -1470,13 +1583,13 @@ _SPELL_VALUES = {
 _LIQUID_TYPES = (merc.ITEM_DRINK_CON, merc.ITEM_FOUNTAIN)
 
 
-def _flag_sets():
+def _flag_sets() -> types.SimpleNamespace:
     return types.SimpleNamespace(
         attributes=set(), restrictions=set(), weapon=set(), slots=set()
     )
 
 
-def stock_extra_flags(item):
+def stock_extra_flags(item: Items) -> int:
     """Stock obj->extra_flags for the port's named flags."""
     names = item.item_attributes | item.item_restrictions
     bits = 0
@@ -1486,7 +1599,7 @@ def stock_extra_flags(item):
     return bits
 
 
-def stock_wear_flags(item):
+def stock_wear_flags(item: Items) -> int:
     """Stock obj->wear_flags for the port's take, no_sac and slot names."""
     bits = 0
     if "take" in item.item_attributes:
@@ -1499,7 +1612,7 @@ def stock_wear_flags(item):
     return bits
 
 
-def stock_weapon_flags(item):
+def stock_weapon_flags(item: Items) -> int:
     """Stock weapon flags (value[4]) for the port's named weapon flags."""
     bits = 0
     for name, bit in _WEAPON_FLAG_NAMES:
@@ -1508,7 +1621,7 @@ def stock_weapon_flags(item):
     return bits
 
 
-def set_stock_extra_flags(item, bits):
+def set_stock_extra_flags(item: _Flagged, bits: int) -> None:
     """Stock `obj->extra_flags = bits`: the extra flag names become exactly
     those of `bits`. Wear flags ("take", "no_sac") are left alone."""
     names = {name for name, _ in _EXTRA_FLAG_NAMES}
@@ -1520,7 +1633,7 @@ def set_stock_extra_flags(item, bits):
     item.flags._item_restrictions |= out.restrictions
 
 
-def set_stock_wear_flags(item, bits):
+def set_stock_wear_flags(item: _Flagged, bits: int) -> None:
     """Stock `obj->wear_flags = bits`: take, no_sac and the wear slots
     become exactly those of `bits`. Extra flags are left alone."""
     item.flags._item_attributes.discard("take")
@@ -1535,7 +1648,7 @@ def set_stock_wear_flags(item, bits):
     item.flags._equips_to |= out.slots
 
 
-def _apply_weapon_flags(flags, bits):
+def _apply_weapon_flags(flags: item_flags.ItemFlags, bits: object) -> None:
     """The weapon flag names of an ItemFlags become exactly those of stock's
     weapon bits (value[4]). Anything but a number names no flag."""
     flags._weapon_attributes.clear()
@@ -1545,14 +1658,14 @@ def _apply_weapon_flags(flags, bits):
         flags._weapon_attributes |= out.weapon
 
 
-def set_stock_weapon_flags(item, bits):
+def set_stock_weapon_flags(item: Items, bits: int) -> None:
     """Stock `obj->value[4] = bits` on a weapon. The port reads a weapon's
     flags from item.flags, and a weapon's value[4] is a view of them
     (ItemValue), so this sets both."""
     item.value[4] = bits
 
 
-def stock_value(item, index):
+def stock_value(item: Items, index: int) -> int:
     """Stock obj->value[index] as a number. A spell is its sn (its index in
     skill_table, -1 for none), a liquid its liq_table index, and a weapon's
     class its merc.h WEAPON_* number."""
@@ -1577,7 +1690,7 @@ def stock_value(item, index):
     return value if isinstance(value, int) else 0
 
 
-def set_stock_value(item, index, value):
+def set_stock_value(item: Items, index: int, value: int) -> None:
     """Stock `obj->value[index] = value`, stored in the port's form. A
     number with no name in the port's tables is stored as stock's own
     fallback: a weapon class becomes "exotic" (stock get_weapon_sn treats
@@ -1605,10 +1718,10 @@ def set_stock_value(item, index, value):
     item.value[index] = value
 
 
-def format_item_to_char(item, ch, fShort):
+def format_item_to_char(item: Items, ch: Living, fShort: bool) -> str:
     if type(item) == int:
         item = instance.items[item]
-    buf = ""
+    buf: str = ""
     if (fShort and not item.short_descr) or not item.description:
         return buf
 
@@ -1629,13 +1742,14 @@ def format_item_to_char(item, ch, fShort):
         buf += "(Humming) "
 
     # Stock act_info.c format_obj_to_char 109-116 copies the description as
-    # it is; `string` can set it, so it goes in as typed.
+    # it is; `string` can set it, so it goes in as typed. as_typed gives a
+    # str back for a str (miniboa/terminal.py).
     if fShort:
         if item.short_descr:
-            buf += terminal.as_typed(item.short_descr)
+            buf += cast(str, terminal.as_typed(item.short_descr))
     else:
         if item.description:
-            buf += terminal.as_typed(item.description)
+            buf += cast(str, terminal.as_typed(item.description))
     # PLR_OMNI is ACT_GAIN's bit: a player's only.
     if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
         buf += "(%d)" % item.instance_id
@@ -1643,7 +1757,7 @@ def format_item_to_char(item, ch, fShort):
 
 
 # Count occurrences of an obj in a list.
-def count_obj_list(itemInstance, contents):
+def count_obj_list(itemInstance: Items, contents: Iterable[int]) -> int:
     # Stock handler.c count_obj_list 1704-1717: `obj->pIndexData ==
     # pObjIndex`, the index (vnum), not the name.
     count = 0
@@ -1655,7 +1769,7 @@ def count_obj_list(itemInstance, contents):
 
 
 # for clone, to insure that cloning goes many levels deep
-def recursive_clone(ch, item, clone):
+def recursive_clone(ch: Living, item: Items, clone: Items) -> None:
     for c_item_id in item.inventory[:]:
         c_item = instance.items[c_item_id]
         if item_check(ch, c_item):

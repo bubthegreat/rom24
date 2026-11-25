@@ -1,9 +1,12 @@
+from __future__ import annotations
+
 import os
 import json
 import copy
 import hashlib
 import time
 import logging
+from typing import TYPE_CHECKING, Any, Self, cast, override
 
 logger = logging.getLogger(__name__)
 
@@ -14,14 +17,35 @@ from rom24 import settings
 from rom24 import type_bypass
 from rom24 import bit
 
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from rom24.living import Living
+
 __author__ = "syn"
 
 
 class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
     template_count = 0
     instance_count = 0
+    index: int
+    name: str
+    no_save: bool
+    reset_list: list[Reset]
+    file_name: str
+    credits: str
+    age: int
+    character: int
+    low_range: int
+    high_range: int
+    min_vnum: int
+    max_vnum: int
+    empty: bool
+    player_chars: list[int]  # the instance ids of the players in it
+    _last_saved: float | None  # time.time() of the last save
+    _md5: str | None  # the md5 of the last saved JSON
 
-    def __init__(self, template=None, **kwargs):
+    def __init__(self, template: Area | None = None, **kwargs: object) -> None:
         super().__init__()
         self.is_area = True
         self.index = 0
@@ -58,9 +82,9 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
         self._last_saved = None
         self._md5 = None
 
-    def __del__(self):
+    def __del__(self) -> None:
         try:
-            logger.trace("Freeing %s" % str(self))
+            logger.trace("Freeing %s" % str(self))  # ty: ignore[missing-attribute] logging.Logger has no trace, so this raises and the except returns: the body never runs (wave-7 backlog, "Every __del__ stops at its first line")
             if self.instance_id:
                 Area.instance_count -= 1
                 if instance.areas.get(self.instance_id, None):
@@ -71,7 +95,8 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
         except:
             return
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         if self.instance_id:
             return "<Instance: %d %d %s(%s): %d-%d>" % (
                 self.instance_id,
@@ -91,17 +116,17 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
             )
 
     @property
-    def player_count(self):
+    def player_count(self) -> int:
         return len(self.player_chars)
 
-    def add_pc(self, player_char):
+    def add_pc(self, player_char: Living) -> None:
         if player_char.is_living and not player_char.is_npc():
             if not player_char.instance_id in self.player_chars:
                 # Transition an empty area, to an occupied one, for Resets
                 if self.empty:
                     self.empty = False
                     self.age = 0
-                self.player_chars += [player_char.instance_id]
+                self.player_chars += [player_char.instance_id]  # ty: ignore[unsupported-operator] a player in a room is registered, with an id; a None id would be listed, as before
             else:
                 raise ValueError(
                     "Player Character already in player_chars list! %d"
@@ -113,7 +138,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
                 % type(player_char)
             )
 
-    def remove_pc(self, player_char):
+    def remove_pc(self, player_char: Living) -> None:
         if player_char.is_living and not player_char.is_npc():
             if player_char.instance_id in self.player_chars:
                 self.player_chars.remove(player_char.instance_id)
@@ -128,26 +153,27 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
                 % type(player_char)
             )
 
-    def instance_setup(self):
-        instance.global_instances[self.instance_id] = self
-        instance.areas[self.instance_id] = self
+    def instance_setup(self) -> None:
+        # Only __init__ calls this, and only once the area has an id.
+        instance.global_instances[cast(int, self.instance_id)] = self
+        instance.areas[cast(int, self.instance_id)] = self
         if self.name not in instance.instances_by_area.keys():
-            instance.instances_by_area[self.name] = [self.instance_id]
+            instance.instances_by_area[self.name] = [cast(int, self.instance_id)]
         else:
-            instance.instances_by_area[self.name] += [self.instance_id]  # ty: ignore[unsupported-operator] instance_setup runs only with an id (__init__ checks it first); a None id would be listed, as before
+            instance.instances_by_area[self.name] += [cast(int, self.instance_id)]
 
-    def instance_destructor(self):
-        instance.instances_by_area[self.name].remove(self.instance_id)
-        del instance.areas[self.instance_id]
-        del instance.global_instances[self.instance_id]
+    def instance_destructor(self) -> None:
+        instance.instances_by_area[self.name].remove(self.instance_id)  # ty: ignore[invalid-argument-type] a registered area has an id; an unregistered one raises ValueError here, as before
+        del instance.areas[self.instance_id]  # ty: ignore[invalid-argument-type] a registered area has an id; an unregistered one raises ValueError above, as before
+        del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] a registered area has an id; an unregistered one raises ValueError above, as before
 
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 10).
             outer_encoder = instance.to_json
 
-        tmp_dict = {}
+        tmp_dict: dict[str, object] = {}
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
@@ -160,7 +186,9 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 10).
@@ -172,7 +200,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
             return cls(**tmp_data)
         return data
 
-    def save(self, force: bool = False):
+    def save(self, force: bool = False) -> None:
         if self._last_saved is None:
             self._last_saved = time.time() - settings.SAVE_LIMITER - 2
         if not force and time.time() < self._last_saved + settings.SAVE_LIMITER:
@@ -197,7 +225,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
                 fp.write(js)
 
     @classmethod
-    def load(cls, index: int = None, instance_id: int = None):
+    def load(cls, index: int | None = None, instance_id: int | None = None) -> Area | None:
         if instance_id and instance_id in instance.characters:
             logger.warning("Instance %d of npc already loaded!", instance_id)
             return
@@ -232,7 +260,10 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
 
 
 class ExtraDescrData:
-    def __init__(self, **kwargs):
+    keyword: str
+    description: str
+
+    def __init__(self, **kwargs: object) -> None:
         self.keyword = ""  # Keyword in look/examine
         self.description = ""
         if kwargs:
@@ -240,13 +271,13 @@ class ExtraDescrData:
 
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 10).
             outer_encoder = instance.to_json
 
-        tmp_dict = {}
+        tmp_dict: dict[str, object] = {}
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
@@ -257,7 +288,9 @@ class ExtraDescrData:
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 10).
@@ -271,7 +304,17 @@ class ExtraDescrData:
 
 
 class Exit:
-    def __init__(self, template=None, **kwargs):
+    name: str
+    to_room_vnum: int | None
+    to_room: int | None  # the room's instance id
+    exit_info: bit.Bit
+    key: int | None  # an object vnum: -1 is no lock, 0 a key nothing matches
+    key_vnum: None  # never set but here; still saved
+    keyword: str
+    description: str
+    is_broken: bool
+
+    def __init__(self, template: Exit | None = None, **kwargs: object) -> None:
         self.name = ""
         self.to_room_vnum = None
         self.to_room = None
@@ -308,13 +351,13 @@ class Exit:
 
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 10).
             outer_encoder = instance.to_json
 
-        tmp_dict = {}
+        tmp_dict: dict[str, object] = {}
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
@@ -325,7 +368,9 @@ class Exit:
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 10).
@@ -340,8 +385,17 @@ class Exit:
 
 class Reset:
     load_count = 0
+    name: str
+    area: str
+    instance_id: int | None
+    room: int | None  # a room vnum, then its instance id; None in resets.json
+    command: str
+    arg1: int
+    arg2: int
+    arg3: int
+    arg4: int
 
-    def __init__(self, template=None, **kwargs):
+    def __init__(self, template: Reset | None = None, **kwargs: object) -> None:
         Reset.load_count += 1
         self.name = ""
         self.area = ""
@@ -354,25 +408,26 @@ class Reset:
         self.arg4 = 0
         if template:
             [setattr(self, k, copy.deepcopy(v)) for k, v in template.__dict__.items()]
-            self.room = instance.instances_by_room[self.room][0]
+            self.room = instance.instances_by_room[self.room][0]  # ty: ignore[invalid-argument-type] dead: nothing builds a Reset from a template (from_json and legacy_loads pass no template); a None room raises KeyError, as before
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:  # ty: ignore[invalid-implicit-return] nothing gives a reset an instance id (resets.json holds None), so this returns a str; one with an id would return None, and repr() raise TypeError, as before
         if not self.instance_id:
             return "Reset Area: %s Room: %d Type: %s" % (
-                instance.room_templates[self.room].area,
+                instance.room_templates[self.room].area,  # ty: ignore[invalid-argument-type] resets.json holds no room (None), so this raises KeyError, as before (wave-7 backlog, "The Reset and Shop reprs raise")
                 self.room,
                 self.command,
             )
 
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 10).
             outer_encoder = instance.to_json
 
-        tmp_dict = {}
+        tmp_dict: dict[str, object] = {}
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
@@ -383,7 +438,9 @@ class Reset:
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 10).
@@ -397,7 +454,16 @@ class Reset:
 
 
 class Shop:
-    def __init__(self, template=None, **kwargs):
+    keeper: int | None  # the keeper's vnum
+    keeperTemplate: None  # never set but here; still saved
+    room: int | None
+    buy_type: dict[int, int]  # the legacy item-type codes it buys (merc.py)
+    profit_buy: int
+    profit_sell: int
+    open_hour: int
+    close_hour: int
+
+    def __init__(self, template: Shop | None = None, **kwargs: object) -> None:
         self.keeper = None
         self.keeperTemplate = None
         self.room = None
@@ -411,19 +477,20 @@ class Shop:
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         return "Shop Mob: %s Room: %d" % (
-            instance.characters[self.keeper].name,
+            instance.characters[self.keeper].name,  # ty: ignore[invalid-argument-type] keeper is the keeper's vnum, not an instance id; this raises KeyError for most shops, and for a None one, as before (wave-7 backlog, "The Reset and Shop reprs raise")
             self.room,
         )
 
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 10).
             outer_encoder = instance.to_json
 
-        tmp_dict = {}
+        tmp_dict: dict[str, object] = {}
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
@@ -434,7 +501,9 @@ class Shop:
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 10).
@@ -448,7 +517,12 @@ class Shop:
 
 
 class Gen:
-    def __init__(self, **kwargs):
+    valid: bool
+    skill_chosen: dict[str, bool]  # by skill name
+    group_chosen: dict[str, bool]  # by group name
+    points_chosen: int
+
+    def __init__(self, **kwargs: object) -> None:
         self.valid = False
         self.skill_chosen = {}
         self.group_chosen = {}
@@ -456,13 +530,13 @@ class Gen:
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 10).
             outer_encoder = instance.to_json
 
-        tmp_dict = {}
+        tmp_dict: dict[str, object] = {}
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
@@ -473,7 +547,9 @@ class Gen:
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 10).

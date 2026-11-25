@@ -45,6 +45,7 @@ class Npc(living.Living):
     count: int
     killed: int
     pShop: Shop | None
+    prompt: str | None  # create_mobile sets None (stock create_mobile, db.c 1540)
     # A mob made from a template (stock new_char), or a saved mob.
     logon: int
     played: int

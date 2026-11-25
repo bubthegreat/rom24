@@ -31,7 +31,10 @@
  * Now using Python 3 version https://code.google.com/p/miniboa-py3/
  ************/
 """
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -43,8 +46,18 @@ from rom24 import update
 from rom24 import instance
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
-def _act_item_effect(msg, item):
+    # What vo is, by target, as stock casts it (effects.c 45-48 and the
+    # other four): a room (TARGET_ROOM), a character (TARGET_CHAR) or an
+    # object (TARGET_ITEM).
+    type Target = Room | Living | Items
+
+
+def _act_item_effect(msg: str, item: Items) -> None:
     # Stock: act to obj->carried_by, else to obj->in_room->people (the
     # room's first occupant), with TO_ALL.
     if item.in_living:
@@ -55,7 +68,7 @@ def _act_item_effect(msg, item):
             handler_game.act(msg, rch, item, None, merc.TO_ALL)
 
 
-def acid_effect(vo, level, dam, target):
+def acid_effect(vo: Target, level: int, dam: int, target: int) -> None:
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
         for item_id in vo.items:
             item = instance.items[item_id]
@@ -68,7 +81,7 @@ def acid_effect(vo, level, dam, target):
             acid_effect(item, level, dam, merc.TARGET_ITEM)
         return
     if target == merc.TARGET_ITEM:  # toast an object */
-        item = vo
+        item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
         if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
             return
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
@@ -141,7 +154,7 @@ def acid_effect(vo, level, dam, target):
                 if item.in_room:
                     item.in_room.put(t_item)
                 elif item.in_living:
-                    item.in_living.in_room.put(t_item)
+                    item.in_living.in_room.put(t_item)  # ty: ignore[missing-union-attribute] a carrier in no room raises AttributeError, as before: stock acid_effect (effects.c 180) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
                 else:
                     t_item.extract()
                     continue
@@ -150,15 +163,15 @@ def acid_effect(vo, level, dam, target):
         return
 
 
-def cold_effect(vo, level, dam, target):
+def cold_effect(vo: Target, level: int, dam: int, target: int) -> None:
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
-        room = vo
+        room = cast("Room", vo)  # TARGET_ROOM: a room, as stock casts it
         for item_id in room.items:
             item = instance.items[item_id]
             cold_effect(item, level, dam, merc.TARGET_ITEM)
         return
     if target == merc.TARGET_CHAR:  # whack a character */
-        victim = vo
+        victim = cast("Living", vo)  # TARGET_CHAR: a character, as stock casts it
         # chill touch effect */
         if not handler_magic.saves_spell(game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_COLD):
             af = handler_game.AFFECT_DATA()
@@ -169,7 +182,7 @@ def cold_effect(vo, level, dam, target):
                 "A chill sinks deep into your bones.", victim, None, None, merc.TO_CHAR
             )
             af.where = merc.TO_AFFECTS
-            af.type = "chill touch"
+            af.type = "chill touch"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
             af.level = level
             af.duration = 6
             af.location = merc.APPLY_STR
@@ -187,7 +200,7 @@ def cold_effect(vo, level, dam, target):
             cold_effect(item, level, dam, merc.TARGET_ITEM)
         return
     if target == merc.TARGET_ITEM:  # toast an object */
-        item = vo
+        item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
         if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
             return
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
@@ -219,15 +232,15 @@ def cold_effect(vo, level, dam, target):
         return
 
 
-def fire_effect(vo, level, dam, target):
+def fire_effect(vo: Target, level: int, dam: int, target: int) -> None:
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
-        room = vo
+        room = cast("Room", vo)  # TARGET_ROOM: a room, as stock casts it
         for item_id in room.items:
             item = instance.items[item_id]
             fire_effect(item, level, dam, merc.TARGET_ITEM)
         return
     if target == merc.TARGET_CHAR:  # do the effect on a victim */
-        victim = vo
+        victim = cast("Living", vo)  # TARGET_CHAR: a character, as stock casts it
         # chance of blindness */
         if not victim.is_affected(merc.AFF_BLIND) and not handler_magic.saves_spell(
             game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_FIRE
@@ -244,7 +257,7 @@ def fire_effect(vo, level, dam, target):
             )
             af = handler_game.AFFECT_DATA()
             af.where = merc.TO_AFFECTS
-            af.type = "fire breath"
+            af.type = "fire breath"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
             af.level = level
             af.duration = game_utils.number_range(0, game_utils.c_div(level, 10))
             af.location = merc.APPLY_HITROLL
@@ -262,7 +275,7 @@ def fire_effect(vo, level, dam, target):
         return
 
     if target == merc.TARGET_ITEM:  # toast an object */
-        item = vo
+        item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
 
         if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
             return
@@ -312,7 +325,7 @@ def fire_effect(vo, level, dam, target):
                 if item.in_room:
                     item.in_room.put(t_item)
                 elif item.in_living:
-                    item.in_living.in_room.put(t_item)
+                    item.in_living.in_room.put(t_item)  # ty: ignore[missing-union-attribute] a carrier in no room raises AttributeError, as before: stock fire_effect (effects.c 429) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
                 else:
                     t_item.extract()
                     continue
@@ -321,16 +334,16 @@ def fire_effect(vo, level, dam, target):
         return
 
 
-def poison_effect(vo, level, dam, target):
+def poison_effect(vo: Target, level: int, dam: int, target: int) -> None:
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
-        room = vo
+        room = cast("Room", vo)  # TARGET_ROOM: a room, as stock casts it
         for item_id in room.items:
             item = instance.items[item_id]
             poison_effect(item, level, dam, merc.TARGET_ITEM)
         return
 
     if target == merc.TARGET_CHAR:  # do the effect on a victim */
-        victim = vo
+        victim = cast("Living", vo)  # TARGET_CHAR: a character, as stock casts it
         # chance of poisoning */
         if not handler_magic.saves_spell(
             game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_POISON
@@ -341,7 +354,7 @@ def poison_effect(vo, level, dam, target):
             handler_game.act("$n looks very ill.", victim, None, None, merc.TO_ROOM)
 
             af.where = merc.TO_AFFECTS
-            af.type = "poison"
+            af.type = "poison"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
             af.level = level
             af.duration = game_utils.c_div(level, 2)
             af.location = merc.APPLY_STR
@@ -354,7 +367,7 @@ def poison_effect(vo, level, dam, target):
             poison_effect(item, level, dam, merc.TARGET_ITEM)
         return
     if target == merc.TARGET_ITEM:  # do some poisoning */
-        item = vo
+        item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
         if item.flags.burn_proof or item.flags.bless or game_utils.number_range(0, 4) == 0:
             return
 
@@ -382,16 +395,16 @@ def poison_effect(vo, level, dam, target):
         return
 
 
-def shock_effect(vo, level, dam, target):
+def shock_effect(vo: Target, level: int, dam: int, target: int) -> None:
     if target == merc.TARGET_ROOM:
-        room = vo
+        room = cast("Room", vo)  # TARGET_ROOM: a room, as stock casts it
         for item_id in room.items:
             item = instance.items[item_id]
             shock_effect(item, level, dam, merc.TARGET_ITEM)
         return
 
     if target == merc.TARGET_CHAR:
-        victim = vo
+        victim = cast("Living", vo)  # TARGET_CHAR: a character, as stock casts it
         # daze and confused? */
         if not handler_magic.saves_spell(
             game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_LIGHTNING
@@ -404,7 +417,7 @@ def shock_effect(vo, level, dam, target):
             shock_effect(item, level, dam, merc.TARGET_ITEM)
         return
     if target == merc.TARGET_ITEM:
-        item = vo
+        item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
         if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
             return
 

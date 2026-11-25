@@ -167,7 +167,7 @@ def spell_identify(ctx):
                 % (
                     item.value[1],
                     item.value[2],
-                    game_utils.c_div((1 + item.value[2]) * item.value[1], 2),
+                    game_utils.c_div((1 + item.value[2]) * item.value[1], 2),  # ty: ignore[unsupported-operator] a weapon's value[1] and value[2] are its dice numbers (only value[0], its class, is a name); a name raises TypeError, as before
                 )
             )
         else:
@@ -176,7 +176,7 @@ def spell_identify(ctx):
                 % (
                     item.value[1],
                     item.value[2],
-                    game_utils.c_div(item.value[1] + item.value[2], 2),
+                    game_utils.c_div(item.value[1] + item.value[2], 2),  # ty: ignore[unsupported-operator] a weapon's value[1] and value[2] are its dice numbers (only value[0], its class, is a name); a name raises TypeError, as before
                 )
             )
         weapon_flags = _bits(item.weapon_attributes, _WEAPON_BITS)

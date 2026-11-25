@@ -246,7 +246,7 @@ def read_equipment_flags(item: Items, pstr: str | None) -> tuple[str, set[str]] 
             l.upper()
             ret_set.add(merc.rom_wear_flag_map[l])
 
-    x = [item.equips_to[str(location)] for location in ret_set if location]
+    x = [item.equips_to[str(location)] for location in ret_set if location]  # ty: ignore[not-subscriptable] dead code (no caller): equips_to is a set, so this raises TypeError, as before (wave-7 backlog, dead code)
 
     return pstr, ret_set
 
