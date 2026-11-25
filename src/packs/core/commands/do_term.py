@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,15 +12,19 @@ from rom24 import miniboa
 import rom24.miniboa.colors
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.living import Living
+    from rom24.miniboa.telnet import TelnetClient
 
-def usage(ch):
+
+def usage(ch: Living) -> None:
     ch.send("Usage: term [[ttype]] [[cols N]] [[rows N]]\n")
     ch.send(
         "       valid ttypes are %s.\n\n" % ", ".join(miniboa.colors.TERMINAL_TYPES)
     )
 
 
-def do_term(ctx):
+def do_term(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # A character with no connection (a mob ordered or forced to type
@@ -29,7 +36,7 @@ def do_term(ctx):
     if not argument:
         ch.send(
             "Terminal Type is %s (%d columns, %d rows)\n"
-            % (ch.desc.terminal_type, ch.desc.columns, ch.desc.rows)
+            % (cast("TelnetClient", ch.desc).terminal_type, cast("TelnetClient", ch.desc).columns, cast("TelnetClient", ch.desc).rows)  # TelnetClient: the None test above returned, and every desc the game sets is a miniboa TelnetClient (Living.desc's type is the Descriptor protocol)
         )
         return
     else:
@@ -50,11 +57,11 @@ def do_term(ctx):
                 continue
             elif a.isnumeric():
                 if expect_rows:
-                    ch.desc.rows = game_utils.to_integer(a)
+                    cast("TelnetClient", ch.desc).rows = game_utils.to_integer(a)  # TelnetClient: as above
                     expect_rows = False
                     changed = True
                 elif expect_cols:
-                    ch.desc.columns = game_utils.to_integer(a)
+                    cast("TelnetClient", ch.desc).columns = game_utils.to_integer(a)  # TelnetClient: as above
                     expect_cols = False
                     changed = True
                 else:
@@ -62,7 +69,7 @@ def do_term(ctx):
                     usage(ch)
                     return
             elif not got_type and a.lower() in miniboa.colors.TERMINAL_TYPES:
-                ch.desc.terminal_type = a.lower()
+                cast("TelnetClient", ch.desc).terminal_type = a.lower()  # TelnetClient: as above
                 got_type = True
                 changed = True
             else:
@@ -72,7 +79,7 @@ def do_term(ctx):
         if changed:
             ch.send(
                 "Terminal Type set to %s (%d columns, %d rows)\n"
-                % (ch.desc.terminal_type, ch.desc.columns, ch.desc.rows)
+                % (cast("TelnetClient", ch.desc).terminal_type, cast("TelnetClient", ch.desc).columns, cast("TelnetClient", ch.desc).rows)  # TelnetClient: as above
             )
 
 

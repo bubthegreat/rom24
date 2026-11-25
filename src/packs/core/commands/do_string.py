@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,8 +13,12 @@ from rom24 import world_classes
 from rom24 import state_checks
 from rom24 import special
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
 
-def do_string(ctx):
+
+def do_string(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     # Stock act_wiz.c 3709: smash_tilde(argument) first.
     argument = game_utils.smash_tilde(ctx.arg)
@@ -54,7 +61,7 @@ def do_string(ctx):
             if victim.is_npc():
                 ch.send("Not on NPC's.\n")
                 return
-            game_utils.set_title(victim, arg3)
+            game_utils.set_title(cast("Pc", victim), arg3)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
             return
         if "spec".startswith(arg2):
             if not victim.is_npc():
@@ -62,8 +69,8 @@ def do_string(ctx):
                 return
             # Stock assigns before it tests (act_wiz.c 3792): a name that
             # matches no spec fun clears the mob's spec_fun.
-            victim.spec_fun = state_checks.prefix_lookup(special.spec_table, arg3)
-            if not victim.spec_fun:
+            cast("Npc", victim).spec_fun = state_checks.prefix_lookup(special.spec_table, arg3)  # Npc: the is_npc() test above returned for a player (see Living.is_npc)
+            if not cast("Npc", victim).spec_fun:  # Npc: the is_npc() test above returned for a player (see Living.is_npc)
                 ch.send("No such spec fun.\n")
                 return
             return

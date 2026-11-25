@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 
 logger = logging.getLogger(__name__)
@@ -11,8 +14,11 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_zap(ctx):
+
+def do_zap(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -46,7 +52,7 @@ def do_zap(ctx):
     # Stock act_obj.c do_zap 2089: the lag follows either target branch.
     state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
 
-    if wand.value[2] > 0:
+    if cast("int", wand.value[2]) > 0:  # a wand (item type tested above): value[2] is its charges, a number
         if victim:
             handler_game.act("$n zaps $N with $p.", ch, wand, victim, merc.TO_NOTVICT)
             handler_game.act("You zap $N with $p.", ch, wand, victim, merc.TO_CHAR)
@@ -73,13 +79,13 @@ def do_zap(ctx):
                 merc.TO_ROOM,
             )
             if ch.is_pc:
-                ch.check_improve("wands", False, 2)
+                cast("Pc", ch).check_improve("wands", False, 2)  # Pc: is_pc above (see Living.is_npc)
         else:
-            handler_magic.obj_cast_spell(wand.value[3], wand.value[0], ch, victim, obj)
+            handler_magic.obj_cast_spell(cast("str", wand.value[3]), cast("int", wand.value[0]), ch, victim, obj)  # a wand (item type tested above): value[3] is its spell's name, value[0] its level, a number
             if ch.is_pc:
-                ch.check_improve("wands", True, 2)
-    wand.value[2] -= 1
-    if wand.value[2] <= 0:
+                cast("Pc", ch).check_improve("wands", True, 2)  # Pc: is_pc above (see Living.is_npc)
+    wand.value[2] -= 1  # ty: ignore[unsupported-operator] a wand (item type tested above): value[2] is its charges, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
+    if cast("int", wand.value[2]) <= 0:  # a wand (item type tested above): value[2] is its charges, a number
         handler_game.act(
             "$n's $p explodes into fragments.", ch, wand, None, merc.TO_ROOM
         )

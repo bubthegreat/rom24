@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -12,7 +14,7 @@ from rom24 import merc
 from rom24 import interp
 
 
-def do_shutdown(ctx):
+def do_shutdown(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # Stock act_wiz.c 2044-2051: the line goes to SHUTDOWN_FILE, then
@@ -36,7 +38,7 @@ def do_shutdown(ctx):
         comm.close_socket(d)
 
 
-def do_shutdow(ctx):
+def do_shutdow(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     ch.send("If you want to SHUTDOWN, spell it out.\n")

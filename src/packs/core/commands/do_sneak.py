@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 
 logger = logging.getLogger(__name__)
@@ -9,8 +12,11 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_sneak(ctx):
+
+def do_sneak(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     ch.send("You attempt to move silently.\n")
@@ -21,7 +27,7 @@ def do_sneak(ctx):
 
     if game_utils.number_percent() < ch.get_skill("sneak"):
         if ch.is_pc:
-            ch.check_improve("sneak", True, 3)
+            cast("Pc", ch).check_improve("sneak", True, 3)  # Pc: is_pc above (see Living.is_npc)
         af = handler_game.AFFECT_DATA()
         af.where = merc.TO_AFFECTS
         af.type = "sneak"
@@ -33,7 +39,7 @@ def do_sneak(ctx):
         ch.affect_add(af)
     else:
         if ch.is_pc:
-            ch.check_improve("sneak", False, 3)
+            cast("Pc", ch).check_improve("sneak", False, 3)  # Pc: is_pc above (see Living.is_npc)
     return
 
 

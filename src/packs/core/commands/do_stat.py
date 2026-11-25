@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -8,7 +10,7 @@ from rom24 import interp
 from rom24 import game_utils
 
 # RT to replace the 3 stat commands
-def do_stat(ctx):
+def do_stat(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     string, arg = game_utils.read_word(argument)

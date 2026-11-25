@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,8 +14,11 @@ from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import const
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_steal(ctx):
+
+def do_steal(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -85,7 +91,7 @@ def do_steal(ctx):
         if not ch.is_npc():
             if victim.is_npc():
                 if ch.is_pc:
-                    ch.check_improve("steal", False, 2)
+                    cast("Pc", ch).check_improve("steal", False, 2)  # Pc: is_pc above (see Living.is_npc)
                 fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
             else:
                 handler_game.wiznet(
@@ -99,7 +105,7 @@ def do_steal(ctx):
                 if not ch.act.is_set(merc.PLR_THIEF):
                     ch.act.set_bit(merc.PLR_THIEF)
                     ch.send("*** You are now a THIEF!! ***\n")
-                    ch.save()
+                    cast("Pc", ch).save()  # Pc: not is_npc() above (see Living.is_npc)
         return
     currency = ["coins", "coin", "gold", "silver"]
     if arg1 in currency:
@@ -119,7 +125,7 @@ def do_steal(ctx):
         else:
             ch.send("Bingo!  You got %d silver and %d gold coins.\n" % (silver, gold))
         if ch.is_pc:
-            ch.check_improve("steal", True, 2)
+            cast("Pc", ch).check_improve("steal", True, 2)  # Pc: is_pc above (see Living.is_npc)
         return
     item = victim.get_item_carry(arg1, ch)
     if not item:
@@ -138,7 +144,7 @@ def do_steal(ctx):
     ch.put(item)
     handler_game.act("You pocket $p.", ch, item, None, merc.TO_CHAR)
     if ch.is_pc:
-        ch.check_improve("steal", True, 2)
+        cast("Pc", ch).check_improve("steal", True, 2)  # Pc: is_pc above (see Living.is_npc)
     ch.send("Got it!\n")
     return
 

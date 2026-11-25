@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 
@@ -8,6 +11,9 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
 from rom24 import nanny
+
+if TYPE_CHECKING:
+    from rom24.miniboa.telnet import TelnetClient
 
 # Stock CON_* values (merc.h). The port represents a descriptor's connected
 # state as a bound nanny.con_* method rather than an int; this maps the
@@ -34,12 +40,12 @@ _CON_STATE_NUMBERS = {
 }
 
 
-def _connected_number(d):
+def _connected_number(d: TelnetClient) -> int:
     func = getattr(d.connected, "__func__", d.connected)
     return _CON_STATE_NUMBERS.get(func, -1)
 
 
-def do_sockets(ctx):
+def do_sockets(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     _, arg = game_utils.read_word(argument)

@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -13,8 +16,12 @@ from rom24 import instance
 from rom24 import api
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
-def do_where(ctx):
+
+def do_where(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -28,19 +35,20 @@ def do_where(ctx):
             if (
                 d.is_connected(nanny.con_playing)
                 and victim
-                and not victim.is_npc()  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
-                and victim.in_room  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
+                and not cast("Living", victim).is_npc()  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
+                and cast("Living", victim).in_room  # Living: as above
                 and not state_checks.IS_SET(
-                    victim.in_room.room_flags, merc.ROOM_NOWHERE  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
+                    cast("Room", cast("Living", victim).in_room).room_flags, merc.ROOM_NOWHERE  # Living: as above; Room: the in_room test above
                 )
                 and (
-                    ch.is_room_owner(victim.in_room) or not victim.in_room.is_private()  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
+                    ch.is_room_owner(cast("Room", cast("Living", victim).in_room))  # Living: as above; Room: the in_room test above
+                    or not cast("Room", cast("Living", victim).in_room).is_private()  # Living: as above; Room: the in_room test above
                 )
-                and victim.in_room.area == ch.in_room.area  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
-                and ch.can_see(victim)
+                and cast("Room", cast("Living", victim).in_room).area == ch.in_room.area  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_where (act_info.c 2280) reads the NULL in_room's area; Living: as above; Room: the in_room test above
+                and ch.can_see(cast("Living", victim))  # Living: as above
             ):
                 found = True
-                ch.send("%-28s %s\n" % (victim.name, victim.in_room.name))  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
+                ch.send("%-28s %s\n" % (victim.name, cast("Room", cast("Living", victim).in_room).name))  # Living: as above; Room: the in_room test above
         if not found:
             ch.send("None\n")
 
@@ -51,7 +59,7 @@ def do_where(ctx):
         for victim in reversed(list(instance.characters.values())):
             if (
                 victim.in_room
-                and victim.in_room.area == ch.in_room.area
+                and victim.in_room.area == ch.in_room.area  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_where (act_info.c 2298) reads the NULL in_room's area
                 and not victim.is_affected(merc.AFF_HIDE)
                 and not victim.is_affected(merc.AFF_SNEAK)
                 and ch.can_see(victim)

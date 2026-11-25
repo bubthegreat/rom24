@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -14,8 +17,14 @@ from rom24 import handler_ch
 from rom24 import api
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.const import guild_type, race_type
+    from rom24.handler_pc import Pc
+    from rom24.living import Living
+    from rom24.tables import clan_type
+
 # New 'who' command originally by Alander of Rivers of Mud.
-def do_who(ctx):
+def do_who(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     fClassRestrict = False
@@ -26,9 +35,9 @@ def do_who(ctx):
     # Set default arguments.
     iLevelLower = 0
     iLevelUpper = merc.MAX_LEVEL
-    rgfClass = {k: False for k, g in const.guild_table.items()}
-    rgfRace = {k: False for k, r in const.pc_race_table.items()}
-    rgfClan = {k: False for k, r in tables.clan_table.items()}
+    rgfClass: dict[str, bool | guild_type] = {k: False for k, g in const.guild_table.items()}
+    rgfRace: dict[str, bool | race_type] = {k: False for k, r in const.pc_race_table.items()}
+    rgfClan: dict[str, bool | clan_type] = {k: False for k, r in tables.clan_table.items()}
 
     # Parse arguments.
     nNumber = 0
@@ -83,65 +92,65 @@ def do_who(ctx):
     for d in merc.descriptor_list:
         # Check for match against restrictions.
         # Don't use trust as that exposes trusted mortals.
-        if not d.is_connected(nanny.con_playing) or not ch.can_see(d.character):
+        if not d.is_connected(nanny.con_playing) or not ch.can_see(cast("Living", d.character)):  # Living: the con_playing test before the `or` (a playing descriptor holds its character)
             continue
 
-        wch = handler_ch.CH(d)
+        wch = cast("Living", handler_ch.CH(d))  # Living: the test above skipped every descriptor that is not playing; a playing descriptor holds its character (and, while switched, its original)
 
         if not ch.can_see(wch):
             continue
 
         if (
-            wch.level < iLevelLower  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-            or wch.level > iLevelUpper  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-            or (fImmortalOnly and wch.level < merc.LEVEL_IMMORTAL)  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-            or (fClassRestrict and not rgfClass[wch.guild.name])  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-            or (fRaceRestrict and not rgfRace[wch.race.name])  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-            or (fClan and not wch.is_clan())  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-            or (fClanRestrict and not rgfClan[wch.clan.name])  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+            wch.level < iLevelLower
+            or wch.level > iLevelUpper
+            or (fImmortalOnly and wch.level < merc.LEVEL_IMMORTAL)
+            or (fClassRestrict and not rgfClass[wch.guild.name])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            or (fRaceRestrict and not rgfRace[wch.race.name])
+            or (fClan and not wch.is_clan())
+            or (fClanRestrict and not rgfClan[wch.clan.name])
         ):
             continue
 
         nMatch += 1
 
         # Figure out what to print for class.
-        guild = wch.guild.who_name  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-        if wch.level == merc.MAX_LEVEL - 0:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+        guild = wch.guild.who_name  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+        if wch.level == merc.MAX_LEVEL - 0:
             guild = "IMP"
-        elif wch.level == merc.MAX_LEVEL - 1:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+        elif wch.level == merc.MAX_LEVEL - 1:
             guild = "CRE"
-        elif wch.level == merc.MAX_LEVEL - 2:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+        elif wch.level == merc.MAX_LEVEL - 2:
             guild = "SUP"
-        elif wch.level == merc.MAX_LEVEL - 3:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+        elif wch.level == merc.MAX_LEVEL - 3:
             guild = "DEI"
-        elif wch.level == merc.MAX_LEVEL - 4:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+        elif wch.level == merc.MAX_LEVEL - 4:
             guild = "GOD"
-        elif wch.level == merc.MAX_LEVEL - 5:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+        elif wch.level == merc.MAX_LEVEL - 5:
             guild = "IMM"
-        elif wch.level == merc.MAX_LEVEL - 6:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+        elif wch.level == merc.MAX_LEVEL - 6:
             guild = "DEM"
-        elif wch.level == merc.MAX_LEVEL - 7:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+        elif wch.level == merc.MAX_LEVEL - 7:
             guild = "ANG"
-        elif wch.level == merc.MAX_LEVEL - 8:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+        elif wch.level == merc.MAX_LEVEL - 8:
             guild = "AVA"
         # a little formatting
         output.add(
             "[[%2d %6s %s]] %s%s%s%s%s%s%s%s\n"
             % (
-                wch.level,  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-                const.pc_race_table[wch.race.name].who_name  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-                if wch.race.name in const.pc_race_table  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+                wch.level,
+                const.pc_race_table[wch.race.name].who_name
+                if wch.race.name in const.pc_race_table
                 else "     ",
                 guild,
-                "(Incog) " if wch.incog_level >= merc.LEVEL_HERO else "",  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-                "(Wizi) " if wch.invis_level >= merc.LEVEL_HERO else "",  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-                wch.clan.who_name,  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-                "[[AFK]] " if wch.comm.is_set(merc.COMM_AFK) else "",  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-                "(KILLER) " if wch.act.is_set(merc.PLR_KILLER) else "",  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-                "(THIEF) " if wch.act.is_set(merc.PLR_THIEF) else "",  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
-                wch.name,  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+                "(Incog) " if wch.incog_level >= merc.LEVEL_HERO else "",
+                "(Wizi) " if wch.invis_level >= merc.LEVEL_HERO else "",
+                wch.clan.who_name,
+                "[[AFK]] " if wch.comm.is_set(merc.COMM_AFK) else "",
+                "(KILLER) " if wch.act.is_set(merc.PLR_KILLER) else "",
+                "(THIEF) " if wch.act.is_set(merc.PLR_THIEF) else "",
+                wch.name,
                 # Stock act_info.c 2071 copies the title as it is.
-                "" if wch.is_npc() else terminal.as_typed(wch.title),  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, and a player has a guild (nanny's class choice); a None raises AttributeError, as before
+                "" if wch.is_npc() else terminal.as_typed(cast("Pc", wch).title),  # Pc: is_npc() on the line (see Living.is_npc)
             )
         )
     output.add("\nPlayers found: %d\n" % nMatch)

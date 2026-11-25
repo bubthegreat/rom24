@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -10,7 +12,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 
 
-def do_slay(ctx):
+def do_slay(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -34,7 +36,7 @@ def do_slay(ctx):
     return
 
 
-def do_sla(ctx):
+def do_sla(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     ch.send("If you want to SLAY, spell it out.\n")

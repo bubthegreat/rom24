@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,7 +13,7 @@ from rom24 import merc
 from rom24 import state_checks
 
 
-def do_sleep(ctx):
+def do_sleep(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     obj = None
@@ -31,19 +34,19 @@ def do_sleep(ctx):
             if not argument:
                 obj = on_obj
             else:
-                obj = ch.get_item_list(argument, ch.in_room.items)
+                obj = ch.get_item_list(argument, ch.in_room.items)  # ty: ignore[missing-union-attribute] a sleeper in no room raises AttributeError here, as before: stock do_sleep (act_move.c 1254) reads the NULL in_room's contents
 
             if obj is None:
                 ch.send("You don't see that here.\n")
                 return
             if obj.item_type != merc.ITEM_FURNITURE or (
-                not state_checks.IS_SET(obj.value[2], merc.SLEEP_ON)
-                and not state_checks.IS_SET(obj.value[2], merc.SLEEP_IN)
-                and not state_checks.IS_SET(obj.value[2], merc.SLEEP_AT)
+                not state_checks.IS_SET(cast("int", obj.value[2]), merc.SLEEP_ON)  # furniture (item type tested first on the line above): value[2] is its sleep flags, a number
+                and not state_checks.IS_SET(cast("int", obj.value[2]), merc.SLEEP_IN)  # furniture (item type tested above): value[2] is its sleep flags, a number
+                and not state_checks.IS_SET(cast("int", obj.value[2]), merc.SLEEP_AT)  # furniture (item type tested above): value[2] is its sleep flags, a number
             ):
                 ch.send("You can't sleep on that!\n")
                 return
-            if ch.on != obj.instance_id and obj.count_users() >= obj.value[0]:  # ty: ignore[unsupported-operator] furniture's value[0] is how many it holds, a number; a name raises TypeError, as before
+            if ch.on != obj.instance_id and obj.count_users() >= cast("int", obj.value[0]):  # furniture (item type tested above): value[0] is how many it holds, a number
                 handler_game.act(
                     "There is no room on $p for you.",
                     ch,
@@ -54,10 +57,10 @@ def do_sleep(ctx):
                 )
                 return
             ch.on = obj.instance_id
-            if state_checks.IS_SET(obj.value[2], merc.SLEEP_AT):
+            if state_checks.IS_SET(cast("int", obj.value[2]), merc.SLEEP_AT):  # furniture (item type tested above): value[2] is its sleep flags, a number
                 handler_game.act("You go to sleep at $p.", ch, obj, None, merc.TO_CHAR)
                 handler_game.act("$n goes to sleep at $p.", ch, obj, None, merc.TO_ROOM)
-            elif state_checks.IS_SET(obj.value[2], merc.SLEEP_ON):
+            elif state_checks.IS_SET(cast("int", obj.value[2]), merc.SLEEP_ON):  # furniture (item type tested above): value[2] is its sleep flags, a number
                 handler_game.act("You go to sleep on $p.", ch, obj, None, merc.TO_CHAR)
                 handler_game.act("$n goes to sleep on $p.", ch, obj, None, merc.TO_ROOM)
             else:

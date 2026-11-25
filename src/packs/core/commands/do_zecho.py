@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -8,8 +11,12 @@ from rom24 import nanny
 from rom24 import api
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
-def do_zecho(ctx):
+
+def do_zecho(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
@@ -18,11 +25,11 @@ def do_zecho(ctx):
     for d in merc.descriptor_list:
         if (
             d.is_connected(nanny.con_playing)
-            and d.character.in_room  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
+            and cast("Living", d.character).in_room  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
             and ch.in_room
-            and d.character.in_room.area == ch.in_room.area  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
+            and cast("Room", cast("Living", d.character).in_room).area == ch.in_room.area  # Living: as above; Room: the in_room test above
         ):
-            if d.character.trust >= ch.trust:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
+            if cast("Living", d.character).trust >= ch.trust:  # Living: as above
                 d.send("zone> ")
             # Stock act_wiz.c 725 sends the text as typed.
             d.send(terminal.as_typed(argument) + "\n")

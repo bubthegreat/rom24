@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +12,12 @@ from rom24 import const
 from rom24 import game_utils
 from rom24 import state_checks
 
+if TYPE_CHECKING:
+    from rom24.const import skill_type
+    from rom24.handler_pc import Pc
 
-def do_sset(ctx):
+
+def do_sset(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     """Set a skill to a specific level.
@@ -70,9 +77,9 @@ def do_sset(ctx):
 
     if fAll:
         for sn in const.skill_table.keys():
-            victim.learned[sn] = value
+            cast("Pc", victim).learned[sn] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     else:
-        victim.learned[sn.name] = value  # ty: ignore[missing-union-attribute] sn is not None here: the not-fAll check above returned on a None sn
+        cast("Pc", victim).learned[cast("skill_type", sn).name] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc); skill_type: the `not fAll and not sn` test above returned on a None sn
     # Stock returns with no message.
 
 

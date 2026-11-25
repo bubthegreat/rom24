@@ -343,7 +343,7 @@ def con_get_name(self: TelnetClient) -> None:
     if comm.check_reconnect(self, name, False):
         found = True
     elif settings.WIZLOCK and not (
-        stub["is_immortal"] if stub else ch_dummy.is_immortal()
+        stub["is_immortal"] if stub else cast("handler_pc.Pc", ch_dummy).is_immortal()  # Pc: with no stub, ch_dummy is the new Pc save.legacy_load_char_obj made above
     ):
         self.send("The game is wizlocked.\n")  # stock comm.c 1601-1610
         comm.close_socket(self)

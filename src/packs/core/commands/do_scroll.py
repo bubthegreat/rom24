@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -10,7 +12,7 @@ from rom24 import game_utils
 
 # Stock keeps the setting minus 2 in ch.lines (room for the "[Hit Return to
 # continue]" line and the prompt); comm.page_to_char pages by ch.lines.
-def do_scroll(ctx):
+def do_scroll(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

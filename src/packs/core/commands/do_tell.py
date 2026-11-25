@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,8 +13,11 @@ from rom24 import handler_game
 from rom24 import state_checks
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_tell(ctx):
+
+def do_tell(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.comm.is_set(merc.COMM_NOTELL) or ch.comm.is_set(merc.COMM_DEAF):
@@ -45,7 +51,7 @@ def do_tell(ctx):
         )
         buf = "%s tells you '%s'\n" % (terminal.as_typed(state_checks.PERS(ch, victim)), terminal.as_typed(argument))
         # Stock act_comm.c do_tell: buf[0] = UPPER(buf[0]) ("Someone").
-        victim.buffer.add(buf[:1].upper() + buf[1:])
+        cast("Pc", victim).buffer.add(buf[:1].upper() + buf[1:])  # Pc: the `not victim.is_npc()` test above (see Living.is_npc)
         return
 
     if not (
@@ -76,7 +82,7 @@ def do_tell(ctx):
         )
         buf = "%s tells you '%s'\n" % (terminal.as_typed(state_checks.PERS(ch, victim)), terminal.as_typed(argument))
         # Stock act_comm.c do_tell: buf[0] = UPPER(buf[0]) ("Someone").
-        victim.buffer.add(buf[:1].upper() + buf[1:])
+        cast("Pc", victim).buffer.add(buf[:1].upper() + buf[1:])  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         return
     handler_game.act("You tell $N '$t'", ch, argument, victim, merc.TO_CHAR)
     handler_game.act(

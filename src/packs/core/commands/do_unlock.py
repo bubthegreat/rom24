@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,8 +14,12 @@ from rom24 import state_checks
 from rom24 import merc
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
+    from rom24.world_classes import Exit
 
-def do_unlock(ctx):
+
+def do_unlock(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -24,23 +31,23 @@ def do_unlock(ctx):
     if obj:
         # portal stuff */
         if obj.item_type == merc.ITEM_PORTAL:
-            if not state_checks.IS_SET(obj.value[1], merc.EX_ISDOOR):
+            if not state_checks.IS_SET(cast("int", obj.value[1]), merc.EX_ISDOOR):  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("You can't do that.\n")
                 return
-            if not state_checks.IS_SET(obj.value[1], merc.EX_CLOSED):
+            if not state_checks.IS_SET(cast("int", obj.value[1]), merc.EX_CLOSED):  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("It's not closed.\n")
                 return
-            if obj.value[4] < 0:
+            if cast("int", obj.value[4]) < 0:  # a portal (item type tested above): value[4] is its key vnum, a number
                 ch.send("It can't be unlocked.\n")
                 return
-            if not ch.has_key(obj.value[4]):
+            if not ch.has_key(cast("int", obj.value[4])):  # a portal (item type tested above): value[4] is its key vnum, a number
                 ch.send("You lack the key.\n")
                 return
-            if not state_checks.IS_SET(obj.value[1], merc.EX_LOCKED):
+            if not state_checks.IS_SET(cast("int", obj.value[1]), merc.EX_LOCKED):  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("It's already unlocked.\n")
                 return
             # Stock REMOVE_BIT changes value[1] in place; the port's returns it.
-            obj.value[1] = state_checks.REMOVE_BIT(obj.value[1], merc.EX_LOCKED)
+            obj.value[1] = state_checks.REMOVE_BIT(cast("int", obj.value[1]), merc.EX_LOCKED)  # a portal (item type tested above): value[1] is its exit flags, a number
             handler_game.act("You unlock $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n unlocks $p.", ch, obj, None, merc.TO_ROOM)
             return
@@ -48,20 +55,20 @@ def do_unlock(ctx):
         if obj.item_type != merc.ITEM_CONTAINER:
             ch.send("That's not a container.\n")
             return
-        if not state_checks.IS_SET(obj.value[1], merc.CONT_CLOSED):
+        if not state_checks.IS_SET(cast("int", obj.value[1]), merc.CONT_CLOSED):  # a container (item type tested above): value[1] is its flags, a number
             ch.send("It's not closed.\n")
             return
-        if obj.value[2] < 0:
+        if cast("int", obj.value[2]) < 0:  # a container (item type tested above): value[2] is its key vnum, a number
             ch.send("It can't be unlocked.\n")
             return
-        if not ch.has_key(obj.value[2]):
+        if not ch.has_key(cast("int", obj.value[2])):  # a container (item type tested above): value[2] is its key vnum, a number
             ch.send("You lack the key.\n")
             return
-        if not state_checks.IS_SET(obj.value[1], merc.CONT_LOCKED):
+        if not state_checks.IS_SET(cast("int", obj.value[1]), merc.CONT_LOCKED):  # a container (item type tested above): value[1] is its flags, a number
             ch.send("It's already unlocked.\n")
             return
 
-        obj.value[1] = state_checks.REMOVE_BIT(obj.value[1], merc.CONT_LOCKED)
+        obj.value[1] = state_checks.REMOVE_BIT(cast("int", obj.value[1]), merc.CONT_LOCKED)  # a container (item type tested above): value[1] is its flags, a number
         handler_game.act("You unlock $p.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$n unlocks $p.", ch, obj, None, merc.TO_ROOM)
         return
@@ -69,7 +76,7 @@ def do_unlock(ctx):
     door = handler_room.find_door(ch, arg)
     if door >= 0:
         # 'unlock door'
-        pexit = ch.in_room.exit[door]
+        pexit = cast("Exit", cast("Room", ch.in_room).exit[door])  # find_door gives a door only after it read ch.in_room.exit[door] and found an exit there
         if not pexit.exit_info.is_set(merc.EX_CLOSED):
             ch.send("It's not closed.\n")
             return
@@ -92,7 +99,7 @@ def do_unlock(ctx):
         # port; stock compares pexit_rev->u1.to_room with ch->in_room.
         to_room = instance.rooms.get(pexit.to_room) if pexit.to_room else None
         pexit_rev = to_room.exit[merc.rev_dir[door]] if to_room else None
-        if pexit_rev and pexit_rev.to_room == ch.in_room.instance_id:
+        if pexit_rev and pexit_rev.to_room == cast("Room", ch.in_room).instance_id:  # Room: find_door read ch.in_room above, which raises AttributeError for None
             pexit_rev.exit_info.rem_bit(merc.EX_LOCKED)
 
 

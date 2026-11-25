@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,7 +11,7 @@ from rom24 import instance
 from rom24.miniboa import terminal
 
 
-def do_smote(ctx):
+def do_smote(ctx: api.CommandCtx) -> None:
     """Stock act_wiz.c do_smote (343-434), letter for letter, except the
     per-listener match-count reset (owner ruling 2026-10-12, backlog item
     15; see the comment in the loop below)."""
@@ -26,7 +28,7 @@ def do_smote(ctx):
         return
     # Stock act_wiz.c 368, 378 and 432 send the text as typed.
     ch.send(terminal.as_typed(argument) + "\n")
-    for vch_id in ch.in_room.people:
+    for vch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_smote (act_wiz.c 371) walks the NULL in_room's people
         vch = instance.characters[vch_id]
         if vch.desc is None or vch == ch:
             continue

@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 
 logger = logging.getLogger(__name__)
@@ -10,8 +13,11 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
-def do_sacrifice(ctx):
+
+def do_sacrifice(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -26,7 +32,7 @@ def do_sacrifice(ctx):
         )
         ch.send("Mota appreciates your offer and may accept it later.\n")
         return
-    item = ch.get_item_list(arg, ch.in_room.items)
+    item = ch.get_item_list(arg, ch.in_room.items)  # ty: ignore[missing-union-attribute] a sacrificer in no room raises AttributeError here, as before: stock do_sacrifice (act_obj.c 1762) reads the NULL in_room's contents
     if item is None:
         ch.send("You can't find it.\n")
         return
@@ -60,7 +66,7 @@ def do_sacrifice(ctx):
     if ch.act.is_set(merc.PLR_AUTOSPLIT):
         # AUTOSPLIT code
         members = 0
-        for gch_id in ch.in_room.people:
+        for gch_id in cast("Room", ch.in_room).people:  # Room: get_item_list above read ch.in_room, which raises AttributeError for None
             gch = instance.characters[gch_id]
             if gch.is_same_group(ch):
                 members += 1
@@ -70,7 +76,7 @@ def do_sacrifice(ctx):
     handler_game.wiznet(
         "$N sends up $p as a burnt offering.", ch, item, merc.WIZ_SACCING, 0, 0
     )
-    ch.in_room.get(item)
+    cast("Room", ch.in_room).get(item)  # Room: get_item_list above read ch.in_room, which raises AttributeError for None
     item.extract()
     return
 

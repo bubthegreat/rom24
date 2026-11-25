@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +12,11 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import shop_utils
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_sell(ctx):
+
+def do_sell(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -57,7 +63,7 @@ def do_sell(ctx):
         cost = min(cost, game_utils.c_div(95 * shop_utils.get_cost(keeper, item, True), 100))
         cost = min(cost, (keeper.silver + 100 * keeper.gold))
         if ch.is_pc:
-            ch.check_improve("haggle", True, 4)
+            cast("Pc", ch).check_improve("haggle", True, 4)  # Pc: is_pc above (see Living.is_npc)
     handler_game.act(
         "You sell $p for %d silver and %d gold piece%s."
         % (cost - game_utils.c_div(cost, 100) * 100, game_utils.c_div(cost, 100), ("" if cost == 1 else "s")),

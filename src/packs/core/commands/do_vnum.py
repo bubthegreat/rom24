@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,7 +11,7 @@ from rom24 import api
 
 
 # ofind and mfind replaced with vnum, vnum skill also added */
-def do_vnum(ctx):
+def do_vnum(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     string, arg = game_utils.read_word(argument)

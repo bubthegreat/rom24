@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,18 +14,22 @@ from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
 
-def do_trip(ctx):
+
+def do_trip(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     arghold, arg = game_utils.read_word(argument)
     chance = ch.get_skill("trip")
     if (
         chance == 0
-        or (ch.is_npc() and not ch.off_flags.is_set(merc.OFF_TRIP))
+        or (ch.is_npc() and not cast("Npc", ch).off_flags.is_set(merc.OFF_TRIP))  # Npc: is_npc() on the line (see Living.is_npc)
         or (
             not ch.is_npc()
-            and ch.level < const.skill_table["trip"].skill_level[ch.guild.name]
+            and ch.level < const.skill_table["trip"].skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         )
     ):
         ch.send("Tripping?  What's that?\n\r")
@@ -69,12 +76,12 @@ def do_trip(ctx):
     chance -= game_utils.c_div(victim.stat(merc.STAT_DEX) * 3, 2)
 
     # speed */
-    if (ch.is_npc() and ch.off_flags.is_set(merc.OFF_FAST)) or ch.is_affected(
+    if (ch.is_npc() and cast("Npc", ch).off_flags.is_set(merc.OFF_FAST)) or ch.is_affected(  # Npc: is_npc() on the line (see Living.is_npc)
         merc.AFF_HASTE
     ):
         chance += 10
     if (
-        victim.is_npc() and victim.off_flags.is_set(merc.OFF_FAST)
+        victim.is_npc() and cast("Npc", victim).off_flags.is_set(merc.OFF_FAST)  # Npc: is_npc() on the line (see Living.is_npc)
     ) or victim.is_affected(merc.AFF_HASTE):
         chance -= 20
     # level */
@@ -91,7 +98,7 @@ def do_trip(ctx):
             "$n trips $N, sending $M to the ground.", ch, None, victim, merc.TO_NOTVICT
         )
         if ch.is_pc:
-            ch.check_improve("trip", True, 1)
+            cast("Pc", ch).check_improve("trip", True, 1)  # Pc: is_pc above (see Living.is_npc)
         state_checks.DAZE_STATE(victim, 2 * merc.PULSE_VIOLENCE)
         state_checks.WAIT_STATE(ch, const.skill_table["trip"].beats)
         victim.position = merc.POS_RESTING
@@ -107,7 +114,7 @@ def do_trip(ctx):
         fight.damage(ch, victim, 0, "trip", merc.DAM_BASH, True)
         state_checks.WAIT_STATE(ch, game_utils.c_div(const.skill_table["trip"].beats * 2, 3))
         if ch.is_pc:
-            ch.check_improve("trip", False, 1)
+            cast("Pc", ch).check_improve("trip", False, 1)  # Pc: is_pc above (see Living.is_npc)
     fight.check_killer(ch, victim)
 
 

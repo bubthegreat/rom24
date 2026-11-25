@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -7,8 +10,11 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_title(ctx):
+
+def do_title(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
@@ -21,7 +27,7 @@ def do_title(ctx):
     if len(argument) > 45:
         argument = argument[:45]
     argument = game_utils.smash_tilde(argument)
-    game_utils.set_title(ch, argument)
+    game_utils.set_title(cast("Pc", ch), argument)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     ch.send("Ok.\n")
 
 

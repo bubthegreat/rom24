@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -6,8 +9,11 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_worth(ctx):
+
+def do_worth(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
@@ -19,7 +25,7 @@ def do_worth(ctx):
             ch.gold,
             ch.silver,
             ch.exp,
-            (ch.level + 1) * ch.exp_per_level(ch.points) - ch.exp,
+            (ch.level + 1) * ch.exp_per_level(cast("Pc", ch).points) - ch.exp,  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         )
     )
 

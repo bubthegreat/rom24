@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 
@@ -11,6 +14,10 @@ from rom24 import interp
 from rom24 import state_checks
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
+    from rom24.living import Living
+
 
 distance = [
     "right here.",
@@ -20,7 +27,7 @@ distance = [
 ]
 
 # Thanks to Zrin for auto-exit part.
-def do_scan(ctx):
+def do_scan(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -30,7 +37,7 @@ def do_scan(ctx):
         ch.send("Looking around you see:\n")
         scan_list(ch.in_room, ch, 0, -1)
 
-        for door, pexit in enumerate(ch.in_room.exit):
+        for door, pexit in enumerate(ch.in_room.exit):  # ty: ignore[missing-union-attribute] a scanner in no room raises AttributeError here, as before: stock do_scan (scan.c 66) reads the NULL in_room's exits
             if pexit is not None and pexit.to_room:
                 scan_room = instance.rooms[pexit.to_room]
                 scan_list(scan_room, ch, 1, door)
@@ -63,7 +70,7 @@ def do_scan(ctx):
     scan_room = ch.in_room
 
     for depth in range(1, 4):
-        pexit = scan_room.exit[door]
+        pexit = scan_room.exit[door]  # ty: ignore[missing-union-attribute] scan_room is None for a scanner in no room, or past an exit to no room at depth 1 or 2; it raises AttributeError here, where stock's NULL read (scan.c 87) crashes
         if pexit:
             # Stock scan.c 89-90: scan_room = pExit->u1.to_room, NULL for an
             # exit to no room. scan_list(NULL) returns, and the next pass
@@ -74,7 +81,7 @@ def do_scan(ctx):
     return
 
 
-def scan_list(scan_room, ch, depth, door):
+def scan_list(scan_room: Room | None, ch: Living, depth: int, door: int) -> None:
     if not scan_room:
         return
 
@@ -89,7 +96,7 @@ def scan_list(scan_room, ch, depth, door):
     return
 
 
-def scan_ch(victim, ch, depth, door):
+def scan_ch(victim: Living, ch: Living, depth: int, door: int) -> None:
     buf = terminal.as_typed(state_checks.PERS(victim, ch))
     buf = buf + ", "
     if door != -1:

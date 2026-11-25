@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,8 +13,11 @@ from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import instance
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
+
 # 'Split' originally by Gnort, God of Chaos.
-def do_split(ctx):
+def do_split(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -35,7 +41,7 @@ def do_split(ctx):
         ch.send("You don't have that much to split.\n")
         return
     members = 0
-    for gch_id in ch.in_room.people:
+    for gch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a splitter in no room raises AttributeError here, as before: stock do_split (act_comm.c 1830) walks the NULL in_room's people
         gch = instance.characters[gch_id]
         if gch.is_same_group(ch) and not state_checks.IS_AFFECTED(gch, merc.AFF_CHARM):
             members += 1
@@ -79,7 +85,7 @@ def do_split(ctx):
             % (amount_silver, amount_gold, share_silver, share_gold)
         )
 
-    for gch_id in ch.in_room.people:
+    for gch_id in cast("Room", ch.in_room).people:  # Room: the members loop above read ch.in_room, which raises AttributeError for None
         gch = instance.characters[gch_id]
         if (
             gch != ch

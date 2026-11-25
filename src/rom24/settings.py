@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 # The game port. PYROM_PORT lets the differential harness (wave 4 Task 8)
 # start the port on a free port.
 PORT = int(os.environ.get("PYROM_PORT", "1337"))
-WIZLOCK = False
+WIZLOCK: bool = False
 NEWLOCK: bool = False
 ENCRYPT_PASSWORD = True
 LOGALL: bool = False

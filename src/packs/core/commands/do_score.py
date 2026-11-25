@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +12,11 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_score(ctx):
+
+def do_score(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # Stock act_info.c 1407-1412 on the game clock (current_time). get_age
@@ -25,7 +31,7 @@ def do_score(ctx):
             # they are. A switched immortal's ch is the mob, whose name
             # `string` can set.
             terminal.as_typed(ch.name),
-            "" if ch.is_npc() else terminal.as_typed(ch.title),
+            "" if ch.is_npc() else terminal.as_typed(cast("Pc", ch).title),  # Pc: is_npc() on the line (see Living.is_npc)
             ch.level,
             17 + game_utils.c_div(played + merc.current_time - logon, 72000),
             game_utils.c_div(played + (merc.current_time - logon), 3600),
@@ -39,7 +45,7 @@ def do_score(ctx):
         % (
             ch.race.name,
             "sexless" if ch.sex == 0 else "male" if ch.sex == 1 else "female",
-            "mobile" if ch.is_npc() else ch.guild.name,
+            "mobile" if ch.is_npc() else ch.guild.name,  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         )
     )
     ch.send(
@@ -84,14 +90,14 @@ def do_score(ctx):
     if not ch.is_npc() and ch.level < merc.LEVEL_HERO:
         ch.send(
             "You need %d exp to level.\n"
-            % ((ch.level + 1) * ch.exp_per_level(ch.points) - ch.exp)
+            % ((ch.level + 1) * ch.exp_per_level(cast("Pc", ch).points) - ch.exp)  # Pc: not is_npc() above (see Living.is_npc)
         )
     ch.send("Wimpy set to %d hit points.\n" % ch.wimpy)
-    if not ch.is_npc() and ch.condition[merc.COND_DRUNK] > 10:
+    if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_DRUNK] > 10:  # Pc: is_npc() on the line (see Living.is_npc)
         ch.send("You are drunk.\n")
-    if not ch.is_npc() and ch.condition[merc.COND_THIRST] == 0:
+    if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_THIRST] == 0:  # Pc: is_npc() on the line (see Living.is_npc)
         ch.send("You are thirsty.\n")
-    if not ch.is_npc() and ch.condition[merc.COND_HUNGER] == 0:
+    if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_HUNGER] == 0:  # Pc: is_npc() on the line (see Living.is_npc)
         ch.send("You are hungry.\n")
 
     if ch.position == merc.POS_DEAD:

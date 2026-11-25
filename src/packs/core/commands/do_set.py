@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,7 +11,7 @@ from rom24 import game_utils
 from rom24 import state_checks
 
 
-def do_rset(ctx):
+def do_rset(ctx: api.CommandCtx) -> None:
     """Stock act_wiz.c do_rset (3976-4041). Stock has no "rset" command
     word: only do_set reaches it, so it is not registered."""
     ch = ctx.ch
@@ -53,7 +55,7 @@ def do_rset(ctx):
 
 
 # RT set replaces sset, mset, oset, and rset
-def do_set(ctx):
+def do_set(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

@@ -3,11 +3,18 @@
 Demonstrates output (act) plus the ctx.engine escape hatch (prog firing +
 room-people iteration are not yet first-class ctx helpers).
 """
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
 
 
 @api.command("say", pos=api.POS_RESTING, level=0, aliases=("'",))
-def do_say(ctx):
+def do_say(ctx: api.CommandCtx) -> None:
     if not ctx.arg:
         ctx.send("Say what?")
         return
@@ -21,4 +28,4 @@ def do_say(ctx):
         for vch_id in room.people[:]:
             vch = ctx.engine.instance.characters.get(vch_id)
             if vch is not None and vch is not ctx.ch and vch.is_npc():
-                ctx.engine.prog_triggers.fire_speech(vch, ctx.ch, ctx.arg, room)
+                ctx.engine.prog_triggers.fire_speech(cast("Npc", vch), ctx.ch, ctx.arg, room)  # Npc: is_npc() above (see Living.is_npc)

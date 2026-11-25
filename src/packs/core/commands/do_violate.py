@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 from rom24 import handler_game
 
@@ -12,8 +15,12 @@ from rom24 import game_utils
 from rom24 import instance
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
 
-def do_violate(ctx):
+
+def do_violate(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
@@ -29,24 +36,24 @@ def do_violate(ctx):
     if ch.fighting:
         fight.stop_fighting(ch, True)
 
-    for rch_id in ch.in_room.people[:]:
+    for rch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a violator in no room raises AttributeError here, as before: stock do_violate (act_wiz.c 1006) walks the NULL in_room's people
         rch = instance.characters[rch_id]
         if rch.trust >= ch.invis_level:
             # Stock act_wiz.c tests ch->pcdata != NULL: a PC's own bamfout,
             # never an NPC's (NPCs have no pcdata). Same fix as do_goto.py.
-            if not ch.is_npc() and ch.bamfout:
-                handler_game.act("$t", ch, ch.bamfout, rch, merc.TO_VICT)
+            if not ch.is_npc() and cast("Pc", ch).bamfout:  # Pc: is_npc() on the line (see Living.is_npc)
+                handler_game.act("$t", ch, cast("Pc", ch).bamfout, rch, merc.TO_VICT)  # Pc: not is_npc() above (see Living.is_npc)
             else:
                 handler_game.act(
                     "$n leaves in a swirling mist.", ch, None, rch, merc.TO_VICT
                 )
-    location.put(ch.in_room.get(ch))
+    location.put(cast("Room", ch.in_room).get(ch))  # Room: the people loop above read ch.in_room, which raises AttributeError for None
 
-    for rch_id in ch.in_room.people[:]:
+    for rch_id in cast("Room", ch.in_room).people[:]:  # Room: location.put above moved ch into location, a Room
         rch = instance.characters[rch_id]
         if rch.trust >= ch.invis_level:
-            if not ch.is_npc() and ch.bamfin:
-                handler_game.act("$t", ch, ch.bamfin, rch, merc.TO_VICT)
+            if not ch.is_npc() and cast("Pc", ch).bamfin:  # Pc: is_npc() on the line (see Living.is_npc)
+                handler_game.act("$t", ch, cast("Pc", ch).bamfin, rch, merc.TO_VICT)  # Pc: not is_npc() above (see Living.is_npc)
             else:
                 handler_game.act(
                     "$n appears in a swirling mist.", ch, None, rch, merc.TO_VICT

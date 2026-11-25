@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 import time
 
@@ -38,7 +40,7 @@ month_name = [
     "the Great Evil",
 ]
 
-def do_time(ctx):
+def do_time(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     day = handler_game.time_info.day + 1

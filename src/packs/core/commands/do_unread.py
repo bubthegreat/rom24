@@ -3,12 +3,13 @@
 Order matches stock exactly: news, changes, note, idea, then penalty (only
 shown, and only counted, for ANGEL (L7) and above).
 """
+from __future__ import annotations
 from rom24 import api
 from rom24 import merc
 from rom24 import notes
 
 
-def do_unread(ctx):
+def do_unread(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     if ch.is_npc():
         return

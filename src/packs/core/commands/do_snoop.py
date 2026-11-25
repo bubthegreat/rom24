@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,8 +13,11 @@ from rom24 import handler_game
 from rom24 import state_checks
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
-def do_snoop(ctx):
+
+def do_snoop(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -43,9 +49,9 @@ def do_snoop(ctx):
         ch.send("Busy already.\n")
         return
     if (
-        not ch.is_room_owner(victim.in_room)
+        not ch.is_room_owner(cast("Room", victim.in_room))  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room)
         and ch.in_room != victim.in_room
-        and victim.in_room.is_private()
+        and cast("Room", victim.in_room).is_private()  # Room: as above
         and not state_checks.IS_TRUSTED(ch, merc.MAX_LEVEL)
     ):
         ch.send("That character is in a private room.\n")

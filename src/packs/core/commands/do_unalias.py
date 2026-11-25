@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -7,8 +10,11 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_unalias(ctx):
+
+def do_unalias(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not ch.desc:
@@ -26,10 +32,10 @@ def do_unalias(ctx):
         return
 
     # Stock alias.c 229-251: rch's aliases (the original while switched).
-    if arg not in rch.alias:
+    if arg not in cast("Pc", rch).alias:  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         ch.send("No alias of that name to remove.\n\r")
         return
-    del rch.alias[arg]
+    del cast("Pc", rch).alias[arg]  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     ch.send("Alias removed.\n")
     return
 

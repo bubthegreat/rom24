@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +12,11 @@ from rom24 import const
 from rom24 import interp
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
+
 # RT spells and skills show the players spells (or skills)
-def do_spells(ctx):
+def do_spells(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     fAll = False
@@ -57,17 +63,17 @@ def do_spells(ctx):
     spell_list = {}
     spell_column = {}
     for sn, skill in const.skill_table.items():
-        level = skill.skill_level[ch.guild.name]
+        level = skill.skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         if (
             level < merc.LEVEL_HERO + 1
             and (fAll or level <= ch.level)
             and level >= min_lev
             and level <= max_lev
             and skill.spell_fun is not None
-            and ch.learned.get(sn, 0) > 0
+            and cast("Pc", ch).learned.get(sn, 0) > 0  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         ):
             found = True
-            level = skill.skill_level[ch.guild.name]
+            level = skill.skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             if ch.level < level:
                 buf = "%-18s n/a      " % skill.name  # stock skills.c 330
             else:
