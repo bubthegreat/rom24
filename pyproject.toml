@@ -367,31 +367,20 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/rom24/area_convert.py" = ["ANN"]
 "src/rom24/area_loader_json.py" = ["ANN"]
 "src/rom24/auth.py" = ["ANN"]
-"src/rom24/ban.py" = ["ANN"]
 "src/rom24/boundary.py" = ["ANN"]
 "src/rom24/comm.py" = ["ANN"]
 "src/rom24/database/read/read_tables.py" = ["ANN"]
 "src/rom24/database/tracker.py" = ["ANN"]
 "src/rom24/database/write/write_tables.py" = ["ANN"]
 "src/rom24/db.py" = ["ANN"]
-"src/rom24/fight.py" = ["ANN"]
-"src/rom24/handler_game.py" = ["ANN"]
-"src/rom24/handler_magic.py" = ["ANN"]
 "src/rom24/lifecycle.py" = ["ANN"]
 "src/rom24/miniboa/asyncio.py" = ["ANN"]
 "src/rom24/miniboa/telnet.py" = ["ANN"]
 "src/rom24/miniboa/terminal.py" = ["ANN"]
-"src/rom24/music.py" = ["ANN"]
 "src/rom24/nanny.py" = ["ANN"]
-"src/rom24/notes.py" = ["ANN"]
 "src/rom24/notify.py" = ["ANN"]
-"src/rom24/pet_persist.py" = ["ANN"]
 "src/rom24/pyom.py" = ["ANN"]
-"src/rom24/save.py" = ["ANN"]
-"src/rom24/shop_utils.py" = ["ANN"]
-"src/rom24/special.py" = ["ANN"]
 "src/rom24/uait/legacy_loads.py" = ["ANN"]
-"src/rom24/update.py" = ["ANN"]
 "tools/difftest/__main__.py" = ["ANN"]
 "tools/difftest/allowlist.py" = ["ANN"]
 "tools/difftest/client.py" = ["ANN"]
@@ -833,31 +822,20 @@ include = [
     "src/rom24/area_convert.py",
     "src/rom24/area_loader_json.py",
     "src/rom24/auth.py",
-    "src/rom24/ban.py",
     "src/rom24/boundary.py",
     "src/rom24/comm.py",
     "src/rom24/database/read/read_tables.py",
     "src/rom24/database/tracker.py",
     "src/rom24/database/write/write_tables.py",
     "src/rom24/db.py",
-    "src/rom24/fight.py",
-    "src/rom24/handler_game.py",
-    "src/rom24/handler_magic.py",
     "src/rom24/lifecycle.py",
     "src/rom24/miniboa/asyncio.py",
     "src/rom24/miniboa/telnet.py",
     "src/rom24/miniboa/terminal.py",
-    "src/rom24/music.py",
     "src/rom24/nanny.py",
-    "src/rom24/notes.py",
     "src/rom24/notify.py",
-    "src/rom24/pet_persist.py",
     "src/rom24/pyom.py",
-    "src/rom24/save.py",
-    "src/rom24/shop_utils.py",
-    "src/rom24/special.py",
     "src/rom24/uait/legacy_loads.py",
-    "src/rom24/update.py",
 ]
 [tool.ty.overrides.rules]
 # The 13 rules the pre-wave-7 config ignored.

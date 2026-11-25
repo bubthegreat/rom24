@@ -40,8 +40,12 @@ written atomically (a temp file, then ``os.replace`` over the real file).
 Only permanent bans are written (stock ``save_bans``); the file is removed
 when none are left.
 """
+
+from __future__ import annotations
+
 import logging
 import os
+from typing import TYPE_CHECKING, Any, Self
 
 logger = logging.getLogger(__name__)
 
@@ -51,30 +55,39 @@ from rom24 import merc
 from rom24 import settings
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from rom24.living import Living
+
 BAN_ALL = "all"
 BAN_NEWBIES = "newbies"
 BAN_PERMIT = "permit"
 
 # In-memory ban list (stock ban_list), newest-first (stock prepends).
-ban_list = []
+ban_list: list[Ban] = []
 
 
 class Ban:
     """One banned site (stock BAN_DATA)."""
 
-    def __init__(self, name, level, flags=None):
+    name: str
+    level: int
+    flags: set[str]
+
+    def __init__(self, name: str, level: int, flags: Iterable[str] | None = None) -> None:
         self.name = name
         self.level = level
         self.flags = set(flags) if flags else set()
 
-    def to_dict(self):
+    def to_dict(self) -> dict[str, str | int | list[str]]:
         return {"name": self.name, "level": self.level, "flags": sorted(self.flags)}
 
     @classmethod
-    def from_dict(cls, data):
+    def from_dict(cls, data: dict[str, Any]) -> Self:
         return cls(data.get("name", ""), data.get("level", 0), data.get("flags", []))
 
-    def matches(self, site):
+    def matches(self, site: str | None) -> bool:
         """Does this ban's site pattern match `site`? (check_ban's test,
         with the stock matching bugs fixed: see the module docstring.)"""
         host = (site or "").lower()
@@ -90,13 +103,13 @@ class Ban:
         return host == name
 
 
-def _bans_path():
+def _bans_path() -> str:
     # Read settings.SYSTEM_DIR at call time (not import time) so a test's
     # monkeypatch of it takes effect.
     return os.path.join(settings.SYSTEM_DIR, "bans.json")
 
 
-def load_bans():
+def load_bans() -> None:
     """Stock load_bans. Only permanent bans were ever written, so every
     ban this loads is permanent; temporary bans are lost at reboot
     (stock)."""
@@ -107,7 +120,7 @@ def load_bans():
     ban_list.extend(Ban.from_dict(entry) for entry in raw)
 
 
-def save_bans():
+def save_bans() -> None:
     """Stock save_bans: only permanent bans are written. The file is
     removed when none are left."""
     permanent = [b for b in ban_list if "permanent" in b.flags]
@@ -121,7 +134,7 @@ def save_bans():
     atomic_file.write_json(path, [b.to_dict() for b in permanent])
 
 
-def check_ban(site, ban_type):
+def check_ban(site: str | None, ban_type: str) -> bool:
     """Stock check_ban, with its two matching bugs fixed (see the module
     docstring): an exact ban (no wildcard) matches the host exactly, and a
     `*name*` ban (both wildcards) matches when the host contains the
@@ -129,7 +142,7 @@ def check_ban(site, ban_type):
     return any(ban_type in ban.flags and ban.matches(site) for ban in ban_list)
 
 
-def _ban_type_from_arg(arg):
+def _ban_type_from_arg(arg: str) -> str | None:
     """Stock ban_site: an empty arg2, or one that is a (str_prefix)
     abbreviation of "all", selects BAN_ALL. Otherwise an abbreviation of
     "newbies" or "permit" selects that type. Anything else is rejected."""
@@ -142,7 +155,7 @@ def _ban_type_from_arg(arg):
     return None
 
 
-def list_bans():
+def list_bans() -> str:
     """Stock ban_site's listing (`ban` with no argument), built in a
     BUFFER (ban.c 155), one add a line (157, 170)."""
     out = game_utils.Buffer()
@@ -169,7 +182,7 @@ def list_bans():
     return out.string
 
 
-def ban_site(ch, argument, perm):
+def ban_site(ch: Living, argument: str, perm: bool) -> None:
     """Stock ban_site (do_ban / do_permban share this, with `perm` set only
     for do_permban)."""
     argument, arg1 = game_utils.read_word(argument)
@@ -235,10 +248,10 @@ def ban_site(ch, argument, perm):
     _warn_shared_addresses(ch, new_ban)
 
 
-def _warn_shared_addresses(ch, new_ban):
+def _warn_shared_addresses(ch: Living, new_ban: Ban) -> None:
     """Port guard: warn when the new ban matches an address that two or
     more live connections share, as every player behind a proxy does."""
-    counts = {}
+    counts: dict[str, int] = {}
     for d in merc.descriptor_list:
         host = getattr(d, "host", None)
         if host:
@@ -248,7 +261,7 @@ def _warn_shared_addresses(ch, new_ban):
             ch.send("Warning: %d connections share that address (proxy?).\n" % count)
 
 
-def allow(ch, argument):
+def allow(ch: Living, argument: str) -> None:
     """Stock do_allow."""
     argument, arg = game_utils.read_word(argument)
     if not arg:

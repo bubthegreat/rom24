@@ -1,6 +1,9 @@
+from __future__ import annotations
+
 import os
 import time
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -19,20 +22,28 @@ from rom24 import instance
 from rom24 import boundary
 from rom24 import music
 
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from rom24.handler_game import AFFECT_DATA
+    from rom24.handler_npc import Npc, SpecFun
+    from rom24.handler_pc import Pc
+    from rom24.living import Descriptor, Living
+
 
 # Advancement stuff.
-def advance_level(ch, hide):
+def advance_level(ch: Pc, hide: bool) -> None:
     ch.last_level = game_utils.c_div(ch.played + (int)(merc.current_time - ch.logon), 3600)
 
     buf = "the %s" % (
-        const.title_table[ch.guild.name][ch.level][
+        const.title_table[ch.guild.name][ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             1 if ch.sex == merc.SEX_FEMALE else 0
         ]
     )
     game_utils.set_title(ch, buf)
 
     add_hp = const.con_app[ch.stat(merc.STAT_CON)].hitp + game_utils.number_range(
-        ch.guild.hp_min, ch.guild.hp_max
+        ch.guild.hp_min, ch.guild.hp_max  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     )
     # Stock number_range(2, (2*INT+WIS)/5) and number_range(1, (CON+DEX)/6):
     # for low stats, the computed upper bound can fall below the lower
@@ -41,7 +52,7 @@ def advance_level(ch, hide):
     add_mana = game_utils.number_range(
         2, game_utils.c_div(2 * ch.stat(merc.STAT_INT) + ch.stat(merc.STAT_WIS), 5)
     )
-    if not ch.guild.fMana:
+    if not ch.guild.fMana:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         add_mana = game_utils.c_div(add_mana, 2)
     add_move = game_utils.number_range(
         1, game_utils.c_div(ch.stat(merc.STAT_CON) + ch.stat(merc.STAT_DEX), 6)
@@ -80,12 +91,12 @@ def advance_level(ch, hide):
         )
 
 
-def gain_exp(ch, gain):
+def gain_exp(ch: Living, gain: int) -> None:
     if ch.is_npc() or ch.level >= merc.LEVEL_HERO:
         return
 
-    ch.exp = max(ch.exp_per_level(ch.points), ch.exp + gain)
-    while ch.level < merc.LEVEL_HERO and ch.exp >= ch.exp_per_level(ch.points) * (
+    ch.exp = max(ch.exp_per_level(cast("Pc", ch).points), ch.exp + gain)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+    while ch.level < merc.LEVEL_HERO and ch.exp >= ch.exp_per_level(cast("Pc", ch).points) * (  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         ch.level + 1
     ):
         ch.send("You raise a level!!  ")
@@ -95,13 +106,13 @@ def gain_exp(ch, gain):
         handler_game.wiznet(
             "$N has attained level %d!" % ch.level, ch, None, merc.WIZ_LEVELS, 0, 0
         )
-        advance_level(ch, False)
+        advance_level(cast("Pc", ch), False)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         # Stock update.c 136: save_char_obj never skips a save.
-        ch.save(force=True)
+        cast("Pc", ch).save(force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
 
 
 # * Regeneration stuff.
-def hit_gain(ch):
+def hit_gain(ch: Living) -> int:
     if not ch.in_room:
         return 0
 
@@ -120,13 +131,13 @@ def hit_gain(ch):
             gain = game_utils.c_div(gain, 2)
     else:
         gain = max(3, ch.stat(merc.STAT_CON) - 3 + game_utils.c_div(ch.level, 2))
-        gain += ch.guild.hp_max - 10
+        gain += ch.guild.hp_max - 10  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         number = game_utils.number_percent()
         if number < ch.get_skill("fast healing"):
             gain += game_utils.c_div(number * gain, 100)
             if ch.hit < ch.max_hit:
                 if ch.is_pc:
-                    ch.check_improve("fast healing", True, 8)
+                    cast("Pc", ch).check_improve("fast healing", True, 8)  # Pc: is_pc above (see Living.is_npc)
 
         if ch.position == merc.POS_SLEEPING:
             pass
@@ -137,17 +148,17 @@ def hit_gain(ch):
         else:
             gain = game_utils.c_div(gain, 4)
 
-        if not ch.condition[merc.COND_HUNGER]:
+        if not cast("Pc", ch).condition[merc.COND_HUNGER]:  # Pc: the else of is_npc() (see Living.is_npc)
             gain = game_utils.c_div(gain, 2)
 
-        if not ch.condition[merc.COND_THIRST]:
+        if not cast("Pc", ch).condition[merc.COND_THIRST]:  # Pc: the else of is_npc() (see Living.is_npc)
             gain = game_utils.c_div(gain, 2)
 
     gain = game_utils.c_div(gain * ch.in_room.heal_rate, 100)
 
     furniture = instance.items.get(ch.on) if ch.on else None
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
-        gain = game_utils.c_div(gain * furniture.value[3], 100)
+        gain = game_utils.c_div(gain * cast("int", furniture.value[3]), 100)  # furniture's value[3] is its heal bonus, a number
 
     if ch.is_affected(merc.AFF_POISON):
         gain = game_utils.c_div(gain, 4)
@@ -161,7 +172,7 @@ def hit_gain(ch):
     return int(min(gain, ch.max_hit - ch.hit))
 
 
-def mana_gain(ch):
+def mana_gain(ch: Living) -> int:
     if ch.in_room is None:
         return 0
 
@@ -182,9 +193,9 @@ def mana_gain(ch):
             gain += game_utils.c_div(number * gain, 100)
             if ch.mana < ch.max_mana:
                 if ch.is_pc:
-                    ch.check_improve("meditation", True, 8)
+                    cast("Pc", ch).check_improve("meditation", True, 8)  # Pc: is_pc above (see Living.is_npc)
 
-        if not ch.guild.fMana:
+        if not ch.guild.fMana:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             gain = game_utils.c_div(gain, 2)
         if ch.position == merc.POS_SLEEPING:
             pass
@@ -195,17 +206,17 @@ def mana_gain(ch):
         else:
             gain = game_utils.c_div(gain, 4)
 
-        if not ch.condition[merc.COND_HUNGER]:
+        if not cast("Pc", ch).condition[merc.COND_HUNGER]:  # Pc: the else of is_npc() (see Living.is_npc)
             gain = game_utils.c_div(gain, 2)
 
-        if not ch.condition[merc.COND_THIRST]:
+        if not cast("Pc", ch).condition[merc.COND_THIRST]:  # Pc: the else of is_npc() (see Living.is_npc)
             gain = game_utils.c_div(gain, 2)
 
     gain = game_utils.c_div(gain * ch.in_room.mana_rate, 100)
 
     furniture = instance.items.get(ch.on) if ch.on else None
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
-        gain = game_utils.c_div(gain * furniture.value[4], 100)
+        gain = game_utils.c_div(gain * cast("int", furniture.value[4]), 100)  # furniture's value[4] is its mana bonus, a number
 
     if ch.is_affected(merc.AFF_POISON):
         gain = game_utils.c_div(gain, 4)
@@ -219,7 +230,7 @@ def mana_gain(ch):
     return int(min(gain, ch.max_mana - ch.mana))
 
 
-def move_gain(ch):
+def move_gain(ch: Living) -> int:
     if not ch.in_room:
         return 0
 
@@ -233,17 +244,17 @@ def move_gain(ch):
         elif ch.position == merc.POS_RESTING:
             gain += game_utils.c_div(ch.stat(merc.STAT_DEX), 2)
 
-        if not ch.condition[merc.COND_HUNGER]:
+        if not cast("Pc", ch).condition[merc.COND_HUNGER]:  # Pc: the else of is_npc() (see Living.is_npc)
             gain = game_utils.c_div(gain, 2)
 
-        if not ch.condition[merc.COND_THIRST]:
+        if not cast("Pc", ch).condition[merc.COND_THIRST]:  # Pc: the else of is_npc() (see Living.is_npc)
             gain = game_utils.c_div(gain, 2)
 
     gain = game_utils.c_div(gain * ch.in_room.heal_rate, 100)
 
     furniture = instance.items.get(ch.on) if ch.on else None
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
-        gain = game_utils.c_div(gain * furniture.value[3], 100)
+        gain = game_utils.c_div(gain * cast("int", furniture.value[3]), 100)  # furniture's value[3] is its heal bonus, a number
 
     if ch.is_affected(merc.AFF_POISON):
         gain = game_utils.c_div(gain, 4)
@@ -257,16 +268,16 @@ def move_gain(ch):
     return int(min(gain, ch.max_move - ch.move))
 
 
-def gain_condition(ch, iCond, value):
+def gain_condition(ch: Living, iCond: int, value: int) -> None:
     if value == 0 or ch.is_npc() or ch.level >= merc.LEVEL_IMMORTAL:
         return
 
-    condition = ch.condition[iCond]
+    condition = cast("Pc", ch).condition[iCond]  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     if condition == -1:
         return
 
-    ch.condition[iCond] = max(0, min(condition + value, 48))
-    if ch.condition[iCond] == 0:
+    cast("Pc", ch).condition[iCond] = max(0, min(condition + value, 48))  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+    if cast("Pc", ch).condition[iCond] == 0:  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         if iCond == merc.COND_HUNGER:
             ch.send("You are hungry.\n")
         elif iCond == merc.COND_THIRST:
@@ -279,7 +290,7 @@ def gain_condition(ch, iCond, value):
 # * Mob autonomous action.
 # * This function takes 25% to 35% of ALL Merc cpu time.
 # * -- Furey
-def npc_update():
+def npc_update() -> None:
     from rom24 import prog_triggers
 
     # Examine all mobs. */
@@ -291,21 +302,24 @@ def npc_update():
                 continue
 
             # Random-tick progs fire each update for any mob that registered one.
-            prog_triggers.fire_random(npc)
+            prog_triggers.fire_random(cast("Npc", npc))  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
 
             # Mobs in areas with no players stay idle (ROM: area->empty).
             if npc.in_area.empty and not npc.act.is_set(merc.ACT_UPDATE_ALWAYS):  # ty: ignore[missing-union-attribute] a character in a room is in an area (each room's holder is its area); a None raises AttributeError, as before
                 continue
 
             # Examine call for special procedure */
-            if npc.spec_fun:
-                if npc.spec_fun(npc):
+            # A live mob holds its spec's function: create_mobile swaps the
+            # template's name for it (object_creator), and clone_mobile
+            # copies a live mob's.
+            if cast("Npc", npc).spec_fun:  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+                if cast("SpecFun", cast("Npc", npc).spec_fun)(cast("Npc", npc)):  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
                     continue
 
-            if npc.pShop:  # give him some gold */
-                if (npc.gold * 100 + npc.silver) < npc.wealth:
-                    npc.gold += game_utils.c_div(npc.wealth * game_utils.number_range(1, 20), 5000000)
-                    npc.silver += game_utils.c_div(npc.wealth * game_utils.number_range(1, 20), 50000)
+            if cast("Npc", npc).pShop:  # give him some gold */  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+                if (npc.gold * 100 + npc.silver) < cast("Npc", npc).wealth:  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+                    npc.gold += game_utils.c_div(cast("Npc", npc).wealth * game_utils.number_range(1, 20), 5000000)  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+                    npc.silver += game_utils.c_div(cast("Npc", npc).wealth * game_utils.number_range(1, 20), 50000)  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
 
             # That's all for sleeping / busy monster, and empty zones */
             if npc.position != merc.POS_STANDING:
@@ -370,7 +384,7 @@ def npc_update():
 
 #
 # * Update the weather.
-def weather_update():
+def weather_update() -> None:
     buf = ""
     handler_game.time_info.hour += 1
     if handler_game.time_info.hour == 5:
@@ -453,13 +467,17 @@ def weather_update():
 
         # Stock update.c 590-596: every playing descriptor's d->character,
         # so a switched immortal hears it through the mob it is in.
-        for d in list(merc.descriptor_list):
+        # Each descriptor on the list went through comm.init_descriptor,
+        # which sets the Descriptor fields. A playing descriptor's
+        # character is a Living: nanny's CharDummy lasts only until the
+        # password.
+        for d in cast("Iterable[Descriptor]", list(merc.descriptor_list)):
             char = d.character
             if (
                 d.is_connected(nanny.con_playing)
                 and char is not None
-                and state_checks.IS_OUTSIDE(char)
-                and state_checks.IS_AWAKE(char)
+                and state_checks.IS_OUTSIDE(cast("Living", char))
+                and state_checks.IS_AWAKE(cast("Living", char))
             ):
                 char.send(buf)
     return
@@ -468,7 +486,7 @@ def weather_update():
 save_number = 0
 
 
-def _tells_wear_off(affected, i):
+def _tells_wear_off(affected: list[AFFECT_DATA], i: int) -> bool:
     """Stock update.c 720-722 (char_update) and 876-878 (obj_update): the
     wear-off message for affected[i] goes out when `paf_next == NULL ||
     paf_next->type != paf->type || paf_next->duration > 0`. paf_next is
@@ -480,7 +498,7 @@ def _tells_wear_off(affected, i):
 
 #
 # * Update all chars, including mobs.
-def char_update():
+def char_update() -> None:
     # update save counter */
     global save_number
     save_number += 1
@@ -539,8 +557,9 @@ def char_update():
 
             if not ch.is_npc() and ch.level < merc.LEVEL_IMMORTAL:
                 item = ch.get_eq("light")
-                if item and item.item_type == merc.ITEM_LIGHT and item.value[2] > 0:  # ty: ignore[unsupported-operator] a light's value[2] is its hours, a number; a name raises TypeError, as before
-                    item.value[2] -= 1  # ty: ignore[unsupported-operator] a light's value[2] is its hours, a number; a name raises TypeError, as before
+                # The item-type test: a light's value[2] is its hours, a number.
+                if item and item.item_type == merc.ITEM_LIGHT and cast("int", item.value[2]) > 0:
+                    item.value[2] -= 1  # ty: ignore[unsupported-operator] a light's value[2] is its hours, a number; a name raises TypeError, as before (a cast cannot be the target of -=)
                     if item.value[2] == 0 and ch.in_room is not None:
                         ch.in_room.available_light -= 1
                         handler_game.act("$p goes out.", ch, item, None, merc.TO_ROOM)
@@ -548,7 +567,7 @@ def char_update():
                             "$p flickers and goes out.", ch, item, None, merc.TO_CHAR
                         )
                         item.extract()
-                    elif item.value[2] <= 5 and ch.in_room:  # ty: ignore[unsupported-operator] a light's value[2] is its hours, a number; a name raises TypeError, as before
+                    elif cast("int", item.value[2]) <= 5 and ch.in_room:
                         handler_game.act("$p flickers.", ch, item, None, merc.TO_CHAR)
 
                 if ch.is_immortal():
@@ -565,7 +584,7 @@ def char_update():
                         ch.send("You disappear into the void.\n")
                         # Stock update.c 694-695: save_char_obj never skips.
                         if ch.level > 1:
-                            ch.save(force=True)
+                            cast("Pc", ch).save(force=True)  # Pc: the is_npc() test above (see Living.is_npc)
                         limbo_id = instance.instances_by_room[merc.ROOM_VNUM_LIMBO][0]
                         limbo = instance.rooms[limbo_id]
                         ch.in_room.get(ch)
@@ -590,9 +609,9 @@ def char_update():
                     if (
                         _tells_wear_off(affected, i)
                         and paf.type
-                        and const.skill_table[paf.type].msg_off
+                        and const.skill_table[paf.type].msg_off  # ty: ignore[invalid-argument-type] a character's affect holds a spell name (the port's affect types are names; -1 is only an object's apply type); an int raises KeyError, as before
                     ):
-                        ch.send(const.skill_table[paf.type].msg_off + "\n")
+                        ch.send(const.skill_table[paf.type].msg_off + "\n")  # ty: ignore[invalid-argument-type] a character's affect holds a spell name (the port's affect types are names; -1 is only an object's apply type); an int raises KeyError, as before
 
                     ch.affect_remove(paf)
                     #
@@ -614,7 +633,7 @@ def char_update():
                 )
                 ch.send("You writhe in agony from the plague.\n")
                 af = next((a for a in ch.affected if a.type == "plague"), None)
-                if not af:  # ty: ignore[redundant-condition] AFFECT_DATA.type reads as int until Row 12 declares it (it holds a spell name), so ty reads the match above as never true
+                if not af:
                     ch.affected_by.rem_bit(merc.AFF_PLAGUE)
                     continue
                 if af.level == 1:
@@ -680,7 +699,7 @@ def char_update():
             continue
         with boundary.guard("autosave", entity=ch, trips=False):
             if not ch.is_npc() and ch.desc and ch.desc.fileno % 30 == save_number:
-                ch.save(force=True)
+                cast("Pc", ch).save(force=True)  # Pc: not is_npc() above (see Living.is_npc)
         if ch is ch_quit:
             with boundary.guard("autoquit", entity=ch, trips=False):
                 ch.do_quit("")
@@ -690,7 +709,7 @@ def char_update():
     # This function is performance sensitive.
 
 
-def item_update():
+def item_update() -> None:
     # Stock update.c 855-860: object_list, newest first (instance.items
     # reversed). extract_obj takes an object's contents out of object_list
     # with it, so the walk never reaches them: skip anything extracted
@@ -775,7 +794,7 @@ def item_update():
                 # and the object decays/extracts with nobody told.
                 pass
             elif item.in_living:
-                if state_checks.IS_NPC(item.in_living) and item.in_living.pShop:
+                if state_checks.IS_NPC(item.in_living) and cast("Npc", item.in_living).pShop:  # Npc: IS_NPC on the line (see Living.is_npc)
                     item.in_living.silver += game_utils.c_div(item.cost, 5)
                 else:
                     handler_game.act(
@@ -848,7 +867,7 @@ def item_update():
 # *
 # * -- Furey
 # */
-def aggr_update():
+def aggr_update() -> None:
     # A kill below can extract characters (a dead owner's pet), so walk a copy.
     # Stock update.c 1013: char_list, newest first (instance.characters
     # reversed).
@@ -904,7 +923,7 @@ def aggr_update():
                 fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
 
 
-def instance_number_save():
+def instance_number_save() -> None:
     if instance.max_instance_id > instance.previous_max_instance_id:
         instance.previous_max_instance_id = instance.max_instance_id
         instance_num_file = os.path.join(
@@ -931,7 +950,7 @@ pulse_point = 0
 pulse_music = 0
 
 
-def update_handler():
+def update_handler() -> None:
     """Run pulse_once() once for each pulse due by the pulse clock
     (get_precise_time).
 
@@ -949,7 +968,7 @@ def update_handler():
         pulse_once()
 
 
-def pulse_once():
+def pulse_once() -> None:
     """Stock update.c update_handler (1081-1127): one pulse of the
     autonomous updates, each subsystem behind its own boundary guard.
 
@@ -1004,7 +1023,7 @@ def pulse_once():
         aggr_update()
 
 
-def get_precise_time():
+def get_precise_time() -> int:
     """The pulse clock, in milliseconds: time.monotonic, so a system clock
     stepped back cannot stall the pulse (final review Minor 4). Stock
     times its pulse sleep with gettimeofday (comm.c game_loop_unix

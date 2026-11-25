@@ -1,6 +1,9 @@
+from __future__ import annotations
+
 __author__ = "syn"
 
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,6 +13,12 @@ from rom24 import state_checks
 from rom24 import game_utils
 from rom24 import instance
 from rom24 import const
+
+if TYPE_CHECKING:
+    from rom24.const import SpellFun
+    from rom24.handler_item import Items
+    from rom24.handler_pc import Pc
+    from rom24.living import Living
 
 # Stock magic.c say_spell syl_table, in stock order (the first entry that
 # prefixes the rest of the name wins).
@@ -47,7 +56,7 @@ _SYL_TABLE = (
 )
 
 
-def _incantation(name):
+def _incantation(name: str) -> str:
     """Stock say_spell: walk the name left to right. At each point append
     the `new` of the first syl_table entry whose `old` prefixes the rest
     (str_prefix ignores case) and skip that `old`. A character no entry
@@ -67,7 +76,7 @@ def _incantation(name):
 
 
 # Magic functions
-def say_spell(ch, spell):
+def say_spell(ch: Living, spell: const.skill_type) -> None:
     incantation = _incantation(spell.name)
 
     buf = "$n utters the words, '%s'." % incantation
@@ -80,14 +89,14 @@ def say_spell(ch, spell):
     # (mage); match that for an NPC caster or listener (e.g. a switched mob).
     mage = const.guild_table["mage"]
     ch_class = mage if ch.is_npc() else ch.guild
-    for rch_id in ch.in_room.people[:]:
+    for rch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock say_spell (magic.c 200) walks the NULL in_room's people
         rch = instance.characters[rch_id]
         rch_class = mage if rch.is_npc() else rch.guild
         send = buf2 if (not rch.is_npc() and ch_class == rch_class) else buf
         handler_game.act(send, ch, None, rch, merc.TO_VICT)
 
 
-def saves_spell(level, victim, dam_type):
+def saves_spell(level: int, victim: Living, dam_type: int) -> bool:
     save = 50 + (victim.level - level) * 5 - victim.saving_throw * 2
     if victim.is_affected(merc.AFF_BERSERK):
         save += game_utils.c_div(victim.level, 2)
@@ -100,7 +109,7 @@ def saves_spell(level, victim, dam_type):
     elif immunity == merc.IS_VULNERABLE:
         save -= 2
 
-    if not victim.is_npc() and victim.guild.fMana:
+    if not victim.is_npc() and victim.guild.fMana:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         # save can be negative (high saving_throw bonus, big level gap);
         # c_div matches stock's truncating `/`. The max(5, ...) clamp just
         # below absorbs the floor-vs-truncate difference for any negative
@@ -112,7 +121,7 @@ def saves_spell(level, victim, dam_type):
     return game_utils.number_percent() < save
 
 
-def saves_dispel(dis_level, spell_level, duration):
+def saves_dispel(dis_level: int, spell_level: int, duration: int) -> bool:
     if duration == -1:
         spell_level += 5
         # very hard to dispel permanent effects */
@@ -122,7 +131,7 @@ def saves_dispel(dis_level, spell_level, duration):
     return game_utils.number_percent() < save
 
 
-def check_dispel(dis_level, victim, sn):
+def check_dispel(dis_level: int, victim: Living, sn: str) -> bool:
     from rom24.const import skill_table
 
     if state_checks.is_affected(victim, sn):
@@ -142,13 +151,13 @@ target_name: str = ""
 fLogAll = False
 
 # for finding mana costs -- temporary version */
-def mana_cost(ch, min_mana, level):
+def mana_cost(ch: Living, min_mana: int, level: int) -> int:
     if ch.level + 2 == level:
         return 1000
     return max(min_mana, game_utils.c_div(100, 2 + ch.level - level))
 
 
-def skill_lookup(name):
+def skill_lookup(name: str | None) -> str | None:
     # * Prefix-match a skill/spell name against const.skill_table (stock
     # * skill_lookup); returns the canonical name, or None if nothing matches.
     from rom24.const import skill_table
@@ -162,7 +171,7 @@ def skill_lookup(name):
     return None
 
 
-def find_spell(ch, name):
+def find_spell(ch: Living, name: str) -> const.skill_type | None:
     # * finds a spell the character can cast if possible */
     from rom24.const import skill_table
 
@@ -174,13 +183,16 @@ def find_spell(ch, name):
             if found == None:
                 found = sn
             # Stock: ch->pcdata->learned[sn] > 0 (an sset to 0 is skipped).
-            if ch.level >= sn.skill_level[ch.guild.name] and ch.learned.get(key, 0) > 0:
+            if (
+                ch.level >= sn.skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                and cast("Pc", ch).learned.get(key, 0) > 0  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+            ):
                 return sn
     return found
 
 
 # Cast spells at targets using a magical object.
-def obj_cast_spell(sn, level, ch, victim, obj):
+def obj_cast_spell(sn: str, level: int, ch: Living, victim: Living | None, obj: Items | None) -> None:
     from rom24 import const
     from rom24 import fight
 
@@ -202,7 +214,11 @@ def obj_cast_spell(sn, level, ch, victim, obj):
     skill = const.skill_table[sn]
     from rom24 import magic
 
-    spell_fun = skill.spell_fun or magic.spell_null
+    # The test above returned for SPELL_FUN_NULL, and "or" swaps
+    # spell_null's None for magic.spell_null. The "NULL" string is only
+    # inside read_tables, which swaps it out at boot (const
+    # resolve_null_spell_funs), before any object is used.
+    spell_fun = cast("SpellFun", skill.spell_fun or magic.spell_null)
     if skill.target == merc.TAR_IGNORE:
         vo = None
     elif skill.target == merc.TAR_CHAR_OFFENSIVE:
@@ -267,9 +283,9 @@ def obj_cast_spell(sn, level, ch, victim, obj):
             or (skill.target == merc.TAR_OBJ_CHAR_OFF and target == merc.TARGET_CHAR)
         )
         and victim != ch
-        and victim.master != ch.instance_id
+        and cast("Living", victim).master != ch.instance_id  # each of these two targets set victim above, or returned
     ):
-        for vch_id in ch.in_room.people[:]:
+        for vch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock obj_cast_spell (magic.c 704) walks the NULL in_room's people
             vch = instance.characters.get(vch_id)
             if vch is None:  # extracted earlier in this loop
                 continue

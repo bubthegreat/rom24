@@ -209,7 +209,7 @@ def create_mobile(npc_template: Npc) -> Npc:
         # let's get some spell action */
         if npc.is_affected(merc.AFF_SANCTUARY):
             af.where = merc.TO_AFFECTS
-            af.type = "sanctuary"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
+            af.type = "sanctuary"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_NONE
@@ -219,7 +219,7 @@ def create_mobile(npc_template: Npc) -> Npc:
 
         if npc.is_affected(merc.AFF_HASTE):
             af.where = merc.TO_AFFECTS
-            af.type = "haste"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
+            af.type = "haste"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_DEX
@@ -229,7 +229,7 @@ def create_mobile(npc_template: Npc) -> Npc:
 
         if npc.is_affected(merc.AFF_PROTECT_EVIL):
             af.where = merc.TO_AFFECTS
-            af.type = "protection evil"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
+            af.type = "protection evil"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_SAVES
@@ -239,7 +239,7 @@ def create_mobile(npc_template: Npc) -> Npc:
 
         if npc.is_affected(merc.AFF_PROTECT_GOOD):
             af.where = merc.TO_AFFECTS
-            af.type = "protection good"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
+            af.type = "protection good"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_SAVES

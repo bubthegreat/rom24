@@ -161,19 +161,19 @@ class BaseCtx:
         dam_type: int = merc.DAM_NONE,
         show: bool = True,
     ) -> bool:
-        return fight.damage(self.ch, victim, amount, dt, dam_type, show)  # ty: ignore[unsound-return] fight.py is not annotated yet (Row 12); damage returns True or False on every path
+        return fight.damage(self.ch, victim, amount, dt, dam_type, show)
 
     def multi_hit(self, victim: Living, dt: str | int = merc.TYPE_UNDEFINED) -> None:
-        return fight.multi_hit(self.ch, victim, dt)  # ty: ignore[unsound-return] fight.py is not annotated yet (Row 12); multi_hit returns None on every path
+        return fight.multi_hit(self.ch, victim, dt)
 
     def kill(self, victim: Living) -> None:
-        return fight.multi_hit(self.ch, victim, merc.TYPE_UNDEFINED)  # ty: ignore[unsound-return] fight.py is not annotated yet (Row 12); multi_hit returns None on every path
+        return fight.multi_hit(self.ch, victim, merc.TYPE_UNDEFINED)
 
     def is_safe(self, victim: Living) -> bool:
-        return fight.is_safe(self.ch, victim)  # ty: ignore[unsound-return] fight.py is not annotated yet (Row 12); is_safe returns True or False on every path
+        return fight.is_safe(self.ch, victim)
 
     def check_killer(self, victim: Living) -> None:
-        return fight.check_killer(self.ch, victim)  # ty: ignore[unsound-return] fight.py is not annotated yet (Row 12); check_killer returns None on every path
+        return fight.check_killer(self.ch, victim)
 
     # --- skills ---
     def skill(self, name: str) -> int:

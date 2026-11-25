@@ -25,8 +25,12 @@ both the "strip one name" and the "delete the whole note" branches.
 ``note forward`` (not part of stock 2.4b6; a KBK pack feature) is out of
 scope here, left for a later pack.
 """
+
+from __future__ import annotations
+
 import logging
 import os
+from typing import TYPE_CHECKING, Any, Self
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +38,9 @@ from rom24 import atomic_file
 from rom24 import game_utils
 from rom24 import merc
 from rom24 import settings
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 NOTE_NOTE = "note"
 NOTE_IDEA = "idea"
@@ -65,13 +72,30 @@ _LAST_READ_ATTR = {
 }
 
 # In-memory board state: type -> list[Note], oldest first (append order).
-boards = {t: [] for t in ALL_TYPES}
+boards: dict[str, list[Note]] = {t: [] for t in ALL_TYPES}
 
 
 class Note:
     """One note/idea/penalty/news/changes entry."""
 
-    def __init__(self, type, sender="", date="", date_stamp=0, to_list="", subject="", text=""):
+    type: str
+    sender: str
+    date: str
+    date_stamp: int
+    to_list: str
+    subject: str
+    text: str
+
+    def __init__(
+        self,
+        type: str,
+        sender: str = "",
+        date: str = "",
+        date_stamp: int = 0,
+        to_list: str = "",
+        subject: str = "",
+        text: str = "",
+    ) -> None:
         self.type = type
         self.sender = sender
         self.date = date
@@ -80,7 +104,7 @@ class Note:
         self.subject = subject
         self.text = text
 
-    def to_dict(self):
+    def to_dict(self) -> dict[str, str | int]:
         return {
             "sender": self.sender,
             "date": self.date,
@@ -91,7 +115,7 @@ class Note:
         }
 
     @classmethod
-    def from_dict(cls, type, data):
+    def from_dict(cls, type: str, data: dict[str, Any]) -> Self:
         return cls(
             type,
             sender=data.get("sender", ""),
@@ -103,22 +127,22 @@ class Note:
         )
 
 
-def list_name(type):
+def list_name(type: str) -> str:
     return _BOARD_SPECS[type][2]
 
 
-def _board_dir():
+def _board_dir() -> str:
     # Read settings.SYSTEM_DIR at call time (not import time) so a test's
     # monkeypatch of it takes effect.
     return os.path.join(settings.SYSTEM_DIR, "notes")
 
 
-def _board_path(type):
+def _board_path(type: str) -> str:
     filename, _, _ = _BOARD_SPECS[type]
     return os.path.join(_board_dir(), filename)
 
 
-def load_board(type):
+def load_board(type: str) -> None:
     """Load one board's JSON file into `boards[type]`, pruning expired notes.
 
     Expiry (stock load_thread's `free_time` check) is applied only here, at
@@ -137,22 +161,22 @@ def load_board(type):
     boards[type] = notes
 
 
-def load_notes():
+def load_notes() -> None:
     """Load all five boards, in stock boot_db order."""
     for type in ALL_TYPES:
         load_board(type)
 
 
-def save_board(type):
+def save_board(type: str) -> None:
     atomic_file.write_json(_board_path(type), [n.to_dict() for n in boards[type]])
 
 
-def append_note(note):
+def append_note(note: Note) -> None:
     boards[note.type].append(note)
     save_board(note.type)
 
 
-def is_note_to(ch, note):
+def is_note_to(ch: Living, note: Note) -> bool:
     """Stock note.c is_note_to: is `note` addressed to `ch`?"""
     if ch.name.lower() == note.sender.lower():
         return True
@@ -167,7 +191,7 @@ def is_note_to(ch, note):
     return False
 
 
-def hide_note(ch, note):
+def hide_note(ch: Living, note: Note) -> bool:
     """Stock note.c hide_note: should `note` be hidden from `ch` (already
     read, ch's own note, or not addressed to ch)?"""
     if ch.is_npc():
@@ -186,7 +210,7 @@ def hide_note(ch, note):
     return False
 
 
-def update_read(ch, note):
+def update_read(ch: Living, note: Note) -> None:
     """Stock note.c update_read: advance ch's last-read stamp for this board."""
     if ch.is_npc():
         return
@@ -194,17 +218,17 @@ def update_read(ch, note):
     setattr(ch, attr, max(getattr(ch, attr), note.date_stamp))
 
 
-def catchup(ch, type):
+def catchup(ch: Living, type: str) -> None:
     """Stock note.c catchup: set ch's last-read stamp for this board to now."""
     setattr(ch, _LAST_READ_ATTR[type], merc.current_time)
 
 
-def count_spool(ch, type):
+def count_spool(ch: Living, type: str) -> int:
     """Stock note.c count_spool: how many notes on this board are unread?"""
     return sum(1 for note in boards[type] if not hide_note(ch, note))
 
 
-def note_remove(ch, note, delete):
+def note_remove(ch: Living, note: Note, delete: bool) -> None:
     """Stock note.c note_remove, with a documented fix: a recipient-only
     removal (delete=False, ch is not the sender) is persisted to disk, where
     stock forgets to save it (the name silently reappears after a reboot).
@@ -213,7 +237,7 @@ def note_remove(ch, note, delete):
         # Stock note.c 395-416 builds the new list from one_argument's
         # words, which it lowercases (and a quoted group is one word),
         # leaving out each word that is ch's name.
-        words = []
+        words: list[str] = []
         rest = note.to_list
         while rest:
             rest, word = game_utils.read_word(rest)

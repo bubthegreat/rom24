@@ -182,7 +182,7 @@ def cold_effect(vo: Target, level: int, dam: int, target: int) -> None:
                 "A chill sinks deep into your bones.", victim, None, None, merc.TO_CHAR
             )
             af.where = merc.TO_AFFECTS
-            af.type = "chill touch"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
+            af.type = "chill touch"
             af.level = level
             af.duration = 6
             af.location = merc.APPLY_STR
@@ -257,7 +257,7 @@ def fire_effect(vo: Target, level: int, dam: int, target: int) -> None:
             )
             af = handler_game.AFFECT_DATA()
             af.where = merc.TO_AFFECTS
-            af.type = "fire breath"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
+            af.type = "fire breath"
             af.level = level
             af.duration = game_utils.number_range(0, game_utils.c_div(level, 10))
             af.location = merc.APPLY_HITROLL
@@ -354,7 +354,7 @@ def poison_effect(vo: Target, level: int, dam: int, target: int) -> None:
             handler_game.act("$n looks very ill.", victim, None, None, merc.TO_ROOM)
 
             af.where = merc.TO_AFFECTS
-            af.type = "poison"  # ty: ignore[invalid-assignment] AFFECT_DATA.type reads as int (its 0 placeholder) until Row 12 declares it; it holds a skill name
+            af.type = "poison"
             af.level = level
             af.duration = game_utils.c_div(level, 2)
             af.location = merc.APPLY_STR

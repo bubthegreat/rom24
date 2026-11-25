@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 __author__ = "syn"
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -8,15 +11,21 @@ from rom24 import handler_game
 from rom24 import game_utils
 from rom24 import instance
 
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.living import Living
+    from rom24.world_classes import Shop
 
-def is_twin(a, b):
+
+def is_twin(a: Items, b: Items) -> bool:
     """Stock's test for two copies of one stock item: the same index
     (pIndexData, here the vnum) and `!str_cmp(short_descr)` (any case)."""
     return a.vnum == b.vnum and a.short_descr.lower() == b.short_descr.lower()
 
 
 # get an object from a shopkeeper's list */
-def get_obj_keeper(ch, keeper, argument):
+def get_obj_keeper(ch: Living, keeper: Living, argument: str) -> Items | None:
     # Stock act_obj.c get_obj_keeper (2420-2448): count visible, unworn
     # name matches in the keeper's list; after each match, skip the twins
     # that follow it, so "2.x" is the next different x.
@@ -45,7 +54,7 @@ def get_obj_keeper(ch, keeper, argument):
 
 
 # insert an object at the right spot for the keeper */
-def obj_to_keeper(item, ch):
+def obj_to_keeper(item: Items, ch: Living) -> None:
     # Stock act_obj.c obj_to_keeper (2378-2417): ``item`` has already left
     # the seller. The first twin the keeper carries sets its cost, and the
     # item is linked in right after that twin (at the head of the list if
@@ -63,25 +72,25 @@ def obj_to_keeper(item, ch):
             break
     ch.put(item)
     if twin is not None:
-        ch.inventory.remove(item.instance_id)
-        ch.inventory.insert(ch.inventory.index(twin.instance_id) + 1, item.instance_id)
+        ch.inventory.remove(item.instance_id)  # ty: ignore[invalid-argument-type] a live object has an id; only a template has None, and no template is sold
+        ch.inventory.insert(ch.inventory.index(twin.instance_id) + 1, item.instance_id)  # ty: ignore[invalid-argument-type] live objects have ids; only a template has None, and no template is sold or carried
 
 
-def get_cost(keeper, item, fBuy):
+def get_cost(keeper: Npc, item: Items | None, fBuy: bool) -> int:
     if not item or not instance.npc_templates[keeper.vnum].pShop:
         return 0
-    pShop = instance.npc_templates[keeper.vnum].pShop
+    pShop = cast("Shop", instance.npc_templates[keeper.vnum].pShop)  # the test above returned 0 for None
     if fBuy:
-        cost = game_utils.c_div(item.cost * pShop.profit_buy, 100)  # ty: ignore[missing-union-attribute] pShop is a Shop here: the test above returned 0 for None
+        cost = game_utils.c_div(item.cost * pShop.profit_buy, 100)
     else:
         cost = 0
         # buy_type holds legacy numeric item-type codes; item_type is a string.
         # Translate each code before comparing (pass strings through unchanged
         # in case an area already stored them that way).
-        for itype in pShop.buy_type.values():  # ty: ignore[missing-union-attribute] pShop is a Shop here: the test above returned 0 for None
+        for itype in pShop.buy_type.values():
             wanted = merc.item_type_number.get(itype, itype)
             if item.item_type == wanted:
-                cost = game_utils.c_div(item.cost * pShop.profit_sell, 100)  # ty: ignore[missing-union-attribute] pShop is a Shop here: the test above returned 0 for None
+                cost = game_utils.c_div(item.cost * pShop.profit_sell, 100)
                 break
 
         if not item.flags.sell_extract:
@@ -95,21 +104,23 @@ def get_cost(keeper, item, fBuy):
                     else:
                         cost = game_utils.c_div(cost * 3, 4)
     if item.item_type == merc.ITEM_STAFF or item.item_type == merc.ITEM_WAND:
+        # A staff's or wand's value[1] and value[2] are its charges, numbers
+        # (only value[3], the spell, is a name).
         if item.value[1] == 0:
             cost = game_utils.c_div(cost, 4)
         else:
-            cost = game_utils.c_div(cost * item.value[2], item.value[1])
+            cost = game_utils.c_div(cost * cast("int", item.value[2]), cast("int", item.value[1]))
     return cost
 
 
 # * Shopping commands.
-def find_keeper(ch):
+def find_keeper(ch: Living) -> Npc | None:
     pShop = None
-    for keeper_id in ch.in_room.people[:]:
+    for keeper_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a shopper in no room raises AttributeError here, as before: stock find_keeper (act_obj.c 2319) walks the NULL in_room's people
         keeper = instance.characters[keeper_id]
         if not keeper.is_npc():
             continue  # players have no vnum / pShop
-        keeperTemplate = instance.npc_templates[keeper.vnum]
+        keeperTemplate = instance.npc_templates[cast("Npc", keeper).vnum]  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
         if keeperTemplate.pShop:
             pShop = keeperTemplate.pShop
             break
@@ -127,13 +138,13 @@ def find_keeper(ch):
     #    return None
     # * Shop hours.
     if handler_game.time_info.hour < pShop.open_hour:
-        keeper.do_say("Sorry, I am closed. Come back later.")
+        keeper.do_say("Sorry, I am closed. Come back later.")  # ty: ignore[possibly-unresolved-reference] the loop above sets pShop only with keeper (then breaks), and the test above returned when pShop is unset
         return None
     if handler_game.time_info.hour > pShop.close_hour:
-        keeper.do_say("Sorry, I am closed. Come back tomorrow.")
+        keeper.do_say("Sorry, I am closed. Come back tomorrow.")  # ty: ignore[possibly-unresolved-reference] the loop above sets pShop only with keeper (then breaks), and the test above returned when pShop is unset
         return None
     # * Invisible or hidden people.
-    if not keeper.can_see(ch):
-        keeper.do_say("I don't trade with folks I can't see.")
+    if not keeper.can_see(ch):  # ty: ignore[possibly-unresolved-reference] the loop above sets pShop only with keeper (then breaks), and the test above returned when pShop is unset
+        keeper.do_say("I don't trade with folks I can't see.")  # ty: ignore[possibly-unresolved-reference] the loop above sets pShop only with keeper (then breaks), and the test above returned when pShop is unset
         return None
-    return keeper
+    return cast("Npc", keeper)  # Npc: the loop's is_npc() test (see Living.is_npc)  # ty: ignore[possibly-unresolved-reference] the loop above sets pShop only with keeper (then breaks), and the test above returned when pShop is unset

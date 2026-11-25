@@ -51,7 +51,7 @@ if TYPE_CHECKING:
 
 
 max_instance_id = 0
-previous_max_instance_id = 0
+previous_max_instance_id: int = 0
 
 # The highest instance id instancer() hands out (wave-6 backlog Robustness
 # 4): 18 digits, below 2**63 and far below the 255-byte file name limit

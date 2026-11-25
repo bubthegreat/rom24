@@ -5,7 +5,11 @@ it (pet_block) and Pc.__init__ holds a loaded one in ch._pet_save until
 nanny.con_read_motd rebuilds the pet (restore_pet). Saved instance ids are
 never trusted; the rebuilt pet gets fresh ones.
 """
+
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, Any, cast
 
 logger = logging.getLogger(__name__)
 
@@ -17,6 +21,10 @@ from rom24 import instance
 from rom24 import merc
 from rom24 import object_creator
 from rom24 import tables
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
 
 # Saved as-is and set straight back on load.
 _FIELDS = (
@@ -46,19 +54,21 @@ _FIELDS = (
 )
 
 
-def pet_block(ch):
+def pet_block(ch: Pc) -> dict[str, object] | None:
     """Stock fwrite_pet: the pet's saved fields, or None for no #PET block.
 
     save_char_obj writes the block only when ch->pet stands in ch's room.
     Some fields are written only when they differ from the mob template,
     and others only when nonzero, as in stock.
     """
-    pet = instance.characters.get(ch.pet) if ch.pet else None
+    # A pet is a mob: only the pet shop (do_buy) and restore_pet set
+    # ch.pet, each to a mob it made (create_mobile).
+    pet = cast("Npc | None", instance.characters.get(ch.pet) if ch.pet else None)
     if pet is None or pet.in_room is not ch.in_room:
         return None
     template = instance.npc_templates[pet.vnum]
 
-    block = {"vnum": pet.vnum, "name": pet.name, "logoff": merc.current_time}
+    block: dict[str, object] = {"vnum": pet.vnum, "name": pet.name, "logoff": merc.current_time}
     for field in ("short_descr", "long_descr", "description"):
         if getattr(pet, field) != getattr(template, field):
             block[field] = getattr(pet, field)
@@ -116,7 +126,7 @@ def pet_block(ch):
     return block
 
 
-def repair_old_pet(block):
+def repair_old_pet(block: dict[str, Any]) -> bool:
     """Wave 4 Task 3 one-time repair (backlog item 35; save.c fwrite_pet
     330-400, its Act write at 361-362 / fread_pet 1150-1231).
 
@@ -156,7 +166,7 @@ def repair_old_pet(block):
     return changed
 
 
-def restore_pet(ch):
+def restore_pet(ch: Pc) -> None:
     """Stock fread_pet: rebuild ch's saved pet as a live mob.
 
     The pet is not placed in a room; nanny.con_read_motd puts it with the

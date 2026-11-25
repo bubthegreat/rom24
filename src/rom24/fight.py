@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -19,15 +22,21 @@ from rom24 import instance
 from rom24 import boundary
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
-def _char_list_ids():
+
+def _char_list_ids() -> list[int]:
     """Stock char_list order: newest first. instance.characters keeps
     insertion order, and create_mobile / CON_READ_MOTD insert where stock
     prepends, so the stock order is that dict reversed."""
     return list(reversed(list(instance.characters.keys())))
 
 
-def _char_list_from_room_head(room):
+def _char_list_from_room_head(room: Room) -> list[int]:
     """Stock `for (vch = room->people; vch; vch = vch->next)`: the loop
     starts at the room's first person but follows vch->next, the char_list
     link, not next_in_room. So it visits that person and then every OLDER
@@ -44,7 +53,7 @@ def _char_list_from_room_head(room):
 
 # Control the fights going on.
 # Called periodically by update_handler.
-def violence_update():
+def violence_update() -> None:
     # Stock fight.c violence_update walks char_list, which is newest first
     # (create_mobile and the nanny prepend). instance.characters is in
     # insertion order (oldest first), so walk it backward: in each round the
@@ -73,8 +82,8 @@ def violence_update():
 
 
 # for auto assisting */
-def check_assist(ch, victim):
-    for rch_id in ch.in_room.people[:]:
+def check_assist(ch: Living, victim: Living) -> None:
+    for rch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock check_assist (fight.c 102) walks the NULL in_room's people (violence_update, the only caller, skips a fighter in no room)
         rch = instance.characters.get(rch_id)
         if rch is None:  # extracted by an earlier kill in this loop
             continue
@@ -88,7 +97,7 @@ def check_assist(ch, victim):
         if (
             not ch.is_npc()
             and rch.is_npc()
-            and rch.off_flags.is_set(ASSIST_PLAYERS)
+            and cast("Npc", rch).off_flags.is_set(ASSIST_PLAYERS)  # Npc: is_npc() above (see Living.is_npc)
             and rch.level + 6 > victim.level
         ):
             rch.do_emote("screams and attacks!")
@@ -111,16 +120,16 @@ def check_assist(ch, victim):
         # now check the NPC cases */
         if ch.is_npc() and not ch.is_affected(AFF_CHARM):
             if (
-                (rch.is_npc() and rch.off_flags.is_set(ASSIST_ALL))
+                (rch.is_npc() and cast("Npc", rch).off_flags.is_set(ASSIST_ALL))  # Npc: is_npc() above (see Living.is_npc)
                 or (rch.is_npc() and rch.group and rch.group == ch.group)
                 or (
                     rch.is_npc()
                     and rch.race == ch.race
-                    and rch.off_flags.is_set(ASSIST_RACE)
+                    and cast("Npc", rch).off_flags.is_set(ASSIST_RACE)  # Npc: is_npc() above (see Living.is_npc)
                 )
                 or (
                     rch.is_npc()
-                    and rch.off_flags.is_set(ASSIST_ALIGN)
+                    and cast("Npc", rch).off_flags.is_set(ASSIST_ALIGN)  # Npc: is_npc() above (see Living.is_npc)
                     and (
                         (rch.is_good() and ch.is_good())
                         or (rch.is_evil() and ch.is_evil())
@@ -129,8 +138,8 @@ def check_assist(ch, victim):
                 )
                 or (
                     rch.is_npc()
-                    and rch.vnum == ch.vnum
-                    and rch.off_flags.is_set(ASSIST_VNUM)
+                    and cast("Npc", rch).vnum == cast("Npc", ch).vnum  # Npc: rch.is_npc() and ch.is_npc() above (see Living.is_npc)
+                    and cast("Npc", rch).off_flags.is_set(ASSIST_VNUM)  # Npc: is_npc() above (see Living.is_npc)
                 )
             ):
                 if game_utils.number_bits(1) == 0:  # fight.c 156
@@ -144,7 +153,7 @@ def check_assist(ch, victim):
                 # character in the world. A group member of the victim in
                 # another room can win; multi_hit then does nothing
                 # (one_hit returns on the room mismatch).
-                for vch_id in _char_list_from_room_head(ch.in_room):
+                for vch_id in _char_list_from_room_head(ch.in_room):  # ty: ignore[invalid-argument-type] a character in no room raises AttributeError in _char_list_from_room_head, as before: stock check_assist (fight.c 161) reads the NULL in_room's people
                     vch = instance.characters.get(vch_id)
                     if vch is None:
                         continue
@@ -161,7 +170,7 @@ def check_assist(ch, victim):
 
 
 # * Do one group of attacks.
-def multi_hit(ch, victim, dt):
+def multi_hit(ch: Living, victim: Living, dt: int | str) -> None:
     # Stock fight.c multi_hit (~191-196): `if (ch->desc == NULL) ch->wait
     # = UMAX(0,ch->wait - PULSE_VIOLENCE); if (ch->desc == NULL) ch->daze
     # = UMAX(0,ch->daze - PULSE_VIOLENCE);`. comm.c game_loop's countdown
@@ -178,7 +187,7 @@ def multi_hit(ch, victim, dt):
         return
 
     if ch.is_npc():
-        mob_hit(ch, victim, dt)
+        mob_hit(cast("Npc", ch), victim, dt)  # Npc: is_npc() above (see Living.is_npc)
         return
 
     one_hit(ch, victim, dt)
@@ -200,7 +209,7 @@ def multi_hit(ch, victim, dt):
     if game_utils.number_percent() < chance:
         one_hit(ch, victim, dt)
         if ch.is_pc:
-            ch.check_improve("second attack", True, 5)
+            cast("Pc", ch).check_improve("second attack", True, 5)  # Pc: is_pc above (see Living.is_npc)
         if ch.fighting != victim:
             return
 
@@ -212,14 +221,14 @@ def multi_hit(ch, victim, dt):
     if game_utils.number_percent() < chance:
         one_hit(ch, victim, dt)
         if ch.is_pc:
-            ch.check_improve("third attack", True, 6)
+            cast("Pc", ch).check_improve("third attack", True, 6)  # Pc: is_pc above (see Living.is_npc)
         if ch.fighting != victim:
             return
     return
 
 
 # procedure for all mobile attacks */
-def mob_hit(ch, victim, dt):
+def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
     one_hit(ch, victim, dt)
     if ch.fighting != victim:
         return
@@ -229,7 +238,7 @@ def mob_hit(ch, victim, dt):
         # vch_next = vch->next` - the char_list link, not next_in_room. The
         # loop starts at the room's first person and walks only OLDER
         # characters, so an attacker newer than that person is skipped.
-        for vch_id in _char_list_from_room_head(ch.in_room):
+        for vch_id in _char_list_from_room_head(ch.in_room):  # ty: ignore[invalid-argument-type] a character in no room raises AttributeError in _char_list_from_room_head, as before: stock mob_hit (fight.c 264) walks the NULL in_room's people
             vch = instance.characters.get(vch_id)
             if vch is None:  # extracted by an earlier hit in this loop
                 continue
@@ -317,7 +326,7 @@ def mob_hit(ch, victim, dt):
 
 # * Hit one guy once.
 # */
-def one_hit(ch, victim, dt):
+def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
     sn = -1
     # just in case */
     if victim.instance_id == ch.instance_id or ch is None or victim is None:
@@ -332,14 +341,17 @@ def one_hit(ch, victim, dt):
     if dt == TYPE_UNDEFINED:
         dt = TYPE_HIT
         if wield and wield.item_type == ITEM_WEAPON:
-            dt += wield.value[3]
+            dt += cast("int", wield.value[3])  # a weapon's value[3] is its attack type, a number
         else:
             dt += ch.dam_type
 
+    # A wielded object's value[3] is its attack type, a number: only a
+    # main_hand object is wielded, and every one in the areas (262 weapons
+    # and one light) has a number there.
     if type(dt) is int:
         if dt < TYPE_HIT:
             if wield:
-                dam_type = const.attack_table[wield.value[3]].damage
+                dam_type = const.attack_table[cast("int", wield.value[3])].damage
             else:
                 dam_type = const.attack_table[ch.dam_type].damage
         else:
@@ -348,7 +360,7 @@ def one_hit(ch, victim, dt):
         # A skill-name dt (e.g. "backstab") is stock's dt < TYPE_HIT:
         # attack_table[wield->value[3]] or, unarmed, attack_table[ch->dam_type].
         if wield:
-            dam_type = const.attack_table[wield.value[3]].damage
+            dam_type = const.attack_table[cast("int", wield.value[3])].damage
         else:
             dam_type = const.attack_table[ch.dam_type].damage
 
@@ -372,8 +384,8 @@ def one_hit(ch, victim, dt):
         elif ch.act.is_set(ACT_MAGE):
             thac0_32 = 6
     else:
-        thac0_00 = ch.guild.thac0_00
-        thac0_32 = ch.guild.thac0_32
+        thac0_00 = ch.guild.thac0_00  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+        thac0_32 = ch.guild.thac0_32  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
 
     thac0 = game_utils.interpolate(ch.level, thac0_00, thac0_32)
 
@@ -427,23 +439,25 @@ def one_hit(ch, victim, dt):
         return
         # Hit.
         # Calc damage.
-    if ch.is_npc() and (not ch.new_format or wield is None):
-        if not ch.new_format:
+    if ch.is_npc() and (not cast("Npc", ch).new_format or wield is None):  # Npc: is_npc() above (see Living.is_npc)
+        if not cast("Npc", ch).new_format:  # Npc: is_npc() above (see Living.is_npc)
             dam = game_utils.number_range(game_utils.c_div(ch.level, 2), game_utils.c_div(ch.level * 3, 2))
             if wield is not None:
                 dam += game_utils.c_div(dam, 2)
         else:
-            dam = game_utils.dice(ch.damage[DICE_NUMBER], ch.damage[DICE_TYPE])
+            dam = game_utils.dice(cast("Npc", ch).damage[DICE_NUMBER], cast("Npc", ch).damage[DICE_TYPE])  # Npc: is_npc() above (see Living.is_npc)
     else:
         if sn != -1:
             if ch.is_pc:
-                ch.check_improve(sn, True, 5)
+                cast("Pc", ch).check_improve(sn, True, 5)  # Pc: is_pc above (see Living.is_npc)
         if wield:
+            # A wielded object's value[1] and value[2] are its dice, numbers
+            # (only a main_hand object is wielded; see value[3] above).
             if wield.new_format:
-                dam = game_utils.c_div(game_utils.dice(wield.value[1], wield.value[2]) * skill, 100)
+                dam = game_utils.c_div(game_utils.dice(cast("int", wield.value[1]), cast("int", wield.value[2])) * skill, 100)
             else:
                 dam = game_utils.number_range(
-                    game_utils.c_div(wield.value[1] * skill, 100), game_utils.c_div(wield.value[2] * skill, 100)
+                    game_utils.c_div(cast("int", wield.value[1]) * skill, 100), game_utils.c_div(cast("int", wield.value[2]) * skill, 100)
                 )
 
             if not ch.get_eq("off_hand"):  # no shield = more */
@@ -466,7 +480,7 @@ def one_hit(ch, victim, dt):
         diceroll = game_utils.number_percent()
         if diceroll <= ch.get_skill("enhanced damage"):
             if ch.is_pc:
-                ch.check_improve("enhanced damage", True, 6)
+                cast("Pc", ch).check_improve("enhanced damage", True, 6)  # Pc: is_pc above (see Living.is_npc)
             dam += 2 * game_utils.c_div(dam * diceroll, 300)
     if not state_checks.IS_AWAKE(victim):
         dam *= 2
@@ -566,7 +580,7 @@ def one_hit(ch, victim, dt):
 
 
 # * Inflict damage from a hit.
-def damage(ch, victim, dam, dt, dam_type, show):
+def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, show: bool) -> bool:
     if victim.position == POS_DEAD:
         return False
 
@@ -607,13 +621,16 @@ def damage(ch, victim, dam, dt, dam_type, show):
             handler_ch.stop_follower(victim)
     # * Inviso attacks ... not.
     if ch.is_affected(AFF_INVISIBLE):
-        ch.affect_strip(handler_magic.skill_lookup("invis"))
-        ch.affect_strip(handler_magic.skill_lookup("mass invis"))
+        # Stock gsn_invis and gsn_mass_invis: the core pack registers both
+        # spells (spell_invis.py, spell_mass_invis.py), so each lookup finds
+        # a name.
+        ch.affect_strip(cast("str", handler_magic.skill_lookup("invis")))
+        ch.affect_strip(cast("str", handler_magic.skill_lookup("mass invis")))
         ch.affected_by.rem_bit(AFF_INVISIBLE)
         handler_game.act("$n fades into existence.", ch, None, None, TO_ROOM)
 
         # Damage modifiers.
-    if dam > 1 and not victim.is_npc() and victim.condition[COND_DRUNK] > 10:
+    if dam > 1 and not victim.is_npc() and cast("Pc", victim).condition[COND_DRUNK] > 10:  # Pc: not is_npc() above (see Living.is_npc)
         dam = game_utils.c_div(9 * dam, 10)
     if dam > 1 and victim.is_affected(AFF_SANCTUARY):
         dam = game_utils.c_div(dam, 2)
@@ -699,11 +716,11 @@ def damage(ch, victim, dam, dt, dam_type, show):
                 "%s killed by %s at %d",
                 victim.name,
                 ch.short_descr if ch.is_npc() else ch.name,
-                ch.in_room.vnum,
+                ch.in_room.vnum,  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 873) reads the NULL in_room's vnum
             )
             # Dying penalty:
             # 2/3 way back to previous level.
-            if victim.exp > victim.exp_per_level(victim.points) * victim.level:
+            if victim.exp > victim.exp_per_level(cast("Pc", victim).points) * victim.level:  # Pc: not is_npc() above (see Living.is_npc)
                 # threshold - victim.exp is negative here (victim.exp is
                 # always above the threshold in this branch); c_div matches
                 # stock's truncating `/` instead of Python's floor `//`.
@@ -712,7 +729,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
                     game_utils.c_div(
                         2
                         * (
-                            victim.exp_per_level(victim.points) * victim.level
+                            victim.exp_per_level(cast("Pc", victim).points) * victim.level  # Pc: not is_npc() above (see Living.is_npc)
                             - victim.exp
                         ),
                         3,
@@ -725,8 +742,8 @@ def damage(ch, victim, dam, dt, dam_type, show):
         log_buf = "%s got toasted by %s at %s [[room %d]]" % (
             terminal.as_typed(victim.short_descr if victim.is_npc() else victim.name),
             terminal.as_typed(ch.short_descr if ch.is_npc() else ch.name),
-            ch.in_room.name,
-            ch.in_room.vnum,
+            ch.in_room.name,  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 889) reads the NULL in_room's name
+            ch.in_room.vnum,  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 889) reads the NULL in_room's vnum
         )
 
         if victim.is_npc():
@@ -734,7 +751,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
             # Fire the victim's death prog before it is removed from the world.
             from rom24 import prog_triggers
 
-            prog_triggers.fire_death(victim, ch, victim.in_room)
+            prog_triggers.fire_death(cast("Npc", victim), ch, victim.in_room)  # Npc: is_npc() above (see Living.is_npc)
         else:
             handler_game.wiznet(log_buf, None, None, WIZ_DEATHS, 0, 0)
 
@@ -750,7 +767,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
         # "corpse", ch->in_room->contents))`, the NPC test first. A mob that
         # killed itself (char_update's poison, plague or bleeding: ch ==
         # victim) has left the world, so it has no room to look in.
-        corpse = None if ch.is_npc() else ch.get_item_list("corpse", ch.in_room.items)
+        corpse = None if ch.is_npc() else ch.get_item_list("corpse", ch.in_room.items)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 909) reads the NULL in_room's contents
 
         if (
             not ch.is_npc()
@@ -812,7 +829,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
     return True
 
 
-def is_safe(ch, victim):
+def is_safe(ch: Living, victim: Living) -> bool:
     if victim.in_room is None or ch.in_room is None:
         return True
     if victim.fighting == ch or victim == ch:
@@ -825,7 +842,7 @@ def is_safe(ch, victim):
         if state_checks.IS_SET(victim.in_room.room_flags, ROOM_SAFE):
             ch.send("Not in this room.\n")
             return True
-        if victim.pShop:
+        if cast("Npc", victim).pShop:  # Npc: is_npc() above (see Living.is_npc)
             ch.send("The shopkeeper wouldn't like that.\n")
             return True
         # no killing healers, trainers, etc */
@@ -885,7 +902,7 @@ def is_safe(ch, victim):
     return False
 
 
-def is_safe_spell(ch, victim, area):
+def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
     if victim.in_room is None or ch.in_room is None:
         return True
     if victim == ch and area:
@@ -899,7 +916,7 @@ def is_safe_spell(ch, victim, area):
         # safe room? */
         if state_checks.IS_SET(victim.in_room.room_flags, ROOM_SAFE):
             return True
-        if victim.pShop:
+        if cast("Npc", victim).pShop:  # Npc: is_npc() above (see Living.is_npc)
             return True
         # no killing healers, trainers, etc */
         if (
@@ -961,7 +978,7 @@ def is_safe_spell(ch, victim, area):
 
 #
 # * See if an attack justifies a KILLER flag.
-def check_killer(ch, victim):
+def check_killer(ch: Living, victim: Living) -> None:
     # * Follow charm thread to responsible character.
     #     * Attacking someone's charmed char is hostile!
     while victim.is_affected(AFF_CHARM) and victim.master is not None:
@@ -1009,12 +1026,12 @@ def check_killer(ch, victim):
     handler_game.wiznet(
         "$N is attempting to murder %s" % victim.name, ch, None, WIZ_FLAGS, 0, 0
     )
-    ch.save(force=True)
+    cast("Pc", ch).save(force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     return
 
 
 # Check for parry.
-def check_parry(ch, victim):
+def check_parry(ch: Living, victim: Living) -> bool:
     if not state_checks.IS_AWAKE(victim):
         return False
     chance = game_utils.c_div(victim.get_skill("parry"), 2)
@@ -1033,12 +1050,12 @@ def check_parry(ch, victim):
     handler_game.act("You parry $n's attack.", ch, None, victim, TO_VICT)
     handler_game.act("$N parries your attack.", ch, None, victim, TO_CHAR)
     if victim.is_pc:
-        victim.check_improve("parry", True, 6)
+        cast("Pc", victim).check_improve("parry", True, 6)  # Pc: is_pc above (see Living.is_npc)
     return True
 
 
 # Check for shield block.
-def check_shield_block(ch, victim):
+def check_shield_block(ch: Living, victim: Living) -> bool:
     if not state_checks.IS_AWAKE(victim):
         return False
     chance = game_utils.c_div(victim.get_skill("shield block"), 5) + 3
@@ -1051,12 +1068,12 @@ def check_shield_block(ch, victim):
     )
     handler_game.act("$N blocks your attack with a shield.", ch, None, victim, TO_CHAR)
     if victim.is_pc:
-        victim.check_improve("shield block", True, 6)
+        cast("Pc", victim).check_improve("shield block", True, 6)  # Pc: is_pc above (see Living.is_npc)
     return True
 
 
 # Check for dodge.
-def check_dodge(ch, victim):
+def check_dodge(ch: Living, victim: Living) -> bool:
     if not state_checks.IS_AWAKE(victim):
         return False
     chance = game_utils.c_div(victim.get_skill("dodge"), 2)
@@ -1067,12 +1084,12 @@ def check_dodge(ch, victim):
     handler_game.act("You dodge $n's attack.", ch, None, victim, TO_VICT)
     handler_game.act("$N dodges your attack.", ch, None, victim, TO_CHAR)
     if victim.is_pc:
-        victim.check_improve("dodge", True, 6)
+        cast("Pc", victim).check_improve("dodge", True, 6)  # Pc: is_pc above (see Living.is_npc)
     return True
 
 
 # Set position of a victim.
-def update_pos(victim):
+def update_pos(victim: Living) -> None:
     if victim.hit > 0:
         if victim.position <= POS_STUNNED:
             victim.position = POS_STANDING
@@ -1093,7 +1110,7 @@ def update_pos(victim):
 
 
 # Start fights.
-def set_fighting(ch, victim):
+def set_fighting(ch: Living, victim: Living) -> None:
     if ch.fighting:
         logger.warning("BUG: Set_fighting: already fighting")
         return
@@ -1106,18 +1123,18 @@ def set_fighting(ch, victim):
 
 
 # Stop fights.
-def stop_fighting(ch, fBoth):
+def stop_fighting(ch: Living, fBoth: bool) -> None:
     for fch in instance.characters.values():
         if fch.instance_id == ch.instance_id or (fBoth and fch.fighting == ch):
             fch.fighting = None
-            fch.position = fch.default_pos if fch.is_npc() else POS_STANDING
+            fch.position = cast("Npc", fch).default_pos if fch.is_npc() else POS_STANDING  # Npc: is_npc() on the line (see Living.is_npc)
             update_pos(fch)
     return
 
 
 #
 # * Make a corpse out of a character.
-def make_corpse(ch):
+def make_corpse(ch: Living) -> None:
     if ch.is_npc():
         name = ch.short_descr
         corpse = object_creator.create_item(
@@ -1181,22 +1198,22 @@ def make_corpse(ch):
                     for contents_id in item.inventory[:]:
                         contents = instance.items[contents_id]
                         item.get(contents)
-                        ch.in_room.put(contents)
+                        ch.in_room.put(contents)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock make_corpse (fight.c 1515) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
                 else:
                     handler_game.act("$p evaporates.", ch, item, None, TO_ROOM)
                 item.extract()
             else:
                 handler_game.act("$p falls to the floor.", ch, item, None, TO_ROOM)
-                ch.in_room.put(item)
+                ch.in_room.put(item)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock make_corpse (fight.c 1526) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
         else:
             corpse.put(item)
-    ch.in_room.put(corpse)
+    ch.in_room.put(corpse)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock make_corpse (fight.c 1533) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
     return
 
 
 #
 # Improved Death_cry contributed by Diavolo.
-def death_cry(ch):
+def death_cry(ch: Living) -> None:
     vnum = 0
     msg = "You hear $n's death cry."
     # Stock: switch (number_bits(4)), 0..15. Values 8..15 match no case and
@@ -1247,7 +1264,7 @@ def death_cry(ch):
                 item.value[3] = 1
             elif not ch.form.is_set(FORM_EDIBLE):
                 item.item_type = ITEM_TRASH
-        ch.in_room.put(item)
+        ch.in_room.put(item)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock death_cry (fight.c 1632) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
 
     if ch.is_npc():
         msg = "You hear something's death cry."
@@ -1259,15 +1276,15 @@ def death_cry(ch):
     # point the environment and do not Room.get/put: those would spread a
     # carrier's plague into every neighbour and move ch to its room's head.
     was_in_room = ch.in_room
-    for pexit in was_in_room.exit:
-        if pexit and pexit.to_room and pexit.to_room != was_in_room.instance_id:
+    for pexit in was_in_room.exit:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock death_cry (fight.c 1645) reads the NULL was_in_room's exits
+        if pexit and pexit.to_room and pexit.to_room != was_in_room.instance_id:  # ty: ignore[missing-union-attribute] the loop above read was_in_room's exits, so it is a room
             ch.environment = pexit.to_room
             handler_game.act(msg, ch, None, None, TO_ROOM)
-    ch.environment = was_in_room.instance_id
+    ch.environment = was_in_room.instance_id  # ty: ignore[missing-union-attribute] the loop above read was_in_room's exits, so it is a room
     return
 
 
-def raw_kill(victim):
+def raw_kill(victim: Living) -> None:
     stop_fighting(victim, True)
     death_cry(victim)
     make_corpse(victim)
@@ -1275,7 +1292,7 @@ def raw_kill(victim):
     # Stock extract_char takes the victim out of its room itself, after
     # nuke_pets and the objects; for a PC it then moves it to the death room.
     if victim.is_npc():
-        instance.npc_templates[victim.vnum].killed += 1
+        instance.npc_templates[cast("Npc", victim).vnum].killed += 1  # Npc: is_npc() above (see Living.is_npc)
         # kill_table[max(0, min(victim.level, MAX_LEVEL-1))].killed += 1
         victim.extract(True)
         return
@@ -1295,7 +1312,7 @@ def raw_kill(victim):
     return
 
 
-def group_gain(ch, victim):
+def group_gain(ch: Living, victim: Living) -> None:
     # Monsters don't get kill xp's or alignment changes.
     # P-killing doesn't help either.
     # Dying of mortal wounds or poison doesn't give xp to anyone!
@@ -1303,7 +1320,7 @@ def group_gain(ch, victim):
         return
     members = 0
     group_levels = 0
-    for gch_id in ch.in_room.people[:]:
+    for gch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock group_gain (fight.c 1711) walks the NULL in_room's people
         gch = instance.characters[gch_id]
         if gch.is_same_group(ch):
             members += 1
@@ -1314,7 +1331,7 @@ def group_gain(ch, victim):
         members = 1
         group_levels = ch.level
 
-    for gch_id in ch.in_room.people[:]:
+    for gch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock group_gain (fight.c 1729) walks the NULL in_room's people
         gch = instance.characters[gch_id]
         if not gch.is_same_group(ch) or gch.is_npc():
             continue
@@ -1327,7 +1344,7 @@ def group_gain(ch, victim):
         #     gch.send("You are too low for this group.\n")
         #     continue
 
-        xp = xp_compute(gch, victim, group_levels)
+        xp = xp_compute(cast("Pc", gch), victim, group_levels)  # Pc: the is_npc() test above skipped a mob (see Living.is_npc)
         gch.send("You receive %d experience points.\n" % xp)
         update.gain_exp(gch, xp)
         # equipment
@@ -1347,13 +1364,13 @@ def group_gain(ch, victim):
                 handler_game.act("$n is zapped by $p.", ch, item, None, TO_ROOM)
                 # Stock obj_from_char: unequips and removes in one step.
                 ch.get(item)
-                ch.in_room.put(item)
+                ch.in_room.put(item)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock group_gain (fight.c 1769) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
 
 
 # Compute xp for a kill.
 # Also adjust alignment of killer.
 # Edit this function to change xp computations.
-def xp_compute(gch, victim, total_levels):
+def xp_compute(gch: Pc, victim: Living, total_levels: int) -> int:
     level_range = victim.level - gch.level
     # compute the base exp */
     if level_range == -9:
@@ -1495,7 +1512,7 @@ def xp_compute(gch, victim, total_levels):
     return xp
 
 
-def dam_message(ch, victim, dam, dt, immune):
+def dam_message(ch: Living, victim: Living, dam: int, dt: int | str, immune: bool) -> None:
     if ch is None or victim is None:
         return
 
@@ -1593,13 +1610,13 @@ def dam_message(ch, victim, dam, dt, immune):
     else:
         handler_game.act(buf1, ch, None, victim, TO_NOTVICT)
         handler_game.act(buf2, ch, None, victim, TO_CHAR)
-        handler_game.act(buf3, ch, None, victim, TO_VICT)
+        handler_game.act(buf3, ch, None, victim, TO_VICT)  # ty: ignore[possibly-unresolved-reference] each branch above sets buf3 when ch != victim, and this is that case
     return
 
 
 # * Disarm a creature.
 # * Caller must check for successful attack.
-def disarm(ch, victim):
+def disarm(ch: Living, victim: Living) -> None:
     # Stock: `if ((obj = get_eq_char(victim, WEAR_WIELD)) == NULL) return;`
     # - silently.
     item = victim.slots.main_hand
@@ -1629,7 +1646,7 @@ def disarm(ch, victim):
     if item.flags.no_drop or item.flags.inventory:
         victim.put(item)
     else:
-        victim.in_room.put(item)
+        victim.in_room.put(item)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock disarm (fight.c 2113) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
         if victim.is_npc() and victim.wait == 0 and victim.can_see_item(item):
             handler_item.get_item(victim, item, None)
     return

@@ -1,7 +1,10 @@
+from __future__ import annotations
+
 import os
 import json
 from collections import OrderedDict
 import logging
+from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 
@@ -9,12 +12,16 @@ from rom24 import const
 from rom24 import instance
 from rom24 import handler_pc
 
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.living import Descriptor, Living
 
-def area_pickler():
+
+def area_pickler() -> None:
     pass
 
 
-def legacy_load_char_obj(d, name):
+def legacy_load_char_obj(d: Descriptor, name: str) -> tuple[bool, handler_pc.Pc]:
     # New-character branch of stock save.c load_char_obj. nanny.con_get_name
     # only reaches this when handler_pc.Pc.load_stub found no modern pfile,
     # so stock's fread_char path (and the once-mirrored LEGACY_PLAYER_DIR
@@ -26,18 +33,18 @@ def legacy_load_char_obj(d, name):
     ch.guild = const.guild_table["mage"]
     ch.desc = d
     d.character = ch
-    ch.send = d.send
+    ch.send = d.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (nanny does the same); the two send methods differ only in their parameter's name
     return False, ch
 
 
 # unused
 def recursive_item_jsonify(
-    item_to_json,
-    inv_dir: str = None,
-    equip_dir: str = None,
+    item_to_json: Items,
+    inv_dir: str | None = None,
+    equip_dir: str | None = None,
     is_equipment: bool = False,
     is_in_inventory: bool = False,
-):
+) -> None:
     if is_equipment:
         to_equipped = json.dumps(
             item_to_json, default=instance.to_json, indent=4, sort_keys=True
@@ -71,14 +78,16 @@ def recursive_item_jsonify(
 
 
 # unused
-def get_if_diff(s1, s2):
+def get_if_diff(s1: object, s2: object) -> object:
     return s1 if s1 != s2 else s2
 
 
 # unused
-def fwrite_item(ch, item, contained_by=None, equip_loc=None):
+def fwrite_item(
+    ch: Living, item: Items, contained_by: Items | None = None, equip_loc: str | None = None
+) -> OrderedDict[str, object]:
     # TODO make this eq-ified
-    odict = OrderedDict()
+    odict: OrderedDict[str, object] = OrderedDict()
     odict["instance_id"] = item.instance_id
     odict["Vnum"] = item.vnum
     odict["Enchanted"] = item.enchanted
@@ -98,13 +107,13 @@ def fwrite_item(ch, item, contained_by=None, equip_loc=None):
     odict["cost"] = item.cost
     odict["Val"] = item.value
 
-    odict["affected"] = [a for a in item.affected if a.type >= 0]
+    odict["affected"] = [a for a in item.affected if a.type >= 0]  # ty: ignore[unsupported-operator] dead code (no caller): a spell-name type raises TypeError, as before (wave-7 backlog, dead code)
     odict["ExDe"] = {ed.keyword: ed.description for ed in item.extra_descr}
     if equip_loc:
         odict["to_loc"] = equip_loc
     if contained_by:
         odict["In"] = contained_by.instance_id
     if item.inventory:
-        odict["inventory"] = [fwrite_item(ch, o, item) for o in item.inventory]
+        odict["inventory"] = [fwrite_item(ch, o, item) for o in item.inventory]  # ty: ignore[invalid-argument-type] dead code (no caller): it passes an object's id where it reads the object, so it raises AttributeError, as before (wave-7 backlog, dead code)
     return odict
 

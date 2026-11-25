@@ -1250,6 +1250,7 @@ class Pc(living.Living):
         return True
 
     # Npc.interpret runs this for a mob too (stock interpret is one function).
+    @override
     def interpret(self: Living, argument: str) -> None:
         # Strip leading spaces.
         argument = argument.lstrip()

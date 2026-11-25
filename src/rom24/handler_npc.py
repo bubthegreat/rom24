@@ -25,13 +25,18 @@ if TYPE_CHECKING:
 
     from rom24.world_classes import Shop
 
+    # A special procedure (special.spec_table). Most give a bool;
+    # spec_cast_adept falls off its switch for the numbers stock does not
+    # name, so it can give None (stock special.c 475-561 returns FALSE).
+    type SpecFun = Callable[[Npc], bool | None]
+
 
 class Npc(living.Living):
     vnum: int
     memory: None
     # The template holds the spec's name (special.spec_table's key); a mob
     # made from it holds the function (object_creator.create_mobile).
-    spec_fun: str | Callable[[Npc], bool] | None
+    spec_fun: str | SpecFun | None
     new_format: bool
     off_flags: bit.Bit
     damage: list[int]
@@ -144,6 +149,7 @@ class Npc(living.Living):
         del instance.characters[self.instance_id]  # ty: ignore[invalid-argument-type] only a registered NPC gets here, with an id (each caller checks it is registered); a None id would use the None key, as before
         del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] only a registered NPC gets here, with an id (each caller checks it is registered); a None id would use the None key, as before
 
+    @override
     def interpret(self, argument: str) -> None:
         """Stock interp.c interpret (367-511) is one function for every
         character: an NPC also logs (fLogAll, LOG_ALWAYS), is snooped

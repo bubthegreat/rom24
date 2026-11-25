@@ -109,13 +109,13 @@ def do_buy(ctx):
             ch.reply = keeper
             return
         items = [obj]
-        if not obj.flags.inventory:
+        if not obj.flags.inventory:  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
             # Stock act_obj.c do_buy 2638-2658: count from obj along the
             # keeper's list while each next object is a twin (same index,
             # str_cmp short description); the first other object ends it.
             # The hand-over (2719-2728) takes obj and those twins.
             carrying = list(keeper.inventory)
-            for t_obj_id in carrying[carrying.index(obj.instance_id) + 1 :]:
+            for t_obj_id in carrying[carrying.index(obj.instance_id) + 1 :]:  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
                 if len(items) >= number:
                     break
                 t_obj = instance.items[t_obj_id]
@@ -152,22 +152,22 @@ def do_buy(ctx):
                 )
             ch.reply = keeper
             return
-        if obj.level > ch.level:
+        if obj.level > ch.level:  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
             handler_game.act(
                 "$n tells you 'You can't use $p yet'.", keeper, obj, ch, merc.TO_VICT
             )
             ch.reply = keeper
             return
-        if ch.carry_number + number * obj.get_number() > ch.can_carry_n():
+        if ch.carry_number + number * obj.get_number() > ch.can_carry_n():  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
             ch.send("You can't carry that many items.\n")
             return
-        if ch.carry_weight + number * obj.get_weight() > ch.can_carry_w():
+        if ch.carry_weight + number * obj.get_weight() > ch.can_carry_w():  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
             ch.send("You can't carry that much weight.\n")
             return
         # haggle
         roll = game_utils.number_percent()
-        if not obj.flags.sell_extract and roll < ch.get_skill("haggle"):
-            cost -= game_utils.c_div(game_utils.c_div(obj.cost, 2) * roll, 100)
+        if not obj.flags.sell_extract and roll < ch.get_skill("haggle"):  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+            cost -= game_utils.c_div(game_utils.c_div(obj.cost, 2) * roll, 100)  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
             handler_game.act("You haggle with $N.", ch, None, keeper, merc.TO_CHAR)
             if ch.is_pc:
                 ch.check_improve("haggle", True, 4)
@@ -190,23 +190,23 @@ def do_buy(ctx):
         ch.deduct_cost(cost * number)
         keeper.gold += game_utils.c_div(cost * number, 100)
         keeper.silver += cost * number - game_utils.c_div(cost * number, 100) * 100
-        if obj.flags.inventory:
+        if obj.flags.inventory:  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
             # Stock act_obj.c do_buy 2721-2722: unlimited stock is never
             # handed over; each copy is a new object.
             items = [
-                object_creator.create_item(instance.item_templates[obj.vnum], obj.level)
+                object_creator.create_item(instance.item_templates[obj.vnum], obj.level)  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
                 for _ in range(number)
             ]
         for t_obj in items:
-            if not obj.flags.inventory:
+            if not obj.flags.inventory:  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
                 keeper.get(t_obj)
             # Stock act_obj.c do_buy 2730-2732: a timer the shop gave (no
             # HAD_TIMER) is cleared, then HAD_TIMER is.
-            if t_obj.timer > 0 and not t_obj.flags.had_timer:
+            if t_obj.timer > 0 and not t_obj.flags.had_timer:  # ty: ignore[missing-union-attribute] items holds obj and its twins, or new copies of obj; obj is an object here (shop_utils.get_cost gives 0 for None, so the cost test above returned)
                 t_obj.timer = 0
-            t_obj.flags.had_timer = False
+            t_obj.flags.had_timer = False  # ty: ignore[missing-union-attribute] items holds obj and its twins, or new copies of obj; obj is an object here (shop_utils.get_cost gives 0 for None, so the cost test above returned)
             ch.put(t_obj)
-            if cost < t_obj.cost:
+            if cost < t_obj.cost:  # ty: ignore[missing-union-attribute] items holds obj and its twins, or new copies of obj; obj is an object here (shop_utils.get_cost gives 0 for None, so the cost test above returned)
                 t_obj.cost = cost
 
 
