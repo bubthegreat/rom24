@@ -6,7 +6,10 @@ internals. Keep additions deliberate and safe.
 """
 import logging
 
-from rom24 import merc, handler_game, game_utils
+# handler_game is imported inside Ctx.act: a top-level import closed the
+# cycle prog_context -> handler_game -> ... -> area_loader_json ->
+# prog_triggers, which imports Ctx from here before it exists.
+from rom24 import merc, game_utils
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +31,8 @@ class Ctx:
 
     def act(self, fmt, target=None):
         """Emit an act() message from the reacting mob (or the actor)."""
+        from rom24 import handler_game
+
         who = self.mob if self.mob is not None else self.actor
         if who is None:
             return

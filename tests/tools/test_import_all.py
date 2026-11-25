@@ -15,11 +15,13 @@ webhook is unset, so nothing is reported, and stdin is empty, so
 ``rom24.shell`` (a script that boots the world and opens a console at
 import) returns at once.
 
-Known failures (found by this test in wave 7, Task 1): four engine import
+Known failures (found by this test in wave 7, Task 1): engine import
 cycles that break only when a module in them is the first one imported.
 The server never hits them, because it imports ``rom24.comm`` first
 (pyom). Each one is listed with its reason. The lists are exact: a fixed
-cycle fails the test until its entries are removed.
+cycle fails the test until its entries are removed. Task 1 found four.
+Task 11 fixed the prog_context one (prog_context imports handler_game
+inside Ctx.act).
 """
 
 from __future__ import annotations
@@ -50,10 +52,6 @@ _AFFECTS = (
     "cycle affects -> handler_game -> handler_ch -> handler_item -> object_creator -> handler_npc -> living,"
     " which subclasses affects.Affects before it exists (living.py:255)"
 )
-_PROG_CONTEXT = (
-    "cycle prog_context -> handler_game -> ... -> area_loader_json -> prog_triggers,"
-    " which imports Ctx from prog_context before it exists (prog_triggers.py:15)"
-)
 
 EXPECTED_ENGINE_FAILURES = {
     "rom24.affects": _AFFECTS,
@@ -63,7 +61,6 @@ EXPECTED_ENGINE_FAILURES = {
     "rom24.handler_item": _ENVIRONMENT,
     "rom24.interp": _LIVING,
     "rom24.living": _LIVING,
-    "rom24.prog_context": _PROG_CONTEXT,
     "rom24.uait.legacy_loads": _LIVING,
     "rom24.update": _ENVIRONMENT,
     "rom24.world_classes": _ENVIRONMENT,
