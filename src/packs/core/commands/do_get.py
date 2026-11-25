@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import cast
 
 logger = logging.getLogger(__name__)
 
@@ -12,7 +15,7 @@ from rom24 import state_checks
 from rom24 import instance
 
 
-def _is_all_form(word):
+def _is_all_form(word: str) -> bool:
     # Stock act_obj.c do_get: `str_cmp(arg1,"all") && str_prefix("all.",
     # arg1)` is the singular-item branch's guard (both true => NOT "all"
     # and NOT "all."-prefixed). The "all"/"all.x" branch is the negation:
@@ -21,7 +24,7 @@ def _is_all_form(word):
     return word == "all" or word.startswith("all.")
 
 
-def do_get(ctx):
+def do_get(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     logger.info("%s tried to get %s", ch.name, argument)
@@ -38,7 +41,7 @@ def do_get(ctx):
     if not arg2:
         if not _is_all_form(arg1):
             # 'get obj'
-            item = ch.get_item_list(arg1, ch.in_room.items)
+            item = ch.get_item_list(arg1, ch.in_room.items)  # ty: ignore[missing-union-attribute] a getter in no room raises AttributeError here, as before: stock do_get (act_obj.c 219) reads the NULL in_room's contents
             if not item:
                 handler_game.act("I see no $T here.", ch, None, arg1, merc.TO_CHAR)
                 return
@@ -48,7 +51,7 @@ def do_get(ctx):
             # 'get all' or 'get all.obj'
             # Stock act_obj.c do_get 235: `is_name(&arg1[4], obj->name)`, a
             # word-prefix match (is_name of "" is FALSE), not a substring.
-            for item_id in ch.in_room.items:
+            for item_id in ch.in_room.items:  # ty: ignore[missing-union-attribute] a getter in no room raises AttributeError here, as before: stock do_get (act_obj.c 232) walks the NULL in_room's contents
                 item = instance.items[item_id]
                 if (
                     len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name)
@@ -81,7 +84,7 @@ def do_get(ctx):
         ):
             ch.send("That's not a container.\n")
             return
-        if state_checks.IS_SET(container.value[1], merc.CONT_CLOSED):
+        if state_checks.IS_SET(cast("int", container.value[1]), merc.CONT_CLOSED):  # a container or a corpse (item types tested above): value[1] is its flags, a number
             handler_game.act(
                 "The $d is closed.", ch, None, container.name, merc.TO_CHAR
             )

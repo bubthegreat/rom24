@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -12,7 +14,7 @@ from rom24 import nanny
 SEPARATOR = "\n============================================================\n\n"
 
 
-def do_help(ctx):
+def do_help(ctx: api.CommandCtx) -> None:
     """Stock do_help: show every help whose keyword list is_name-matches the
     whole argument, a separator line between them, a page at a time."""
     ch = ctx.ch

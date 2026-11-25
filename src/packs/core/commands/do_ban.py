@@ -1,14 +1,16 @@
 """Site ban commands: stock ban.c's do_ban / do_permban."""
+from __future__ import annotations
+
 from rom24 import api
 from rom24 import ban
 from rom24 import merc
 
 
-def do_ban(ctx):
+def do_ban(ctx: api.CommandCtx) -> None:
     ban.ban_site(ctx.ch, ctx.arg, False)
 
 
-def do_permban(ctx):
+def do_permban(ctx: api.CommandCtx) -> None:
     ban.ban_site(ctx.ch, ctx.arg, True)
 
 

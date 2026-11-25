@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,8 +13,11 @@ from rom24 import game_utils
 from rom24 import instance
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
-def do_drop(ctx):
+
+def do_drop(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     found = False
@@ -44,7 +50,7 @@ def do_drop(ctx):
                 return
             ch.gold -= amount
             gold = amount
-        for item_id in ch.in_room.items:
+        for item_id in ch.in_room.items:  # ty: ignore[missing-union-attribute] a dropper in no room raises AttributeError here, as before: stock do_drop (act_obj.c 544) walks the NULL in_room's contents
             item = instance.items[item_id]
             if item.vnum == merc.OBJ_VNUM_SILVER_ONE:
                 silver += 1
@@ -53,17 +59,17 @@ def do_drop(ctx):
                 gold += 1
                 item.extract()
             elif item.vnum == merc.OBJ_VNUM_SILVER_SOME:
-                silver += item.value[0]  # ty: ignore[unsupported-operator] money's value[0] and value[1] are its silver and gold, numbers; a name raises TypeError, as before
+                silver += cast("int", item.value[0])  # money (the vnum test above names a money object): value[0] is its silver, a number
                 item.extract()
             elif item.vnum == merc.OBJ_VNUM_GOLD_SOME:
-                gold += item.value[1]  # ty: ignore[unsupported-operator] money's value[0] and value[1] are its silver and gold, numbers; a name raises TypeError, as before
+                gold += cast("int", item.value[1])  # money (the vnum test above names a money object): value[1] is its gold, a number
                 item.extract()
             elif item.vnum == merc.OBJ_VNUM_COINS:
-                silver += item.value[0]  # ty: ignore[unsupported-operator] money's value[0] and value[1] are its silver and gold, numbers; a name raises TypeError, as before
-                gold += item.value[1]  # ty: ignore[unsupported-operator] money's value[0] and value[1] are its silver and gold, numbers; a name raises TypeError, as before
+                silver += cast("int", item.value[0])  # money (the vnum test above names a money object): value[0] is its silver, a number
+                gold += cast("int", item.value[1])  # money (the vnum test above names a money object): value[1] is its gold, a number
                 item.extract()
         # Stock act_obj.c do_drop 578: obj_to_room(create_money(...)).
-        ch.in_room.put(object_creator.create_money(gold, silver))
+        cast("Room", ch.in_room).put(object_creator.create_money(gold, silver))  # Room: the loop above read ch.in_room's items, which raises AttributeError for None
         handler_game.act("$n drops some coins.", ch, None, None, merc.TO_ROOM)
         ch.send("OK.\n")
         return
@@ -78,7 +84,7 @@ def do_drop(ctx):
             ch.send("You can't let go of it.\n")
             return
         ch.get(item)
-        ch.in_room.put(item)
+        ch.in_room.put(item)  # ty: ignore[missing-union-attribute] a dropper in no room raises AttributeError here, as before: stock do_drop (act_obj.c 600) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
         handler_game.act("$n drops $p.", ch, item, None, merc.TO_ROOM)
         handler_game.act("You drop $p.", ch, item, None, merc.TO_CHAR)
         if item.flags.melt_drop:
@@ -99,7 +105,7 @@ def do_drop(ctx):
             ):
                 found = True
                 ch.get(item)
-                ch.in_room.put(item)
+                ch.in_room.put(item)  # ty: ignore[missing-union-attribute] a dropper in no room raises AttributeError here, as before: stock do_drop (act_obj.c 625) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
                 handler_game.act("$n drops $p.", ch, item, None, merc.TO_ROOM)
                 handler_game.act("You drop $p.", ch, item, None, merc.TO_CHAR)
                 if item.flags.melt_drop:

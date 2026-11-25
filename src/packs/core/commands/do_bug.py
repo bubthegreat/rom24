@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,7 +11,7 @@ from rom24 import api
 from rom24 import settings
 
 
-def do_bug(ctx):
+def do_bug(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     game_utils.append_file(ch, settings.BUG_FILE, argument)

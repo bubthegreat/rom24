@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -11,7 +13,7 @@ from rom24 import handler_game
 from rom24 import instance
 
 
-def do_follow(ctx):
+def do_follow(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # RT changed to allow unlimited following and follow the NOFOLLOW rules

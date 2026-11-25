@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,8 +14,11 @@ from rom24 import interp
 from rom24 import api
 from rom24 import handler_game
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_backstab(ctx):
+
+def do_backstab(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -60,11 +66,11 @@ def do_backstab(ctx):
             ch.get_skill("backstab") >= 2 and not state_checks.IS_AWAKE(victim)
         ):
             if ch.is_pc:
-                ch.check_improve("backstab", True, 1)
+                cast("Pc", ch).check_improve("backstab", True, 1)  # Pc: is_pc above (see Living.is_npc)
             fight.multi_hit(ch, victim, "backstab")
         else:
             if ch.is_pc:
-                ch.check_improve("backstab", False, 1)
+                cast("Pc", ch).check_improve("backstab", False, 1)  # Pc: is_pc above (see Living.is_npc)
             fight.damage(ch, victim, 0, "backstab", merc.DAM_NONE, True)
     return
 

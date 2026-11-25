@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,8 +14,13 @@ from rom24 import api
 from rom24 import fight
 from rom24 import instance
 
+if TYPE_CHECKING:
+    from rom24.const import SpellFun
+    from rom24.handler_pc import Pc
+    from rom24.living import Living
 
-def do_cast(ctx):
+
+def do_cast(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # Switched NPC's can cast spells, but others can't.
@@ -39,8 +47,8 @@ def do_cast(ctx):
         or (
             not ch.is_npc()
             and (
-                ch.level < sn.skill_level[ch.guild.name]
-                or ch.learned.get(sn.name, 0) == 0
+                ch.level < sn.skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                or cast("Pc", ch).learned.get(sn.name, 0) == 0  # Pc: the not is_npc() test above (see Living.is_npc)
             )
         )
     ):
@@ -52,7 +60,7 @@ def do_cast(ctx):
     # Stock prices the spell from ch->level and skill_level[ch->class]. An
     # NPC's class is new_char's 0, the mage (create_mobile never sets it);
     # the port's NPC has no guild at all.
-    skill_level = sn.skill_level["mage" if ch.is_npc() else ch.guild.name]
+    skill_level = sn.skill_level["mage" if ch.is_npc() else ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     if ch.level + 2 == skill_level:
         mana = 50
     else:
@@ -133,14 +141,14 @@ def do_cast(ctx):
                 target = merc.TARGET_CHAR
         if target == merc.TARGET_CHAR:
             # check the sanity of the attack
-            if fight.is_safe_spell(ch, victim, False) and victim != ch:
+            if fight.is_safe_spell(ch, cast("Living", victim), False) and victim != ch:  # Living: target is TARGET_CHAR only when victim was found above
                 ch.send("Not on that target.\n")
                 return
-            if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
+            if ch.is_affected(merc.AFF_CHARM) and ch.master == cast("Living", victim).instance_id:  # Living: target is TARGET_CHAR only when victim was found above
                 ch.send("You can't do that on your own follower.\n")
                 return
             if not ch.is_npc():
-                fight.check_killer(ch, victim)
+                fight.check_killer(ch, cast("Living", victim))  # Living: target is TARGET_CHAR only when victim was found above
             vo = victim
         else:
             obj = ch.get_item_here(handler_magic.target_name)
@@ -182,17 +190,17 @@ def do_cast(ctx):
     if game_utils.number_percent() > ch.get_skill(sn.name):
         ch.send("You lost your concentration.\n")
         if ch.is_pc:
-            ch.check_improve(sn, False, 1)
+            cast("Pc", ch).check_improve(sn, False, 1)  # Pc: is_pc above (see Living.is_npc)
         ch.mana -= game_utils.c_div(mana, 2)
     else:
         ch.mana -= mana
-        if ch.is_npc() or ch.guild.fMana:
+        if ch.is_npc() or ch.guild.fMana:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             # class has spells
-            sn.spell_fun(sn.name, ch.level, ch, vo, target)
+            cast("SpellFun", sn.spell_fun)(sn.name, ch.level, ch, vo, target)  # SpellFun: the `not sn.spell_fun` test above returned for spell_null (None) and SPELL_FUN_NULL
         else:
-            sn.spell_fun(sn.name, game_utils.c_div(3 * ch.level, 4), ch, vo, target)
+            cast("SpellFun", sn.spell_fun)(sn.name, game_utils.c_div(3 * ch.level, 4), ch, vo, target)  # SpellFun: the `not sn.spell_fun` test above returned for spell_null (None) and SPELL_FUN_NULL
         if ch.is_pc:
-            ch.check_improve(sn, True, 1)
+            cast("Pc", ch).check_improve(sn, True, 1)  # Pc: is_pc above (see Living.is_npc)
 
     # Stock magic.c 556-571.
     if sn.target == merc.TAR_CHAR_OFFENSIVE or (
@@ -203,7 +211,7 @@ def do_cast(ctx):
         if victim is None:
             raise AttributeError("do_cast: no victim for a character target")
         if victim != ch and victim.master != ch.instance_id:
-            for vch_id in ch.in_room.people[:]:
+            for vch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock do_cast (magic.c 564) walks the NULL in_room's people
                 vch = instance.characters[vch_id]
                 if victim == vch and not victim.fighting:
                     fight.check_killer(victim, ch)

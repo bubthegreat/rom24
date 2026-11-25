@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -8,7 +10,7 @@ from rom24 import mem_report
 from rom24 import api
 
 
-def do_dump(ctx):
+def do_dump(ctx: api.CommandCtx) -> None:
     """Stock db.c do_dump (2790-2931): write mem.dmp (the data structure
     counts), mob.dmp and obj.dmp (each index's live count, and its kills
     or its resets) in the current directory, and say nothing. The file

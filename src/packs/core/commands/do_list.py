@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -12,21 +15,24 @@ from rom24 import api
 from rom24 import instance
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
-def do_list(ctx):
+
+def do_list(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_PET_SHOP):
+    if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_PET_SHOP):  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_list (act_obj.c 2746) reads the NULL in_room's room_flags
         # hack to make new thalos pets work
         pRoomIndexNext = None
-        if ch.in_room.vnum == 9621:
+        if cast("Room", ch.in_room).vnum == 9621:  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
             if 9706 in instance.room_templates:
                 pRoomIndexNext = handler_room.get_room_by_vnum(9706)
         else:
-            if ch.in_room.vnum + 1 in instance.room_templates:
-                pRoomIndexNext = handler_room.get_room_by_vnum(ch.in_room.vnum + 1)
+            if cast("Room", ch.in_room).vnum + 1 in instance.room_templates:  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
+                pRoomIndexNext = handler_room.get_room_by_vnum(cast("Room", ch.in_room).vnum + 1)  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
         if not pRoomIndexNext:
-            logger.warning("BUG: Do_list: bad pet shop at vnum %d.", ch.in_room.vnum)
+            logger.warning("BUG: Do_list: bad pet shop at vnum %d.", cast("Room", ch.in_room).vnum)  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
             ch.send("You can't do that here.\n")
             return
         found = False

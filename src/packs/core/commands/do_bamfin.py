@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -8,8 +11,11 @@ from rom24 import api
 from rom24 import game_utils
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_bamfin(ctx):
+
+def do_bamfin(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not ch.is_npc():
@@ -17,13 +23,13 @@ def do_bamfin(ctx):
         argument = game_utils.smash_tilde(argument)
         # Stock act_wiz.c 446 and 460 show the text as typed.
         if not argument:
-            ch.send("Your poofin is %s\n" % terminal.as_typed(ch.bamfin))
+            ch.send("Your poofin is %s\n" % terminal.as_typed(cast("Pc", ch).bamfin))  # Pc: the not is_npc() test above (see Living.is_npc)
             return
         if ch.name not in argument:
             ch.send("You must include your name.\n")
             return
-        ch.bamfin = argument
-        ch.send("Your poofin is now %s\n" % terminal.as_typed(ch.bamfin))
+        cast("Pc", ch).bamfin = argument  # Pc: the not is_npc() test above (see Living.is_npc)
+        ch.send("Your poofin is now %s\n" % terminal.as_typed(cast("Pc", ch).bamfin))  # Pc: the not is_npc() test above (see Living.is_npc)
     return
 
 api.register("poofin", do_bamfin, pos=merc.POS_DEAD, level=merc.L8, log=merc.LOG_NORMAL, show=1)

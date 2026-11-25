@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -8,7 +10,7 @@ from rom24 import api
 
 
 # RT this following section holds all the auto commands from ROM, as well as replacements for config
-def do_autolist(ctx):
+def do_autolist(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # lists most player flags */

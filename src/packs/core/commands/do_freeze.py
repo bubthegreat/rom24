@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +12,11 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_freeze(ctx):
+
+def do_freeze(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -54,7 +60,7 @@ def do_freeze(ctx):
             0,
         )
 
-    victim.save(force=True)
+    cast("Pc", victim).save(force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     return
 
 

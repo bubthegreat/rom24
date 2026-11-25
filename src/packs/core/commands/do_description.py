@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,7 +11,7 @@ from rom24 import game_utils
 from rom24.miniboa import terminal
 
 
-def do_description(ctx):
+def do_description(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # Stock act_info.c do_description (2412-2486). Stock ends each line

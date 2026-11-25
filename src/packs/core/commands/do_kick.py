@@ -1,14 +1,21 @@
 """ctx-style pilot: the kick command (skill-gated combat)."""
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
 
 
 @api.command("kick", pos=api.POS_FIGHTING, level=0)
-def do_kick(ctx):
+def do_kick(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     if not ch.is_npc() and ch.level < ctx.skill_level("kick"):
         ctx.send("You better leave the martial arts to fighters.")
         return
-    if ch.is_npc() and not ch.off_flags.is_set(api.OFF_KICK):
+    if ch.is_npc() and not cast("Npc", ch).off_flags.is_set(api.OFF_KICK):  # Npc: is_npc() on the line (see Living.is_npc)
         return
 
     victim = ctx.fighting

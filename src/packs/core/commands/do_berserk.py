@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,17 +13,21 @@ from rom24 import interp
 from rom24 import api
 from rom24 import state_checks
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
 
-def do_berserk(ctx):
+
+def do_berserk(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     chance = ch.get_skill("berserk")
     if (
         chance == 0
-        or (ch.is_npc() and not ch.off_flags.is_set(merc.OFF_BERSERK))
+        or (ch.is_npc() and not cast("Npc", ch).off_flags.is_set(merc.OFF_BERSERK))  # Npc: is_npc() on the line (see Living.is_npc)
         or (
             not ch.is_npc()
-            and ch.level < const.skill_table["berserk"].skill_level[ch.guild.name]
+            and ch.level < const.skill_table["berserk"].skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         )
     ):
         ch.send("You turn red in the face, but nothing happens.\n")
@@ -64,7 +71,7 @@ def do_berserk(ctx):
         )
         if not ch.is_npc():
             if ch.is_pc:
-                ch.check_improve("berserk", True, 2)
+                cast("Pc", ch).check_improve("berserk", True, 2)  # Pc: is_pc above (see Living.is_npc)
         af = handler_game.AFFECT_DATA()
         af.where = merc.TO_AFFECTS
         af.type = "berserk"
@@ -90,6 +97,6 @@ def do_berserk(ctx):
         ch.send("Your pulse speeds up, but nothing happens.\n")
         if not ch.is_npc():
             if ch.is_pc:
-                ch.check_improve("berserk", False, 2)
+                cast("Pc", ch).check_improve("berserk", False, 2)  # Pc: is_pc above (see Living.is_npc)
 
 api.register("berserk", do_berserk, pos=merc.POS_FIGHTING, level=0, log=merc.LOG_NORMAL, show=1)

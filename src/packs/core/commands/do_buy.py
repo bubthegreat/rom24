@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -14,14 +17,20 @@ from rom24 import shop_utils
 from rom24 import state_checks
 from rom24 import instance
 
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
 
-def do_buy(ctx):
+
+def do_buy(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
         ch.send("Buy what?\n")
         return
-    if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_PET_SHOP):
+    if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_PET_SHOP):  # ty: ignore[missing-union-attribute] a buyer in no room raises AttributeError here, as before: stock do_buy (act_obj.c 2513) reads the NULL in_room's room_flags
         # Stock act_obj.c do_buy 2521: smash_tilde(argument), so a "~" in
         # the pet's new name becomes "-".
         argument = game_utils.smash_tilde(argument)
@@ -30,14 +39,14 @@ def do_buy(ctx):
         argument, arg = game_utils.read_word(argument)
         pRoomIndexNext = None
         # hack to make new thalos pets work
-        if ch.in_room.vnum == 9621:
+        if cast("Room", ch.in_room).vnum == 9621:  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
             if 9706 in instance.room_templates:
                 pRoomIndexNext = handler_room.get_room_by_vnum(9706)
         else:
-            if ch.in_room.vnum + 1 in instance.room_templates:
-                pRoomIndexNext = handler_room.get_room_by_vnum(ch.in_room.vnum + 1)
+            if cast("Room", ch.in_room).vnum + 1 in instance.room_templates:  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
+                pRoomIndexNext = handler_room.get_room_by_vnum(cast("Room", ch.in_room).vnum + 1)  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
         if not pRoomIndexNext:
-            logger.warning("BUG: Do_buy: bad pet shop at vnum %d.", ch.in_room.vnum)
+            logger.warning("BUG: Do_buy: bad pet shop at vnum %d.", cast("Room", ch.in_room).vnum)  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
             ch.send("Sorry, you can't buy that here.\n")
             return
         old_environment = ch._environment
@@ -67,9 +76,9 @@ def do_buy(ctx):
             cost -= game_utils.c_div(game_utils.c_div(cost, 2) * roll, 100)
             ch.send("You haggle the price down to %d coins.\n" % cost)
             if ch.is_pc:
-                ch.check_improve("haggle", True, 4)
+                cast("Pc", ch).check_improve("haggle", True, 4)  # Pc: is_pc above (see Living.is_npc)
         ch.deduct_cost(cost)
-        pet = object_creator.create_mobile(instance.npc_templates[pet.vnum])
+        pet = object_creator.create_mobile(instance.npc_templates[cast("Npc", pet).vnum])  # Npc: only a mob holds ACT_PET (tested above; bit I is no plr flag)
         pet.act.set_bit(merc.ACT_PET)
         pet.affected_by.set_bit(merc.AFF_CHARM)
         pet.comm.set_bit(merc.COMM_NOTELL | merc.COMM_NOSHOUT | merc.COMM_NOCHANNELS)
@@ -81,7 +90,7 @@ def do_buy(ctx):
             pet.description,
             ch.name,
         )
-        ch.in_room.put(pet)
+        cast("Room", ch.in_room).put(pet)  # Room: the finally above put ch back in the room the room_flags test read
         handler_ch.add_follower(pet, ch)
         pet.leader = ch.instance_id
         ch.pet = pet.instance_id
@@ -108,14 +117,15 @@ def do_buy(ctx):
             )
             ch.reply = keeper
             return
+        obj = cast("Items", obj)  # shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
         items = [obj]
-        if not obj.flags.inventory:  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+        if not obj.flags.inventory:
             # Stock act_obj.c do_buy 2638-2658: count from obj along the
             # keeper's list while each next object is a twin (same index,
             # str_cmp short description); the first other object ends it.
             # The hand-over (2719-2728) takes obj and those twins.
             carrying = list(keeper.inventory)
-            for t_obj_id in carrying[carrying.index(obj.instance_id) + 1 :]:  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+            for t_obj_id in carrying[carrying.index(cast("int", obj.instance_id)) + 1 :]:  # obj is in the keeper's inventory (get_obj_keeper walks it), so it has an id
                 if len(items) >= number:
                     break
                 t_obj = instance.items[t_obj_id]
@@ -152,25 +162,25 @@ def do_buy(ctx):
                 )
             ch.reply = keeper
             return
-        if obj.level > ch.level:  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+        if obj.level > ch.level:
             handler_game.act(
                 "$n tells you 'You can't use $p yet'.", keeper, obj, ch, merc.TO_VICT
             )
             ch.reply = keeper
             return
-        if ch.carry_number + number * obj.get_number() > ch.can_carry_n():  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+        if ch.carry_number + number * obj.get_number() > ch.can_carry_n():
             ch.send("You can't carry that many items.\n")
             return
-        if ch.carry_weight + number * obj.get_weight() > ch.can_carry_w():  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+        if ch.carry_weight + number * obj.get_weight() > ch.can_carry_w():
             ch.send("You can't carry that much weight.\n")
             return
         # haggle
         roll = game_utils.number_percent()
-        if not obj.flags.sell_extract and roll < ch.get_skill("haggle"):  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
-            cost -= game_utils.c_div(game_utils.c_div(obj.cost, 2) * roll, 100)  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+        if not obj.flags.sell_extract and roll < ch.get_skill("haggle"):
+            cost -= game_utils.c_div(game_utils.c_div(obj.cost, 2) * roll, 100)
             handler_game.act("You haggle with $N.", ch, None, keeper, merc.TO_CHAR)
             if ch.is_pc:
-                ch.check_improve("haggle", True, 4)
+                cast("Pc", ch).check_improve("haggle", True, 4)  # Pc: is_pc above (see Living.is_npc)
 
         if number > 1:
             handler_game.act("$n buys $p[[%d]]." % number, ch, obj, None, merc.TO_ROOM)
@@ -190,23 +200,23 @@ def do_buy(ctx):
         ch.deduct_cost(cost * number)
         keeper.gold += game_utils.c_div(cost * number, 100)
         keeper.silver += cost * number - game_utils.c_div(cost * number, 100) * 100
-        if obj.flags.inventory:  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+        if obj.flags.inventory:
             # Stock act_obj.c do_buy 2721-2722: unlimited stock is never
             # handed over; each copy is a new object.
             items = [
-                object_creator.create_item(instance.item_templates[obj.vnum], obj.level)  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+                object_creator.create_item(instance.item_templates[obj.vnum], obj.level)
                 for _ in range(number)
             ]
         for t_obj in items:
-            if not obj.flags.inventory:  # ty: ignore[missing-union-attribute] obj is an object here: shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+            if not obj.flags.inventory:
                 keeper.get(t_obj)
             # Stock act_obj.c do_buy 2730-2732: a timer the shop gave (no
             # HAD_TIMER) is cleared, then HAD_TIMER is.
-            if t_obj.timer > 0 and not t_obj.flags.had_timer:  # ty: ignore[missing-union-attribute] items holds obj and its twins, or new copies of obj; obj is an object here (shop_utils.get_cost gives 0 for None, so the cost test above returned)
+            if t_obj.timer > 0 and not t_obj.flags.had_timer:
                 t_obj.timer = 0
-            t_obj.flags.had_timer = False  # ty: ignore[missing-union-attribute] items holds obj and its twins, or new copies of obj; obj is an object here (shop_utils.get_cost gives 0 for None, so the cost test above returned)
+            t_obj.flags.had_timer = False
             ch.put(t_obj)
-            if cost < t_obj.cost:  # ty: ignore[missing-union-attribute] items holds obj and its twins, or new copies of obj; obj is an object here (shop_utils.get_cost gives 0 for None, so the cost test above returned)
+            if cost < t_obj.cost:
                 t_obj.cost = cost
 
 

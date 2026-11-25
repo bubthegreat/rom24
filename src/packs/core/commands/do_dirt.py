@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,18 +14,23 @@ from rom24 import interp
 from rom24 import fight
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
 
-def do_dirt(ctx):
+
+def do_dirt(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     arghold, arg = game_utils.read_word(argument)
     chance = ch.get_skill("dirt kicking")
     if (
         chance == 0
-        or (ch.is_npc() and not ch.off_flags.is_set(merc.OFF_KICK_DIRT))
+        or (ch.is_npc() and not cast("Npc", ch).off_flags.is_set(merc.OFF_KICK_DIRT))  # Npc: is_npc() on the line (see Living.is_npc)
         or (
             not ch.is_npc()
-            and ch.level < const.skill_table["dirt kicking"].skill_level[ch.guild.name]
+            and ch.level < const.skill_table["dirt kicking"].skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         )
     ):
         ch.send("You get your feet dirty.\n")
@@ -64,12 +72,12 @@ def do_dirt(ctx):
     chance -= 2 * victim.stat(merc.STAT_DEX)
 
     # speed
-    if (ch.is_npc() and ch.off_flags.is_set(merc.OFF_FAST)) or ch.is_affected(
+    if (ch.is_npc() and cast("Npc", ch).off_flags.is_set(merc.OFF_FAST)) or ch.is_affected(  # Npc: is_npc() on the line (see Living.is_npc)
         merc.AFF_HASTE
     ):
         chance += 10
     if (
-        victim.is_npc() and victim.off_flags.is_set(merc.OFF_FAST)
+        victim.is_npc() and cast("Npc", victim).off_flags.is_set(merc.OFF_FAST)  # Npc: is_npc() first (see Living.is_npc)
     ) or victim.is_affected(merc.AFF_HASTE):
         chance -= 25
     # level
@@ -87,10 +95,10 @@ def do_dirt(ctx):
         merc.SECT_MOUNTAIN: -10,
         merc.SECT_DESERT: 10,
     }
-    if ch.in_room.sector_type in nochance:
+    if ch.in_room.sector_type in nochance:  # ty: ignore[missing-union-attribute] a kicker in no room raises AttributeError here, as before: stock do_dirt (fight.c 2422) reads the NULL in_room's sector_type
         chance = 0
-    elif ch.in_room.sector_type in modifiers:
-        chance += modifiers[ch.in_room.sector_type]
+    elif cast("Room", ch.in_room).sector_type in modifiers:  # Room: the test above read ch.in_room, which raises AttributeError for None
+        chance += modifiers[cast("Room", ch.in_room).sector_type]  # Room: the first test of this if read ch.in_room, which raises AttributeError for None
 
     if chance == 0:
         ch.send("There isn't any dirt to kick.\n")
@@ -106,7 +114,7 @@ def do_dirt(ctx):
         )
         victim.send("You can't see a thing!\n")
         if ch.is_pc:
-            ch.check_improve("dirt kicking", True, 2)
+            cast("Pc", ch).check_improve("dirt kicking", True, 2)  # Pc: is_pc above (see Living.is_npc)
         state_checks.WAIT_STATE(ch, const.skill_table["dirt kicking"].beats)
         af = handler_game.AFFECT_DATA()
         af.where = merc.TO_AFFECTS
@@ -120,7 +128,7 @@ def do_dirt(ctx):
     else:
         fight.damage(ch, victim, 0, "dirt kicking", merc.DAM_NONE, True)
         if ch.is_pc:
-            ch.check_improve("dirt kicking", False, 2)
+            cast("Pc", ch).check_improve("dirt kicking", False, 2)  # Pc: is_pc above (see Living.is_npc)
         state_checks.WAIT_STATE(ch, const.skill_table["dirt kicking"].beats)
     fight.check_killer(ch, victim)
 

@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +12,11 @@ from rom24 import handler_game
 from rom24 import instance
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
 
-def _share_wear_flag(obj1, obj2):
+
+def _share_wear_flag(obj1: Items, obj2: Items) -> bool:
     """Stock act_info.c 2180: (wear_flags & wear_flags & ~ITEM_TAKE) != 0.
     The port keeps wear flags as slot names plus a no_sac restriction (stock
     ITEM_NO_SAC is a wear flag). A light's "light" slot is not a stock wear
@@ -20,7 +26,7 @@ def _share_wear_flag(obj1, obj2):
     return bool(obj1.flags.no_sac and obj2.flags.no_sac)
 
 
-def do_compare(ctx):
+def do_compare(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -66,11 +72,11 @@ def do_compare(ctx):
         msg = "You can't compare $p and $P."
     else:
         if obj1.item_type == merc.ITEM_ARMOR:
-            value1 = obj1.value[0] + obj1.value[1] + obj1.value[2]
-            value2 = obj2.value[0] + obj2.value[1] + obj2.value[2]  # ty: ignore[unsupported-operator] an armor's value[0..2] are its AC numbers (only a weapon's class, a spell or a liquid is a name); a name raises TypeError, as before
+            value1 = cast("int", obj1.value[0]) + cast("int", obj1.value[1]) + cast("int", obj1.value[2])  # armor (item types tested above, obj2's equal to obj1's): value[0..2] are its AC numbers
+            value2 = cast("int", obj2.value[0]) + cast("int", obj2.value[1]) + cast("int", obj2.value[2])  # armor (item types tested above, obj2's equal to obj1's): value[0..2] are its AC numbers
         elif obj1.item_type == merc.ITEM_WEAPON:
-            value1 = (1 + obj1.value[2]) * obj1.value[1]
-            value2 = (1 + obj2.value[2]) * obj2.value[1]  # ty: ignore[unsupported-operator] a weapon's value[1] and value[2] are its dice numbers (only value[0], its class, is a name); a name raises TypeError, as before
+            value1 = (1 + cast("int", obj1.value[2])) * cast("int", obj1.value[1])  # a weapon (item types tested above, obj2's equal to obj1's): value[1] and value[2] are its dice numbers
+            value2 = (1 + cast("int", obj2.value[2])) * cast("int", obj2.value[1])  # a weapon (item types tested above, obj2's equal to obj1's): value[1] and value[2] are its dice numbers
         else:
             msg = "You can't compare $p and $P."
     if msg is None:

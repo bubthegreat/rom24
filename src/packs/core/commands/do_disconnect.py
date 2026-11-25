@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -10,7 +12,7 @@ from rom24 import handler_game
 from rom24 import api
 
 
-def do_disconnect(ctx):
+def do_disconnect(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

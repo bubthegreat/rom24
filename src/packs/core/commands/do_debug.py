@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,7 +11,7 @@ from rom24 import merc
 from rom24 import api
 
 
-def do_debug(ctx):
+def do_debug(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

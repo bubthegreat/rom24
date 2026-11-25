@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -8,7 +10,7 @@ from rom24 import api
 
 
 # RT deaf blocks out all shouts
-def do_deaf(ctx):
+def do_deaf(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.comm.is_set(merc.COMM_DEAF):

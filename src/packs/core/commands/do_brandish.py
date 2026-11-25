@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -12,8 +15,11 @@ from rom24 import state_checks
 from rom24 import instance
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_brandish(ctx):
+
+def do_brandish(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     staff = ch.get_eq("held")
@@ -36,7 +42,7 @@ def do_brandish(ctx):
         logger.error("BUG: Do_brandish: bad sn %s.", sn)
         return
     state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
-    if staff.value[2] > 0:
+    if cast("int", staff.value[2]) > 0:  # a staff (item type tested above): value[2] is its charges, a number
         handler_game.act("$n brandishes $p.", ch, staff, None, merc.TO_ROOM)
         handler_game.act("You brandish $p.", ch, staff, None, merc.TO_CHAR)
         if (
@@ -46,9 +52,9 @@ def do_brandish(ctx):
             handler_game.act("You fail to invoke $p.", ch, staff, None, merc.TO_CHAR)
             handler_game.act("...and nothing happens.", ch, None, None, merc.TO_ROOM)
             if ch.is_pc:
-                ch.check_improve("staves", False, 2)
+                cast("Pc", ch).check_improve("staves", False, 2)  # Pc: is_pc above (see Living.is_npc)
         else:
-            for vch_id in ch.in_room.people[:]:
+            for vch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a brandisher in no room raises AttributeError here, as before: stock do_brandish (act_obj.c 1992) walks the NULL in_room's people
                 vch = instance.characters.get(vch_id)
                 if vch is None:  # extracted by an earlier invoke in this loop
                     continue
@@ -69,12 +75,12 @@ def do_brandish(ctx):
                     logger.error("BUG: Do_brandish: bad target for sn %s.", sn)
                     return
                 handler_magic.obj_cast_spell(
-                    staff.value[3], staff.value[0], ch, vch, None
+                    cast("str", staff.value[3]), cast("int", staff.value[0]), ch, vch, None  # a staff: value[3] is its spell, a skill_table name (tested above); value[0] is its level, a number
                 )
                 if ch.is_pc:
-                    ch.check_improve("staves", True, 2)
-    staff.value[2] -= 1
-    if staff.value[2] <= 0:
+                    cast("Pc", ch).check_improve("staves", True, 2)  # Pc: is_pc above (see Living.is_npc)
+    staff.value[2] -= 1  # ty: ignore[unsupported-operator] a staff (item type tested above): value[2] is its charges, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
+    if cast("int", staff.value[2]) <= 0:  # a staff (item type tested above): value[2] is its charges, a number
         handler_game.act(
             "$n's $p blazes bright and is gone.", ch, staff, None, merc.TO_ROOM
         )

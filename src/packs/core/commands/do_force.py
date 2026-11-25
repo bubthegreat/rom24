@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,8 +14,13 @@ from rom24 import state_checks
 from rom24 import instance
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
-def _char_list():
+
+def _char_list() -> Iterator[Living]:
     """Stock's char_list walk with vch_next read before interpret: newest
     first, over a copy, so a forced quit cannot break the walk. A character
     an earlier command extracted is skipped."""
@@ -22,7 +30,7 @@ def _char_list():
 
 
 # Thanks to Grodyn for pointing out bugs in this function.
-def do_force(ctx):
+def do_force(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -78,9 +86,9 @@ def do_force(ctx):
             ch.send("Aye aye, right away!\n")
             return
         if (
-            not ch.is_room_owner(victim.in_room)
+            not ch.is_room_owner(cast("Room", victim.in_room))  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room); victim == ch returned above
             and ch.in_room != victim.in_room
-            and victim.in_room.is_private()
+            and cast("Room", victim.in_room).is_private()  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room); victim == ch returned above
             and not state_checks.IS_TRUSTED(ch, merc.MAX_LEVEL)
         ):
             ch.send("That character is in a private room.\n")

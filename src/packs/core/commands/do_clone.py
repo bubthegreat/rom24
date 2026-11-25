@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -13,9 +16,13 @@ from rom24 import state_checks
 from rom24 import instance
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_room import Room
+
 
 # command that is similar to load
-def do_clone(ctx):
+def do_clone(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     rest, arg = game_utils.read_word(argument)
@@ -52,7 +59,7 @@ def do_clone(ctx):
         if obj.in_living:
             ch.put(clone)
         else:
-            ch.in_room.put(clone)
+            cast("Room", ch.in_room).put(clone)  # Room: get_item_here above read ch.in_room's items, which raises AttributeError for None
         handler_item.recursive_clone(ch, obj, clone)
 
         handler_game.act("$n has created $p.", ch, clone, None, merc.TO_ROOM)
@@ -65,6 +72,7 @@ def do_clone(ctx):
         if not state_checks.IS_NPC(mob):
             ch.send("You can only clone mobiles.\n")
             return
+        mob = cast("Npc", mob)  # Npc: the IS_NPC test above returned for a player (see Living.is_npc)
         if (
             (mob.level > 20 and not state_checks.IS_TRUSTED(ch, merc.L4))
             or (mob.level > 10 and not state_checks.IS_TRUSTED(ch, merc.L5))
@@ -90,7 +98,7 @@ def do_clone(ctx):
                 wear_loc = obj.equipped_to
                 if wear_loc:
                     clone.equipped[wear_loc] = new_obj.instance_id
-        ch.in_room.put(clone)
+        ch.in_room.put(clone)  # ty: ignore[missing-union-attribute] a cloner in no room raises AttributeError here, as before; only `clone mob self` gets here then (get_char_room walks the NULL room for any other name), where stock char_to_room (handler.c 1380-1388) logs a bug and puts the clone in the temple (backlog)
         handler_game.act("$n has created $N.", ch, None, clone, merc.TO_ROOM)
         handler_game.act("You clone $N.", ch, None, clone, merc.TO_CHAR)
         handler_game.wiznet(

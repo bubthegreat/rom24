@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -8,8 +11,11 @@ from rom24 import interp
 from rom24 import instance
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
-def do_at(ctx):
+
+def do_at(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -29,7 +35,7 @@ def do_at(ctx):
         return
     original = ch.in_room
     on = ch.on
-    original.get(ch)
+    original.get(ch)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before; stock char_from_room (handler.c 1329-1333) logs a bug for a NULL room and returns (backlog)
     location.put(ch)
     ch.interpret(argument)
 
@@ -42,7 +48,7 @@ def do_at(ctx):
             # `location` ("at 3001 north"), or left it in no room.
             if ch.in_room is not None:
                 ch.in_room.get(ch)
-            original.put(ch)
+            cast("Room", original).put(ch)  # Room: original.get(ch) above raised AttributeError for None
             ch.on = on
             break
 

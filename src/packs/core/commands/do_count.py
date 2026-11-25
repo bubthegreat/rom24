@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -8,11 +11,14 @@ from rom24 import interp
 from rom24 import nanny
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.living import Living
+
 # for  keeping track of the player count
 max_on = 0
 
 
-def do_count(ctx):
+def do_count(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     global max_on
@@ -22,7 +28,7 @@ def do_count(ctx):
         [
             d
             for d in merc.descriptor_list
-            if d.is_connected(nanny.con_playing) and ch.can_see(d.character)
+            if d.is_connected(nanny.con_playing) and ch.can_see(cast("Living", d.character))  # Living: con_playing is tested first (a playing descriptor holds its character)
         ]
     )
     max_on = max(count, max_on)

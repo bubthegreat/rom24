@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import cast
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +30,7 @@ _FIELDS = (
 )
 
 
-def do_flags(ctx):
+def do_flags(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
 
@@ -82,10 +85,10 @@ def do_flags(ctx):
         if not name.startswith(arg3):
             continue
         if npc_required is True and not victim.is_npc():
-            ch.send(wrong_target_msg)
+            ch.send(cast("str", wrong_target_msg))  # each field with an npc requirement names its message
             return
         if npc_required is False and victim.is_npc():
-            ch.send(wrong_target_msg)
+            ch.send(cast("str", wrong_target_msg))  # each field with an npc requirement names its message
             return
         selected = (attr, table_fn())
         break

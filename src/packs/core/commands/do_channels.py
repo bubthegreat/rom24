@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -7,8 +10,12 @@ from rom24 import interp
 from rom24 import api
 from rom24 import state_checks
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+
 # RT code to display channel status
-def do_channels(ctx):
+def do_channels(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # lists all channels and their status
@@ -75,8 +82,8 @@ def do_channels(ctx):
             ch.send("You display %d lines of scroll.\n" % (ch.lines + 2))
         else:
             ch.send("Scroll buffering is off.\n")
-    if ch.prompt:
-        ch.send("Your current prompt is: %s\n" % ch.prompt)
+    if cast("Pc | Npc", ch).prompt:  # Pc | Npc: every Living is one of the two, and both declare prompt
+        ch.send("Your current prompt is: %s\n" % cast("Pc | Npc", ch).prompt)  # Pc | Npc: every Living is one of the two, and both declare prompt
     if state_checks.IS_SET(ch.comm, merc.COMM_NOSHOUT):
         ch.send("You cannot shout.\n")
     if state_checks.IS_SET(ch.comm, merc.COMM_NOTELL):

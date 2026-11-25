@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 __author__ = "quixadhal"
 
 import hashlib
@@ -11,12 +15,16 @@ from rom24 import interp
 from rom24 import api
 from rom24 import merc
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_authenticator(ctx):
+
+def do_authenticator(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
         return
+    ch = cast("Pc", ch)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
 
     argument, arg1 = game_utils.read_word(argument, False)
     argument, arg2 = game_utils.read_word(argument, False)

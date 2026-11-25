@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +12,11 @@ from rom24 import nanny
 from rom24 import state_checks
 from rom24 import handler_game
 
+if TYPE_CHECKING:
+    from rom24.living import Living
 
-def do_immtalk(ctx):
+
+def do_immtalk(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
@@ -27,11 +33,11 @@ def do_immtalk(ctx):
     for d in merc.descriptor_list:
         if (
             d.is_connected(nanny.con_playing)
-            and state_checks.IS_IMMORTAL(d.character)
-            and not state_checks.IS_SET(d.character.comm, merc.COMM_NOWIZ)  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
+            and state_checks.IS_IMMORTAL(cast("Living", d.character))  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
+            and not state_checks.IS_SET(cast("Living", d.character).comm, merc.COMM_NOWIZ)  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
         ):
             handler_game.act(
-                "$n: $t", ch, argument, d.character, merc.TO_VICT, merc.POS_DEAD
+                "$n: $t", ch, argument, cast("Living", d.character), merc.TO_VICT, merc.POS_DEAD  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
             )
 
 

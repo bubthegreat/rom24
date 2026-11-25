@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,14 +14,17 @@ from rom24 import handler_game
 from rom24 import instance
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_drink(ctx):
+
+def do_drink(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
     obj = None
     if not arg:
-        for f_id in ch.in_room.items:
+        for f_id in ch.in_room.items:  # ty: ignore[missing-union-attribute] a drinker in no room raises AttributeError here, as before: stock do_drink (act_obj.c 1146) walks the NULL in_room's contents
             f = instance.items[f_id]
             if f.item_type == merc.ITEM_FOUNTAIN:
                 obj = f
@@ -32,7 +38,7 @@ def do_drink(ctx):
             ch.send("You can't find it.\n")
             return
 
-    if not ch.is_npc() and ch.condition[merc.COND_DRUNK] > 10:
+    if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_DRUNK] > 10:  # Pc: not is_npc() on the line (see Living.is_npc)
         ch.send("You fail to reach your mouth.  *Hic*\n")
         return
     amount = 0
@@ -48,7 +54,7 @@ def do_drink(ctx):
             liquid = obj.value[2] = "water"
         amount = const.liq_table[liquid].ssize * 3
     elif obj.item_type == merc.ITEM_DRINK_CON:
-        if obj.value[1] <= 0:  # ty: ignore[unsupported-operator] a drink container's value[1] is its amount, a number (only value[2], its liquid, is a name); a name raises TypeError, as before
+        if cast("int", obj.value[1]) <= 0:  # a drink container (item type tested above): value[1] is its amount, a number
             ch.send("It is already empty.\n")
             return
         liquid = obj.value[2]
@@ -56,11 +62,11 @@ def do_drink(ctx):
             logger.warning("BUG: Do_drink: bad liquid number %s.", liquid)
             liquid = obj.value[2] = "water"
         amount = const.liq_table[liquid].ssize
-        amount = min(amount, obj.value[1])
+        amount = min(amount, cast("int", obj.value[1]))  # a drink container (item type tested above): value[1] is its amount, a number
     else:
         ch.send("You can't drink from that.\n")
         return
-    if not ch.is_npc() and not ch.is_immortal() and ch.condition[merc.COND_FULL] > 45:
+    if not ch.is_npc() and not ch.is_immortal() and cast("Pc", ch).condition[merc.COND_FULL] > 45:  # Pc: not is_npc() on the line (see Living.is_npc)
         ch.send("You're too full to drink more.\n")
         return
     handler_game.act(
@@ -84,11 +90,11 @@ def do_drink(ctx):
     update.gain_condition(
         ch, merc.COND_HUNGER, game_utils.c_div(amount * const.liq_table[liquid].food, 2)
     )
-    if not ch.is_npc() and ch.condition[merc.COND_DRUNK] > 10:
+    if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_DRUNK] > 10:  # Pc: not is_npc() on the line (see Living.is_npc)
         ch.send("You feel drunk.\n")
-    if not ch.is_npc() and ch.condition[merc.COND_FULL] > 40:
+    if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_FULL] > 40:  # Pc: not is_npc() on the line (see Living.is_npc)
         ch.send("You are full.\n")
-    if not ch.is_npc() and ch.condition[merc.COND_THIRST] > 40:
+    if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_THIRST] > 40:  # Pc: not is_npc() on the line (see Living.is_npc)
         ch.send("Your thirst is quenched.\n")
     if obj.value[3] != 0:
         # The drink was poisoned !
@@ -103,8 +109,8 @@ def do_drink(ctx):
         af.modifier = 0
         af.bitvector = merc.AFF_POISON
         ch.affect_join(af)
-    if obj.value[0] > 0:  # ty: ignore[unsupported-operator] value[0] and value[1] of a fountain or drink container are numbers (only value[2], the liquid, is a name); a name raises TypeError, as before
-        obj.value[1] -= amount  # ty: ignore[unsupported-operator] value[0] and value[1] of a fountain or drink container are numbers (only value[2], the liquid, is a name); a name raises TypeError, as before
+    if cast("int", obj.value[0]) > 0:  # a fountain or drink container (item types tested above): value[0] is its capacity, a number
+        obj.value[1] -= amount  # ty: ignore[unsupported-operator] a fountain or drink container (item types tested above): value[1] is its amount, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
     return
 
 

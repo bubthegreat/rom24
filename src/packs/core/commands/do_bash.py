@@ -3,19 +3,25 @@
 A heavier command that shows the ctx.engine escape hatch: GET_AC and the group
 check are not first-class ctx helpers yet, so they go through ctx.engine.
 """
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
 
 from rom24 import api
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+
 
 @api.command("bash", pos=api.POS_FIGHTING, level=0)
-def do_bash(ctx):
+def do_bash(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     arg = ctx.word()
     chance = ctx.skill("bash")
     if (
         chance == 0
-        or (ch.is_npc() and not ch.off_flags.is_set(api.OFF_BASH))
+        or (ch.is_npc() and not cast("Npc", ch).off_flags.is_set(api.OFF_BASH))  # Npc: is_npc() on the line (see Living.is_npc)
         or (not ch.is_npc() and ch.level < ctx.skill_level("bash"))
     ):
         ctx.send("Bashing? What's that?")
@@ -60,9 +66,9 @@ def do_bash(ctx):
     # GET_AC can be negative (good armor); c_div matches stock's truncating `/`.
     chance -= game_utils.c_div(ctx.engine.state_checks.GET_AC(victim, api.AC_BASH), 25)
     # speed
-    if (ch.is_npc() and ch.off_flags.is_set(api.OFF_FAST)) or ch.is_affected(api.AFF_HASTE):
+    if (ch.is_npc() and cast("Npc", ch).off_flags.is_set(api.OFF_FAST)) or ch.is_affected(api.AFF_HASTE):  # Npc: is_npc() on the line (see Living.is_npc)
         chance += 10
-    if (victim.is_npc() and victim.off_flags.is_set(api.OFF_FAST)) or victim.is_affected(api.AFF_HASTE):
+    if (victim.is_npc() and cast("Npc", victim).off_flags.is_set(api.OFF_FAST)) or victim.is_affected(api.AFF_HASTE):  # Npc: is_npc() on the line (see Living.is_npc)
         chance -= 30
     # level
     chance += ch.level - victim.level

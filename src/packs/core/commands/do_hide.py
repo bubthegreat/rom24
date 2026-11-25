@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -7,8 +10,11 @@ from rom24 import interp
 from rom24 import api
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_hide(ctx):
+
+def do_hide(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     ch.send("You attempt to hide.\n")
@@ -19,10 +25,10 @@ def do_hide(ctx):
     if game_utils.number_percent() < ch.get_skill("hide"):
         ch.affected_by.set_bit(merc.AFF_HIDE)
         if ch.is_pc:
-            ch.check_improve("hide", True, 3)
+            cast("Pc", ch).check_improve("hide", True, 3)  # Pc: is_pc above (see Living.is_npc)
     else:
         if ch.is_pc:
-            ch.check_improve("hide", False, 3)
+            cast("Pc", ch).check_improve("hide", False, 3)  # Pc: is_pc above (see Living.is_npc)
     return
 
 

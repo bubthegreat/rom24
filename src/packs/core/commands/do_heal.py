@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 
 logger = logging.getLogger(__name__)
@@ -12,8 +15,11 @@ from rom24 import interp
 from rom24 import api
 from rom24 import instance
 
+if TYPE_CHECKING:
+    from rom24.const import SpellFun
 
-def do_heal(ctx):
+
+def do_heal(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # check for healer. Stock healer.c do_heal: `for (mob = ch->in_room->
@@ -22,7 +28,7 @@ def do_heal(ctx):
     # (room.people is newest-first since Task 2). The port had no break,
     # so it kept the LAST healer instead.
     mob = None
-    for mob_id in ch.in_room.people[:]:
+    for mob_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_heal (healer.c 50) walks the NULL in_room's people
         healer = instance.characters[mob_id]
         if healer.is_npc() and healer.act.is_set(merc.ACT_IS_HEALER):
             mob = healer
@@ -132,7 +138,7 @@ def do_heal(ctx):
     # value is None, not -1.
     if sn is None:
         return
-    spell(sn.name, mob.level, mob, ch, merc.TARGET_CHAR)
+    cast("SpellFun", spell)(sn.name, mob.level, mob, ch, merc.TARGET_CHAR)  # SpellFun: each choice above takes a cure or refresh spell's spell_fun (a real spell); mana returned above
 
 
 api.register("heal", do_heal, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

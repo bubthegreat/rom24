@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,8 +13,11 @@ from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_deny(ctx):
+
+def do_deny(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -39,7 +45,7 @@ def do_deny(ctx):
         0,
     )
     ch.send("OK.\n")
-    victim.save(logout=True, force=True)
+    cast("Pc", victim).save(logout=True, force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     fight.stop_fighting(victim, True)
     victim.do_quit("")
     return

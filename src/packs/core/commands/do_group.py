@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -12,7 +14,7 @@ from rom24 import instance
 from rom24.miniboa import terminal
 
 
-def do_group(ctx):
+def do_group(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -31,7 +33,7 @@ def do_group(ctx):
                     "[[%2d %s]] %s %4d/%4d hp %4d/%4d mana %4d/%4d mv %5d xp\n"
                     % (
                         gch.level,
-                        "Mob" if state_checks.IS_NPC(gch) else gch.guild.who_name,  # ty: ignore[missing-union-attribute] a player (not IS_NPC) has a guild once nanny's class choice set it; None raises AttributeError, as before
+                        "Mob" if state_checks.IS_NPC(gch) else gch.guild.who_name,  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                         terminal.as_typed("%-16s" % state_checks.PERS(gch, ch).capitalize()),
                         gch.hit,
                         gch.max_hit,

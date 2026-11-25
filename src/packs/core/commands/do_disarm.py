@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,8 +14,12 @@ from rom24 import fight
 from rom24 import api
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
 
-def do_disarm(ctx):
+
+def do_disarm(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     hth = 0
@@ -27,7 +34,7 @@ def do_disarm(ctx):
     if not ch.get_eq("main_hand"):
         hth = ch.get_skill("hand to hand")
     if not ch.get_eq("main_hand") and (
-        hth == 0 or (ch.is_npc() and not ch.off_flags.is_set(merc.OFF_DISARM))
+        hth == 0 or (ch.is_npc() and not cast("Npc", ch).off_flags.is_set(merc.OFF_DISARM))  # Npc: is_npc() on the line (see Living.is_npc)
     ):
         ch.send("You must wield a weapon to disarm.\n")
         return
@@ -69,7 +76,7 @@ def do_disarm(ctx):
         state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats)
         fight.disarm(ch, victim)
         if ch.is_pc:
-            ch.check_improve("disarm", True, 1)
+            cast("Pc", ch).check_improve("disarm", True, 1)  # Pc: is_pc above (see Living.is_npc)
     else:
         state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats)
         handler_game.act("You fail to disarm $N.", ch, None, victim, merc.TO_CHAR)
@@ -80,7 +87,7 @@ def do_disarm(ctx):
             "$n tries to disarm $N, but fails.", ch, None, victim, merc.TO_NOTVICT
         )
         if ch.is_pc:
-            ch.check_improve("disarm", False, 1)
+            cast("Pc", ch).check_improve("disarm", False, 1)  # Pc: is_pc above (see Living.is_npc)
     fight.check_killer(ch, victim)
     return
 

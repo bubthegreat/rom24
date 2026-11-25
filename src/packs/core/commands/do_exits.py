@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,7 +12,7 @@ from rom24 import api
 
 
 # Thanks to Zrin for auto-exit part.
-def do_exits(ctx):
+def do_exits(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     fAuto = argument.lower() == "auto"
@@ -19,11 +22,11 @@ def do_exits(ctx):
     if fAuto:
         buf += "[[Exits:"
     elif ch.is_immortal():
-        buf += "Obvious exits from room %d:\n" % ch.in_room.vnum
+        buf += "Obvious exits from room %d:\n" % ch.in_room.vnum  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_exits (act_info.c 1334) reads the NULL in_room's vnum
     else:
         buf += "Obvious exits:\n"
     found = False
-    for door, pexit in enumerate(ch.in_room.exit):
+    for door, pexit in enumerate(ch.in_room.exit):  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_exits (act_info.c 1341) reads the NULL in_room's exits
         # Stock act_info.c 1341-1344 skips an exit that leads nowhere
         # (to_room NULL). Port-only omni mode shows every exit (a player
         # only: PLR_OMNI is ACT_GAIN's bit).
@@ -44,7 +47,7 @@ def do_exits(ctx):
                 if not fAuto:
                     buf += "\n"
                 continue
-            pto_room = instance.rooms[pexit.to_room]
+            pto_room = instance.rooms[cast("int", pexit.to_room)]  # an exit that is not broken leads to a room (Exit.__init__ marks it broken when its vnum has none)
             if fAuto:
                 if pexit.exit_info.is_set(merc.EX_CLOSED):
                     buf += " [[%s]]" % (merc.dir_name[door])

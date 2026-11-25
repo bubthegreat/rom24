@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +12,11 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
 
-def do_give(ctx):
+
+def do_give(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -109,7 +115,7 @@ def do_give(ctx):
     if not victim:
         ch.send("They aren't here.\n")
         return
-    if victim.is_npc() and victim.pShop is not None:
+    if victim.is_npc() and cast("Npc", victim).pShop is not None:  # Npc: is_npc() on the line (see Living.is_npc)
         handler_game.act(
             "$N tells you 'Sorry, you'll have to sell that.'",
             ch,
@@ -141,7 +147,7 @@ def do_give(ctx):
     if victim.is_npc():
         from rom24 import prog_triggers
 
-        prog_triggers.fire_give(victim, ch, item, victim.in_room)
+        prog_triggers.fire_give(cast("Npc", victim), ch, item, victim.in_room)  # Npc: is_npc() above (see Living.is_npc)
     return
 
 

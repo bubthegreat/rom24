@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -8,12 +11,16 @@ from rom24 import interp
 from rom24 import api
 from rom24 import skills
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_groups(ctx):
+
+def do_groups(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
         return
+    ch = cast("Pc", ch)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     col = 0
 
     if not argument:

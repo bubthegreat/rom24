@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -8,8 +11,11 @@ from rom24 import nanny
 from rom24 import api
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.living import Living
 
-def do_echo(ctx):
+
+def do_echo(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
@@ -18,7 +24,7 @@ def do_echo(ctx):
     # Stock act_wiz.c 671 sends the text as typed.
     for d in merc.descriptor_list:
         if d.is_connected(nanny.con_playing):
-            if d.character.trust >= ch.trust:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
+            if cast("Living", d.character).trust >= ch.trust:  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
                 d.send("global> ")
             d.send(terminal.as_typed(argument) + "\n")
     return

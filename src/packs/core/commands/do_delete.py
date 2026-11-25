@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 import os
 import shutil
 import logging
@@ -11,12 +15,16 @@ from rom24 import interp
 from rom24 import fight
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_delete(ctx):
+
+def do_delete(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
         return
+    ch = cast("Pc", ch)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
 
     if ch.confirm_delete:
         if argument:
@@ -63,7 +71,7 @@ def do_delete(ctx):
     handler_game.wiznet("$N is contemplating deletion.", ch, None, 0, 0, ch.trust)
 
 
-def do_delet(ctx):
+def do_delet(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     ch.send("You must type the full command to delete yourself.\n")

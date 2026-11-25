@@ -1,10 +1,12 @@
+from __future__ import annotations
+
 __author__ = "syn"
 
 from rom24 import api
 from rom24 import merc
 
 
-def do_apickle(ctx):
+def do_apickle(ctx: api.CommandCtx) -> None:
     """Port-only, with no stock counterpart. It once pickled the areas and
     wrote the area and social lists into the area folder. The areas are
     JSON now and save.area_pickler is an empty stub, and the lists it

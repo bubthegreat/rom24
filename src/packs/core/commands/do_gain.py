@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -13,15 +16,19 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import instance
 
-def do_gain(ctx):
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
+
+def do_gain(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
         return
+    ch = cast("Pc", ch)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     # find a trainer: stock breaks out at the first ACT_GAIN mob, and then
     # refuses if ch cannot see that one.
     trainer = None
-    for t_id in ch.in_room.people[:]:
+    for t_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_gain (skills.c 55) walks the NULL in_room's people
         t = instance.characters[t_id]
         if t.is_npc() and t.act.is_set(merc.ACT_GAIN):
             trainer = t
@@ -40,8 +47,8 @@ def do_gain(ctx):
             % ("group", "cost", "group", "cost", "group", "cost")
         )
         for gn, group in const.group_table.items():
-            if gn not in ch.group_known and group.rating[ch.guild.name] > 0:
-                ch.send("%-18s %-5d " % (group.name, group.rating[ch.guild.name]))
+            if gn not in ch.group_known and group.rating[ch.guild.name] > 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                ch.send("%-18s %-5d " % (group.name, group.rating[ch.guild.name]))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 col += 1
                 if (col % 3) == 0:
                     ch.send("\n")
@@ -57,12 +64,12 @@ def do_gain(ctx):
         for sn, skill in const.skill_table.items():
             if (
                 not ch.learned.get(sn, 0)  # stock !learned[sn]: 0 is not known
-                and skill.rating[ch.guild.name] > 0
+                and skill.rating[ch.guild.name] > 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 and (skill.spell_fun is None or skill.spell_fun == magic.spell_null)
             ):
                 ch.send(
                     "%-18s %-5d "
-                    % (const.skill_table[sn].name, skill.rating[ch.guild.name])
+                    % (const.skill_table[sn].name, skill.rating[ch.guild.name])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 )
                 col += 1
                 if (col % 3) == 0:
@@ -128,7 +135,7 @@ def do_gain(ctx):
                 merc.TO_CHAR,
             )
             return
-        if gn.rating[ch.guild.name] <= 0:
+        if gn.rating[ch.guild.name] <= 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             handler_game.act(
                 "$N tells you 'That group is beyond your powers.'",
                 ch,
@@ -138,7 +145,7 @@ def do_gain(ctx):
             )
             return
 
-        if ch.train < gn.rating[ch.guild.name]:
+        if ch.train < gn.rating[ch.guild.name]:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             handler_game.act(
                 "$N tells you 'You are not yet ready for that group.'",
                 ch,
@@ -153,7 +160,7 @@ def do_gain(ctx):
         handler_game.act(
             "$N trains you in the art of $t", ch, gn.name, trainer, merc.TO_CHAR
         )
-        ch.train -= gn.rating[ch.guild.name]
+        ch.train -= gn.rating[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         return
 
     sn = handler_magic.skill_lookup(argument)
@@ -177,7 +184,7 @@ def do_gain(ctx):
                 merc.TO_CHAR,
             )
             return
-        if sn.rating[ch.guild.name] <= 0:
+        if sn.rating[ch.guild.name] <= 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             handler_game.act(
                 "$N tells you 'That skill is beyond your powers.'",
                 ch,
@@ -186,7 +193,7 @@ def do_gain(ctx):
                 merc.TO_CHAR,
             )
             return
-        if ch.train < sn.rating[ch.guild.name]:
+        if ch.train < sn.rating[ch.guild.name]:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             handler_game.act(
                 "$N tells you 'You are not yet ready for that skill.'",
                 ch,
@@ -200,7 +207,7 @@ def do_gain(ctx):
         handler_game.act(
             "$N trains you in the art of $t", ch, sn.name, trainer, merc.TO_CHAR
         )
-        ch.train -= sn.rating[ch.guild.name]
+        ch.train -= sn.rating[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         return
 
     handler_game.act(

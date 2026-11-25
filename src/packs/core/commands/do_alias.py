@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -8,8 +11,11 @@ from rom24 import api
 from rom24 import game_utils
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_alias(ctx):
+
+def do_alias(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     # Stock alias.c 111: smash_tilde(argument), arg and substitution alike.
     argument = game_utils.smash_tilde(ctx.arg)
@@ -21,6 +27,7 @@ def do_alias(ctx):
         rch = ch.desc.original if ch.desc.original else ch
     if rch.is_npc():
         return
+    rch = cast("Pc", rch)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
 
     # Stock only pulls the first word with one_argument(); everything left
     # over (`argument`) is the substitution text verbatim, not a second word.
@@ -69,7 +76,7 @@ def do_alias(ctx):
     return
 
 
-def do_alia(ctx):
+def do_alia(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     ch.send("I'm sorry, alias must be entered in full.\n")

@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -8,8 +11,11 @@ from rom24 import update
 from rom24 import interp
 from rom24 import api
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_advance(ctx):
+
+def do_advance(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -27,6 +33,7 @@ def do_advance(ctx):
     if victim.is_npc():
         ch.send("Not on NPC's.\n")
         return
+    victim = cast("Pc", victim)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     level = game_utils.atoi(arg2)
     if level < 1 or level > merc.MAX_LEVEL:
         ch.send("Level must be 1 to %d.\n" % merc.MAX_LEVEL)

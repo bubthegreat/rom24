@@ -14,7 +14,7 @@ PORT = int(os.environ.get("PYROM_PORT", "1337"))
 WIZLOCK = False
 NEWLOCK = False
 ENCRYPT_PASSWORD = True
-LOGALL = False
+LOGALL: bool = False
 MAX_ITERATIONS = 300
 
 # Files

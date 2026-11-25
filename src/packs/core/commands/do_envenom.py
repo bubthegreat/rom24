@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,9 +13,12 @@ from rom24 import state_checks
 from rom24 import api
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
+
 
 # for poisoning weapons and food/drink
-def do_envenom(ctx):
+def do_envenom(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # find out what
@@ -41,7 +47,7 @@ def do_envenom(ctx):
             if not item.value[3]:
                 item.value[3] = 1
                 if ch.is_pc:
-                    ch.check_improve("envenom", True, 4)
+                    cast("Pc", ch).check_improve("envenom", True, 4)  # Pc: is_pc above (see Living.is_npc)
             state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
             return
         # Stock act_obj.c do_envenom 874-878: only the improve depends on
@@ -49,7 +55,7 @@ def do_envenom(ctx):
         handler_game.act("You fail to poison $p.", ch, item, None, merc.TO_CHAR)
         if not item.value[3]:
             if ch.is_pc:
-                ch.check_improve("envenom", False, 4)
+                cast("Pc", ch).check_improve("envenom", False, 4)  # Pc: is_pc above (see Living.is_npc)
         state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
         return
     if item.item_type == merc.ITEM_WEAPON:
@@ -68,8 +74,8 @@ def do_envenom(ctx):
             )
             return
         if (
-            item.value[3] < 0
-            or const.attack_table[item.value[3]].damage == merc.DAM_BASH
+            cast("int", item.value[3]) < 0  # a weapon (item type tested above): value[3] is its attack type, a number
+            or const.attack_table[cast("int", item.value[3])].damage == merc.DAM_BASH  # a weapon (item type tested above): value[3] is its attack type, a number
         ):
             ch.send("You can only envenom edged weapons.\n")
             return
@@ -97,13 +103,13 @@ def do_envenom(ctx):
             )
             handler_game.act("You coat $p with venom.", ch, item, None, merc.TO_CHAR)
             if ch.is_pc:
-                ch.check_improve("envenom", True, 3)
+                cast("Pc", ch).check_improve("envenom", True, 3)  # Pc: is_pc above (see Living.is_npc)
             state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
             return
         else:
             handler_game.act("You fail to envenom $p.", ch, item, None, merc.TO_CHAR)
             if ch.is_pc:
-                ch.check_improve("envenom", False, 3)
+                cast("Pc", ch).check_improve("envenom", False, 3)  # Pc: is_pc above (see Living.is_npc)
             state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
             return
     handler_game.act("You can't poison $p.", ch, item, None, merc.TO_CHAR)

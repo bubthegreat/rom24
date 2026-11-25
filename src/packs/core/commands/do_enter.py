@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,9 +14,12 @@ from rom24 import instance
 from rom24 import api
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
+
 
 # RT Enter portals
-def do_enter(ctx):
+def do_enter(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.fighting:
@@ -21,34 +27,34 @@ def do_enter(ctx):
     # nifty portal stuff
     if argument:
         old_room = ch.in_room
-        portal = ch.get_item_list(argument, ch.in_room.items)
+        portal = ch.get_item_list(argument, ch.in_room.items)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_enter (act_enter.c 80) reads the NULL in_room's contents
         if not portal:
             ch.send("You don't see that here.\n")
             return
         if portal.item_type != merc.ITEM_PORTAL or (
-            state_checks.IS_SET(portal.value[1], merc.EX_CLOSED)
+            state_checks.IS_SET(cast("int", portal.value[1]), merc.EX_CLOSED)  # a portal (item type tested first): value[1] is its exit flags, a number
             and not state_checks.IS_TRUSTED(ch, merc.L7)
         ):
             ch.send("You can't seem to find a way in.\n")
             return
         if (
             not state_checks.IS_TRUSTED(ch, merc.L7)
-            and not state_checks.IS_SET(portal.value[2], merc.GATE_NOCURSE)
+            and not state_checks.IS_SET(cast("int", portal.value[2]), merc.GATE_NOCURSE)  # a portal (item type tested above): value[2] is its gate flags, a number
             and (
                 ch.is_affected(merc.AFF_CURSE)
-                or state_checks.IS_SET(old_room.room_flags, merc.ROOM_NO_RECALL)
+                or state_checks.IS_SET(cast("Room", old_room).room_flags, merc.ROOM_NO_RECALL)  # Room: old_room is the room whose items the get_item_list call above read (it raises AttributeError for None)
             )
         ):
             ch.send("Something prevents you from leaving...\n")
             return
         location = None
         if (
-            state_checks.IS_SET(portal.value[2], merc.GATE_RANDOM)
+            state_checks.IS_SET(cast("int", portal.value[2]), merc.GATE_RANDOM)  # a portal (item type tested above): value[2] is its gate flags, a number
             or portal.value[3] == -1
         ):
             location = handler_room.get_random_room(ch)
             portal.value[3] = location.vnum  # for record keeping :)
-        elif state_checks.IS_SET(portal.value[2], merc.GATE_BUGGY) and (
+        elif state_checks.IS_SET(cast("int", portal.value[2]), merc.GATE_BUGGY) and (  # a portal (item type tested above): value[2] is its gate flags, a number
             game_utils.number_percent() < 5
         ):
             location = handler_room.get_random_room(ch)
@@ -80,7 +86,7 @@ def do_enter(ctx):
             return
         handler_game.act("$n steps into $p.", ch, portal, None, merc.TO_ROOM)
 
-        if state_checks.IS_SET(portal.value[2], merc.GATE_NORMAL_EXIT):
+        if state_checks.IS_SET(cast("int", portal.value[2]), merc.GATE_NORMAL_EXIT):  # a portal (item type tested above): value[2] is its gate flags, a number
             handler_game.act("You enter $p.", ch, portal, None, merc.TO_CHAR)
         else:
             handler_game.act(
@@ -90,14 +96,14 @@ def do_enter(ctx):
                 None,
                 merc.TO_CHAR,
             )
-        ch.in_room.get(ch)
+        cast("Room", ch.in_room).get(ch)  # Room: get_item_list above read ch.in_room (it raises AttributeError for None), and ch has not moved
         location.put(ch)
         if state_checks.IS_SET(
-            portal.value[2], merc.GATE_GOWITH
+            cast("int", portal.value[2]), merc.GATE_GOWITH  # a portal (item type tested above): value[2] is its gate flags, a number
         ):  # take the gate along (stock obj_from_room, obj_to_room)
-            old_room.get(portal)
+            cast("Room", old_room).get(portal)  # Room: old_room is the room whose items the get_item_list call above read (it raises AttributeError for None)
             location.put(portal)
-        if state_checks.IS_SET(portal.value[2], merc.GATE_NORMAL_EXIT):
+        if state_checks.IS_SET(cast("int", portal.value[2]), merc.GATE_NORMAL_EXIT):  # a portal (item type tested above): value[2] is its gate flags, a number
             handler_game.act("$n has arrived.", ch, portal, None, merc.TO_ROOM)
         else:
             handler_game.act(
@@ -106,14 +112,14 @@ def do_enter(ctx):
 
         ch.do_look("auto")
         # charges
-        if portal.value[0] > 0:
-            portal.value[0] -= 1
+        if cast("int", portal.value[0]) > 0:  # a portal (item type tested above): value[0] is its charges, a number
+            portal.value[0] -= 1  # ty: ignore[unsupported-operator] a portal (item type tested above): value[0] is its charges, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
             if portal.value[0] == 0:
                 portal.value[0] = -1
         # protect against circular follows
         if old_room == location:
             return
-        for fch_id in old_room.people[:]:
+        for fch_id in cast("Room", old_room).people[:]:  # Room: old_room is the room whose items the get_item_list call above read (it raises AttributeError for None)
             fch = instance.characters.get(fch_id)
             if fch is None:
                 continue  # extracted while an earlier follower entered
@@ -127,7 +133,7 @@ def do_enter(ctx):
             ):
                 fch.do_stand("")
             if fch.master == ch.instance_id and fch.position == merc.POS_STANDING:
-                if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_LAW) and (
+                if state_checks.IS_SET(cast("Room", ch.in_room).room_flags, merc.ROOM_LAW) and (  # Room: location.put(ch) above put ch in location
                     state_checks.IS_NPC(fch) and fch.act.is_set(merc.ACT_AGGRESSIVE)
                 ):
                     handler_game.act(
@@ -147,9 +153,9 @@ def do_enter(ctx):
                 handler_game.act(
                     "$p fades out of existence.", ch, portal, None, merc.TO_ROOM
                 )
-            elif old_room.people:
+            elif cast("Room", old_room).people:  # Room: old_room is the room whose items the get_item_list call above read (it raises AttributeError for None)
                 # Stock acts as old_room->people, the first character there.
-                first = instance.characters[old_room.people[0]]
+                first = instance.characters[cast("Room", old_room).people[0]]  # Room: old_room is the room whose items the get_item_list call above read (it raises AttributeError for None)
                 handler_game.act(
                     "$p fades out of existence.",
                     first,
