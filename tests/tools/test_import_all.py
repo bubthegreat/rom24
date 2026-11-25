@@ -21,7 +21,10 @@ The server never hits them, because it imports ``rom24.comm`` first
 (pyom). Each one is listed with its reason. The lists are exact: a fixed
 cycle fails the test until its entries are removed. Task 1 found four.
 Task 11 fixed the prog_context one (prog_context imports handler_game
-inside Ctx.act).
+inside Ctx.act). It also took interp out of the living one (interp
+imports living inside cmd_type.__init__), so api, interp,
+uait.legacy_loads and the four pack files that came in through interp
+now import first.
 """
 
 from __future__ import annotations
@@ -55,13 +58,10 @@ _AFFECTS = (
 
 EXPECTED_ENGINE_FAILURES = {
     "rom24.affects": _AFFECTS,
-    "rom24.api": _LIVING,
     "rom24.area_loader_json": _ENVIRONMENT,
     "rom24.environment": _ENVIRONMENT,
     "rom24.handler_item": _ENVIRONMENT,
-    "rom24.interp": _LIVING,
     "rom24.living": _LIVING,
-    "rom24.uait.legacy_loads": _LIVING,
     "rom24.update": _ENVIRONMENT,
     "rom24.world_classes": _ENVIRONMENT,
 }
@@ -71,10 +71,6 @@ EXPECTED_ENGINE_FAILURES = {
 # engine cycles above. The rest load once part of the engine is in.
 EXPECTED_PACK_FAILURES = {
     "core/commands/do_advance.py": _ENVIRONMENT,
-    "core/commands/do_affects.py": _LIVING,
-    "core/commands/do_afk.py": _LIVING,
-    "core/commands/do_alias.py": _LIVING,
-    "core/commands/do_allow.py": _LIVING,
 }
 
 # These read the stock C source at import. The tree is git-ignored, so a

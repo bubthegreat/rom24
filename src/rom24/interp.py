@@ -4,7 +4,9 @@ from typing import *
 
 logger = logging.getLogger(__name__)
 
-from rom24 import living
+# living is imported inside cmd_type.__init__: a top-level import made
+# interp (and api, which imports it) the first step of the living ->
+# handler_game -> ... -> handler_npc cycle when interp was imported first.
 
 
 class cmd_type:
@@ -16,6 +18,8 @@ class cmd_type:
         self.log = log
         self.show = show
         self.default_arg = default_arg
+        from rom24 import living
+
         setattr(living.Living, self.do_fun.__name__, self.do_fun)
 
 
