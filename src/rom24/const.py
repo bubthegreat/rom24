@@ -79,9 +79,9 @@ if TYPE_CHECKING:
         skill_level: dict[str, int]  # each guild's name to its level
         rating: dict[str, int]  # each guild's name to its rating
         # A spell's function; None for spell_null (a skill); SPELL_FUN_NULL
-        # for stock's NULL; the "NULL" skill_table.json writes until
-        # resolve_null_spell_funs swaps it (read_tables does, at its end).
-        spell_fun: SpellFun | _NullSpellFun | str | None
+        # for stock's NULL (read_tables puts it in place of the "NULL" that
+        # skill_table.json writes, before it builds the skill).
+        spell_fun: SpellFun | _NullSpellFun | None
         target: int
         minimum_position: int
         pgsn: None  # stock's gsn pointer; the port keeps none
@@ -109,7 +109,7 @@ class _NullSpellFun:
     gain and character creation do not offer it as a skill, and `gain
     reserved` answers "You must learn the full group." Stock never casts it
     (`sn < 1`); it is falsy, so the port's `if skill.spell_fun:` guards skip
-    it too. skill_table.json spells it "NULL" (see resolve_null_spell_funs)."""
+    it too. skill_table.json spells it "NULL" (see read_tables)."""
 
     __name__ = "NULL"
 
@@ -126,13 +126,6 @@ class _NullSpellFun:
 
 
 SPELL_FUN_NULL = _NullSpellFun()
-
-
-def resolve_null_spell_funs() -> None:
-    """Swap the "NULL" that skill_table.json writes for SPELL_FUN_NULL."""
-    for name, entry in skill_table.items():
-        if isinstance(entry.spell_fun, str) and entry.spell_fun == "NULL":
-            skill_table[name] = entry._replace(spell_fun=SPELL_FUN_NULL)
 
 
 def register_spell(entry: skill_type) -> None:

@@ -215,9 +215,9 @@ def obj_cast_spell(sn: str, level: int, ch: Living, victim: Living | None, obj: 
     from rom24 import magic
 
     # The test above returned for SPELL_FUN_NULL, and "or" swaps
-    # spell_null's None for magic.spell_null. The "NULL" string is only
-    # inside read_tables, which swaps it out at boot (const
-    # resolve_null_spell_funs), before any object is used.
+    # spell_null's None for magic.spell_null. No skill holds the "NULL"
+    # text: read_tables puts SPELL_FUN_NULL in its place before it builds
+    # the skill.
     spell_fun = cast("SpellFun", skill.spell_fun or magic.spell_null)
     if skill.target == merc.TAR_IGNORE:
         vo = None

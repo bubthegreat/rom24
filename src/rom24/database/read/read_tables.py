@@ -7,6 +7,10 @@ from rom24.database.tracker import tables
 
 logger = logging.getLogger(__name__)
 
+# skill_table.json spells stock's NULL spell_fun (only "reserved", const.c's
+# sn-0 placeholder) as "NULL" (write_tables._encode writes it so).
+_SPELL_FUN = const.skill_type._fields.index("spell_fun")
+
 
 def _default_locs():
     from rom24 import packs
@@ -60,10 +64,20 @@ def read_tables(listener=None, locs=None, extn=settings.DATA_EXTN):
                     )
                 if k in seen_source and override:
                     logger.info("Table '%s' key %r overridden by %s", tok.name, k, loc)
+                if (
+                    tok.tupletype is const.skill_type
+                    and isinstance(v, list)
+                    and len(v) > _SPELL_FUN
+                    and v[_SPELL_FUN] == "NULL"
+                ):
+                    # Put the one SPELL_FUN_NULL in place before the skill is
+                    # built, so no skill ever holds the text: it is truthy,
+                    # and stock's NULL is not a spell. (A short entry still
+                    # fails in _make, as before.)
+                    v = v[:_SPELL_FUN] + [const.SPELL_FUN_NULL] + v[_SPELL_FUN + 1 :]
                 tok.table[k] = tok.tupletype._make(v) if tok.tupletype else v
                 seen_source[k] = loc
 
     # Spells registered at import; table skills were just (re)added after
     # them. Put skill_table back into stock const.c order for prefix lookups.
-    const.resolve_null_spell_funs()
     const.sort_skill_table()

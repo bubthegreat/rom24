@@ -265,9 +265,8 @@ def dragon(ch: Npc, spell_name: str) -> bool:
     if spell_name not in const.skill_table:
         return False
     # Each spec casts a spell by name. A spell's spell_fun is its function:
-    # None is spell_null (a skill's), SPELL_FUN_NULL is only "reserved", and
-    # the "NULL" string is only inside read_tables, which swaps it out at
-    # boot (const resolve_null_spell_funs).
+    # None is spell_null (a skill's), and SPELL_FUN_NULL is only "reserved"
+    # (read_tables puts it in place of skill_table.json's "NULL").
     cast("SpellFun", const.skill_table[spell_name].spell_fun)(spell_name, ch.level, ch, victim, merc.TARGET_CHAR)  # a spell's function (see dragon)
     return True
 

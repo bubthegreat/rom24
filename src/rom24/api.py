@@ -193,7 +193,7 @@ class BaseCtx:
         sk = const.skill_table.get(spell_name)
         if sk and getattr(sk, "spell_fun", None):
             # A truthy spell_fun is a spell: None is spell_null, SPELL_FUN_NULL
-            # is falsy, and read_tables swaps the "NULL" string out at boot.
+            # is falsy, and read_tables never builds a skill with the "NULL" text.
             typing.cast("SpellFun", sk.spell_fun)(spell_name, self.ch.level, self.ch, target or self.ch, merc.TARGET_CHAR)
 
     # --- timing ---

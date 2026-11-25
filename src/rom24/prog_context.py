@@ -90,7 +90,7 @@ class Ctx:
             if caster is None:
                 raise AttributeError("Prog cast: no mob and no actor")
             # A truthy spell_fun is a spell: None is spell_null, SPELL_FUN_NULL
-            # is falsy, and read_tables swaps the "NULL" string out at boot.
+            # is falsy, and read_tables never builds a skill with the "NULL" text.
             typing.cast("SpellFun", skill.spell_fun)(spell_name, caster.level, caster, victim, merc.TARGET_CHAR)
         except Exception:
             logger.exception("Prog cast failed for %r", spell_name)
