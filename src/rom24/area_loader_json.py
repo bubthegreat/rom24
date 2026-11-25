@@ -12,7 +12,7 @@ import json
 import logging
 import os
 
-from rom24 import instance, settings, merc, world_classes, object_creator, prog_triggers
+from rom24 import instance, settings, merc, object_creator, prog_triggers
 
 logger = logging.getLogger(__name__)
 
@@ -80,6 +80,13 @@ def _load_globals(areas_dir):
 
 
 def load_areas_json(areas_dir=None):
+    # world_classes is imported here: at the top, when this module was the
+    # first engine module imported, it started the cycle world_classes ->
+    # environment -> handler_game -> ... -> handler_room, which subclasses
+    # environment.Environment before it exists (tests/tools/test_import_all.py).
+    # object_creator, above, imports the engine in a working order.
+    from rom24 import world_classes
+
     areas_dir = areas_dir or settings.AREAS_DIR
     prog_triggers.clear()  # start clean so a re-load does not stack handlers
 

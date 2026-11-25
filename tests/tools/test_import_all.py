@@ -58,20 +58,18 @@ _AFFECTS = (
 
 EXPECTED_ENGINE_FAILURES = {
     "rom24.affects": _AFFECTS,
-    "rom24.area_loader_json": _ENVIRONMENT,
     "rom24.environment": _ENVIRONMENT,
     "rom24.handler_item": _ENVIRONMENT,
     "rom24.living": _LIVING,
-    "rom24.update": _ENVIRONMENT,
     "rom24.world_classes": _ENVIRONMENT,
 }
 
 # The loader imports pack files in sorted order. The first engine import
-# in a fresh interpreter comes from the first pack files, so they hit the
-# engine cycles above. The rest load once part of the engine is in.
-EXPECTED_PACK_FAILURES = {
-    "core/commands/do_advance.py": _ENVIRONMENT,
-}
+# in a fresh interpreter comes from the first pack files, so they could hit
+# the engine cycles above. None does today: do_advance (the first) imports
+# update, then db, then area_loader_json, which imports the engine in a
+# working order.
+EXPECTED_PACK_FAILURES: dict[str, str] = {}
 
 # These read the stock C source at import. The tree is git-ignored, so a
 # clean checkout (CI) does not have it: skip them there, as
