@@ -696,7 +696,7 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
         )
         victim.send("You are stunned, but will probably recover.\n\r")
     elif victim.position == POS_DEAD:
-        handler_game.act("$n is DEAD!!", victim, 0, 0, TO_ROOM)
+        handler_game.act("$n is DEAD!!", victim, None, None, TO_ROOM)  # stock fight.c 843 passes 0, 0 (NULL)
         victim.send("You have been KILLED!!\n\r\n\r")
     else:
         if dam > game_utils.c_div(victim.max_hit, 4):

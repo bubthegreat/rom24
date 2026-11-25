@@ -51,14 +51,14 @@ def do_tell(ctx):
     if not (
         ch.is_immortal() and ch.level > merc.LEVEL_IMMORTAL
     ) and not state_checks.IS_AWAKE(victim):
-        handler_game.act("$E can't hear you.", ch, 0, victim, merc.TO_CHAR)
+        handler_game.act("$E can't hear you.", ch, None, victim, merc.TO_CHAR)  # stock act_comm.c 865 passes 0 (NULL)
         return
 
     if (
         victim.comm.is_set(merc.COMM_QUIET)
         or state_checks.IS_SET(victim.comm, merc.COMM_DEAF)
     ) and not state_checks.IS_IMMORTAL(ch):
-        handler_game.act("$E is not receiving tells.", ch, 0, victim, merc.TO_CHAR)
+        handler_game.act("$E is not receiving tells.", ch, None, victim, merc.TO_CHAR)  # stock act_comm.c 872 passes 0 (NULL)
         return
 
     if victim.comm.is_set(merc.COMM_AFK):

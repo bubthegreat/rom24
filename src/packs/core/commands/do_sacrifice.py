@@ -36,8 +36,8 @@ def do_sacrifice(ctx):
             return
     if not item.flags.take or item.flags.no_sac:
         handler_game.act(
-            "$p is not an acceptable sacrifice.", ch, item, 0, merc.TO_CHAR
-        )
+            "$p is not an acceptable sacrifice.", ch, item, None, merc.TO_CHAR
+        )  # stock act_obj.c 1782 passes 0 (NULL)
         return
     if item.in_room:
         for gch_id in item.in_room.people:
