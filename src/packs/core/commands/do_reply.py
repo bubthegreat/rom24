@@ -35,7 +35,7 @@ def do_reply(ctx):
         victim.buffer.add(buf[:1].upper() + buf[1:])
         return
     if not ch.is_immortal() and not state_checks.IS_AWAKE(victim):
-        handler_game.act("$E can't hear you.", ch, 0, victim, merc.TO_CHAR)
+        handler_game.act("$E can't hear you.", ch, None, victim, merc.TO_CHAR)
         return
 
     if (

@@ -351,7 +351,7 @@ def act(
 def wiznet(
     string: str,
     ch: Living | None,
-    obj: Items | Literal[0] | None,  # act's arg1 ($p); 0 is stock's NULL (do_return passes it, as stock act_wiz.c 2272 does)
+    obj: Items | Literal[0] | None,  # act's arg1 ($p); 0 is stock's NULL (stock act_wiz.c 2272 passes it; the port's do_return passes None now, and Row 16 drops the 0)
     flag: int,
     flag_skip: int,
     min_level: int,

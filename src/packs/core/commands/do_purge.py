@@ -47,7 +47,7 @@ def do_purge(ctx):
             ch.send("Maybe that wasn't a good idea...\n")
             victim.send("%s tried to purge you!\n" % ch.name)
             return
-        handler_game.act("$n disintegrates $N.", ch, 0, victim, merc.TO_NOTVICT)
+        handler_game.act("$n disintegrates $N.", ch, None, victim, merc.TO_NOTVICT)
 
         if victim.level > 1:
             victim.save(logout=True, force=True)

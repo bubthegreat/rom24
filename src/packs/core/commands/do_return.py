@@ -26,7 +26,7 @@ def do_return(ctx):
         # Stock act_wiz.c 2271: the short description as typed.
         "$N returns from %s." % terminal.as_typed(ch.short_descr),
         ch.desc.original,
-        0,
+        None,
         merc.WIZ_SWITCHES,
         merc.WIZ_SECURE,
         ch.trust,
