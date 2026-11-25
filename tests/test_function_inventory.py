@@ -138,3 +138,45 @@ def test_unknown_module_fails_loudly():
     assert result.stdout.strip() == ""
     assert "no_such_file.c" in result.stderr
     assert "act_enter.c" in result.stderr  # a real file, named as available
+
+
+_STUB_PROBE = """
+import ast, importlib.util, json, sys
+spec = importlib.util.spec_from_file_location("function_inventory", sys.argv[1])
+tool = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tool)
+tree = ast.parse(
+    "from typing import TYPE_CHECKING\\n"
+    "import typing\\n"
+    "class Living:\\n"
+    "    if TYPE_CHECKING:\\n"
+    "        def do_enter(self, argument: str) -> None: ...\\n"
+    "    else:\\n"
+    "        def runtime_only(self): pass\\n"
+    "    if typing.TYPE_CHECKING:\\n"
+    "        def do_exits(self, argument: str) -> None: ...\\n"
+    "    def real(self): pass\\n"
+)
+index = {}
+tool._collect_defs(tree, "x.py", set(), False, index)
+print(json.dumps(sorted(index)))
+"""
+
+
+def test_a_type_checking_stub_is_not_a_definition():
+    """Wave 7 Task 15: living.py declares the commands the engine calls on a
+    character (``def do_enter(self, argument: str) -> None: ...``) inside
+    ``if TYPE_CHECKING:``, for the type checker only. Such a stub has no
+    body that runs, so the AST index must not count it; otherwise each of
+    those commands reads AMBIGUOUS. A def in the else branch still counts.
+    The probe runs in a child process from the repo root, as run_tool does:
+    loading the tool reads the stock source and the port's tables."""
+    result = subprocess.run(
+        [sys.executable, "-c", _STUB_PROBE, TOOL],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        timeout=180,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip().splitlines()[-1] == '["real", "runtime_only"]'

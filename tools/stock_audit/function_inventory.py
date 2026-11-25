@@ -187,8 +187,22 @@ WRAPPER_CLASSES = {
 }
 
 
+def _is_type_checking(test):
+    """True for the test of an ``if TYPE_CHECKING:`` (or typing.TYPE_CHECKING)."""
+    if isinstance(test, ast.Name):
+        return test.id == "TYPE_CHECKING"
+    return isinstance(test, ast.Attribute) and test.attr == "TYPE_CHECKING"
+
+
 def _collect_defs(node, rel, exclude_classes, excluded, index):
     for child in ast.iter_child_nodes(node):
+        if isinstance(child, ast.If) and _is_type_checking(child.test):
+            # A def under `if TYPE_CHECKING:` is a stub for the type checker
+            # (living.py declares the commands interp puts on Living); it
+            # never runs, so it is no definition. The else branch does run.
+            for stmt in child.orelse:
+                _collect_defs(ast.Module(body=[stmt], type_ignores=[]), rel, exclude_classes, excluded, index)
+            continue
         if isinstance(child, ast.ClassDef):
             _collect_defs(child, rel, exclude_classes, excluded or child.name in exclude_classes, index)
         elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
