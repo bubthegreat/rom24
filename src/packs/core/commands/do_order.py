@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -12,7 +14,7 @@ from rom24 import instance
 from rom24.miniboa import terminal
 
 
-def do_order(ctx):
+def do_order(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -51,7 +53,7 @@ def do_order(ctx):
             ch.send("Do it yourself!\n")
             return
     found = False
-    for och_id in ch.in_room.people[:]:
+    for och_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_order (act_comm.c 1669) walks the NULL in_room's people; get_char_room above walks it too for a named follower
         och = instance.characters.get(och_id)
         if och is None:
             continue  # an earlier order's command extracted it

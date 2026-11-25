@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +12,11 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_recite(ctx):
+
+def do_recite(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -46,13 +52,13 @@ def do_recite(ctx):
     if game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("scrolls") * 4, 5):
         ch.send("You mispronounce a syllable.\n")
         if ch.is_pc:
-            ch.check_improve("scrolls", False, 2)
+            cast("Pc", ch).check_improve("scrolls", False, 2)  # Pc: is_pc above (see Living.is_npc)
     else:
-        handler_magic.obj_cast_spell(scroll.value[1], scroll.value[0], ch, victim, obj)
-        handler_magic.obj_cast_spell(scroll.value[2], scroll.value[0], ch, victim, obj)
-        handler_magic.obj_cast_spell(scroll.value[3], scroll.value[0], ch, victim, obj)
+        handler_magic.obj_cast_spell(cast("str", scroll.value[1]), cast("int", scroll.value[0]), ch, victim, obj)  # a scroll (item type tested above): value[1] is a spell name ("" for none), value[0] its level, a number
+        handler_magic.obj_cast_spell(cast("str", scroll.value[2]), cast("int", scroll.value[0]), ch, victim, obj)  # a scroll (item type tested above): value[2] is a spell name ("" for none), value[0] its level, a number
+        handler_magic.obj_cast_spell(cast("str", scroll.value[3]), cast("int", scroll.value[0]), ch, victim, obj)  # a scroll (item type tested above): value[3] is a spell name ("" for none), value[0] its level, a number
         if ch.is_pc:
-            ch.check_improve("scrolls", True, 2)
+            cast("Pc", ch).check_improve("scrolls", True, 2)  # Pc: is_pc above (see Living.is_npc)
     scroll.extract()
     return
 

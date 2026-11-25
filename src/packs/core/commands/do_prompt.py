@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 
 logger = logging.getLogger(__name__)
@@ -9,8 +12,12 @@ from rom24 import api
 from rom24 import game_utils
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
 
-def do_prompt(ctx):
+
+def do_prompt(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
@@ -36,9 +43,9 @@ def do_prompt(ctx):
         # UNLESS buf already ends in "%c". This was backwards.
         if not buf.lower().endswith("%c"):
             buf += " "
-    ch.prompt = buf
+    cast("Pc | Npc", ch).prompt = buf  # Pc | Npc: every Living is a Pc or an Npc (the only two subclasses), and both declare prompt
     # Stock act_info.c 896 shows the prompt as typed.
-    ch.send("Prompt set to %s\n" % terminal.as_typed(ch.prompt))
+    ch.send("Prompt set to %s\n" % terminal.as_typed(cast("Pc | Npc", ch).prompt))  # Pc | Npc: as above
     return
 
 

@@ -13,7 +13,10 @@ aren't that many %s." in the remove/delete branches, and "You aren't high
 enough level to write %s." in the write-trust gate) -- kept verbatim here for
 parity; it is a cosmetic stock bug, not a behavior difference.
 """
+from __future__ import annotations
+
 import time
+from typing import TYPE_CHECKING, cast
 
 from rom24 import api
 from rom24 import comm
@@ -22,14 +25,18 @@ from rom24 import merc
 from rom24 import notes
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
+    from rom24.living import Living
 
-def _prefix(abbrev, full):
+
+def _prefix(abbrev: str, full: str) -> bool:
     """stock str_prefix(abbrev, full), inverted to a plain bool: True when
     `abbrev` is a (possibly empty) prefix of `full`."""
     return full.startswith(abbrev)
 
 
-def _no_notes_message(type):
+def _no_notes_message(type: str) -> str:
     return {
         notes.NOTE_NOTE: "There are no notes for you.\n",
         notes.NOTE_IDEA: "There are no ideas for you.\n",
@@ -39,7 +46,7 @@ def _no_notes_message(type):
     }[type]
 
 
-def _send_note(ch, note, index):
+def _send_note(ch: Living, note: notes.Note, index: int) -> None:
     # Stock note.c 601-608 and 636-644 show the subject, the recipients and
     # the text as typed.
     ch.send(
@@ -49,7 +56,7 @@ def _send_note(ch, note, index):
     comm.page_to_char(terminal.as_typed(note.text), ch)
 
 
-def _attach(ch, type):
+def _attach(ch: Pc, type: str) -> None:
     """stock note_attach: start a new in-progress note, if there isn't one
     already (of any type -- a second attach while one is in progress is a
     no-op, same as stock)."""
@@ -57,7 +64,7 @@ def _attach(ch, type):
         ch.pnote = notes.Note(type, sender=ch.name, date="", date_stamp=0, to_list="", subject="", text="")
 
 
-def _read_next(ch, type, name):
+def _read_next(ch: Living, type: str, name: str) -> None:
     pos = 0
     for note in notes.boards[type]:
         if not notes.hide_note(ch, note):
@@ -69,7 +76,7 @@ def _read_next(ch, type, name):
     ch.send("You have no unread %s.\n" % name)
 
 
-def _read_numbered(ch, type, name, anum, fAll):
+def _read_numbered(ch: Living, type: str, name: str, anum: int, fAll: bool) -> None:
     pos = 0
     for note in notes.boards[type]:
         if notes.is_note_to(ch, note):
@@ -81,7 +88,7 @@ def _read_numbered(ch, type, name, anum, fAll):
     ch.send("There aren't that many %s.\n" % name)
 
 
-def _do_read(ch, type, name, remainder):
+def _do_read(ch: Living, type: str, name: str, remainder: str) -> None:
     # Stock note.c 587-623 tests the rest of the line as it is (one_argument
     # skipped only the spaces before it): str_cmp "all", str_prefix "next",
     # then is_number and atoi (interp.c 640-656: a lone "+" or "-" is a
@@ -98,7 +105,7 @@ def _do_read(ch, type, name, remainder):
     ch.send("Read which number?\n")
 
 
-def _do_list(ch, type, name):
+def _do_list(ch: Living, type: str, name: str) -> None:
     pos = 0
     out = ""
     for note in notes.boards[type]:
@@ -113,7 +120,7 @@ def _do_list(ch, type, name):
         ch.send(out)
 
 
-def _do_remove_or_delete(ch, type, name, remainder, delete):
+def _do_remove_or_delete(ch: Living, type: str, name: str, remainder: str, delete: bool) -> None:
     # Stock note.c 695-701 and 720-726: is_number and atoi, as in read.
     if not game_utils.is_number(remainder):
         ch.send("Note %s which number?\n" % ("delete" if delete else "remove"))
@@ -131,9 +138,10 @@ def _do_remove_or_delete(ch, type, name, remainder, delete):
     ch.send("There aren't that many %s." % name)
 
 
-def _parse_note(ch, argument, type):
+def _parse_note(ch: Living, argument: str, type: str) -> None:
     if ch.is_npc():
         return
+    ch = cast("Pc", ch)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
 
     name = notes.list_name(type)
     remainder, arg = game_utils.read_word(argument)
@@ -174,52 +182,52 @@ def _parse_note(ch, argument, type):
 
     if arg == "+":
         _attach(ch, type)
-        if ch.pnote.type != type:
+        if cast("notes.Note", ch.pnote).type != type:  # notes.Note: _attach above made one when there was none
             ch.send("You already have a different note in progress.\n")
             return
         # Stock note.c 785: strlen(text) + strlen(argument) >= 4096, where
         # the text ends each line with "\n\r": two characters, the port's
         # "\n" one. Count each line end as stock holds it.
-        if len(ch.pnote.text) + ch.pnote.text.count("\n") + len(remainder) >= 4096:
+        if len(cast("notes.Note", ch.pnote).text) + cast("notes.Note", ch.pnote).text.count("\n") + len(remainder) >= 4096:  # notes.Note: _attach above made one when there was none
             ch.send("Note too long.\n")
             return
         # Stock note.c 791-797: the new text is built in a BUFFER.
         buffer = game_utils.Buffer()
-        buffer.add(ch.pnote.text)
+        buffer.add(cast("notes.Note", ch.pnote).text)  # notes.Note: _attach above made one when there was none
         buffer.add(remainder)
         buffer.add("\n")
-        ch.pnote.text = buffer.string
+        cast("notes.Note", ch.pnote).text = buffer.string  # notes.Note: _attach above made one when there was none
         ch.send("Ok.\n")
         return
 
     if arg == "-":
         _attach(ch, type)
-        if ch.pnote.type != type:
+        if cast("notes.Note", ch.pnote).type != type:  # notes.Note: _attach above made one when there was none
             ch.send("You already have a different note in progress.\n")
             return
-        if not ch.pnote.text:
+        if not cast("notes.Note", ch.pnote).text:  # notes.Note: _attach above made one when there was none
             ch.send("No lines left to remove.\n")
             return
-        lines = ch.pnote.text.splitlines(True)
+        lines = cast("notes.Note", ch.pnote).text.splitlines(True)  # notes.Note: _attach above made one when there was none
         lines.pop()
-        ch.pnote.text = "".join(lines)
+        cast("notes.Note", ch.pnote).text = "".join(lines)  # notes.Note: _attach above made one when there was none
         return
 
     if _prefix(arg, "subject"):
         _attach(ch, type)
-        if ch.pnote.type != type:
+        if cast("notes.Note", ch.pnote).type != type:  # notes.Note: _attach above made one when there was none
             ch.send("You already have a different note in progress.\n")
             return
-        ch.pnote.subject = remainder
+        cast("notes.Note", ch.pnote).subject = remainder  # notes.Note: _attach above made one when there was none
         ch.send("Ok.\n")
         return
 
     if _prefix(arg, "to"):
         _attach(ch, type)
-        if ch.pnote.type != type:
+        if cast("notes.Note", ch.pnote).type != type:  # notes.Note: _attach above made one when there was none
             ch.send("You already have a different note in progress.\n")
             return
-        ch.pnote.to_list = remainder
+        cast("notes.Note", ch.pnote).to_list = remainder  # notes.Note: _attach above made one when there was none
         ch.send("Ok.\n")
         return
 
@@ -265,23 +273,23 @@ def _parse_note(ch, argument, type):
     ch.send("You can't do that.\n")
 
 
-def do_note(ctx):
+def do_note(ctx: api.CommandCtx) -> None:
     _parse_note(ctx.ch, ctx.arg, notes.NOTE_NOTE)
 
 
-def do_idea(ctx):
+def do_idea(ctx: api.CommandCtx) -> None:
     _parse_note(ctx.ch, ctx.arg, notes.NOTE_IDEA)
 
 
-def do_penalty(ctx):
+def do_penalty(ctx: api.CommandCtx) -> None:
     _parse_note(ctx.ch, ctx.arg, notes.NOTE_PENALTY)
 
 
-def do_news(ctx):
+def do_news(ctx: api.CommandCtx) -> None:
     _parse_note(ctx.ch, ctx.arg, notes.NOTE_NEWS)
 
 
-def do_changes(ctx):
+def do_changes(ctx: api.CommandCtx) -> None:
     _parse_note(ctx.ch, ctx.arg, notes.NOTE_CHANGES)
 
 

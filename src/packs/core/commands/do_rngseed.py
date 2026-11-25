@@ -8,6 +8,7 @@ only when ROM_HARNESS is set; this one only under PYROM_HARNESS=1
 not in interp.COMMAND_ORDER, so it ranks after every stock command and no
 stock abbreviation changes (tools/stock_c/README.md "Harness commands").
 """
+from __future__ import annotations
 import logging
 
 logger = logging.getLogger(__name__)
@@ -19,7 +20,7 @@ from rom24 import settings
 from rom24 import stock_rng
 
 
-def do_rngseed(ctx):
+def do_rngseed(ctx: api.CommandCtx) -> None:
     _, arg = game_utils.read_word(ctx.arg)
     stock_rng.srandom(game_utils.atoi(arg))
     stock_rng.calls = 0

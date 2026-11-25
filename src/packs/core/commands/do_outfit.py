@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,18 +12,23 @@ from rom24 import const
 from rom24 import object_creator
 from rom24 import instance
 
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.handler_pc import Pc
+    from rom24.living import Living
+
 
 # Stock equip_char(): equip directly, with none of wear_obj's weight /
 # two-hand / level refusal checks -- its only refusal is the anti-alignment
 # zap (see Living.zapped_by). do_outfit never reads `argument`; stock's loop
 # below picks the weapon by learned skill percent, not by name.
-def _outfit_equip(ch, item, slot):
+def _outfit_equip(ch: Living, item: Items, slot: str) -> None:
     ch.put(item)
     if not ch.zapped_by(item):
         ch.raw_equip(item, slot)
 
 
-def do_outfit(ctx):
+def do_outfit(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     if ch.level > 5 or ch.is_npc():
         ch.send("Find it yourself!\n")
@@ -52,7 +60,7 @@ def do_outfit(ctx):
         # knows best (strict >, so an earlier table entry wins ties).
         best = 0
         for weapon in const.weapon_table.values():
-            learned = ch.learned.get(weapon.gsn, 0)
+            learned = cast("Pc", ch).learned.get(weapon.gsn, 0)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
             if learned > best:
                 best = learned
                 vnum = weapon.vnum

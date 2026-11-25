@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -7,7 +9,7 @@ from rom24 import merc
 from rom24 import interp
 
 
-def do_omni(ctx):
+def do_omni(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # PLR_OMNI is ACT_GAIN's bit. Like stock do_holylight (act_wiz.c:

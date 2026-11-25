@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import cast
 
 
 logger = logging.getLogger(__name__)
@@ -11,7 +14,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 
 
-def do_quaff(ctx):
+def do_quaff(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -31,9 +34,9 @@ def do_quaff(ctx):
     handler_game.act("$n quaffs $p.", ch, obj, None, merc.TO_ROOM)
     handler_game.act("You quaff $p.", ch, obj, None, merc.TO_CHAR)
 
-    handler_magic.obj_cast_spell(obj.value[1], obj.value[0], ch, ch, None)
-    handler_magic.obj_cast_spell(obj.value[2], obj.value[0], ch, ch, None)
-    handler_magic.obj_cast_spell(obj.value[3], obj.value[0], ch, ch, None)
+    handler_magic.obj_cast_spell(cast("str", obj.value[1]), cast("int", obj.value[0]), ch, ch, None)  # a potion (item type tested above): value[1] is a spell name ("" for none), value[0] its level, a number
+    handler_magic.obj_cast_spell(cast("str", obj.value[2]), cast("int", obj.value[0]), ch, ch, None)  # a potion (item type tested above): value[2] is a spell name ("" for none), value[0] its level, a number
+    handler_magic.obj_cast_spell(cast("str", obj.value[3]), cast("int", obj.value[0]), ch, ch, None)  # a potion (item type tested above): value[3] is a spell name ("" for none), value[0] its level, a number
 
     obj.extract()
     return

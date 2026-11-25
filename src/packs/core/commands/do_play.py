@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,16 +13,20 @@ from rom24 import music
 from rom24 import api
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.living import Living
 
-def _find_juke(ch):
-    for item_id in ch.in_room.items:
+
+def _find_juke(ch: Living) -> Items | None:
+    for item_id in ch.in_room.items:  # ty: ignore[missing-union-attribute] a player in no room raises AttributeError here, as before: stock do_play (music.c 227) walks the NULL in_room's contents
         item = instance.items[item_id]
         if item.item_type == merc.ITEM_JUKEBOX and ch.can_see_item(item):
             return item
     return None
 
 
-def _do_list(ch, juke, remainder):
+def _do_list(ch: Living, juke: Items, remainder: str) -> None:
     # Stock: pop one more word; "artist" switches mode, anything else is
     # discarded and only what follows it is used as a filter (a stock quirk,
     # kept for parity).
@@ -51,7 +58,7 @@ def _do_list(ch, juke, remainder):
     comm.page_to_char(out.string, ch)
 
 
-def do_play(ctx):
+def do_play(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     raw = ctx.arg
 
@@ -86,7 +93,7 @@ def do_play(ctx):
     if is_global:
         full = music.channel_songs[music.MAX_GLOBAL] > -1
     else:
-        full = juke.value[4] > -1
+        full = cast("int", juke.value[4]) > -1  # jukebox value[0..4] are numbers (its line and its queued songs, stock music.c song_update); _find_juke gives only a jukebox
     if full:
         ch.send("The jukebox is full up right now.\n")
         return
@@ -112,7 +119,7 @@ def do_play(ctx):
                 break
     else:
         for i in range(1, 5):
-            if juke.value[i] < 0:
+            if cast("int", juke.value[i]) < 0:  # jukebox value[0..4] are numbers (its line and its queued songs, stock music.c song_update); _find_juke gives only a jukebox
                 if i == 1:
                     juke.value[0] = -1
                 juke.value[i] = song_index

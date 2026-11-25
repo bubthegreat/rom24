@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -11,7 +13,7 @@ from rom24 import handler_game
 from rom24 import state_checks
 
 
-def do_murder(ctx):
+def do_murder(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -52,7 +54,7 @@ def do_murder(ctx):
     return
 
 
-def do_murde(ctx):
+def do_murde(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     ch.send("If you want to MURDER, spell it out.\n")

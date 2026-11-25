@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 import hashlib
 import logging
 
@@ -10,8 +14,11 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import settings
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_password(ctx):
+
+def do_password(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
@@ -33,7 +40,7 @@ def do_password(ctx):
         # Had to add .encode() for unicode text input.
         arg1 = hashlib.sha512(arg1.encode()).hexdigest()
 
-    if arg1 != ch.pwd:
+    if arg1 != cast("Pc", ch).pwd:  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         state_checks.WAIT_STATE(ch, 40)
         ch.send("Wrong password.  Wait 10 seconds.\n")
         return
@@ -46,8 +53,8 @@ def do_password(ctx):
         # No tilde allowed because of player file format.
         # Also now not true. Davion
 
-    ch.pwd = arg2
-    ch.save()
+    cast("Pc", ch).pwd = arg2  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+    cast("Pc", ch).save()  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     ch.send("Ok.\n")
     return
 

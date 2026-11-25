@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -11,7 +13,7 @@ from rom24 import instance
 from rom24.miniboa import terminal
 
 
-def do_rstat(ctx):
+def do_rstat(ctx: api.CommandCtx) -> None:
     """Stock act_wiz.c do_rstat (1101-1200)."""
     ch = ctx.ch
     argument = ctx.arg

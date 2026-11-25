@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -10,10 +12,10 @@ from rom24 import state_checks
 from rom24 import instance
 
 
-def do_peace(ctx):
+def do_peace(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    for rch_id in ch.in_room.people[:]:
+    for rch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_peace (act_wiz.c 3109) walks the NULL in_room's people
         rch = instance.characters[rch_id]
         if rch.fighting:
             fight.stop_fighting(rch, True)

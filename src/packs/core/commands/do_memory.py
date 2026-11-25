@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -8,7 +10,7 @@ from rom24 import api
 from rom24 import mem_report
 
 
-def do_memory(ctx):
+def do_memory(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     for line in mem_report.memory_lines():

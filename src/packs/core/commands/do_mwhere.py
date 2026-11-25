@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -12,8 +15,13 @@ from rom24 import instance
 from rom24 import game_utils
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
-def do_mwhere(ctx):
+
+def do_mwhere(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     count = 0
@@ -28,11 +36,11 @@ def do_mwhere(ctx):
             if (
                 d.character
                 and d.is_connected(nanny.con_playing)
-                and d.character.in_room  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
-                and ch.can_see(d.character)
-                and ch.can_see_room(d.character.in_room.instance_id)  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
+                and cast("Living", d.character).in_room  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
+                and ch.can_see(cast("Living", d.character))  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
+                and ch.can_see_room(cast("Room", cast("Living", d.character).in_room).instance_id)  # Living: the con_playing test above; Room: the in_room test above
             ):
-                victim = d.character
+                victim = cast("Living", d.character)  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
                 count += 1
                 if d.original:
                     output.add(
@@ -40,15 +48,15 @@ def do_mwhere(ctx):
                         % (
                             count,
                             d.original.name,
-                            terminal.as_typed(victim.short_descr),  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
-                            victim.in_room.name,  # ty: ignore[missing-union-attribute] victim is a playing descriptor's character (con_playing, checked above), never a CharDummy (it lasts only until the password), and the test above found it in a room
-                            victim.in_room.vnum,  # ty: ignore[missing-union-attribute] victim is a playing descriptor's character (con_playing, checked above), never a CharDummy (it lasts only until the password), and the test above found it in a room
+                            terminal.as_typed(victim.short_descr),
+                            cast("Room", victim.in_room).name,  # Room: the in_room test above
+                            cast("Room", victim.in_room).vnum,  # Room: the in_room test above
                         )
                     )
                 else:
                     output.add(
                         "%3d) %s is in %s [[%d]]\n"
-                        % (count, victim.name, victim.in_room.name, victim.in_room.vnum)  # ty: ignore[missing-union-attribute] victim is a playing descriptor's character (con_playing, checked above), never a CharDummy (it lasts only until the password), and the test above found it in a room
+                        % (count, victim.name, cast("Room", victim.in_room).name, cast("Room", victim.in_room).vnum)  # Room: the in_room test above
                     )
         comm.page_to_char(output.string, ch)
         return
@@ -66,7 +74,7 @@ def do_mwhere(ctx):
                 "%3d) [[%5d]] %s [[%5d]] %s\n"
                 % (
                     count,
-                    0 if not victim.is_npc() else victim.vnum,
+                    0 if not victim.is_npc() else cast("Npc", victim).vnum,  # Npc: is_npc() on the line (see Living.is_npc)
                     terminal.as_typed("%-28s" % (victim.short_descr if victim.is_npc() else victim.name)),
                     victim.in_room.vnum,
                     victim.in_room.name,

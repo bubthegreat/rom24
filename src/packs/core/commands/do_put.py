@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,7 +14,7 @@ from rom24 import state_checks
 from rom24 import instance
 
 
-def do_put(ctx):
+def do_put(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -34,7 +37,7 @@ def do_put(ctx):
     if container.item_type != merc.ITEM_CONTAINER:
         ch.send("That's not a container.\n")
         return
-    if state_checks.IS_SET(container.value[1], merc.CONT_CLOSED):
+    if state_checks.IS_SET(cast("int", container.value[1]), merc.CONT_CLOSED):  # a container (item type tested above): value[1] is its flags, a number
         handler_game.act("The $d is closed.", ch, None, container.name, merc.TO_CHAR)
         return
     if arg1 != "all" and not arg1.startswith("all."):
@@ -53,8 +56,8 @@ def do_put(ctx):
             ch.send("You have a feeling that would be a bad idea.\n")
             return
         if item.get_weight() + container.true_weight() > (
-            container.value[0] * 10
-        ) or item.get_weight() > (container.value[3] * 10):
+            cast("int", container.value[0]) * 10  # a container (item type tested above): value[0] is its capacity, a number
+        ) or item.get_weight() > (cast("int", container.value[3]) * 10):  # a container (item type tested above): value[3] is its largest item's weight, a number
             ch.send("It won't fit.\n")
             return
         if container.vnum == merc.OBJ_VNUM_PIT and not container.flags.take:
@@ -65,7 +68,7 @@ def do_put(ctx):
         ch.get(item)
         container.put(item)
 
-        if state_checks.IS_SET(container.value[1], merc.CONT_PUT_ON):
+        if state_checks.IS_SET(cast("int", container.value[1]), merc.CONT_PUT_ON):  # a container (item type tested above): value[1] is its flags, a number
             handler_game.act("$n puts $p on $P.", ch, item, container, merc.TO_ROOM)
             handler_game.act("You put $p on $P.", ch, item, container, merc.TO_CHAR)
         else:
@@ -84,8 +87,8 @@ def do_put(ctx):
                 and item != container
                 and ch.can_drop_item(item)
                 and item.get_weight() + container.true_weight()
-                <= (container.value[0] * 10)
-                and item.get_weight() < (container.value[3] * 10)
+                <= (cast("int", container.value[0]) * 10)  # a container (item type tested above): value[0] is its capacity, a number
+                and item.get_weight() < (cast("int", container.value[3]) * 10)  # a container (item type tested above): value[3] is its largest item's weight, a number
             ):
                 if container.vnum == merc.OBJ_VNUM_PIT and not item.flags.take:
                     if item.timer:
@@ -94,7 +97,7 @@ def do_put(ctx):
                         item.timer = game_utils.number_range(100, 200)
                 ch.get(item)
                 container.put(item)
-                if state_checks.IS_SET(container.value[1], merc.CONT_PUT_ON):
+                if state_checks.IS_SET(cast("int", container.value[1]), merc.CONT_PUT_ON):  # a container (item type tested above): value[1] is its flags, a number
                     handler_game.act(
                         "$n puts $p on $P.", ch, item, container, merc.TO_ROOM
                     )

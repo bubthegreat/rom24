@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,7 +11,7 @@ from rom24 import game_utils
 from rom24 import instance
 
 
-def do_ofind(ctx):
+def do_ofind(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # Stock keeps `argument` as the whole original text (one_argument's

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -170,7 +172,7 @@ pose_table = {
 }
 
 
-def do_pose(ctx):
+def do_pose(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
@@ -179,15 +181,15 @@ def do_pose(ctx):
     # pose = number_range(0, level). The "band" math below did not match
     # stock's indexing at all (and divided LEVEL_HERO by len(poses), not
     # the pose table's own size minus one).
-    poses = pose_table["to_ch"][ch.guild.name]
+    poses = pose_table["to_ch"][ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     level = min(ch.level, len(poses) - 1)
     choice = game_utils.number_range(0, level)
 
     handler_game.act(
-        pose_table["to_ch"][ch.guild.name][choice], ch, None, None, merc.TO_CHAR
+        pose_table["to_ch"][ch.guild.name][choice], ch, None, None, merc.TO_CHAR  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     )
     handler_game.act(
-        pose_table["to_others"][ch.guild.name][choice], ch, None, None, merc.TO_ROOM
+        pose_table["to_others"][ch.guild.name][choice], ch, None, None, merc.TO_ROOM  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     )
     return
 

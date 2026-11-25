@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,7 +11,7 @@ from rom24 import game_utils
 from rom24 import instance
 
 
-def do_mfind(ctx):
+def do_mfind(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     _, arg = game_utils.read_word(argument)

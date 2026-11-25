@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,7 +11,7 @@ from rom24 import interp
 from rom24 import instance
 
 
-def _pmote_splice(argument, name, matches=0):
+def _pmote_splice(argument: str, name: str, matches: int = 0) -> tuple[str | None, int]:
     """Stock act_comm.c do_pmote's character-by-character splice.
 
     Finds the first occurrence of `name` in `argument` and replaces it with
@@ -69,7 +71,7 @@ def _pmote_splice(argument, name, matches=0):
     return temp, matches
 
 
-def do_pmote(ctx):
+def do_pmote(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not ch.is_npc() and ch.comm.is_set(merc.COMM_NOEMOTE):
@@ -80,7 +82,7 @@ def do_pmote(ctx):
         return
     handler_game.act("$n $t", ch, argument, None, merc.TO_CHAR)
     matches = 0
-    for vch_id in ch.in_room.people:
+    for vch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] an emoter in no room raises AttributeError here, as before: stock do_pmote (act_comm.c 1048) walks the NULL in_room's people (act above returns for a NULL room)
         vch = instance.characters[vch_id]
         if vch.desc is None or vch == ch:
             continue

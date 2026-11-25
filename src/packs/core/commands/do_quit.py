@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +12,13 @@ from rom24 import comm
 from rom24 import handler_ch
 from rom24 import handler_game
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
+    from rom24.living import Living
+    from rom24.miniboa.telnet import TelnetClient
 
-def do_quit(ctx):
+
+def do_quit(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
@@ -28,10 +36,10 @@ def do_quit(ctx):
         "$N rejoins the real world.", ch, None, merc.WIZ_LOGINS, 0, ch.trust
     )
     # After extract_char the ch is no longer valid!
-    ch.save(logout=True, force=True)
+    cast("Pc", ch).save(logout=True, force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     # save.legacy_save_char_obj(ch)
     id = ch.id
-    d = ch.desc
+    d = cast("TelnetClient | None", ch.desc)  # a character's desc is the TelnetClient it plays on (Descriptor is the part of that client a character reads; comm.page_to_char)
     ch.extract(True)
     if d is not None:
         comm.close_socket(d)
@@ -45,12 +53,12 @@ def do_quit(ctx):
     for d in merc.descriptor_list[:]:
         tch = handler_ch.CH(d)
         if tch and getattr(tch, "id", None) == id:
-            tch.extract(True)  # ty: ignore[missing-union-attribute] a CharDummy has no id (the getattr above gives None), so only a Living with this id gets here
+            cast("Living", tch).extract(True)  # Living: a CharDummy has no id (the getattr above gives None, and a Living's id is an int), so only a Living with this id gets here
             comm.close_socket(d)
     return
 
 
-def do_qui(ctx):
+def do_qui(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     ch.send("If you want to QUIT, you have to spell it out.\n")

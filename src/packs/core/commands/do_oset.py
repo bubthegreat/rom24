@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,7 +11,7 @@ from rom24 import game_utils
 from rom24 import handler_item
 
 
-def do_oset(ctx):
+def do_oset(ctx: api.CommandCtx) -> None:
     """Stock act_wiz.c do_oset (3864-3972)."""
     ch = ctx.ch
     argument = game_utils.smash_tilde(ctx.arg)

@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,8 +14,11 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_rescue(ctx):
+
+def do_rescue(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -44,13 +50,13 @@ def do_rescue(ctx):
     if game_utils.number_percent() > ch.get_skill("rescue"):
         ch.send("You fail the rescue.\n")
         if ch.is_pc:
-            ch.check_improve("rescue", False, 1)
+            cast("Pc", ch).check_improve("rescue", False, 1)  # Pc: is_pc above (see Living.is_npc)
         return
     handler_game.act("You rescue $N!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n rescues you!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n rescues $N!", ch, None, victim, merc.TO_NOTVICT)
     if ch.is_pc:
-        ch.check_improve("rescue", True, 1)
+        cast("Pc", ch).check_improve("rescue", True, 1)  # Pc: is_pc above (see Living.is_npc)
 
     fight.stop_fighting(fch, False)
     fight.stop_fighting(victim, False)

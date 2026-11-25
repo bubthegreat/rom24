@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,7 +12,7 @@ from rom24 import game_utils
 from rom24 import settings
 
 
-def do_remove(ctx):
+def do_remove(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -29,7 +32,7 @@ def do_remove(ctx):
     if not item:
         ch.send("You do not have that item.\n")  # stock act_obj.c do_remove 1728
         return
-    ch.unequip(item.equipped_to, True)
+    ch.unequip(cast("str", item.equipped_to), True)  # str: get_item_wear gives only a worn item (its id is in ch.equipped), so equipped_to names its slot
     return
 
 

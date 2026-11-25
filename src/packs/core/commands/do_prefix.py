@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -8,7 +10,7 @@ from rom24 import api
 from rom24.miniboa import terminal
 
 
-def do_prefix(ctx):
+def do_prefix(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # Stock new_char (recycle.c 320) gives every character, a mob too, an
@@ -19,18 +21,18 @@ def do_prefix(ctx):
             ch.send("You have no prefix to clear.\n")
             return
         ch.send("Prefix removed.\n")
-        ch.prefix = ""
+        ch.prefix = ""  # ty: ignore[missing-attribute] Pc declares prefix; an Npc (an immortal switched into a mob) has none until this line sets one (the getattr above reads it with a default; stock new_char gives every character one, recycle.c 320)
         return
     # Stock act_wiz.c 4369 and 4374 show the prefix as typed.
     if prefix:
         ch.send("Prefix changed to %s.\n" % terminal.as_typed(argument))
-        ch.prefix = ""
+        ch.prefix = ""  # ty: ignore[missing-attribute] Pc declares prefix; an Npc (an immortal switched into a mob) has none until this line sets one (the getattr above reads it with a default; stock new_char gives every character one, recycle.c 320)
     else:
         ch.send("Prefix set to %s.\n" % terminal.as_typed(argument))
-    ch.prefix = argument
+    ch.prefix = argument  # ty: ignore[missing-attribute] Pc declares prefix; an Npc (an immortal switched into a mob) has none until this line sets one (the getattr above reads it with a default; stock new_char gives every character one, recycle.c 320)
 
 
-def do_prefi(ctx):
+def do_prefi(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     ch.send("You cannot abbreviate the prefix command.\n")

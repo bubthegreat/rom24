@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -12,14 +15,17 @@ from rom24 import instance
 from rom24 import nanny
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
-def do_restore(ctx):
+
+def do_restore(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     junky, arg = game_utils.read_word(argument)
     if not arg or arg == "room":
         # cure room
-        for vch_id in ch.in_room.people:
+        for vch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a restorer in no room raises AttributeError here, as before: stock do_restore (act_wiz.c 2768) walks the NULL in_room's people
             vch = instance.characters[vch_id]
             vch.affect_strip("plague")
             vch.affect_strip("poison")
@@ -32,7 +38,7 @@ def do_restore(ctx):
             fight.update_pos(vch)
             handler_game.act("$n has restored you.", ch, None, vch, merc.TO_VICT)
         handler_game.wiznet(
-            "$N restored room %d." % ch.in_room.vnum,
+            "$N restored room %d." % cast("Room", ch.in_room).vnum,  # Room: the people loop above read ch.in_room, which raises AttributeError for None
             ch,
             None,
             merc.WIZ_RESTORE,

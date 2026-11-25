@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,9 +14,12 @@ from rom24 import handler_game
 from rom24 import state_checks
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.living import Living
+
 
 # RT music channel
-def do_music(ctx):
+def do_music(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
@@ -37,14 +43,14 @@ def do_music(ctx):
             if (
                 d.is_connected(nanny.con_playing)
                 and d.character != ch
-                and not victim.comm.is_set(merc.COMM_NOMUSIC)  # ty: ignore[missing-union-attribute] victim is read only for a playing descriptor (is_connected(con_playing) comes first), which holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
-                and not state_checks.IS_SET(victim.comm, merc.COMM_QUIET)  # ty: ignore[missing-union-attribute] victim is read only for a playing descriptor (is_connected(con_playing) comes first), which holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
+                and not cast("Living", victim).comm.is_set(merc.COMM_NOMUSIC)  # Living: a playing descriptor (is_connected(con_playing) comes first) holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
+                and not state_checks.IS_SET(cast("Living", victim).comm, merc.COMM_QUIET)  # Living: a playing descriptor (is_connected(con_playing) comes first) holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
             ):
                 handler_game.act(
                     "$n MUSIC: '$t'",
                     ch,
                     argument,
-                    d.character,
+                    cast("Living", d.character),  # Living: the con_playing test above (a playing descriptor holds its character)
                     merc.TO_VICT,
                     merc.POS_SLEEPING,
                 )

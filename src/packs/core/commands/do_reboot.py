@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -10,7 +12,7 @@ from rom24 import handler_ch
 from rom24 import handler_pc
 
 
-def do_reboot(ctx):
+def do_reboot(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.invis_level < merc.LEVEL_HERO:
@@ -27,7 +29,7 @@ def do_reboot(ctx):
         comm.close_socket(d)
 
 
-def do_reboo(ctx):
+def do_reboo(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     ch.send("If you want to REBOOT, spell it out.\n")

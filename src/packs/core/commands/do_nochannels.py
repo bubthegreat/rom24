@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -11,7 +13,7 @@ from rom24 import state_checks
 
 
 # RT nochannels command, for those spammers
-def do_nochannels(ctx):
+def do_nochannels(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

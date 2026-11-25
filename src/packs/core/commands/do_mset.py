@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,8 +13,11 @@ from rom24 import tables
 from rom24 import game_utils
 from rom24 import state_checks
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_mset(ctx):
+
+def do_mset(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     # Stock act_wiz.c 3333-3336: smash_tilde, two words, and arg3 is the
@@ -142,13 +148,13 @@ def do_mset(ctx):
         if value < 0 or value > 250:
             ch.send("Practice range is 0 to 250 sessions.\n")
             return
-        victim.practice = value
+        victim.practice = value  # ty: ignore[invalid-assignment] a PC-only field in the port: stock do_mset sets it on any character (act_wiz.c 3561); the port's Npc has none until this sets it
         return
     if "train".startswith(arg2):
         if value < 0 or value > 50:
             ch.send("Training session range is 0 to 50 sessions.\n")
             return
-        victim.train = value
+        victim.train = value  # ty: ignore[invalid-assignment] a PC-only field in the port: stock do_mset sets it on any character (act_wiz.c 3572); the port's Npc has none until this sets it
         return
     if "align".startswith(arg2):
         if value < -1000 or value > 1000:
@@ -163,7 +169,7 @@ def do_mset(ctx):
         if value < -1 or value > 100:
             ch.send("Thirst range is -1 to 100.\n")
             return
-        victim.condition[merc.COND_THIRST] = value
+        cast("Pc", victim).condition[merc.COND_THIRST] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         return
     if "drunk".startswith(arg2):
         if victim.is_npc():
@@ -172,7 +178,7 @@ def do_mset(ctx):
         if value < -1 or value > 100:
             ch.send("Drunk range is -1 to 100.\n")
             return
-        victim.condition[merc.COND_DRUNK] = value
+        cast("Pc", victim).condition[merc.COND_DRUNK] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         return
     if "full".startswith(arg2):
         if victim.is_npc():
@@ -181,7 +187,7 @@ def do_mset(ctx):
         if value < -1 or value > 100:
             ch.send("Full range is -1 to 100.\n")
             return
-        victim.condition[merc.COND_FULL] = value
+        cast("Pc", victim).condition[merc.COND_FULL] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         return
     if "hunger".startswith(arg2):
         if victim.is_npc():
@@ -190,7 +196,7 @@ def do_mset(ctx):
         if value < -1 or value > 100:
             ch.send("Full range is -1 to 100.\n")
             return
-        victim.condition[merc.COND_HUNGER] = value
+        cast("Pc", victim).condition[merc.COND_HUNGER] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         return
     if "race".startswith(arg2):
         race = state_checks.prefix_lookup(const.race_table, arg3)

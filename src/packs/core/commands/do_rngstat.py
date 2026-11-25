@@ -8,6 +8,7 @@ only under PYROM_HARNESS=1 (settings.harness_on). Level 60 (ML),
 POS_DEAD, LOG_NORMAL, shown, ranked after every stock command
 (tools/stock_c/README.md "Harness commands").
 """
+from __future__ import annotations
 import logging
 
 logger = logging.getLogger(__name__)
@@ -18,7 +19,7 @@ from rom24 import settings
 from rom24 import stock_rng
 
 
-def do_rngstat(ctx):
+def do_rngstat(ctx: api.CommandCtx) -> None:
     ctx.ch.send("RNG calls: %d\n" % stock_rng.calls)
 
 

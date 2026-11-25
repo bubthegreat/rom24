@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -13,8 +16,14 @@ from rom24 import state_checks
 from rom24 import instance
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from types import FunctionType
 
-def do_mstat(ctx):
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+
+
+def do_mstat(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     _, arg = game_utils.read_word(argument)
@@ -31,12 +40,12 @@ def do_mstat(ctx):
     ch.send("Name: %s\n" % terminal.as_typed(victim.name))
     # Stock pIndexData->new_format. Every JSON area mob is new format.
     new_format = victim.is_npc() and getattr(
-        instance.npc_templates.get(victim.vnum), "new_format", True
+        instance.npc_templates.get(cast("Npc", victim).vnum), "new_format", True  # Npc: is_npc() on the line above (see Living.is_npc)
     )
     ch.send(
         "Vnum: %d  Format: %s  Race: %s  Group: %d  Sex: %s  Room: %d\n"
         % (
-            0 if not victim.is_npc() else victim.vnum,
+            0 if not victim.is_npc() else cast("Npc", victim).vnum,  # Npc: is_npc() on the line (see Living.is_npc)
             "pc" if not victim.is_npc() else ("new" if new_format else "old"),
             victim.race.name,
             0 if not victim.is_npc() else victim.group,
@@ -50,7 +59,7 @@ def do_mstat(ctx):
         # instance's (fight.py increments npc_templates[vnum].killed).
         ch.send(
             "Count: %d  Killed: %d\n"
-            % (db.npc_count(victim.vnum), instance.npc_templates[victim.vnum].killed)
+            % (db.npc_count(cast("Npc", victim).vnum), instance.npc_templates[cast("Npc", victim).vnum].killed)  # Npc: the is_npc() test above (see Living.is_npc)
         )
     ch.send(
         "Str: %d(%d)  Int: %d(%d)  Wis: %d(%d)  Dex: %d(%d)  Con: %d(%d)\n"
@@ -85,7 +94,7 @@ def do_mstat(ctx):
         "Lv: %d  Class: %s  Align: %d  Gold: %ld  Silver: %ld  Exp: %d\n"
         % (
             victim.level,
-            "mobile" if victim.is_npc() else victim.guild.name,
+            "mobile" if victim.is_npc() else victim.guild.name,  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             victim.alignment,
             victim.gold,
             victim.silver,
@@ -116,8 +125,8 @@ def do_mstat(ctx):
         ch.send(
             "Damage: %dd%d  Message:  %s\n"
             % (
-                victim.damage[merc.DICE_NUMBER],
-                victim.damage[merc.DICE_TYPE],
+                cast("Npc", victim).damage[merc.DICE_NUMBER],  # Npc: the is_npc() test above (see Living.is_npc)
+                cast("Npc", victim).damage[merc.DICE_TYPE],  # Npc: the is_npc() test above (see Living.is_npc)
                 const.attack_table[victim.dam_type].noun,
             )
         )
@@ -126,10 +135,10 @@ def do_mstat(ctx):
         ch.send(
             "Thirst: %d  Hunger: %d  Full: %d  Drunk: %d\n"
             % (
-                victim.condition[merc.COND_THIRST],
-                victim.condition[merc.COND_HUNGER],
-                victim.condition[merc.COND_FULL],
-                victim.condition[merc.COND_DRUNK],
+                cast("Pc", victim).condition[merc.COND_THIRST],  # Pc: the not is_npc() test above (see Living.is_npc)
+                cast("Pc", victim).condition[merc.COND_HUNGER],  # Pc: the not is_npc() test above (see Living.is_npc)
+                cast("Pc", victim).condition[merc.COND_FULL],  # Pc: the not is_npc() test above (see Living.is_npc)
+                cast("Pc", victim).condition[merc.COND_DRUNK],  # Pc: the not is_npc() test above (see Living.is_npc)
             )
         )
     ch.send(
@@ -140,9 +149,9 @@ def do_mstat(ctx):
         ch.send(
             "Age: %d  Played: %d  Last Level: %d  Timer: %d\n"
             % (
-                victim.get_age(),
+                cast("Pc", victim).get_age(),  # Pc: the not is_npc() test above (see Living.is_npc)
                 # Stock 1639: current_time, the game clock, not the wall clock.
-                game_utils.c_div(int(victim.played + merc.current_time - victim.logon), 3600),
+                game_utils.c_div(int(cast("Pc", victim).played + merc.current_time - cast("Pc", victim).logon), 3600),  # Pc: the not is_npc() test above (see Living.is_npc)
                 victim.last_level,
                 victim.timer,
             )
@@ -153,8 +162,8 @@ def do_mstat(ctx):
     ch.send("Act: %s\n" % merc.act_bit_name(victim.act))
     if victim.comm:
         ch.send("Comm: %s\n" % merc.comm_bit_name(victim.comm))
-    if victim.is_npc() and victim.off_flags:
-        ch.send("Offense: %s\n" % merc.off_bit_name(victim.off_flags))
+    if victim.is_npc() and cast("Npc", victim).off_flags:  # Npc: is_npc() on the line (see Living.is_npc)
+        ch.send("Offense: %s\n" % merc.off_bit_name(cast("Npc", victim).off_flags))  # Npc: the is_npc() test above (see Living.is_npc)
     if victim.imm_flags:
         ch.send("Immune: %s\n" % merc.imm_bit_name(victim.imm_flags))
     if victim.res_flags:
@@ -182,8 +191,8 @@ def do_mstat(ctx):
         "Short description: %s\nLong  description: %s"
         % (terminal.as_typed(victim.short_descr), terminal.as_typed(long_descr) if long_descr else "(none)\n")
     )
-    if victim.is_npc() and victim.spec_fun is not None:
-        ch.send("Mobile has special procedure %s.\n" % victim.spec_fun.__name__)
+    if victim.is_npc() and cast("Npc", victim).spec_fun is not None:  # Npc: is_npc() on the line (see Living.is_npc)
+        ch.send("Mobile has special procedure %s.\n" % cast("FunctionType", cast("Npc", victim).spec_fun).__name__)  # Npc: the is_npc() test above (see Living.is_npc); FunctionType: a mob holds a special.spec_table function, not its name (Npc.spec_fun's note; do_string sets one from the table too), and the test above skipped None
 
     for paf in victim.affected:
         ch.send(

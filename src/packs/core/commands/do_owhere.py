@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,8 +14,12 @@ from rom24 import state_checks
 from rom24 import instance
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
-def do_owhere(ctx):
+
+def do_owhere(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     found = False
@@ -40,8 +47,8 @@ def do_owhere(ctx):
             in_obj = in_obj.environment
         # Stock in_obj->carried_by and in_obj->in_room: its own holder only.
         holder = in_obj.environment
-        carried_by = holder if holder is not None and holder.is_living else None
-        in_room = holder if holder is not None and holder.is_room else None
+        carried_by = cast("Living", holder) if holder is not None and holder.is_living else None  # Living: only a Living sets is_living (the test on the line)
+        in_room = cast("Room", holder) if holder is not None and holder.is_room else None  # Room: only a Room sets is_room (the test on the line)
         if (
             carried_by is not None
             and ch.can_see(carried_by)
@@ -60,7 +67,7 @@ def do_owhere(ctx):
                 number,
                 terminal.as_typed(item.short_descr),
                 in_room.name,
-                in_room.vnum,  # ty: ignore[missing-union-attribute] in_room is a Room here: only a Room sets is_room (the test above)
+                in_room.vnum,
             )
         else:
             buf = "%3d) %s is somewhere\n" % (number, terminal.as_typed(item.short_descr))

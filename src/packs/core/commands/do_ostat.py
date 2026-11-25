@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,6 +13,12 @@ from rom24 import merc
 from rom24 import const
 from rom24 import interp
 from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from rom24.handler_game import AFFECT_DATA
+    from rom24.handler_item import Items
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
 
 # Stock's weapon-type switch (act_wiz.c 1332-1365). The port stores the
@@ -29,7 +38,7 @@ _WEAPON_TYPES = {
 }
 
 
-def _spell_name(value):
+def _spell_name(value: int | str) -> str | None:
     """Stock prints skill_table[v].name when 0 <= v < MAX_SKILL. The port
     stores the spell's name, "" for none."""
     if isinstance(value, str) and value in const.skill_table:
@@ -39,11 +48,11 @@ def _spell_name(value):
     return None
 
 
-def _template(obj):
+def _template(obj: Items) -> Items | None:
     return instance.item_templates.get(obj.vnum)
 
 
-def _bit_line(paf, weapon_case=True):
+def _bit_line(paf: AFFECT_DATA, weapon_case: bool = True) -> str:
     if paf.where == merc.TO_AFFECTS:
         return "Adds %s affect.\n" % merc.affect_bit_name(paf.bitvector)
     if weapon_case and paf.where == merc.TO_WEAPON:
@@ -59,7 +68,7 @@ def _bit_line(paf, weapon_case=True):
     return "Unknown bit %d: %d\n" % (paf.where, int(paf.bitvector))
 
 
-def do_ostat(ctx):
+def do_ostat(ctx: api.CommandCtx) -> None:
     """Stock act_wiz.c do_ostat (1204-1520)."""
     ch = ctx.ch
     argument = ctx.arg
@@ -110,9 +119,9 @@ def do_ostat(ctx):
     # Stock obj->in_room, obj->in_obj and obj->carried_by are the object's
     # own holder: NULL unless it holds the object directly.
     holder = obj.environment
-    in_room = holder if holder is not None and holder.is_room else None
-    in_obj = holder if holder is not None and holder.is_item else None
-    carried_by = holder if holder is not None and holder.is_living else None
+    in_room = cast("Room", holder) if holder is not None and holder.is_room else None  # Room: only a Room sets is_room (the test on the line)
+    in_obj = cast("Items", holder) if holder is not None and holder.is_item else None  # Items: only an Items sets is_item (the test on the line)
+    carried_by = cast("Living", holder) if holder is not None and holder.is_living else None  # Living: only a Living sets is_living (the test on the line)
     wear_loc = merc.WEAR_NONE
     if carried_by is not None:
         slot = obj.equipped_to
@@ -164,18 +173,18 @@ def do_ostat(ctx):
         if obj.new_format:
             ch.send(
                 "Damage is %dd%d (average %d)\n"
-                % (obj.value[1], obj.value[2], game_utils.c_div((1 + obj.value[2]) * obj.value[1], 2))
+                % (obj.value[1], obj.value[2], game_utils.c_div((1 + cast("int", obj.value[2])) * cast("int", obj.value[1]), 2))  # a new-format weapon (item type tested above): value[1] is its dice number, value[2] its dice size, numbers
             )
         else:
             ch.send(
                 "Damage is %d to %d (average %d)\n"
-                % (obj.value[1], obj.value[2], game_utils.c_div(obj.value[1] + obj.value[2], 2))
+                % (obj.value[1], obj.value[2], game_utils.c_div(cast("int", obj.value[1]) + cast("int", obj.value[2]), 2))  # an old-format weapon (item type tested above): value[1] and value[2] are its damage range, numbers
             )
         ch.send(
             "Damage noun is %s.\n"
             % (
-                const.attack_table[obj.value[3]].noun
-                if 0 < obj.value[3] < len(const.attack_table)
+                const.attack_table[cast("int", obj.value[3])].noun  # a weapon (item type tested above): value[3] is its attack type, a number
+                if 0 < cast("int", obj.value[3]) < len(const.attack_table)  # a weapon (item type tested above): value[3] is its attack type, a number
                 else "undefined"
             )
         )
@@ -192,7 +201,7 @@ def do_ostat(ctx):
     elif obj.item_type == merc.ITEM_CONTAINER:
         ch.send(
             "Capacity: %d#  Maximum weight: %d#  flags: %s\n"
-            % (obj.value[0], obj.value[3], merc.cont_bit_name(obj.value[1]))
+            % (obj.value[0], obj.value[3], merc.cont_bit_name(cast("int", obj.value[1])))  # a container (item type tested above): value[1] is its flags, a number
         )
         if obj.value[4] != 100:
             ch.send("Weight multiplier: %d%%\n" % obj.value[4])

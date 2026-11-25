@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -12,17 +15,21 @@ from rom24 import state_checks
 from rom24 import instance
 from rom24 import handler_magic
 
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
-def do_practice(ctx):
+
+def do_practice(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
         return
+    ch = cast("Pc", ch)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     if not argument:
         col = 0
         for sn, skill in const.skill_table.items():
             if (
-                ch.level < skill.skill_level[ch.guild.name]
+                ch.level < skill.skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 or sn not in ch.learned
                 or ch.learned[sn] < 1
             ):  # skill is not known
@@ -43,7 +50,7 @@ def do_practice(ctx):
         # Stock act_info.c do_practice breaks out of the people loop at the
         # first ACT_PRACTICE mob (the newest arrival: char_to_room prepends).
         practitioner = None
-        for mob_id in ch.in_room.people:
+        for mob_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_practice (act_info.c 2562) walks the NULL in_room's people
             mob = instance.characters[mob_id]
             if mob.is_npc() and mob.act.is_set(merc.ACT_PRACTICE):
                 practitioner = mob
@@ -64,22 +71,22 @@ def do_practice(ctx):
             not skill
             or not ch.is_npc()
             and (
-                ch.level < skill.skill_level[ch.guild.name]
+                ch.level < skill.skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 or ch.learned.get(skill.name, 0) < 1
-                or skill.rating[ch.guild.name] == 0
+                or skill.rating[ch.guild.name] == 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             )
         ):
 
             ch.send("You can't practice that.\n")
             return
-        adept = 100 if ch.is_npc() else ch.guild.skill_adept
+        adept = 100 if ch.is_npc() else ch.guild.skill_adept  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
 
         if ch.learned[skill.name] >= adept:
             ch.send("You are already learned at %s.\n" % skill.name)
         else:
             ch.practice -= 1
             ch.learned[skill.name] += (
-                game_utils.c_div(const.int_app[ch.stat(merc.STAT_INT)].learn, skill.rating[ch.guild.name])
+                game_utils.c_div(const.int_app[ch.stat(merc.STAT_INT)].learn, skill.rating[ch.guild.name])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             )
             if ch.learned[skill.name] < adept:
                 handler_game.act("You practice $T.", ch, None, skill.name, merc.TO_CHAR)

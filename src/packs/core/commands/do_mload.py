@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -11,7 +13,7 @@ from rom24 import object_creator
 from rom24 import instance
 
 
-def do_mload(ctx):
+def do_mload(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -26,7 +28,7 @@ def do_mload(ctx):
         return
     template = instance.npc_templates[vnum]
     victim = object_creator.create_mobile(template)
-    ch.in_room.put(victim)
+    ch.in_room.put(victim)  # ty: ignore[missing-union-attribute] a loader in no room raises AttributeError here, as before; stock char_to_room (act_wiz.c 2483, handler.c 1380-1388) logs a bug for the NULL room and puts the mob in the temple (backlog)
     handler_game.act("$n has created $N!", ch, None, victim, merc.TO_ROOM)
     handler_game.wiznet(
         "$N loads %s." % victim.short_descr,
