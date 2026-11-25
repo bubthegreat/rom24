@@ -1567,7 +1567,7 @@ def dam_message(ch, victim, dam, dt, immune):
         elif TYPE_HIT <= dt < TYPE_HIT + len(const.attack_table):
             attack = const.attack_table[dt - TYPE_HIT].noun
         else:
-            logger.warning("BUG: Dam_message: bad dt %d.")
+            logger.warning("BUG: Dam_message: bad dt %d.", dt)  # stock fight.c 2031
             dt = TYPE_HIT
             attack = const.attack_table[0].name
         if immune:
