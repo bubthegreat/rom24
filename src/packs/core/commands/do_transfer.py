@@ -24,7 +24,7 @@ def do_transfer(ctx):
             if (
                 d.is_connected(nanny.con_playing)
                 and d.character != ch
-                and d.character.in_room
+                and d.character.in_room  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
                 and ch.can_see(d.character)
             ):
                 # Stock: sprintf(buf,"%s %s",name,arg2);
@@ -33,7 +33,7 @@ def do_transfer(ctx):
                 # code fed a 1-tuple to a 2-placeholder format (TypeError:
                 # not enough arguments for format string) and passed two
                 # separate args to a command that takes one.
-                ch.do_transfer("%s %s" % (d.character.name, arg2))
+                ch.do_transfer("%s %s" % (d.character.name, arg2))  # ty: ignore[missing-union-attribute] the test above read d.character's room, so it is a character here
         return
     # Thanks to Grodyn for the optional location parameter.
     if not arg2:

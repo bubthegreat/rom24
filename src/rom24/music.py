@@ -27,10 +27,8 @@ from rom24 import handler_ch
 from rom24 import handler_game
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
-
     from rom24.handler_room import Room
-    from rom24.living import Descriptor, Living
+    from rom24.living import Living
 
 MAX_SONGS = 20
 MAX_LINES = 100
@@ -153,10 +151,9 @@ def _global_song_update() -> None:
 
     from rom24 import nanny  # local: nanny imports update, which imports this module
 
-    # Each descriptor on the list went through comm.init_descriptor, which
-    # sets the Descriptor fields. A playing descriptor's character is a
-    # Living: nanny's CharDummy lasts only until the password.
-    for d in cast("Iterable[Descriptor]", merc.descriptor_list):
+    # A playing descriptor's character is a Living: nanny's CharDummy lasts
+    # only until the password.
+    for d in merc.descriptor_list:
         if not d.is_connected(nanny.con_playing):
             continue
         victim = cast("Living", handler_ch.CH(d))

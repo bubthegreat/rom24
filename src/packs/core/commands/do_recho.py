@@ -16,8 +16,8 @@ def do_recho(ctx):
         ch.send("Local echo what?\n")
         return
     for d in merc.descriptor_list:
-        if d.is_connected(nanny.con_playing) and d.character.in_room == ch.in_room:
-            if d.character.trust >= ch.trust:
+        if d.is_connected(nanny.con_playing) and d.character.in_room == ch.in_room:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
+            if d.character.trust >= ch.trust:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
                 d.send("local> ")
             # Stock act_wiz.c 699 sends the text as typed.
             d.send(terminal.as_typed(argument) + "\n")

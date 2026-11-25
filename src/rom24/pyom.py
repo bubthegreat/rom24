@@ -1,7 +1,10 @@
+from __future__ import annotations
+
 import os
 import signal
 import sys
 import logging
+from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 
@@ -15,10 +18,15 @@ from rom24 import merc
 from rom24.hotfix import init_monitoring
 import time
 
+if TYPE_CHECKING:
+    from types import FrameType
+
+    from rom24.miniboa.telnet import TelnetClient
+
 startup_time = time.time()
 
 
-def on_signal(signum, frame):
+def on_signal(signum: int, frame: FrameType | None) -> None:
     """Stop the game loop cleanly; game_loop posts the shutdown notice on exit."""
     comm.done = True
     comm.shutdown_reason = signal.Signals(signum).name
@@ -27,7 +35,7 @@ def on_signal(signum, frame):
         signal.signal(signal.SIGINT, signal.default_int_handler)
 
 
-def keep_inactive(d):
+def keep_inactive(d: TelnetClient) -> bool:
     """miniboa's keep hook (TelnetServer.keep_inactive): whether a poll
     must keep an inactive client, its OS socket open, in its table.
 
@@ -44,7 +52,7 @@ def keep_inactive(d):
     return d in merc.descriptor_list
 
 
-def on_disconnect(d):
+def on_disconnect(d: TelnetClient) -> None:
     """miniboa's disconnect callback, run by a poll for a client that is
     no longer active.
 
@@ -73,7 +81,7 @@ def on_disconnect(d):
         comm.close_lost_socket(d)
 
 
-def pyom():
+def pyom() -> None:
     sys.path.append(os.getcwd())
     logger.info("Logging system initialized.")
     # Every step before the game loop's first pulse runs under this one

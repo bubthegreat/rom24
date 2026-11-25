@@ -631,8 +631,8 @@ def _stock_strlen(text: str) -> int:
     characters (the port's "[[" is stock's "["; with settings.COLOR_CODES
     on, a code counts as what it sends), and each line end is stock's
     "\\n\\r", 2 characters."""
-    text = terminal.color_convert(text.replace("\n\r", "\n").replace("\r\n", "\n"), "pyom", "ansi")  # ty: ignore[unsound-assignment] miniboa is untyped until Row 13; color_convert gives back a str for a str
-    return len(text) + text.count("\n")  # ty: ignore[unsound-return] text is a str (see above)
+    text = terminal.color_convert(text.replace("\n\r", "\n").replace("\r\n", "\n"), "pyom", "ansi")
+    return len(text) + text.count("\n")
 
 
 class Buffer:

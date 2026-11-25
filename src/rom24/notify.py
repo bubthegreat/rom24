@@ -5,6 +5,8 @@ no thread starts. When on, reports are queued and posted by a daemon thread, so
 the game loop never waits on the network. Repeats of the same failure inside
 DEDUP_WINDOW are counted instead of posted.
 """
+from __future__ import annotations
+
 import importlib.metadata
 import json
 import logging
@@ -14,8 +16,37 @@ import threading
 import time
 import traceback
 import urllib.request
+from typing import TYPE_CHECKING, NoReturn, cast
 
 from rom24 import settings
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+    from typing import TypedDict, Unpack
+
+    from rom24.living import Living
+    from rom24.nanny import CharDummy
+
+    # One webhook post: the URL and the JSON payload (http_post).
+    type Poster = Callable[[str, dict[str, object]], None]
+
+    class ReportContext(TypedDict, total=False):
+        """What a report names besides the exception (Notifier.report_exception)."""
+
+        ch: Living | CharDummy | None
+        cmd: str | None
+        room: int | None
+        subsystem: str | None
+        entity: str | None
+
+    class NotifierOptions(TypedDict, total=False):
+        """Notifier's keyword arguments, which configure passes on."""
+
+        env: str
+        version: str | None
+        poster: Poster
+        clock: Callable[[], float]
+        start_thread: bool
 
 logger = logging.getLogger(__name__)
 
@@ -43,14 +74,14 @@ _OUR_DIRS = tuple(
 )
 
 
-def package_version():
+def package_version() -> str:
     try:
         return importlib.metadata.version("rom24")
     except importlib.metadata.PackageNotFoundError:
         return "unknown"
 
 
-def http_post(url, payload):
+def http_post(url: str, payload: dict[str, object]) -> None:
     """POST one JSON payload to the webhook. Raises on any HTTP or network error."""
     data = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(
@@ -75,7 +106,7 @@ def _file_name(filename: str) -> str:
     return os.path.basename(filename)
 
 
-def fingerprint(exc):
+def fingerprint(exc: BaseException) -> str:
     """Exception type + file:line of the deepest frame in our code (else the last frame).
 
     A SyntaxError that names its file and line uses those instead: compiling
@@ -95,26 +126,37 @@ def fingerprint(exc):
     return "%s@%s" % (type(exc).__name__, where)
 
 
-def _defence(text):
+def _defence(text: str) -> str:
     return text.replace("```", "ˋˋˋ")
 
 
-def _clip(text, limit):
+def _clip(text: object, limit: int) -> str:
     text = str(text)
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
 class Notifier:
+    webhook: str
+    env: str
+    version: str
+    dropped: int
+    _poster: Poster
+    _clock: Callable[[], float]
+    _queue: queue.Queue[str]
+    _seen: dict[str, list[float]]  # fingerprint -> [last_posted_at, suppressed_count]
+    _lock: threading.Lock
+    _thread: threading.Thread | None
+
     def __init__(
         self,
-        webhook,
+        webhook: str,
         *,
-        env="local",
-        version=None,
-        poster=http_post,
-        clock=time.monotonic,
-        start_thread=True,
-    ):
+        env: str = "local",
+        version: str | None = None,
+        poster: Poster = http_post,
+        clock: Callable[[], float] = time.monotonic,
+        start_thread: bool = True,
+    ) -> None:
         self.webhook = webhook
         self.env = env
         self.version = version or package_version()
@@ -131,14 +173,24 @@ class Notifier:
 
     # -- reporting (game thread) ------------------------------------------
 
-    def report_exception(self, exc, *, ch=None, cmd=None, room=None, subsystem=None, entity=None):
+    def report_exception(
+        self,
+        exc: BaseException,
+        *,
+        ch: Living | CharDummy | None = None,
+        cmd: str | None = None,
+        room: int | None = None,
+        subsystem: str | None = None,
+        entity: str | None = None,
+    ) -> None:
         fp = fingerprint(exc)
         now = self._clock()
         seen = self._seen.get(fp)
         if seen and now - seen[0] < DEDUP_WINDOW:
             seen[1] += 1
             return
-        repeats = seen[1] if seen else 0
+        # [1] is the suppressed count: it starts at 0 and only goes up by 1.
+        repeats = cast("int", seen[1]) if seen else 0
         # Format first: if it raises (e.g. a broken __str__), the fingerprint
         # must not be marked as seen, or it would stay silent for DEDUP_WINDOW.
         content = self.format_exception(
@@ -148,14 +200,24 @@ class Notifier:
         self._seen[fp] = [now, 0]
         self._enqueue(content)
 
-    def report_lifecycle(self, event, detail=""):
+    def report_lifecycle(self, event: str, detail: str = "") -> None:
         icon, words = LIFECYCLE[event]
         text = "%s pyrom %s (%s) %s" % (icon, self.version, self.env, words)
         if detail:
             text += " — " + detail
         self._enqueue(_clip(text, DISCORD_LIMIT - HEADROOM))
 
-    def format_exception(self, exc, *, repeats=0, ch=None, cmd=None, room=None, subsystem=None, entity=None):
+    def format_exception(
+        self,
+        exc: BaseException,
+        *,
+        repeats: int = 0,
+        ch: Living | CharDummy | None = None,
+        cmd: str | None = None,
+        room: int | None = None,
+        subsystem: str | None = None,
+        entity: str | None = None,
+    ) -> str:
         title = "🔴 **%s: %s**" % (type(exc).__name__, _clip(exc, 200))
         if repeats:
             title += " (×%d since last report)" % repeats
@@ -181,7 +243,7 @@ class Notifier:
             tb = "…" + tb[-(budget - 1):]
         return "%s\n%s\n%s%s%s" % (title, meta, FENCE_OPEN, tb, FENCE_CLOSE)
 
-    def _enqueue(self, content):
+    def _enqueue(self, content: str) -> None:
         try:
             self._queue.put_nowait(content)
         except queue.Full:
@@ -190,12 +252,12 @@ class Notifier:
 
     # -- delivery (worker thread, or caller via drain) ---------------------
 
-    def _send_one(self, content):
+    def _send_one(self, content: str) -> None:
         with self._lock:
             dropped, self.dropped = self.dropped, 0
         if dropped:
             content = "⚠ %d reports dropped (queue full)\n%s" % (dropped, content)
-        payload = {
+        payload: dict[str, object] = {
             "content": content,
             "allowed_mentions": {"parse": []},
             "flags": SUPPRESS_EMBEDS,
@@ -208,7 +270,7 @@ class Notifier:
                 with self._lock:
                     self.dropped += dropped  # report the count on the next successful post
 
-    def _worker(self):
+    def _worker(self) -> NoReturn:
         while True:
             content = self._queue.get()
             try:
@@ -216,7 +278,7 @@ class Notifier:
             finally:
                 self._queue.task_done()
 
-    def drain(self):
+    def drain(self) -> None:
         """Post everything queued, on the calling thread."""
         while True:
             try:
@@ -228,7 +290,7 @@ class Notifier:
             finally:
                 self._queue.task_done()
 
-    def flush(self, timeout):
+    def flush(self, timeout: float) -> bool:
         """Wait until the queue is empty. Return False if `timeout` seconds pass first."""
         if self._thread is None:
             self.drain()
@@ -243,11 +305,11 @@ class Notifier:
 
 # -- module facade: no-op unless a webhook is configured -------------------
 
-_notifier = None
+_notifier: Notifier | None = None
 _configured = False
 
 
-def configure(webhook=None, **kwargs):
+def configure(webhook: str | None = None, **kwargs: Unpack[NotifierOptions]) -> Notifier | None:
     """Build the module notifier. webhook=None reads PYROM_DISCORD_WEBHOOK; empty disables."""
     global _notifier, _configured
     if webhook is None:
@@ -258,31 +320,31 @@ def configure(webhook=None, **kwargs):
     return _notifier
 
 
-def reset():
+def reset() -> None:
     """Forget the module notifier; the next call re-reads the environment."""
     global _notifier, _configured
     _notifier = None
     _configured = False
 
 
-def _get():
+def _get() -> Notifier | None:
     if not _configured:
         configure()
     return _notifier
 
 
-def report_exception(exc, **context):
+def report_exception(exc: BaseException, **context: Unpack[ReportContext]) -> None:
     notifier = _get()
     if notifier:
         notifier.report_exception(exc, **context)
 
 
-def report_lifecycle(event, detail=""):
+def report_lifecycle(event: str, detail: str = "") -> None:
     notifier = _get()
     if notifier:
         notifier.report_lifecycle(event, detail)
 
 
-def flush(timeout):
+def flush(timeout: float) -> bool:
     notifier = _get()
     return notifier.flush(timeout) if notifier else True

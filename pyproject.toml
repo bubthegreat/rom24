@@ -366,20 +366,10 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/packs/core/spells/spell_word_of_recall.py" = ["ANN"]
 "src/rom24/area_convert.py" = ["ANN"]
 "src/rom24/area_loader_json.py" = ["ANN"]
-"src/rom24/auth.py" = ["ANN"]
-"src/rom24/boundary.py" = ["ANN"]
-"src/rom24/comm.py" = ["ANN"]
 "src/rom24/database/read/read_tables.py" = ["ANN"]
 "src/rom24/database/tracker.py" = ["ANN"]
 "src/rom24/database/write/write_tables.py" = ["ANN"]
 "src/rom24/db.py" = ["ANN"]
-"src/rom24/lifecycle.py" = ["ANN"]
-"src/rom24/miniboa/asyncio.py" = ["ANN"]
-"src/rom24/miniboa/telnet.py" = ["ANN"]
-"src/rom24/miniboa/terminal.py" = ["ANN"]
-"src/rom24/nanny.py" = ["ANN"]
-"src/rom24/notify.py" = ["ANN"]
-"src/rom24/pyom.py" = ["ANN"]
 "src/rom24/uait/legacy_loads.py" = ["ANN"]
 "tools/difftest/__main__.py" = ["ANN"]
 "tools/difftest/allowlist.py" = ["ANN"]
@@ -821,20 +811,10 @@ include = [
     "src/packs/core/spells/spell_word_of_recall.py",
     "src/rom24/area_convert.py",
     "src/rom24/area_loader_json.py",
-    "src/rom24/auth.py",
-    "src/rom24/boundary.py",
-    "src/rom24/comm.py",
     "src/rom24/database/read/read_tables.py",
     "src/rom24/database/tracker.py",
     "src/rom24/database/write/write_tables.py",
     "src/rom24/db.py",
-    "src/rom24/lifecycle.py",
-    "src/rom24/miniboa/asyncio.py",
-    "src/rom24/miniboa/telnet.py",
-    "src/rom24/miniboa/terminal.py",
-    "src/rom24/nanny.py",
-    "src/rom24/notify.py",
-    "src/rom24/pyom.py",
     "src/rom24/uait/legacy_loads.py",
 ]
 [tool.ty.overrides.rules]

@@ -4,12 +4,18 @@ A marker file in SYSTEM_DIR is written at boot and removed at clean shutdown.
 If it is still there at the next boot, the previous run crashed or was killed
 (OOM, SIGKILL), and we say so.
 """
+from __future__ import annotations
+
 import json
 import logging
 import os
 import time
+from typing import TYPE_CHECKING, cast
 
 from rom24 import notify, settings
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 logger = logging.getLogger(__name__)
 
@@ -17,11 +23,13 @@ MARKER_NAME = "running.marker"
 SHUTDOWN_FLUSH_SECONDS = 2
 
 
-def marker_path():
+def marker_path() -> str:
     return os.path.join(settings.SYSTEM_DIR, MARKER_NAME)
 
 
-def on_boot(path, *, port, area_count, boot_seconds, now=time.time):
+def on_boot(
+    path: str, *, port: int, area_count: int, boot_seconds: float, now: Callable[[], float] = time.time
+) -> None:
     previous = _read_marker(path)
     if previous is not None:
         started = previous.get("started") or "at an unknown time"
@@ -41,7 +49,7 @@ def on_boot(path, *, port, area_count, boot_seconds, now=time.time):
     )
 
 
-def on_boot_failure(exc):
+def on_boot_failure(exc: BaseException) -> None:
     """A boot that raises runs outside every guard, and the process then
     exits with the traceback. pyom.pyom() calls this once, from the one
     wrap around every step before the game loop's first pulse (the game
@@ -59,7 +67,7 @@ def on_boot_failure(exc):
         logger.warning("Could not report the boot failure.", exc_info=True)
 
 
-def on_shutdown(path, reason):
+def on_shutdown(path: str, reason: str) -> None:
     try:
         os.remove(path)
     except FileNotFoundError:
@@ -71,7 +79,7 @@ def on_shutdown(path, reason):
         logger.warning("Shutdown notices may not have been delivered.")
 
 
-def _read_marker(path):
+def _read_marker(path: str) -> dict[str, object] | None:
     """The previous run's marker data, {} if unreadable, or None if there is none."""
     if not os.path.exists(path):
         return None
@@ -80,4 +88,5 @@ def _read_marker(path):
             data = json.load(fp)
     except (OSError, ValueError):
         return {}
-    return data if isinstance(data, dict) else {}
+    # A JSON object's keys are always strings.
+    return cast("dict[str, object]", data) if isinstance(data, dict) else {}

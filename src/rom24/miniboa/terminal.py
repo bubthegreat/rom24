@@ -49,9 +49,12 @@ Support for color and formatting for various terminals or
 terminal-like systems
 """
 
+from __future__ import annotations
+
 import logging
 import re
 from typing import *
+from typing import TYPE_CHECKING, overload
 
 logger = logging.getLogger(__name__)
 
@@ -63,14 +66,19 @@ _TTYPE_MAP = {"tinyfugue": "ansi"}
 
 _PARA_BREAK = re.compile(r"(\n\s*\n)", re.MULTILINE)
 
+if TYPE_CHECKING:
+    from typing import TypeVar
 
-def word_wrap(text: str, columns=80, indent=4, padding=2):
+    _T = TypeVar("_T")
+
+
+def word_wrap(text: str, columns: int = 80, indent: int = 4, padding: int = 2) -> list[str]:
     """
     Given a block of text, breaks into a list of lines wrapped to
     length.
     """
     paragraphs = _PARA_BREAK.split(text)
-    lines = []
+    lines: list[str] = []
     columns -= padding
     for para in paragraphs:
         if para.isspace():
@@ -94,25 +102,46 @@ def word_wrap(text: str, columns=80, indent=4, padding=2):
     return lines
 
 
-class Xlator(dict):
+class Xlator(dict[str, tuple[str, ...]]):
     """All-in-one multiple-string-substitution class"""
 
-    def _make_regex(self):
+    # The output terminal's index in TERMINAL_TYPES (xlat sets it).
+    otype: int
+
+    def _make_regex(self) -> re.Pattern[str]:
         """Build re object based on the keys of the current dictionary"""
         # x = lambda s: '(?<!' + re.escape(s[0]) + ')' + re.escape(s)
         return re.compile("|".join(map(re.escape, self.keys())))
 
-    def __call__(self, match):
+    def __call__(self, match: re.Match[str]) -> str:
         """Handler invoked for each regex match"""
         return self[match.group(0)][self.otype]
 
-    def xlat(self, text, otype):
+    def xlat(self, text: str, otype: int) -> str:
         """Translate text, returns the modified text."""
         self.otype = otype
         return self._make_regex().sub(self, text)
 
 
-def color_convert(text: Optional[str] = None, input_type="pyom", output_type="ansi", *, codes=None):
+if TYPE_CHECKING:
+
+    @overload
+    def color_convert(
+        text: str, input_type: str | None = ..., output_type: str | None = ..., *, codes: bool | None = ...
+    ) -> str: ...
+    @overload
+    def color_convert(
+        text: None = ..., input_type: str | None = ..., output_type: str | None = ..., *, codes: bool | None = ...
+    ) -> None: ...
+
+
+def color_convert(
+    text: str | None = None,
+    input_type: str | None = "pyom",
+    output_type: str | None = "ansi",
+    *,
+    codes: bool | None = None,
+) -> str | None:
     """
     Given a chunk of text, replace color tokens of the specified input type
     with the appropriate color codes for the given output terminal type.
@@ -170,7 +199,7 @@ def color_convert(text: Optional[str] = None, input_type="pyom", output_type="an
         # return text
 
 
-def escape(text: str, input_type="pyom"):
+def escape(text: str, input_type: str = "pyom") -> str:
     """
     Escape all the color tokens in the given text chunk, so they
     can be safely printed through the color parser
@@ -196,7 +225,15 @@ def escape(text: str, input_type="pyom"):
     return text
 
 
-def as_typed(text):
+if TYPE_CHECKING:
+
+    @overload
+    def as_typed(text: str) -> str: ...
+    @overload
+    def as_typed(text: _T) -> _T: ...
+
+
+def as_typed(text: object) -> object:
     """Text from a player (or any data) to put in port text, so that it
     prints as written. The port writes its own literal brackets as "[["
     and "]]", and the colour pass reads those escapes even with colour
@@ -209,7 +246,7 @@ def as_typed(text):
     return escape(text, "pyom")
 
 
-def remap_ttype(ttype: str):
+def remap_ttype(ttype: str) -> str:
     """
     Remap known terminal types for mud clients and other common terminals
     into one of the supported color mappings, even though we may lose

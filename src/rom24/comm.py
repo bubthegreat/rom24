@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections import OrderedDict
 from types import MethodType
 import contextlib
@@ -6,10 +8,17 @@ import random
 import socket
 import time
 import logging
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Generator
+
+    from rom24.handler_item import Items
+    from rom24.handler_pc import Pc
+    from rom24.living import Living
     from rom24.miniboa.asyncio import TelnetServer
+    from rom24.miniboa.telnet import NannyState, TelnetClient
+    from rom24.nanny import CharDummy
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +41,7 @@ from rom24.miniboa.telnet import GA, IAC, INPUT_CAP
 
 
 done = False
-shutdown_reason = None
+shutdown_reason: str | None = None
 
 # The differential harness (parity wave 4 Task 7; tools/stock_c/README.md
 # and the C side, tools/stock_c/patches/0002-harness.patch). harness_init
@@ -41,10 +50,10 @@ shutdown_reason = None
 # tick_clock, init_descriptor and game_loop act exactly as before.
 EPOCH_ENV = "PYROM_EPOCH"
 LOCKSTEP_PORT_ENV = "PYROM_LOCKSTEP_PORT"
-harness_epoch = None  # PYROM_EPOCH: the virtual clock is on
+harness_epoch: int | None = None  # PYROM_EPOCH: the virtual clock is on
 harness_passes = 0  # game-loop passes completed
-lockstep_listen = None  # the lockstep listener, until the controller comes
-lockstep_sock = None  # the lockstep controller's connection
+lockstep_listen: socket.socket | None = None  # the lockstep listener, until the controller comes
+lockstep_sock: socket.socket | None = None  # the lockstep controller's connection
 
 # The characters C's isspace() is true for (the "C" locale).
 _C_SPACE = " \t\n\v\f\r"
@@ -54,7 +63,7 @@ LOGIN_REDACTED = "<login input redacted>"
 ARGS_REDACTED = "<args redacted>"
 
 
-def process_input():
+def process_input() -> None:
     """Stock comm.c game_loop_unix's input pass (727-774), once per pulse:
     for each descriptor, the timer reset, the daze and wait countdown,
     and at most one line read and run."""
@@ -98,7 +107,8 @@ def process_input():
         arrived = received != getattr(d, "bytes_at_input_pass", 0)
         d.bytes_at_input_pass = received
         if arrived and d.character is not None and hasattr(d.character, "timer"):
-            d.character.timer = 0
+            # A CharDummy has no timer (the test above), so this is a Living.
+            cast("Living", d.character).timer = 0
         # Stock comm.c game_loop_unix 750-757, for every descriptor with a
         # character (one still in the nanny too), input or not:
         # `if (d->character != NULL && d->character->daze > 0)
@@ -108,10 +118,11 @@ def process_input():
         # unread, for n pulses, and it runs in pulse n + 1. That holds the
         # pager's input too. A nanny.CharDummy has no daze or wait.
         if d.character is not None and hasattr(d.character, "daze"):
-            if d.character.daze > 0:
-                d.character.daze -= 1
-            if d.character.wait > 0:
-                d.character.wait -= 1
+            # A CharDummy has no daze or wait (the test above), so this is a Living.
+            if cast("Living", d.character).daze > 0:
+                cast("Living", d.character).daze -= 1
+            if cast("Living", d.character).wait > 0:
+                cast("Living", d.character).wait -= 1
                 continue
         if ready:
             # An overflow in this line closes its descriptor once the line
@@ -129,7 +140,7 @@ def process_input():
             d.full_at_pass = unread() >= INPUT_CAP
 
 
-def _queued_output(d):
+def _queued_output(d: TelnetClient) -> int:
     """Characters waiting in a descriptor's output queue, for a
     truthiness or length check (backlog Robustness 2). A real
     TelnetClient exposes queued_output(), an O(1) counter, so this never
@@ -137,13 +148,14 @@ def _queued_output(d):
     only set ``send_buffer`` by hand (never calling queue_output), so
     this falls back to that attribute's length, the same value these
     checks read before TelnetClient's queue became chunks."""
-    queued = getattr(d, "queued_output", None)
+    # TelnetClient.queued_output (a bound method); a test double may have none.
+    queued = cast("Callable[[], int] | None", getattr(d, "queued_output", None))
     if queued is not None:
         return queued()
     return len(getattr(d, "send_buffer", ""))
 
 
-def process_output_pass(out_set=None):
+def process_output_pass(out_set: set[TelnetClient] | None = None) -> None:
     """Stock comm.c game_loop_unix's output pass (785-803): process_output
     for each descriptor that read a line this pass or has output waiting,
     if its socket is in out_set (792-793). Each one runs under its own
@@ -189,7 +201,7 @@ def process_output_pass(out_set=None):
                 close_lost_socket(d)
 
 
-def _writable(ds):
+def _writable(ds: list[TelnetClient]) -> list[TelnetClient]:
     """The descriptors in ds whose socket can take output now, in order.
 
     Stock selects every descriptor into out_set at the top of the pass
@@ -215,7 +227,7 @@ def _writable(ds):
     return writable
 
 
-def game_pulse(out_set=None):
+def game_pulse(out_set: set[TelnetClient] | None = None) -> None:
     """One stock game-loop pass (comm.c game_loop_unix 727-803): the input
     pass, update_handler (update.pulse_once), then the output pass.
 
@@ -239,7 +251,7 @@ def game_pulse(out_set=None):
         process_output_pass(out_set)
 
 
-def read_from_buffer(d, line):
+def read_from_buffer(d: TelnetClient, line: str) -> str:
     """Stock comm.c read_from_buffer (1105-1213) for one line miniboa has
     already split off at stock's line ends, with its spaces kept
     (telnet.py _recv_byte). Returns the line to run.
@@ -283,7 +295,8 @@ def read_from_buffer(d, line):
             incomm.append(c)
     text = "".join(incomm) or " "
 
-    inlast = getattr(d, "inlast", "")
+    # init_descriptor sets inlast to "", and a line becomes it (below).
+    inlast = cast("str", getattr(d, "inlast", ""))
     if len(text) > 1 or text[0] == "!":
         if text[0] != "!" and text != inlast:
             d.repeat = 0
@@ -292,13 +305,15 @@ def read_from_buffer(d, line):
             ch = d.character
             if d.repeat >= 25 and ch is not None and d.is_connected(nanny.con_playing):
                 logger.info("%s input spamming!", d.host)
+                # A playing descriptor's character is a Living (a CharDummy
+                # lasts only until the password).
                 handler_game.wiznet(
                     "Spam spam spam $N spam spam spam spam spam!",
-                    ch, None, merc.WIZ_SPAM, 0, ch.trust,
+                    cast("Living", ch), None, merc.WIZ_SPAM, 0, cast("Living", ch).trust,
                 )
                 handler_game.wiznet(
                     inlast if text[0] == "!" else text,
-                    ch, None, merc.WIZ_SPAM, 0, ch.trust,
+                    cast("Living", ch), None, merc.WIZ_SPAM, 0, cast("Living", ch).trust,
                 )
                 d.repeat = 0
 
@@ -309,7 +324,7 @@ def read_from_buffer(d, line):
     return "" if text.strip() == "" else text
 
 
-def _at_login_prompt(d):
+def _at_login_prompt(d: TelnetClient) -> bool:
     """True while d waits for a name or a password: the name, an old
     password, a new one, or the new one again."""
     is_connected = getattr(d, "is_connected", None)
@@ -326,7 +341,7 @@ def _at_login_prompt(d):
     )
 
 
-def _write_to_descriptor(d, txt):
+def _write_to_descriptor(d: TelnetClient, txt: str) -> None:
     """Stock write_to_descriptor: straight out, past the output buffer (no
     leading line, no snoop)."""
     raw = getattr(d, "raw_send", None)
@@ -341,7 +356,7 @@ OUTPUT_CAP = 32000  # stock comm.c write_to_buffer 1485: outsize stops at 32000
 _overflow_hold = 0
 
 
-def write_to_buffer(d, txt, *args, **kwargs):
+def write_to_buffer(d: TelnetClient, txt: str, *args: object, **kwargs: object) -> None:
     """Stock comm.c write_to_buffer (1460-1508), installed as d.send.
 
     The first text into an empty buffer of a descriptor that read no line
@@ -394,7 +409,7 @@ def write_to_buffer(d, txt, *args, **kwargs):
         _overflow(d)
 
 
-def _overflow(d):
+def _overflow(d: TelnetClient) -> None:
     """Stock comm.c write_to_buffer 1485-1488: bug("Buffer overflow.
     Closing.") (1487) and close_socket(d) (1488).
 
@@ -419,7 +434,7 @@ def _overflow(d):
         _overflow_close(d)
 
 
-def _overflow_close(d):
+def _overflow_close(d: TelnetClient) -> None:
     """close_socket for a descriptor whose output overflowed. A failure is
     reported (Discord) and stays with this one descriptor. Then the queue
     is dropped: stock's free_descriptor frees outbuf (recycle.c 137), and
@@ -431,7 +446,7 @@ def _overflow_close(d):
 
 
 @contextlib.contextmanager
-def _hold_overflow_closes():
+def _hold_overflow_closes() -> Generator[None, None, None]:
     """Hold overflow closes until the block ends, then close each
     descriptor that overflowed in it, in descriptor-list order. The hold
     stays on while they close: a close that fills another listener (its
@@ -459,7 +474,7 @@ def _hold_overflow_closes():
             _overflow_hold -= 1
 
 
-def _drop_output(d):
+def _drop_output(d: TelnetClient) -> None:
     """Stock outtop = 0: drop the output waiting. The send_buffer setter
     clears a TelnetClient's queue without reading it. Reading that
     property joins every chunk (backlog Tests 6), so this never asks
@@ -469,7 +484,7 @@ def _drop_output(d):
         d.send_buffer = ""
 
 
-def stop_idling(ch):
+def stop_idling(ch: Living | CharDummy | None) -> None:
     """Stock comm.c stop_idling (2315-2330): a playing character that idled
     into limbo (update.c char_update) goes back to was_in_room."""
     desc = getattr(ch, "desc", None)
@@ -479,18 +494,21 @@ def stop_idling(ch):
         or desc is None
         or not desc.is_connected(nanny.con_playing)
         or was_in_room is None
-        or ch.in_room is None
-        or ch.in_room.vnum != merc.ROOM_VNUM_LIMBO
     ):
         return
-    ch.timer = 0
-    ch.in_room.get(ch)
-    was_in_room.put(ch)
-    ch.was_in_room = None
-    handler_game.act("$n has returned from the void.", ch, None, None, merc.TO_ROOM)
+    # Only a Living has was_in_room: a nanny.CharDummy has none, so
+    # getattr gave None for one, and the test above returned.
+    living = cast("Living", ch)
+    if living.in_room is None or living.in_room.vnum != merc.ROOM_VNUM_LIMBO:
+        return
+    living.timer = 0
+    living.in_room.get(living)
+    was_in_room.put(living)
+    living.was_in_room = None
+    handler_game.act("$n has returned from the void.", living, None, None, merc.TO_ROOM)
 
 
-def _process_descriptor(d):
+def _process_descriptor(d: TelnetClient) -> None:
     """Run one queued input line. A failure reaches only this descriptor."""
     head = d.command_list[0] if d.command_list else None
     queued = len(d.command_list)
@@ -498,8 +516,10 @@ def _process_descriptor(d):
     ch = room = None
     if playing:
         try:
-            ch = handler_ch.CH(d)
-            room = ch.in_room.vnum if ch and ch.in_room else None  # ty: ignore[missing-union-attribute] a playing descriptor (the test above) holds a character, never a CharDummy; a CharDummy here would raise inside this try, which logs it, as before
+            # A playing descriptor (the test above) holds its character, a
+            # Living (a CharDummy lasts only until the password).
+            ch = cast("Living", handler_ch.CH(d))
+            room = ch.in_room.vnum if ch and ch.in_room else None
             cmd = _posted_cmd(ch, head)
         except Exception:  # noqa: BLE001 - report context must never stop the command
             logger.warning("Could not gather report context for a command.", exc_info=True)
@@ -555,7 +575,7 @@ def _process_descriptor(d):
         d.send(APOLOGY)
 
 
-def _command_log_level(ch, line):
+def _command_log_level(ch: Living, line: str) -> int | None:
     """The log level of the command `line` runs, resolved as interpret does:
     the character's alias for the first word, then prefix lookup in cmd_table."""
     _, word = game_utils.read_word(line)
@@ -563,10 +583,11 @@ def _command_log_level(ch, line):
     if aliases and word in aliases:
         _, word = game_utils.read_word(aliases[word])
     cmd = interp.find_command(word, ch.trust)
-    return getattr(cmd, "log", None)
+    # A command's log level (cmd_type.log); None when no command matched.
+    return cast("int | None", getattr(cmd, "log", None))
 
 
-def _posted_cmd(ch, line):
+def _posted_cmd(ch: Living, line: str | None) -> str | None:
     """The input line as it may be posted to Discord. A LOG_NEVER command
     (password, authenticator) keeps only its first word."""
     if not line or not line.strip():
@@ -579,13 +600,13 @@ def _posted_cmd(ch, line):
     return _redacted(line)
 
 
-def _redacted(line):
+def _redacted(line: str | None) -> str:
     """First word of `line`, then ARGS_REDACTED."""
     words = (line or "").split(None, 1)
     return "%s %s" % (words[0], ARGS_REDACTED) if words else ARGS_REDACTED
 
 
-def check_breaker():
+def check_breaker() -> None:
     """Halt the loop if errors are arriving fast enough to mean a hot loop."""
     global done, shutdown_reason
     if boundary.breaker.tripped and not done:
@@ -597,15 +618,15 @@ def check_breaker():
         done = True
 
 
-def set_connected(self, state):
+def set_connected(self: TelnetClient, state: NannyState) -> None:
     self.connected = MethodType(state, self)
 
 
-def is_connected(self, state):
+def is_connected(self: TelnetClient, state: NannyState) -> bool:
     return self.connected == MethodType(state, self)
 
 
-def process_output(self):
+def process_output(self: TelnetClient) -> None:
     # Stock uses TWO different characters here: ch = d->character for the
     # battle prompt and bust_a_prompt (the body actually fighting, with the
     # live desc); ch = d->original ? d->original : d->character only for
@@ -629,9 +650,11 @@ def process_output(self):
             self.send("[[Hit Return to continue]]\n")
         elif not done and body and self.is_connected(nanny.con_playing) and prompt_due:
             # /* battle prompt */
-            if body.fighting:
-                victim = body.fighting
-                if victim and body.can_see(victim):
+            # A playing descriptor's character is a Living (a CharDummy
+            # lasts only until the password); so is CH below.
+            if cast("Living", body).fighting:
+                victim = cast("Living", body).fighting
+                if victim and cast("Living", body).can_see(victim):
                     if victim.max_hit > 0:
                         # victim.hit can be negative (mortally wounded);
                         # c_div truncates toward zero like stock's `/`
@@ -669,22 +692,22 @@ def process_output(self):
                     # (str.capitalize lowercased the rest).
                     wound = wound[:1].upper() + wound[1:]
                     body.send(wound)
-            if not ch.comm.is_set(merc.COMM_COMPACT):  # ty: ignore[missing-union-attribute] process_output runs for a playing descriptor here (its prompt), which has a character; a None raises AttributeError inside the output guard, as before
+            if not cast("Living", ch).comm.is_set(merc.COMM_COMPACT):
                 self.send("\n")
-            if ch.comm.is_set(merc.COMM_PROMPT):  # ty: ignore[missing-union-attribute] process_output runs for a playing descriptor here (its prompt), which has a character; a None raises AttributeError inside the output guard, as before
-                bust_a_prompt(body)
+            if cast("Living", ch).comm.is_set(merc.COMM_PROMPT):
+                bust_a_prompt(cast("Living", body))
             # Stock comm.c 1277-1278: `if (IS_SET(ch->comm, COMM_TELNET_GA))
             # write_to_buffer(d, go_ahead_str, 0);` -- IAC GA after the
             # prompt, only for that flag (wave-4 backlog item 26, ruled
             # 2026-10-12). As a telnet command it goes out raw
             # (write_to_buffer), past the snoop.
-            if ch.comm.is_set(merc.COMM_TELNET_GA):  # ty: ignore[missing-union-attribute] process_output runs for a playing descriptor here (its prompt), which has a character; a None raises AttributeError inside the output guard, as before
+            if cast("Living", ch).comm.is_set(merc.COMM_TELNET_GA):
                 self.send(IAC + GA)
         _snoop_output(self)
     _flush(self)
 
 
-def _snoop_output(d):
+def _snoop_output(d: TelnetClient) -> None:
     """Stock comm.c 1290-1296: "Snoop-o-rama". The snooper gets the
     character's name, "> ", and all the output about to go out."""
     snooped = "".join(getattr(d, "snoop_text", []))
@@ -705,7 +728,7 @@ def _snoop_output(d):
         snooper.send(snooped)
 
 
-def _flush(d):
+def _flush(d: TelnetClient) -> None:
     """Stock write_to_descriptor (comm.c 1514-1536): write until every
     byte is out. miniboa's socket_send makes one send() call, so repeat it
     while it makes progress. With nothing left, clear send_pending:
@@ -721,7 +744,7 @@ def _flush(d):
         d.send_pending = False
 
 
-def init_descriptor(d):
+def init_descriptor(d: TelnetClient) -> None:
     # Stock comm.c init_descriptor 879: fcntl(desc, F_SETFL, FNDELAY).
     # A write to a client that stopped reading fails at once (miniboa's
     # socket_send then deactivates the client, as stock closes it)
@@ -800,7 +823,7 @@ def init_descriptor(d):
 
 
 # Check if already playing.
-def check_playing(d, name):
+def check_playing(d: TelnetClient, name: str) -> bool:
     for dold in merc.descriptor_list:
         if (
             dold != d
@@ -821,7 +844,7 @@ def check_playing(d, name):
 
 
 # Look for link-dead player to reconnect.
-def check_reconnect(d, name, fConn):
+def check_reconnect(d: TelnetClient, name: str, fConn: bool) -> bool:
     # Stock comm.c check_reconnect walks char_list, which is built
     # newest-first: a new character links at the head, in CON_READ_MOTD
     # (comm.c:2074-2075: `ch->next = char_list; char_list = ch;`) or in
@@ -831,12 +854,14 @@ def check_reconnect(d, name, fConn):
         if (
             not ch.is_npc()
             and (not fConn or not ch.desc)
-            and d.character.name.lower() == ch.name.lower()  # stock str_cmp (comm.c 2251-2255)
+            # d.character is what con_get_name made: a CharDummy, or the
+            # new Pc of a name with no pfile.
+            and cast("Pc | CharDummy", d.character).name.lower() == ch.name.lower()  # stock str_cmp (comm.c 2251-2255)
         ):
             if not fConn:
-                d.character.pwd = ch.pwd
+                cast("Pc | CharDummy", d.character).pwd = ch.pwd
                 # The port's authenticator belongs to the password check.
-                d.character.auth = ch.auth
+                cast("Pc | CharDummy", d.character).auth = ch.auth
             else:
                 _free_unplaced_character(d.character)  # stock free_char
                 d.character = ch
@@ -847,7 +872,7 @@ def check_reconnect(d, name, fConn):
                 # this, a reconnect left ch.send pointing at the dead old
                 # descriptor's send: "Reconnecting." and everything after
                 # it went to a buffer nobody will ever flush.
-                ch.send = d.send
+                ch.send = d.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (nanny does the same); the two send methods differ only in their parameter's name
                 ch.timer = 0
                 ch.send("Reconnecting. Type replay to see missed tells.\n")
                 handler_game.act("$n has reconnected.", ch, None, None, merc.TO_ROOM)
@@ -860,7 +885,7 @@ def check_reconnect(d, name, fConn):
     return False
 
 
-def _free_unplaced_character(ch):
+def _free_unplaced_character(ch: Living | CharDummy | None) -> None:
     """Stock free_char (recycle.c) for a descriptor's character that never
     reached CON_PLAYING. A nanny.CharDummy (or None) holds nothing to free.
 
@@ -889,8 +914,11 @@ def _free_unplaced_character(ch):
     """
     if ch is None or instance.global_instances.get(getattr(ch, "instance_id", None)) is not ch:
         return
-    for item_id in ch.inventory[:]:
-        item = instance.global_instances.get(item_id)
+    # global_instances files a character under its own id, and a CharDummy
+    # has none (the test above returned), so ch is that Living.
+    for item_id in cast("Living", ch).inventory[:]:
+        # A character carries only objects, and an id is never reused.
+        item = cast("Items | None", instance.global_instances.get(item_id))
         if item is None:
             continue
         # Stock free_char extracts every carried object (recycle.c
@@ -898,16 +926,16 @@ def _free_unplaced_character(ch):
         # the object and this character) and left; the rest are still
         # freed, and so is the character (wave-7 backlog Robustness 8).
         with boundary.guard("free_char", ch=ch, entity=item, trips=False):
-            item.extract()  # ty: ignore[missing-union-attribute] a character carries only objects, and an id is never reused, so item is an Items here
+            item.extract()
 
     room = ch.in_room
     if room is not None and ch.instance_id in room.inventory:
-        room.get(ch)
+        room.get(cast("Living", ch))
 
     ch.instance_destructor()
 
 
-def close_lost_socket(d):
+def close_lost_socket(d: TelnetClient) -> None:
     """Stock game_loop_unix's close for a connection whose socket failed:
     a read (comm.c 739-745: end of file, a read error, or the input
     overflow kick) or a write (795-800). A playing character is saved
@@ -932,21 +960,22 @@ def close_lost_socket(d):
             # nothing. A failed read gets here from the input pass, in
             # real time and in lockstep alike (pyom.on_disconnect).
             if getattr(d, "input_lost", False) and ch is not None and hasattr(ch, "timer"):
-                ch.timer = 0
+                cast("Living", ch).timer = 0  # a CharDummy has no timer (the test above)
             # Stock tests the state first (comm.c 742: d->connected ==
             # CON_PLAYING), then save_char_obj returns at once for an NPC
             # (save.c 111-112), so a switched immortal's drop saves
             # nothing. At the password prompts d.character is a
             # nanny.CharDummy, which has no is_npc: testing it first
             # raised AttributeError there (wave 7 Task 13).
-            if ch is not None and d.is_connected(nanny.con_playing) and not ch.is_npc():
-                ch.save(force=True)
+            if ch is not None and d.is_connected(nanny.con_playing) and not cast("Living", ch).is_npc():
+                # Playing, so a Living; not an NPC, so a Pc (see Living.is_npc).
+                cast("Pc", ch).save(force=True)
             _drop_output(d)
     finally:
         close_socket(d)
 
 
-def close_socket(d):
+def close_socket(d: TelnetClient) -> None:
     """Stock close_socket. Safe to call twice on the same descriptor.
 
     Stock frees the descriptor at the end (free_descriptor), so it is never
@@ -1010,9 +1039,10 @@ def close_socket(d):
                 # the link-death broadcast while merc_down (comm.done here)
                 # is set, same as its `!merc_down` guard.
                 if not done:
-                    handler_game.act("$n has lost $s link.", ch, None, None, merc.TO_ROOM)
+                    # Playing, so a Living (a CharDummy lasts only until the password).
+                    handler_game.act("$n has lost $s link.", cast("Living", ch), None, None, merc.TO_ROOM)
                     handler_game.wiznet(
-                        "Net death has claimed $N.", ch, None, merc.WIZ_LINKS, 0, 0
+                        "Net death has claimed $N.", cast("Living", ch), None, merc.WIZ_LINKS, 0, 0
                     )
             else:
                 # Not playing yet (still in nanny): this login never
@@ -1041,14 +1071,14 @@ def close_socket(d):
         _close_os_socket(d)
 
 
-def _sock_open(d):
+def _sock_open(d: TelnetClient) -> bool:
     """Whether d's OS socket is still open. A test stand-in without a real
     socket counts as open."""
     sock = getattr(d, "sock", None)
     return not isinstance(sock, socket.socket) or sock.fileno() >= 0
 
 
-def _close_os_socket(d):
+def _close_os_socket(d: TelnetClient) -> None:
     """Close d's OS socket (a real one only; a test stand-in is left as
     it is). The peer reads the end of the connection at once. Closing a
     socket never blocks, also when the peer reads nothing."""
@@ -1060,13 +1090,13 @@ def _close_os_socket(d):
             pass
 
 
-def _paging(d):
+def _paging(d: TelnetClient) -> bool:
     """True while d has paged text waiting (stock: d->showstr_point).
     Test descriptor stand-ins may not have the field; they never page."""
     return getattr(d, "showstr_point", None) is not None
 
 
-def page_to_char(txt, ch):
+def page_to_char(txt: str | None, ch: Living) -> None:
     """Stock page_to_char: send long text to ch one page at a time.
 
     The text waits on ch's descriptor (replacing any page still waiting
@@ -1076,7 +1106,9 @@ def page_to_char(txt, ch):
     else drops the rest. A character with no descriptor gets nothing, like
     send_to_char. With ch.lines == 0 (`scroll 0`) all of it goes at once.
     """
-    d = ch.desc
+    # A character's desc is the TelnetClient it plays on (Descriptor is
+    # the part of that client a character reads).
+    d = cast("TelnetClient | None", ch.desc)
     if txt is None or not d:
         return
     if ch.lines == 0:
@@ -1086,7 +1118,7 @@ def page_to_char(txt, ch):
     show_string(d, "")
 
 
-def show_string(d, input):
+def show_string(d: TelnetClient, input: str | None) -> None:
     r"""Stock show_string: the pager.
 
     Non-empty input drops the waiting text. Otherwise send the next
@@ -1108,8 +1140,12 @@ def show_string(d, input):
         d.showstr_point = None
         return
 
-    show_lines = d.character.lines if d.character else 0
-    text = d.showstr_point
+    # Only page_to_char pages, to a character's own descriptor, so the
+    # character is a Living (a CharDummy never pages). show_string runs
+    # only while text waits: page_to_char just set it, and
+    # _process_descriptor calls it only while _paging.
+    show_lines = cast("Living", d.character).lines if d.character else 0
+    text = cast("str", d.showstr_point)
     end = len(text)
     if show_lines > 0:
         end = 0
@@ -1129,7 +1165,7 @@ def show_string(d, input):
 _PROMPT_DOORS = ("N", "E", "S", "W", "U", "D")
 
 
-def _prompt_exits(ch):
+def _prompt_exits(ch: Living) -> str:
     """Stock "%e" (1359-1376): the open exits ch can see, as N E S W U D,
     or "none". (Stock strcat()s "none" onto buf, past what it prints, so
     stock shows nothing; the port keeps "none" -- wave-4 backlog, an owner
@@ -1160,7 +1196,7 @@ def _prompt_exits(ch):
     return doors or "none"
 
 
-def _prompt_code(ch, code):
+def _prompt_code(ch: Living, code: str) -> str:
     """The text for one "%" code (stock bust_a_prompt's switch)."""
     if code == "e":
         return _prompt_exits(ch)
@@ -1180,7 +1216,8 @@ def _prompt_code(ch, code):
     if code == "X":
         if ch.is_npc():
             return "0"
-        return "%d" % ((ch.level + 1) * ch.exp_per_level(ch.points) - ch.exp)
+        # Not an NPC, so a Pc (see Living.is_npc).
+        return "%d" % ((ch.level + 1) * ch.exp_per_level(cast("Pc", ch).points) - ch.exp)
     if code == "g":
         return "%d" % ch.gold
     if code == "s":
@@ -1203,14 +1240,16 @@ def _prompt_code(ch, code):
         return " "
     if code == "z":
         if ch.is_immortal() and ch.in_room is not None:
-            return instance.area_templates[ch.in_room.area].name
+            # A room's area is a str: Room.__init__ starts it at "", and
+            # the loader sets its area's name.
+            return instance.area_templates[cast("str", ch.in_room.area)].name
         return " "
     if code == "%":
         return "%"
     return " "
 
 
-def bust_a_prompt(ch):
+def bust_a_prompt(ch: Living) -> None:
     """Stock comm.c bust_a_prompt (1317-1453): one pass over the prompt,
     each "%" code replaced as it is met ("%%" is "%", an unknown code is
     " "). A "%" at the very end is an unknown code; stock then reads past
@@ -1245,7 +1284,7 @@ def bust_a_prompt(ch):
         ch.send(prefix)
 
 
-def tick_clock():
+def tick_clock() -> int:
     """Refresh merc.current_time from the wall clock.
 
     Stock stamps `current_time` from gettimeofday() on every game-loop pass
@@ -1266,7 +1305,7 @@ def tick_clock():
     return merc.current_time
 
 
-def harness_init():
+def harness_init() -> None:
     """The harness patch's harness_init (comm.c, run from main before
     boot_db, only when ROM_HARNESS is set). Under PYROM_HARNESS=1, a
     non-empty PYROM_EPOCH turns on the virtual clock (C atol). The
@@ -1292,7 +1331,7 @@ def harness_init():
     logger.info("Harness: PYROM_HARNESS is set.")
 
 
-def lockstep_open():
+def lockstep_open() -> None:
     """The harness patch's init_lockstep_socket: under PYROM_HARNESS=1 with
     PYROM_LOCKSTEP_PORT set, listen on 127.0.0.1:<port>. game_loop opens it
     before boot_db, as C does, so a controller can connect at once."""
@@ -1307,7 +1346,7 @@ def lockstep_open():
     lockstep_listen = sock
 
 
-def _lockstep_ready(sock):
+def _lockstep_ready(sock: socket.socket) -> bool:
     """Wait until sock can be read. False if the game is shutting down
     first (a signal sets done), so SIGTERM still stops a waiting server."""
     while not done:
@@ -1317,7 +1356,7 @@ def _lockstep_ready(sock):
     return False
 
 
-def lockstep_accept():
+def lockstep_accept() -> None:
     """The harness patch's lockstep_accept: after boot, before the first
     pass, accept exactly one controller (README "Lockstep protocol" 2),
     then close the listener."""
@@ -1340,7 +1379,7 @@ def lockstep_accept():
     logger.info("Lockstep: controller connected.")
 
 
-def lockstep_wait():
+def lockstep_wait() -> bytes | None:
     """The harness patch's lockstep_wait: block until the next control
     byte (README "Lockstep protocol" 3). None when the controller is gone
     (or the game is shutting down); the socket is closed then."""
@@ -1364,7 +1403,7 @@ def lockstep_wait():
     return None
 
 
-def lockstep_ack(byte):
+def lockstep_ack(byte: bytes) -> None:
     """The harness patch's lockstep_ack: after the output pass, write back
     the byte that ran it (README "Lockstep protocol" 4). A controller that
     is gone is found by the next lockstep_wait."""
@@ -1377,7 +1416,7 @@ def lockstep_ack(byte):
         pass
 
 
-def boot_game(server: "TelnetServer") -> None:
+def boot_game(server: TelnetServer) -> None:
     """Everything stock main() does between opening the game port and the
     game loop (comm.c 416-420: init_socket, boot_db, game_loop_unix):
     boot the world, then (harness only) take the lockstep controller.
@@ -1424,7 +1463,7 @@ def boot_game(server: "TelnetServer") -> None:
         lockstep_accept()
 
 
-def game_loop(server):
+def game_loop(server: TelnetServer) -> None:
     from rom24 import update
 
     # import sysutils
@@ -1464,14 +1503,14 @@ def game_loop(server):
     lifecycle.on_shutdown(lifecycle.marker_path(), shutdown_reason or "game loop exited")
 
 
-def _count_pass():
+def _count_pass() -> None:
     """A pass is complete: the virtual clock counts it (the harness
     patch's harness_passes++ at the end of each pass)."""
     global harness_passes
     harness_passes += 1
 
 
-def lockstep_step(server):
+def lockstep_step(server: TelnetServer) -> bool:
     """One lockstep pass for one control byte (README "Lockstep protocol"
     3-6): wait for the byte, stamp the clock, poll every socket with no
     sleep (accept one connection, read input), run game_pulse (input,

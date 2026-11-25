@@ -27,18 +27,37 @@
 Handle Asynchronous Telnet Connections.
 """
 
+from __future__ import annotations
+
 import ipaddress
 import socket
 import select
 import sys
 import time
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
 from rom24 import settings
 from rom24.miniboa.telnet import TelnetClient
 from rom24.miniboa.telnet import ConnectionLost
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Sequence, ValuesView
+    from typing import Protocol, TypeVar
+
+    class _HasFileno(Protocol):
+        """What select.select takes besides a number: an object with fileno()."""
+
+        def fileno(self) -> int: ...
+
+    # A file descriptor number, or an object with fileno() (a socket).
+    _Fd = TypeVar("_Fd", bound="int | _HasFileno")
+
+    # A PROXY header once it is whole: its size in bytes, and the client's
+    # (host, port), or None for a header that names no client.
+    type ProxyHeader = tuple[int, tuple[str, int] | None]
 
 # select.select raises ValueError for any file descriptor of 1024 or above
 # (FD_SETSIZE). Stock game_loop_unix uses select too, with the same limit
@@ -52,11 +71,13 @@ from rom24.miniboa.telnet import ConnectionLost
 _SELECT_LIMIT = 1024
 
 
-def _fd(item):
+def _fd(item: int | _HasFileno) -> int:
     return item if isinstance(item, int) else item.fileno()
 
 
-def wait_fds(rlist, wlist, timeout, invalid=None):
+def wait_fds(
+    rlist: Sequence[_Fd], wlist: Sequence[_Fd], timeout: float | None, invalid: list[_Fd] | None = None
+) -> tuple[list[_Fd], list[_Fd]]:
     """select.select for the read and write lists, or select.poll once any
     descriptor reaches FD_SETSIZE (1024). Below the limit this is exactly
     select.select, so every test double that patches select.select keeps
@@ -76,7 +97,7 @@ def wait_fds(rlist, wlist, timeout, invalid=None):
         readable, writable, _ = select.select(rlist, wlist, [], timeout)
         return readable, writable
     poller = select.poll()
-    masks = {}
+    masks: dict[int, int] = {}
     for item in rlist:
         masks[_fd(item)] = masks.get(_fd(item), 0) | select.POLLIN
     for item in wlist:
@@ -121,7 +142,7 @@ PROXY_HEADER_TIMEOUT = 5.0
 ACCEPT_RETRY = 0.25
 
 
-def parse_proxy_header(data):
+def parse_proxy_header(data: bytes) -> ProxyHeader | None:
     """The PROXY protocol header (v1 or v2) at the start of data.
 
     Returns None while more bytes are needed. Once the header is whole,
@@ -138,7 +159,7 @@ def parse_proxy_header(data):
     raise ValueError("no PROXY header")
 
 
-def _parse_proxy_v1(data):
+def _parse_proxy_v1(data: bytes) -> ProxyHeader | None:
     """The text header: "PROXY TCP4 <src> <dst> <sport> <dport>", then
     CRLF (or TCP6 for IPv6, or UNKNOWN)."""
     end = data.find(b"\r\n", 0, PROXY_V1_MAX)
@@ -164,7 +185,7 @@ def _parse_proxy_v1(data):
     return end + 2, (_client_host(ipaddress.ip_address(src)), int(sport))
 
 
-def _client_host(ip):
+def _client_host(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> str:
     """The client address as d.host keeps it. An IPv4 client that an IPv6
     proxy names as ::ffff:a.b.c.d is a.b.c.d, so an IPv4 ban matches."""
     if ip.version == 6 and ip.ipv4_mapped is not None:
@@ -172,7 +193,7 @@ def _client_host(ip):
     return str(ip)
 
 
-def _parse_proxy_v2(data):
+def _parse_proxy_v2(data: bytes) -> ProxyHeader | None:
     """The signature, version and command (one byte), family and protocol
     (one byte), the length of what follows (two bytes), then the
     addresses and any TLVs."""
@@ -199,7 +220,7 @@ def _parse_proxy_v2(data):
     return end, None  # AF_UNSPEC or AF_UNIX: no client address
 
 
-def _proxy_wanted(data):
+def _proxy_wanted(data: bytes) -> int:
     """How many more bytes the header in data may still need. A v1 header
     ends at its line end, so the read may take some input behind it."""
     if len(data) >= 16 and data[:12] == PROXY_V2_SIG:
@@ -210,14 +231,19 @@ def _proxy_wanted(data):
 class _ProxyWaiting(object):
     """An accepted connection whose PROXY header has not all come yet."""
 
-    def __init__(self, sock, addr_tup):
+    sock: socket.socket
+    addr_tup: tuple[str, int]
+    data: bytes
+    started: float
+
+    def __init__(self, sock: socket.socket, addr_tup: tuple[str, int]) -> None:
         self.sock = sock
         self.addr_tup = addr_tup
         self.data = b""
         self.started = time.monotonic()
 
 
-def _give_up(sock):
+def _give_up(sock: socket.socket | None) -> None:
     """Make sock let go of its descriptor number without closing it
     (socket.detach). A test stand-in with no detach is left as it is."""
     detach = getattr(sock, "detach", None)
@@ -225,9 +251,10 @@ def _give_up(sock):
         detach()
 
 
-def _wants_input(client):
+def _wants_input(client: TelnetClient) -> bool:
     """Whether poll should read client now (TelnetClient.wants_input)."""
-    wants = getattr(client, "wants_input", None)
+    # TelnetClient.wants_input (a bound method); a test double may have none.
+    wants = cast("Callable[[], bool] | None", getattr(client, "wants_input", None))
     return True if wants is None else wants()
 
 
@@ -235,7 +262,7 @@ def _wants_input(client):
 
 
 ## Default connection handler
-def _on_connect(client):
+def _on_connect(client: TelnetClient) -> None:
     """
     Placeholder new connection handler.
     """
@@ -246,7 +273,7 @@ def _on_connect(client):
 
 
 ## Default disconnection handler
-def _on_disconnect(client):
+def _on_disconnect(client: TelnetClient) -> None:
     """
     Placeholder lost connection handler.
     """
@@ -258,15 +285,32 @@ class TelnetServer(object):
     Poll sockets for new connections and sending/receiving data from clients.
     """
 
+    port: int
+    address: str
+    on_connect: Callable[[TelnetClient], None]
+    on_disconnect: Callable[[TelnetClient], None]
+    max_connections: int
+    timeout: float
+    server_socket: socket.socket
+    # None once the listener gave up its number (_not_open).
+    server_fileno: int | None
+    clients: dict[int, TelnetClient]
+    out_set: set[TelnetClient] | None
+    poll_sends: bool
+    proxy_pending: dict[int, _ProxyWaiting]
+    keep_inactive: Callable[[TelnetClient], bool]
+    # Set after a failed accept (poll); read with a default before that.
+    accept_retry_at: float
+
     def __init__(
         self,
-        port=23,
-        address="",
-        on_connect=_on_connect,
-        on_disconnect=_on_disconnect,
-        max_connections=MAX_CONNECTIONS,
-        timeout=0.05,
-    ):
+        port: int = 23,
+        address: str = "",
+        on_connect: Callable[[TelnetClient], None] = _on_connect,
+        on_disconnect: Callable[[TelnetClient], None] = _on_disconnect,
+        max_connections: int = MAX_CONNECTIONS,
+        timeout: float = 0.05,
+    ) -> None:
         """
         Create a new Telnet Server.
 
@@ -328,7 +372,7 @@ class TelnetServer(object):
         ## (pyom.keep_inactive: the game still lists the descriptor).
         self.keep_inactive = lambda c: False
 
-    def stop(self):
+    def stop(self) -> None:
         """
         Disconnects the clients and shuts down the server
         """
@@ -339,19 +383,19 @@ class TelnetServer(object):
         self.server_socket.close()
         ## TODO: Anything else need doing?
 
-    def client_count(self):
+    def client_count(self) -> int:
         """
         Returns the number of active connections.
         """
         return len(self.clients)
 
-    def client_list(self):
+    def client_list(self) -> ValuesView[TelnetClient]:
         """
         Returns a list of connected clients.
         """
         return self.clients.values()
 
-    def poll(self):
+    def poll(self) -> None:
         """
         Perform a non-blocking scan of recv and send states on the server
         and client connection sockets.  Process new connection requests,
@@ -359,7 +403,7 @@ class TelnetServer(object):
         be partial.
         """
         ## Build a list of connections to test for receive data pending
-        recv_list = []
+        recv_list: list[int] = []
         # After a failed accept (EMFILE), the waiting connection keeps the
         # listener readable, so select would return at once, pass after
         # pass. Stock polls its sockets once a pulse (comm.c 698-708), so
@@ -375,7 +419,7 @@ class TelnetServer(object):
             else:
                 recv_list.append(fileno)
 
-        del_list = []  # list of clients to delete after polling
+        del_list: list[int] = []  # list of clients to delete after polling
         # A server built without __init__ (a test double) has no hook.
         keep = getattr(self, "keep_inactive", None)
 
@@ -419,7 +463,7 @@ class TelnetServer(object):
         ## Build a list of connections that need to send data. Lockstep
         ## mode (poll_sends off) sends nothing here: stock writes only in
         ## the output pass (comm.c 785-803).
-        send_list = []
+        send_list: list[int] = []
         if getattr(self, "poll_sends", True):
             for client in self.clients.values():
                 if client.active and client.send_pending:
@@ -427,7 +471,7 @@ class TelnetServer(object):
 
         ## Get active socket file descriptors from select.select() (or
         ## select.poll once a descriptor reaches 1024; wait_fds).
-        invalid = []
+        invalid: list[int] = []
         try:
             rlist, slist = wait_fds(recv_list, send_list, self.timeout, invalid=invalid)
         except select.error as err:
@@ -504,7 +548,7 @@ class TelnetServer(object):
             if client.active:
                 client.socket_send()
 
-    def _not_open(self, fileno):
+    def _not_open(self, fileno: int) -> None:
         """select.poll gave POLLNVAL for fileno: its socket was closed
         behind the server's back (backlog Robustness 1). The number may
         already belong to another file, so the socket gives it up unclosed
@@ -542,12 +586,12 @@ class TelnetServer(object):
             _give_up(getattr(self, "server_socket", None))
             self.server_fileno = None
 
-    def _out_set(self):
+    def _out_set(self) -> set[TelnetClient]:
         """The active clients whose socket can take output now, as client
         objects (a file descriptor number can be reused). Only real
         sockets are selected: the output pass counts a test double, which
         cannot block, as writable on its own."""
-        socks = {}
+        socks: dict[socket.socket, TelnetClient] = {}
         for client in self.clients.values():
             sock = getattr(client, "sock", None)
             if client.active and isinstance(sock, socket.socket) and sock.fileno() >= 0:
@@ -557,7 +601,7 @@ class TelnetServer(object):
         _, out = wait_fds([], list(socks), 0)
         return {socks[sock] for sock in out}
 
-    def _add_client(self, sock, addr_tup):
+    def _add_client(self, sock: socket.socket, addr_tup: tuple[str, int]) -> TelnetClient:
         """Make the client, add it to our dictionary, and call the handler
         (which greets it)."""
         new_client = TelnetClient(sock, addr_tup)
@@ -565,21 +609,21 @@ class TelnetServer(object):
         self.on_connect(new_client)
         return new_client
 
-    def _pending(self):
+    def _pending(self) -> dict[int, _ProxyWaiting]:
         """The connections waiting for their PROXY header. A server built
         without __init__ (a test double) has none yet."""
         if getattr(self, "proxy_pending", None) is None:
             self.proxy_pending = {}
         return self.proxy_pending
 
-    def _drop_pending(self, fileno, why):
+    def _drop_pending(self, fileno: int, why: str) -> None:
         waiting = self._pending().pop(fileno)
         logger.warning(
             "Closing %s:%s: %s.", waiting.addr_tup[0], waiting.addr_tup[1], why
         )
         waiting.sock.close()
 
-    def _read_proxy_header(self, fileno):
+    def _read_proxy_header(self, fileno: int) -> None:
         """Read more of a waiting connection's PROXY header. Once it is
         whole, make the client with the address it names (d.sock stays the
         real socket), greet it, and hand it the input that came behind the

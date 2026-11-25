@@ -22,6 +22,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 """
+from __future__ import annotations
+
 __author__ = "quixadhal"
 
 import time
@@ -33,11 +35,14 @@ import random
 import json
 import logging
 
-from typing import Optional
+from typing import TYPE_CHECKING, Any, Optional, Self, override
 
 logger = logging.getLogger(__name__)
 
 from rom24 import instance
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 class TwoFactorAuth:
@@ -68,7 +73,10 @@ class TwoFactorAuth:
     to the verify() method, which will return True or False.
     """
 
-    def __init__(self, s: str = "ABCDEFGHIJKLMNOP"):
+    _raw_secret: str
+    _secret: bytes
+
+    def __init__(self, s: str = "ABCDEFGHIJKLMNOP") -> None:
         """
         Initializes the class with a secret key, using an application-wide
         default if none is provided.
@@ -83,7 +91,7 @@ class TwoFactorAuth:
         self._raw_secret = s.upper().rjust(16, "A")[0:16]
         self._secret = base64.b32decode(self._raw_secret.encode())
 
-    def time_code(self, moment: float):
+    def time_code(self, moment: float) -> str:
         """
         Returns a string indicating the current valid token which will be
         generated, and which should be matched to authenticate the user.
@@ -103,7 +111,7 @@ class TwoFactorAuth:
         code %= 1000000
         return "%06d" % code
 
-    def verify(self, token):
+    def verify(self, token: object) -> bool:
         """
         This method validates the token passed in against the currently generated
         token.  Because of clock skew between the user's device and the application
@@ -113,7 +121,8 @@ class TwoFactorAuth:
         This allows the user's clock to be up to 30 seconds offset from the server's clock
         with a reasonable expectation of success.
 
-        :param token: user-supplied token to be validated
+        :param token: user-supplied token to be validated (any value is
+            read as its str(); nanny passes the typed line, or None for none)
         :type token: str or int
         :return: True or False
         :rtype: bool
@@ -129,7 +138,7 @@ class TwoFactorAuth:
         return any(matches)
 
     @property
-    def secret(self):
+    def secret(self) -> str:
         """
         This property just provides a clean way to get the user's secret key in its
         base32 encoded format.  This should be used to present that key to the user
@@ -144,7 +153,7 @@ class TwoFactorAuth:
         return "-".join((token[0:4], token[4:8], token[8:12], token[12:16]))
 
     @secret.setter
-    def secret(self, s: str):
+    def secret(self, s: str) -> None:
         """
         Reset the class with a new secret key.
 
@@ -158,7 +167,8 @@ class TwoFactorAuth:
         self._raw_secret = s.upper().rjust(16, "A")[0:16]
         self._secret = base64.b32decode(self._raw_secret.encode())
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         """
         A printable format of the object's initial value, for use in saving and restoring.
 
@@ -167,7 +177,7 @@ class TwoFactorAuth:
         """
         return json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
 
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, dict[str, object]]:
         """
         This method implements the serialization of a TwoFactorAuth() object
         for the JSON module to use.
@@ -186,7 +196,9 @@ class TwoFactorAuth:
         return {cls_name: {"secret": outer_encoder(self._raw_secret)}}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         """
         This class method implements turning a JSON serialization of the data
         from a TwoFactorAuth() class back into an actual TwoFactorAuth() object.
@@ -211,9 +223,9 @@ class TwoFactorAuth:
 
 def random_base32_token(
     length: int = 16,
-    rng=random.SystemRandom(),
-    charset="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567",
-):
+    rng: random.SystemRandom = random.SystemRandom(),
+    charset: str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567",
+) -> str:
     """
     This method just provides a quick way to obtain a proper key to
     use for a 2-factor authentication secret key.

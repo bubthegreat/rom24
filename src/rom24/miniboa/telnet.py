@@ -27,16 +27,29 @@
 Manage one Telnet client connected via a TCP/IP socket.
 """
 
+from __future__ import annotations
+
 import sys
 import socket
 import time
 import logging
 from collections import deque
+from typing import TYPE_CHECKING, NoReturn, cast
 
 logger = logging.getLogger(__name__)
 
 from rom24.miniboa.terminal import color_convert
 from rom24.miniboa.terminal import word_wrap
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from rom24.living import Descriptor, Living
+    from rom24.nanny import CharDummy
+
+    # A nanny state (nanny.con_get_name ... nanny.con_playing): it runs
+    # the descriptor's next input line. comm.set_connected binds one.
+    type NannyState = Callable[[TelnetClient], None]
 
 
 # ---[ Telnet Notes ]-----------------------------------------------------------
@@ -146,7 +159,12 @@ class TelnetOption(object):
     Simple class used to track the status of an extended Telnet option.
     """
 
-    def __init__(self):
+    # UNKNOWN (-1) until negotiated, then True or False.
+    local_option: int
+    remote_option: int
+    reply_pending: bool
+
+    def __init__(self) -> None:
         self.local_option = UNKNOWN  # Local state of an option
         self.remote_option = UNKNOWN  # Remote state of an option
         self.reply_pending = False  # Are we expecting a reply?
@@ -161,7 +179,75 @@ class TelnetClient(object):
     Second argument is the tuple (ip address, port number).
     """
 
-    def __init__(self, sock, addr_tup):
+    protocol: str
+    active: bool
+    sock: socket.socket
+    fileno: int
+    address: str
+    port: int
+    terminal_type: str
+    use_ansi: bool
+    columns: int
+    rows: int
+    send_pending: bool
+    _out: deque[str]
+    _out_len: int
+    recv_buffer: str
+    bytes_sent: int
+    bytes_received: int
+    input_lost: bool
+    cmd_ready: bool
+    command_list: list[str]
+    line_ended: bool
+    full_at_pass: bool
+    telnet_warned: set[str]
+    telnet_replies: list[str] | None
+    connect_time: float
+    last_input_time: float
+    telnet_got_iac: bool
+    telnet_got_cmd: str | None
+    telnet_got_sb: bool
+    telnet_opt_dict: dict[str, TelnetOption]
+    telnet_echo: bool
+    telnet_echo_password: bool
+    telnet_sb_buffer: str
+    telnet_sb_cut: bool
+    # comm.write_to_buffer's overflow close (comm._overflow) and
+    # comm.close_socket set these.
+    overflowed: bool
+    closing: bool
+
+    # The game's descriptor fields (stock descriptor_data).
+    # comm.init_descriptor sets each one on a new connection.
+    # None before a name is given; nanny's CharDummy until the password
+    # loads the pfile; then the character (a mob while switched).
+    character: Living | CharDummy | None
+    # The immortal's own character while switched into a mob.
+    original: Living | None
+    snoop_by: Descriptor | None
+    # The paged text still waiting (stock showstr_point).
+    showstr_point: str | None
+    fcommand: bool
+    inlast: str
+    repeat: int
+    # This pass's output, kept for a snooper (comm.write_to_buffer).
+    snoop_text: list[str]
+    host: str
+    # bytes_received at the last input pass (comm.process_input).
+    bytes_at_input_pass: int
+    # The nanny state now bound (comm.set_connected).
+    connected: Callable[[], None]
+    # comm.set_connected and comm.is_connected, bound to this client.
+    set_connected: Callable[[NannyState], None]
+    is_connected: Callable[[NannyState], bool]
+    # TelnetClient.send, kept before comm binds send to write_to_buffer.
+    raw_send: Callable[[str], None]
+    # TelnetClient.socket_send, kept before comm binds socket_send to
+    # process_output.
+    miniboa_send: Callable[[], None]
+    close: Callable[[], None]
+
+    def __init__(self, sock: socket.socket, addr_tup: tuple[str, int]) -> None:
         self.protocol = "telnet"
         self.active = True  # Turns False when the connection is lost
         self.sock = sock  # The connection's socket
@@ -208,8 +294,11 @@ class TelnetClient(object):
         self.telnet_echo_password = False  # Echo back '*' for passwords?
         self.telnet_sb_buffer = ""  # Buffer for sub-negotiations
         self.telnet_sb_cut = False  # Did this subnegotiation pass SB_MAX?
+        # Wave-6 Typing 10: comm sets these two flags; they start unset.
+        self.overflowed = False  # comm._overflow: output past stock's cap
+        self.closing = False  # comm.close_socket has begun
 
-    def queue_output(self, text):
+    def queue_output(self, text: str) -> None:
         """Append text to the output queue. Backlog Robustness 2: this
         costs only the appended text, not the whole queue (a plain
         ``send_buffer += text`` copied everything pending, each time)."""
@@ -217,12 +306,12 @@ class TelnetClient(object):
             self._out.append(text)
             self._out_len += len(text)
 
-    def queued_output(self):
+    def queued_output(self) -> int:
         """The number of characters waiting in the output queue."""
         return self._out_len
 
     @property
-    def send_buffer(self):
+    def send_buffer(self) -> str:
         """Read-write for the ~100 existing tests. A read joins every
         chunk into one and keeps that one chunk, so repeated reads do not
         re-join each time."""
@@ -233,15 +322,15 @@ class TelnetClient(object):
         return self._out[0] if self._out else ""
 
     @send_buffer.setter
-    def send_buffer(self, text):
+    def send_buffer(self, text: str) -> None:
         self._out.clear()
         self._out_len = 0
         self.queue_output(text)
 
-    def _take_front(self, limit):
+    def _take_front(self, limit: int) -> str:
         """Up to `limit` characters from the front of the queue, without
         removing them (socket_send removes only what the socket took)."""
-        parts, size = [], 0
+        parts, size = cast("list[str]", []), 0  # an empty list holds no non-str
         for chunk in self._out:
             if size >= limit:
                 break
@@ -249,7 +338,7 @@ class TelnetClient(object):
             size += len(parts[-1])
         return "".join(parts)
 
-    def _drop_front(self, count):
+    def _drop_front(self, count: int) -> None:
         """Remove `count` characters from the front of the queue."""
         self._out_len -= count
         while count:
@@ -261,7 +350,7 @@ class TelnetClient(object):
                 self._out[0] = head[count:]
                 count = 0
 
-    def get_command(self):
+    def get_command(self) -> str | None:
         """
         Get a line of text that was received from the client. The class's
         cmd_ready attribute will be true if lines are available.
@@ -276,7 +365,7 @@ class TelnetClient(object):
             self.cmd_ready = False
         return cmd
 
-    def encode_for_queue(self, text: str, wrap: int = None, terminal: str = "ansi") -> str:
+    def encode_for_queue(self, text: str, wrap: int | None = None, terminal: str = "ansi") -> str:
         """The exact text send(text) queues (the line-end, wrap and colour
         conversions), without queuing it. comm.write_to_buffer measures it
         against stock's 32000-byte cap before it is queued (parity wave 6
@@ -291,7 +380,7 @@ class TelnetClient(object):
             text = color_convert(text, "pyom", terminal)  # Note self.terminal_type is negotiated
         return text.replace("\n", "\r\n")
 
-    def send(self, text: str, wrap: int = None, terminal: str = "ansi"):
+    def send(self, text: str, wrap: int | None = None, terminal: str = "ansi") -> None:
         """
         Send raw text to the distant end.
         """
@@ -320,39 +409,39 @@ class TelnetClient(object):
     #    for line in lines:
     #        self.send_cc(line + '\n')
 
-    def deactivate(self):
+    def deactivate(self) -> None:
         """
         Set the client to disconnect on the next server poll.
         """
         self.active = False
 
-    def addrport(self):
+    def addrport(self) -> str:
         """
         Return the client's IP address and port number as a string.
         """
         return "{}:{}".format(self.address, self.port)
 
-    def idle(self):
+    def idle(self) -> float:
         """
         Returns the number of seconds that have elasped since the client
         last sent us some input.
         """
         return time.time() - self.last_input_time
 
-    def duration(self):
+    def duration(self) -> float:
         """
         Returns the number of seconds the client has been connected.
         """
         return time.time() - self.connect_time
 
-    def request_do_sga(self):
+    def request_do_sga(self) -> None:
         """
         Request client to Suppress Go-Ahead.  See RFC 858.
         """
         self._iac_do(SGA)
         self._note_reply_pending(SGA, True)
 
-    def request_will_echo(self):
+    def request_will_echo(self) -> None:
         """
         Tell the client that we would like to echo their text.  See RFC 857.
         """
@@ -360,7 +449,7 @@ class TelnetClient(object):
         self._note_reply_pending(ECHO, True)
         self.telnet_echo = True
 
-    def request_wont_echo(self):
+    def request_wont_echo(self) -> None:
         """
         Tell the client that we would like to stop echoing their text.
         See RFC 857.
@@ -369,28 +458,28 @@ class TelnetClient(object):
         self._note_reply_pending(ECHO, True)
         self.telnet_echo = False
 
-    def password_mode_on(self):
+    def password_mode_on(self) -> None:
         """
         Tell client we will echo (but don't) so typed passwords don't show.
         """
         self._iac_will(ECHO)
         self._note_reply_pending(ECHO, True)
 
-    def password_mode_off(self):
+    def password_mode_off(self) -> None:
         """
         Tell client we are done echoing (we lied) and show typing again.
         """
         self._iac_wont(ECHO)
         self._note_reply_pending(ECHO, True)
 
-    def request_naws(self):
+    def request_naws(self) -> None:
         """
         Request to Negotiate About Window Size.  See RFC 1073.
         """
         self._iac_do(NAWS)
         self._note_reply_pending(NAWS, True)
 
-    def request_terminal_type(self):
+    def request_terminal_type(self) -> None:
         """
         Begins the Telnet negotiations to request the terminal type from
         the client.  See RFC 779.
@@ -398,7 +487,7 @@ class TelnetClient(object):
         self._iac_do(TTYPE)
         self._note_reply_pending(TTYPE, True)
 
-    def socket_send(self):
+    def socket_send(self) -> None:
         """
         Called by TelnetServer when send data is ready.
         """
@@ -420,14 +509,14 @@ class TelnetClient(object):
         else:
             self.send_pending = False
 
-    def unread(self):
+    def unread(self) -> int:
         """The input held but not yet run: the partial line, and each
         queued line with one byte for its line end. Stock counts the raw
         bytes in its inbuf (strlen(d->inbuf)), so a CRLF counts 2 there and
         1 here, and telnet commands count there and not here."""
         return len(self.recv_buffer) + sum(len(line) + 1 for line in self.command_list)
 
-    def wants_input(self):
+    def wants_input(self) -> bool:
         """Whether the server should read this client's socket now.
 
         Stock reads only what fits in the inbuf (read_from_descriptor
@@ -440,7 +529,7 @@ class TelnetClient(object):
             return False
         return self.unread() < INPUT_CAP or self.full_at_pass
 
-    def socket_recv(self):
+    def socket_recv(self) -> None:
         """
         Called by TelnetServer when recv data is ready.
 
@@ -485,7 +574,7 @@ class TelnetClient(object):
 
         self.receive(raw)
 
-    def receive(self, raw):
+    def receive(self, raw: bytes) -> None:
         """Take bytes the client sent: the telnet commands come out, and
         the rest makes lines (_recv_byte).
 
@@ -509,7 +598,7 @@ class TelnetClient(object):
             if replies:
                 self.send("".join(replies))
 
-    def _reply(self, text):
+    def _reply(self, text: str) -> None:
         """Queue a telnet command for the client: with the others from
         the same read (receive), or at once."""
         if self.telnet_replies is None:
@@ -517,7 +606,7 @@ class TelnetClient(object):
         else:
             self.telnet_replies.append(text)
 
-    def _put_a_lid_on_it(self):
+    def _put_a_lid_on_it(self) -> NoReturn:
         """Stock read_from_descriptor 1040-1049 (input overflow)."""
         logger.info("%s input overflow!", getattr(self, "host", self.address))
         try:
@@ -528,7 +617,7 @@ class TelnetClient(object):
             pass
         raise ConnectionLost()
 
-    def _recv_byte(self, byte):
+    def _recv_byte(self, byte: str) -> None:
         """One character of input, past the telnet commands.
 
         Stock read_from_buffer (comm.c 1105-1213): a line ends at "\\n"
@@ -555,7 +644,7 @@ class TelnetClient(object):
             self.line_ended = False
             self.recv_buffer += byte
 
-    def _echo_byte(self, byte):
+    def _echo_byte(self, byte: str) -> None:
         """
         Echo a character back to the client and convert LF into CR\\LF.
         """
@@ -566,7 +655,7 @@ class TelnetClient(object):
         else:
             self.queue_output(byte)
 
-    def _iac_sniffer(self, byte):
+    def _iac_sniffer(self, byte: str) -> None:
         """
         Watches incomming data for Telnet IAC sequences.
         Passes the data, if any, with the IAC commands stripped to
@@ -630,7 +719,7 @@ class TelnetClient(object):
                     ## Nope, must be a two-byte command
                     self._two_byte_cmd(byte)
 
-    def _sb_byte(self, byte):
+    def _sb_byte(self, byte: str) -> None:
         """One byte of a subnegotiation, an escaped 255 (IAC IAC) too. It
         keeps at most SB_MAX bytes, so no client can grow it without end:
         the input cap does not count it. Past the cap the subnegotiation
@@ -642,7 +731,7 @@ class TelnetClient(object):
         else:
             self.telnet_sb_cut = True
 
-    def _warn_once(self, key, message):
+    def _warn_once(self, key: str, message: str) -> None:
         """Log a warning about this client's telnet input once per
         connection. Otherwise a client could make a log line for every two
         bytes it sends."""
@@ -651,7 +740,7 @@ class TelnetClient(object):
         self.telnet_warned.add(key)
         logger.warning("%s from %s (logged once per connection)", message, self.addrport())
 
-    def _two_byte_cmd(self, cmd):
+    def _two_byte_cmd(self, cmd: str) -> None:
         """
         Handle incoming Telnet commands that are two bytes long.
         """
@@ -703,7 +792,7 @@ class TelnetClient(object):
         self.telnet_got_iac = False
         self.telnet_got_cmd = None
 
-    def _three_byte_cmd(self, option):
+    def _three_byte_cmd(self, option: str) -> None:
         """
         Handle incoming Telnet commmands that are three bytes long.
         """
@@ -830,7 +919,7 @@ class TelnetClient(object):
         self.telnet_got_iac = False
         self.telnet_got_cmd = None
 
-    def _sb_decoder(self):
+    def _sb_decoder(self) -> None:
         """
         Figures out what to do with a received sub-negotiation block.
         """
@@ -857,37 +946,37 @@ class TelnetClient(object):
     ## Sometimes verbiage is tricky.  I use 'note' rather than 'set' here
     ## because (to me) set infers something happened.
 
-    def _check_local_option(self, option):
+    def _check_local_option(self, option: str) -> int:
         """Test the status of local negotiated Telnet options."""
         if not option in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         return self.telnet_opt_dict[option].local_option
 
-    def _note_local_option(self, option, state):
+    def _note_local_option(self, option: str, state: bool) -> None:
         """Record the status of local negotiated Telnet options."""
         if not option in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         self.telnet_opt_dict[option].local_option = state
 
-    def _check_remote_option(self, option):
+    def _check_remote_option(self, option: str) -> int:
         """Test the status of remote negotiated Telnet options."""
         if not option in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         return self.telnet_opt_dict[option].remote_option
 
-    def _note_remote_option(self, option, state):
+    def _note_remote_option(self, option: str, state: bool) -> None:
         """Record the status of local negotiated Telnet options."""
         if not option in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         self.telnet_opt_dict[option].remote_option = state
 
-    def _check_reply_pending(self, option):
+    def _check_reply_pending(self, option: str) -> bool:
         """Test the status of requested Telnet options."""
         if not option in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         return self.telnet_opt_dict[option].reply_pending
 
-    def _note_reply_pending(self, option, state):
+    def _note_reply_pending(self, option: str, state: bool) -> None:
         """Record the status of requested Telnet options."""
         if not option in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
@@ -895,21 +984,21 @@ class TelnetClient(object):
 
     # ---[ Telnet Command Shortcuts ]-------------------------------------------
 
-    def _iac_do(self, option):
+    def _iac_do(self, option: str) -> None:
         """Send a Telnet IAC "DO" sequence."""
         self._reply("{}{}{}".format(IAC, DO, option))
 
-    def _iac_dont(self, option):
+    def _iac_dont(self, option: str) -> None:
         """Send a Telnet IAC "DONT" sequence."""
         self._reply("{}{}{}".format(IAC, DONT, option))
 
-    def _iac_will(self, option):
+    def _iac_will(self, option: str) -> None:
         """Send a Telnet IAC "WILL" sequence."""
         self._reply("{}{}{}".format(IAC, WILL, option))
 
-    def _iac_wont(self, option):
+    def _iac_wont(self, option: str) -> None:
         """Send a Telnet IAC "WONT" sequence."""
         self._reply("{}{}{}".format(IAC, WONT, option))
 
-    def send_ga(self):
+    def send_ga(self) -> None:
         self.send("{}{}".format(IAC, GA))

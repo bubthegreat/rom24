@@ -15,7 +15,7 @@ def do_reload(ctx):
     hotfix.reload_files(ch)
     for d in merc.descriptor_list:
         if d.is_connected(nanny.con_playing):
-            if d.character.trust <= ch.trust:
+            if d.character.trust <= ch.trust:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
                 d.send(f"imp> {ch.name} reloaded files.")
 
 

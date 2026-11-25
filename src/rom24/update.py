@@ -23,12 +23,10 @@ from rom24 import boundary
 from rom24 import music
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
-
     from rom24.handler_game import AFFECT_DATA
     from rom24.handler_npc import Npc, SpecFun
     from rom24.handler_pc import Pc
-    from rom24.living import Descriptor, Living
+    from rom24.living import Living
 
 
 # Advancement stuff.
@@ -467,11 +465,9 @@ def weather_update() -> None:
 
         # Stock update.c 590-596: every playing descriptor's d->character,
         # so a switched immortal hears it through the mob it is in.
-        # Each descriptor on the list went through comm.init_descriptor,
-        # which sets the Descriptor fields. A playing descriptor's
-        # character is a Living: nanny's CharDummy lasts only until the
-        # password.
-        for d in cast("Iterable[Descriptor]", list(merc.descriptor_list)):
+        # A playing descriptor's character is a Living: nanny's CharDummy
+        # lasts only until the password.
+        for d in list(merc.descriptor_list):
             char = d.character
             if (
                 d.is_connected(nanny.con_playing)

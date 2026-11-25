@@ -18,7 +18,7 @@ def do_echo(ctx):
     # Stock act_wiz.c 671 sends the text as typed.
     for d in merc.descriptor_list:
         if d.is_connected(nanny.con_playing):
-            if d.character.trust >= ch.trust:
+            if d.character.trust >= ch.trust:  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
                 d.send("global> ")
             d.send(terminal.as_typed(argument) + "\n")
     return

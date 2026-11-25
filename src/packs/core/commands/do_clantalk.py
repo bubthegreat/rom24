@@ -37,8 +37,8 @@ def do_clantalk(ctx):
             d.is_connected(nanny.con_playing)
             and d.character != ch
             and ch.is_same_clan(d.character)
-            and not state_checks.IS_SET(d.character.comm, merc.COMM_NOCLAN)
-            and not state_checks.IS_SET(d.character.comm, merc.COMM_QUIET)
+            and not state_checks.IS_SET(d.character.comm, merc.COMM_NOCLAN)  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
+            and not state_checks.IS_SET(d.character.comm, merc.COMM_QUIET)  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
         ):
             # merc has no `act` function -- it lives in handler_game and
             # always has (this crashed with AttributeError whenever another

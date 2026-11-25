@@ -28,9 +28,9 @@ def do_mwhere(ctx):
             if (
                 d.character
                 and d.is_connected(nanny.con_playing)
-                and d.character.in_room
+                and d.character.in_room  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
                 and ch.can_see(d.character)
-                and ch.can_see_room(d.character.in_room.instance_id)
+                and ch.can_see_room(d.character.in_room.instance_id)  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
             ):
                 victim = d.character
                 count += 1
@@ -40,15 +40,15 @@ def do_mwhere(ctx):
                         % (
                             count,
                             d.original.name,
-                            terminal.as_typed(victim.short_descr),
-                            victim.in_room.name,
-                            victim.in_room.vnum,
+                            terminal.as_typed(victim.short_descr),  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
+                            victim.in_room.name,  # ty: ignore[missing-union-attribute] victim is a playing descriptor's character (con_playing, checked above), never a CharDummy (it lasts only until the password), and the test above found it in a room
+                            victim.in_room.vnum,  # ty: ignore[missing-union-attribute] victim is a playing descriptor's character (con_playing, checked above), never a CharDummy (it lasts only until the password), and the test above found it in a room
                         )
                     )
                 else:
                     output.add(
                         "%3d) %s is in %s [[%d]]\n"
-                        % (count, victim.name, victim.in_room.name, victim.in_room.vnum)
+                        % (count, victim.name, victim.in_room.name, victim.in_room.vnum)  # ty: ignore[missing-union-attribute] victim is a playing descriptor's character (con_playing, checked above), never a CharDummy (it lasts only until the password), and the test above found it in a room
                     )
         comm.page_to_char(output.string, ch)
         return

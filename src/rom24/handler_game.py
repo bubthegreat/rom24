@@ -19,7 +19,7 @@ from rom24 import instance
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable
+    from collections.abc import Callable
 
     from rom24.handler_item import Items
     from rom24.handler_pc import Pc
@@ -253,23 +253,23 @@ def _act_code(
             # Stock act_new copies $t / $T as written. The port's colour
             # pass reads "[[" and "]]" in sent text, so the text goes in
             # escaped (terminal.as_typed) and prints as written.
-            return cast(str, terminal.as_typed(text))
+            return terminal.as_typed(text)
     # $n, $N, $p and $P: stock copies the name or short description as it
     # is (comm.c act_new 2512-2531). `string` can set a mob's or an
     # object's, so they go in as typed too.
     elif code == "n":
-        return cast(str, terminal.as_typed(state_checks.PERS(ch, to)))
+        return terminal.as_typed(state_checks.PERS(ch, to))
     elif code in ("e", "m", "s"):
         return _pronoun(code, ch)
     elif code in ("N", "E", "M", "S"):
         if isinstance(arg2, living.Living):
             if code == "N":
-                return cast(str, terminal.as_typed(state_checks.PERS(arg2, to)))
+                return terminal.as_typed(state_checks.PERS(arg2, to))
             return _pronoun(code.lower(), arg2)
     elif code in ("p", "P"):
         item = arg1 if code == "p" else arg2
         if isinstance(item, handler_item.Items):
-            return cast(str, terminal.as_typed(state_checks.OPERS(to, item)))
+            return terminal.as_typed(state_checks.OPERS(to, item))
     elif code == "d":
         # Stock: "door" for a NULL or empty arg2, else one_argument(arg2)
         # (comm.c act_new 2533-2541), copied as it is: a container's name
@@ -277,7 +277,7 @@ def _act_code(
         if not arg2:
             return "door"
         if isinstance(arg2, str):
-            return cast(str, terminal.as_typed(game_utils.read_word(arg2)[1]))
+            return terminal.as_typed(game_utils.read_word(arg2)[1])
     logger.error("BUG: Act: bad code $%s, or a bad argument for it.", code)
     return _ACT_BAD
 
@@ -366,10 +366,9 @@ def wiznet(
     # free_descriptor). Walk a snapshot instead, and skip a listener that
     # is no longer listed or has no character, so the listeners that
     # remain still get the line, in list order.
-    # Each descriptor on the list went through comm.init_descriptor, which
-    # sets the Descriptor fields. A playing descriptor's character is a
-    # Living: nanny's CharDummy lasts only until the password.
-    for d in cast("Iterable[Descriptor]", list(merc.descriptor_list)):
+    # A playing descriptor's character is a Living: nanny's CharDummy lasts
+    # only until the password.
+    for d in list(merc.descriptor_list):
         if d not in merc.descriptor_list:
             continue
         if (

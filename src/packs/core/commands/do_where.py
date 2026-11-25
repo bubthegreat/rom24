@@ -28,19 +28,19 @@ def do_where(ctx):
             if (
                 d.is_connected(nanny.con_playing)
                 and victim
-                and not victim.is_npc()
-                and victim.in_room
+                and not victim.is_npc()  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
+                and victim.in_room  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
                 and not state_checks.IS_SET(
-                    victim.in_room.room_flags, merc.ROOM_NOWHERE
+                    victim.in_room.room_flags, merc.ROOM_NOWHERE  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
                 )
                 and (
-                    ch.is_room_owner(victim.in_room) or not victim.in_room.is_private()
+                    ch.is_room_owner(victim.in_room) or not victim.in_room.is_private()  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
                 )
-                and victim.in_room.area == ch.in_room.area
+                and victim.in_room.area == ch.in_room.area  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
                 and ch.can_see(victim)
             ):
                 found = True
-                ch.send("%-28s %s\n" % (victim.name, victim.in_room.name))
+                ch.send("%-28s %s\n" % (victim.name, victim.in_room.name))  # ty: ignore[missing-union-attribute] a playing descriptor's character (con_playing, checked above) is never a CharDummy: it lasts only until the password
         if not found:
             ch.send("None\n")
 

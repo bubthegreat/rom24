@@ -28,7 +28,7 @@ def do_immtalk(ctx):
         if (
             d.is_connected(nanny.con_playing)
             and state_checks.IS_IMMORTAL(d.character)
-            and not state_checks.IS_SET(d.character.comm, merc.COMM_NOWIZ)
+            and not state_checks.IS_SET(d.character.comm, merc.COMM_NOWIZ)  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character, never a CharDummy (it lasts only until the password); a None raises AttributeError, as before
         ):
             handler_game.act(
                 "$n: $t", ch, argument, d.character, merc.TO_VICT, merc.POS_DEAD

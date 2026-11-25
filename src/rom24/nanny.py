@@ -1,9 +1,12 @@
+from __future__ import annotations
+
 import hashlib
 import json
 import os
 import string
 import logging
 from typing import *
+from typing import TYPE_CHECKING, Any, cast, override
 
 logger = logging.getLogger(__name__)
 
@@ -26,13 +29,27 @@ from rom24 import update
 from rom24 import instance
 from rom24 import pet_persist
 
+if TYPE_CHECKING:
+    from rom24.auth import TwoFactorAuth
+    from rom24.handler_room import Room
+    from rom24.miniboa.telnet import TelnetClient
+
 
 class CharDummy:
     """d->character between CON_GET_NAME and the password for a character
     with a pfile. The port reads only the login stub there and loads the
     pfile after the password."""
 
-    def __init__(self):
+    name: str
+    pwd: str | None  # what CON_GET_OLD_PASSWORD checks
+    auth: TwoFactorAuth | None  # the authenticator (a port addition)
+    desc: TelnetClient | None
+    stub: dict[str, Any] | None  # the login stub (Pc.load_stub)
+    failed_attempts: int
+    # _UNREAD until the first pfile_view(), then what it read.
+    _view: PfileView | None | object
+
+    def __init__(self) -> None:
         self.name = ""
         self.pwd = None  # what CON_GET_OLD_PASSWORD checks
         self.auth = None  # the authenticator (a port addition)
@@ -41,35 +58,36 @@ class CharDummy:
         self.failed_attempts = 0
         self._view = _UNREAD
 
-    def send(self, pstr):
+    def send(self, pstr: str) -> None:
         pass
 
-    def pfile_view(self):
+    def pfile_view(self) -> PfileView | None:
         """The saved character, as stock's d->character holds it here, for
         can_see (act_wiz.c do_sockets 4059). Read from player.json at the
         first call and kept; None when the pfile cannot be read, and that
         is kept too, so a broken pfile is read and logged once."""
         if self._view is _UNREAD:
             self._view = PfileView.read(self.name)
-        return self._view
+        # Read above, so it is no longer _UNREAD.
+        return cast("PfileView | None", self._view)
 
 
 _UNREAD = object()  # CharDummy._view before the first pfile_view()
 
 
-def _decoded(value):
+def _decoded(value: object) -> Any:  # noqa: ANN401 the pfile codec: a saved field decodes to any saved value
     """One pfile field, decoded the way Pc.load decodes the whole file."""
     return json.loads(json.dumps(value), object_hook=instance.from_json)
 
 
-def _number(value, field):
+def _number(value: object, field: str) -> int:
     """A pfile number can_see reads; anything else makes the pfile unreadable."""
     if not isinstance(value, int) or isinstance(value, bool):
         raise ValueError("%s is not a number: %r" % (field, value))
     return value
 
 
-def _numbers(value, field, length):
+def _numbers(value: object, field: str, length: int) -> list[int]:
     if not isinstance(value, list) or len(value) < length:
         raise ValueError("%s is not a list of %d numbers: %r" % (field, length, value))
     return [_number(item, field) for item in value]
@@ -94,7 +112,9 @@ class PfileView(handler_pc.Pc):
     (the same character playing on another connection) is seen.
     """
 
-    def __init__(self, name, fields):  # Pc.__init__ is skipped on purpose (see above)
+    _view_room: Room | None
+
+    def __init__(self, name: str, fields: dict[str, Any]) -> None:  # Pc.__init__ is skipped on purpose (see above)
         """Every field can_see's path reads is checked here. A pfile that
         holds a field it cannot use (a class not in guild_table, a race
         with no pc_race_table entry, a level that is not a number, too
@@ -150,19 +170,22 @@ class PfileView(handler_pc.Pc):
             self._view_room = instance.rooms.get(ids[0]) if ids else None
 
     @property
-    def in_room(self):
+    @override
+    def in_room(self) -> Room | None:
         return self._view_room
 
-    def __del__(self):
+    @override
+    def __del__(self) -> None:
         # Pc.__del__ unregisters a Pc by its instance id. A view has none,
         # and the character it shows may be playing on another connection.
         pass
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         return "<PfileView: %s>" % self.name
 
     @classmethod
-    def read(cls, name):
+    def read(cls, name: str) -> PfileView | None:
         """The view of ``name``'s pfile, or None when it cannot be read.
         sockets runs on the live server: a missing, broken or deeply nested
         file (json raises RecursionError; the boot walk guards login.json
@@ -179,7 +202,7 @@ class PfileView(handler_pc.Pc):
             return None
 
 
-def check_parse_name(name):
+def check_parse_name(name: str) -> bool:
     """Stock comm.c check_parse_name (2141-2244)."""
     # Reserved words (is_exact_name: whole words, any case).
     if game_utils.is_exact_name(name, "all auto immortal self someone something the you loner"):
@@ -229,7 +252,7 @@ def check_parse_name(name):
     return True
 
 
-def _old_port_name_ok(name):
+def _old_port_name_ok(name: str) -> bool:
     """The name rules the port used before Task 18: not one of ten reserved
     names, 2 to 12 letters (str.isalpha), and not only i and l. A character
     made under them keeps logging in (con_get_name)."""
@@ -241,7 +264,7 @@ def _old_port_name_ok(name):
     return any(c.lower() not in ("i", "l") for c in name)
 
 
-def con_get_name(self):
+def con_get_name(self: TelnetClient) -> None:
     argument = (self.get_command() or "").strip()
     # Stock: an empty line ends the connection.
     if not argument:
@@ -275,9 +298,12 @@ def con_get_name(self):
             ch_dummy = CharDummy()
             ch_dummy.desc = self
             self.character = ch_dummy
-            ch_dummy.send = self.send
+            ch_dummy.send = self.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (save.legacy_load_char_obj does the same); the two send methods differ only in their parameter's name
         else:
-            ch_dummy = self.character
+            # Not reached: every way into this state leaves d.character
+            # None (comm.init_descriptor, and each state that comes back
+            # here clears it). A CharDummy is the only one it could reuse.
+            ch_dummy = cast("CharDummy", self.character)
         # Stock load_char_obj finds the pfile by capitalize(name) and takes
         # the name the pfile holds (save.c fread_char "Name").
         name = stub.get("name") or name
@@ -294,7 +320,7 @@ def con_get_name(self):
         # search may reach it (a half-made character was saved and kept its
         # name taken).
         ch_dummy.remove_from_char_list()
-        ch_dummy.send = self.send
+        ch_dummy.send = self.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (save.legacy_load_char_obj does the same); the two send methods differ only in their parameter's name
         ch_dummy.desc = self
         self.character = ch_dummy
         denied = ch_dummy.act.is_set(merc.PLR_DENY)
@@ -342,12 +368,12 @@ def con_get_name(self):
     return
 
 
-def con_confirm_new_name(self):
-    argument = self.get_command()[:1].lower()
-    ch_dummy = self.character
+def con_confirm_new_name(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
+    ch_dummy = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     if argument == "y":
         ch_dummy.send("New character.\nGive me a password for %s: " % ch_dummy.name)
-        ch_dummy.desc.password_mode_on()
+        cast("TelnetClient", ch_dummy.desc).password_mode_on()  # this descriptor: save.legacy_load_char_obj bound it
         self.set_connected(con_get_new_password)
     elif argument == "n":
         ch_dummy.send("Ok, what IS it, then? ")
@@ -361,9 +387,9 @@ def con_confirm_new_name(self):
         ch_dummy.send("Please type Yes or No? ")
 
 
-def con_get_new_password(self):
-    argument = self.get_command()
-    ch_dummy = self.character
+def con_get_new_password(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
+    ch_dummy = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     # Stock comm.c 1751-1753: "\n\r" first. The client echoes nothing
     # while the echo is off, so the next prompt would share the line.
     ch_dummy.send("\n")
@@ -384,9 +410,9 @@ def con_get_new_password(self):
     self.set_connected(con_confirm_new_password)
 
 
-def con_confirm_new_password(self):
-    argument = self.get_command()
-    ch_dummy = self.character
+def con_confirm_new_password(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
+    ch_dummy = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     # Stock comm.c 1782-1784: "\n\r" first, as in CON_GET_NEW_PASSWORD.
     ch_dummy.send("\n")
 
@@ -404,7 +430,7 @@ def con_confirm_new_password(self):
     # to this descriptor). Building a second Pc left the first registered,
     # with this live descriptor as its desc.
     ch = ch_dummy
-    ch.desc.password_mode_off()
+    cast("TelnetClient", ch.desc).password_mode_off()  # this descriptor: save.legacy_load_char_obj bound it
     ch.send("The following races are available:\n  ")
     for race in const.pc_race_table:
         ch.send("%s " % const.race_table[race].name)
@@ -413,9 +439,9 @@ def con_confirm_new_password(self):
     self.set_connected(con_get_new_race)
 
 
-def con_get_new_race(self):
-    argument = self.get_command().lower()
-    ch = self.character
+def con_get_new_race(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command()).lower()  # a nanny state runs only with a line waiting
+    ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     # Stock comm.c 1810-1821: one_argument, then strcmp(arg, "help"), so
     # only the word "help" asks for help. The prompt follows the help
     # text at once.
@@ -465,9 +491,9 @@ def con_get_new_race(self):
     return
 
 
-def con_get_new_sex(self):
-    argument = self.get_command()[:1].lower()
-    ch = self.character
+def con_get_new_sex(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
+    ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
 
     if argument == "m":
         ch.sex = merc.SEX_MALE
@@ -486,9 +512,9 @@ def con_get_new_sex(self):
     return
 
 
-def con_get_new_class(self):
-    argument = self.get_command()
-    ch = self.character
+def con_get_new_class(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
+    ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
 
     guild = state_checks.prefix_lookup(const.guild_table, argument)
 
@@ -509,9 +535,9 @@ def con_get_new_class(self):
     return
 
 
-def con_get_alignment(self):
-    argument = self.get_command()[:1].lower()
-    ch = self.character
+def con_get_alignment(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
+    ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
 
     if argument == "g":
         ch.alignment = 750
@@ -526,7 +552,7 @@ def con_get_alignment(self):
 
     ch.send("\n")
     ch.group_add("rom basics", False)
-    ch.group_add(ch.guild.base_group, False)
+    ch.group_add(ch.guild.base_group, False)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     ch.learned["recall"] = 50
     ch.send("Do you wish to customize this character?\n")
     ch.send(
@@ -536,9 +562,9 @@ def con_get_alignment(self):
     self.set_connected(con_default_choice)
 
 
-def con_default_choice(self):
-    argument = self.get_command()[:1].lower()
-    ch = self.character
+def con_default_choice(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
+    ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
 
     ch.send("\n")
     if argument == "y":
@@ -551,7 +577,7 @@ def con_default_choice(self):
         ch.do_help("menu choice")
         self.set_connected(con_gen_groups)
     elif argument == "n":
-        ch.group_add(ch.guild.default_group, True)
+        ch.group_add(ch.guild.default_group, True)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         ch.send("\n")
         ch.send("Please pick a weapon from the following choices:\n")
         ch.send(_weapon_choices(ch))
@@ -561,7 +587,7 @@ def con_default_choice(self):
         ch.send("Please answer (Y/N)? ")
 
 
-def _weapon_choices(ch):
+def _weapon_choices(ch: handler_pc.Pc) -> str:
     """Stock's weapon list: each weapon learned above 0, then the prompt."""
     names = [
         weapon.name
@@ -571,9 +597,9 @@ def _weapon_choices(ch):
     return "".join("%s " % name for name in names) + "\nYour choice? "
 
 
-def con_pick_weapon(self):
-    argument = self.get_command()
-    ch = self.character
+def con_pick_weapon(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
+    ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     ch.send("\n")
     weapon = state_checks.prefix_lookup(const.weapon_table, argument)
     # Stock reads learned[] directly: a skill never learned is 0.
@@ -588,9 +614,9 @@ def con_pick_weapon(self):
     self.set_connected(con_read_motd)
 
 
-def con_gen_groups(self):
-    argument = self.get_command().lower()
-    ch = self.character
+def con_gen_groups(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command()).lower()  # a nanny state runs only with a line waiting
+    ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     ch.send("\n")
 
     if argument == "done":
@@ -606,7 +632,8 @@ def con_gen_groups(self):
 
         ch.send("Creation points: %d\n" % ch.points)
         ch.send(
-            "Experience per level: %d\n" % ch.exp_per_level(ch.gen_data.points_chosen)
+            # con_default_choice set gen_data before this state.
+            "Experience per level: %d\n" % ch.exp_per_level(cast("world_classes.Gen", ch.gen_data).points_chosen)
         )
         if ch.points < 40:
             ch.train = game_utils.c_div(40 - ch.points + 1, 2)
@@ -624,16 +651,16 @@ def con_gen_groups(self):
     ch.do_help("menu choice")
 
 
-def _password_hash(text):
+def _password_hash(text: str) -> str:
     """What a pfile keeps for the password text."""
     if settings.ENCRYPT_PASSWORD:
         return hashlib.sha512(text.encode("utf8")).hexdigest()
     return text
 
 
-def con_get_old_password(self):
+def con_get_old_password(self: TelnetClient) -> None:
     argument = self.get_command() or ""
-    ch_dummy = self.character
+    ch_dummy = cast("CharDummy | handler_pc.Pc", self.character)  # con_get_name made it: a CharDummy, or a new Pc (no pfile)
     # Stock comm.c 1648-1650: "\n\r" first (the typed password was not
     # echoed); echo_on_str only after a right password (1659).
     ch_dummy.send("\n")
@@ -648,7 +675,9 @@ def con_get_old_password(self):
         ch_dummy.send("Wrong password.\n")
         comm.close_socket(self)
         return
-    ch_dummy.desc.password_mode_off()  # write_to_buffer(d, echo_on_str, 0)
+    # write_to_buffer(d, echo_on_str, 0). The desc is this descriptor
+    # (con_get_name bound it).
+    cast("TelnetClient", ch_dummy.desc).password_mode_off()
 
     if ch_dummy.auth:
         ch_dummy.failed_attempts = 0
@@ -659,12 +688,13 @@ def con_get_old_password(self):
     _password_accepted(self, ch_dummy)
 
 
-def con_get_timecode(self):
+def con_get_timecode(self: TelnetClient) -> None:
     """The port's authenticator code, asked after a right password."""
-    argument = self.get_command()
-    ch_dummy = self.character
+    argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
+    ch_dummy = cast("CharDummy | handler_pc.Pc", self.character)  # con_get_name made it: a CharDummy, or a new Pc (no pfile)
 
-    if not ch_dummy.auth.verify(argument):
+    # con_get_old_password comes to this state only when auth is set.
+    if not cast("TwoFactorAuth", ch_dummy.auth).verify(argument):
         ch_dummy.send("\nWrong timecode.\n")
         ch_dummy.failed_attempts += 1
         if ch_dummy.failed_attempts > 3:
@@ -678,7 +708,7 @@ def con_get_timecode(self):
     _password_accepted(self, ch_dummy)
 
 
-def _password_accepted(self, ch_dummy):
+def _password_accepted(self: TelnetClient, ch_dummy: CharDummy | handler_pc.Pc) -> None:
     """The rest of stock CON_GET_OLD_PASSWORD, once the password (and the
     authenticator code) is right."""
     if comm.check_playing(self, ch_dummy.name):
@@ -707,7 +737,7 @@ def _password_accepted(self, ch_dummy):
         self.set_connected(con_get_name)
         return
     del ch_dummy
-    ch.send = self.send
+    ch.send = self.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (save.legacy_load_char_obj does the same); the two send methods differ only in their parameter's name
     ch.desc = self
     self.character = ch
     log_buf = "%s@%s has connected." % (ch.name, self.host)  # stock comm.c 1667: d->host
@@ -723,9 +753,9 @@ def _password_accepted(self, ch_dummy):
 
 
 # RT code for breaking link */
-def con_break_connect(self):
-    argument = self.get_command()[:1].lower()
-    ch = self.character
+def con_break_connect(self: TelnetClient) -> None:
+    argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
+    ch = cast("CharDummy | handler_pc.Pc", self.character)  # con_get_name made it: a CharDummy, or a new Pc (no pfile)
 
     if argument == "y":
         for d_old in merc.descriptor_list[:]:
@@ -755,17 +785,17 @@ def con_break_connect(self):
     return
 
 
-def con_read_imotd(self):
+def con_read_imotd(self: TelnetClient) -> None:
     self.get_command()  # stock nanny takes the line; this state ignores it
-    ch = self.character
+    ch = cast("handler_pc.Pc", self.character)  # the Pc _password_accepted or creation bound
     ch.send("\n")
     ch.do_help("motd")
     self.set_connected(con_read_motd)
 
 
-def con_read_motd(self):
+def con_read_motd(self: TelnetClient) -> None:
     self.get_command()  # stock nanny takes the line; this state ignores it
-    ch = self.character
+    ch = cast("handler_pc.Pc", self.character)  # the Pc _password_accepted or creation bound
     if not ch.pwd:
         ch.send("Warning! Null password!\n")
         ch.send("Please report old password with bug.\n")
@@ -786,7 +816,7 @@ def con_read_motd(self):
     # block changes ch.level, so decide which branch runs before it does.
     new_player = ch.level == 0
     if new_player:
-        ch.perm_stat[ch.guild.attr_prime] += 3
+        ch.perm_stat[ch.guild.attr_prime] += 3  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         ch.position = merc.POS_STANDING
         ch.level = 1
         ch.exp = ch.exp_per_level(ch.points)
@@ -795,7 +825,7 @@ def con_read_motd(self):
         ch.move = ch.max_move
         ch.train = 3
         ch.practice = 5
-        buf = "the %s" % const.title_table[ch.guild.name][ch.level][
+        buf = "the %s" % const.title_table[ch.guild.name][ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             1 if ch.sex == merc.SEX_FEMALE else 0
         ]
         ch.title = buf
@@ -834,7 +864,8 @@ def con_read_motd(self):
         # never re-added to its people list, so always put() them in,
         # unconditionally (the room object fetched by this exact id can
         # never fail `!= room.instance_id`, so that check never ran).
-        room = instance.global_instances.get(ch._environment, None)
+        # A character's _environment is the room that holds it.
+        room = cast("Room | None", instance.global_instances.get(ch._environment, None))
         if room:
             room.put(ch)
     elif ch.is_immortal():
@@ -859,14 +890,14 @@ def con_read_motd(self):
     )
     if ch.pet:
         pet = instance.characters[ch.pet]
-        ch.in_room.put(pet)
+        cast("Room", ch.in_room).put(pet)  # every branch above put ch in a room
         handler_game.act("$n has entered the game.", pet, None, None, merc.TO_ROOM)
 
     ch.do_unread("")
 
 
-def con_playing(self):
-    command = self.get_command()
+def con_playing(self: TelnetClient) -> None:
+    command = cast("str", self.get_command())  # a nanny state runs only with a line waiting
     # Stock comm.c read_from_buffer (1137-1139) turns a blank line into " ",
     # and game_loop hands every line to substitute_alias: with a prefix set,
     # a blank line runs the prefix ("say" -> "say  "). Without one,

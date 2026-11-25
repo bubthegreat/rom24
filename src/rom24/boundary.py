@@ -25,11 +25,22 @@ Which guards trip the breaker:
   command, or one broken spec_fun shared by many mobs, would halt the live
   server for everyone.
 """
+from __future__ import annotations
+
 import collections
 import logging
 import time
+from typing import TYPE_CHECKING, cast
 
 from rom24 import notify
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+    from types import TracebackType
+
+    from rom24.handler_item import Items
+    from rom24.living import Living
+    from rom24.nanny import CharDummy
 
 logger = logging.getLogger(__name__)
 
@@ -40,14 +51,22 @@ HALT_WINDOW = 10.0
 class CircuitBreaker:
     """Trips when more than `limit` errors land inside `window` seconds."""
 
-    def __init__(self, limit=HALT_ERRORS, window=HALT_WINDOW, clock=time.monotonic):
+    limit: int
+    window: float
+    tripped: bool
+    _clock: Callable[[], float]
+    _times: collections.deque[float]
+
+    def __init__(
+        self, limit: int = HALT_ERRORS, window: float = HALT_WINDOW, clock: Callable[[], float] = time.monotonic
+    ) -> None:
         self.limit = limit
         self.window = window
         self.tripped = False
         self._clock = clock
         self._times = collections.deque()
 
-    def record(self):
+    def record(self) -> bool:
         now = self._clock()
         self._times.append(now)
         while self._times and now - self._times[0] > self.window:
@@ -60,7 +79,7 @@ class CircuitBreaker:
 breaker = CircuitBreaker()
 
 
-def describe(entity):
+def describe(entity: Living | Items | None) -> str | None:
     """Short, crash-proof label for a mob, player, or item: 'name (vnum N)'."""
     if entity is None:
         return None
@@ -79,7 +98,27 @@ def describe(entity):
 class guard:
     """Context manager that reports and swallows any Exception raised in its block."""
 
-    def __init__(self, subsystem, *, ch=None, cmd=None, room=None, entity=None, trips=True):
+    subsystem: str
+    trips: bool
+    # The player the failure is reported for (notify reads its name).
+    ch: Living | CharDummy | None
+    cmd: str | None
+    # The room's vnum.
+    room: int | None
+    # The mob, player or object the failure is reported for (describe).
+    entity: Living | Items | None
+    failed: bool
+
+    def __init__(
+        self,
+        subsystem: str,
+        *,
+        ch: Living | CharDummy | None = None,
+        cmd: str | None = None,
+        room: int | None = None,
+        entity: Living | Items | None = None,
+        trips: bool = True,
+    ) -> None:
         self.subsystem = subsystem
         self.trips = trips  # False: the failure is contained; do not count it toward a halt
         self.ch = ch
@@ -88,15 +127,20 @@ class guard:
         self.entity = entity
         self.failed = False
 
-    def __enter__(self):
+    def __enter__(self) -> guard:
         return self
 
-    def __exit__(self, exc_type, exc, tb):
+    def __exit__(
+        self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None
+    ) -> bool:
         if exc is None or not isinstance(exc, Exception):
             return False
         self.failed = True
         logger.error(
-            "Exception in %s caught - continuing.", self.subsystem, exc_info=(exc_type, exc, tb)
+            "Exception in %s caught - continuing.",
+            self.subsystem,
+            # exc is set, so exc_type is its class (the with-statement passes both or neither).
+            exc_info=(cast("type[BaseException]", exc_type), exc, tb),
         )
         try:
             notify.report_exception(
