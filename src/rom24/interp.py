@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 from collections import OrderedDict
 import logging
-from typing import *
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -8,9 +10,39 @@ logger = logging.getLogger(__name__)
 # interp (and api, which imports it) the first step of the living ->
 # handler_game -> ... -> handler_npc cycle when interp was imported first.
 
+if TYPE_CHECKING:
+    from typing import Protocol
+
+    from rom24.living import Living
+
+    class DoFun(Protocol):
+        """A command's function as interpret calls it: (ch, argument).
+        cmd_type binds it onto Living by its __name__ (ch.do_x)."""
+
+        __name__: str
+
+        def __call__(self, ch: Living, argument: str, /) -> None: ...
+
 
 class cmd_type:
-    def __init__(self, name, do_fun, position, level, log, show, default_arg=None):
+    name: str
+    do_fun: DoFun
+    position: int  # the lowest position that may run it (POS_*)
+    level: int
+    log: int  # LOG_NORMAL, LOG_ALWAYS or LOG_NEVER
+    show: int  # 1 lists it in `commands` / `wizhelp`, 0 hides it
+    default_arg: str | None  # the argument it always runs with, if any
+
+    def __init__(
+        self,
+        name: str,
+        do_fun: DoFun,
+        position: int,
+        level: int,
+        log: int,
+        show: int,
+        default_arg: str | None = None,
+    ) -> None:
         self.name = name
         self.do_fun = do_fun
         self.position = position
@@ -24,7 +56,7 @@ class cmd_type:
 
 
 # These commands don't need to be here but are, for order. These will always match first with prefixes.
-cmd_table: Dict[str, Any] = OrderedDict()
+cmd_table: OrderedDict[str, cmd_type | None] = OrderedDict()
 
 cmd_table["north"] = None
 cmd_table["east"] = None
@@ -46,7 +78,7 @@ cmd_table["who"] = None
 cmd_table["autolist"] = None
 
 
-def register_command(entry: cmd_type):
+def register_command(entry: cmd_type) -> None:
     cmd_table[entry.name] = entry
     logger.debug("    %s registered in command table.", entry.name)
 
@@ -94,7 +126,7 @@ COMMAND_ORDER = (
 _COMMAND_RANK = {name: i for i, name in enumerate(COMMAND_ORDER)}
 
 
-def find_command(command, trust):
+def find_command(command: str, trust: int) -> cmd_type | None:
     """Stock-order, trust-gated prefix lookup against `cmd_table`.
 
     Mirrors the search loop in stock `interp.c: interpret()`: walk the
@@ -120,11 +152,11 @@ def find_command(command, trust):
     return None
 
 
-def ordered_commands():
+def ordered_commands() -> list[tuple[str, cmd_type]]:
     """cmd_table's commands in stock interp.c cmd_table order, which
     do_commands and do_wizhelp walk (interp.c 753, 778). Port-only commands
     follow every stock one, in cmd_table's own order, as in find_command."""
     unranked = len(COMMAND_ORDER)
     names = [name for name, cmd in cmd_table.items() if cmd is not None]
     names.sort(key=lambda name: _COMMAND_RANK.get(name, unranked))
-    return [(name, cmd_table[name]) for name in names]
+    return [(name, cast("cmd_type", cmd_table[name])) for name in names]  # each name above has an entry (not None)

@@ -364,7 +364,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/packs/core/spells/spell_ventriloquate.py" = ["ANN"]
 "src/packs/core/spells/spell_weaken.py" = ["ANN"]
 "src/packs/core/spells/spell_word_of_recall.py" = ["ANN"]
-"src/rom24/api.py" = ["ANN"]
 "src/rom24/area_convert.py" = ["ANN"]
 "src/rom24/area_loader_json.py" = ["ANN"]
 "src/rom24/auth.py" = ["ANN"]
@@ -378,8 +377,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/rom24/fight.py" = ["ANN"]
 "src/rom24/handler_game.py" = ["ANN"]
 "src/rom24/handler_magic.py" = ["ANN"]
-"src/rom24/hotfix.py" = ["ANN"]
-"src/rom24/interp.py" = ["ANN"]
 "src/rom24/lifecycle.py" = ["ANN"]
 "src/rom24/miniboa/asyncio.py" = ["ANN"]
 "src/rom24/miniboa/telnet.py" = ["ANN"]
@@ -388,10 +385,7 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/rom24/nanny.py" = ["ANN"]
 "src/rom24/notes.py" = ["ANN"]
 "src/rom24/notify.py" = ["ANN"]
-"src/rom24/packs.py" = ["ANN"]
 "src/rom24/pet_persist.py" = ["ANN"]
-"src/rom24/prog_context.py" = ["ANN"]
-"src/rom24/prog_triggers.py" = ["ANN"]
 "src/rom24/pyom.py" = ["ANN"]
 "src/rom24/save.py" = ["ANN"]
 "src/rom24/shop_utils.py" = ["ANN"]
@@ -836,7 +830,6 @@ include = [
     "src/packs/core/spells/spell_ventriloquate.py",
     "src/packs/core/spells/spell_weaken.py",
     "src/packs/core/spells/spell_word_of_recall.py",
-    "src/rom24/api.py",
     "src/rom24/area_convert.py",
     "src/rom24/area_loader_json.py",
     "src/rom24/auth.py",
@@ -850,8 +843,6 @@ include = [
     "src/rom24/fight.py",
     "src/rom24/handler_game.py",
     "src/rom24/handler_magic.py",
-    "src/rom24/hotfix.py",
-    "src/rom24/interp.py",
     "src/rom24/lifecycle.py",
     "src/rom24/miniboa/asyncio.py",
     "src/rom24/miniboa/telnet.py",
@@ -860,10 +851,7 @@ include = [
     "src/rom24/nanny.py",
     "src/rom24/notes.py",
     "src/rom24/notify.py",
-    "src/rom24/packs.py",
     "src/rom24/pet_persist.py",
-    "src/rom24/prog_context.py",
-    "src/rom24/prog_triggers.py",
     "src/rom24/pyom.py",
     "src/rom24/save.py",
     "src/rom24/shop_utils.py",

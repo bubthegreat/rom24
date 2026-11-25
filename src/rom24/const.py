@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, NamedTuple, override
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from rom24.handler_item import Items
     from rom24.living import Living
 
 logger = logging.getLogger(__name__)
@@ -69,8 +70,9 @@ def SLOT(i: int) -> int:
 
 if TYPE_CHECKING:
     # A spell's function: (skill name, level, caster, target, target type).
-    # api.spell registers each spell's shim with this signature.
-    type SpellFun = Callable[[str, int, Living, object, int], None]
+    # api.spell registers each spell's shim with this signature. The target
+    # is stock's vo: a character, an object, or None for TAR_IGNORE.
+    type SpellFun = Callable[[str, int, Living, Living | Items | None, int], None]
 
     class skill_type(NamedTuple):
         name: str

@@ -5,14 +5,21 @@ manifest. Packs contribute static game tables (races, classes, skills, ...) and
 declare the code directories that self-register commands/spells. This module
 finds packs and orders them so every pack loads after the packs it depends on.
 """
+from __future__ import annotations
+
 import importlib.util
 import json
 import logging
 import os
+from typing import TYPE_CHECKING, override
 
 import jsonschema
 
 from rom24 import boundary, settings
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+    from types import ModuleType
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +41,22 @@ MANIFEST_SCHEMA = {
 
 
 class Pack:
-    def __init__(self, name, path, version="0.0.0", depends=None, data_dir=".", code_dirs=None):
+    name: str
+    path: str  # the pack's directory
+    version: str
+    depends: list[str]  # the names of the packs it loads after
+    data_dir: str  # where its <table>.json files are
+    code_dirs: list[str]  # its code directories, relative to path
+
+    def __init__(
+        self,
+        name: str,
+        path: str,
+        version: str = "0.0.0",
+        depends: Iterable[str] | None = None,
+        data_dir: str = ".",
+        code_dirs: Iterable[str] | None = None,
+    ) -> None:
         self.name = name
         self.path = path
         self.version = version
@@ -42,11 +64,12 @@ class Pack:
         self.data_dir = os.path.normpath(os.path.join(path, data_dir))
         self.code_dirs = list(code_dirs or [])
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         return "Pack(%s @ %s)" % (self.name, self.path)
 
 
-def _load_manifest(pack_dir):
+def _load_manifest(pack_dir: str) -> Pack | None:
     manifest_path = os.path.join(pack_dir, "pack.json")
     if not os.path.isfile(manifest_path):
         return None
@@ -75,10 +98,10 @@ def _load_manifest(pack_dir):
     )
 
 
-def discover_packs(packs_root=None):
+def discover_packs(packs_root: str | None = None) -> list[Pack]:
     if packs_root is None:
         packs_root = settings.PACKS_DIR
-    found = []
+    found: list[Pack] = []
     if not os.path.isdir(packs_root):
         logger.warning("Packs root does not exist: %s", packs_root)
         return found
@@ -92,13 +115,13 @@ def discover_packs(packs_root=None):
     return found
 
 
-def resolve_load_order(packs):
+def resolve_load_order(packs: list[Pack]) -> list[Pack]:
     by_name = {p.name: p for p in packs}
-    ordered = []
-    done = set()
-    visiting = set()
+    ordered: list[Pack] = []
+    done: set[str] = set()
+    visiting: set[str] = set()
 
-    def visit(pack, chain):
+    def visit(pack: Pack, chain: list[str]) -> None:
         if pack.name in done:
             return
         if pack.name in visiting:
@@ -119,7 +142,7 @@ def resolve_load_order(packs):
     return ordered
 
 
-def _import_file(path, mod_name):
+def _import_file(path: str, mod_name: str) -> ModuleType:
     spec = importlib.util.spec_from_file_location(mod_name, path)
     # A .py path always gets a source loader. module_from_spec(None), or
     # a None loader, raised this same error.
@@ -130,7 +153,7 @@ def _import_file(path, mod_name):
     return module
 
 
-def load_pack_code(packs_root=None):
+def load_pack_code(packs_root: str | None = None) -> None:
     """Import each pack's declared code so it self-registers.
 
     A ``code_dirs`` entry that looks like an installed package (starts with

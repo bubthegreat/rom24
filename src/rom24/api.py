@@ -13,6 +13,12 @@ against — engine internals can change behind it.
 - ``ctx.engine`` is an explicit ESCAPE HATCH exposing raw engine modules for
   anything not yet wrapped. It is deliberately UNSTABLE; prefer ``ctx`` methods.
 """
+from __future__ import annotations
+
+# typing.cast, not a bare cast: BaseCtx.cast (a spell) is a ctx method.
+import typing
+from typing import TYPE_CHECKING
+
 from rom24 import (
     merc,
     interp,
@@ -28,6 +34,40 @@ from rom24 import (
     handler_item,
     prog_triggers,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+    from typing import Protocol, TypeVar
+
+    from rom24.const import SpellFun
+    from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
+    from rom24.interp import DoFun
+    from rom24.living import Living
+
+    # The loop below copies these onto api at run time; ty cannot follow it.
+    from rom24.merc import *  # noqa: F403 the type checker's view of the loop below
+
+    class CommandFunc(Protocol):
+        """A ctx-style command: ``def do_x(ctx: api.CommandCtx) -> None``."""
+
+        __name__: str
+
+        def __call__(self, ctx: CommandCtx, /) -> None: ...
+
+    class SpellFunc(Protocol):
+        """A ctx-style spell: ``def spell_x(ctx: api.SpellCtx) -> None``."""
+
+        __name__: str
+
+        def __call__(self, ctx: SpellCtx, /) -> None: ...
+
+    # register, command and spell give back the function they were handed,
+    # so its own signature (and name) stays visible to the type checker.
+    _CommandF = TypeVar("_CommandF", bound=CommandFunc)
+    _SpellF = TypeVar("_SpellF", bound=SpellFunc)
 
 # Re-export every public merc constant onto this module (api.POS_FIGHTING, ...).
 for _name in dir(merc):
@@ -58,120 +98,150 @@ class _Engine:
 class BaseCtx:
     """Behavior shared by CommandCtx and SpellCtx."""
 
-    def __init__(self, ch):
+    ch: Living  # who runs the command, or casts the spell (a Pc or an Npc)
+    engine: type[_Engine]
+
+    def __init__(self, ch: Living) -> None:
         self.ch = ch
         self.engine = _Engine
 
     @property
-    def room(self):
+    def room(self) -> Room | None:
         return self.ch.in_room
 
     @property
-    def fighting(self):
+    def fighting(self) -> Living | None:
         return self.ch.fighting
 
     # --- output ---
-    def send(self, text):
+    def send(self, text: str) -> None:
         self.ch.send(text if text.endswith("\n") else text + "\n")
 
-    def act(self, fmt, arg1=None, arg2=None, to=merc.TO_ROOM):
+    # act()'s arguments, as in stock act_new (comm.c): arg1 fills $t (text)
+    # and $p (an object); arg2 fills $T, $N/$E/$M/$S (a character), $P and $d.
+    def act(
+        self,
+        fmt: str,
+        arg1: Items | str | None = None,
+        arg2: Living | Items | str | None = None,
+        to: int = merc.TO_ROOM,
+    ) -> None:
         handler_game.act(fmt, self.ch, arg1, arg2, to)
 
-    def to_char(self, fmt, arg1=None, arg2=None):
+    def to_char(self, fmt: str, arg1: Items | str | None = None, arg2: Living | Items | str | None = None) -> None:
         handler_game.act(fmt, self.ch, arg1, arg2, merc.TO_CHAR)
 
-    def to_room(self, fmt, arg1=None, arg2=None):
+    def to_room(self, fmt: str, arg1: Items | str | None = None, arg2: Living | Items | str | None = None) -> None:
         handler_game.act(fmt, self.ch, arg1, arg2, merc.TO_ROOM)
 
     # --- lookup ---
-    def char_in_room(self, name):
+    def char_in_room(self, name: str) -> Living | None:
         return self.ch.get_char_room(name)
 
-    def char_world(self, name):
+    def char_world(self, name: str) -> Living | None:
         return self.ch.get_char_world(name)
 
-    def mob_proto(self, vnum):
+    def mob_proto(self, vnum: int) -> Npc | None:
         return instance.npc_templates.get(vnum)
 
-    def obj_proto(self, vnum):
+    def obj_proto(self, vnum: int) -> Items | None:
         return instance.item_templates.get(vnum)
 
-    def room_at(self, vnum):
+    def room_at(self, vnum: int) -> Room | None:
         ids = instance.instances_by_room.get(vnum)
         return instance.rooms[ids[0]] if ids else None
 
     # --- combat ---
-    def damage(self, victim, amount, dt=merc.TYPE_UNDEFINED, dam_type=merc.DAM_NONE, show=True):
-        return fight.damage(self.ch, victim, amount, dt, dam_type, show)
+    # dt is a skill's name ("bash", ctx.sn) or a TYPE_* number (fight.damage).
+    def damage(
+        self,
+        victim: Living,
+        amount: int,
+        dt: str | int = merc.TYPE_UNDEFINED,
+        dam_type: int = merc.DAM_NONE,
+        show: bool = True,
+    ) -> bool:
+        return fight.damage(self.ch, victim, amount, dt, dam_type, show)  # ty: ignore[unsound-return] fight.py is not annotated yet (Row 12); damage returns True or False on every path
 
-    def multi_hit(self, victim, dt=merc.TYPE_UNDEFINED):
-        return fight.multi_hit(self.ch, victim, dt)
+    def multi_hit(self, victim: Living, dt: str | int = merc.TYPE_UNDEFINED) -> None:
+        return fight.multi_hit(self.ch, victim, dt)  # ty: ignore[unsound-return] fight.py is not annotated yet (Row 12); multi_hit returns None on every path
 
-    def kill(self, victim):
-        return fight.multi_hit(self.ch, victim, merc.TYPE_UNDEFINED)
+    def kill(self, victim: Living) -> None:
+        return fight.multi_hit(self.ch, victim, merc.TYPE_UNDEFINED)  # ty: ignore[unsound-return] fight.py is not annotated yet (Row 12); multi_hit returns None on every path
 
-    def is_safe(self, victim):
-        return fight.is_safe(self.ch, victim)
+    def is_safe(self, victim: Living) -> bool:
+        return fight.is_safe(self.ch, victim)  # ty: ignore[unsound-return] fight.py is not annotated yet (Row 12); is_safe returns True or False on every path
 
-    def check_killer(self, victim):
-        return fight.check_killer(self.ch, victim)
+    def check_killer(self, victim: Living) -> None:
+        return fight.check_killer(self.ch, victim)  # ty: ignore[unsound-return] fight.py is not annotated yet (Row 12); check_killer returns None on every path
 
     # --- skills ---
-    def skill(self, name):
+    def skill(self, name: str) -> int:
         return self.ch.get_skill(name)
 
-    def improve(self, name, success, mult=1):
+    def improve(self, name: str, success: bool, mult: int = 1) -> None:
         if self.ch.is_pc:
-            self.ch.check_improve(name, success, mult)
+            typing.cast("Pc", self.ch).check_improve(name, success, mult)  # Pc: is_pc above (see Living.is_npc)
 
-    def skill_beats(self, name):
+    def skill_beats(self, name: str) -> int:
         return const.skill_table[name].beats
 
-    def skill_level(self, name):
-        return const.skill_table[name].skill_level[self.ch.guild.name]
+    def skill_level(self, name: str) -> int:
+        return const.skill_table[name].skill_level[self.ch.guild.name]  # ty: ignore[missing-union-attribute] the callers (do_bash, do_kick) test is_npc() first, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); an Npc has none, and its None raises AttributeError, as before
 
-    def cast(self, spell_name, target=None):
+    def cast(self, spell_name: str, target: Living | None = None) -> None:
         sk = const.skill_table.get(spell_name)
         if sk and getattr(sk, "spell_fun", None):
-            sk.spell_fun(spell_name, self.ch.level, self.ch, target or self.ch, merc.TARGET_CHAR)
+            # A truthy spell_fun is a spell: None is spell_null, SPELL_FUN_NULL
+            # is falsy, and read_tables swaps the "NULL" string out at boot.
+            typing.cast("SpellFun", sk.spell_fun)(spell_name, self.ch.level, self.ch, target or self.ch, merc.TARGET_CHAR)
 
     # --- timing ---
-    def wait(self, beats):
+    def wait(self, beats: int) -> None:
         state_checks.WAIT_STATE(self.ch, beats)
 
-    def daze(self, victim, beats):
+    def daze(self, victim: Living, beats: int) -> None:
         state_checks.DAZE_STATE(victim, beats)
 
     # --- rng ---
-    def rand(self, low, high):
+    def rand(self, low: int, high: int) -> int:
         return game_utils.number_range(low, high)
 
-    def percent(self):
+    def percent(self) -> int:
         """Stock number_percent(): 1..100 (db.c 2979-2986)."""
         return game_utils.number_percent()
 
-    def dice(self, number, size):
+    def dice(self, number: int, size: int) -> int:
         return game_utils.dice(number, size)
 
 
 class CommandCtx(BaseCtx):
-    def __init__(self, ch, argument):
+    arg: str  # the argument not read yet
+
+    def __init__(self, ch: Living, argument: str | None) -> None:
         super().__init__(ch)
         self.arg = argument or ""
 
-    def word(self):
+    def word(self) -> str:
         """Pop and return the next word of the argument (mutates ctx.arg)."""
         rest, word = game_utils.read_word(self.arg)
         self.arg = rest
         return word
 
     @property
-    def rest(self):
+    def rest(self) -> str:
         return self.arg
 
 
 class SpellCtx(BaseCtx):
-    def __init__(self, sn, level, ch, victim, target):
+    sn: str  # the spell's name (a skill_table key)
+    level: int  # the casting level
+    # What do_cast / obj_cast_spell found (stock's vo): a character for
+    # TARGET_CHAR, an object for TARGET_ITEM, None for TAR_IGNORE.
+    target: Living | Items | None
+    target_type: int  # TARGET_CHAR, TARGET_ITEM or TARGET_NONE (do_cast, obj_cast_spell)
+
+    def __init__(self, sn: str, level: int, ch: Living, victim: Living | Items | None, target: int) -> None:
         super().__init__(ch)
         self.sn = sn
         self.level = level
@@ -179,21 +249,30 @@ class SpellCtx(BaseCtx):
         self.target_type = target
 
 
-def _command_shim(func):
+def _command_shim(func: CommandFunc) -> DoFun:
     """One ctx shim per command func (shared across all its registered names)."""
-    shim = getattr(func, "_ctx_shim", None)
+    shim = typing.cast("DoFun | None", getattr(func, "_ctx_shim", None))  # only this function sets _ctx_shim, to a shim
     if shim is None:
-        def shim(ch, argument):
+        def shim(ch: Living, argument: str) -> None:
             func(CommandCtx(ch, argument))
 
         # cmd_type binds do_fun onto Living by __name__ (ch.do_x); keep it.
         shim.__name__ = func.__name__
         shim.__doc__ = func.__doc__
-        func._ctx_shim = shim
+        func._ctx_shim = shim  # ty: ignore[missing-attribute] the shim is cached on the function object itself (a def takes new attributes); CommandFunc declares only what every command has
     return shim
 
 
-def register(name, func, *, pos, level=0, log=merc.LOG_NORMAL, show=1, default_arg=None):
+def register(
+    name: str,
+    func: _CommandF,
+    *,
+    pos: int,
+    level: int = 0,
+    log: int = merc.LOG_NORMAL,
+    show: int = 1,
+    default_arg: str | None = None,
+) -> _CommandF:
     """Register a ctx-style command under ONE name.
 
     Maps 1:1 to the old ``interp.register_command(interp.cmd_type(name, func,
@@ -206,10 +285,18 @@ def register(name, func, *, pos, level=0, log=merc.LOG_NORMAL, show=1, default_a
     return func
 
 
-def command(name, *, pos, level=0, log=merc.LOG_NORMAL, show=1, aliases=()):
+def command(
+    name: str,
+    *,
+    pos: int,
+    level: int = 0,
+    log: int = merc.LOG_NORMAL,
+    show: int = 1,
+    aliases: tuple[str, ...] = (),
+) -> Callable[[_CommandF], _CommandF]:
     """Decorator sugar for register(): a primary name plus simple aliases."""
 
-    def deco(func):
+    def deco(func: _CommandF) -> _CommandF:
         register(name, func, pos=pos, level=level, log=log, show=show)
         for alias in aliases:
             register(alias, func, pos=pos, level=level, log=log, show=0)
@@ -219,24 +306,24 @@ def command(name, *, pos, level=0, log=merc.LOG_NORMAL, show=1, aliases=()):
 
 
 def spell(
-    name,
+    name: str,
     *,
-    skill_level,
-    rating,
-    target,
-    min_pos,
-    slot,
-    min_mana,
-    beats,
-    noun_damage="",
-    msg_off="",
-    msg_obj="",
-    pgsn=None,
-):
+    skill_level: dict[str, int],  # each guild's name to its level
+    rating: dict[str, int],  # each guild's name to its rating
+    target: int,
+    min_pos: int,
+    slot: int,
+    min_mana: int,
+    beats: int,
+    noun_damage: str = "",
+    msg_off: str = "",
+    msg_obj: str = "",
+    pgsn: None = None,  # stock's gsn pointer; the port keeps none
+) -> Callable[[_SpellF], _SpellF]:
     """Register a ctx-style spell. The wrapped func takes a single ctx."""
 
-    def deco(func):
-        def shim(sn, lvl, ch, vo, tgt):
+    def deco(func: _SpellF) -> _SpellF:
+        def shim(sn: str, lvl: int, ch: Living, vo: Living | Items | None, tgt: int) -> None:
             return func(SpellCtx(sn, lvl, ch, vo, tgt))
 
         shim.__name__ = func.__name__
