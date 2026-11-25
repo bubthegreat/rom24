@@ -579,6 +579,20 @@ class Living(
             stat_max = min(stat_max, 25)
         return max(3, min(self.perm_stat[stat] + self.mod_stat[stat], stat_max))
 
+    # command for returning max training score
+    def get_max_train(self, stat: int) -> int:
+        # Stock handler.c get_max_train 753-771 takes any character: a mob
+        # (or an immortal) gets 25 (757-758).
+        if self.is_npc() or self.level > merc.LEVEL_IMMORTAL:
+            return 25
+        max = const.pc_race_table[self.race.name].max_stats[stat]
+        if self.guild.attr_prime == stat:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            if self.race.name == "human":
+                max += 3
+            else:
+                max += 2
+        return min(max, 25)
+
     def fix_sex(self) -> None:
         """Stock comm.c fix_sex (2425-2429): a sex outside 0-2 goes back to
         0 for an NPC or the true sex for a player. Stock never calls it."""

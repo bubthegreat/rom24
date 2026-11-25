@@ -810,19 +810,6 @@ class Pc(living.Living):
         # or by tests); time.time() is the wall clock and must not drive this.
         return 17 + game_utils.c_div(self.played + merc.current_time - self.logon, 72000)
 
-    # command for returning max training score
-    def get_max_train(self, stat: int) -> int:
-        # Stock handler.c get_max_train 757-758.
-        if self.is_npc() or self.level > merc.LEVEL_IMMORTAL:
-            return 25
-        max = const.pc_race_table[self.race.name].max_stats[stat]
-        if self.guild.attr_prime == stat:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-            if self.race.name == "human":
-                max += 3
-            else:
-                max += 2
-        return min(max, 25)
-
     # recursively adds a group given its number -- uses group_add */
     def gn_add(self, gn: const.group_type) -> None:
         self.group_known[gn.name] = True
