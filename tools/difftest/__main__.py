@@ -15,6 +15,8 @@ two (scenario.Session.rngcheck). ``--no-trace`` turns the traces off, and
 an rngcheck then compares the counts only.
 """
 
+from __future__ import annotations
+
 import argparse
 import os
 import pathlib
@@ -24,8 +26,13 @@ import subprocess
 import sys
 import tempfile
 import traceback
+from typing import TYPE_CHECKING, NoReturn
 
 from tools.difftest import allowlist, report, scenario, servers
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from types import FrameType
 
 DEFAULT_SEED = 7
 DEFAULT_EPOCH = 1700000000
@@ -33,7 +40,7 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 PORT_SOURCES = ("src/rom24", "src/packs", "src/areas", "src/area")
 
 
-def _git(*args):
+def _git(*args: str) -> subprocess.CompletedProcess[str] | None:
     try:
         done = subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True, timeout=10)
     except (OSError, subprocess.SubprocessError):
@@ -41,7 +48,7 @@ def _git(*args):
     return done
 
 
-def _port_version():
+def _port_version() -> str:
     head = _git("rev-parse", "--short", "HEAD")
     if head is None or head.returncode != 0:
         return "unknown"
@@ -54,7 +61,7 @@ def _port_version():
     return text
 
 
-def default_report_path(name):
+def default_report_path(name: str) -> pathlib.Path:
     """A fresh file in the system temp dir, so a run without --report
     never leaves a stray file in the repo."""
     fd, path = tempfile.mkstemp(prefix="difftest-%s-" % name, suffix=".md")
@@ -62,20 +69,20 @@ def default_report_path(name):
     return pathlib.Path(path)
 
 
-def _raise_interrupt(signum, frame):
+def _raise_interrupt(signum: int, frame: FrameType | None) -> NoReturn:
     raise KeyboardInterrupt("signal %d" % signum)
 
 
 def run_scenario(
-    spec,
-    seed=DEFAULT_SEED,
-    report_path=None,
+    spec: str,
+    seed: int = DEFAULT_SEED,
+    report_path: str | os.PathLike[str] | None = None,
     *,
-    epoch=DEFAULT_EPOCH,
-    timeout=servers.STEP_TIMEOUT,
-    keep_temp=False,
-    trace=True,
-):
+    epoch: int = DEFAULT_EPOCH,
+    timeout: float = servers.STEP_TIMEOUT,
+    keep_temp: bool = False,
+    trace: bool = True,
+) -> int:
     """Run one scenario and write its report. Returns the exit code."""
     name = scenario.scenario_name(spec)
     report_path = pathlib.Path(report_path) if report_path else default_report_path(name)
@@ -100,7 +107,7 @@ def run_scenario(
         return 2
 
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="difftest-"))
-    started = {}
+    started: dict[str, servers.StockServer | servers.PortServer] = {}
     session = None
     graceful = False
     try:
@@ -131,7 +138,7 @@ def run_scenario(
             if graceful and code not in (0, None) and run.failure is None:
                 run.failure = _failure(run, server.name, "server exited with code %s at shutdown" % code)
         if run.failure is not None:
-            tails = []
+            tails: list[str] = []
             for side in run.failure.server.split(" and "):
                 if side in started:
                     tails.append("== %s ==\n%s" % (side, started[side].log_tail()))
@@ -159,7 +166,7 @@ def run_scenario(
     return analysis.exit_code
 
 
-def _failure(run, server, message):
+def _failure(run: report.RunRecord, server: str, message: str) -> report.Failure:
     step = run.steps[-1] if run.steps else None
     return report.Failure(
         step_index=step.index if step else 0,
@@ -169,7 +176,7 @@ def _failure(run, server, message):
     )
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tools.difftest", description="Run a differential scenario.")
     sub = parser.add_subparsers(dest="command", required=True)
     run_p = sub.add_parser("run", help="run one scenario on stock C and the port")

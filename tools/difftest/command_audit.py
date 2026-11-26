@@ -128,10 +128,16 @@ types; none carries the gate today:
 The wave-7 backlog ("Found in wave 7") tracks them.
 """
 
+from __future__ import annotations
+
 import pathlib
 import re
+from typing import TYPE_CHECKING
 
 from tools.difftest.step_lines import AuditError, StepLines
+
+if TYPE_CHECKING:
+    import os
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 STOCK_SRC = REPO / ".superpowers" / "ref" / "rom24b6" / "src"
@@ -141,15 +147,15 @@ DEFINE_RE = re.compile(r"^#define\s+(\w+)\s+(.+?)\s*(?:/\*.*)?$", re.M)
 ENTRY_RE = re.compile(r'\{\s*"([^"]*)"\s*,\s*(\w+)\s*,\s*(\w+)\s*,\s*([\w ]+?)\s*,\s*(\w+)\s*,\s*(\d+)\s*\}')
 
 
-def _strip_comments(text):
+def _strip_comments(text: str) -> str:
     return re.sub(r"/\*.*?\*/", "", text, flags=re.S)
 
 
-def _defines(text):
+def _defines(text: str) -> dict[str, str]:
     return {name: value.strip() for name, value in DEFINE_RE.findall(_strip_comments(text))}
 
 
-def _level(expr, defines, seen=()):
+def _level(expr: str, defines: dict[str, str], seen: tuple[str, ...] = ()) -> int:
     """Evaluate a level: an integer, a defined name, or a sum or
     difference of those (interp.h ``MAX_LEVEL - 1``)."""
     tokens = re.findall(r"\w+|[+-]", expr)
@@ -168,14 +174,14 @@ def _level(expr, defines, seen=()):
     return total
 
 
-def stock_levels(src=STOCK_SRC):
+def stock_levels(src: pathlib.Path = STOCK_SRC) -> tuple[dict[str, str], int]:
     """The level names stock's cmd_table uses, and LEVEL_IMMORTAL."""
     defines = _defines((src / "merc.h").read_text(errors="replace"))
     defines.update(_defines((src / "interp.h").read_text(errors="replace")))
     return defines, _level("LEVEL_IMMORTAL", defines)
 
 
-def cmd_table(src=STOCK_SRC):
+def cmd_table(src: pathlib.Path = STOCK_SRC) -> list[tuple[str, int]]:
     """[(name, level)] for every entry of stock interp.c's cmd_table, in
     table order, up to the empty-name entry that ends it."""
     defines, _ = stock_levels(src)
@@ -183,7 +189,7 @@ def cmd_table(src=STOCK_SRC):
     start = re.search(r"cmd_table\s*\[\s*\]\s*=\s*\{", text)
     if start is None:
         raise AuditError("no cmd_table in interp.c")
-    entries = []
+    entries: list[tuple[str, int]] = []
     for match in ENTRY_RE.finditer(text, start.end()):
         name, _fun, _position, level, _log, _show = match.groups()
         if name == "":
@@ -192,17 +198,17 @@ def cmd_table(src=STOCK_SRC):
     raise AuditError("cmd_table has no end entry")
 
 
-def mortal_entries(src=STOCK_SRC):
+def mortal_entries(src: pathlib.Path = STOCK_SRC) -> list[str]:
     """The names of the entries below LEVEL_IMMORTAL, in table order."""
     _, immortal = stock_levels(src)
     return [name for name, level in cmd_table(src) if level < immortal]
 
 
-def typed_words(scenarios=SCENARIOS):
+def typed_words(scenarios: str | os.PathLike[str] = SCENARIOS) -> set[str]:
     return StepLines(sorted(pathlib.Path(scenarios).glob("*.py"))).typed_words()
 
 
-def untyped_mortal_entries(src=STOCK_SRC, scenarios=SCENARIOS):
+def untyped_mortal_entries(src: pathlib.Path = STOCK_SRC, scenarios: str | os.PathLike[str] = SCENARIOS) -> list[str]:
     """The mortal cmd_table entries no scenario types, in table order."""
     typed = typed_words(scenarios)
     return [name for name in mortal_entries(src) if name not in typed]

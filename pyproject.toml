@@ -47,13 +47,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/areas/*/tests/**" = ["ANN"]
 # Legacy list (wave 7): the same files as the [[tool.ty.overrides]]
 # include list below. It may only shrink. Never add a file here.
-"tools/difftest/__main__.py" = ["ANN"]
-"tools/difftest/allowlist.py" = ["ANN"]
-"tools/difftest/client.py" = ["ANN"]
-"tools/difftest/command_audit.py" = ["ANN"]
-"tools/difftest/normalize.py" = ["ANN"]
-"tools/difftest/report.py" = ["ANN"]
-"tools/difftest/scenario.py" = ["ANN"]
 "tools/difftest/scenarios/_census.py" = ["ANN"]
 "tools/difftest/scenarios/_fights.py" = ["ANN"]
 "tools/difftest/scenarios/_shops.py" = ["ANN"]
@@ -120,7 +113,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "tools/difftest/scenarios/spells_30.py" = ["ANN"]
 "tools/difftest/scenarios/spells_51.py" = ["ANN"]
 "tools/difftest/scenarios/weather.py" = ["ANN"]
-"tools/difftest/servers.py" = ["ANN"]
 "tools/pfile_scan.py" = ["ANN"]
 "tools/stock_audit/audit_areas.py" = ["ANN"]
 "tools/stock_audit/audit_tables.py" = ["ANN"]
@@ -165,13 +157,6 @@ truthiness-test-of-none-union = "ignore"
 # Never add a file here.
 [[tool.ty.overrides]]
 include = [
-    "tools/difftest/__main__.py",
-    "tools/difftest/allowlist.py",
-    "tools/difftest/client.py",
-    "tools/difftest/command_audit.py",
-    "tools/difftest/normalize.py",
-    "tools/difftest/report.py",
-    "tools/difftest/scenario.py",
     "tools/difftest/scenarios/_census.py",
     "tools/difftest/scenarios/_fights.py",
     "tools/difftest/scenarios/_shops.py",
@@ -238,7 +223,6 @@ include = [
     "tools/difftest/scenarios/spells_30.py",
     "tools/difftest/scenarios/spells_51.py",
     "tools/difftest/scenarios/weather.py",
-    "tools/difftest/servers.py",
     "tools/pfile_scan.py",
     "tools/stock_audit/audit_areas.py",
     "tools/stock_audit/audit_tables.py",

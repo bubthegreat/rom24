@@ -14,6 +14,8 @@ first, and the server's send buffer next, so the server's pending output
 grows (stock comm.c write_to_buffer 1478-1494 closes it at 32000).
 """
 
+from __future__ import annotations
+
 import select
 import socket
 import time
@@ -23,7 +25,18 @@ from tools.difftest.servers import HarnessError
 
 
 class Client:
-    def __init__(self, server, port, timeout, source=None, rcvbuf=None):
+    server: str
+    sock: socket.socket
+    filter: normalize.IacFilter
+    raw: bytes
+    text: str
+    closed: bool
+    reading: bool
+    connection: int  # the login's connection number; scenario.Session.login sets it after the connect
+
+    def __init__(
+        self, server: str, port: int, timeout: float, source: str | None = None, rcvbuf: int | None = None
+    ) -> None:
         """``source`` is the local address to connect from (default: the
         system's choice, 127.0.0.1). Linux routes all of 127.0.0.0/8 to
         the loopback, so "127.0.0.2" connects as another host.
@@ -45,7 +58,7 @@ class Client:
         self.closed = False
         self.reading = True  # False: pump reads nothing (a stuck reader)
 
-    def send_line(self, line):
+    def send_line(self, line: str) -> None:
         """Send one line with stock's line end. A dead socket is noticed
         by the next read (``closed``)."""
         if self.closed:
@@ -65,7 +78,7 @@ class Client:
                 return
             data = data[sent:]
 
-    def pump(self, wait=0.0):
+    def pump(self, wait: float = 0.0) -> bool:
         """Read everything that has arrived. ``wait`` is how long to wait
         for the first byte; after that only what is already there is read.
         A client that is not ``reading`` reads nothing, and so it cannot
@@ -93,18 +106,18 @@ class Client:
             timeout = 0.0
 
     @property
-    def sequences(self):
+    def sequences(self) -> list[tuple[int, str]]:
         """Each telnet sequence the server sent, as (place in text, name)."""
         return self.filter.sequences
 
-    def close(self):
+    def close(self) -> None:
         try:
             self.sock.close()
         except OSError:
             pass
 
 
-def _connect_small(port, timeout, source, rcvbuf):
+def _connect_small(port: int, timeout: float, source: str | None, rcvbuf: int) -> socket.socket:
     """A connected socket whose SO_RCVBUF was set before the connect."""
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     try:

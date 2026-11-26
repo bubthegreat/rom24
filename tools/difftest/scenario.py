@@ -166,17 +166,40 @@ with their place: the text on the line before the sequence, and "(end)"
 when nothing followed it in the step. The report notes any difference.
 """
 
+from __future__ import annotations
+
 import importlib
 import importlib.util
 import os
 import pathlib
 import re
 import time
+from typing import TYPE_CHECKING, TypedDict, cast
 
 from tools.difftest import normalize
 from tools.difftest.client import Client
 from tools.difftest.report import SIDES, StepRecord
 from tools.difftest.servers import HarnessError
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable, Mapping
+    from types import ModuleType
+
+    from tools.difftest.report import RunRecord, TraceCheck, TraceDiff
+    from tools.difftest.servers import PortServer, StockServer
+
+    # A login answer: one line, or the lines for a prompt that comes back.
+    type Answer = str | list[str] | tuple[str, ...]
+    # s.login's answers: {regex: answer}, or (regex, answer) pairs.
+    type Answers = dict[str, Answer] | list[tuple[str, Answer]] | tuple[tuple[str, Answer], ...]
+    type Rules = list[tuple[re.Pattern[str], Answer]]
+
+    class ClientOptions(TypedDict, total=False):
+        """The keyword options s.login passes on to Client."""
+
+        source: str
+        rcvbuf: int
+
 
 DEFAULT_PASSWORD = "harnesspw"
 STEP_CAP = 200
@@ -209,11 +232,11 @@ class ScenarioError(Exception):
     impossible (a player who is not logged in)."""
 
 
-def scenario_name(spec):
+def scenario_name(spec: str) -> str:
     return pathlib.Path(spec).stem if spec.endswith(".py") else spec
 
 
-def load(spec):
+def load(spec: str) -> ModuleType:
     """A shipped scenario by name (tools/difftest/scenarios/<name>.py), or
     a scenario file by path."""
     if spec.endswith(".py") or "/" in spec:
@@ -241,29 +264,29 @@ def load(spec):
 # --- reading the servers' prompts ----------------------------------------------
 
 
-def last_line(text):
+def last_line(text: str) -> str:
     """The last non-blank line, for prompt detection. Any line end counts
     here (the report's ⏎LF mark is for comparing, not for this)."""
     for line in reversed(LINE_END_RE.split(normalize.strip_ansi(text))):
         if line.strip():
-            return line
+            return cast("str", line)  # LINE_END_RE has no group, so split() gives only str
     return ""
 
 
-def at_sentinel(text):
+def at_sentinel(text: str) -> bool:
     return SENTINEL_RE.match(last_line(text)) is not None
 
 
-def at_game_prompt(text):
+def at_game_prompt(text: str) -> bool:
     line = last_line(text)
     return GAME_PROMPT_RE.match(line) is not None or SENTINEL_RE.match(line) is not None
 
 
-def at_pager(text):
+def at_pager(text: str) -> bool:
     return PAGER_RE.match(last_line(text)) is not None
 
 
-def login_rules(name, password, answers=()):
+def login_rules(name: str, password: str, answers: Answers = ()) -> Rules:
     """(regex, answer) pairs: the scenario's answers first, then the
     defaults. Stock comm.c nanny 1560-2110 has the prompt texts."""
     items = list(answers.items()) if isinstance(answers, dict) else list(answers)
@@ -287,7 +310,7 @@ def login_rules(name, password, answers=()):
     return [(re.compile(pattern), answer) for pattern, answer in items + defaults]
 
 
-def answer_for(text, rules, used=None):
+def answer_for(text: str, rules: Rules, used: dict[int, int] | None = None) -> str | None:
     """The answer to the last line, or None. A rule whose answer is a
     list sends its lines in order: ``used`` (one dict per server) counts
     each rule's matches, and a used-up list no longer matches."""
@@ -306,14 +329,14 @@ def answer_for(text, rules, used=None):
     return None
 
 
-def _sequences(client):
-    return getattr(client, "sequences", [])
+def _sequences(client: Client) -> list[tuple[int, str]]:
+    return cast("list[tuple[int, str]]", getattr(client, "sequences", []))  # Client.sequences
 
 
 # --- the RNG trace ---------------------------------------------------------------
 
 
-def compare_traces(stock_lines, port_lines):
+def compare_traces(stock_lines: list[str], port_lines: list[str]) -> TraceDiff | None:
     """None when the two traces have the same length and agree on the
     first five fields (op a b result n) of every line. Otherwise
     ``{"index": i, "first": f, "stock": [...], "port": [...]}``: ``i`` is
@@ -336,7 +359,7 @@ def compare_traces(stock_lines, port_lines):
     return {"index": index, "first": lo, "stock": stock_lines[lo:hi], "port": port_lines[lo:hi]}
 
 
-def trace_draws(line):
+def trace_draws(line: str) -> int:
     """A trace line's n (its number_mm count); 0 for a malformed line."""
     fields = line.split()
     try:
@@ -345,21 +368,21 @@ def trace_draws(line):
         return 0
 
 
-def _missing_trace(side, path, exc):
+def _missing_trace(side: str, path: pathlib.Path, exc: OSError) -> HarnessError:
     """Both servers create their trace file before the boot's first draw
     (tools/stock_c/README.md, "RNG trace"), so a trace file that cannot
     be read means the harness plumbing broke: no check can be trusted."""
     return HarnessError(side, "cannot read its RNG trace file %s: %s" % (path, exc))
 
 
-def _file_size(path, side):
+def _file_size(path: pathlib.Path, side: str) -> int:
     try:
         return os.path.getsize(path)
     except OSError as exc:
         raise _missing_trace(side, path, exc) from None
 
 
-def _read_trace(path, offset, side):
+def _read_trace(path: pathlib.Path, offset: int, side: str) -> tuple[list[str], list[int], int]:
     """The complete lines of the trace file from ``offset``, each with its
     byte offset, and the offset after the last complete line. A line still
     being written waits for the next check. A file that cannot be read is
@@ -371,7 +394,8 @@ def _read_trace(path, offset, side):
     except OSError as exc:
         raise _missing_trace(side, path, exc) from None
     data = data[: data.rfind(b"\n") + 1]
-    lines, starts = [], []
+    # The casts type the empty literals: ty does not carry a declared type into a tuple assignment.
+    lines, starts = cast("list[str]", []), cast("list[int]", [])
     at = offset
     for raw in data.split(b"\n")[:-1]:
         lines.append(raw.decode("latin-1"))
@@ -380,12 +404,12 @@ def _read_trace(path, offset, side):
     return lines, starts, offset + len(data)
 
 
-def _size(client):
+def _size(client: Client) -> int:
     """Text and telnet sequences received so far: it grows with any output."""
     return len(client.text) + len(_sequences(client))
 
 
-def _place(text, at, name):
+def _place(text: str, at: int, name: str) -> str:
     """A telnet sequence with its place: the text before it on its line,
     and "(end)" when nothing came after it in the step."""
     line_start = max(text.rfind("\n", 0, at), text.rfind("\r", 0, at)) + 1
@@ -397,7 +421,26 @@ def _place(text, at, name):
 
 
 class Session:
-    def __init__(self, servers, run, *, timeout, cap=STEP_CAP):
+    servers: dict[str, StockServer | PortServer]
+    run: RunRecord
+    timeout: float
+    cap: int
+    players: dict[str, dict[str, Client]]
+    imp: str | None
+    current: StepRecord | None
+    _greeting_for: str | None
+    _marks: dict[tuple[str, str], int]
+    _iac_marks: dict[tuple[str, str], int]
+    _reported_closed: set[tuple[str, str, int]]
+    _connections: int
+    ended: int | None
+    _trace_read: dict[str, int]
+    _trace_marks: dict[str, list[tuple[int, str]]]
+    _log_read: dict[str, int]
+
+    def __init__(
+        self, servers: dict[str, StockServer | PortServer], run: RunRecord, *, timeout: float, cap: int = STEP_CAP
+    ) -> None:
         self.servers = servers  # {"stock": StockServer, "port": PortServer}
         self.run = run
         self.timeout = timeout
@@ -420,7 +463,7 @@ class Session:
 
     # plumbing
 
-    def _begin(self, label, kind, who=None, after_end=False):
+    def _begin(self, label: str, kind: str, who: str | None = None, after_end: bool = False) -> StepRecord:
         if self.ended is not None and not after_end:
             raise ScenarioError("the servers ended at step %d (s.final); no step can follow it" % self.ended)
         step = StepRecord(index=len(self.run.steps) + 1, label=label, kind=kind, who=who)
@@ -435,15 +478,16 @@ class Session:
                 self._iac_marks[(name, side)] = len(_sequences(client))
         return step
 
-    def _clients(self):
+    def _clients(self) -> list[Client]:
         return [client for pair in self.players.values() for client in pair.values()]
 
-    def _trace_paths(self):
+    def _trace_paths(self) -> Mapping[str, pathlib.Path] | None:
         """Each server's trace file, or None unless both have one."""
         paths = {side: getattr(self.servers[side], "trace_path", None) for side in SIDES}
-        return paths if all(paths.values()) else None
+        # The cast: every trace_path is a Path or None, and all() ruled out None.
+        return cast("Mapping[str, pathlib.Path]", paths) if all(paths.values()) else None
 
-    def _mark_pass(self, step, sides=SIDES):
+    def _mark_pass(self, step: StepRecord, sides: Iterable[str] = SIDES) -> None:
         """Note where each trace stands as a pass starts: every line from
         here up to the next mark is a draw of this pass."""
         paths = self._trace_paths()
@@ -453,7 +497,7 @@ class Session:
         for side in sides:
             self._trace_marks[side].append((_file_size(paths[side], side), name))
 
-    def _trace_where(self, side, offset):
+    def _trace_where(self, side: str, offset: int) -> str:
         """The step and pass that wrote the trace line at ``offset``."""
         name = "boot"
         for start, pass_name in self._trace_marks[side]:
@@ -462,20 +506,24 @@ class Session:
             name = pass_name
         return name
 
-    def _check_traces(self):
+    def _check_traces(self) -> TraceCheck | None:
         """Compare the traces from the last check up to now: at each
         rngcheck, and for the tail (the draws after the last rngcheck) in
         the final drain and before a restart starts new trace files."""
         paths = self._trace_paths()
         if paths is None:
             return None
-        lines, starts = {}, {}
+        # The casts type the empty literals: ty does not carry a declared type into a tuple assignment.
+        lines, starts = cast("dict[str, list[str]]", {}), cast("dict[str, list[int]]", {})
         for side in SIDES:
             lines[side], starts[side], self._trace_read[side] = _read_trace(
                 paths[side], self._trace_read[side], side
             )
         found = compare_traces(lines["stock"], lines["port"])
-        where, callers, callers_error = None, {}, None
+        where: dict[str, str] | None
+        callers_error: str | None
+        # The cast types the empty dict, as above.
+        where, callers, callers_error = None, cast("dict[str, str]", {}), None
         if found is not None:
             index = found["index"]
             where = {
@@ -490,7 +538,8 @@ class Session:
             addresses = [line.split()[5] for line in found["stock"] if len(line.split()) > 5]
             if resolve is not None and addresses:
                 callers = resolve(addresses)
-                callers_error = getattr(self.servers["stock"], "callers_error", None)
+                # The cast: StockServer.callers_error is a str or None.
+                callers_error = cast("str | None", getattr(self.servers["stock"], "callers_error", None))
         self._trace_marks = {side: [] for side in SIDES}
         return {
             "lines": {side: len(lines[side]) for side in SIDES},
@@ -501,7 +550,7 @@ class Session:
             "callers_error": callers_error,
         }
 
-    def _pass(self, step):
+    def _pass(self, step: StepRecord) -> None:
         servers = [self.servers[side] for side in SIDES]
         self._mark_pass(step)
         for server in servers:
@@ -518,16 +567,18 @@ class Session:
                 if client.closed and not was_closed:
                     step.closes.setdefault(name, {})[side] = step.total_passes
 
-    def _arrived(self, step, name, side):
+    def _arrived(self, step: StepRecord, name: str, side: str) -> None:
         """Output for ``name`` came from ``side`` in the step's latest pass."""
         passes = step.arrivals.setdefault(name, {}).setdefault(side, [])
         if not passes or passes[-1] != step.total_passes:
             passes.append(step.total_passes)
 
-    def _until(self, step, done, what, record=True):
+    def _until(
+        self, step: StepRecord, done: Callable[[str], bool], what: str, record: bool = True
+    ) -> dict[str, int | None]:
         """Run passes until ``done(side)`` holds for both servers. Returns
         the pass (counted in this call) at which each one got there."""
-        reached = {side: (0 if done(side) else None) for side in SIDES}
+        reached: dict[str, int | None] = {side: (0 if done(side) else None) for side in SIDES}
         ran = 0
         while any(value is None for value in reached.values()):
             if ran >= self.cap:
@@ -542,7 +593,7 @@ class Session:
                     reached[side] = ran
         return reached
 
-    def _finish(self, step, grace=READ_GRACE):
+    def _finish(self, step: StepRecord, grace: float = READ_GRACE) -> None:
         greeting_for = self._greeting_for
         for name, pair in self.players.items():
             for side, client in pair.items():
@@ -553,8 +604,8 @@ class Session:
                 if client.closed and not was_closed and step.total_passes:
                     step.closes.setdefault(name, {})[side] = step.total_passes  # a late close of the last pass
         for name, pair in list(self.players.items()):
-            out = {}
-            iac = {}
+            out: dict[str, str] = {}
+            iac: dict[str, list[str]] = {}
             for side, client in pair.items():
                 start = self._marks.get((name, side), 0)
                 new_seqs = _sequences(client)[self._iac_marks.get((name, side), 0) :]
@@ -578,7 +629,7 @@ class Session:
                 if self.imp == name:
                     self.imp = None
 
-    def salvage(self):
+    def salvage(self) -> None:
         """Record what the failed step got so far (no waiting)."""
         if self.current is not None and not self.current.outputs:
             try:
@@ -586,12 +637,12 @@ class Session:
             except Exception:  # noqa: BLE001 - best effort, on a failure path
                 pass
 
-    def close(self):
+    def close(self) -> None:
         for client in self._clients():
             client.close()
         self.players.clear()
 
-    def _pair(self, who):
+    def _pair(self, who: str) -> dict[str, Client]:
         try:
             return self.players[who]
         except KeyError:
@@ -601,16 +652,16 @@ class Session:
 
     def login(
         self,
-        name,
-        password=DEFAULT_PASSWORD,
-        answers=(),
-        closes=False,
-        player=None,
-        source=None,
-        imp=False,
-        until=None,
-        rcvbuf=None,
-    ):
+        name: str,
+        password: str = DEFAULT_PASSWORD,
+        answers: Answers = (),
+        closes: bool = False,
+        player: str | None = None,
+        source: str | None = None,
+        imp: bool = False,
+        until: str | None = None,
+        rcvbuf: int | None = None,
+    ) -> None:
         player = player or name
         if player in self.players:
             raise ScenarioError("%s is already logged in" % player)
@@ -626,16 +677,17 @@ class Session:
             label += ", SO_RCVBUF %d" % rcvbuf
         step = self._begin(label, "login", player)
         self._greeting_for = player  # strip the greeting from this connection's first output
-        pair = {}
+        pair: dict[str, Client] = {}
         self.players[player] = pair
-        options = {}
+        options: ClientOptions = {}
         if source:
             options["source"] = source
         if rcvbuf is not None:
             options["rcvbuf"] = rcvbuf
         for side in SIDES:
             try:
-                pair[side] = Client(side, self.servers[side].port, self.timeout, **options)
+                # The cast: start() set the port before the session began, and stop() never clears it.
+                pair[side] = Client(side, cast("int", self.servers[side].port), self.timeout, **options)
             except OSError as exc:
                 raise HarnessError(side, "could not connect a player: %s" % exc) from None
         self._connections += 1
@@ -644,9 +696,9 @@ class Session:
             self._marks[(player, side)] = 0
             self._iac_marks[(player, side)] = 0
         rules = login_rules(name, password, answers)
-        used = {side: {} for side in SIDES}  # list answers sent so far, per server
+        used: dict[str, dict[int, int]] = {side: {} for side in SIDES}  # list answers sent so far, per server
         nanny_mark = {side: 0 for side in SIDES}
-        in_game = {side: None for side in SIDES}
+        in_game: dict[str, int | None] = {side: None for side in SIDES}
 
         step.passes = in_game  # the pass at which each server reached the game
         step.rounds = {side: [] for side in SIDES}  # passes to each nanny prompt, round by round
@@ -656,9 +708,9 @@ class Session:
             if rounds > LOGIN_ROUNDS:
                 late = [side for side in SIDES if in_game[side] is None]
                 raise HarnessError(" and ".join(late), "login took more than %d prompts" % LOGIN_ROUNDS)
-            pending = {}
+            pending: dict[str, str] = {}
 
-            def ready(side):
+            def ready(side: str) -> bool:
                 if in_game[side] is not None or side in pending:
                     return True
                 client = pair[side]
@@ -692,7 +744,7 @@ class Session:
                 self.imp = player
             self.cmd(player, SENTINEL_COMMAND)
 
-    def make_imp(self, name, password=DEFAULT_PASSWORD, answers=()):
+    def make_imp(self, name: str, password: str = DEFAULT_PASSWORD, answers: Answers = ()) -> None:
         self.login(name, password, answers)
         self.cmd(name, "quit")
         if name in self.players:
@@ -703,23 +755,23 @@ class Session:
         self.login(name, password)
         self.imp = name
 
-    def cmd(self, who, line, label=None):
+    def cmd(self, who: str, line: str, label: str | None = None) -> StepRecord:
         """``label`` names the step (default "<who>: <line>"), so an Allow
         can name one use of a command that a scenario sends often."""
         return self._command(who, line, "cmd", label=label)
 
-    def wait_out(self, who):
+    def wait_out(self, who: str) -> StepRecord:
         """Send an empty line and wait for its prompt: the step's passes
         are the wait length (stock comm.c 1153-1154 and 753-757)."""
         return self._command(who, "", "wait", label="%s: wait_out" % who)
 
-    def _command(self, who, line, kind, label=None):
+    def _command(self, who: str, line: str, kind: str, label: str | None = None) -> StepRecord:
         pair = self._pair(who)
         step = self._begin(label or "%s: %s" % (who, line), kind, who)
         for client in pair.values():
             client.send_line(line)
 
-        def done(side):
+        def done(side: str) -> bool:
             client = pair[side]
             new = client.text[self._marks[(who, side)] :]
             if client.closed:
@@ -737,7 +789,7 @@ class Session:
         self._finish(step)
         return step
 
-    def step(self, n=1):
+    def step(self, n: int = 1) -> StepRecord:
         step = self._begin("step %d" % n, "step")
         for _ in range(n):
             self._pass(step)
@@ -745,7 +797,7 @@ class Session:
         self._finish(step)
         return step
 
-    def send(self, who, line, passes=1):
+    def send(self, who: str, line: str, passes: int = 1) -> StepRecord:
         """Send a line to both servers and run exactly ``passes`` passes:
         for a line after which no sentinel prompt comes."""
         pair = self._pair(who)
@@ -758,7 +810,7 @@ class Session:
         self._finish(step)
         return step
 
-    def drop(self, who, passes=None):
+    def drop(self, who: str, passes: int | None = None) -> StepRecord:
         """The player hangs up: its sockets close on both servers, and
         DROP_PASSES passes run, so each server reads the end of file and
         closes the connection (stock comm.c 739-746)."""
@@ -776,7 +828,7 @@ class Session:
         self._finish(step)
         return step
 
-    def stall(self, who):
+    def stall(self, who: str) -> StepRecord:
         """Stop reading the player's connections: a stuck reader (see the
         module docstring). No pass runs."""
         pair = self._pair(who)
@@ -787,12 +839,12 @@ class Session:
             client.reading = False
         return step
 
-    def unstall(self, who, quiet=STALL_QUIET, cap=STALL_READ_CAP):
+    def unstall(self, who: str, quiet: float = STALL_QUIET, cap: float = STALL_READ_CAP) -> StepRecord:
         """Read a stalled player's connections to their end (see the module
         docstring). No pass runs. The outcome is compared, not the text."""
         pair = self._pair(who)
         step = self._begin("%s: unstall (read to the close)" % who, "unstall", who)
-        got = {}
+        got: dict[str, int] = {}
         for side, client in pair.items():
             start = len(client.raw)
             client.reading = True
@@ -815,18 +867,18 @@ class Session:
         self._finish(step, grace=0)
         return step
 
-    def logs(self, *patterns):
+    def logs(self, *patterns: str) -> StepRecord:
         """Compare the lines of each server's log that match ``patterns``
         (see the module docstring). No pass runs."""
         regexes = [re.compile(pattern) for pattern in patterns]
         step = self._begin("logs: %s" % " ".join("/%s/" % pattern for pattern in patterns), "logs")
-        new = {}
+        new: dict[str, str] = {}
         for side in SIDES:
             text = self.servers[side].log_text()
             new[side] = text[self._log_read[side] :]
             self._log_read[side] = len(text)
         for pattern, regex in zip(patterns, regexes):
-            out = {}
+            out: dict[str, str] = {}
             for side in SIDES:
                 found = [m.group(0) for line in new[side].splitlines() for m in [regex.search(line)] if m]
                 out[side] = "".join("%s\n" % line for line in found) or "[no line]\n"
@@ -834,12 +886,12 @@ class Session:
         step.passes = {side: 0 for side in SIDES}
         return step
 
-    def _imp(self):
+    def _imp(self) -> str:
         if self.imp is None or self.imp not in self.players:
             raise ScenarioError("no imp is logged in (use s.make_imp first)")
         return self.imp
 
-    def seed(self, n):
+    def seed(self, n: int) -> StepRecord:
         step = self._command(self._imp(), "rngseed %d" % int(n), "seed")
         step.seed = int(n)
         if step.passes["stock"] != step.passes["port"]:
@@ -850,7 +902,7 @@ class Session:
             )
         return step
 
-    def drain(self):
+    def drain(self) -> StepRecord | None:
         """The final drain: run passes until DRAIN_QUIET passes in a row
         bring no output, or DRAIN_CAP passes, and compare what came. Then
         compare the trace tail: every draw since the last rngcheck. No
@@ -873,7 +925,7 @@ class Session:
         self._finish(step)
         return step
 
-    def _trace_tail(self):
+    def _trace_tail(self) -> StepRecord | None:
         """After s.final (no restart): compare the draws since the last
         rngcheck, with no pass. None when the trace is off."""
         if self._trace_paths() is None:
@@ -887,13 +939,13 @@ class Session:
         step.trace = self._check_traces()
         return step
 
-    def _received(self):
+    def _received(self) -> int:
         return sum(_size(client) for client in self._clients())
 
-    def rngcheck(self):
+    def rngcheck(self) -> StepRecord:
         imp = self._imp()
         step = self._command(imp, "rngstat", "rng")
-        counts = {}
+        counts: dict[str, int] = {}
         for side in SIDES:
             text = step.outputs.get(imp, {}).get(side, "")
             found = RNG_COUNT_RE.search(text)
@@ -904,7 +956,7 @@ class Session:
         step.trace = self._check_traces()
         return step
 
-    def final(self, who, line):
+    def final(self, who: str, line: str) -> StepRecord:
         """A command that ends both servers, as the scenario's last step
         (see the module docstring). Each pass goes only to the servers
         that still have an open player connection; a server that closed
@@ -913,7 +965,7 @@ class Session:
         step = self._begin("%s: %s" % (who, line), "final", who)
         for client in pair.values():
             client.send_line(line)
-        ended = {side: None for side in SIDES}
+        ended: dict[str, int | None] = {side: None for side in SIDES}
         ran = 0
         while any(value is None for value in ended.values()):
             live = [side for side in SIDES if ended[side] is None]
@@ -948,7 +1000,7 @@ class Session:
                     ended[side] = ran
         step.passes = ended
         step.ends = {side: "closed" for side in SIDES}
-        codes = {}
+        codes: dict[str, int | None] = {}
         for side in SIDES:
             codes[side] = self.servers[side].wait_exit(FINAL_EXIT_TIMEOUT)
             if codes[side] is None:
@@ -961,7 +1013,7 @@ class Session:
         self.ended = step.index
         return step
 
-    def restart(self, epoch=None, seed=None):
+    def restart(self, epoch: int | None = None, seed: int | None = None) -> StepRecord:
         """Boot both servers again after s.final, on the data their last
         run left (see the module docstring). Both get the same ``seed``
         and the same ``epoch``."""
@@ -998,7 +1050,7 @@ class Session:
         self._finish(step, grace=0)
         return step
 
-    def files(self, *names):
+    def files(self, *names: str | tuple[str, str]) -> StepRecord:
         """Compare files the servers wrote in their working directories
         (see the module docstring). A name is a file name, or a (stock
         name, port name) pair. No pass runs."""
@@ -1006,7 +1058,7 @@ class Session:
         keys = [stock if stock == port else "%s (port %s)" % (stock, port) for stock, port in pairs]
         step = self._begin("files: %s" % " ".join(keys), "files")
         for key, (stock_name, port_name) in zip(keys, pairs):
-            out = {}
+            out: dict[str, str] = {}
             for side, name in (("stock", stock_name), ("port", port_name)):
                 path = self.servers[side].game_dir / name
                 try:

@@ -24,6 +24,8 @@ through PYROM_RNG_TRACE (rom24.rng_trace). A server started again (after
 boot never overwrites the last one.
 """
 
+from __future__ import annotations
+
 import json
 import os
 import pathlib
@@ -31,8 +33,12 @@ import socket
 import subprocess
 import sys
 import time
+from typing import TYPE_CHECKING, Self, cast, override
 
 from tools.stock_c import run as stock_run
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Sequence
 
 BOOT_TIMEOUT = 120.0  # boot_db before the lockstep listener accepts
 STEP_TIMEOUT = 30.0  # one lockstep ack
@@ -48,23 +54,47 @@ ADDR2LINE_TIMEOUT = 30.0
 class HarnessError(Exception):
     """The harness cannot go on: a server crashed, hung or never prompted."""
 
-    def __init__(self, server, message):
+    server: str
+    message: str
+
+    def __init__(self, server: str, message: str) -> None:
         super().__init__("%s: %s" % (server, message))
         self.server = server
         self.message = message
 
 
-def free_port():
+def free_port() -> int:
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
-        return sock.getsockname()[1]
+        return cast("int", sock.getsockname()[1])  # an AF_INET name is (host, port)
 
 
 class Server:
     name = ""
     log_name = ""
+    workdir: pathlib.Path
+    seed: int
+    epoch: int
+    timeout: float
+    boot_timeout: float
+    trace: bool
+    boots: int
+    proc: subprocess.Popen[bytes] | None
+    ctl: socket.socket | None
+    port: int | None
+    lock_port: int | None
+    passes: int
+    exit_code: int | None
 
-    def __init__(self, workdir, seed, epoch, timeout=STEP_TIMEOUT, boot_timeout=BOOT_TIMEOUT, trace=True):
+    def __init__(
+        self,
+        workdir: str | os.PathLike[str],
+        seed: int,
+        epoch: int,
+        timeout: float = STEP_TIMEOUT,
+        boot_timeout: float = BOOT_TIMEOUT,
+        trace: bool = True,
+    ) -> None:
         self.workdir = pathlib.Path(workdir)
         self.workdir.mkdir(parents=True, exist_ok=True)
         self.seed = seed
@@ -81,7 +111,7 @@ class Server:
         self.exit_code = None
 
     @property
-    def trace_path(self):
+    def trace_path(self) -> pathlib.Path | None:
         """The RNG draw trace of the current (or next) boot, or None when
         the trace is off: rngtrace.txt, then rngtrace.2.txt after a
         restart."""
@@ -92,30 +122,30 @@ class Server:
 
     # subclasses
 
-    def _launch(self):
+    def _launch(self) -> subprocess.Popen[bytes]:
         raise NotImplementedError
 
-    def pfile_set_level(self, name, level):
+    def pfile_set_level(self, name: str, level: int) -> None:
         raise NotImplementedError
 
     # logs
 
     @property
-    def log_path(self):
+    def log_path(self) -> pathlib.Path:
         return self.workdir / self.log_name
 
-    def log_text(self):
+    def log_text(self) -> str:
         try:
             return self.log_path.read_text(errors="replace")
         except OSError:
             return ""
 
-    def log_tail(self):
+    def log_tail(self) -> str:
         return self.log_text()[-LOG_TAIL:] or "(no log)"
 
     # start
 
-    def start(self):
+    def start(self) -> Self:
         """Start the process and connect the lockstep controller. A port
         taken between free_port() and the bind is retried on new ports."""
         self.boots += 1
@@ -135,26 +165,33 @@ class Server:
             raise
         return self
 
-    def _wait_ready(self, log_start):
+    def _wait_ready(self, log_start: int) -> bool:
         deadline = time.monotonic() + self.boot_timeout
         while True:
             new = self.log_text()[log_start:]
             if READY in new:
                 return True
-            if self.proc.poll() is not None:
+            # The casts: start() launched proc just before it called this.
+            if cast("subprocess.Popen[bytes]", self.proc).poll() is not None:
                 if PORT_TAKEN in new:
                     return False
-                raise HarnessError(self.name, "server exited with code %s during boot" % self.proc.returncode)
+                raise HarnessError(
+                    self.name,
+                    "server exited with code %s during boot" % cast("subprocess.Popen[bytes]", self.proc).returncode,
+                )
             if time.monotonic() > deadline:
                 raise HarnessError(self.name, "never logged %r in %g s" % (READY, self.boot_timeout))
             time.sleep(0.05)
 
-    def _connect(self, port):
+    def _connect(self, port: int) -> socket.socket:
         deadline = time.monotonic() + self.boot_timeout
         while True:
-            if self.proc.poll() is not None:
+            # The casts: start() launched proc just before it called this.
+            if cast("subprocess.Popen[bytes]", self.proc).poll() is not None:
                 raise HarnessError(
-                    self.name, "server exited with code %s before the controller connected" % self.proc.returncode
+                    self.name,
+                    "server exited with code %s before the controller connected"
+                    % cast("subprocess.Popen[bytes]", self.proc).returncode,
                 )
             try:
                 sock = socket.create_connection(("127.0.0.1", port), timeout=self.timeout)
@@ -168,35 +205,43 @@ class Server:
 
     # lockstep
 
-    def _failed(self, what):
+    def _failed(self, what: str) -> HarnessError:
         """A HarnessError for a lockstep fault: a dead server says so."""
+        # The casts: a lockstep call runs only after start() set proc, and
+        # stop() never clears it.
         try:
-            self.proc.wait(timeout=2.0)
+            cast("subprocess.Popen[bytes]", self.proc).wait(timeout=2.0)
         except subprocess.TimeoutExpired:
             return HarnessError(self.name, "%s; the server is hung" % what)
-        return HarnessError(self.name, "server exited with code %s (%s)" % (self.proc.returncode, what))
+        return HarnessError(
+            self.name,
+            "server exited with code %s (%s)" % (cast("subprocess.Popen[bytes]", self.proc).returncode, what),
+        )
 
-    def send_steps(self, n):
+    def send_steps(self, n: int) -> None:
         """Send n control bytes: the server runs n passes."""
         data = bytes((self.passes + i) % 256 for i in range(n))
-        self.ctl.settimeout(self.timeout)
+        # The casts: start() connected ctl, and no pass is sent after stop().
+        cast("socket.socket", self.ctl).settimeout(self.timeout)
         try:
-            self.ctl.sendall(data)
+            cast("socket.socket", self.ctl).sendall(data)
         except socket.timeout:
             raise self._failed("the lockstep socket took no control byte in %g s" % self.timeout) from None
         except OSError as exc:
             raise self._failed("lockstep send failed: %s" % exc) from None
 
-    def wait_acks(self, n):
+    def wait_acks(self, n: int) -> None:
         """Read n acks. Each one must come within the step timeout."""
         expect = bytes((self.passes + i) % 256 for i in range(n))
         got = b""
-        self.ctl.settimeout(self.timeout)
+        # The casts: start() connected ctl and set proc; no pass is sent
+        # after stop(), and stop() never clears proc.
+        cast("socket.socket", self.ctl).settimeout(self.timeout)
         while len(got) < n:
             try:
-                chunk = self.ctl.recv(n - len(got))
+                chunk = cast("socket.socket", self.ctl).recv(n - len(got))
             except socket.timeout:
-                if self.proc.poll() is not None:
+                if cast("subprocess.Popen[bytes]", self.proc).poll() is not None:
                     raise self._failed("no lockstep ack") from None
                 raise HarnessError(
                     self.name,
@@ -214,11 +259,11 @@ class Server:
 
     # exit
 
-    def exit_status(self):
+    def exit_status(self) -> int | None:
         """The process's exit status, or None while it runs."""
         return None if self.proc is None else self.proc.poll()
 
-    def wait_exit(self, timeout):
+    def wait_exit(self, timeout: float) -> int | None:
         """Wait up to ``timeout`` seconds for the process to exit on its
         own. Its exit status, or None if it is still running."""
         if self.proc is None:
@@ -230,7 +275,7 @@ class Server:
 
     # stop
 
-    def stop(self, graceful=True):
+    def stop(self, graceful: bool = True) -> int | None:
         """Close the controller and end the process. Graceful: wait for the
         clean exit (status 0) that closing the controller asks for, then
         kill. Not graceful: kill at once. Either way, wait for it."""
@@ -254,7 +299,9 @@ class Server:
             self.proc.wait(timeout=EXIT_TIMEOUT)
         except subprocess.TimeoutExpired:  # pragma: no cover - SIGKILL does not wait on us
             pass
-        self.exit_code = self.proc.returncode
+        # The cast: returncode is the exit code, or None if the last wait timed
+        # out (typeshed reads `int | Any`).
+        self.exit_code = cast("int | None", self.proc.returncode)
         return self.exit_code
 
 
@@ -263,25 +310,26 @@ class StockServer(Server):
 
     name = "stock"
     log_name = "rom.log"
-    callers_error = None  # why the last resolve_callers found nothing, or None
+    callers_error: str | None = None  # why the last resolve_callers found nothing, or None
 
     @property
-    def game_dir(self):
+    def game_dir(self) -> pathlib.Path:
         """The server's working directory, where do_dump writes its files
         (run.start runs ../src/rom in workdir/area)."""
         return self.workdir / "area"
 
-    def _launch(self):
-        return stock_run.start(
+    @override
+    def _launch(self) -> subprocess.Popen[bytes]:
+        return stock_run.start(  # ty: ignore[unsound-return] tools/stock_c/run.py is on the legacy list (Row 20), so start() reads as Unknown; it returns the subprocess.Popen it opens with no text=, a Popen[bytes]
             self.port, self.workdir, self.seed, self.epoch, self.lock_port, rng_trace=self.trace_path
         )
 
     @property
-    def binary(self):
+    def binary(self) -> pathlib.Path:
         """The copy of the stock binary that this server runs (run.start)."""
         return self.workdir / "src" / "rom"
 
-    def resolve_callers(self, addresses):
+    def resolve_callers(self, addresses: Iterable[str]) -> dict[str, str]:
         """{address: "function file:line"} for the trace's return
         addresses, from one ``addr2line -f -e <binary>`` call. The build
         is -no-pie (tools/stock_c/build.py), so an address in the trace
@@ -314,7 +362,7 @@ class StockServer(Server):
                 2 * len(addresses),
             )
             return {}
-        found = {}
+        found: dict[str, str] = {}
         for i, address in enumerate(addresses):
             function, place = lines[2 * i], lines[2 * i + 1]
             if function == "??":
@@ -323,10 +371,11 @@ class StockServer(Server):
             found[address] = "%s %s" % (function, pathlib.PurePath(place).name)
         return found
 
-    def pfile_path(self, name):
+    def pfile_path(self, name: str) -> pathlib.Path:
         return self.workdir / "player" / name.capitalize()
 
-    def pfile_set_level(self, name, level):
+    @override
+    def pfile_set_level(self, name: str, level: int) -> None:
         """Stock pfiles are text: change the ``Levl`` line (README "Making
         an imp"). With no ``Tru`` line, trust follows the level."""
         path = self.pfile_path(name)
@@ -348,11 +397,11 @@ class PortServer(Server):
     MARKER = ".difftest"
 
     @property
-    def game_dir(self):
+    def game_dir(self) -> pathlib.Path:
         """The port's working directory (cwd), where do_dump writes."""
         return self.workdir / "cwd"
 
-    def _dirs(self):
+    def _dirs(self) -> dict[str, pathlib.Path]:
         dirs = {key: self.workdir / key for key in ("players", "system", "world", "home", "cwd")}
         for path in dirs.values():
             path.mkdir(exist_ok=True)
@@ -365,7 +414,8 @@ class PortServer(Server):
         )
         return dirs
 
-    def _launch(self):
+    @override
+    def _launch(self) -> subprocess.Popen[bytes]:
         dirs = self._dirs()
         env = {k: v for k, v in os.environ.items() if not k.startswith(("PYROM_", "ROM_"))}
         env.update(
@@ -393,11 +443,12 @@ class PortServer(Server):
                 stderr=subprocess.STDOUT,
             )
 
-    def pfile_dir(self, name):
+    def pfile_dir(self, name: str) -> pathlib.Path:
         """handler_pc.pfile_dir: PLAYER_DIR/<initial>/<Name>."""
         return self.workdir / "players" / name[0].lower() / name.capitalize()
 
-    def pfile_set_level(self, name, level):
+    @override
+    def pfile_set_level(self, name: str, level: int) -> None:
         """The port's pfile is JSON: set ``"level"`` in player.json, and the
         login stub's ``is_immortal`` that a save would write with it
         (handler_pc.Pc.save_stub). Every other key, the ``repairs``
@@ -416,7 +467,7 @@ class PortServer(Server):
         stub_path.write_text(json.dumps(stub, indent=4, sort_keys=True))
 
 
-def step_all(servers, n=1):
+def step_all(servers: Sequence[Server], n: int = 1) -> None:
     """Run n passes on every server: send all the bytes, then read all the
     acks, so the servers run their passes side by side."""
     for server in servers:

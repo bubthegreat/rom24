@@ -20,9 +20,15 @@ the trailing spaces both lines have are stripped (the smaller count). An
 extra space on one side stays, because it can be a real difference.
 """
 
+from __future__ import annotations
+
 import difflib
 import re
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 IAC = 255
 SB = 250
@@ -48,16 +54,21 @@ class IacFilter:
     offset is the number of data bytes passed through before it, which is
     the place in the client's text where it arrived."""
 
-    def __init__(self):
+    state: str
+    sequences: list[tuple[int, str]]
+    passed: int
+    _verb: str | None
+
+    def __init__(self) -> None:
         self.state = "data"
         self.sequences = []
         self.passed = 0
         self._verb = None
 
-    def _record(self, name):
+    def _record(self, name: str) -> None:
         self.sequences.append((self.passed, name))
 
-    def feed(self, data):
+    def feed(self, data: bytes) -> bytes:
         out = bytearray()
         for byte in data:
             state = self.state
@@ -94,31 +105,31 @@ class IacFilter:
         return bytes(out)
 
 
-def strip_iac(data):
+def strip_iac(data: bytes) -> bytes:
     return IacFilter().feed(data)
 
 
-def strip_ansi(text):
+def strip_ansi(text: str) -> str:
     return ANSI_RE.sub("", text)
 
 
-def _newline(match):
+def _newline(match: re.Match[str]) -> str:
     return BARE_LF + "\n" if match.group(0) == "\n" else "\n"
 
 
-def fix_newlines(text):
+def fix_newlines(text: str) -> str:
     """Scan left to right: at each spot try "\\n\\r" first, then "\\r\\n",
     then a bare "\\n". So stock's "\\n\\r\\n\\r" and the port's
     "\\r\\n\\r\\n" both give "\\n\\n", and a bare LF is marked."""
     return NEWLINE_RE.sub(_newline, text)
 
 
-def strip_greeting(text):
+def strip_greeting(text: str) -> str:
     at = text.find(GREETING_END)
     return text[at:] if at >= 0 else text
 
 
-def normalize(data, greeting=False):
+def normalize(data: bytes | str, greeting: bool = False) -> str:
     """Raw bytes (or text whose IAC sequences are already gone) to
     comparable text. ``greeting`` strips the connection greeting."""
     if isinstance(data, bytes):
@@ -133,22 +144,22 @@ class Hunk:
     or "stock only" (or "rng" for an RNG count, made by the report)."""
 
     kind: str
-    port: list = field(default_factory=list)
-    stock: list = field(default_factory=list)
+    port: list[str] = field(default_factory=list)
+    stock: list[str] = field(default_factory=list)
 
 
 @dataclass
 class Comparison:
-    port_lines: list
-    stock_lines: list
-    hunks: list
+    port_lines: list[str]
+    stock_lines: list[str]
+    hunks: list[Hunk]
 
 
-def _trailing(line):
+def _trailing(line: str) -> int:
     return len(line) - len(line.rstrip(" "))
 
 
-def _pair_trailing(port_lines, stock_lines):
+def _pair_trailing(port_lines: Iterable[str], stock_lines: Iterable[str]) -> tuple[list[str], list[str]]:
     """On each aligned line pair, strip the trailing spaces both lines
     have: the smaller of the two counts, from each. Lines are aligned by
     their text without trailing spaces. "a  " and "a " give "a " and "a"."""
@@ -167,11 +178,11 @@ def _pair_trailing(port_lines, stock_lines):
     return port_lines, stock_lines
 
 
-def compare(port_text, stock_text):
+def compare(port_text: str, stock_text: str) -> Comparison:
     """Line diff of two normalized outputs, after the trailing-space rule."""
     port_lines, stock_lines = _pair_trailing(port_text.split("\n"), stock_text.split("\n"))
     matcher = difflib.SequenceMatcher(None, port_lines, stock_lines, autojunk=False)
-    hunks = []
+    hunks: list[Hunk] = []
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         if tag == "equal":
             continue

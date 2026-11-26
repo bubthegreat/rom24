@@ -53,14 +53,25 @@ nothing else may differ, so a wrong word next to a bare LF is never
 covered. Its reason must quote the "Line ends" ruling itself.
 """
 
+from __future__ import annotations
+
 import fnmatch
 import functools
 import pathlib
 import re
 import string
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, cast
 
 from tools.difftest.normalize import BARE_LF
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Sequence
+
+    from tools.difftest.normalize import Hunk
+
+    # Every kind of rule that ``find`` can give back for a hunk.
+    type Rule = Allow | LineEndAllow | SocketsAllow | DumpSizesAllow
 
 QUOTE_RE = re.compile(r'"([^"]+)"|“([^”]+)”')
 MIN_QUOTE = 20
@@ -70,14 +81,14 @@ SDD_CONSTRAINTS = REPO / ".superpowers" / "sdd" / "2026-10-12-parity-wave-4" / "
 BACKLOG = REPO / "docs" / "superpowers" / "plans" / "2026-10-12-parity-wave-5-backlog.md"
 
 
-def _squash(text):
+def _squash(text: str) -> str:
     return " ".join(text.split())
 
 
 @functools.lru_cache(maxsize=1)
-def ruling_text():
+def ruling_text() -> str:
     """Every text a reason may quote, white space squashed."""
-    parts = []
+    parts: list[str] = []
     if PLAN.is_file():
         plan = PLAN.read_text()
         start = plan.find("## Global Constraints")
@@ -90,7 +101,7 @@ def ruling_text():
     return _squash("\n".join(parts))
 
 
-def quotes(reason):
+def quotes(reason: str) -> list[str]:
     """The quoted fragments in a reason."""
     return [a or b for a, b in QUOTE_RE.findall(reason)]
 
@@ -105,7 +116,7 @@ NEVER_ALLOWED = ("rng trace",)
 CR_STAND_INS = string.printable.replace("\r", "")  # what a wildcard could match in place of a CR
 
 
-def _line_match(regex, line):
+def _line_match(regex: str, line: str) -> bool:
     """``regex`` matches all of ``line``.
 
     A lone CR moves a real terminal's cursor back, so the text after it
@@ -127,7 +138,7 @@ def _line_match(regex, line):
     return True
 
 
-def _lines_match(regexes, lines):
+def _lines_match(regexes: Sequence[str], lines: Sequence[str]) -> bool:
     """One regex per line, in order; each must match its whole line."""
     return len(regexes) == len(lines) and all(_line_match(rx, line) for rx, line in zip(regexes, lines))
 
@@ -135,13 +146,13 @@ def _lines_match(regexes, lines):
 @dataclass(frozen=True)
 class Allow:
     scenario_glob: str
-    port_lines: tuple
-    stock_lines: tuple
+    port_lines: list[str] | tuple[str, ...]  # __post_init__ makes it a tuple
+    stock_lines: list[str] | tuple[str, ...]  # __post_init__ makes it a tuple
     reason: str
     kind: str = "*"
     step: str = "*"
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if not isinstance(self.step, str) or not self.step:
             raise ValueError("Allow step must be a step-label glob (\"*\" for any step): %r" % (self.step,))
         for name in ("port_lines", "stock_lines"):
@@ -157,13 +168,14 @@ class Allow:
                 "an Allow reason must quote, word for word, %d or more characters of a Global Constraints "
                 "ruling or a wave-5 backlog item: %r" % (MIN_QUOTE, self.reason)
             )
-        for pattern in self.port_lines + self.stock_lines:
+        # The casts: the loop above made both sides tuples (or raised).
+        for pattern in cast("tuple[str, ...]", self.port_lines) + cast("tuple[str, ...]", self.stock_lines):
             try:
                 re.compile(pattern)
             except re.error as exc:
                 raise ValueError("bad regex %r in Allow: %s" % (pattern, exc)) from None
 
-    def covers(self, scenario, hunk, step=None):
+    def covers(self, scenario: str, hunk: Hunk, step: str | None = None) -> bool:
         """``step`` is the label of the hunk's step (StepRecord.label); an
         Allow with a step glob other than "*" covers no hunk without one."""
         if self.step != "*" and (step is None or not fnmatch.fnmatchcase(step, self.step)):
@@ -180,7 +192,7 @@ LINE_ENDS_RE = re.compile(r"\*Line ends:\*(.*?)(?=\n\s*- |\Z)", re.S)
 
 
 @functools.lru_cache(maxsize=1)
-def line_ends_ruling():
+def line_ends_ruling() -> str:
     """The "Line ends" ruling's text, white space squashed (from the SDD
     Global Constraints, or the plan's copy)."""
     for path in (SDD_CONSTRAINTS, PLAN):
@@ -200,7 +212,7 @@ class LineEndAllow:
     reason: str
     kind = "changed"
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         ruling = line_ends_ruling()
         if not ruling or not any(
             len(_squash(q)) >= MIN_QUOTE and _squash(q) in ruling for q in quotes(self.reason)
@@ -210,7 +222,7 @@ class LineEndAllow:
                 '"Line ends" ruling: %r' % (MIN_QUOTE, self.reason)
             )
 
-    def covers(self, scenario, hunk, step=None):
+    def covers(self, scenario: str, hunk: Hunk, step: str | None = None) -> bool:
         if not fnmatch.fnmatchcase(scenario, self.scenario_glob) or hunk.kind != self.kind:
             return False
         if not hunk.port or len(hunk.port) != len(hunk.stock):
@@ -222,7 +234,7 @@ class LineEndAllow:
 
 
 @functools.lru_cache(maxsize=None)
-def named_ruling(name):
+def named_ruling(name: str) -> str:
     """The text of the Global Constraints ruling written "*<name>:*",
     white space squashed (from the SDD copy, or the plan's)."""
     pattern = re.compile(r"\*%s:\*(.*?)(?=\n\s*- |\Z)" % re.escape(name), re.S)
@@ -234,12 +246,12 @@ def named_ruling(name):
     return ""
 
 
-def _quotes_ruling(reason, name):
+def _quotes_ruling(reason: str, name: str) -> bool:
     ruling = named_ruling(name)
     return bool(ruling) and any(len(_squash(q)) >= MIN_QUOTE and _squash(q) in ruling for q in quotes(reason))
 
 
-def _needs_step(kind_name, step):
+def _needs_step(kind_name: str, step: str) -> None:
     if not isinstance(step, str) or not step or step == "*":
         raise ValueError("a %s must name its step (a step-label glob other than \"*\"): %r" % (kind_name, step))
 
@@ -264,7 +276,7 @@ class SocketsAllow:
     step: str = "*"
     kind = "changed"
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         _needs_step("SocketsAllow", self.step)
         for name in ("Environment numbers", "Hosts are IP addresses"):
             if not _quotes_ruling(self.reason, name):
@@ -273,7 +285,7 @@ class SocketsAllow:
                     % (MIN_QUOTE, name, self.reason)
                 )
 
-    def covers(self, scenario, hunk, step=None):
+    def covers(self, scenario: str, hunk: Hunk, step: str | None = None) -> bool:
         if step is None or not fnmatch.fnmatchcase(step, self.step):
             return False
         if not fnmatch.fnmatchcase(scenario, self.scenario_glob) or hunk.kind != self.kind:
@@ -308,7 +320,7 @@ class DumpSizesAllow:
     step: str = "*"
     kind = "changed"
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         _needs_step("DumpSizesAllow", self.step)
         if not _quotes_ruling(self.reason, "Environment numbers"):
             raise ValueError(
@@ -316,7 +328,7 @@ class DumpSizesAllow:
                 '"Environment numbers" ruling: %r' % (MIN_QUOTE, self.reason)
             )
 
-    def covers(self, scenario, hunk, step=None):
+    def covers(self, scenario: str, hunk: Hunk, step: str | None = None) -> bool:
         if step is None or not fnmatch.fnmatchcase(step, self.step):
             return False
         if not fnmatch.fnmatchcase(scenario, self.scenario_glob) or hunk.kind != self.kind:
@@ -330,7 +342,7 @@ class DumpSizesAllow:
         return True
 
 
-def find(scenario, hunk, allows=None, step=None):
+def find(scenario: str, hunk: Hunk, allows: Iterable[Rule] | None = None, step: str | None = None) -> Rule | None:
     """The first Allow that covers ``hunk`` (in the step labelled
     ``step``), or None. A hunk of a NEVER_ALLOWED kind is never covered."""
     if hunk.kind in NEVER_ALLOWED:
@@ -341,7 +353,7 @@ def find(scenario, hunk, allows=None, step=None):
     return None
 
 
-ALLOWS = [
+ALLOWS: list[Rule] = [
     # The "Line ends" ruling, for every scenario (controller ruling, Task 9
     # fix round 2): a hunk whose only difference is stock's bare \n, for
     # example do_ostat's "Adds <bit> affect." (act_wiz.c 1448-1460 and
@@ -398,7 +410,7 @@ _PORT_HELPS = (
 )
 
 
-def _exact(*lines):
+def _exact(*lines: str) -> list[str]:
     return [re.escape(line) for line in lines]
 
 
@@ -541,7 +553,7 @@ _HOSTS = (
 )
 
 
-def _padded(*lines):
+def _padded(*lines: str) -> list[str]:
     """Exact lines that may end in the spaces only one server sent."""
     return [re.escape(line) + " *" for line in lines]
 
@@ -735,7 +747,7 @@ for _step in ("login Regulara as Exact from 127.0.0.2", "login Regulara as Middl
 
 # Wave 5 Task 9 (player_text): the prefix confirmations, which stock builds
 # and never sends; the port's line shows the player's prefix as typed.
-def _step_glob(label):
+def _step_glob(label: str) -> str:
     """A step label as an fnmatch pattern that matches only itself: the
     player's "[" and "]" are not a character class."""
     return re.sub(r"([\[\]*?])", r"[\1]", label)
@@ -823,7 +835,7 @@ ALLOWS += [
 # with no \r and ends with tell 44, which starts stock's page 3. The text
 # is the scenario's tell_text (tools/difftest/scenarios/output_caps.py;
 # tests/tools/test_wave6_output_caps_scenario.py checks the two agree).
-def _replay_line(n):
+def _replay_line(n: int) -> str:
     words = "Tell %02d of the replay test, the quick brown fox jumps over the lazy dog" % n
     text = ((words + " ") * (230 // len(words) + 2))[:230].rstrip()
     return "Witness tells you '%s'" % (text + "." * (230 - len(text)))
