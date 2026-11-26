@@ -8,9 +8,9 @@ at import time, so even updating ``merc.current_time`` alone would not
 reach them.
 
 Stock stamps ``current_time`` from the wall clock once per game-loop pass
-(comm.c game_loop_unix). ``comm.game_loop`` itself can't run under pytest
-(``db.boot_db()`` is not idempotent), so this tests the extracted
-``comm.tick_clock()`` helper that the loop calls instead.
+(comm.c game_loop_unix). The port's loop calls the extracted
+``comm.tick_clock()`` helper for that (and ``comm.boot_game`` calls it once
+before boot), so these tests call the helper without running the loop.
 
 Every test uses names unique to itself (tests/gameplay/test_xp.py's
 convention): make_pc's default room is shared across the whole test

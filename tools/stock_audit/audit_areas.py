@@ -210,7 +210,7 @@ ROOM_NO_MOB, ROOM_LAW = 1 << 2, 1 << 18
 
 class StockWorld:
     t: Tables
-    areas: list[Rec]  # (file, header dict)
+    areas: list[Rec]  # one #AREA header each: file, file_name, name, credits, min_vnum, max_vnum
     rooms: dict[int, Rec]
     mobs: dict[int, Rec]
     objs: dict[int, Rec]

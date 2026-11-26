@@ -29,7 +29,7 @@ def do_term(ctx: api.CommandCtx) -> None:
     argument = ctx.arg
     # A character with no connection (a mob ordered or forced to type
     # `term`) has no terminal. A stock command that needs ch->desc
-    # returns at once when it is NULL (do_switch, act_wiz.c 2193-2194;
+    # returns at once when it is NULL (do_switch, act_wiz.c 2191-2192;
     # do_return, act_wiz.c 2253-2254).
     if ch.desc is None:
         return

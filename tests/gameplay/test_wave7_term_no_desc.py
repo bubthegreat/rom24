@@ -7,7 +7,7 @@ mortal can make one run `term`: `order <pet> term`. The port then read
 command guard reports.
 
 Stock has no `term`. A stock command that needs the connection returns at
-once when ch->desc is NULL (do_switch, act_wiz.c 2193-2194; do_return,
+once when ch->desc is NULL (do_switch, act_wiz.c 2191-2192; do_return,
 act_wiz.c 2253-2254). So `term` does the same: a character with no
 connection gets nothing, and nothing changes.
 """

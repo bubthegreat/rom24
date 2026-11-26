@@ -246,9 +246,14 @@ class SpellCtx(BaseCtx):
     # - A TAR_OBJ_CHAR_* spell gets a character with TARGET_CHAR and an
     #   object with TARGET_ITEM.
     # Each core spell reads it through one cast for its kind (wave 7, Row 17).
-    # One gap: prog_context.Ctx.cast passes None when its prog has no actor
-    # and no target. The spell then raises AttributeError, and the prog's
-    # try/except logs it (backlog, "Found in wave 7").
+    # Two gaps (backlog, "The two extension casts"):
+    # - prog_context.Ctx.cast passes None when its prog has no actor and no
+    #   target. The spell then raises AttributeError, and the prog's
+    #   try/except logs it.
+    # - BaseCtx.cast and Ctx.cast pass a character with TARGET_CHAR for any
+    #   spell. A TAR_OBJ_* spell cast that way gets a character where it
+    #   reads an object, and raises AttributeError. Nothing calls either
+    #   cast today.
     target: Living | Items | None
     target_type: int  # TARGET_CHAR, TARGET_ITEM or TARGET_NONE (do_cast, obj_cast_spell)
 

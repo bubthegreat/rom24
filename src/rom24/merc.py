@@ -72,7 +72,7 @@ xx = 1 << 49
 yy = 1 << 50
 zz = 1 << 51
 
-# Boot Time, Current Time. comm.game_loop sets boot_time from current_time
+# Boot Time, Current Time. comm.boot_game sets boot_time from current_time
 # before boot, as stock main() sets str_boot_time (`time` shows it).
 boot_time: float = time.time()
 current_time: int = 0

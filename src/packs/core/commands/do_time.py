@@ -73,7 +73,7 @@ def do_time(ctx: api.CommandCtx) -> None:
     # newline, so stock prints a blank line after the boot time and the
     # closing period on a line of its own. The time is current_time; the
     # boot time is current_time as main() stamped it before boot
-    # (merc.boot_time, set in comm.game_loop: the virtual epoch under the
+    # (merc.boot_time, set in comm.boot_game: the virtual epoch under the
     # harness clock). time.ctime has C ctime's format.
     ch.send(
         "ROM started up at %s\nThe system time is %s.\n"

@@ -10,6 +10,10 @@ logger = logging.getLogger(__name__)
 
 from rom24.miniboa import TelnetServer
 from rom24.settings import PORT
+# A stub trap: game_loop is bound here by name, but pyom() looks
+# comm.boot_game up on the module when it runs. So a test that stubs the
+# loop must patch pyom.game_loop (patching comm.game_loop misses this name),
+# and that stub does not skip the boot: patch comm.boot_game for that.
 from rom24.comm import game_loop, init_descriptor
 from rom24 import boundary
 from rom24 import comm

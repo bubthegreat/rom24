@@ -414,7 +414,7 @@ def _overflow(d: TelnetClient) -> None:
     Closing.") (1487) and close_socket(d) (1488).
 
     - A descriptor that close_socket is closing already (its flush writes
-      the pager line, comm.c 966-967 and 1223-1224) only loses the text.
+      the pager line, comm.c 966-967 and 1224-1225) only loses the text.
       Stock's close_socket would call itself again there.
     - While a line runs in the input pass, or the update pass runs, the
       close waits until that line or pass ends (_hold_overflow_closes).
@@ -1289,10 +1289,10 @@ def tick_clock() -> int:
 
     Stock stamps `current_time` from gettimeofday() on every game-loop pass
     (comm.c game_loop_unix: `gettimeofday(&last_time, NULL); current_time =
-    (time_t) last_time.tv_sec;`). game_loop() itself can't run under pytest
-    (db.boot_db() is not idempotent), so this is pulled out as its own
-    function: the loop calls it once per iteration, and tests call it (or
-    set merc.current_time directly) without booting the game loop.
+    (time_t) last_time.tv_sec;`). It is its own function: the loop calls
+    it once per iteration, comm.boot_game once before db.boot_db, and
+    tests call it (or set merc.current_time directly) without running the
+    loop.
 
     Under the harness's virtual clock (PYROM_EPOCH) it is instead
     `epoch + passes / PULSE_PER_SECOND`, where passes counts completed
@@ -1333,8 +1333,8 @@ def harness_init() -> None:
 
 def lockstep_open() -> None:
     """The harness patch's init_lockstep_socket: under PYROM_HARNESS=1 with
-    PYROM_LOCKSTEP_PORT set, listen on 127.0.0.1:<port>. game_loop opens it
-    before boot_db, as C does, so a controller can connect at once."""
+    PYROM_LOCKSTEP_PORT set, listen on 127.0.0.1:<port>. comm.boot_game
+    opens it before boot_db, as C does, so a controller can connect at once."""
     global lockstep_listen
     port = os.environ.get(LOCKSTEP_PORT_ENV)
     if not settings.harness_on() or port is None:
