@@ -408,7 +408,7 @@ class Reset:
         self.arg4 = 0
         if template:
             [setattr(self, k, copy.deepcopy(v)) for k, v in template.__dict__.items()]
-            self.room = instance.instances_by_room[self.room][0]  # ty: ignore[invalid-argument-type] dead: nothing builds a Reset from a template (from_json and legacy_loads pass no template); a None room raises KeyError, as before
+            self.room = instance.instances_by_room[self.room][0]  # ty: ignore[invalid-argument-type] dead: nothing builds a Reset from a template (from_json passes no template); a None room raises KeyError, as before
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 

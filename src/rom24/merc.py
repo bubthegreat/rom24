@@ -79,7 +79,7 @@ current_time: int = 0
 
 # Old Style Lists
 descriptor_list: list[TelnetClient] = []
-shop_list: list[Shop] = []  # only the legacy .are loader (uait.legacy_loads) fills it
+shop_list: list[Shop] = []  # unused: only the deleted legacy .are loader (uait.legacy_loads) filled it
 help_list: list[HELP_DATA] = []
 greeting_list: list[HELP_DATA] = []
 social_list: list[SOCIAL_DATA] = []

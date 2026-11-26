@@ -4,8 +4,8 @@ Run from the repo root (it rewrites src/areas/*/*.json in place):
 
     uv run python tools/stock_audit/fix_area_data.py
 
-The JSON areas came from an old .are loader (src/rom24/uait/legacy_loads.py
-and the game_utils read_* helpers) that broke several stock db.c / db2.c
+The JSON areas came from an old .are loader (src/rom24/uait/legacy_loads.py,
+since deleted, and the game_utils read_* helpers) that broke several stock db.c / db2.c
 loader rules. tools/stock_audit/audit_areas.py lists each kind of mismatch.
 This script reads the stock area files with the stock rules (audit_areas.
 StockWorld) and writes the stock values into the JSON, field by field:

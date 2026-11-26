@@ -33,8 +33,8 @@ def test_apickle_does_not_raise_and_writes_nothing(booted_world, discord, monkey
     """The port-only apickle read settings.PAREA_LIST and merc.area_list,
     which do not exist, so it raised AttributeError after its first line.
     Its job (write the pickled areas and the area and social lists into
-    the area folder) has been gone since the areas became JSON:
-    save.area_pickler is an empty stub."""
+    the area folder) has been gone since the areas became JSON (the
+    old pickler was an empty stub, since deleted)."""
     area_dir = tmp_path / "area"
     area_dir.mkdir()
     monkeypatch.setattr(settings, "LEGACY_AREA_DIR", str(area_dir))

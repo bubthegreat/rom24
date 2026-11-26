@@ -20,8 +20,8 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
     class _HasWearFlags(Protocol):
-        """An object with stock's wear-flag bits: the legacy .are loader
-        sets ``wear_flags`` on each object it reads (uait.legacy_loads)."""
+        """An object with stock's wear-flag bits. Only the deleted legacy
+        .are loader (uait.legacy_loads) set ``wear_flags`` on an object."""
 
         wear_flags: int
 

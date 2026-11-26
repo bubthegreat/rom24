@@ -17,10 +17,6 @@ if TYPE_CHECKING:
     from rom24.living import Descriptor, Living
 
 
-def area_pickler() -> None:
-    pass
-
-
 def legacy_load_char_obj(d: Descriptor, name: str) -> tuple[bool, handler_pc.Pc]:
     # New-character branch of stock save.c load_char_obj. nanny.con_get_name
     # only reaches this when handler_pc.Pc.load_stub found no modern pfile,
