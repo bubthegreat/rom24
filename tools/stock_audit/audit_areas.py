@@ -57,6 +57,9 @@ STOCK_AREA = os.environ.get(
 class StockReader:
     """db.c fread_letter/number/flag/string/string_eol/to_eol/word over text."""
 
+    s: str
+    i: int
+
     def __init__(self, text: str) -> None:
         self.s = text
         self.i = 0
@@ -557,6 +560,18 @@ class StockWorld:
 
 
 class Tables:
+    races: dict[str, Any]
+    race_names: list[str]
+    attack_names: list[str]
+    position_names: list[str]
+    size_names: list[str]
+    liq_names: list[str]
+    skill_names: list[str]
+    spec_names: list[str]
+    clan_names: list[str]
+    item_names: list[str]
+    weapon_rows: list[tuple[str, int]]
+
     def __init__(self) -> None:
         from rom24 import const, tables, special
         from rom24 import merc

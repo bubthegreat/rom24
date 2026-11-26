@@ -128,7 +128,7 @@ def parse_init(tokens: list[Tok], i: int = 0) -> tuple[Init, int]:
 def table_body(src: str, header_regex: str) -> str:
     src = strip_comments(src)
     m = re.search(header_regex + r"\s*=\s*", src)
-    start = cast("re.Match[str]", m).end()  # a missing header raises AttributeError, as before
+    start = m.end()  # ty: ignore[missing-union-attribute] a missing header raises AttributeError, as before (backlog)
     depth, j = 0, start
     while True:
         c = src[j]
@@ -394,6 +394,8 @@ def diff_skill_order(const: ModuleType) -> Diff:
 
 class _PcShim:
     """Runs the Pc group methods on a plain namespace (no live character)."""
+
+    _ns: object
 
     def __init__(self, ns: object) -> None:
         self.__dict__["_ns"] = ns
