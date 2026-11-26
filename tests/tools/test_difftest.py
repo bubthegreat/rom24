@@ -579,6 +579,21 @@ def test_load_refuses_a_module_without_steps(tmp_path):
         scenario.load("no_such_scenario")
 
 
+def test_load_refuses_a_file_that_is_not_a_python_module(tmp_path, capsys):
+    """Wave 7 Task 18: a path with no Python suffix has no module spec
+    (importlib.util.spec_from_file_location returns None). load raised an
+    AttributeError for it, so the runner died with a traceback. It is a
+    ScenarioError: the runner prints it and exits 2."""
+    from tools.difftest import __main__ as cli
+
+    path = tmp_path / "notes.txt"
+    path.write_text("def steps(s):\n    s.step(1)\n")
+    with pytest.raises(scenario.ScenarioError, match="not a Python module"):
+        scenario.load(str(path))
+    assert cli.run_scenario(str(path), report_path=tmp_path / "report.md") == 2
+    assert "difftest: scenario file %s is not a Python module" % path in capsys.readouterr().err
+
+
 def test_login_answers_match_only_the_last_line():
     rules = scenario.login_rules("Harness", "pw12345", {r"What is your race": "elf"})
     assert scenario.answer_for("blah\nWhat is your race (help for more information)? ", rules) == "elf"

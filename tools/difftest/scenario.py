@@ -221,6 +221,9 @@ def load(spec):
         if not path.is_file():
             raise ScenarioError("no scenario file %s" % path)
         module_spec = importlib.util.spec_from_file_location("difftest_scenario_" + path.stem, path)
+        if module_spec is None or module_spec.loader is None:
+            # A suffix no import loader reads (".txt"): there is no spec.
+            raise ScenarioError("scenario file %s is not a Python module" % path)
         module = importlib.util.module_from_spec(module_spec)
         module_spec.loader.exec_module(module)
     else:
