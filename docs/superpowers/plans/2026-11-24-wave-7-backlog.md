@@ -173,9 +173,6 @@ None left open.
 - **spell_identify keeps a branch for an int target that never comes** (Task 17; `src/packs/core/spells/spell_identify.py:129-130`, `if type(item) is int: item = instance.items[item]`).
   - Every caller hands a TAR_OBJ_INV spell an object (see SpellCtx.target), never an id. Typed as `Items`, ty reads the branch as unreachable. Task 17 left it, because removing it is a runtime change.
   - Fix sketch: delete the two lines, with the existing identify tests (tests/test_spells_fix.py, tests/gameplay/test_audit_handler.py) as the check. Size: 2 lines.
-- **Row 18's suppression that waits for Row 20** (Task 18; `tools/difftest/servers.py:323` StockServer._launch, `return stock_run.start(...)  # ty: ignore[unsound-return]`).
-  - `tools/stock_c/run.py` is still on the legacy list, so ty reads `run.start()` as Unknown. It returns the `subprocess.Popen` it opens with no `text=`, a `Popen[bytes]`, which is what `_launch` is typed to give.
-  - Fix sketch: when Row 20 types `run.start` as `-> subprocess.Popen[bytes]`, ty reports this ignore as unused. Delete it then. Size: 1 line.
 - **The spell sweep's `step is None` checks serve a test double, not the real Session** (Task 19a; `tools/difftest/scenarios/_spells.py:503-511` `stock_text` and `only_prompt`, `:615` `Sweep.cast`, `:630` `Sweep.block`).
   - `Session.cmd` always returns a `StepRecord`, so `Sweep.block` and `Sweep.cast` are typed `-> StepRecord`. The scenario tests pass a recording session whose `cmd` returns None, and the code keeps a `step is None` branch for it (a test double is not type-checked). A runtime check of the annotations saw None come back from `block` and `cast` only under those tests.
   - Fix sketch: give the scenario tests a `Session` stand-in that returns a real `StepRecord`, then drop the `step is None` branches and the `getattr(step, "outputs", None)` reads. Size: about 20 lines plus the test double.
@@ -186,3 +183,6 @@ None left open.
   - `Skills.block(user, line, ...)` overrides `Sweep.block(caster, spell, cast, ...)` with another signature. The two are never called through one name, so the ignore is true. `_spells.py` is typed by Task 19a, so ty's view of the base method may change.
   - `shops.py` reads `_shops.Shop.room`, which `_shops.py` assigns `None` in `__init__` and sets later. Until Task 19a types it as `int | None`, ty reads it as `None | Unknown`. `empty_pack` takes `room` and never uses it.
   - Fix sketch: after Task 19a, re-run `uv run ty check src tools`. If it reports the ignore as unused or flags `shops.py`, adjust the one line. Better: rename `Skills.block` to `skill_block` (and its 2 callers) so it stops overriding. That is a runtime change; it needs a sweep. Size: about 5 lines.
+- **audit_tables.table_body raises AttributeError for a header that is not in the source** (Task 20; `tools/stock_audit/audit_tables.py:130-131`, `m = re.search(...)` then `m.end()`).
+  - A stock file that lacks the table header (a changed `ROM_STOCK_SRC`) fails with `'NoneType' object has no attribute 'end'`. Task 20 typed it with a cast and kept the failure.
+  - Fix sketch: raise `ValueError("no table matching %s" % header_regex)` when `m` is None. Size: 2 lines plus a test.
