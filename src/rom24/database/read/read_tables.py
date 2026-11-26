@@ -9,6 +9,7 @@ from rom24 import const, settings
 from rom24.database.tracker import tables
 
 if TYPE_CHECKING:
+    from rom24.database.tracker import SaveToken
     from rom24.living import Living
 
 logger = logging.getLogger(__name__)
@@ -25,25 +26,20 @@ def _default_locs() -> list[str]:
     return [p.data_dir for p in ordered]
 
 
-def read_tables(listener: Living | None = None, locs: list[str] | None = None, extn: str = settings.DATA_EXTN) -> None:
-    if locs is None:
-        locs = _default_locs()
+# One staged write: (key, value) sets table[key]; (None, value) appends to a list table.
+type _Op = tuple[str | int | None, object]
 
-    if listener:
-        # This means the game is running. Wipe the current data.
-        logger.debug("Clearing all tables.")
-        for tok in tables:
-            if not tok.filter:
-                tok.table.clear()
-            else:
-                affected = tok.filter(tok.table)
-                for k in list(tok.table.keys()):
-                    if k in affected:
-                        del tok.table[k]
-        listener.send("Tables cleared. Rebuilding...\n")
 
-    logger.info("    Loading Tables from %d location(s).", len(locs))
+def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, list[_Op]]]:
+    """Read and check every table file, and return the writes to make.
+
+    No table is touched here, so an error leaves every table as it was.
+    At boot (``live`` False) a bad file is logged and skipped, as before;
+    in a live reload it raises, so the reload keeps the old tables.
+    """
+    staged: list[tuple[SaveToken, list[_Op]]] = []
     for tok in tables:
+        ops: list[_Op] = []
         seen_source: dict[str | int, str] = {}  # key -> loc that first supplied it
         for loc in locs:
             path = "%s%s" % (os.path.join(loc, tok.name), extn)
@@ -53,11 +49,12 @@ def read_tables(listener: Living | None = None, locs: list[str] | None = None, e
                 with open(path, "r") as fp:
                     data = json.load(fp)
             except (ValueError, OSError) as exc:
+                if live:
+                    raise ValueError("bad table file %s: %s" % (path, exc)) from exc
                 logger.error("Skipping bad table file %s: %s", path, exc)
                 continue
             if isinstance(data, list):
-                for v in data:
-                    tok.table.append(v)
+                ops.extend((None, v) for v in data)
                 continue
             for k, v in data.items():
                 if isinstance(k, str) and k.isdigit():
@@ -81,8 +78,46 @@ def read_tables(listener: Living | None = None, locs: list[str] | None = None, e
                     # and stock's NULL is not a spell. (A short entry still
                     # fails in _make, as before.)
                     v = v[:_SPELL_FUN] + [const.SPELL_FUN_NULL] + v[_SPELL_FUN + 1 :]
-                tok.table[k] = tok.tupletype._make(v) if tok.tupletype else v
+                ops.append((k, tok.tupletype._make(v) if tok.tupletype else v))
                 seen_source[k] = loc
+        staged.append((tok, ops))
+    return staged
+
+
+def read_tables(listener: Living | None = None, locs: list[str] | None = None, extn: str = settings.DATA_EXTN) -> None:
+    if locs is None:
+        locs = _default_locs()
+
+    logger.info("    Loading Tables from %d location(s).", len(locs))
+    if listener:
+        # The game is running (tableload). Read and check every file before
+        # any table is cleared, so a bad file or a key conflict keeps the
+        # old tables instead of leaving the live game with empty ones.
+        try:
+            staged = _stage(locs, extn, live=True)
+        except (ValueError, TypeError) as exc:
+            logger.error("Tables not reloaded; the old tables are kept: %s", exc)
+            listener.send("Tables not reloaded; the old tables are kept: %s\n" % exc)
+            return
+        logger.debug("Clearing all tables.")
+        for tok in tables:
+            if not tok.filter:
+                tok.table.clear()
+            else:
+                affected = tok.filter(tok.table)
+                for k in list(tok.table.keys()):
+                    if k in affected:
+                        del tok.table[k]
+        listener.send("Tables cleared. Rebuilding...\n")
+    else:
+        staged = _stage(locs, extn, live=False)
+
+    for tok, ops in staged:
+        for k, v in ops:
+            if k is None:
+                tok.table.append(v)
+            else:
+                tok.table[k] = v
 
     # Spells registered at import; table skills were just (re)added after
     # them. Put skill_table back into stock const.c order for prefix lookups.
