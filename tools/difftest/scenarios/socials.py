@@ -34,7 +34,7 @@ The sections reseed (Diff Protocol step 1), and an rngcheck ends each one.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from tools.difftest.scenarios import _stock_text
 
@@ -64,7 +64,8 @@ def steps(s: Session) -> None:
     for start in range(0, len(socials), PER_SECTION):
         s.seed(SEED + 1 + start // PER_SECTION)
         for social in socials[start : start + PER_SECTION]:
-            name = social["name"]
+            # _stock_text.socials() line 129 sets "name" to the first word: always a str
+            name = cast("str", social["name"])
             s.cmd(ACTOR, name)
             s.cmd(ACTOR, "%s self" % name)
             s.cmd(ACTOR, "%s %s" % (name, victim))

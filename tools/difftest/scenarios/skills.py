@@ -97,7 +97,7 @@ def user_for(skill: str, level: int) -> str | None:
 
 class Skills(_spells.Sweep):
     @override
-    def block(  # ty: ignore[lost-keyword-for-regular-parameter] a Skills block takes (user, line, ...), not Sweep.block's (caster, spell, cast, ...)
+    def block(  # ty: ignore[incompatible-method-override] both the parameters (user, line, ...) and the return (None, where _spells.Sweep.block returns a StepRecord) differ; the two are never called through one name (Skills never calls Sweep.cast or Sweep.spell)
         self,
         user: str,
         line: str,
