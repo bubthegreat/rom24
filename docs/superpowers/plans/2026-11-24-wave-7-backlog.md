@@ -173,3 +173,6 @@ None left open.
 - **spell_identify keeps a branch for an int target that never comes** (Task 17; `src/packs/core/spells/spell_identify.py:129-130`, `if type(item) is int: item = instance.items[item]`).
   - Every caller hands a TAR_OBJ_INV spell an object (see SpellCtx.target), never an id. Typed as `Items`, ty reads the branch as unreachable. Task 17 left it, because removing it is a runtime change.
   - Fix sketch: delete the two lines, with the existing identify tests (tests/test_spells_fix.py, tests/gameplay/test_audit_handler.py) as the check. Size: 2 lines.
+- **Row 18's suppression that waits for Row 20** (Task 18; `tools/difftest/servers.py:323` StockServer._launch, `return stock_run.start(...)  # ty: ignore[unsound-return]`).
+  - `tools/stock_c/run.py` is still on the legacy list, so ty reads `run.start()` as Unknown. It returns the `subprocess.Popen` it opens with no `text=`, a `Popen[bytes]`, which is what `_launch` is typed to give.
+  - Fix sketch: when Row 20 types `run.start` as `-> subprocess.Popen[bytes]`, ty reports this ignore as unused. Delete it then. Size: 1 line.
