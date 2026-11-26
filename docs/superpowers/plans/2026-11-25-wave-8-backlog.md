@@ -1,24 +1,6 @@
-# Stock ROM Parity — Wave 7 Backlog
+# Stock ROM Parity — Wave 8 Backlog
 
-Items left open at the end of wave 6 (`docs/superpowers/plans/2026-10-14-parity-wave-6.md`), for the next wave, the strict-typing wave. The behavioral authority is stock ROM 2.4b6 (`.superpowers/ref/rom24b6/src/`). Each item names the task that found it.
-
-## Robustness
-
-None left open.
-
-## Typing
-
-None left open. (Task 13 closed item 10, the type gaps in wave-6 code: `wrap: int | None` in TelnetClient.encode_for_queue and send; pyom.keep_inactive typed `(d: TelnetClient) -> bool`, the type of TelnetServer.keep_inactive; `overflowed` and `closing` declared on TelnetClient and set to False in `__init__`.)
-
-## Tests and harness
-
-None left open.
-
-## Deferred minors from wave 6
-
-Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progress.md`) by script, minus the five closed or fixed in wave 6.
-
-None left open.
+Items left open at the end of wave 7 (`docs/superpowers/plans/2026-11-24-wave-7-strict-typing.md`), for the next wave. The behavioral authority is stock ROM 2.4b6 (`.superpowers/ref/rom24b6/src/`). Each item names the task that found it.
 
 ## Found in wave 7
 
