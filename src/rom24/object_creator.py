@@ -55,10 +55,10 @@ def clone_room(parent: Room, clone: Room) -> None:
         return
     """Clone a room, minus contents and exits"""
     clone = handler_room.Room(parent)
-    clone.inventory = None  # ty: ignore[invalid-assignment] dead code (no caller): a Room's people is a read-only property, so the line below raises AttributeError, as before (wave-7 backlog, dead code)
-    clone.people = None  # ty: ignore[invalid-assignment] dead code (no caller): a Room's people is a read-only property, so the line below raises AttributeError, as before (wave-7 backlog, dead code)
+    clone.inventory = None  # ty: ignore[invalid-assignment] dead code (no caller): this write succeeds, then the people write below raises AttributeError (a Room's people is a read-only property), as before (wave-8 backlog, dead code)
+    clone.people = None  # ty: ignore[invalid-assignment] dead code (no caller): a Room's people is a read-only property, so this write raises AttributeError, as before (wave-8 backlog, dead code)
     clone.inventory = []
-    clone.people = []  # ty: ignore[invalid-assignment] dead code (no caller): a Room's people is a read-only property, so the line below raises AttributeError, as before (wave-7 backlog, dead code)
+    clone.people = []  # ty: ignore[invalid-assignment] dead code (no caller), never reached: the people write above raises AttributeError first (wave-8 backlog, dead code)
 
 
 def setup_exits() -> None:
@@ -72,21 +72,21 @@ def setup_exits() -> None:
 
 def create_shop(shopTemplate: Shop, keeper: Npc, room: Room) -> None:
     shop = world_classes.Shop()
-    shop.buy_type = shopTemplate.template_buy_type  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_buy_type, so this raises AttributeError, as before (wave-7 backlog, dead code)
-    shop.mobTemplate = shopTemplate.template_keeper  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_keeper or mobTemplate, so this raises AttributeError, as before (wave-7 backlog, dead code)
-    shop.keeper_instance = keeper.instance_id  # ty: ignore[missing-attribute] dead code (no caller): Shop has no keeper_instance, so this raises AttributeError, as before (wave-7 backlog, dead code)
-    shop.room_instance = room.instance_id  # ty: ignore[missing-attribute] dead code (no caller): Shop has no room_instance, so this raises AttributeError, as before (wave-7 backlog, dead code)
-    shop.close_hour = shopTemplate.template_close_hour  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_close_hour, so this raises AttributeError, as before (wave-7 backlog, dead code)
-    shop.open_hour = shopTemplate.template_open_hour  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_open_hour, so this raises AttributeError, as before (wave-7 backlog, dead code)
-    shop.profit_buy = shopTemplate.template_profit_buy  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_profit_buy, so this raises AttributeError, as before (wave-7 backlog, dead code)
-    shop.profit_sell = shopTemplate.template_profit_sell  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_profit_sell, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    shop.buy_type = shopTemplate.template_buy_type  # ty: ignore[missing-attribute] dead code (no caller): Shop has no template_buy_type, so this raises AttributeError, as before (wave-8 backlog, dead code)
+    shop.mobTemplate = shopTemplate.template_keeper  # ty: ignore[missing-attribute] dead code (no caller), never reached: the template_buy_type read above raises AttributeError first (Shop has no template_* fields) (wave-8 backlog, dead code)
+    shop.keeper_instance = keeper.instance_id  # ty: ignore[missing-attribute] dead code (no caller), never reached: the template_buy_type read above raises AttributeError first; Shop declares no keeper_instance, but the write would add one (Shop has no __slots__) (wave-8 backlog, dead code)
+    shop.room_instance = room.instance_id  # ty: ignore[missing-attribute] dead code (no caller), never reached: the template_buy_type read above raises AttributeError first; Shop declares no room_instance, but the write would add one (Shop has no __slots__) (wave-8 backlog, dead code)
+    shop.close_hour = shopTemplate.template_close_hour  # ty: ignore[missing-attribute] dead code (no caller), never reached: the template_buy_type read above raises AttributeError first (Shop has no template_* fields) (wave-8 backlog, dead code)
+    shop.open_hour = shopTemplate.template_open_hour  # ty: ignore[missing-attribute] dead code (no caller), never reached: the template_buy_type read above raises AttributeError first (Shop has no template_* fields) (wave-8 backlog, dead code)
+    shop.profit_buy = shopTemplate.template_profit_buy  # ty: ignore[missing-attribute] dead code (no caller), never reached: the template_buy_type read above raises AttributeError first (Shop has no template_* fields) (wave-8 backlog, dead code)
+    shop.profit_sell = shopTemplate.template_profit_sell  # ty: ignore[missing-attribute] dead code (no caller), never reached: the template_buy_type read above raises AttributeError first (Shop has no template_* fields) (wave-8 backlog, dead code)
 
 
 def clone_shop(parent: Shop, clone: Shop, room: Room, keeper: Npc) -> None:
     clone.buy_type = parent.buy_type
-    clone.mobTemplate = parent.keeper  # ty: ignore[missing-attribute] dead code (no caller): Shop has no mobTemplate, so this raises AttributeError, as before (wave-7 backlog, dead code)
-    clone.keeper_instance = keeper.instance_id  # ty: ignore[missing-attribute] dead code (no caller): Shop has no keeper_instance, so this raises AttributeError, as before (wave-7 backlog, dead code)
-    clone.room_instance = room.instance_id  # ty: ignore[missing-attribute] dead code (no caller): Shop has no room_instance, so this raises AttributeError, as before (wave-7 backlog, dead code)
+    clone.mobTemplate = parent.keeper  # ty: ignore[missing-attribute] dead code (no caller): Shop declares no mobTemplate, but the write succeeds and adds one (Shop has no __slots__), as before (wave-8 backlog, dead code)
+    clone.keeper_instance = keeper.instance_id  # ty: ignore[missing-attribute] dead code (no caller): Shop declares no keeper_instance, but the write succeeds and adds one (Shop has no __slots__), as before (wave-8 backlog, dead code)
+    clone.room_instance = room.instance_id  # ty: ignore[missing-attribute] dead code (no caller): Shop declares no room_instance, but the write succeeds and adds one (Shop has no __slots__), as before (wave-8 backlog, dead code)
     clone.close_hour = parent.close_hour
     clone.open_hour = parent.open_hour
     clone.profit_buy = parent.profit_buy

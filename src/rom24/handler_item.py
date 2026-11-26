@@ -34,6 +34,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence
     from typing import Protocol, TypeVar
 
+    from rom24.handler_room import Room
     from rom24.living import Living
     from rom24.world_classes import ExtraDescrData
 
@@ -1441,7 +1442,10 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
     else:
         handler_game.act("You get $p.", ch, item, this_container, merc.TO_CHAR)
         handler_game.act("$n gets $p.", ch, item, this_container, merc.TO_ROOM)
-        ch.in_room.get(item)  # ty: ignore[missing-union-attribute] a character takes a floor object from its own room (do_get finds it there); a None raises AttributeError, as before
+        # Room: each caller with no container read ch.in_room first, which
+        # raises AttributeError for None (do_get's lookup in ch.in_room.items;
+        # disarm's victim.in_room.put), and nothing here moves ch.
+        cast("Room", ch.in_room).get(item)
 
     if item.item_type == merc.ITEM_MONEY:
         # Money's value[0] and value[1] are its silver and gold (numbers).

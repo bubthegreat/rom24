@@ -314,7 +314,8 @@ def npc_update() -> None:
                 if cast("SpecFun", cast("Npc", npc).spec_fun)(cast("Npc", npc)):  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
                     continue
 
-            if cast("Npc", npc).pShop:  # give him some gold */  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+            # Npc: the is_npc() test above skipped a player (see Living.is_npc).
+            if cast("Npc", npc).pShop:  # give him some gold */
                 if (npc.gold * 100 + npc.silver) < cast("Npc", npc).wealth:  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
                     npc.gold += game_utils.c_div(cast("Npc", npc).wealth * game_utils.number_range(1, 20), 5000000)  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
                     npc.silver += game_utils.c_div(cast("Npc", npc).wealth * game_utils.number_range(1, 20), 50000)  # Npc: the is_npc() test above skipped a player (see Living.is_npc)

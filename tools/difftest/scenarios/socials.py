@@ -64,7 +64,7 @@ def steps(s: Session) -> None:
     for start in range(0, len(socials), PER_SECTION):
         s.seed(SEED + 1 + start // PER_SECTION)
         for social in socials[start : start + PER_SECTION]:
-            # _stock_text.socials() line 129 sets "name" to the first word: always a str
+            # _stock_text.socials() sets "name" to the line's first word: always a str
             name = cast("str", social["name"])
             s.cmd(ACTOR, name)
             s.cmd(ACTOR, "%s self" % name)

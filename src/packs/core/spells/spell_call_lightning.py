@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import fight
@@ -9,6 +11,9 @@ from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
 
 @api.spell(
@@ -69,7 +74,7 @@ def spell_call_lightning(ctx: api.SpellCtx) -> None:
             continue
 
         if (
-            vch.in_room.area == ch.in_room.area  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_call_lightning (magic.c 939) reads the NULL in_room's area
+            vch.in_room.area == cast("Room", ch.in_room).area  # Room: IS_OUTSIDE(ch) above read ch.in_room, which raises AttributeError for None
             and state_checks.IS_OUTSIDE(vch)
             and vch.is_awake()
         ):

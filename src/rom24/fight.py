@@ -345,13 +345,16 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
         else:
             dt += ch.dam_type
 
-    # A wielded object's value[3] is its attack type, a number: only a
-    # main_hand object is wielded, and every one in the areas (262 weapons
-    # and one light) has a number there.
+    # A wielded object's value[3] is its attack type, a number, for every
+    # main_hand object in the areas (262 weapons and one light). But an
+    # immortal can make any object wieldable (`oset <obj> wear <bits>`), and
+    # a wielded potion, pill or scroll holds spell names in value[1..3].
+    # The reads below then raise, as before (the round's boundary guard
+    # reports it); stock reads the sn numbers there.
     if type(dt) is int:
         if dt < TYPE_HIT:
             if wield:
-                dam_type = const.attack_table[cast("int", wield.value[3])].damage
+                dam_type = const.attack_table[wield.value[3]].damage  # ty: ignore[invalid-argument-type] value[3] is a number but on a wielded spell item (`oset <obj> wear`, see above), where a name raises KeyError, as before
             else:
                 dam_type = const.attack_table[ch.dam_type].damage
         else:
@@ -360,7 +363,7 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
         # A skill-name dt (e.g. "backstab") is stock's dt < TYPE_HIT:
         # attack_table[wield->value[3]] or, unarmed, attack_table[ch->dam_type].
         if wield:
-            dam_type = const.attack_table[cast("int", wield.value[3])].damage
+            dam_type = const.attack_table[wield.value[3]].damage  # ty: ignore[invalid-argument-type] value[3] is a number but on a wielded spell item (`oset <obj> wear`, see above), where a name raises KeyError, as before
         else:
             dam_type = const.attack_table[ch.dam_type].damage
 
@@ -451,13 +454,14 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
             if ch.is_pc:
                 cast("Pc", ch).check_improve(sn, True, 5)  # Pc: is_pc above (see Living.is_npc)
         if wield:
-            # A wielded object's value[1] and value[2] are its dice, numbers
-            # (only a main_hand object is wielded; see value[3] above).
+            # A wielded object's value[1] and value[2] are its dice, numbers,
+            # but on a wielded spell item (`oset <obj> wear`; see value[3]
+            # above), where they are spell names.
             if wield.new_format:
-                dam = game_utils.c_div(game_utils.dice(cast("int", wield.value[1]), cast("int", wield.value[2])) * skill, 100)
+                dam = game_utils.c_div(game_utils.dice(wield.value[1], wield.value[2]) * skill, 100)  # ty: ignore[invalid-argument-type] the dice are numbers but on a wielded spell item, where dice() raises TypeError for a name, as before
             else:
                 dam = game_utils.number_range(
-                    game_utils.c_div(cast("int", wield.value[1]) * skill, 100), game_utils.c_div(cast("int", wield.value[2]) * skill, 100)
+                    game_utils.c_div(wield.value[1] * skill, 100), game_utils.c_div(wield.value[2] * skill, 100)  # ty: ignore[invalid-argument-type] the dice are numbers but on a wielded spell item, where c_div raises TypeError for a name (a str times skill is a str), as before
                 )
 
             if not ch.get_eq("off_hand"):  # no shield = more */

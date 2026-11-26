@@ -147,4 +147,5 @@ def find_keeper(ch: Living) -> Npc | None:
     if not keeper.can_see(ch):  # ty: ignore[possibly-unresolved-reference] the loop above sets pShop only with keeper (then breaks), and the test above returned when pShop is unset
         keeper.do_say("I don't trade with folks I can't see.")  # ty: ignore[possibly-unresolved-reference] the loop above sets pShop only with keeper (then breaks), and the test above returned when pShop is unset
         return None
-    return cast("Npc", keeper)  # Npc: the loop's is_npc() test (see Living.is_npc)  # ty: ignore[possibly-unresolved-reference] the loop above sets pShop only with keeper (then breaks), and the test above returned when pShop is unset
+    # Npc: the loop's is_npc() test (see Living.is_npc).
+    return cast("Npc", keeper)  # ty: ignore[possibly-unresolved-reference] the loop above sets pShop only with keeper (then breaks), and the test above returned when pShop is unset

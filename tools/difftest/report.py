@@ -45,7 +45,7 @@ from typing import TYPE_CHECKING, TypedDict, cast
 from tools.difftest import allowlist, normalize
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Sequence
 
     from tools.difftest.allowlist import Rule
 
@@ -183,7 +183,7 @@ class Analysis:
         return 1 if self.unallowed else 0
 
 
-def analyze(run: RunRecord, allows: Iterable[Rule] | None = None) -> Analysis:
+def analyze(run: RunRecord, allows: Sequence[Rule] | None = None) -> Analysis:
     steps: list[StepAnalysis] = []
     in_drift = False
     for step in run.steps:

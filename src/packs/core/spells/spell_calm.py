@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, cast
+
 # RT calm spell stops all fighting in the room */
 from rom24 import api
 from rom24 import const
@@ -9,6 +11,9 @@ from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
 from rom24 import game_utils
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
 
 @api.spell(
@@ -59,7 +64,7 @@ def spell_calm(ctx: api.SpellCtx) -> None:
     # facing a much higher-level fight drives chance negative).
     roll = game_utils.number_range(0, chance)
     if roll >= mlevel:  # hard to stop large fights */
-        for vch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_calm (magic.c 981) reads the NULL in_room's people
+        for vch_id in cast("Room", ch.in_room).people:  # Room: the first walk above read ch.in_room.people, which raises AttributeError for None
             vch = instance.characters[vch_id]
             if vch.is_npc() and (
                 vch.imm_flags.is_set(merc.IMM_MAGIC) or vch.act.is_set(merc.ACT_UNDEAD)

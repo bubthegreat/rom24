@@ -14,9 +14,16 @@ import importlib.util
 import json
 import logging
 import os
-from typing import Any
+from typing import TYPE_CHECKING, Any, cast
 
 from rom24 import instance, settings, merc, object_creator, prog_triggers
+
+if TYPE_CHECKING:
+    from rom24.handler_game import HELP_DATA, SOCIAL_DATA
+    from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.handler_room import Room
+    from rom24.world_classes import Area, Reset, Shop
 
 logger = logging.getLogger(__name__)
 
@@ -62,10 +69,12 @@ def _area_dirs(areas_dir: str) -> list[str]:
 def _load_globals(areas_dir: str) -> None:
     gdir = os.path.join(areas_dir, "_global")
 
+    # helps.json and socials.json hold a list of HELP_DATA and of
+    # SOCIAL_DATA (from_json rebuilds each one's class); the casts say so.
     # Stock db.c load_helps (428-455): each help joins the end of the list
     # in file order (do_help walks it), and two may share a keyword. A
     # keyword of "greeting" (str_cmp: any case) is the login greeting.
-    helps = _load(os.path.join(gdir, "helps.json"))
+    helps = cast("list[HELP_DATA]", _load(os.path.join(gdir, "helps.json")))
     instance.helps.clear()
     merc.help_list.clear()
     merc.greeting_list.clear()
@@ -75,7 +84,7 @@ def _load_globals(areas_dir: str) -> None:
         if h.keyword.lower() == "greeting":
             merc.greeting_list.append(h)
 
-    socials = _load(os.path.join(gdir, "socials.json"))
+    socials = cast("list[SOCIAL_DATA]", _load(os.path.join(gdir, "socials.json")))
     merc.social_list.clear()
     merc.social_list.extend(socials)
     instance.socials.clear()
@@ -97,26 +106,26 @@ def load_areas_json(areas_dir: str | None = None) -> None:
     # Each file holds the saved objects its name says (from_json rebuilds
     # each one's class): area.json an Area; rooms.json, mobiles.json,
     # objects.json, resets.json and shops.json a list of Room, Npc, Items,
-    # Reset and Shop.
+    # Reset and Shop. The casts below say so; each is that file's type.
     for d in _area_dirs(areas_dir):
-        area_tmpl = _load(os.path.join(d, "area.json"))
+        area_tmpl = cast("Area", _load(os.path.join(d, "area.json")))
         instance.area_templates[area_tmpl.name] = area_tmpl
         area_inst = world_classes.Area(area_tmpl)  # live instance -> instance.areas
 
-        for room in _load(os.path.join(d, "rooms.json")):
+        for room in cast("list[Room]", _load(os.path.join(d, "rooms.json"))):
             instance.room_templates[room.vnum] = room
             room_inst = object_creator.create_room(room)
             room_inst.environment = area_inst.instance_id
 
-        for mob in _load(os.path.join(d, "mobiles.json")):
+        for mob in cast("list[Npc]", _load(os.path.join(d, "mobiles.json"))):
             instance.npc_templates[mob.vnum] = mob
-        for obj in _load(os.path.join(d, "objects.json")):
+        for obj in cast("list[Items]", _load(os.path.join(d, "objects.json"))):
             instance.item_templates[obj.vnum] = obj
 
-        area_inst.reset_list = _load(os.path.join(d, "resets.json"))
+        area_inst.reset_list = cast("list[Reset]", _load(os.path.join(d, "resets.json")))
 
-        for shop in _load(os.path.join(d, "shops.json")):
-            instance.shop_templates[shop.keeper] = shop
+        for shop in cast("list[Shop]", _load(os.path.join(d, "shops.json"))):
+            instance.shop_templates[cast("int", shop.keeper)] = shop  # int: a saved shop's keeper is its keeper's vnum (all 62 in the area files have one)
             keeper = instance.npc_templates.get(shop.keeper)
             if keeper is not None:
                 keeper.pShop = shop

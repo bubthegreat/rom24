@@ -63,7 +63,7 @@ def test_item_value_is_still_a_slotted_sequence_view():
         pc.extract(True)
 
 
-def test_a_fresh_load_records_its_copy_before_its_contents_load():
+def test_a_fresh_load_records_the_copy_of_a_bag_and_of_its_content():
     pc = make_pc(name="Freshrec", level=10)
     bag = spawn_item(BAG, pc)
     sword = spawn_item(SWORD, bag)
@@ -79,7 +79,7 @@ def test_a_fresh_load_records_its_copy_before_its_contents_load():
             copies=copies,
         )
         (inner,) = copy.inventory
-        # The bag's copy and then its content's copy, each under its old id.
+        # The bag's copy and its content's copy, each under its old id.
         assert copies == {bag.instance_id: copy.instance_id, sword.instance_id: inner}
         assert copy._environment is None
         assert instance.items[bag.instance_id] is bag
