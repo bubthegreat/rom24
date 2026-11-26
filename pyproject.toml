@@ -64,7 +64,8 @@ exclude = ["src/areas/*/tests/"]
 # except the three below. A rule named after `all` wins over it.
 # Every file under src and tools is strict. There are no overrides and no
 # per-file ANN ignores, except for per-area tests. New code is strict from
-# its first commit. tests/tools/test_typing_ratchet.py holds the line.
+# its first commit. tests/tools/test_typing_ratchet.py runs this profile over
+# every file in src and tools (untracked ones too) and pins these settings.
 [tool.ty.rules]
 all = "error"
 # A preview rule: not stable in ty yet.

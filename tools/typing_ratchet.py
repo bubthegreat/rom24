@@ -168,17 +168,24 @@ def strict_dirty_files(paths: list[str]) -> set[str]:
 
 
 def _candidates() -> list[str]:
-    """Every tracked .py file under src and tools that the profile covers."""
-    listing = subprocess.run(
-        ["git", "ls-files", "--", "src/*.py", "tools/*.py"],
-        cwd=REPO,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
+    """Every .py file under src and tools that the profile covers.
+
+    Tracked files and untracked ones that git does not ignore both count, so
+    a new file is checked before it is added.
+    """
+    paths: set[str] = set()
+    for extra in ([], ["--others", "--exclude-standard"]):
+        listing = subprocess.run(
+            ["git", "ls-files", *extra, "--", "src/*.py", "tools/*.py"],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        paths.update(listing.stdout.split())
     return [
         path
-        for path in listing.stdout.split()
+        for path in sorted(paths)
         if (REPO / path).is_file() and not any(fnmatch.fnmatchcase(path, pattern) for pattern in PERMANENT_EXEMPT)
     ]
 

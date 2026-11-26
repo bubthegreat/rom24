@@ -9,15 +9,21 @@ The legacy list is retired, so:
 - the ruff per-file-ignores hold no file but the permanent exemption.
 
 Any diff that brings an override back is a review-blocking defect.
+
+``test_every_file_is_strict`` runs the profile over every file under
+``src`` and ``tools`` (untracked ones too). The ``test_pinned_*`` tests pin
+the profile itself in pyproject.toml, so a loosened rule fails here.
 """
 
 from __future__ import annotations
 
 import io
 import re
+import subprocess
 import tokenize
 import tomllib
 
+from tools import typing_ratchet
 from tools.typing_ratchet import REPO, legacy_files, ruff_exempt_files, strict_dirty_files
 
 _TYPE_IGNORE = re.compile(r"(?:ty|type):\s*ignore\b(?P<rest>.*)")
@@ -107,5 +113,52 @@ def test_every_suppression_has_a_reason():
 
 def test_ci_runs_strict_checks():
     workflow = (REPO / ".github" / "workflows" / "mypy.yml").read_text()
-    assert "uv run ty check src tools" in workflow
+    # A warning fails CI too, as it fails test_every_file_is_strict here.
+    assert "uv run ty check src tools --error-on-warning" in workflow
     assert "uv run ruff check src tools --select ANN" in workflow
+
+
+def _pyproject() -> dict:
+    with (REPO / "pyproject.toml").open("rb") as fp:
+        return tomllib.load(fp)
+
+
+def test_every_file_is_strict():
+    # ty (strict rules, no overrides) and ruff ANN over src and tools,
+    # tracked and untracked files alike. Empty means every file is clean.
+    assert typing_ratchet.check() == []
+
+
+def test_candidates_include_untracked_files(tmp_path, monkeypatch):
+    for path in ("src/kept.py", "src/new.py", "tools/new_tool.py", "src/areas/a/tests/test_x.py", "src/ignored.py"):
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text("")
+    (tmp_path / ".gitignore").write_text("src/ignored.py\n")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "src/kept.py"], cwd=tmp_path, check=True)
+    monkeypatch.setattr(typing_ratchet, "REPO", tmp_path)
+
+    # A git-ignored file and the per-area tests stay out.
+    assert typing_ratchet._candidates() == ["src/kept.py", "src/new.py", "tools/new_tool.py"]
+
+
+def test_pinned_ty_rules():
+    # The ruling of 2026-11-24: every rule is an error but these three.
+    assert _pyproject()["tool"]["ty"]["rules"] == {
+        "all": "error",
+        "missing-direct-dependency": "ignore",
+        "redundant-condition-strict": "ignore",
+        "truthiness-test-of-none-union": "ignore",
+    }
+
+
+def test_pinned_ty_src_exclude():
+    assert _pyproject()["tool"]["ty"]["src"]["exclude"] == ["src/areas/*/tests/"]
+
+
+def test_pinned_ruff_ann():
+    lint = _pyproject()["tool"]["ruff"]["lint"]
+    assert "ANN" in lint["select"]
+    assert [code for code in lint.get("ignore", []) if code.startswith("ANN")] == []
+    # The only per-file ignore is the permanent per-area test exemption.
+    assert lint["per-file-ignores"] == {"src/areas/*/tests/**": ["ANN"]}
