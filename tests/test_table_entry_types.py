@@ -138,3 +138,44 @@ def test_each_table_is_a_collections_ordered_dict():
     assert type(const.spell_lookup_dict) is dict
     assert type(tables.size_table) is list
     assert const.OrderedDict is OrderedDict
+
+
+# Each entry type has a twin for the type checker: a NamedTuple class under
+# `if TYPE_CHECKING:`. ty reads only the twin's fields, and the game uses
+# only the runtime namedtuple's, so a field added to one and not the other
+# would type-check against fields the game does not have.
+def _type_checking_twins(module):
+    import ast
+    import inspect
+
+    tree = ast.parse(inspect.getsource(module))
+    twins = {}
+    for node in ast.walk(tree):
+        test = getattr(node, "test", None)
+        if not isinstance(node, ast.If) or getattr(test, "id", getattr(test, "attr", None)) != "TYPE_CHECKING":
+            continue
+        for stub in node.body:
+            if isinstance(stub, ast.ClassDef) and any(
+                getattr(base, "id", getattr(base, "attr", None)) == "NamedTuple" for base in stub.bases
+            ):
+                twins[stub.name] = tuple(
+                    stmt.target.id
+                    for stmt in stub.body
+                    if isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name)
+                )
+    return twins
+
+
+def test_each_type_checking_twin_has_the_runtime_fields():
+    found = {}
+    for module in (const, tables):
+        for name, fields in _type_checking_twins(module).items():
+            found[(module.__name__, name)] = fields
+    assert set(found) == {(module.__name__, name) for module, name, _ in ENTRY_TYPES}
+    wrong = {
+        key: (fields, getattr(module, key[1])._fields)
+        for module in (const, tables)
+        for key, fields in found.items()
+        if key[0] == module.__name__ and fields != getattr(module, key[1])._fields
+    }
+    assert wrong == {}

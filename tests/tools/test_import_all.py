@@ -45,16 +45,26 @@ STOCK_SRC = Path(os.environ.get("ROM_STOCK_SRC", REPO / ".superpowers" / "ref" /
 
 _LIVING = (
     "cycle living -> handler_game -> handler_ch -> handler_item -> object_creator -> handler_npc,"
-    " which subclasses living.Living before it exists (handler_npc.py:21)"
+    " which subclasses living.Living before it exists (handler_npc.py)"
 )
 _ENVIRONMENT = (
     "cycle environment -> handler_game -> handler_ch -> handler_item -> object_creator -> handler_room,"
-    " which subclasses environment.Environment before it exists (handler_room.py:23)"
+    " which subclasses environment.Environment before it exists (handler_room.py)"
 )
 _AFFECTS = (
     "cycle affects -> handler_game -> handler_ch -> handler_item -> object_creator -> handler_npc -> living,"
-    " which subclasses affects.Affects before it exists (living.py:255)"
+    " which subclasses affects.Affects before it exists (living.py)"
 )
+
+# What each cycle's traceback shows: the file whose class statement raises
+# (its last frame), and the module and class its AttributeError names. A
+# listed module that fails for any other reason fails the test, so a new
+# fault there is not hidden behind its entry.
+CYCLE_ERRORS = {
+    _LIVING: ("handler_npc.py", "rom24.living", "Living"),
+    _ENVIRONMENT: ("handler_room.py", "rom24.environment", "Environment"),
+    _AFFECTS: ("living.py", "rom24.affects", "Affects"),
+}
 
 EXPECTED_ENGINE_FAILURES = {
     "rom24.affects": _AFFECTS,
@@ -180,6 +190,41 @@ def _run(args: list[str], tmp_path: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
+def _names_its_cycle(reason: str, stderr: str) -> bool:
+    """Whether a failed import's traceback is the cycle ``reason`` names."""
+    where, module, name = CYCLE_ERRORS[reason]
+    lines = stderr.strip().splitlines()
+    frames = [line.strip() for line in lines if line.strip().startswith('File "')]
+    if not lines or not frames:
+        return False
+    error = "AttributeError: partially initialized module '%s' from " % module
+    return (
+        frames[-1].split('"')[1].endswith("/" + where)
+        and lines[-1].startswith(error)
+        and lines[-1].endswith(" has no attribute '%s' (most likely due to a circular import)" % name)
+    )
+
+
+def test_the_cycle_check_refuses_another_error():
+    cycle = (
+        "Traceback (most recent call last):\n"
+        '  File "/x/src/rom24/handler_npc.py", line 34, in <module>\n'
+        "    class Npc(living.Living):\n"
+        "AttributeError: partially initialized module 'rom24.living' from '/x/src/rom24/living.py' has no"
+        " attribute 'Living' (most likely due to a circular import)\n"
+    )
+    assert _names_its_cycle(_LIVING, cycle)
+    assert not _names_its_cycle(_ENVIRONMENT, cycle)
+    other = cycle.replace("handler_npc.py", "handler_ch.py")
+    assert not _names_its_cycle(_LIVING, other)
+    new_fault = (
+        "Traceback (most recent call last):\n"
+        '  File "/x/src/rom24/handler_npc.py", line 12, in <module>\n'
+        "NameError: name 'x' is not defined\n"
+    )
+    assert not _names_its_cycle(_LIVING, new_fault)
+
+
 def test_every_engine_module_imports_first(tmp_path):
     modules = _modules(ENGINE, SRC)
     assert "rom24.comm" in modules and "rom24.miniboa" in modules
@@ -195,6 +240,12 @@ def test_every_engine_module_imports_first(tmp_path):
         "%s (exit %d):\n%s" % row for row in results if row[1] != 0 and row[0] not in EXPECTED_ENGINE_FAILURES
     ]
     assert unexpected == []
+    wrong_reason = [
+        "%s: expected %s\n%s" % (name, EXPECTED_ENGINE_FAILURES[name], stderr)
+        for name, code, stderr in results
+        if code != 0 and name in EXPECTED_ENGINE_FAILURES and not _names_its_cycle(EXPECTED_ENGINE_FAILURES[name], stderr)
+    ]
+    assert wrong_reason == []
     now_pass = sorted(name for name, code, _ in results if code == 0 and name in EXPECTED_ENGINE_FAILURES)
     assert now_pass == [], "these import now: remove them from EXPECTED_ENGINE_FAILURES"
 

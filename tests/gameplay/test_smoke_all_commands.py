@@ -35,6 +35,11 @@ def _fresh_pc(idx):
     return pc
 
 
+# Expected, not a leak: the test types every command, and `purge guard`
+# finds a guard anywhere in the world (do_purge's get_char_world), so it
+# destroys one boot-world mob (the root conftest's BootWorldChangedWarning).
+# The test checks only that each command dispatches without raising.
+@pytest.mark.filterwarnings("ignore::helpers.BootWorldChangedWarning")
 def test_all_commands_dispatch_without_raising(booted_world):
     names = [n for n in list(interp.cmd_table.keys())
              if interp.cmd_table[n] is not None and n not in DENY and n.isalpha()]

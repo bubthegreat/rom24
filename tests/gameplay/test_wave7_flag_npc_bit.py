@@ -23,8 +23,12 @@ def test_plus_npc_on_a_player_changes_nothing(booted_world):
     target = make_pc(name="Flagtgt15a")
     before = target.act.bits
 
-    run(wizard, "flag char flagtgt15a plr + npc")
+    out = run(wizard, "flag char flagtgt15a plr + npc")
 
+    # Stock do_flag prints nothing once it has a valid target and field
+    # (flags.c 242-243 store the bits and return); the refusal prints nothing.
+    assert out == ""
+    assert target.captured == []
     assert not target.act.is_set(merc.PLR_IS_NPC)
     assert not target.is_npc()
     assert target.act.bits == before
@@ -35,8 +39,10 @@ def test_toggling_npc_on_a_player_changes_nothing(booted_world):
     target = make_pc(name="Flagtgt15b")
     before = target.act.bits
 
-    run(wizard, "flag char flagtgt15b plr npc")
+    out = run(wizard, "flag char flagtgt15b plr npc")
 
+    assert out == ""
+    assert target.captured == []
     assert not target.is_npc()
     assert target.act.bits == before
 
@@ -52,8 +58,9 @@ def test_equals_npc_on_a_player_keeps_only_the_sticky_bits(booted_world):
         if not entry.settable and before & entry.bit:
             sticky |= entry.bit
 
-    run(wizard, "flag char flagtgt15c plr = npc")
+    out = run(wizard, "flag char flagtgt15c plr = npc")
 
+    assert out == ""
     assert not target.is_npc()
     assert target.act.bits == sticky
 

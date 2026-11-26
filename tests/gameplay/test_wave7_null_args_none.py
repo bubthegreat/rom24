@@ -20,8 +20,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from helpers import make_pc, spawn_mob
 from rom24 import handler_game, instance, merc
-from tests.gameplay.helpers import make_pc, spawn_mob
 from tests.gameplay.wire import on_the_wire
 
 RABBIT = 3709  # school.are "the rabbit": no spec_fun, no act triggers

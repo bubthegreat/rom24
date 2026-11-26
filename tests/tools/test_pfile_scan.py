@@ -589,7 +589,15 @@ def test_with_neither_safeguard_the_worker_does_write_bytecode(safeguard_runs):
 def test_importing_the_module_leaves_the_importers_bytecode_setting_alone():
     """Task 5: the flag is set under __main__ only. A fresh interpreter
     that imports the module keeps ``dont_write_bytecode`` as it started."""
-    code = "import sys; before = sys.dont_write_bytecode; import tools.pfile_scan; assert sys.dont_write_bytecode == before == False"
+    code = "\n".join(
+        [
+            "import sys",
+            "before = sys.dont_write_bytecode",
+            "assert before is False",
+            "import tools.pfile_scan",
+            "assert sys.dont_write_bytecode is before",
+        ]
+    )
     env = {k: v for k, v in os.environ.items() if k != "PYTHONDONTWRITEBYTECODE"}
     done = subprocess.run(
         [sys.executable, "-c", code], cwd=str(pfile_scan._REPO_ROOT), env=env, capture_output=True, text=True

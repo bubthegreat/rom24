@@ -35,11 +35,12 @@ def imm_and_mob(booted_world):
     imm.extract(True)
 
 
+@pytest.mark.parametrize("value", [21, 25])  # 25 is get_max_train's top for a mob: accepted
 @pytest.mark.parametrize("field,stat,_range", STATS)
-def test_mset_sets_a_mob_stat(discord, imm_and_mob, field, stat, _range):
+def test_mset_sets_a_mob_stat(discord, imm_and_mob, field, stat, _range, value):
     imm, mob = imm_and_mob
-    assert run(imm, "mset cityguard %s 21" % field) == ""
-    assert mob.perm_stat[stat] == 21
+    assert run(imm, "mset cityguard %s %d" % (field, value)) == ""
+    assert mob.perm_stat[stat] == value
     assert discord.drain() == []
 
 
