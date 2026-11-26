@@ -23,7 +23,16 @@ Help draws no random number, so one seed covers the sweep; an rngcheck
 after each area file's helps would show any draw.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from tools.difftest.scenarios import _stock_text
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Iterator
+
+    from tools.difftest.scenario import Session
 
 SEED = 1201
 IMP = "Harnessimp"
@@ -32,7 +41,7 @@ PORT_ONLY = ("debug", "doat", "owhere", "sset")
 SHORTCUTS = ("motd", "imotd", "rules", "story", "wizlist", "credits")
 
 
-def _distinct(words):
+def _distinct(words: Iterable[str]) -> Iterator[str]:
     seen = set()
     for word in words:
         key = word.lower()
@@ -41,7 +50,7 @@ def _distinct(words):
             yield word
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

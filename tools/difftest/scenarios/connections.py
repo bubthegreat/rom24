@@ -59,7 +59,17 @@ The imp waits in Midgaard's temple (3001), a lit room. Stock has no
 mset or sset: it sets skills with ``set skill`` (act_wiz.c do_set).
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from tools.difftest.scenario import ScenarioError
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from tools.difftest.report import StepRecord
+    from tools.difftest.scenario import Session
 
 IMP = "Harnessimp"
 TEMPLE = 3001  # Midgaard's temple: lit
@@ -99,11 +109,11 @@ VOID_TRIES = 70  # 70 x 60 passes = 17.5 ticks (PULSE_TICK 240): the void comes 
 QUIT_TRIES = 100  # 100 x 60 passes = 25 more ticks: the quits come at about the 32nd, 33rd and 34th
 
 
-def _stock(step, who):
+def _stock(step: StepRecord, who: str) -> str:
     return step.outputs.get(who, {}).get("stock", "")
 
 
-def sockets(s):
+def sockets(s: Session) -> None:
     s.seed(SOCKETS_SEED)
     s.cmd(IMP, "set skill %s all 100" % IMP)
 
@@ -191,7 +201,7 @@ def sockets(s):
     s.rngcheck()
 
 
-def at_quit(s):
+def at_quit(s: Session) -> None:
     s.seed(AT_SEED)
     s.login("Atwatch")  # a new character starts in the school's entrance
     s.cmd(IMP, "at %d look" % SCHOOL)  # at moves the imp back afterwards
@@ -206,7 +216,7 @@ def at_quit(s):
     s.rngcheck()
 
 
-def pager(s):
+def pager(s: Session) -> None:
     s.seed(PAGER_SEED)
     s.login(PAGER)
     s.cmd(PAGER, "scroll")
@@ -233,7 +243,7 @@ def pager(s):
     s.rngcheck()
 
 
-def nanny_pager(s):
+def nanny_pager(s: Session) -> None:
     s.seed(NANNY_PAGER_SEED)
     s.login(NEWBIE, until=r"What is your race")
     s.send(NEWBIE, "help prompt", passes=2)
@@ -247,7 +257,7 @@ def nanny_pager(s):
     s.rngcheck()
 
 
-def _idle_until(s, wanted, tries, what):
+def _idle_until(s: Session, wanted: Sequence[str], tries: int, what: str) -> None:
     """Run IDLE_GAP passes and an rngcheck at a time until stock's text
     for the imp holds every line in ``wanted``. Only stock's text is
     read. Out of tries is a ScenarioError, so a missed path never passes
@@ -262,7 +272,7 @@ def _idle_until(s, wanted, tries, what):
     raise ScenarioError("stock never showed %s in %d tries: %r" % (what, tries, missing))
 
 
-def autoquit(s):
+def autoquit(s: Session) -> None:
     s.seed(IDLE_SEED)
     s.cmd(IMP, "goto %d" % PARK)
     for name in IDLERS:
@@ -282,7 +292,7 @@ def autoquit(s):
     s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.cmd(IMP, "goto %d" % TEMPLE)
     sockets(s)

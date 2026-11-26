@@ -56,17 +56,39 @@ at mud school's monster too, whose race is immune to charm and summon
 and vulnerable to magic.
 """
 
+from __future__ import annotations
+
 import re
+import typing
+from typing import TYPE_CHECKING
 
 from tools.difftest.normalize import BARE_LF
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from typing import TypedDict, Unpack
+
+    from tools.difftest.report import StepRecord
+    from tools.difftest.scenario import Answer, Session
+
+    class CastOptions(TypedDict, total=False):
+        """The keyword options of Cast that _mob and _obj pass on."""
+
+        mob_setup: Sequence[str]
+        setup: Sequence[tuple[str, str]]
+        cleanup: Sequence[tuple[str, str]]
+        remote: bool
+        note: str
+        after: Sequence[tuple[str, str]]
+        until: str | Sequence[str]
 
 IMP = "Harnessimp"
 MAGE = "Magus"
 CLERIC = "Clerica"
 OTHER = "Targo"  # the other player: a warrior
 
-MAGE_ANSWERS = {r"Select a class": "mage", r"Your choice\?": "dagger"}
-CLERIC_ANSWERS = {r"Select a class": "cleric", r"Your choice\?": "mace"}
+MAGE_ANSWERS: dict[str, Answer] = {r"Select a class": "mage", r"Your choice\?": "dagger"}
+CLERIC_ANSWERS: dict[str, Answer] = {r"Select a class": "cleric", r"Your choice\?": "mace"}
 
 ARENA = 2  # limbo.are "Limbo": flags D (indoors), sector city, exit up
 REMOTE = 1  # limbo.are "The Void": flags CD; the gate/summon/portal/nexus target stands here
@@ -215,7 +237,7 @@ TARGET = {name: target for name, _, _, target in SPELLS}
 IMP_ONLY = [name for name, mage, cleric, _ in SPELLS if mage > 51 and cleric > 51]
 
 
-def caster_for(spell, level):
+def caster_for(spell: str, level: int) -> str | None:
     """The mortal who knows the spell at this level (the mage first), or None."""
     mage, cleric = LEVELS[spell]
     if mage <= level:
@@ -225,7 +247,7 @@ def caster_for(spell, level):
     return None
 
 
-def quoted(spell):
+def quoted(spell: str) -> str:
     return "'%s'" % spell if " " in spell else spell
 
 
@@ -247,9 +269,29 @@ class Cast:
     (see TRIES).
     """
 
+    arg: str
+    mob: bool
+    mob_setup: list[str]
+    setup: list[tuple[str, str]]
+    cleanup: list[tuple[str, str]]
+    remote: bool
+    note: str
+    obj: str | None
+    after: list[tuple[str, str]]
+    until: tuple[str, ...]
+
     def __init__(
-        self, arg="", mob=False, mob_setup=(), setup=(), cleanup=(), remote=False, note="", after=(), until=()
-    ):
+        self,
+        arg: str = "",
+        mob: bool = False,
+        mob_setup: Sequence[str] = (),
+        setup: Sequence[tuple[str, str]] = (),
+        cleanup: Sequence[tuple[str, str]] = (),
+        remote: bool = False,
+        note: str = "",
+        after: Sequence[tuple[str, str]] = (),
+        until: str | Sequence[str] = (),
+    ) -> None:
         self.arg = arg
         self.mob = mob
         self.mob_setup = list(mob_setup)
@@ -262,11 +304,11 @@ class Cast:
         self.until = (until,) if isinstance(until, str) else tuple(until)  # success texts (see TRIES)
 
 
-def _mob(arg=MOB_KW, **kw):
+def _mob(arg: str = MOB_KW, **kw: Unpack[CastOptions]) -> Cast:
     return Cast(arg, mob=True, **kw)
 
 
-def default_casts(spell, target):
+def default_casts(spell: str, target: str) -> list[Cast]:
     if target == OFF:
         return [_mob(), Cast(OTHER), Cast("self"), Cast("")]
     if target == DEF:
@@ -282,23 +324,24 @@ def default_casts(spell, target):
     return [Cast("")]
 
 
-def _obj(obj, **kw):
+def _obj(obj: tuple[int, str], **kw: Unpack[CastOptions]) -> Cast:
     """Give the caster a fresh object, cast at it, then drop it (the next
     purge clears the floor)."""
     vnum, kw_ = obj
     setup = [("imp", "load obj %d" % vnum), ("imp", "give %s {caster}" % kw_)] + list(kw.pop("setup", ()))
     cleanup = [("caster", "drop %s" % kw_)] + list(kw.pop("cleanup", ()))
-    cast = Cast(kw_, setup=setup, cleanup=cleanup, **kw)
+    # kw.pop above took setup and cleanup out of kw, so they are not given twice.
+    cast = Cast(kw_, setup=setup, cleanup=cleanup, **kw)  # ty: ignore[parameter-already-assigned] popped from kw above
     cast.obj = kw_
     return cast
 
 
-def _buffs(target):
+def _buffs(target: str) -> list[tuple[str, str]]:
     """Affects on a target, for cancellation and dispel magic."""
     return [("buff", "cast %s %s" % (quoted(spell), target)) for spell in ("sanctuary", "haste", "bless", "giant strength")]
 
 
-def _afflict(spell):
+def _afflict(spell: str) -> list[tuple[str, str]]:
     """The caster casts an affliction on itself first (a cure's subject)."""
     return [("caster-cast", "cast %s self" % quoted(spell))]
 
@@ -338,7 +381,7 @@ HEAT_METAL_HITS = (
 STONE = [("imp", "load obj %d" % EMERALD[0]), ("imp", "give %s {caster}" % EMERALD[1]), ("caster", "hold %s" % EMERALD[1])]
 
 
-def casts(spell, level):
+def casts(spell: str, level: int) -> list[Cast]:
     """Every cast of ``spell`` for a level-``level`` caster."""
     target = TARGET[spell]
     special = {
@@ -457,14 +500,15 @@ def casts(spell, level):
 PROMPT_LINE = re.compile(r"^<<-?\d+>>\s*$")
 
 
-def stock_text(step):
+def stock_text(step: StepRecord | None) -> str:
     """Everything the stock server sent in a step, to every player. A
     recording session (the scenario tests) has no steps: ""."""
-    outputs = getattr(step, "outputs", None) or {}
+    # StepRecord.outputs is this dict; a recording session has no step, so no outputs.
+    outputs = typing.cast("dict[str, dict[str, str]]", getattr(step, "outputs", None) or {})
     return "".join(sides.get("stock", "") for sides in outputs.values())
 
 
-def only_prompt(step, who):
+def only_prompt(step: StepRecord | None, who: str) -> bool:
     """``who`` got nothing but its prompt from the stock server in this
     step (or there is no step to read: a recording session)."""
     outputs = getattr(step, "outputs", None)
@@ -479,18 +523,31 @@ def only_prompt(step, who):
 class Sweep:
     """Runs the cast blocks with one seed each."""
 
-    def __init__(self, s, level, seed, players=(MAGE, CLERIC, OTHER)):
+    s: Session
+    level: int
+    seed: int
+    players: list[str]
+    casts: int
+
+    def __init__(self, s: Session, level: int, seed: int, players: Sequence[str] = (MAGE, CLERIC, OTHER)) -> None:
         self.s = s
         self.level = level
         self.seed = seed
         self.players = list(players)
         self.casts = 0
 
-    def next_seed(self):
+    def next_seed(self) -> int:
         self.seed += 1
         return self.seed
 
-    def fresh_mob(self, extra=(), vnum=MOB, keyword=MOB_KW, level=None, purge=True):
+    def fresh_mob(
+        self,
+        extra: Sequence[str] = (),
+        vnum: int = MOB,
+        keyword: str = MOB_KW,
+        level: int | None = None,
+        purge: bool = True,
+    ) -> None:
         s = self.s
         if purge:
             s.cmd(IMP, "purge")
@@ -501,14 +558,14 @@ class Sweep:
             s.cmd(IMP, line)
         s.cmd(IMP, "restore %s" % keyword)
 
-    def remote_mob(self):
+    def remote_mob(self) -> None:
         s = self.s
         s.cmd(IMP, "goto %d" % REMOTE)
         s.cmd(IMP, "purge")
         s.cmd(IMP, "load mob %d" % REMOTE_MOB)
         s.cmd(IMP, "goto %d" % ARENA)
 
-    def run(self, who, line, caster):
+    def run(self, who: str, line: str, caster: str) -> None:
         s = self.s
         line = line.format(caster=caster)
         if who == "imp":
@@ -517,7 +574,8 @@ class Sweep:
             s.cmd(IMP, line)
             self.settle(IMP)
         elif who == "buff":
-            spell = re.match(r"cast '?([^']+?)'? \S+$", line).group(1)
+            # _buffs made the line, so it always matches; a None would raise AttributeError, as before.
+            spell = typing.cast("re.Match[str]", re.match(r"cast '?([^']+?)'? \S+$", line)).group(1)
             by = caster_for(spell, self.level) or IMP
             s.cmd(by, line)
             self.settle(by)
@@ -534,7 +592,7 @@ class Sweep:
         else:
             raise ValueError(who)
 
-    def settle(self, who):
+    def settle(self, who: str) -> None:
         """wait_out until ``who``'s own output is only its prompt. A tick's
         message (an affect wearing off, a fight round) ends a wait_out at
         the first prompt, while the lag may still run; the empty line then
@@ -545,7 +603,7 @@ class Sweep:
             if only_prompt(step, who):
                 return
 
-    def keepalive(self):
+    def keepalive(self) -> None:
         """Every mortal sends a line now and then: stock resets the idle
         timer on any input (comm.c 736-739), and twelve idle hours move a
         player to Limbo, thirty quit it (update.c 684-699)."""
@@ -554,7 +612,7 @@ class Sweep:
             for who in self.players:
                 self.s.wait_out(who)
 
-    def cast(self, caster, spell, cast, vnum=MOB, keyword=MOB_KW):
+    def cast(self, caster: str, spell: str, cast: Cast, vnum: int = MOB, keyword: str = MOB_KW) -> StepRecord:
         """One cast block; with ``until``, again with new seeds until the
         stock server shows the success text (at most TRIES times)."""
         for _ in range(TRIES if cast.until else 1):
@@ -562,14 +620,14 @@ class Sweep:
             if not cast.until or step is None or any(text in stock_text(step) for text in cast.until):
                 return step
         # Review round 2, minor 4: a give-up is visible in the report.
-        if hasattr(step, "note"):
-            step.note = "Task 13: GAVE UP after %d tries; stock never showed %s." % (
+        if hasattr(step, "note"):  # ty: ignore[possibly-unresolved-reference] the loop above runs at least once
+            step.note = "Task 13: GAVE UP after %d tries; stock never showed %s." % (  # ty: ignore[possibly-unresolved-reference] the loop above runs at least once
                 TRIES,
                 " or ".join(repr(text) for text in cast.until),
             )
-        return step
+        return step  # ty: ignore[possibly-unresolved-reference] the loop above runs at least once
 
-    def block(self, caster, spell, cast, vnum=MOB, keyword=MOB_KW):
+    def block(self, caster: str, spell: str, cast: Cast, vnum: int = MOB, keyword: str = MOB_KW) -> StepRecord:
         s = self.s
         self.keepalive()
         s.rngcheck()  # the draws since the last check: the previous block's tail
@@ -602,7 +660,7 @@ class Sweep:
             self.run(who, line, caster)
         return step
 
-    def stat(self, caster, cast, keyword=MOB_KW):
+    def stat(self, caster: str, cast: Cast, keyword: str = MOB_KW) -> None:
         """The state the cast left, which no message shows: each touched
         character's points, affects (type, modifier, duration, level and
         bits), and the object's values and affects (act_wiz.c do_mstat
@@ -617,12 +675,12 @@ class Sweep:
         if cast.obj:
             s.cmd(IMP, "stat obj %s" % cast.obj)
 
-    def spell(self, caster, spell):
+    def spell(self, caster: str, spell: str) -> None:
         for cast in casts(spell, self.level):
             self.cast(caster, spell, cast)
 
 
-def setup_players(s, level, seed, casters=(MAGE, CLERIC)):
+def setup_players(s: Session, level: int, seed: int, casters: Sequence[str] = (MAGE, CLERIC)) -> None:
     """The imp, the casters and the other player, all in Limbo at
     ``level`` with every skill at 100 and paging off."""
     s.make_imp(IMP)
@@ -666,7 +724,7 @@ TICK_TEXTS = (
 )
 
 
-def spread_save_level(level):
+def spread_save_level(level: int) -> int:
     """The level the spread's save is made at, for a plague a level-
     ``level`` caster cast: af.level = level * 3/4 (magic.c spell_plague),
     the spread's plague.level = af.level - 1, the save at plague.level - 2
@@ -674,7 +732,7 @@ def spread_save_level(level):
     return level * 3 // 4 - 1 - 2
 
 
-def tick_section(sweep):
+def tick_section(sweep: Sweep) -> None:
     """The plague and poison ticks (update.c char_update 740-806).
 
     The plague branch is an `if` and the poison tick its `else if`, so a
@@ -759,7 +817,7 @@ def tick_section(sweep):
     s.cmd(IMP, "restore room")
 
 
-def outdoor_section(sweep):
+def outdoor_section(sweep: Sweep) -> None:
     """Call lightning out of doors (magic.c spell_call_lightning: indoors
     it only says "You must be out of doors."), with a mob there."""
     s = sweep.s
@@ -787,7 +845,7 @@ def outdoor_section(sweep):
     s.cmd(IMP, "restore room")
 
 
-def concentration_section(sweep):
+def concentration_section(sweep: Sweep) -> None:
     """A spell known at 40%: some casts fail ("You lost your
     concentration.", half the mana) and check_improve draws (magic.c
     do_cast 538-545, skills.c check_improve 908)."""
@@ -798,7 +856,7 @@ def concentration_section(sweep):
     s.cmd(IMP, "set skill %s 'magic missile' 100" % MAGE)
 
 
-def fight_section(sweep):
+def fight_section(sweep: Sweep) -> None:
     """Casts in a fight the mob started (so the caster has no lag of its
     own): an offensive spell and curse with no target go at the opponent
     (magic.c do_cast 363-370 and 456-466), and a spell whose minimum
@@ -817,7 +875,7 @@ def fight_section(sweep):
 IMMUNE_SPELLS = ("charm person", "magic missile", "cause light", "sleep")
 
 
-def immune_section(sweep):
+def immune_section(sweep: Sweep) -> None:
     """Casts at mud school's monster: charm person meets IMM_CHARM
     (magic.c spell_charm_person 1313), the damage spells meet VULN_MAGIC
     (handler.c check_immune 255), and gate and summon meet IMM_SUMMON."""
@@ -839,7 +897,7 @@ def immune_section(sweep):
     s.cmd(IMP, "purge")
 
 
-def imp_section(sweep):
+def imp_section(sweep: Sweep) -> None:
     """The spells no mortal class knows (every class level 53): change
     sex, general purpose, high explosive. The mage is advanced to 53 (an
     immortal) to cast them, so the imp stays free for `peace` (an imp's
@@ -852,7 +910,7 @@ def imp_section(sweep):
         sweep.spell(MAGE, spell)
 
 
-def spell_sweep(s, level, seed):
+def spell_sweep(s: Session, level: int, seed: int) -> Sweep:
     """Every spell a level-``level`` mage or cleric knows, in stock order,
     then the immune mob, casts in a fight, call lightning out of doors and
     failed casts. The scenario runs tick_section last (it lowers two

@@ -16,6 +16,13 @@ message shows, and the imp's save goes through d->original. Afterwards
 the scenario's last step (s.final) waits for every connection to close.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
 SEED = 2100
 IMP = "Harnessimp"
 REBOOTER = "Rebooter"
@@ -23,7 +30,7 @@ MORTAL = "Mortal"
 MONSTER = 3702  # school.are "the monster": AB (npc, sentinel)
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

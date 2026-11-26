@@ -21,10 +21,18 @@ Void" (limbo.are). It has no exits (no mob can wander out), it is
 NO_MOB (none wanders in), and no reset puts anything there.
 """
 
+from __future__ import annotations
+
 import pathlib
 import re
+from typing import TYPE_CHECKING, cast
 
 from tools.stock_c import run as stock_run
+
+if TYPE_CHECKING:
+    from collections.abc import Collection, Iterator
+
+    from tools.difftest.scenario import Session
 
 AREA_DIR = stock_run.BUILD / "area"
 SCRATCH_ROOM = 1
@@ -44,7 +52,22 @@ IMP_GEAR = ("banner", "vest", "sword", "shield")
 
 
 class Area:
-    def __init__(self, file):
+    file: str
+    rooms: list[int]
+    mobs: list[tuple[int, str]]
+    objs: list[tuple[int, str, bool, bool]]
+    mob_names: dict[int, str]
+    mob_nopurge: set[int]
+    obj_names: dict[int, str]
+    obj_types: dict[int, str]
+    shops: set[int]
+    room_mobs: dict[int, list[int]]
+    room_objs: dict[int, list[int]]
+    put_into: set[int]
+    room_eds: dict[int, list[str]]
+    obj_eds: dict[int, list[str]]
+
+    def __init__(self, file: str) -> None:
         self.file = file
         self.rooms = []  # vnums, in file order
         self.mobs = []  # (vnum, first keyword)
@@ -61,15 +84,15 @@ class Area:
         self.obj_eds = {}  # obj vnum -> extra-description keyword lists, file order
 
 
-def _sections(text):
+def _sections(text: str) -> Iterator[tuple[str, str]]:
     """(section name, body) for each #SECTION of an area file."""
     marks = list(re.finditer(r"^#([A-Z]+)\b", text, re.M))
     for i, mark in enumerate(marks):
         end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
-        yield mark.group(1), text[mark.end() : end]
+        yield cast("str", mark.group(1)), text[mark.end() : end]  # group 1 always takes part in the match
 
 
-def _entries(body):
+def _entries(body: str) -> Iterator[tuple[int, str]]:
     """(vnum, text after the vnum line) for each #<vnum> entry; #0 ends."""
     marks = list(re.finditer(r"^#(\d+)\s*$", body, re.M))
     for i, mark in enumerate(marks):
@@ -80,7 +103,7 @@ def _entries(body):
         yield vnum, body[mark.end() : end].lstrip("\n")
 
 
-def _strings(entry, n):
+def _strings(entry: str, n: int) -> tuple[list[str], str]:
     """The first n ~-terminated strings of an entry, and the rest."""
     out = []
     rest = entry
@@ -94,29 +117,32 @@ class _Reader:
     """Just enough of stock's fread_letter / fread_word / fread_string
     (db.c) to walk a room entry's blocks."""
 
-    def __init__(self, text):
+    text: str
+    at: int
+
+    def __init__(self, text: str) -> None:
         self.text = text
         self.at = 0
 
-    def _skip(self):
+    def _skip(self) -> None:
         while self.at < len(self.text) and self.text[self.at].isspace():
             self.at += 1
 
-    def letter(self):
+    def letter(self) -> str:
         self._skip()
         if self.at >= len(self.text):
             return ""
         self.at += 1
         return self.text[self.at - 1]
 
-    def word(self):
+    def word(self) -> str:
         self._skip()
         start = self.at
         while self.at < len(self.text) and not self.text[self.at].isspace():
             self.at += 1
         return self.text[start : self.at]
 
-    def string(self):
+    def string(self) -> str:
         self._skip()
         end = self.text.index("~", self.at)
         value = self.text[self.at : end]
@@ -124,7 +150,7 @@ class _Reader:
         return value
 
 
-def _room_eds(entry):
+def _room_eds(entry: str) -> list[str]:
     """The 'E' blocks of a room entry (db.c load_rooms 944-1003): name~,
     description~, three numbers, then letters until 'S'. Each 'E' block
     is keyword~ description~."""
@@ -155,7 +181,7 @@ def _room_eds(entry):
             raise ValueError("room entry: unknown block %r" % letter)
 
 
-def _obj_eds(rest):
+def _obj_eds(rest: str) -> list[str]:
     """The 'E' blocks of an object entry, after its four strings (db2.c
     load_objects 452-525): the numeric lines, 'A' and 'F' lines, and
     'E' blocks of keyword~ description~."""
@@ -172,7 +198,7 @@ def _obj_eds(rest):
             reader.string()
 
 
-def ed_keyword(keywords, index):
+def ed_keyword(keywords: list[str], index: int) -> str:
     """A word that `look` resolves to extra description ``index`` of
     ``keywords`` (keyword lists in file order). Stock puts each 'E' block
     at the head of the list (db.c 983-984, db2.c 521-522), so
@@ -187,7 +213,7 @@ def ed_keyword(keywords, index):
     return words[0] if words else ""
 
 
-def look_arg(word):
+def look_arg(word: str) -> str:
     """The `look` argument that reaches keyword ``word``. do_look reads
     "<n>.<name>" with number_argument (interp.c 663-683), which splits at
     the FIRST dot, so a keyword with a dot in it ("4.picture", room 9501)
@@ -195,20 +221,20 @@ def look_arg(word):
     return "1." + word if "." in word else word
 
 
-def shadows(names, words):
+def shadows(names: str, words: Collection[str]) -> bool:
     """True when `look <word>` for one of ``words`` would pick a mob with
     these names before the room's text: get_char_room uses is_name, which
     matches a word as a prefix of a name (handler.c)."""
-    names = [n.lower() for n in names.split()]
+    names = [n.lower() for n in names.split()]  # ty: ignore[invalid-assignment] rebinds the str parameter to its word list; no runtime change
     return any(name.startswith(word.lower()) for word in words for name in names)
 
 
-def first_word(names):
+def first_word(names: str) -> str:
     words = names.split()
     return words[0] if words else ""
 
 
-def room_keyword(names):
+def room_keyword(names: str) -> str:
     """A keyword that picks this mob or object in a room: stock's old
     area files start many name lists with "oldstyle", which most of them
     share, so take the next word there."""
@@ -216,7 +242,7 @@ def room_keyword(names):
     return words[0] if words else first_word(names)
 
 
-def _resets(area, body):
+def _resets(area: Area, body: str) -> None:
     """db.c load_resets: a letter, if_flag, arg1, arg2, arg3 (and arg4)."""
     for line in body.splitlines():
         fields = line.split("*", 1)[0].split()
@@ -234,7 +260,7 @@ def _resets(area, body):
             area.put_into.add(arg3)
 
 
-def load_areas(area_dir=AREA_DIR):
+def load_areas(area_dir: pathlib.Path = AREA_DIR) -> list[Area]:
     """Every area in area.lst order, with its rooms, mobs and objects."""
     area_dir = pathlib.Path(area_dir)
     areas = []
@@ -284,12 +310,12 @@ def load_areas(area_dir=AREA_DIR):
     return areas
 
 
-def area_seed(index):
+def area_seed(index: int) -> int:
     """A fixed seed for each area, so a reseed re-aligns the RNG."""
     return 9000 + index
 
 
-def setup(s, seed):
+def setup(s: Session, seed: int) -> None:
     """The census imp: made the stock way, with holy light on."""
     s.make_imp(IMP)
     s.seed(seed)
@@ -297,7 +323,7 @@ def setup(s, seed):
     s.cmd(IMP, "holylight")
 
 
-def rooms(s, files):
+def rooms(s: Session, files: Collection[str]) -> None:
     """For each listed area: reseed, then every room in file order:
     goto, look, exits, stat room.
 
@@ -349,7 +375,7 @@ def rooms(s, files):
         s.rngcheck()
 
 
-def mobs(s, files):
+def mobs(s: Session, files: Collection[str]) -> None:
     """For each mob index of the listed areas, in the scratch room:
     reseed, load mob, rngcheck, stat mob, purge it by name (a plain purge spares
     ACT_NOPURGE mobs, act_wiz.c 2560-2564)."""
@@ -365,7 +391,7 @@ def mobs(s, files):
             s.cmd(IMP, "purge %s" % keyword)
 
 
-def objs(s, files):
+def objs(s: Session, files: Collection[str]) -> None:
     """For each object index of the listed areas, in the scratch room:
     reseed, load obj, rngcheck, stat obj, then clear it away. A takeable object
     goes to the imp's inventory (act_wiz.c do_oload), so the imp drops it
@@ -394,7 +420,7 @@ def objs(s, files):
 # room's) and `look <mob>` (show_char_to_char_1, its description).
 
 
-def strip_imp(s):
+def strip_imp(s: Session) -> None:
     """In the scratch room: the imp takes off its gear and drops it with
     its map, and a purge removes them, so it carries nothing."""
     s.cmd(IMP, "goto %d" % SCRATCH_ROOM)
@@ -404,7 +430,7 @@ def strip_imp(s):
     s.cmd(IMP, "purge")
 
 
-def room_descs(s, files):
+def room_descs(s: Session, files: Collection[str]) -> None:
     """For each listed area: reseed, then for each room with extra
     descriptions: goto, purge, and `look <keyword>` for each of them.
 
@@ -441,7 +467,7 @@ def room_descs(s, files):
         s.rngcheck()
 
 
-def obj_descs(s, files):
+def obj_descs(s: Session, files: Collection[str]) -> None:
     """For each listed area: reseed, then for each object index with extra
     descriptions, in the scratch room: load obj, `look <keyword>` for each
     extra description, then drop (if takeable) and purge, as objs()."""
@@ -464,7 +490,7 @@ def obj_descs(s, files):
         s.rngcheck()
 
 
-def mob_descs(s, files):
+def mob_descs(s: Session, files: Collection[str]) -> None:
     """For each listed area: reseed, then for each mob index, in the
     scratch room: load mob, `look <mob>` (its description, condition and
     equipment), purge it by name."""

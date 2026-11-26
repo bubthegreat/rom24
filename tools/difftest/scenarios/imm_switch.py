@@ -36,6 +36,13 @@ act_comm.c):
 Each section starts with its own seed and ends with an rngcheck.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
 SEED = 1900
 IMP = "Harnessimp"
 LOWGOD = "Lowgod"
@@ -46,11 +53,11 @@ MONSTER = 3702  # school.are "the monster": AB (npc, sentinel)
 WIMPY = 3703  # school.are "the wimpy monster": ABH
 
 
-def _section(s, n):
+def _section(s: Session, n: int) -> None:
     s.seed(SEED + n)
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

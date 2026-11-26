@@ -17,11 +17,43 @@ get_cost 2456-2459: cost * profit_buy / 100) and the buyer can see it, so
 Luxan, the venison at George's) or is ITEM_INVIS.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast, override
+
 from tools.difftest.scenarios import _census
+
+if TYPE_CHECKING:
+    import pathlib
+    from collections.abc import Collection, Mapping
 
 
 class Shop:
-    def __init__(self, keeper, area, buy_types, profit_buy, profit_sell, open_hour, close_hour):
+    keeper: int
+    area: str
+    buy_types: list[int]
+    profit_buy: int
+    profit_sell: int
+    open_hour: int
+    close_hour: int
+    room: int | None
+    wares: list[int]
+    sale_wares: list[int]
+    visible_wares: list[int]
+    prices: dict[int, int]
+    keyword: str
+    room_mobs: list[int]
+
+    def __init__(
+        self,
+        keeper: int,
+        area: str,
+        buy_types: list[int],
+        profit_buy: int,
+        profit_sell: int,
+        open_hour: int,
+        close_hour: int,
+    ) -> None:
         self.keeper = keeper
         self.area = area
         self.buy_types = buy_types  # nonzero item type numbers, in file order
@@ -37,7 +69,8 @@ class Shop:
         self.keyword = ""  # a word that finds the keeper in its room
         self.room_mobs = []  # every M reset of the keeper's room (mob vnums)
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         return "Shop(%d in %s)" % (self.keeper, self.room)
 
 
@@ -46,7 +79,13 @@ class ObjInfo:
     type, extra and wear flags, then the values, then level, weight and
     cost)."""
 
-    def __init__(self, names, item_type, extra, wear, cost):
+    names: str
+    item_type: str
+    extra: str
+    wear: str
+    cost: int
+
+    def __init__(self, names: str, item_type: str, extra: str, wear: str, cost: int) -> None:
         self.names = names
         self.item_type = item_type
         self.extra = extra
@@ -54,7 +93,7 @@ class ObjInfo:
         self.cost = cost
 
 
-def _flag_letters(field):
+def _flag_letters(field: str) -> str:
     """An area flag field as letters: stock reads letters or a number
     (db.c fread_flag)."""
     if field.lstrip("-").isdigit():
@@ -63,7 +102,7 @@ def _flag_letters(field):
     return field
 
 
-def load_objs(area_dir=_census.AREA_DIR):
+def load_objs(area_dir: pathlib.Path = _census.AREA_DIR) -> dict[int, ObjInfo]:
     """vnum -> ObjInfo for every object of the areas in area.lst."""
     out = {}
     for name in (area_dir / "area.lst").read_text().split():
@@ -86,15 +125,15 @@ ITEM_INVIS = "F"  # merc.h ITEM_INVIS (F)
 ITEM_NODROP = "H"  # merc.h ITEM_NODROP (H)
 
 
-def _names(entry_names):
+def _names(entry_names: str) -> list[str]:
     return [w for w in entry_names.split() if w.lower() != "oldstyle"]
 
 
-def load_shops(area_dir=_census.AREA_DIR):
+def load_shops(area_dir: pathlib.Path = _census.AREA_DIR) -> tuple[list[Shop], dict[int, str]]:
     """Every shop, in area.lst and file order, with its room and wares;
     and the object names (vnum -> keyword list) of the whole world."""
     areas = _census.load_areas(area_dir)
-    mob_names, obj_names = {}, {}
+    mob_names, obj_names = cast("dict[int, str]", {}), cast("dict[int, str]", {})  # empty literals, typed for ty
     for area in areas:
         mob_names.update(area.mob_names)
         obj_names.update(area.obj_names)
@@ -148,12 +187,14 @@ def load_shops(area_dir=_census.AREA_DIR):
     return shops, obj_names
 
 
-def is_name(word, obj_names, vnum):
+def is_name(word: str, obj_names: Mapping[int, str], vnum: int) -> bool:
     """Stock is_name for one word: a prefix of one of the names, any case."""
     return any(name.lower().startswith(word.lower()) for name in _names(obj_names.get(vnum, "")))
 
 
-def _nth(word, vnum, carrying, obj_names, skip_twins):
+def _nth(
+    word: str, vnum: int, carrying: Collection[int], obj_names: Mapping[int, str], skip_twins: bool
+) -> int | None:
     """The N of "N.word" that finds vnum in carrying, or None."""
     count, prev = 0, None
     for other in carrying:
@@ -167,7 +208,9 @@ def _nth(word, vnum, carrying, obj_names, skip_twins):
     return None
 
 
-def object_keyword(obj_names, vnum, carrying, skip_twins=False):
+def object_keyword(
+    obj_names: Mapping[int, str], vnum: int, carrying: Collection[int], skip_twins: bool = False
+) -> str:
     """The argument that makes stock's lookup find object ``vnum`` in
     ``carrying``: a list of vnums, newest first (obj_to_char puts each new
     object at the head, so a keeper carries its G wares in the reverse of

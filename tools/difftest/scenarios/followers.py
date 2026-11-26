@@ -43,6 +43,13 @@ Each section reseeds and ends with an rngcheck; every move and order is
 waited out.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
 IMP = "Harnessimp"
 LEADER = "Lodestar"
 FRIEND = "Friend"
@@ -55,18 +62,18 @@ START = 3001  # the Temple of Mota
 JANITOR_ROOM = 3014  # midgaard "Market Square": the janitor (3061) is reset at 3065 and wanders
 
 
-def run(s, who, line):
+def run(s: Session, who: str, line: str) -> None:
     s.cmd(who, line)
     if line.split(" ", 1)[0] in LAGS:
         s.wait_out(who)
 
 
-def everyone_waits(s):
+def everyone_waits(s: Session) -> None:
     for who in (LEADER, FRIEND, THIRD):
         s.wait_out(who)
 
 
-def section_follow(s):
+def section_follow(s: Session) -> None:
     s.seed(SEED + 1)
     for line in ("follow", "follow nobody", "follow self", "follow %s" % LEADER):
         run(s, LEADER, line)
@@ -90,7 +97,7 @@ def section_follow(s):
     s.rngcheck()
 
 
-def section_group(s):
+def section_group(s: Session) -> None:
     s.seed(SEED + 2)
     for line in (
         "group",
@@ -110,7 +117,7 @@ def section_group(s):
     s.rngcheck()
 
 
-def section_split(s):
+def section_split(s: Session) -> None:
     s.seed(SEED + 3)
     s.cmd(IMP, "set char %s gold 100" % LEADER)
     s.cmd(IMP, "set char %s silver 100" % LEADER)
@@ -141,7 +148,7 @@ def section_split(s):
     s.rngcheck()
 
 
-def section_pets(s):
+def section_pets(s: Session) -> None:
     s.seed(SEED + 4)
     for who in (LEADER, FRIEND, THIRD):
         s.cmd(IMP, "transfer %s %d" % (who, PET_SHOP))
@@ -207,7 +214,7 @@ def section_pets(s):
     s.rngcheck()
 
 
-def section_persist(s):
+def section_persist(s: Session) -> None:
     """The pet across save, quit and a new login (save.c fwrite_pet and
     fread_pet; comm.c nanny CON_READ_MOTD puts it in the room)."""
     s.seed(SEED + 7)
@@ -259,7 +266,7 @@ def section_persist(s):
     s.rngcheck()
 
 
-def section_charm_skip(s):
+def section_charm_skip(s: Session) -> None:
     s.seed(SEED + 9)
     s.cmd(IMP, "goto %d" % JANITOR_ROOM)
     s.cmd(IMP, "purge")
@@ -286,7 +293,7 @@ def section_charm_skip(s):
     s.cmd(IMP, "goto %d" % START)
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     for who in (LEADER, FRIEND, THIRD):
         s.login(who)

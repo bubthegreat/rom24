@@ -41,7 +41,16 @@ each fight. Stock line numbers are from .superpowers/ref/rom24b6/src.
   and once the mob.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from tools.difftest.scenarios import _fights as fx
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from tools.difftest.scenario import Answer, Session
 
 IMP = fx.IMP
 BRAWLO = fx.FIGHTER
@@ -54,7 +63,7 @@ MOB_HP = 6000
 MAX_ROUNDS = 25
 CAST_ROUNDS = 60  # a caster fight runs until stock shows a cast, at most this long
 SCHOOL_ARENA = 3728  # school.are "Arena"
-MAGE_ANSWERS = {r"Select a class": "mage", r"Your choice\?": "dagger"}
+MAGE_ANSWERS: dict[str, Answer] = {r"Select a class": "mage", r"Your choice\?": "dagger"}
 
 # What a cast by a spec_fun prints to its victim: the damage nouns of the
 # spells in special.c's lists (the cause spells' noun is "spell"), the
@@ -118,7 +127,7 @@ BEGGAR = (3065, "beggar")  # midgaard.are "the beggar", alignment 400
 VAGABOND = (3063, "vagabond")  # midgaard.are "the vagabond": OFF_KICK_DIRT
 
 
-def back(s, result=None):
+def back(s: Session, result: fx.Fight | None = None) -> None:
     """The warrior back in the arena, restored, with his gear (from his
     corpse after a death, from the floor after a disarm)."""
     s.cmd(IMP, "peace")
@@ -140,7 +149,16 @@ def back(s, result=None):
     s.rngcheck()
 
 
-def fight(s, arena, vnum, keyword, setup=TOUGH, start=True, rounds=MAX_ROUNDS, marks=()):
+def fight(
+    s: Session,
+    arena: fx.Arena,
+    vnum: int,
+    keyword: str,
+    setup: Sequence[str] = TOUGH,
+    start: bool = True,
+    rounds: int = MAX_ROUNDS,
+    marks: Sequence[str] = (),
+) -> fx.Fight:
     """The mob starts the fight (`force foe kill`): some casters are
     invisible (AFF_INVISIBLE), and the imp sees them with holylight but
     the warrior does not. With ``marks``, the fight ends as soon as stock
@@ -151,14 +169,14 @@ def fight(s, arena, vnum, keyword, setup=TOUGH, start=True, rounds=MAX_ROUNDS, m
     if start:
         result.add(s.cmd(IMP, "force %s kill %s" % (fx.FOE, BRAWLO)), (BRAWLO,))
 
-    def done(f):
+    def done(f: fx.Fight) -> bool:
         return f.over((BRAWLO,)) or any(f.has(BRAWLO, mark) for mark in marks)
 
     arena.rounds(rounds, result, until=done if marks else None)
     return result
 
 
-def charm(s, arena, target):
+def charm(s: Session, arena: fx.Arena, target: str) -> bool:
     """The imp charms ``target`` (magic.c spell_charm_person): seeded, up
     to four tries, each waited out. The target sleeps first: a failed try
     makes an awake victim attack (magic.c do_cast's retaliation), and
@@ -173,7 +191,7 @@ def charm(s, arena, target):
     return False
 
 
-def charm_section(s, arena):
+def charm_section(s: Session, arena: fx.Arena) -> None:
     """Casts by charmed characters (Task 14 fix round 1, I3).
 
     - The imp charms the clanless mortal mage: fight.c is_safe lets an
@@ -242,7 +260,7 @@ def charm_section(s, arena):
     s.cmd(MAGE, "quit")
 
 
-def elsewhere_section(s, arena):
+def elsewhere_section(s: Session, arena: fx.Arena) -> None:
     """violence_update's other branch (fight.c 80-83): a fighter whose
     victim is in another room stops fighting. The imp switches into the
     sorcerer in the middle of its fight and casts teleport on it (a
@@ -285,7 +303,7 @@ def elsewhere_section(s, arena):
     back(s, result)
 
 
-def guard_section(s, arena):
+def guard_section(s: Session, arena: fx.Arena) -> None:
     for crime, (vnum, keyword) in (("killer", GUARD), ("thief", GUARD), ("killer", HASSAN), ("thief", HASSAN)):
         # do_flag toggles a flag named with no sign (flags.c 43-245).
         s.cmd(IMP, "flag char %s plr %s" % (BRAWLO, crime))
@@ -311,7 +329,7 @@ def guard_section(s, arena):
     s.cmd(IMP, "set char %s align 0" % BRAWLO)
 
 
-def nasty_section(s, arena):
+def nasty_section(s: Session, arena: fx.Arena) -> None:
     """The thief is armed in mud school's arena while the warrior waits in
     Limbo, so its first act is the backstab."""
     s.cmd(IMP, "advance %s 35" % BRAWLO)
@@ -343,7 +361,7 @@ def nasty_section(s, arena):
     s.cmd(IMP, "transfer %s" % BRAWLO)
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(BRAWLO)
     s.login(MAGE, answers=MAGE_ANSWERS)

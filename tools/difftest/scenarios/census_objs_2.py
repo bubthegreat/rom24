@@ -4,7 +4,14 @@ Every object index of these stock areas, one at a time in the scratch room,
 with a reseed (the vnum) before each load (_census.objs).
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from tools.difftest.scenarios import _census
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
 
 AREAS = [
     "hood.are",
@@ -33,6 +40,6 @@ AREAS = [
 ]
 
 
-def steps(s):
+def steps(s: Session) -> None:
     _census.setup(s, 212)
     _census.objs(s, AREAS)

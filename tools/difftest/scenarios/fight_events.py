@@ -56,7 +56,16 @@ Stock line numbers are from .superpowers/ref/rom24b6/src.
   hour each one draws number_percent() < 5.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from tools.difftest.scenarios import _fights as fx
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from tools.difftest.scenario import Session
 
 IMP = fx.IMP
 BRAWLO = fx.FIGHTER
@@ -93,12 +102,12 @@ DAGGER = (3020, "dagger")
 HOMEBODIES = ("drunk", "beggar", "cat", "crier", "sparrow", "duck", "swan", "secretary")
 
 
-def rounds_until(arena, max_rounds, fight, *markers):
+def rounds_until(arena: fx.Arena, max_rounds: int, fight: fx.Fight, *markers: str) -> fx.Fight:
     """Combat rounds until stock shows one of ``markers`` to either mortal."""
     return arena.rounds(max_rounds, fight, until=lambda f: any(f.has(w, m) for w in BOTH for m in markers))
 
 
-def idle(s, ticks, players=BOTH):
+def idle(s: Session, ticks: int, players: Sequence[str] = BOTH) -> None:
     """Let ``ticks`` game hours pass (240 passes each), an rngcheck every
     24 passes. Each mortal sends an empty line once an hour: stock resets
     the idle timer only on input (comm.c 736-738), and twelve idle hours
@@ -112,7 +121,7 @@ def idle(s, ticks, players=BOTH):
                     s.wait_out(who)
 
 
-def recover(s, who, fight, weapon="sword"):
+def recover(s: Session, who: str, fight: fx.Fight, weapon: str = "sword") -> None:
     """After a death or a disarm: the mortal back in the arena with his
     gear from the corpse worn again, and his weapon picked up and
     wielded. Call it after settle (which brings him back)."""
@@ -128,7 +137,7 @@ def recover(s, who, fight, weapon="sword"):
         s.cmd(who, "wield %s" % weapon)
 
 
-def settle(s, room=fx.ARENA):
+def settle(s: Session, room: int = fx.ARENA) -> None:
     """End every fight, bring both mortals to ``room``, restore them, and
     compare their state."""
     s.cmd(IMP, "peace")
@@ -141,7 +150,7 @@ def settle(s, room=fx.ARENA):
         s.cmd(IMP, "stat char %s" % who)
 
 
-def aggr_section(s, arena):
+def aggr_section(s: Session, arena: fx.Arena) -> None:
     s.cmd(PARDNER, "follow %s" % BRAWLO)
     s.cmd(BRAWLO, "group %s" % PARDNER)
     for who in BOTH:
@@ -169,7 +178,7 @@ def aggr_section(s, arena):
     s.cmd(IMP, "goto %d" % fx.ARENA)
 
 
-def group_section(s, arena):
+def group_section(s: Session, arena: fx.Arena) -> None:
     for who in BOTH:
         s.cmd(IMP, "advance %s 10" % who)
         s.cmd(IMP, "set skill %s all 75" % who)
@@ -215,7 +224,7 @@ def group_section(s, arena):
     s.cmd(PARDNER, "inventory")
 
 
-def assist_section(s, arena):
+def assist_section(s: Session, arena: fx.Arena) -> None:
     """Mobs that join a fight (fight.c check_assist 98-181): a second
     alley cat (ASSIST_RACE), a second cityguard (ASSIST_VNUM), each with
     number_bits(1) and a target drawn among the group; and the mayor
@@ -244,7 +253,7 @@ def assist_section(s, arena):
     s.cmd(IMP, "purge")
 
 
-def flee_section(s, arena):
+def flee_section(s: Session, arena: fx.Arena) -> None:
     # Brawlo flees the cityguard on his own (wimpy is a fifth of his hit points).
     s.cmd(BRAWLO, "wimpy")
     s.seed(arena.next_seed())
@@ -306,7 +315,7 @@ def flee_section(s, arena):
     s.cmd(BRAWLO, "wield sword")
 
 
-def linkdead_section(s, arena):
+def linkdead_section(s: Session, arena: fx.Arena) -> None:
     # The knight, so that its blows land on the level-40 thief: the
     # recall roll comes only with damage (fight.c damage 803-804, 953-960).
     s.seed(arena.next_seed())
@@ -330,7 +339,7 @@ def linkdead_section(s, arena):
     s.cmd(IMP, "purge")
 
 
-def positions_section(s, arena):
+def positions_section(s: Session, arena: fx.Arena) -> None:
     """Low hit points against the beggar: stop at stunned, then at
     incapacitated or mortally wounded, and let the ticks run."""
     s.cmd(PARDNER, "follow self")
@@ -365,7 +374,7 @@ def positions_section(s, arena):
         s.cmd(IMP, "purge")
 
 
-def death_section(s, arena):
+def death_section(s: Session, arena: fx.Arena) -> None:
     s.cmd(IMP, "advance %s 5" % BRAWLO)
     s.cmd(IMP, "restore %s" % BRAWLO)
     s.cmd(IMP, "stat char %s" % BRAWLO)
@@ -418,7 +427,7 @@ def death_section(s, arena):
     s.cmd(IMP, "purge")
 
 
-def wander_section(s, arena):
+def wander_section(s: Session, arena: fx.Arena) -> None:
     s.seed(arena.next_seed())
     s.cmd(IMP, "goto %d" % VOID)
     for keyword in HOMEBODIES:
@@ -430,7 +439,7 @@ def wander_section(s, arena):
     s.cmd(IMP, "goto %d" % fx.ARENA)
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(BRAWLO)
     s.login(PARDNER, answers=fx.THIEF_ANSWERS)

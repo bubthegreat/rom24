@@ -35,6 +35,13 @@ and number_range against Victim's coins). Each mob is flagged sentinel so
 it stays (mobile_update's wander would take it away).
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
 IMP = "Harnessimp"
 OWNER = "Owner"
 VICTIM = "Victim"
@@ -45,17 +52,17 @@ GROCER = 3010
 PULSE_TICK = 240
 
 
-def keepalive(s):
+def keepalive(s: Session) -> None:
     for who in (OWNER, VICTIM):
         s.wait_out(who)
 
 
-def timed(s, vnum, keyword, timer=2):
+def timed(s: Session, vnum: int, keyword: str, timer: int = 2) -> None:
     s.cmd(IMP, "load obj %d" % vnum)
     s.cmd(IMP, "set obj %s timer %d" % (keyword, timer))
 
 
-def section_decay(s):
+def section_decay(s: Session) -> None:
     s.seed(SEED + 1)
     s.cmd(IMP, "goto %d" % LIMBO)
     # Carried by Owner (first: do_put finds a bag on the floor before the
@@ -147,7 +154,7 @@ def section_decay(s):
     s.cmd(IMP, "purge")
 
 
-def section_janitor(s):
+def section_janitor(s: Session) -> None:
     s.seed(SEED + 2)
     s.cmd(IMP, "transfer %s 3001" % OWNER)  # out of the way of the mobs
     s.cmd(IMP, "load obj 3135")  # a fountain: not takeable
@@ -164,7 +171,7 @@ def section_janitor(s):
     s.cmd(IMP, "purge")
 
 
-def section_fido(s):
+def section_fido(s: Session) -> None:
     s.seed(SEED + 3)
     s.cmd(IMP, "load mob 3065")  # the beggar
     s.cmd(IMP, "load obj 3011")
@@ -180,7 +187,7 @@ def section_fido(s):
     s.cmd(IMP, "purge")
 
 
-def section_thief(s):
+def section_thief(s: Session) -> None:
     s.seed(SEED + 4)
     s.cmd(IMP, "set char %s gold 1000" % VICTIM)
     s.cmd(IMP, "set char %s silver 1000" % VICTIM)
@@ -205,7 +212,7 @@ def section_thief(s):
     s.cmd(IMP, "purge")
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(OWNER)
     s.login(VICTIM)

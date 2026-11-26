@@ -6,7 +6,14 @@ create_mobile and create_object) plus the imp's creation and login. A
 count that differs means boot draws differently.
 """
 
+from __future__ import annotations
 
-def steps(s):
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
+
+def steps(s: Session) -> None:
     s.make_imp("Harnessimp")
     s.rngcheck()

@@ -47,53 +47,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/areas/*/tests/**" = ["ANN"]
 # Legacy list (wave 7): the same files as the [[tool.ty.overrides]]
 # include list below. It may only shrink. Never add a file here.
-"tools/difftest/scenarios/_census.py" = ["ANN"]
-"tools/difftest/scenarios/_fights.py" = ["ANN"]
-"tools/difftest/scenarios/_shops.py" = ["ANN"]
-"tools/difftest/scenarios/_spells.py" = ["ANN"]
-"tools/difftest/scenarios/_stock_text.py" = ["ANN"]
-"tools/difftest/scenarios/bans.py" = ["ANN"]
-"tools/difftest/scenarios/boot.py" = ["ANN"]
-"tools/difftest/scenarios/census_descs_mobs_1.py" = ["ANN"]
-"tools/difftest/scenarios/census_descs_mobs_2.py" = ["ANN"]
-"tools/difftest/scenarios/census_descs_objs.py" = ["ANN"]
-"tools/difftest/scenarios/census_descs_rooms.py" = ["ANN"]
-"tools/difftest/scenarios/census_mobs_1.py" = ["ANN"]
-"tools/difftest/scenarios/census_mobs_2.py" = ["ANN"]
-"tools/difftest/scenarios/census_objs_1.py" = ["ANN"]
-"tools/difftest/scenarios/census_objs_2.py" = ["ANN"]
-"tools/difftest/scenarios/census_rooms_01.py" = ["ANN"]
-"tools/difftest/scenarios/census_rooms_02.py" = ["ANN"]
-"tools/difftest/scenarios/census_rooms_03.py" = ["ANN"]
-"tools/difftest/scenarios/census_rooms_04.py" = ["ANN"]
-"tools/difftest/scenarios/census_rooms_05.py" = ["ANN"]
-"tools/difftest/scenarios/census_rooms_06.py" = ["ANN"]
-"tools/difftest/scenarios/census_rooms_07.py" = ["ANN"]
-"tools/difftest/scenarios/census_rooms_08.py" = ["ANN"]
-"tools/difftest/scenarios/census_rooms_09.py" = ["ANN"]
-"tools/difftest/scenarios/census_rooms_10.py" = ["ANN"]
-"tools/difftest/scenarios/communication.py" = ["ANN"]
-"tools/difftest/scenarios/connections.py" = ["ANN"]
-"tools/difftest/scenarios/creation.py" = ["ANN"]
-"tools/difftest/scenarios/decay.py" = ["ANN"]
-"tools/difftest/scenarios/doors_moves.py" = ["ANN"]
-"tools/difftest/scenarios/fight_events.py" = ["ANN"]
-"tools/difftest/scenarios/fight_specs.py" = ["ANN"]
-"tools/difftest/scenarios/fights_1.py" = ["ANN"]
-"tools/difftest/scenarios/fights_10.py" = ["ANN"]
-"tools/difftest/scenarios/fights_30.py" = ["ANN"]
-"tools/difftest/scenarios/fights_50.py" = ["ANN"]
-"tools/difftest/scenarios/followers.py" = ["ANN"]
-"tools/difftest/scenarios/help_keywords.py" = ["ANN"]
-"tools/difftest/scenarios/idle.py" = ["ANN"]
-"tools/difftest/scenarios/idle_mortal.py" = ["ANN"]
-"tools/difftest/scenarios/idle_reset.py" = ["ANN"]
-"tools/difftest/scenarios/imm_info.py" = ["ANN"]
-"tools/difftest/scenarios/imm_punish.py" = ["ANN"]
-"tools/difftest/scenarios/imm_reboot.py" = ["ANN"]
-"tools/difftest/scenarios/imm_server.py" = ["ANN"]
-"tools/difftest/scenarios/imm_switch.py" = ["ANN"]
-"tools/difftest/scenarios/imm_world.py" = ["ANN"]
 "tools/difftest/scenarios/login_paths.py" = ["ANN"]
 "tools/difftest/scenarios/mortal_more.py" = ["ANN"]
 "tools/difftest/scenarios/moves_more.py" = ["ANN"]
@@ -157,53 +110,6 @@ truthiness-test-of-none-union = "ignore"
 # Never add a file here.
 [[tool.ty.overrides]]
 include = [
-    "tools/difftest/scenarios/_census.py",
-    "tools/difftest/scenarios/_fights.py",
-    "tools/difftest/scenarios/_shops.py",
-    "tools/difftest/scenarios/_spells.py",
-    "tools/difftest/scenarios/_stock_text.py",
-    "tools/difftest/scenarios/bans.py",
-    "tools/difftest/scenarios/boot.py",
-    "tools/difftest/scenarios/census_descs_mobs_1.py",
-    "tools/difftest/scenarios/census_descs_mobs_2.py",
-    "tools/difftest/scenarios/census_descs_objs.py",
-    "tools/difftest/scenarios/census_descs_rooms.py",
-    "tools/difftest/scenarios/census_mobs_1.py",
-    "tools/difftest/scenarios/census_mobs_2.py",
-    "tools/difftest/scenarios/census_objs_1.py",
-    "tools/difftest/scenarios/census_objs_2.py",
-    "tools/difftest/scenarios/census_rooms_01.py",
-    "tools/difftest/scenarios/census_rooms_02.py",
-    "tools/difftest/scenarios/census_rooms_03.py",
-    "tools/difftest/scenarios/census_rooms_04.py",
-    "tools/difftest/scenarios/census_rooms_05.py",
-    "tools/difftest/scenarios/census_rooms_06.py",
-    "tools/difftest/scenarios/census_rooms_07.py",
-    "tools/difftest/scenarios/census_rooms_08.py",
-    "tools/difftest/scenarios/census_rooms_09.py",
-    "tools/difftest/scenarios/census_rooms_10.py",
-    "tools/difftest/scenarios/communication.py",
-    "tools/difftest/scenarios/connections.py",
-    "tools/difftest/scenarios/creation.py",
-    "tools/difftest/scenarios/decay.py",
-    "tools/difftest/scenarios/doors_moves.py",
-    "tools/difftest/scenarios/fight_events.py",
-    "tools/difftest/scenarios/fight_specs.py",
-    "tools/difftest/scenarios/fights_1.py",
-    "tools/difftest/scenarios/fights_10.py",
-    "tools/difftest/scenarios/fights_30.py",
-    "tools/difftest/scenarios/fights_50.py",
-    "tools/difftest/scenarios/followers.py",
-    "tools/difftest/scenarios/help_keywords.py",
-    "tools/difftest/scenarios/idle.py",
-    "tools/difftest/scenarios/idle_mortal.py",
-    "tools/difftest/scenarios/idle_reset.py",
-    "tools/difftest/scenarios/imm_info.py",
-    "tools/difftest/scenarios/imm_punish.py",
-    "tools/difftest/scenarios/imm_reboot.py",
-    "tools/difftest/scenarios/imm_server.py",
-    "tools/difftest/scenarios/imm_switch.py",
-    "tools/difftest/scenarios/imm_world.py",
     "tools/difftest/scenarios/login_paths.py",
     "tools/difftest/scenarios/mortal_more.py",
     "tools/difftest/scenarios/moves_more.py",

@@ -38,6 +38,13 @@ Sections (ban.c and comm.c):
 Each section reseeds and ends with an rngcheck.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
 SEED = 172000
 IMP = "Harnessimp"
 REGULAR = "Regulara"
@@ -47,17 +54,17 @@ HOST = "127.0.0.2"
 MIDDLE = "127.0.0.25"  # "0.0.2" only in the middle
 
 
-def _refused(s, name, label, source=HOST):
+def _refused(s: Session, name: str, label: str, source: str = HOST) -> None:
     s.login(name, source=source, closes=True, player=label)
 
 
-def _visit(s, name, source=HOST):
+def _visit(s: Session, name: str, source: str = HOST) -> None:
     """An old character from ``source`` gets in, looks, and quits."""
     s.login(name, source=source)
     s.cmd(name, "quit")
 
 
-def section_setup(s):
+def section_setup(s: Session) -> None:
     for who in (REGULAR, PERMITTED):
         s.login(who)
     s.seed(SEED)
@@ -73,7 +80,7 @@ def section_setup(s):
     s.rngcheck()
 
 
-def section_ban_all(s):
+def section_ban_all(s: Session) -> None:
     s.seed(SEED + 1)
     for site, name in (("127.0.0.2*", "127.0.0.2"), ("*0.0.2", "0.0.2"), ("*0.0.2*", "0.0.2")):
         s.cmd(IMP, "ban %s" % site)
@@ -85,7 +92,7 @@ def section_ban_all(s):
     s.rngcheck()
 
 
-def section_ruled_matches(s):
+def section_ruled_matches(s: Session) -> None:
     s.seed(SEED + 2)
     s.cmd(IMP, "wizlock")
     s.cmd(IMP, "ban %s" % HOST)
@@ -98,7 +105,7 @@ def section_ruled_matches(s):
     s.rngcheck()
 
 
-def section_newbies(s):
+def section_newbies(s: Session) -> None:
     s.seed(SEED + 3)
     s.cmd(IMP, "ban 127.0.0.2* newbies")
     s.cmd(IMP, "ban")
@@ -108,7 +115,7 @@ def section_newbies(s):
     s.rngcheck()
 
 
-def section_permit(s):
+def section_permit(s: Session) -> None:
     s.seed(SEED + 4)
     s.cmd(IMP, "ban *0.0.2 permit")
     s.cmd(IMP, "ban")
@@ -119,7 +126,7 @@ def section_permit(s):
     s.rngcheck()
 
 
-def section_permban(s):
+def section_permban(s: Session) -> None:
     s.seed(SEED + 5)
     s.cmd(IMP, "permban 127.0.0.2*")
     s.cmd(IMP, "ban *0.0.2 newbies")
@@ -147,7 +154,7 @@ def section_permban(s):
     s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     section_setup(s)
     section_ban_all(s)

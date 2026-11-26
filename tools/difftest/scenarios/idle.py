@@ -20,7 +20,16 @@ holds must be the same on both servers. Reseed per area, as the Task 9
 census does, with an rngcheck at the end of each area.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from tools.difftest.scenarios import _census
+
+if TYPE_CHECKING:
+    import pathlib
+
+    from tools.difftest.scenario import Session
 
 IMP = _census.IMP
 QUIET_ROOM = 3105
@@ -29,7 +38,7 @@ IDLE_CHECKS = 1000  # 1000 x (3 + 1) = 4000 passes
 IDLE_GAP = 3
 
 
-def mob_rooms(area_dir=_census.AREA_DIR):
+def mob_rooms(area_dir: pathlib.Path = _census.AREA_DIR) -> list[tuple[int, _census.Area, list[int]]]:
     """(area index, area, [room vnums with an 'M' reset]) in area.lst order."""
     areas = _census.load_areas(area_dir)
     filled = set()  # a reset may fill a room of another area
@@ -43,7 +52,7 @@ def mob_rooms(area_dir=_census.AREA_DIR):
     return out
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.cmd(IMP, "goto %d" % QUIET_ROOM)
     s.seed(IDLE_SEED)

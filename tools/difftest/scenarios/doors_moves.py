@@ -32,12 +32,19 @@ Each section reseeds and ends with an rngcheck. Every move and pick is
 waited out (WAIT_STATE: move_char 188, do_pick 755).
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Answer, Session
+
 IMP = "Harnessimp"
 WALKER = "Walker"
 DOORMAN = "Doorman"
 WATCHER = "Onlooka"
 SEED = 153000
-DOORMAN_ANSWERS = {r"Select a class": "thief", r"Your choice\?": "dagger"}
+DOORMAN_ANSWERS: dict[str, Answer] = {r"Select a class": "thief", r"Your choice\?": "dagger"}
 LAGS = ("north", "south", "east", "west", "up", "down", "pick", "recall", "/")
 
 HQ = 3110  # Cityguard Head Quarters: east door (no key) to 3111, west door (key 3120, locked) to 3142
@@ -157,17 +164,17 @@ WATER = (3049, "south")  # city -> water_noswim (3203, the river)
 AIR = (3005, "up")  # city -> air (3057)
 
 
-def run(s, who, line):
+def run(s: Session, who: str, line: str) -> None:
     s.cmd(who, line)
     if line.split(" ", 1)[0] in LAGS:
         s.wait_out(who)
 
 
-def put(s, who, room):
+def put(s: Session, who: str, room: int) -> None:
     s.cmd(IMP, "transfer %s %d" % (who, room))
 
 
-def section_doors(s):
+def section_doors(s: Session) -> None:
     s.seed(SEED + 1)
     put(s, WALKER, HQ)
     put(s, DOORMAN, HQ)
@@ -281,7 +288,7 @@ def section_doors(s):
     s.rngcheck()
 
 
-def move_check(s, room, direction, sector_minus_one=False):
+def move_check(s: Session, room: int, direction: str, sector_minus_one: bool = False) -> None:
     put(s, WALKER, room)
     s.cmd(IMP, "restore %s" % WALKER)
     run(s, WALKER, direction)
@@ -290,7 +297,7 @@ def move_check(s, room, direction, sector_minus_one=False):
     s.cmd(WALKER, "report", label="%s: report (sector -1)" % WALKER if sector_minus_one else None)
 
 
-def section_moves(s):
+def section_moves(s: Session) -> None:
     s.seed(SEED + 5)
     s.cmd(IMP, "set char %s move 200" % WALKER)
     for n, (room, direction) in enumerate(SECTOR_MOVES):
@@ -357,7 +364,7 @@ def section_moves(s):
     s.rngcheck()
 
 
-def section_recall(s):
+def section_recall(s: Session) -> None:
     s.seed(SEED + 8)
     s.cmd(IMP, "set char %s move 200" % WALKER)
     put(s, WALKER, 3120)
@@ -378,7 +385,7 @@ def section_recall(s):
     s.rngcheck()
 
 
-def portal(s, v0, v1, v2, v3, v4=0):
+def portal(s: Session, v0: int, v1: int, v2: int, v3: int, v4: int = 0) -> None:
     """A shimmering gate (limbo.are 25) in the imp's room, with its values
     set: charges, exit flags, gate flags, destination, key."""
     s.cmd(IMP, "load obj 25")
@@ -386,7 +393,7 @@ def portal(s, v0, v1, v2, v3, v4=0):
         s.cmd(IMP, "set obj gate v%d %d" % (n, value))
 
 
-def section_portals(s):
+def section_portals(s: Session) -> None:
     """act_enter.c do_enter (64-214) and the portal branches of do_open,
     do_close, do_lock, do_unlock and do_pick (act_move.c)."""
     s.seed(SEED + 9)
@@ -480,7 +487,7 @@ def section_portals(s):
     s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(WALKER)
     s.login(DOORMAN, answers=DOORMAN_ANSWERS)

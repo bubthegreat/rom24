@@ -42,7 +42,14 @@ out lag"). Stock has no mset or sset in its command table: it reaches
 them through `set char` and `set skill` (act_wiz.c do_set).
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from tools.difftest.scenarios import _census
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
 
 IMP = _census.IMP
 MORTAL = "Idler"
@@ -64,7 +71,7 @@ WIMPY = 3705  # school.are "the wimpy aggressive monster", level 1, sentinel
 SPELLS = ["sanctuary", "bless", "haste", "'giant strength'", "armor"]
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(MORTAL)
     s.seed(SETUP_SEED)

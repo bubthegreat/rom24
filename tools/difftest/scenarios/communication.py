@@ -39,6 +39,13 @@ sentinel prompt, so its own lines go with ``s.send`` while it is AFK.
 Each section reseeds (Diff Protocol step 1) and ends with an rngcheck.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Answer, Session
+
 SEED = 1220
 IMP = "Harnessimp"
 TALKER = "Talker"
@@ -46,7 +53,7 @@ HEARER = "Hearer"
 NEARBY = "Nearby"
 FARER = "Farer"
 
-CLASSES = {
+CLASSES: dict[str, dict[str, Answer]] = {
     HEARER: {r"Select a class": "mage", r"Your choice\?": "dagger"},
     NEARBY: {r"Select a class": "cleric", r"Your choice\?": "mace"},
     FARER: {r"Select a class": "thief", r"Your choice\?": "dagger"},
@@ -54,11 +61,11 @@ CLASSES = {
 CHANNELS = ("gossip", "auction", "music", "question", "answer", "quote", "grats")
 
 
-def _section(s, number):
+def _section(s: Session, number: int) -> None:
     s.seed(SEED + number)
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

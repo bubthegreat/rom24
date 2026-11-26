@@ -35,6 +35,16 @@ a mob cannot wander out of the arena or flee from it (fight.c do_flee
 player lands in the temple.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Sequence
+
+    from tools.difftest.report import StepRecord
+    from tools.difftest.scenario import Answer, Session
+
 IMP = "Harnessimp"
 FIGHTER = "Brawlo"
 PARTNER = "Pardner"
@@ -43,7 +53,7 @@ ARENA = 2  # limbo.are "Limbo"
 TEMPLE = 3001  # midgaard.are "The Temple Of Mota" (ROOM_NO_MOB, LAW)
 ROUND = 12  # merc.h PULSE_VIOLENCE
 
-THIEF_ANSWERS = {r"Select a class": "thief", r"Your choice\?": "dagger"}
+THIEF_ANSWERS: dict[str, Answer] = {r"Select a class": "thief", r"Your choice\?": "dagger"}
 
 DIED = "You have been KILLED!!"
 FLED = "You flee from combat!"
@@ -52,7 +62,7 @@ MOB_DIED = "is DEAD!!"
 MOB_FLED = "has fled!"
 
 
-def stock_text(step, who):
+def stock_text(step: StepRecord | None, who: str) -> str:
     """What stock sent ``who`` in a step ("" for none)."""
     return step.outputs.get(who, {}).get("stock", "") if step is not None else ""
 
@@ -60,17 +70,19 @@ def stock_text(step, who):
 class Fight:
     """One fight's outcome, read from stock's transcript."""
 
-    def __init__(self):
+    text: dict[str, str]
+
+    def __init__(self) -> None:
         self.text = {}  # player -> stock text over the fight
 
-    def add(self, step, players):
+    def add(self, step: StepRecord | None, players: Sequence[str]) -> None:
         for who in players:
             self.text[who] = self.text.get(who, "") + stock_text(step, who)
 
-    def has(self, who, marker):
+    def has(self, who: str, marker: str) -> bool:
         return marker in self.text.get(who, "")
 
-    def over(self, players):
+    def over(self, players: Sequence[str]) -> bool:
         for who in players:
             text = self.text.get(who, "")
             if DIED in text or FLED in text or MOB_DIED in text or MOB_FLED in text:
@@ -81,18 +93,26 @@ class Fight:
 class Arena:
     """Runs fights with one seed each."""
 
-    def __init__(self, s, seed, players=(FIGHTER,)):
+    s: Session
+    seed: int
+    players: list[str]
+    weapon: str | None
+    wield: list[str]
+
+    def __init__(self, s: Session, seed: int, players: Sequence[str] = (FIGHTER,)) -> None:
         self.s = s
         self.seed = seed
         self.players = list(players)
         self.weapon = None  # the fighter's weapon keyword (picked up after a disarm)
         self.wield = []  # the fighter's lines that wield it again
 
-    def next_seed(self):
+    def next_seed(self) -> int:
         self.seed += 1
         return self.seed
 
-    def load_foe(self, vnum, keyword, setup=(), fight=None):
+    def load_foe(
+        self, vnum: int, keyword: str, setup: Sequence[str] = (), fight: Fight | None = None
+    ) -> list[StepRecord]:
         """Load the mob in the imp's room and name it `foe`. ``setup`` are
         imp lines run after the rename ({foe} is the mob's name). Returns
         the steps; with ``fight``, their text goes into it too: an
@@ -109,7 +129,13 @@ class Arena:
                 fight.add(step, self.players)
         return steps
 
-    def rounds(self, max_rounds, fight=None, players=None, until=None):
+    def rounds(
+        self,
+        max_rounds: int,
+        fight: Fight | None = None,
+        players: Sequence[str] | None = None,
+        until: Callable[[Fight], bool] | None = None,
+    ) -> Fight:
         """Run combat rounds until stock shows a death or a flight (or
         ``until(fight)`` holds), or for ``max_rounds`` rounds. Each round
         ends with an rngcheck."""
@@ -124,7 +150,16 @@ class Arena:
                 break
         return fight
 
-    def fight(self, who, vnum, keyword, setup=(), max_rounds=40, start=None, loot=()):
+    def fight(
+        self,
+        who: str,
+        vnum: int,
+        keyword: str,
+        setup: Sequence[str] = (),
+        max_rounds: int = 40,
+        start: tuple[str, str] | None = None,
+        loot: Sequence[str] = (),
+    ) -> Fight:
         """One full fight block: seed, load, start, rounds, aftermath.
         ``start`` is a (player, line) pair that starts the fight (default
         `kill foe` by ``who``); ``loot`` the keywords of what the mob
@@ -146,7 +181,7 @@ class Arena:
         self.aftermath(fight, who, loot=loot)
         return fight
 
-    def aftermath(self, fight, who, loot=()):
+    def aftermath(self, fight: Fight, who: str, loot: Sequence[str] = ()) -> None:
         s = self.s
         s.cmd(IMP, "peace")
         s.rngcheck()
@@ -188,14 +223,14 @@ class Arena:
 # --- the level sweeps ------------------------------------------------------------
 
 
-def wields(vnum, keyword):
+def wields(vnum: int, keyword: str) -> list[str]:
     """Imp lines that give the foe a weapon and make it wield it."""
     return ["load obj %d" % vnum, "give %s {foe}" % keyword, "force {foe} wield %s" % keyword]
 
 
 # Ten mobs across levels and types: (vnum, keyword, imp setup lines, what
 # the mob carries). The levels, races and flags are stock's (area files).
-ROSTER = [
+ROSTER: list[tuple[int, str, list[str], tuple[str, ...]]] = [
     # school.are "the monster": level 1, school monster race, claw.
     (3702, "monster", [], ()),
     # midgaard.are "an alley cat": level 0, cat, OFF_BERSERK and ASSIST_RACE.
@@ -229,7 +264,7 @@ ROSTER = [
 # do_outfit's school gear (act_wiz.c 239-290: banner, vest, sword, shield).
 # Every weapon weighs at most 100: stock wear_obj (act_obj.c 1598-1602)
 # refuses one heavier than str_app[str].wield * 10, 160 for this warrior.
-ARMOR = {
+ARMOR: dict[int, list[tuple[int, str]]] = {
     1: [],
     # midgaard.are leather cap, pants, boots, gloves, sleeves.
     10: [(3061, "cap"), (3062, "pants"), (3063, "boots"), (3064, "gloves"), (3065, "sleeves")],
@@ -249,7 +284,7 @@ ARMOR = {
 # The weapons, each from the fight with its roster index on:
 # (first fight, vnum, keyword, two-handed). The weapon flags each one
 # brings to one_hit (fight.c 385-669) are in the comments.
-WEAPONS = {
+WEAPONS: dict[int, list[tuple[int, int | None, str, bool]]] = {
     1: [(0, None, "sword", False)],  # the school sword do_outfit wielded
     10: [(0, 3022, "long", False)],  # midgaard.are a long sword
     30: [
@@ -263,21 +298,27 @@ WEAPONS = {
         (6, 10419, "ice", True),  # tohell.are an ice spear: WEAPON_FROST, WEAPON_TWO_HANDS
     ],
 }
-SKILL = {1: None, 10: 75, 30: 100, 50: 100}  # `set skill <fighter> all N`; None keeps creation's
+SKILL: dict[int, int | None] = {1: None, 10: 75, 30: 100, 50: 100}  # `set skill <fighter> all N`; None keeps creation's
 
 
-def wield_lines(keyword, two_handed):
+def wield_lines(keyword: str, two_handed: bool) -> list[str]:
     """The fighter's lines that wield this weapon (a two-hander needs the
     shield off first: act_obj.c wear_obj)."""
     return (["remove shield"] if two_handed else []) + ["wield %s" % keyword]
 
 
-def give(s, vnum, keyword, who=FIGHTER):
+def give(s: Session, vnum: int, keyword: str, who: str = FIGHTER) -> None:
     s.cmd(IMP, "load obj %d" % vnum)
     s.cmd(IMP, "give %s %s" % (keyword, who))
 
 
-def level_sweep(s, level, seed, roster=ROSTER, max_rounds=60):
+def level_sweep(
+    s: Session,
+    level: int,
+    seed: int,
+    roster: Sequence[tuple[int, str, list[str], tuple[str, ...]]] = ROSTER,
+    max_rounds: int = 60,
+) -> None:
     """A level-``level`` warrior fights each mob of ``roster`` in turn."""
     s.make_imp(IMP)
     s.login(FIGHTER)

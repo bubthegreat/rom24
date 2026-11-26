@@ -26,7 +26,16 @@ temple (3001), where the imp waits. Then nothing but the imp's rngstat
 mobs and objects each room holds after the reset are compared.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from tools.difftest.scenarios import _census
+
+if TYPE_CHECKING:
+    import pathlib
+
+    from tools.difftest.scenario import Session
 
 IMP = _census.IMP
 MORTAL = "Autoquitter"
@@ -39,14 +48,14 @@ IDLE_GAP = 3
 WIZNET = ["on", "resets", "logins", "newbies", "links", "sites"]
 
 
-def midgaard_rooms(area_dir=_census.AREA_DIR):
+def midgaard_rooms(area_dir: pathlib.Path = _census.AREA_DIR) -> list[int]:
     for area in _census.load_areas(area_dir):
         if area.file == "midgaard.are":
             return list(area.rooms)
     return []
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.cmd(IMP, "holylight")
     for flag in WIZNET:

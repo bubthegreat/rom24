@@ -40,6 +40,17 @@ process_output's snoop), so the snoop text and "Your victim has left the
 game." are compared too.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.report import StepRecord
+    from tools.difftest.scenario import Answer, Session
+
+    # name, race, class, sex, alignment, weapon, customize answers, extra nanny answers
+    type Spec = tuple[str, str, str, str, str, str, list[str] | None, dict[str, Answer]]
+
 IMP = "Harnessimp"
 IMP_ROOM = 3001  # Midgaard's temple
 OUTDOORS = 3105  # Midgaard's Park Entrance: outdoors, so `weather` shows the sky
@@ -52,7 +63,7 @@ CODES_PROMPT = "prompt <%h/%Hhp %m/%Mm %v/%Vmv %xxp %Xtnl %gg %ssilver %aalign %
 
 # name, race, class, sex, alignment, weapon, customize answers (None: the
 # default skills), and extra nanny answers ({regex: line or [lines]}).
-CHARACTERS = [
+CHARACTERS: list[Spec] = [
     ("Humage", "human", "mage", "m", "g", "dagger", None, {}),
     ("Elfmage", "elf", "mage", "f", "n", "sword", ["add combat", "add weaponsmaster", "done"], {}),
     ("Dwarfmage", "dwarf", "mage", "m", "e", "dagger", None, {}),
@@ -149,7 +160,15 @@ KEPT_ALIAS = ("ii", "inventory")  # kept across the save (save.c fwrite_char "Al
 KEPT_TOGGLE = "autoexit"  # off for a new character (comm.c CON_READ_MOTD); left on
 
 
-def creation_answers(race, guild, sex, align, weapon, custom, extra):
+def creation_answers(
+    race: str,
+    guild: str,
+    sex: str,
+    align: str,
+    weapon: str,
+    custom: list[str] | None,
+    extra: dict[str, Answer],
+) -> dict[str, Answer]:
     """The nanny answers for one character. ``extra`` comes first, so a
     list there (a refused answer first) wins over the plain answer."""
     answers = dict(extra)
@@ -169,7 +188,7 @@ def creation_answers(race, guild, sex, align, weapon, custom, extra):
 SAVE_WAIT = 48  # do_save: WAIT_STATE(ch, 4 * PULSE_VIOLENCE) (act_comm.c 1456)
 
 
-def wait_out(s, who, wait):
+def wait_out(s: Session, who: str, wait: int) -> int:
     """``s.wait_out`` until the wait is over. Other output (a weather
     line at a tick, a mob) can bring a prompt before the empty line has
     run, and that ends the step early. Another empty line while the first
@@ -183,7 +202,7 @@ def wait_out(s, who, wait):
     return ran
 
 
-def cmd_paged(s, who, line):
+def cmd_paged(s: Session, who: str, line: str) -> StepRecord:
     """A command whose text may be paged: empty lines page through it
     (stock comm.c show_string: an empty line shows the next page)."""
     step = s.cmd(who, line)
@@ -194,7 +213,7 @@ def cmd_paged(s, who, line):
     return step
 
 
-def info_commands(s, who):
+def info_commands(s: Session, who: str) -> None:
     """The brief's information commands, in order."""
     for line in ("score", "inventory", "equipment"):
         s.cmd(who, line)
@@ -232,7 +251,7 @@ def info_commands(s, who):
     s.cmd(who, "autolist")
 
 
-def character(s, index, spec):
+def character(s: Session, index: int, spec: Spec) -> None:
     name, race, guild, sex, align, weapon, custom, extra = spec
     s.seed(SEED_BASE + index)
     s.login(name, answers=creation_answers(race, guild, sex, align, weapon, custom, extra))
@@ -258,7 +277,7 @@ def character(s, index, spec):
     s.rngcheck()
 
 
-def steps(s, characters=None):
+def steps(s: Session, characters: list[Spec] | None = None) -> None:
     s.make_imp(IMP)
     s.cmd(IMP, "goto %d" % IMP_ROOM)
     for index, spec in enumerate(CHARACTERS if characters is None else characters):
