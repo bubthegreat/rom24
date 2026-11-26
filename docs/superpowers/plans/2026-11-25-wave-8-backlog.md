@@ -218,3 +218,18 @@ Items left open at the end of wave 7 (`docs/superpowers/plans/2026-11-24-wave-7-
 - **do_at logs nothing when the command left the character in no room** (final fix wave B2; `src/packs/core/commands/do_doat.py:50-51`).
   - Stock do_at's second char_from_room (act_wiz.c 906) logs "Char_from_room: NULL." for a character the command left in no room. The port skips the get with no log line. Only the log differs.
   - Fix sketch: log stock's bug line in an `else` of the `ch.in_room is not None` test, with a caplog test. Size: 2 lines plus a test.
+- **A file-level `# ruff: noqa` hides a whole file from the strict gate** (final fix wave re-review; `tests/tools/test_typing_ratchet.py` test_every_file_is_strict and test_every_suppression_has_a_reason; pre-existing since Task 1).
+  - An unannotated file whose first line is `# ruff: noqa` passes all 12 ratchet tests and CI's `ruff check src tools --select ANN`. ruff obeys the comment even with `--isolated`. The suppression-reason test's noqa pattern needs a colon and a code with digits, so it misses the bare form.
+  - Fix sketch: in test_every_suppression_has_a_reason (or a new test), fail on any `# ruff: noqa` line with no code list in src and tools. Size: 3 lines plus a planted-file test.
+- **`extend-per-file-ignores` would let CI's ruff step pass a non-strict file** (final fix wave re-review; `tests/tools/test_typing_ratchet.py` test_pinned_ruff_ann).
+  - `[tool.ruff.lint.extend-per-file-ignores] "tools/**" = ["ANN"]` passes CI's ruff command and all 12 ratchet tests. The local test_every_file_is_strict still fails on such a file, because it runs ruff with `--isolated`.
+  - Fix sketch: pin that `extend-per-file-ignores` is absent (or empty) in test_pinned_ruff_ann. Size: 2 lines.
+- **A ty config warning makes test_every_file_is_strict error with a ValueError** (final fix wave re-review; `tools/typing_ratchet.py:121` `_repo_relative`).
+  - A diagnostic in the temporary ty.toml (for example a renamed rule) has a path outside the repo, so `_repo_relative` raises ValueError. The test still fails, but the message does not say why.
+  - Fix sketch: report a path outside the repo as-is instead of raising. Size: 3 lines plus a test.
+- **Small leftovers from the final fix wave** (final fix wave re-review).
+  - `src/packs/core/commands/do_clone.py:105` and `tests/gameplay/test_wave7_null_room_clone.py:3` cite act_wiz.c 2419; `char_to_room(clone,ch->in_room);` is at 2420.
+  - `tests/gameplay/test_wave7_null_room_at.py:19` and `test_wave7_null_room_clone.py:18` import `from tests.gameplay.helpers`; the house style is `from helpers import` (two names load helpers twice).
+  - `src/rom24/fight.py:348-353, 458-464` and the wield backlog entry name only spell items (potions, pills, scrolls); a wielded drink container or fountain holds a liquid name in value[2] and hits the same TypeError.
+  - `tools/stock_audit/audit_tables.py` tuple splits in diff_skills, diff_skill_order, diff_groups, diff_cmds and diff_specs have no committed test (a one-time output compare proved them).
+  - This file's C5 entry cites `telnet.py:333`; at 1c0e98f the line is :340. The D6 line cites handler_npc.py:110 and handler_item.py:489; they are :115 and :490.
