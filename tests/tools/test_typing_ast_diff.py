@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import ast
+import subprocess
 
 import pytest
 
+from tools import typing_ast_diff
 from tools.typing_ast_diff import runtime_changed, strip
 
 SAME = [
@@ -150,3 +152,23 @@ def test_other_typing_constructs_are_dropped() -> None:
         "x = typing.cast(int, 1)\n"
     )
     assert runtime_changed(old, new) is False
+
+
+def test_working_tree_mode_reports_an_untracked_file(tmp_path, monkeypatch, capsys) -> None:
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "kept.py").write_text("x = 1\n")
+    git("init", "-q")
+    git("add", "src/kept.py")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "base")
+    (tmp_path / "src" / "new.py").write_text("y = 2\n")
+    (tmp_path / "src" / "ignored.py").write_text("z = 3\n")
+    (tmp_path / ".gitignore").write_text("src/ignored.py\n")
+    monkeypatch.setattr(typing_ast_diff, "REPO", tmp_path)
+
+    assert typing_ast_diff.changed_files("HEAD", None) == ["src/new.py"]
+    assert typing_ast_diff.changed_files("HEAD", "HEAD") == []
+    assert typing_ast_diff.main(["HEAD"]) == 0
+    assert capsys.readouterr().out == "src/new.py: added\n"

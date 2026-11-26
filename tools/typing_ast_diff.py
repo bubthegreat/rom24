@@ -234,14 +234,21 @@ def _read_disk(path: str) -> str | None:
 
 
 def changed_files(base: str, head: str | None) -> list[str]:
-    """The ``.py`` files under src/ and tools/ that differ between the two sides."""
+    """The ``.py`` files under src/ and tools/ that differ between the two sides.
+
+    With no HEAD (the working tree), an untracked file that git does not
+    ignore counts too: it is new on the working-tree side.
+    """
     args = ["diff", "--name-only", "--no-renames", base]
     if head is not None:
         args.append(head)
     done = _git(*args)
     if done.returncode != 0:
         raise SystemExit(done.stderr.strip() or "git diff failed")
-    return sorted(line for line in done.stdout.splitlines() if line.endswith(".py") and line.startswith(_SCOPES))
+    names = set(done.stdout.splitlines())
+    if head is None:
+        names.update(_git("ls-files", "--others", "--exclude-standard").stdout.splitlines())
+    return sorted(line for line in names if line.endswith(".py") and line.startswith(_SCOPES))
 
 
 def main(argv: list[str]) -> int:
