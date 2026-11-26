@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -10,9 +9,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import instance
 from rom24 import api
-
-if TYPE_CHECKING:
-    from rom24.handler_room import Room
+from rom24 import handler_room
 
 
 def do_at(ctx: api.CommandCtx) -> None:
@@ -35,7 +32,11 @@ def do_at(ctx: api.CommandCtx) -> None:
         return
     original = ch.in_room
     on = ch.on
-    original.get(ch)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before; stock char_from_room (handler.c 1329-1333) logs a bug for a NULL room and returns (backlog)
+    if original is None:
+        # Stock char_from_room (handler.c 1329-1333) logs this and returns.
+        logger.error("Char_from_room: NULL.")  # stock bug(), handler.c 1331
+    else:
+        original.get(ch)
     location.put(ch)
     ch.interpret(argument)
 
@@ -48,7 +49,14 @@ def do_at(ctx: api.CommandCtx) -> None:
             # `location` ("at 3001 north"), or left it in no room.
             if ch.in_room is not None:
                 ch.in_room.get(ch)
-            cast("Room", original).put(ch)  # Room: original.get(ch) above raised AttributeError for None
+            if original is None:
+                # Stock char_to_room (handler.c 1380-1390) with the NULL
+                # original room: log it, then use the temple if it exists.
+                logger.error("Char_to_room: NULL.")  # stock bug(), handler.c 1384
+                if merc.ROOM_VNUM_TEMPLE in instance.instances_by_room:
+                    handler_room.get_room_by_vnum(merc.ROOM_VNUM_TEMPLE).put(ch)
+            else:
+                original.put(ch)
             ch.on = on
             break
 
