@@ -356,7 +356,7 @@ OUTPUT_CAP = 32000  # stock comm.c write_to_buffer 1485: outsize stops at 32000
 _overflow_hold = 0
 
 
-def write_to_buffer(d: TelnetClient, txt: str, *args: object, **kwargs: object) -> None:
+def write_to_buffer(d: TelnetClient, txt: str, wrap: int | None = None, terminal: str = "ansi") -> None:
     """Stock comm.c write_to_buffer (1460-1508), installed as d.send.
 
     The first text into an empty buffer of a descriptor that read no line
@@ -372,11 +372,14 @@ def write_to_buffer(d: TelnetClient, txt: str, *args: object, **kwargs: object) 
     backlog and this pass's text; owner, 2026-10-14) and the text as it
     will be queued: a "\\n" is queued as "\\r\\n", 2 characters, as
     stock's "\\n\\r" counts 2. Nothing more goes to a descriptor once it
-    overflows (_overflow)."""
+    overflows (_overflow).
+
+    wrap and terminal are TelnetClient.send's own parameters; they go on
+    to the conversion and the send unchanged."""
     if getattr(d, "overflowed", False):
         return  # stock freed it (close_socket, free_descriptor): nothing more goes to it
     if not isinstance(txt, str) or not txt or txt.startswith(IAC):
-        d.raw_send(txt, *args, **kwargs)
+        d.raw_send(txt, wrap, terminal)
         return
     lead = ""
     if not _queued_output(d):
@@ -388,7 +391,7 @@ def write_to_buffer(d: TelnetClient, txt: str, *args: object, **kwargs: object) 
     # A real TelnetClient converts the text once, here; it is measured and
     # queued as the same string. A test double has no conversion.
     encode = getattr(d, "encode_for_queue", None)
-    queued = encode(txt, *args, **kwargs) if encode is not None else txt
+    queued = encode(txt, wrap, terminal) if encode is not None else txt
     overflow = _queued_output(d) + len(queued) >= OUTPUT_CAP
     if overflow and not lead:
         _overflow(d)
@@ -399,12 +402,12 @@ def write_to_buffer(d: TelnetClient, txt: str, *args: object, **kwargs: object) 
         # still sends it, and a snooper sees it (1290-1296). Only the text
         # is dropped.
         txt = lead
-        queued = encode(txt, *args, **kwargs) if encode is not None else txt
+        queued = encode(txt, wrap, terminal) if encode is not None else txt
     d.snoop_text.append(txt)
     if encode is not None:
         d.queue_encoded(queued)  # TelnetClient.send's own last step
     else:
-        d.raw_send(txt, *args, **kwargs)
+        d.raw_send(txt, wrap, terminal)
     if overflow:
         _overflow(d)
 

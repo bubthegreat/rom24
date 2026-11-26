@@ -47,9 +47,16 @@ if TYPE_CHECKING:
     from rom24.living import Descriptor, Living
     from rom24.nanny import CharDummy
 
+    from typing import Protocol
+
     # A nanny state (nanny.con_get_name ... nanny.con_playing): it runs
     # the descriptor's next input line. comm.set_connected binds one.
     type NannyState = Callable[[TelnetClient], None]
+
+    class SendFn(Protocol):
+        """TelnetClient.send's parameters (raw_send keeps that method)."""
+
+        def __call__(self, text: str, wrap: int | None = None, terminal: str = "ansi") -> None: ...
 
 
 # ---[ Telnet Notes ]-----------------------------------------------------------
@@ -241,7 +248,7 @@ class TelnetClient(object):
     set_connected: Callable[[NannyState], None]
     is_connected: Callable[[NannyState], bool]
     # TelnetClient.send, kept before comm binds send to write_to_buffer.
-    raw_send: Callable[[str], None]
+    raw_send: SendFn
     # TelnetClient.socket_send, kept before comm binds socket_send to
     # process_output.
     miniboa_send: Callable[[], None]

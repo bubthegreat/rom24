@@ -192,6 +192,25 @@ def test_send_and_write_to_buffer_queue_through_queue_encoded(wired_pc, monkeypa
     assert d.send_pending
 
 
+def test_write_to_buffer_hands_send_s_wrap_and_terminal_on(wired_pc):
+    """write_to_buffer (installed as d.send) takes TelnetClient.send's own
+    parameters, wrap and terminal, and hands them to the conversion, by
+    position or by name (final fix wave C15: the signature names them)."""
+    pc, d, _ = wired_pc
+    text = "alpha beta gamma [[x]]"
+    plain = d.encode_for_queue(text)
+    wrapped = d.encode_for_queue(text, 6, "")
+    assert wrapped != plain
+    d.fcommand = True  # no leading line break (comm.c 1471-1476)
+    for call in (lambda: d.send(text, 6, ""), lambda: d.send(text, wrap=6, terminal="")):
+        before = d.send_buffer
+        call()
+        assert d.send_buffer[len(before):] == wrapped
+    before = d.send_buffer
+    d.send(text)
+    assert d.send_buffer[len(before):] == plain
+
+
 class _NullSock:
     def fileno(self):
         return 4999
