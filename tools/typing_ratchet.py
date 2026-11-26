@@ -1,18 +1,12 @@
-"""The shrink-only legacy list for the strict typing profile (wave 7).
+"""The strict typing gate (wave 7): the legacy list is retired.
 
 The strict profile is ty with every rule at "error" (three rules stay off;
-see ``[tool.ty.rules]`` in pyproject.toml) plus ruff's ANN rules. A file
-that does not pass it yet is on the legacy list. pyproject.toml holds that
-list twice:
-
-- as the ``include`` lists of the ``[[tool.ty.overrides]]`` blocks (one
-  block since every ``src`` file left the list), which relax ty for those
-  files;
-- as ruff ``per-file-ignores`` entries that map each file to ``["ANN"]``.
-
-The list may only shrink. A new file is strict from its first commit, and a
-file leaves the list in the same commit that makes it clean.
-``tests/tools/test_typing_ratchet.py`` holds the list to that.
+see ``[tool.ty.rules]`` in pyproject.toml) plus ruff's ANN rules. Every
+file under ``src`` and ``tools`` passes it, so pyproject.toml holds no
+``[[tool.ty.overrides]]`` block and no per-file ANN ignore (per-area tests
+keep a permanent exemption). The list readers below stay as a guard: an
+empty list is the clean result, and a file added back to it shows up.
+``tests/tools/test_typing_ratchet.py`` holds the gate.
 
 Usage (from the repo root)::
 
@@ -20,8 +14,7 @@ Usage (from the repo root)::
     uv run python -m tools.typing_ratchet check
 
 ``dirty`` prints each of the given files that fails the strict profile.
-``check`` prints every stale entry (a listed file that is clean, or gone),
-every missing entry (a file that fails the profile but is not listed) and
+``check`` prints every listed file, every file that fails the profile, and
 every file on one list but not the other, and exits 1 if there are any.
 """
 
@@ -67,7 +60,7 @@ def _tool(pyproject: Path, name: str) -> dict[str, object]:
 
 
 def legacy_files(pyproject: Path = REPO / "pyproject.toml") -> list[str]:
-    """The sorted union of the ty override include lists (repo-relative)."""
+    """The sorted union of the ty override include lists (repo-relative); empty now."""
     overrides = _tool(pyproject, "ty").get("overrides", [])
     if not isinstance(overrides, list):
         raise ValueError("pyproject.toml: [[tool.ty.overrides]] is not an array of tables")
@@ -191,7 +184,7 @@ def _candidates() -> list[str]:
 
 
 def check(pyproject: Path = REPO / "pyproject.toml") -> list[str]:
-    """Every problem with the legacy list, one line each (empty when it is right)."""
+    """Every problem with the (empty) legacy list, one line each (empty when it is right)."""
     listed = legacy_files(pyproject)
     ruff_listed = ruff_exempt_files(pyproject)
     problems = ["only in the ty overrides: %s" % path for path in sorted(set(listed) - set(ruff_listed))]
@@ -210,12 +203,12 @@ def check(pyproject: Path = REPO / "pyproject.toml") -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="python -m tools.typing_ratchet", description="The shrink-only legacy list for strict typing."
+        prog="python -m tools.typing_ratchet", description="The strict typing gate."
     )
     commands = parser.add_subparsers(dest="command", required=True)
     dirty = commands.add_parser("dirty", help="print each given file that fails the strict profile")
     dirty.add_argument("paths", nargs="*", help="repo-relative .py files")
-    commands.add_parser("check", help="print stale or missing legacy-list entries; exit 1 if any")
+    commands.add_parser("check", help="print legacy-list entries and files that fail the strict profile; exit 1 if any")
     args = parser.parse_args(argv)
     if args.command == "dirty":
         for path in sorted(strict_dirty_files([str(path) for path in args.paths])):

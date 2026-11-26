@@ -1,17 +1,14 @@
-"""Wave 7, Task 1: the strict typing ratchet.
+"""Wave 7, Task 21: the strict typing gate.
 
 The strict profile is ty with every rule at "error" (three rules stay off)
-plus ruff's ANN rules. A file that does not pass it yet is on the legacy
-list. pyproject.toml holds that list twice: as the include lists of the
-``[[tool.ty.overrides]]`` blocks, and as ruff ``per-file-ignores`` entries
-that map each file to ``["ANN"]``.
+plus ruff's ANN rules. Every file under ``src`` and ``tools`` passes it.
+Only per-area tests are exempt from ANN, as a permanent rule.
 
-The list may only shrink:
-- no file is ever added to it;
-- a file leaves it in the same commit that makes it clean, and that
-  commit lowers ``LEGACY_CEILING`` to match.
+The legacy list is retired, so:
+- pyproject.toml has no ``[[tool.ty.overrides]]``;
+- the ruff per-file-ignores hold no file but the permanent exemption.
 
-Any diff that raises ``LEGACY_CEILING`` is a review-blocking defect.
+Any diff that brings an override back is a review-blocking defect.
 """
 
 from __future__ import annotations
@@ -19,10 +16,9 @@ from __future__ import annotations
 import io
 import re
 import tokenize
+import tomllib
 
 from tools.typing_ratchet import REPO, legacy_files, ruff_exempt_files, strict_dirty_files
-
-LEGACY_CEILING = 0
 
 _TYPE_IGNORE = re.compile(r"(?:ty|type):\s*ignore\b(?P<rest>.*)")
 _NOQA = re.compile(r"(?i:noqa):\s*(?P<codes>[A-Z]+[0-9]+(?:[\s,]+[A-Z]+[0-9]+)*)(?P<rest>.*)")
@@ -69,7 +65,10 @@ def test_every_listed_file_exists():
 
 
 def test_ceiling():
-    assert len(legacy_files()) == LEGACY_CEILING
+    with (REPO / "pyproject.toml").open("rb") as fp:
+        config = tomllib.load(fp)
+    assert "overrides" not in config["tool"]["ty"]
+    assert legacy_files() == []
 
 
 def test_no_clean_file_on_the_legacy_list():

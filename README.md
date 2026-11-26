@@ -27,6 +27,14 @@ Normal python install via pip should get things started.
 
 The more up-to-date home of the project that this was not forked from is [here](https://bitbucket.org/mudbytes/pyom).
 
+## Type checks ##
+
+```
+uv run ty check src tools
+uv run ruff check src tools --select ANN
+```
+Every file under `src` and `tools` is strict (per-area tests are exempt). New code must be strict from its first commit.
+
 ## TO DO ##
 
 * Straighten out legacy loads vs. new loads and remove anything legacy

@@ -45,8 +45,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 [tool.ruff.lint.per-file-ignores]
 # Tests are exempt from the strict profile (permanent).
 "src/areas/*/tests/**" = ["ANN"]
-# Legacy list (wave 7): the same files as the [[tool.ty.overrides]]
-# include list below. It may only shrink. Never add a file here.
 
 [tool.black]
 line-length = 120
@@ -64,10 +62,9 @@ exclude = ["src/areas/*/tests/"]
 
 # The strict profile (wave 7, ruled 2026-11-24): every ty rule is an error,
 # except the three below. A rule named after `all` wins over it.
-# A file that does not pass yet is on the legacy list: the
-# [[tool.ty.overrides]] block below, plus the matching ruff per-file-ignores.
-# The list may only shrink. tests/tools/test_typing_ratchet.py holds it to
-# that; `uv run python -m tools.typing_ratchet check` lists stale entries.
+# Every file under src and tools is strict. There are no overrides and no
+# per-file ANN ignores, except for per-area tests. New code is strict from
+# its first commit. tests/tools/test_typing_ratchet.py holds the line.
 [tool.ty.rules]
 all = "error"
 # A preview rule: not stable in ty yet.
