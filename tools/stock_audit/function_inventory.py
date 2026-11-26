@@ -214,8 +214,7 @@ def _collect_defs(
             # A def under `if TYPE_CHECKING:` is a stub for the type checker
             # (living.py declares the commands interp puts on Living); it
             # never runs, so it is no definition. The else branch does run.
-            for stmt in child.orelse:
-                _collect_defs(ast.Module(body=[stmt], type_ignores=[]), rel, exclude_classes, excluded, index)
+            _collect_defs(ast.Module(body=child.orelse, type_ignores=[]), rel, exclude_classes, excluded, index)
             continue
         if isinstance(child, ast.ClassDef):
             _collect_defs(child, rel, exclude_classes, excluded or child.name in exclude_classes, index)
@@ -267,11 +266,9 @@ def resolve_in_index(index: Index, name: str) -> tuple[str, bool]:
 
 
 def build_stock_maps() -> StockMaps:
-    cmd_by_fun, skill_by_fun, spec_by_fun = (
-        cast("dict[str, list[str]]", {}),
-        cast("dict[str, list[str]]", {}),
-        cast("dict[str, list[str]]", {}),
-    )
+    cmd_by_fun: dict[str, list[str]] = {}
+    skill_by_fun: dict[str, list[str]] = {}
+    spec_by_fun: dict[str, list[str]] = {}
     for c in at.stock_cmds():
         cmd_by_fun.setdefault(c["do_fun"], []).append(c["name"])
     for s in at.stock_skills():

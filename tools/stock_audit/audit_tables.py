@@ -39,14 +39,13 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sized
     from types import ModuleType
 
-    from rom24.handler_pc import Pc
     from typing import Any
 
     # A parsed C initializer is a str, a number, a list of those, or a list of
     # (kind, value) tokens. Its shape differs per table, so callers index it
     # freely: `Any`.
     type Init = Any
-    type Tok = tuple[str | None, Any]
+    type Tok = tuple[str | None, str | int]  # (kind, value): a "num" value is an int, every other kind's a str
     # A stock table row is a dict that mixes str, int, list and dict values.
     type Rec = dict[str, Any]
     type Row = tuple[object, ...]
@@ -71,7 +70,8 @@ TOKEN = re.compile(r'\s*(?:(?P<str>"(?:[^"\\]|\\.)*")|(?P<num>-?\d+)|(?P<id>[A-Z
 
 
 def tokenize(text: str) -> list[Tok]:
-    pos, out = 0, []
+    pos = 0
+    out: list[Tok] = []
     while pos < len(text):
         if text[pos:].strip() == "":
             break
@@ -106,13 +106,15 @@ def parse_init(tokens: list[Tok], i: int = 0) -> tuple[Init, int]:
             if tokens[i] == ("p", ","):
                 i += 1
     if kind == "str":
-        s, i = val, i + 1
+        s, i = cast("str", val), i + 1  # str: a "str" token's value is a str (tokenize)
         while i < len(tokens) and tokens[i][0] == "str":
-            s += tokens[i][1]
+            s += cast("str", tokens[i][1])  # str: the test above found a "str" token
             i += 1
         return s, i
     if kind == "p" and val == "&":
-        return "&" + tokens[i + 1][1], i + 2
+        # str: an element that starts with & takes an address, so a name (or a
+        # parenthesis) follows; C has no address of a number literal.
+        return "&" + cast("str", tokens[i + 1][1]), i + 2
     parts = []
     while i < len(tokens) and tokens[i] not in (("p", ","), ("p", "}")):
         k, v = tokens[i]
@@ -357,7 +359,8 @@ def port_fun_name(f: object) -> str | None:
 
 
 def diff_skills(const: ModuleType) -> Diff:
-    rows, stock = cast("list[Row]", []), stock_skills()
+    rows: list[Row] = []
+    stock = stock_skills()
     for s in stock:
         p = const.skill_table.get(s["name"])
         if p is None:
@@ -383,7 +386,7 @@ def diff_skill_order(const: ModuleType) -> Diff:
     from rom24 import handler_magic
 
     stock = [s["name"] for s in stock_skills()]
-    rows = cast("list[Row]", [])
+    rows: list[Row] = []
     for pre in sorted({n[:i] for n in stock for i in range(1, len(n) + 1)}):
         want = next((n for n in stock if n.startswith(pre)), None)
         got = handler_magic.skill_lookup(pre)
@@ -413,7 +416,8 @@ class _PcShim:
 
 
 def diff_groups(const: ModuleType) -> Diff:
-    rows, stock = cast("list[Row]", []), stock_groups()
+    rows: list[Row] = []
+    stock = stock_groups()
     for g in stock:
         p = const.group_table.get(g["name"])
         if p is None:
@@ -452,7 +456,12 @@ def diff_groups(const: ModuleType) -> Diff:
             learned={}, group_known={}, points=0, is_npc=lambda: False, guild=SimpleNamespace(name="mage")
         )
 
-    adders = [("Pc.group_add", lambda ch, name: handler_pc.Pc.group_add(cast("Pc", _PcShim(ch)), name, False))]
+    adders = [
+        (
+            "Pc.group_add",
+            lambda ch, name: handler_pc.Pc.group_add(_PcShim(ch), name, False),  # ty: ignore[invalid-argument-type] not a Pc: a _PcShim, the duck-typed stand-in that runs the Pc group methods on a plain namespace
+        )
+    ]
     if hasattr(skills, "group_add"):  # a second copy, removed in Task 19 round 1
         adders.append(("skills.group_add", lambda ch, name: skills.group_add(ch, name, False)))
     for g in stock:
@@ -472,7 +481,8 @@ def diff_groups(const: ModuleType) -> Diff:
 
 
 def diff_cmds(interp: ModuleType) -> Diff:
-    rows, stock, wrappers, seen = cast("list[Row]", []), stock_cmds(), stock_wrappers(), set()
+    rows: list[Row] = []
+    stock, wrappers, seen = stock_cmds(), stock_wrappers(), set()
     for c in stock:
         if c["name"] in seen:
             rows.append((c["name"], "STOCK-DUP", "(duplicate stock row)", "-", "-"))
@@ -507,7 +517,8 @@ def diff_cmds(interp: ModuleType) -> Diff:
 
 
 def diff_specs(special: ModuleType) -> Diff:
-    rows, stock = cast("list[Row]", []), stock_specs()
+    rows: list[Row] = []
+    stock = stock_specs()
     for s in stock:
         p = special.spec_table.get(s["name"])
         if p is None:
