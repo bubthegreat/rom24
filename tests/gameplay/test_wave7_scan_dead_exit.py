@@ -66,3 +66,22 @@ def test_scan_past_an_exit_to_no_room_one_room_out_still_fails(booted_world):
             pc.interpret("scan east")
     finally:
         _cleanup(pc)
+
+
+def test_scan_through_an_exit_to_an_unknown_room_id_raises_key_error(booted_world, monkeypatch):
+    """An exit whose to_room id is in no instance.rooms entry raises KeyError.
+
+    Stock has no such exit: to_room is a pointer (scan.c 89). The port
+    looked the id up with instance.rooms[...] before wave 7, so a broken id
+    raised KeyError, which the command guard reports. Task 16b's
+    instance.rooms.get() made it None instead: the next pass raised
+    AttributeError, and at depth 3 the scan just ended.
+    """
+    pc = make_pc(name="Scanner", level=10, room_vnum=BRIDGE)
+    unknown = max(instance.rooms) + 1000
+    try:
+        monkeypatch.setattr(_room(BRIDGE).exit[2], "to_room", unknown)
+        with pytest.raises(KeyError, match=str(unknown)):
+            pc.interpret("scan south")
+    finally:
+        _cleanup(pc)

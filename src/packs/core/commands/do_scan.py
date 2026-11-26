@@ -75,7 +75,8 @@ def do_scan(ctx: api.CommandCtx) -> None:
             # Stock scan.c 89-90: scan_room = pExit->u1.to_room, NULL for an
             # exit to no room. scan_list(NULL) returns, and the next pass
             # reads NULL->exit (scan.c 87): past depth 3 the loop just ends.
-            scan_room = instance.rooms.get(pexit.to_room) if pexit.to_room else None
+            # An unknown room id still raises KeyError, as before wave 7.
+            scan_room = instance.rooms[pexit.to_room] if pexit.to_room else None
             scan_list(scan_room, ch, depth, door)
 
     return
