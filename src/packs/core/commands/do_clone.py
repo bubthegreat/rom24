@@ -11,6 +11,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_item
+from rom24 import handler_room
 from rom24 import object_creator
 from rom24 import state_checks
 from rom24 import instance
@@ -98,7 +99,17 @@ def do_clone(ctx: api.CommandCtx) -> None:
                 wear_loc = obj.equipped_to
                 if wear_loc:
                     clone.equipped[wear_loc] = new_obj.instance_id
-        ch.in_room.put(clone)  # ty: ignore[missing-union-attribute] a cloner in no room raises AttributeError here, as before; only `clone mob self` gets here then (get_char_room walks the NULL room for any other name), where stock char_to_room (handler.c 1380-1388) logs a bug and puts the clone in the temple (backlog)
+        if ch.in_room is not None:
+            ch.in_room.put(clone)
+        else:
+            # Stock char_to_room(clone, ch->in_room) (act_wiz.c 2419) with
+            # the NULL room (handler.c 1380-1390): log it, then use the
+            # temple if it exists. Only a mob cloning itself gets here: any
+            # prefix of character or mobile, then self (get_char_room walks
+            # the NULL room for any other name).
+            logger.error("Char_to_room: NULL.")  # stock bug(), handler.c 1384
+            if merc.ROOM_VNUM_TEMPLE in instance.instances_by_room:
+                handler_room.get_room_by_vnum(merc.ROOM_VNUM_TEMPLE).put(clone)
         handler_game.act("$n has created $N.", ch, None, clone, merc.TO_ROOM)
         handler_game.act("You clone $N.", ch, None, clone, merc.TO_CHAR)
         handler_game.wiznet(
