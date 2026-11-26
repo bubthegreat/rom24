@@ -27,11 +27,24 @@ The stock area files are git-ignored. Set ROM_STOCK_AREA to point somewhere
 other than .superpowers/ref/rom24b6/area.
 """
 
+from __future__ import annotations
+
 import argparse
 import collections
 import logging
 import os
 import sys
+from typing import TYPE_CHECKING, cast
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from typing import Any
+
+    from rom24.bit import Bit
+
+    # A stock record (area, room, mob, ...) is a dict that gains keys while
+    # the loader reads it. Its values mix int, str, list and dict, hence `Any`.
+    type Rec = dict[str, Any]
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STOCK_AREA = os.environ.get(
@@ -44,11 +57,11 @@ STOCK_AREA = os.environ.get(
 class StockReader:
     """db.c fread_letter/number/flag/string/string_eol/to_eol/word over text."""
 
-    def __init__(self, text):
+    def __init__(self, text: str) -> None:
         self.s = text
         self.i = 0
 
-    def getc(self):
+    def getc(self) -> str:
         if self.i >= len(self.s):
             self.i += 1
             return ""
@@ -56,16 +69,16 @@ class StockReader:
         self.i += 1
         return c
 
-    def ungetc(self):
+    def ungetc(self) -> None:
         self.i -= 1
 
-    def letter(self):
+    def letter(self) -> str:
         c = self.getc()
         while c and c.isspace():
             c = self.getc()
         return c
 
-    def number(self):
+    def number(self) -> int:
         c = self.letter()
         sign = False
         if c == "+":
@@ -88,14 +101,14 @@ class StockReader:
         return n
 
     @staticmethod
-    def flag_convert(c):
+    def flag_convert(c: str) -> int:
         if "A" <= c <= "Z":
             return 1 << (ord(c) - ord("A"))
         if "a" <= c <= "z":
             return 1 << (26 + ord(c) - ord("a"))
         return 0
 
-    def flag(self):
+    def flag(self) -> int:
         c = self.letter()
         negative = False
         if c == "-":
@@ -115,7 +128,7 @@ class StockReader:
             self.ungetc()
         return -n if negative else n
 
-    def string(self):
+    def string(self) -> str:
         c = self.letter()
         if c == "~":
             return ""
@@ -133,7 +146,7 @@ class StockReader:
             else:
                 out.append(c)
 
-    def string_eol(self):
+    def string_eol(self) -> str:
         c = self.letter()
         if c == "\n":
             return ""
@@ -144,7 +157,7 @@ class StockReader:
                 return "".join(out)
             out.append(c)
 
-    def to_eol(self):
+    def to_eol(self) -> None:
         c = self.getc()
         while c and c not in "\n\r":
             c = self.getc()
@@ -154,7 +167,7 @@ class StockReader:
         if c:
             self.ungetc()
 
-    def word(self):
+    def word(self) -> str:
         c = self.letter()
         if c in ("'", '"'):
             end = c
@@ -173,7 +186,7 @@ class StockReader:
             out.append(c)
 
 
-def stock_prefix_lookup(names, word, missing):
+def stock_prefix_lookup(names: Sequence[str], word: str, missing: int) -> int:
     """Stock lookup rule: the first name whose first letter matches and
     that the word is a prefix of (str_prefix ignores case)."""
     if not word:
@@ -193,19 +206,30 @@ ROOM_NO_MOB, ROOM_LAW = 1 << 2, 1 << 18
 
 
 class StockWorld:
-    def __init__(self, tables):
+    t: Tables
+    areas: list[Rec]  # (file, header dict)
+    rooms: dict[int, Rec]
+    mobs: dict[int, Rec]
+    objs: dict[int, Rec]
+    resets: collections.OrderedDict[str, list[tuple[str, int, int, int, int]]]  # file -> [reset tuples]
+    shops: dict[int, Rec]
+    helps: list[Rec]
+    socials: list[Rec]
+    area_of: dict[int, str]
+
+    def __init__(self, tables: Tables) -> None:
         self.t = tables
-        self.areas = []  # (file, header dict)
+        self.areas = []
         self.rooms = {}
         self.mobs = {}
         self.objs = {}
-        self.resets = collections.OrderedDict()  # file -> [reset dicts]
+        self.resets = collections.OrderedDict()
         self.shops = {}
         self.helps = []
         self.socials = []
         self.area_of = {}
 
-    def load_all(self):
+    def load_all(self) -> None:
         with open(os.path.join(STOCK_AREA, "area.lst")) as fp:
             files = [w for w in fp.read().split() if w != "$"]
         for name in files:
@@ -215,7 +239,7 @@ class StockWorld:
                 self.load_file(name, StockReader(fp.read()))
         self.fix_exits()
 
-    def load_file(self, fname, r):
+    def load_file(self, fname: str, r: StockReader) -> None:
         current = None
         while True:
             if r.letter() != "#":
@@ -253,7 +277,7 @@ class StockWorld:
             else:
                 raise ValueError("bad section %s in %s" % (word, fname))
 
-    def load_helps(self, r):
+    def load_helps(self, r: StockReader) -> None:
         while True:
             level = r.number()
             keyword = r.string()
@@ -261,7 +285,7 @@ class StockWorld:
                 return
             self.helps.append({"level": level, "keyword": keyword, "text": r.string()})
 
-    def load_mobiles(self, r, fname):
+    def load_mobiles(self, r: StockReader, fname: str) -> None:
         t = self.t
         while True:
             if r.letter() != "#":
@@ -269,7 +293,7 @@ class StockWorld:
             vnum = r.number()
             if vnum == 0:
                 return
-            m = {"vnum": vnum, "file": fname}
+            m: Rec = {"vnum": vnum, "file": fname}
             m["name"] = r.string()
             m["short_descr"] = r.string()
             long_descr = r.string()
@@ -330,7 +354,7 @@ class StockWorld:
                     raise ValueError("Flag remove: flag not found")
             self.mobs[vnum] = m
 
-    def load_objects(self, r, fname):
+    def load_objects(self, r: StockReader, fname: str) -> None:
         t = self.t
         while True:
             if r.letter() != "#":
@@ -338,7 +362,7 @@ class StockWorld:
             vnum = r.number()
             if vnum == 0:
                 return
-            o = {"vnum": vnum, "file": fname}
+            o: Rec = {"vnum": vnum, "file": fname}
             o["name"] = r.string()
             o["short_descr"] = r.string()
             o["description"] = r.string()
@@ -401,7 +425,7 @@ class StockWorld:
                     break
             self.objs[vnum] = o
 
-    def load_resets(self, r, fname):
+    def load_resets(self, r: StockReader, fname: str) -> None:
         while True:
             letter = r.letter()
             if letter == "S":
@@ -417,7 +441,7 @@ class StockWorld:
             r.to_eol()
             self.resets[fname].append((letter, arg1, arg2, arg3, arg4))
 
-    def load_rooms(self, r, fname):
+    def load_rooms(self, r: StockReader, fname: str) -> None:
         t = self.t
         while True:
             if r.letter() != "#":
@@ -425,7 +449,7 @@ class StockWorld:
             vnum = r.number()
             if vnum == 0:
                 return
-            rm = {"vnum": vnum, "file": fname, "owner": "", "clan": 0, "extra_descr": []}
+            rm: Rec = {"vnum": vnum, "file": fname, "owner": "", "clan": 0, "extra_descr": []}
             rm["name"] = r.string()
             rm["description"] = r.string()
             r.number()  # area number
@@ -448,7 +472,7 @@ class StockWorld:
                     rm["clan"] = t.clan_lookup(r.string())
                 elif letter == "D":
                     door = r.number()
-                    ex = {"description": r.string(), "keyword": r.string()}
+                    ex: Rec = {"description": r.string(), "keyword": r.string()}
                     locks = r.number()
                     ex["key"] = r.number()
                     ex["vnum"] = r.number()
@@ -467,12 +491,12 @@ class StockWorld:
                     raise ValueError("Load_rooms: vnum %d has flag not 'DES'" % vnum)
             self.rooms[vnum] = rm
 
-    def load_shops(self, r):
+    def load_shops(self, r: StockReader) -> None:
         while True:
             keeper = r.number()
             if keeper == 0:
                 return
-            s = {"keeper": keeper, "buy_type": [r.number() for _ in range(5)]}
+            s: Rec = {"keeper": keeper, "buy_type": [r.number() for _ in range(5)]}
             s["profit_buy"] = r.number()
             s["profit_sell"] = r.number()
             s["open_hour"] = r.number()
@@ -481,14 +505,14 @@ class StockWorld:
             self.shops[keeper] = s
             self.mobs[keeper]["pShop"] = s
 
-    def load_socials(self, r):
+    def load_socials(self, r: StockReader) -> None:
         fields = ("char_no_arg", "others_no_arg", "char_found", "others_found",
                   "vict_found", "char_not_found", "char_auto", "others_auto")
         while True:
             name = r.word()
             if name == "#0":
                 return
-            s = {"name": name}
+            s: Rec = {"name": name}
             s.update({f: None for f in fields})
             r.to_eol()
             for f in fields:
@@ -501,7 +525,7 @@ class StockWorld:
                     s[f] = temp
             self.socials.append(s)
 
-    def load_specials(self, r):
+    def load_specials(self, r: StockReader) -> None:
         while True:
             letter = r.letter()
             if letter == "S":
@@ -515,7 +539,7 @@ class StockWorld:
                 raise ValueError("Load_specials: letter %r not *MS" % letter)
             r.to_eol()
 
-    def fix_exits(self):
+    def fix_exits(self) -> None:
         """db.c fix_exits 1116-1136: a room with no exit that leads to a
         real room gets ROOM_NO_MOB."""
         for rm in self.rooms.values():
@@ -533,7 +557,7 @@ class StockWorld:
 
 
 class Tables:
-    def __init__(self):
+    def __init__(self) -> None:
         from rom24 import const, tables, special
         from rom24 import merc
 
@@ -558,12 +582,12 @@ class Tables:
         ]
         self.weapon_rows = [(w.name, w.type) for w in const.weapon_table.values()]
 
-    def weapon_type(self, word):
+    def weapon_type(self, word: str) -> int:
         names = [n for n, _ in self.weapon_rows]
         idx = stock_prefix_lookup(names, word, -1)
         return self.weapon_rows[idx][1] if idx >= 0 else 0  # WEAPON_EXOTIC
 
-    def clan_lookup(self, word):
+    def clan_lookup(self, word: str) -> int:
         idx = stock_prefix_lookup(self.clan_names, word, 0)
         return idx
 
@@ -571,7 +595,7 @@ class Tables:
 # --- The port, loaded the way the game boots it --------------------------------
 
 
-def load_port_tables():
+def load_port_tables() -> None:
     from rom24.database.read import read_tables
     from rom24.hotfix import init_monitoring
 
@@ -579,7 +603,7 @@ def load_port_tables():
     read_tables.read_tables()
 
 
-def load_port():
+def load_port() -> None:
     load_port_tables()
     from rom24 import area_loader_json, db
 
@@ -587,18 +611,20 @@ def load_port():
     db.fix_exits()  # as boot_db runs it
 
 
-def bits(v):
-    return v.bits if hasattr(v, "bits") else int(v or 0)
+def bits(v: Bit | int | None) -> int:
+    return cast("int", v.bits) if hasattr(v, "bits") else int(v or 0)
 
 
 class Report:
-    def __init__(self):
+    classes: collections.OrderedDict[str, list[tuple[object, object, object]]]
+
+    def __init__(self) -> None:
         self.classes = collections.OrderedDict()
 
-    def add(self, cls, where, stock, port):
+    def add(self, cls: str, where: object, stock: object, port: object) -> None:
         self.classes.setdefault(cls, []).append((where, stock, port))
 
-    def text(self, stock_text, port_text, cls, where):
+    def text(self, stock_text: str | None, port_text: str | None, cls: str, where: str) -> None:
         """Compare a stock fread_string value with the port's text."""
         s = (stock_text or "").replace("\n\r", "\n")
         p = port_text or ""
@@ -612,12 +638,12 @@ class Report:
             self.add(cls, where, s, p)
 
 
-def _ws_norm(t):
+def _ws_norm(t: str) -> str:
     """Text with each line's trailing blanks and the final newlines dropped."""
     return "\n".join(line.rstrip() for line in t.split("\n")).rstrip("\n")
 
 
-def compare(stock, rep):
+def compare(stock: StockWorld, rep: Report) -> None:
     from rom24 import instance, merc, handler_item
 
     # Areas: file order and headers.
@@ -666,7 +692,7 @@ def compare(stock, rep):
             if (se is None) != (pe is None):
                 rep.add("exit-missing", "%s door %d" % (where, door), se is not None, pe is not None)
                 continue
-            if se is None:
+            if se is None or pe is None:  # the two are None together (the test above)
                 continue
             ew = "%s door %d" % (where, door)
             if se["exit_info"] != bits(pe.exit_info):
@@ -822,7 +848,7 @@ def compare(stock, rep):
             rep.text(v, pv, "social-" + f, ss["name"])
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> Report:
     ap = argparse.ArgumentParser()
     ap.add_argument("--examples", type=int, default=3)
     ap.add_argument("--class", dest="cls", default=None)

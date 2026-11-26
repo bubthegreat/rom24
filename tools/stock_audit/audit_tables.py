@@ -26,11 +26,31 @@ Comparison rules:
   registered in the port as do_Y with default_arg=ARG (None for `argument`).
 """
 
+from __future__ import annotations
+
 import ast
 import logging
 import os
 import re
 import sys
+from typing import TYPE_CHECKING, cast, override
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Mapping, Sized
+    from types import ModuleType
+
+    from rom24.handler_pc import Pc
+    from typing import Any
+
+    # A parsed C initializer is a str, a number, a list of those, or a list of
+    # (kind, value) tokens. Its shape differs per table, so callers index it
+    # freely: `Any`.
+    type Init = Any
+    type Tok = tuple[str | None, Any]
+    # A stock table row is a dict that mixes str, int, list and dict values.
+    type Rec = dict[str, Any]
+    type Row = tuple[object, ...]
+    type Diff = tuple[Sized, list[Row], list[str]]
 
 logging.disable(logging.CRITICAL)
 
@@ -42,7 +62,7 @@ CLASSES = ("mage", "cleric", "thief", "warrior")  # const.c class_table order
 # --- A small C initializer parser ---------------------------------------------
 
 
-def strip_comments(src):
+def strip_comments(src: str) -> str:
     src = re.sub(r"/\*.*?\*/", " ", src, flags=re.S)
     return re.sub(r"//[^\n]*", " ", src)
 
@@ -50,7 +70,7 @@ def strip_comments(src):
 TOKEN = re.compile(r'\s*(?:(?P<str>"(?:[^"\\]|\\.)*")|(?P<num>-?\d+)|(?P<id>[A-Za-z_]\w*)' r"|(?P<p>[{}(),&+\-]))")
 
 
-def tokenize(text):
+def tokenize(text: str) -> list[Tok]:
     pos, out = 0, []
     while pos < len(text):
         if text[pos:].strip() == "":
@@ -60,7 +80,7 @@ def tokenize(text):
             raise ValueError("bad token at %r" % text[pos : pos + 40])
         pos = m.end()
         kind = m.lastgroup
-        val = m.group(kind)
+        val = m.group(cast("str", kind))  # m matched, so one named group did: lastgroup is a str
         if kind == "str":
             val = bytes(val[1:-1], "utf-8").decode("unicode_escape")
         elif kind == "num":
@@ -69,7 +89,7 @@ def tokenize(text):
     return out
 
 
-def parse_init(tokens, i=0):
+def parse_init(tokens: list[Tok], i: int = 0) -> tuple[Init, int]:
     """Parse one initializer element at tokens[i]; return (value, next_i).
 
     A brace list becomes a Python list, adjacent string literals are joined
@@ -105,10 +125,10 @@ def parse_init(tokens, i=0):
     return parts, i
 
 
-def table_body(src, header_regex):
+def table_body(src: str, header_regex: str) -> str:
     src = strip_comments(src)
     m = re.search(header_regex + r"\s*=\s*", src)
-    start = m.end()
+    start = cast("re.Match[str]", m).end()  # a missing header raises AttributeError, as before
     depth, j = 0, start
     while True:
         c = src[j]
@@ -125,7 +145,7 @@ def table_body(src, header_regex):
         j += 1
 
 
-def read_c(name):
+def read_c(name: str) -> str:
     with open(os.path.join(STOCK, name), encoding="latin-1") as fp:
         return fp.read()
 
@@ -136,7 +156,7 @@ DEFINE = re.compile(r"^\s*#\s*define\s+([A-Za-z_]\w*)(?![\w(])\s+(.+?)\s*$", re.
 DEFINE_FILES = ("merc.h", "interp.h", "interp.c")
 
 
-def _eval_define(node, raw, done, seen):
+def _eval_define(node: ast.AST, raw: Mapping[str, str], done: dict[str, int], seen: tuple[str, ...]) -> int:
     if isinstance(node, ast.Expression):
         return _eval_define(node.body, raw, done, seen)
     if isinstance(node, ast.Constant) and type(node.value) is int:
@@ -148,7 +168,7 @@ def _eval_define(node, raw, done, seen):
     if isinstance(node, ast.BinOp):
         left = _eval_define(node.left, raw, done, seen)
         right = _eval_define(node.right, raw, done, seen)
-        ops = {
+        ops: dict[type[ast.operator], Callable[[int, int], int]] = {
             ast.Add: int.__add__,
             ast.Sub: int.__sub__,
             ast.Mult: int.__mul__,
@@ -160,7 +180,7 @@ def _eval_define(node, raw, done, seen):
     raise ValueError("not an integer constant")
 
 
-def define_value(name, raw, done, seen=()):
+def define_value(name: str, raw: Mapping[str, str], done: dict[str, int], seen: tuple[str, ...] = ()) -> int:
     if name in done:
         return done[name]
     if name not in raw or name in seen:
@@ -170,13 +190,13 @@ def define_value(name, raw, done, seen=()):
     return value
 
 
-def stock_defines():
+def stock_defines() -> dict[str, int]:
     """Every stock #define (merc.h, interp.h, interp.c) that is an integer."""
-    raw = {}
+    raw: dict[str, str] = {}
     for fname in DEFINE_FILES:
         for name, body in DEFINE.findall(strip_comments(read_c(fname))):
             raw.setdefault(name, body)
-    done = {}
+    done: dict[str, int] = {}
     for name in raw:
         try:
             define_value(name, raw, done)
@@ -188,7 +208,7 @@ def stock_defines():
 STOCK_DEFINES = stock_defines()
 
 
-def ev(expr):
+def ev(expr: Init) -> Init:
     """Evaluate a parsed initializer expression with the stock constants.
     An unknown name (a function: spell_x, do_x, spec_x) is returned as is."""
     if isinstance(expr, (int, str)):
@@ -214,7 +234,7 @@ def ev(expr):
 # --- Stock tables --------------------------------------------------------------
 
 
-def stock_skills():
+def stock_skills() -> list[Rec]:
     toks = tokenize(table_body(read_c("const.c"), r"skill_table\s*\[MAX_SKILL\]"))
     rows, _ = parse_init(toks)
     out = []
@@ -246,13 +266,13 @@ def stock_skills():
     return out
 
 
-def stock_groups():
+def stock_groups() -> list[Rec]:
     toks = tokenize(table_body(read_c("const.c"), r"group_table\s*\[MAX_GROUP\]"))
     rows, _ = parse_init(toks)
     return [dict(name=r[0], rating=dict(zip(CLASSES, [ev(x) for x in r[1]])), spells=list(r[2])) for r in rows]
 
 
-def stock_cmds():
+def stock_cmds() -> list[Rec]:
     toks = tokenize(table_body(read_c("interp.c"), r"cmd_table\s*\[\]"))
     rows, _ = parse_init(toks)
     return [
@@ -262,7 +282,7 @@ def stock_cmds():
     ]
 
 
-def stock_specs():
+def stock_specs() -> list[Rec]:
     toks = tokenize(table_body(read_c("special.c"), r"spec_table\s*\[\]"))
     rows, _ = parse_init(toks)
     return [dict(name=r[0], function=ev(r[1])) for r in rows if isinstance(r[0], str)]
@@ -274,10 +294,10 @@ WRAPPER = re.compile(
 )
 
 
-def stock_wrappers():
+def stock_wrappers() -> dict[str, tuple[str, str | None]]:
     """do_X -> (do_Y, arg) for every stock do_X whose whole body is one
     do_function(ch, &do_Y, ARG) call; arg is None when ARG is `argument`."""
-    out = {}
+    out: dict[str, tuple[str, str | None]] = {}
     for fname in sorted(os.listdir(STOCK)):
         if fname.endswith(".c"):
             for m in WRAPPER.finditer(strip_comments(read_c(fname))):
@@ -288,7 +308,7 @@ def stock_wrappers():
 # --- The port, loaded the way the game boots it -------------------------------
 
 
-def load_port():
+def load_port() -> tuple[ModuleType, ModuleType, ModuleType]:
     from rom24.database.read import read_tables
     from rom24.hotfix import init_monitoring
 
@@ -316,11 +336,11 @@ SKILL_FIELDS = (
 )
 
 
-def _names(prefix):
+def _names(prefix: str) -> dict[int, str]:
     return {v: k for k, v in STOCK_DEFINES.items() if k.startswith(prefix)}
 
 
-def fmt(field, v):
+def fmt(field: str, v: object) -> object:
     if field == "target":
         return _names("TAR_").get(v, v)
     if field in ("minimum_position", "position"):
@@ -332,12 +352,12 @@ def fmt(field, v):
     return repr(v)
 
 
-def port_fun_name(f):
-    return None if f is None else getattr(f, "__name__", repr(f))
+def port_fun_name(f: object) -> str | None:
+    return None if f is None else cast("str", getattr(f, "__name__", repr(f)))
 
 
-def diff_skills(const):
-    rows, stock = [], stock_skills()
+def diff_skills(const: ModuleType) -> Diff:
+    rows, stock = cast("list[Row]", []), stock_skills()
     for s in stock:
         p = const.skill_table.get(s["name"])
         if p is None:
@@ -348,7 +368,7 @@ def diff_skills(const):
             if f == "spell_fun":
                 pv = port_fun_name(pv)
             if f in ("skill_level", "rating"):
-                pv = {c: pv.get(c) for c in CLASSES}
+                pv = {c: cast("Mapping[str, object]", pv).get(c) for c in CLASSES}
             if f in ("noun_damage", "msg_off", "msg_obj"):
                 pv = pv or ""
             if sv != pv:
@@ -357,13 +377,13 @@ def diff_skills(const):
     return stock, rows, [k for k in const.skill_table if k not in names]
 
 
-def diff_skill_order(const):
+def diff_skill_order(const: ModuleType) -> Diff:
     """Prefix lookups whose answer differs: stock skill_lookup (first
     str_prefix match in const.c order) against handler_magic.skill_lookup."""
     from rom24 import handler_magic
 
     stock = [s["name"] for s in stock_skills()]
-    rows = []
+    rows = cast("list[Row]", [])
     for pre in sorted({n[:i] for n in stock for i in range(1, len(n) + 1)}):
         want = next((n for n in stock if n.startswith(pre)), None)
         got = handler_magic.skill_lookup(pre)
@@ -375,22 +395,23 @@ def diff_skill_order(const):
 class _PcShim:
     """Runs the Pc group methods on a plain namespace (no live character)."""
 
-    def __init__(self, ns):
+    def __init__(self, ns: object) -> None:
         self.__dict__["_ns"] = ns
 
-    def __getattr__(self, k):
+    def __getattr__(self, k: str) -> object:
         from rom24 import handler_pc
 
         if k in ("group_add", "gn_add", "group_remove", "gn_remove"):
             return getattr(handler_pc.Pc, k).__get__(self)
         return getattr(self._ns, k)
 
-    def __setattr__(self, k, v):
+    @override
+    def __setattr__(self, k: str, v: object) -> None:
         setattr(self._ns, k, v)
 
 
-def diff_groups(const):
-    rows, stock = [], stock_groups()
+def diff_groups(const: ModuleType) -> Diff:
+    rows, stock = cast("list[Row]", []), stock_groups()
     for g in stock:
         p = const.group_table.get(g["name"])
         if p is None:
@@ -409,7 +430,7 @@ def diff_groups(const):
     stock_gr = [g["name"] for g in stock]
     by_name = {g["name"]: g for g in stock}
 
-    def stock_learns(gname, learned):
+    def stock_learns(gname: str, learned: set[str]) -> set[str]:
         for m in by_name[gname]["spells"]:
             sk = next((n for n in stock_sk if n.lower().startswith(m.lower())), None)
             if sk is not None:
@@ -424,12 +445,12 @@ def diff_groups(const):
 
     from rom24 import handler_pc, skills
 
-    def fake_ch():
+    def fake_ch() -> SimpleNamespace:
         return SimpleNamespace(
             learned={}, group_known={}, points=0, is_npc=lambda: False, guild=SimpleNamespace(name="mage")
         )
 
-    adders = [("Pc.group_add", lambda ch, name: handler_pc.Pc.group_add(_PcShim(ch), name, False))]
+    adders = [("Pc.group_add", lambda ch, name: handler_pc.Pc.group_add(cast("Pc", _PcShim(ch)), name, False))]
     if hasattr(skills, "group_add"):  # a second copy, removed in Task 19 round 1
         adders.append(("skills.group_add", lambda ch, name: skills.group_add(ch, name, False)))
     for g in stock:
@@ -448,8 +469,8 @@ def diff_groups(const):
     return stock, rows, [k for k in const.group_table if k not in names]
 
 
-def diff_cmds(interp):
-    rows, stock, wrappers, seen = [], stock_cmds(), stock_wrappers(), set()
+def diff_cmds(interp: ModuleType) -> Diff:
+    rows, stock, wrappers, seen = cast("list[Row]", []), stock_cmds(), stock_wrappers(), set()
     for c in stock:
         if c["name"] in seen:
             rows.append((c["name"], "STOCK-DUP", "(duplicate stock row)", "-", "-"))
@@ -483,8 +504,8 @@ def diff_cmds(interp):
     return stock, rows, [k for k, v in interp.cmd_table.items() if k not in seen and v is not None]
 
 
-def diff_specs(special):
-    rows, stock = [], stock_specs()
+def diff_specs(special: ModuleType) -> Diff:
+    rows, stock = cast("list[Row]", []), stock_specs()
     for s in stock:
         p = special.spec_table.get(s["name"])
         if p is None:
@@ -498,7 +519,7 @@ def diff_specs(special):
     return stock, rows, [k for k in special.spec_table if k not in names]
 
 
-def table(title, stock, rows, extra, md):
+def table(title: str, stock: Sized, rows: list[Row], extra: list[str], md: bool) -> None:
     print()
     print("### %s: %d stock entries, %d divergence rows" % (title, len(stock), len(rows)))
     print()
@@ -517,7 +538,7 @@ def table(title, stock, rows, extra, md):
     print("Port-only entries (not in stock): %s" % (", ".join(sorted(map(str, extra))) or "none"))
 
 
-def main():
+def main() -> None:
     md = "--md" in sys.argv
     const, interp, special = load_port()
     table("const.c skill_table", *diff_skills(const), md)

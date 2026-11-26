@@ -42,9 +42,18 @@ StockWorld) and writes the stock values into the JSON, field by field:
 Re-running it is harmless: a second run changes nothing.
 """
 
+from __future__ import annotations
+
 import json
 import os
 import sys
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    # The JSON of an area file is free-form: dicts and lists of mixed values.
+    type Blob = Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -67,26 +76,26 @@ SOCIAL = "__class__/rom24.handler_game.SOCIAL_DATA"
 HELP = "__class__/rom24.handler_game.HELP_DATA"
 
 
-def text(stock_text):
+def text(stock_text: str) -> str:
     """A stock fread_string value with the port's "\\n" line ends."""
     return stock_text.replace("\n\r", "\n")
 
 
-def load(path):
+def load(path: str) -> Blob:
     with open(path) as fp:
         return json.load(fp)
 
 
-def write(path, blob):
+def write(path: str, blob: Blob) -> None:
     with open(path, "w") as fp:
         json.dump(blob, fp, indent=2, sort_keys=True)
 
 
-def extra_descr(stock_eds):
+def extra_descr(stock_eds: list[tuple[str, str]]) -> list[Blob]:
     return [{ED: {"description": text(d), "keyword": text(k)}} for k, d in stock_eds]
 
 
-def fix_rooms(rooms, stock):
+def fix_rooms(rooms: list[Blob], stock: aa.StockWorld) -> None:
     for blob in rooms:
         r = blob[ROOM]
         sr = stock.rooms[r["vnum"]]
@@ -102,7 +111,7 @@ def fix_rooms(rooms, stock):
             e["description"] = text(se["description"])
 
 
-def fix_mobiles(mobs, stock):
+def fix_mobiles(mobs: list[Blob], stock: aa.StockWorld) -> None:
     for blob in mobs:
         m = blob[NPC]
         sm = stock.mobs[m["vnum"]]
@@ -116,7 +125,7 @@ def fix_mobiles(mobs, stock):
         m["sex"] = sm["sex"]
 
 
-def fix_objects(objs, stock):
+def fix_objects(objs: list[Blob], stock: aa.StockWorld) -> None:
     for blob in objs:
         o = blob[ITEM]
         so = stock.objs[o["vnum"]]
@@ -138,13 +147,13 @@ def fix_objects(objs, stock):
         o["extra_descr"] = extra_descr(so["extra_descr"])
 
 
-def fix_area(area_blob, stock, fname):
+def fix_area(area_blob: Blob, stock: aa.StockWorld, fname: str) -> None:
     a = area_blob[AREA]
     sa = next(x for x in stock.areas if x["file"] == fname)
     a["credits"] = text(sa["credits"])
 
 
-def fix_socials(socials, stock):
+def fix_socials(socials: list[Blob], stock: aa.StockWorld) -> None:
     by_name = {s["name"]: s for s in stock.socials}
     for blob in socials:
         s = blob[SOCIAL]
@@ -154,7 +163,7 @@ def fix_socials(socials, stock):
                 s[f] = v
 
 
-def fix_helps(helps, stock):
+def fix_helps(helps: Blob, stock: aa.StockWorld) -> list[Blob]:
     """helps.json was a dict keyed by keyword (alphabetical, one help per
     keyword). Make it a list in stock order."""
     if isinstance(helps, list):
@@ -173,7 +182,7 @@ def fix_helps(helps, stock):
     return out
 
 
-def main():
+def main() -> None:
     aa.logging.disable(aa.logging.CRITICAL)
     aa.load_port_tables()
     stock = aa.StockWorld(aa.Tables())

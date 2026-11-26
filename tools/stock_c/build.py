@@ -16,12 +16,18 @@ make (one without the marker file). The reference tree is only read.
 See tools/stock_c/README.md.
 """
 
+from __future__ import annotations
+
 import argparse
 import os
 import pathlib
 import shutil
 import subprocess
 import sys
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 KIT = pathlib.Path(__file__).resolve().parent
 REPO = KIT.parents[1]
@@ -43,7 +49,7 @@ class BuildError(Exception):
     """The build could not finish; the message says which step failed."""
 
 
-def _clear(out):
+def _clear(out: pathlib.Path) -> None:
     if not out.exists():
         return
     if any(out.iterdir()) and not (out / MARKER).is_file():
@@ -51,14 +57,14 @@ def _clear(out):
     shutil.rmtree(out)
 
 
-def _run(cmd):
+def _run(cmd: list[str]) -> None:
     # Tool output goes to stderr (fd 2), so stdout holds only the binary path.
     done = subprocess.run(cmd, stdout=2, stderr=2)
     if done.returncode != 0:
         raise BuildError("%s failed with exit code %d" % (" ".join(cmd), done.returncode))
 
 
-def build(out=OUT, ref=REF):
+def build(out: str | os.PathLike[str] = OUT, ref: str | os.PathLike[str] = REF) -> pathlib.Path:
     """Make a fresh patched copy in ``out``, run make, return the binary path."""
     out = pathlib.Path(out).resolve()
     ref = pathlib.Path(ref).resolve()
@@ -104,7 +110,7 @@ def build(out=OUT, ref=REF):
     return binary
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build stock ROM 2.4b6 C with the harness patches.")
     parser.add_argument("--out", default=str(OUT), help="output dir (default: %(default)s)")
     parser.add_argument("--ref", default=str(REF), help="stock reference tree (default: %(default)s)")

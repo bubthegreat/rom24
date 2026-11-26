@@ -320,8 +320,13 @@ class StockServer(Server):
 
     @override
     def _launch(self) -> subprocess.Popen[bytes]:
-        return stock_run.start(  # ty: ignore[unsound-return] tools/stock_c/run.py is on the legacy list (Row 20), so start() reads as Unknown; it returns the subprocess.Popen it opens with no text=, a Popen[bytes]
-            self.port, self.workdir, self.seed, self.epoch, self.lock_port, rng_trace=self.trace_path
+        return stock_run.start(
+            cast("int", self.port),  # start() set it just before it calls _launch
+            self.workdir,
+            self.seed,
+            self.epoch,
+            self.lock_port,
+            rng_trace=self.trace_path,
         )
 
     @property

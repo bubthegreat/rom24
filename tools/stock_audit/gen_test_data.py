@@ -14,6 +14,8 @@ their stock values, evaluated from the #defines in merc.h, interp.h and
 interp.c, so the test does not take them from the port's merc.
 """
 
+from __future__ import annotations
+
 import os
 import re
 import sys
@@ -24,7 +26,7 @@ import audit_tables as audit  # noqa: E402
 CONSTANT_NAMES = re.compile(r"^(POS_|TAR_|LOG_)\w+$|^(MAX_LEVEL|LEVEL_HERO|LEVEL_IMMORTAL|ML|L[1-8]|IM|HE)$")
 
 
-def raw(expr):
+def raw(expr: audit.Init) -> object:
     """An initializer as its C spelling: a number, or a constant's name."""
     if isinstance(expr, (int, str)):
         return expr
@@ -33,7 +35,7 @@ def raw(expr):
     return "".join(str(v) for _, v in expr)
 
 
-def constants():
+def constants() -> None:
     print("STOCK_CONSTANTS = {")
     for name, value in sorted(audit.STOCK_DEFINES.items(), key=lambda kv: (kv[0].split("_")[0], kv[1], kv[0])):
         if CONSTANT_NAMES.match(name):
@@ -41,7 +43,7 @@ def constants():
     print("}")
 
 
-def skills():
+def skills() -> None:
     rows, _ = audit.parse_init(
         audit.tokenize(audit.table_body(audit.read_c("const.c"), r"skill_table\s*\[MAX_SKILL\]"))
     )
@@ -73,14 +75,14 @@ def skills():
     print(")")
 
 
-def groups():
+def groups() -> None:
     print("STOCK_GROUPS = (")
     for g in audit.stock_groups():
         print("    (%r, %r, %r)," % (g["name"], tuple(g["rating"][c] for c in audit.CLASSES), tuple(g["spells"])))
     print(")")
 
 
-def cmds():
+def cmds() -> None:
     rows, _ = audit.parse_init(audit.tokenize(audit.table_body(audit.read_c("interp.c"), r"cmd_table\s*\[\]")))
     print("STOCK_COMMANDS = (")
     for r in rows:
@@ -89,14 +91,14 @@ def cmds():
     print(")")
 
 
-def specs():
+def specs() -> None:
     print("STOCK_SPECS = (")
     for s in audit.stock_specs():
         print("    %r," % s["name"])
     print(")")
 
 
-def wrappers():
+def wrappers() -> None:
     used = {c["do_fun"] for c in audit.stock_cmds()}
     print("STOCK_WRAPPERS = {")
     for fun, (target, arg) in sorted(audit.stock_wrappers().items()):

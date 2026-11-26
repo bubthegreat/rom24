@@ -29,12 +29,18 @@ As a script it starts one server and waits for it::
     uv run python tools/stock_c/run.py --port 4100 --workdir /tmp/stock
 """
 
+from __future__ import annotations
+
 import argparse
 import os
 import pathlib
 import shutil
 import subprocess
 import sys
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 KIT = pathlib.Path(__file__).resolve().parent
 REPO = KIT.parents[1]
@@ -42,7 +48,17 @@ BUILD = REPO / ".superpowers" / "stock_c"
 HARNESS_VARS = ("ROM_HARNESS", "ROM_SEED", "ROM_EPOCH", "ROM_LOCKSTEP_PORT", "ROM_RNGTRACE")
 
 
-def start(port, workdir, seed, epoch, lockstep_port, *, build=BUILD, harness=True, rng_trace=None):
+def start(
+    port: int,
+    workdir: str | os.PathLike[str],
+    seed: int | None,
+    epoch: int | None,
+    lockstep_port: int | None,
+    *,
+    build: str | os.PathLike[str] = BUILD,
+    harness: bool = True,
+    rng_trace: str | os.PathLike[str] | None = None,
+) -> subprocess.Popen[bytes]:
     """Lay out ``workdir`` and start ``../src/rom <port>`` in ``workdir/area``."""
     build = pathlib.Path(build)
     binary = build / "src" / "rom"
@@ -78,7 +94,7 @@ def start(port, workdir, seed, epoch, lockstep_port, *, build=BUILD, harness=Tru
         )
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run one stock ROM 2.4b6 C server.")
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--workdir", required=True)

@@ -56,11 +56,23 @@ Method (see the task brief):
   would resolve to api.py, which sorts before fight.py, every time).
 """
 
+from __future__ import annotations
+
 import argparse
 import ast
 import os
 import re
 import sys
+from typing import TYPE_CHECKING, cast
+
+if TYPE_CHECKING:
+    from collections.abc import Collection, Iterable, Sequence
+    from types import ModuleType
+
+    type Index = dict[str, list[tuple[str, int]]]
+    type StockMaps = tuple[dict[str, list[str]], dict[str, list[str]], dict[str, list[str]]]
+    type Port = tuple[ModuleType, ModuleType, ModuleType]
+    type Row = tuple[str, int, str, str, str]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -73,8 +85,8 @@ STOCK = at.STOCK
 # --- Comment stripping that keeps line numbers intact ---------------------
 
 
-def strip_comments_keep_lines(text):
-    out = []
+def strip_comments_keep_lines(text: str) -> str:
+    out: list[str] = []
     i, n = 0, len(text)
     while i < n:
         two = text[i : i + 2]
@@ -102,12 +114,12 @@ def strip_comments_keep_lines(text):
 _NAME_BEFORE_PAREN = re.compile(r"(\w+)\s*$")
 
 
-def find_definitions(text):
+def find_definitions(text: str) -> list[tuple[str, int]]:
     """Return [(name, line_no)] for each real function definition at column
     0 (1-based line numbers). See the module docstring for the rule."""
     lines = text.split("\n")
     n = len(lines)
-    out = []
+    out: list[tuple[str, int]] = []
     i = 0
     while i < n:
         line = lines[i]
@@ -157,11 +169,11 @@ def find_definitions(text):
     return out
 
 
-def stock_files():
+def stock_files() -> list[str]:
     return sorted(f for f in os.listdir(STOCK) if f.endswith(".c"))
 
 
-def stock_definitions(fname):
+def stock_definitions(fname: str) -> list[tuple[str, int]]:
     with open(os.path.join(STOCK, fname), encoding="latin-1") as fp:
         text = fp.read()
     return find_definitions(strip_comments_keep_lines(text))
@@ -187,14 +199,16 @@ WRAPPER_CLASSES = {
 }
 
 
-def _is_type_checking(test):
+def _is_type_checking(test: ast.expr) -> bool:
     """True for the test of an ``if TYPE_CHECKING:`` (or typing.TYPE_CHECKING)."""
     if isinstance(test, ast.Name):
         return test.id == "TYPE_CHECKING"
     return isinstance(test, ast.Attribute) and test.attr == "TYPE_CHECKING"
 
 
-def _collect_defs(node, rel, exclude_classes, excluded, index):
+def _collect_defs(
+    node: ast.AST, rel: str, exclude_classes: Collection[str], excluded: bool, index: Index
+) -> None:
     for child in ast.iter_child_nodes(node):
         if isinstance(child, ast.If) and _is_type_checking(child.test):
             # A def under `if TYPE_CHECKING:` is a stub for the type checker
@@ -213,8 +227,8 @@ def _collect_defs(node, rel, exclude_classes, excluded, index):
             _collect_defs(child, rel, exclude_classes, excluded, index)
 
 
-def build_ast_index():
-    index = {}
+def build_ast_index() -> Index:
+    index: Index = {}
     for root in PORT_ROOTS:
         abs_root = os.path.join(REPO, root)
         for dirpath, dirnames, filenames in os.walk(abs_root):
@@ -236,7 +250,7 @@ def build_ast_index():
     return index
 
 
-def resolve_in_index(index, name):
+def resolve_in_index(index: Index, name: str) -> tuple[str, bool]:
     """(port_location, is_ambiguous) for `name`'s AST hits: MISSING for zero,
     the one path:line for exactly one, or AMBIGUOUS plus every candidate,
     verbatim, for more than one. Never silently picks a winner."""
@@ -252,8 +266,12 @@ def resolve_in_index(index, name):
 # --- Stock-name -> port-registration-name maps ------------------------------
 
 
-def build_stock_maps():
-    cmd_by_fun, skill_by_fun, spec_by_fun = {}, {}, {}
+def build_stock_maps() -> StockMaps:
+    cmd_by_fun, skill_by_fun, spec_by_fun = (
+        cast("dict[str, list[str]]", {}),
+        cast("dict[str, list[str]]", {}),
+        cast("dict[str, list[str]]", {}),
+    )
     for c in at.stock_cmds():
         cmd_by_fun.setdefault(c["do_fun"], []).append(c["name"])
     for s in at.stock_skills():
@@ -267,7 +285,9 @@ def build_stock_maps():
     return cmd_by_fun, skill_by_fun, spec_by_fun
 
 
-def registered_name(kind, keys, const, interp, special):
+def registered_name(
+    kind: str, keys: Iterable[str], const: ModuleType, interp: ModuleType, special: ModuleType
+) -> str | None:
     """The __name__ the port actually registered for one of `keys` (command
     names / skill names / spec names), or None if none of them resolve."""
     for key in keys:
@@ -281,11 +301,11 @@ def registered_name(kind, keys, const, interp, special):
             fn = special.spec_table.get(key)
         name = getattr(fn, "__name__", None)
         if name:
-            return name
+            return cast("str", name)  # a __name__ is a str
     return None
 
 
-def classify_and_resolve(name, stock_maps, ast_index, port):
+def classify_and_resolve(name: str, stock_maps: StockMaps, ast_index: Index, port: Port) -> tuple[str, str]:
     cmd_by_fun, skill_by_fun, spec_by_fun = stock_maps
     const, interp, special = port
     if name.startswith("do_") and name in cmd_by_fun:
@@ -306,8 +326,10 @@ def classify_and_resolve(name, stock_maps, ast_index, port):
 # --- Output -----------------------------------------------------------------
 
 
-def all_rows(stock_maps, ast_index, port, only_module=None):
-    rows = []
+def all_rows(
+    stock_maps: StockMaps, ast_index: Index, port: Port, only_module: str | None = None
+) -> list[Row]:
+    rows: list[Row] = []
     for fname in stock_files():
         if only_module and fname != only_module:
             continue
@@ -317,16 +339,16 @@ def all_rows(stock_maps, ast_index, port, only_module=None):
     return rows
 
 
-def print_plain(rows):
+def print_plain(rows: Iterable[Row]) -> None:
     for r in rows:
         print("\t".join(str(x) for x in r))
 
 
-def print_md(rows, files):
+def print_md(rows: Iterable[Row], files: Sequence[str]) -> None:
     """`files` lists every stock .c file in scope, even ones with zero
     function definitions (const.c, tables.c -- pure data), so the summary
     is an honest count per stock file, not just the ones with rows."""
-    by_file = {}
+    by_file: dict[str, list[Row]] = {}
     for r in rows:
         by_file.setdefault(r[0], []).append(r)
 
@@ -360,7 +382,7 @@ def print_md(rows, files):
         print()
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--md", action="store_true", help="emit Markdown instead of tab-separated rows")
     parser.add_argument("--module", default=None, help="limit output to one stock file, e.g. act_obj.c")

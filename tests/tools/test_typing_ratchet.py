@@ -22,7 +22,7 @@ import tokenize
 
 from tools.typing_ratchet import REPO, legacy_files, ruff_exempt_files, strict_dirty_files
 
-LEGACY_CEILING = 9
+LEGACY_CEILING = 0
 
 _TYPE_IGNORE = re.compile(r"(?:ty|type):\s*ignore\b(?P<rest>.*)")
 _NOQA = re.compile(r"(?i:noqa):\s*(?P<codes>[A-Z]+[0-9]+(?:[\s,]+[A-Z]+[0-9]+)*)(?P<rest>.*)")

@@ -21,8 +21,19 @@ touches nothing else, so it keeps every later deliberate data change
 it changes nothing.
 """
 
+from __future__ import annotations
+
 import os
 import sys
+from typing import TYPE_CHECKING, override
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    # A pfile-style area blob and a stock record are free-form dicts and
+    # lists of mixed values, hence `Any`.
+    type Blob = Any
+    type Rec = dict[str, Any]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -33,7 +44,8 @@ import fix_area_data as fad  # noqa: E402
 class UniversalNewlineWorld(aa.StockWorld):
     """The world as the old reader saw it: a lone '\\r' became '\\n'."""
 
-    def load_all(self):
+    @override
+    def load_all(self) -> None:
         with open(os.path.join(aa.STOCK_AREA, "area.lst")) as fp:
             files = [w for w in fp.read().split() if w != "$"]
         for name in files:
@@ -42,14 +54,14 @@ class UniversalNewlineWorld(aa.StockWorld):
         self.fix_exits()
 
 
-def _fix(holder, key, stock_value, old_value, where, changes):
+def _fix(holder: Rec, key: str, stock_value: str, old_value: str, where: str, changes: list[str]) -> None:
     new, old = fad.text(stock_value), fad.text(old_value)
     if new != old and holder.get(key) == old:
         holder[key] = new
         changes.append("%s %s: %r -> %r" % (where, key, old, new))
 
 
-def fix_rooms(rooms, stock, old, changes):
+def fix_rooms(rooms: list[Blob], stock: aa.StockWorld, old: aa.StockWorld, changes: list[str]) -> None:
     for blob in rooms:
         r = blob[fad.ROOM]
         sr, orr = stock.rooms[r["vnum"]], old.rooms[r["vnum"]]
@@ -68,7 +80,7 @@ def fix_rooms(rooms, stock, old, changes):
                 _fix(e, key, se[key], oe[key], "%s door %d" % (where, door), changes)
 
 
-def fix_mobiles(mobs, stock, old, changes):
+def fix_mobiles(mobs: list[Blob], stock: aa.StockWorld, old: aa.StockWorld, changes: list[str]) -> None:
     for blob in mobs:
         m = blob[fad.NPC]
         sm, om = stock.mobs[m["vnum"]], old.mobs[m["vnum"]]
@@ -76,7 +88,7 @@ def fix_mobiles(mobs, stock, old, changes):
             _fix(m, key, sm[key], om[key], "mob %d" % m["vnum"], changes)
 
 
-def fix_objects(objs, stock, old, changes):
+def fix_objects(objs: list[Blob], stock: aa.StockWorld, old: aa.StockWorld, changes: list[str]) -> None:
     for blob in objs:
         o = blob[fad.ITEM]
         so, oo = stock.objs[o["vnum"]], old.objs[o["vnum"]]
@@ -89,14 +101,14 @@ def fix_objects(objs, stock, old, changes):
             _fix(e, "description", so["extra_descr"][i][1], oo["extra_descr"][i][1], where, changes)
 
 
-def main():
+def main() -> None:
     aa.logging.disable(aa.logging.CRITICAL)
     aa.load_port_tables()
     stock = aa.StockWorld(aa.Tables())
     stock.load_all()
     old = UniversalNewlineWorld(aa.Tables())
     old.load_all()
-    changes = []
+    changes: list[str] = []
     for name in sorted(os.listdir(fad.AREAS)):
         d = os.path.join(fad.AREAS, name)
         if name == "_global" or not os.path.isfile(os.path.join(d, "area.json")):

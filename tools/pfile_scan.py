@@ -72,6 +72,9 @@ Each of the two keeps the checkout clean without the other.
 The script puts its own checkout's ``src`` on the worker's import path,
 so a plain script run reads this checkout's code, never another install's.
 """
+
+from __future__ import annotations
+
 import argparse
 import json
 import os
@@ -79,6 +82,23 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import TYPE_CHECKING, cast
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
+    from typing import IO, Any, TypedDict
+
+    from rom24.handler_item import Items
+    from rom24.world_classes import ExtraDescrData
+
+    # The JSON of one pfile object file is free-form; `Any` is its value type.
+    type Item = dict[str, Any]
+    type Row = tuple[str, int, str]
+
+    class ScanResult(TypedDict):
+        sections: dict[str, list[Row]]
+        read: int
+        skipped: list[tuple[str, str]]
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _WORKER_FLAG = "--worker"
@@ -108,7 +128,7 @@ _NO_ITEMS_OBJECT_REASON = "no Items object"
 _NO_INDEX_REASON_FMT = "no index for vnum %s"
 
 
-def _existing_dir(value):
+def _existing_dir(value: str) -> Path:
     """An argparse `type`: the given path, resolved against the caller's
     own cwd (never the worker subprocess's, which always runs with
     cwd=_REPO_ROOT -- see `scan`). A path that does not exist, or is not
@@ -120,7 +140,7 @@ def _existing_dir(value):
     return path
 
 
-def _load_indexes():
+def _load_indexes() -> Mapping[int, Items]:
     """Populate ``instance.item_templates`` the way ``db.boot_db`` does,
     without the rest of the boot (stock_audit/audit_areas.py's
     ``load_port_tables`` + ``area_loader_json.load_areas_json()`` is the
@@ -137,15 +157,16 @@ def _load_indexes():
     return instance.item_templates
 
 
-def _ed_keyword(entry):
+def _ed_keyword(entry: Item | ExtraDescrData) -> str:
     """A saved extra-description entry's keyword: a raw JSON dict for a
     pfile's list, or a live ``ExtraDescrData`` for the index's."""
     if isinstance(entry, dict):
-        return entry.get(_ED_KEY, {}).get("keyword", "")
+        # A pfile list holds raw JSON, so the keyword is a str there (Any to ty).
+        return cast("str", entry.get(_ED_KEY, {}).get("keyword", ""))
     return entry.keyword
 
 
-def _no_text(_entry):
+def _no_text(_entry: Item | ExtraDescrData) -> str:
     """Always "equal": feeding this to ``split_index_tail`` as its `text`
     argument makes it decide purely by keyword (its "keyword rule"), never
     by the text-equality half of its check. That is exactly the line the
@@ -156,7 +177,7 @@ def _no_text(_entry):
     return ""
 
 
-def _is_marked(item):
+def _is_marked(item: Item) -> bool:
     """Whether the load treats this Items object as already holding just
     its own entries. ``Items._read_from_pfile`` pops ``"ed_own_only"``
     and reads its *value* (handler_item.py:1092 and :1148: ``ed_own_only =
@@ -166,7 +187,7 @@ def _is_marked(item):
     return bool(item.get("ed_own_only", False))
 
 
-def _read_item_file(path):
+def _read_item_file(path: Path) -> Item | None:
     """The Items object inside one pfile object file, or None when the
     file does not hold one. Plain ``json.load``: no ``object_hook``, so no
     live object is built and nothing is instanced."""
@@ -177,7 +198,7 @@ def _read_item_file(path):
     return raw.get(_ITEMS_KEY)
 
 
-def _scan_in_this_process(player_dir):
+def _scan_in_this_process(player_dir: str | Path) -> ScanResult:
     """The real scan: loads the real indexes and classifies every object
     file under `player_dir`. Called only from inside the isolated worker
     subprocess `scan` starts (see the module docstring), never from a
@@ -227,7 +248,7 @@ def _scan_in_this_process(player_dir):
     return {"sections": sections, "read": read_count, "skipped": skipped}
 
 
-def scan(player_dir):
+def scan(player_dir: str | Path) -> ScanResult:
     """The scan result (see `_scan_in_this_process`) for every object
     file under `player_dir`.
 
@@ -312,7 +333,7 @@ def scan(player_dir):
     return {"sections": sections, "read": raw["read"], "skipped": skipped}
 
 
-def _print_report(result, out):
+def _print_report(result: ScanResult, out: IO[str]) -> int:
     sections = result["sections"]
     total_flagged = 0
     for title in SECTION_TITLES:
@@ -332,7 +353,7 @@ def _print_report(result, out):
     return total_flagged
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python tools/pfile_scan.py",
         description=__doc__.splitlines()[0],

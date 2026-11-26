@@ -47,15 +47,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/areas/*/tests/**" = ["ANN"]
 # Legacy list (wave 7): the same files as the [[tool.ty.overrides]]
 # include list below. It may only shrink. Never add a file here.
-"tools/pfile_scan.py" = ["ANN"]
-"tools/stock_audit/audit_areas.py" = ["ANN"]
-"tools/stock_audit/audit_tables.py" = ["ANN"]
-"tools/stock_audit/fix_area_cr.py" = ["ANN"]
-"tools/stock_audit/fix_area_data.py" = ["ANN"]
-"tools/stock_audit/function_inventory.py" = ["ANN"]
-"tools/stock_audit/gen_test_data.py" = ["ANN"]
-"tools/stock_c/build.py" = ["ANN"]
-"tools/stock_c/run.py" = ["ANN"]
 
 [tool.black]
 line-length = 120
@@ -85,24 +76,6 @@ missing-direct-dependency = "ignore"
 redundant-condition-strict = "ignore"
 # `if arg:` on `str | None` is the port's form of stock's empty-or-NULL test; rewriting it risks behavior.
 truthiness-test-of-none-union = "ignore"
-
-# Legacy list: the tools files that do not pass the strict profile yet.
-# CI did not check tools before wave 7, so ty checks no rule on them.
-# Never add a file here.
-[[tool.ty.overrides]]
-include = [
-    "tools/pfile_scan.py",
-    "tools/stock_audit/audit_areas.py",
-    "tools/stock_audit/audit_tables.py",
-    "tools/stock_audit/fix_area_cr.py",
-    "tools/stock_audit/fix_area_data.py",
-    "tools/stock_audit/function_inventory.py",
-    "tools/stock_audit/gen_test_data.py",
-    "tools/stock_c/build.py",
-    "tools/stock_c/run.py",
-]
-[tool.ty.overrides.rules]
-all = "ignore"
 
 [tool.pytest.ini_options]
 # tests/ is the core suite; src/areas is where each self-contained area ships
