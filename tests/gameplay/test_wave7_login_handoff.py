@@ -230,7 +230,13 @@ def test_a_second_free_of_the_old_pc_leaves_the_new_login_alone(
     reach. Then the old descriptor is closed once more (miniboa hands it
     to on_disconnect, which runs close_socket again), and so the old Pc is
     freed a second time. That free must not touch the new Pc's objects or
-    take the new Pc off the char list or out of global_instances."""
+    take the new Pc off the char list or out of global_instances.
+
+    comm._free_unplaced_character's identity check is what stops it: it
+    frees only the Pc that global_instances files under its id, the new Pc
+    now. The handoff (Pc._take_from_earlier_login) is defense in depth: it
+    leaves the old Pc listing nothing and holding no id, as the last lines
+    check."""
     _saved_player_with_gear(logins, "Handoff")
     first = _at_the_motd(logins, "Handoff")
     old = first.character
@@ -376,8 +382,12 @@ def test_a_late_del_of_the_old_pc_leaves_the_new_login_alone(
     assert new.instance_id == pc_id
     assert _registered(new)
 
-    monkeypatch.setattr(handler_pc.logger, "trace", handler_pc.logger.debug, raising=False)
-    old.__del__()  # the garbage collector, late
+    # The patch is undone right after the late __del__, so _quit and the
+    # real collector run with the logger as it is.
+    with monkeypatch.context() as patch:
+        patch.setattr(handler_pc.logger, "trace", handler_pc.logger.debug, raising=False)
+        old.__del__()  # the garbage collector, late
+    assert not hasattr(handler_pc.logger, "trace")
 
     assert _registered(new)
     assert discord.drain() == []

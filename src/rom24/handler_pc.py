@@ -680,12 +680,15 @@ class Pc(living.Living):
         the earlier login that left it live can still be registered under
         this same instance id, with the object in its inventory: a closed
         descriptor still holds it when its free raised partway. A second
-        free of it (close_socket again, from miniboa's on_disconnect) would
-        extract the objects this Pc now holds, then take this Pc off the
-        char list and out of global_instances, as both Pcs use one id
-        (wave-7 backlog Robustness 7). So the object leaves the old Pc's
-        inventory, and the old Pc is made inert: it lists nothing and has
-        no id, so comm._free_unplaced_character finds nothing to free.
+        free of it (close_socket again, from miniboa's on_disconnect) must
+        not extract the objects this Pc now holds, or take this Pc off the
+        char list or out of global_instances, though both Pcs use one id
+        (wave-7 backlog Robustness 7). comm._free_unplaced_character stops
+        that: it frees only the Pc that global_instances files under its
+        id, which is this Pc once instance_setup runs. This method is
+        defense in depth on top of that check. It empties the old Pc's
+        inventory and takes its id, so the old Pc lists nothing and has no
+        id: no later walk of it reaches this Pc's objects or its id.
         Stock has no ids: a character who logs in again gets their own
         objects (save.c fread_obj 1375). Stock free_char marks a freed
         character invalid (INVALIDATE, recycle.c 379), so a second
@@ -697,8 +700,6 @@ class Pc(living.Living):
         old = instance.global_instances.get(self.instance_id)
         if old is self or not isinstance(old, Pc):
             return
-        if item_id in old.inventory:
-            old.inventory.remove(item_id)
         old.inventory = []
         old.instance_id = None
 
