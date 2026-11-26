@@ -1,9 +1,16 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import state_checks
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
 
 
 @api.spell(
@@ -19,13 +26,13 @@ from rom24 import state_checks
     msg_off="",
     msg_obj="$p's protective aura fades.",
 )
-def spell_fireproof(ctx):
+def spell_fireproof(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    obj = victim
+    obj = cast("Items", victim)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.flags.burn_proof:
         handler_game.act(
             "$p is already protected from burning.", ch, obj, None, merc.TO_CHAR

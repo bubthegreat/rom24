@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -7,6 +11,9 @@ from rom24 import object_creator
 from rom24 import state_checks
 from rom24 import instance
 from rom24 import game_utils
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
 
 @api.spell(
@@ -22,7 +29,7 @@ from rom24 import game_utils
     msg_off="!Nexus!",
     msg_obj="",
 )
-def spell_nexus(ctx):
+def spell_nexus(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -38,13 +45,13 @@ def spell_nexus(ctx):
         or victim == ch
         or not to_room
         or not ch.can_see_room(to_room.instance_id)
-        or not ch.can_see_room(from_room.instance_id)
+        or not ch.can_see_room(from_room.instance_id)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_nexus (magic2.c 116) passes the NULL from_room to can_see_room, which reads it
         or state_checks.IS_SET(to_room.room_flags, merc.ROOM_SAFE)
-        or state_checks.IS_SET(from_room.room_flags, merc.ROOM_SAFE)
+        or state_checks.IS_SET(cast("Room", from_room).room_flags, merc.ROOM_SAFE)  # Room: the can_see_room test above read from_room, which raises AttributeError for None
         or state_checks.IS_SET(to_room.room_flags, merc.ROOM_PRIVATE)
         or state_checks.IS_SET(to_room.room_flags, merc.ROOM_SOLITARY)
         or state_checks.IS_SET(to_room.room_flags, merc.ROOM_NO_RECALL)
-        or state_checks.IS_SET(from_room.room_flags, merc.ROOM_NO_RECALL)
+        or state_checks.IS_SET(cast("Room", from_room).room_flags, merc.ROOM_NO_RECALL)  # Room: as above
         or victim.level >= level + 3
         or (not victim.is_npc() and victim.level >= merc.LEVEL_HERO)
         or (victim.is_npc() and state_checks.IS_SET(victim.imm_flags, merc.IMM_SUMMON))
@@ -81,7 +88,7 @@ def spell_nexus(ctx):
     # reads it with get_room_index).
     portal.value[3] = to_room.vnum
 
-    from_room.put(portal)
+    cast("Room", from_room).put(portal)  # Room: as above
 
     handler_game.act("$p rises up from the ground.", ch, portal, None, merc.TO_ROOM)
     handler_game.act("$p rises up before you.", ch, portal, None, merc.TO_CHAR)
@@ -95,7 +102,7 @@ def spell_nexus(ctx):
         instance.item_templates[merc.OBJ_VNUM_PORTAL], 0
     )
     portal.timer = 1 + game_utils.c_div(level, 10)
-    portal.value[3] = from_room.vnum
+    portal.value[3] = cast("Room", from_room).vnum  # Room: as above
 
     to_room.put(portal)
 

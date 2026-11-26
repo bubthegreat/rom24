@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import effects
@@ -7,6 +11,9 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import instance
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
 
 @api.spell(
@@ -22,7 +29,7 @@ from rom24 import instance
     msg_off="!Gas Breath!",
     msg_obj="",
 )
-def spell_gas_breath(ctx):
+def spell_gas_breath(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -43,9 +50,9 @@ def spell_gas_breath(ctx):
     dice_dam = game_utils.dice(level, 12)
 
     dam = max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
-    effects.poison_effect(ch.in_room, level, dam, merc.TARGET_ROOM)
+    effects.poison_effect(ch.in_room, level, dam, merc.TARGET_ROOM)  # ty: ignore[invalid-argument-type] a caster in no room: poison_effect raises AttributeError on the None room, as before: stock spell_gas_breath (magic.c 4622) passes the NULL in_room to poison_effect, which reads it
 
-    for vch_id in ch.in_room.people:
+    for vch_id in cast("Room", ch.in_room).people:  # Room: poison_effect above read ch.in_room's items, which raises AttributeError for None
 
         vch = instance.characters.get(vch_id)
         if vch is None:  # extracted by an earlier hit in this loop

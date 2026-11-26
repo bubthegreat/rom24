@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from rom24 import api
 from rom24 import const
 from rom24 import fight
@@ -22,7 +24,7 @@ from rom24 import instance
     msg_off="!Call Lightning!",
     msg_obj="",
 )
-def spell_call_lightning(ctx):
+def spell_call_lightning(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -67,7 +69,7 @@ def spell_call_lightning(ctx):
             continue
 
         if (
-            vch.in_room.area == ch.in_room.area
+            vch.in_room.area == ch.in_room.area  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_call_lightning (magic.c 939) reads the NULL in_room's area
             and state_checks.IS_OUTSIDE(vch)
             and vch.is_awake()
         ):

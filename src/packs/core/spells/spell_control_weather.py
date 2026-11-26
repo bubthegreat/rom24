@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from rom24 import api
 from rom24 import const
 from rom24 import game_utils
@@ -19,7 +21,7 @@ from rom24 import merc
     msg_off="!Control Weather!",
     msg_obj="",
 )
-def spell_control_weather(ctx):
+def spell_control_weather(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

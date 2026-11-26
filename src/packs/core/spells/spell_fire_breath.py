@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import effects
@@ -7,6 +11,10 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import instance
 from rom24 import merc
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
 
 @api.spell(
@@ -22,11 +30,11 @@ from rom24 import merc
     msg_off="The smoke leaves your eyes.",
     msg_obj="",
 )
-def spell_fire_breath(ctx):
+def spell_fire_breath(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     handler_game.act(
         "$n breathes forth a cone of fire.", ch, None, victim, merc.TO_NOTVICT
@@ -41,9 +49,9 @@ def spell_fire_breath(ctx):
     dice_dam = game_utils.dice(level, 20)
 
     dam = max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
-    effects.fire_effect(victim.in_room, level, game_utils.c_div(dam, 2), merc.TARGET_ROOM)
+    effects.fire_effect(victim.in_room, level, game_utils.c_div(dam, 2), merc.TARGET_ROOM)  # ty: ignore[invalid-argument-type] a victim in no room: fire_effect raises AttributeError on the None room, as before: stock spell_fire_breath (magic.c 4511) passes the NULL in_room to fire_effect, which reads it
 
-    for vch_id in victim.in_room.people[:]:
+    for vch_id in cast("Room", victim.in_room).people[:]:  # Room: fire_effect above read victim.in_room's items, which raises AttributeError for None
         vch = instance.characters.get(vch_id)
         if vch is None:  # extracted by an earlier hit in this loop
             continue

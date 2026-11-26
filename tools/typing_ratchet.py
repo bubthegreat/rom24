@@ -5,8 +5,9 @@ see ``[tool.ty.rules]`` in pyproject.toml) plus ruff's ANN rules. A file
 that does not pass it yet is on the legacy list. pyproject.toml holds that
 list twice:
 
-- as the ``include`` lists of the two ``[[tool.ty.overrides]]`` blocks
-  (``src`` files, then ``tools`` files), which relax ty for those files;
+- as the ``include`` lists of the ``[[tool.ty.overrides]]`` blocks (one
+  block since every ``src`` file left the list), which relax ty for those
+  files;
 - as ruff ``per-file-ignores`` entries that map each file to ``["ANN"]``.
 
 The list may only shrink. A new file is strict from its first commit, and a

@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -20,7 +24,7 @@ from rom24 import instance
     msg_off="!Faerie Fog!",
     msg_obj="",
 )
-def spell_faerie_fog(ctx):
+def spell_faerie_fog(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -31,7 +35,7 @@ def spell_faerie_fog(ctx):
     )
     ch.send("You conjure a cloud of purple smoke.\n")
 
-    for ich_id in ch.in_room.people:
+    for ich_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_faerie_fog (magic.c 2753) reads the NULL in_room's people
 
         ich = instance.characters[ich_id]
         if ich.invis_level > 0:
@@ -40,8 +44,8 @@ def spell_faerie_fog(ctx):
         if ich == ch or handler_magic.saves_spell(level, ich, merc.DAM_OTHER):
             continue
 
-        ich.affect_strip(handler_magic.skill_lookup("invis"))
-        ich.affect_strip(handler_magic.skill_lookup("mass invis"))
+        ich.affect_strip(cast("str", handler_magic.skill_lookup("invis")))  # str: invis is a core spell, so skill_lookup finds it
+        ich.affect_strip(cast("str", handler_magic.skill_lookup("mass invis")))  # str: mass invis is a core spell, so skill_lookup finds it
         ich.affect_strip("sneak")
         ich.affected_by.rem_bit(merc.AFF_HIDE)
         ich.affected_by.rem_bit(merc.AFF_INVISIBLE)

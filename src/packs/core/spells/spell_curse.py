@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import game_utils
@@ -5,6 +9,10 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.living import Living
 
 
 @api.spell(
@@ -20,7 +28,7 @@ from rom24 import state_checks
     msg_off="The curse wears off.",
     msg_obj="$p is no longer impure.",
 )
-def spell_curse(ctx):
+def spell_curse(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -28,7 +36,7 @@ def spell_curse(ctx):
     target = ctx.target_type
     # deal with the object case first */
     if target == merc.TARGET_ITEM:
-        obj = victim
+        obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)
         if obj.flags.evil:
             handler_game.act(
                 "$p is already filled with evil.", ch, obj, None, merc.TO_CHAR
@@ -73,8 +81,8 @@ def spell_curse(ctx):
         return
 
     # character curses */
-    if victim.is_affected(merc.AFF_CURSE) or handler_magic.saves_spell(
-        level, victim, merc.DAM_NEGATIVE
+    if cast("Living", victim).is_affected(merc.AFF_CURSE) or handler_magic.saves_spell(  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
+        level, cast("Living", victim), merc.DAM_NEGATIVE  # Living: as above
     ):
         return
     af = handler_game.AFFECT_DATA()
@@ -85,12 +93,12 @@ def spell_curse(ctx):
     af.location = merc.APPLY_HITROLL
     af.modifier = -1 * game_utils.c_div(level, 8)
     af.bitvector = merc.AFF_CURSE
-    victim.affect_add(af)
+    cast("Living", victim).affect_add(af)  # Living: as above
 
     af.location = merc.APPLY_SAVING_SPELL
     af.modifier = game_utils.c_div(level, 8)
-    victim.affect_add(af)
+    cast("Living", victim).affect_add(af)  # Living: as above
 
-    victim.send("You feel unclean.\n")
+    cast("Living", victim).send("You feel unclean.\n")  # Living: as above
     if ch != victim:
         handler_game.act("$N looks very uncomfortable.", ch, None, victim, merc.TO_CHAR)

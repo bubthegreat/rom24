@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 # RT calm spell stops all fighting in the room */
 from rom24 import api
 from rom24 import const
@@ -22,7 +24,7 @@ from rom24 import game_utils
     msg_off="You have lost your peace of mind.",
     msg_obj="",
 )
-def spell_calm(ctx):
+def spell_calm(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -32,7 +34,7 @@ def spell_calm(ctx):
     count = 0
     mlevel = 0
     high_level = 0
-    for vch_id in ch.in_room.people:
+    for vch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_calm (magic.c 960) reads the NULL in_room's people
         vch = instance.characters[vch_id]
         # Stock only sums count/mlevel/high_level over characters who are
         # actually fighting (magic.c spell_calm: the whole body is inside
@@ -57,7 +59,7 @@ def spell_calm(ctx):
     # facing a much higher-level fight drives chance negative).
     roll = game_utils.number_range(0, chance)
     if roll >= mlevel:  # hard to stop large fights */
-        for vch_id in ch.in_room.people:
+        for vch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_calm (magic.c 981) reads the NULL in_room's people
             vch = instance.characters[vch_id]
             if vch.is_npc() and (
                 vch.imm_flags.is_set(merc.IMM_MAGIC) or vch.act.is_set(merc.ACT_UNDEAD)

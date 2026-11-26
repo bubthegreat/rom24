@@ -238,6 +238,17 @@ class SpellCtx(BaseCtx):
     level: int  # the casting level
     # What do_cast / obj_cast_spell found (stock's vo): a character for
     # TARGET_CHAR, an object for TARGET_ITEM, None for TAR_IGNORE.
+    # - A TAR_CHAR_* spell always gets a character. do_cast,
+    #   obj_cast_spell, do_heal, special.py's spec_cast_* and the spells
+    #   that call another spell each pass one. BaseCtx.cast passes
+    #   `target or self.ch`.
+    # - A TAR_OBJ_INV spell always gets an object (do_cast, obj_cast_spell).
+    # - A TAR_OBJ_CHAR_* spell gets a character with TARGET_CHAR and an
+    #   object with TARGET_ITEM.
+    # Each core spell reads it through one cast for its kind (wave 7, Row 17).
+    # One gap: prog_context.Ctx.cast passes None when its prog has no actor
+    # and no target. The spell then raises AttributeError, and the prog's
+    # try/except logs it (backlog, "Found in wave 7").
     target: Living | Items | None
     target_type: int  # TARGET_CHAR, TARGET_ITEM or TARGET_NONE (do_cast, obj_cast_spell)
 

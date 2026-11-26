@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import game_utils
@@ -12,6 +16,10 @@ from rom24.merc import (
     cont_bit_name,
 )
 from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from rom24.handler_game import AFFECT_DATA
+    from rom24.handler_item import Items
 
 # The port keeps an item's stock extra_flags and weapon value[4] bits as
 # flag names. Rebuild the stock bit vectors for the stock *_bit_name text.
@@ -67,7 +75,7 @@ _WEAPON_TYPES = {
 }
 
 
-def _bits(names, table):
+def _bits(names: set[str], table: tuple[tuple[str, int], ...]) -> int:
     bits = 0
     for name, bit in table:
         if name in names:
@@ -75,7 +83,7 @@ def _bits(names, table):
     return bits
 
 
-def _spell_name(value):
+def _spell_name(value: int | str) -> str | None:
     """Stock prints skill_table[value].name when 0 <= value < MAX_SKILL.
     The port stores the spell's name; an empty slot is ""."""
     if isinstance(value, str):
@@ -85,7 +93,7 @@ def _spell_name(value):
     return None
 
 
-def _bit_line(paf, weapon_case):
+def _bit_line(paf: AFFECT_DATA, weapon_case: bool) -> str:
     if paf.where == merc.TO_AFFECTS:
         return "Adds %s affect.\n" % affect_bit_name(paf.bitvector)
     if paf.where == merc.TO_OBJECT:
@@ -114,10 +122,10 @@ def _bit_line(paf, weapon_case):
     msg_off="!Identify!",
     msg_obj="",
 )
-def spell_identify(ctx):
+def spell_identify(ctx: api.SpellCtx) -> None:
     """Stock magic.c spell_identify, line for line."""
     ch = ctx.ch
-    item = ctx.target
+    item = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if type(item) is int:
         item = instance.items[item]
     extra = _bits(item.item_attributes | item.item_restrictions, _EXTRA_BITS)
@@ -155,7 +163,7 @@ def spell_identify(ctx):
     elif item.item_type == merc.ITEM_CONTAINER:
         ch.send(
             "Capacity: %d#  Maximum weight: %d#  flags: %s\n"
-            % (item.value[0], item.value[3], cont_bit_name(item.value[1]))
+            % (item.value[0], item.value[3], cont_bit_name(cast("int", item.value[1])))  # a container (item type tested above): value[1] is its flags, a number
         )
         if item.value[4] != 100:
             ch.send("Weight multiplier: %d%%\n" % item.value[4])
@@ -167,7 +175,7 @@ def spell_identify(ctx):
                 % (
                     item.value[1],
                     item.value[2],
-                    game_utils.c_div((1 + item.value[2]) * item.value[1], 2),  # ty: ignore[unsupported-operator] a weapon's value[1] and value[2] are its dice numbers (only value[0], its class, is a name); a name raises TypeError, as before
+                    game_utils.c_div((1 + cast("int", item.value[2])) * cast("int", item.value[1]), 2),  # a weapon (item type tested above): value[1] and value[2] are its dice numbers (only value[0], its class, is a name)
                 )
             )
         else:
@@ -176,7 +184,7 @@ def spell_identify(ctx):
                 % (
                     item.value[1],
                     item.value[2],
-                    game_utils.c_div(item.value[1] + item.value[2], 2),  # ty: ignore[unsupported-operator] a weapon's value[1] and value[2] are its dice numbers (only value[0], its class, is a name); a name raises TypeError, as before
+                    game_utils.c_div(cast("int", item.value[1]) + cast("int", item.value[2]), 2),  # a weapon (item type tested above): value[1] and value[2] are its dice numbers (only value[0], its class, is a name)
                 )
             )
         weapon_flags = _bits(item.weapon_attributes, _WEAPON_BITS)

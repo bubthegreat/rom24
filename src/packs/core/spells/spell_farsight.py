@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_magic
@@ -17,7 +19,7 @@ from rom24 import merc
     msg_off="!Farsight!",
     msg_obj="",
 )
-def spell_farsight(ctx):
+def spell_farsight(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

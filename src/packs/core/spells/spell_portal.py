@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -7,6 +11,9 @@ from rom24 import object_creator
 from rom24 import state_checks
 from rom24 import instance
 from rom24 import game_utils
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
 
 @api.spell(
@@ -22,7 +29,7 @@ from rom24 import game_utils
     msg_off="!Portal!",
     msg_obj="",
 )
-def spell_portal(ctx):
+def spell_portal(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -39,7 +46,7 @@ def spell_portal(ctx):
         or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_PRIVATE)
         or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_SOLITARY)
         or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_NO_RECALL)
-        or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_NO_RECALL)
+        or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_NO_RECALL)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_portal (magic2.c 69) reads the NULL in_room's room_flags
         or victim.level >= level + 3
         or (not victim.is_npc() and victim.level >= merc.LEVEL_HERO)
         or (victim.is_npc() and victim.imm_flags.is_set(merc.IMM_SUMMON))
@@ -75,7 +82,7 @@ def spell_portal(ctx):
     # do_enter reads with get_room_index.
     portal.value[3] = victim.in_room.vnum
 
-    ch.in_room.put(portal)
+    cast("Room", ch.in_room).put(portal)  # Room: the ROOM_NO_RECALL test above read ch.in_room, which raises AttributeError for None
 
     handler_game.act("$p rises up from the ground.", ch, portal, None, merc.TO_ROOM)
     handler_game.act("$p rises up before you.", ch, portal, None, merc.TO_CHAR)

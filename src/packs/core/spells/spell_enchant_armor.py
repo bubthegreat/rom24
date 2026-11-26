@@ -1,9 +1,16 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import merc
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
 
 
 @api.spell(
@@ -19,13 +26,13 @@ from rom24 import merc
     msg_off="!Enchant Armor!",
     msg_obj="",
 )
-def spell_enchant_armor(ctx):
+def spell_enchant_armor(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    obj = victim
+    obj = cast("Items", victim)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type != merc.ITEM_ARMOR:
         ch.send("That isn't an armor.\n")
         return

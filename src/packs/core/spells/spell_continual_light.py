@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -21,7 +23,7 @@ from rom24 import instance
     msg_off="!Continual Light!",
     msg_obj="",
 )
-def spell_continual_light(ctx):
+def spell_continual_light(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -48,7 +50,7 @@ def spell_continual_light(ctx):
     light = object_creator.create_item(
         instance.item_templates[merc.OBJ_VNUM_LIGHT_BALL], 0
     )
-    ch.in_room.put(light)
+    ch.in_room.put(light)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_continual_light (magic.c 1457) passes the NULL in_room to obj_to_room, which reads it
     handler_game.act(
         "$n twiddles $s thumbs and $p appears.", ch, light, None, merc.TO_ROOM
     )

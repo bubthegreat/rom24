@@ -1,9 +1,16 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,11 +26,11 @@ from rom24 import state_checks
     msg_off="!Cure Blindness!",
     msg_obj="",
 )
-def spell_cure_blindness(ctx):
+def spell_cure_blindness(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     if not state_checks.is_affected(victim, "blindness"):
         if victim == ch:

@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import fight
@@ -6,6 +10,9 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import instance
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -21,11 +28,11 @@ from rom24 import instance
     msg_off="!Chain Lightning!",
     msg_obj="",
 )
-def spell_chain_lightning(ctx):
+def spell_chain_lightning(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     # H first strike */
     handler_game.act(
@@ -60,7 +67,7 @@ def spell_chain_lightning(ctx):
     # new targets */
     while level > 0:
         found = False
-        for tmp_vict_id in ch.in_room.people:
+        for tmp_vict_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_chain_lightning (magic.c 1231) reads the NULL in_room's people
             tmp_vict = instance.characters.get(tmp_vict_id)
             if tmp_vict is None:  # extracted by an earlier arc in this loop
                 continue

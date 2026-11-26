@@ -1,8 +1,15 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -21,11 +28,11 @@ from rom24 import merc
     msg_off="",
     msg_obj="",
 )
-def spell_cancellation(ctx):
+def spell_cancellation(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     found = False
     level += 2

@@ -1,8 +1,16 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import state_checks
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.living import Living
 
 
 @api.spell(
@@ -18,7 +26,7 @@ from rom24 import state_checks
     msg_off="You are no longer invisible.",
     msg_obj="$p fades into view.",
 )
-def spell_invis(ctx):
+def spell_invis(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -26,7 +34,7 @@ def spell_invis(ctx):
     target = ctx.target_type
     # object invisibility */
     if target == merc.TARGET_ITEM:
-        obj = victim
+        obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)
         if obj.flags.invis:
             handler_game.act("$p is already invisible.", ch, obj, None, merc.TO_CHAR)
             return
@@ -43,10 +51,10 @@ def spell_invis(ctx):
         handler_game.act("$p fades out of sight.", ch, obj, None, merc.TO_ALL)
         return
     # character invisibility */
-    if victim.is_affected(merc.AFF_INVISIBLE):
+    if cast("Living", victim).is_affected(merc.AFF_INVISIBLE):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
         return
 
-    handler_game.act("$n fades out of existence.", victim, None, None, merc.TO_ROOM)
+    handler_game.act("$n fades out of existence.", cast("Living", victim), None, None, merc.TO_ROOM)  # Living: as above
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
     af.type = sn
@@ -55,6 +63,6 @@ def spell_invis(ctx):
     af.location = merc.APPLY_NONE
     af.modifier = 0
     af.bitvector = merc.AFF_INVISIBLE
-    victim.affect_add(af)
-    victim.send("You fade out of existence.\n")
+    cast("Living", victim).affect_add(af)  # Living: as above
+    cast("Living", victim).send("You fade out of existence.\n")  # Living: as above
     return

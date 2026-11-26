@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -5,6 +9,9 @@ from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
 
 @api.spell(
@@ -20,7 +27,7 @@ from rom24 import instance
     msg_off="!Gate!",
     msg_obj="",
 )
-def spell_gate(ctx):
+def spell_gate(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -37,7 +44,7 @@ def spell_gate(ctx):
         or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_PRIVATE)
         or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_SOLITARY)
         or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_NO_RECALL)
-        or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_NO_RECALL)
+        or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_NO_RECALL)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_gate (magic.c 2895) reads the NULL in_room's room_flags
         or victim.level >= level + 3
         or (victim.is_clan() and not ch.is_same_clan(victim))
         or (not victim.is_npc() and victim.level >= merc.LEVEL_HERO)
@@ -58,20 +65,20 @@ def spell_gate(ctx):
         "$n steps through a gate and vanishes.", ch, None, None, merc.TO_ROOM
     )
     ch.send("You step through a gate and vanish.\n")
-    ch.in_room.get(ch)
+    cast("Room", ch.in_room).get(ch)  # Room: the ROOM_NO_RECALL test above read ch.in_room, which raises AttributeError for None
     victim.in_room.put(ch)
 
     handler_game.act("$n has arrived through a gate.", ch, None, None, merc.TO_ROOM)
     ch.do_look("auto")
 
     if gate_pet:
-        pet = instance.characters[ch.pet]
+        pet = instance.characters[cast("int", ch.pet)]  # int: gate_pet is True only when ch.pet is set (the test above)
         handler_game.act(
             "$n steps through a gate and vanishes.", pet, None, None, merc.TO_ROOM
         )
         pet.send("You step through a gate and vanish.\n")
-        pet.in_room.get(pet)  # ty: ignore[missing-union-attribute] the pet is in a room (it followed ch, gate_pet tests that); a None raises AttributeError, as before
-        ch.in_room.put(pet)
+        cast("Room", pet.in_room).get(pet)  # Room: gate_pet holds, so the pet was in ch's room, which the ROOM_NO_RECALL test above read (it raises AttributeError for None)
+        cast("Room", ch.in_room).put(pet)  # Room: victim.in_room.put(ch) above put ch in a room
         handler_game.act(
             "$n has arrived through a gate.", pet, None, None, merc.TO_ROOM
         )

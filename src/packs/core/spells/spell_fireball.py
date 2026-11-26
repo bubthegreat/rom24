@@ -1,5 +1,12 @@
 """ctx-style pilot: the fireball spell (offensive damage)."""
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 DAM_EACH = [
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -21,9 +28,9 @@ DAM_EACH = [
     noun_damage="fireball",
     msg_off="!Fireball!",
 )
-def spell_fireball(ctx):
+def spell_fireball(ctx: api.SpellCtx) -> None:
     level = max(0, min(ctx.level, len(DAM_EACH) - 1))
     dam = ctx.rand(ctx.engine.game_utils.c_div(DAM_EACH[level], 2), DAM_EACH[level] * 2)
-    if ctx.engine.handler_magic.saves_spell(level, ctx.target, api.DAM_FIRE):
+    if ctx.engine.handler_magic.saves_spell(level, cast("Living", ctx.target), api.DAM_FIRE):  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
         dam = ctx.engine.game_utils.c_div(dam, 2)
-    ctx.damage(ctx.target, dam, ctx.sn, api.DAM_FIRE, True)
+    ctx.damage(cast("Living", ctx.target), dam, ctx.sn, api.DAM_FIRE, True)  # Living: as above

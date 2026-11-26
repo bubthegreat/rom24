@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from rom24 import api
 from rom24 import const
 from rom24 import fight
@@ -21,7 +23,7 @@ from rom24 import instance
     msg_off="!Earthquake!",
     msg_obj="",
 )
-def spell_earthquake(ctx):
+def spell_earthquake(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -51,5 +53,5 @@ def spell_earthquake(ctx):
                     )
             continue
 
-        if vch.in_room.area == ch.in_room.area:
+        if vch.in_room.area == ch.in_room.area:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_earthquake (magic.c 2211) reads the NULL in_room's area
             vch.send("The earth trembles and shivers.\n")

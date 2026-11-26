@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import comm
 from rom24 import const
@@ -7,6 +11,9 @@ from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
 from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
 
 @api.spell(
@@ -22,7 +29,7 @@ from rom24.miniboa import terminal
     msg_off="!Locate Object!",
     msg_obj="",
 )
-def spell_locate_object(ctx):
+def spell_locate_object(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -55,7 +62,7 @@ def spell_locate_object(ctx):
         # 1773-1781), so it is NULL for an object a character carries; the
         # port's in_room walks up through the carrier to its room.
         holder = in_item.environment
-        room = holder if holder is not None and holder.is_room else None
+        room = cast("Room | None", holder if holder is not None and holder.is_room else None)  # Room: only a Room sets is_room (the test on this line)
         if in_item.in_living and ch.can_see(in_item.in_living):
             # Stock magic.c 3614-3615: the name as typed.
             buf = "one is carried by %s\n" % terminal.as_typed(state_checks.PERS(in_item.in_living, ch))
@@ -63,7 +70,7 @@ def spell_locate_object(ctx):
             # Stock prints in_room->vnum ("[[" / "]]" are the port's colour
             # escapes for "[" / "]").
             if ch.is_immortal() and room is not None:
-                buf = "one is in %s [[Room %d]]\n" % (room.name, room.vnum)  # ty: ignore[missing-union-attribute] room is a Room here: only a Room sets is_room (the test above)
+                buf = "one is in %s [[Room %d]]\n" % (room.name, room.vnum)
             else:
                 # magic.c 3622-3625
                 buf = "one is in %s\n" % ("somewhere" if room is None else room.name)

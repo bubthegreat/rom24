@@ -1,8 +1,15 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import state_checks
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -18,11 +25,11 @@ from rom24 import state_checks
     msg_off="Your skin feels soft again.",
     msg_obj="",
 )
-def spell_stone_skin(ctx):
+def spell_stone_skin(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     if state_checks.is_affected(ch, sn):
         if victim == ch:

@@ -1,6 +1,13 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import merc
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -16,11 +23,11 @@ from rom24 import merc
     msg_off="!Refresh!",
     msg_obj="",
 )
-def spell_refresh(ctx):
+def spell_refresh(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     victim.move = min(victim.move + level, victim.max_move)
     if victim.max_move == victim.move:

@@ -1,9 +1,17 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import instance
 from rom24 import merc
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,7 +27,7 @@ from rom24 import merc
     msg_off="!Remove Curse!",
     msg_obj="",
 )
-def spell_remove_curse(ctx):
+def spell_remove_curse(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -28,7 +36,7 @@ def spell_remove_curse(ctx):
     found = False
     # do object cases first */
     if target == merc.TARGET_ITEM:
-        obj = victim
+        obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)
 
         if obj.flags.no_drop or obj.flags.no_remove:
             if not obj.flags.no_uncurse and not handler_magic.saves_dispel(
@@ -49,20 +57,20 @@ def spell_remove_curse(ctx):
         return
 
     # characters */
-    if handler_magic.check_dispel(level, victim, "curse"):
-        victim.send("You feel better.\n")
-        handler_game.act("$n looks more relaxed.", victim, None, None, merc.TO_ROOM)
+    if handler_magic.check_dispel(level, cast("Living", victim), "curse"):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
+        cast("Living", victim).send("You feel better.\n")  # Living: as above
+        handler_game.act("$n looks more relaxed.", cast("Living", victim), None, None, merc.TO_ROOM)  # Living: as above
 
     # Stock iterates victim->carrying; under this port's Task 20 equipment
     # model, a worn item lives in victim.inventory too, so victim.items (the
     # still-resolvable ids in it) is the equivalent full carrying list.
-    for item_id in victim.items:
+    for item_id in cast("Living", victim).items:  # Living: as above
         obj = instance.items[item_id]
         if (obj.flags.no_drop or obj.flags.no_remove) and not obj.flags.no_uncurse:
             # attempt to remove curse */
             if not handler_magic.saves_dispel(level, obj.level, 0):
                 obj.flags.no_drop = False
                 obj.flags.no_remove = False
-                handler_game.act("Your $p glows blue.", victim, obj, None, merc.TO_CHAR)
-                handler_game.act("$n's $p glows blue.", victim, obj, None, merc.TO_ROOM)
+                handler_game.act("Your $p glows blue.", cast("Living", victim), obj, None, merc.TO_CHAR)  # Living: as above
+                handler_game.act("$n's $p glows blue.", cast("Living", victim), obj, None, merc.TO_ROOM)  # Living: as above
                 break

@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import fight
@@ -5,6 +9,10 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
+
+if TYPE_CHECKING:
+    from rom24.const import SpellFun
+    from rom24.living import Living
 
 
 @api.spell(
@@ -20,11 +28,11 @@ from rom24 import merc
     msg_off="!Demonfire!",
     msg_obj="",
 )
-def spell_demonfire(ctx):
+def spell_demonfire(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     # RT replacement demonfire spell */
     if not ch.is_npc() and not ch.is_evil():
@@ -53,6 +61,6 @@ def spell_demonfire(ctx):
     if handler_magic.saves_spell(level, victim, merc.DAM_NEGATIVE):
         dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_NEGATIVE, True)
-    const.skill_table["curse"].spell_fun(
+    cast("SpellFun", const.skill_table["curse"].spell_fun)(  # SpellFun: curse is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
         "curse", game_utils.c_div(3 * level, 4), ch, victim, merc.TARGET_CHAR
     )

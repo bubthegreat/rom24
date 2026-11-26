@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from rom24 import api
 from rom24 import const
 from rom24 import game_utils
@@ -20,7 +22,7 @@ from rom24 import instance
     msg_off="!Ventriloquate!",
     msg_obj="",
 )
-def spell_ventriloquate(ctx):
+def spell_ventriloquate(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     # Stock reads the extern target_name global (the whole remainder do_cast
@@ -34,7 +36,7 @@ def spell_ventriloquate(ctx):
     buf2 = "Someone makes %s say '%s'.\n" % (speaker, target_name)
     buf1 = buf1[:1].upper() + buf1[1:]  # stock: buf1[0] = UPPER(buf1[0])
 
-    for vch_id in ch.in_room.people:
+    for vch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_ventriloquate (magic.c 4395) reads the NULL in_room's people
         vch = instance.characters[vch_id]
         if not game_utils.is_exact_name(speaker, vch.name) and state_checks.IS_AWAKE(vch):
             vch.send(

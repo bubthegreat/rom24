@@ -2,7 +2,7 @@
 
 The strict profile is ty with every rule at "error" (three rules stay off)
 plus ruff's ANN rules. A file that does not pass it yet is on the legacy
-list. pyproject.toml holds that list twice: as the include lists of the two
+list. pyproject.toml holds that list twice: as the include lists of the
 ``[[tool.ty.overrides]]`` blocks, and as ruff ``per-file-ignores`` entries
 that map each file to ``["ANN"]``.
 
@@ -22,7 +22,7 @@ import tokenize
 
 from tools.typing_ratchet import REPO, legacy_files, ruff_exempt_files, strict_dirty_files
 
-LEGACY_CEILING = 180
+LEGACY_CEILING = 83
 
 _TYPE_IGNORE = re.compile(r"(?:ty|type):\s*ignore\b(?P<rest>.*)")
 _NOQA = re.compile(r"(?i:noqa):\s*(?P<codes>[A-Z]+[0-9]+(?:[\s,]+[A-Z]+[0-9]+)*)(?P<rest>.*)")

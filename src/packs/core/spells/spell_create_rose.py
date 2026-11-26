@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -19,7 +21,7 @@ from rom24 import instance
     msg_off="!Create Rose!",
     msg_obj="",
 )
-def spell_create_rose(ctx):
+def spell_create_rose(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

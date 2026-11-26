@@ -1,8 +1,15 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import fight
 from rom24 import game_utils
 from rom24 import merc
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -18,11 +25,11 @@ from rom24 import merc
     msg_off="!Cause Light!",
     msg_obj="",
 )
-def spell_cause_light(ctx):
+def spell_cause_light(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     fight.damage(
         ch, victim, game_utils.dice(1, 8) + game_utils.c_div(level, 3), sn, merc.DAM_HARM, True

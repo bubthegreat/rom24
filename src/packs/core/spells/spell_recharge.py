@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 
 from rom24 import const
@@ -5,8 +9,11 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import merc
 
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
 
-def _stock_sn(spell):
+
+def _stock_sn(spell: int | str) -> int:
     """The stock sn (skill_table index) of a wand's or staff's spell.
 
     Stock value[3] holds the sn (db2.c load_objects: skill_lookup, -1 when
@@ -34,13 +41,13 @@ def _stock_sn(spell):
     msg_off="!Recharge!",
     msg_obj="",
 )
-def spell_recharge(ctx):
+def spell_recharge(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    obj = victim
+    obj = cast("Items", victim)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type != merc.ITEM_WAND and obj.item_type != merc.ITEM_STAFF:
         ch.send("That item does not carry charges.\n")
         return
@@ -59,7 +66,7 @@ def spell_recharge(ctx):
     chance = 40 + 2 * level
 
     chance -= spell_sn  # harder to do high-level spells */
-    chance -= (obj.value[1] - obj.value[2]) * (obj.value[1] - obj.value[2])
+    chance -= (cast("int", obj.value[1]) - cast("int", obj.value[2])) * (cast("int", obj.value[1]) - cast("int", obj.value[2]))  # a wand or staff (item type tested above): value[1] is its maximum charges, value[2] its charges, numbers
 
     chance = max(game_utils.c_div(level, 2), chance)
 
@@ -75,17 +82,17 @@ def spell_recharge(ctx):
         handler_game.act("$p glows softly.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows softly.", ch, obj, None, merc.TO_CHAR)
 
-        chargemax = obj.value[1] - obj.value[2]
+        chargemax = cast("int", obj.value[1]) - cast("int", obj.value[2])  # a wand or staff (item type tested above): value[1] is its maximum charges, value[2] its charges, numbers
         chargeback = 0
         if chargemax > 0:
             chargeback = max(1, game_utils.c_div(chargemax * percent, 100))
-        obj.value[2] += chargeback
+        obj.value[2] += chargeback  # ty: ignore[unsupported-operator] a wand or staff (item type tested above): value[2] is its charges, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
         obj.value[1] = 0
         return
     elif percent <= min(95, game_utils.c_div(3 * chance, 2)):
         ch.send("Nothing seems to happen.\n")
-        if obj.value[1] > 1:
-            obj.value[1] -= 1
+        if cast("int", obj.value[1]) > 1:  # a wand or staff (item type tested above): value[1] is its maximum charges, a number
+            obj.value[1] -= 1  # ty: ignore[unsupported-operator] a wand or staff (item type tested above): value[1] is its maximum charges, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
         return
     else:  # whoops!  */
         handler_game.act(

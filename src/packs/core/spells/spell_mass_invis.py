@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -20,13 +22,13 @@ from rom24 import game_utils
     msg_off="You are no longer invisible.",
     msg_obj="",
 )
-def spell_mass_invis(ctx):
+def spell_mass_invis(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    for gch_id in ch.in_room.people:
+    for gch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_mass_invis (magic.c 3695) reads the NULL in_room's people
         gch = instance.characters[gch_id]
         if not gch.is_same_group(ch) or gch.is_affected(merc.AFF_INVISIBLE):
             continue

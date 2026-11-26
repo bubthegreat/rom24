@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
 from rom24 import const
 from rom24 import game_utils
@@ -5,6 +9,10 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.living import Living
 
 
 @api.spell(
@@ -20,7 +28,7 @@ from rom24 import state_checks
     msg_off="You feel less righteous.",
     msg_obj="$p's holy aura fades.",
 )
-def spell_bless(ctx):
+def spell_bless(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -28,7 +36,7 @@ def spell_bless(ctx):
     target = ctx.target_type
     # deal with the object case first */
     if target == merc.TARGET_ITEM:
-        obj = victim
+        obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)
         if obj.flags.bless:
             handler_game.act("$p is already blessed.", ch, obj, send_to=merc.TO_CHAR)
             return
@@ -67,7 +75,7 @@ def spell_bless(ctx):
         return
 
     # character target */
-    if victim.position == merc.POS_FIGHTING or state_checks.is_affected(victim, sn):
+    if cast("Living", victim).position == merc.POS_FIGHTING or state_checks.is_affected(cast("Living", victim), sn):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
         if victim == ch:
             ch.send("You are already blessed.\n")
         else:
@@ -84,12 +92,12 @@ def spell_bless(ctx):
     af.location = merc.APPLY_HITROLL
     af.modifier = game_utils.c_div(level, 8)
     af.bitvector = 0
-    victim.affect_add(af)
+    cast("Living", victim).affect_add(af)  # Living: as above
 
     af.location = merc.APPLY_SAVING_SPELL
     af.modifier = 0 - game_utils.c_div(level, 8)
-    victim.affect_add(af)
-    victim.send("You feel righteous.\n")
+    cast("Living", victim).affect_add(af)  # Living: as above
+    cast("Living", victim).send("You feel righteous.\n")  # Living: as above
     if ch is not victim:
         handler_game.act(
             "You grant $N the favor of your god.", ch, None, victim, merc.TO_CHAR

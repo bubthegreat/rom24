@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -21,7 +23,7 @@ from rom24 import game_utils
     msg_off="!Floating disc!",
     msg_obj="",
 )
-def spell_floating_disc(ctx):
+def spell_floating_disc(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
