@@ -69,8 +69,18 @@ Section B, the close, with a stuck reader.
 Each section starts with its own seed and ends with an rngcheck.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from tools.difftest.normalize import BARE_LF
 from tools.difftest.scenario import ScenarioError
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from tools.difftest.report import StepRecord
+    from tools.difftest.scenario import Session
 
 SEED = 360000
 IMP = "Harnessimp"
@@ -119,7 +129,7 @@ STALL_TRIES = 400  # passes the stuck reader may take before stock closes it
 LOST_LINK = "%s has lost his link." % STUCK  # comm.c close_socket 992; a new character is male
 
 
-def _text(words, length):
+def _text(words: str, length: int) -> str:
     """``words`` repeated to exactly ``length`` characters, ending in a
     letter or a full stop (a line's trailing spaces are not compared)."""
     text = ((words + " ") * (length // len(words) + 2))[:length].rstrip()
@@ -130,23 +140,23 @@ CUT_SHORT = _text("a bread with a long label for the buffer cut test", 126)
 BOX_SHORT = _text("a bread with an even longer label for the output close test", 201)
 
 
-def tell_text(n):
+def tell_text(n: int) -> str:
     """The text of Witness's nth tell."""
     return _text("Tell %02d of the replay test, the quick brown fox jumps over the lazy dog" % n, TELL_LENGTH)
 
 
-def tell_line(n):
+def tell_line(n: int) -> str:
     """The nth tell as do_tell adds it to Afker's buffer (act_comm.c
     886-888): "%s tells you '%s'\\n\\r"."""
     return "%s tells you '%s'\n\r" % (WATCHER, tell_text(n))
 
 
-def mwhere_line(count):
+def mwhere_line(count: int) -> str:
     """One do_mwhere line (act_wiz.c 1976-1981) for a Conan in the school."""
     return "%3d) [%5d] %-28s [%5d] %s\n\r" % (count, CONAN, CONAN_SHORT, SCHOOL, SCHOOL_NAME)
 
 
-def buffer_cut(pieces):
+def buffer_cut(pieces: Iterable[str]) -> str:
     """Stock's BUFFER over ``pieces``, one add_buf each (recycle.c
     589-615): a piece is kept while length + piece + 1 < 16384; from the
     first that is not, nothing is."""
@@ -158,27 +168,27 @@ def buffer_cut(pieces):
     return out
 
 
-def mwhere_text():
+def mwhere_text() -> str:
     """`mwhere conan` with CONANS Conans: the cut list."""
     return buffer_cut([mwhere_line(n) for n in range(1, CONANS + 1)])
 
 
-def bag_text():
+def bag_text() -> str:
     """`look in bag` at scroll 0, combine off: act's "$p holds:" line,
     then the cut list (act_info.c 1106-1107)."""
     return "A bag holds:\n\r" + buffer_cut([CUT_SHORT, "\n\r"] * CUT_OBJECTS)
 
 
-def box_text():
+def box_text() -> str:
     """`look in box`: the act line and the whole list (it fits)."""
     return "A box holds:\n\r" + buffer_cut([BOX_SHORT, "\n\r"] * BOX_OBJECTS)
 
 
-def _stock(step, who):
+def _stock(step: StepRecord, who: str) -> str:
     return step.outputs.get(who, {}).get("stock", "")
 
 
-def stock_length(step, who):
+def stock_length(step: StepRecord, who: str) -> int:
     """How long stock's text for a command was, counted as stock's
     write_to_buffer counts it: the step's text up to the "\\n\\r" that
     process_output writes before the prompt (comm.c 1271), with each
@@ -192,7 +202,7 @@ def stock_length(step, who):
     return len(body) + body.count("\n")
 
 
-def _fill(s, who, name, short, count, container, word):
+def _fill(s: Session, who: str, name: str, short: str, count: int, container: int, word: str) -> None:
     """Give ``who`` ``count`` breads named ``name`` with the short
     description ``short`` and no weight, in a new container."""
     s.cmd(who, "load obj %d" % BREAD)
@@ -205,11 +215,11 @@ def _fill(s, who, name, short, count, container, word):
     s.cmd(who, "put all.%s %s" % (name, word))
 
 
-def _say(s, who):
+def _say(s: Session, who: str) -> None:
     s.cmd(who, "say %s" % STILL_OPEN)
 
 
-def setup(s):
+def setup(s: Session) -> None:
     s.make_imp(IMP)
     s.seed(SEED)
     for who in (WATCHER, AFKER, STUCK):
@@ -222,7 +232,7 @@ def setup(s):
     s.rngcheck()
 
 
-def mwhere(s):
+def mwhere(s: Session) -> None:
     s.seed(SEED + 1)
     for _ in range(CONANS):
         s.cmd(IMP, "load mob %d" % CONAN)
@@ -232,7 +242,7 @@ def mwhere(s):
     s.rngcheck()
 
 
-def look_in(s):
+def look_in(s: Session) -> None:
     s.seed(SEED + 2)
     _fill(s, IMP, CUT_NAME, CUT_SHORT, CUT_OBJECTS, BAG, "bag")
     s.cmd(IMP, "combine")  # "Long inventory selected.": one line an object
@@ -242,7 +252,7 @@ def look_in(s):
     s.rngcheck()
 
 
-def _tells(s):
+def _tells(s: Session) -> None:
     """Afker goes AFK (its prompt is then "<AFK> ", not the sentinel, so
     its own lines go with s.send), gets the tells, and comes back."""
     s.send(AFKER, "afk")
@@ -251,7 +261,7 @@ def _tells(s):
     s.send(AFKER, "afk")
 
 
-def replay(s):
+def replay(s: Session) -> None:
     s.seed(SEED + 3)
     s.cmd(AFKER, "scroll 0")
     _tells(s)
@@ -262,7 +272,7 @@ def replay(s):
     s.rngcheck()
 
 
-def replay_paged(s):
+def replay_paged(s: Session) -> None:
     s.seed(SEED + 4)
     s.cmd(AFKER, "scroll %d" % SCROLL_NORMAL)
     _tells(s)
@@ -274,7 +284,7 @@ def replay_paged(s):
     s.rngcheck()
 
 
-def stuck_box(s):
+def stuck_box(s: Session) -> None:
     s.seed(SEED + 5)
     s.cmd(STUCK, "scroll 0")
     s.cmd(STUCK, "combine")  # "Long inventory selected.": one line an object
@@ -291,7 +301,7 @@ def stuck_box(s):
     s.rngcheck()
 
 
-def stuck_reader(s):
+def stuck_reader(s: Session) -> None:
     s.seed(SEED + 6)
     s.login(STUCK, rcvbuf=STALL_RCVBUF)
     s.stall(STUCK)
@@ -310,7 +320,7 @@ def stuck_reader(s):
     s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     setup(s)
     mwhere(s)
     look_in(s)

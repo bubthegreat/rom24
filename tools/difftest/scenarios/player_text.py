@@ -64,6 +64,13 @@ The sections:
 Each section reseeds (Diff Protocol step 1) and ends with an rngcheck.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Answers, Session
+
 SEED = 9100
 IMP = "Harnessimp"
 SEER = "Seer"
@@ -86,14 +93,14 @@ SCHOOL = 3700
 TEMPLE = 3001
 SIT_ON = 16  # merc.h SIT_ON (E)
 
-WATCHER_CLASS = {r"Select a class": "mage", r"Your choice\?": "dagger"}
+WATCHER_CLASS: Answers = {r"Select a class": "mage", r"Your choice\?": "dagger"}
 
 
-def _section(s, n):
+def _section(s: Session, n: int) -> None:
     s.seed(SEED + n)
 
 
-def section_titles(s):
+def section_titles(s: Session) -> None:
     _section(s, 1)
     for text in TEXTS:
         s.cmd(TYPER, "title " + text)
@@ -104,7 +111,7 @@ def section_titles(s):
     s.rngcheck()
 
 
-def section_prompt(s):
+def section_prompt(s: Session) -> None:
     _section(s, 2)
     for text in TEXTS:
         s.cmd(TYPER, "prompt %s%%c<<%%h>>" % text)
@@ -120,7 +127,7 @@ def section_prompt(s):
     s.rngcheck()
 
 
-def section_notes(s):
+def section_notes(s: Session) -> None:
     _section(s, 3)
     s.cmd(TYPER, "note to all " + DOUBLED)
     s.cmd(TYPER, "note subject " + DOUBLED)
@@ -141,7 +148,7 @@ def section_notes(s):
     s.rngcheck()
 
 
-def section_descriptions(s):
+def section_descriptions(s: Session) -> None:
     _section(s, 4)
     s.cmd(TYPER, "description " + DOUBLED)
     s.cmd(TYPER, "description +" + SINGLE)
@@ -153,7 +160,7 @@ def section_descriptions(s):
     s.rngcheck()
 
 
-def section_smote(s):
+def section_smote(s: Session) -> None:
     _section(s, 5)
     for text in TEXTS:
         s.cmd(IMP, "smote Harnessimp waves %s" % text)
@@ -161,7 +168,7 @@ def section_smote(s):
     s.rngcheck()
 
 
-def section_log_and_snoop(s):
+def section_log_and_snoop(s: Session) -> None:
     _section(s, 6)
     s.cmd(IMP, "log typer")
     for text in TEXTS:
@@ -174,7 +181,7 @@ def section_log_and_snoop(s):
     s.rngcheck()
 
 
-def section_force_and_order(s):
+def section_force_and_order(s: Session) -> None:
     _section(s, 7)
     for text in TEXTS:
         s.cmd(IMP, "force typer say " + text)
@@ -188,7 +195,7 @@ def section_force_and_order(s):
     s.rngcheck()
 
 
-def section_aliases(s):
+def section_aliases(s: Session) -> None:
     _section(s, 8)
     s.cmd(TYPER, "alias foo say " + DOUBLED)
     s.cmd(TYPER, "alias foo say " + SINGLE)
@@ -204,7 +211,7 @@ def section_aliases(s):
     s.rngcheck()
 
 
-def section_echoes(s):
+def section_echoes(s: Session) -> None:
     _section(s, 9)
     for text in TEXTS:
         s.cmd(IMP, "echo " + text)
@@ -214,7 +221,7 @@ def section_echoes(s):
     s.rngcheck()
 
 
-def section_poofs(s):
+def section_poofs(s: Session) -> None:
     _section(s, 10)
     s.cmd(IMP, "poofin Harnessimp arrives " + DOUBLED)
     s.cmd(IMP, "poofin")
@@ -227,7 +234,7 @@ def section_poofs(s):
     s.rngcheck()
 
 
-def section_string_mob(s):
+def section_string_mob(s: Session) -> None:
     _section(s, 11)
     s.cmd(IMP, "load mob %d" % MONSTER)
     s.cmd(IMP, "string mob monster long " + DOUBLED)
@@ -247,7 +254,7 @@ def section_string_mob(s):
     s.rngcheck()
 
 
-def section_string_obj(s):
+def section_string_obj(s: Session) -> None:
     _section(s, 12)
     s.cmd(IMP, "load obj %d" % SWORD)
     s.cmd(IMP, "string obj sword name sword wiresword")
@@ -287,7 +294,7 @@ def section_string_obj(s):
     s.rngcheck()
 
 
-def section_group(s):
+def section_group(s: Session) -> None:
     _section(s, 13)
     s.cmd(WATCHER, "follow monster")
     s.cmd(IMP, "force monster group observa")
@@ -297,7 +304,7 @@ def section_group(s):
     s.rngcheck()
 
 
-def section_wiznet(s):
+def section_wiznet(s: Session) -> None:
     _section(s, 14)
     # These wiznet lines skip a listener with WIZ_SECURE (the flag_skip
     # argument: act_wiz.c 2231-2232, 2271-2272, 2423-2424, 2835-2837,
@@ -339,7 +346,7 @@ def section_wiznet(s):
     s.rngcheck()
 
 
-def section_death(s):
+def section_death(s: Session) -> None:
     _section(s, 15)
     s.cmd(IMP, "kill monster")
     s.cmd(WATCHER, "look")  # "is here, fighting" (show_char_to_char_0 391-392)
@@ -349,7 +356,7 @@ def section_death(s):
     s.rngcheck()
 
 
-def section_shops(s):
+def section_shops(s: Session) -> None:
     _section(s, 16)
     s.cmd(IMP, "load mob %d" % ESME)
     s.cmd(IMP, "load obj %d" % SWORD)
@@ -369,7 +376,7 @@ def section_shops(s):
     s.rngcheck()
 
 
-def section_spells(s):
+def section_spells(s: Session) -> None:
     _section(s, 17)
     s.cmd(IMP, "set skill self all 100")
     s.cmd(IMP, "load obj %d" % SWORD)
@@ -388,7 +395,7 @@ def section_spells(s):
     s.rngcheck()
 
 
-def section_bans(s):
+def section_bans(s: Session) -> None:
     _section(s, 18)
     s.cmd(IMP, "ban x]]y[[z all")
     s.cmd(IMP, "ban [a]b newbies")
@@ -399,7 +406,7 @@ def section_bans(s):
     s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

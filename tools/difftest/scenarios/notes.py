@@ -48,6 +48,15 @@ Sections (note.c unless named):
 Each section reseeds and ends with an rngcheck.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from tools.difftest.scenario import Session
+
 SEED = 170000
 EPOCH = 1700000000  # the runner's default epoch (tools/difftest/__main__.py)
 DAY = 24 * 60 * 60
@@ -67,12 +76,12 @@ LONG_LINES = 26
 LONG_WIDTH = 150
 
 
-def _long_line(n):
+def _long_line(n: int) -> str:
     head = "Line %02d " % n
     return (head + "abcdefghijklmnopqrstuvwxyz" * 6)[:LONG_WIDTH]
 
 
-def _write(s, who, board, to, subject, lines, post="post"):
+def _write(s: Session, who: str, board: str, to: str, subject: str, lines: Iterable[str], post: str = "post") -> None:
     s.cmd(who, "%s to %s" % (board, to))
     s.cmd(who, "%s subject %s" % (board, subject))
     for line in lines:
@@ -80,13 +89,13 @@ def _write(s, who, board, to, subject, lines, post="post"):
     s.cmd(who, "%s %s" % (board, post))
 
 
-def _login_all(s, players):
+def _login_all(s: Session, players: Iterable[str]) -> None:
     for who in players:
         s.login(who)
         s.cmd(who, "scroll 0")
 
 
-def section_empty(s):
+def section_empty(s: Session) -> None:
     s.seed(SEED + 1)
     for board in BOARDS:
         for line in ("", " list", " read", " show", " remove 0"):
@@ -98,7 +107,7 @@ def section_empty(s):
     s.rngcheck()
 
 
-def section_compose(s):
+def section_compose(s: Session) -> None:
     s.seed(SEED + 2)
     for line in (
         "note show",
@@ -144,7 +153,7 @@ def section_compose(s):
     s.rngcheck()
 
 
-def section_read(s):
+def section_read(s: Session) -> None:
     s.seed(SEED + 3)
     for line in (
         "unread",
@@ -176,7 +185,7 @@ def section_read(s):
     s.rngcheck()
 
 
-def section_remove(s):
+def section_remove(s: Session) -> None:
     s.seed(SEED + 4)
     s.cmd(IMP, "note remove -")  # note 0, For everyone: "all" stays, as the imp is not named
     s.cmd(IMP, "note delete")
@@ -196,7 +205,7 @@ def section_remove(s):
     s.rngcheck()
 
 
-def section_boards(s):
+def section_boards(s: Session) -> None:
     s.seed(SEED + 5)
     # idea: anyone writes
     _write(s, SCRIBE, "idea", "all", "An idea", ["Let us build a tower."])
@@ -249,7 +258,7 @@ def section_boards(s):
     s.rngcheck()
 
 
-def section_long(s):
+def section_long(s: Session) -> None:
     s.seed(SEED + 6)
     s.cmd(SCRIBE, "note to %s" % READER)
     s.cmd(SCRIBE, "note subject A long note")
@@ -259,7 +268,7 @@ def section_long(s):
     s.rngcheck()
 
 
-def section_relogin(s):
+def section_relogin(s: Session) -> None:
     s.seed(SEED + 7)
     s.cmd(READER, "quit")
     _write(s, SCRIBE, "note", READER, "While you were away", ["Welcome back."])
@@ -270,7 +279,7 @@ def section_relogin(s):
     s.rngcheck()
 
 
-def section_after_reboot(s):
+def section_after_reboot(s: Session) -> None:
     s.login(IMP, imp=True)
     s.seed(SEED + 8)
     _login_all(s, PLAYERS)
@@ -290,7 +299,7 @@ def section_after_reboot(s):
     s.rngcheck()
 
 
-def section_day_15(s):
+def section_day_15(s: Session) -> None:
     """Fifteen days on: load_thread drops notes older than 14 days."""
     s.login(IMP, imp=True)
     s.seed(SEED + 9)
@@ -305,7 +314,7 @@ def section_day_15(s):
     s.rngcheck()
 
 
-def section_day_29(s):
+def section_day_29(s: Session) -> None:
     """Twenty-nine days on: the first ideas are older than 28 days."""
     s.login(IMP, imp=True)
     s.seed(SEED + 10)
@@ -319,7 +328,7 @@ def section_day_29(s):
     s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     _login_all(s, PLAYERS)
     s.seed(SEED)

@@ -24,7 +24,27 @@ The commands (stock file and function):
   the grocer's shop, Midgaard 3010).
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, override
+
 from tools.difftest.scenarios import _spells
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from typing import TypedDict, Unpack
+
+    from tools.difftest.scenario import Answers, Session
+
+    class BlockKw(TypedDict, total=False):
+        """The keyword arguments of Skills.block after user and line."""
+
+        mob: bool
+        mob_setup: Sequence[str]
+        setup: Sequence[tuple[str, str]]
+        fight: bool
+        cleanup: Sequence[tuple[str, str]]
+
 
 IMP = _spells.IMP
 THIEF = "Pilfer"
@@ -34,8 +54,8 @@ MOB_KW = _spells.MOB_KW
 SEED = 137000
 LEVELS = (10, 30, 51)
 
-THIEF_ANSWERS = {r"Select a class": "thief", r"Your choice\?": "dagger"}
-WARRIOR_ANSWERS = {r"Select a class": "warrior", r"Your choice\?": "sword"}
+THIEF_ANSWERS: Answers = {r"Select a class": "thief", r"Your choice\?": "dagger"}
+WARRIOR_ANSWERS: Answers = {r"Select a class": "warrior", r"Your choice\?": "sword"}
 
 GROCER_ROOM = 3010  # midgaard "the grocer" 3002 keeps shop here
 BOX = (3033, "box")  # midgaard "a box", a container
@@ -66,7 +86,7 @@ SKILLS = [
 ]
 
 
-def user_for(skill, level):
+def user_for(skill: str, level: int) -> str | None:
     thief, warrior = next((t, w) for name, t, w in SKILLS if name == skill)
     if thief <= level:
         return THIEF
@@ -76,7 +96,17 @@ def user_for(skill, level):
 
 
 class Skills(_spells.Sweep):
-    def block(self, user, line, mob=False, mob_setup=(), setup=(), fight=False, cleanup=()):
+    @override
+    def block(  # ty: ignore[lost-keyword-for-regular-parameter] a Skills block takes (user, line, ...), not Sweep.block's (caster, spell, cast, ...)
+        self,
+        user: str,
+        line: str,
+        mob: bool = False,
+        mob_setup: Sequence[str] = (),
+        setup: Sequence[tuple[str, str]] = (),
+        fight: bool = False,
+        cleanup: Sequence[tuple[str, str]] = (),
+    ) -> None:
         """rngstat  [rngseed a  (mob, setup, fight)  rngstat]  rngseed b
         command  peace  settle  rngstat  stat  (cleanup)  restore room.
         The opening rngstat compares the previous block's tail, and the
@@ -110,7 +140,7 @@ class Skills(_spells.Sweep):
             self.run_as(who, text, user)
         s.cmd(IMP, "restore room")
 
-    def run_as(self, who, text, user):
+    def run_as(self, who: str, text: str, user: str) -> None:
         s = self.s
         text = text.format(user=user)
         if who == "imp":
@@ -125,7 +155,7 @@ class Skills(_spells.Sweep):
             raise ValueError(who)
 
 
-def _give(vnum, keyword, to="{user}"):
+def _give(vnum: int, keyword: str, to: str = "{user}") -> list[tuple[str, str]]:
     return [("imp", "load obj %d" % vnum), ("imp", "give %s %s" % (keyword, to))]
 
 
@@ -143,11 +173,11 @@ CARRIES = [
 ]
 
 
-def skill_blocks(sk, level):
+def skill_blocks(sk: Skills, level: int) -> list[tuple[str, str, BlockKw]]:
     """(skill, block keyword arguments) for every skill command known at ``level``."""
     out = []
 
-    def add(skill, line, **kw):
+    def add(skill: str, line: str, **kw: Unpack[BlockKw]) -> None:
         user = user_for(skill, level)
         if user is not None:
             out.append((user, line, kw))
@@ -221,7 +251,7 @@ def skill_blocks(sk, level):
     return out
 
 
-def haggle(sk, level):
+def haggle(sk: Skills, level: int) -> None:
     s = sk.s
     user = user_for("haggle", level)
     if user is None:
@@ -237,7 +267,7 @@ def haggle(sk, level):
     s.cmd(IMP, "transfer %s" % user)
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(THIEF, answers=THIEF_ANSWERS)
     s.login(WARRIOR, answers=WARRIOR_ANSWERS)

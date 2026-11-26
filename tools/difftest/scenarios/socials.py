@@ -32,7 +32,14 @@ Then the paths around them:
 The sections reseed (Diff Protocol step 1), and an rngcheck ends each one.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from tools.difftest.scenarios import _stock_text
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
 
 SEED = 1210
 IMP = "Harnessimp"
@@ -44,7 +51,7 @@ PER_SECTION = 20
 NPC_SOCIALS = 20
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

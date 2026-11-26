@@ -23,12 +23,19 @@ do_brandish and do_zap (1839-2131); open, close, lock, unlock and pick on
 a container (act_move.c 329-869).
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Answers, Session
+
 IMP = "Harnessimp"
 HOLDER = "Holder"
 TAKER = "Taker"
 SEED = 152000
 LIMBO = 2
-TAKER_ANSWERS = {r"Select a class": "thief", r"Your choice\?": "dagger"}  # Taker picks locks (thief, level 30)
+TAKER_ANSWERS: Answers = {r"Select a class": "thief", r"Your choice\?": "dagger"}  # Taker picks locks (thief, level 30)
 ALTAR = 3054  # midgaard.are "By the Temple Altar": the donation pit (3010) by its O reset
 
 # Commands that set a wait state: the scenario waits it out (Global
@@ -38,19 +45,19 @@ ALTAR = 3054  # midgaard.are "By the Temple Altar": the donation pit (3010) by i
 LAGS = ("north", "south", "east", "west", "up", "down", "pick", "brandish", "zap", "order", "cast")
 
 
-def run(s, who, line):
+def run(s: Session, who: str, line: str) -> None:
     s.cmd(who, line)
     if line.split(" ", 1)[0] in LAGS:
         s.wait_out(who)
 
 
-def give(s, vnum, keyword, to=HOLDER, count=1):
+def give(s: Session, vnum: int, keyword: str, to: str = HOLDER, count: int = 1) -> None:
     for _ in range(count):
         s.cmd(IMP, "load obj %d" % vnum)
         s.cmd(IMP, "give %s %s" % (keyword, to))
 
 
-def room_obj(s, vnum, keyword=None):
+def room_obj(s: Session, vnum: int, keyword: str | None = None) -> None:
     """An object on the floor: the imp loads it and drops it (one that
     cannot be taken goes to the room at once)."""
     s.cmd(IMP, "load obj %d" % vnum)
@@ -58,7 +65,7 @@ def room_obj(s, vnum, keyword=None):
         s.cmd(IMP, "drop %s" % keyword)
 
 
-def state(s, *players):
+def state(s: Session, *players: str) -> None:
     s.rngcheck()
     for who in players:
         s.cmd(IMP, "stat char %s" % who)
@@ -66,13 +73,13 @@ def state(s, *players):
         s.cmd(who, "equipment")
 
 
-def clean(s):
+def clean(s: Session) -> None:
     for who in (HOLDER, TAKER):
         s.cmd(who, "drop all")
     s.cmd(IMP, "purge")
 
 
-def section_get_drop(s):
+def section_get_drop(s: Session) -> None:
     s.seed(SEED + 1)
     for line in (
         "get",
@@ -121,7 +128,7 @@ def section_get_drop(s):
     clean(s)
 
 
-def section_money(s):
+def section_money(s: Session) -> None:
     s.seed(SEED + 2)
     s.cmd(IMP, "set char %s gold 100" % HOLDER)
     s.cmd(IMP, "set char %s silver 50" % HOLDER)
@@ -181,7 +188,7 @@ def section_money(s):
     clean(s)
 
 
-def section_containers(s):
+def section_containers(s: Session) -> None:
     s.seed(SEED + 3)
     give(s, 3032, "bag")  # 50 0 0 5 100
     give(s, 3033, "box")  # 10 0 0 5 100
@@ -335,7 +342,7 @@ WEAR_KIT = [
 ]
 
 
-def section_wear(s):
+def section_wear(s: Session) -> None:
     s.seed(SEED + 4)
     for vnum, keyword in WEAR_KIT:
         give(s, vnum, keyword)
@@ -390,7 +397,7 @@ def section_wear(s):
     s.cmd(IMP, "purge")
 
 
-def section_give(s):
+def section_give(s: Session) -> None:
     s.seed(SEED + 5)
     give(s, 3011, "bread", count=3)
     give(s, 7704, "amulet")  # astral "a small demon's amulet": EVIL and NODROP
@@ -421,7 +428,7 @@ def section_give(s):
     clean(s)
 
 
-def section_sacrifice(s):
+def section_sacrifice(s: Session) -> None:
     s.seed(SEED + 6)
     room_obj(s, 3011, "bread")
     room_obj(s, 3135)
@@ -452,7 +459,7 @@ def section_sacrifice(s):
     clean(s)
 
 
-def section_drink_eat(s):
+def section_drink_eat(s: Session) -> None:
     s.seed(SEED + 7)
     for cond in ("full", "thirst", "hunger", "drunk"):
         s.cmd(IMP, "set char %s %s 0" % (HOLDER, cond))
@@ -551,7 +558,7 @@ def section_drink_eat(s):
     clean(s)
 
 
-def section_magic_items(s):
+def section_magic_items(s: Session) -> None:
     s.seed(SEED + 8)
     give(s, 3083, "potion")  # cure light, level 0 (keyword "light" below)
     give(s, 3082, "divine")  # potion of divine protection, level 16
@@ -618,7 +625,7 @@ def section_magic_items(s):
     clean(s)
 
 
-def section_pit(s):
+def section_pit(s: Session) -> None:
     s.seed(SEED + 9)
     for who in (HOLDER, TAKER):
         s.cmd(IMP, "transfer %s %d" % (who, ALTAR))
@@ -653,7 +660,7 @@ def section_pit(s):
     clean(s)
 
 
-def section_persist(s):
+def section_persist(s: Session) -> None:
     """Inventory, nested containers and worn gear across save, quit and a
     new login (stock save.c fwrite_obj writes next_content first, so
     fread_obj rebuilds the same order; the port's pfiles are JSON)."""
@@ -680,7 +687,7 @@ def section_persist(s):
     clean(s)
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(HOLDER)
     s.login(TAKER, answers=TAKER_ANSWERS)

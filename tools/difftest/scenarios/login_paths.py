@@ -31,6 +31,13 @@ characters start, so the room messages are compared too. Each section
 starts with its own seed and ends with an rngcheck.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
 IMP = "Harnessimp"
 SCHOOL = 3700  # ROOM_VNUM_SCHOOL
 MORTAL = "Loginmort"
@@ -49,7 +56,7 @@ ILLEGAL = [
 ]
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.cmd(IMP, "goto %d" % SCHOOL)
 

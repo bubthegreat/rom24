@@ -40,6 +40,13 @@ Each section reseeds and ends with an rngcheck, then the imp's `stat
 char` and the players' `inventory` show the state it left.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
 IMP = "Harnessimp"
 HOLDER = "Holder"
 TAKER = "Taker"
@@ -54,20 +61,20 @@ SADDLE_FLAGS = 16 | 128 | 1024  # merc.h SIT_ON (E) | REST_ON (H) | SLEEP_ON (K)
 BREADS = 27  # more than Holder can carry at all (26), whatever he holds already
 
 
-def state(s, *players):
+def state(s: Session, *players: str) -> None:
     s.rngcheck()
     for who in players:
         s.cmd(IMP, "stat char %s" % who)
         s.cmd(who, "inventory")
 
 
-def clean(s):
+def clean(s: Session) -> None:
     for who in (HOLDER, TAKER):
         s.cmd(who, "drop all")
     s.cmd(IMP, "purge")
 
 
-def section_give_weight(s):
+def section_give_weight(s: Session) -> None:
     s.seed(SEED + 1)
     # Taker (level 20, strength 16: 165 * 10 + 20 * 25 = 2150) takes two
     # rafts; the imp's third is too heavy for him. Holder (level 1: 1675)
@@ -94,7 +101,7 @@ def section_give_weight(s):
     clean(s)
 
 
-def section_carry_number(s):
+def section_carry_number(s: Session) -> None:
     s.seed(SEED + 2)
     s.cmd(IMP, "set char %s dex 3" % HOLDER)
     s.cmd(IMP, "stat char %s" % HOLDER)
@@ -111,7 +118,7 @@ def section_carry_number(s):
     clean(s)
 
 
-def section_furniture(s):
+def section_furniture(s: Session) -> None:
     s.seed(SEED + 3)
     s.cmd(IMP, "load obj %d" % SADDLE)
     s.cmd(IMP, "drop saddle")
@@ -130,7 +137,7 @@ def section_furniture(s):
     clean(s)
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(HOLDER)
     s.login(TAKER)

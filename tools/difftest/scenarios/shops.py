@@ -39,9 +39,18 @@ buy, and a used wand (the charge rule). After the shops, the clock runs on
 to the morning and the shops with short hours are visited again.
 """
 
+from __future__ import annotations
+
 import re
+from typing import TYPE_CHECKING
 
 from tools.difftest.scenarios import _shops
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from tools.difftest.report import StepRecord
+    from tools.difftest.scenario import Session
 
 IMP = "Harnessimp"
 SHOPPER = "Shopper"
@@ -84,17 +93,17 @@ HOURS_SHOPS = (3006, 3100, 5311, 5312, 5313, 5314, 5317)  # the keepers with hou
 TIME_RE = re.compile(r"It is (\d+) o'clock (am|pm)")
 
 
-def give(s, vnum, keyword, to):
+def give(s: Session, vnum: int, keyword: str, to: str) -> None:
     s.cmd(IMP, "load obj %d" % vnum)
     s.cmd(IMP, "give %s %s" % (keyword, to))
 
 
-def keepalive(s, players):
+def keepalive(s: Session, players: Iterable[str]) -> None:
     for who in players:
         s.wait_out(who)
 
 
-def empty_pack(s, room):
+def empty_pack(s: Session, room: int | None) -> None:
     """The shopper drops what it carries in Limbo; the imp purges it."""
     s.cmd(IMP, "transfer %s %d" % (SHOPPER, LIMBO))
     s.cmd(IMP, "goto %d" % LIMBO)
@@ -102,7 +111,7 @@ def empty_pack(s, room):
     s.cmd(IMP, "purge")
 
 
-def shopper_gold(shop):
+def shopper_gold(shop: _shops.Shop) -> int:
     """Gold for the first ware and two of the second at full price
     (get_cost 2456-2459: cost * profit_buy / 100; do_buy's money check
     2660-2670), and never less than SHOPPER_GOLD. With 400 the shopper
@@ -115,7 +124,7 @@ def shopper_gold(shop):
     return max(SHOPPER_GOLD, -(-silver // 100))
 
 
-def shop_block(s, shop, obj_names, seed):
+def shop_block(s: Session, shop: _shops.Shop, obj_names: dict[int, str], seed: int) -> None:
     s.cmd(IMP, "set char %s gold %d" % (SHOPPER, shopper_gold(shop)))
     s.cmd(IMP, "set char %s silver 0" % SHOPPER)
     s.cmd(IMP, "transfer %s %d" % (SHOPPER, shop.room))
@@ -172,7 +181,7 @@ def shop_block(s, shop, obj_names, seed):
     empty_pack(s, shop.room)
 
 
-def refusals(s):
+def refusals(s: Session) -> None:
     """do_buy, do_sell and do_value refusals at the grocer (3010)."""
     s.seed(SEED + 1)
     s.cmd(IMP, "transfer %s %d" % (PAUPER, GROCER))
@@ -300,7 +309,7 @@ def refusals(s):
     empty_pack(s, 3033)
 
 
-def hour_of(step):
+def hour_of(step: StepRecord) -> int | None:
     text = step.outputs.get(SHOPPER, {}).get("stock", "")
     found = TIME_RE.search(text)
     if not found:
@@ -309,7 +318,7 @@ def hour_of(step):
     return hour + 12 if found.group(2) == "pm" else hour
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(SHOPPER)
     s.login(PAUPER)

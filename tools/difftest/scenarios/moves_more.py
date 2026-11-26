@@ -69,7 +69,15 @@ Each section reseeds and ends with an rngcheck. Every move is waited out
 (WAIT_STATE: move_char 188).
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from tools.difftest.scenario import ScenarioError
+
+if TYPE_CHECKING:
+    from tools.difftest.report import StepRecord
+    from tools.difftest.scenario import Answers, Session
 
 IMP = "Harnessimp"
 WALKER = "Walker"
@@ -77,7 +85,7 @@ SNEAKER = "Sneaker"
 WATCHER = "Onlooka"
 OWNER = "Saska"  # newthalos.are 9710's owner
 SEED = 251000
-SNEAKER_ANSWERS = {r"Select a class": "thief", r"Your choice\?": "dagger"}
+SNEAKER_ANSWERS: Answers = {r"Select a class": "thief", r"Your choice\?": "dagger"}
 LAGS = ("north", "south", "east", "west", "up", "down", "cast")
 
 LIMBO = 2  # limbo.are "Limbo": up leads to the Temple (3001, ROOM_LAW)
@@ -102,36 +110,38 @@ CURSE_TRIES = 10  # Onlooka saves 5% of the time (section_curse); none landing r
 KEEPALIVE_EVERY = 25  # tries between keepalives (stock resets the idle timer on input, comm.c 736-739)
 
 
-def run(s, who, line):
+def run(s: Session, who: str, line: str) -> StepRecord:
     step = s.cmd(who, line)
     if line.split(" ", 1)[0] in LAGS:
         s.wait_out(who)
     return step
 
 
-def put(s, who, room):
+def put(s: Session, who: str, room: int) -> None:
     s.cmd(IMP, "transfer %s %d" % (who, room))
 
 
-def gate(s, v0=0, v1=0, v2=0, v3=ALTAR):
+def gate(s: Session, v0: int = 0, v1: int = 0, v2: int = 0, v3: int = ALTAR) -> None:
     for n, value in enumerate((v0, v1, v2, v3)):
         s.cmd(IMP, "set obj gate v%d %d" % (n, value))
 
 
-def landed_elsewhere(said):
+def landed_elsewhere(said: str) -> bool:
     """Stock's text shows a walk through the gate to a room that is not
     the altar (3054), the gate's destination."""
     return "find yourself somewhere else" in said and ALTAR_NAME not in said
 
 
-def stock_said(step, who):
+def stock_said(step: StepRecord, who: str) -> str:
     """What the stock server sent ``who`` in a step ("" in a recording
     session, which has no outputs)."""
-    outputs = getattr(step, "outputs", None) or {}
+    outputs = cast(
+        "dict[str, dict[str, str]]", getattr(step, "outputs", None) or {}
+    )  # StepRecord.outputs, or {} when there is none
     return outputs.get(who, {}).get("stock", "")
 
 
-def section_pass_door(s):
+def section_pass_door(s: Session) -> None:
     s.seed(SEED + 1)
     put(s, WALKER, HQ)
     put(s, SNEAKER, HQ)
@@ -156,7 +166,7 @@ def section_pass_door(s):
     s.rngcheck()
 
 
-def section_sneak(s):
+def section_sneak(s: Session) -> None:
     s.seed(SEED + 2)
     for who in (WALKER, SNEAKER):
         put(s, who, TEMPLE)
@@ -192,7 +202,7 @@ def section_sneak(s):
     s.rngcheck()
 
 
-def section_law(s):
+def section_law(s: Session) -> None:
     s.seed(SEED + 3)
     for who in (WALKER, SNEAKER):
         put(s, who, LIMBO)
@@ -221,7 +231,7 @@ def section_law(s):
     s.rngcheck()
 
 
-def section_buggy(s):
+def section_buggy(s: Session) -> None:
     """Walker enters a GATE_BUGGY gate to 3054, with a new seed each try.
     Sneaker follows him each time, and enters with a roll of his own
     (do_enter 190-191 calls do_enter for the follower). The tries go on
@@ -273,7 +283,7 @@ def section_buggy(s):
     run(s, SNEAKER, "follow self")
 
 
-def section_private(s):
+def section_private(s: Session) -> None:
     s.seed(SEED + 5)
     s.cmd(IMP, "goto %d" % LIMBO)
     gate(s, v3=PRIVATE)
@@ -308,7 +318,7 @@ def section_private(s):
     s.rngcheck()
 
 
-def section_curse(s):
+def section_curse(s: Session) -> None:
     """The imp (a warrior) casts at 3 * 60 / 4 = 45 (magic.c do_cast
     547-552), so Onlooka (level 20) saves 5% of the time (saves_spell
     216-235) and Walker (level 51) 82%: Onlooka is the one cursed."""
@@ -346,7 +356,7 @@ def section_curse(s):
     s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(WALKER)
     s.login(SNEAKER, answers=SNEAKER_ANSWERS)

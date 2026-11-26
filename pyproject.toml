@@ -47,25 +47,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/areas/*/tests/**" = ["ANN"]
 # Legacy list (wave 7): the same files as the [[tool.ty.overrides]]
 # include list below. It may only shrink. Never add a file here.
-"tools/difftest/scenarios/login_paths.py" = ["ANN"]
-"tools/difftest/scenarios/mortal_more.py" = ["ANN"]
-"tools/difftest/scenarios/moves_more.py" = ["ANN"]
-"tools/difftest/scenarios/music.py" = ["ANN"]
-"tools/difftest/scenarios/notes.py" = ["ANN"]
-"tools/difftest/scenarios/objects.py" = ["ANN"]
-"tools/difftest/scenarios/objects_more.py" = ["ANN"]
-"tools/difftest/scenarios/output_caps.py" = ["ANN"]
-"tools/difftest/scenarios/persist.py" = ["ANN"]
-"tools/difftest/scenarios/player_text.py" = ["ANN"]
-"tools/difftest/scenarios/shops.py" = ["ANN"]
-"tools/difftest/scenarios/skills.py" = ["ANN"]
-"tools/difftest/scenarios/smoke.py" = ["ANN"]
-"tools/difftest/scenarios/snoop_switch.py" = ["ANN"]
-"tools/difftest/scenarios/socials.py" = ["ANN"]
-"tools/difftest/scenarios/spells_10.py" = ["ANN"]
-"tools/difftest/scenarios/spells_30.py" = ["ANN"]
-"tools/difftest/scenarios/spells_51.py" = ["ANN"]
-"tools/difftest/scenarios/weather.py" = ["ANN"]
 "tools/pfile_scan.py" = ["ANN"]
 "tools/stock_audit/audit_areas.py" = ["ANN"]
 "tools/stock_audit/audit_tables.py" = ["ANN"]
@@ -110,25 +91,6 @@ truthiness-test-of-none-union = "ignore"
 # Never add a file here.
 [[tool.ty.overrides]]
 include = [
-    "tools/difftest/scenarios/login_paths.py",
-    "tools/difftest/scenarios/mortal_more.py",
-    "tools/difftest/scenarios/moves_more.py",
-    "tools/difftest/scenarios/music.py",
-    "tools/difftest/scenarios/notes.py",
-    "tools/difftest/scenarios/objects.py",
-    "tools/difftest/scenarios/objects_more.py",
-    "tools/difftest/scenarios/output_caps.py",
-    "tools/difftest/scenarios/persist.py",
-    "tools/difftest/scenarios/player_text.py",
-    "tools/difftest/scenarios/shops.py",
-    "tools/difftest/scenarios/skills.py",
-    "tools/difftest/scenarios/smoke.py",
-    "tools/difftest/scenarios/snoop_switch.py",
-    "tools/difftest/scenarios/socials.py",
-    "tools/difftest/scenarios/spells_10.py",
-    "tools/difftest/scenarios/spells_30.py",
-    "tools/difftest/scenarios/spells_51.py",
-    "tools/difftest/scenarios/weather.py",
     "tools/pfile_scan.py",
     "tools/stock_audit/audit_areas.py",
     "tools/stock_audit/audit_tables.py",

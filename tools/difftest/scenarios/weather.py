@@ -29,6 +29,14 @@ The run boots three times. The first boot only makes the players. Then:
   most 40).
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.report import StepRecord
+    from tools.difftest.scenario import Session
+
 SEED = 171000
 IMP = "Harnessimp"
 STORMY = "Stormy"
@@ -48,11 +56,11 @@ BEGGAR = 3065  # midgaard "the beggar"
 BAD_SKY = ("The sky is rainy", "The sky is lit by flashes of lightning")
 
 
-def _stock_text(step, who):
+def _stock_text(step: StepRecord, who: str) -> str:
     return step.outputs.get(who, {}).get("stock", "")
 
 
-def _arrive(s):
+def _arrive(s: Session) -> None:
     """Both players to the square; the imp hears the resets and ticks."""
     s.login(IMP, imp=True)
     s.login(STORMY)
@@ -64,7 +72,7 @@ def _arrive(s):
         s.cmd(IMP, line)
 
 
-def _cast_lightning(s):
+def _cast_lightning(s: Session) -> None:
     """At a beggar, alone in the square: a purge first, so the bolt
     starts no fight with a passing cityguard."""
     s.cmd(IMP, "purge")
@@ -75,7 +83,7 @@ def _cast_lightning(s):
     s.rngcheck()
 
 
-def _tick(s, n):
+def _tick(s: Session, n: int) -> tuple[str, str]:
     """One tick, then the sky. Returns stock's text of the tick (its
     weather_update lines) and of `weather`."""
     tick = s.step(TICK)
@@ -86,7 +94,7 @@ def _tick(s, n):
     return _stock_text(tick, STORMY), _stock_text(weather, STORMY)
 
 
-def wet_boot(s):
+def wet_boot(s: Session) -> None:
     s.restart(epoch=WET_EPOCH, seed=WET_SEED)
     _arrive(s)
     s.seed(SEED + 1)
@@ -114,7 +122,7 @@ def wet_boot(s):
     s.rngcheck()
 
 
-def dry_boot(s):
+def dry_boot(s: Session) -> None:
     s.restart(epoch=DRY_EPOCH, seed=DRY_SEED)
     _arrive(s)
     s.seed(SEED + 2)
@@ -129,7 +137,7 @@ def dry_boot(s):
     s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(STORMY)
     s.final(IMP, "reboot")

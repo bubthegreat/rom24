@@ -110,6 +110,13 @@ Constraints, "Sweep scenarios wait out lag"). A fight is stopped with the
 imp's `peace` first, so the wait_out step holds no fight round.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Answers, Session
+
 IMP = "Harnessimp"
 PILGRIM = "Pilgrim"
 RIVAL = "Rival"
@@ -129,8 +136,8 @@ CAP = 3061  # midgaard.are "a leather cap": armor, head
 MOB_HP = 30000
 WEAPON_TWO_HANDS = 32  # merc.h (F)
 
-PILGRIM_ANSWERS = {r"Select a class": "thief", r"Your choice\?": "dagger"}
-RIVAL_ANSWERS = {
+PILGRIM_ANSWERS: Answers = {r"Select a class": "thief", r"Your choice\?": "dagger"}
+RIVAL_ANSWERS: Answers = {
     r"Select a class": "cleric",
     r"Customize \(Y/N\)\?": "y",
     r"Choice \(add,drop,list,help\)\?": ["add weaponsmaster", "add transportation", "add healing", "done"],
@@ -142,26 +149,26 @@ CONSIDER_GAPS = (-10, -9, -5, -4, -2, -1, 1, 2, 4, 5, 9, 10)
 PILGRIM_LEVEL = 20
 
 
-def section(s, n):
+def section(s: Session, n: int) -> None:
     """Each section starts with its own seed; the one before ends with an
     rngcheck."""
     s.seed(SEED + n)
 
 
-def beggar(s, level):
+def beggar(s: Session, level: int) -> None:
     s.cmd(IMP, "load mob %d" % BEGGAR)
     s.cmd(IMP, "set char beggar hp %d" % MOB_HP)
     s.cmd(IMP, "set char beggar level %d" % level)
     s.cmd(IMP, "restore beggar")
 
 
-def fight_over(s, who):
+def fight_over(s: Session, who: str) -> None:
     """The imp ends the fight; then ``who``'s lag is waited out."""
     s.cmd(IMP, "peace")
     s.wait_out(who)
 
 
-def section_outfit(s):
+def section_outfit(s: Session) -> None:
     section(s, 1)
     s.cmd(PILGRIM, "equipment")
     for item in ("banner", "vest", "dagger", "shield"):
@@ -203,7 +210,7 @@ def section_outfit(s):
     s.rngcheck()
 
 
-def section_murder(s):
+def section_murder(s: Session) -> None:
     section(s, 2)
     beggar(s, 5)
     # murder is a level-5 entry: at level 1 interpret finds no command.
@@ -240,7 +247,7 @@ def section_murder(s):
     s.rngcheck()
 
 
-def section_consider(s):
+def section_consider(s: Session) -> None:
     section(s, 3)
     beggar(s, PILGRIM_LEVEL)
     s.cmd(PILGRIM, "consider")
@@ -266,7 +273,7 @@ def section_consider(s):
     s.rngcheck()
 
 
-def section_gain(s):
+def section_gain(s: Session) -> None:
     section(s, 4)
     s.cmd(PILGRIM, "gain list")
     s.cmd(IMP, "load mob %d" % TRAINER)
@@ -304,7 +311,7 @@ def section_gain(s):
     s.rngcheck()
 
 
-def section_combine(s):
+def section_combine(s: Session) -> None:
     section(s, 5)
     for _ in range(5):
         s.cmd(IMP, "load obj %d" % BREAD)
@@ -321,7 +328,7 @@ def section_combine(s):
     s.rngcheck()
 
 
-def section_summon_loot(s):
+def section_summon_loot(s: Session) -> None:
     section(s, 6)
     s.cmd(IMP, "guild %s none" % PILGRIM)
     s.cmd(IMP, "set skill %s summon 100" % RIVAL)
@@ -361,14 +368,14 @@ def section_summon_loot(s):
     s.rngcheck()
 
 
-def section_guards(s):
+def section_guards(s: Session) -> None:
     section(s, 7)
     for line in ("rent", "alia", "alia lk look", "alias", "delet", "qui", "qui", "go north", "'Hello from Limbo.", "'"):
         s.cmd(PILGRIM, line)
     s.rngcheck()
 
 
-def section_backstab_hit(s):
+def section_backstab_hit(s: Session) -> None:
     section(s, 8)
     beggar(s, 5)
     s.cmd(IMP, "set skill %s backstab 100" % PILGRIM)
@@ -398,7 +405,7 @@ def section_backstab_hit(s):
     s.rngcheck()
 
 
-def section_information(s):
+def section_information(s: Session) -> None:
     section(s, 9)
     for line in ("areas", "areas all", "socials", "show", "score", "show", "brief", "look", "brief", "look"):
         s.cmd(PILGRIM, line)
@@ -447,7 +454,7 @@ def section_information(s):
     s.rngcheck()
 
 
-def section_heal(s):
+def section_heal(s: Session) -> None:
     section(s, 10)
     s.cmd(PILGRIM, "heal")
     s.cmd(IMP, "load mob %d" % HEALER)
@@ -466,7 +473,7 @@ def section_heal(s):
     s.rngcheck()
 
 
-def section_count(s):
+def section_count(s: Session) -> None:
     section(s, 11)
     s.cmd(PILGRIM, "count")
     s.cmd(IMP, "wizinvis")
@@ -477,7 +484,7 @@ def section_count(s):
     s.rngcheck()
 
 
-def section_bug_typo(s):
+def section_bug_typo(s: Session) -> None:
     section(s, 12)
     s.cmd(PILGRIM, "bug The beggar in Limbo never begs.")
     s.cmd(PILGRIM, "typo Teh beggar.")
@@ -512,7 +519,7 @@ def section_bug_typo(s):
     s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(PILGRIM, answers=PILGRIM_ANSWERS)
     s.login(RIVAL, answers=RIVAL_ANSWERS)

@@ -11,10 +11,17 @@ which compares the wait length on both servers (Global Constraints:
 "Sweep scenarios wait out lag").
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
 SEED = 1001
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp("Harnessimp")
     s.seed(SEED)
     s.rngcheck()

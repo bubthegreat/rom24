@@ -37,6 +37,13 @@ Sections:
 Each section reseeds and ends with an rngcheck.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
 SEED = 174000
 IMP = "Harnessimp"
 BOPPER = "Bopper"
@@ -49,20 +56,20 @@ BAG = 3032
 MUSIC = 24  # PULSE_MUSIC
 
 
-def _idle(s, juke="juke"):
+def _idle(s: Session, juke: str = "juke") -> None:
     """The imp empties the jukebox's queue (do_oset "v0" ... "v4")."""
     for slot in range(5):
         s.cmd(IMP, "set obj %s v%d -1" % (juke, slot))
 
 
-def section_none(s):
+def section_none(s: Session) -> None:
     s.seed(SEED + 1)
     for line in ("play", "play list", "play bullet", "play loud bullet"):
         s.cmd(BOPPER, line)
     s.rngcheck()
 
 
-def section_new_jukebox(s):
+def section_new_jukebox(s: Session) -> None:
     s.seed(SEED + 2)
     s.cmd(IMP, "load obj %d" % JUKEBOX)
     s.cmd(IMP, "stat obj juke")
@@ -81,7 +88,7 @@ def section_new_jukebox(s):
     s.rngcheck()
 
 
-def section_queue(s):
+def section_queue(s: Session) -> None:
     s.seed(SEED + 3)
     _idle(s)
     s.step(MUSIC * 2)
@@ -99,7 +106,7 @@ def section_queue(s):
     s.rngcheck()
 
 
-def section_carried(s):
+def section_carried(s: Session) -> None:
     s.seed(SEED + 4)
     s.cmd(IMP, "set obj juke wear 1")  # ITEM_TAKE
     s.cmd(BOPPER, "get juke")
@@ -119,7 +126,7 @@ def section_carried(s):
     s.rngcheck()
 
 
-def section_two(s):
+def section_two(s: Session) -> None:
     s.seed(SEED + 5)
     s.cmd(IMP, "load obj %d" % JUKEBOX)  # the second one, idle; do_play finds it first (room contents, newest first)
     s.cmd(BOPPER, "play camarillo")
@@ -131,7 +138,7 @@ def section_two(s):
     s.rngcheck()
 
 
-def section_global(s):
+def section_global(s: Session) -> None:
     s.seed(SEED + 6)
     s.cmd(MUTED, "music")
     s.cmd(HUSHED, "quiet")
@@ -153,7 +160,7 @@ def section_global(s):
         s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     for who in (BOPPER, LISTENER, MUTED, HUSHED):
         s.login(who)

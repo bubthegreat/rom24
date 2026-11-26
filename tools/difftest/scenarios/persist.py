@@ -25,6 +25,13 @@ Each part reseeds and ends with an rngcheck; save and the moves are
 waited out.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.difftest.scenario import Session
+
 SEED = 173000
 IMP = "Harnessimp"
 KEEPER = "Keepsake"
@@ -56,18 +63,18 @@ WEAR_KIT = (
 LAGS = ("save", "north", "south", "east", "west", "up", "down", "recall", "cast")
 
 
-def run(s, who, line):
+def run(s: Session, who: str, line: str) -> None:
     s.cmd(who, line)
     if line.split(" ", 1)[0] in LAGS:
         s.wait_out(who)
 
 
-def give(s, vnum, keyword):
+def give(s: Session, vnum: int, keyword: str) -> None:
     s.cmd(IMP, "load obj %d" % vnum)
     s.cmd(IMP, "give %s %s" % (keyword, KEEPER))
 
 
-def snapshot(s):
+def snapshot(s: Session) -> None:
     for line in (
         "score",
         "inventory",
@@ -89,7 +96,7 @@ def snapshot(s):
     s.cmd(IMP, "stat mob %s" % PET)
 
 
-def build(s):
+def build(s: Session) -> None:
     s.seed(SEED + 1)
     s.cmd(IMP, "advance %s 30" % KEEPER)
     s.cmd(IMP, "set char %s gold 60" % KEEPER)
@@ -135,7 +142,7 @@ def build(s):
     s.rngcheck()
 
 
-def steps(s):
+def steps(s: Session) -> None:
     s.make_imp(IMP)
     s.login(KEEPER)
     s.seed(SEED)
