@@ -19,7 +19,7 @@ from rom24.miniboa import terminal
 from rom24.flags import CommFlag, PlrFlag
 
 if TYPE_CHECKING:
-    from rom24.const import guild_type, race_type
+    from rom24.const import Guild, Race
     from rom24.handler_pc import Pc
     from rom24.living import Living
     from rom24.tables import clan_type
@@ -36,8 +36,8 @@ def do_who(ctx: api.CommandCtx) -> None:
     # Set default arguments.
     iLevelLower = 0
     iLevelUpper = merc.MAX_LEVEL
-    rgfClass: dict[str, bool | guild_type] = {k: False for k, g in const.guild_table.items()}
-    rgfRace: dict[str, bool | race_type] = {k: False for k, r in const.pc_race_table.items()}
+    rgfClass: dict[str, bool | Guild] = {k: False for k, g in const.guild_table.items()}
+    rgfRace: dict[str, bool | Race] = {k: False for k, r in const.pc_race_table.items()}
     rgfClan: dict[str, bool | clan_type] = {k: False for k, r in tables.clan_table.items()}
 
     # Parse arguments.

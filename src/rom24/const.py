@@ -4,9 +4,9 @@ from collections import OrderedDict
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Annotated, override
 
-from pydantic import BaseModel, ConfigDict, PlainSerializer, PlainValidator
+from pydantic import BaseModel, ConfigDict, Field, PlainSerializer, PlainValidator
 
-from rom24 import flags, registry
+from rom24 import flags, merc, registry
 from rom24.flags import ActFlag, AffectFlag, FormFlag, ImmFlag, OffFlag, PartFlag, WizFlag
 
 if TYPE_CHECKING:
@@ -28,9 +28,11 @@ class Row(BaseModel):
 
 
 
-class race_type(Row):
+class Race(Row):
+    """One race: its row in race_table.json, and how it plays. A pack gives a
+    race behavior of its own with a subclass (api.race)."""
+
     name: str
-    pc_race: bool
     act: Annotated[ActFlag, flags.Names(ActFlag)]
     aff: Annotated[AffectFlag, flags.Names(AffectFlag)]
     off: Annotated[OffFlag, flags.Names(OffFlag)]
@@ -41,11 +43,9 @@ class race_type(Row):
     parts: Annotated[PartFlag, flags.Names(PartFlag)]
 
 
-race_table: OrderedDict[str, race_type] = OrderedDict()
+class PcRace(Race):
+    """A race a player may pick (stock's pc_race_table)."""
 
-
-class pc_race_type(Row):
-    name: str
     who_name: str
     points: int
     class_mult: dict[str, int]  # each guild's name to its multiplier
@@ -54,8 +54,42 @@ class pc_race_type(Row):
     max_stats: list[int]
     size: int
 
+    def stat_cap(self, stat: int, prime: bool) -> int:
+        """How high a player's attribute counts, before the 25 that holds for
+        all (stock get_curr_stat). ``prime``: it is the class's own."""
+        return self.max_stats[stat] + 4 + (2 if prime else 0)
 
-pc_race_table: OrderedDict[str, pc_race_type] = OrderedDict()
+    def train_cap(self, stat: int, prime: bool) -> int:
+        """How high a player may train an attribute (stock get_max_train)."""
+        return self.max_stats[stat] + (2 if prime else 0)
+
+
+race_table: OrderedDict[str, Race] = OrderedDict()
+pc_race_table: OrderedDict[str, PcRace] = OrderedDict()  # those of race_table a player may pick
+
+
+def race_class(name: str, row: dict[str, object]) -> type[Race]:
+    """The class that a row of race_table.json becomes."""
+    return RACES.table.get(name) or (PcRace if "points" in row else Race)
+
+
+def link_pc_races() -> None:
+    pc_race_table.clear()
+    pc_race_table.update({name: race for name, race in race_table.items() if isinstance(race, PcRace)})
+
+
+def _race_changed(name: str, cls: type[Race] | None) -> None:
+    """A race's code came or went while its row is there: a live reload."""
+    if name in race_table:
+        race_table[name] = _rebuilt(race_table[name], cls or race_class(name, dict(race_table[name])))
+        link_pc_races()
+
+
+def _rebuilt[R: Row](row: R, cls: type[R]) -> R:
+    return cls.model_validate({key: value for key, value in dict(row).items() if key in cls.model_fields})
+
+
+RACES: registry.Kind[str, type[Race]] = registry.Kind("race", {}, _race_changed)
 
 
 def SLOT(i: int) -> int:
@@ -195,7 +229,11 @@ class group_type(Row):
 group_table: OrderedDict[str, group_type] = OrderedDict()
 
 
-class guild_type(Row):
+class Guild(Row):
+    """One class (the port calls it a guild): its row in guild_table.json, and
+    how it plays. A pack gives a class behavior of its own with a subclass
+    (api.guild)."""
+
     name: str
     who_name: str
     attr_prime: int
@@ -209,9 +247,28 @@ class guild_type(Row):
     fMana: bool
     base_group: str
     default_group: str
+    titles: Annotated[
+        list[Annotated[list[str], Field(min_length=2, max_length=2)]],
+        Field(min_length=merc.MAX_LEVEL + 1, max_length=merc.MAX_LEVEL + 1),
+    ]  # for each level, [a man's, a woman's]
+    poses: Annotated[
+        list[Annotated[list[str], Field(min_length=2, max_length=2)]], Field(min_length=1)
+    ]  # `pose`: [what the player sees, what the room sees], the weakest first
+
+    def flees_unseen(self, ch: Living) -> bool:
+        """Does this one get away from a fight without losing experience?"""
+        return False
 
 
-guild_table: OrderedDict[str, guild_type] = OrderedDict()
+guild_table: OrderedDict[str, Guild] = OrderedDict()
+
+
+def _guild_changed(name: str, cls: type[Guild] | None) -> None:
+    if name in guild_table:
+        guild_table[name] = _rebuilt(guild_table[name], cls or Guild)
+
+
+GUILDS: registry.Kind[str, type[Guild]] = registry.Kind("class", {}, _guild_changed)
 
 
 class weapon_type(Row):
@@ -222,9 +279,6 @@ class weapon_type(Row):
 
 
 weapon_table: OrderedDict[str, weapon_type] = OrderedDict()
-
-# Each guild's name to its titles: for each level, [male title, female title].
-title_table: dict[str, list[list[str]]] = {}
 
 # * Attribute bonus structures.
 

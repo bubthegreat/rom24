@@ -114,7 +114,7 @@ class PfileView(handler_pc.Pc):
         self.level = file.level
         self.invis_level = file.invis_level
         self.incog_level = file.incog_level
-        if file.race not in const.pc_race_table or file.race not in const.race_table:
+        if file.race not in const.pc_race_table:
             raise ValueError("no player race %r" % file.race)
         self._race = file.race
         if file.guild not in const.guild_table:
@@ -774,7 +774,7 @@ def con_read_motd(self: TelnetClient) -> None:
         ch.move = ch.max_move
         ch.train = 3
         ch.practice = 5
-        buf = "the %s" % const.title_table[ch.guild.name][ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+        buf = "the %s" % ch.guild.titles[ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             1 if ch.sex == merc.SEX_FEMALE else 0
         ]
         ch.title = buf

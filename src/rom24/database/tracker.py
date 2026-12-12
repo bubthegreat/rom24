@@ -12,15 +12,15 @@ from rom24.const import (
     wis_app,
     int_app,
     str_app,
-    title_table,
     weapon_table,
     guild_table,
     group_table,
-    pc_race_table,
     race_table,
     skill_table,
-    pc_race_type,
-    race_type,
+    Guild,
+    Race,
+    GUILDS,
+    race_class,
     liq_type,
     wiznet_type,
     attack_type,
@@ -29,7 +29,6 @@ from rom24.const import (
     int_app_type,
     str_app_type,
     weapon_type,
-    guild_type,
     group_type,
     skill_type,
     con_app_type,
@@ -59,6 +58,7 @@ class SaveToken:
     table: Any
     row: type[Row] | None  # None: the values are plain (a name, a list)
     filter: Callable[[dict[str, skill_type]], dict[str, skill_type]] | None
+    pick: Callable[[str, dict[str, object]], type[Row]] | None  # the class of one row, when they differ
 
     def __init__(
         self,
@@ -66,11 +66,13 @@ class SaveToken:
         table: Any,  # noqa: ANN401 the JSON table codec: any of the tables below (a dict by name or by number, or a list)
         row: type[Row] | None,
         filter: Callable[[dict[str, skill_type]], dict[str, skill_type]] | None = None,
+        pick: Callable[[str, dict[str, object]], type[Row]] | None = None,
     ) -> None:
         self.name = name
         self.table = table
         self.row = row
         self.filter = filter
+        self.pick = pick
 
 
 tables = [
@@ -78,13 +80,11 @@ tables = [
     SaveToken("position_table", position_table, position_type),
     SaveToken("sex_table", sex_table, None),
     SaveToken("size_table", size_table, None),
-    SaveToken("race_table", race_table, race_type),
-    SaveToken("pc_race_table", pc_race_table, pc_race_type),
+    SaveToken("race_table", race_table, Race, pick=race_class),
     SaveToken("skill_table", skill_table, skill_type, skill_filter),
     SaveToken("group_table", group_table, group_type),
-    SaveToken("guild_table", guild_table, guild_type),
+    SaveToken("guild_table", guild_table, Guild, pick=lambda name, _row: GUILDS.table.get(name, Guild)),
     SaveToken("weapon_table", weapon_table, weapon_type),
-    SaveToken("title_table", title_table, None),
     SaveToken("str_app", str_app, str_app_type),
     SaveToken("int_app", int_app, int_app_type),
     SaveToken("wis_app", wis_app, wis_app_type),

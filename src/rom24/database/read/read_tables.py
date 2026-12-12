@@ -75,8 +75,9 @@ def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, list
                 if k in seen_source and override:
                     logger.info("Table '%s' key %r overridden by %s", tok.name, k, loc)
                 if tok.row is not None:
+                    cls = tok.pick(str(k), v) if tok.pick and isinstance(v, dict) else tok.row
                     try:
-                        v = tok.row.model_validate(v)
+                        v = cls.model_validate(v)
                     except ValidationError as exc:
                         mistakes += ["row %r%s" % (k, sections.mistake(error)) for error in exc.errors()]
                 ops.append((k, v))
@@ -125,3 +126,8 @@ def read_tables(listener: Living | None = None, locs: list[str] | None = None, e
     # Spells registered at import; table skills were just (re)added after
     # them. Put skill_table back into stock const.c order for prefix lookups.
     const.sort_skill_table()
+    const.link_pc_races()
+    for kind, table in ((const.RACES, const.race_table), (const.GUILDS, const.guild_table)):
+        for name in kind.table:
+            if name not in table:
+                logger.error("%s has a class for %s %r, but no table has that row.", kind.source(name), kind.name, name)

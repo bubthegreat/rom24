@@ -13,6 +13,7 @@ import pytest
 
 from helpers import pin_bits_by_caller, _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
 from rom24 import (
+    const,
     fight,
     game_utils,
     handler_ch,
@@ -487,21 +488,11 @@ def test_spec_patrolman_counts_every_qualifying_candidate(limbo, monkeypatch):
 # --- 10. do_pose used a "band" formula that didn't match stock at all --------
 
 
-def _registered_pose_table():
-    """The pose_table of the do_pose the pack loader registered. Importing
-    packs.core.commands.do_pose would run that file a second time and
-    re-register "pose" for the rest of the session. The api shim closes over
-    the real command function, whose globals hold the table."""
-    shim = interp.cmd_table["pose"].do_fun
-    do_pose = inspect.getclosurevars(shim).nonlocals["func"]
-    return do_pose.__globals__["pose_table"]
-
-
 def test_do_pose_uses_min_level_and_pose_table_size_minus_one(
     monkeypatch, booted_world
 ):
     registered = interp.cmd_table["pose"]
-    pose_table = _registered_pose_table()
+    poses = [seen for seen, _others in const.guild_table["mage"].poses]
 
     # level=10 is chosen to discriminate the fix from the old "band"
     # formula: fixed -> min(10, 16) == 10; old band math (LEVEL_HERO(51)
@@ -510,7 +501,6 @@ def test_do_pose_uses_min_level_and_pose_table_size_minus_one(
     # Always draw the requested upper bound (number_range(0, level)'s
     # "level" arg).
     pin_range(monkeypatch, lambda a, b: b)
-    poses = pose_table["to_ch"]["mage"]
     try:
         out = run(pc, "pose")
         assert poses[10] in out, "level=10 must clamp to index 10, not 3"

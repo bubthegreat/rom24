@@ -1,0 +1,181 @@
+"""A race and a class are one object each: a table row with behavior."""
+import json
+import os
+import shutil
+import types
+
+import pytest
+
+from helpers import make_pc
+
+from rom24 import const, game_utils, merc, packs, registry, settings
+from rom24.database.read import read_tables
+from rom24.flags import AffectFlag
+
+STR, INT = merc.STAT_STR, merc.STAT_INT
+
+
+def test_every_race_and_class_has_all_its_data(booted_world):
+    assert list(const.pc_race_table) == ["human", "elf", "dwarf", "giant"]
+    for name, race in const.pc_race_table.items():
+        assert race is const.race_table[name] and isinstance(race, const.PcRace)
+    assert not isinstance(const.race_table["bat"], const.PcRace)
+    for guild in const.guild_table.values():
+        assert len(guild.titles) == merc.MAX_LEVEL + 1 and len(guild.poses) == 17
+    assert const.guild_table["thief"].titles[1] == ["Pilferer", "Pilferess"]
+    assert const.guild_table["mage"].poses[0] == [
+        "You sizzle with energy.", "$n sizzles with energy.",
+    ]
+
+
+@pytest.mark.parametrize(
+    "race, stat_caps, train_caps",
+    [
+        # (a class's prime stat, another): handler.c get_curr_stat 735-749
+        # and get_max_train 753-771. A human gets one more.
+        ("human", (18 + 4 + 2 + 1, 18 + 4 + 1), (18 + 3, 18)),
+        ("elf", (20 + 4 + 2, 20 + 4), (20 + 2, 20)),
+    ],
+)
+def test_the_caps_of_a_stat(booted_world, race, stat_caps, train_caps):
+    row = const.pc_race_table[race]
+    assert (row.stat_cap(INT, True), row.stat_cap(INT, False)) == stat_caps
+    assert (row.train_cap(INT, True), row.train_cap(INT, False)) == train_caps
+    mage, cleric = (make_pc(name="Cap" + guild, race=race, guild=guild) for guild in ("mage", "cleric"))
+    for ch, cap, train in ((mage, stat_caps[0], train_caps[0]), (cleric, stat_caps[1], train_caps[1])):
+        ch.perm_stat[INT], ch.mod_stat[INT] = 25, 25
+        assert ch.stat(INT) == min(cap, 25)
+        assert ch.get_max_train(INT) == min(train, 25)
+        ch.extract(True)
+
+
+def test_only_a_thief_may_flee_unseen(booted_world, monkeypatch):
+    """fight.c do_flee 2848-2855: number_percent() < 3 * (level / 2), and no
+    draw for another class (&&)."""
+    rolls = []
+    monkeypatch.setattr(game_utils, "number_percent", lambda: rolls.append(1) or 29)
+    thief, warrior = make_pc(name="Fleethief", guild="thief", level=21), make_pc(name="Fleewar", level=21)
+    assert thief.guild.flees_unseen(thief) is True  # 29 < 30
+    thief.level = 19
+    assert thief.guild.flees_unseen(thief) is False
+    assert len(rolls) == 2
+    assert warrior.guild.flees_unseen(warrior) is False
+    assert len(rolls) == 2
+    thief.extract(True)
+    warrior.extract(True)
+
+
+# --- a pack's own ----------------------------------------------------------------
+
+LICH = """
+from rom24 import api
+
+@api.race("testlich")
+class Lich(api.PcRace):
+    phylactery: int
+
+    def stat_cap(self, stat, prime):
+        return self.phylactery
+
+@api.guild("testnecro")
+class Necromancer(api.Guild):
+    def flees_unseen(self, ch):
+        return True
+"""
+
+
+@pytest.fixture
+def lich_pack(booted_world, tmp_path, monkeypatch):
+    """Core and a pack with a race, a class and their code. Gives the data
+    folders; loads the code."""
+    shutil.copytree(settings.PACKS_DIR, tmp_path, dirs_exist_ok=True, ignore=shutil.ignore_patterns("commands", "spells"))
+    pack = tmp_path / "zzlich"
+    (pack / "races").mkdir(parents=True)
+    (pack / "pack.json").write_text(json.dumps({"name": "zzlich", "version": "1", "depends": ["core"], "code_dirs": ["races"]}))
+    (pack / "races" / "lich.py").write_text(LICH)
+    core = tmp_path / "core"
+    elf = json.loads((core / "race_table.json").read_text())["elf"]
+    mage = json.loads((core / "guild_table.json").read_text())["mage"]
+    (pack / "race_table.json").write_text(
+        json.dumps({"testlich": {**elf, "name": "testlich", "phylactery": 7}})
+    )
+    (pack / "guild_table.json").write_text(json.dumps({"testnecro": {**mage, "name": "testnecro"}}))
+    packs.load_code(str(pack / "races"), "zzlich/races")
+    locs = [str(core), str(pack)]
+    yield locs
+    registry.unload("zzlich/races/lich.py")
+    read_tables.read_tables(listener=types.SimpleNamespace(send=lambda text: None))
+    assert "testlich" not in const.race_table and "testlich" not in const.pc_race_table
+
+
+def test_a_pack_race_brings_its_own_class(lich_pack, discord):
+    read_tables.read_tables(locs=lich_pack, listener=types.SimpleNamespace(send=lambda text: None))
+    lich = const.pc_race_table["testlich"]
+    assert (type(lich).__name__, lich.phylactery, lich.aff) == ("Lich", 7, AffectFlag.INFRARED)
+    ch = make_pc(name="Lichone", race="testlich", guild="testnecro")
+    assert ch.stat(STR) == 7
+    assert ch.guild.flees_unseen(ch) is True
+    ch.extract(True)
+    # The class goes while the row stays (its file failed at a reload, say).
+    registry.unload("zzlich/races/lich.py")
+    assert type(const.race_table["testlich"]) is const.PcRace
+    assert const.pc_race_table["testlich"] is const.race_table["testlich"]
+    assert discord.drain() == []
+
+
+def test_a_class_loaded_after_the_tables_takes_over_its_row(lich_pack):
+    """A live reload: the rows are there already."""
+    read_tables.read_tables(locs=lich_pack, listener=types.SimpleNamespace(send=lambda text: None))
+    before = const.race_table["testlich"]
+    path = os.path.join(lich_pack[1], "races", "lich.py")
+    registry.load(path, "zzlich/races/lich.py")
+    after = const.race_table["testlich"]
+    assert type(after) is not type(before) and dict(after) == dict(before)
+    assert const.pc_race_table["testlich"] is after
+
+
+def test_a_row_without_its_classs_field_is_refused(lich_pack):
+    path = os.path.join(lich_pack[1], "race_table.json")
+    with open(path) as fp:
+        data = json.load(fp)
+    del data["testlich"]["phylactery"]
+    with open(path, "w") as fp:
+        json.dump(data, fp)
+    with pytest.raises(ValueError, match="race_table.json: row 'testlich', field 'phylactery': Field required"):
+        read_tables.read_tables(locs=lich_pack)
+
+
+def test_a_class_without_a_row_is_told(lich_pack, caplog):
+    read_tables.read_tables(locs=lich_pack[:1], listener=types.SimpleNamespace(send=lambda text: None))
+    assert "zzlich/races/lich.py has a class for race 'testlich', but no table has that row" in caplog.text
+
+
+def test_a_decorator_needs_the_right_base():
+    from rom24 import api
+
+    with pytest.raises(TypeError, match="a race needs a subclass of api.Race"):
+        api.race("x")(int)
+    with pytest.raises(TypeError, match="a class needs a subclass of api.Guild"):
+        api.guild("x")(const.Race)
+
+
+def test_tableload_keeps_the_behavior(booted_world):
+    read_tables.read_tables(listener=types.SimpleNamespace(send=lambda text: None))
+    assert type(const.race_table["human"]).__name__ == "Human"
+    assert const.pc_race_table["human"] is const.race_table["human"]
+    assert type(const.guild_table["thief"]).__name__ == "Thief"
+
+
+def test_an_unknown_race_or_class_reads_as_before(booted_world):
+    ch = make_pc(name="Unknownrace")
+    ch._race, ch._guild = "gone", "gone"
+    assert ch.race is const.race_table["human"] and ch.guild is None
+    ch._guild = "mage"
+    ch.extract(True)
+
+
+def test_a_title_for_every_level(booted_world):
+    mage = const.guild_table["mage"].model_dump(mode="json")
+    const.Guild.model_validate(mage)
+    with pytest.raises(ValueError, match="titles"):
+        const.Guild.model_validate({**mage, "titles": mage["titles"][:-1]})

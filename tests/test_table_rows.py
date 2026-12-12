@@ -15,7 +15,7 @@ from rom24 import const, flags, tables
 from rom24.flags import ActFlag, AffectFlag, FormFlag, ImmFlag, WizFlag
 
 ELF = {
-    "name": "elf", "pc_race": True, "act": [], "aff": ["infrared"], "off": [], "imm": [],
+    "name": "elf", "act": [], "aff": ["infrared"], "off": [], "imm": [],
     "res": ["charm"], "vuln": ["iron"], "form": ["edible", "sentient"], "parts": ["head"],
 }
 
@@ -27,7 +27,7 @@ def _errors(row, data):
 
 
 def test_a_race_row_holds_flag_values_and_writes_their_names():
-    row = const.race_type.model_validate(json.loads(json.dumps(ELF)))
+    row = const.Race.model_validate(json.loads(json.dumps(ELF)))
     assert row.aff is AffectFlag.INFRARED and row.act == ActFlag(0)
     assert row.form == FormFlag.EDIBLE | FormFlag.SENTIENT and type(row.form) is FormFlag
     assert row.res == ImmFlag.CHARM and row.vuln == ImmFlag.IRON
@@ -51,7 +51,7 @@ def test_a_wiznet_row_takes_one_name_only():
 def test_a_row_takes_a_packs_flag(monkeypatch):
     monkeypatch.setattr(flags, "_names", {family: dict(known) for family, known in flags._names.items()})
     camouflage = flags.flag(AffectFlag, "camouflage", 1 << 30)
-    row = const.race_type.model_validate({**ELF, "aff": ["camouflage"]})
+    row = const.Race.model_validate({**ELF, "aff": ["camouflage"]})
     assert row.aff == camouflage
     assert row.model_dump(mode="json")["aff"] == ["camouflage"]
 
@@ -59,10 +59,10 @@ def test_a_row_takes_a_packs_flag(monkeypatch):
 def test_a_bit_with_no_name_is_written_by_its_number():
     """Stock's areas set a few bits that stock has no name for, and the pack
     that named a bit may be off."""
-    row = const.race_type.model_validate({**ELF, "aff": AffectFlag(1 << 40 | 1)})
+    row = const.Race.model_validate({**ELF, "aff": AffectFlag(1 << 40 | 1)})
     assert row.model_dump(mode="json")["aff"] == ["blind", "bit_40"]
-    assert const.race_type.model_validate({**ELF, "aff": ["bit_40", "blind"]}) == row
-    assert "'bit_64'" in _errors(const.race_type, {**ELF, "aff": ["bit_64"]})["aff"]
+    assert const.Race.model_validate({**ELF, "aff": ["bit_40", "blind"]}) == row
+    assert "'bit_64'" in _errors(const.Race, {**ELF, "aff": ["bit_64"]})["aff"]
 
 
 @pytest.mark.parametrize(
@@ -74,12 +74,12 @@ def test_a_bit_with_no_name_is_written_by_its_number():
         ({"aff": ["infra"]}, "aff", "'infra'"),  # a file holds whole names
         ({"aff": [["infrared"]]}, "aff", "['infrared']"),
         ({"affects": []}, "affects", "Extra inputs"),
-        ({"pc_race": 1}, "pc_race", "valid boolean"),
+        ({"name": 1}, "name", "valid string"),
         ({"name": 3}, "name", "valid string"),
     ],
 )
 def test_a_bad_field_is_refused_and_named(change, field, told):
-    errors = _errors(const.race_type, {**ELF, **change})
+    errors = _errors(const.Race, {**ELF, **change})
     assert list(errors) == [field] and told in errors[field]
 
 

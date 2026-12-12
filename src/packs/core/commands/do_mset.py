@@ -205,7 +205,7 @@ def do_mset(ctx: api.CommandCtx) -> None:
         if not race or race is next(iter(const.race_table.values())):
             ch.send("That is not a valid race.\n")
             return
-        if not victim.is_npc() and not race.pc_race:
+        if not victim.is_npc() and race.name not in const.pc_race_table:
             ch.send("That is not a valid player race.\n")
             return
         victim.race = race

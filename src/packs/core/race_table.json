@@ -1,7 +1,6 @@
 {
     "unique": {
         "name": "unique",
-        "pc_race": false,
         "act": [],
         "aff": [],
         "off": [],
@@ -13,7 +12,6 @@
     },
     "human": {
         "name": "human",
-        "pc_race": true,
         "act": [],
         "aff": [],
         "off": [],
@@ -38,11 +36,36 @@
             "fingers",
             "ear",
             "eye"
-        ]
+        ],
+        "who_name": "Human",
+        "points": 0,
+        "class_mult": {
+            "cleric": 100,
+            "thief": 100,
+            "mage": 100,
+            "warrior": 100
+        },
+        "skills": [
+            ""
+        ],
+        "stats": [
+            13,
+            13,
+            13,
+            13,
+            13
+        ],
+        "max_stats": [
+            18,
+            18,
+            18,
+            18,
+            18
+        ],
+        "size": 2
     },
     "elf": {
         "name": "elf",
-        "pc_race": true,
         "act": [],
         "aff": [
             "infrared"
@@ -73,11 +96,37 @@
             "fingers",
             "ear",
             "eye"
-        ]
+        ],
+        "who_name": " Elf ",
+        "points": 5,
+        "class_mult": {
+            "cleric": 125,
+            "thief": 100,
+            "mage": 100,
+            "warrior": 120
+        },
+        "skills": [
+            "sneak",
+            "hide"
+        ],
+        "stats": [
+            12,
+            14,
+            13,
+            15,
+            11
+        ],
+        "max_stats": [
+            16,
+            20,
+            18,
+            21,
+            15
+        ],
+        "size": 1
     },
     "dwarf": {
         "name": "dwarf",
-        "pc_race": true,
         "act": [],
         "aff": [
             "infrared"
@@ -109,11 +158,36 @@
             "fingers",
             "ear",
             "eye"
-        ]
+        ],
+        "who_name": "Dwarf",
+        "points": 8,
+        "class_mult": {
+            "cleric": 100,
+            "thief": 125,
+            "mage": 150,
+            "warrior": 100
+        },
+        "skills": [
+            "berserk"
+        ],
+        "stats": [
+            14,
+            12,
+            14,
+            10,
+            15
+        ],
+        "max_stats": [
+            20,
+            16,
+            19,
+            14,
+            21
+        ],
+        "size": 2
     },
     "giant": {
         "name": "giant",
-        "pc_race": true,
         "act": [],
         "aff": [],
         "off": [],
@@ -144,11 +218,37 @@
             "fingers",
             "ear",
             "eye"
-        ]
+        ],
+        "who_name": "Giant",
+        "points": 6,
+        "class_mult": {
+            "cleric": 150,
+            "thief": 150,
+            "mage": 200,
+            "warrior": 105
+        },
+        "skills": [
+            "bash",
+            "fast healing"
+        ],
+        "stats": [
+            16,
+            11,
+            13,
+            11,
+            14
+        ],
+        "max_stats": [
+            22,
+            15,
+            18,
+            15,
+            20
+        ],
+        "size": 3
     },
     "bat": {
         "name": "bat",
-        "pc_race": false,
         "act": [],
         "aff": [
             "flying",
@@ -182,7 +282,6 @@
     },
     "bear": {
         "name": "bear",
-        "pc_race": false,
         "act": [],
         "aff": [],
         "off": [
@@ -217,7 +316,6 @@
     },
     "cat": {
         "name": "cat",
-        "pc_race": false,
         "act": [],
         "aff": [
             "dark_vision"
@@ -250,7 +348,6 @@
     },
     "centipede": {
         "name": "centipede",
-        "pc_race": false,
         "act": [],
         "aff": [
             "dark_vision"
@@ -278,7 +375,6 @@
     },
     "dog": {
         "name": "dog",
-        "pc_race": false,
         "act": [],
         "aff": [],
         "off": [
@@ -307,7 +403,6 @@
     },
     "doll": {
         "name": "doll",
-        "pc_race": false,
         "act": [],
         "aff": [],
         "off": [],
@@ -348,7 +443,6 @@
     },
     "dragon": {
         "name": "dragon",
-        "pc_race": false,
         "act": [],
         "aff": [
             "infrared",
@@ -390,7 +484,6 @@
     },
     "fido": {
         "name": "fido",
-        "pc_race": false,
         "act": [],
         "aff": [],
         "off": [
@@ -423,7 +516,6 @@
     },
     "fox": {
         "name": "fox",
-        "pc_race": false,
         "act": [],
         "aff": [
             "dark_vision"
@@ -455,7 +547,6 @@
     },
     "goblin": {
         "name": "goblin",
-        "pc_race": false,
         "act": [],
         "aff": [
             "infrared"
@@ -490,7 +581,6 @@
     },
     "hobgoblin": {
         "name": "hobgoblin",
-        "pc_race": false,
         "act": [],
         "aff": [
             "infrared"
@@ -525,7 +615,6 @@
     },
     "kobold": {
         "name": "kobold",
-        "pc_race": false,
         "act": [],
         "aff": [
             "infrared"
@@ -562,7 +651,6 @@
     },
     "lizard": {
         "name": "lizard",
-        "pc_race": false,
         "act": [],
         "aff": [],
         "off": [],
@@ -593,7 +681,6 @@
     },
     "modron": {
         "name": "modron",
-        "pc_race": false,
         "act": [],
         "aff": [
             "infrared"
@@ -630,7 +717,6 @@
     },
     "orc": {
         "name": "orc",
-        "pc_race": false,
         "act": [],
         "aff": [
             "infrared"
@@ -665,7 +751,6 @@
     },
     "pig": {
         "name": "pig",
-        "pc_race": false,
         "act": [],
         "aff": [],
         "off": [],
@@ -690,7 +775,6 @@
     },
     "rabbit": {
         "name": "rabbit",
-        "pc_race": false,
         "act": [],
         "aff": [],
         "off": [
@@ -718,7 +802,6 @@
     },
     "school monster": {
         "name": "school monster",
-        "pc_race": false,
         "act": [
             "noalign"
         ],
@@ -753,7 +836,6 @@
     },
     "snake": {
         "name": "snake",
-        "pc_race": false,
         "act": [],
         "aff": [],
         "off": [],
@@ -785,7 +867,6 @@
     },
     "song bird": {
         "name": "song bird",
-        "pc_race": false,
         "act": [],
         "aff": [
             "flying"
@@ -815,7 +896,6 @@
     },
     "troll": {
         "name": "troll",
-        "pc_race": false,
         "act": [],
         "aff": [
             "detect_hidden",
@@ -859,7 +939,6 @@
     },
     "water fowl": {
         "name": "water fowl",
-        "pc_race": false,
         "act": [],
         "aff": [
             "flying",
@@ -889,7 +968,6 @@
     },
     "wolf": {
         "name": "wolf",
-        "pc_race": false,
         "act": [],
         "aff": [
             "dark_vision"
@@ -920,7 +998,6 @@
     },
     "wyvern": {
         "name": "wyvern",
-        "pc_race": false,
         "act": [],
         "aff": [
             "detect_invis",

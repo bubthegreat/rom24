@@ -34,7 +34,7 @@ def advance_level(ch: Pc, hide: bool) -> None:
     ch.last_level = game_utils.c_div(ch.played + (int)(merc.current_time - ch.logon), 3600)
 
     buf = "the %s" % (
-        const.title_table[ch.guild.name][ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+        ch.guild.titles[ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             1 if ch.sex == merc.SEX_FEMALE else 0
         ]
     )

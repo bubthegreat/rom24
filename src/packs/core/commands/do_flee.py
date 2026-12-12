@@ -56,9 +56,7 @@ def do_flee(ctx: api.CommandCtx) -> None:
 
         if not ch.is_npc():
             ch.send("You flee from combat!\n")
-            if ch.guild.name == "thief" and (  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-                game_utils.number_percent() < 3 * game_utils.c_div(ch.level, 2)
-            ):
+            if ch.guild.flees_unseen(ch):  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 ch.send("You snuck away safely.\n")
             else:
                 ch.send("You lost 10 exp.\n")

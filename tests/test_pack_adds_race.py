@@ -39,14 +39,14 @@ def _assemble_root(tmp_path, addon_name, race_body):
 def _fresh_race_only(monkeypatch):
     """A throwaway race_table token so we never touch the global one."""
     table = {}
-    tok = tracker.SaveToken("race_table", table, const.race_type)
+    tok = tracker.SaveToken("race_table", table, const.Race, pick=const.race_class)
     monkeypatch.setattr(rt, "tables", [tok])
     return table
 
 
 def _race(name, **change):
     empty = {field: [] for field in ("act", "aff", "off", "imm", "res", "vuln", "form", "parts")}
-    return {"name": name, "pc_race": False, **empty, **change}
+    return {"name": name, **empty, **change}
 
 
 def test_addon_pack_adds_race(tmp_path, monkeypatch):
@@ -69,8 +69,10 @@ def test_duplicate_race_across_packs_is_rejected(tmp_path, monkeypatch):
 def test_a_pack_overrides_a_core_race_it_says_it_overrides(tmp_path, monkeypatch):
     """The new row takes the old one's place: prefix lookups walk the table
     in order."""
+    with open(os.path.join(_core_dir(), "race_table.json")) as fp:
+        human = json.load(fp)["human"]
     locs = _assemble_root(
-        tmp_path, "zzover", {"human": {**_race("human", aff=["flying"]), "__override__": True}, "testkin": _race("testkin")}
+        tmp_path, "zzover", {"human": {**human, "aff": ["flying"], "__override__": True}, "testkin": _race("testkin")}
     )
     table = _fresh_race_only(monkeypatch)
     rt.read_tables(locs=locs[:1])
@@ -82,13 +84,13 @@ def test_a_pack_overrides_a_core_race_it_says_it_overrides(tmp_path, monkeypatch
 
 
 def test_every_mistake_in_a_file_is_named(tmp_path, monkeypatch):
-    bad = {"testkin": {**_race("testkin", aff=["flyng"]), "pc_race": "yes"}, "otherkin": _race("otherkin", afff=[])}
+    bad = {"testkin": {**_race("testkin", aff=["flyng"]), "act": "npc"}, "otherkin": _race("otherkin", afff=[])}
     locs = _assemble_root(tmp_path, "zzbad", bad)
     table = _fresh_race_only(monkeypatch)
     with pytest.raises(ValueError) as caught:
         rt.read_tables(locs=locs)
     assert str(caught.value).splitlines() == [
-        "bad table file %s: row 'testkin', field 'pc_race': Input should be a valid boolean"
+        "bad table file %s: row 'testkin', field 'act': expected a list of flag names"
         % os.path.join(locs[1], "race_table.json"),
         "row 'testkin', field 'aff': AffectFlag has no flag 'flyng'",
         "row 'otherkin', field 'afff': Extra inputs are not permitted",

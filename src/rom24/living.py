@@ -449,26 +449,26 @@ class Living(
         return self.slots._equipped
 
     @property
-    def race(self) -> const.race_type:
+    def race(self) -> const.Race:
         try:
             return const.race_table[self._race]
         except KeyError:
             return const.race_table["human"]
 
     @race.setter
-    def race(self, value: const.race_type | str) -> None:
-        if isinstance(value, const.race_type):
+    def race(self, value: const.Race | str) -> None:
+        if isinstance(value, const.Race):
             self._race = value.name
         elif value in const.race_table:
             self._race = value
 
     @property
-    def guild(self) -> const.guild_type | None:
+    def guild(self) -> const.Guild | None:
         return const.guild_table.get(self._guild, None)
 
     @guild.setter
-    def guild(self, value: const.guild_type | str | None) -> None:
-        if isinstance(value, const.guild_type):
+    def guild(self, value: const.Guild | str | None) -> None:
+        if isinstance(value, const.Guild):
             self._guild = value.name
         else:
             self._guild = value
@@ -594,13 +594,8 @@ class Living(
         if self.is_npc() or self.level > merc.LEVEL_IMMORTAL:
             stat_max = 25
         else:
-            stat_max = const.pc_race_table[self.race.name].max_stats[stat] + 4
-
-            if self.guild.attr_prime == stat:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
-                stat_max += 2
-            if self.race == const.race_table["human"]:
-                stat_max += 1
-            stat_max = min(stat_max, 25)
+            prime = self.guild.attr_prime == stat  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            stat_max = min(const.pc_race_table[self.race.name].stat_cap(stat, prime), 25)
         return max(3, min(self.perm_stat[stat] + self.mod_stat[stat], stat_max))
 
     # command for returning max training score
@@ -609,13 +604,8 @@ class Living(
         # (or an immortal) gets 25 (757-758).
         if self.is_npc() or self.level > merc.LEVEL_IMMORTAL:
             return 25
-        max = const.pc_race_table[self.race.name].max_stats[stat]
-        if self.guild.attr_prime == stat:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-            if self.race.name == "human":
-                max += 3
-            else:
-                max += 2
-        return min(max, 25)
+        prime = self.guild.attr_prime == stat  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+        return min(const.pc_race_table[self.race.name].train_cap(stat, prime), 25)
 
     def fix_sex(self) -> None:
         """Stock comm.c fix_sex (2425-2429): a sex outside 0-2 goes back to

@@ -39,13 +39,14 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from typing import Protocol, TypeVar
 
-    from rom24.const import SpellFun
+    from rom24.const import Row, SpellFun
     from rom24.handler_item import Items
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.interp import DoFun
     from rom24.living import Living
+    from rom24.registry import Kind
 
     # The loop below copies these onto api at run time; ty cannot follow it.
     from rom24.merc import *  # noqa: F403 the type checker's view of the loop below
@@ -95,6 +96,9 @@ from rom24.flags import (  # noqa: E402 after the merc loop above
     WizFlag as WizFlag,
     flag as flag,
 )
+
+# The bases of a race and of a class: a pack's subclass says how it plays.
+from rom24.const import Guild as Guild, PcRace as PcRace, Race as Race  # noqa: E402 as above
 
 # What a mob or a room does when something happens near it.
 from rom24.prog_triggers import (  # noqa: E402 as above
@@ -404,3 +408,25 @@ def spell(
         return func
 
     return deco
+
+
+def _row_class[R: Row](kind: Kind[str, type[R]], name: str, base: type[R], override: bool) -> Callable[[type[R]], type[R]]:
+    def deco(cls: type[R]) -> type[R]:
+        if not (isinstance(cls, type) and issubclass(cls, base)):
+            raise TypeError("a %s needs a subclass of api.%s, not %r" % (kind.name, base.__name__, cls))
+        kind.add(name, cls, override)
+        return cls
+
+    return deco
+
+
+def race(name: str, *, override: bool = False) -> Callable[[type[Race]], type[Race]]:
+    """Give the race of that name in race_table.json a class of its own: its
+    behavior, and fields its row must then have. A race that players may pick
+    takes a subclass of api.PcRace."""
+    return _row_class(const.RACES, name, Race, override)
+
+
+def guild(name: str, *, override: bool = False) -> Callable[[type[Guild]], type[Guild]]:
+    """Give the class of that name in guild_table.json a class of its own."""
+    return _row_class(const.GUILDS, name, Guild, override)
