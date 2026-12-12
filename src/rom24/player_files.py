@@ -79,8 +79,8 @@ class ObjectFile(File, Thing):
     name: str | None = None
     short_descr: str | None = None
     description: str | None = None
-    extra_flags: Annotated[ExtraFlag, Names(ExtraFlag)] | None = None
-    wear_flags: Annotated[WearFlag, Names(WearFlag)] | None = None
+    extra_flags: Annotated[ExtraFlag, Names(ExtraFlag, saved=True)] | None = None
+    wear_flags: Annotated[WearFlag, Names(WearFlag, saved=True)] | None = None
     item_type: str | None = None
     weight: int | None = None
     level: int | None = None
@@ -118,9 +118,9 @@ class PetFile(Thing):
     gold: int | None = None
     silver: int | None = None
     exp: int | None = None
-    act: Annotated[ActFlag, Names(ActFlag)] | None = None
-    affected_by: Annotated[AffectFlag, Names(AffectFlag)] | None = None
-    comm: Annotated[CommFlag, Names(CommFlag)] | None = None
+    act: Annotated[ActFlag, Names(ActFlag, saved=True)] | None = None
+    affected_by: Annotated[AffectFlag, Names(AffectFlag, saved=True)] | None = None
+    comm: Annotated[CommFlag, Names(CommFlag, saved=True)] | None = None
     position: int
     saving_throw: int | None = None
     alignment: int | None = None
@@ -163,10 +163,10 @@ class PlayerFile(File, Thing):
     gold: int = 0
     silver: int = 0
     exp: int = 0
-    act: Annotated[PlrFlag, Names(PlrFlag)]
-    affected_by: Annotated[AffectFlag, Names(AffectFlag)] = AffectFlag(0)
-    comm: Annotated[CommFlag, Names(CommFlag)]
-    wiznet: Annotated[WizFlag, Names(WizFlag)] = WizFlag(0)
+    act: Annotated[PlrFlag, Names(PlrFlag, saved=True)]
+    affected_by: Annotated[AffectFlag, Names(AffectFlag, saved=True)] = AffectFlag(0)
+    comm: Annotated[CommFlag, Names(CommFlag, saved=True)]
+    wiznet: Annotated[WizFlag, Names(WizFlag, saved=True)] = WizFlag(0)
     invis_level: int = 0
     incog_level: int = 0
     position: int

@@ -105,8 +105,11 @@ def save() -> None:
     # non-player instances anymore
 
     # Only save players
-    for i in players:
-        players[i].save(force=True)
+    from rom24 import boundary  # it imports notify, which imports this module's users
+
+    for player in players.values():
+        with boundary.guard("save", ch=player):  # the others are still saved
+            player.save(force=True)
 
 
 class Instancer:

@@ -8,8 +8,6 @@ from rom24 import api
 from rom24 import comm
 from rom24 import game_utils
 from rom24 import settings
-from rom24 import handler_ch
-from rom24 import handler_pc
 from rom24 import merc
 from rom24 import interp
 
@@ -28,14 +26,7 @@ def do_shutdown(ctx: api.CommandCtx) -> None:
         ch.do_echo(buf)
     comm.done = True
     comm.shutdown_reason = "shutdown by %s" % ch.name
-    # Stock: save every descriptor's character, then close every socket. A
-    # connection at the password prompt holds a nanny.CharDummy: its pfile
-    # is not loaded yet, so there is nothing to save.
-    for d in merc.descriptor_list[:]:
-        vch = handler_ch.CH(d)
-        if isinstance(vch, handler_pc.Pc):
-            vch.save(logout=True, force=True)
-        comm.close_socket(d)
+    comm.save_and_close_all()
 
 
 def do_shutdow(ctx: api.CommandCtx) -> None:

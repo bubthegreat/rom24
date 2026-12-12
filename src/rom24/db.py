@@ -181,6 +181,8 @@ def _max_pfile_instance_id(player_dir: str) -> int:
                         data = json.load(fp)
                 except (OSError, ValueError, RecursionError):
                     continue
+                if not isinstance(data, dict):
+                    continue
                 if player_files.is_old(data):
                     old += 1
                     continue

@@ -35,7 +35,7 @@ def _player(**fields):
 
 
 def _object(oldest_first=False, **fields):
-    return convert_object({"vnum": SWORD, "instance_id": 9, **fields}, "9-item.json", oldest_first)
+    return convert_object({"vnum": SWORD, "instance_id": 9, **fields}, "9-item.json", oldest_first, [])
 
 
 def _tree(folder):
@@ -118,7 +118,18 @@ def test_a_damaged_character_is_named_and_the_others_convert(tmp_path):
     assert done == 1
     assert set(failed) == {"c/Cut", "e/Empty", "n/New", "n/Nologin"}
     assert "new form already" in failed["n/New"]
+    assert "player.json" in failed["c/Cut"] and "login.json" in failed["n/Nologin"]
     assert sorted(p.name for p in (tmp_path / "new").glob("*/*")) == ["Fixture"]
+
+
+@pytest.mark.parametrize("change", ["{", "[]", '{"__class__/rom24.handler_item.Items": {"instance_id": 1}}'])
+def test_a_damaged_object_file_is_named(tmp_path, change):
+    old, new = _copy(tmp_path)
+    bad = sorted(old.glob("inventory/*.json"))[2]
+    bad.write_text(change)
+    with pytest.raises(CannotConvert, match=bad.name):
+        convert_character(str(old), str(new))
+    assert not new.exists()
 
 
 def test_the_command(tmp_path):
@@ -181,9 +192,9 @@ def test_an_objects_sets_of_names_become_its_three_flag_values():
 
 
 def test_a_field_nobody_knows_stops_the_character():
-    with pytest.raises(CannotConvert, match="player.json has unknown fields: kills"):
+    with pytest.raises(CannotConvert, match="unknown fields: kills"):
         _player(kills=3)
-    with pytest.raises(CannotConvert, match="object 9 has unknown fields: gem"):
+    with pytest.raises(CannotConvert, match="unknown fields: gem"):
         _object(gem=1)
     with pytest.raises(CannotConvert, match="version 4"):
         _player(version=4)
@@ -276,6 +287,19 @@ def test_a_weapons_names_win_over_a_stale_value_4():
     assert _object(flags=flags, value=["sword", 2, 5, 3, 0]).value == ["sword", 2, 5, 3, WeaponFlag.POISON]
 
 
+def test_an_objects_flag_numbers_win_over_its_old_names():
+    index = instance.item_templates[SWORD]
+    names = (ExtraFlag.GLOW, index.wear_flags, WeaponFlag(0))
+    row = _object(flags=names, extra_flags=int(ExtraFlag.HUM), wear_flags=int(index.wear_flags))
+    assert row.extra_flags == ExtraFlag.HUM
+
+
+@pytest.mark.parametrize("vnum", [None, "3022", True])
+def test_an_object_with_no_number_for_its_vnum_is_refused(vnum):
+    with pytest.raises(CannotConvert, match="is no vnum"):
+        _object(vnum=vnum)
+
+
 def test_an_objects_copied_index_affects_are_left_to_its_index():
     index_copy = {"type": -1, "location": merc.APPLY_SPELL_AFFECT, "modifier": 1}
     plain = {"type": -1, "location": merc.APPLY_HITROLL, "modifier": 2}
@@ -286,7 +310,7 @@ def test_an_objects_copied_index_affects_are_left_to_its_index():
     assert [paf.type for paf in _object(affected=rows, enchanted=True).affects] == [-1, "bless"]
 
 
-def _texts(*entries, **fields):
+def _texts(*entries, notes=None, **fields):
     row = convert_object(
         {
             "vnum": SUB_SWORD, "instance_id": 9,
@@ -294,6 +318,7 @@ def _texts(*entries, **fields):
         },
         "9-item.json",
         False,
+        [] if notes is None else notes,
     )
     return [(one.keyword, one.description) for one in row.extra_descr]
 
@@ -305,7 +330,9 @@ def test_the_copy_of_the_indexs_extra_descriptions_is_taken_off():
     assert _texts(("sword", text)) == []
     assert _texts(("sword", "The text before an area fix.\n")) == []  # only the copy: its keyword tells
     assert _texts(*own, ("sword", text.rstrip())) == own  # the older converter lost a final newline
-    assert _texts(*own, ed_own_only=True) == own
+    notes = []
+    assert _texts(*own, ed_own_only=True, notes=notes) == own
+    assert notes == []
 
 
 @pytest.mark.parametrize(
@@ -318,7 +345,9 @@ def test_the_copy_of_the_indexs_extra_descriptions_is_taken_off():
 )
 def test_texts_that_cannot_be_told_from_own_ones_are_all_kept(entries):
     """In the order that loads as the old file did: a load turns them round."""
-    assert _texts(*entries) == entries[::-1]
+    notes = []
+    assert _texts(*entries, notes=notes) == entries[::-1]
+    assert notes == ["object 9: cannot tell its own extra descriptions from an old copy of its index's; kept all"]
 
 
 # --- a pet --------------------------------------------------------------------

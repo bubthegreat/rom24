@@ -4,9 +4,9 @@ import os
 
 import pytest
 
-from rom24 import db, game_utils, handler_game, handler_pc, instance, merc, object_creator, player_files, sections
+from rom24 import db, flags, game_utils, handler_game, handler_pc, instance, merc, object_creator, player_files, sections
 from rom24 import settings, world_classes
-from rom24.flags import ExtraFlag, PlrFlag, WearFlag
+from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WearFlag
 from rom24.player_files import LoginFile, ObjectFile, OldFileError, PlayerFile, PlayerFileError
 from rom24.sections import Section
 
@@ -213,3 +213,70 @@ def test_a_wrong_pack_section_is_refused_by_name(saved, monkeypatch, name):
     with pytest.raises(PlayerFileError) as caught:
         player_files.read(path, PlayerFile)
     assert path in str(caught.value) and "kbk" in str(caught.value) and "count" in str(caught.value)
+
+
+@pytest.fixture
+def pack_flags(monkeypatch):
+    """A pack that names a free player bit and renames a core affect."""
+    monkeypatch.setattr(flags, "_names", {family: dict(held) for family, held in flags._names.items()})
+    monkeypatch.setattr(flags, "_unsettable", dict(flags._unsettable))
+    free = next(1 << bit for bit in range(40, 64))
+    return flags.flag(PlrFlag, "warlord", free), flags.flag(AffectFlag, "waterbreathing", AffectFlag.SWIM, override=True)
+
+
+def test_a_packs_flags_do_not_lock_the_character_out_without_the_pack(saved, pack_flags, monkeypatch):
+    warlord, waterbreathing = pack_flags
+    ch = handler_pc.Pc.load("Rowtest")
+    ch.act |= warlord
+    ch.affected_by |= waterbreathing
+    ch.save()
+    _gone(ch)
+    monkeypatch.undo()  # the pack is off
+    assert "warlord" not in flags.names(PlrFlag)
+    monkeypatch.setattr(settings, "PLAYER_DIR", os.path.dirname(os.path.dirname(saved.folder)))
+    file = player_files.read(os.path.join(saved.folder, "player.json"), PlayerFile)
+    assert file.act & warlord and file.affected_by & AffectFlag.SWIM
+
+
+def test_a_save_cut_short_loses_no_object_that_moved(saved, monkeypatch):
+    """Whatever write the game dies at, each object is in some list."""
+    bag, sword = saved.ids
+    before = _texts(saved.folder)
+    write = player_files.write
+    for writes in range(8):
+        for path, text in before.items():
+            with open(os.path.join(saved.folder, path), "w", encoding="utf-8") as fp:
+                fp.write(text)
+        ch = handler_pc.Pc.load("Rowtest")
+        instance.items[bag].get(instance.items[sword])
+        ch.put(instance.items[sword])
+        left = [writes]
+
+        def cut(path, file):
+            if not left[0]:
+                raise OSError("the lights went out")
+            left[0] -= 1
+            write(path, file)
+
+        monkeypatch.setattr(player_files, "write", cut)
+        try:
+            ch.save()
+            done = True
+        except OSError:
+            done = False
+        monkeypatch.setattr(player_files, "write", write)
+        _gone(ch)
+        ch = handler_pc.Pc.load("Rowtest")
+        assert sword in instance.items, writes
+        ch.save()
+        _gone(ch)
+        assert os.path.isfile(os.path.join(saved.folder, "inventory", "%d-item.json" % sword)), writes
+        if done:
+            break
+    assert done
+
+
+def test_a_login_file_that_holds_no_object_does_not_stop_the_boot(tmp_path):
+    (tmp_path / "login.json").write_text("[]")
+    (tmp_path / "7-item.json").write_text("{}")
+    assert db._max_pfile_instance_id(str(tmp_path)) == 7

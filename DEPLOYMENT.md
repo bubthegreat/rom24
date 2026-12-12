@@ -190,6 +190,8 @@ Convert a copy, then swap the folders:
    - Other lines tell of objects the game would have dropped anyway (no file, or a vnum no area has) and of leftover object files that no list names.
 5. Put the new folder's contents in place of the players volume's contents. Then start the new build.
 
+The image no longer holds player files (`.dockerignore`). Older images do, in the old form, and the pod's init step copies an image's player files into a players volume that has no `b` folder. So run the init step with this build's image, not an older one, or the boot stops again. The same is true of a fresh clone: the characters under `src/data/players` in git are in the old form, so convert them, or set `PYROM_PLAYER_DIR` to another folder.
+
 To go back, stop the game, restore the snapshot and start the old image. An older build cannot read the new form, so never roll back the image alone.
 
 A player file is now checked when it is read. A hand edit with an unknown field, a wrong type or an unknown flag name stops that one character's login, and the log names the file and the field.
@@ -310,7 +312,7 @@ The live server had these on before. Now each one is off by default, which gives
 
 ### 9. Mount the players volume before the port opens
 
-- If the players directory is empty, the first character created becomes an implementor (level 60). This is a port convenience for a new install.
+- If the players directory is empty, the first character created becomes an implementor (level 60). This is a port convenience for a new install. An image no longer brings any character with it, so every new install starts this way: create your own character before others can connect.
 - So the players volume must be mounted, and restored if needed, before players can connect. An empty or missing volume hands the first visitor full control.
 
 <!-- Source: src/rom24/nanny.py, the first-player promotion (os.listdir(settings.PLAYER_DIR) is empty). -->

@@ -27,4 +27,5 @@ tests/
 k8s/
 argocd/
 Makefile
-
+# Characters belong to the players volume, never to an image.
+src/data/players/

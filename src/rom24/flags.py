@@ -527,11 +527,14 @@ class Names:
     """A pydantic field that holds a flag value and is a list of flag names in
     JSON (with `one`, a single name). A name a pack added works too: pack code
     loads before the tables. So does a core name a pack has overridden: core's
-    own rows still use it, for the same bit."""
+    own rows still use it, for the same bit. With `saved` (a player's files),
+    only core's names are written, and a pack's flag as bit_<n>: the file must
+    read the same when that pack is off."""
 
-    def __init__(self, family: type[enum.IntFlag], one: bool = False) -> None:
+    def __init__(self, family: type[enum.IntFlag], one: bool = False, saved: bool = False) -> None:
         self.family = family
         self.one = one
+        self.saved = saved
 
     def read(self, value: object) -> enum.IntFlag:
         if isinstance(value, self.family):
@@ -552,8 +555,9 @@ class Names:
         return flag_value
 
     def write(self, value: enum.IntFlag) -> str | list[str]:
-        found = [name for name, flag_value in names(self.family).items() if value & flag_value]
-        rest = int(value) & ~sum(int(names(self.family)[name]) for name in found)
+        known = _CORE[self.family] if self.saved else names(self.family)
+        found = [name for name, flag_value in known.items() if value & flag_value]
+        rest = int(value) & ~sum(int(known[name]) for name in found)
         found += ["bit_%d" % bit for bit in range(64) if rest >> bit & 1]
         if self.one and len(found) != 1:
             raise ValueError("%r is not one %s" % (value, self.family.__name__))

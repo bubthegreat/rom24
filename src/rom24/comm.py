@@ -983,6 +983,21 @@ def close_lost_socket(d: TelnetClient) -> None:
         close_socket(d)
 
 
+def save_and_close_all() -> None:
+    """Stock do_reboot and do_shutdown (act_wiz.c 2017-2024, 2051-2058): save
+    every descriptor's character, then close every socket. A connection at the
+    password prompt holds a nanny.CharDummy: its pfile is not loaded yet, so
+    there is nothing to save. A save that fails stops no other."""
+    from rom24 import handler_pc
+
+    for d in merc.descriptor_list[:]:
+        vch = handler_ch.CH(d)
+        if isinstance(vch, handler_pc.Pc):
+            with boundary.guard("save", ch=vch):
+                vch.save(logout=True, force=True)
+        close_socket(d)
+
+
 def close_socket(d: TelnetClient) -> None:
     """Stock close_socket. Safe to call twice on the same descriptor.
 

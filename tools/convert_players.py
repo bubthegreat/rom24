@@ -24,6 +24,7 @@ converted is named on stderr, the others still are, and the exit code is 1.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import sys
@@ -32,10 +33,12 @@ from typing import TYPE_CHECKING, Any, cast
 
 if TYPE_CHECKING:
     import enum
+    from collections.abc import Generator
 
     from rom24.handler_item import Items
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+os.environ.setdefault("ROM24_LOGGING_LEVEL", "WARNING")  # the notes are what to read
 
 from rom24 import game_utils, instance, merc, object_creator, packs, player_files  # noqa: E402
 from rom24 import flags as F  # noqa: E402
@@ -133,13 +136,13 @@ def _affects(rows: list[Old]) -> list[dict[str, object]]:
     ]
 
 
-def own_extra_descr(entries: list[Old], index: Items) -> list[Old]:
+def own_extra_descr(entries: list[Old], index: Items) -> list[Old] | None:
     """An object's own extra descriptions, newest first. An old file ends with
     a copy of the index's: the last entries, when their keywords are the
-    index's in order and, if own entries come first, their texts too. A list
-    that ends otherwise is all kept, in an order that loads as it did."""
+    index's in order and, if own entries come first, their texts too. None:
+    the list ends otherwise, so nothing tells the two apart."""
     count = len(index.extra_descr)
-    if not count:
+    if not count or not entries:
         return entries
     head, tail = entries[:-count], entries[-count:]
     copied = [one["keyword"] for one in tail] == [one.keyword for one in index.extra_descr] and (
@@ -149,15 +152,17 @@ def own_extra_descr(entries: list[Old], index: Items) -> list[Old]:
             for one, known in zip(tail, index.extra_descr)
         )
     )
-    return head if copied else entries[::-1]
+    return head if copied else None
 
 
-def convert_object(old: Old, path: str, oldest_first: bool) -> player_files.ObjectFile | None:
+def convert_object(old: Old, path: str, oldest_first: bool, notes: list[str]) -> player_files.ObjectFile | None:
     """One object's row, or None when no area has its vnum (the game frees
     such an object: stock save.c fread_obj 1369-1372)."""
+    if type(old["vnum"]) is not int:
+        raise CannotConvert("%r is no vnum" % (old["vnum"],))
     unknown = set(old) - _OBJECT_USED - _OBJECT_UNUSED
     if unknown:
-        raise CannotConvert("object %s has unknown fields: %s" % (old.get("instance_id"), ", ".join(sorted(unknown))))
+        raise CannotConvert("unknown fields: %s" % ", ".join(sorted(unknown)))
     index = instance.item_templates.get(old["vnum"])
     if index is None:
         return None
@@ -167,7 +172,7 @@ def convert_object(old: Old, path: str, oldest_first: bool) -> player_files.Obje
         fields["extra_flags"] = F.ExtraFlag(fields["extra_flags"])
     if "wear_flags" in fields:
         fields["wear_flags"] = F.WearFlag(fields["wear_flags"])
-    if "flags" in old:
+    if "flags" in old and "extra_flags" not in old:
         extra, wear, weapon = old["flags"]
         fields["extra_flags"], fields["wear_flags"] = extra, wear
         if fields.get("item_type", index.item_type) == merc.ITEM_WEAPON:
@@ -181,6 +186,13 @@ def convert_object(old: Old, path: str, oldest_first: bool) -> player_files.Obje
         if paf["type"] != -1 or (enchanted and paf["location"] != merc.APPLY_SPELL_AFFECT)
     ]
     texts = old.get("extra_descr", [])
+    own = texts if old.get("ed_own_only") else own_extra_descr(texts, index)
+    if own is None:
+        notes.append(
+            "object %s: cannot tell its own extra descriptions from an old copy of its index's; kept all"
+            % old["instance_id"]
+        )
+        own = texts[::-1]  # the old game did not turn such a list round
     contents = old.get("inventory", [])
     condition = old.get("condition", 0)
     return player_files.make(
@@ -195,7 +207,7 @@ def convert_object(old: Old, path: str, oldest_first: bool) -> player_files.Obje
         timer=old.get("timer", 0),
         enchanted=enchanted,
         affects=affects,
-        extra_descr=texts if old.get("ed_own_only") else own_extra_descr(texts, index),
+        extra_descr=own,
         **{key: value for key, value in fields.items() if value != fresh[key]},
     )
 
@@ -252,9 +264,9 @@ def _room(old: Old) -> int | None:
 def convert_player(old: Old, path: str) -> player_files.PlayerFile:
     unknown = set(old) - _PLAYER_USED - _PLAYER_UNUSED
     if unknown:
-        raise CannotConvert("player.json has unknown fields: %s" % ", ".join(sorted(unknown)))
+        raise CannotConvert("unknown fields: %s" % ", ".join(sorted(unknown)))
     if old.get("version", 5) != 5:
-        raise CannotConvert("player.json is version %s; every build wrote 5" % old["version"])
+        raise CannotConvert("version %s; every build wrote 5" % old["version"])
     fields = {name: old[name] for name in _SAME_NAME if name in old}
     for name, family in (
         ("act", F.PlrFlag), ("affected_by", F.AffectFlag), ("comm", F.CommFlag), ("wiznet", F.WizFlag),
@@ -333,14 +345,28 @@ def convert_login(old: Old, player: player_files.PlayerFile, path: str) -> playe
     )
 
 
+# What a damaged file makes the code above raise.
+_DAMAGED = (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, RecursionError)
+
+
+@contextlib.contextmanager
+def _naming(path: str) -> Generator[None]:
+    """Put the old file's name in front of whatever is wrong with it."""
+    try:
+        yield
+    except _DAMAGED as exc:
+        what = str(exc) if isinstance(exc, CannotConvert) else "%s: %s" % (type(exc).__name__, exc)
+        raise CannotConvert("%s: %s" % (os.path.basename(path), what)) from exc
+
+
 def _read(path: str) -> Old:
     with open(path) as fp:
         data = json.load(fp)
     if isinstance(data, dict) and not player_files.is_old(data):
-        raise CannotConvert("%s is in the new form already" % os.path.basename(path))
+        raise CannotConvert("it is in the new form already")
     data = decode(data)
     if not isinstance(data, dict):
-        raise CannotConvert("%s holds no object" % os.path.basename(path))
+        raise CannotConvert("it holds no JSON object")
     return data
 
 
@@ -348,9 +374,13 @@ def convert_character(old_dir: str, new_dir: str) -> list[str]:
     """Convert one character's folder. Returns the notes. Nothing is written
     unless every file of it converts."""
     notes: list[str] = []
-    old = _read(os.path.join(old_dir, "player.json"))
-    player = convert_player(old, os.path.join(new_dir, "player.json"))
-    login = convert_login(_read(os.path.join(old_dir, "login.json")), player, os.path.join(new_dir, "login.json"))
+    path = os.path.join(old_dir, "player.json")
+    with _naming(path):
+        old = _read(path)
+        player = convert_player(old, os.path.join(new_dir, "player.json"))
+    path = os.path.join(old_dir, "login.json")
+    with _naming(path):
+        login = convert_login(_read(path), player, os.path.join(new_dir, "login.json"))
     oldest_first = old.get("list_order") != "newest_first"
 
     found: dict[int, str] = {}
@@ -370,8 +400,12 @@ def convert_character(old_dir: str, new_dir: str) -> list[str]:
         if number not in found:
             notes.append("object %d has no file; the game drops it" % number)
             continue
-        one = _read(found.pop(number))
-        row = convert_object(one, os.path.join(new_dir, "inventory", "%d-item.json" % number), oldest_first)
+        path = found.pop(number)
+        with _naming(path):
+            one = _read(path)
+            row = convert_object(
+                one, os.path.join(new_dir, "inventory", "%d-item.json" % number), oldest_first, notes
+            )
         if row is None:
             notes.append("object %d: no area has vnum %s; the game drops it" % (number, one["vnum"]))
             continue
@@ -397,8 +431,8 @@ def convert_all(old_root: str, new_root: str) -> tuple[int, dict[str, str]]:
         name = os.path.relpath(folder, old_root)
         try:
             notes = convert_character(folder, os.path.join(new_root, name))
-        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, RecursionError) as exc:
-            failed[name] = "%s: %s" % (type(exc).__name__, exc)
+        except (CannotConvert, OSError) as exc:
+            failed[name] = str(exc)
             continue
         done += 1
         for note in notes:

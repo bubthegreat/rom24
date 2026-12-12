@@ -72,6 +72,14 @@ _SAME_NAME = (
 )
 
 
+def _old_contents(path: str) -> list[int]:
+    """What an object's last saved file says it holds."""
+    try:
+        return player_files.read(path, player_files.ObjectFile).contents
+    except (OSError, player_files.PlayerFileError):
+        return []
+
+
 class Pc(living.Living):
     template_count = 0
     instance_count = 0
@@ -1328,19 +1336,27 @@ class Pc(living.Living):
         # the carried objects, and each object's file lists what it holds.
         # Write the object files first (stock fwrite_obj, 145-147), then
         # player.json, the commit point, then the login stub, which is read
-        # from player.json's values. A save cut short before player.json
-        # leaves the old one, whose objects' files all still exist: an
-        # object moved since may be listed twice, but none is lost. Only
-        # then are the files of objects no longer carried removed.
+        # from player.json's values. Until then a container's file also keeps
+        # what its old file held and now lies elsewhere: a save cut short may
+        # leave an object listed twice (the first holder loads it), but never
+        # in no list. Only then are those containers written as they are, and
+        # the files of objects no longer carried removed.
+        kept = {file.id for _path, file in objects}
+        lost_some: list[tuple[str, player_files.ObjectFile]] = []
         for path, file in objects:
+            moved = [number for number in _old_contents(path) if number in kept and number not in file.contents]
+            if moved:
+                lost_some.append((path, file))
+                file = file.model_copy(update={"contents": file.contents + moved})
             player_files.write(path, file)
         player_files.write(player_path, player)
         player_files.write(login_path, login)
+        for path, file in lost_some:
+            player_files.write(path, file)
 
         # Stock rewrites the one pfile, so it holds only what this save
         # wrote. Remove the file of every object it did not write (one the
         # character dropped, sold or gave away since the last save).
-        kept = {file.id for _path, file in objects}
         inventory_dir = os.path.join(pathname, "inventory")
         if os.path.isdir(inventory_dir):
             for fname in os.listdir(inventory_dir):

@@ -3,8 +3,10 @@ from types import MethodType
 
 import pytest
 
-from helpers import make_pc
-from rom24 import api, boundary, comm, interp, living, merc, nanny
+from helpers import make_pc, run
+from rom24 import api, boundary, comm, handler_pc, instance, interp, living, merc, nanny
+
+pytestmark = pytest.mark.usefixtures("booted_world")
 
 
 class _LiveDesc:
@@ -401,3 +403,29 @@ def test_wound_message_does_not_re_roll_can_see(discord, monkeypatch, booted_wor
         "wound message re-ran can_see and fell back to 'someone': %r" % out
     )
     assert "woundtarget" in out.lower(), out
+
+
+@pytest.mark.parametrize("command", ["shutdown", "reboot", None])
+def test_one_failed_save_stops_no_other_at_the_end(booted_world, discord, monkeypatch, command):
+    """do_shutdown, do_reboot and instance.save save every player. A wrong
+    value in one of them raises; the rest must still be saved."""
+    first, second = make_pc(name="Lastone", level=merc.MAX_LEVEL), make_pc(name="Lasttwo", level=10)
+    first.gold, second.gold = "lots", 77
+    monkeypatch.setattr(comm, "done", False)
+    monkeypatch.setattr(comm, "shutdown_reason", "")
+    closed = []
+    monkeypatch.setattr(comm, "close_socket", closed.append)
+    monkeypatch.setattr(merc, "descriptor_list", [first.desc, second.desc])
+    try:
+        if command:
+            run(first, command)
+            assert closed == [first.desc, second.desc]
+        else:
+            instance.save()
+        assert handler_pc.Pc.load_stub("Lasttwo") is not None
+        assert handler_pc.Pc.load_stub("Lastone") is None
+        assert any("gold" in post for post in discord.drain())
+    finally:
+        first.gold = 0
+        first.extract(True)
+        second.extract(True)
