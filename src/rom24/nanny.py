@@ -15,6 +15,7 @@ from rom24 import object_creator
 from rom24 import passwords
 from rom24 import game_utils
 from rom24 import handler_game
+from rom24 import hooks
 from rom24 import comm
 from rom24 import merc
 from rom24 import save
@@ -843,6 +844,7 @@ def con_read_motd(self: TelnetClient) -> None:
         handler_game.act("$n has entered the game.", pet, None, None, merc.TO_ROOM)
 
     ch.do_unread("")
+    hooks.logged_in(ch)
 
 
 def con_playing(self: TelnetClient) -> None:

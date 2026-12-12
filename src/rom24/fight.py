@@ -20,6 +20,7 @@ from rom24 import state_checks
 from rom24 import settings
 from rom24 import instance
 from rom24 import boundary
+from rom24 import hooks
 from rom24.miniboa import terminal
 from rom24.flags import (
     ActFlag,
@@ -734,24 +735,9 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
                 ch.short_descr if ch.is_npc() else ch.name,
                 ch.in_room.vnum,  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 873) reads the NULL in_room's vnum
             )
-            # Dying penalty:
-            # 2/3 way back to previous level.
-            if victim.exp > victim.exp_per_level(cast("Pc", victim).points) * victim.level:  # Pc: not is_npc() above (see Living.is_npc)
-                # threshold - victim.exp is negative here (victim.exp is
-                # always above the threshold in this branch); c_div matches
-                # stock's truncating `/` instead of Python's floor `//`.
-                update.gain_exp(
-                    victim,
-                    game_utils.c_div(
-                        2
-                        * (
-                            victim.exp_per_level(cast("Pc", victim).points) * victim.level  # Pc: not is_npc() above (see Living.is_npc)
-                            - victim.exp
-                        ),
-                        3,
-                    )
-                    + 50,
-                )
+            change = hooks.exp_change_at_death(cast("Pc", victim))  # Pc: not is_npc() above (see Living.is_npc)
+            if change:
+                update.gain_exp(victim, change)
 
         # Stock fight.c 886-889: the names go into wiznet's act format as
         # typed.
@@ -771,6 +757,7 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
         else:
             handler_game.wiznet(log_buf, None, None, WizFlag.DEATHS, 0, 0)
 
+        hooks.character_died(victim, ch)
         raw_kill(victim)
         # dump the flags */
         if ch != victim and not ch.is_npc() and not ch.is_same_clan(victim):
@@ -1358,7 +1345,7 @@ def group_gain(ch: Living, victim: Living) -> None:
         #     gch.send("You are too low for this group.\n")
         #     continue
 
-        xp = xp_compute(cast("Pc", gch), victim, group_levels)  # Pc: the is_npc() test above skipped a mob (see Living.is_npc)
+        xp = hooks.exp_for_kill(cast("Pc", gch), victim, group_levels, members)  # Pc: the is_npc() test above skipped a mob (see Living.is_npc)
         gch.send("You receive %d experience points.\n" % xp)
         update.gain_exp(gch, xp)
         # equipment

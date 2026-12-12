@@ -12,7 +12,7 @@ import os
 import time
 from typing import TYPE_CHECKING, cast
 
-from rom24 import notify, settings
+from rom24 import hooks, notify, settings
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -33,7 +33,7 @@ def on_boot(
     previous = _read_marker(path)
     if previous is not None:
         started = previous.get("started") or "at an unknown time"
-        notify.report_lifecycle("crash_recovered", "previous run started %s" % started)
+        hooks.recovered(str(started))
     marker = {
         "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now())),
         "pid": os.getpid(),
@@ -44,9 +44,7 @@ def on_boot(
             json.dump(marker, fp)
     except OSError as exc:
         logger.warning("Could not write run marker %s: %s", path, exc)
-    notify.report_lifecycle(
-        "boot", "port %d, %d areas, boot %.1f s" % (port, area_count, boot_seconds)
-    )
+    hooks.boot_finished(port, area_count, boot_seconds)
 
 
 def on_boot_failure(exc: BaseException) -> None:
@@ -60,7 +58,7 @@ def on_boot_failure(exc: BaseException) -> None:
     error."""
     logger.critical("Boot failed: %s", exc)
     try:
-        notify.report_exception(exc, subsystem="boot")
+        hooks.boot_failed(exc)
         if not notify.flush(SHUTDOWN_FLUSH_SECONDS):
             logger.warning("The boot failure report may not have been delivered.")
     except Exception:  # noqa: BLE001 - the boot's own error must still propagate
@@ -74,7 +72,7 @@ def on_shutdown(path: str, reason: str) -> None:
         pass
     except OSError as exc:
         logger.warning("Could not remove run marker %s: %s", path, exc)
-    notify.report_lifecycle("shutdown", reason)
+    hooks.shutting_down(reason)
     if not notify.flush(SHUTDOWN_FLUSH_SECONDS):
         logger.warning("Shutdown notices may not have been delivered.")
 
@@ -90,3 +88,26 @@ def _read_marker(path: str) -> dict[str, object] | None:
         return {}
     # A JSON object's keys are always strings.
     return cast("dict[str, object]", data) if isinstance(data, dict) else {}
+
+
+# --- what Discord is told -----------------------------------------------------
+
+
+@hooks.hook(hooks.recovered)
+def _post_recovered(started: str) -> None:
+    notify.report_lifecycle("crash_recovered", "previous run started %s" % started)
+
+
+@hooks.hook(hooks.boot_finished)
+def _post_boot(port: int, areas: int, seconds: float) -> None:
+    notify.report_lifecycle("boot", "port %d, %d areas, boot %.1f s" % (port, areas, seconds))
+
+
+@hooks.hook(hooks.boot_failed)
+def _post_boot_failure(error: BaseException) -> None:
+    notify.report_exception(error, subsystem="boot")
+
+
+@hooks.hook(hooks.shutting_down)
+def _post_shutdown(reason: str) -> None:
+    notify.report_lifecycle("shutdown", reason)

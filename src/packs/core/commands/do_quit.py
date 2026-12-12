@@ -11,6 +11,7 @@ from rom24 import api
 from rom24 import comm
 from rom24 import handler_ch
 from rom24 import handler_game
+from rom24 import hooks
 from rom24.flags import WizFlag
 
 if TYPE_CHECKING:
@@ -36,6 +37,7 @@ def do_quit(ctx: api.CommandCtx) -> None:
     handler_game.wiznet(
         "$N rejoins the real world.", ch, None, WizFlag.LOGINS, 0, ch.trust
     )
+    hooks.logged_out(cast("Pc", ch))  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     # After extract_char the ch is no longer valid!
     cast("Pc", ch).save(logout=True, force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     # save.legacy_save_char_obj(ch)

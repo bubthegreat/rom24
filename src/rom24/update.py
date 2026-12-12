@@ -15,6 +15,7 @@ from rom24 import settings
 from rom24 import state_checks
 from rom24 import handler_magic
 from rom24 import handler_game
+from rom24 import hooks
 from rom24 import handler_ch
 from rom24 import game_utils
 from rom24 import instance
@@ -981,6 +982,7 @@ def pulse_once() -> None:
             db.area_update()
         with boundary.guard("instance_number_save"):
             instance_number_save()  # Piggyback on area updates to save the instance number.
+        hooks.pulse("area")
 
     if pulse_music <= 0:
         pulse_music = merc.PULSE_MUSIC
@@ -991,10 +993,12 @@ def pulse_once() -> None:
         pulse_npc = merc.PULSE_MOBILE
         with boundary.guard("npc_update"):
             npc_update()
+        hooks.pulse("mobile")
     if pulse_violence <= 0:
         pulse_violence = merc.PULSE_VIOLENCE
         with boundary.guard("violence_update"):
             fight.violence_update()
+        hooks.pulse("violence")
     if pulse_point <= 0:
         pulse_point = merc.PULSE_TICK
         with boundary.guard("wiznet_tick"):
@@ -1005,6 +1009,7 @@ def pulse_once() -> None:
             char_update()
         with boundary.guard("item_update"):
             item_update()
+        hooks.pulse("tick")
     with boundary.guard("aggr_update"):
         aggr_update()
 

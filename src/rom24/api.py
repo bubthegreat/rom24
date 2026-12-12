@@ -108,6 +108,10 @@ from rom24.flags import (  # noqa: E402 after the merc loop above
 # The bases of a race and of a class: a pack's subclass says how it plays.
 from rom24.const import Guild as Guild, PcRace as PcRace, Race as Race  # noqa: E402 as above
 
+# What a pack may listen to or decide: @api.hook(api.hooks.character_died).
+from rom24 import hooks as hooks  # noqa: E402 as above
+from rom24.hooks import hook as hook  # noqa: E402 as above
+
 # What a mob or a room does when something happens near it.
 from rom24.prog_triggers import (  # noqa: E402 as above
     on_death as on_death,

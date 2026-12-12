@@ -404,6 +404,27 @@ def test_level_zero_pfile_finishes_creation_after_a_reboot(new_login, discord):
         _gone(d.character)
 
 
+def test_packs_are_told_of_a_login(new_login, discord):
+    from rom24 import hooks
+
+    told = []
+
+    @hooks.hook(hooks.logged_in)
+    def hear(ch):
+        told.append((ch, ch.in_room))
+
+    d = new_login
+    try:
+        _create_to(d, "Nlheard", "con_read_motd")
+        assert told == []
+        _type(d, "")
+        assert told == [(d.character, _school())]
+        assert discord.drain() == []
+    finally:
+        hooks.HOOKS._put(("logged_in", "the engine", "hear"), [])
+        _gone(d.character)
+
+
 def test_completed_creation_joins_the_char_list_at_the_motd(new_login, discord):
     d = new_login
     try:

@@ -113,6 +113,12 @@ type _Layers = dict[tuple[Kind[Any, Any], Hashable], list[Layer[Any]]]
 
 _kinds: list[Kind[Any, Any]] = []
 _batch: _Batch | None = None  # what the file being loaded has registered
+_loading = ENGINE
+
+
+def loading() -> str:
+    """The source being loaded now."""
+    return _loading
 
 
 def load(path: str, source: str) -> None:
@@ -171,21 +177,22 @@ def _put_back(modules: dict[str, types.ModuleType | None]) -> None:
 
 def _read(path: str, source: str) -> _Batch:
     """Run a file and give what it registers."""
-    global _batch
+    global _batch, _loading
     # Compiled from the text each time: Python's bytecode cache would miss a
     # second edit in the same second (and the 320 files take 0.1 s).
     with open(path, encoding="utf-8") as fp:
         code = compile(fp.read(), path, "exec", dont_inherit=True)
     module = types.ModuleType(_module_name(source))
     module.__file__ = path
+    batch: _Batch = {}
     sys.modules[module.__name__] = module  # pydantic looks there for the names a class uses
-    _batch = batch = {}
+    _batch, _loading = batch, source
     try:
         exec(code, module.__dict__)  # noqa: S102 pack code is trusted code (spec, "Non-goals")
     except CollisionError as exc:
         raise CollisionError("%s: %s" % (source, exc)) from None
     finally:
-        _batch = None
+        _batch, _loading = None, ENGINE
     return batch
 
 

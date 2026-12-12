@@ -907,5 +907,5 @@ def test_a_boot_failure_report_that_fails_does_not_hide_the_boot_error(
     monkeypatch.setattr(comm.lifecycle.notify, "report_exception", broken)
     with pytest.raises(instance.InstanceIdCeilingError):
         _pyom_until_boot(monkeypatch, _boot_at_the_ceiling(monkeypatch))
-    assert "Could not report the boot failure" in caplog.text
+    assert "Could not report exception from hook boot_failed" in caplog.text
     assert discord.drain() == []
