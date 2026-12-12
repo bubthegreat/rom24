@@ -197,7 +197,8 @@ def _names_its_cycle(reason: str, stderr: str) -> bool:
     frames = [line.strip() for line in lines if line.strip().startswith('File "')]
     if not lines or not frames:
         return False
-    error = "AttributeError: partially initialized module '%s' from " % module
+    # Python 3.13 and later add " from '<path>'" after the module's name.
+    error = "AttributeError: partially initialized module '%s' " % module
     return (
         frames[-1].split('"')[1].endswith("/" + where)
         and lines[-1].startswith(error)
