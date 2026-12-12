@@ -32,17 +32,6 @@ def do_authenticator(ctx: api.CommandCtx) -> None:
     if not arg1 or not arg2:
         ch.send("Authenticator %s.\n" % ("active" if ch.auth else "disabled"))
         ch.send("Usage:  authenticator <on|off> <password> [token]\n")
-        if ch.auth:
-            import time
-            from rom24 import sys_utils
-
-            trials = [
-                ch.auth.time_code(time.time() + offset) for offset in (-30, 0, 30)
-            ]
-            ch.send(
-                "DEBUG: %s - %s, %r\n"
-                % (sys_utils.sysTimeStamp(time.time()), ch.auth.secret, trials)
-            )
         return
 
     arg1 = arg1.lower()

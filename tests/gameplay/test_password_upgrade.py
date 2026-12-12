@@ -162,3 +162,11 @@ def test_a_new_character_and_the_password_command_store_scrypt(connect):
     run(pc, "password secret1 secret2")
     assert passwords.verify("secret2", pc.pwd)
     assert not passwords.needs_upgrade(pc.pwd)
+
+
+def test_authenticator_status_does_not_print_the_secret(booted_world):
+    """It printed a DEBUG line with the 2FA secret and three live codes."""
+    pc = make_pc(name="Twofactor", room_vnum=3001)
+    pc.auth = auth.TwoFactorAuth("ABCDEFGHIJKLMNOP")
+    out = run(pc, "authenticator")
+    assert out == "Authenticator active.\nUsage:  authenticator <on|off> <password> [token]\n"
