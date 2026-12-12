@@ -492,8 +492,8 @@ def flag[F: enum.IntFlag](
     has it. Adding the same name and bit again changes nothing.
     """
     asked = "flag %r of %s" % (name, family.__name__)
-    if not re.fullmatch("[a-z0-9_]+", name):
-        raise FlagError("%s: the name is not one lower-case word" % asked)
+    if not re.fullmatch("[a-z0-9_]+", name) or _BIT_NAME.fullmatch(name):
+        raise FlagError("%s: the name is not one lower-case word of its own" % asked)
     if bit.bit_count() != 1 or not 0 < bit < family["ANY"]:
         raise FlagError("%s: %d is not one bit of 64" % (asked, bit))
     known = _names[family]
@@ -519,6 +519,11 @@ def flag[F: enum.IntFlag](
     return value
 
 
+# How a file writes a bit no flag names: bit_4. Stock's areas set a few, and
+# the pack that named a bit may be off.
+_BIT_NAME = re.compile("bit_([0-9]|[1-5][0-9]|6[0-3])")
+
+
 class Names:
     """A pydantic field that holds a flag value and is a list of flag names in
     JSON (with `one`, a single name). A name a pack added works too: pack code
@@ -538,16 +543,19 @@ class Names:
         known = {**_CORE[self.family], **names(self.family)}
         flag_value = self.family(0)
         for name in found:
-            if not isinstance(name, str) or name not in known:
+            number = _BIT_NAME.fullmatch(name) if isinstance(name, str) else None
+            if number is not None:
+                flag_value |= 1 << int(number[1])
+            elif isinstance(name, str) and name in known:
+                flag_value |= known[name]
+            else:
                 raise ValueError("%s has no flag %r" % (self.family.__name__, name))
-            flag_value |= known[name]
         return flag_value
 
     def write(self, value: enum.IntFlag) -> str | list[str]:
         found = [name for name, flag_value in names(self.family).items() if value & flag_value]
-        rest = value & ~sum(names(self.family)[name] for name in found)
-        if rest:
-            raise ValueError("no name for %s bits %#x" % (self.family.__name__, rest))
+        rest = int(value) & ~sum(int(names(self.family)[name]) for name in found)
+        found += ["bit_%d" % bit for bit in range(64) if rest >> bit & 1]
         if self.one and len(found) != 1:
             raise ValueError("%r is not one %s" % (value, self.family.__name__))
         return found[0] if self.one else found

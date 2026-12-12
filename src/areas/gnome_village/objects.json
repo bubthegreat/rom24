@@ -1,2061 +1,360 @@
 [
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A bloody key is stuck to the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "key bloody",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a bloody key",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        2,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 1500,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A dirty key lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "key dirty",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a dirty key",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        2,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 1501,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 730,
-      "count": 0,
-      "description": "A toy boomerang wants to be picked up.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 5,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "toy boomerang",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a toy boomerang",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "exotic",
-        2,
-        4,
-        7,
-        0
-      ],
-      "vnum": 1502,
-      "was_in_room": null,
-      "weight": 50,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 730,
-      "count": 0,
-      "description": "A gnarled staff is here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 5,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "staff gnarled",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a gnarled staff",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "exotic",
-        1,
-        9,
-        7,
-        0
-      ],
-      "vnum": 1503,
-      "was_in_room": null,
-      "weight": 150,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 610,
-      "count": 0,
-      "description": "A gnome sword catches your eye.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 7,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "sword gnome",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a gnome sword",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        3,
-        3,
-        3,
-        0
-      ],
-      "vnum": 1504,
-      "was_in_room": null,
-      "weight": 150,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 750,
-      "count": 0,
-      "description": "A studded wooden shield lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "off_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 5,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "shield studded",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a studded shield",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        4,
-        4,
-        4,
-        1,
-        0
-      ],
-      "vnum": 1505,
-      "was_in_room": null,
-      "weight": 160,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 480,
-      "count": 0,
-      "description": "A bloody potion lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 7,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "potion bloody",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a bloody potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        15,
-        "cure blindness",
-        "cure critical",
-        "giant strength",
-        ""
-      ],
-      "vnum": 1506,
-      "was_in_room": null,
-      "weight": 220,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 480,
-      "count": 0,
-      "description": "A bloody cloak lies in a corner.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "collar",
-              "neck"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 5,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "cloak bloody",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a bloody cloak",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        4,
-        4,
-        4,
-        0,
-        0
-      ],
-      "vnum": 1507,
-      "was_in_room": null,
-      "weight": 150,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 10,
-            "location": 14,
-            "modifier": 15,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 270,
-      "count": 0,
-      "description": "A ring in the shape of a bat lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "left_finger",
-              "right_finger"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "jewelry",
-      "level": 10,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "ring bat",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a bat ring",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 1508,
-      "was_in_room": null,
-      "weight": 20,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 5,
-            "location": 18,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 220,
-      "count": 0,
-      "description": "A string of beads is here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "collar",
-              "neck"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "jewelry",
-      "level": 5,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "necklace bead",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a bead necklace",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 1509,
-      "was_in_room": null,
-      "weight": 80,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 930,
-      "count": 0,
-      "description": "An electrum sword lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 12,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "sword electrum",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an electrum sword",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        4,
-        3,
-        3,
-        0
-      ],
-      "vnum": 1510,
-      "was_in_room": null,
-      "weight": 200,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A wicker basket sits here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "container",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "basket wicker",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a wicker basket",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        90,
-        0,
-        0,
-        20,
-        100
-      ],
-      "vnum": 1511,
-      "was_in_room": null,
-      "weight": 50,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "Peanuts lie here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "food",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "peanuts",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "some peanuts",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        16,
-        16,
-        0,
-        0,
-        0
-      ],
-      "vnum": 1512,
-      "was_in_room": null,
-      "weight": 90,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "There is some grain here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "food",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "grain",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "some grain",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        15,
-        15,
-        0,
-        0,
-        0
-      ],
-      "vnum": 1513,
-      "was_in_room": null,
-      "weight": 80,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A small skiff is here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "boat",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "skiff",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a skiff",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 1514,
-      "was_in_room": null,
-      "weight": 240,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 7,
-            "location": 14,
-            "modifier": 10,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 610,
-      "count": 0,
-      "description": "You notice a pair of Gnome Boots.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "feet"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 7,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "boots gnome",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a pair of gnome boots",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        4,
-        4,
-        4,
-        0,
-        0
-      ],
-      "vnum": 1515,
-      "was_in_room": null,
-      "weight": 120,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A pile of coins.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "money",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "coins",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a pile of coins",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        100,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 1516,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A pile of coins.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "money",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "coins",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a pile of coins",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        500,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 1517,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 16,
-            "location": 1,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 3700,
-      "count": 0,
-      "description": "A stone slab lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "off_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 16,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "shield stone",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a stone shield",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        4,
-        4,
-        4,
-        2,
-        0
-      ],
-      "vnum": 1519,
-      "was_in_room": null,
-      "weight": 350,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 2100,
-      "count": 0,
-      "description": "A large suit of heavy banded mail is here",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 15,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "mail heavy banded",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "heavy banded mail",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        6,
-        6,
-        6,
-        0,
-        0
-      ],
-      "vnum": 1520,
-      "was_in_room": null,
-      "weight": 300,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 6,
-            "location": 18,
-            "modifier": -1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 460,
-      "count": 0,
-      "description": "A large club sits here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "two_handed"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 6,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "club large two-handed",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a large club",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "mace",
-        1,
-        12,
-        7,
-        32
-      ],
-      "vnum": 1521,
-      "was_in_room": null,
-      "weight": 220,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "There is a banana here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "food",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "banana",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a banana",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        6,
-        6,
-        0,
-        0,
-        0
-      ],
-      "vnum": 1522,
-      "was_in_room": null,
-      "weight": 50,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 630,
-      "count": 0,
-      "description": "A potion of life healing has left here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "no_drop"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 6,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "life potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a potion of life healing",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        32,
-        "cure poison",
-        "bless",
-        "",
-        ""
-      ],
-      "vnum": 1523,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 3,
-            "location": 18,
-            "modifier": -1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Gnome Village",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 220,
-      "count": 0,
-      "description": "A wooden club sits here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 3,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "club wooden",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a wooden club",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "mace",
-        2,
-        3,
-        7,
-        0
-      ],
-      "vnum": 1524,
-      "was_in_room": null,
-      "weight": 100,
-      "zone": 0,
-      "zone_template": ""
-    }
-  }
+ {
+  "vnum": 1500,
+  "name": "key bloody",
+  "short_descr": "a bloody key",
+  "description": "A bloody key is stuck to the floor.",
+  "material": "oldstyle",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 1501,
+  "name": "key dirty",
+  "short_descr": "a dirty key",
+  "description": "A dirty key lies here.",
+  "material": "oldstyle",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 1502,
+  "name": "toy boomerang",
+  "short_descr": "a toy boomerang",
+  "description": "A toy boomerang wants to be picked up.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 2, 4, 7, 0],
+  "level": 5,
+  "weight": 50,
+  "cost": 730
+ },
+ {
+  "vnum": 1503,
+  "name": "staff gnarled",
+  "short_descr": "a gnarled staff",
+  "description": "A gnarled staff is here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 1, 9, 7, 0],
+  "level": 5,
+  "weight": 150,
+  "cost": 730
+ },
+ {
+  "vnum": 1504,
+  "name": "sword gnome",
+  "short_descr": "a gnome sword",
+  "description": "A gnome sword catches your eye.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 3, 3, 3, 0],
+  "level": 7,
+  "weight": 150,
+  "cost": 610
+ },
+ {
+  "vnum": 1505,
+  "name": "shield studded",
+  "short_descr": "a studded shield",
+  "description": "A studded wooden shield lies here.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [4, 4, 4, 1, 0],
+  "level": 5,
+  "weight": 160,
+  "cost": 750
+ },
+ {
+  "vnum": 1506,
+  "name": "potion bloody",
+  "short_descr": "a bloody potion",
+  "description": "A bloody potion lies here.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [15, "cure blindness", "cure critical", "giant strength", ""],
+  "level": 7,
+  "weight": 220,
+  "cost": 480
+ },
+ {
+  "vnum": 1507,
+  "name": "cloak bloody",
+  "short_descr": "a bloody cloak",
+  "description": "A bloody cloak lies in a corner.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [4, 4, 4, 0, 0],
+  "level": 5,
+  "weight": 150,
+  "cost": 480
+ },
+ {
+  "vnum": 1508,
+  "name": "ring bat",
+  "short_descr": "a bat ring",
+  "description": "A ring in the shape of a bat lies here.",
+  "material": "oldstyle",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 20,
+  "cost": 270,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 15,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 1509,
+  "name": "necklace bead",
+  "short_descr": "a bead necklace",
+  "description": "A string of beads is here.",
+  "material": "oldstyle",
+  "item_type": "jewelry",
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 80,
+  "cost": 220,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 1510,
+  "name": "sword electrum",
+  "short_descr": "an electrum sword",
+  "description": "An electrum sword lies here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 3, 3, 0],
+  "level": 12,
+  "weight": 200,
+  "cost": 930
+ },
+ {
+  "vnum": 1511,
+  "name": "basket wicker",
+  "short_descr": "a wicker basket",
+  "description": "A wicker basket sits here.",
+  "material": "oldstyle",
+  "item_type": "container",
+  "wear_flags": ["take"],
+  "value": [90, 0, 0, 20, 100],
+  "level": 0,
+  "weight": 50,
+  "cost": 0
+ },
+ {
+  "vnum": 1512,
+  "name": "peanuts",
+  "short_descr": "some peanuts",
+  "description": "Peanuts lie here.",
+  "material": "oldstyle",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [16, 16, 0, 0, 0],
+  "level": 0,
+  "weight": 90,
+  "cost": 0
+ },
+ {
+  "vnum": 1513,
+  "name": "grain",
+  "short_descr": "some grain",
+  "description": "There is some grain here.",
+  "material": "oldstyle",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [15, 15, 0, 0, 0],
+  "level": 0,
+  "weight": 80,
+  "cost": 0
+ },
+ {
+  "vnum": 1514,
+  "name": "skiff",
+  "short_descr": "a skiff",
+  "description": "A small skiff is here.",
+  "material": "oldstyle",
+  "item_type": "boat",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 240,
+  "cost": 0
+ },
+ {
+  "vnum": 1515,
+  "name": "boots gnome",
+  "short_descr": "a pair of gnome boots",
+  "description": "You notice a pair of Gnome Boots.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [4, 4, 4, 0, 0],
+  "level": 7,
+  "weight": 120,
+  "cost": 610,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 10,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 1516,
+  "name": "coins",
+  "short_descr": "a pile of coins",
+  "description": "A pile of coins.",
+  "material": "oldstyle",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [100, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 1517,
+  "name": "coins",
+  "short_descr": "a pile of coins",
+  "description": "A pile of coins.",
+  "material": "oldstyle",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [500, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 1519,
+  "name": "shield stone",
+  "short_descr": "a stone shield",
+  "description": "A stone slab lies here.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [4, 4, 4, 2, 0],
+  "level": 16,
+  "weight": 350,
+  "cost": 3700,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 1520,
+  "name": "mail heavy banded",
+  "short_descr": "heavy banded mail",
+  "description": "A large suit of heavy banded mail is here",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [6, 6, 6, 0, 0],
+  "level": 15,
+  "weight": 300,
+  "cost": 2100
+ },
+ {
+  "vnum": 1521,
+  "name": "club large two-handed",
+  "short_descr": "a large club",
+  "description": "A large club sits here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 1, 12, 7, 32],
+  "level": 6,
+  "weight": 220,
+  "cost": 460,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 6
+   }
+  ]
+ },
+ {
+  "vnum": 1522,
+  "name": "banana",
+  "short_descr": "a banana",
+  "description": "There is a banana here.",
+  "material": "oldstyle",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [6, 6, 0, 0, 0],
+  "level": 0,
+  "weight": 50,
+  "cost": 0
+ },
+ {
+  "vnum": 1523,
+  "name": "life potion",
+  "short_descr": "a potion of life healing",
+  "description": "A potion of life healing has left here.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["no_drop"],
+  "wear_flags": ["take"],
+  "value": [32, "cure poison", "bless", "", ""],
+  "level": 6,
+  "weight": 10,
+  "cost": 630
+ },
+ {
+  "vnum": 1524,
+  "name": "club wooden",
+  "short_descr": "a wooden club",
+  "description": "A wooden club sits here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 3, 7, 0],
+  "level": 3,
+  "weight": 100,
+  "cost": 220,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 3
+   }
+  ]
+ }
 ]

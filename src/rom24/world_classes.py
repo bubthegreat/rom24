@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 from rom24 import environment
 from rom24 import instance
+from rom24 import sections
 from rom24 import settings
 from rom24 import type_bypass
 from rom24.flags import ExitFlag
@@ -41,6 +42,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
     max_vnum: int
     empty: bool
     player_chars: list[int]  # the instance ids of the players in it
+    packs: dict[str, Any]  # each pack's section (rom24.sections)
     _last_saved: float | None  # time.time() of the last save
     _md5: str | None  # the md5 of the last saved JSON
 
@@ -64,6 +66,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
         # As in, this area is just loaded and has no PC objects, True
         self.empty = False
         self.player_chars = []
+        self.packs = sections.read("area", {})
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
         if template:

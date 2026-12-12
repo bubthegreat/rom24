@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 from rom24 import atomic_file
 from rom24 import instance
+from rom24 import sections
 from rom24 import settings
 from rom24 import equipment
 from rom24 import game_utils
@@ -209,6 +210,7 @@ class Items(
     value: list[int | str]
     extra_flags: ExtraFlag
     wear_flags: WearFlag
+    packs: dict[str, Any]  # each pack's section (rom24.sections)
     _last_saved: float | None  # time.time() of the last save
     _md5: str | None  # the md5 of the last saved JSON
 
@@ -233,6 +235,7 @@ class Items(
         self.value = [0] * 5
         self.extra_flags = ExtraFlag(0)
         self.wear_flags = WearFlag(0)
+        self.packs = sections.read("object", {})
         if kwargs:
             # The "flags" key: instance.from_json makes it a flags.ItemFlags.
             saved = cast("flags.ItemFlags | None", kwargs.pop("flags", None))
@@ -542,7 +545,7 @@ class Items(
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
-            elif str(k) in ("_last_saved", "_md5"):
+            elif str(k) in ("_last_saved", "_md5", "packs"):
                 continue
             elif k == "value":
                 # Flags in it (a portal's, a container's) are plain numbers.

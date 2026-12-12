@@ -1,2246 +1,411 @@
 [
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1080,
-      "count": 0,
-      "description": "A shiny metallic shirt is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 5,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "chainmail elven chain mail",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "elven chainmail",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        4,
-        4,
-        4,
-        2,
-        0
-      ],
-      "vnum": 7800,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 7,
-            "location": 14,
-            "modifier": 5,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 390,
-      "count": 0,
-      "description": "Some soft boots are on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "feet"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 7,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "boots elven",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "elven boots",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        3,
-        3,
-        3,
-        0,
-        0
-      ],
-      "vnum": 7801,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 7,
-            "location": 18,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 670,
-      "count": 0,
-      "description": "A shiny blade is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 7,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "longsword elven sword long",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an elven longsword",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        3,
-        3,
-        3,
-        0
-      ],
-      "vnum": 7802,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 7,
-            "location": 2,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 900,
-      "count": 0,
-      "description": "A pile of brown cloth is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "collar",
-              "neck"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 7,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "cloak brown",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a brown cloak",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        3,
-        3,
-        3,
-        0,
-        0
-      ],
-      "vnum": 7803,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A shiny key is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "key",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a key",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        7846,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 7804,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A shiny key is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "key",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a key",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        7880,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 7805,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 5,
-            "location": 12,
-            "modifier": 10,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 110,
-      "count": 0,
-      "description": "A shiny ring is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "left_finger",
-              "right_finger"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "jewelry",
-      "level": 5,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "ring gold",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a gold ring",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 7806,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 21,
-            "location": 19,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 670,
-      "count": 0,
-      "description": "A quarterstaff is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "two_handed"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 21,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "quarterstaff staff two-handed",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a quarterstaff",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "staff",
-        4,
-        5,
-        7,
-        32
-      ],
-      "vnum": 7807,
-      "was_in_room": null,
-      "weight": 50,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 200,
-      "count": 0,
-      "description": "A potion is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "armor",
-        "invisibility",
-        "",
-        ""
-      ],
-      "vnum": 7808,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 580,
-      "count": 0,
-      "description": "A potion is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 8,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "energy drain",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7809,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 290,
-      "count": 0,
-      "description": "A potion is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 4,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "detect hidden",
-        "detect magic",
-        "",
-        ""
-      ],
-      "vnum": 7810,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1380,
-      "count": 0,
-      "description": "A potion is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 6,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        50,
-        "dispel magic",
-        "dispel magic",
-        "dispel magic",
-        ""
-      ],
-      "vnum": 7811,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 240,
-      "count": 0,
-      "description": "A potion is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 2,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "refresh",
-        "protection evil",
-        "",
-        ""
-      ],
-      "vnum": 7812,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 250,
-      "count": 0,
-      "description": "A potion is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 1,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "sleep",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7813,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 220,
-      "count": 0,
-      "description": "A potion is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 1,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "bless",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7814,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 330,
-      "count": 0,
-      "description": "A potion is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 5,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "cure critical",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7815,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 420,
-      "count": 0,
-      "description": "A potion is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 6,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        14,
-        "farsight",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7816,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 660,
-      "count": 0,
-      "description": "A scroll is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "scroll",
-      "level": 5,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "scroll",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a scroll",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "cure critical",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7817,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1090,
-      "count": 0,
-      "description": "A scroll is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "scroll",
-      "level": 8,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "scroll",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a scroll",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        16,
-        "enchant armor",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7818,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 400,
-      "count": 0,
-      "description": "A scroll is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "scroll",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "scroll",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a scroll",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "detect evil",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7819,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 400,
-      "count": 0,
-      "description": "A scroll is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "scroll",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "scroll",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a scroll",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "create water",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7820,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 400,
-      "count": 0,
-      "description": "A scroll is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "scroll",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "scroll",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a scroll",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "magic missile",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7821,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 400,
-      "count": 0,
-      "description": "A scroll is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "scroll",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "scroll",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a scroll",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "chill touch",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7822,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1360,
-      "count": 0,
-      "description": "A scroll is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "scroll",
-      "level": 11,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "scroll",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a scroll",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "heal",
-        "",
-        "",
-        ""
-      ],
-      "vnum": 7823,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1150,
-      "count": 0,
-      "description": "A dull iron shaft is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "light"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_evil",
-              "anti_good"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "light",
-      "level": 20,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "rod light",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "the Rod of Neutrality",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        -1,
-        0,
-        0
-      ],
-      "vnum": 7824,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 14,
-            "location": 19,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Valley of the Elves",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 310,
-      "count": 0,
-      "description": "A quarterstaff is on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "two_handed"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 14,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "quarterstaff staff two-handed",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a quarterstaff",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "staff",
-        3,
-        5,
-        7,
-        32
-      ],
-      "vnum": 7825,
-      "was_in_room": null,
-      "weight": 50,
-      "zone": 0,
-      "zone_template": ""
-    }
-  }
+ {
+  "vnum": 7800,
+  "name": "chainmail elven chain mail",
+  "short_descr": "elven chainmail",
+  "description": "A shiny metallic shirt is on the floor.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [4, 4, 4, 2, 0],
+  "level": 5,
+  "weight": 30,
+  "cost": 1080
+ },
+ {
+  "vnum": 7801,
+  "name": "boots elven",
+  "short_descr": "elven boots",
+  "description": "Some soft boots are on the floor.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [3, 3, 3, 0, 0],
+  "level": 7,
+  "weight": 30,
+  "cost": 390,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 5,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 7802,
+  "name": "longsword elven sword long",
+  "short_descr": "an elven longsword",
+  "description": "A shiny blade is on the floor.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 3, 3, 3, 0],
+  "level": 7,
+  "weight": 30,
+  "cost": 670,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 7803,
+  "name": "cloak brown",
+  "short_descr": "a brown cloak",
+  "description": "A pile of brown cloth is on the floor.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [3, 3, 3, 0, 0],
+  "level": 7,
+  "weight": 30,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 7804,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "A shiny key is on the floor.",
+  "material": "oldstyle",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [7846, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 7805,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "A shiny key is on the floor.",
+  "material": "oldstyle",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [7880, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 7806,
+  "name": "ring gold",
+  "short_descr": "a gold ring",
+  "description": "A shiny ring is on the floor.",
+  "material": "oldstyle",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 10,
+  "cost": 110,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 7807,
+  "name": "quarterstaff staff two-handed",
+  "short_descr": "a quarterstaff",
+  "description": "A quarterstaff is on the floor.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 4, 5, 7, 32],
+  "level": 21,
+  "weight": 50,
+  "cost": 670,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 7808,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "armor", "invisibility", "", ""],
+  "level": 0,
+  "weight": 10,
+  "cost": 200
+ },
+ {
+  "vnum": 7809,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "energy drain", "", "", ""],
+  "level": 8,
+  "weight": 10,
+  "cost": 580
+ },
+ {
+  "vnum": 7810,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "detect hidden", "detect magic", "", ""],
+  "level": 4,
+  "weight": 10,
+  "cost": 290
+ },
+ {
+  "vnum": 7811,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [50, "dispel magic", "dispel magic", "dispel magic", ""],
+  "level": 6,
+  "weight": 10,
+  "cost": 1380
+ },
+ {
+  "vnum": 7812,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "refresh", "protection evil", "", ""],
+  "level": 2,
+  "weight": 10,
+  "cost": 240
+ },
+ {
+  "vnum": 7813,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "sleep", "", "", ""],
+  "level": 1,
+  "weight": 10,
+  "cost": 250
+ },
+ {
+  "vnum": 7814,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "bless", "", "", ""],
+  "level": 1,
+  "weight": 10,
+  "cost": 220
+ },
+ {
+  "vnum": 7815,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "cure critical", "", "", ""],
+  "level": 5,
+  "weight": 10,
+  "cost": 330
+ },
+ {
+  "vnum": 7816,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [14, "farsight", "", "", ""],
+  "level": 6,
+  "weight": 10,
+  "cost": 420
+ },
+ {
+  "vnum": 7817,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "oldstyle",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "cure critical", "", "", ""],
+  "level": 5,
+  "weight": 10,
+  "cost": 660
+ },
+ {
+  "vnum": 7818,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "oldstyle",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [16, "enchant armor", "", "", ""],
+  "level": 8,
+  "weight": 10,
+  "cost": 1090
+ },
+ {
+  "vnum": 7819,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "oldstyle",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "detect evil", "", "", ""],
+  "level": 0,
+  "weight": 10,
+  "cost": 400
+ },
+ {
+  "vnum": 7820,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "oldstyle",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "create water", "", "", ""],
+  "level": 0,
+  "weight": 10,
+  "cost": 400
+ },
+ {
+  "vnum": 7821,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "oldstyle",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "magic missile", "", "", ""],
+  "level": 0,
+  "weight": 10,
+  "cost": 400
+ },
+ {
+  "vnum": 7822,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "oldstyle",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "chill touch", "", "", ""],
+  "level": 0,
+  "weight": 10,
+  "cost": 400
+ },
+ {
+  "vnum": 7823,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "oldstyle",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "heal", "", "", ""],
+  "level": 11,
+  "weight": 10,
+  "cost": 1360
+ },
+ {
+  "vnum": 7824,
+  "name": "rod light",
+  "short_descr": "the Rod of Neutrality",
+  "description": "A dull iron shaft is on the floor.",
+  "material": "oldstyle",
+  "item_type": "light",
+  "extra_flags": ["magic", "anti_good", "anti_evil"],
+  "wear_flags": ["take"],
+  "value": [0, 0, -1, 0, 0],
+  "level": 20,
+  "weight": 10,
+  "cost": 1150,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 7825,
+  "name": "quarterstaff staff two-handed",
+  "short_descr": "a quarterstaff",
+  "description": "A quarterstaff is on the floor.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 3, 5, 7, 32],
+  "level": 14,
+  "weight": 50,
+  "cost": 310,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 14
+   }
+  ]
+ }
 ]

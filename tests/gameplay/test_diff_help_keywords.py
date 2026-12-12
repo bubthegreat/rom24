@@ -74,30 +74,6 @@ def test_the_port_keeps_its_helps_for_immortal_commands(booted_world, keyword):
     assert run(pc, "help %s" % keyword.lower()).startswith(keyword + "\n")
 
 
-def test_the_area_fixer_rebuilds_helps_json_as_it_is(booted_world, monkeypatch):
-    """tools/stock_audit/fix_area_data.py rebuilds helps.json from the stock
-    files (db.c load_helps). It must give back the file as it is now: the
-    stock helps with their brackets escaped for the colour pass, then the
-    port's DEBUG, OWHERE and SSET helps, and no DOAT. The stock area files
-    are git-ignored; without them this test skips."""
-    import json
-    import os
-    import sys
-
-    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    if not os.path.isdir(os.path.join(root, ".superpowers", "ref", "rom24b6", "area")):
-        pytest.skip("the stock area files are not here")
-    monkeypatch.syspath_prepend(os.path.join(root, "tools", "stock_audit"))
-    import audit_areas
-    import fix_area_data
-
-    stock = audit_areas.StockWorld(audit_areas.Tables())
-    stock.load_all()
-    with open(os.path.join(root, "src", "areas", "_global", "helps.json")) as fp:
-        helps = json.load(fp)
-    assert fix_area_data.fix_helps(helps, stock) == helps
-
-
 def test_the_help_audit_reads_help_text_with_colour_codes_on_too(booted_world, monkeypatch):
     """tools/stock_audit/audit_areas.py compares each port help with stock's
     text as the colour pass prints it. Colour codes are off by default, so

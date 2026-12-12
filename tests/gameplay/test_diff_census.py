@@ -6,7 +6,7 @@ strings in the stock area files hold a bare '\\r' at the start of a line.
 The old conversion read the files with Python's universal newlines, which
 turn a lone '\\r' into '\\n', so the port's strings had one line end too
 many: an extra blank line in `look` and in `stat room`
-(tools/stock_audit/fix_area_cr.py).
+(fixed in wave 5).
 """
 from rom24 import instance
 

@@ -1,2265 +1,515 @@
 [
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 50,
-      "count": 0,
-      "description": "A pewter candlestick is standing here.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a rather old-looking three-armed candlestick made from pewter.  Its\ncandles are a yellowish white colour.\n",
-            "keyword": "candlestick"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "light",
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "light",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "candlestick",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a candlestick",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        24,
-        0,
-        0
-      ],
-      "vnum": 3400,
-      "was_in_room": null,
-      "weight": 50,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 7,
-            "location": 18,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 7,
-            "location": 19,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 540,
-      "count": 0,
-      "description": "A nightgaunt's tickler has been left here.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A horrid black mass of gooey tentacles obviously ripped from the corpse\nof a nightgaunt ... disgusting.\n",
-            "keyword": "tickler"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "no_drop"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 7,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "tickler",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a nightgaunt's tickler",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "whip",
-        2,
-        4,
-        35,
-        0
-      ],
-      "vnum": 3402,
-      "was_in_room": null,
-      "weight": 80,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1800,
-      "count": 0,
-      "description": "A pile of pink material is lying here",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Yuck, mossy and wet.  It looks like some sort of webbing.\n",
-            "keyword": "plasma webbing"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_good",
-              "anti_neutral"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 10,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "plasma webbing",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "disgusting pinkish plasma webbing",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        5,
-        5,
-        5,
-        4,
-        0
-      ],
-      "vnum": 3403,
-      "was_in_room": null,
-      "weight": 100,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A queerly shaped rod is lying here.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This rod looks sort of octagonal, and sort of like a key and crowbar.  You\nrecognize that it will probably fit the lock at the entrance of the tombs.\n",
-            "keyword": "rod key"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "rod key",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a queerly shaped rod",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 3410,
-      "was_in_room": null,
-      "weight": 50,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A large black dirty key is lying here",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "One of those traditional old lock type keys ... except huge, black and\nfilthy ... hmm ... like it has been buried for some time ...\n",
-            "keyword": "large black dirty key"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "large black dirty key",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a large black dirty key",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 3411,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "The mummified head of Jubal the Benevolent is lolling back and forth.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "ACK! It's half eaten away ... yet it is whole ... in fact I think it can be\nopened and closed ... is there something in its teeth!?!?!? ACK you do it!\n",
-            "keyword": "head jubal mummy"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_evil"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "container",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "head jubal mummy",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "the mummified head of Jubal the Benevolent",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        3,
-        5,
-        -1,
-        3,
-        100
-      ],
-      "vnum": 3412,
-      "was_in_room": null,
-      "weight": 200,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 3,
-            "location": 14,
-            "modifier": 10,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 3,
-            "location": 20,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 26,
-      "count": 0,
-      "description": "A black marble ring is lying here on the ground.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is pitch black and has beautiful swirls characteristic of marble all\nthrough it.\n",
-            "keyword": "black marble ring"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "left_finger",
-              "right_finger"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_evil"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "treasure",
-      "level": 3,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "ring black marble",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a black marble ring",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 3413,
-      "was_in_room": null,
-      "weight": 20,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 16,
-            "location": 2,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 16,
-            "location": 18,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 3500,
-      "count": 0,
-      "description": "A rapier is lying here.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It seems so thin that it would be useless but at the same time it looks deadly.\n",
-            "keyword": "thin rapier"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "hum",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 16,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "rapier thin",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a whisper thin rapier",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        4,
-        2,
-        11,
-        0
-      ],
-      "vnum": 3414,
-      "was_in_room": null,
-      "weight": 40,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A stone sarcophagus is sitting here.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A well crafted, if dusty and ancient, home for the afterworld, it seems\nto be able to be opened but needs a key.\n",
-            "keyword": "sarcophagus coffin"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": []
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "container",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "sarcophagus coffin",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a stone sarcophagus",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        400,
-        15,
-        3416,
-        400,
-        100
-      ],
-      "vnum": 3415,
-      "was_in_room": null,
-      "weight": 0,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A heavy iron key is lying here.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks to be a very heavy old iron key.\n",
-            "keyword": "key iron heavy"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "iron heavy key",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a heavy iron key",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 3416,
-      "was_in_room": null,
-      "weight": 40,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 400,
-      "count": 0,
-      "description": "A wineflask has been been left here.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A nice leather wineflask that has somehow survived the ages in a coffin.\nThe wine should be nicely aged.\n",
-            "keyword": "wineflask flask"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "drink",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "flask wineflask",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a wineflask",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        30,
-        30,
-        "red wine",
-        0,
-        0
-      ],
-      "vnum": 3417,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "You see a mound of coins fit for a dead king here",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "money",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "coins",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a mound of coins fit for a dead king",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        400,
-        8,
-        0,
-        0,
-        0
-      ],
-      "vnum": 3418,
-      "was_in_room": null,
-      "weight": 500,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "The key to the coffin is lying here",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Neat you have the key to the coffin...is is a soft orange color\nand burns in your hand a bit.\n",
-            "keyword": "key"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "key",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "key to the coffin",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 3419,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Ah HA!  A hidden compartment!\n",
-            "keyword": "rathcor"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "dark"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "container",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "rathcor",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a hidden compartment in the room",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        5,
-        0,
-        10,
-        100
-      ],
-      "vnum": 3420,
-      "was_in_room": null,
-      "weight": 0,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 370,
-      "count": 0,
-      "description": "A sword has been left lying here",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Very rusty and old...it has a wide blade and chunks missing from\nits cutting edge.\n",
-            "keyword": "rusty sword scimitar"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 3,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "rusty sword curved scimitar",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a rusty curved scimitar",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        2,
-        3,
-        3,
-        0
-      ],
-      "vnum": 3421,
-      "was_in_room": null,
-      "weight": 60,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "You step on a piece of slime...your foot squishes a bit",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "ICK! This is a piece of slug-like brownish green slime...\nBlech!\n",
-            "keyword": "slime piece"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "food",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "piece slime",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a piece of slime",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        15,
-        15,
-        0,
-        0,
-        0
-      ],
-      "vnum": 3422,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "An artist's smock is lying here on the floor.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It has paint and little shavings of different materials all over it.\nIt is very old an smells of paint, mildew, and rot.\n",
-            "keyword": "smock"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "clothing",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "smock",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an artist's smock",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 3423,
-      "was_in_room": null,
-      "weight": 70,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1070,
-      "count": 0,
-      "description": "A yellowing tightly rolled scroll is here",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is tightly wound. The writing on the inside when opened up is very\nunreadable but the scroll has a seal on it with a grey :\n\n    88\n    88\n8888  8888\n    88\n    88\n\n",
-            "keyword": "scroll tightly rolled"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "scroll",
-      "level": 8,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "scroll tightly rolled",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a tightly rolled scroll",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        15,
-        "colour spray",
-        "create food",
-        "magic missile",
-        ""
-      ],
-      "vnum": 3424,
-      "was_in_room": null,
-      "weight": 50,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 4700,
-      "count": 0,
-      "description": "An orb is here",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You gaze into the orb and are almost lost in the swirling mists of color\ninside of this rare and beautiful object.\n",
-            "keyword": "auburn orb"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "hum",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "staff",
-      "level": 15,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "auburn orb",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an auburn-colored orb",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        2,
-        2,
-        "charm person",
-        0
-      ],
-      "vnum": 3425,
-      "was_in_room": null,
-      "weight": 100,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1000,
-      "count": 0,
-      "description": "A bar of gold is lying here",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A nice little brick of gold...very dusty and old... it has some emblem\non it...The emblem is a large 'J'\n",
-            "keyword": "bar gold"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "treasure",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "bar gold",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a bar of gold",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 3426,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 0,
-            "location": 13,
-            "modifier": 10,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 0,
-            "location": 17,
-            "modifier": 10,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 100,
-      "count": 0,
-      "description": "A dark black cape is lying here",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The cape is gently flows and pulls in the light so evenly and perfectly\nthat the cape seems to be simply a void of blackness. It is quite beautiful\n",
-            "keyword": "dark black cape"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "about_body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "cape dark black",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a dark black cape",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        5,
-        5,
-        5,
-        0,
-        0
-      ],
-      "vnum": 3427,
-      "was_in_room": null,
-      "weight": 100,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 28,
-            "location": 18,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 2200,
-      "count": 0,
-      "description": "A pitch-black long swor here",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This sword is amazing! It almost wields itself! As you test it out, the\nflames seems to roar brighter as you go thru basic swordsman routines.\nit is obviously a great find!\n",
-            "keyword": "flaming sword long longsword"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "flaming",
-              "vampiric"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 28,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "flaming black sword long longsword",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "the pitch-black flaming longsword",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        2,
-        12,
-        3,
-        5
-      ],
-      "vnum": 3428,
-      "was_in_room": null,
-      "weight": 200,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 2100,
-      "count": 0,
-      "description": "A piece of armour is here.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Though this piece of armour is worn and dented it looks very usable.\n",
-            "keyword": "breast dented plate worn"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 15,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "breast plate dented worn",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a worn and dented breast plate",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        6,
-        6,
-        6,
-        0,
-        0
-      ],
-      "vnum": 3429,
-      "was_in_room": null,
-      "weight": 500,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Chapel",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "You see a silver key here.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "for the altar...\n",
-            "keyword": "key silver"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "key silver",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a silver key",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 3430,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  }
+ {
+  "vnum": 3400,
+  "name": "candlestick",
+  "short_descr": "a candlestick",
+  "description": "A pewter candlestick is standing here.",
+  "material": "oldstyle",
+  "item_type": "light",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 24, 0, 0],
+  "level": 0,
+  "weight": 50,
+  "cost": 50,
+  "extra_descr": [
+   {
+    "keyword": "candlestick",
+    "description": "It is a rather old-looking three-armed candlestick made from pewter.  Its\ncandles are a yellowish white colour.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3402,
+  "name": "tickler",
+  "short_descr": "a nightgaunt's tickler",
+  "description": "A nightgaunt's tickler has been left here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 2, 4, 35, 0],
+  "level": 7,
+  "weight": 80,
+  "cost": 540,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 7
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 7
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "tickler",
+    "description": "A horrid black mass of gooey tentacles obviously ripped from the corpse\nof a nightgaunt ... disgusting.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3403,
+  "name": "plasma webbing",
+  "short_descr": "disgusting pinkish plasma webbing",
+  "description": "A pile of pink material is lying here",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "extra_flags": ["anti_good", "anti_neutral"],
+  "wear_flags": ["take", "body"],
+  "value": [5, 5, 5, 4, 0],
+  "level": 10,
+  "weight": 100,
+  "cost": 1800,
+  "extra_descr": [
+   {
+    "keyword": "plasma webbing",
+    "description": "Yuck, mossy and wet.  It looks like some sort of webbing.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3410,
+  "name": "rod key",
+  "short_descr": "a queerly shaped rod",
+  "description": "A queerly shaped rod is lying here.",
+  "material": "oldstyle",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 50,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "rod key",
+    "description": "This rod looks sort of octagonal, and sort of like a key and crowbar.  You\nrecognize that it will probably fit the lock at the entrance of the tombs.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3411,
+  "name": "large black dirty key",
+  "short_descr": "a large black dirty key",
+  "description": "A large black dirty key is lying here",
+  "material": "oldstyle",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 30,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "large black dirty key",
+    "description": "One of those traditional old lock type keys ... except huge, black and\nfilthy ... hmm ... like it has been buried for some time ...\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3412,
+  "name": "head jubal mummy",
+  "short_descr": "the mummified head of Jubal the Benevolent",
+  "description": "The mummified head of Jubal the Benevolent is lolling back and forth.",
+  "material": "oldstyle",
+  "item_type": "container",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take"],
+  "value": [3, 5, -1, 3, 100],
+  "level": 0,
+  "weight": 200,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "head jubal mummy",
+    "description": "ACK! It's half eaten away ... yet it is whole ... in fact I think it can be\nopened and closed ... is there something in its teeth!?!?!? ACK you do it!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3413,
+  "name": "ring black marble",
+  "short_descr": "a black marble ring",
+  "description": "A black marble ring is lying here on the ground.",
+  "material": "oldstyle",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 3,
+  "weight": 20,
+  "cost": 26,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 10,
+    "level": 3
+   },
+   {
+    "location": 20,
+    "modifier": 1,
+    "level": 3
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "black marble ring",
+    "description": "It is pitch black and has beautiful swirls characteristic of marble all\nthrough it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3414,
+  "name": "rapier thin",
+  "short_descr": "a whisper thin rapier",
+  "description": "A rapier is lying here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 2, 11, 0],
+  "level": 16,
+  "weight": 40,
+  "cost": 3500,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 16
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 16
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "thin rapier",
+    "description": "It seems so thin that it would be useless but at the same time it looks deadly.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3415,
+  "name": "sarcophagus coffin",
+  "short_descr": "a stone sarcophagus",
+  "description": "A stone sarcophagus is sitting here.",
+  "material": "oldstyle",
+  "item_type": "container",
+  "value": [400, 15, 3416, 400, 100],
+  "level": 0,
+  "weight": 0,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "sarcophagus coffin",
+    "description": "A well crafted, if dusty and ancient, home for the afterworld, it seems\nto be able to be opened but needs a key.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3416,
+  "name": "iron heavy key",
+  "short_descr": "a heavy iron key",
+  "description": "A heavy iron key is lying here.",
+  "material": "oldstyle",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 40,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key iron heavy",
+    "description": "It looks to be a very heavy old iron key.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3417,
+  "name": "flask wineflask",
+  "short_descr": "a wineflask",
+  "description": "A wineflask has been been left here.",
+  "material": "oldstyle",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [30, 30, "red wine", 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 400,
+  "extra_descr": [
+   {
+    "keyword": "wineflask flask",
+    "description": "A nice leather wineflask that has somehow survived the ages in a coffin.\nThe wine should be nicely aged.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3418,
+  "name": "coins",
+  "short_descr": "a mound of coins fit for a dead king",
+  "description": "You see a mound of coins fit for a dead king here",
+  "material": "oldstyle",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [400, 8, 0, 0, 0],
+  "level": 0,
+  "weight": 500,
+  "cost": 0
+ },
+ {
+  "vnum": 3419,
+  "name": "key",
+  "short_descr": "key to the coffin",
+  "description": "The key to the coffin is lying here",
+  "material": "oldstyle",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 30,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key",
+    "description": "Neat you have the key to the coffin...is is a soft orange color\nand burns in your hand a bit.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3420,
+  "name": "rathcor",
+  "short_descr": "a hidden compartment in the room",
+  "description": "",
+  "material": "oldstyle",
+  "item_type": "container",
+  "extra_flags": ["dark"],
+  "value": [10, 5, 0, 10, 100],
+  "level": 0,
+  "weight": 0,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "rathcor",
+    "description": "Ah HA!  A hidden compartment!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3421,
+  "name": "rusty sword curved scimitar",
+  "short_descr": "a rusty curved scimitar",
+  "description": "A sword has been left lying here",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 3, 3, 0],
+  "level": 3,
+  "weight": 60,
+  "cost": 370,
+  "extra_descr": [
+   {
+    "keyword": "rusty sword scimitar",
+    "description": "Very rusty and old...it has a wide blade and chunks missing from\nits cutting edge.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3422,
+  "name": "piece slime",
+  "short_descr": "a piece of slime",
+  "description": "You step on a piece of slime...your foot squishes a bit",
+  "material": "oldstyle",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [15, 15, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "slime piece",
+    "description": "ICK! This is a piece of slug-like brownish green slime...\nBlech!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3423,
+  "name": "smock",
+  "short_descr": "an artist's smock",
+  "description": "An artist's smock is lying here on the floor.",
+  "material": "oldstyle",
+  "item_type": "clothing",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 70,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "smock",
+    "description": "It has paint and little shavings of different materials all over it.\nIt is very old an smells of paint, mildew, and rot.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3424,
+  "name": "scroll tightly rolled",
+  "short_descr": "a tightly rolled scroll",
+  "description": "A yellowing tightly rolled scroll is here",
+  "material": "oldstyle",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [15, "colour spray", "create food", "magic missile", ""],
+  "level": 8,
+  "weight": 50,
+  "cost": 1070,
+  "extra_descr": [
+   {
+    "keyword": "scroll tightly rolled",
+    "description": "It is tightly wound. The writing on the inside when opened up is very\nunreadable but the scroll has a seal on it with a grey :\n\n    88\n    88\n8888  8888\n    88\n    88\n\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3425,
+  "name": "auburn orb",
+  "short_descr": "an auburn-colored orb",
+  "description": "An orb is here",
+  "material": "oldstyle",
+  "item_type": "staff",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [10, 2, 2, "charm person", 0],
+  "level": 15,
+  "weight": 100,
+  "cost": 4700,
+  "extra_descr": [
+   {
+    "keyword": "auburn orb",
+    "description": "You gaze into the orb and are almost lost in the swirling mists of color\ninside of this rare and beautiful object.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3426,
+  "name": "bar gold",
+  "short_descr": "a bar of gold",
+  "description": "A bar of gold is lying here",
+  "material": "oldstyle",
+  "item_type": "treasure",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 30,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "bar gold",
+    "description": "A nice little brick of gold...very dusty and old... it has some emblem\non it...The emblem is a large 'J'\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3427,
+  "name": "cape dark black",
+  "short_descr": "a dark black cape",
+  "description": "A dark black cape is lying here",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "about"],
+  "value": [5, 5, 5, 0, 0],
+  "level": 0,
+  "weight": 100,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 0
+   },
+   {
+    "location": 17,
+    "modifier": 10,
+    "level": 0
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dark black cape",
+    "description": "The cape is gently flows and pulls in the light so evenly and perfectly\nthat the cape seems to be simply a void of blackness. It is quite beautiful\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3428,
+  "name": "flaming black sword long longsword",
+  "short_descr": "the pitch-black flaming longsword",
+  "description": "A pitch-black long swor here",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 12, 3, 5],
+  "level": 28,
+  "weight": 200,
+  "cost": 2200,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 28
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "flaming sword long longsword",
+    "description": "This sword is amazing! It almost wields itself! As you test it out, the\nflames seems to roar brighter as you go thru basic swordsman routines.\nit is obviously a great find!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3429,
+  "name": "breast plate dented worn",
+  "short_descr": "a worn and dented breast plate",
+  "description": "A piece of armour is here.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [6, 6, 6, 0, 0],
+  "level": 15,
+  "weight": 500,
+  "cost": 2100,
+  "extra_descr": [
+   {
+    "keyword": "breast dented plate worn",
+    "description": "Though this piece of armour is worn and dented it looks very usable.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3430,
+  "name": "key silver",
+  "short_descr": "a silver key",
+  "description": "You see a silver key here.",
+  "material": "oldstyle",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key silver",
+    "description": "for the altar...\n"
+   }
+  ]
+ }
 ]

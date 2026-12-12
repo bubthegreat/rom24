@@ -56,10 +56,13 @@ def test_a_row_takes_a_packs_flag(monkeypatch):
     assert row.model_dump(mode="json")["aff"] == ["camouflage"]
 
 
-def test_a_flag_with_no_name_cannot_be_written():
-    row = const.race_type.model_validate({**ELF, "aff": AffectFlag(1 << 40)})
-    with pytest.raises(Exception, match="no name for AffectFlag bits 0x10000000000"):
-        row.model_dump(mode="json")
+def test_a_bit_with_no_name_is_written_by_its_number():
+    """Stock's areas set a few bits that stock has no name for, and the pack
+    that named a bit may be off."""
+    row = const.race_type.model_validate({**ELF, "aff": AffectFlag(1 << 40 | 1)})
+    assert row.model_dump(mode="json")["aff"] == ["blind", "bit_40"]
+    assert const.race_type.model_validate({**ELF, "aff": ["bit_40", "blind"]}) == row
+    assert "'bit_64'" in _errors(const.race_type, {**ELF, "aff": ["bit_64"]})["aff"]
 
 
 @pytest.mark.parametrize(

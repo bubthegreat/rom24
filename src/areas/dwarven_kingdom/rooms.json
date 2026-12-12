@@ -1,4137 +1,850 @@
 [
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "All around you are the mountains of the southern range, home of dwarves and \ngiants.  You can climb back down the mountains to the west and leave these \nrealms, or seek riches in the northern mineshafts.  A dirt road leads south, \ntowards a small building.  You can hear crying and shrieking coming from it.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6500 to 6501",
-            "to_room": null,
-            "to_room_vnum": 6501
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "You hear the patter of little feet.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6500 to 6601",
-            "to_room": null,
-            "to_room_vnum": 6601
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "A rocky road leads back to Midgaard and the mines of Moria.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6500 to 6562",
-            "to_room": null,
-            "to_room_vnum": 6562
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Path to Dwarven Village",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 0,
-      "sector_type": 2,
-      "special_inventory": [],
-      "vnum": 6500,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Now you are at the bottom of a rugged mountain.  The forest around you is\nvery dense, and it seems very dark to the north.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues up the mountain.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6501 to 6502",
-            "to_room": null,
-            "to_room_vnum": 6502
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "The path heads toward the main city.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6501 to 6500",
-            "to_room": null,
-            "to_room_vnum": 6500
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Path, base of mountain",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 0,
-      "sector_type": 4,
-      "special_inventory": [],
-      "vnum": 6501,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Standing on the middle of the mountain, you can easily see the turning\npoint to the south, and the top of the mountain is very near to the north.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "The top of the mountain is easily seen from here.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6502 to 6503",
-            "to_room": null,
-            "to_room_vnum": 6503
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "The base of the mountain is near.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6502 to 6501",
-            "to_room": null,
-            "to_room_vnum": 6501
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Path, middle of mountain",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 0,
-      "sector_type": 5,
-      "special_inventory": [],
-      "vnum": 6502,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are now on the top of the mountain.  To the south you see a path\nleading down the mountain.  To the east and west you see entrances to\nwhat seems like mines.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "An entrance to the mountain which seems to lead underground.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6503 to 6540",
-            "to_room": null,
-            "to_room_vnum": 6540
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "The path leads down the mountain to the main city.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6503 to 6502",
-            "to_room": null,
-            "to_room_vnum": 6502
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "There is an entrance to the mountain.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6503 to 6505",
-            "to_room": null,
-            "to_room_vnum": 6505
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Top of mountain",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 0,
-      "sector_type": 4,
-      "special_inventory": [],
-      "vnum": 6503,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "This is a narrow path leading to the Dwarven Kingdom.  It looks less\ntravelled than the others, and it is very creepy.  The path opens up\nto the south, and continues to the north.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6504 to 6506",
-            "to_room": null,
-            "to_room_vnum": 6506
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6504 to 6540",
-            "to_room": null,
-            "to_room_vnum": 6540
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Narrow Path",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6504,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Here is an entrance to the mountain.  The door looks very well built,\nand you can hear noise coming from within.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6505 to 6503",
-            "to_room": null,
-            "to_room_vnum": 6503
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6502,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6505 to 6513",
-            "to_room": null,
-            "to_room_vnum": 6513
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Entrance to Mountain",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 0,
-      "sector_type": 2,
-      "special_inventory": [],
-      "vnum": 6505,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "This is a narrow path that bends to the east here.  The trees hang over\nthe path, and it is very overgrown.  The narrow path continues to the\nsouth and to the east.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6506 to 6507",
-            "to_room": null,
-            "to_room_vnum": 6507
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6506 to 6504",
-            "to_room": null,
-            "to_room_vnum": 6504
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They hang over the road in the most ominous of ways.\n",
-            "keyword": "tree trees"
-          }
-        }
-      ],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Bend in Narrow Path",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6506,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "This path is very narrow, and it continues to the north and west.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6507 to 6508",
-            "to_room": null,
-            "to_room_vnum": 6508
-          }
-        },
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6507 to 6506",
-            "to_room": null,
-            "to_room_vnum": 6506
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Narrow path",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6507,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "This path leads to the north and south.  To the north you can see a\ndoor, and to the south the path continues.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6508 to 6509",
-            "to_room": null,
-            "to_room_vnum": 6509
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6508 to 6507",
-            "to_room": null,
-            "to_room_vnum": 6507
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Narrow north-south path",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6508,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Here the path turns to the west.  You can see a door in front of you,\nand the path continues to the west and south.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6502,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6509 to 6510",
-            "to_room": null,
-            "to_room_vnum": 6510
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6509 to 6508",
-            "to_room": null,
-            "to_room_vnum": 6508
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6509 to 6522",
-            "to_room": null,
-            "to_room_vnum": 6522
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Door to Kingdom",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6509,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are on a path that will eventually lead to the castle.  It\ncontinues north to the castle, and there is a door on the western wall.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6510 to 6511",
-            "to_room": null,
-            "to_room_vnum": 6511
-          }
-        },
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6502,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6510 to 6509",
-            "to_room": null,
-            "to_room_vnum": 6509
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Path to the Castle",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6510,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are still on the path to the castle, or back to the\nDwarven village, whichever way you wish to go.  The path\ncontinues to the north and south.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6511 to 6512",
-            "to_room": null,
-            "to_room_vnum": 6512
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6511 to 6510",
-            "to_room": null,
-            "to_room_vnum": 6510
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Still on the path to the Castle",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6511,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Here there is a door to the castle to the east.  The castle\nis elegantly designed, and looks much like a roll of toilet paper\nstanding on end.  A sign says:\n\n              ******************************************\n              *  WELCOME TO THE CASTLE OF STRANGELOVE  *\n              *      Here, celibacy is uninvited       *\n              ******************************************\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6514,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6512 to 6525",
-            "to_room": null,
-            "to_room_vnum": 6525
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6512 to 6511",
-            "to_room": null,
-            "to_room_vnum": 6511
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Door to Castle",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6512,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Everything here is covered in soot and very grimy.  The path continues\nto the east and north, and there is a door to the west.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "The little underground path continues to the north.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6513 to 6514",
-            "to_room": null,
-            "to_room_vnum": 6514
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "The path leads outside the entrance.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6502,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6513 to 6505",
-            "to_room": null,
-            "to_room_vnum": 6505
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "This looks like an entrance to some type of store room.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6513 to 6526",
-            "to_room": null,
-            "to_room_vnum": 6526
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Inside the entrance",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6513,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are on a path in the dwarven village which leads north to the shops\nand south to the corner of the area.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6514 to 6515",
-            "to_room": null,
-            "to_room_vnum": 6515
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6514 to 6513",
-            "to_room": null,
-            "to_room_vnum": 6513
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Path",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6514,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are on a path that leads to a Hide & Tooth shop to the west, and the\npath continues to the south.\n",
-      "exit": [
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6515 to 6514",
-            "to_room": null,
-            "to_room_vnum": 6514
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "The Hide & Tooth shop is seen to the west.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6515 to 6516",
-            "to_room": null,
-            "to_room_vnum": 6516
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Turn in road",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6515,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are in the Hide & Tooth shop.  Here you may buy the finest in Dwarven\nweapons and armors. The path continues to the north and east.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6516 to 6517",
-            "to_room": null,
-            "to_room_vnum": 6517
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6516 to 6515",
-            "to_room": null,
-            "to_room_vnum": 6515
-          }
-        },
-        null,
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Hide & Tooth Shop",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6516,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are on a path to the north of the Hide & Tooth shop.  The path continues\nto the north, and there is Granite Head's bakery to the west.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6517 to 6518",
-            "to_room": null,
-            "to_room_vnum": 6518
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6517 to 6516",
-            "to_room": null,
-            "to_room_vnum": 6516
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6517 to 6535",
-            "to_room": null,
-            "to_room_vnum": 6535
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Path to the north of shop",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6517,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Here the path bends to the east towards the barracks. To the\nsouth you can see the shops.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6518 to 6519",
-            "to_room": null,
-            "to_room_vnum": 6519
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6518 to 6517",
-            "to_room": null,
-            "to_room_vnum": 6517
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "North of Shops",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6518,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Here the path passes by the Hospital to the north.  It continues\nto the east to the barracks, and to the west.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6519 to 6534",
-            "to_room": null,
-            "to_room_vnum": 6534
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6519 to 6520",
-            "to_room": null,
-            "to_room_vnum": 6520
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6519 to 6518",
-            "to_room": null,
-            "to_room_vnum": 6518
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Path by Hospital",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6519,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Here the path continues west, and east to the barracks.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6520 to 6521",
-            "to_room": null,
-            "to_room_vnum": 6521
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6520 to 6519",
-            "to_room": null,
-            "to_room_vnum": 6519
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Path next to barracks",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6520,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Here there is an entrance to the barracks to the south, and\nthe path continues to the west.\n",
-      "exit": [
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 1,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6521 to 6523",
-            "to_room": null,
-            "to_room_vnum": 6523
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6521 to 6520",
-            "to_room": null,
-            "to_room_vnum": 6520
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Entrance to barracks",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6521,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are in the guard house to the west of the entrance\nto the castle.  There are nude posters covering the walls.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6522 to 6509",
-            "to_room": null,
-            "to_room_vnum": 6509
-          }
-        },
-        null,
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "There is a wall poster of a nude Minne Pearl.\n",
-            "keyword": "poster"
-          }
-        }
-      ],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Guard House",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6522,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Here is the first of two main rooms of barracks.  The\nbarracks continue to the south, and you can leave the room\nto the north.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 1,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6523 to 6521",
-            "to_room": null,
-            "to_room_vnum": 6521
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6523 to 6524",
-            "to_room": null,
-            "to_room_vnum": 6524
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "First Barrack room",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6523,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "Here is the back of the dwarven barracks.  There are rows\nof beds here, and there is a stench that is unbearable.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6524 to 6523",
-            "to_room": null,
-            "to_room_vnum": 6523
-          }
-        },
-        null,
-        null,
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 1,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "floorboards boards",
-            "name": "Exit floorboards boards 6524 to 2001",
-            "to_room": null,
-            "to_room_vnum": 2001
-          }
-        }
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Back of Barracks",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6524,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are just inside the castle.  It is very tubular in shape,\nand it is very featureless.  There is a set of stairs that lead\nup, and the door leads out of the castle to the west.\n",
-      "exit": [
-        null,
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6514,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6525 to 6512",
-            "to_room": null,
-            "to_room_vnum": 6512
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6525 to 6528",
-            "to_room": null,
-            "to_room_vnum": 6528
-          }
-        },
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Inside of Castle Strangelove",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6525,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "There is a layer of dust on the floor at least 3 inches thick!  It is\nprobable that not many people have been in here for many months.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "A lighted area that looks like a well worn path.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6526 to 6513",
-            "to_room": null,
-            "to_room_vnum": 6513
-          }
-        },
-        null,
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 1,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 0,
-            "key_vnum": null,
-            "keyword": "trapdoor",
-            "name": "Exit trapdoor 6526 to 6527",
-            "to_room": null,
-            "to_room_vnum": 6527
-          }
-        }
-      ],
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "After blowing all the dust off the floor, you notice a trapdoor!\n",
-            "keyword": "floor dust"
-          }
-        }
-      ],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "A store room",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6526,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "This room smells like wine, and you can only assume it used to be\na wine cellar at one time.\n",
-      "exit": [
-        null,
-        null,
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 1,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6527 to 6526",
-            "to_room": null,
-            "to_room_vnum": 6526
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 1,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "floorboards boards",
-            "name": "Exit floorboards boards 6527 to 2065",
-            "to_room": null,
-            "to_room_vnum": 2065
-          }
-        }
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Wine cellar",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6527,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "The stairs continue to circle up and down here.\n",
-      "exit": [
-        null,
-        null,
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6528 to 6529",
-            "to_room": null,
-            "to_room_vnum": 6529
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6528 to 6525",
-            "to_room": null,
-            "to_room_vnum": 6525
-          }
-        }
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Stairs in castle",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6528,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are still circling around on the stairs.  You are starting to\nget dizzy from going around and around and around and around and\naround.  The stairs continue up and down.\n",
-      "exit": [
-        null,
-        null,
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6529 to 6530",
-            "to_room": null,
-            "to_room_vnum": 6530
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6529 to 6528",
-            "to_room": null,
-            "to_room_vnum": 6528
-          }
-        }
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Stairs",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6529,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are at the top of the stairs in the castle.  There is an exit\nto the east, and the stairs lead down.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6530 to 6531",
-            "to_room": null,
-            "to_room_vnum": 6531
-          }
-        },
-        null,
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6530 to 6529",
-            "to_room": null,
-            "to_room_vnum": 6529
-          }
-        }
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Top of stairs",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6530,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "This is the Queen's waiting room.  Here the men literally\n'wait' for the queen.  You've heard that the queen really likes\nto get to 'know' her people, in the biblical sense.  The queen's\nbedroom is to the north, and you can see stairs to the west.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6502,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6531 to 6532",
-            "to_room": null,
-            "to_room_vnum": 6532
-          }
-        },
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6531 to 6530",
-            "to_room": null,
-            "to_room_vnum": 6530
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Queen's waiting room",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6531,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "This is the Queen's bedroom.  The bed is all ruffled, and there\nis a stack of dirty sheets piled in the corner.\n\nA note has been scrawled in lipstick on the mirror:\n\n    I'm out looking for my birth control pills.\n    Why don't you slip into something comfortable while you're waiting?\n",
-      "exit": [
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6502,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6532 to 6531",
-            "to_room": null,
-            "to_room_vnum": 6531
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Bedroom",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6532,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are inside the Dwarven Hospital.  It smells like rubbing\nalcohol, and there is blood all over the walls.\n",
-      "exit": [
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6534 to 6519",
-            "to_room": null,
-            "to_room_vnum": 6519
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Hospital",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6534,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "The aroma coming from this room is sensuous.  You can almost taste\nthe pastries dissolving in your mouth.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6535 to 6517",
-            "to_room": null,
-            "to_room_vnum": 6517
-          }
-        },
-        null,
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Granite Head's Bakery",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6535,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "This path is very well worn, and there is an entrance to the mines to the\neast, while the path continues to the north and west.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6540 to 6504",
-            "to_room": null,
-            "to_room_vnum": 6504
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6502,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6540 to 6541",
-            "to_room": null,
-            "to_room_vnum": 6541
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6540 to 6503",
-            "to_room": null,
-            "to_room_vnum": 6503
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Dark path",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6540,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "The little path here leads down toward the mines, while the worn path\ncontinues to the west.\n",
-      "exit": [
-        null,
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6502,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6541 to 6540",
-            "to_room": null,
-            "to_room_vnum": 6540
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6541 to 6542",
-            "to_room": null,
-            "to_room_vnum": 6542
-          }
-        }
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Mine entrance",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 8,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6541,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "There are holes everywhere from the places that the workers blew\naway the rock to get to whatever they were looking for.  A path leads\ndown and up.\n",
-      "exit": [
-        null,
-        null,
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6542 to 6541",
-            "to_room": null,
-            "to_room_vnum": 6541
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6542 to 6554",
-            "to_room": null,
-            "to_room_vnum": 6554
-          }
-        }
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Inside the mine",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6542,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are deep inside the mine, and you feel very uncomfortable.  The\npath continues to the east, and leads to the mineshaft to the west.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6543 to 6544",
-            "to_room": null,
-            "to_room_vnum": 6544
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6543 to 6554",
-            "to_room": null,
-            "to_room_vnum": 6554
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Path in the mine",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6543,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are at a crossroad in the mine.  There is a door to the north,\nand the path continues to the south, east, and west.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6502,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6544 to 6546",
-            "to_room": null,
-            "to_room_vnum": 6546
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6544 to 6545",
-            "to_room": null,
-            "to_room_vnum": 6545
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6544 to 6551",
-            "to_room": null,
-            "to_room_vnum": 6551
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6544 to 6543",
-            "to_room": null,
-            "to_room_vnum": 6543
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Mine crossroad",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6544,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are inside the storage area for the raw materials\nthat are found down here.  The room is very unsturdy as the\nsupports are very rickety.\n",
-      "exit": [
-        null,
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6545 to 6544",
-            "to_room": null,
-            "to_room_vnum": 6544
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Coal Room",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6545,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You have entered the maze of the mines.  To the east you\ncan see some inscriptions, and you can exit to the south.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6546 to 6547",
-            "to_room": null,
-            "to_room_vnum": 6547
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 33,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": 6502,
-            "key_vnum": null,
-            "keyword": "door",
-            "name": "Exit door 6546 to 6544",
-            "to_room": null,
-            "to_room_vnum": 6544
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Mine Maze",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6546,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are inside the maze, but not far enough in that you could get lost.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6547 to 6548",
-            "to_room": null,
-            "to_room_vnum": 6548
-          }
-        },
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6547 to 6546",
-            "to_room": null,
-            "to_room_vnum": 6546
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Maze inscription",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6547,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are in a maze.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6548 to 6549",
-            "to_room": null,
-            "to_room_vnum": 6549
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6548 to 6547",
-            "to_room": null,
-            "to_room_vnum": 6547
-          }
-        },
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Maze",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6548,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are in a maze.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6549 to 6550",
-            "to_room": null,
-            "to_room_vnum": 6550
-          }
-        },
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6549 to 6548",
-            "to_room": null,
-            "to_room_vnum": 6548
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Maze",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6549,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are in a maze.\n",
-      "exit": [
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6550 to 6549",
-            "to_room": null,
-            "to_room_vnum": 6549
-          }
-        },
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6550 to 6552",
-            "to_room": null,
-            "to_room_vnum": 6552
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Maze",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6550,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "This is the storage room for equipment used by the\nDwarven miners.  It is very small, and you can tell that\nnot many miners actually use any equipment.\n",
-      "exit": [
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6551 to 6544",
-            "to_room": null,
-            "to_room_vnum": 6544
-          }
-        },
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Mining equipment room",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6551,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You have solved the maze.  You can tell by the last few moves\nthat there is no way that a dumb worker could have figured that\nout.  It seems pretty desolate here.  To the south is a bleak room.\nTo the north, you see the maze.  There is a sign above the south exit:\n\n    Those who enter, plan on a timely death.\n    Especially if you're loyal to the queen.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6552 to 6550",
-            "to_room": null,
-            "to_room_vnum": 6550
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6552 to 6553",
-            "to_room": null,
-            "to_room_vnum": 6553
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Solved the Maze.",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6552,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You have entered the Mazekeeper's room.  There are pictures of\nthe Queen with darts thrown in it.  Spray-painted on the wall are\nthings like 'the queen shall suffer' and 'Catholics Rule'.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6553 to 6552",
-            "to_room": null,
-            "to_room_vnum": 6552
-          }
-        },
-        null,
-        null,
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "The Mazekeeper's Room",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6553,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are at the bottom of the mineshaft.  The air here is very sooty, and\nit is very hard to breath.  The mineshaft leads up and east.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6554 to 6543",
-            "to_room": null,
-            "to_room_vnum": 6543
-          }
-        },
-        null,
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6554 to 6542",
-            "to_room": null,
-            "to_room_vnum": 6542
-          }
-        },
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "Bottom of mineshaft",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 9,
-      "sector_type": 0,
-      "special_inventory": [],
-      "vnum": 6554,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_room.Room": {
-      "_environment": null,
-      "_room_vnum": null,
-      "area": "Dwarven Kingdom",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "clan": null,
-      "description": "You are standing at the foot of the mountains of the dwarven kingdom, where\ndwarves and giants toil endlessly to pry gems and mithril from the mother \nearth.  Here lies the palace of the dwarven queen, and untold riches.\nBut beware, for the mines are said to be haunted by demon and spirit alike.\nThe dwarven kingdom lies to the east.\n",
-      "exit": [
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "The dwarven kingdom awaits!\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6562 to 6500",
-            "to_room": null,
-            "to_room_vnum": 6500
-          }
-        },
-        null,
-        {
-          "__class__/rom24.world_classes.Exit": {
-            "description": "You see the foothills of this mighty mountain range.\n",
-            "exit_info": {
-              "__class__/rom24.bit.Bit": {
-                "bits": 0,
-                "flags_ref": "exit_flags"
-              }
-            },
-            "is_broken": false,
-            "key": -1,
-            "key_vnum": null,
-            "keyword": "",
-            "name": "Exit  6562 to 4000",
-            "to_room": null,
-            "to_room_vnum": 4000
-          }
-        },
-        null,
-        null
-      ],
-      "extra_descr": [],
-      "heal_rate": 100,
-      "instance_id": null,
-      "is_area": false,
-      "is_item": false,
-      "is_living": false,
-      "is_room": true,
-      "mana_rate": 100,
-      "name": "The mountains of the dwarven kingdom",
-      "old_exit": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "on": null,
-      "owner": "",
-      "room_flags": 0,
-      "sector_type": 5,
-      "special_inventory": [],
-      "vnum": 6562,
-      "was_in_room": null,
-      "zone": 0,
-      "zone_template": ""
-    }
+ {
+  "vnum": 6500,
+  "name": "Path to Dwarven Village",
+  "description": "All around you are the mountains of the southern range, home of dwarves and \ngiants.  You can climb back down the mountains to the west and leave these \nrealms, or seek riches in the northern mineshafts.  A dirt road leads south, \ntowards a small building.  You can hear crying and shrieking coming from it.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 6501,
+    "description": "The path continues.\n"
+   },
+   "south": {
+    "to": 6601,
+    "description": "You hear the patter of little feet.\n"
+   },
+   "west": {
+    "to": 6562,
+    "description": "A rocky road leads back to Midgaard and the mines of Moria.\n"
+   }
   }
+ },
+ {
+  "vnum": 6501,
+  "name": "Path, base of mountain",
+  "description": "Now you are at the bottom of a rugged mountain.  The forest around you is\nvery dense, and it seems very dark to the north.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 6502,
+    "description": "The path continues up the mountain.\n"
+   },
+   "south": {
+    "to": 6500,
+    "description": "The path heads toward the main city.\n"
+   }
+  }
+ },
+ {
+  "vnum": 6502,
+  "name": "Path, middle of mountain",
+  "description": "Standing on the middle of the mountain, you can easily see the turning\npoint to the south, and the top of the mountain is very near to the north.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 6503,
+    "description": "The top of the mountain is easily seen from here.\n"
+   },
+   "south": {
+    "to": 6501,
+    "description": "The base of the mountain is near.\n"
+   }
+  }
+ },
+ {
+  "vnum": 6503,
+  "name": "Top of mountain",
+  "description": "You are now on the top of the mountain.  To the south you see a path\nleading down the mountain.  To the east and west you see entrances to\nwhat seems like mines.\n",
+  "sector_type": 4,
+  "exits": {
+   "east": {
+    "to": 6540,
+    "description": "An entrance to the mountain which seems to lead underground.\n"
+   },
+   "south": {
+    "to": 6502,
+    "description": "The path leads down the mountain to the main city.\n"
+   },
+   "west": {
+    "to": 6505,
+    "description": "There is an entrance to the mountain.\n"
+   }
+  }
+ },
+ {
+  "vnum": 6504,
+  "name": "Narrow Path",
+  "description": "This is a narrow path leading to the Dwarven Kingdom.  It looks less\ntravelled than the others, and it is very creepy.  The path opens up\nto the south, and continues to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6506
+   },
+   "south": {
+    "to": 6540
+   }
+  }
+ },
+ {
+  "vnum": 6505,
+  "name": "Entrance to Mountain",
+  "description": "Here is an entrance to the mountain.  The door looks very well built,\nand you can hear noise coming from within.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 6503
+   },
+   "west": {
+    "to": 6513,
+    "keyword": "door",
+    "key": 6502,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 6506,
+  "name": "Bend in Narrow Path",
+  "description": "This is a narrow path that bends to the east here.  The trees hang over\nthe path, and it is very overgrown.  The narrow path continues to the\nsouth and to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 6507
+   },
+   "south": {
+    "to": 6504
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "tree trees",
+    "description": "They hang over the road in the most ominous of ways.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 6507,
+  "name": "Narrow path",
+  "description": "This path is very narrow, and it continues to the north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6508
+   },
+   "west": {
+    "to": 6506
+   }
+  }
+ },
+ {
+  "vnum": 6508,
+  "name": "Narrow north-south path",
+  "description": "This path leads to the north and south.  To the north you can see a\ndoor, and to the south the path continues.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6509
+   },
+   "south": {
+    "to": 6507
+   }
+  }
+ },
+ {
+  "vnum": 6509,
+  "name": "Door to Kingdom",
+  "description": "Here the path turns to the west.  You can see a door in front of you,\nand the path continues to the west and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 6510,
+    "keyword": "door",
+    "key": 6502,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "south": {
+    "to": 6508
+   },
+   "west": {
+    "to": 6522
+   }
+  }
+ },
+ {
+  "vnum": 6510,
+  "name": "Path to the Castle",
+  "description": "You are on a path that will eventually lead to the castle.  It\ncontinues north to the castle, and there is a door on the western wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6511
+   },
+   "west": {
+    "to": 6509,
+    "keyword": "door",
+    "key": 6502,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 6511,
+  "name": "Still on the path to the Castle",
+  "description": "You are still on the path to the castle, or back to the\nDwarven village, whichever way you wish to go.  The path\ncontinues to the north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6512
+   },
+   "south": {
+    "to": 6510
+   }
+  }
+ },
+ {
+  "vnum": 6512,
+  "name": "Door to Castle",
+  "description": "Here there is a door to the castle to the east.  The castle\nis elegantly designed, and looks much like a roll of toilet paper\nstanding on end.  A sign says:\n\n              ******************************************\n              *  WELCOME TO THE CASTLE OF STRANGELOVE  *\n              *      Here, celibacy is uninvited       *\n              ******************************************\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 6525,
+    "keyword": "door",
+    "key": 6514,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "south": {
+    "to": 6511
+   }
+  }
+ },
+ {
+  "vnum": 6513,
+  "name": "Inside the entrance",
+  "description": "Everything here is covered in soot and very grimy.  The path continues\nto the east and north, and there is a door to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6514,
+    "description": "The little underground path continues to the north.\n"
+   },
+   "east": {
+    "to": 6505,
+    "description": "The path leads outside the entrance.\n",
+    "keyword": "door",
+    "key": 6502,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "west": {
+    "to": 6526,
+    "description": "This looks like an entrance to some type of store room.\n"
+   }
+  }
+ },
+ {
+  "vnum": 6514,
+  "name": "Path",
+  "description": "You are on a path in the dwarven village which leads north to the shops\nand south to the corner of the area.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6515
+   },
+   "south": {
+    "to": 6513
+   }
+  }
+ },
+ {
+  "vnum": 6515,
+  "name": "Turn in road",
+  "description": "You are on a path that leads to a Hide & Tooth shop to the west, and the\npath continues to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 6514
+   },
+   "west": {
+    "to": 6516,
+    "description": "The Hide & Tooth shop is seen to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 6516,
+  "name": "Hide & Tooth Shop",
+  "description": "You are in the Hide & Tooth shop.  Here you may buy the finest in Dwarven\nweapons and armors. The path continues to the north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6517
+   },
+   "east": {
+    "to": 6515
+   }
+  }
+ },
+ {
+  "vnum": 6517,
+  "name": "Path to the north of shop",
+  "description": "You are on a path to the north of the Hide & Tooth shop.  The path continues\nto the north, and there is Granite Head's bakery to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6518
+   },
+   "south": {
+    "to": 6516
+   },
+   "west": {
+    "to": 6535
+   }
+  }
+ },
+ {
+  "vnum": 6518,
+  "name": "North of Shops",
+  "description": "Here the path bends to the east towards the barracks. To the\nsouth you can see the shops.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 6519
+   },
+   "south": {
+    "to": 6517
+   }
+  }
+ },
+ {
+  "vnum": 6519,
+  "name": "Path by Hospital",
+  "description": "Here the path passes by the Hospital to the north.  It continues\nto the east to the barracks, and to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6534
+   },
+   "east": {
+    "to": 6520
+   },
+   "west": {
+    "to": 6518
+   }
+  }
+ },
+ {
+  "vnum": 6520,
+  "name": "Path next to barracks",
+  "description": "Here the path continues west, and east to the barracks.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 6521
+   },
+   "west": {
+    "to": 6519
+   }
+  }
+ },
+ {
+  "vnum": 6521,
+  "name": "Entrance to barracks",
+  "description": "Here there is an entrance to the barracks to the south, and\nthe path continues to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 6523,
+    "keyword": "door",
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 6520
+   }
+  }
+ },
+ {
+  "vnum": 6522,
+  "name": "Guard House",
+  "description": "You are in the guard house to the west of the entrance\nto the castle.  There are nude posters covering the walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 6509
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "poster",
+    "description": "There is a wall poster of a nude Minne Pearl.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 6523,
+  "name": "First Barrack room",
+  "description": "Here is the first of two main rooms of barracks.  The\nbarracks continue to the south, and you can leave the room\nto the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6521,
+    "keyword": "door",
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 6524
+   }
+  }
+ },
+ {
+  "vnum": 6524,
+  "name": "Back of Barracks",
+  "description": "Here is the back of the dwarven barracks.  There are rows\nof beds here, and there is a stench that is unbearable.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6523
+   },
+   "down": {
+    "to": 2001,
+    "keyword": "floorboards boards",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 6525,
+  "name": "Inside of Castle Strangelove",
+  "description": "You are just inside the castle.  It is very tubular in shape,\nand it is very featureless.  There is a set of stairs that lead\nup, and the door leads out of the castle to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 6512,
+    "keyword": "door",
+    "key": 6514,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "up": {
+    "to": 6528
+   }
+  }
+ },
+ {
+  "vnum": 6526,
+  "name": "A store room",
+  "description": "There is a layer of dust on the floor at least 3 inches thick!  It is\nprobable that not many people have been in here for many months.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 6513,
+    "description": "A lighted area that looks like a well worn path.\n"
+   },
+   "down": {
+    "to": 6527,
+    "keyword": "trapdoor",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "floor dust",
+    "description": "After blowing all the dust off the floor, you notice a trapdoor!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 6527,
+  "name": "Wine cellar",
+  "description": "This room smells like wine, and you can only assume it used to be\na wine cellar at one time.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "up": {
+    "to": 6526,
+    "flags": ["isdoor"]
+   },
+   "down": {
+    "to": 2065,
+    "keyword": "floorboards boards",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 6528,
+  "name": "Stairs in castle",
+  "description": "The stairs continue to circle up and down here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "up": {
+    "to": 6529
+   },
+   "down": {
+    "to": 6525
+   }
+  }
+ },
+ {
+  "vnum": 6529,
+  "name": "Stairs",
+  "description": "You are still circling around on the stairs.  You are starting to\nget dizzy from going around and around and around and around and\naround.  The stairs continue up and down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "up": {
+    "to": 6530
+   },
+   "down": {
+    "to": 6528
+   }
+  }
+ },
+ {
+  "vnum": 6530,
+  "name": "Top of stairs",
+  "description": "You are at the top of the stairs in the castle.  There is an exit\nto the east, and the stairs lead down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 6531
+   },
+   "down": {
+    "to": 6529
+   }
+  }
+ },
+ {
+  "vnum": 6531,
+  "name": "Queen's waiting room",
+  "description": "This is the Queen's waiting room.  Here the men literally\n'wait' for the queen.  You've heard that the queen really likes\nto get to 'know' her people, in the biblical sense.  The queen's\nbedroom is to the north, and you can see stairs to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6532,
+    "keyword": "door",
+    "key": 6502,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "west": {
+    "to": 6530
+   }
+  }
+ },
+ {
+  "vnum": 6532,
+  "name": "Bedroom",
+  "description": "This is the Queen's bedroom.  The bed is all ruffled, and there\nis a stack of dirty sheets piled in the corner.\n\nA note has been scrawled in lipstick on the mirror:\n\n    I'm out looking for my birth control pills.\n    Why don't you slip into something comfortable while you're waiting?\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 6531,
+    "keyword": "door",
+    "key": 6502,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 6534,
+  "name": "Hospital",
+  "description": "You are inside the Dwarven Hospital.  It smells like rubbing\nalcohol, and there is blood all over the walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 6519
+   }
+  }
+ },
+ {
+  "vnum": 6535,
+  "name": "Granite Head's Bakery",
+  "description": "The aroma coming from this room is sensuous.  You can almost taste\nthe pastries dissolving in your mouth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 6517
+   }
+  }
+ },
+ {
+  "vnum": 6540,
+  "name": "Dark path",
+  "description": "This path is very well worn, and there is an entrance to the mines to the\neast, while the path continues to the north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 6504
+   },
+   "east": {
+    "to": 6541,
+    "keyword": "door",
+    "key": 6502,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "west": {
+    "to": 6503
+   }
+  }
+ },
+ {
+  "vnum": 6541,
+  "name": "Mine entrance",
+  "description": "The little path here leads down toward the mines, while the worn path\ncontinues to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 6540,
+    "keyword": "door",
+    "key": 6502,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "down": {
+    "to": 6542
+   }
+  }
+ },
+ {
+  "vnum": 6542,
+  "name": "Inside the mine",
+  "description": "There are holes everywhere from the places that the workers blew\naway the rock to get to whatever they were looking for.  A path leads\ndown and up.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "up": {
+    "to": 6541
+   },
+   "down": {
+    "to": 6554
+   }
+  }
+ },
+ {
+  "vnum": 6543,
+  "name": "Path in the mine",
+  "description": "You are deep inside the mine, and you feel very uncomfortable.  The\npath continues to the east, and leads to the mineshaft to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 6544
+   },
+   "west": {
+    "to": 6554
+   }
+  }
+ },
+ {
+  "vnum": 6544,
+  "name": "Mine crossroad",
+  "description": "You are at a crossroad in the mine.  There is a door to the north,\nand the path continues to the south, east, and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 6546,
+    "keyword": "door",
+    "key": 6502,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "east": {
+    "to": 6545
+   },
+   "south": {
+    "to": 6551
+   },
+   "west": {
+    "to": 6543
+   }
+  }
+ },
+ {
+  "vnum": 6545,
+  "name": "Coal Room",
+  "description": "You are inside the storage area for the raw materials\nthat are found down here.  The room is very unsturdy as the\nsupports are very rickety.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 6544
+   }
+  }
+ },
+ {
+  "vnum": 6546,
+  "name": "Mine Maze",
+  "description": "You have entered the maze of the mines.  To the east you\ncan see some inscriptions, and you can exit to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 6547
+   },
+   "south": {
+    "to": 6544,
+    "keyword": "door",
+    "key": 6502,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 6547,
+  "name": "Maze inscription",
+  "description": "You are inside the maze, but not far enough in that you could get lost.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 6548
+   },
+   "west": {
+    "to": 6546
+   }
+  }
+ },
+ {
+  "vnum": 6548,
+  "name": "Maze",
+  "description": "You are in a maze.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 6549
+   },
+   "south": {
+    "to": 6547
+   }
+  }
+ },
+ {
+  "vnum": 6549,
+  "name": "Maze",
+  "description": "You are in a maze.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 6550
+   },
+   "west": {
+    "to": 6548
+   }
+  }
+ },
+ {
+  "vnum": 6550,
+  "name": "Maze",
+  "description": "You are in a maze.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 6549
+   },
+   "west": {
+    "to": 6552
+   }
+  }
+ },
+ {
+  "vnum": 6551,
+  "name": "Mining equipment room",
+  "description": "This is the storage room for equipment used by the\nDwarven miners.  It is very small, and you can tell that\nnot many miners actually use any equipment.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 6544
+   }
+  }
+ },
+ {
+  "vnum": 6552,
+  "name": "Solved the Maze.",
+  "description": "You have solved the maze.  You can tell by the last few moves\nthat there is no way that a dumb worker could have figured that\nout.  It seems pretty desolate here.  To the south is a bleak room.\nTo the north, you see the maze.  There is a sign above the south exit:\n\n    Those who enter, plan on a timely death.\n    Especially if you're loyal to the queen.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 6550
+   },
+   "west": {
+    "to": 6553
+   }
+  }
+ },
+ {
+  "vnum": 6553,
+  "name": "The Mazekeeper's Room",
+  "description": "You have entered the Mazekeeper's room.  There are pictures of\nthe Queen with darts thrown in it.  Spray-painted on the wall are\nthings like 'the queen shall suffer' and 'Catholics Rule'.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 6552
+   }
+  }
+ },
+ {
+  "vnum": 6554,
+  "name": "Bottom of mineshaft",
+  "description": "You are at the bottom of the mineshaft.  The air here is very sooty, and\nit is very hard to breath.  The mineshaft leads up and east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 6543
+   },
+   "up": {
+    "to": 6542
+   }
+  }
+ },
+ {
+  "vnum": 6562,
+  "name": "The mountains of the dwarven kingdom",
+  "description": "You are standing at the foot of the mountains of the dwarven kingdom, where\ndwarves and giants toil endlessly to pry gems and mithril from the mother \nearth.  Here lies the palace of the dwarven queen, and untold riches.\nBut beware, for the mines are said to be haunted by demon and spirit alike.\nThe dwarven kingdom lies to the east.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 6500,
+    "description": "The dwarven kingdom awaits!\n"
+   },
+   "west": {
+    "to": 4000,
+    "description": "You see the foothills of this mighty mountain range.\n"
+   }
+  }
+ }
 ]

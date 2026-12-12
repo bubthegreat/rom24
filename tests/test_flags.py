@@ -207,7 +207,7 @@ def test_an_overridden_flag_is_as_settable_as_the_pack_says(registry):
     assert flags.is_settable(flags.flag(CommFlag, "mute", int(CommFlag.NOEMOTE), override=True))
 
 
-@pytest.mark.parametrize("name", ["", "Camo", "two words"])
+@pytest.mark.parametrize("name", ["", "Camo", "two words", "bit_30"])
 def test_a_name_the_flag_command_could_not_find_is_refused(registry, name):
     with pytest.raises(flags.FlagError, match="lower-case word"):
         flags.flag(AffectFlag, name, CAMOUFLAGE)

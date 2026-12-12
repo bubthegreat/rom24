@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 
 from rom24 import living
 from rom24 import handler_item
+from rom24 import sections
 from rom24 import settings
 from rom24 import instance
 from rom24 import interp
@@ -30,6 +31,7 @@ if TYPE_CHECKING:
 
 class Npc(living.Living):
     vnum: int
+    packs: dict[str, Any]  # each pack's section (rom24.sections)
     memory: None
     # The template holds the spec's name (special.spec_table's key); a mob
     # made from it holds the function (object_creator.create_mobile).
@@ -66,6 +68,7 @@ class Npc(living.Living):
         # self.is_npc = True
         self.vnum = 0  # Needs to come before the template to setup the instance
         self.memory = None
+        self.packs = sections.read("mob", {})
         self.spec_fun = None
         self.new_format = True
         self.area = ""

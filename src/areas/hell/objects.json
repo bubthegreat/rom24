@@ -1,4861 +1,997 @@
 [
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 2,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 18,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 19,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 3100,
-      "count": 0,
-      "description": "A wicked-looking trident is stuck into the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "evil",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_good"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "two_handed"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 45,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "wicked trident two-handed",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a wicked-looking trident",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "staff",
-        4,
-        10,
-        2,
-        32
-      ],
-      "vnum": 10401,
-      "was_in_room": null,
-      "weight": 70,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 35,
-            "location": 18,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 2100,
-      "count": 0,
-      "description": "A black leather whip lies on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "evil",
-              "hum",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_good"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 35,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "black leather whip",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a black leather whip",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "whip",
-        5,
-        6,
-        4,
-        0
-      ],
-      "vnum": 10402,
-      "was_in_room": null,
-      "weight": 70,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 37,
-            "location": 12,
-            "modifier": 40,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 37,
-            "location": 13,
-            "modifier": 20,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 37,
-            "location": 18,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 6300,
-      "count": 0,
-      "description": "A hickey maker lies on the ground, making a soft sucking sound.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 37,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "hickey maker",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a hickey maker",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "mace",
-        3,
-        10,
-        12,
-        0
-      ],
-      "vnum": 10403,
-      "was_in_room": null,
-      "weight": 70,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 50,
-            "location": 13,
-            "modifier": 50,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 50,
-            "location": 18,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 50,
-            "location": 19,
-            "modifier": 5,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 15300,
-      "count": 0,
-      "description": "A black-hilted sword with engravings on the blade lies here.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The blade of the sword is a full meter long and straight as an arrow, with\nlightly-fluted sides.  Both edges are keened down to perfect lines, invisibly\nsharp.  Perfection like this could have only been forged by a god.  The black\nhilt is contrasted only by the faint symbol of a white arrow.\nUpon the blade is engraved a poem:\n\n                      Farslayer howls across the world\n                      For thy heart, for thy heart, who hast wronged me!\n                      Vengeance is his who casts the blade\n                      Yet he will in the end no triumph see.\n\n",
-            "keyword": "sword"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take",
-              "magic",
-              "hum",
-              "invis"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "no_remove",
-              "no_drop"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "two_handed"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 50,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "sword farslayer two-handed",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a black-hilted sword called \"Farslayer\"",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        9,
-        4,
-        11,
-        32
-      ],
-      "vnum": 10404,
-      "was_in_room": null,
-      "weight": 70,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 6900,
-      "count": 0,
-      "description": "An angel's skull lies here on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "head"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 45,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "angel's skull",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "the angel's skull",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        12,
-        12,
-        12,
-        12,
-        0
-      ],
-      "vnum": 10405,
-      "was_in_room": null,
-      "weight": 40,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 3900,
-      "count": 0,
-      "description": "Some rotting flesh lies here in a pile.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 25,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "rotting flesh",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "some rotting flesh",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        8,
-        8,
-        8,
-        0,
-        0
-      ],
-      "vnum": 10406,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 33,
-            "location": 19,
-            "modifier": 4,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 4800,
-      "count": 0,
-      "description": "A magnificently crafted blade lies here, humming softly.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "two_handed"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 33,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "sword vorpal blade two-handed",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "the Vorpal Blade",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        3,
-        10,
-        1,
-        32
-      ],
-      "vnum": 10407,
-      "was_in_room": null,
-      "weight": 60,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 46,
-            "location": 1,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 46,
-            "location": 19,
-            "modifier": 3,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 9400,
-      "count": 0,
-      "description": "A flaming claw lies here, burning brightly.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "flaming"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 46,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "flaming claw",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a flaming claw",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "exotic",
-        7,
-        5,
-        5,
-        1
-      ],
-      "vnum": 10408,
-      "was_in_room": null,
-      "weight": 40,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 35,
-            "location": 1,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 35,
-            "location": 2,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 35,
-            "location": 4,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 10000,
-      "count": 0,
-      "description": "A black, scaley pile of demonskin lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 35,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "demonskin",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a demonskin",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        10,
-        10,
-        5,
-        0
-      ],
-      "vnum": 10409,
-      "was_in_room": null,
-      "weight": 40,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 36,
-            "location": 18,
-            "modifier": 5,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 7600,
-      "count": 0,
-      "description": "A bunch of very sharp, slimey teeth lie here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 36,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "demon teeth",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "demon teeth",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "exotic",
-        7,
-        4,
-        10,
-        0
-      ],
-      "vnum": 10410,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 3300,
-      "count": 0,
-      "description": "A pile of burning flesh lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "arms"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 35,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "burning flesh",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "some burning flesh",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        10,
-        10,
-        0,
-        0
-      ],
-      "vnum": 10411,
-      "was_in_room": null,
-      "weight": 50,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 74600,
-      "count": 0,
-      "description": "A rivet gun loaded with hot rivets lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "staff",
-      "level": 17,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "rivet gun",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a rivet gun",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        46,
-        10,
-        10,
-        "general purpose",
-        0
-      ],
-      "vnum": 10412,
-      "was_in_room": null,
-      "weight": 70,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 43,
-            "location": 17,
-            "modifier": -2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 43,
-            "location": 18,
-            "modifier": 4,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 7300,
-      "count": 0,
-      "description": "A circular saw lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "hum",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 43,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "circular saw",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a circular saw",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "axe",
-        6,
-        6,
-        1,
-        0
-      ],
-      "vnum": 10413,
-      "was_in_room": null,
-      "weight": 70,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 5000,
-      "count": 0,
-      "description": "A box of matches lies here, ready to light something.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "staff",
-      "level": 9,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "box matches",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a box of matches",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        48,
-        10,
-        10,
-        "sleep",
-        0
-      ],
-      "vnum": 10414,
-      "was_in_room": null,
-      "weight": 20,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 46,
-            "location": 12,
-            "modifier": 25,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 5400,
-      "count": 0,
-      "description": "A severed bloody, black talon lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "evil",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "vampiric"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 46,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "bloody black talon",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a bloody black talon",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "dagger",
-        4,
-        10,
-        5,
-        4
-      ],
-      "vnum": 10415,
-      "was_in_room": null,
-      "weight": 60,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1170,
-      "count": 0,
-      "description": "A dark jar of blood lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 11,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "jar of blood",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "jar of blood",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        50,
-        "teleport",
-        "remove curse",
-        "refresh",
-        ""
-      ],
-      "vnum": 10416,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 43,
-            "location": 2,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 7500,
-      "count": 0,
-      "description": "The bloody teeth of a hell hound sit here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "flaming"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 43,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "hell hound teeth",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "hell hound teeth",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "dagger",
-        6,
-        6,
-        10,
-        1
-      ],
-      "vnum": 10417,
-      "was_in_room": null,
-      "weight": 20,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 970,
-      "count": 0,
-      "description": "An icy bottle sits on the floor.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 8,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "icy bottle",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an icy bottle",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        47,
-        "",
-        "create spring",
-        "faerie fog",
-        ""
-      ],
-      "vnum": 10418,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1330,
-      "count": 0,
-      "description": "A spear made out of ice lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "two_handed",
-              "frost"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 48,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "ice spear two-handed",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an ice spear",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "staff",
-        6,
-        7,
-        11,
-        34
-      ],
-      "vnum": 10419,
-      "was_in_room": null,
-      "weight": 50,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 47,
-            "location": 19,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 2400,
-      "count": 0,
-      "description": "A large meat hook is stuck into the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "two_handed",
-              "frost"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 47,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "large meat hook two-handed",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a large meat hook",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "polearm",
-        9,
-        4,
-        2,
-        34
-      ],
-      "vnum": 10420,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 20,
-      "count": 0,
-      "description": "A chunk of meat lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "food",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "meat",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "some meat",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        30,
-        30,
-        0,
-        0,
-        0
-      ],
-      "vnum": 10421,
-      "was_in_room": null,
-      "weight": 20,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 100,
-      "count": 0,
-      "description": "A construction blueprint lies on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "food",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "blueprint",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "the blueprint",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        31,
-        31,
-        0,
-        0,
-        0
-      ],
-      "vnum": 10422,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 44,
-            "location": 3,
-            "modifier": -1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 44,
-            "location": 19,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 3400,
-      "count": 0,
-      "description": "A electric eraser lies on the ground, waiting for an erasermate.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 44,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "electric eraser",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an electric eraser",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "mace",
-        4,
-        10,
-        9,
-        0
-      ],
-      "vnum": 10423,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 17,
-            "location": 3,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 17,
-            "location": 4,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 5500,
-      "count": 0,
-      "description": "A set of spectacles lies here on the ground. Don't step on them.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "head"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "clothing",
-      "level": 17,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "spectacles",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "spectacles",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 10424,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 5300,
-      "count": 0,
-      "description": "A sinister-looking symbol of evil lies here smoldering.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "wand",
-      "level": 12,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "unholy symbol",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an unholy symbol",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        53,
-        10,
-        10,
-        "cure poison",
-        0
-      ],
-      "vnum": 10425,
-      "was_in_room": null,
-      "weight": 20,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 47,
-            "location": 12,
-            "modifier": 75,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 18300,
-      "count": 0,
-      "description": "A stinking pile of cloth lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "about_body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "evil",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_good"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 47,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "unholy robes pile cloth",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "unholy robes",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        12,
-        12,
-        12,
-        8,
-        0
-      ],
-      "vnum": 10426,
-      "was_in_room": null,
-      "weight": 40,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 50,
-            "location": 2,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 50,
-            "location": 3,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 11800,
-      "count": 0,
-      "description": "A set of sharp, evil-looking teeth lie here. Probably a lawyer's.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": [
-              "vampiric"
-            ]
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 50,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "sharp teeth lawyer",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "the sharp teeth of a lawyer",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "exotic",
-        12,
-        3,
-        0,
-        4
-      ],
-      "vnum": 10427,
-      "was_in_room": null,
-      "weight": 20,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 31,
-            "location": 12,
-            "modifier": 30,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 31,
-            "location": 18,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 2900,
-      "count": 0,
-      "description": "A golden ring lies on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "left_finger",
-              "right_finger"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "jewelry",
-      "level": 31,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "golden ring",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a golden ring",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 10428,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 33,
-            "location": 4,
-            "modifier": -1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 33,
-            "location": 19,
-            "modifier": 3,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 2700,
-      "count": 0,
-      "description": "An engagement ring lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "left_finger",
-              "right_finger"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "jewelry",
-      "level": 33,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "engagement ring",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an engagement ring",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 10429,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 2400,
-      "count": 0,
-      "description": "A prenuptual agreement lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "scroll",
-      "level": 11,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "prenuptual agreement",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a prenuptual agreement",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        51,
-        "cure blindness",
-        "detect evil",
-        "shield",
-        ""
-      ],
-      "vnum": 10430,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 49,
-            "location": 13,
-            "modifier": 20,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 49,
-            "location": 19,
-            "modifier": 4,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 6500,
-      "count": 0,
-      "description": "You see an ionic torque wrench on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 49,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "ionic torque wrench",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an ionic torque wrench",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "mace",
-        5,
-        8,
-        7,
-        0
-      ],
-      "vnum": 10431,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 14,
-            "modifier": 75,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 11800,
-      "count": 0,
-      "description": "You see a small figurine of a horse on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "treasure",
-      "level": 45,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "figurine horse",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a figurine of a horse",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 10432,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 16600,
-      "count": 0,
-      "description": "You see a small figurine of a winged horse on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "wand",
-      "level": 19,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "figurine winged horse pegasus",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a figurine of a winged horse",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        54,
-        50,
-        50,
-        "summon",
-        0
-      ],
-      "vnum": 10433,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 18900,
-      "count": 0,
-      "description": "You see a small figurine of a dark horse on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "wand",
-      "level": 19,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "figurine dark horse nightmare",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a figurine of a nightmare",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        54,
-        50,
-        50,
-        "teleport",
-        0
-      ],
-      "vnum": 10434,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 3900,
-      "count": 0,
-      "description": "You see a small figurine of a black dragon on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "wand",
-      "level": 10,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "figurine black dragon",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a figurine of a black dragon",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        54,
-        10,
-        10,
-        "weaken",
-        0
-      ],
-      "vnum": 10435,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 11000,
-      "count": 0,
-      "description": "You see a small figurine of a red dragon on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "wand",
-      "level": 18,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "figurine red dragon",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a figurine of a red dragon",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        54,
-        10,
-        10,
-        "mass invis",
-        0
-      ],
-      "vnum": 10436,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 17600,
-      "count": 0,
-      "description": "You see a small figurine of a white dragon on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "wand",
-      "level": 23,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "figurine white dragon",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a figurine of a white dragon",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        54,
-        10,
-        10,
-        "acid blast",
-        0
-      ],
-      "vnum": 10437,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 37800,
-      "count": 0,
-      "description": "You see a small figurine of a green dragon on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "wand",
-      "level": 31,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "figurine green dragon",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a figurine of a green dragon",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        54,
-        10,
-        10,
-        "gas breath",
-        0
-      ],
-      "vnum": 10438,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1840,
-      "count": 0,
-      "description": "You see a small figurine of a blue dragon on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "wand",
-      "level": 4,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "figurine blue dragon",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a figurine of a blue dragon",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        54,
-        10,
-        10,
-        "faerie fire",
-        0
-      ],
-      "vnum": 10439,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 16,
-            "location": 5,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 8500,
-      "count": 0,
-      "description": "You see a Geiger counter here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "wand",
-      "level": 16,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "geiger counter",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a geiger counter",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        52,
-        10,
-        10,
-        "remove curse",
-        0
-      ],
-      "vnum": 10440,
-      "was_in_room": null,
-      "weight": 20,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 12,
-            "modifier": -20,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 18,
-            "modifier": 4,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 19,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 6700,
-      "count": 0,
-      "description": "You see a photon-displacement matrix on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "hum",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 45,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "photon displacement matrix",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a photon-displacement matrix",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "axe",
-        15,
-        2,
-        6,
-        0
-      ],
-      "vnum": 10441,
-      "was_in_room": null,
-      "weight": 70,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 18,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 13700,
-      "count": 0,
-      "description": "You see a black jumpsuit on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 45,
-      "long_descr": "",
-      "material": "A\noldstyle",
-      "name": "black jumpsuit",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a black jumpsuit",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        12,
-        12,
-        12,
-        8,
-        0
-      ],
-      "vnum": 10442,
-      "was_in_room": null,
-      "weight": 40,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1520,
-      "count": 0,
-      "description": "You see an antacid pill here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "pill",
-      "level": 14,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "antacid pill",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an antacid pill",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        54,
-        "pass door",
-        "refresh",
-        "",
-        ""
-      ],
-      "vnum": 10443,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 32,
-            "location": 19,
-            "modifier": 3,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 2900,
-      "count": 0,
-      "description": "The severed claws of a sub-demon lie here, twitching.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 32,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "manes claws",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a manes' claws",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "dagger",
-        1,
-        30,
-        5,
-        0
-      ],
-      "vnum": 10444,
-      "was_in_room": null,
-      "weight": 40,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 47,
-            "location": 17,
-            "modifier": -5,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 47,
-            "location": 19,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 6400,
-      "count": 0,
-      "description": "A welding torch sits on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 47,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "welding torch",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a welding torch",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "mace",
-        5,
-        8,
-        38,
-        0
-      ],
-      "vnum": 10445,
-      "was_in_room": null,
-      "weight": 70,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 43,
-            "location": 3,
-            "modifier": -1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 43,
-            "location": 19,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 6100,
-      "count": 0,
-      "description": "A blond wig lies on the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "head"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 43,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "blond wig",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a blond wig",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        12,
-        12,
-        12,
-        0,
-        0
-      ],
-      "vnum": 10446,
-      "was_in_room": null,
-      "weight": 20,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 12,
-            "modifier": 30,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 20,
-            "modifier": -4,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 13700,
-      "count": 0,
-      "description": "You see a yellow jumpsuit with a nuclear-warning symbol.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 45,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "yellow jumpsuit nuclear symbol",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a yellow jumpsuit",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        6,
-        6,
-        6,
-        12,
-        0
-      ],
-      "vnum": 10447,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 18,
-            "modifier": 2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 45,
-            "location": 19,
-            "modifier": 3,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 6400,
-      "count": 0,
-      "description": "You see a nasty-looking cleaver stuck in the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 45,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "cleaver",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a cleaver",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "axe",
-        7,
-        5,
-        21,
-        0
-      ],
-      "vnum": 10448,
-      "was_in_room": null,
-      "weight": 60,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 5000,
-      "count": 0,
-      "description": "A flaming red gem lies on the ground.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The fire opal is a nicely-polished round gem, with orange, gold, and red\nmixed together like the heart of flame.  You can almost feel the hellfire\nfrom whence it came.\n",
-            "keyword": "fire opal gem"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "no_locate"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "warp_stone",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "fire opal gem",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a precious fire opal",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 10449,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Hell",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 10000,
-      "count": 0,
-      "description": "An evil black gem rests here, hoping to seduce you with its evil.",
-      "enchanted": false,
-      "extra_descr": [
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The hellstones are mined from the deepest pits of Hell at the cost of the\nblood, sweat, and pain of hundreds of damned souls.  You feel vaguely ill\nas you gaze into its lustrous black heart.\n",
-            "keyword": "hellstone hell stone"
-          }
-        }
-      ],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "evil",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "no_locate"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "warp_stone",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "hellstone hell stone",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a hellstone",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 10450,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  }
+ {
+  "vnum": 10401,
+  "name": "wicked trident two-handed",
+  "short_descr": "a wicked-looking trident",
+  "description": "A wicked-looking trident is stuck into the ground.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 4, 10, 2, 32],
+  "level": 45,
+  "weight": 70,
+  "cost": 3100,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 10402,
+  "name": "black leather whip",
+  "short_descr": "a black leather whip",
+  "description": "A black leather whip lies on the ground.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "evil", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 5, 6, 4, 0],
+  "level": 35,
+  "weight": 70,
+  "cost": 2100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 10403,
+  "name": "hickey maker",
+  "short_descr": "a hickey maker",
+  "description": "A hickey maker lies on the ground, making a soft sucking sound.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 3, 10, 12, 0],
+  "level": 37,
+  "weight": 70,
+  "cost": 6300,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 37
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 37
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 37
+   }
+  ]
+ },
+ {
+  "vnum": 10404,
+  "name": "sword farslayer two-handed",
+  "short_descr": "a black-hilted sword called \"Farslayer\"",
+  "description": "A black-hilted sword with engravings on the blade lies here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "invis", "magic", "no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 4, 11, 32],
+  "level": 50,
+  "weight": 70,
+  "cost": 15300,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sword",
+    "description": "The blade of the sword is a full meter long and straight as an arrow, with\nlightly-fluted sides.  Both edges are keened down to perfect lines, invisibly\nsharp.  Perfection like this could have only been forged by a god.  The black\nhilt is contrasted only by the faint symbol of a white arrow.\nUpon the blade is engraved a poem:\n\n                      Farslayer howls across the world\n                      For thy heart, for thy heart, who hast wronged me!\n                      Vengeance is his who casts the blade\n                      Yet he will in the end no triumph see.\n\n"
+   }
+  ]
+ },
+ {
+  "vnum": 10405,
+  "name": "angel's skull",
+  "short_descr": "the angel's skull",
+  "description": "An angel's skull lies here on the ground.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [12, 12, 12, 12, 0],
+  "level": 45,
+  "weight": 40,
+  "cost": 6900
+ },
+ {
+  "vnum": 10406,
+  "name": "rotting flesh",
+  "short_descr": "some rotting flesh",
+  "description": "Some rotting flesh lies here in a pile.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [8, 8, 8, 0, 0],
+  "level": 25,
+  "weight": 30,
+  "cost": 3900
+ },
+ {
+  "vnum": 10407,
+  "name": "sword vorpal blade two-handed",
+  "short_descr": "the Vorpal Blade",
+  "description": "A magnificently crafted blade lies here, humming softly.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 3, 10, 1, 32],
+  "level": 33,
+  "weight": 60,
+  "cost": 4800,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 33
+   }
+  ]
+ },
+ {
+  "vnum": 10408,
+  "name": "flaming claw",
+  "short_descr": "a flaming claw",
+  "description": "A flaming claw lies here, burning brightly.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 5, 5, 1],
+  "level": 46,
+  "weight": 40,
+  "cost": 9400,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 46
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "vnum": 10409,
+  "name": "demonskin",
+  "short_descr": "a demonskin",
+  "description": "A black, scaley pile of demonskin lies here.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [10, 10, 10, 5, 0],
+  "level": 35,
+  "weight": 40,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 10410,
+  "name": "demon teeth",
+  "short_descr": "demon teeth",
+  "description": "A bunch of very sharp, slimey teeth lie here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 4, 10, 0],
+  "level": 36,
+  "weight": 10,
+  "cost": 7600,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 36
+   }
+  ]
+ },
+ {
+  "vnum": 10411,
+  "name": "burning flesh",
+  "short_descr": "some burning flesh",
+  "description": "A pile of burning flesh lies here.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [10, 10, 10, 0, 0],
+  "level": 35,
+  "weight": 50,
+  "cost": 3300
+ },
+ {
+  "vnum": 10412,
+  "name": "rivet gun",
+  "short_descr": "a rivet gun",
+  "description": "A rivet gun loaded with hot rivets lies here.",
+  "material": "oldstyle",
+  "item_type": "staff",
+  "wear_flags": ["take", "hold"],
+  "value": [46, 10, 10, "general purpose", 0],
+  "level": 17,
+  "weight": 70,
+  "cost": 74600
+ },
+ {
+  "vnum": 10413,
+  "name": "circular saw",
+  "short_descr": "a circular saw",
+  "description": "A circular saw lies here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 6, 6, 1, 0],
+  "level": 43,
+  "weight": 70,
+  "cost": 7300,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 43
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 43
+   }
+  ]
+ },
+ {
+  "vnum": 10414,
+  "name": "box matches",
+  "short_descr": "a box of matches",
+  "description": "A box of matches lies here, ready to light something.",
+  "material": "oldstyle",
+  "item_type": "staff",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [48, 10, 10, "sleep", 0],
+  "level": 9,
+  "weight": 20,
+  "cost": 5000
+ },
+ {
+  "vnum": 10415,
+  "name": "bloody black talon",
+  "short_descr": "a bloody black talon",
+  "description": "A severed bloody, black talon lies here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 4, 10, 5, 4],
+  "level": 46,
+  "weight": 60,
+  "cost": 5400,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "vnum": 10416,
+  "name": "jar of blood",
+  "short_descr": "jar of blood",
+  "description": "A dark jar of blood lies here.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [50, "teleport", "remove curse", "refresh", ""],
+  "level": 11,
+  "weight": 10,
+  "cost": 1170
+ },
+ {
+  "vnum": 10417,
+  "name": "hell hound teeth",
+  "short_descr": "hell hound teeth",
+  "description": "The bloody teeth of a hell hound sit here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 6, 6, 10, 1],
+  "level": 43,
+  "weight": 20,
+  "cost": 7500,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 43
+   }
+  ]
+ },
+ {
+  "vnum": 10418,
+  "name": "icy bottle",
+  "short_descr": "an icy bottle",
+  "description": "An icy bottle sits on the floor.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [47, "", "create spring", "faerie fog", ""],
+  "level": 8,
+  "weight": 10,
+  "cost": 970
+ },
+ {
+  "vnum": 10419,
+  "name": "ice spear two-handed",
+  "short_descr": "an ice spear",
+  "description": "A spear made out of ice lies here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 6, 7, 11, 34],
+  "level": 48,
+  "weight": 50,
+  "cost": 1330
+ },
+ {
+  "vnum": 10420,
+  "name": "large meat hook two-handed",
+  "short_descr": "a large meat hook",
+  "description": "A large meat hook is stuck into the ground.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 9, 4, 2, 34],
+  "level": 47,
+  "weight": 30,
+  "cost": 2400,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 47
+   }
+  ]
+ },
+ {
+  "vnum": 10421,
+  "name": "meat",
+  "short_descr": "some meat",
+  "description": "A chunk of meat lies here.",
+  "material": "oldstyle",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [30, 30, 0, 0, 0],
+  "level": 0,
+  "weight": 20,
+  "cost": 20
+ },
+ {
+  "vnum": 10422,
+  "name": "blueprint",
+  "short_descr": "the blueprint",
+  "description": "A construction blueprint lies on the ground.",
+  "material": "oldstyle",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [31, 31, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 100
+ },
+ {
+  "vnum": 10423,
+  "name": "electric eraser",
+  "short_descr": "an electric eraser",
+  "description": "A electric eraser lies on the ground, waiting for an erasermate.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 10, 9, 0],
+  "level": 44,
+  "weight": 10,
+  "cost": 3400,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": -1,
+    "level": 44
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 44
+   }
+  ]
+ },
+ {
+  "vnum": 10424,
+  "name": "spectacles",
+  "short_descr": "spectacles",
+  "description": "A set of spectacles lies here on the ground. Don't step on them.",
+  "material": "oldstyle",
+  "item_type": "clothing",
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 17,
+  "weight": 10,
+  "cost": 5500,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 17
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 10425,
+  "name": "unholy symbol",
+  "short_descr": "an unholy symbol",
+  "description": "A sinister-looking symbol of evil lies here smoldering.",
+  "material": "oldstyle",
+  "item_type": "wand",
+  "wear_flags": ["take", "hold"],
+  "value": [53, 10, 10, "cure poison", 0],
+  "level": 12,
+  "weight": 20,
+  "cost": 5300
+ },
+ {
+  "vnum": 10426,
+  "name": "unholy robes pile cloth",
+  "short_descr": "unholy robes",
+  "description": "A stinking pile of cloth lies here.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good"],
+  "wear_flags": ["take", "about"],
+  "value": [12, 12, 12, 8, 0],
+  "level": 47,
+  "weight": 40,
+  "cost": 18300,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 75,
+    "level": 47
+   }
+  ]
+ },
+ {
+  "vnum": 10427,
+  "name": "sharp teeth lawyer",
+  "short_descr": "the sharp teeth of a lawyer",
+  "description": "A set of sharp, evil-looking teeth lie here. Probably a lawyer's.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 12, 3, 0, 4],
+  "level": 50,
+  "weight": 20,
+  "cost": 11800,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 10428,
+  "name": "golden ring",
+  "short_descr": "a golden ring",
+  "description": "A golden ring lies on the ground.",
+  "material": "oldstyle",
+  "item_type": "jewelry",
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 31,
+  "weight": 10,
+  "cost": 2900,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 31
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 31
+   }
+  ]
+ },
+ {
+  "vnum": 10429,
+  "name": "engagement ring",
+  "short_descr": "an engagement ring",
+  "description": "An engagement ring lies here.",
+  "material": "oldstyle",
+  "item_type": "jewelry",
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 33,
+  "weight": 10,
+  "cost": 2700,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": -1,
+    "level": 33
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 33
+   }
+  ]
+ },
+ {
+  "vnum": 10430,
+  "name": "prenuptual agreement",
+  "short_descr": "a prenuptual agreement",
+  "description": "A prenuptual agreement lies here.",
+  "material": "oldstyle",
+  "item_type": "scroll",
+  "wear_flags": ["take"],
+  "value": [51, "cure blindness", "detect evil", "shield", ""],
+  "level": 11,
+  "weight": 10,
+  "cost": 2400
+ },
+ {
+  "vnum": 10431,
+  "name": "ionic torque wrench",
+  "short_descr": "an ionic torque wrench",
+  "description": "You see an ionic torque wrench on the ground.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 8, 7, 0],
+  "level": 49,
+  "weight": 30,
+  "cost": 6500,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 49
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 49
+   }
+  ]
+ },
+ {
+  "vnum": 10432,
+  "name": "figurine horse",
+  "short_descr": "a figurine of a horse",
+  "description": "You see a small figurine of a horse on the ground.",
+  "material": "oldstyle",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 45,
+  "weight": 30,
+  "cost": 11800,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 75,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 10433,
+  "name": "figurine winged horse pegasus",
+  "short_descr": "a figurine of a winged horse",
+  "description": "You see a small figurine of a winged horse on the ground.",
+  "material": "oldstyle",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [54, 50, 50, "summon", 0],
+  "level": 19,
+  "weight": 30,
+  "cost": 16600
+ },
+ {
+  "vnum": 10434,
+  "name": "figurine dark horse nightmare",
+  "short_descr": "a figurine of a nightmare",
+  "description": "You see a small figurine of a dark horse on the ground.",
+  "material": "oldstyle",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [54, 50, 50, "teleport", 0],
+  "level": 19,
+  "weight": 30,
+  "cost": 18900
+ },
+ {
+  "vnum": 10435,
+  "name": "figurine black dragon",
+  "short_descr": "a figurine of a black dragon",
+  "description": "You see a small figurine of a black dragon on the ground.",
+  "material": "oldstyle",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [54, 10, 10, "weaken", 0],
+  "level": 10,
+  "weight": 30,
+  "cost": 3900
+ },
+ {
+  "vnum": 10436,
+  "name": "figurine red dragon",
+  "short_descr": "a figurine of a red dragon",
+  "description": "You see a small figurine of a red dragon on the ground.",
+  "material": "oldstyle",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [54, 10, 10, "mass invis", 0],
+  "level": 18,
+  "weight": 30,
+  "cost": 11000
+ },
+ {
+  "vnum": 10437,
+  "name": "figurine white dragon",
+  "short_descr": "a figurine of a white dragon",
+  "description": "You see a small figurine of a white dragon on the ground.",
+  "material": "oldstyle",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [54, 10, 10, "acid blast", 0],
+  "level": 23,
+  "weight": 30,
+  "cost": 17600
+ },
+ {
+  "vnum": 10438,
+  "name": "figurine green dragon",
+  "short_descr": "a figurine of a green dragon",
+  "description": "You see a small figurine of a green dragon on the ground.",
+  "material": "oldstyle",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [54, 10, 10, "gas breath", 0],
+  "level": 31,
+  "weight": 30,
+  "cost": 37800
+ },
+ {
+  "vnum": 10439,
+  "name": "figurine blue dragon",
+  "short_descr": "a figurine of a blue dragon",
+  "description": "You see a small figurine of a blue dragon on the ground.",
+  "material": "oldstyle",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [54, 10, 10, "faerie fire", 0],
+  "level": 4,
+  "weight": 30,
+  "cost": 1840
+ },
+ {
+  "vnum": 10440,
+  "name": "geiger counter",
+  "short_descr": "a geiger counter",
+  "description": "You see a Geiger counter here.",
+  "material": "oldstyle",
+  "item_type": "wand",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [52, 10, 10, "remove curse", 0],
+  "level": 16,
+  "weight": 20,
+  "cost": 8500,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 10441,
+  "name": "photon displacement matrix",
+  "short_descr": "a photon-displacement matrix",
+  "description": "You see a photon-displacement matrix on the ground.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 15, 2, 6, 0],
+  "level": 45,
+  "weight": 70,
+  "cost": 6700,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": -20,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 10442,
+  "name": "black jumpsuit",
+  "short_descr": "a black jumpsuit",
+  "description": "You see a black jumpsuit on the ground.",
+  "material": "A\noldstyle",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "body"],
+  "value": [12, 12, 12, 8, 0],
+  "level": 45,
+  "weight": 40,
+  "cost": 13700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 10443,
+  "name": "antacid pill",
+  "short_descr": "an antacid pill",
+  "description": "You see an antacid pill here.",
+  "material": "oldstyle",
+  "item_type": "pill",
+  "wear_flags": ["take"],
+  "value": [54, "pass door", "refresh", "", ""],
+  "level": 14,
+  "weight": 10,
+  "cost": 1520
+ },
+ {
+  "vnum": 10444,
+  "name": "manes claws",
+  "short_descr": "a manes' claws",
+  "description": "The severed claws of a sub-demon lie here, twitching.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 1, 30, 5, 0],
+  "level": 32,
+  "weight": 40,
+  "cost": 2900,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 32
+   }
+  ]
+ },
+ {
+  "vnum": 10445,
+  "name": "welding torch",
+  "short_descr": "a welding torch",
+  "description": "A welding torch sits on the ground.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 8, 38, 0],
+  "level": 47,
+  "weight": 70,
+  "cost": 6400,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 47
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 47
+   }
+  ]
+ },
+ {
+  "vnum": 10446,
+  "name": "blond wig",
+  "short_descr": "a blond wig",
+  "description": "A blond wig lies on the ground.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [12, 12, 12, 0, 0],
+  "level": 43,
+  "weight": 20,
+  "cost": 6100,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": -1,
+    "level": 43
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 43
+   }
+  ]
+ },
+ {
+  "vnum": 10447,
+  "name": "yellow jumpsuit nuclear symbol",
+  "short_descr": "a yellow jumpsuit",
+  "description": "You see a yellow jumpsuit with a nuclear-warning symbol.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [6, 6, 6, 12, 0],
+  "level": 45,
+  "weight": 30,
+  "cost": 13700,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 45
+   },
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 10448,
+  "name": "cleaver",
+  "short_descr": "a cleaver",
+  "description": "You see a nasty-looking cleaver stuck in the ground.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 5, 21, 0],
+  "level": 45,
+  "weight": 60,
+  "cost": 6400,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 10449,
+  "name": "fire opal gem",
+  "short_descr": "a precious fire opal",
+  "description": "A flaming red gem lies on the ground.",
+  "material": "oldstyle",
+  "item_type": "warp_stone",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 5000,
+  "extra_descr": [
+   {
+    "keyword": "fire opal gem",
+    "description": "The fire opal is a nicely-polished round gem, with orange, gold, and red\nmixed together like the heart of flame.  You can almost feel the hellfire\nfrom whence it came.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 10450,
+  "name": "hellstone hell stone",
+  "short_descr": "a hellstone",
+  "description": "An evil black gem rests here, hoping to seduce you with its evil.",
+  "material": "oldstyle",
+  "item_type": "warp_stone",
+  "extra_flags": ["evil", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 10000,
+  "extra_descr": [
+   {
+    "keyword": "hellstone hell stone",
+    "description": "The hellstones are mined from the deepest pits of Hell at the cost of the\nblood, sweat, and pain of hundreds of damned souls.  You feel vaguely ill\nas you gaze into its lustrous black heart.\n"
+   }
+  ]
+ }
 ]

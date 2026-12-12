@@ -84,8 +84,8 @@ def test_a_dead_mobs_inventory_flagged_object_is_destroyed(monkeypatch):
 
 # --- The area data: what db2.c load_mobiles / load_objects and db.c
 # load_rooms leave in memory. The JSON areas came from an old .are loader
-# that broke these rules; tools/stock_audit/fix_area_data.py rewrote the
-# fields from the stock files (tools/stock_audit/audit_areas.py lists
+# that broke these rules; the fields were rewritten from the stock files
+# (tools/stock_audit/audit_areas.py lists
 # every mismatch class). Each expected value cites its stock area line.
 
 WIZARD = 3000  # midgaard.are: "ABV D 900 0", AC "-15 -15 -15 -15", level 23

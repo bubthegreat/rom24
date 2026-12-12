@@ -17,6 +17,7 @@ from rom24 import environment
 from rom24 import game_utils
 from rom24 import inventory
 from rom24 import type_bypass
+from rom24 import sections
 from rom24 import settings
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag
 
@@ -43,6 +44,7 @@ class Room(
     name: str
     description: str
     owner: str
+    packs: dict[str, Any]  # each pack's section (rom24.sections)
     room_flags: int  # RoomFlag bits; a number, as `set room` takes and rstat prints any (-1)
     sector_type: int
     heal_rate: int
@@ -65,6 +67,7 @@ class Room(
         self.description = ""
         self.owner = ""
         self.room_flags = 0
+        self.packs = sections.read("room", {})
         self.available_light = 0
         self.sector_type = 0
         self.heal_rate = 100
