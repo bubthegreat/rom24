@@ -242,6 +242,16 @@ def _plan(batches: dict[str, _Batch], changing: set[str]) -> _Layers:
     return plan
 
 
+def overrides() -> list[str]:
+    """Each thing that lies over another's, as the load report tells it."""
+    return [
+        "%s %r: %s" % (kind.name, key, " over ".join(layer.source for layer in reversed(layers)))
+        for kind in _kinds
+        for key, layers in kind._layers.items()
+        if len(layers) > 1
+    ]
+
+
 def sources() -> dict[str, dict[str, int]]:
     """Each file that registered something, with how many of each kind."""
     found: dict[str, dict[str, int]] = {}

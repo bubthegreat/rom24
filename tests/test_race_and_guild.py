@@ -8,7 +8,7 @@ import pytest
 
 from helpers import make_pc
 
-from rom24 import const, game_utils, merc, packs, registry, settings
+from rom24 import const, game_utils, loading, merc, packs, registry, settings
 from rom24.database.read import read_tables
 from rom24.flags import AffectFlag
 
@@ -147,7 +147,7 @@ def test_a_class_file_that_failed_does_not_stop_the_boot(lich_pack, caplog, disc
     with open(os.path.join(lich_pack[1], "races", "lich.py"), "w") as fp:
         fp.write("import nothing_of_that_name\n")
     registry.unload("zzlich/races/lich.py")
-    packs.failed.clear()
+    loading.start()
     packs.load_code(os.path.join(lich_pack[1], "races"), "zzlich/races")
     try:
         read_tables.read_tables(locs=lich_pack)
@@ -155,7 +155,7 @@ def test_a_class_file_that_failed_does_not_stop_the_boot(lich_pack, caplog, disc
         assert "race_table.json: row 'testlich' left out" in caplog.text
         assert len(discord.drain()) == 1
     finally:
-        packs.failed.clear()
+        loading.start()
 
 
 def test_a_playable_race_needs_a_playable_class(lich_pack):

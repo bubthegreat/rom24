@@ -78,5 +78,5 @@ def test_an_area_tells_once_of_each_special_no_code_has(booted_world, tmp_path, 
         (folder / (name + ".json")).write_text(json.dumps(rows))
     area_loader_json.load_area(str(folder))
     told = [record.getMessage() for record in caplog.records if "spec_" in record.getMessage()]
-    assert told == ["Area zzspecland: no loaded code has special procedure 'spec_gone' (mobs 99001, 99002)."]
+    assert told == ["area zzspecland: no loaded code has special procedure 'spec_gone' (mobs 99001, 99002)"]
     assert instance.npc_templates[99001].spec_fun == "spec_gone"

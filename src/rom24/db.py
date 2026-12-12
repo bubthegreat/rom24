@@ -21,6 +21,7 @@ from rom24 import instance
 from rom24 import ban
 from rom24 import music
 from rom24 import notes
+from rom24 import loading
 from rom24 import player_files
 from rom24 import stock_rng
 from rom24.flags import ActFlag, ExitFlag, ExtraFlag, RoomFlag, WizFlag
@@ -91,6 +92,7 @@ def boot_db() -> None:
     logger.info("    Loaded %d Help files", len(merc.help_list))
     logger.info("    Loaded %d Socials", len(merc.social_list))
     logger.info("-----------------------------------------")
+    logger.info("%s", loading.report.text())
 
 
 def init_instance() -> None:

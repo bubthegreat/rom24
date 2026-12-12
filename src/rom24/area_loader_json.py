@@ -12,7 +12,7 @@ import logging
 import os
 from typing import TYPE_CHECKING
 
-from rom24 import area_files, instance, merc, object_creator, packs, registry, sections, settings, special
+from rom24 import area_files, boundary, instance, loading, merc, object_creator, packs, registry, sections, settings, special
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -29,8 +29,13 @@ def _area_dirs(areas_dir: str) -> list[str]:
     for name in sorted(os.listdir(areas_dir)):
         path = os.path.join(areas_dir, name, "area.json")
         if name != "_global" and os.path.isfile(path):
-            (row,) = area_files.load(path, area_files.AreaRow)
-            dirs[os.path.join(areas_dir, name)] = row.index
+            try:
+                (row,) = area_files.load(path, area_files.AreaRow)
+            except area_files.AreaFileError:
+                index = 0  # load_area tells what is wrong
+            else:
+                index = row.index
+            dirs[os.path.join(areas_dir, name)] = index
     return sorted(dirs, key=dirs.__getitem__)
 
 
@@ -127,6 +132,34 @@ def unload_code(owner: str) -> None:
     registry.change([], gone=[source for source in registry.sources() if source.startswith(owner + "/")])
 
 
+def _check_vnums(
+    folder: str,
+    name: str,
+    rooms: list[area_files.RoomRow],
+    mobs: list[area_files.MobRow],
+    objects: list[area_files.ObjectRow],
+) -> None:
+    """Stock db.c stops at "vnum %d duplicated" (load_rooms, load_mobiles,
+    load_objects)."""
+    told: list[str] = []
+    if name in instance.area_templates:
+        told.append("another area has the name %r" % name)
+    for file, rows, templates in (
+        ("rooms", rooms, instance.room_templates),
+        ("mobiles", mobs, instance.npc_templates),
+        ("objects", objects, instance.item_templates),
+    ):
+        seen: set[int] = set()
+        for row in rows:
+            if row.vnum in templates:
+                told.append("%s.json: vnum %d is in area %r already" % (file, row.vnum, templates[row.vnum].area))
+            elif row.vnum in seen:
+                told.append("%s.json: vnum %d twice" % (file, row.vnum))
+            seen.add(row.vnum)
+    if told:
+        raise area_files.AreaFileError("bad area %s: %s" % (folder, "\n".join(told)))
+
+
 def load_area(folder: str, owner: str | None = None) -> Area:
     """Load one area folder: its code (a section it adds checks its rows), then
     its rows. Every file is checked before the first thing is made, so an area
@@ -150,6 +183,7 @@ def load_area(folder: str, owner: str | None = None) -> Area:
         objects = rows("objects", area_files.ObjectRow)
         resets = rows("resets", area_files.ResetRow)
         shops = rows("shops", area_files.ShopRow)
+        _check_vnums(folder, area.name, rooms, mobs, objects)
     except area_files.AreaFileError:
         unload_code(owner)
         raise
@@ -166,11 +200,9 @@ def load_area(folder: str, owner: str | None = None) -> Area:
         instance.npc_templates[mob_row.vnum] = _mob(mob_row, template.name)
     for name in dict.fromkeys(row.spec_fun for row in mobs):
         if name and name not in special.spec_table:  # its mobs act without one
-            logger.error(
-                "Area %s: no loaded code has special procedure %r (mobs %s).",
-                template.name,
-                name,
-                ", ".join(str(row.vnum) for row in mobs if row.spec_fun == name),
+            loading.missing(
+                "area %s: no loaded code has special procedure %r (mobs %s)"
+                % (template.name, name, ", ".join(str(row.vnum) for row in mobs if row.spec_fun == name))
             )
     for object_row in objects:
         instance.item_templates[object_row.vnum] = _object(object_row, template.name)
@@ -196,12 +228,30 @@ def area_roots() -> dict[str, str]:
     return roots
 
 
+# Where the engine itself puts characters.
+_NEEDED = (merc.ROOM_VNUM_LIMBO, merc.ROOM_VNUM_TEMPLE, merc.ROOM_VNUM_SCHOOL)
+
+
 def load_areas_json() -> None:
+    """Load every area of the packs that are on. One that is wrong is left out
+    and reported; the world has a hole there."""
     roots = area_roots()
     for root, owner in roots.items():
         unload_code(owner)  # an area that is gone must leave nothing
+        loaded = 0
         for folder in _area_dirs(root):
-            load_area(folder, "%s/%s" % (owner, os.path.basename(folder)))
+            source = "%s/%s" % (owner, os.path.basename(folder))
+            try:
+                load_area(folder, source)
+                loaded += 1
+            except area_files.AreaFileError as exc:
+                loading.failed(source, folder, exc)
+                with boundary.guard("load_area %s" % source, trips=False):
+                    raise
+        loading.report.areas[owner.removesuffix("/areas")] = loaded
+    for vnum in _NEEDED:
+        if vnum not in instance.room_templates:
+            raise ValueError("no area that loaded has room %d, where the game puts characters" % vnum)
 
     # Stock db.c load_resets 792-808: each 'O', 'P', 'G' and 'E' reset adds
     # one to its object's reset_num (ostat's "Resets:").

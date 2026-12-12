@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 
-from rom24 import const, sections, settings
+from rom24 import const, interp, loading, sections, settings
 from rom24.database.tracker import tables
 
 if TYPE_CHECKING:
@@ -33,6 +33,7 @@ def _stage(locs: list[str], extn: str, live: bool, replaces: dict[str, set[str]]
     against its class: an earlier pack's row may not know a field of it.
     """
     staged: list[tuple[SaveToken, _Rows]] = []
+    overrides: list[str] = []
     for tok in tables:
         items: list[object] = []
         rows: dict[str | int, object] = {}
@@ -72,7 +73,7 @@ def _stage(locs: list[str], extn: str, live: bool, replaces: dict[str, set[str]]
                 elif k in rows and not override:
                     raise ValueError("Table '%s' key %r defined by both %s and %s" % (tok.name, k, paths[k], path))
                 elif override:
-                    logger.info("Table '%s' key %r overridden by %s", tok.name, k, path)
+                    overrides.append("%s %r: %s over %s" % (tok.name, k, path, paths[k]))
                 rows[k], paths[k] = v, path
         for k, path in paths.items():
             told = _check(tok, k, rows, path)
@@ -83,13 +84,12 @@ def _stage(locs: list[str], extn: str, live: bool, replaces: dict[str, set[str]]
                 "\n".join("bad table file %s: %s" % (path, "\n".join(wrong)) for path, wrong in mistakes.items() if wrong)
             )
         staged.append((tok, items if isinstance(tok.table, list) else rows))
+    loading.report.overrides = overrides
     return staged
 
 
 def _check(tok: SaveToken, key: str | int, rows: dict[str | int, object], path: str) -> list[str]:
     """Turn a row into its class, in place. Returns what is wrong with it."""
-    from rom24 import packs
-
     row = rows[key]
     if tok.row is None:
         return []
@@ -105,7 +105,7 @@ def _check(tok: SaveToken, key: str | int, rows: dict[str | int, object], path: 
     except ValidationError as exc:
         told = ["row %r%s" % (key, sections.mistake(error)) for error in exc.errors()]
         folder = os.path.dirname(path) + os.sep
-        if tok.pick and any(file.startswith(folder) for file in packs.failed):
+        if tok.pick and any(file.startswith(folder) for file, _error in loading.report.failed.values()):
             # The file with this row's class did not load, so nothing knows
             # its extra fields. That is reported; the game goes on without it.
             logger.error("%s: row %r left out, because a file of its pack failed: %s", path, key, "\n".join(told))
@@ -116,7 +116,7 @@ def _check(tok: SaveToken, key: str | int, rows: dict[str | int, object], path: 
 
 
 def read_tables(listener: Living | None = None, locs: list[str] | None = None, extn: str = settings.DATA_EXTN) -> None:
-    from rom24 import interp, packs
+    from rom24 import packs
 
     replaces: dict[str, set[str]] = {}
     if locs is None:
@@ -165,7 +165,13 @@ def read_tables(listener: Living | None = None, locs: list[str] | None = None, e
     for kind, table in ((const.RACES, const.race_table), (const.GUILDS, const.guild_table)):
         for name in kind.table:
             if name not in table:
-                logger.error("%s has a class for %s %r, but no table has that row.", kind.source(name), kind.name, name)
+                loading.missing("%s has a class for %s %r, but no table has that row" % (kind.source(name), kind.name, name))
+    for order, there, what in (
+        (interp.command_order, interp.cmd_table, "command"), (const.skill_order, const.skill_table, "skill"),
+    ):
+        for name in order:
+            if name not in there:
+                loading.missing("the %s order names %r, but no pack has it" % (what, name))
 
 
 def _set_order(order: dict[str, int], new: dict[str, int] | None) -> None:

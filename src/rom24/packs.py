@@ -22,8 +22,6 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-failed: set[str] = set()  # the path of each code file that did not load
-
 # Schema for a pack.json manifest. Extra keys are allowed (forward-compatible).
 MANIFEST_SCHEMA = {
     "type": "object",
@@ -206,6 +204,8 @@ def load_code(directory: str, owner: str) -> None:
     A flag clash (``flags.FlagError``) is not contained: the game must not
     start with wrong flag bits, because it would save them.
     """
+    from rom24 import loading  # it imports hooks, and so the engine's circle
+
     for fname in sorted(os.listdir(directory)):
         if not fname.endswith(".py") or fname.startswith("_"):
             continue
@@ -216,8 +216,8 @@ def load_code(directory: str, owner: str) -> None:
                 registry.load(os.path.join(directory, fname), source)
             except flags.FlagError as exc:
                 clash = exc
-            except Exception:
-                failed.add(os.path.join(directory, fname))
+            except Exception as exc:
+                loading.failed(source, os.path.join(directory, fname), exc)
                 raise
         if clash is not None:
             raise clash
@@ -227,9 +227,14 @@ def load_pack_code(packs_root: str | None = None) -> None:
     """Load the code of each pack that is on (with ``packs_root``, of each pack
     in that folder): the folders its ``code_dirs`` names."""
     # The engine modules import each other in a circle. Entered here, they
-    # load in an order that works, before any pack file enters elsewhere.
+    # load in an order that works, before any pack file enters elsewhere. And
+    # lifecycle registers the engine's own listeners: first imported by a pack
+    # file, they would count as that file's.
     importlib.import_module("rom24.handler_ch")
-    failed.clear()
+    importlib.import_module("rom24.lifecycle")
+    from rom24 import loading
+
+    loading.start()
     for pack in resolve_load_order(discover_packs(packs_root)) if packs_root else active():
         for code_dir in pack.code_dirs:
             directory = os.path.join(pack.path, code_dir)
