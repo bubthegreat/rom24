@@ -1,0 +1,361 @@
+[
+ {
+  "command": "D",
+  "arg1": 3700,
+  "arg2": 2,
+  "arg3": 1
+ },
+ {
+  "command": "D",
+  "arg1": 3717,
+  "arg2": 1,
+  "arg3": 1
+ },
+ {
+  "command": "D",
+  "arg1": 3719,
+  "arg2": 1,
+  "arg3": 2
+ },
+ {
+  "command": "D",
+  "arg1": 3719,
+  "arg2": 3,
+  "arg3": 1
+ },
+ {
+  "command": "D",
+  "arg1": 3721,
+  "arg2": 0,
+  "arg3": 1
+ },
+ {
+  "command": "D",
+  "arg1": 3734,
+  "arg2": 5,
+  "arg3": 1
+ },
+ {
+  "command": "D",
+  "arg1": 3748,
+  "arg2": 4,
+  "arg3": 1
+ },
+ {
+  "command": "M",
+  "arg1": 3799,
+  "arg2": 1,
+  "arg3": 3700,
+  "arg4": 1
+ },
+ {
+  "command": "G",
+  "arg1": 3758,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3757,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3756,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3755,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3754,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3753,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3752,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3751,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3750,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3759,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3760,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "M",
+  "arg1": 3700,
+  "arg2": 1,
+  "arg3": 3701,
+  "arg4": 1
+ },
+ {
+  "command": "M",
+  "arg1": 3701,
+  "arg2": 1,
+  "arg3": 3710,
+  "arg4": 1
+ },
+ {
+  "command": "M",
+  "arg1": 3707,
+  "arg2": 1,
+  "arg3": 3712,
+  "arg4": 1
+ },
+ {
+  "command": "M",
+  "arg1": 3704,
+  "arg2": 1,
+  "arg3": 3713,
+  "arg4": 1
+ },
+ {
+  "command": "E",
+  "arg1": 3707,
+  "arg2": 0,
+  "arg3": 7
+ },
+ {
+  "command": "E",
+  "arg1": 3712,
+  "arg2": 0,
+  "arg3": 13
+ },
+ {
+  "command": "M",
+  "arg1": 3705,
+  "arg2": 1,
+  "arg3": 3714,
+  "arg4": 1
+ },
+ {
+  "command": "E",
+  "arg1": 3708,
+  "arg2": 0,
+  "arg3": 8
+ },
+ {
+  "command": "E",
+  "arg1": 3713,
+  "arg2": 0,
+  "arg3": 14
+ },
+ {
+  "command": "M",
+  "arg1": 3703,
+  "arg2": 1,
+  "arg3": 3715,
+  "arg4": 1
+ },
+ {
+  "command": "E",
+  "arg1": 3706,
+  "arg2": 0,
+  "arg3": 6
+ },
+ {
+  "command": "E",
+  "arg1": 3711,
+  "arg2": 0,
+  "arg3": 12
+ },
+ {
+  "command": "M",
+  "arg1": 3702,
+  "arg2": 1,
+  "arg3": 3716,
+  "arg4": 1
+ },
+ {
+  "command": "E",
+  "arg1": 3705,
+  "arg2": 0,
+  "arg3": 3
+ },
+ {
+  "command": "E",
+  "arg1": 3705,
+  "arg2": 0,
+  "arg3": 4
+ },
+ {
+  "command": "M",
+  "arg1": 3717,
+  "arg2": 1,
+  "arg3": 3718,
+  "arg4": 1
+ },
+ {
+  "command": "G",
+  "arg1": 3138,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 3031,
+  "arg2": 0,
+  "arg3": 0
+ },
+ {
+  "command": "M",
+  "arg1": 3706,
+  "arg2": 1,
+  "arg3": 3720,
+  "arg4": 1
+ },
+ {
+  "command": "E",
+  "arg1": 3709,
+  "arg2": 0,
+  "arg3": 9
+ },
+ {
+  "command": "E",
+  "arg1": 3710,
+  "arg2": 0,
+  "arg3": 10
+ },
+ {
+  "command": "E",
+  "arg1": 3714,
+  "arg2": 0,
+  "arg3": 17
+ },
+ {
+  "command": "E",
+  "arg1": 3713,
+  "arg2": 0,
+  "arg3": 14
+ },
+ {
+  "command": "M",
+  "arg1": 3720,
+  "arg2": 1,
+  "arg3": 3721,
+  "arg4": 1
+ },
+ {
+  "command": "E",
+  "arg1": 3715,
+  "arg2": 0,
+  "arg3": 17
+ },
+ {
+  "command": "M",
+  "arg1": 3708,
+  "arg2": 1,
+  "arg3": 3721,
+  "arg4": 1
+ },
+ {
+  "command": "M",
+  "arg1": 3713,
+  "arg2": 5,
+  "arg3": 3724,
+  "arg4": 5
+ },
+ {
+  "command": "M",
+  "arg1": 3712,
+  "arg2": 3,
+  "arg3": 3726,
+  "arg4": 3
+ },
+ {
+  "command": "M",
+  "arg1": 3709,
+  "arg2": 4,
+  "arg3": 3734,
+  "arg4": 4
+ },
+ {
+  "command": "M",
+  "arg1": 3710,
+  "arg2": 3,
+  "arg3": 3742,
+  "arg4": 3
+ },
+ {
+  "command": "M",
+  "arg1": 3711,
+  "arg2": 3,
+  "arg3": 3746,
+  "arg4": 3
+ },
+ {
+  "command": "M",
+  "arg1": 3059,
+  "arg2": 1,
+  "arg3": 3748,
+  "arg4": 1
+ },
+ {
+  "command": "M",
+  "arg1": 3714,
+  "arg2": 1,
+  "arg3": 3749,
+  "arg4": 1
+ },
+ {
+  "command": "M",
+  "arg1": 3715,
+  "arg2": 2,
+  "arg3": 3751,
+  "arg4": 2
+ },
+ {
+  "command": "M",
+  "arg1": 3716,
+  "arg2": 2,
+  "arg3": 3754,
+  "arg4": 2
+ },
+ {
+  "command": "M",
+  "arg1": 3718,
+  "arg2": 1,
+  "arg3": 3758,
+  "arg4": 1
+ },
+ {
+  "command": "M",
+  "arg1": 3719,
+  "arg2": 1,
+  "arg3": 3759,
+  "arg4": 1
+ }
+]

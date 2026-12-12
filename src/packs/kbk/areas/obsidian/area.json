@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": true
+  }
+ },
+ "name": "Obsidian Palace",
+ "credits": ".I.P} Dev     Obsidian Palace",
+ "file_name": "obsidian.are",
+ "index": 81,
+ "min_vnum": 28000,
+ "max_vnum": 28499
+}

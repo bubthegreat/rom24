@@ -17,9 +17,13 @@ LOOKING_GLASS = api.flag(api.AffectFlag, "looking_glass", 1 << 11)
 WATERBREATHING = api.flag(api.AffectFlag, "waterbreathing", api.AffectFlag.SWIM, override=True)
 CAMOUFLAGE = api.flag(api.AffectFlag, "camouflage", 1 << 30)
 
+# merc.h IMM_SLEEP, which is in no table of names: no mset sets it
+IMMUNE_TO_SLEEP = api.flag(api.ImmFlag, "sleep", 1 << 26, settable=False)
+
 # off_flags
 STATIC_TRACKING = api.flag(api.OffFlag, "static_tracking", 1 << 22)
 SPAM_MURDER = api.flag(api.OffFlag, "spam_murder", 1 << 23)
+UNDEAD_DRAIN = api.flag(api.OffFlag, "undead_drain", 1 << 25)
 ATTACK_EVIL = api.flag(api.OffFlag, "attack_evil", 1 << 26)
 ATTACK_GOOD = api.flag(api.OffFlag, "attack_good", 1 << 27)
 
@@ -30,10 +34,12 @@ CURRENT = api.flag(api.ExitFlag, "current", 1 << 14)
 
 # room_flags
 NO_NEWBIE = api.flag(api.RoomFlag, "no_newbie", 1 << 1)
+CABAL = api.flag(api.RoomFlag, "cabal", 1 << 4)
 NO_GATE = api.flag(api.RoomFlag, "no_gate", 1 << 20)
 CONSECRATED = api.flag(api.RoomFlag, "consecrated", 1 << 21)
 NO_SUMMON = api.flag(api.RoomFlag, "no_summon", 1 << 22)
 NO_CONSECRATE = api.flag(api.RoomFlag, "no_consecrate", 1 << 23)
+NO_ALARM = api.flag(api.RoomFlag, "no_alarm", 1 << 25)
 LOW_ONLY = api.flag(api.RoomFlag, "low_only", 1 << 27)
 NO_MAGIC = api.flag(api.RoomFlag, "no_magic", 1 << 28)
 

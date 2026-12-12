@@ -1,0 +1,1226 @@
+[
+ {
+  "vnum": 1,
+  "name": "coin silver gcash",
+  "short_descr": "a silver coin",
+  "description": "One miserable silver coin.",
+  "material": "silver",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 2,
+  "name": "coin gold gcash",
+  "short_descr": "a gold coin",
+  "description": "One valuable gold coin.",
+  "material": "gold",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 3,
+  "name": "coins gold gcash",
+  "short_descr": "%d gold coins",
+  "description": "A pile of gold coins.",
+  "material": "gold",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 4,
+  "name": "coins silver gcash",
+  "short_descr": "%d silver coins",
+  "description": "A pile of silver coins.",
+  "material": "silver",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 5,
+  "name": "coins silver gold gcash",
+  "short_descr": "%d silver coins and %d gold coins",
+  "description": "A pile of coins.",
+  "material": "gold",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 6,
+  "name": "korinth sword",
+  "short_descr": "the Korinth d'Verin",
+  "description": "The Korinth d'Verin lies here, pulsing with incredible power.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "no_drop", "bless", "anti_good", "anti_neutral", "no_remove", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 30, 60, 31, 24],
+  "level": 60,
+  "weight": 9,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 500,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 500,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 7,
+  "name": "potion return",
+  "short_descr": "a potion of return",
+  "description": "A potion of return lies here upon the ground.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [100, "power word kill", "", "", ""],
+  "level": 1,
+  "weight": 7,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "potion",
+    "description": "The label on the pill reads \"GUARANTEED TO SEND YOU TO YOUR TEMPLE\"\n"
+   },
+   {
+    "keyword": "return",
+    "description": "The label on the pill reads \"GUARANTEED TO SEND YOU TO YOUR TEMPLE\"\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 8,
+  "name": "belbol sword",
+  "short_descr": "the Belbol d`Elghinn",
+  "description": "The Belbol d`Elghinn lies here, pulsing with incredible power.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "no_drop", "bless", "anti_good", "anti_neutral", "no_remove", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 30, 60, 46, 24],
+  "level": 60,
+  "weight": 9,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 500,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 500,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["arcana"],
+    "progs": {
+     "fight": "fight_prog_golden_weapon"
+    }
+   }
+  },
+  "vnum": 9,
+  "name": "dragonweapon",
+  "short_descr": "a dragonweapon",
+  "description": "_",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "bless", "anti_evil", "anti_neutral", "rot_death"],
+  "wear_flags": ["take", "wield", "bit_22"],
+  "value": ["exotic", 1, 1, 18, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 10,
+  "name": "corpse",
+  "short_descr": "the corpse of %s",
+  "description": "The corpse of %s is lying here.",
+  "material": "food",
+  "item_type": "npc_corpse",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 1, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 11,
+  "name": "corpse pccorpse",
+  "short_descr": "the corpse of %s",
+  "description": "The corpse of %s is lying here.",
+  "material": "food",
+  "item_type": "pc_corpse",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 1, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 12,
+  "name": "head",
+  "short_descr": "the head of %s",
+  "description": "The severed head of %s is lying here.",
+  "material": "food",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 13,
+  "name": "heart",
+  "short_descr": "the heart of %s",
+  "description": "The bloodied, torn-out heart of %s is lying here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [16, 16, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 14,
+  "name": "arm",
+  "short_descr": "the arm of %s",
+  "description": "The disembodied arm of %s is lying here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [20, 20, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 15,
+  "name": "leg",
+  "short_descr": "the leg of %s",
+  "description": "The chopped-off leg of %s is lying here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [20, 20, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 16,
+  "name": "guts entrails intestines",
+  "short_descr": "a steaming pile of %s's intestines",
+  "description": "A steaming pile of %s's intestines are lying here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [5, 5, 0, 1, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 17,
+  "name": "brains brain",
+  "short_descr": "the brains of %s",
+  "description": "The splattered brains of %s are lying here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [10, 10, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 18,
+  "name": "pill return",
+  "short_descr": "a pill of return",
+  "description": "A potion of return lies here upon the ground.",
+  "material": "glass",
+  "item_type": "pill",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [100, "power word kill", "", "", ""],
+  "level": 1,
+  "weight": 7,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "return",
+    "description": "The label on the pill reads \"GUARANTEED TO SEND YOU TO YOUR TEMPLE\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 20,
+  "name": "mushroom",
+  "short_descr": "a Magic Mushroom",
+  "description": "A delicious magic mushroom is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [8, 8, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 21,
+  "name": "ball light",
+  "short_descr": "a bright ball of light",
+  "description": "A bright ball of light shimmers in the air.",
+  "material": "energy",
+  "item_type": "light",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 0,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "vnum": 22,
+  "name": "spring",
+  "short_descr": "a magical spring",
+  "description": "A magical spring flows from the ground here.",
+  "material": "liquid",
+  "item_type": "fountain",
+  "extra_flags": ["magic"],
+  "value": [100000, 100000, "water", 0, 0],
+  "level": 0,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "vnum": 23,
+  "name": "disc disk floating black",
+  "short_descr": "a floating disc",
+  "description": "A floating black disc hangs in the air.",
+  "material": "energy",
+  "item_type": "container",
+  "extra_flags": ["magic", "no_remove", "rot_death", "melt_drop", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 16, 0, 0, 0],
+  "level": 0,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "vnum": 24,
+  "name": "guitar fender jazzmaster",
+  "short_descr": "a Fender Jazzmaster with Marijuana inlays",
+  "description": "A beautifully crafted guitar lies here catching your eye.",
+  "material": "wood",
+  "item_type": "instrument",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 14,
+  "weight": 6,
+  "cost": 140,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 14
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 14
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 14
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 14
+   }
+  ]
+ },
+ {
+  "vnum": 25,
+  "name": "portal acidic shimmering",
+  "short_descr": "a shimmering acidic portal",
+  "description": "A shimmering portal composed of acidic secretion is erected here.",
+  "material": "magic",
+  "item_type": "portal",
+  "extra_flags": ["magic", "no_purge", "no_locate"],
+  "value": [1, 0, 0, 3, 0],
+  "level": 0,
+  "weight": 1,
+  "cost": 0
+ },
+ {
+  "vnum": 26,
+  "name": "death chair electric",
+  "short_descr": "the electric chair",
+  "description": "A menacing, crackling electric chair sits in the center of the room.",
+  "material": "steel",
+  "item_type": "furniture",
+  "value": [10, 5000, 144, 1000, 1000],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 27,
+  "name": "graelik throne",
+  "short_descr": "Graelik's throne",
+  "description": "Here is Graelik's throne, you would be well advised not to sit in it.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["dark", "evil", "magic", "no_purge", "burn_proof"],
+  "value": [1, 0, 16, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 20000
+ },
+ {
+  "vnum": 28,
+  "name": "potato hot",
+  "short_descr": "the hot potato",
+  "description": "A bright, yellow potato is here, it looks HOT!",
+  "material": "dirt",
+  "item_type": "trash",
+  "extra_flags": ["magic", "no_drop", "no_remove", "fixed"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 0,
+  "cost": 0
+ },
+ {
+  "vnum": 29,
+  "name": "ray gun",
+  "short_descr": "a standard issue ray gun",
+  "description": "A sophisticated looking piece of weaponry rests on the ground.",
+  "material": "energy",
+  "item_type": "wand",
+  "extra_flags": ["glow", "hum", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [55, 1, 1, "self immolation", 0],
+  "level": 55,
+  "weight": 5,
+  "cost": 900000
+ },
+ {
+  "vnum": 30,
+  "name": "dummy object",
+  "short_descr": "a dummy object",
+  "description": "Dummy object is used for loading non-existent objects",
+  "material": "leather",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["mage"]
+   }
+  },
+  "vnum": 31,
+  "name": "spear spine",
+  "short_descr": "the rigid spine of a fallen lich",
+  "description": "This is Mors weapon, give it back or face the wrath of Ormthrak.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 8, 7, 42, 36],
+  "level": 52,
+  "weight": 26,
+  "cost": 1000000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 52,
+    "where": 3,
+    "bitvector": 4096
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "spine",
+    "description": ""
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "affects": [
+     [28, -10]
+    ],
+    "progs": {
+     "fight": "fight_prog_tattoo_ormthrak",
+     "invoke": "invoke_prog_tattoo_ormthrak"
+    }
+   }
+  },
+  "vnum": 41,
+  "name": "tattoo ormthrak fist",
+  "short_descr": "a burning skeletal fist",
+  "description": "The symbol of the unholy and super awesome Ormthrak is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_remove", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "brand"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 60
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 3,
+    "bitvector": 128
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "affects": [
+     [28, 5]
+    ],
+    "progs": {
+     "fight": "fight_prog_tattoo_zornath"
+    }
+   }
+  },
+  "vnum": 42,
+  "name": "halo lightning tattoo zornath",
+  "short_descr": "a halo of forked lightning bolts",
+  "description": "Zornath's tattoo, a halo shape made of lightning bolts, lies here.",
+  "material": "liquid",
+  "item_type": "armor",
+  "extra_flags": ["hum", "no_remove", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "brand"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 2,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -30,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": -30,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": -50,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": -50,
+    "level": 60
+   },
+   {
+    "location": 14,
+    "modifier": -50,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 43,
+  "name": "awesome shirt",
+  "short_descr": "a shirt saying, \"Orm killed me and all I got was this lousy t-shirt.\"",
+  "description": "A ragged t-shirt is here, it looks dirty.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["no_drop", "rot_death", "no_locate"],
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 45,
+  "name": "scalp",
+  "short_descr": "the bloody scalp of %s",
+  "description": "The blood scalp of %s lays here.",
+  "material": "unknown",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 49,
+  "name": "tattoo crimson jackass",
+  "short_descr": "tattoo of the crimson jackass",
+  "description": "You are looking at the tattoo of nobody.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_drop", "no_locate", "corpse_no_animate"],
+  "wear_flags": ["take", "no_sac", "brand"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -50,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": -50,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": -500,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": -500,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 50,
+  "name": "mask recorder",
+  "short_descr": "a hideous mask depicting Ruren's Mother",
+  "description": "A terrible mask is lying here, mangled and disgusting.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "head"],
+  "value": [42, 32, 50, 26, 0],
+  "level": 51,
+  "weight": 16,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 51,
+  "name": "tattoo tracerah",
+  "short_descr": "a bone-handled flail entwined with snakes",
+  "description": "Tracerah's tattoo is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["no_remove", "no_locate", "no_uncurse"],
+  "wear_flags": ["brand"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "fight": "fight_prog_tattoo_kat"
+    }
+   }
+  },
+  "vnum": 52,
+  "name": "tattoo katistrofik",
+  "short_descr": "the name \"Maria\" written elegantly",
+  "description": "Katistrofik's tattoo is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["no_remove", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "brand"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "invoke": "invoke_prog_tattoo_detlef"
+    }
+   }
+  },
+  "vnum": 57,
+  "name": "tattoo damned blunt",
+  "short_descr": "tattoo of the damned blunt",
+  "description": "You are looking at the tattoo of Detlef.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_drop", "no_locate", "corpse_no_animate"],
+  "wear_flags": ["take", "brand"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 58,
+  "name": "tattoo tome infinite",
+  "short_descr": "mark of the infinite tome",
+  "description": "You are looking at the tattoo of Deomanix.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_drop", "no_locate", "corpse_no_animate"],
+  "wear_flags": ["take", "no_sac", "brand"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 500,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "fight": "fight_prog_tattoo_tracerah"
+    }
+   }
+  },
+  "vnum": 59,
+  "name": "tattoo tracerah",
+  "short_descr": "a broken kaleidoscopic",
+  "description": "The tattoo of Tracerah is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "brand"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "fight": "fight_prog_tattoo_daed",
+     "invoke": "invoke_prog_tattoo_daed"
+    }
+   }
+  },
+  "vnum": 60,
+  "name": "tattoo daedelex bitch",
+  "short_descr": "a hastily done tattoo reading \"Daedelex's Bitch\"",
+  "description": "It looks as though the tattoo artist was drunk when they did this.",
+  "material": "flesh",
+  "item_type": "treasure",
+  "wear_flags": ["take", "brand"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -25,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 15,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 15,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 77,
+  "name": "tattoo graelik rotting skull",
+  "short_descr": "tattoo of a rotting skull",
+  "description": "A small, thin layer of flesh with ink on it lies here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_drop", "no_locate", "corpse_no_animate"],
+  "wear_flags": ["take", "no_sac", "brand"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 60
+   },
+   {
+    "location": 24,
+    "modifier": -20,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 100,
+  "name": "sword",
+  "short_descr": "newbie sword",
+  "description": "A newbie sword is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 9, 3, 0],
+  "level": 50,
+  "weight": 17,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 101,
+  "name": "dagger",
+  "short_descr": "newbie dagger",
+  "description": "A newbie dagger is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 9, 11, 0],
+  "level": 50,
+  "weight": 6,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 102,
+  "name": "mace",
+  "short_descr": "newbie mace",
+  "description": "A newbie mace is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 9, 7, 0],
+  "level": 50,
+  "weight": 24,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 103,
+  "name": "spear",
+  "short_descr": "newbie spear",
+  "description": "A newbie spear is here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 5, 9, 34, 0],
+  "level": 50,
+  "weight": 13,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 104,
+  "name": "staff",
+  "short_descr": "newbie staff",
+  "description": "A newbie staff is here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 5, 9, 7, 0],
+  "level": 50,
+  "weight": 13,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 105,
+  "name": "axe",
+  "short_descr": "newbie axe",
+  "description": "A newbie axe is here.",
+  "material": "bronze",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 5, 9, 25, 0],
+  "level": 50,
+  "weight": 24,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 106,
+  "name": "flail",
+  "short_descr": "newbie flail",
+  "description": "A newbie flail is here.",
+  "material": "bronze",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 5, 9, 8, 0],
+  "level": 50,
+  "weight": 20,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 107,
+  "name": "whip",
+  "short_descr": "newbie whip",
+  "description": "A newbie whip is here.",
+  "material": "leather",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 5, 9, 4, 0],
+  "level": 50,
+  "weight": 7,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 108,
+  "name": "polearm",
+  "short_descr": "newbie polearm",
+  "description": "A newbie polearm is here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 5, 9, 3, 0],
+  "level": 50,
+  "weight": 16,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 109,
+  "name": "banner",
+  "short_descr": "newbie banner",
+  "description": "A newbie banner is here.",
+  "material": "cloth",
+  "item_type": "light",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 200, 0, 0],
+  "level": 0,
+  "weight": 2,
+  "cost": 1
+ },
+ {
+  "vnum": 110,
+  "name": "armor",
+  "short_descr": "newbie armor",
+  "description": "A newbie armor is here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 18,
+  "cost": 1
+ }
+]

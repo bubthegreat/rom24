@@ -112,7 +112,9 @@ class Reader:
         if end < 0:
             raise self.error("a text has no ~ at its end")
         found, self.at = self.text[self.at : end], end + 1
-        return re.sub(r"\{(.)", lambda code: "{" if code[1] == "{" else "", found)
+        # comm.c color(): "{{" is a brace, "{/" and "{|" end the line. A brace
+        # and a blank is no code: it is the "{ 1 10}" of an area's credits.
+        return re.sub(r"\{([^\s])", lambda code: {"{": "{", "/": "\n", "|": "\n"}.get(code[1], ""), found)
 
     def line(self) -> str:
         """The rest of the line."""
@@ -129,11 +131,12 @@ class Reader:
 _OWN: dict[type[enum.IntFlag], dict[int, str]] = {
     F.ActFlag: {3: "inner_guardian", 11: "no_track", 25: "outer_guardian"},
     F.AffectFlag: {11: "looking_glass", 27: "waterbreathing", 30: "camouflage"},
-    F.OffFlag: {22: "static_tracking", 23: "spam_murder", 26: "attack_evil", 27: "attack_good"},
+    F.OffFlag: {22: "static_tracking", 23: "spam_murder", 25: "undead_drain", 26: "attack_evil", 27: "attack_good"},
+    F.ImmFlag: {26: "sleep"},
     F.ExitFlag: {12: "nobash", 13: "nonobvious", 14: "current"},
     F.RoomFlag: {
-        1: "no_newbie", 20: "no_gate", 21: "consecrated", 22: "no_summon", 23: "no_consecrate", 27: "low_only",
-        28: "no_magic",
+        1: "no_newbie", 4: "cabal", 20: "no_gate", 21: "consecrated", 22: "no_summon", 23: "no_consecrate",
+        25: "no_alarm", 27: "low_only", 28: "no_magic",
     },
     F.ExtraFlag: {
         17: "fixed", 18: "no_disarm", 23: "metal", 27: "corpse_no_animate", 28: "hidden", 29: "anti_neutral_ethos",
@@ -443,7 +446,7 @@ def _read_object(read: Reader, vnum: int, materials: dict[str, list[int]]) -> _R
             value = 0
             for _ in range(masks):
                 number, mask = read.number(), read.number()
-                value |= mask << (32 * number)
+                value |= (mask & 0xFFFFFFFF) << (32 * number)  # an int: its last bit is the sign
             row["extra_flags"] = _flags(F.ExtraFlag, value)
         elif key == "RESTR":
             held["restrict"] = _bits(_RESTRICT, read.flag())
@@ -531,7 +534,7 @@ def _weigh(row: _Row, material: list[int]) -> None:
         for number in range(4):
             protects = _float(_float(material[number]) / _float(100))
             slope = _float((cap * (-75.0 * protects)) / (1.5 * 51 * 51))
-            row["value"][number] = int(_float(-1 * slope) * (row["level"] * row["level"]))
+            row["value"][number] = int(_float(-1 * slope * row["level"] * row["level"]))
     weights = {**_WEIGHT, strap: 0.7}
     share = next((_float(weights[place]) for place in reversed(weights) if wear & place), _float(0.3))
     if row["item_type"] == merc.ITEM_WEAPON:

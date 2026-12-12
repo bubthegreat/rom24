@@ -1,0 +1,1432 @@
+[
+ {
+  "vnum": 2901,
+  "name": "ranger sack",
+  "short_descr": "a rangers sack",
+  "description": "a sack lies here.",
+  "material": "flesh",
+  "item_type": "container",
+  "wear_flags": ["take", "about"],
+  "value": [250, 0, 0, 5, 0],
+  "level": 0,
+  "weight": 16,
+  "cost": 9
+ },
+ {
+  "vnum": 2902,
+  "name": "steak",
+  "short_descr": "a steak",
+  "description": "a steak lies here.",
+  "material": "flesh",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [30, 20, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 5
+ },
+ {
+  "vnum": 2903,
+  "name": "potion silver",
+  "short_descr": "a silver potion",
+  "description": "a potion of silver liquid lies here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [1, "cure serious", "", "", ""],
+  "level": 0,
+  "weight": 7,
+  "cost": 5
+ },
+ {
+  "vnum": 2904,
+  "name": "shield battleshield battle crusader",
+  "short_descr": "a Crusader Battleshield",
+  "description": "a shield of the fineste make lies here waiting to be used.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "shield"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 41,
+  "cost": 0
+ },
+ {
+  "vnum": 2905,
+  "name": "staff",
+  "short_descr": "a ranger staff",
+  "description": "a staff of purest wood lies here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 1, 1, 27, 107],
+  "level": 0,
+  "weight": 20,
+  "cost": 0
+ },
+ {
+  "vnum": 2906,
+  "name": "longsword sword avenger",
+  "short_descr": "a holy avenger",
+  "description": "a beautiful sword of divine make lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "bless", "anti_evil", "anti_neutral", "rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 1, 1, 20, 0],
+  "level": 0,
+  "weight": 17,
+  "cost": 0
+ },
+ {
+  "vnum": 2907,
+  "name": "poncho carcass",
+  "short_descr": "a poncho from the carcass of someone",
+  "description": "A blood stained carcass lies here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 10],
+  "level": 1,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 1
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 1
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 1
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 2910,
+  "name": "sword enforcer",
+  "short_descr": "the sword of Enforcers",
+  "description": "A steel sword engraved with a clenched fist is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "no_remove", "no_purge", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 5, 3, 0],
+  "level": 52,
+  "weight": 17,
+  "cost": 20000
+ },
+ {
+  "vnum": 2911,
+  "name": "map north thera",
+  "short_descr": "a map of nother Thera",
+  "description": "A map of north Thera lies here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 3,
+  "cost": 20,
+  "extra_descr": [
+   {
+    "keyword": "map north thera",
+    "description": "A map of Northern Thera\n\n\tIcywastes       Elven Valley    Olympus         Ofcol--New Ofcol\n\t\t|            |             |            |\n\t\t|             \\            |            |\n\tMagic Forest           |           |            |\n\t\t\\               --------Plains----------+       \n\t\t \\                         |            |\n\t\t  --------------------Gallow Hills      Stone of G'Harne\n\t\t\t\t\t   |                    |\n\t\t\t\t\t   |                  Nightfall\n\t\t\t\t\t[Midgaard]              \n\nThis map shows the major areas north of midgaard. It is NOT to scale, and\nsome of the directions are general only, indicating the basic location\nof each area relative to others.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2912,
+  "name": "protectorate plate",
+  "short_descr": "a suit of protectorate platemail",
+  "description": "Some platemail with the symbol of a clenched fist is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["bless", "rot_death"],
+  "wear_flags": ["take", "body"],
+  "value": [87, 58, 87, 54, 10],
+  "level": 51,
+  "weight": 34,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 2913,
+  "name": "black blood badge",
+  "short_descr": "a black and bloody sherrif's badge",
+  "description": "A charred and blood smeared badge lies here.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 5],
+  "level": 1,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 1
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 1
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 2914,
+  "name": "quest sword",
+  "short_descr": "A quest sword",
+  "description": "A sword for a quest is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_drop", "bless", "no_remove", "no_uncurse"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 10, 10, 0, 0],
+  "level": 1,
+  "weight": 20,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 1
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 2920,
+  "name": "potion ARCPOTION",
+  "short_descr": "a silver potion",
+  "description": "A small glass flask containing a silvery liquid is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [1, "", "", "", ""],
+  "level": 1,
+  "weight": 7,
+  "cost": 1000
+ },
+ {
+  "vnum": 2921,
+  "name": "scroll ARCSCROLL",
+  "short_descr": "a scroll",
+  "description": "A rolled up parchment is here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [1, "", "", "", ""],
+  "level": 1,
+  "weight": 3,
+  "cost": 1000
+ },
+ {
+  "vnum": 2922,
+  "name": "wand ARCWAND",
+  "short_descr": "a glowing wand",
+  "description": "A long silvery rod with a blue-green glow lies here.",
+  "material": "silver",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [1, 1, 1, "", 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 1000
+ },
+ {
+  "vnum": 2923,
+  "name": "staff ARCSTAFF",
+  "short_descr": "a glowing staff",
+  "description": "A long smooth stick is here, pulsing with magical power.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [1, 1, 1, "", 0],
+  "level": 1,
+  "weight": 6,
+  "cost": 1000
+ },
+ {
+  "vnum": 2924,
+  "name": "berry",
+  "short_descr": "a good berry",
+  "description": "A nice juicy berry is lying here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [10, 10, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 2925,
+  "name": "skeleton npcskeleton npc_skeleton",
+  "short_descr": "a skeleton",
+  "description": "A rotting skeleton lies here.",
+  "material": "bone",
+  "item_type": "skeleton",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 8,
+  "cost": 1
+ },
+ {
+  "vnum": 2951,
+  "name": "sword unholy",
+  "short_descr": "an unholy sword",
+  "description": "An unholy sword lies here, pulsing with power.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 1, 1, 46, 0],
+  "level": 0,
+  "weight": 17,
+  "cost": 0
+ },
+ {
+  "vnum": 2952,
+  "name": "dagger unholy",
+  "short_descr": "an unholy dagger",
+  "description": "An unholy dagger lies here, pulsing with power.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 1, 1, 46, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 2953,
+  "name": "spear unholy",
+  "short_descr": "an unholy spear",
+  "description": "An unholy spear lies here, pulsing with power.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 1, 1, 46, 0],
+  "level": 0,
+  "weight": 22,
+  "cost": 0
+ },
+ {
+  "vnum": 2954,
+  "name": "mace unholy",
+  "short_descr": "an unholy mace",
+  "description": "An unholy mace lies here, pulsing with power.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 1, 1, 46, 0],
+  "level": 0,
+  "weight": 24,
+  "cost": 0
+ },
+ {
+  "vnum": 2955,
+  "name": "axe unholy",
+  "short_descr": "an unholy axe",
+  "description": "An unholy axe lies here, pulsing with power.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 1, 1, 46, 0],
+  "level": 0,
+  "weight": 24,
+  "cost": 0
+ },
+ {
+  "vnum": 2956,
+  "name": "flail unholy",
+  "short_descr": "an unholy flail",
+  "description": "An unholy flail lies here, pulsing with power.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 1, 1, 46, 0],
+  "level": 0,
+  "weight": 20,
+  "cost": 0
+ },
+ {
+  "vnum": 2957,
+  "name": "whip unholy",
+  "short_descr": "an unholy whip",
+  "description": "An unholy whip lies here, pulsing with power.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 1, 1, 46, 0],
+  "level": 0,
+  "weight": 13,
+  "cost": 0
+ },
+ {
+  "vnum": 2958,
+  "name": "polearm unholy",
+  "short_descr": "an unholy polearm",
+  "description": "An unholy polearm lies here, pulsing with power.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 1, 1, 46, 0],
+  "level": 0,
+  "weight": 27,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["drow"]
+   }
+  },
+  "vnum": 2959,
+  "name": "clown mallet huge oversized hammer",
+  "short_descr": "a huge oversized hammer",
+  "description": "A grossly oversized hammer is here, begging to be touched.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 1, 1, 46, 0],
+  "level": 0,
+  "weight": 24,
+  "cost": 20000
+ },
+ {
+  "vnum": 2960,
+  "name": "chunk maple wood",
+  "short_descr": "a large chunk of maple wood",
+  "description": "A large chunk of maple wood lies here.",
+  "material": "wood",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 2961,
+  "name": "large chunk magic",
+  "short_descr": "a large chunk of magic wood",
+  "description": "A large chunk of magic wood lies here.",
+  "material": "unknown",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 2962,
+  "name": "large chunk oak",
+  "short_descr": "a large chunk of oak",
+  "description": "A large chunk of oak lies here.",
+  "material": "unknown",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "fight": "fight_prog_ranger_staff"
+    }
+   }
+  },
+  "vnum": 2963,
+  "name": "maple wood staff",
+  "short_descr": "a longstaff made of maple",
+  "description": "A large longstaff of maple lies here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 0, 0, 27, 0],
+  "level": 0,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "fight": "fight_prog_ranger_staff"
+    }
+   }
+  },
+  "vnum": 2964,
+  "name": "magic staff",
+  "short_descr": "a shortstaff made of magic wood",
+  "description": "A shortstaff made of magic wood lies here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 0, 0, 19, 0],
+  "level": 0,
+  "weight": 19,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["channeler"],
+    "progs": {
+     "fight": "fight_prog_ranger_staff"
+    }
+   }
+  },
+  "vnum": 2965,
+  "name": "oak staff",
+  "short_descr": "a shortstaff made of oak",
+  "description": "A shortstaff made of oak lies here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 0, 0, 27, 0],
+  "level": 0,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_warrior_boots",
+     "remove": "remove_prog_quest_reward_warrior_boots"
+    }
+   }
+  },
+  "vnum": 2966,
+  "name": "boots steel fur-lined step victory",
+  "short_descr": "a pair of fur-lined steel boots named 'Step of Victory'",
+  "description": "A pair of steel, fur-lined boots lie here, forgotten.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [77, 51, 77, 48, 0],
+  "level": 60,
+  "weight": 24,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 9,
+    "level": 60
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "remove": "remove_prog_quest_reward_warrior_gauntlets",
+     "pulse": "pulse_prog_quest_reward_warrior_gauntlets"
+    }
+   }
+  },
+  "vnum": 2967,
+  "name": "gauntlets grip victory",
+  "short_descr": "a pair of mithril-bound gauntlets named 'Grip of Victory'",
+  "description": "A pair of gauntlets bound in mithril lie here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [77, 51, 77, 48, 0],
+  "level": 60,
+  "weight": 20,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "affects": [
+     [28, -5]
+    ],
+    "progs": {
+     "remove": "remove_prog_quest_reward_warrior_plate",
+     "pulse": "pulse_prog_quest_reward_warrior_plate"
+    }
+   }
+  },
+  "vnum": 2968,
+  "name": "battle chest heart victory",
+  "short_descr": "a finely-polished battle chest named 'Heart of Victory'",
+  "description": "A gleaming suit of armor lies here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [121, 81, 121, 76, 0],
+  "level": 60,
+  "weight": 34,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -100,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_black_sapphire"
+    }
+   }
+  },
+  "vnum": 2969,
+  "name": "phylactery black sapphire",
+  "short_descr": "a black sapphire phylactery",
+  "description": "A black sapphire phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 5
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_fire_opal"
+    }
+   }
+  },
+  "vnum": 2970,
+  "name": "phylactery fire opal",
+  "short_descr": "a fire opal phylactery",
+  "description": "A fire opal phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 4
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_black_opal"
+    }
+   }
+  },
+  "vnum": 2971,
+  "name": "phylactery black opal",
+  "short_descr": "a black opal phylactery",
+  "description": "A black opal phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 5
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_soapstone"
+    }
+   }
+  },
+  "vnum": 2972,
+  "name": "phylactery soapstone",
+  "short_descr": "a soapstone phylactery",
+  "description": "A soapstone phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 3
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_bloodstone"
+    }
+   }
+  },
+  "vnum": 2973,
+  "name": "phylactery bloodstone",
+  "short_descr": "a bloodstone phylactery",
+  "description": "A bloodstone phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 4
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_black_pearl"
+    }
+   }
+  },
+  "vnum": 2974,
+  "name": "phylactery black pearl",
+  "short_descr": "a phylactery of black pearl",
+  "description": "A phylactery made of black pearl lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 3
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_diamond"
+    }
+   }
+  },
+  "vnum": 2975,
+  "name": "phylactery diamond",
+  "short_descr": "a diamond phylactery",
+  "description": "A diamond phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 1
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_pale_jade"
+    }
+   }
+  },
+  "vnum": 2976,
+  "name": "phylactery pale jade",
+  "short_descr": "a phylactery of pale jade",
+  "description": "A phylactery of pale jade lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 5
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_violet_garnet"
+    }
+   }
+  },
+  "vnum": 2977,
+  "name": "phylactery violet garnet",
+  "short_descr": "a phylactery of violet garnet",
+  "description": "A phylactery of violet garnet lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 2
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_spherical_malachite"
+    }
+   }
+  },
+  "vnum": 2978,
+  "name": "phylactery spherical malachite",
+  "short_descr": "a phylactery of spherical malachite",
+  "description": "A phylactery of spherical malachite lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 3
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_sunstone"
+    }
+   }
+  },
+  "vnum": 2979,
+  "name": "phylactery sunstone",
+  "short_descr": "a sunstone phylactery",
+  "description": "A sunstone phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 6
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_zircon"
+    }
+   }
+  },
+  "vnum": 2980,
+  "name": "phylactery zircon",
+  "short_descr": "a zircon phylactery",
+  "description": "A zircon phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 6
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_striped_glass"
+    }
+   }
+  },
+  "vnum": 2981,
+  "name": "phylactery striped glass",
+  "short_descr": "a phylactery made of striped glass",
+  "description": "A phylactery made of striped glass lies here.",
+  "material": "glass",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 0,
+  "condition": 6
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_basalt"
+    }
+   }
+  },
+  "vnum": 2982,
+  "name": "phylactery basalt",
+  "short_descr": "a basalt phylactery",
+  "description": "A basalt phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 6
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_star_diopside"
+    }
+   }
+  },
+  "vnum": 2983,
+  "name": "phylactery star diopside",
+  "short_descr": "a phylactery made of star diopside",
+  "description": "A phylactery made of star diopside lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 6
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_rounded_jade"
+    }
+   }
+  },
+  "vnum": 2984,
+  "name": "phylactery rounded jade",
+  "short_descr": "a phylactery of rounded jade",
+  "description": "A phylactery of rounded jade lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 4
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_malachite_disc"
+    }
+   }
+  },
+  "vnum": 2985,
+  "name": "phylactery malachite disc",
+  "short_descr": "a phylactery made from a malachite disc",
+  "description": "A phylactery made from a malachite disc lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 0,
+  "condition": 6
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_pale_aquamarine"
+    }
+   }
+  },
+  "vnum": 2986,
+  "name": "phylactery pale aquamarine",
+  "short_descr": "a pale aquamarine phylactery",
+  "description": "A pale aquamarine phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 6
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_granite"
+    }
+   }
+  },
+  "vnum": 2987,
+  "name": "phylactery granite",
+  "short_descr": "a granite phylactery",
+  "description": "A granite phylactery lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 0,
+  "condition": 3
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_amethyst"
+    }
+   }
+  },
+  "vnum": 2988,
+  "name": "phylactery amethyst",
+  "short_descr": "an amethyst phylactery",
+  "description": "An amethyst phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 3
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_milky_quartz"
+    }
+   }
+  },
+  "vnum": 2989,
+  "name": "phylactery milky quartz",
+  "short_descr": "a phylactery made of milky quartz",
+  "description": "A phylactery made of milky quartz lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 15
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_tauroidal_beryl"
+    }
+   }
+  },
+  "vnum": 2990,
+  "name": "phylactery tauroidal beryl",
+  "short_descr": "a phylactery of tauroidal beryl",
+  "description": "A phylactery of tauroidal beryl lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 15
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_something_oily"
+    }
+   }
+  },
+  "vnum": 2991,
+  "name": "phylactery something oily",
+  "short_descr": "a phylactery made of something oily",
+  "description": "A phylactery made of something oily lies here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0,
+  "condition": 5
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_angled_jasper"
+    }
+   }
+  },
+  "vnum": 2992,
+  "name": "phylactery angled jasper",
+  "short_descr": "a phylactery of angled jasper",
+  "description": "A phylactery of angled jasper lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 5
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_jade"
+    }
+   }
+  },
+  "vnum": 2993,
+  "name": "phylactery jade",
+  "short_descr": "a jade phylactery",
+  "description": "A jade phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 5
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_cats_eye"
+    }
+   }
+  },
+  "vnum": 2994,
+  "name": "phylactery cat's eye",
+  "short_descr": "a cat's eye phylactery",
+  "description": "A cat's eye phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 20
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_cats_eye_agate"
+    }
+   }
+  },
+  "vnum": 2995,
+  "name": "phylactery cat's eye agate",
+  "short_descr": "a phylactery made from a cat's eye agate",
+  "description": "A phylactery made from a cat's eye agate lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 1
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_faceted_jasper"
+    }
+   }
+  },
+  "vnum": 2996,
+  "name": "phylactery faceted jasper",
+  "short_descr": "a phylactery made from a faceted jasper",
+  "description": "A phylactery made from a faceted jasper lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 3
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_rainbow_moonstone"
+    }
+   }
+  },
+  "vnum": 2997,
+  "name": "phylactery rainbow moonstone",
+  "short_descr": "a phylactery made from a rainbow moonstone",
+  "description": "A phylactery made from a rainbow moonstone lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 6
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["healer"],
+    "progs": {
+     "invoke": "invoke_prog_black_diamond"
+    }
+   }
+  },
+  "vnum": 2998,
+  "name": "phylactery black diamond",
+  "short_descr": "a phylactery of black diamond",
+  "description": "A phylactery of black diamond lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "condition": 1
+ },
+ {
+  "packs": {
+   "kbk": {
+    "affects": [
+     [29, 1]
+    ],
+    "progs": {
+     "wear": "wear_prog_quest_reward_warrior_weapon",
+     "remove": "remove_prog_quest_reward_warrior_weapon",
+     "speech": "speech_prog_quest_reward_warrior_weapon"
+    }
+   }
+  },
+  "vnum": 2999,
+  "name": "fist victory warrior weapon",
+  "short_descr": "an oddly-shaped steel weapon named 'Fist of Victory'",
+  "description": "The Fist of Victory lies here. A meticulously inscribed message is carved into it.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 10, 41, 0],
+  "level": 55,
+  "weight": 20,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "message",
+    "description": "A message is inscribed on this essence of Victory. At first glance, its language escapes you. As you\nfinish inspecting the weapon, a voice whispers in the back of your head...\n \n\"I am the hand of victory,\" it whispers. \"I bend to the will of my wielder, and become the\nharbinger of destruction to the enemy. There exists no defeat, for holding me, the earth trembles\nand quivers in fear.\"\n \nThe voice fades and grows distant, leaving you only with one final, audible whisper...\n \n\"Victory to the...!\"\n"
+   }
+  ]
+ }
+]

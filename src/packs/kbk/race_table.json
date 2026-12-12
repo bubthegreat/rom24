@@ -1,0 +1,169 @@
+{
+    "cloud": {
+        "name": "cloud",
+        "act": [],
+        "aff": [
+            "flying"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "weapon",
+            "bash"
+        ],
+        "vuln": [
+            "mental",
+            "holy"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "changeling": {
+        "name": "changeling",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "storm": {
+        "name": "storm",
+        "act": [],
+        "aff": [
+            "waterbreathing"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "weapon",
+            "lightning",
+            "drowning"
+        ],
+        "vuln": [
+            "negative"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "lich": {
+        "name": "lich",
+        "act": [],
+        "aff": [
+            "dark_vision",
+            "flying",
+            "pass_door",
+            "detect_invis"
+        ],
+        "off": [],
+        "imm": [
+            "charm",
+            "mental",
+            "poison",
+            "energy",
+            "disease",
+            "negative",
+            "sleep",
+            "summon"
+        ],
+        "res": [],
+        "vuln": [
+            "holy",
+            "acid",
+            "fire"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Lich",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "animate dead"
+        ],
+        "stats": [
+            25,
+            25,
+            25,
+            25,
+            25
+        ],
+        "max_stats": [
+            25,
+            25,
+            25,
+            25,
+            25
+        ],
+        "size": 2,
+        "new_characters": false
+    }
+}

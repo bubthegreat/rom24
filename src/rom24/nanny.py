@@ -377,8 +377,8 @@ def con_confirm_new_password(self: TelnetClient) -> None:
     ch = ch_dummy
     cast("TelnetClient", ch.desc).password_mode_off()  # this descriptor: save.legacy_load_char_obj bound it
     ch.send("The following races are available:\n  ")
-    for race in const.pc_race_table:
-        ch.send("%s " % const.race_table[race].name)
+    for race in const.races_to_pick():
+        ch.send("%s " % race)
 
     ch.send("\nWhat is your race (help for more information)? ")
     self.set_connected(con_get_new_race)
@@ -399,13 +399,13 @@ def con_get_new_race(self: TelnetClient) -> None:
         ch.send("What is your race (help for more information)? ")
         return
 
-    race = state_checks.prefix_lookup(const.pc_race_table, argument)
+    race = state_checks.prefix_lookup(const.races_to_pick(), argument)
 
     if not race:
         ch.send("That is not a valid race.\n")
         ch.send("The following races are available:\n  ")
-        for race in const.pc_race_table:
-            ch.send("%s " % const.race_table[race].name)
+        for name in const.races_to_pick():
+            ch.send("%s " % name)
         ch.send("\nWhat is your race? (help for more information) ")
         return
 

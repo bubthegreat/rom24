@@ -1,0 +1,236 @@
+[
+ {
+  "vnum": 28000,
+  "name": "An Obsidian Tunnel",
+  "description": "This smooth tunnel appears to be made of pure obsidian.  A dull light\nilluminates it, but you cannot pinpoint the exact source.  Ahead of you the\ntunnel abruptly pitches downward into blackness, and you get the feeling\nthat going further might just be a very dangerous step.  \nwarning you.  Read it!  \n \nA sign stands here, warning you. Read it!\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "up": {
+    "to": 3001,
+    "key": 0
+   },
+   "down": {
+    "to": 28001,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "The sign reads as follows:\nThis is a very dangerous area. Without a large, powerful group, you _will_\ndie. Once you go forward, there's only one way out, and it's past 5 devils.\nAll keys are rot_death, so unlock and move fast. Good luck!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 28001,
+  "name": "Before the Gates of the Obsidian Palace",
+  "description": "As you fall to the ground roughly, you look ahead and cannot help\nyourself from gaping.  Ahead of you is undoubtedly the largest structure you\nhave ever seen, pure black, seemingly carved out of the stone around it. \nThe gothic turrets and parapaces seem to go on forever, but the huge tower\nin the very center of the Palace catches your eye.  Up ahead are the Gates. \nThen again, perhaps you're not welcome.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "north": {
+    "to": 28002,
+    "description": "Ahead are the Gates to this Palace.\n"
+   }
+  }
+ },
+ {
+  "vnum": 28002,
+  "name": "Gates of the Obsidian Palace",
+  "description": "Two huge black gates rise before you, almost higher than the eye can see.\nA tiny keyhole seems the only way to gain access to the gates.  As you\napproach, however, your gawking is interrupted by the two guards dressed in\npure black armor who scream at you and charge.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "north": {
+    "to": 28003,
+    "description": "The locked gates stand before you.\n",
+    "keyword": "huge obsidian gates with a deep grinding noise",
+    "key": 28005,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 28001,
+    "description": "The path leads away.\n"
+   }
+  }
+ },
+ {
+  "vnum": 28003,
+  "name": "Inside the Obsidian Palace",
+  "description": "As you step inside, you notice that you seem to be in some sort of foyer.\nEverything follows the same pure black motif, even the extravagant\nfurniture.  Everything here speaks of untold wealth, but for some reason,\nyou feel like grabbing and stuffing it all in your pockets might just be a\nvery bad idea.  The foyer widens ahead into some sort of wide open area.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "north": {
+    "to": 28004,
+    "key": 0
+   },
+   "south": {
+    "to": 28002,
+    "description": "The gates are behind you.\n",
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 28004,
+  "name": "The Throne Room",
+  "description": "Stepping forward, you gape in awe at what must be an optical illusion, as\na room far too large to fit inside what you observed from the outside of the\nPalace stands before you.  Directly ahead of you are wide steps carved out\nof the black glass that makes up this building, leading up to a dais\ncontaining a jagged black throne large enough to seat five people side by\nside.  It appears empty, and you can only wonder where the owner is. \nBeneath you, you see a circular staircase leading down into dark oblivion.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "north": {
+    "to": 28005,
+    "key": 0
+   },
+   "south": {
+    "to": 28003,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 28005,
+  "name": "The Dais",
+  "description": "As you take your first step onto the dais, you look behind you and\nrealize the steps have disappeared.  The only way left to go is forward.  As\nyou get closer to the huge throne, you notice stairs leading precipitously\nupwards, out of sight.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "north": {
+    "to": 28006,
+    "key": 0
+   },
+   "south": {
+    "to": 28004,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 28006,
+  "name": "The Throne",
+  "description": "Stepping before the huge throne, you notice a soft rumbling that rapidly\ngrows in intensity.  Clearly you have disturbed a guardian by entering this\nplace, something big, something nasty.  Upwards lead the spiral stairs, but\ntheir ultimate destination can't be seen.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "south": {
+    "to": 28005,
+    "key": 0
+   },
+   "up": {
+    "to": 28007,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 28007,
+  "name": "The Spiral Staircase",
+  "description": "Made of some black metal, this staircase spirals upwards dangerously.  Up\nfurther you can see some sort of platform, while the Throne is back\ndownwards.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "up": {
+    "to": 28008,
+    "key": 0
+   },
+   "down": {
+    "to": 28006,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 28008,
+  "name": "A Platform Surrounded By Flames",
+  "description": "You stand on a platform of black in a sea of red flame.  All around you,\nyou hear growling noises and screams.  This moment of safety may be your\nlast.  Behind you the stairs go back, but for going forward your only path\nseems to be help from the man in front of you.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "down": {
+    "to": 28007,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 28009,
+  "name": "The Summoning Circle of Be'lal",
+  "description": "The platform grinds to a halt.  You instinctively step off it moments\nbefore it plunges into the abyss.  The only way out is through the huge\ndevil standing in your path, and only the tortured soul that he holds will\nopen a way out of this hell.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"]
+ },
+ {
+  "vnum": 28010,
+  "name": "A Nightmare",
+  "description": "Another platform slowly stops, and again you hop off, as it drops away\ninto the flaming fires.  Another devil stands before you, and another soul\nwill lead you upon your path.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"]
+ },
+ {
+  "vnum": 28011,
+  "name": "Agamemnon's Lair",
+  "description": "The platform moves more slowly this time, as the atmosphere grows\nnoticably darker around you.  The sense of pure evil grows stronger. \nStepping off, you hear a scuttling noise, of something moving.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"]
+ },
+ {
+  "vnum": 28012,
+  "name": "The Inferno",
+  "description": "You are surrounded by nothing but fire.  The platform is flowing, living\nflame, searing your skin.  Tortured souls around you scream in agony as the\nfire demons torment them.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"]
+ },
+ {
+  "vnum": 28013,
+  "name": "Eternal Darkness",
+  "description": "The fires die away.  Nothing is left.  Nothing but pure darkness,\ndarkness that takes form to steal your soul, to drag you down, down to the\npits of hell.  Upwards is redemption, but it's far away...  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"]
+ },
+ {
+  "vnum": 28014,
+  "name": "The Summoning Circle",
+  "description": "The huge black circle you step into radiates evil.  This is where the\nsummonings of the arch devils occured, but the mysterious ruler of this\nplace is not here.  His chief magi is, though, and he doesn't look very\nhappy to see you.  There seems to be a portal of inky blackness in the\ncenter of the circle.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"]
+ },
+ {
+  "vnum": 28015,
+  "name": "A Long Corridor",
+  "description": "This long corridor leads to a chamber of some sort.  It is dimly lit by\ntorches on both sides, and seems to consist of the same obsidian that the\nPalace was.  A strong breeze runs through; it must be close to the outside. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "north": {
+    "to": 28016,
+    "description": "The ante-chamber lies ahead.\n"
+   }
+  }
+ },
+ {
+  "vnum": 28016,
+  "name": "The Ante-Chamber",
+  "description": "While originally carved of pure obsidian, the current occupant of this\nroom has placed holy symbols and sacrifices to counteract the aura of evil\nas she prepares to venture forth into what lies ahead.  The door out leads\ninto some sort of vast courtyard and you realize it is the roof of the\nhighest tower in the palace.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"],
+  "exits": {
+   "north": {
+    "to": 28017,
+    "description": "Your destiny lies ahead.\n"
+   },
+   "south": {
+    "to": 28015,
+    "description": "The way back to the Corridor.\n"
+   }
+  }
+ },
+ {
+  "vnum": 28017,
+  "name": "The Crimson Pentagram",
+  "description": "This tower, by some feat of magic, stretches out as far as the eye can\nsee.  You are in the center of a huge crimson pentagram that appears to be\nmade up of pure blood.  Strong winds gust over the surface, nearly making\nyou lose your balance.  The ruler of this Palace intends to make a sacrifice\nto his God in exchange for unspeakable power, and it's rapidly becoming\nclear...  The sacrifice is you.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_gate", "no_summon", "no_consecrate", "no_alarm"]
+ }
+]

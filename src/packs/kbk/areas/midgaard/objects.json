@@ -1,0 +1,2791 @@
+[
+ {
+  "vnum": 3000,
+  "name": "barrel beer",
+  "short_descr": "a barrel of beer",
+  "description": "A beer barrel has been left here.",
+  "material": "wood",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [300, 300, "beer", 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 75
+ },
+ {
+  "vnum": 3001,
+  "name": "bottle beer",
+  "short_descr": "a bottle of beer",
+  "description": "A beer bottle has been left here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [16, 16, "beer", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 5
+ },
+ {
+  "vnum": 3002,
+  "name": "bottle ale",
+  "short_descr": "a bottle of ale",
+  "description": "A dark bottle of ale has been left here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [16, 16, "ale", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 6
+ },
+ {
+  "vnum": 3003,
+  "name": "bottle firebreather",
+  "short_descr": "a bottle of firebreather",
+  "description": "A bottle of firebreather has been left here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [12, 12, "firebreather", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 25
+ },
+ {
+  "vnum": 3004,
+  "name": "bottle local",
+  "short_descr": "a bottle of local specialty",
+  "description": "A dark bottle has been left here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [12, 12, "local specialty", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 11
+ },
+ {
+  "vnum": 3005,
+  "name": "scimitar blade",
+  "short_descr": "Hassan's scimitar",
+  "description": "Hassan's scimitar lies upon the ground, waiting for its owner.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 10, 21, 48],
+  "level": 42,
+  "weight": 27,
+  "cost": 5600,
+  "extra_descr": [
+   {
+    "keyword": "scimitar blade",
+    "description": "It is quite heavy.  The blade is made of some metal that you can't even\nspell.  The edge of the blade looks as if it could cut through anything\nor anyone.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3006,
+  "name": "stone",
+  "short_descr": "A Clan Stone",
+  "description": "Somebody left their Clan Stone here.",
+  "material": "adamantite",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [45, 45, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 3009,
+  "name": "potpie pot pie",
+  "short_descr": "a big pot pie",
+  "description": "A big pot pie has been left here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [20, 40, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 22
+ },
+ {
+  "vnum": 3010,
+  "name": "pit",
+  "short_descr": "the donation pit",
+  "description": "A pit for sacrifices is in front of the altar.",
+  "material": "ebony",
+  "item_type": "container",
+  "extra_flags": ["bless", "no_purge"],
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pit",
+    "description": "This is where you put money and items to help Doz expand this shrine and\nconvert more people to the belief of Mota, lord of the gods.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3011,
+  "name": "bread",
+  "short_descr": "a bread",
+  "description": "A loaf of bread is here. It doesn't look too stale.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [18, 12, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 9
+ },
+ {
+  "vnum": 3012,
+  "name": "cinnamon roll",
+  "short_descr": "a cinnamon roll",
+  "description": "A piping hot cinnamon roll is here. It looks delicious!",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [4, 8, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 16
+ },
+ {
+  "vnum": 3013,
+  "name": "cookies",
+  "short_descr": "a batch of Sara's cookies",
+  "description": "A plate of chocolate chip cookies is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [8, 10, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 11
+ },
+ {
+  "vnum": 3014,
+  "name": "danish blueberry",
+  "short_descr": "a blueberry danish",
+  "description": "A scrumptious blueberry danish is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [8, 6, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 5
+ },
+ {
+  "vnum": 3020,
+  "name": "dagger",
+  "short_descr": "a dagger",
+  "description": "A dagger with a long thin blade is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 1, 4, 2, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 157
+ },
+ {
+  "vnum": 3021,
+  "name": "sword small",
+  "short_descr": "a small sword",
+  "description": "A small sword lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 1, 5, 1, 0],
+  "level": 0,
+  "weight": 17,
+  "cost": 250
+ },
+ {
+  "vnum": 3022,
+  "name": "polished steel longsword sword",
+  "short_descr": "a polished steel longsword",
+  "description": "A polished steel longsword has been left here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "bless", "rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 6, 3, 0],
+  "level": 45,
+  "weight": 17,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3023,
+  "name": "club",
+  "short_descr": "a club",
+  "description": "A stout wooden club is here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 1, 7, 7, 0],
+  "level": 3,
+  "weight": 14,
+  "cost": 220,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 3
+   }
+  ]
+ },
+ {
+  "vnum": 3024,
+  "name": "mace heavy",
+  "short_descr": "a mace",
+  "description": "A heavy iron mace is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 4, 7, 0],
+  "level": 6,
+  "weight": 23,
+  "cost": 390,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 6
+   }
+  ]
+ },
+ {
+  "vnum": 3025,
+  "name": "axe hand",
+  "short_descr": "a hand axe",
+  "description": "A small hand axe lies forgotten on the floor.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 1, 6, 25, 0],
+  "level": 1,
+  "weight": 23,
+  "cost": 310
+ },
+ {
+  "vnum": 3026,
+  "name": "axe battle",
+  "short_descr": "a battle axe",
+  "description": "A large steel axe rests on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 2, 5, 25, 32],
+  "level": 5,
+  "weight": 36,
+  "cost": 650
+ },
+ {
+  "vnum": 3027,
+  "name": "spear",
+  "short_descr": "a spear",
+  "description": "A long spear leans against the wall.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 1, 8, 11, 0],
+  "level": 4,
+  "weight": 22,
+  "cost": 84
+ },
+ {
+  "vnum": 3028,
+  "name": "staff",
+  "short_descr": "a wooden staff",
+  "description": "A stout wooden staff lies on the floor.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 1, 8, 7, 32],
+  "level": 9,
+  "weight": 20,
+  "cost": 580,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 9
+   }
+  ]
+ },
+ {
+  "vnum": 3029,
+  "name": "flail",
+  "short_descr": "a flail",
+  "description": "A small iron flail is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 1, 7, 7, 0],
+  "level": 1,
+  "weight": 19,
+  "cost": 77,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": 1,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 3030,
+  "name": "torch",
+  "short_descr": "a torch",
+  "description": "A large torch.",
+  "material": "wood",
+  "item_type": "light",
+  "wear_flags": ["take"],
+  "value": [0, 0, 50, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 4
+ },
+ {
+  "vnum": 3031,
+  "name": "lantern",
+  "short_descr": "a hooded brass lantern",
+  "description": "A hooded brass lantern has been left here.",
+  "material": "metal",
+  "item_type": "light",
+  "wear_flags": ["take"],
+  "value": [0, 0, 250, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 75,
+  "extra_descr": [
+   {
+    "keyword": "lantern",
+    "description": "It is a large and robust but somewhat battered oil lantern made from brass,\nequipped with a handle to make it handy and a hood to protect its flame.\nSome letters have been scratched on its bottom.\n"
+   },
+   {
+    "keyword": "letters",
+    "description": "They say, \"Use 'hold lantern' to activate.\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3032,
+  "name": "bag",
+  "short_descr": "a bag",
+  "description": "A small bag.",
+  "material": "leather",
+  "item_type": "container",
+  "wear_flags": ["take"],
+  "value": [50, 0, 0, 5, 100],
+  "level": 0,
+  "weight": 5,
+  "cost": 9
+ },
+ {
+  "vnum": 3033,
+  "name": "box",
+  "short_descr": "a box",
+  "description": "A small box.",
+  "material": "wood",
+  "item_type": "container",
+  "wear_flags": ["take"],
+  "value": [10, 0, 0, 5, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 30
+ },
+ {
+  "vnum": 3039,
+  "name": "scroll cancellation",
+  "short_descr": "a scroll of cancellation",
+  "description": "A rolled vellum scroll is here.",
+  "material": "flesh",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [15, "cancellation", "", "", ""],
+  "level": 9,
+  "weight": 6,
+  "cost": 1190,
+  "extra_descr": [
+   {
+    "keyword": "scroll",
+    "description": "Use this scroll to remove magical curses.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3040,
+  "name": "scroll identify",
+  "short_descr": "a scroll of identify",
+  "description": "A scroll has carelessly been left here.",
+  "material": "flesh",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [12, "identify", "", "", ""],
+  "level": 7,
+  "weight": 6,
+  "cost": 1890,
+  "extra_descr": [
+   {
+    "keyword": "scroll identify",
+    "description": "The scroll has a magic formula drawn upon it:\n     ???\n    ?   ?\n       ?\n      ?\n      ?\n      *\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3041,
+  "name": "potion yellow",
+  "short_descr": "a yellow potion",
+  "description": "A small yellow potion has carelessly been left here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [45, "detect invis", "curse", "", ""],
+  "level": 45,
+  "weight": 7,
+  "cost": 15000,
+  "extra_descr": [
+   {
+    "keyword": "potion yellow",
+    "description": "The potion has a small label 'Detect The Invisible'.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3042,
+  "name": "scroll recall",
+  "short_descr": "a scroll of recall",
+  "description": "A scroll has carelessly been left here.",
+  "material": "flesh",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, "word of recall", "", "", ""],
+  "level": 13,
+  "weight": 6,
+  "cost": 7700,
+  "extra_descr": [
+   {
+    "keyword": "scroll",
+    "description": "The scroll has written a formula of 'Word of Recall' upon it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3043,
+  "name": "black vial",
+  "short_descr": "a small black vial",
+  "description": "A small black vial has been left here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic", "rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [60, "static charge", "blindness", "fly", ""],
+  "level": 45,
+  "weight": 7,
+  "cost": 20000,
+  "extra_descr": [
+   {
+    "keyword": "ring",
+    "description": "It's a silver ring set with a gleaming moonstone.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3044,
+  "name": "wand magic missile missiles",
+  "short_descr": "a wand of magic missiles",
+  "description": "a wooden stick lies on the ground.",
+  "material": "wood",
+  "item_type": "wand",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [4, 10, 10, "magic missile", 0],
+  "level": 2,
+  "weight": 6,
+  "cost": 320,
+  "extra_descr": [
+   {
+    "keyword": "wand",
+    "description": "It has a little note that says 'point this end at target'.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3045,
+  "name": "jacket scale mail",
+  "short_descr": "a scale mail jacket",
+  "description": "A scale mail jacket is lying on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 2],
+  "level": 5,
+  "weight": 34,
+  "cost": 850
+ },
+ {
+  "vnum": 3046,
+  "name": "bronze breast plate",
+  "short_descr": "a bronze breast plate",
+  "description": "A bronze breast plate is lying on the ground.",
+  "material": "bronze",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [7, 5, 7, 4, 5],
+  "level": 15,
+  "weight": 34,
+  "cost": 2100
+ },
+ {
+  "vnum": 3047,
+  "name": "bronze breast plate",
+  "short_descr": "a special bronze breast plate",
+  "description": "A special bronze breast plate is lying on the ground.",
+  "material": "bronze",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [7, 5, 7, 4, 5],
+  "level": 15,
+  "weight": 34,
+  "cost": 2100
+ },
+ {
+  "vnum": 3050,
+  "name": "raft",
+  "short_descr": "a raft",
+  "description": "A raft has been left here.",
+  "material": "wood",
+  "item_type": "boat",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 25,
+  "cost": 2400,
+  "extra_descr": [
+   {
+    "keyword": "raft",
+    "description": "The raft looks very primitive.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3051,
+  "name": "canoe",
+  "short_descr": "a canoe",
+  "description": "A canoe has been left here.",
+  "material": "wood",
+  "item_type": "boat",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 25,
+  "cost": 3100,
+  "extra_descr": [
+   {
+    "keyword": "canoe",
+    "description": "The canoe is fairly light.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3052,
+  "name": "bracer strong leather",
+  "short_descr": "a leather bracer",
+  "description": "A strong leather bracer is here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 212
+ },
+ {
+  "vnum": 3053,
+  "name": "belt leather",
+  "short_descr": "a leather belt",
+  "description": "A soft leather belt is here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "waist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 436
+ },
+ {
+  "vnum": 3054,
+  "name": "girdle leather",
+  "short_descr": "a leather girdle",
+  "description": "A wide leather girdle is here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "waist"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 0,
+  "weight": 7,
+  "cost": 520
+ },
+ {
+  "vnum": 3057,
+  "name": "Newbie Axe",
+  "short_descr": "newbie Bone Axe",
+  "description": "Newbie Bone Axe",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 5, 9, 21, 0],
+  "level": 0,
+  "weight": 18,
+  "cost": 100
+ },
+ {
+  "vnum": 3059,
+  "name": "portable hole",
+  "short_descr": "a portable hole",
+  "description": "A portable hole lies here, perhaps you should enter it.",
+  "material": "energy",
+  "item_type": "portal",
+  "extra_flags": ["magic", "inventory", "no_locate", "had_timer"],
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 3014, 0],
+  "level": 45,
+  "weight": 5,
+  "cost": 20000
+ },
+ {
+  "vnum": 3060,
+  "name": "jerkin leather",
+  "short_descr": "a leather jerkin",
+  "description": "A leather jerkin is lying on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 18,
+  "cost": 270
+ },
+ {
+  "vnum": 3061,
+  "name": "cap leather",
+  "short_descr": "a leather cap",
+  "description": "A leather cap is lying on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 14,
+  "cost": 136
+ },
+ {
+  "vnum": 3062,
+  "name": "pants leather",
+  "short_descr": "a pair of leather pants",
+  "description": "A pair of leather pants is lying on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 15,
+  "cost": 136
+ },
+ {
+  "vnum": 3063,
+  "name": "boots leather",
+  "short_descr": "a pair of leather boots",
+  "description": "A pair of leather boots lies here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 12,
+  "cost": 136
+ },
+ {
+  "vnum": 3064,
+  "name": "gloves leather",
+  "short_descr": "a pair of leather gloves",
+  "description": "A pair of leather gloves is lying on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 136
+ },
+ {
+  "vnum": 3065,
+  "name": "sleeves leather",
+  "short_descr": "a pair of leather sleeves",
+  "description": "A pair of leather sleeves is lying on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 14,
+  "cost": 136
+ },
+ {
+  "vnum": 3066,
+  "name": "jerkin hard leather",
+  "short_descr": "a hard leather jerkin",
+  "description": "A hard leather jerkin is lying on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 0,
+  "weight": 18,
+  "cost": 430
+ },
+ {
+  "vnum": 3067,
+  "name": "cap hard leather",
+  "short_descr": "a hard leather cap",
+  "description": "A hard leather cap is lying on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 14,
+  "cost": 220
+ },
+ {
+  "vnum": 3068,
+  "name": "pants hard leather",
+  "short_descr": "a pair of hard leather pants",
+  "description": "A pair of hard leather pants is lying on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 0,
+  "weight": 15,
+  "cost": 220
+ },
+ {
+  "vnum": 3069,
+  "name": "boots hard leather",
+  "short_descr": "a pair of hard leather boots",
+  "description": "A pair of hard leather boots lies here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 0,
+  "weight": 12,
+  "cost": 220
+ },
+ {
+  "vnum": 3070,
+  "name": "gloves hard leather",
+  "short_descr": "a pair of hard leather gloves",
+  "description": "A pair of hard leather gloves is lying on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 0,
+  "weight": 10,
+  "cost": 220
+ },
+ {
+  "vnum": 3071,
+  "name": "sleeves hard leather",
+  "short_descr": "a pair of hard leather sleeves",
+  "description": "A pair of hard leather sleeves is lying on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 0,
+  "weight": 14,
+  "cost": 220
+ },
+ {
+  "vnum": 3072,
+  "name": "jerkin silver scale mail scale-mail",
+  "short_descr": "a jerkin made from silver scale-mail",
+  "description": "A scale mail jerkin is lying on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "body"],
+  "value": [68, 45, 68, 42, 2],
+  "level": 45,
+  "weight": 34,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3073,
+  "name": "polished steel helm helmet",
+  "short_descr": "a polished steel helmet",
+  "description": "A polished steel helmet has been left here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "head"],
+  "value": [49, 33, 49, 31, 1],
+  "level": 45,
+  "weight": 27,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3074,
+  "name": "sleeves chainmail silver",
+  "short_descr": "a pair of silver chainmail sleeves",
+  "description": "A pair of silver chainmail sleeves have been left here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "legs"],
+  "value": [43, 29, 43, 27, 2],
+  "level": 45,
+  "weight": 29,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3075,
+  "name": "boots sturdy leather",
+  "short_descr": "a pair of sturdy leather boots",
+  "description": "A pair of sturdy leather boots have been left here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "feet"],
+  "value": [25, 43, 27, 29, 2],
+  "level": 45,
+  "weight": 12,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 14,
+    "modifier": 30,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3076,
+  "name": "gloves hard leather",
+  "short_descr": "a pair of hard leather gloves",
+  "description": "A pair of hard leather gloves have been left here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "hands"],
+  "value": [25, 43, 27, 29, 2],
+  "level": 45,
+  "weight": 10,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3077,
+  "name": "plated arm guards",
+  "short_descr": "a set of plated arm-guards",
+  "description": "A set of polished iron-plated arm guards have been left here.",
+  "material": "iron",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [45, 35, 49, 24, 2],
+  "level": 45,
+  "weight": 26,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3079,
+  "name": "newbie recorder",
+  "short_descr": "a newbie recorder",
+  "description": "A newbie recorder lies here.",
+  "material": "wood",
+  "item_type": "instrument",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 1
+ },
+ {
+  "vnum": 3082,
+  "name": "potion divine",
+  "short_descr": "a potion of divine protection",
+  "description": "A potion of divine protection is here.",
+  "material": "gem",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "hold"],
+  "value": [17, "bless", "armor", "", ""],
+  "level": 16,
+  "weight": 6,
+  "cost": 1080
+ },
+ {
+  "vnum": 3083,
+  "name": "potion cure light",
+  "short_descr": "a potion of cure light wounds",
+  "description": "A potion of cure light wounds is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [5, "cure light", "", "", ""],
+  "level": 0,
+  "weight": 7,
+  "cost": 150
+ },
+ {
+  "vnum": 3084,
+  "name": "potion cure serious",
+  "short_descr": "a potion of cure serious wounds",
+  "description": "A potion of cure serious wounds is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [10, "cure serious", "", "", ""],
+  "level": 1,
+  "weight": 7,
+  "cost": 1200
+ },
+ {
+  "vnum": 3086,
+  "name": "potion antidote bottle",
+  "short_descr": "a bottle of antidote",
+  "description": "A bottle of antidote is here.",
+  "material": "ceramic",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [14, "cure poison", "cure light", "cure disease", ""],
+  "level": 8,
+  "weight": 6,
+  "cost": 520
+ },
+ {
+  "vnum": 3087,
+  "name": "potion cure blindness",
+  "short_descr": "a potion of cure blindness",
+  "description": "A potion of cure blindness is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [13, "cure blindness", "", "", ""],
+  "level": 0,
+  "weight": 7,
+  "cost": 230
+ },
+ {
+  "vnum": 3088,
+  "name": "vial holy water",
+  "short_descr": "a vial of holy water",
+  "description": "A vial of holy water is here.",
+  "material": "gem",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "hold"],
+  "value": [7, "bless", "protection evil", "remove curse", ""],
+  "level": 10,
+  "weight": 6,
+  "cost": 720
+ },
+ {
+  "vnum": 3089,
+  "name": "potion armor",
+  "short_descr": "a potion of armor",
+  "description": "A potion of armor is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [10, "armor", "", "", ""],
+  "level": 0,
+  "weight": 7,
+  "cost": 200
+ },
+ {
+  "vnum": 3090,
+  "name": "potion negation",
+  "short_descr": "a potion of negation",
+  "description": "A potion of negation is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [35, "cancellation", "", "", ""],
+  "level": 9,
+  "weight": 7,
+  "cost": 830
+ },
+ {
+  "vnum": 3091,
+  "name": "potion fly flying",
+  "short_descr": "a potion of flying",
+  "description": "A potion of flying is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [9, "fly", "", "", ""],
+  "level": 3,
+  "weight": 7,
+  "cost": 360
+ },
+ {
+  "vnum": 3097,
+  "name": "shield small metal",
+  "short_descr": "a small metal shield",
+  "description": "A small metal shield is lying on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [1, 0, 1, 0, 2],
+  "level": 5,
+  "weight": 41,
+  "cost": 750
+ },
+ {
+  "vnum": 3100,
+  "name": "tea cup",
+  "short_descr": "a cup of tea",
+  "description": "A cup has been set here.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [6, 6, "tea", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 8,
+  "extra_descr": [
+   {
+    "keyword": "cup",
+    "description": "It is a small simple cup.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3101,
+  "name": "coffee cup",
+  "short_descr": "a cup of coffee",
+  "description": "A cup has been set here.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [6, 6, "coffee", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 6,
+  "extra_descr": [
+   {
+    "keyword": "cup",
+    "description": "It is a small simple cup.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3102,
+  "name": "water cup",
+  "short_descr": "a cup of water",
+  "description": "A cup has been set here.",
+  "material": "ceramic",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [10, 10, "water", 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 1,
+  "extra_descr": [
+   {
+    "keyword": "cup",
+    "description": "It is a large simple cup.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3105,
+  "name": "bracer bronze",
+  "short_descr": "a bronze bracer",
+  "description": "A bronze bracer is lying on the ground.",
+  "material": "bronze",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [1, 1, 1, 1, 3],
+  "level": 10,
+  "weight": 17,
+  "cost": 760
+ },
+ {
+  "vnum": 3106,
+  "name": "bracer iron",
+  "short_descr": "an iron bracer",
+  "description": "An iron bracer is lying on the ground.",
+  "material": "iron",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [3, 2, 4, 2, 3],
+  "level": 15,
+  "weight": 16,
+  "cost": 1020
+ },
+ {
+  "vnum": 3110,
+  "name": "shirt polished brass",
+  "short_descr": "a shirt of polished brass",
+  "description": "A heavy shirt of polished brass has been left here.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "body"],
+  "value": [68, 54, 68, 34, 3],
+  "level": 45,
+  "weight": 31,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3111,
+  "name": "small metal cap",
+  "short_descr": "a small metal cap",
+  "description": "A chain mail coif is lying on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "rot_death"],
+  "wear_flags": ["take", "head"],
+  "value": [49, 33, 49, 31, 2],
+  "level": 45,
+  "weight": 27,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3112,
+  "name": "heavy iron breastplate",
+  "short_descr": "a heavy iron breastplate",
+  "description": "A heavy iron breastplate has been left here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "rot_death"],
+  "wear_flags": ["take", "body"],
+  "value": [62, 48, 68, 34, 3],
+  "level": 45,
+  "weight": 33,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3113,
+  "name": "boots ironbound",
+  "short_descr": "a pair of iron-bound boots",
+  "description": "A pair of iron-bound boots lies here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "feet"],
+  "value": [39, 30, 43, 21, 3],
+  "level": 45,
+  "weight": 23,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 14,
+    "modifier": 50,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 3114,
+  "name": "gauntlets chain mail",
+  "short_descr": "a pair of chain mail gauntlets",
+  "description": "A pair of chain mail gauntlets is lying on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [2, 1, 2, 1, 3],
+  "level": 10,
+  "weight": 20,
+  "cost": 660
+ },
+ {
+  "vnum": 3115,
+  "name": "sleeves chain mail",
+  "short_descr": "a pair of chain mail sleeves",
+  "description": "A pair of chain mail sleeves is lying on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [2, 1, 2, 1, 3],
+  "level": 10,
+  "weight": 27,
+  "cost": 660
+ },
+ {
+  "vnum": 3116,
+  "name": "shield large metal",
+  "short_descr": "a large metal shield",
+  "description": "A large metal shield is lying on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [5, 3, 5, 3, 4],
+  "level": 10,
+  "weight": 41,
+  "cost": 1190
+ },
+ {
+  "vnum": 3117,
+  "name": "shield small wooden",
+  "short_descr": "a small wooden shield",
+  "description": "A small wooden shield is lying on the ground.",
+  "material": "wood",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 3,
+  "weight": 25,
+  "cost": 510
+ },
+ {
+  "vnum": 3120,
+  "name": "key iron",
+  "short_descr": "a key",
+  "description": "An iron key has been left here.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key iron",
+    "description": "The iron key is not special.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3121,
+  "name": "key rusty",
+  "short_descr": "a key",
+  "description": "A rusty key has been left here.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key rusty",
+    "description": "The key is a fairly large rusty key.  You notice some fresh dirt on it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3122,
+  "name": "key wooden",
+  "short_descr": "a key",
+  "description": "A wooden key has been left here.",
+  "material": "wood",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key wooden",
+    "description": "The wooden key is not special.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3123,
+  "name": "key brass",
+  "short_descr": "a key",
+  "description": "A brass key has been left here.",
+  "material": "metal",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key brass",
+    "description": "The brass key is small and looks like it fits a very complicated lock.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3124,
+  "name": "sword long",
+  "short_descr": "a long sword",
+  "description": "A long sword has been left here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 12, 3, 8],
+  "level": 26,
+  "weight": 17,
+  "cost": 2000,
+  "extra_descr": [
+   {
+    "keyword": "sword long",
+    "description": "This is the ceremonial sword of the Mayor of Midgaard.\nA\n13 20\nA\n12 20\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3129,
+  "name": "hand cuffs",
+  "short_descr": "a pair of hand cuffs",
+  "description": "A pair of hand cuffs has been left here.",
+  "material": "iron",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 3130,
+  "name": "desk drawer",
+  "short_descr": "the desk",
+  "description": "A desk is set against the western wall.",
+  "material": "wood",
+  "item_type": "container",
+  "value": [34, 15, 3122, 20, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "desk",
+    "description": "The desk looks very sparse, there is a drawer on the left side.\n"
+   },
+   {
+    "keyword": "drawer",
+    "description": "You notice a keyhole in the drawer.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3131,
+  "name": "safe",
+  "short_descr": "the safe",
+  "description": "A safe is placed in a dark corner of the room.",
+  "material": "iron",
+  "item_type": "container",
+  "value": [34, 15, 3123, 20, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "safe",
+    "description": "The safe is very heavy.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3132,
+  "name": "silver coins",
+  "short_descr": "the silver coins",
+  "description": "A lot of silver is here.",
+  "material": "silver",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [1000, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "silver",
+    "description": "Looks like at least a thousand coins.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3133,
+  "name": "city key",
+  "short_descr": "the City Key",
+  "description": "The very big City Key is lying here.",
+  "material": "gold",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 100,
+  "extra_descr": [
+   {
+    "keyword": "city key",
+    "description": "It is probably the biggest key you have seen in your life. It is made from\npolished gold and has various patterns on it along with the Midgaard Coat of\nArms.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3134,
+  "name": "bench",
+  "short_descr": "the Bench",
+  "description": "A white-painted wooden bench is standing here.",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "bench",
+    "description": "It is a quite heavy but very comfortable bench.  It is placed with its front\ntowards the river so you can sit and watch the river and the houses on the\nother side.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3135,
+  "name": "fountain water",
+  "short_descr": "a fountain",
+  "description": "A small white fountain gushes forth here.",
+  "material": "ceramic",
+  "item_type": "fountain",
+  "value": [0, 0, "water", 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "fountain",
+    "description": "It is very nice.  Made from fine white marble.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3136,
+  "name": "coins",
+  "short_descr": "a small pile of coins",
+  "description": "A small pile of coins lies here.",
+  "material": "silver",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [20, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 3137,
+  "name": "key steel",
+  "short_descr": "a steel key",
+  "description": "A large steel key has been left here.",
+  "material": "steel",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key steel",
+    "description": "A key of this size must fit a very strong lock.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3138,
+  "name": "skin water buffalo",
+  "short_descr": "a buffalo water skin",
+  "description": "A bloated dead buffalo is on the floor.",
+  "material": "leather",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [64, 64, "water", 0, 0],
+  "level": 0,
+  "weight": 5,
+  "cost": 24
+ },
+ {
+  "vnum": 3139,
+  "name": "letter resignation",
+  "short_descr": "the receptionist's letter of resignation",
+  "description": "The receptionist's letter of resignation is taped to the wall.",
+  "material": "paper",
+  "item_type": "furniture",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "letter resignation",
+    "description": "The letter is written in a bold and feminine Carolinian hand.\n\n    To whom it may concern,\n\n        Merc Industries has installed a new no-rent save and quit\n        system.  Apparently one can now save and quit at any time\n        from anywhere inside a town or out.  My services here are\n        no longer required.\n\n    Diana the Receptionist\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3140,
+  "name": "notice liquidation bank",
+  "short_descr": "the bank's notice of liquidation",
+  "description": "The bank's notice of liquidation is taped to the wall.",
+  "material": "paper",
+  "item_type": "furniture",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "notice liquidation bank",
+    "description": "The letter is written in a reserved and dignified Spencer hand.\n\n    To whom it may concern,\n\n        Merc Industries has charmed your money.  Apparently one's\n        gold will remain close, even beyond death. We are closing\n        down our offices and ATM machines.  Our services here are\n        no longer required.\n\n    Midgaard City Bank\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3150,
+  "name": "coffee cup cinnamon",
+  "short_descr": "a cup of cinnamon coffee",
+  "description": "A piping hot cup of cinnamon coffee is here.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [6, 6, "coffee", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 12,
+  "extra_descr": [
+   {
+    "keyword": "coffee",
+    "description": "It's a nice flavorful blend, just right for late-night mudding sessions.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3151,
+  "name": "soup bowl",
+  "short_descr": "a bowl of chicken noodle soup",
+  "description": "A nice hot bowl of chicken noodle soup is here.",
+  "material": "wood",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [4, 8, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 10,
+  "extra_descr": [
+   {
+    "keyword": "soup",
+    "description": "This looks like just the thing for a cold!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3152,
+  "name": "bowl beef stew",
+  "short_descr": "a bowl of beef stew",
+  "description": "A bowl of nice thick beef stew, with lots of vegetables, steams here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [25, 25, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 14,
+  "extra_descr": [
+   {
+    "keyword": "stew bowl",
+    "description": "This is Kate's special stew, guaranteed to keep hunger pangs away for many\nhours.  Care for a bite?\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3153,
+  "name": "biscuit",
+  "short_descr": "a biscuit",
+  "description": "A yummy biscuit, covered with butter, is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [4, 3, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 5,
+  "extra_descr": [
+   {
+    "keyword": "biscuit",
+    "description": "A nice, soft biscuit with just enough butter.  Better buy two.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3154,
+  "name": "beer bottle killian irish red",
+  "short_descr": "a bottle of George Killian's Irish Red",
+  "description": "A dark-tinted bottle of beer is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [16, 16, "beer", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 20,
+  "extra_descr": [
+   {
+    "keyword": "beer bottle",
+    "description": "It's a fine beer for serious drinkers, complete with the famous horse head\nlogo.  Worth every penny.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3161,
+  "name": "key white",
+  "short_descr": "a white key",
+  "description": "A white key has been left here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 3162,
+  "name": "map midgaard",
+  "short_descr": "a map of the city of Midgaard",
+  "description": "A rolled up map is here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 500,
+  "extra_descr": [
+   {
+    "keyword": "map midgaard",
+    "description": ".\n                        * * * MIDGAARD * * *\n                         = = ========== = =\n \n                                     Rainbow Bridge (Asgard and Valhalla)\n                                    /\n          North            Temple Altar   Mud School <--- ** NEWBIES **\n            |   /Up        (Healer, Pit)      |           ** GO HERE **\n            | /                  |       /Entrance to\n     West---+---East             |     /  Mud School\n          / |                 Temple of       |\n    Down/   |                   Mota        Arena\n          South               (Recall)\n                                 |\n                                 |   /In the Air   /Defunct Reception\n                  priest         | /             /\n       Northern   Guild----Temple Square---Grunting---Bar    Northern\n       Midgaard              (Fountain)    Boar Inn          Midgaard\n     (Clan Road) Magic           |                          (Clan Road)\n           |     Shop   Bakery   |    Grocer    Weaponsmith     |\n           |       |      |      |       |           |          |\nTo    <---West---Main-Street---Market----Main-Street-+--------East--->Cross\nShire,    Gate     |      |    Square    |           |        Gate    Roads\nForest of  |     Mage  Armoury   |     Jeweler    Warrior       |\nHaon-Dor   |     Guild           |                 Guild     Wall Road\n          Wall                   |                              |\n          Road  Leather  Map     |    Grebe's  Pet   Apothecary |\n           |     Shop    Shop    |    Tavern   Shop  (Potions)  |\n           |      |       |    Common   |       |       |       |\n          Wall---Poor-Alley----Square---Dark-Alley------+----Wall Road\n          Road    |       |      |      |       |       |       |\n           |   Temple   Grubby   |   Thieves  Levee   Warehouse |\n           |  Of Stupid  Inn     |    Guild   (Boats) (Sailor)  |\n           |                    Dump            |               |\n          Wall  Mob      Sewers/ |              |             Wall\n          Road--Factory          |              |             Road\n           |                   South         Midgaard           |         To the\n         Bridge                Bridge         River---------> Bridge <--> Sands\n           |                     |                              |           of\n        Southern              Southern                       Southern     Sorrow\n        Midgaard              Midgaard                       Midgaard\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3163,
+  "name": "map thera",
+  "short_descr": "a map of Thera",
+  "description": "A rolled up map is here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 1500,
+  "extra_descr": [
+   {
+    "keyword": "map thera",
+    "description": ".\n                         * * * Northern Thera  * * *\n                          = = ================== = =\n \n                                                   Moria\n                             Olympus          New    |    Dwarven--Mines\nMage            Elven Valley    |     Ofcol--Ofcol   +----Kingdom\nTower                       \\   |       |            |       |    \\Catacombs\n  |    Dragon Tower          Plains-----+            |   Day-Care\n  |   /                         |       |            |             Void---Old\nShadow                      Northern  Stones of      |   Nirvana\\    |   Thalos\nGrove---Galaxy              Midgaard   G'harne       |            \\Holy\n  |                             |                    |     Smurf   Grove\n   \\  Arachnos    Shire  Asgard | In the Air         |    Village    |\n     \\   |          |         \\ | /                  |       |       |    Check\n      Forest Of-----+-------Midgaard---------------Cross---Eastern Road---Point\n      Haon Dor              / | | | \\              Roads             |\n     /     |     Mob Factory  | | |  Machine            \\        Gnome Village\n  Old    Troll               /  | |  Dreams               \\\n Marsh    Den           Sewer   |  \\            Ruins of---Dwarf---Frigid Waste\n                                |    \\Midgaard   Thalos    Forest         |\n       Redferne's---Chain---Southern    River                |  \\      Keep of\n       Residence            Midgaard         \\       Wyvern--+  Drow   Mahn-tor\n           |                  / | \\          Sands of Tower  |  City\n         Clouds      Gang Land  | Graveyard  Sorrow          |\n        (Harpies)               |      \\           \\       Elemental\n                            Miden'nir   Church   Mega-City  Canyon\n                            (Goblins)  Catacombs    One\n \nThis map shows just about all the major areas on ROM.  This map is NOT drawn\nto scale, some of the directions were changed to make everything fit.  This\nmap shows the GENERAL location of an area with respect to the other areas.\nType \"areas\" for a complete list with suggested levels and the authors.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3164,
+  "name": "map southern midgaard",
+  "short_descr": "a map of southern Midgaard",
+  "description": "A rolled up map is here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "map southern midgaard",
+    "description": ".\n                         * * * SOUTHERN MIDGAARD * * *\n                          = = =================== = =\n \n West                          South             Kate's                   East\nBridge                         Bridge            Diner                   Bridge\n  |                              |                 |                       |\nNorthwest                        |              Austral                Northeast\nConcourse---Promenade--------Promenade----------Square-----------------Concourse\n    |           |                |                 |                       |\n    |           |                |                 |          Fountain     |\n    |           |                |              Emerald           |        |\nConcourse     Park              Park-----Park     Ave----Penny--Penny--Concourse\n    |         Road            Entrance   Cafe      |     Lane   Lane       |\n    |           |                |              Emerald                    |\n    |           |                |                Ave                      |\n    |           |                |                 |                       |\n    |  Guard  Park     Park     The      Park   Emerald   Town             |\n    |   HQ----Road---Entrance---Park---Entrance---Ave-----Hall             |\n    |           |                                  |                       |\n    |         Park              Emerald---------Emerald--------------Gang  |\n    |         Road                Ave             Ave                |  |  |\n    |           |                  |                                 |  |  |\n    |         Park----------------Road----------Park            Elm--Land  |\n    |         Road             /Crossing        Road           Street      |\n    |                     Chain    |              |              |         |\nConcourse                /         |            Park----Elm-----Elm----Concourse\n    |       (Redferne's, Harpies)  |            Road   Street  Street      |\n    |                              |              |              |         |\n    |                Emerald--Emerald            Park        Graveyard     |\n    |                  Ave      Ave             Road    (Church Catacombs) |\n    |                   |                         |                        |\n    |                Emerald                    Park                       |\n    |                  Ave                      Road                       |\n    |                   |                         |                        |\nConcourse-----------Concourse------Inside-----Concourse----------------Concourse\n                                 South Gate\n                                     |\n                                 Miden'Nir\n                                 (Goblins)\n\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3165,
+  "name": "map dwarven kingdom dwarf",
+  "short_descr": "a map of the Dwarven Kingdom",
+  "description": "A rolled up map is here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 750,
+  "extra_descr": [
+   {
+    "keyword": "map dwarven kingdom dwarf",
+    "description": ".\n                         * * * The Dwarven Kingdom * * *\n                          = = ===================== = =\n \n                    Dwarven\n                    Hospital\n                       |                                              *Path to\n         North of---Path by---Path by---Barracks     Guard--Door to----Castle\n          Shops     Hospital  Barracks  Entrance     House  Kingdom  Strangelove\nGranite     |                              |                   |\nHead's---Path North                      First               Narrow\nBakery    of Shop                       Barracks              Path\n            |                              |                   |\n         Hide and    Turn               Back of     Bend in--Narrow\n        Tooth Shop--in Road             Barracks     Path     Path\n                       |                    \\         |\n                    Path to               Dwarven   Narrow\n                    Village              Catacombs   Path\n                       |                              |\n             Store  *Inside    Entrance     Top of   Dark   *Mine\n             Room---Entrance--To Mountain--Mountain--Path--Entrance\n                \\                             |                 \\\n               Wine                        Middle of          Dwarven\n              Cellar                       Mountain            Mines\n                  \\                            |\n                Dwarven                    Base of\n               Catacombs    Moria          Mountain           North\n                              |               |           Up\\   |\n                              |            Path to            \\ |\n                            Plains--Hills--Dwarven      West----+----East\n                              |            Kingdom              | \\\n                              |               |                 |   \\Down\n              Midgaard <----Cross          Dwarven            South\n                            Roads          Drop-off\n                                          (Day-Care)\n \n*key required\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3166,
+  "name": "map moria first",
+  "short_descr": "a map of the first level of Moria",
+  "description": "A rolled up map is here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 1500,
+  "extra_descr": [
+   {
+    "keyword": "map moria first",
+    "description": "* * * MORIA - Map 1 * * *                                           To Mahn-Tor\n = = =============== = =                                                 |\nTalk about a mess!                                                   Foothills\n                                                                         |\nThis is as far as our courageous, noble, brave           Light Cave    Valley\nand apparently quite deceased cartographers                   |           |\ncould get.  Perhaps more maps could be found             Smelly Tunnel  Cave\nin the depths of Moria itself.                                |           |\n                                                  Cave---Many Tunnels---Tunnel\n                                                    |         |           |\n         West End--Large Cave--East End           Cave      Tunnel      *Hole\n            |          |                            |         |        (Map 2)\n            |        Tunnel---------Tunnel--------Tunnel----Tunnel\n            |                                       |\n *Hole----Damp----Damp  Tunnel--Tunnel--Tunnel    Tunnel\n(Map 3)  Tunnel  Tunnel   |               |         |\n                   |      |            (*Map 3)  The Cave\n                   |      |                         |\n                   |    Tunnel--Light--Maze      End of\n                   |            Cave    |        The Path\n                   |                  Light         |\n                   |                  Cave      The Hills--> Dwarven Kingdom\n                   |                    |           |\n                 Tunnel----Tunnel-----Light     The Plains\n                                      Cave          |\n                                                 The Lane\n                                                    |\n                                      Midgaard <--Cross--> Eastern Road\n                                                  Roads\n                                                    |\n                                               Dwarf Forest\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3167,
+  "name": "map new thalos",
+  "short_descr": "a map of New Thalos ",
+  "description": "A rolled up map is here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 2500,
+  "extra_descr": [
+   {
+    "keyword": "map new thalos",
+    "description": ".\n           * * * **************** New Thalos ***************** * * *\n                   \"Not Thalos or Old Thalos but New Thalos\"\n            = = =============================================== = =\n\n                                   Plains\n                                     |\nNorthwest--West Casbah-------------North-----------------Casbah--------Northeast\n  Tower     |                       Gate                    |            Tower\n          Alley                      |                      |              |\n            |    Guard            Sultan's                  |  Library----Kali\n          Alley  House              Walk                    |             Row\n                   |                 |      Dancing         |              |\n     Sultan's----Grand----Palace--Sultan's--Daemon          |   Dance-----Kali\n      Palace    Entrance   Gate     Walk      Inn           |   Hall      Row\n                   |                 |                      |\n                 Guard               |         Bowyer--Guildsman's--Mason's\n                 House               |         Guild       Row      Guild\n High                                |                      |\nPriest                               |         Weaver--Guildsman's--Craftsman\nChamber  Altar                    Sultan's     Guild       Row        Guild\n  |        |                        Walk                    |\nInside--Inside--Donation             |         Tanner--Guildsman's--Museum\nTemple  Temple    Room               |         Guild       Row      of the\n  |        |                         |                      |       Greater\npriest     |                         |                 Guildsman's---Gods\nGuild     /                          |                     Row\n        /                            |                      |\n     Temple             Ahkeem's  Sultan's  Vera's     Guildsman's         Mage\n     Gates                Stuff     Walk   Veggies         Row             Tower\n       |     Alley--Alley    |       |       |              |                |\n     Temple    |           Market--Market--Market           | Witch's  Magic |\n     Square  Alley   Bank--Square  Square  Square--Butchery |  Brew    Shop  |\n       |       |             |       |       |              |    |      |    |\nWest--West---West---West---Market--Center--Market---East--East--East--East--East\nGate  Main   Main   Main   Square  Square  Square   Main  Main  Main  Main  Gate\n  |    |       |             |       |       |              |    |\n  |  Repair  Alley  Store--Market--Market--Market--Abdul's  | Mercenary--Thieves\n  |   Shop     |           Square  Square  Sqaure   Armor   |   Guild     Guild\n  |          Alley--Alley    |       |       |             Alley\nWarrior's                  Bread   Medina  Igor's  Leather  |           Smuggler\n  Guild                    Stand     |    Weapons   Shop---Alley--Alley---Inn\n                                   Medina                        /\n      Warehouse    Shipwright        |     Forge  Stables      /    Cass's  Dump\n       |     |          |          Common    |       |        |       |      |\n       +-----West Ishtar Drive-----Square----+---East Ishtar Drive----+------+\n                        |            |\n                    Boat Ramp        |\n                        |          South\n===================Ishtar River====Bridge======================> To Dragon Sea\n                                     |\n                                   South\n                                   Gate\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3168,
+  "name": "map olympus",
+  "short_descr": "a map of Olympus",
+  "description": "A rolled up map is here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 2000,
+  "extra_descr": [
+   {
+    "keyword": "map olympus",
+    "description": ".\n                               *****OLYMPUS*****\n                               =================\n \n                                   Bedroom\n                                      |\n                                   Northern\n                                     Hall\n                        Western       |         Eastern\n              Bedroom----Hall----Second Floor----Hall----Bedroom\n                                /     |\n                         Stairway  Southern\n                             |       Hall                    North\n                        Throne Room   |                        |  /Up\n                             |      Bedroom                    |/\n                             |                          West---+---East\n                  Kitchen    |     Stable                     /|\n                     |       |       |                  Down/  |\n        Guest     Western  Castle  Eastern   Guest           South\n       Quarters----Wing----Entry----Wing----Quarters\n                     |       |       |\n                  Storage   Z|    Storage\n                   Room     e|S    Room   Smithy\n                            u|t             |\n                            s+--Ares Street-+--Weapon\n                    Mystery  |              |   Shop\n                    Shop-----+           Armoury\n                             |\n                   Residence-+-Residence\n                             |\n                     Bakery--+\n                             |\n                       **Entrance**\n                            /\n                      Mountain\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3200,
+  "name": "juke box music",
+  "short_descr": "the juke",
+  "description": "A neon-lit juke box sits in the corner of the bar.",
+  "material": "glass",
+  "item_type": "jukebox",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 3237,
+  "name": "pit",
+  "short_descr": "the donation pit",
+  "description": "A pit for sacrifices is in front of the altar.",
+  "material": "ebony",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 3238,
+  "name": "skin water buffalo",
+  "short_descr": "a buffalo water skin",
+  "description": "A bloated dead buffalo is on the floor.",
+  "material": "leather",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [64, 64, "water", 0, 0],
+  "level": 0,
+  "weight": 5,
+  "cost": 3
+ },
+ {
+  "vnum": 3240,
+  "name": "scroll identify",
+  "short_descr": "a scroll of identify",
+  "description": "A scroll has carelessly been left here.",
+  "material": "flesh",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [12, "identify", "", "", ""],
+  "level": 7,
+  "weight": 6,
+  "cost": 890,
+  "extra_descr": [
+   {
+    "keyword": "scroll identify",
+    "description": "The scroll has a magic formula drawn upon it:\n     ???\n    ?   ?\n       ?\n      ?\n      ?\n      *\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3241,
+  "name": "potion green",
+  "short_descr": "a green potion ",
+  "description": "A small yellow potion has carelessly been left here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [12, "infravision", "", "", ""],
+  "level": 0,
+  "weight": 7,
+  "cost": 220,
+  "extra_descr": [
+   {
+    "keyword": "potion yellow",
+    "description": "The potion has a small label 'Detect The Invisible'.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3242,
+  "name": "scroll recall",
+  "short_descr": "a scroll of recall",
+  "description": "A scroll has carelessly been left here.",
+  "material": "flesh",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, "word of recall", "", "", ""],
+  "level": 17,
+  "weight": 6,
+  "cost": 6600,
+  "extra_descr": [
+   {
+    "keyword": "scroll",
+    "description": "The scroll has written a formula of 'Word of Recall' upon it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3281,
+  "name": "potion magenta",
+  "short_descr": "a magenta potion",
+  "description": "A magenta colored potion lies here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, "giant strength", "frenzy", "", ""],
+  "level": 11,
+  "weight": 7,
+  "cost": 800
+ },
+ {
+  "vnum": 3282,
+  "name": "potion divine",
+  "short_descr": "a potion of divine protection",
+  "description": "A potion of divine protection is here.",
+  "material": "gem",
+  "item_type": "potion",
+  "extra_flags": ["glow", "hum", "magic", "bless"],
+  "wear_flags": ["take", "hold"],
+  "value": [16, "armor", "bless", "", ""],
+  "level": 16,
+  "weight": 6,
+  "cost": 1380
+ },
+ {
+  "vnum": 3283,
+  "name": "potion cure light",
+  "short_descr": "a potion of cure light wounds",
+  "description": "A potion of cure light wounds is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [5, "cure light", "", "", ""],
+  "level": 0,
+  "weight": 7,
+  "cost": 150
+ },
+ {
+  "vnum": 3284,
+  "name": "potion cure serious",
+  "short_descr": "a potion of cure serious wounds",
+  "description": "A potion of cure serious wounds is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [10, "cure serious", "", "", ""],
+  "level": 1,
+  "weight": 7,
+  "cost": 2200
+ },
+ {
+  "vnum": 3286,
+  "name": "potion antidote bottle",
+  "short_descr": "a bottle of antidote",
+  "description": "A bottle of antidote is here.",
+  "material": "ceramic",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [14, "cure poison", "cure light", "cure disease", ""],
+  "level": 8,
+  "weight": 6,
+  "cost": 550
+ },
+ {
+  "vnum": 3287,
+  "name": "potion cure blindness",
+  "short_descr": "a potion of cure blindness",
+  "description": "A potion of cure blindness is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [13, "cure blindness", "", "", ""],
+  "level": 0,
+  "weight": 7,
+  "cost": 230
+ },
+ {
+  "vnum": 3288,
+  "name": "vial holy water",
+  "short_descr": "a vial of holy water",
+  "description": "A vial of holy water is here.",
+  "material": "gem",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, "bless", "protection evil", "remove curse", ""],
+  "level": 10,
+  "weight": 6,
+  "cost": 720
+ },
+ {
+  "vnum": 3289,
+  "name": "potion armor",
+  "short_descr": "a potion of armor",
+  "description": "A potion of armor is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [10, "armor", "", "", ""],
+  "level": 0,
+  "weight": 7,
+  "cost": 200
+ },
+ {
+  "vnum": 3290,
+  "name": "potion negation",
+  "short_descr": "a potion of negation",
+  "description": "A potion of negation is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [35, "cancellation", "", "", ""],
+  "level": 9,
+  "weight": 7,
+  "cost": 830
+ },
+ {
+  "vnum": 3291,
+  "name": "potion fly flying",
+  "short_descr": "a potion of flying",
+  "description": "A potion of flying is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [4, "fly", "", "", ""],
+  "level": 3,
+  "weight": 7,
+  "cost": 250
+ },
+ {
+  "vnum": 3304,
+  "name": "no name",
+  "short_descr": "(no short description)",
+  "description": "(no description)",
+  "material": "unknown",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 3333,
+  "name": "tome infinity",
+  "short_descr": "the Tome of Infinity",
+  "description": "A tome embossed with the symbol of Infinity hovers here.",
+  "material": "paper",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "hum", "magic"],
+  "wear_flags": ["wield"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "tome infinity",
+    "description": "Those who follow Deomanix are known as the Seekers of Infinity.  Deomanix\nis magic, he created it, and is one with it.  There can be no Magic without\nhim.  Magic is outside of time, only when wielded by mortals are limitations\nput upon it.  Followers who seek the mark of Infintate Tome know that it is\nonly by the feeble mind of most mortals that magic finds its limits.  They\nseek to free thier mind andgather as much knowledge as possible so they may\nknow the true power availible to them.  Deomanix is also the Lord of the\nTower of the Five Magics, he therefore holds to the ideals of the Tower as\nwell.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 3349,
+  "name": "long sword",
+  "short_descr": "a glowing long sword",
+  "description": "A glowing long sword is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 6, 3, 0],
+  "level": 29,
+  "weight": 17,
+  "cost": 3100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 29
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 29
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "long sword",
+    "description": "It looks exceptionally sharp and well-balanced. Maybe you should keep it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3350,
+  "name": "sword standard merc",
+  "short_descr": "a standard issue sword",
+  "description": "You see a standard issue sword here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 5, 3, 0],
+  "level": 45,
+  "weight": 17,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 45
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sword",
+    "description": "You see a sword of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3351,
+  "name": "dagger standard merc",
+  "short_descr": "a standard issue dagger",
+  "description": "You see a standard issue dagger here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 2, 5, 11, 0],
+  "level": 8,
+  "weight": 6,
+  "cost": 590,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 8
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 8
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dagger",
+    "description": "You see a dagger of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3352,
+  "name": "mace standard merc",
+  "short_descr": "a standard issue mace",
+  "description": "You see a standard issue mace here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 4, 7, 0],
+  "level": 7,
+  "weight": 23,
+  "cost": 620,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 7
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 7
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "mace",
+    "description": "You see a mace of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3353,
+  "name": "vest standard merc",
+  "short_descr": "a standard issue vest",
+  "description": "You see a standard issue vest here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 5,
+  "weight": 18,
+  "cost": 900,
+  "extra_descr": [
+   {
+    "keyword": "vest",
+    "description": "You see a vest of great craftsmanship.  Stamped on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3354,
+  "name": "shield standard merc",
+  "short_descr": "a standard issue shield",
+  "description": "You see a standard issue shield here.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [1, 0, 1, 0, 2],
+  "level": 5,
+  "weight": 41,
+  "cost": 810,
+  "extra_descr": [
+   {
+    "keyword": "shield",
+    "description": "You see a shield of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3355,
+  "name": "cloak standard merc",
+  "short_descr": "a standard issue cloak",
+  "description": "You see a standard issue cloak here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 5,
+  "weight": 3,
+  "cost": 510,
+  "extra_descr": [
+   {
+    "keyword": "cloak",
+    "description": "You see a cloak of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3356,
+  "name": "helmet standard merc",
+  "short_descr": "a standard issue helmet",
+  "description": "You see a standard issue helmet here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 5,
+  "weight": 14,
+  "cost": 450,
+  "extra_descr": [
+   {
+    "keyword": "helmet",
+    "description": "You see a helmet of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3357,
+  "name": "leggings standard merc",
+  "short_descr": "a pair of standard issue leggings",
+  "description": "You see a pair of standard issue leggings here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 5,
+  "weight": 15,
+  "cost": 450,
+  "extra_descr": [
+   {
+    "keyword": "leggings",
+    "description": "You see leggings of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3358,
+  "name": "boots standard merc",
+  "short_descr": "a pair of standard issue boots",
+  "description": "You see a pair of standard issue boots here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 5,
+  "weight": 12,
+  "cost": 450,
+  "extra_descr": [
+   {
+    "keyword": "boots",
+    "description": "You see boots of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3359,
+  "name": "gloves standard merc",
+  "short_descr": "a pair of standard issue gloves",
+  "description": "You see a pair of standard issue gloves here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 5,
+  "weight": 10,
+  "cost": 450,
+  "extra_descr": [
+   {
+    "keyword": "gloves",
+    "description": "You see gloves of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3360,
+  "name": "sleeves standard merc",
+  "short_descr": "a pair of standard issue sleeves",
+  "description": "You see a pair of standard issue sleeves here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 5,
+  "weight": 14,
+  "cost": 450,
+  "extra_descr": [
+   {
+    "keyword": "sleeves",
+    "description": "You see sleeves of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3361,
+  "name": "cape standard merc",
+  "short_descr": "a standard issue cape",
+  "description": "You see a standard issue cape here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 3,
+  "weight": 7,
+  "cost": 380,
+  "extra_descr": [
+   {
+    "keyword": "cape",
+    "description": "You see a cape of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3362,
+  "name": "belt standard merc",
+  "short_descr": "a standard issue belt",
+  "description": "You see a standard issue belt here.",
+  "material": "bronze",
+  "item_type": "armor",
+  "wear_flags": ["take", "waist"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 5,
+  "weight": 13,
+  "cost": 450,
+  "extra_descr": [
+   {
+    "keyword": "belt standard merc",
+    "description": "You see a bronze belt of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3363,
+  "name": "bracer standard merc",
+  "short_descr": "a standard issue bracer",
+  "description": "You see a standard issue bracer here.",
+  "material": "bronze",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 3,
+  "weight": 17,
+  "cost": 390,
+  "extra_descr": [
+   {
+    "keyword": "bracer",
+    "description": "You see a bracer of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3364,
+  "name": "ring signet",
+  "short_descr": "a city guard signet ring",
+  "description": "You see a ring with a strange symbol on the floor.",
+  "material": "copper",
+  "item_type": "treasure",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 16,
+  "weight": 4,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -4,
+    "level": 16
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 3365,
+  "name": "banner war merc",
+  "short_descr": "a war banner",
+  "description": "A war banner is on the floor here.",
+  "material": "cloth",
+  "item_type": "light",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 500, 0, 0],
+  "level": 8,
+  "weight": 2,
+  "cost": 640,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 8
+   },
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 8
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "banner",
+    "description": "This is the official Merc war banner to see you through the darkest realm!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3371,
+  "name": "ring diamond wedding",
+  "short_descr": "a diamond wedding ring",
+  "description": "Vanya's diamond wedding ring has been left here.",
+  "material": "gem",
+  "item_type": "treasure",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 3,
+  "cost": 860,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ring diamond wedding",
+    "description": "A slender gold band set with a marquise-cut four carat blue-white solitaire.\nInscribed on the inside of the band is: 'Your loving husband, House'.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3372,
+  "name": "band gold wedding",
+  "short_descr": "a gold wedding band",
+  "description": "House's gold wedding band has been left here.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 5,
+  "cost": 860,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "band gold wedding",
+    "description": "A wide, plain circle of gold inscribed: 'Your loving wife, Vanya'.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3373,
+  "name": "pearl",
+  "short_descr": "a small pearl",
+  "description": "A small but well-formed pearl lies here.",
+  "material": "gem",
+  "item_type": "gem",
+  "extra_flags": ["sell_extract"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 1000
+ },
+ {
+  "vnum": 3374,
+  "name": "garnet gem",
+  "short_descr": "a garnet",
+  "description": "A garnet catches your eye.",
+  "material": "gem",
+  "item_type": "gem",
+  "extra_flags": ["sell_extract"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 500
+ },
+ {
+  "vnum": 3375,
+  "name": "emerald gem",
+  "short_descr": "an emerald",
+  "description": "A deep green emerald winks at you.",
+  "material": "gem",
+  "item_type": "gem",
+  "extra_flags": ["sell_extract"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 5000
+ },
+ {
+  "vnum": 3376,
+  "name": "ruby gem",
+  "short_descr": "a ruby",
+  "description": "A beautiful, if small, ruby is here.",
+  "material": "gem",
+  "item_type": "gem",
+  "extra_flags": ["sell_extract"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 6000
+ },
+ {
+  "vnum": 3377,
+  "name": "diamond gem",
+  "short_descr": "a diamond",
+  "description": "A diamond catches and reflects the lighting.",
+  "material": "gem",
+  "item_type": "gem",
+  "extra_flags": ["sell_extract"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 10000
+ },
+ {
+  "vnum": 3378,
+  "name": "opal",
+  "short_descr": "an opal",
+  "description": "A lustrous opal reminds you of far-off places.",
+  "material": "gem",
+  "item_type": "gem",
+  "extra_flags": ["sell_extract"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 2000
+ },
+ {
+  "vnum": 3379,
+  "name": "potion return",
+  "short_descr": "a potion of return",
+  "description": "A magically potion lies on the ground.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [10, "word of recall", "", "", ""],
+  "level": 4,
+  "weight": 7,
+  "cost": 9100
+ },
+ {
+  "vnum": 3380,
+  "name": "exotic map",
+  "short_descr": "exotic map",
+  "description": "A map to the exotic places of the realm lies here, half buried in the dirt.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 2000,
+  "extra_descr": [
+   {
+    "keyword": "exotic map",
+    "description": ".\n                          (All from Market Square, Midgaard)\n\nTo Practice: n,w,n,w\nTo Train: s,3e,s\nStrange Mansion: 21e,8n,w,n\nRiven Rock Canyon: 12e,3n,w,2n,e,n,e,2n,e,2n\nStrange Carnival: s,2e,2s,8w,s,w,2e,7n\nNightfall: 3e,4n,2w,7n,6e,4s,3e,d,s,d,2s,e,3s,e,2s,2e,2s,e,2s,2e,2s,3e,2s,u,2e,2n,e,n,e,4u,2e,\n           2d,e\nNightfall Keep: 3e,4n,2w,7n,6e,4s,3e,d,s,d,2s,e,3s,e,2s,2e,2s,e,2s,2e,2s,3e,2s,u,2e,2n,e,n,\n                4u,2e,2d,10e,s,2e,3u,e,3d,2e,s\nRamadhn: 6e,n,w,2n,3w,7n,3e,17n\nDark Forest: 3e,4n,2w,13n\nThe Valley Inn: 4e,3n,2w\nLich Tower: n,d\nThe Hobo Train Yard: 4e,3n,2w,5n,w,2n,2e\nMausoleum: 40e,n,6e,2n,2e,n,e,d,2s\nTar Valon: 6e,n,w,2n,3w\nThe Lost Prison: 21e,12n\nBattlefield: 3e,4n,2w,4n,w,5n,2w\nSouthern Swamps: 40e,n,6e, all south\nCastle of Giants: 6e,4s,2e,s,2e,d,5n,2w,6n\nEmerald Forest: 6s,w,s,2w,2s,e,s,w,2s,e,3s,w,s,w,u\nVarggin Shih: n,d,3w,3s,d,2s,d,n,u,w,u,n,u,2n,e,d,n,d,2n\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3381,
+  "name": "wooden practice sword",
+  "short_descr": "a wooden practice sword",
+  "description": "A wooden practice sword is here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "no_drop", "no_remove", "rot_death", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 1, 1, 3, 0],
+  "level": 51,
+  "weight": 10,
+  "cost": 100
+ },
+ {
+  "vnum": 3382,
+  "name": "wooden practice shield",
+  "short_descr": "a wooden practice shield",
+  "description": "A wooden practice shield is here.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["no_remove", "no_disarm"],
+  "wear_flags": ["take", "shield"],
+  "value": [138, 103, 164, 86, 0],
+  "level": 60,
+  "weight": 25,
+  "cost": 0
+ }
+]

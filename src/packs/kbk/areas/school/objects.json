@@ -1,0 +1,854 @@
+[
+ {
+  "vnum": 3700,
+  "name": "mace sub merc",
+  "short_descr": "a sub issue mace",
+  "description": "You see a sub issue mace here.",
+  "material": "bronze",
+  "item_type": "weapon",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 1, 6, 7, 0],
+  "level": 1,
+  "weight": 24,
+  "cost": 250,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "mace",
+    "description": "You see a mace of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3701,
+  "name": "dagger sub merc",
+  "short_descr": "a sub issue dagger",
+  "description": "You see a sub issue dagger here.",
+  "material": "bronze",
+  "item_type": "weapon",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 1, 4, 11, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 210,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 0
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dagger",
+    "description": "You see a dagger of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3702,
+  "name": "sword sub merc",
+  "short_descr": "a sub issue sword",
+  "description": "You see a sub issue sword here.",
+  "material": "bronze",
+  "item_type": "weapon",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 1, 6, 3, 0],
+  "level": 1,
+  "weight": 17,
+  "cost": 360,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sword",
+    "description": "You see a sword of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3703,
+  "name": "vest sub merc",
+  "short_descr": "a sub issue vest",
+  "description": "You see a sub issue vest here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 18,
+  "cost": 144,
+  "extra_descr": [
+   {
+    "keyword": "vest",
+    "description": "You see a vest of great but cheap craftsmanship.  Stamped on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3704,
+  "name": "shield sub merc",
+  "short_descr": "a sub issue shield",
+  "description": "You see a sub issue shield here.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "shield"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 25,
+  "cost": 108,
+  "extra_descr": [
+   {
+    "keyword": "shield",
+    "description": "You see a shield of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3705,
+  "name": "cloak sub merc",
+  "short_descr": "a sub issue cloak",
+  "description": "You see a sub issue cloak here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 0,
+  "weight": 3,
+  "cost": 72,
+  "extra_descr": [
+   {
+    "keyword": "cloak",
+    "description": "You see a cloak of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3706,
+  "name": "helmet sub merc",
+  "short_descr": "a sub issue helmet",
+  "description": "You see a sub issue helmet here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 14,
+  "cost": 72,
+  "extra_descr": [
+   {
+    "keyword": "helmet",
+    "description": "You see a helmet of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3707,
+  "name": "leggings sub merc",
+  "short_descr": "a pair of sub issue leggings",
+  "description": "You see a pair of sub issue leggings here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "legs"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 15,
+  "cost": 72,
+  "extra_descr": [
+   {
+    "keyword": "leggings",
+    "description": "You see leggings of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3708,
+  "name": "boots sub merc",
+  "short_descr": "a pair of sub issue boots",
+  "description": "You see a pair of sub issue boots here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 12,
+  "cost": 72,
+  "extra_descr": [
+   {
+    "keyword": "boots",
+    "description": "You see boots of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3709,
+  "name": "gloves sub merc",
+  "short_descr": "a pair of sub issue gloves",
+  "description": "You see a pair of sub issue gloves here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "hands"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 72,
+  "extra_descr": [
+   {
+    "keyword": "gloves",
+    "description": "You see gloves of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3710,
+  "name": "sleeves sub merc",
+  "short_descr": "a pair of sub issue sleeves",
+  "description": "You see a pair of sub issue sleeves here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "arms"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 14,
+  "cost": 72,
+  "extra_descr": [
+   {
+    "keyword": "sleeves",
+    "description": "You see sleeves of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3711,
+  "name": "cape sub merc",
+  "short_descr": "a sub issue cape",
+  "description": "You see a sub issue cape here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 72,
+  "extra_descr": [
+   {
+    "keyword": "cape",
+    "description": "You see a cape of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3712,
+  "name": "belt sub merc",
+  "short_descr": "a sub issue belt",
+  "description": "You see a sub issue belt here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "waist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 72,
+  "extra_descr": [
+   {
+    "keyword": "belt",
+    "description": "You see a belt of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3713,
+  "name": "bracer sub merc",
+  "short_descr": "a sub issue bracer",
+  "description": "You see a sub issue bracer here.",
+  "material": "bronze",
+  "item_type": "armor",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 17,
+  "cost": 48,
+  "extra_descr": [
+   {
+    "keyword": "bracer",
+    "description": "You see a bracer of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3714,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "You see a very important key here!",
+  "material": "metal",
+  "item_type": "key",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 3715,
+  "name": "diploma",
+  "short_descr": "a mud school diploma",
+  "description": "You see a mud school diploma here.",
+  "material": "flesh",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "melt_drop"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 1140,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 0
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 0
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "diploma",
+    "description": "This document shows that you have graduated from Mud School.\nIt also has magical effects on your abilities if you hold it!\n\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3716,
+  "name": "banner war merc",
+  "short_descr": "a war banner",
+  "description": "A war banner is on the floor here.",
+  "material": "cloth",
+  "item_type": "light",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 200, 0, 0],
+  "level": 0,
+  "weight": 2,
+  "cost": 380,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -1,
+    "level": 0
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 0
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "banner",
+    "description": "This is the official Merc war banner to see you through the darkest realm!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3717,
+  "name": "spear sub merc",
+  "short_descr": "a sub issue spear",
+  "description": "You see a sub issue spear here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 1, 6, 34, 0],
+  "level": 1,
+  "weight": 13,
+  "cost": 111,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "spear",
+    "description": "You see a spear of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3718,
+  "name": "staff sub merc",
+  "short_descr": "a sub issue staff",
+  "description": "You see a sub issue staff here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 1, 5, 7, 32],
+  "level": 1,
+  "weight": 20,
+  "cost": 290,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 1
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "staff",
+    "description": "You see a staff of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3719,
+  "name": "axe sub merc",
+  "short_descr": "a sub issue axe",
+  "description": "You see a sub issue axe here.",
+  "material": "bronze",
+  "item_type": "weapon",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 1, 6, 25, 0],
+  "level": 1,
+  "weight": 24,
+  "cost": 350,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "axe",
+    "description": "You see an axe of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3720,
+  "name": "flail sub merc",
+  "short_descr": "a sub issue flail",
+  "description": "You see a sub issue flail here.",
+  "material": "bronze",
+  "item_type": "weapon",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 1, 5, 8, 0],
+  "level": 1,
+  "weight": 20,
+  "cost": 310,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "flail",
+    "description": "You see a flail of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3721,
+  "name": "whip sub merc",
+  "short_descr": "a sub issue whip",
+  "description": "You see a sub issue whip here.",
+  "material": "leather",
+  "item_type": "weapon",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 2, 2, 4, 0],
+  "level": 1,
+  "weight": 7,
+  "cost": 330,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "whip",
+    "description": "You see a whip of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3722,
+  "name": "glaive sub merc",
+  "short_descr": "a sub issue glaive",
+  "description": "You see a sub issue glaive here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 1, 7, 3, 32],
+  "level": 1,
+  "weight": 25,
+  "cost": 183,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "glaive",
+    "description": "You see a glaive of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["newbie"]
+   }
+  },
+  "vnum": 3750,
+  "name": "practice sword",
+  "short_descr": "a practice sword",
+  "description": "A wooden practice sword lies here, obviously intended for a newbie.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 8, 3, 0],
+  "level": 51,
+  "weight": 10,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["newbie"]
+   }
+  },
+  "vnum": 3751,
+  "name": "practice dagger",
+  "short_descr": "a practice dagger",
+  "description": "A wooden practice dagger lies here, obviously intended for a newbie.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 6, 8, 11, 0],
+  "level": 51,
+  "weight": 4,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["newbie"]
+   }
+  },
+  "vnum": 3752,
+  "name": "practice spear",
+  "short_descr": "a practice spear",
+  "description": "A wooden practice spear lies here, obviously intended for a newbie.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 6, 8, 11, 32],
+  "level": 51,
+  "weight": 20,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["newbie"]
+   }
+  },
+  "vnum": 3753,
+  "name": "practice polearm",
+  "short_descr": "a practice polearm",
+  "description": "A wooden practice polearm lies here, obviously intended for a newbie.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 6, 8, 3, 32],
+  "level": 51,
+  "weight": 25,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["newbie"]
+   }
+  },
+  "vnum": 3754,
+  "name": "practice whip",
+  "short_descr": "a practice whip",
+  "description": "A wooden practice whip lies here, obviously intended for a newbie.",
+  "material": "leather",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 6, 8, 4, 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["newbie"]
+   }
+  },
+  "vnum": 3755,
+  "name": "practice flail",
+  "short_descr": "a practice flail",
+  "description": "A wooden practice flail lies here, obviously intended for a newbie.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 6, 8, 4, 0],
+  "level": 51,
+  "weight": 12,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["newbie"]
+   }
+  },
+  "vnum": 3756,
+  "name": "practice mace",
+  "short_descr": "a practice mace",
+  "description": "A wooden practice mace lies here, obviously intended for a newbie.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 6, 8, 7, 0],
+  "level": 51,
+  "weight": 14,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["newbie"]
+   }
+  },
+  "vnum": 3757,
+  "name": "practice staff",
+  "short_descr": "a practice staff",
+  "description": "A wooden practice staff lies here, obviously intended for a newbie.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "rot_death", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 6, 8, 7, 0],
+  "level": 51,
+  "weight": 13,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["newbie"]
+   }
+  },
+  "vnum": 3758,
+  "name": "practice axe",
+  "short_descr": "a practice axe",
+  "description": "A wooden practice axe lies here, obviously intended for a newbie.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 6, 8, 21, 0],
+  "level": 51,
+  "weight": 14,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 3759,
+  "name": "practice two-handed sword",
+  "short_descr": "a two-handed practice sword",
+  "description": "A two-handed practice sword lies here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 6, 1, 32],
+  "level": 51,
+  "weight": 15,
+  "cost": 100
+ },
+ {
+  "vnum": 3760,
+  "name": "practice shield",
+  "short_descr": "a practice shield",
+  "description": "A practice shield lies here.",
+  "material": "wood",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [100, 75, 118, 62, 0],
+  "level": 51,
+  "weight": 25,
+  "cost": 100
+ }
+]

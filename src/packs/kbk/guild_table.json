@@ -1,0 +1,499 @@
+{
+    "necromancer": {
+        "name": "necromancer",
+        "who_name": "Nec",
+        "attr_prime": 1,
+        "weapon": 3701,
+        "guild_rooms": [
+            3363,
+            8815,
+            20407
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -2,
+        "hp_min": 7,
+        "hp_max": 15,
+        "fMana": true,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Apprentice of Black Magic",
+                "Apprentice of Black Magic"
+            ],
+            [
+                "Student of Dark Spells",
+                "Student of Dark Spells"
+            ],
+            [
+                "Scholar of Dark Magic",
+                "Scholar of Dark Magic"
+            ],
+            [
+                "Delver in Dark Spells",
+                "Delver in Dark Spells"
+            ],
+            [
+                "Channeler of Dark Forces",
+                "Channeler of Dark Forces"
+            ],
+            [
+                "Scribe of Black Magic",
+                "Scribe of Black Magic"
+            ],
+            [
+                "Dark Seer",
+                "Dark Seer"
+            ],
+            [
+                "Dark Sage",
+                "Dark Sage"
+            ],
+            [
+                "Apprentice of Dark Illusions",
+                "Apprentice of Dark Illusions"
+            ],
+            [
+                "Student of Dark Illusions",
+                "Student of Dark Illusions"
+            ],
+            [
+                "Dark Illusionist",
+                "Dark Illusionist"
+            ],
+            [
+                "Master of Dark Illusions",
+                "Mistress of Dark Illusions"
+            ],
+            [
+                "Conjurer of Evil",
+                "Conjurer of Evil"
+            ],
+            [
+                "Evil Magician",
+                "Evil Magician"
+            ],
+            [
+                "Evil Creator",
+                "Evil Creator"
+            ],
+            [
+                "Evil Savant",
+                "Evil Savant"
+            ],
+            [
+                "Warlock",
+                "Witch"
+            ],
+            [
+                "Sorcerer",
+                "Sorceress"
+            ],
+            [
+                "Grand Sorcerer",
+                "Grand Sorceress"
+            ],
+            [
+                "Apprentice Golem Maker",
+                "Apprentice Golem Maker"
+            ],
+            [
+                "Golem Maker",
+                "Golem Maker"
+            ],
+            [
+                "Creator of Disease",
+                "Creator of Disease"
+            ],
+            [
+                "Hurler of Acid",
+                "Hurler of Acid"
+            ],
+            [
+                "Ghostly Illusionist",
+                "Ghostly Illusionist"
+            ],
+            [
+                "Apprentice Animator",
+                "Apprentice Animator"
+            ],
+            [
+                "Animator",
+                "Animator"
+            ],
+            [
+                "Archmage of Animation",
+                "Archmage of Animation"
+            ],
+            [
+                "Bringer of Plague",
+                "Bringer of Plague"
+            ],
+            [
+                "Necromancer",
+                "Necromancer"
+            ],
+            [
+                "Apprentice Summoner",
+                "Apprentice Summoner"
+            ],
+            [
+                "Summoner",
+                "Summoner"
+            ],
+            [
+                "Archmage of Summoning",
+                "Archmage of Summoning"
+            ],
+            [
+                "Apprentice Summoner of Demons",
+                "Apprentice Summoner of Demons"
+            ],
+            [
+                "Summoner of Demons",
+                "Summoner of Demons"
+            ],
+            [
+                "Archmage Summoner of Demons",
+                "Archmage Summoner of Demons"
+            ],
+            [
+                "Abominable Archmage",
+                "Abominable Archmage"
+            ],
+            [
+                "Malefic Archmage",
+                "Malefic Archmage"
+            ],
+            [
+                "Infernal Archmage",
+                "Infernal Archmage"
+            ],
+            [
+                "Malevolent Archmage",
+                "Malevolent Archmage"
+            ],
+            [
+                "Apprentice Occultist",
+                "Apprentice Occultist"
+            ],
+            [
+                "Student of the Occult",
+                "Student of the Occult"
+            ],
+            [
+                "Occultist",
+                "Occultist"
+            ],
+            [
+                "Archmage of the Occult",
+                "Archmage of the Occult"
+            ],
+            [
+                "Student of Black Magic",
+                "Student of Black Magic"
+            ],
+            [
+                "Archmage of Black Magic",
+                "Archmage of Black Magic"
+            ],
+            [
+                "Archmage of Necromancy",
+                "Archmage of Necromancy"
+            ],
+            [
+                "Spectral Archmage",
+                "Spectral Archmage"
+            ],
+            [
+                "Archmagical Wraith",
+                "Archmagical Wraith"
+            ],
+            [
+                "Lich",
+                "Lich"
+            ],
+            [
+                "Lich Lord",
+                "Lich Lady"
+            ],
+            [
+                "Hero of the Undead",
+                "Heroine of the Undead"
+            ],
+            [
+                "Avatar",
+                "Avatar"
+            ],
+            [
+                "Angel",
+                "Angel"
+            ],
+            [
+                "Demigod",
+                "Demigoddess"
+            ],
+            [
+                "Immortal",
+                "Immortal"
+            ],
+            [
+                "God",
+                "Goddess"
+            ],
+            [
+                "Deity",
+                "Deity"
+            ],
+            [
+                "Supremity",
+                "Supremity"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [
+            [
+                "You sizzle with energy.",
+                "$n sizzles with energy."
+            ],
+            [
+                "You turn into a butterfly, then return to your normal shape.",
+                "$n turns into a butterfly, then returns to $s normal shape."
+            ],
+            [
+                "Blue sparks fly from your fingers.",
+                "Blue sparks fly from $n's fingers."
+            ],
+            [
+                "Little red lights dance in your eyes.",
+                "Little red lights dance in $n's eyes."
+            ],
+            [
+                "A slimy green monster appears before you and bows.",
+                "A slimy green monster appears before $n and bows."
+            ],
+            [
+                "You turn everybody into a little pink elephant.",
+                "You are turned into a little pink elephant by $n."
+            ],
+            [
+                "A small ball of light dances on your fingertips.",
+                "A small ball of light dances on $n's fingertips."
+            ],
+            [
+                "Smoke and fumes leak from your nostrils.",
+                "Smoke and fumes leak from $n's nostrils."
+            ],
+            [
+                "The light flickers as you rap in magical languages.",
+                "The light flickers as $n raps in magical languages."
+            ],
+            [
+                "Your head disappears.",
+                "$n's head disappears."
+            ],
+            [
+                "A fire elemental singes your hair.",
+                "A fire elemental singes $n's hair."
+            ],
+            [
+                "The sky changes color to match your eyes.",
+                "The sky changes color to match $n's eyes."
+            ],
+            [
+                "The stones dance to your command.",
+                "The stones dance to $n's command."
+            ],
+            [
+                "The heavens and grass change colour as you smile.",
+                "The heavens and grass change colour as $n smiles."
+            ],
+            [
+                "Everyone's clothes are transparent, and you are laughing.",
+                "Your clothes are transparent, and $n is laughing."
+            ],
+            [
+                "A black hole swallows you.",
+                "A black hole swallows $n."
+            ],
+            [
+                "The world shimmers in time with your whistling.",
+                "The world shimmers in time with $n's whistling."
+            ]
+        ],
+        "skills": {
+            "armor": [
+                1,
+                1
+            ],
+            "dagger": [
+                1,
+                1
+            ],
+            "flail": [
+                1,
+                1
+            ],
+            "sword": [
+                1,
+                1
+            ],
+            "whip": [
+                1,
+                1
+            ],
+            "scrolls": [
+                1,
+                2
+            ],
+            "staves": [
+                1,
+                2
+            ],
+            "wands": [
+                1,
+                2
+            ],
+            "recall": [
+                1,
+                2
+            ],
+            "detect good": [
+                2,
+                1
+            ],
+            "chill touch": [
+                3,
+                1
+            ],
+            "faerie fire": [
+                3,
+                1
+            ],
+            "infravision": [
+                6,
+                1
+            ],
+            "detect invis": [
+                8,
+                1
+            ],
+            "invisibility": [
+                8,
+                1
+            ],
+            "haggle": [
+                10,
+                2
+            ],
+            "meditation": [
+                11,
+                2
+            ],
+            "blindness": [
+                12,
+                1
+            ],
+            "hand to hand": [
+                12,
+                1
+            ],
+            "identify": [
+                14,
+                1
+            ],
+            "fast healing": [
+                14,
+                2
+            ],
+            "protection good": [
+                15,
+                1
+            ],
+            "teleport": [
+                15,
+                1
+            ],
+            "curse": [
+                16,
+                1
+            ],
+            "sleep": [
+                16,
+                1
+            ],
+            "faerie fog": [
+                17,
+                1
+            ],
+            "poison": [
+                17,
+                1
+            ],
+            "kick": [
+                18,
+                1
+            ],
+            "parry": [
+                18,
+                1
+            ],
+            "energy drain": [
+                19,
+                1
+            ],
+            "locate object": [
+                20,
+                1
+            ],
+            "second attack": [
+                21,
+                1
+            ],
+            "dispel magic": [
+                25,
+                1
+            ],
+            "plague": [
+                25,
+                1
+            ],
+            "summon": [
+                27,
+                1
+            ],
+            "weaken": [
+                29,
+                1
+            ],
+            "mass invis": [
+                30,
+                1
+            ],
+            "word of recall": [
+                33,
+                1
+            ],
+            "vampiric touch": [
+                35,
+                1
+            ],
+            "animate dead": [
+                45,
+                1
+            ]
+        }
+    }
+}

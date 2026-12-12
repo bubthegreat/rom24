@@ -1,0 +1,55 @@
+{
+    "class basics": {
+        "name": "class basics",
+        "rating": {
+            "necromancer": 0
+        },
+        "spells": [
+            "sword",
+            "dagger",
+            "flail",
+            "whip",
+            "hand to hand",
+            "kick",
+            "parry",
+            "second attack",
+            "animate dead",
+            "fast healing",
+            "haggle",
+            "meditation",
+            "recall",
+            "scrolls",
+            "armor",
+            "blindness",
+            "curse",
+            "detect good",
+            "detect invis",
+            "dispel magic",
+            "energy drain",
+            "faerie fire",
+            "faerie fog",
+            "identify",
+            "infravision",
+            "invisibility",
+            "locate object",
+            "mass invis",
+            "plague",
+            "poison",
+            "protection good",
+            "sleep",
+            "summon",
+            "teleport",
+            "weaken",
+            "word of recall",
+            "chill touch",
+            "vampiric touch"
+        ]
+    },
+    "class default": {
+        "name": "class default",
+        "rating": {
+            "necromancer": 0
+        },
+        "spells": []
+    }
+}

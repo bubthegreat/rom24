@@ -14,7 +14,7 @@ AREA = """#AREADATA
 Name The Test Land~
 Builders Someone~
 VNUMs 1 9
-Credits 10 20 Diku    Test~
+Credits { IMM } Diku    Test~
 Security 9
 Xplore 1
 End
@@ -92,7 +92,7 @@ SHORT  a vest~
 DESCR  ~
 MAT    iron~
 TYPE   armor AEF B 3|4 -2 0
-EXTRA  0 0
+EXTRA  2 2 0 -2147483648 1 4194304
 WEAR   AD
 LEVEL  20
 WEIGHT 7
@@ -216,7 +216,7 @@ def area(tool):
 
 def test_the_area(area):
     assert area_files.dump(area.area) == {
-        "name": "The Test Land", "credits": "10 20 Diku    Test", "file_name": "test.are", "index": 7, "min_vnum": 1,
+        "name": "The Test Land", "credits": "{ IMM } Diku    Test", "file_name": "test.are", "index": 7, "min_vnum": 1,
         "max_vnum": 9, "packs": {"kbk": {"builders": "Someone", "security": 9, "explore": True}},
     }
 
@@ -265,6 +265,18 @@ def test_kbks_armor_is_worked_out_from_material_and_level(area):
     assert vest.value == [12, 9, 13, 6, 0]
     assert vest.weight == 33  # 1 (body) * 1.10 (iron) * 30
     assert vest.description == ""
+
+
+def test_the_sums_are_those_of_a_c_float(tool):
+    """KBK's school shield 3760: the double 99.999999 is 100 as a float."""
+    words = "#OBJDATA\n#1\nNAME x~\nMAT wood~\nTYPE armor 0 0 0 0 0\nWEAR AJ\nLEVEL 51\nEnd\n#0\n#$\n"
+    (shield,) = tool.parse("test", words, 0, {"wood": [80, 60, 95, 50, 70]}).objects
+    assert shield.value[:4] == [100, 75, 118, 62]
+
+
+def test_the_last_bit_of_a_mask_is_a_sign(area):
+    """newbit.c: tar_mask is an int. The second number is the mask's place."""
+    assert flags.Names(flags.ExtraFlag).write(area.objects[1].extra_flags) == ["maledicted", "bit_54"]
 
 
 def test_spells_in_a_potion(area):

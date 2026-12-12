@@ -5,9 +5,9 @@ import shutil
 
 import pytest
 
-from helpers import make_pc
+from helpers import make_pc, run
 
-from rom24 import const, game_utils, loading, merc, packs, registry, settings
+from rom24 import const, game_utils, handler_pc, instance, loading, merc, packs, registry, settings
 from rom24.database.read import read_tables
 from rom24.flags import AffectFlag
 
@@ -202,12 +202,23 @@ def test_tableload_keeps_the_behavior(booted_world):
     assert type(const.guild_table["thief"]).__name__ == "Thief"
 
 
-def test_an_unknown_race_or_class_reads_as_before(booted_world):
+def test_a_race_or_class_whose_pack_is_off(booted_world):
+    """The character plays as a human and as the first class, and its file
+    keeps what it is."""
     ch = make_pc(name="Unknownrace")
     ch._race, ch._guild = "gone", "gone"
-    assert ch.race is const.race_table["human"] and ch.guild is None
-    ch._guild = "mage"
+    assert ch.race is const.race_table["human"] and ch.guild is const.first_guild()
+    for command in ("score", "worth", "practice", "gain list", "skills", "who"):
+        run(ch, command)
+    ch.save(force=True)
+    with open(os.path.join(handler_pc.pfile_dir("Unknownrace"), "player.json")) as fp:
+        held = json.load(fp)
+    assert (held["race"], held["guild"]) == ("gone", "gone")
     ch.extract(True)
+
+
+def test_a_mob_has_no_class(booted_world):
+    assert all(mob.guild is None for mob in instance.npcs.values())
 
 
 def test_a_title_for_every_level(booted_world):

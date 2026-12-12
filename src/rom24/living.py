@@ -465,7 +465,11 @@ class Living(
 
     @property
     def guild(self) -> const.Guild | None:
-        return const.guild_table.get(self._guild, None)
+        """None for a mob. One whose pack is off plays as the first class, as a
+        race that is gone plays as a human; the player's file keeps both."""
+        if self._guild is None:
+            return None
+        return const.guild_table.get(self._guild) or const.first_guild()
 
     @guild.setter
     def guild(self, value: const.Guild | str | None) -> None:

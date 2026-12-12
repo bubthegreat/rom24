@@ -1,0 +1,17 @@
+{
+    "zealotism": {
+        "name": "zealotism",
+        "skill_level": {},
+        "rating": {},
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "heavenly wrath",
+        "msg_off": "Your righteous fury ebbs.",
+        "msg_obj": ""
+    }
+}

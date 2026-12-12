@@ -51,7 +51,7 @@ class Race(Row):
 
 
 class PcRace(Race):
-    """A race a player may pick (stock's pc_race_table)."""
+    """A race a player may have (stock's pc_race_table)."""
 
     who_name: str
     points: int
@@ -60,6 +60,7 @@ class PcRace(Race):
     stats: list[int]
     max_stats: list[int]
     size: int
+    new_characters: bool = True  # False: a player becomes one in the game, and no new character picks it
 
     def exp_mult(self, guild: Guild) -> int:
         """How much experience a level takes this race in that class, in percent."""
@@ -76,12 +77,17 @@ class PcRace(Race):
 
 
 race_table: OrderedDict[str, Race] = OrderedDict()
-pc_race_table: OrderedDict[str, PcRace] = OrderedDict()  # those of race_table a player may pick
+pc_race_table: OrderedDict[str, PcRace] = OrderedDict()  # those of race_table a player may have
 
 
 def race_class(name: str, row: dict[str, object]) -> type[Race]:
     """The class that a row of race_table.json becomes."""
     return RACES.table.get(name) or (PcRace if "points" in row else Race)
+
+
+def races_to_pick() -> dict[str, PcRace]:
+    """Those that a new character picks from."""
+    return {name: race for name, race in pc_race_table.items() if race.new_characters}
 
 
 def link_pc_races() -> None:
