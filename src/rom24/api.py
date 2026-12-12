@@ -74,6 +74,28 @@ for _name in dir(merc):
     if not _name.startswith("_"):
         globals()[_name] = getattr(merc, _name)
 
+# The flag families, and flag() for a pack's own.
+from rom24.flags import (  # noqa: E402 after the merc loop above
+    ActFlag as ActFlag,
+    AffectFlag as AffectFlag,
+    CommFlag as CommFlag,
+    ContainerFlag as ContainerFlag,
+    ExitFlag as ExitFlag,
+    ExtraFlag as ExtraFlag,
+    FormFlag as FormFlag,
+    FurnitureFlag as FurnitureFlag,
+    GateFlag as GateFlag,
+    ImmFlag as ImmFlag,
+    OffFlag as OffFlag,
+    PartFlag as PartFlag,
+    PlrFlag as PlrFlag,
+    RoomFlag as RoomFlag,
+    WearFlag as WearFlag,
+    WeaponFlag as WeaponFlag,
+    WizFlag as WizFlag,
+    flag as flag,
+)
+
 # Spell slot helper (api.SLOT(n)).
 SLOT = const.SLOT
 

@@ -2,6 +2,8 @@
 import json
 import os
 
+import pytest
+
 CMD_SRC = '''
 from rom24 import interp, merc
 
@@ -156,3 +158,40 @@ def test_a_pack_file_that_fails_to_import_is_reported_once_per_file(
     # One bad file is contained to that file: it does not count toward
     # the halt breaker (boundary.guard trips=False).
     assert tripped == []
+
+
+# --- a pack's flags (platform step 1) --------------------------------------
+
+
+def _flag_pack(tmp_path, files):
+    pack = tmp_path / "zzflagpack"
+    (pack / "commands").mkdir(parents=True)
+    (pack / "pack.json").write_text(
+        json.dumps({"name": "zzflagpack", "version": "1.0.0", "code_dirs": ["commands"]})
+    )
+    for name, source in files.items():
+        (pack / "commands" / name).write_text(source)
+    return str(tmp_path)
+
+
+def test_a_pack_adds_a_flag_through_api(booted_world, tmp_path, monkeypatch):
+    import copy
+
+    from rom24 import flags, packs
+
+    monkeypatch.setattr(flags, "_names", copy.deepcopy(flags._names))
+    source = 'from rom24 import api\nCAMOUFLAGE = api.flag(api.AffectFlag, "camouflage", 1 << 30)\n'
+    packs.load_pack_code(_flag_pack(tmp_path, {"aff.py": source}))
+    assert flags.names(flags.AffectFlag)["camouflage"] == 1 << 30
+
+
+def test_a_pack_flag_that_clashes_stops_the_boot(booted_world, tmp_path, discord):
+    """Any other broken pack file is skipped. A clashing flag is not: a game
+    that ran on would save wrong bits into player files."""
+    from rom24 import flags, packs
+
+    source = 'from rom24 import api\napi.flag(api.AffectFlag, "waterbreathing", 1 << 27)\n'
+    root = _flag_pack(tmp_path, {"aa_broken.py": "raise RuntimeError('skipped')\n", "aff.py": source})
+    with pytest.raises(flags.FlagError, match="waterbreathing.*swim"):
+        packs.load_pack_code(root)
+    discord.drain()

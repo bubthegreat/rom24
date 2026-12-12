@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, override
 
 import jsonschema
 
-from rom24 import boundary, settings
+from rom24 import boundary, flags, settings
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -166,6 +166,9 @@ def load_pack_code(packs_root: str | None = None) -> None:
     to Discord once per file (wave-6 backlog Robustness 2): a command
     that vanishes is never only a log line. The guard does not trip the
     halt breaker, because the failure is contained to that one file.
+
+    A flag clash (``flags.FlagError``) is not contained: the game must not
+    start with wrong flag bits, because it would save them.
     """
     # The engine modules import each other in a circle. Entered here, they
     # load in an order that works, before any pack file enters elsewhere.
@@ -180,5 +183,11 @@ def load_pack_code(packs_root: str | None = None) -> None:
                     continue
                 mod_name = "rom24_pack_%s_%s_%s" % (pack.name, code_dir, fname[:-3])
                 where = "%s/%s/%s" % (pack.name, code_dir, fname)
+                clash = None
                 with boundary.guard("load_pack_code %s" % where, trips=False):
-                    _import_file(os.path.join(directory, fname), mod_name)
+                    try:
+                        _import_file(os.path.join(directory, fname), mod_name)
+                    except flags.FlagError as exc:
+                        clash = exc
+                if clash is not None:
+                    raise clash
