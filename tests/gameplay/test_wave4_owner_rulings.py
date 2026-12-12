@@ -220,11 +220,11 @@ def test_midgaard_wizard_has_no_demo_progs(booted_world, discord):
     try:
         out = run(pc, "say hello")
         assert "arcane" not in out.lower()
-        assert prog_triggers._speech.get(3000) is None
-        assert prog_triggers._greet.get(3000) is None
-        assert prog_triggers._give.get(3000) is None
-        assert prog_triggers._death.get(3000) is None
-        assert prog_triggers._random.get(3000) is None
+        assert ("speech", 3000) not in prog_triggers.PROGS.table
+        assert ("greet", 3000) not in prog_triggers.PROGS.table
+        assert ("give", 3000) not in prog_triggers.PROGS.table
+        assert ("death", 3000) not in prog_triggers.PROGS.table
+        assert ("random", 3000) not in prog_triggers.PROGS.table
         assert discord.drain() == []
     finally:
         _gone(wizard, pc)
@@ -249,7 +249,7 @@ def test_fire_random_draws_nothing_without_progs(booted_world, monkeypatch):
     monkeypatch.setattr(instance, "characters", {mob.instance_id: mob})
     monkeypatch.setattr(mob.in_area, "empty", True)
 
-    assert prog_triggers._random.get(mob.vnum) is None
+    assert ("random", mob.vnum) not in prog_triggers.PROGS.table
 
     try:
         before = stock_rng.calls

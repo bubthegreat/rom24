@@ -31,7 +31,7 @@ def test_speech_prog_fires_on_keyword(booted_world, monkeypatch):
     def _handler(ctx):
         ctx.say("Greetings, traveller.")
 
-    monkeypatch.setitem(prog_triggers._speech, mob.vnum, [("hello", _handler)])
+    monkeypatch.setitem(prog_triggers.PROGS.table, ("speech", mob.vnum), [("hello", _handler)])
 
     speaker = _spawn(3002, room)
     prog_triggers.fire_speech(mob, speaker, "hello there", room)
@@ -48,7 +48,7 @@ def test_speech_prog_ignores_other_keywords(booted_world, monkeypatch):
     def _handler(ctx):
         ctx.say("Greetings, traveller.")
 
-    monkeypatch.setitem(prog_triggers._speech, mob.vnum, [("hello", _handler)])
+    monkeypatch.setitem(prog_triggers.PROGS.table, ("speech", mob.vnum), [("hello", _handler)])
 
     prog_triggers.fire_speech(mob, mob, "goodbye", room)
     assert not said, "speech prog fired on a non-matching keyword"
@@ -58,7 +58,7 @@ def test_greet_prog_registered(booted_world, monkeypatch):
     room = _room()
     mob = _spawn(3001, room)
     fired = []
-    monkeypatch.setitem(prog_triggers._greet, mob.vnum, [lambda ctx: fired.append(1)])
+    monkeypatch.setitem(prog_triggers.PROGS.table, ("greet", mob.vnum), [(None, lambda ctx: fired.append(1))])
     enterer = _spawn(3002, room)
     prog_triggers.fire_greet(mob, enterer, room)  # must not raise
     assert fired
@@ -69,7 +69,7 @@ def test_give_prog_fires(booted_world, monkeypatch):
     mob = _spawn(3001, room)
     said = []
     monkeypatch.setitem(
-        prog_triggers._give, mob.vnum, [lambda ctx: said.append("gift, thanks")]
+        prog_triggers.PROGS.table, ("give", mob.vnum), [(None, lambda ctx: said.append("gift, thanks"))]
     )
     giver = _spawn(3002, room)
     prog_triggers.fire_give(mob, giver, None, room)
@@ -80,7 +80,7 @@ def test_death_prog_fires(booted_world, monkeypatch):
     room = _room()
     mob = _spawn(3001, room)
     fired = []
-    monkeypatch.setitem(prog_triggers._death, mob.vnum, [lambda ctx: fired.append(1)])
+    monkeypatch.setitem(prog_triggers.PROGS.table, ("death", mob.vnum), [(None, lambda ctx: fired.append(1))])
     killer = _spawn(3002, room)
     prog_triggers.fire_death(mob, killer, room)  # must not raise
     assert fired
@@ -96,7 +96,7 @@ def test_random_prog_only_fires_for_registered_vnum(booted_world, monkeypatch):
     registered = _spawn(3002, room)
     fired = []
     monkeypatch.setitem(
-        prog_triggers._random, registered.vnum, [lambda ctx: fired.append(1)]
+        prog_triggers.PROGS.table, ("random", registered.vnum), [(None, lambda ctx: fired.append(1))]
     )
     prog_triggers.fire_random(registered)
     assert fired

@@ -96,6 +96,16 @@ from rom24.flags import (  # noqa: E402 after the merc loop above
     flag as flag,
 )
 
+# What a mob or a room does when something happens near it.
+from rom24.prog_triggers import (  # noqa: E402 as above
+    on_death as on_death,
+    on_entry as on_entry,
+    on_give as on_give,
+    on_greet as on_greet,
+    on_random as on_random,
+    on_speech as on_speech,
+)
+
 # A pack's own data on a player, an area, a room, a mob or an object.
 from rom24.sections import Section as Section, section as section  # noqa: E402 as above
 
@@ -297,7 +307,7 @@ def _command_shim(func: CommandFunc) -> DoFun:
         def shim(ch: Living, argument: str) -> None:
             func(CommandCtx(ch, argument))
 
-        # cmd_type binds do_fun onto Living by __name__ (ch.do_x); keep it.
+        # register_command binds do_fun onto Living by __name__ (ch.do_x); keep it.
         shim.__name__ = func.__name__
         shim.__doc__ = func.__doc__
         func._ctx_shim = shim  # ty: ignore[missing-attribute] the shim is cached on the function object itself (a def takes new attributes); CommandFunc declares only what every command has
@@ -313,6 +323,7 @@ def register(
     log: int = merc.LOG_NORMAL,
     show: int = 1,
     default_arg: str | None = None,
+    override: bool = False,
 ) -> _CommandF:
     """Register a ctx-style command under ONE name.
 
@@ -320,9 +331,10 @@ def register(
     pos, level, log, show[, default_arg]))`` call, so a command with several
     names/aliases becomes one ``api.register(...)`` per original registration —
     preserving each name's exact position/level/log/show and any default_arg.
+    ``override`` takes the place of another pack's command of that name.
     """
     shim = _command_shim(func)
-    interp.register_command(interp.cmd_type(name, shim, pos, level, log, show, default_arg))
+    interp.register_command(interp.cmd_type(name, shim, pos, level, log, show, default_arg), override)
     return func
 
 
@@ -334,13 +346,14 @@ def command(
     log: int = merc.LOG_NORMAL,
     show: int = 1,
     aliases: tuple[str, ...] = (),
+    override: bool = False,
 ) -> Callable[[_CommandF], _CommandF]:
     """Decorator sugar for register(): a primary name plus simple aliases."""
 
     def deco(func: _CommandF) -> _CommandF:
-        register(name, func, pos=pos, level=level, log=log, show=show)
+        register(name, func, pos=pos, level=level, log=log, show=show, override=override)
         for alias in aliases:
-            register(alias, func, pos=pos, level=level, log=log, show=0)
+            register(alias, func, pos=pos, level=level, log=log, show=0, override=override)
         return func
 
     return deco
@@ -360,6 +373,7 @@ def spell(
     msg_off: str = "",
     msg_obj: str = "",
     pgsn: None = None,  # stock's gsn pointer; the port keeps none
+    override: bool = False,  # take the place of another pack's spell of that name
 ) -> Callable[[_SpellF], _SpellF]:
     """Register a ctx-style spell. The wrapped func takes a single ctx."""
 
@@ -368,7 +382,8 @@ def spell(
             return func(SpellCtx(sn, lvl, ch, vo, tgt))
 
         shim.__name__ = func.__name__
-        const.register_spell(
+        const.SPELLS.add(
+            name,
             const.skill_type(
                 name=name,
                 skill_level=skill_level,
@@ -383,7 +398,8 @@ def spell(
                 noun_damage=noun_damage,
                 msg_off=msg_off,
                 msg_obj=msg_obj,
-            )
+            ),
+            override,
         )
         return func
 

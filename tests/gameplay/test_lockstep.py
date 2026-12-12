@@ -37,7 +37,7 @@ from rom24 import (
     living,
     merc,
     nanny,
-    packs,
+    registry,
     pyom,
     settings,
     stock_rng,
@@ -270,13 +270,18 @@ def test_tcp_nodelay_on_player_sockets_only_in_lockstep(booted_world, monkeypatc
 # --- rngseed and rngstat -----------------------------------------------------
 
 
-def _load_harness_commands(monkeypatch):
-    """Import the two command files the way packs.load_pack_code does,
-    into a copy of cmd_table that monkeypatch puts back afterward."""
-    monkeypatch.setattr(interp, "cmd_table", OrderedDict(interp.cmd_table))
+@pytest.fixture(autouse=True)
+def _no_harness_commands():
+    yield
     for name in ("do_rngseed", "do_rngstat"):
-        monkeypatch.setattr(living.Living, name, None, raising=False)
-        packs._import_file(os.path.join(COMMANDS, name + ".py"), "test_harness_" + name)
+        registry.unload("core/commands/%s.py" % name)
+
+
+def _load_harness_commands():
+    """Load the two command files the way packs.load_code does. They are
+    taken away again after each test (_no_harness_commands)."""
+    for name in ("do_rngseed", "do_rngstat"):
+        registry.load(os.path.join(COMMANDS, name + ".py"), "core/commands/%s.py" % name)
 
 
 def _gone(*chars):
@@ -293,12 +298,12 @@ def test_rngseed_and_rngstat_exist_only_with_the_harness_env(booted_world, disco
     monkeypatch.delenv("PYROM_HARNESS", raising=False)
     assert "rngseed" not in interp.cmd_table
     assert "rngstat" not in interp.cmd_table
-    _load_harness_commands(monkeypatch)
+    _load_harness_commands()
     assert "rngseed" not in interp.cmd_table  # importing them without the switch adds nothing
     assert "rngstat" not in interp.cmd_table
 
     monkeypatch.setenv("PYROM_HARNESS", "1")
-    _load_harness_commands(monkeypatch)
+    _load_harness_commands()
     for name in ("rngseed", "rngstat"):
         cmd = interp.cmd_table[name]
         assert (cmd.level, cmd.position, cmd.log, cmd.show) == (
@@ -337,7 +342,7 @@ def test_rngseed_seeds_like_srandom_of_atoi(booted_world, discord, monkeypatch):
     after "rngseed 77" is glibc's stream for seed 77, and the counter
     starts again at 0."""
     monkeypatch.setenv("PYROM_HARNESS", "1")
-    _load_harness_commands(monkeypatch)
+    _load_harness_commands()
     imp = make_pc(name="Rngseeder", room_vnum=ROOM, level=merc.ML)
     try:
         stock_rng.srandom(77)
@@ -359,7 +364,7 @@ def test_harness_commands_log_and_snoop_like_normal_commands(
     the line is logged ("Log <name>: rngstat") and a snooper gets
     "% rngstat"."""
     monkeypatch.setenv("PYROM_HARNESS", "1")
-    _load_harness_commands(monkeypatch)
+    _load_harness_commands()
     monkeypatch.setattr(settings, "LOGALL", True)
     imp = make_pc(name="Harnessimp", room_vnum=ROOM, level=merc.ML)
     snooped = []

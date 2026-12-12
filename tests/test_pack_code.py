@@ -4,6 +4,17 @@ import os
 
 import pytest
 
+
+@pytest.fixture(autouse=True)
+def _take_away():
+    from rom24 import registry
+
+    before = set(registry.sources())
+    yield
+    for source in set(registry.sources()) - before:
+        registry.unload(source)
+
+
 CMD_SRC = '''
 from rom24 import interp, merc
 
@@ -122,11 +133,8 @@ def test_a_pack_file_that_fails_to_import_is_reported_once_per_file(
     contained failure takes to Discord: one report per file, which names
     the file. Two syntax errors in two files are two reports (notify
     fingerprints a SyntaxError by its own file and line)."""
-    from rom24 import boundary, interp, living, packs
+    from rom24 import boundary, interp, packs
 
-    # interp.cmd_type binds do_zzzgood onto Living; both are put back.
-    monkeypatch.setattr(interp, "cmd_table", interp.cmd_table.copy())
-    monkeypatch.setattr(living.Living, "do_zzzgood", None, raising=False)
     tripped = []
     monkeypatch.setattr(boundary.breaker, "record", lambda: tripped.append(1))
     root = str(tmp_path)

@@ -2,19 +2,16 @@ from __future__ import annotations
 
 from collections import OrderedDict
 from collections.abc import Callable
-import logging
 from typing import TYPE_CHECKING, Annotated, override
 
 from pydantic import BaseModel, ConfigDict, PlainSerializer, PlainValidator
 
-from rom24 import flags
+from rom24 import flags, registry
 from rom24.flags import ActFlag, AffectFlag, FormFlag, ImmFlag, OffFlag, PartFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
     from rom24.living import Living
-
-logger = logging.getLogger(__name__)
 
 # The tables below start empty. database.read.read_tables fills them in
 # place from each pack's <name>.json at boot (spells register into
@@ -29,9 +26,6 @@ class Row(BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
 
-
-# Each registered spell's name to [its slot] (register_spell).
-spell_lookup_dict: dict[str, list[int]] = {}
 
 
 class race_type(Row):
@@ -142,11 +136,7 @@ class skill_type(Row):
 skill_table: OrderedDict[str, skill_type] = OrderedDict()
 
 
-def register_spell(entry: skill_type) -> None:
-    skill_table[entry.name] = entry
-    spell_lookup_dict[entry.name] = [entry.slot]
-    logger.debug("    %s  %d added to lookup", entry.name, entry.slot)
-    logger.debug("    %s registered in skill table.", entry.name)
+SPELLS = registry.Kind("spell", skill_table)
 
 
 # Stock const.c skill_table order (ROM 2.4b6), skill names only. Stock

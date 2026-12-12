@@ -13,7 +13,7 @@ from rom24.flags import AffectFlag, Names
 
 @pytest.fixture(autouse=True)
 def registry(monkeypatch):
-    monkeypatch.setattr(sections, "_sections", {})
+    monkeypatch.setattr(sections.SECTIONS, "table", {})
 
 
 def _cabal():
@@ -85,18 +85,6 @@ def test_every_field_needs_a_default():
         @sections.section("player", "kbk")
         class Bad(sections.Section):
             cabal: str
-
-
-def test_one_class_for_each_kind_and_pack():
-    Cabal = _cabal()
-    sections.section("player", "kbk")(Cabal)  # the same one again
-
-    class Second(sections.Section):
-        pass
-
-    with pytest.raises(sections.SectionError, match="kbk.*player.*Cabal.*Second"):
-        sections.section("player", "kbk")(Second)
-    sections.section("room", "kbk")(Second)
 
 
 def test_every_kind_of_value_survives_a_file():

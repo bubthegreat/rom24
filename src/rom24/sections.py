@@ -22,6 +22,8 @@ from typing import TYPE_CHECKING, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from rom24 import registry
+
 if TYPE_CHECKING:
     from collections.abc import Callable
 
@@ -42,11 +44,10 @@ class Section(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, validate_assignment=True, validate_default=True)
 
 
-# Each kind and pack to its class.
-_sections: dict[tuple[Kind, str], type[Section]] = {}
+SECTIONS: registry.Kind[tuple[Kind, str], type[Section]] = registry.Kind("section", {})
 
 
-def section[S: Section](kind: Kind, pack: str) -> Callable[[type[S]], type[S]]:
+def section[S: Section](kind: Kind, pack: str, override: bool = False) -> Callable[[type[S]], type[S]]:
     """Register a pack's section of one kind of thing (a class decorator)."""
 
     def register(cls: type[S]) -> type[S]:
@@ -57,11 +58,7 @@ def section[S: Section](kind: Kind, pack: str) -> Callable[[type[S]], type[S]]:
             cls()
         except ValidationError as exc:
             raise SectionError("%s: a wrong default%s" % (cls.__name__, mistake(exc.errors()[0]))) from exc
-        known = _sections.setdefault((kind, pack), cls)
-        if known is not cls:
-            raise SectionError(
-                "pack %r already has a %s section: %s, so not %s" % (pack, kind, known.__name__, cls.__name__)
-            )
+        SECTIONS.add((kind, pack), cls, override)
         return cls
 
     return register
@@ -79,7 +76,7 @@ def read(kind: Kind, saved: dict[str, Any]) -> dict[str, Any]:
     as its class, with defaults when nothing is saved, and the data of a pack
     that is off as it is."""
     held = dict(saved)
-    for (a_kind, pack), cls in _sections.items():
+    for (a_kind, pack), cls in SECTIONS.table.items():
         if a_kind == kind:
             held[pack] = _checked(pack, cls, saved.get(pack, {}))
     return held

@@ -138,7 +138,7 @@ def test_a_value_that_cannot_be_saved_leaves_every_old_file(saved):
 
 
 def test_a_packs_data_on_a_character_and_an_object_is_saved(saved, monkeypatch):
-    monkeypatch.setattr(sections, "_sections", {})
+    monkeypatch.setattr(sections.SECTIONS, "table", {})
 
     @sections.section("player", "kbk")
     @sections.section("object", "kbk")
@@ -178,7 +178,7 @@ def test_a_wrong_object_stops_the_login_and_loses_nothing(saved, monkeypatch, fi
     """An object whose file is gone is dropped (stock fread_obj frees one it
     cannot make). One whose file is wrong must not be: the next save would
     delete it."""
-    monkeypatch.setattr(sections, "_sections", {})
+    monkeypatch.setattr(sections.SECTIONS, "table", {})
 
     @sections.section("object", "kbk")
     class _Deed(Section):
@@ -196,7 +196,7 @@ def test_a_wrong_object_stops_the_login_and_loses_nothing(saved, monkeypatch, fi
 
 @pytest.mark.parametrize("name", ["player", "mob"])
 def test_a_wrong_pack_section_is_refused_by_name(saved, monkeypatch, name):
-    monkeypatch.setattr(sections, "_sections", {})
+    monkeypatch.setattr(sections.SECTIONS, "table", {})
 
     @sections.section(name, "kbk")
     class _Deed(Section):

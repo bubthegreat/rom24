@@ -100,7 +100,7 @@ import logging
 import os
 import sys
 
-from rom24 import packs, settings
+from rom24 import packs, registry, settings
 
 errors = []
 
@@ -113,21 +113,20 @@ class _Errors(logging.Handler):
 logging.getLogger("rom24").addHandler(_Errors(logging.ERROR))
 loaded = []
 failed = []
-_real_import_file = packs._import_file
+_real_load = registry.load
 
 
-def _tracking_import_file(path, mod_name):
+def _tracking_load(path, source):
     where = os.path.relpath(path, settings.PACKS_DIR)
     try:
-        module = _real_import_file(path, mod_name)
+        _real_load(path, source)
     except Exception:
         failed.append(where)
         raise
     loaded.append(where)
-    return module
 
 
-packs._import_file = _tracking_import_file
+registry.load = _tracking_load
 packs.load_pack_code()
 print(json.dumps({"loaded": loaded, "failed": failed, "errors": errors}))
 """

@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from collections import OrderedDict
 import logging
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
+
+from rom24 import registry
 
 logger = logging.getLogger(__name__)
 
-# living is imported inside cmd_type.__init__: a top-level import made
+# living is imported inside _bind: a top-level import made
 # interp (and api, which imports it) the first step of the living ->
 # handler_game -> ... -> handler_npc cycle when interp was imported first.
 
@@ -17,7 +19,7 @@ if TYPE_CHECKING:
 
     class DoFun(Protocol):
         """A command's function as interpret calls it: (ch, argument).
-        cmd_type binds it onto Living by its __name__ (ch.do_x)."""
+        register_command binds it onto Living by its __name__ (ch.do_x)."""
 
         __name__: str
 
@@ -50,37 +52,29 @@ class cmd_type:
         self.log = log
         self.show = show
         self.default_arg = default_arg
-        from rom24 import living
-
-        setattr(living.Living, self.do_fun.__name__, self.do_fun)
 
 
-# These commands don't need to be here but are, for order. These will always match first with prefixes.
-cmd_table: OrderedDict[str, cmd_type | None] = OrderedDict()
-
-cmd_table["north"] = None
-cmd_table["east"] = None
-cmd_table["south"] = None
-cmd_table["west"] = None
-cmd_table["up"] = None
-cmd_table["down"] = None
-cmd_table["at"] = None
-cmd_table["buy"] = None
-cmd_table["cast"] = None
-cmd_table["follow"] = None
-cmd_table["goto"] = None
-cmd_table["group"] = None
-cmd_table["hit"] = None
-cmd_table["inventory"] = None
-cmd_table["kill"] = None
-cmd_table["look"] = None
-cmd_table["who"] = None
-cmd_table["autolist"] = None
+cmd_table: OrderedDict[str, cmd_type] = OrderedDict()
 
 
-def register_command(entry: cmd_type) -> None:
-    cmd_table[entry.name] = entry
-    logger.debug("    %s registered in command table.", entry.name)
+def _bind(name: str, do_fun: DoFun | None) -> None:
+    """Make a command's function a method too: ch.do_look("auto")."""
+    from rom24 import living
+
+    if do_fun is None:
+        delattr(living.Living, name)
+    else:
+        setattr(living.Living, name, do_fun)
+
+
+COMMANDS = registry.Kind("command", cmd_table)
+FUNCTIONS: registry.Kind[str, DoFun] = registry.Kind("command function", {}, _bind)
+
+
+def register_command(entry: cmd_type, override: bool = False) -> None:
+    COMMANDS.add(entry.name, entry, override)
+    # An override may bring a function of the old one's name, or its own.
+    FUNCTIONS.add(entry.do_fun.__name__, entry.do_fun, None if override else False)
 
 
 # Stock interp.c cmd_table order (ROM 2.4b6), command names only, with
@@ -146,9 +140,8 @@ def find_command(command: str, trust: int) -> cmd_type | None:
     candidates = [name for name in cmd_table if name.startswith(command)]
     candidates.sort(key=lambda name: _COMMAND_RANK.get(name, unranked))
     for name in candidates:
-        cmd = cmd_table[name]
-        if cmd is not None and cmd.level <= trust:
-            return cmd
+        if cmd_table[name].level <= trust:
+            return cmd_table[name]
     return None
 
 
@@ -157,6 +150,5 @@ def ordered_commands() -> list[tuple[str, cmd_type]]:
     do_commands and do_wizhelp walk (interp.c 753, 778). Port-only commands
     follow every stock one, in cmd_table's own order, as in find_command."""
     unranked = len(COMMAND_ORDER)
-    names = [name for name, cmd in cmd_table.items() if cmd is not None]
-    names.sort(key=lambda name: _COMMAND_RANK.get(name, unranked))
-    return [(name, cast("cmd_type", cmd_table[name])) for name in names]  # each name above has an entry (not None)
+    names = sorted(cmd_table, key=lambda name: _COMMAND_RANK.get(name, unranked))
+    return [(name, cmd_table[name]) for name in names]

@@ -8,12 +8,11 @@ Then db.boot_db resets the areas (``area_update``) and links the exits
 
 from __future__ import annotations
 
-import importlib.util
 import logging
 import os
 from typing import TYPE_CHECKING
 
-from rom24 import area_files, instance, merc, object_creator, prog_triggers, sections, settings
+from rom24 import area_files, instance, merc, object_creator, packs, registry, sections, settings
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -22,27 +21,6 @@ if TYPE_CHECKING:
     from rom24.world_classes import Area, ExtraDescrData
 
 logger = logging.getLogger(__name__)
-
-
-def _load_progs(area_dir: str) -> None:
-    """Import an area's progs.py (if present); its decorators self-register."""
-    progs_path = os.path.join(area_dir, "progs.py")
-    if not os.path.isfile(progs_path):
-        return
-    mod_name = "rom24_areaprogs_" + os.path.basename(area_dir.rstrip("/"))
-    spec = importlib.util.spec_from_file_location(mod_name, progs_path)
-    # A .py path always gets a source loader. module_from_spec(None)
-    # raised this same error here, and a None loader raised it in the try.
-    if spec is None:
-        raise AttributeError("no import spec for %s" % progs_path)
-    module = importlib.util.module_from_spec(spec)
-    try:
-        if spec.loader is None:
-            raise AttributeError("no loader for %s" % progs_path)
-        spec.loader.exec_module(module)
-        logger.info("Loaded progs for area %s", os.path.basename(area_dir))
-    except Exception:
-        logger.exception("Failed to load progs for area %s", area_dir)
 
 
 def _area_dirs(areas_dir: str) -> list[str]:
@@ -141,8 +119,8 @@ def _object(row: area_files.ObjectRow, area: str) -> Items:
 
 
 def load_area(folder: str) -> Area:
-    """Load one area folder. Every file is checked first, so a mistake leaves
-    nothing of the area behind."""
+    """Load one area folder: its code (a section it adds checks its rows), then
+    its rows. Every file is checked before the first thing is made."""
     # world_classes is imported here: at the top, when this module was the
     # first engine module imported, it started the cycle world_classes ->
     # environment -> handler_game -> ... -> handler_room, which subclasses
@@ -153,6 +131,7 @@ def load_area(folder: str) -> Area:
     def rows[R: area_files.Row](name: str, cls: type[R]) -> list[R]:
         return area_files.load(os.path.join(folder, name + ".json"), cls)
 
+    packs.load_code(folder, "areas/" + os.path.basename(folder))
     (area,) = rows("area", area_files.AreaRow)
     rooms = rows("rooms", area_files.RoomRow)
     mobs = rows("mobiles", area_files.MobRow)
@@ -179,14 +158,14 @@ def load_area(folder: str) -> Area:
         keeper = instance.npc_templates.get(shop_row.keeper)
         if keeper is not None:
             keeper.pShop = shop
-
-    _load_progs(folder)
     return live
 
 
 def load_areas_json(areas_dir: str | None = None) -> None:
     areas_dir = areas_dir or settings.AREAS_DIR
-    prog_triggers.clear()  # start clean so a re-load does not stack handlers
+    for source in registry.sources():
+        if source.startswith("areas/"):
+            registry.unload(source)  # an area that is gone must leave nothing
     for folder in _area_dirs(areas_dir):
         load_area(folder)
 

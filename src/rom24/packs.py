@@ -8,7 +8,6 @@ finds packs and orders them so every pack loads after the packs it depends on.
 from __future__ import annotations
 
 import importlib
-import importlib.util
 import json
 import logging
 import os
@@ -16,11 +15,10 @@ from typing import TYPE_CHECKING, override
 
 import jsonschema
 
-from rom24 import boundary, flags, settings
+from rom24 import boundary, flags, registry, settings
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
-    from types import ModuleType
 
 logger = logging.getLogger(__name__)
 
@@ -143,25 +141,11 @@ def resolve_load_order(packs: list[Pack]) -> list[Pack]:
     return ordered
 
 
-def _import_file(path: str, mod_name: str) -> ModuleType:
-    spec = importlib.util.spec_from_file_location(mod_name, path)
-    # A .py path always gets a source loader. module_from_spec(None), or
-    # a None loader, raised this same error.
-    if spec is None or spec.loader is None:
-        raise AttributeError("no import loader for %s" % path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def load_code(directory: str, owner: str) -> None:
+    """Load every .py file of a folder but _*.py, so that it registers what it
+    has (rom24.registry). ``owner`` comes first in each file's source name.
 
-
-def load_pack_code(packs_root: str | None = None) -> None:
-    """Import each pack's declared code so it self-registers.
-
-    A ``code_dirs`` entry is a subdirectory of the pack; every non-dunder
-    ``.py`` in it is imported by path, running the ``register_command`` /
-    ``register_spell`` side effects at import.
-
-    A file that raises on import is skipped, and the rest still load. The
+    A file that raises is skipped whole, and the rest still load. The
     failure goes through ``boundary.guard``, so it is logged and reported
     to Discord once per file (wave-6 backlog Robustness 2): a command
     that vanishes is never only a log line. The guard does not trip the
@@ -170,24 +154,27 @@ def load_pack_code(packs_root: str | None = None) -> None:
     A flag clash (``flags.FlagError``) is not contained: the game must not
     start with wrong flag bits, because it would save them.
     """
+    for fname in sorted(os.listdir(directory)):
+        if not fname.endswith(".py") or fname.startswith("_"):
+            continue
+        source = "%s/%s" % (owner, fname)
+        clash = None
+        with boundary.guard("load_pack_code %s" % source, trips=False):
+            try:
+                registry.load(os.path.join(directory, fname), source)
+            except flags.FlagError as exc:
+                clash = exc
+        if clash is not None:
+            raise clash
+
+
+def load_pack_code(packs_root: str | None = None) -> None:
+    """Load each pack's code: the folders its ``code_dirs`` names."""
     # The engine modules import each other in a circle. Entered here, they
     # load in an order that works, before any pack file enters elsewhere.
     importlib.import_module("rom24.handler_ch")
     for pack in resolve_load_order(discover_packs(packs_root)):
         for code_dir in pack.code_dirs:
             directory = os.path.join(pack.path, code_dir)
-            if not os.path.isdir(directory):
-                continue
-            for fname in sorted(os.listdir(directory)):
-                if not fname.endswith(".py") or fname.startswith("_"):
-                    continue
-                mod_name = "rom24_pack_%s_%s_%s" % (pack.name, code_dir, fname[:-3])
-                where = "%s/%s/%s" % (pack.name, code_dir, fname)
-                clash = None
-                with boundary.guard("load_pack_code %s" % where, trips=False):
-                    try:
-                        _import_file(os.path.join(directory, fname), mod_name)
-                    except flags.FlagError as exc:
-                        clash = exc
-                if clash is not None:
-                    raise clash
+            if os.path.isdir(directory):
+                load_code(directory, "%s/%s" % (pack.name, code_dir))

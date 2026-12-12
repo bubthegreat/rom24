@@ -127,7 +127,7 @@ def test_a_packs_flag_and_an_overridden_core_flag_load(templates, tmp_path, monk
 
 @pytest.mark.parametrize("kind, file, row", [("mob", "mobiles", MOB), ("object", "objects", OBJECT)])
 def test_a_section_reaches_each_live_copy_and_is_its_own(templates, tmp_path, monkeypatch, kind, file, row):
-    monkeypatch.setattr(sections, "_sections", {})
+    monkeypatch.setattr(sections.SECTIONS, "table", {})
 
     @sections.section(kind, "kbk")
     class Extra(sections.Section):
@@ -155,7 +155,7 @@ def test_a_section_reaches_each_live_copy_and_is_its_own(templates, tmp_path, mo
 
 
 def test_a_room_and_its_area_hold_sections(templates, tmp_path, monkeypatch):
-    monkeypatch.setattr(sections, "_sections", {})
+    monkeypatch.setattr(sections.SECTIONS, "table", {})
 
     @sections.section("room", "kbk")
     class Extra(sections.Section):
@@ -170,7 +170,7 @@ def test_a_room_and_its_area_hold_sections(templates, tmp_path, monkeypatch):
 
 
 def test_a_bad_section_names_the_file_and_the_row(templates, tmp_path, monkeypatch):
-    monkeypatch.setattr(sections, "_sections", {})
+    monkeypatch.setattr(sections.SECTIONS, "table", {})
 
     @sections.section("room", "kbk")
     class Extra(sections.Section):
@@ -185,7 +185,7 @@ def test_a_bad_section_names_the_file_and_the_row(templates, tmp_path, monkeypat
 def test_a_clone_has_its_parents_section(templates, tmp_path, monkeypatch):
     """db.c clone_object and clone_mobile: a duplicate, so the pack's data
     too. It is the clone's own."""
-    monkeypatch.setattr(sections, "_sections", {})
+    monkeypatch.setattr(sections.SECTIONS, "table", {})
     for kind in ("mob", "object"):
         sections.section(kind, "kbk")(type("Extra", (sections.Section,), {"__annotations__": {"uses": int}, "uses": 0}))
     area_loader_json.load_area(_write(tmp_path / "testland", mobiles=[MOB], objects=[OBJECT]))
