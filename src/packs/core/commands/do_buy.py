@@ -15,6 +15,7 @@ from rom24 import api
 from rom24 import object_creator
 from rom24 import shop_utils
 from rom24 import instance
+from rom24 import hooks
 from rom24.flags import ActFlag, AffectFlag, CommFlag, ExtraFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -118,6 +119,8 @@ def do_buy(ctx: api.CommandCtx) -> None:
             ch.reply = keeper
             return
         obj = cast("Items", obj)  # shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+        if hooks.refused(ch, "buy", obj) or number > 1 and hooks.refused(ch, "buy many", obj):
+            return
         items = [obj]
         if not obj.extra_flags & ExtraFlag.INVENTORY:
             # Stock act_obj.c do_buy 2638-2658: count from obj along the

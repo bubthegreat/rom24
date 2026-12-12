@@ -20,6 +20,7 @@ from rom24 import game_utils
 from rom24 import immortal
 from rom24 import environment
 from rom24 import prog_triggers
+from rom24 import hooks
 from rom24.flags import (
     ActFlag,
     AffectFlag,
@@ -514,6 +515,7 @@ class Living(
         if not instance_object.instance_id in self.equipped.values():
             self.carry_number += instance_object.get_number()
             self.carry_weight += instance_object.get_weight()
+            hooks.carried(self, instance_object)
             return instance_object
         else:
             raise KeyError(
@@ -900,7 +902,7 @@ class Living(
             return False
         if not self.is_immortal() and room.clan and self.clan != room.clan:
             return False
-        return True
+        return not hooks.refusal(self, "enter", room)
 
     # Extract a char from the world.
     def extract(self, fPull: bool) -> None:
@@ -1429,6 +1431,8 @@ class Living(
                 "$n tries to use $p, but is too inexperienced.",
                 self, item, None, merc.TO_ROOM,
             )
+            return
+        if hooks.refused(self, "wear", item):
             return
         if item.item_type == merc.ITEM_LIGHT:
             category = ("light",)

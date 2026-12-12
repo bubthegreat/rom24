@@ -11,6 +11,7 @@ from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
 from rom24 import game_utils
+from rom24 import hooks
 from rom24.flags import ActFlag, AffectFlag, ImmFlag
 
 if TYPE_CHECKING:
@@ -67,6 +68,8 @@ def spell_calm(ctx: api.SpellCtx) -> None:
     if roll >= mlevel:  # hard to stop large fights */
         for vch_id in cast("Room", ch.in_room).people:  # Room: the first walk above read ch.in_room.people, which raises AttributeError for None
             vch = instance.characters[vch_id]
+            if vch != ch and hooks.refusal(ch, "cast", vch):
+                continue
             if vch.is_npc() and (
                 vch.imm_flags & ImmFlag.MAGIC or vch.act & ActFlag.UNDEAD
             ):

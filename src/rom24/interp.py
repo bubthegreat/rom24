@@ -34,6 +34,7 @@ class cmd_type:
     log: int  # LOG_NORMAL, LOG_ALWAYS or LOG_NEVER
     show: int  # 1 lists it in `commands` / `wizhelp`, 0 hides it
     default_arg: str | None  # the argument it always runs with, if any
+    before: str | None  # the command it stands right before, whatever the order says
 
     def __init__(
         self,
@@ -44,6 +45,7 @@ class cmd_type:
         log: int,
         show: int,
         default_arg: str | None = None,
+        before: str | None = None,
     ) -> None:
         self.name = name
         self.do_fun = do_fun
@@ -52,6 +54,7 @@ class cmd_type:
         self.log = log
         self.show = show
         self.default_arg = default_arg
+        self.before = before
 
 
 cmd_table: OrderedDict[str, cmd_type] = OrderedDict()
@@ -91,8 +94,12 @@ hidden: set[str] = set()  # those that a pack replaced: engine code has them, no
 def _typed() -> list[str]:
     """The names a character can type, first match first. One that the order
     lacks comes after it, in load order."""
-    names = (name for name in cmd_table if name not in hidden)
-    return sorted(names, key=lambda name: command_order.get(name, len(command_order)))
+
+    def place(name: str) -> tuple[int, bool]:
+        before = cmd_table[name].before
+        return command_order.get(before or name, len(command_order)), not before
+
+    return sorted((name for name in cmd_table if name not in hidden), key=place)
 
 
 def find_command(command: str, trust: int) -> cmd_type | None:

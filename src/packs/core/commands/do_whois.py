@@ -13,6 +13,7 @@ from rom24 import interp
 from rom24 import nanny
 from rom24 import handler_ch
 from rom24 import api
+from rom24 import hooks
 from rom24.miniboa import terminal
 from rom24.flags import CommFlag, PlrFlag
 
@@ -61,7 +62,7 @@ def do_whois(ctx: api.CommandCtx) -> None:
                 guild = "AVA"
             # a little formatting */
             output.add(
-                "[[%2d %6s %s]] %s%s%s%s%s%s%s%s\n"
+                "[[%2d %6s %s]] %s%s%s%s%s%s%s%s%s\n"
                 % (
                     wch.level,
                     (
@@ -76,6 +77,7 @@ def do_whois(ctx: api.CommandCtx) -> None:
                     ("[[AFK]] " if wch.comm & CommFlag.AFK else ""),
                     ("(KILLER) " if wch.act & PlrFlag.KILLER else ""),
                     ("(THIEF) " if wch.act & PlrFlag.THIEF else ""),
+                    terminal.as_typed(hooks.marks(wch)),
                     wch.name,
                     # Stock act_info.c 1873 copies the title as it is.
                     ("" if wch.is_npc() else terminal.as_typed(cast("Pc", wch).title)),  # Pc: is_npc() on the line (see Living.is_npc)

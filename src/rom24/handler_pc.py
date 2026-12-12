@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import time
 import logging
 from typing import TYPE_CHECKING, Any, cast, override
@@ -33,6 +34,7 @@ from rom24 import handler_item
 from rom24 import pet_persist
 from rom24 import player_files
 from rom24 import sections
+from rom24 import hooks
 from rom24.miniboa import terminal
 from rom24.auth import TwoFactorAuth
 from rom24.flags import AffectFlag, CommFlag, FormFlag, ImmFlag, PartFlag, PlrFlag, WizFlag
@@ -59,6 +61,24 @@ def pfile_dir(player_name: str | None) -> str:
     if not path.startswith(root + os.sep):
         raise ValueError("pfile path escapes PLAYER_DIR: %r" % player_name)
     return path
+
+
+def retire_pfile(player_name: str, dead: bool = False) -> None:
+    """Remove a character's pfile for good, or keep it among the dead
+    (PLAYER_DIR/dead/<Name>), where no login finds it. The stub goes first, as
+    it alone makes the name an old player at con_get_name."""
+    folder = pfile_dir(player_name)
+    if dead:
+        kept = os.path.join(settings.PLAYER_DIR, "dead", os.path.basename(folder))
+        shutil.rmtree(kept, ignore_errors=True)
+        os.makedirs(os.path.dirname(kept), exist_ok=True)
+        os.rename(folder, kept)
+        return
+    try:
+        os.remove(os.path.join(folder, "login.json"))
+    except FileNotFoundError:
+        pass
+    shutil.rmtree(folder, ignore_errors=True)
 
 
 # The fields a pfile holds under the engine's own names.
@@ -667,10 +687,7 @@ class Pc(living.Living):
             self._title = " " + title
 
     def get_age(self) -> int:
-        # Stock merc.h GET_AGE: (int) (17 + (played + current_time - logon) / 72000).
-        # merc.current_time is the live game clock (set once per game-loop pass,
-        # or by tests); time.time() is the wall clock and must not drive this.
-        return 17 + game_utils.c_div(self.played + merc.current_time - self.logon, 72000)
+        return hooks.age_of(self)
 
     # recursively adds a group given its number -- uses group_add */
     def gn_add(self, gn: const.group_type) -> None:

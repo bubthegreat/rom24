@@ -733,7 +733,7 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
     # Payoff for killing things.
     if victim.position == POS_DEAD:
         group_gain(ch, victim)
-        if is_saved(victim):
+        if is_saved(victim, ch):
             return True
 
         if not victim.is_npc():
@@ -843,6 +843,8 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
 def is_safe(ch: Living, victim: Living) -> bool:
     if victim.in_room is None or ch.in_room is None:
         return True
+    if victim != ch and hooks.refused(ch, "attack", victim):
+        return True
     if victim.fighting == ch or victim == ch:
         return False
     if ch.is_immortal() and ch.level > LEVEL_IMMORTAL:
@@ -917,6 +919,8 @@ def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
     if victim.in_room is None or ch.in_room is None:
         return True
     if victim == ch and area:
+        return True
+    if victim != ch and hooks.refusal(ch, "attack", victim):
         return True
     if victim.fighting == ch or victim == ch:
         return False
@@ -1132,12 +1136,16 @@ def set_fighting(ch: Living, victim: Living) -> None:
 
 
 # Stop fights.
-def is_saved(victim: Living) -> bool:
-    """Does something the victim carries stop its death (api.on_death)?"""
+def is_saved(victim: Living, killer: Living) -> bool:
+    """Does something the victim carries (api.on_death), or a pack's rule, stop
+    its death?"""
     for number in victim.inventory[:]:
         if number in instance.items and prog_triggers.fire_object("death", instance.items[number], victim):
             victim.position = POS_STANDING
             return True
+    if hooks.death_stopped(victim, killer):
+        victim.position = POS_STANDING
+        return True
     return False
 
 
@@ -1226,6 +1234,7 @@ def make_corpse(ch: Living) -> None:
         else:
             corpse.put(item)
     ch.in_room.put(corpse)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock make_corpse (fight.c 1533) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
+    hooks.corpse_made(ch, corpse)
     return
 
 

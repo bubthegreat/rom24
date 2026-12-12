@@ -7,6 +7,7 @@ from rom24 import const
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
+from rom24 import hooks
 from rom24.flags import ActFlag, ImmFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -57,6 +58,8 @@ def spell_summon(ctx: api.SpellCtx) -> None:
         ch.send("You failed.\n")
         return
 
+    if hooks.refused(ch, "cast", victim):
+        return
     handler_game.act("$n disappears suddenly.", victim, None, None, merc.TO_ROOM)
     victim.in_room.get(victim)
     cast("Room", ch.in_room).put(victim)  # Room: the ROOM_SAFE test above read ch.in_room, which raises AttributeError for None

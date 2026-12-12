@@ -11,6 +11,7 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import shop_utils
+from rom24 import hooks
 from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
@@ -36,6 +37,8 @@ def do_sell(ctx: api.CommandCtx) -> None:
         return
     if not ch.can_drop_item(item):
         ch.send("You can't let go of it.\n")
+        return
+    if hooks.refused(ch, "sell", item):
         return
     if not keeper.can_see_item(item):
         handler_game.act(

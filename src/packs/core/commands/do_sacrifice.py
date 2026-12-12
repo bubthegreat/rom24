@@ -13,6 +13,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import prog_triggers
+from rom24 import hooks
 from rom24.flags import PlrFlag, WearFlag, WizFlag
 
 if TYPE_CHECKING:
@@ -56,6 +57,8 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
                 )
                 return
 
+    if hooks.refused(ch, "sacrifice", item):
+        return
     silver = max(1, item.level * 3)
     if item.item_type != merc.ITEM_CORPSE_NPC and item.item_type != merc.ITEM_CORPSE_PC:
         silver = min(silver, item.cost)

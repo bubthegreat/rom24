@@ -33,7 +33,7 @@ def do_slay(ctx: api.CommandCtx) -> None:
     handler_game.act("You slay $M in cold blood!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n slays you in cold blood!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n slays $N in cold blood!", ch, None, victim, merc.TO_NOTVICT)
-    if fight.is_saved(victim):
+    if fight.is_saved(victim, ch):
         return
     hooks.character_died(victim, ch)
     if victim.in_room is not None:

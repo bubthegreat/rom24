@@ -25,6 +25,7 @@ from rom24 import boundary
 from rom24 import loading
 from rom24 import player_files
 from rom24 import stock_rng
+from rom24 import hooks
 from rom24.flags import ActFlag, ExitFlag, ExtraFlag, RoomFlag, WizFlag
 
 if TYPE_CHECKING:
@@ -386,6 +387,8 @@ def o_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None)
     ):
         last = False
         return last, level, npc
+    if not hooks.may_reset(itemTemplate):
+        return False, level, npc
 
     # Stock db.c 1315-1316: UMIN(number_fuzzy(level), LEVEL_HERO - 1) is a
     # macro, so number_fuzzy runs again when its first value is lower.
@@ -439,7 +442,7 @@ def p_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None)
         last = False
         return last, level, npc
     count = handler_item.count_obj_list(itemTemplate, item_to.inventory)
-    while count < pReset.arg4:
+    while count < pReset.arg4 and hooks.may_reset(itemTemplate):
         item = object_creator.create_item(
             itemTemplate, game_utils.number_fuzzy(item_to.level)
         )

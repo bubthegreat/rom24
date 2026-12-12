@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
+from rom24 import hooks
 from rom24 import api
 from rom24 import state_checks
 from rom24 import merc
@@ -20,9 +21,7 @@ if TYPE_CHECKING:
 def do_score(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    # Stock act_info.c 1407-1412 on the game clock (current_time). get_age
-    # (merc.h GET_AGE) works on any character; an Npc keeps no played or
-    # logon, so it reads as just created (played 0, logon now).
+    # Stock act_info.c 1407-1412 on the game clock (current_time).
     played = getattr(ch, "played", 0)
     logon = getattr(ch, "logon", merc.current_time)
     ch.send(
@@ -34,7 +33,7 @@ def do_score(ctx: api.CommandCtx) -> None:
             terminal.as_typed(ch.name),
             "" if ch.is_npc() else terminal.as_typed(cast("Pc", ch).title),  # Pc: is_npc() on the line (see Living.is_npc)
             ch.level,
-            17 + game_utils.c_div(played + merc.current_time - logon, 72000),
+            hooks.age_of(ch),
             game_utils.c_div(played + (merc.current_time - logon), 3600),
         )
     )

@@ -23,6 +23,7 @@ from rom24 import merc
 from rom24 import prog_triggers
 from rom24.miniboa import terminal
 from rom24 import state_checks
+from rom24 import hooks
 from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WeaponFlag, WearFlag
 
 if TYPE_CHECKING:
@@ -674,6 +675,9 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
         handler_game.act(
             "Corpse looting is not permitted.", ch, None, None, merc.TO_CHAR
         )
+        return
+
+    if hooks.refused(ch, "take", item):
         return
 
     # Make sure nobody is using the item before we allow someone to get it.

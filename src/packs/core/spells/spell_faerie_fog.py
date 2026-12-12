@@ -9,6 +9,7 @@ from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import hooks
 from rom24.flags import AffectFlag
 
 
@@ -42,7 +43,7 @@ def spell_faerie_fog(ctx: api.SpellCtx) -> None:
         if ich.invis_level > 0:
             continue
 
-        if ich == ch or handler_magic.saves_spell(level, ich, merc.DAM_OTHER):
+        if ich == ch or hooks.refusal(ch, "cast", ich) or handler_magic.saves_spell(level, ich, merc.DAM_OTHER):
             continue
 
         ich.affect_strip(cast("str", handler_magic.skill_lookup("invis")))  # str: invis is a core spell, so skill_lookup finds it

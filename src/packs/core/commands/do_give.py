@@ -11,6 +11,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24 import hooks
 from rom24.flags import ActFlag
 
 if TYPE_CHECKING:
@@ -46,6 +47,8 @@ def do_give(ctx: api.CommandCtx) -> None:
             return
         if (not silver and ch.gold < amount) or (silver and ch.silver < amount):
             ch.send("You haven't got that much.\n")
+            return
+        if hooks.refused(ch, "give coins", victim):
             return
         if silver:
             ch.silver -= amount
@@ -125,6 +128,8 @@ def do_give(ctx: api.CommandCtx) -> None:
             merc.TO_CHAR,
         )
         ch.reply = victim
+        return
+    if hooks.refused(ch, "give", victim):
         return
     if not ch.can_drop_item(item):
         ch.send("You can't let go of it.\n")

@@ -12,6 +12,7 @@ from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import handler_item
 from rom24 import instance
+from rom24 import hooks
 from rom24.miniboa import terminal
 from rom24.flags import ActFlag, AffectFlag, CommFlag, ExitFlag, FurnitureFlag, PlrFlag, RoomFlag
 
@@ -174,6 +175,15 @@ def add_follower(ch: Living, master: Living) -> None:
     return
 
 
+def answers_for(ch: Living) -> Living:
+    """Whose deeds these are: a charmed mob's are its master's, when the master
+    is in the room."""
+    master = instance.characters.get(ch.master) if ch.master and ch.is_npc() else None
+    if master and ch.is_affected(AffectFlag.CHARM) and master.in_room is ch.in_room:
+        return master
+    return ch
+
+
 # nukes charmed monsters and pets */
 def nuke_pets(ch: Living) -> None:
     # ch.pet is an instance id; stop_follower clears it, so resolve it first.
@@ -307,6 +317,7 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
         buf += "(KILLER) "
     if not victim.is_npc() and victim.act & PlrFlag.THIEF:
         buf += "(THIEF) "
+    buf += terminal.as_typed(hooks.marks(victim))
 
     if victim.is_npc() and victim.position == cast("Npc", victim).start_pos and victim.long_descr:  # Npc: victim.is_npc() first (see Living.is_npc)
         # Stock 265-270 sends the long description as it is: area text

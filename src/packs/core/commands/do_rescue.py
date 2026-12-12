@@ -13,6 +13,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24 import hooks
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -45,6 +46,8 @@ def do_rescue(ctx: api.CommandCtx) -> None:
         return
     if state_checks.IS_NPC(fch) and not ch.is_same_group(victim):
         ch.send("Kill stealing is not permitted.\n")
+        return
+    if hooks.refused(ch, "rescue", victim):
         return
     state_checks.WAIT_STATE(ch, const.skill_table["rescue"].beats)
     if game_utils.number_percent() > ch.get_skill("rescue"):

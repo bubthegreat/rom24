@@ -11,6 +11,7 @@ from rom24 import game_utils
 from rom24 import handler_ch
 from rom24 import handler_game
 from rom24 import instance
+from rom24 import hooks
 from rom24.flags import AffectFlag, PlrFlag
 
 
@@ -49,6 +50,8 @@ def do_follow(ctx: api.CommandCtx) -> None:
         handler_game.act(
             "$N doesn't seem to want any followers.\n", ch, None, victim, merc.TO_CHAR
         )
+        return
+    if hooks.refused(ch, "follow", victim):
         return
     ch.act &= ~PlrFlag.NOFOLLOW
     if ch.master:

@@ -10,7 +10,9 @@ thing happens. A pack's handler is a function with the same parameters:
 An event tells every listener and gives nothing back. A decision has one
 answer: the pack's, or, when no pack answers or its handler returns None, the
 stock rule, which is the body of the function below. Only one file may take a
-decision, unless it says `override=True`.
+decision, unless it says `override=True`. A question may be answered by any
+number of files: the first answer that is not None counts (refusal), or all of
+them together (marks).
 
 What belongs to one race, class, item or area is no hook: it is a method of
 that race, or a function registered for that thing.
@@ -32,14 +34,17 @@ from rom24 import boundary, registry
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from rom24.handler_item import Items
     from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
     from rom24.living import Living
 
 _manager = pluggy.PluginManager("rom24")
 _spec = pluggy.HookspecMarker("rom24")
 _impl = pluggy.HookimplMarker("rom24")
-# Each hook's name to its parameters and, for a decision, the type of its answer.
-_points: dict[str, tuple[tuple[str, ...], type | None]] = {}
+# Each hook's name to its parameters, the type of its answer (None: an event),
+# and whether only one file may answer.
+_points: dict[str, tuple[tuple[str, ...], type | None, bool]] = {}
 
 
 def _holder(name: str, func: object) -> type:
@@ -47,12 +52,14 @@ def _holder(name: str, func: object) -> type:
     return type("Holder", (), {name: func})
 
 
-def _point[**P, R](answer: type[R] | None) -> Callable[[Callable[P, R]], Callable[P, R]]:
+def _point[**P, R](
+    answer: type[R] | None, answers: Literal["one", "first", "all"] = "one"
+) -> Callable[[Callable[P, R]], Callable[P, R]]:
     def deco(spec: Callable[P, R]) -> Callable[P, R]:
         name = cast("Any", spec).__name__  # a def
         names = tuple(inspect.signature(spec).parameters)
-        _points[name] = names, answer
-        _manager.add_hookspecs(_holder(name, _spec(spec, firstresult=answer is not None)))
+        _points[name] = names, answer, answer is not None and answers == "one"
+        _manager.add_hookspecs(_holder(name, _spec(spec, firstresult=answer is not None and answers != "all")))
         if answer:
             _manager.register(_holder(name, _impl(spec, trylast=True)), name="stock " + name)
         call = getattr(_manager.hook, name)
@@ -60,6 +67,8 @@ def _point[**P, R](answer: type[R] | None) -> Callable[[Callable[P, R]], Callabl
         @functools.wraps(spec)
         def ask(*args: P.args, **kwargs: P.kwargs) -> R:
             result = call(**dict(zip(names, args)), **kwargs)
+            if answers == "all":
+                result = "".join(text for text in result if text)
             return cast("R", result if answer else None)
 
         return ask
@@ -125,6 +134,17 @@ def character_died(victim: Living, killer: Living) -> None:
 
 
 @_point(None)
+def corpse_made(dead: Living, corpse: Items) -> None:
+    """The corpse lies in the room, with what the dead one had."""
+
+
+@_point(None)
+def carried(ch: Living, obj: Items) -> None:
+    """``ch`` has an object it did not have: it took, bought or was given it,
+    or a reset made it for a mob. Not asked when a player's file loads."""
+
+
+@_point(None)
 def pulse(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
     """After the engine's own work of that pulse (merc.PULSE_*)."""
 
@@ -152,6 +172,66 @@ def exp_change_at_death(victim: Pc) -> int:
     return game_utils.c_div(2 * (start - victim.exp), 3) + 50 if victim.exp > start else 0
 
 
+@_point(int)
+def age_of(ch: Living) -> int:
+    """One's age in years. Stock merc.h GET_AGE, on the game's clock
+    (merc.current_time). A mob that keeps no such times is just made."""
+    from rom24 import game_utils, merc
+
+    played, logon = getattr(ch, "played", 0), getattr(ch, "logon", merc.current_time)
+    return 17 + game_utils.c_div(played + merc.current_time - logon, 72000)
+
+
+# --- questions ----------------------------------------------------------------------
+
+# What one may do to another, to an object, or where it may go.
+type Deed = Literal[
+    "attack", "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "wear", "sacrifice",
+    "sell", "buy", "buy many", "enter",
+]
+
+
+@_point(str, "first")
+def refusal(ch: Living, deed: Deed, target: Living | Items | Room | None) -> str:
+    """Why ``ch`` may not do this; "": it may. "attack" is asked at each blow,
+    for a mob too, and by a spell or a skill that harms; "cast" by every spell
+    at another; "take" of an object in a room or a container; "buy" of what
+    the keeper shows; "enter" wherever the engine asks if one can see a room."""
+    return ""
+
+
+def refused(ch: Living, deed: Deed, target: Living | Items | Room | None) -> bool:
+    """Ask, and tell ``ch`` the reason."""
+    reason = refusal(ch, deed, target)
+    if reason:
+        ch.send(reason + "\n")
+    return bool(reason)
+
+
+@_point(str, "all")
+def marks(ch: Living) -> str:
+    """What `look`, `who` and `whois` show before a name: "(Ghost) "."""
+    return ""
+
+
+@_point(bool, "first")
+def death_stopped(victim: Living, killer: Living) -> bool:
+    """One is about to die. True: it does not; the handler sees to the rest."""
+    return False
+
+
+@_point(bool, "first")
+def may_reset(template: Items) -> bool:
+    """A reset is about to make one for a room or a container."""
+    return True
+
+
+@_point(bool, "first")
+def name_refused(name: str) -> bool:
+    """A new character asks for a name that the stock rules allow."""
+    return False
+
+
 # --- handlers ----------------------------------------------------------------------
 
 
@@ -164,7 +244,7 @@ def _changed(key: tuple[str, ...], handler: Callable[..., object] | None) -> Non
 
 
 # A decision's key is its name, so that two files cannot both take it. An
-# event's has its file and function too.
+# event's and a question's has its file and function too.
 HOOKS: registry.Kind[tuple[str, ...], Callable[..., object]] = registry.Kind("hook", {}, _changed)
 
 
@@ -175,7 +255,7 @@ def hook[**P, R](
     name = getattr(point, "__name__", "")
     if globals().get(name) is not point or name not in _points:
         raise TypeError("%r is no hook of rom24.hooks" % (point,))
-    names, answer = _points[name]
+    names, answer, alone = _points[name]
 
     def deco(func: Callable[P, R | None]) -> Callable[P, R | None]:
         source = registry.loading()
@@ -193,7 +273,7 @@ def hook[**P, R](
                 return result
             return None
 
-        key = (name, source, cast("Any", func).__name__) if answer is None else (name,)
+        key = (name,) if alone else (name, source, cast("Any", func).__name__)
         HOOKS.add(key, _impl(guarded), override)
         return func
 

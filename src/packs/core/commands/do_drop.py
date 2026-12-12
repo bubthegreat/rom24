@@ -12,6 +12,7 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import instance
 from rom24 import api
+from rom24 import hooks
 from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
@@ -38,6 +39,8 @@ def do_drop(ctx: api.CommandCtx) -> None:
             arg != "coins" and arg != "coin" and arg != "gold" and arg != "silver"
         ):
             ch.send("Sorry, you can't do that.\n")
+            return
+        if hooks.refused(ch, "drop coins", None):
             return
         if arg == "coins" or arg == "coin" or arg == "silver":
             if ch.silver < amount:

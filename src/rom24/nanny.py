@@ -245,7 +245,7 @@ def con_get_name(self: TelnetClient) -> None:
         return
 
     stub = handler_pc.Pc.load_stub(name)
-    if not legal and not stub:
+    if not stub and (not legal or hooks.name_refused(name)):
         self.send("Illegal name, try another.\nName: ")
         return
     if stub:
