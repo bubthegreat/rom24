@@ -9,6 +9,7 @@ from rom24 import (
     handler_ch,
     handler_game,
     handler_magic,
+    hooks,
     instance,
     merc,
     object_creator,
@@ -63,6 +64,8 @@ def spell_animate_dead(ctx: api.SpellCtx) -> None:
         return
     if corpse.extra_flags & flags.names(api.ExtraFlag)["corpse_no_animate"]:
         ch.send("That corpse can not sustain further life beyond the grave.\n")
+        return
+    if hooks.refused(ch, "sacrifice", corpse):  # what it holds is about to lie on the floor
         return
 
     for item_id in corpse.inventory[:]:

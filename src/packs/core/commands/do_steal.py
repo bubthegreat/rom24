@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
+from rom24 import hooks
 from rom24 import api
 from rom24 import merc
 from rom24 import interp
@@ -140,6 +141,8 @@ def do_steal(ctx: api.CommandCtx) -> None:
         return
     if ch.carry_weight + item.get_weight() > ch.can_carry_w():
         ch.send("You can't carry that much weight.\n")
+        return
+    if hooks.refused(ch, "take", item):
         return
     victim.get(item)
     ch.put(item)

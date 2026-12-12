@@ -39,8 +39,18 @@ class Object(api.Section):
     cabal: int = 0
     affects: list[list[int]] = []  # [location, modifier] of those the engine lacks (APPLY_REGENERATION and up)
     progs: dict[str, str] = {}
+    ghostly: bool = False  # only a ghost can have it, and it counts toward no limit
+    held: bool = False  # a living player has had it, so a ghost leaves it alone
 
 
 @api.section("player", "kbk")
 class Player(api.Section):
     death_count: int = 0  # deaths since the last point of constitution lost
+    age_mod: int = 0  # years this one lives less than its race may; 0: not rolled yet
+    ghost: str = ""  # what it died of, for good: it is a ghost
+    ghost_since: int = 0  # how many seconds it had played by then
+    ghost_warned: int = 0  # the last warning of its end: so many hours were left
+
+    def die_for_good(self, cause: str, played: int) -> None:
+        """The next corpse is the last, and a ghost rises from it."""
+        self.ghost, self.ghost_since, self.ghost_warned = cause, played, 0

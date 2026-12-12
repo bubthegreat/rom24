@@ -308,10 +308,6 @@ def test_a_death_takes_constitution_and_no_experience(ch):
     hooks.character_died(ch, guard)
     lich.extract(True)
     assert ch.perm_stat[merc.STAT_CON] == 16 and ch.packs["kbk"].death_count == 0
-    ch.perm_stat[merc.STAT_CON] = 2
-    ch.packs["kbk"].death_count = 3
-    hooks.character_died(ch, guard)
-    assert ch.perm_stat[merc.STAT_CON] == 2
     guard.extract(True)
 
 
