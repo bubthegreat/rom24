@@ -32,9 +32,9 @@ def test_pack_ships_a_command(booted_world, tmp_path):
     assert "zzztest" in interp.cmd_table, "pack command did not self-register"
 
 
-def test_core_dotted_code_dirs_are_skipped(booted_world, tmp_path):
-    # A pack whose code_dirs point at an installed package (rom24.*) is a no-op
-    # here (hotfix loads those); it must not raise.
+def test_a_missing_code_dir_is_skipped(booted_world, tmp_path):
+    # A pack that names a code directory it does not have must not stop the
+    # load.
     from rom24 import packs
 
     root = str(tmp_path)
@@ -42,7 +42,7 @@ def test_core_dotted_code_dirs_are_skipped(booted_world, tmp_path):
     os.makedirs(pack)
     with open(os.path.join(pack, "pack.json"), "w") as fp:
         json.dump(
-            {"name": "coreish", "version": "1.0.0", "code_dirs": ["rom24.some_installed_pkg"]}, fp
+            {"name": "coreish", "version": "1.0.0", "code_dirs": ["no_such_dir"]}, fp
         )
     packs.load_pack_code(root)  # must not raise
 

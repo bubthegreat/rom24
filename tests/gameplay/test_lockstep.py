@@ -33,7 +33,6 @@ from helpers import _room, make_pc, run
 from rom24 import (
     comm,
     game_utils,
-    hotfix,
     interp,
     living,
     merc,
@@ -449,7 +448,6 @@ def lockstep(booted_world, monkeypatch):
     monkeypatch.setattr(merc, "descriptor_list", [])
     for counter in ("pulse_area", "pulse_npc", "pulse_violence", "pulse_point", "pulse_music"):
         monkeypatch.setattr(update, counter, 10**6)
-    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
     monkeypatch.setattr(update, "aggr_update", lambda: None)
     monkeypatch.setattr(merc, "current_time", merc.current_time)
     for name in ("harness_epoch", "harness_passes", "lockstep_sock"):

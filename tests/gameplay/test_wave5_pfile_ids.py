@@ -869,7 +869,7 @@ def _pyom_until_boot(monkeypatch, boot_db):
     monkeypatch.setattr(merc, "boot_time", merc.boot_time)
     monkeypatch.setattr(comm, "done", True)
     monkeypatch.setattr(pyom, "TelnetServer", lambda port: SimpleNamespace(port=4000))
-    monkeypatch.setattr(pyom, "init_monitoring", lambda: None)
+    monkeypatch.setattr(pyom, "load_pack_code", lambda: None)
     monkeypatch.setattr(signal, "signal", lambda signum, handler: None)
     monkeypatch.setattr(comm.db, "boot_db", boot_db)
     monkeypatch.setattr(comm.instance, "save", lambda: after_boot.append("save"))

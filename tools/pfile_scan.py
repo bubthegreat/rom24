@@ -107,7 +107,7 @@ _RESULT_FLAG = "--result-file"
 # Every `rom24` import below is deferred into the functions that need it,
 # as tools/stock_audit/audit_areas.py's load_port_tables/load_port also do.
 # rom24.handler_item sits in a circular import chain with rom24.environment,
-# rom24.handler_room and others; importing it cold, before init_monitoring()
+# rom24.handler_room and others; importing it cold, before load_pack_code()
 # has pulled those modules in its own order, raises AttributeError on a
 # partially initialized module. The worker subprocess is the first thing
 # to import rom24 at all, so it must defer, the same way audit_areas.py
@@ -145,9 +145,9 @@ def _load_indexes() -> Mapping[int, Items]:
     without the rest of the boot (stock_audit/audit_areas.py's
     ``load_port_tables`` + ``area_loader_json.load_areas_json()`` is the
     same read-only pattern). Nothing here writes a file."""
-    from rom24.hotfix import init_monitoring
+    from rom24.packs import load_pack_code
 
-    init_monitoring()
+    load_pack_code()
     from rom24.database.read import read_tables
 
     read_tables.read_tables()

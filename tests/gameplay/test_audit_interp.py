@@ -1294,11 +1294,10 @@ def _quiet_pulses(monkeypatch):
     """Pin every pulse counter, so comm.game_pulse() runs only the input
     pass (with comm.c game_loop's --daze and --wait) and the output pass:
     update.pulse_once fires no area, mob, violence or tick update."""
-    from rom24 import hotfix, update
+    from rom24 import update
 
     for counter in ("pulse_area", "pulse_npc", "pulse_violence", "pulse_point", "pulse_music"):
         monkeypatch.setattr(update, counter, 10**6)
-    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
     monkeypatch.setattr(update, "aggr_update", lambda: None)
 
 

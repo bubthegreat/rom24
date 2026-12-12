@@ -36,7 +36,7 @@ import time
 import pytest
 
 from helpers import make_pc
-from rom24 import comm, handler_pc, hotfix, instance, merc, nanny, passwords, pyom, settings, update
+from rom24 import comm, handler_pc, instance, merc, nanny, passwords, pyom, settings, update
 from rom24.miniboa import asyncio as miniboa_asyncio
 from rom24.miniboa import telnet
 from rom24.miniboa.asyncio import TelnetServer
@@ -53,7 +53,6 @@ def quiet_pulses(monkeypatch):
     violence, tick or music update in this test."""
     for counter in ("pulse_area", "pulse_npc", "pulse_violence", "pulse_point", "pulse_music"):
         monkeypatch.setattr(update, counter, 10**6)
-    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
     monkeypatch.setattr(update, "aggr_update", lambda: None)
 
 

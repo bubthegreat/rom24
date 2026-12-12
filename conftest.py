@@ -30,7 +30,7 @@ from helpers import BootWorldChangedWarning, seed_rng  # noqa: E402
 def booted_world(tmp_path_factory):
     """Boot the ROM database exactly once for the entire test session.
 
-    ``init_monitoring`` loads every command and spell module, binding the
+    ``load_pack_code`` loads every command and spell module, binding the
     ``do_*`` methods onto ``Living`` (see ``interp.cmd_type``) — the live server
     does this in ``pyom()`` before the game loop, so tests must too.
 
@@ -60,7 +60,7 @@ def booted_world(tmp_path_factory):
     names that folder itself.
     """
     from rom24 import db, settings
-    from rom24.hotfix import init_monitoring
+    from rom24.packs import load_pack_code
 
     instance_num_file = tmp_path_factory.mktemp("world") / "instance_tracker.txt"
     instance_num_file.touch()
@@ -76,7 +76,7 @@ def booted_world(tmp_path_factory):
     # Seed it 1234 through the harness switch, so the shared world is the
     # same in every run; Python's random gets 1234 for anything else.
     random.seed(1234)
-    init_monitoring()
+    load_pack_code()
     with pytest.MonkeyPatch.context() as mp:
         mp.setenv("PYROM_HARNESS", "1")
         mp.setenv("PYROM_RNG_SEED", "1234")

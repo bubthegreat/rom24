@@ -2,7 +2,7 @@
 with real TelnetClients (moved here from test_game_pulse.py)."""
 import pytest
 
-from rom24 import comm, hotfix, merc, nanny, update
+from rom24 import comm, merc, nanny, update
 from rom24.miniboa.telnet import TelnetClient
 from test_new_character_login import _FakeSock
 
@@ -13,7 +13,6 @@ def quiet_pulses(monkeypatch):
     violence, tick or music update in this test."""
     for counter in ("pulse_area", "pulse_npc", "pulse_violence", "pulse_point", "pulse_music"):
         monkeypatch.setattr(update, counter, 10**6)
-    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
     monkeypatch.setattr(update, "aggr_update", lambda: None)
 
 

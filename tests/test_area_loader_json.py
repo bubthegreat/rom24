@@ -9,7 +9,7 @@ import sys
 
 def test_json_loader_matches_baseline():
     code = (
-        "from rom24.hotfix import init_monitoring; init_monitoring();"
+        "from rom24.packs import load_pack_code; load_pack_code();"
         "from rom24 import instance, area_loader_json, merc;"
         "from rom24.database.read import read_tables as rt;"
         "rt.read_tables();"

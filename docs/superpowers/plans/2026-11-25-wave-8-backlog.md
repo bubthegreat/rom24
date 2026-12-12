@@ -190,8 +190,8 @@ Items left open at the end of wave 7 (`docs/superpowers/plans/2026-11-24-wave-7-
   - Fix sketch: say to pick a seed whose first number_range(1, 1000) after srandom(seed) is within the learning chance, and how to compute it. Size: 2 lines.
 - **Room.put and Room.get repeat `cast("Living", instance_object)`** (Task 10; `src/rom24/handler_room.py:149-169` and `:191-196`).
   - Fix sketch: one local alias (`ch = cast("Living", instance_object)`) inside each `is_living` branch, as the Task 9 ruling allows. typing_ast_diff reports the alias, so the persist and smoke sweeps run. Size: about 10 lines.
-- **The hotfix namespace test fails on any new typing import** (Task 11; `tests/test_interp_hotfix_namespace.py:43-52` test_typing_names_are_not_in_the_modules).
-  - It fails on a runtime-neutral import such as `override`, which interp or hotfix may need one day.
+- **The interp namespace test fails on any new typing import** (Task 11; `tests/test_interp_namespace.py` test_typing_names_are_not_in_the_module).
+  - It fails on a runtime-neutral import such as `override`, which interp may need one day.
   - Fix sketch: check only for names a star import would leave (the ones the modules do not import by name). Size: about 5 lines.
 - **ProgFunc returns object; CommandFunc and SpellFunc return None** (Task 11; `src/rom24/prog_triggers.py:30`, against `src/rom24/api.py:53` and `:60`).
   - Fix sketch: pick one rule (a prog's return value is ignored, so `None`, or say why `object`) and comment it. Typing-only. Size: 1 line.

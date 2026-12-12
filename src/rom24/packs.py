@@ -7,6 +7,7 @@ finds packs and orders them so every pack loads after the packs it depends on.
 """
 from __future__ import annotations
 
+import importlib
 import importlib.util
 import json
 import logging
@@ -156,11 +157,9 @@ def _import_file(path: str, mod_name: str) -> ModuleType:
 def load_pack_code(packs_root: str | None = None) -> None:
     """Import each pack's declared code so it self-registers.
 
-    A ``code_dirs`` entry that looks like an installed package (starts with
-    ``rom24.``) is left to the hotfix auto-loader (that is how the core pack's
-    commands/spells load). A plain entry is a filesystem subdirectory of the
-    pack; every non-dunder ``.py`` in it is imported by path, running the
-    ``register_command`` / ``register_spell`` side effects at import.
+    A ``code_dirs`` entry is a subdirectory of the pack; every non-dunder
+    ``.py`` in it is imported by path, running the ``register_command`` /
+    ``register_spell`` side effects at import.
 
     A file that raises on import is skipped, and the rest still load. The
     failure goes through ``boundary.guard``, so it is logged and reported
@@ -168,10 +167,11 @@ def load_pack_code(packs_root: str | None = None) -> None:
     that vanishes is never only a log line. The guard does not trip the
     halt breaker, because the failure is contained to that one file.
     """
+    # The engine modules import each other in a circle. Entered here, they
+    # load in an order that works, before any pack file enters elsewhere.
+    importlib.import_module("rom24.handler_ch")
     for pack in resolve_load_order(discover_packs(packs_root)):
         for code_dir in pack.code_dirs:
-            if code_dir.startswith("rom24"):
-                continue  # installed package, handled by hotfix.init_monitoring
             directory = os.path.join(pack.path, code_dir)
             if not os.path.isdir(directory):
                 continue

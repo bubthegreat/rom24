@@ -9,7 +9,6 @@ logger = logging.getLogger(__name__)
 
 from rom24 import merc
 from rom24 import db
-from rom24 import hotfix
 from rom24 import const
 from rom24 import fight
 from rom24 import settings
@@ -1001,8 +1000,6 @@ def pulse_once() -> None:
         with boundary.guard("npc_update"):
             npc_update()
     if pulse_violence <= 0:
-        with boundary.guard("poll_files"):
-            hotfix.poll_files()
         pulse_violence = merc.PULSE_VIOLENCE
         with boundary.guard("violence_update"):
             fight.violence_update()

@@ -13,7 +13,6 @@ from rom24 import (
     handler_game,
     handler_magic,
     handler_pc,
-    hotfix,
     instance,
     merc,
     nanny,
@@ -148,7 +147,6 @@ def test_wait_decrements_for_a_character_still_in_the_nanny(
         monkeypatch.setattr(update, "pulse_violence", 999)
         monkeypatch.setattr(update, "pulse_point", 999)
         monkeypatch.setattr(update, "pulse_music", 999)
-        monkeypatch.setattr(hotfix, "poll_files", lambda: None)
         monkeypatch.setattr(update, "aggr_update", lambda: None)
 
         comm.game_pulse()
@@ -1039,7 +1037,6 @@ def test_multi_hit_gate_matters_over_a_real_violence_round(discord, booted_world
     monkeypatch.setattr(update, "pulse_violence", 12)
     monkeypatch.setattr(update, "pulse_point", 999)
     monkeypatch.setattr(update, "pulse_music", 999)
-    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
     monkeypatch.setattr(update, "aggr_update", lambda: None)
 
     for _ in range(12):

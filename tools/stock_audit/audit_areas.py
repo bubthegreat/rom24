@@ -612,9 +612,9 @@ class Tables:
 
 def load_port_tables() -> None:
     from rom24.database.read import read_tables
-    from rom24.hotfix import init_monitoring
+    from rom24.packs import load_pack_code
 
-    init_monitoring()
+    load_pack_code()
     read_tables.read_tables()
 
 

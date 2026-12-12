@@ -19,7 +19,7 @@ from rom24 import boundary
 from rom24 import comm
 from rom24 import lifecycle
 from rom24 import merc
-from rom24.hotfix import init_monitoring
+from rom24.packs import load_pack_code
 import time
 
 if TYPE_CHECKING:
@@ -89,7 +89,7 @@ def pyom() -> None:
     sys.path.append(os.getcwd())
     logger.info("Logging system initialized.")
     # Every step before the game loop's first pulse runs under this one
-    # wrap: the game port's bind, init_monitoring (the command and spell
+    # wrap: the game port's bind, load_pack_code (the command and spell
     # code), the signal handlers, and comm.boot_game (harness_init,
     # lockstep_open, db.boot_db, the first save, the boot notice). No
     # guard can contain a failed boot: the process still exits. Report it
@@ -101,8 +101,7 @@ def pyom() -> None:
         server.on_disconnect = on_disconnect
         server.keep_inactive = keep_inactive
 
-        # TODO: Fix file monitoring
-        init_monitoring()
+        load_pack_code()
         signal.signal(signal.SIGTERM, on_signal)
         signal.signal(signal.SIGINT, on_signal)
         logger.info("Entering Game Loop")

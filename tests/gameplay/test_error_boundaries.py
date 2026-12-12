@@ -110,7 +110,7 @@ def test_check_breaker_does_nothing_when_healthy(monkeypatch):
 
 
 from helpers import spawn_mob, _room
-from rom24 import fight, hotfix, instance, update
+from rom24 import fight, instance, update
 
 
 @pytest.fixture
@@ -121,7 +121,6 @@ def one_pulse(monkeypatch):
     monkeypatch.setattr(update, "pulse_npc", 1)
     monkeypatch.setattr(update, "pulse_violence", 1)
     monkeypatch.setattr(update, "pulse_point", 999)
-    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
     monkeypatch.setattr(update, "aggr_update", lambda: None)
 
 

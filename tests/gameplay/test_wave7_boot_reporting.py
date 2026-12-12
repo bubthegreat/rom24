@@ -5,7 +5,7 @@ Robustness 9: wave 6 wrapped only db.boot_db() (in comm.game_loop) in
 lifecycle.on_boot_failure. That logs "Boot failed: ..." (CRITICAL),
 reports the error to Discord (subsystem "boot"), flushes the report, and
 lets the error go on. A failure in any other step before the game loop's
-first pulse crashed with no report: the game port's bind, init_monitoring
+first pulse crashed with no report: the game port's bind, load_pack_code
 (it loads the command and spell code), harness_init and lockstep_open.
 On k8s that is a crash loop no one hears about. Now one wrap in
 pyom.pyom() covers every step before the first pulse, and the wrap in
@@ -23,10 +23,10 @@ import pytest
 from rom24 import comm, lifecycle, merc, notify, pyom, rng_trace
 
 # Every step pyom.pyom() runs before the game loop, as the stand-ins
-# below record them: the game port's bind, init_monitoring, the two
+# below record them: the game port's bind, load_pack_code, the two
 # signal handlers, then comm's boot (boot_db, the first instance save,
 # the boot notice).
-SETUP = ["bind", "init_monitoring", "signal", "signal"]
+SETUP = ["bind", "load_pack_code", "signal", "signal"]
 BOOT = ["boot_db", "save", "on_boot"]
 
 
@@ -35,7 +35,7 @@ def _stand_ins(monkeypatch):
 
     Each step that would touch the OS or the shared test world is stood in
     for and records that it ran: the game port (a TelnetServer binds a
-    real port), init_monitoring (it reloads every pack file), the signal
+    real port), load_pack_code (it reloads every pack file), the signal
     handlers, db.boot_db (it is not idempotent), the instance save and
     the boot and shutdown notices. Every other step runs for real. The
     game loop ends before its first pulse (comm.done). Each report to
@@ -63,7 +63,7 @@ def _stand_ins(monkeypatch):
     monkeypatch.setattr(merc, "boot_time", merc.boot_time)
     monkeypatch.setattr(comm, "done", True)
     monkeypatch.setattr(pyom, "TelnetServer", server)
-    monkeypatch.setattr(pyom, "init_monitoring", lambda: ran.append("init_monitoring"))
+    monkeypatch.setattr(pyom, "load_pack_code", lambda: ran.append("load_pack_code"))
     monkeypatch.setattr(signal, "signal", lambda signum, handler: ran.append("signal"))
     monkeypatch.setattr(comm.db, "boot_db", lambda: ran.append("boot_db"))
     monkeypatch.setattr(comm.instance, "save", lambda: ran.append("save"))

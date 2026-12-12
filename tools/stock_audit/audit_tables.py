@@ -7,7 +7,7 @@ Run from the repo root:
 It parses the stock C initializers (const.c skill_table and group_table,
 interp.c cmd_table, special.c spec_table) and the stock #define constants
 (merc.h, interp.h, interp.c). It loads the port's tables the way the game
-boots them: `hotfix.init_monitoring()` imports the pack code, so every
+boots them: `packs.load_pack_code()` imports the pack code, so every
 `api.register` and `@api.spell` runs, then `read_tables()` loads the JSON
 tables. It prints one row per field that differs, for every stock entry.
 Every verdict starts from a computed row; none is written by hand.
@@ -312,9 +312,9 @@ def stock_wrappers() -> dict[str, tuple[str, str | None]]:
 
 def load_port() -> tuple[ModuleType, ModuleType, ModuleType]:
     from rom24.database.read import read_tables
-    from rom24.hotfix import init_monitoring
+    from rom24.packs import load_pack_code
 
-    init_monitoring()
+    load_pack_code()
     read_tables.read_tables()
     from rom24 import const, interp, special
 

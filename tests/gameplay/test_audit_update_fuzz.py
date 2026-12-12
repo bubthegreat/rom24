@@ -47,7 +47,6 @@ from rom24 import (
     fight,
     game_utils,
     handler_game,
-    hotfix,
     instance,
     merc,
     nanny,
@@ -458,7 +457,6 @@ def pinned_tick(monkeypatch):
     monkeypatch.setattr(update, "pulse_point", 1)
     monkeypatch.setattr(merc, "PULSE_TICK", 25)
     monkeypatch.setattr(update, "save_number", 29)  # the first tick is fileno 0's turn
-    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
     for info in (handler_game.time_info, handler_game.weather_info):
         for field, value in vars(info).items():
             monkeypatch.setattr(info, field, value)

@@ -286,7 +286,7 @@ def test_pyom_wires_the_keep_hook(monkeypatch):
             made.append(self)
 
     monkeypatch.setattr(pyom, "TelnetServer", _Server)
-    monkeypatch.setattr(pyom, "init_monitoring", lambda: None)
+    monkeypatch.setattr(pyom, "load_pack_code", lambda: None)
     monkeypatch.setattr(pyom, "game_loop", lambda server: None)
     # The boot runs before the game loop, in comm.boot_game (wave 7).
     monkeypatch.setattr(pyom.comm, "boot_game", lambda server: None)

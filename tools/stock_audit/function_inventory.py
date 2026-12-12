@@ -34,7 +34,7 @@ Method (see the task brief):
 - A stock ``do_X`` is mapped by finding which stock cmd_table command(s) it
   serves (tools/stock_audit/audit_tables.stock_cmds), then reading the
   PORT's interp.cmd_table entry for that same command name after booting the
-  port the way the game does (hotfix.init_monitoring + read_tables). The
+  port the way the game does (packs.load_pack_code + read_tables). The
   port's do_fun for a command is a ctx-shim closure (api._command_shim /
   api.spell), so inspect on it resolves to api.py, not the real file -- we
   take the shim's __name__ instead (it is copied from the wrapped function)
