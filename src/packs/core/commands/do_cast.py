@@ -11,6 +11,7 @@ from rom24 import state_checks
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import const
 from rom24 import fight
 from rom24 import instance
 from rom24.flags import AffectFlag
@@ -48,7 +49,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
         or (
             not ch.is_npc()
             and (
-                ch.level < sn.skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                ch.level < ch.guild.level_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 or cast("Pc", ch).learned.get(sn.name, 0) == 0  # Pc: the not is_npc() test above (see Living.is_npc)
             )
         )
@@ -61,7 +62,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
     # Stock prices the spell from ch->level and skill_level[ch->class]. An
     # NPC's class is new_char's 0, the mage (create_mobile never sets it);
     # the port's NPC has no guild at all.
-    skill_level = sn.skill_level["mage" if ch.is_npc() else ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+    skill_level = (const.first_guild() if ch.is_npc() else ch.guild).level_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     if ch.level + 2 == skill_level:
         mana = 50
     else:

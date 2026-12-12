@@ -21,7 +21,7 @@ def legacy_load_char_obj(d: Descriptor, name: str) -> tuple[bool, handler_pc.Pc]
     # character is a human (load_char_obj) of class 0, the mage (new_char
     # zeroes it); CON_GET_NEW_RACE / CON_GET_NEW_CLASS replace both.
     ch = handler_pc.Pc(name)
-    ch.guild = const.guild_table["mage"]
+    ch.guild = const.first_guild()
     ch.desc = d
     d.character = ch
     ch.send = d.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (nanny does the same); the two send methods differ only in their parameter's name

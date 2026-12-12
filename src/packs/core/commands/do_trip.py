@@ -30,7 +30,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
         or (ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.TRIP)  # Npc: is_npc() on the line (see Living.is_npc)
         or (
             not ch.is_npc()
-            and ch.level < const.skill_table["trip"].skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            and ch.level < ch.guild.level_of(const.skill_table["trip"])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         )
     ):
         ch.send("Tripping?  What's that?\n\r")

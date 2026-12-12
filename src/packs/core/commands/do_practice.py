@@ -30,7 +30,7 @@ def do_practice(ctx: api.CommandCtx) -> None:
         col = 0
         for sn, skill in const.skill_table.items():
             if (
-                ch.level < skill.skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                ch.level < ch.guild.level_of(skill)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 or sn not in ch.learned
                 or ch.learned[sn] < 1
             ):  # skill is not known
@@ -72,9 +72,9 @@ def do_practice(ctx: api.CommandCtx) -> None:
             not skill
             or not ch.is_npc()
             and (
-                ch.level < skill.skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                ch.level < ch.guild.level_of(skill)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 or ch.learned.get(skill.name, 0) < 1
-                or skill.rating[ch.guild.name] == 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                or ch.guild.rating_of(skill) == 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             )
         ):
 
@@ -87,7 +87,7 @@ def do_practice(ctx: api.CommandCtx) -> None:
         else:
             ch.practice -= 1
             ch.learned[skill.name] += (
-                game_utils.c_div(const.int_app[ch.stat(merc.STAT_INT)].learn, skill.rating[ch.guild.name])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                game_utils.c_div(const.int_app[ch.stat(merc.STAT_INT)].learn, ch.guild.rating_of(skill))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             )
             if ch.learned[skill.name] < adept:
                 handler_game.act("You practice $T.", ch, None, skill.name, merc.TO_CHAR)

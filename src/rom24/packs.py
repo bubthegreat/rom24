@@ -165,6 +165,7 @@ def load_pack_code(packs_root: str | None = None) -> None:
 
     loading.start()
     chosen = resolve_load_order(discover_packs(packs_root)) if packs_root else active()
-    running[:] = [pack.name for pack in chosen]
+    if not packs_root:
+        running[:] = [pack.name for pack in chosen]
     for pack in chosen:
         load_code(code_files(pack))

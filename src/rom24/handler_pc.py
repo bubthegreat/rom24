@@ -693,7 +693,7 @@ class Pc(living.Living):
             if self.learned.get(sn.name, 0) == 0:  # i.e. not known (stock == 0)
                 self.learned[sn.name] = 1
                 if deduct:
-                    self.points += sn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                    self.points += self.guild.rating_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             return
 
         # now check groups */
@@ -703,7 +703,7 @@ class Pc(living.Living):
             if gn.name not in self.group_known:
                 self.group_known[gn.name] = True
                 if deduct:
-                    self.points += gn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                    self.points += self.guild.cost_of(gn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
 
             self.gn_add(gn)  # make sure all skills in the group are known */
 
@@ -761,11 +761,11 @@ class Pc(living.Living):
             if (
                 gn not in gen.group_chosen
                 and gn not in self.group_known
-                and group.rating[self.guild.name] > 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                and self.guild.cost_of(group) > 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             ):
                 self.send(
                     "%-18s %-5d "
-                    % (const.group_table[gn].name, group.rating[self.guild.name])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                    % (const.group_table[gn].name, self.guild.cost_of(group))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 )
                 col += 1
                 if col % 3 == 0:
@@ -785,9 +785,9 @@ class Pc(living.Living):
                 sn not in gen.skill_chosen
                 and self.learned.get(sn, 0) == 0  # stock learned[sn] == 0
                 and skill.spell_fun is None
-                and skill.rating[self.guild.name] > 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                and self.guild.rating_of(skill) > 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             ):
-                self.send("%-18s %-5d " % (skill.name, skill.rating[self.guild.name]))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                self.send("%-18s %-5d " % (skill.name, self.guild.rating_of(skill)))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 col += 1
                 if col % 3 == 0:
                     self.send("\n")
@@ -814,8 +814,8 @@ class Pc(living.Living):
 
         gen = self._gen_data("list_group_chosen")
         for gn, group in const.group_table.items():
-            if gn in gen.group_chosen and group.rating[self.guild.name] > 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-                self.send("%-18s %-5d " % (group.name, group.rating[self.guild.name]))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            if gn in gen.group_chosen and self.guild.cost_of(group) > 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                self.send("%-18s %-5d " % (group.name, self.guild.cost_of(group)))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 col += 1
                 if col % 3 == 0:
                     self.send("\n")
@@ -831,8 +831,8 @@ class Pc(living.Living):
         )
 
         for sn, skill in const.skill_table.items():
-            if sn in gen.skill_chosen and skill.rating[self.guild.name] > 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-                self.send("%-18s %-5d " % (skill.name, skill.rating[self.guild.name]))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            if sn in gen.skill_chosen and self.guild.rating_of(skill) > 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                self.send("%-18s %-5d " % (skill.name, self.guild.rating_of(skill)))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 col += 1
                 if col % 3 == 0:
                     self.send("\n")
@@ -877,20 +877,20 @@ class Pc(living.Living):
                     self.send("You already know that group!\n")
                     return True
 
-                if gn.rating[self.guild.name] < 1:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                if self.guild.cost_of(gn) < 1:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.send("That group is not available.\n")
                     return True
 
                 # Close security hole */
-                if gen.points_chosen + gn.rating[self.guild.name] > 300:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                if gen.points_chosen + self.guild.cost_of(gn) > 300:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.send("You cannot take more than 300 creation points.\n")
                     return True
 
                 self.send("%s group added\n" % gn.name)
                 gen.group_chosen[gn.name] = True
-                gen.points_chosen += gn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                gen.points_chosen += self.guild.cost_of(gn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 self.gn_add(gn)
-                self.points += gn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                self.points += self.guild.cost_of(gn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 return True
 
             sn = handler_magic.skill_lookup(argument)
@@ -901,19 +901,19 @@ class Pc(living.Living):
                     self.send("You already know that skill!\n")
                     return True
 
-                if sn.rating[self.guild.name] < 1 or sn.spell_fun is not None:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                if self.guild.rating_of(sn) < 1 or sn.spell_fun is not None:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.send("That skill is not available.\n")
                     return True
                 # Close security hole */
-                if gen.points_chosen + sn.rating[self.guild.name] > 300:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                if gen.points_chosen + self.guild.rating_of(sn) > 300:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.send("You cannot take more than 300 creation points.\n")
                     return True
 
                 self.send("%s skill added\n" % sn.name)
                 gen.skill_chosen[sn.name] = True
-                gen.points_chosen += sn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                gen.points_chosen += self.guild.rating_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 self.learned[sn.name] = 1
-                self.points += sn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                self.points += self.guild.rating_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 return True
 
             self.send("No skills or groups by that name...\n")
@@ -932,13 +932,13 @@ class Pc(living.Living):
                 if gn.name in gen.group_chosen:
                     self.send("Group dropped.\n")
                     del gen.group_chosen[gn.name]
-                    gen.points_chosen -= gn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                    gen.points_chosen -= self.guild.cost_of(gn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.gn_remove(gn)
                     # Stock then loops over every group re-adding
                     # group_chosen[gn] -- the group it has just cleared -- so it
                     # re-adds nothing: a skill another chosen group also teaches
                     # stays removed.
-                    self.points -= gn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                    self.points -= self.guild.cost_of(gn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     return True
 
             sn = handler_magic.skill_lookup(argument)
@@ -948,9 +948,9 @@ class Pc(living.Living):
                     sn = const.skill_table[sn]
                     self.send("Skill dropped.\n")
                     del gen.skill_chosen[sn.name]
-                    gen.points_chosen -= sn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                    gen.points_chosen -= self.guild.rating_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.learned.pop(sn.name, None)
-                    self.points -= sn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                    self.points -= self.guild.rating_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     return True
 
             self.send("You haven't bought any such skill or group.\n")
@@ -979,20 +979,20 @@ class Pc(living.Living):
     def check_improve(self, sn: str | const.skill_type, success: bool, multiplier: int) -> None:
         if self.is_npc():
             return
-        if type(sn) == str:
-            sn = const.skill_table[sn]
+        skill = const.skill_table[sn] if isinstance(sn, str) else sn
+        guild = cast("const.Guild", self.guild)  # a Pc has one once creation chose it (nanny CON_GET_NEW_CLASS)
 
         if (
-            self.level < sn.skill_level[self.guild.name]  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses. A Pc also has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
-            or sn.rating[self.guild.name] == 0  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses. A Pc also has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
-            or self.learned.get(sn.name, 0) == 0  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
-            or self.learned[sn.name] == 100  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+            self.level < guild.level_of(skill)
+            or guild.rating_of(skill) == 0
+            or self.learned.get(skill.name, 0) == 0
+            or self.learned[skill.name] == 100
         ):
             return  # skill is not known */
 
         # check to see if the character has a chance to learn */
         chance = 10 * const.int_app[self.stat(merc.STAT_INT)].learn
-        chance = game_utils.c_div(chance, multiplier * sn.rating[self.guild.name] * 4)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses. A Pc also has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
+        chance = game_utils.c_div(chance, multiplier * guild.rating_of(skill) * 4)
         chance += self.level
 
         if game_utils.number_range(1, 1000) > chance:
@@ -1001,21 +1001,21 @@ class Pc(living.Living):
         # now that the character has a CHANCE to learn, see if they really have */
 
         if success:
-            chance = max(5, min(100 - self.learned[sn.name], 95))  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+            chance = max(5, min(100 - self.learned[skill.name], 95))
             if game_utils.number_percent() < chance:
-                self.send("You have become better at %s!\n" % sn.name)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
-                self.learned[sn.name] += 1  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
-                update.gain_exp(self, 2 * sn.rating[self.guild.name])  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses. A Pc also has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
+                self.send("You have become better at %s!\n" % skill.name)
+                self.learned[skill.name] += 1
+                update.gain_exp(self, 2 * guild.rating_of(skill))
         else:
-            chance = max(5, min(game_utils.c_div(self.learned[sn.name], 2), 30))  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+            chance = max(5, min(game_utils.c_div(self.learned[skill.name], 2), 30))
             if game_utils.number_percent() < chance:
                 self.send(
                     "You learn from your mistakes, and your %s skill improves.\n"
-                    % sn.name  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+                    % skill.name
                 )
-                self.learned[sn.name] += game_utils.number_range(1, 3)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
-                self.learned[sn.name] = min(self.learned[sn.name], 100)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
-                update.gain_exp(self, 2 * sn.rating[self.guild.name])  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses. A Pc also has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
+                self.learned[skill.name] += game_utils.number_range(1, 3)
+                self.learned[skill.name] = min(self.learned[skill.name], 100)
+                update.gain_exp(self, 2 * guild.rating_of(skill))
 
     # Npc.interpret runs Pc.interpret, which calls this, for a mob too.
     def check_social(ch: Living, command: str, argument: str) -> bool:
@@ -1268,7 +1268,7 @@ class Pc(living.Living):
             auth=self.auth.key if self.auth else None,
             race=self._race,
             clan=self._clan or None,
-            guild=self._guild or "mage",  # new_char leaves class 0
+            guild=self._guild or const.first_guild().name,  # new_char leaves class 0
             trust=self._trust,
             title=self._title,
             room=room.vnum if room is not None else merc.ROOM_VNUM_TEMPLE,

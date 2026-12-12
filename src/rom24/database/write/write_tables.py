@@ -40,7 +40,7 @@ def write_table(path: str, tok: SaveToken) -> None:
     function, which a file cannot hold."""
     table = tok.filter(tok.table) if tok.filter else tok.table
     if tok.row is not None:
-        table = {key: row.model_dump(mode="json") for key, row in table.items()}
+        table = {key: row.model_dump(mode="json", exclude_defaults=True) for key, row in table.items()}
     # Before the file is opened: an error leaves the old file whole.
     text = json.dumps(table, indent=4) + "\n"
     with open(path, "w") as fp:

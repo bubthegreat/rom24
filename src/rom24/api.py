@@ -238,7 +238,7 @@ class BaseCtx:
         return const.skill_table[name].beats
 
     def skill_level(self, name: str) -> int:
-        return const.skill_table[name].skill_level[self.ch.guild.name]  # ty: ignore[missing-union-attribute] the callers (do_bash, do_kick) test is_npc() first, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); an Npc has none, and its None raises AttributeError, as before
+        return self.ch.guild.level_of(const.skill_table[name])  # ty: ignore[missing-union-attribute] the callers (do_bash, do_kick) test is_npc() first, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); an Npc has none, and its None raises AttributeError, as before
 
     def cast(self, spell_name: str, target: Living | None = None) -> None:
         sk = const.skill_table.get(spell_name)

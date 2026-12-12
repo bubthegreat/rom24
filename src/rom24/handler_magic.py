@@ -88,7 +88,7 @@ def say_spell(ch: Living, spell: const.skill_type) -> None:
     # disguised incantation (the port's buf/buf2 are the same strings but
     # swapped names). An NPC's class field is never set, so it reads as 0
     # (mage); match that for an NPC caster or listener (e.g. a switched mob).
-    mage = const.guild_table["mage"]
+    mage = const.first_guild()
     ch_class = mage if ch.is_npc() else ch.guild
     for rch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock say_spell (magic.c 200) walks the NULL in_room's people
         rch = instance.characters[rch_id]
@@ -185,7 +185,7 @@ def find_spell(ch: Living, name: str) -> const.skill_type | None:
                 found = sn
             # Stock: ch->pcdata->learned[sn] > 0 (an sset to 0 is skipped).
             if (
-                ch.level >= sn.skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                ch.level >= ch.guild.level_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 and cast("Pc", ch).learned.get(key, 0) > 0  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
             ):
                 return sn

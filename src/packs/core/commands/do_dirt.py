@@ -31,7 +31,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         or (ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.DIRT_KICK)  # Npc: is_npc() on the line (see Living.is_npc)
         or (
             not ch.is_npc()
-            and ch.level < const.skill_table["dirt kicking"].skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            and ch.level < ch.guild.level_of(const.skill_table["dirt kicking"])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         )
     ):
         ch.send("You get your feet dirty.\n")

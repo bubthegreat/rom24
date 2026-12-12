@@ -616,13 +616,14 @@ class Living(
     def exp_per_level(self, points: int) -> int:
         if self.is_npc():
             return 1000
+        guild = cast("const.Guild", self.guild)  # a Pc has one once creation chose it (nanny CON_GET_NEW_CLASS)
         expl = 1000
         inc = 500
 
         if points < 40:
             # Stock skills.c 633-635: 1000 * (class_mult ? class_mult/100 :
             # 1), the integer division first (an elf cleric's 125 gives 1).
-            class_mult = const.pc_race_table[self.race.name].class_mult[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
+            class_mult = const.pc_race_table[self.race.name].exp_mult(guild)
             return 1000 * (game_utils.c_div(class_mult, 100) if class_mult else 1)
         # processing */
         points -= 40
@@ -637,7 +638,7 @@ class Living(
         expl += game_utils.c_div(points * inc, 10)
         return (
             game_utils.c_div(
-                expl * const.pc_race_table[self.race.name].class_mult[self.guild.name], 100  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
+                expl * const.pc_race_table[self.race.name].exp_mult(guild), 100
             )
         )
 
@@ -1119,7 +1120,7 @@ class Living(
             skill = 0
         elif self.is_pc:
             if (
-                self.level < const.skill_table[sn].skill_level[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
+                self.level < self.guild.level_of(const.skill_table[sn])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
                 or sn not in cast("Pc", self).learned  # Pc: is_pc above (see Living.is_npc)
             ):
                 skill = 0

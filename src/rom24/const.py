@@ -54,6 +54,10 @@ class PcRace(Race):
     max_stats: list[int]
     size: int
 
+    def exp_mult(self, guild: Guild) -> int:
+        """How much experience a level takes this race in that class, in percent."""
+        return self.class_mult.get(guild.name, 100)
+
     def stat_cap(self, stat: int, prime: bool) -> int:
         """How high a player's attribute counts, before the 25 that holds for
         all (stock get_curr_stat). ``prime``: it is the class's own."""
@@ -212,12 +216,38 @@ class Guild(Row):
         list[Annotated[list[str], Field(min_length=2, max_length=2)]], Field(min_length=1)
     ]  # `pose`: [what the player sees, what the room sees], the weakest first
 
+    # What this class learns apart from the skills' and groups' own rows, so
+    # that a pack's class needs no change to another pack's spells.
+    skills: dict[str, Annotated[list[int], Field(min_length=2, max_length=2)]] = {}  # [level, rating]
+    groups: dict[str, int] = {}  # what each costs
+
+    def level_of(self, skill: skill_type) -> int:
+        """The level this class can use a skill at; past every mortal's when
+        nothing says it can (stock writes 53)."""
+        own = self.skills.get(skill.name)
+        return own[0] if own else skill.skill_level.get(self.name, merc.LEVEL_IMMORTAL + 1)
+
+    def rating_of(self, skill: skill_type) -> int:
+        """How hard a skill is for this class; 0: it cannot be learned."""
+        own = self.skills.get(skill.name)
+        return own[1] if own else skill.rating.get(self.name, 0)
+
+    def cost_of(self, group: group_type) -> int:
+        """What a group costs this class; -1: it cannot have it."""
+        return self.groups.get(group.name, group.rating.get(self.name, -1))
+
     def flees_unseen(self, ch: Living) -> bool:
         """Does this one get away from a fight without losing experience?"""
         return False
 
 
 guild_table: OrderedDict[str, Guild] = OrderedDict()
+
+
+def first_guild() -> Guild:
+    """Stock's class 0: what a mob casts as, and what a character is before it
+    chose."""
+    return next(iter(guild_table.values()))
 
 
 GUILDS: registry.Kind[str, type[Guild]] = registry.Kind("class", {})
