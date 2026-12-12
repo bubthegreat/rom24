@@ -13,7 +13,6 @@ logger = logging.getLogger(__name__)
 PORT = int(os.environ.get("PYROM_PORT", "1337"))
 WIZLOCK: bool = False
 NEWLOCK: bool = False
-ENCRYPT_PASSWORD = True
 LOGALL: bool = False
 MAX_ITERATIONS = 300
 

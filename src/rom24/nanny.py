@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import string
@@ -14,6 +13,7 @@ from rom24 import ban
 from rom24 import bit
 from rom24 import const
 from rom24 import object_creator
+from rom24 import passwords
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import comm
@@ -396,13 +396,7 @@ def con_get_new_password(self: TelnetClient) -> None:
     if len(argument) < 5:
         ch_dummy.send("Password must be at least five characters long.\nPassword: ")
         return
-    if settings.ENCRYPT_PASSWORD:
-        argument = argument.encode("utf8")
-        pwdnew = hashlib.sha512(argument).hexdigest()
-    else:
-        pwdnew = argument
-
-    ch_dummy.pwd = pwdnew
+    ch_dummy.pwd = passwords.hash_password(argument)
 
     # Stock sends no echo_off_str here: the echo is still off from
     # CON_CONFIRM_NEW_NAME (comm.c 1731-1733).
@@ -416,11 +410,7 @@ def con_confirm_new_password(self: TelnetClient) -> None:
     # Stock comm.c 1782-1784: "\n\r" first, as in CON_GET_NEW_PASSWORD.
     ch_dummy.send("\n")
 
-    if settings.ENCRYPT_PASSWORD:
-        argument = argument.encode("utf8")
-        argument = hashlib.sha512(argument).hexdigest()
-
-    if argument != ch_dummy.pwd:
+    if not passwords.verify(argument, ch_dummy.pwd):
         # The echo stays off (stock 1787-1792 sends no echo_off_str).
         ch_dummy.send("Passwords don't match.\nRetype password: ")
         self.set_connected(con_get_new_password)
@@ -651,13 +641,6 @@ def con_gen_groups(self: TelnetClient) -> None:
     ch.do_help("menu choice")
 
 
-def _password_hash(text: str) -> str:
-    """What a pfile keeps for the password text."""
-    if settings.ENCRYPT_PASSWORD:
-        return hashlib.sha512(text.encode("utf8")).hexdigest()
-    return text
-
-
 def con_get_old_password(self: TelnetClient) -> None:
     argument = self.get_command() or ""
     ch_dummy = cast("CharDummy | handler_pc.Pc", self.character)  # con_get_name made it: a CharDummy, or a new Pc (no pfile)
@@ -670,11 +653,21 @@ def con_get_old_password(self: TelnetClient) -> None:
     # line with its spaces stripped: before wave 4, miniboa stripped every
     # line, so a password made then was hashed without the spaces at its
     # ends (wave-4 backlog item 29, ruled 2026-10-12).
-    if not any(_password_hash(typed) == ch_dummy.pwd for typed in (argument, argument.strip())):
+    typed = argument
+    right = passwords.verify(typed, ch_dummy.pwd)
+    if not right and argument != argument.strip():
+        typed = argument.strip()
+        right = passwords.verify(typed, ch_dummy.pwd)
+    if not right:
         # Stock closes the connection on the first wrong password.
         ch_dummy.send("Wrong password.\n")
         comm.close_socket(self)
         return
+    if passwords.needs_upgrade(ch_dummy.pwd):
+        # Only here is the password known as text. The character takes the
+        # new hash when this login reaches it (_password_accepted, or
+        # comm.check_reconnect), and its next save writes it.
+        ch_dummy.pwd = passwords.hash_password(typed)
     # write_to_buffer(d, echo_on_str, 0). The desc is this descriptor
     # (con_get_name bound it).
     cast("TelnetClient", ch_dummy.desc).password_mode_off()
@@ -720,6 +713,8 @@ def _password_accepted(self: TelnetClient, ch_dummy: CharDummy | handler_pc.Pc) 
     # The port reads the pfile only now.
     ch = handler_pc.Pc.load(ch_dummy.name)
     if ch is not None:
+        if passwords.needs_upgrade(ch.pwd):
+            ch.pwd = cast("str", ch_dummy.pwd)  # str: con_get_old_password checked it, and put a new hash there for an old one
         # Free what CON_GET_NAME made instead: a CharDummy, or the blank Pc
         # of a name whose character had no pfile yet.
         comm._free_unplaced_character(ch_dummy)

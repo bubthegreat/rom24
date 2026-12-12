@@ -6,10 +6,9 @@ game_utils.read_word lowercased the whole input before splitting, so the
 remainder came back lowercased too. Every command that prints its argument
 (say, tell, emote, title, ...) lost the player's capitals.
 """
-import hashlib
 
 from helpers import make_pc, pin_range, spawn_item, spawn_mob, run
-from rom24 import game_utils, handler_game, instance, merc, settings
+from rom24 import game_utils, handler_game, instance, merc, passwords
 
 
 def _gone(ch):
@@ -251,16 +250,11 @@ def test_clone_object_by_name(booted_world, discord):
     assert discord.drain() == []
 
 
-def _pwd_hash(text):
-    if settings.ENCRYPT_PASSWORD:
-        return hashlib.sha512(text.encode()).hexdigest()
-    return text
-
-
 def test_password_keeps_case(booted_world, discord):
     pc = make_pc(name="CasePassworder")
-    pc.pwd = _pwd_hash("Secret1")
+    pc.pwd = passwords.hash_password("Secret1")
     out = run(pc, "password Secret1 NewPass1")
     assert "Ok." in out, out
-    assert pc.pwd == _pwd_hash("NewPass1")
+    assert passwords.verify("NewPass1", pc.pwd)
+    assert not passwords.verify("newpass1", pc.pwd)
     assert discord.drain() == []

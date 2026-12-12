@@ -19,7 +19,7 @@ from types import MethodType, SimpleNamespace
 import pytest
 from helpers import make_pc, run, spawn_item, spawn_mob
 
-from rom24 import comm, handler_game, handler_pc, instance, merc, nanny, pyom, settings
+from rom24 import comm, handler_game, handler_pc, instance, merc, nanny, passwords, pyom
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
 
@@ -170,7 +170,7 @@ def test_closing_first_descriptor_does_not_skip_second_in_same_pass(monkeypatch)
     class _PwdDummy:
         def __init__(self):
             self.name = "Wrongpass"
-            self.pwd = "rightpwd"  # what con_get_old_password checks
+            self.pwd = passwords.hash_password("rightpwd")  # what con_get_old_password checks
 
         def send(self, text):
             pass
@@ -359,7 +359,6 @@ def test_drop_while_waiting_for_motd_after_relogin_does_not_crash(monkeypatch, b
     raised KeyError there (Living.extract -> self.in_room.get(self)).
     """
     monkeypatch.setattr(merc, "descriptor_list", [])
-    monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", False)
     pc = make_pc(name="Motdwaiter", room_vnum=3001)
     run(pc, "quit")  # saves while still in room 3001, then extracts; the
     # room survives (no reboot) with the same instance id.
@@ -368,8 +367,8 @@ def test_drop_while_waiting_for_motd_after_relogin_does_not_crash(monkeypatch, b
     comm.init_descriptor(d)
     d.character = SimpleNamespace(
         name="Motdwaiter",
-        stub={"pwd": "rightpwd", "auth": None},
-        pwd="rightpwd",  # what con_get_old_password checks
+        stub={"auth": None},
+        pwd=passwords.hash_password("rightpwd"),  # what con_get_old_password checks
         auth=None,
         desc=d,
         failed_attempts=0,
@@ -538,9 +537,8 @@ def test_break_connect_then_next_poll_keeps_the_new_session(
     CON_BREAK_CONNECT) instead of a stubbed character and a direct
     check_playing call."""
     monkeypatch.setattr(merc, "descriptor_list", [])
-    monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", False)
     pc = make_pc(name="Pollkept", room_vnum=3001)
-    pc.pwd = "rightpwd"
+    pc.pwd = passwords.hash_password("rightpwd")
     pc.save(force=True)  # the pfile con_get_name reads the login stub from
     witness = make_pc(name="Pollwitness", room_vnum=3001)
     d_old = _playing_client(pc, fileno=1)
@@ -617,7 +615,6 @@ def test_motd_drop_with_a_filled_container_leaves_nothing_behind(monkeypatch, bo
     free_char does: every carried object, and everything inside a carried
     container, is extracted. No item and no global id may be left behind."""
     monkeypatch.setattr(merc, "descriptor_list", [])
-    monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", False)
     pc = make_pc(name="Bagcarrier", room_vnum=3001)
     bag = spawn_item(3032, pc)
     spawn_item(3022, bag)
@@ -629,8 +626,8 @@ def test_motd_drop_with_a_filled_container_leaves_nothing_behind(monkeypatch, bo
     comm.init_descriptor(d)
     d.character = SimpleNamespace(
         name="Bagcarrier",
-        stub={"pwd": "rightpwd", "auth": None},
-        pwd="rightpwd",  # what con_get_old_password checks
+        stub={"auth": None},
+        pwd=passwords.hash_password("rightpwd"),  # what con_get_old_password checks
         auth=None,
         desc=d,
         failed_attempts=0,
@@ -811,9 +808,8 @@ def test_drop_failure_in_playing_branch_still_lets_the_player_reconnect(
     con_get_name and con_get_old_password, and must get the original
     character back."""
     monkeypatch.setattr(merc, "descriptor_list", [])
-    monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", False)
     pc = make_pc(name="Lockedout", room_vnum=3001)
-    pc.pwd = "rightpwd"
+    pc.pwd = passwords.hash_password("rightpwd")
     pc.save(force=True)  # the pfile con_get_name reads the login stub from
     room = pc.in_room
     d_old = _playing_client(pc, fileno=1)

@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, cast
 
 __author__ = "quixadhal"
 
-import hashlib
 import logging
 
 logger = logging.getLogger(__name__)
@@ -14,6 +13,7 @@ from rom24 import game_utils
 from rom24 import interp
 from rom24 import api
 from rom24 import merc
+from rom24 import passwords
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -51,8 +51,7 @@ def do_authenticator(ctx: api.CommandCtx) -> None:
             ch.send("Authentication is already active.\n")
             return
         else:
-            pwd = hashlib.sha512(arg2.encode()).hexdigest()
-            if pwd != ch.pwd:
+            if not passwords.verify(arg2, ch.pwd):
                 ch.send("Wrong password.  Operation cancelled.\n")
                 return
             else:
@@ -75,8 +74,7 @@ def do_authenticator(ctx: api.CommandCtx) -> None:
             ch.send("Authentication is not active.\n")
             return
         else:
-            pwd = hashlib.sha512(arg2.encode()).hexdigest()
-            if pwd != ch.pwd:
+            if not passwords.verify(arg2, ch.pwd):
                 ch.send("Wrong password.  Operation cancelled.\n")
                 return
             else:

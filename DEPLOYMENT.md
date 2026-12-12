@@ -186,6 +186,7 @@ Read this before you roll out the first build with the stock-parity wave 4 (the 
 
 - This build saves carried objects in a shorter form. It leaves out each object field that equals the area file: the name, the short and long descriptions, the item type, the weight, the level and the values. On load, it fills those fields from the area file again.
 - An older build does not fill them. It loads such an object blank: name '', item_type 0, value [0, 0, 0, 0, 0]. Its next save then writes the blanks for good.
+- A build from the December 2026 cleanup wave on saves each password as a scrypt hash. An old SHA-512 hash is replaced at that player's next good login. An older build cannot read a scrypt hash, so that player gets "Wrong password.".
 - So a rollback must restore the players snapshot together with the old image. Never roll back the image alone. Play since the snapshot is lost either way.
 - Roll back in this order:
   1. Stop the game (scale the deployment to 0), so nothing saves.

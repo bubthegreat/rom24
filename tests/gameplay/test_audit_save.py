@@ -36,8 +36,8 @@ from rom24 import (
     merc,
     nanny,
     object_creator,
+    passwords,
     pet_persist,
-    settings,
     world_classes,
 )
 
@@ -139,21 +139,15 @@ def test_a_password_change_reaches_the_pfile_at_once(booted_world):
     The port's throttle dropped the new password when the last save was
     under 300 s old, so the old password stayed on disk."""
     pc = make_pc(name="Aupassword", level=10)
-    pc.pwd = "oldpass1" if not settings.ENCRYPT_PASSWORD else _hash("oldpass1")
+    pc.pwd = passwords.hash_password("oldpass1")
     pc.save()
     out = run(pc, "password oldpass1 newpass2")
     assert "Ok." in out
-    expected = "newpass2" if not settings.ENCRYPT_PASSWORD else _hash("newpass2")
-    assert _read_pfile("Aupassword")["pwd"] == expected
+    assert passwords.verify("newpass2", pc.pwd)
+    assert _read_pfile("Aupassword")["pwd"] == pc.pwd
     with open(os.path.join(_pfile_dir("Aupassword"), "login.json")) as fp:
-        assert json.load(fp)["pwd"] == expected
+        assert json.load(fp)["pwd"] == pc.pwd
     _gone(pc)
-
-
-def _hash(text):
-    import hashlib
-
-    return hashlib.sha512(text.encode()).hexdigest()
 
 
 def test_keys_maps_and_items_too_high_are_not_saved(booted_world):

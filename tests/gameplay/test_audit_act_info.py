@@ -5,14 +5,13 @@ act_info.c line, and drives the real command through run().
 Raw output keeps the port's colour escapes: "[[" prints as "[", and "]]"
 prints as "]".
 """
-import hashlib
 import time
 from types import SimpleNamespace
 
 import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
-from rom24 import const, instance, interp, merc, settings
+from rom24 import const, instance, interp, merc, passwords
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 TEMPLE = 3001  # The Temple Of Mota: a north exit and a "plaque" extra descr
@@ -791,12 +790,11 @@ def test_wimpy_reads_its_number_with_atoi(booted_world, arg, expected):
 # --- do_password (act_info.c 2662-2755) --------------------------------------
 
 
-def test_password_length_is_checked_before_hashing(booted_world, monkeypatch):
+def test_password_length_is_checked_before_hashing(booted_world):
     """Stock 2729 checks strlen(arg2) < 5 on the typed password. The port
     hashed arg2 first, and a hash is never short, so any length passed."""
-    monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", True)
     pc = make_pc(name="Auditpass", room_vnum=ROOM)
-    old = hashlib.sha512("oldpass".encode()).hexdigest()
+    old = passwords.hash_password("oldpass")
     pc.pwd = old
     try:
         out = run(pc, "password oldpass abc")

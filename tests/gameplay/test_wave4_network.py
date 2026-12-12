@@ -25,7 +25,7 @@ Stock comm.c:
   character, then closes the connection.
 """
 import errno
-import hashlib
+import json
 import logging
 import os
 import select
@@ -36,7 +36,7 @@ import time
 import pytest
 
 from helpers import make_pc
-from rom24 import comm, handler_pc, hotfix, instance, merc, nanny, pyom, settings, update
+from rom24 import comm, handler_pc, hotfix, instance, merc, nanny, passwords, pyom, settings, update
 from rom24.miniboa import asyncio as miniboa_asyncio
 from rom24.miniboa import telnet
 from rom24.miniboa.asyncio import TelnetServer
@@ -311,10 +311,9 @@ def test_password_with_trailing_space_typed_still_logs_in(
     so the check tries the typed line first (stock), then the line with
     its spaces stripped. A player who types a trailing space still gets
     in."""
-    monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", True)
     _create_and_quit(net, "Netpwspace", "secret1")
     with open(os.path.join(handler_pc.pfile_dir("Netpwspace"), "login.json")) as fp:
-        assert hashlib.sha512(b"secret1").hexdigest() in fp.read()
+        assert passwords.verify("secret1", json.load(fp)["pwd"])
 
     peer, d = net.accept()
     try:

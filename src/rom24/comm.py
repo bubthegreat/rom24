@@ -33,6 +33,7 @@ from rom24 import interp
 from rom24 import instance
 from rom24 import boundary
 from rom24 import lifecycle
+from rom24 import passwords
 from rom24 import settings
 from rom24 import rng_trace
 from rom24.miniboa import terminal
@@ -866,6 +867,9 @@ def check_reconnect(d: TelnetClient, name: str, fConn: bool) -> bool:
                 # The port's authenticator belongs to the password check.
                 cast("Pc | CharDummy", d.character).auth = ch.auth
             else:
+                if passwords.needs_upgrade(ch.pwd):
+                    # The new hash con_get_old_password made.
+                    ch.pwd = cast("str", cast("Pc | CharDummy", d.character).pwd)
                 _free_unplaced_character(d.character)  # stock free_char
                 d.character = ch
                 ch.desc = d

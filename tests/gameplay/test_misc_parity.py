@@ -49,7 +49,7 @@ def test_nanny_timecode_login_does_not_crash(monkeypatch):
         def set_connected(self, state):
             self.connected = state
 
-    loaded = SimpleNamespace(name="Miscbug14", trust=0)
+    loaded = SimpleNamespace(name="Miscbug14", trust=0, pwd="")
     loaded.is_immortal = lambda: False
     loaded.do_help = lambda *_args: None
     loaded.remove_from_char_list = lambda: None
