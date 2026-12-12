@@ -340,7 +340,7 @@ choice of content is Claude's call:
    throwaway `telnetlib3` trial. The aim is that the platform starts from the
    least code.
 1. Typed flags (section 7) and typed tables (section 5). Plans:
-   `2026-12-12-typed-flags.md`, then `2026-12-12-typed-tables.md`. Saved files
+   `2026-12-12-typed-flags.md` (done 2026-12-12), then `2026-12-12-typed-tables.md`. Saved files
    keep their form until step 2.
 2. Player-file and area-file layouts and their converters (section 6).
 3. Registries with source tracking, and special procedures stored by name
