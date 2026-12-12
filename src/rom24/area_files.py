@@ -209,7 +209,7 @@ def save(path: str, rows: Sequence[Row] | Row) -> None:
     """Write a file that `load` reads: a list of rows, or one object."""
     data = dump(rows) if isinstance(rows, Row) else [dump(row) for row in rows]
     text = json.dumps(data, indent=1, ensure_ascii=False)
-    with open(path, "w") as fp:
+    with open(path, "w", encoding="utf-8") as fp:
         fp.write(_SHORT_LIST.sub(lambda found: "[%s]" % re.sub(r",\n *", ", ", found[1]), text) + "\n")
 
 
@@ -217,7 +217,7 @@ def load[R: Row](path: str, cls: type[R]) -> list[R]:
     """Read and check every row of a file. A file that holds one object, not
     a list, gives one row. AreaFileError tells of every mistake at once."""
     try:
-        with open(path) as fp:
+        with open(path, encoding="utf-8") as fp:
             data = json.load(fp)
     except ValueError as exc:
         raise AreaFileError("bad area file %s: %s" % (path, exc)) from exc

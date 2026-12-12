@@ -695,9 +695,6 @@ def test_append_file_says_so_when_the_file_will_not_open(tmp_path, monkeypatch):
         _gone(pc)
 
 
-# --- A saved room's contents (port-only; stock saves no rooms) ---------------
-
-
 # --- clear_char (db.c 2018-2047) ----------------------------------------------
 
 

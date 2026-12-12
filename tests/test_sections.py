@@ -1,11 +1,14 @@
 """Pack sections (rom24.sections): the data a pack keeps on an area, a room, a
 mob, an object or a player, in its own part of the file."""
 
+import datetime
 import json
+from typing import Annotated
 
 import pytest
 
 from rom24 import sections
+from rom24.flags import AffectFlag, Names
 
 
 @pytest.fixture(autouse=True)
@@ -94,3 +97,43 @@ def test_one_class_for_each_kind_and_pack():
     with pytest.raises(sections.SectionError, match="kbk.*player.*Cabal.*Second"):
         sections.section("player", "kbk")(Second)
     sections.section("room", "kbk")(Second)
+
+
+def test_every_kind_of_value_survives_a_file():
+    """JSON has no set, tuple, number key or flag. What write makes of one,
+    read must take back."""
+
+    @sections.section("player", "kbk")
+    class Rich(sections.Section):
+        marks: set[str] = set()
+        home: tuple[int, int] = (0, 0)
+        kills: dict[int, int] = {}
+        aff: AffectFlag = AffectFlag(0)
+        named: Annotated[AffectFlag, Names(AffectFlag)] = AffectFlag(0)
+        since: datetime.datetime | None = None
+
+    held = {
+        "kbk": Rich(
+            marks={"a", "b"}, home=(1, 2), kills={3000: 2}, aff=AffectFlag.HASTE, named=AffectFlag.SLOW,
+            since=datetime.datetime(2026, 12, 12, 8, 30),
+        )
+    }
+    saved = json.loads(json.dumps(sections.write(held)))
+    assert saved["kbk"]["named"] == ["slow"]
+    assert sections.read("player", saved) == held
+
+
+def test_a_section_that_could_not_be_read_back_is_not_written():
+    """A change inside a list is not checked when it is made."""
+    held = {"kbk": _cabal()()}
+    held["kbk"].kills.append(3)
+    with pytest.raises(sections.SectionError, match="section 'kbk', field 'kills.0'"):
+        sections.write(held)
+
+
+def test_a_wrong_default_is_refused():
+    with pytest.raises(sections.SectionError, match="Bad.*'merits'"):
+
+        @sections.section("player", "kbk")
+        class Bad(sections.Section):
+            merits: int = "none"

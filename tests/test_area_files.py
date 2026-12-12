@@ -180,3 +180,28 @@ def test_a_bad_section_names_the_file_and_the_row(templates, tmp_path, monkeypat
     with pytest.raises(ValueError, match="rooms.json: row 99001, section 'kbk', field 'alter': Extra"):
         area_loader_json.load_area(folder)
     assert 99001 not in instance.room_templates
+
+
+def test_a_clone_has_its_parents_section(templates, tmp_path, monkeypatch):
+    """db.c clone_object and clone_mobile: a duplicate, so the pack's data
+    too. It is the clone's own."""
+    monkeypatch.setattr(sections, "_sections", {})
+    for kind in ("mob", "object"):
+        sections.section(kind, "kbk")(type("Extra", (sections.Section,), {"__annotations__": {"uses": int}, "uses": 0}))
+    area_loader_json.load_area(_write(tmp_path / "testland", mobiles=[MOB], objects=[OBJECT]))
+    mob, item = instance.npc_templates[99001], instance.item_templates[99001]
+    for make, clone in (
+        (lambda: object_creator.create_mobile(mob), object_creator.clone_mobile),
+        (lambda: object_creator.create_item(item, 1), object_creator.clone_item),
+    ):
+        parent, copied = make(), make()
+        try:
+            parent.packs["kbk"].uses = 4
+            clone(parent, copied)
+            assert copied.packs["kbk"].uses == 4
+            copied.packs["kbk"].uses = 5
+            assert parent.packs["kbk"].uses == 4
+        finally:
+            for thing in (parent, copied):
+                thing.extract(True) if isinstance(thing, handler_npc.Npc) else thing.extract()
+

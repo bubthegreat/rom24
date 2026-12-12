@@ -2,6 +2,7 @@ from __future__ import annotations
 
 __author__ = "syn"
 import sys
+import copy
 import logging
 from typing import TYPE_CHECKING, cast
 
@@ -296,6 +297,7 @@ def clone_mobile(parent: Npc, clone: Npc) -> None:
     clone.start_pos = parent.start_pos
     clone.default_pos = parent.default_pos
     clone.spec_fun = parent.spec_fun
+    clone.packs = copy.deepcopy(parent.packs)
 
     for i in range(4):
         clone.armor[i] = parent.armor[i]
@@ -481,6 +483,7 @@ def clone_item(parent: Items, clone: Items) -> None:
     clone.material = parent.material
     clone.timer = parent.timer
     clone.value = list(parent.value)
+    clone.packs = copy.deepcopy(parent.packs)
 
     # affects */
     clone.enchanted = parent.enchanted
