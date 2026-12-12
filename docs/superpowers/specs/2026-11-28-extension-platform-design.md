@@ -280,8 +280,11 @@ after.
 - **A pack mints its bits as values of the core class.** Example:
   `CAMOUFLAGE = api.flag(AffectFlag, "camouflage", 1 << 30)`. It does not
   define a second class. Checked in a scratch test (Python 3.14.2, `ty`
-  0.0.109): a minted value types as the core class, and `|`, `&`, `~` and `in`
-  all work. Mixing two separate `IntFlag` classes also types cleanly, but `in`
+  0.0.109): a minted value types as the core class, and `|`, `&` and `in` all
+  work. `~` needs help (found 2026-12-12): Python builds it only as wide as the
+  class's highest bit, so `x & ~AffectFlag.BLIND` would also clear CAMOUFLAGE
+  (bit 30; stock's highest is 29). Each core class therefore ends with the
+  alias `ANY = (1 << 64) - 1`, which makes `~` cover 64 bits. Mixing two separate `IntFlag` classes also types cleanly, but `in`
   then raises `TypeError` at runtime, and `ty` does not catch it. That is why
   packs do not define their own classes.
 - A minted value has no enum name (`.name` is `None`). So display, area files
@@ -336,7 +339,9 @@ choice of content is Claude's call:
    deleted), cutting the unused color input maps, trimming `hotfix`, and the
    throwaway `telnetlib3` trial. The aim is that the platform starts from the
    least code.
-1. Typed flags (section 7) and typed tables (section 5).
+1. Typed flags (section 7) and typed tables (section 5). Plans:
+   `2026-12-12-typed-flags.md`, then `2026-12-12-typed-tables.md`. Saved files
+   keep their form until step 2.
 2. Player-file and area-file layouts and their converters (section 6).
 3. Registries with source tracking, and special procedures stored by name
    (sections 1 and 4).
