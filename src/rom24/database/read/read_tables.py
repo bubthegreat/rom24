@@ -72,6 +72,10 @@ def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, list
                 if isinstance(k, str) and k.isdigit():
                     k = int(k)
                 override = isinstance(v, dict) and v.pop("__override__", False)
+                if not isinstance(override, bool):
+                    mistakes.append("row %r: __override__ must be true or false, not %r" % (k, override))
+                elif override and k not in seen_source:
+                    mistakes.append("row %r: __override__ is true, but no earlier pack has this row" % k)
                 if k in seen_source and not override:
                     raise ValueError(
                         "Table '%s' key %r defined by both %s and %s"

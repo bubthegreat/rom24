@@ -500,8 +500,10 @@ def flag[F: enum.IntFlag](
     value = family(bit)
     if known.get(name) == value:
         return value
-    if name in known:
-        raise FlagError("%s: the name %r already has bit %d" % (asked, name, known[name]))
+    # A core name keeps its bit even once overridden: files still use it.
+    named = known.get(name, _CORE[family].get(name))
+    if named is not None and named != value:
+        raise FlagError("%s: the name %r already has bit %d" % (asked, name, named))
     holder = next((other for other, held in known.items() if held == value), None)
     # An override takes a core flag's bit only: on another pack's, one saved
     # bit would have two meanings. The npc bit tells a mob from a player.
@@ -520,7 +522,8 @@ def flag[F: enum.IntFlag](
 class Names:
     """A pydantic field that holds a flag value and is a list of flag names in
     JSON (with `one`, a single name). A name a pack added works too: pack code
-    loads before the tables."""
+    loads before the tables. So does a core name a pack has overridden: core's
+    own rows still use it, for the same bit."""
 
     def __init__(self, family: type[enum.IntFlag], one: bool = False) -> None:
         self.family = family
@@ -532,10 +535,10 @@ class Names:
         found = [value] if self.one else value
         if not isinstance(found, list):
             raise ValueError("expected a list of flag names")
-        known = names(self.family)
+        known = {**_CORE[self.family], **names(self.family)}
         flag_value = self.family(0)
         for name in found:
-            if name not in known:
+            if not isinstance(name, str) or name not in known:
                 raise ValueError("%s has no flag %r" % (self.family.__name__, name))
             flag_value |= known[name]
         return flag_value
@@ -545,6 +548,8 @@ class Names:
         rest = value & ~sum(names(self.family)[name] for name in found)
         if rest:
             raise ValueError("no name for %s bits %#x" % (self.family.__name__, rest))
+        if self.one and len(found) != 1:
+            raise ValueError("%r is not one %s" % (value, self.family.__name__))
         return found[0] if self.one else found
 
     def __get_pydantic_core_schema__(self, source: object, handler: object) -> core_schema.CoreSchema:

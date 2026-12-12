@@ -10,7 +10,7 @@ import types
 
 import pytest
 
-from rom24 import settings, packs, const
+from rom24 import settings, packs, const, flags
 from rom24.database import tracker
 from rom24.database.read import read_tables as rt
 from rom24.flags import AffectFlag
@@ -115,3 +115,33 @@ def test_tableload_with_a_bad_row_keeps_the_old_tables(tmp_path, monkeypatch):
     (line,) = heard
     assert line.startswith("Tables not reloaded; the old tables are kept: bad table file ")
     assert "row 'testkin', field 'aff': AffectFlag has no flag 'flyng'" in line
+
+
+def test_core_tables_load_when_a_pack_overrides_a_core_flag(tmp_path, monkeypatch):
+    """KBK will take the swim bit for waterbreathing. Core's water fowl row
+    still says swim, and means the same bit."""
+    monkeypatch.setattr(flags, "_names", {family: dict(known) for family, known in flags._names.items()})
+    water = flags.flag(AffectFlag, "waterbreathing", 1 << 27, override=True)
+    locs = _assemble_root(tmp_path, "zzwater", {"testkin": _race("testkin", aff=["waterbreathing"])})
+    table = _fresh_race_only(monkeypatch)
+    rt.read_tables(locs=locs)
+    assert table["water fowl"].aff & water
+    assert table["testkin"].aff == water
+    # So no pack may give the old name to another bit.
+    with pytest.raises(flags.FlagError, match="swim"):
+        flags.flag(AffectFlag, "swim", 1 << 30)
+
+
+def test_an_override_of_nothing_is_refused(tmp_path, monkeypatch):
+    """A misspelled key would add a race and leave the core one as it was."""
+    locs = _assemble_root(tmp_path, "zzmiss", {"humann": {**_race("humann"), "__override__": True}})
+    _fresh_race_only(monkeypatch)
+    with pytest.raises(ValueError, match="row 'humann': __override__ is true, but no earlier pack has this row"):
+        rt.read_tables(locs=locs)
+
+
+def test_the_override_mark_is_true_or_false(tmp_path, monkeypatch):
+    locs = _assemble_root(tmp_path, "zzmark", {"human": {**_race("human"), "__override__": "false"}})
+    _fresh_race_only(monkeypatch)
+    with pytest.raises(ValueError, match="row 'human': __override__ must be true or false, not 'false'"):
+        rt.read_tables(locs=locs)

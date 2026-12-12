@@ -40,6 +40,14 @@ def test_a_wiznet_row_holds_one_flag():
     assert row.model_dump(mode="json") == {"name": "ticks", "bit": "ticks", "level": 52}
 
 
+def test_a_wiznet_row_takes_one_name_only():
+    row = {"name": "ticks", "bit": "ticks", "level": 52}
+    assert "['ticks']" in _errors(const.wiznet_type, {**row, "bit": ["ticks"]})["bit"]
+    for bits in (WizFlag(0), WizFlag.TICKS | WizFlag.SITES):
+        with pytest.raises(Exception, match="is not one WizFlag"):
+            const.wiznet_type.model_validate({**row, "bit": bits}).model_dump(mode="json")
+
+
 def test_a_row_takes_a_packs_flag(monkeypatch):
     monkeypatch.setattr(flags, "_names", {family: dict(known) for family, known in flags._names.items()})
     camouflage = flags.flag(AffectFlag, "camouflage", 1 << 30)
@@ -61,6 +69,7 @@ def test_a_flag_with_no_name_cannot_be_written():
         ({"aff": 512}, "aff", "list of flag names"),
         ({"aff": [512]}, "aff", "512"),
         ({"aff": ["infra"]}, "aff", "'infra'"),  # a file holds whole names
+        ({"aff": [["infrared"]]}, "aff", "['infrared']"),
         ({"affects": []}, "affects", "Extra inputs"),
         ({"pc_race": 1}, "pc_race", "valid boolean"),
         ({"name": 3}, "name", "valid string"),
