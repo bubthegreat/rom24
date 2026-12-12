@@ -885,7 +885,6 @@ def _prompt(pc, prompt):
     from rom24 import comm
 
     pc.prompt = prompt
-    pc.desc.send_ga = lambda: None
     start = len(pc.captured)
     comm.bust_a_prompt(pc)
     return "".join(pc.captured[start:])

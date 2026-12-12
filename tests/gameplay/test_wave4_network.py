@@ -648,7 +648,6 @@ def test_a_client_cannot_turn_on_the_echo(net, quiet_pulses, discord):
     try:
         peer.sendall(b"\xff\xfd\x01say hi\r\n")
         net.poll(lambda: d.cmd_ready)
-        assert d.telnet_echo is False
         comm.game_pulse()
         heard = net.read(peer)
         assert "\xff\xfc\x01" in heard  # IAC WONT ECHO

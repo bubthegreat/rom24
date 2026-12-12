@@ -215,8 +215,6 @@ class TelnetClient(object):
     telnet_got_cmd: str | None
     telnet_got_sb: bool
     telnet_opt_dict: dict[str, TelnetOption]
-    telnet_echo: bool
-    telnet_echo_password: bool
     telnet_sb_buffer: str
     telnet_sb_cut: bool
     # comm.write_to_buffer's overflow close (comm._overflow) and
@@ -297,8 +295,6 @@ class TelnetClient(object):
         self.telnet_got_cmd = None  # Did we get a telnet command?
         self.telnet_got_sb = False  # Are we inside a subnegotiation?
         self.telnet_opt_dict = {}  # Mapping for up to 256 TelnetOptions
-        self.telnet_echo = False  # Echo input back to the client?
-        self.telnet_echo_password = False  # Echo back '*' for passwords?
         self.telnet_sb_buffer = ""  # Buffer for sub-negotiations
         self.telnet_sb_cut = False  # Did this subnegotiation pass SB_MAX?
         # Wave-6 Typing 10: comm sets these two flags; they start unset.
@@ -440,30 +436,6 @@ class TelnetClient(object):
         Returns the number of seconds the client has been connected.
         """
         return time.time() - self.connect_time
-
-    def request_do_sga(self) -> None:
-        """
-        Request client to Suppress Go-Ahead.  See RFC 858.
-        """
-        self._iac_do(SGA)
-        self._note_reply_pending(SGA, True)
-
-    def request_will_echo(self) -> None:
-        """
-        Tell the client that we would like to echo their text.  See RFC 857.
-        """
-        self._iac_will(ECHO)
-        self._note_reply_pending(ECHO, True)
-        self.telnet_echo = True
-
-    def request_wont_echo(self) -> None:
-        """
-        Tell the client that we would like to stop echoing their text.
-        See RFC 857.
-        """
-        self._iac_wont(ECHO)
-        self._note_reply_pending(ECHO, True)
-        self.telnet_echo = False
 
     def password_mode_on(self) -> None:
         """
@@ -636,8 +608,6 @@ class TelnetClient(object):
         854), so a NUL right after a line end is skipped too. Spaces are
         kept. comm.read_from_buffer keeps only printable ASCII.
         """
-        if self.telnet_echo:
-            self._echo_byte(byte)
         if byte == "\r" or byte == "\n":
             if self.line_ended and self.command_list:
                 return
@@ -650,17 +620,6 @@ class TelnetClient(object):
         else:
             self.line_ended = False
             self.recv_buffer += byte
-
-    def _echo_byte(self, byte: str) -> None:
-        """
-        Echo a character back to the client and convert LF into CR\\LF.
-        """
-        if byte == "\n":
-            self.queue_output("\r")
-        if self.telnet_echo_password:
-            self.queue_output("*")
-        else:
-            self.queue_output(byte)
 
     def _iac_sniffer(self, byte: str) -> None:
         """
@@ -849,9 +808,6 @@ class TelnetClient(object):
                 ):
                     self._note_local_option(option, False)
                     self._iac_wont(option)
-                    ## Just nod unless setting echo
-                    if option == ECHO:
-                        self.telnet_echo = False
             else:
                 ## All other options = Default to ignoring
                 pass
@@ -1006,6 +962,3 @@ class TelnetClient(object):
     def _iac_wont(self, option: str) -> None:
         """Send a Telnet IAC "WONT" sequence."""
         self._reply("{}{}{}".format(IAC, WONT, option))
-
-    def send_ga(self) -> None:
-        self.send("{}{}".format(IAC, GA))

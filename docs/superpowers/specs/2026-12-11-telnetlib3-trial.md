@@ -51,6 +51,6 @@ Look again if KBK needs GMCP, MSDP or MCCP (the data and compression
 extensions many game clients use). telnetlib3 supports all three, and writing
 them ourselves would change the balance.
 
-If the owner agrees, the unused methods this trial kept on hold can go:
-`request_do_sga`, `request_will_echo`, `request_wont_echo`, `_echo_byte`,
+The owner agreed on 2026-12-12. The unused methods this trial kept on hold are
+gone: `request_do_sga`, `request_will_echo`, `request_wont_echo`, `_echo_byte`,
 `send_ga`, and the two `telnet_echo` fields.
