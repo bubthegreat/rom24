@@ -105,16 +105,21 @@ class Reader:
             return word
         return self._match(r"\S+", "a word")
 
-    def string(self) -> str:
+    def raw(self) -> str:
         """Up to the next ~. Blanks before it do not count."""
         self._skip_space()
         end = self.text.find("~", self.at)
         if end < 0:
             raise self.error("a text has no ~ at its end")
         found, self.at = self.text[self.at : end], end + 1
-        # comm.c color(): "{{" is a brace, "{/" and "{|" end the line. A brace
-        # and a blank is no code: it is the "{ 1 10}" of an area's credits.
-        return re.sub(r"\{([^\s])", lambda code: {"{": "{", "/": "\n", "|": "\n"}.get(code[1], ""), found)
+        return found
+
+    def string(self) -> str:
+        """The same without its color codes (comm.c color). "{{" is a brace,
+        and "{/" and "{|" end the line. What is no code stays: "{ IMM }"."""
+        return re.sub(
+            r"\{([{/|*xufvDbcgmrwyBCGMRWY])", lambda code: {"{": "{", "/": "\n", "|": "\n"}.get(code[1], ""), self.raw()
+        )
 
     def line(self) -> str:
         """The rest of the line."""
@@ -304,8 +309,10 @@ def _read_area(read: Reader, name: str, index: int) -> AreaRow:
     held: _Row = {}
     while (word := read.word()) != "End":
         key = word.upper()
-        if key in ("NAME", "CREDITS"):
-            row[key.lower()] = read.string()
+        if key == "NAME":
+            row["name"] = read.string()
+        elif key == "CREDITS":
+            row["credits"] = read.raw()  # it starts with a brace: "{ 1 10}", "{R.I.P}"
         elif key == "BUILDERS":
             held["builders"] = read.string()
         elif key == "VNUMS":

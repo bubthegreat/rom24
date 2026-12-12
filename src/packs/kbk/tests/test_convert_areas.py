@@ -14,7 +14,7 @@ AREA = """#AREADATA
 Name The Test Land~
 Builders Someone~
 VNUMs 1 9
-Credits { IMM } Diku    Test~
+Credits {R.I.P} Diku    Test~
 Security 9
 Xplore 1
 End
@@ -216,7 +216,7 @@ def area(tool):
 
 def test_the_area(area):
     assert area_files.dump(area.area) == {
-        "name": "The Test Land", "credits": "{ IMM } Diku    Test", "file_name": "test.are", "index": 7, "min_vnum": 1,
+        "name": "The Test Land", "credits": "{R.I.P} Diku    Test", "file_name": "test.are", "index": 7, "min_vnum": 1,
         "max_vnum": 9, "packs": {"kbk": {"builders": "Someone", "security": 9, "explore": True}},
     }
 

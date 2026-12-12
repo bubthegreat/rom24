@@ -342,15 +342,19 @@ choice of content is Claude's call:
 1. Typed flags (section 7) and typed tables (section 5). Plans:
    `2026-12-12-typed-flags.md` (done 2026-12-12), then `2026-12-12-typed-tables.md` (done
    2026-12-12). Saved files keep their form until step 2.
-2. Player-file and area-file layouts and their converters (section 6).
+2. Player-file and area-file layouts and their converters (section 6). Done
+   2026-12-12: `2026-12-12-area-files.md`, `2026-12-12-player-files.md`.
 3. Registries with source tracking, and special procedures stored by name
-   (sections 1 and 4).
+   (sections 1 and 4). Done 2026-12-12: `2026-12-12-registries.md`.
 4. Hooks, events, the load report and collision checks (sections 2 and 3).
    Two checks the tables review left for this step: a pack's
    `skill_table.json` row must not replace a spell that code registered, and a
-   row's `name` must match its key.
-5. Live reload and the `reload` command (section 4).
-6. The KBK slice (section 8).
+   row's `name` must match its key. Done 2026-12-12:
+   `2026-12-12-hooks-and-load-report.md`.
+5. Live reload and the `reload` command (section 4). Done 2026-12-12:
+   `2026-12-12-live-reload.md`.
+6. The KBK slice (section 8). Done 2026-12-12: `2026-12-12-kbk-slice.md`; how
+   to go on is in `src/packs/kbk/README.md`.
 
 Each step ends with every sweep passing (core only), the full test suite green
 (`--no-cov`), and `ty` and ruff clean.

@@ -3,10 +3,22 @@ import json
 import os
 
 import pytest
-
 from helpers import _room, corpse_in_room, make_pc, pin_range, run, spawn_item, spawn_mob
 
-from rom24 import comm, const, fight, flags, handler_magic, handler_pc, hooks, instance, loading, merc, prog_triggers, settings
+from rom24 import (
+    comm,
+    const,
+    fight,
+    flags,
+    handler_magic,
+    handler_pc,
+    hooks,
+    instance,
+    loading,
+    merc,
+    prog_triggers,
+    settings,
+)
 from rom24.flags import AffectFlag, ExtraFlag, ImmFlag
 from rom24.miniboa.telnet import TelnetClient
 
@@ -62,6 +74,20 @@ def test_the_report_tells_what_is_not_written_yet(booted_world):
 
 def test_every_exit_key_and_mob_race_is_there(booted_world):
     assert {mob.race.name for mob in instance.npc_templates.values()} >= {"cloud", "storm", "changeling", "lich"}
+
+
+@pytest.mark.parametrize("target", ["kbk", "obsidian"])
+def test_a_reload_in_the_game(lich, target):
+    lich.trust = lich.level = merc.MAX_LEVEL
+    sword = spawn_item(INFINITY, lich)
+    run(lich, "reload %s" % target)
+    said = text(lich)
+    assert "%s" % target in said and "keeps" not in said and "rror" not in said, said
+    assert lich.race is const.race_table["lich"] and type(lich.race).__name__ == "Lich"
+    assert lich.guild.name == "necromancer" and hooks.exp_change_at_death(lich) == 0
+    assert ("object sacrifice", INFINITY) in prog_triggers.PROGS.table
+    assert not any("sac_prog_sword_infinity" in line for line in loading.report.missing["kbk progs"])
+    sword.extract()
 
 
 # --- the class and the race -------------------------------------------------------

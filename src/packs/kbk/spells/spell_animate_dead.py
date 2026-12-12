@@ -2,7 +2,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, flags, game_utils, handler_ch, handler_game, handler_magic, instance, merc, object_creator, state_checks
+from rom24 import (
+    api,
+    flags,
+    game_utils,
+    handler_ch,
+    handler_game,
+    handler_magic,
+    instance,
+    merc,
+    object_creator,
+    state_checks,
+)
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
