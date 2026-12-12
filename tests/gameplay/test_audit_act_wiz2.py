@@ -350,7 +350,7 @@ def test_string_spec_sets_it_with_no_message(discord, booted_world):
     mob.name = "stringmob"
     try:
         assert run(imm, "string mob stringmob spec spec_cast_mage") == ""
-        assert mob.spec_fun.__name__ == "spec_cast_mage"
+        assert mob.spec_fun == "spec_cast_mage"
         assert run(imm, "string mob stringmob spec nosuchspec") == "No such spec fun.\n"
         assert mob.spec_fun is None
         assert discord.drain() == []

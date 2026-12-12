@@ -208,6 +208,7 @@ def live_tables(booted_world):
     before the test. tableload clears and refills the live tables in
     place, so each one is put back afterwards, with its original
     entries, for the tests after this one."""
+    from rom24 import const
     from rom24.database import tracker
 
     saved = [(tok.table, _table_copy(tok.table)) for tok in tracker.tables]
@@ -218,6 +219,7 @@ def live_tables(booted_world):
             table.update(entries)
         else:
             table.extend(entries)
+    const.link_pc_races()
 
 
 def _tables_now():

@@ -741,9 +741,8 @@ def compare(stock: StockWorld, rep: Report) -> None:
                 rep.add("mob-" + pf, where, sm[sf], list(getattr(pm, pf)))
         if sm["ac"] != list(pm.armor):
             rep.add("mob-ac", where, sm["ac"], list(pm.armor))
-        pspec = pm.spec_fun if isinstance(pm.spec_fun, str) or pm.spec_fun is None else getattr(pm.spec_fun, "__name__", pm.spec_fun)
-        if sm["spec_fun"] != pspec:
-            rep.add("mob-spec_fun", where, sm["spec_fun"], pspec)
+        if sm["spec_fun"] != pm.spec_fun:
+            rep.add("mob-spec_fun", where, sm["spec_fun"], pm.spec_fun)
         if (sm["pShop"] is None) != (pm.pShop is None):
             rep.add("mob-pShop", where, sm["pShop"] is not None, pm.pShop is not None)
 

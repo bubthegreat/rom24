@@ -260,16 +260,14 @@ def _populate(room, ran):
     wimp = _plain(room, 12)
     wimp.act |= ActFlag.AGGRESSIVE | ActFlag.WIMPY
     chars.append(wimp)
-    for name, fn in special.spec_table.items():
+    for name in special.spec_table:
         mob = _plain(room, SPEC_LEVELS.get(name, 15))
         mob.name = "fuzz" + name
-        mob.spec_fun = _counted(fn, ran)
+        mob.spec_fun = name
         mobs[name] = mob
         chars.append(mob)
     for vnum in (TROLL, OGRE):
         mob = spawn_mob(vnum, room, level=6)
-        if mob.spec_fun is not None:
-            mob.spec_fun = _counted(mob.spec_fun, ran)
         chars.append(mob)
     wizard = spawn_mob(WIZARD, room)
     wizard.gold = wizard.silver = 0  # below its wealth: the shop tops it up
@@ -479,6 +477,8 @@ def test_update_handler_survives_200_pulses_in_a_busy_room(
     world_before = _world()
     objects_before = _objects()
     ran = set()
+    for name, fn in special.spec_table.items():
+        monkeypatch.setitem(special.spec_table, name, _counted(fn, ran))
     chars, _items = _populate(room, ran)
     for name in EFFECTS:
         monkeypatch.setattr(effects, name, _counted(getattr(effects, name), ran))

@@ -95,8 +95,9 @@ def test_mobile_update_walks_char_list_newest_first(booted_world, monkeypatch, d
     older = spawn_mob(CITYGUARD, room)
     newer = spawn_mob(CITYGUARD, room)
     ran = []
+    monkeypatch.setitem(special.spec_table, "spec_test", lambda npc: ran.append(npc) or True)
     for mob in (older, newer):
-        mob.spec_fun = lambda npc: ran.append(npc) or True
+        mob.spec_fun = "spec_test"
     _awake_area(monkeypatch, room)
     _only(monkeypatch, older, newer)
     try:

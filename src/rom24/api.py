@@ -33,6 +33,7 @@ from rom24 import (
     handler_ch,
     handler_item,
     prog_triggers,
+    special as _special,
 )
 
 if TYPE_CHECKING:
@@ -58,6 +59,12 @@ if TYPE_CHECKING:
 
         def __call__(self, ctx: CommandCtx, /) -> None: ...
 
+    class SpecialFunc(Protocol):
+        """A mob's special procedure: True when it did something, so the mob
+        does nothing more at this turn."""
+
+        def __call__(self, mob: Npc, /) -> bool | None: ...
+
     class SpellFunc(Protocol):
         """A ctx-style spell: ``def spell_x(ctx: api.SpellCtx) -> None``."""
 
@@ -69,6 +76,7 @@ if TYPE_CHECKING:
     # so its own signature (and name) stays visible to the type checker.
     _CommandF = TypeVar("_CommandF", bound=CommandFunc)
     _SpellF = TypeVar("_SpellF", bound=SpellFunc)
+    _SpecialF = TypeVar("_SpecialF", bound=SpecialFunc)
 
 # Re-export every public merc constant onto this module (api.POS_FIGHTING, ...).
 for _name in dir(merc):
@@ -405,6 +413,16 @@ def spell(
             ),
             override,
         )
+        return func
+
+    return deco
+
+
+def special(name: str, *, override: bool = False) -> Callable[[_SpecialF], _SpecialF]:
+    """Register a special procedure under the name an area's mobiles.json uses."""
+
+    def deco(func: _SpecialF) -> _SpecialF:
+        _special.SPECIALS.add(name, func, override)
         return func
 
     return deco

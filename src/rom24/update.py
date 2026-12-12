@@ -20,11 +20,12 @@ from rom24 import game_utils
 from rom24 import instance
 from rom24 import boundary
 from rom24 import music
+from rom24 import special
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag, WearFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_game import AFFECT_DATA
-    from rom24.handler_npc import Npc, SpecFun
+    from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
     from rom24.living import Living
 
@@ -307,12 +308,8 @@ def npc_update() -> None:
                 continue
 
             # Examine call for special procedure */
-            # A live mob holds its spec's function: create_mobile swaps the
-            # template's name for it (object_creator), and clone_mobile
-            # copies a live mob's.
-            if cast("Npc", npc).spec_fun:  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
-                if cast("SpecFun", cast("Npc", npc).spec_fun)(cast("Npc", npc)):  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
-                    continue
+            if special.run(cast("Npc", npc)):  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+                continue
 
             # Npc: the is_npc() test above skipped a player (see Living.is_npc).
             if cast("Npc", npc).pShop:  # give him some gold */

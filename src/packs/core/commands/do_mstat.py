@@ -18,8 +18,6 @@ from rom24 import flags
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
-    from types import FunctionType
-
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
 
@@ -191,7 +189,7 @@ def do_mstat(ctx: api.CommandCtx) -> None:
         % (terminal.as_typed(victim.short_descr), terminal.as_typed(long_descr) if long_descr else "(none)\n")
     )
     if victim.is_npc() and cast("Npc", victim).spec_fun is not None:  # Npc: is_npc() on the line (see Living.is_npc)
-        ch.send("Mobile has special procedure %s.\n" % cast("FunctionType", cast("Npc", victim).spec_fun).__name__)  # Npc: the is_npc() test above (see Living.is_npc); FunctionType: a mob holds a special.spec_table function, not its name (Npc.spec_fun's note; do_string sets one from the table too), and the test above skipped None
+        ch.send("Mobile has special procedure %s.\n" % cast("Npc", victim).spec_fun)  # Npc: the is_npc() test above (see Living.is_npc)
 
     for paf in victim.affected:
         ch.send(

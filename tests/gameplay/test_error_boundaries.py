@@ -4,7 +4,7 @@ from types import MethodType
 import pytest
 
 from helpers import make_pc, run
-from rom24 import api, boundary, comm, handler_pc, instance, interp, living, merc, nanny
+from rom24 import api, boundary, comm, handler_pc, instance, interp, living, merc, nanny, special
 
 pytestmark = pytest.mark.usefixtures("booted_world")
 
@@ -158,7 +158,8 @@ def test_raising_spec_fun_does_not_stop_other_mobs(booted_world, discord, monkey
         return True  # "handled": npc_update skips the rest of this mob's tick
 
     for mob, fn in ((broken, spec_boom), (healthy, spec_ok)):
-        mob.spec_fun = fn
+        monkeypatch.setitem(special.spec_table, fn.__name__, fn)
+        mob.spec_fun = fn.__name__
         mob.act |= ActFlag.UPDATE_ALWAYS
     # Only these two mobs tick, in this order: broken first.
     monkeypatch.setattr(
@@ -201,8 +202,9 @@ def test_one_spec_fun_shared_by_many_mobs_does_not_halt(booted_world, monkeypatc
         failures.append(mob)
         raise RuntimeError("shared spec_fun broke")
 
+    monkeypatch.setitem(special.spec_table, "spec_boom", spec_boom)
     for mob in mobs:
-        mob.spec_fun = spec_boom
+        mob.spec_fun = "spec_boom"
         mob.act |= ActFlag.UPDATE_ALWAYS
     monkeypatch.setattr(instance, "characters", {mob.instance_id: mob for mob in mobs})
 

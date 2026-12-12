@@ -12,7 +12,7 @@ import logging
 import os
 from typing import TYPE_CHECKING
 
-from rom24 import area_files, instance, merc, object_creator, packs, registry, sections, settings
+from rom24 import area_files, instance, merc, object_creator, packs, registry, sections, settings, special
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -149,6 +149,14 @@ def load_area(folder: str) -> Area:
         object_creator.create_room(room).environment = live.instance_id
     for mob_row in mobs:
         instance.npc_templates[mob_row.vnum] = _mob(mob_row, template.name)
+    for name in dict.fromkeys(row.spec_fun for row in mobs):
+        if name and name not in special.spec_table:  # its mobs act without one
+            logger.error(
+                "Area %s: no loaded code has special procedure %r (mobs %s).",
+                template.name,
+                name,
+                ", ".join(str(row.vnum) for row in mobs if row.spec_fun == name),
+            )
     for object_row in objects:
         instance.item_templates[object_row.vnum] = _object(object_row, template.name)
     live.reset_list = [world_classes.Reset(area=template.name, **dict(reset)) for reset in resets]

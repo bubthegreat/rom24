@@ -28,9 +28,7 @@ if TYPE_CHECKING:
 class Npc(living.Living):
     vnum: int
     packs: dict[str, Any]  # each pack's section (rom24.sections)
-    # The template holds the spec's name (special.spec_table's key); a mob
-    # made from it holds the function (object_creator.create_mobile).
-    spec_fun: str | SpecFun | None
+    spec_fun: str | None  # its special procedure's name (special.spec_table)
     new_format: bool
     off_flags: OffFlag
     damage: list[int]

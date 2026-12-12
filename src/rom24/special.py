@@ -11,6 +11,7 @@ from rom24 import fight
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import merc
+from rom24 import registry
 from rom24 import state_checks
 from rom24 import game_utils
 from rom24.flags import AffectFlag, CommFlag, PlrFlag, WearFlag
@@ -884,3 +885,13 @@ spec_table: dict[str, SpecFun] = {
     "spec_ogre_member": spec_ogre_member,
     "spec_patrolman": spec_patrolman,
 }
+
+
+SPECIALS = registry.Kind("special procedure", spec_table)
+
+
+def run(ch: Npc) -> bool | None:
+    """Do what a mob's special procedure does, at its turn in mobile_update.
+    A name that no loaded code has does nothing."""
+    spec_fun = spec_table.get(ch.spec_fun or "")
+    return spec_fun(ch) if spec_fun else False

@@ -15,7 +15,6 @@ from rom24 import handler_room
 from rom24 import world_classes
 from rom24 import merc
 from rom24 import handler_npc
-from rom24 import special
 from rom24 import state_checks
 from rom24 import instance
 from rom24.flags import ActFlag, AffectFlag, CommFlag, ExtraFlag, OffFlag, WearFlag
@@ -67,9 +66,7 @@ def create_mobile(npc_template: Npc) -> Npc:
 
     npc = handler_npc.Npc(npc_template)
     npc.id = game_utils.get_mob_id()
-    if npc_template.spec_fun:
-        # A template holds the spec's name (Npc.spec_fun's note).
-        npc.spec_fun = special.spec_table[cast(str, npc_template.spec_fun)]
+    npc.spec_fun = npc_template.spec_fun
     npc.prompt = None
 
     if npc_template.wealth == 0:

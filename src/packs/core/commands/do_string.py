@@ -69,7 +69,7 @@ def do_string(ctx: api.CommandCtx) -> None:
                 return
             # Stock assigns before it tests (act_wiz.c 3792): a name that
             # matches no spec fun clears the mob's spec_fun.
-            cast("Npc", victim).spec_fun = state_checks.prefix_lookup(special.spec_table, arg3)  # Npc: the is_npc() test above returned for a player (see Living.is_npc)
+            cast("Npc", victim).spec_fun = state_checks.prefix_lookup({name: name for name in special.spec_table}, arg3)  # Npc: the is_npc() test above returned for a player (see Living.is_npc)
             if not cast("Npc", victim).spec_fun:  # Npc: the is_npc() test above returned for a player (see Living.is_npc)
                 ch.send("No such spec fun.\n")
                 return

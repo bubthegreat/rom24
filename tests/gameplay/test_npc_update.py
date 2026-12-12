@@ -8,7 +8,7 @@ ROM skips a mob when its area is empty, unless the mob is ACT_UPDATE_ALWAYS:
 import pytest
 
 from helpers import _room, spawn_mob
-from rom24 import instance, merc, update
+from rom24 import instance, merc, special, update
 from rom24.flags import ActFlag
 
 
@@ -22,7 +22,8 @@ def lone_mob(booted_world, monkeypatch):
         ran.append(npc)
         return True  # "handled": skip the rest of this mob's tick
 
-    mob.spec_fun = spec_record
+    monkeypatch.setitem(special.spec_table, "spec_record", spec_record)
+    mob.spec_fun = "spec_record"
     mob.act &= ~ActFlag.UPDATE_ALWAYS
     monkeypatch.setattr(instance, "characters", {mob.instance_id: mob})
     return mob, ran
