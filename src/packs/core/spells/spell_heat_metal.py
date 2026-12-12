@@ -10,7 +10,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import instance
-from rom24.flags import ImmFlag
+from rom24.flags import ExtraFlag, ImmFlag, WeaponFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -52,8 +52,8 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
             if (
                 game_utils.number_range(1, 2 * level) > item.level
                 and not handler_magic.saves_spell(level, victim, merc.DAM_FIRE)
-                and not item.flags.non_metal
-                and not item.flags.burn_proof
+                and not item.extra_flags & ExtraFlag.NON_METAL
+                and not item.extra_flags & ExtraFlag.BURN_PROOF
             ):
                 if item.item_type == merc.ITEM_ARMOR:
                     if item.equipped_to:  # remove the item */
@@ -123,7 +123,7 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
                             fail = False
                 if item.item_type == merc.ITEM_WEAPON:
                     if item.equipped_to:  # try to drop it */
-                        if item.flags.flaming:
+                        if item.weapon_flags & WeaponFlag.FLAMING:
                             continue
                         if victim.can_drop_item(item) and victim.unequip(
                             item.equipped_to, True

@@ -18,7 +18,7 @@ import os
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
 from rom24 import handler_pc, instance, merc, object_creator, settings
-from rom24.flags import ActFlag
+from rom24.flags import ActFlag, ExtraFlag
 
 ROOM = merc.ROOM_VNUM_LIMBO
 GUARD = 3060  # "cityguard guard"
@@ -496,7 +496,7 @@ def test_get_item_wear_skips_carried_unseen_and_bad_numbers(booted_world, discor
         assert pc.get_item_wear("ring") is newer
         assert pc.get_item_wear("3.ring") is None
         assert pc.get_item_wear("0.ring") is None
-        newer.flags.vis_death = True  # can_see_obj fails on a VIS_DEATH item
+        newer.extra_flags |= ExtraFlag.VIS_DEATH  # can_see_obj fails on a VIS_DEATH item
         assert not pc.can_see_item(newer)
         assert pc.get_item_wear("ring") is older
         assert pc.get_item_wear("2.ring") is None

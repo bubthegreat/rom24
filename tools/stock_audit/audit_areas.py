@@ -16,9 +16,7 @@ turned into the port's way of holding it:
 - strings: stock fread_string keeps "\\n\\r" line ends and the newline before
   "~". The port holds "\\n" line ends. The lost final newline is its own
   class ("text-final-newline", wave-4 backlog item 8).
-- flags: the port's Bit objects hold the stock bits. Object extra and wear
-  flags are names; handler_item.stock_extra_flags / stock_wear_flags turn
-  them back into bits.
+- flags: the port holds the stock bits.
 - names: where stock keeps a table index (skill, liquid, weapon class, item
   type), the port keeps the table's name. The stock word is resolved with
   the stock lookup rule (first entry whose name starts with the word).
@@ -775,10 +773,10 @@ def compare(stock: StockWorld, rep: Report) -> None:
         for f in ("name", "short_descr", "material"):
             rep.text(so[f], getattr(po, f), "obj-" + f, where)
         rep.text(so["description"], po.description, "obj-description", where)
-        pext = handler_item.stock_extra_flags(po)
+        pext = int(po.extra_flags)
         if so["extra_flags"] != pext:
             rep.add("obj-extra_flags", where, so["extra_flags"], pext)
-        pwear = handler_item.stock_wear_flags(po)
+        pwear = int(po.wear_flags)
         if so["wear_flags"] != pwear:
             rep.add("obj-wear_flags", where, so["wear_flags"], pwear)
         sv, pv = list(so["value"]), list(po.value)

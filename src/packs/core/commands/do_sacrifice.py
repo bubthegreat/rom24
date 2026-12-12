@@ -12,7 +12,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
-from rom24.flags import PlrFlag, WizFlag
+from rom24.flags import PlrFlag, WearFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -41,7 +41,7 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
         if item.inventory:
             ch.send("Mota wouldn't like that.\n")
             return
-    if not item.flags.take or item.flags.no_sac:
+    if not item.wear_flags & WearFlag.TAKE or item.wear_flags & WearFlag.NO_SAC:
         handler_game.act(
             "$p is not an acceptable sacrifice.", ch, item, None, merc.TO_CHAR
         )  # stock act_obj.c 1782 passes 0 (NULL)

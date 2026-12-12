@@ -20,7 +20,7 @@ from rom24 import game_utils
 from rom24 import instance
 from rom24 import boundary
 from rom24 import music
-from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag, WizFlag
+from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag, WearFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_game import AFFECT_DATA
@@ -337,7 +337,7 @@ def npc_update() -> None:
                 for item_id in npc.in_room.items:
                     item = instance.items[item_id]
                     if (
-                        item.flags.take
+                        item.wear_flags & WearFlag.TAKE
                         and npc.can_loot(item)
                         and item.cost > top
                         and item.cost > 0
@@ -769,7 +769,7 @@ def item_update() -> None:
             elif item.item_type == merc.ITEM_PORTAL:
                 message = "$p fades out of existence."
             elif item.item_type == merc.ITEM_CONTAINER:
-                if item.flags.float:
+                if item.wear_flags & WearFlag.FLOAT:
                     if item.inventory:
                         message = "$p flickers and vanishes, spilling its contents on the floor."
                     else:
@@ -812,7 +812,7 @@ def item_update() -> None:
                 if not (
                     item.in_item
                     and item.in_item.vnum == merc.OBJ_VNUM_PIT
-                    and not item.in_item.flags.take
+                    and not item.in_item.wear_flags & WearFlag.TAKE
                 ):
                     rch = instance.characters[item.in_room.people[0]]
                     handler_game.act(message, rch, item, None, merc.TO_ROOM)

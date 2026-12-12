@@ -21,7 +21,7 @@ from rom24 import (
     instance,
     merc,
 )
-from rom24.flags import AffectFlag, ContainerFlag, ImmFlag, OffFlag
+from rom24.flags import AffectFlag, ContainerFlag, ExtraFlag, ImmFlag, OffFlag, WeaponFlag, WearFlag
 
 CITYGUARD = 3068
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
@@ -221,10 +221,10 @@ def test_continual_light_on_a_carried_item_makes_it_glow(discord, booted_world):
     (always None) instead of target_name, so it never glowed anything."""
     pc = _caster("Glower", spells=["continual light"])
     sword = spawn_item(SWORD, pc)
-    sword.flags.glow = False
+    sword.extra_flags &= ~ExtraFlag.GLOW
     try:
         out = run(pc, "cast 'continual light' sword")
-        assert sword.flags.glow
+        assert sword.extra_flags & ExtraFlag.GLOW
         assert "glows with a white light." in out, out
         assert discord.drain() == []
     finally:
@@ -332,8 +332,8 @@ def test_enchant_armor_counts_object_affects_when_not_enchanted(monkeypatch, dis
     pc = _caster("Armorer", spells=["enchant armor"])
     vest = spawn_item(VEST, pc)
     vest.enchanted = False
-    vest.flags.bless = False
-    vest.flags.glow = False
+    vest.extra_flags &= ~ExtraFlag.BLESS
+    vest.extra_flags &= ~ExtraFlag.GLOW
     monkeypatch.setattr(instance.item_templates[VEST], "affected", [])
     vest.affected[:] = [_obj_affect(merc.APPLY_HITROLL, 1)]
     _pin_percent(monkeypatch, 10)
@@ -353,8 +353,8 @@ def test_enchant_weapon_counts_object_affects_when_not_enchanted(monkeypatch, di
     pc = _caster("Weaponer", spells=["enchant weapon"])
     sword = spawn_item(SWORD, pc)
     sword.enchanted = False
-    sword.flags.bless = False
-    sword.flags.glow = False
+    sword.extra_flags &= ~ExtraFlag.BLESS
+    sword.extra_flags &= ~ExtraFlag.GLOW
     monkeypatch.setattr(instance.item_templates[SWORD], "affected", [])
     sword.affected[:] = [_obj_affect(merc.APPLY_AC, -1)]
     _pin_percent(monkeypatch, 10)
@@ -590,9 +590,8 @@ def _ident_item(pc, vnum, item_type, name, value, weight=20, cost=100, level=5):
     item.weight = weight
     item.cost = cost
     item.level = level
-    item.item_attributes = {"take"}
-    item.item_restrictions = set()
-    item.weapon_attributes = set()
+    item.extra_flags = ExtraFlag(0)
+    item.wear_flags = WearFlag.TAKE
     item.enchanted = True  # no index affects unless a case asks
     item.affected[:] = []
     return item
@@ -618,7 +617,7 @@ def test_identify_scroll(discord, booted_world):
     TypeError for every scroll, potion and pill."""
     pc = _caster("Identifier")
     scroll = _ident_item(pc, VEST, merc.ITEM_SCROLL, "scroll test", [15, "cancellation", "", "", ""])
-    scroll.item_attributes = {"take", "magic", "glow"}
+    scroll.extra_flags = ExtraFlag.MAGIC | ExtraFlag.GLOW
     try:
         pc.captured.clear()
         _cast("identify", 30, pc, scroll, merc.TARGET_ITEM)
@@ -645,7 +644,7 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
     staff = _ident_item(pc, SWORD, merc.ITEM_WEAPON, "staff test", ["staff", 2, 5, "slash", 0],
                         weight=50, cost=10, level=1)
     staff.new_format = True
-    staff.weapon_attributes = {"flaming", "two_handed"}
+    staff.weapon_flags = WeaponFlag.FLAMING | WeaponFlag.TWO_HANDED
     staff.enchanted = False
     monkeypatch.setattr(
         instance.item_templates[SWORD],
@@ -653,7 +652,7 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
         [_affect(merc.TO_AFFECTS, merc.APPLY_STR, 2, bitvector=AffectFlag.SANCTUARY)],
     )
     staff.affected.append(
-        _affect(merc.TO_WEAPON, merc.APPLY_HITROLL, 3, duration=5, bitvector=merc.WEAPON_SHARP)
+        _affect(merc.TO_WEAPON, merc.APPLY_HITROLL, 3, duration=5, bitvector=WeaponFlag.SHARP)
     )
     staff.affected.append(
         _affect(merc.TO_IMMUNE, merc.APPLY_DAMROLL, 1, bitvector=ImmFlag.FIRE | ImmFlag.COLD)
@@ -831,7 +830,8 @@ def _enchant_case(spell, vnum, level, result, expected_char, expected_room):
         item = spawn_item(vnum, c)
         item.enchanted = True
         item.affected[:] = []
-        item.flags.bless = item.flags.glow = False
+        item.extra_flags &= ~ExtraFlag.BLESS
+        item.extra_flags &= ~ExtraFlag.GLOW
         _pin_percent(monkeypatch, result)
         _clear(c, o)
         _cast(spell, level, c, item, merc.TARGET_ITEM)
@@ -892,10 +892,11 @@ def _heat_metal_site(vnum, worn_slot, no_drop, no_remove, who, line):
         c, v, o = _pc("Mcaster", level=50), _pc("Mvictim"), _pc("Mobserver")
         item = spawn_item(vnum, v)
         item.level = 1
-        item.flags.non_metal = item.flags.burn_proof = False
-        item.flags.no_drop = no_drop
-        item.flags.no_remove = no_remove
-        item.weapon_attributes = set()
+        item.extra_flags &= ~ExtraFlag.NON_METAL
+        item.extra_flags &= ~ExtraFlag.BURN_PROOF
+        item.extra_flags = item.extra_flags | ExtraFlag.NO_DROP if no_drop else item.extra_flags & ~ExtraFlag.NO_DROP
+        item.extra_flags = item.extra_flags | ExtraFlag.NO_REMOVE if no_remove else item.extra_flags & ~ExtraFlag.NO_REMOVE
+        item.weapon_flags = 0
         if worn_slot:
             v.raw_equip(item, worn_slot)
         _clear(c, v, o)

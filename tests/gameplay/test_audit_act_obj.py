@@ -14,7 +14,7 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import const, fight, game_utils, handler_game, instance, merc, shop_utils
-from rom24.flags import AffectFlag, PlrFlag
+from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WeaponFlag, WearFlag
 
 ROOM = 3008  # The Defunct Reception: lit, not safe
 SHOP = 3010  # The General Store: the grocer
@@ -133,16 +133,16 @@ def test_get_from_the_pit_resets_a_timer_it_gave(discord, booted_world, had_time
     room = _room(ROOM)
     pc = make_pc(name="Aopit%d" % had_timer, room_vnum=ROOM, level=10)
     pit = _item(merc.OBJ_VNUM_PIT, room, "aopit pit")
-    pit.flags.take = False
+    pit.wear_flags &= ~WearFlag.TAKE
     obj = _item(DAGGER, pit, "aopitted dagger", timer=40, level=0)
-    obj.flags.had_timer = had_timer
+    obj.extra_flags = obj.extra_flags | ExtraFlag.HAD_TIMER if had_timer else obj.extra_flags & ~ExtraFlag.HAD_TIMER
     try:
         out = run(pc, "get aopitted aopit")
 
         assert out.startswith("You get ")
         assert obj.instance_id in pc.inventory
         assert obj.timer == timer_after
-        assert not obj.flags.had_timer
+        assert not obj.extra_flags & ExtraFlag.HAD_TIMER
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -380,9 +380,9 @@ def test_envenom_refuses_a_weapon_poisoned_by_an_affect(discord, booted_world):
     af.duration = 5
     af.location = 0
     af.modifier = 0
-    af.bitvector = merc.WEAPON_POISON
+    af.bitvector = WeaponFlag.POISON
     sword.affect_add(af)
-    assert sword.flags.poison
+    assert sword.weapon_flags & WeaponFlag.POISON
     affects = len(sword.affected)
     try:
         out = run(pc, "envenom aoenvsword")
@@ -531,7 +531,7 @@ def test_wear_shows_its_message_before_the_zap(discord, booted_world, what):
     pc = make_pc(name="Aowearzap%s" % what, room_vnum=ROOM, level=20)
     pc.alignment = 1000
     item = _item(VEST if what == "vest" else SWORD, pc, "aozap%s %s" % (what, what))
-    item.flags.anti_good = True
+    item.extra_flags |= ExtraFlag.ANTI_GOOD
     first = (
         "You wear %s on your torso.\n" if what == "vest" else "You wield %s.\n"
     ) % item.short_descr
@@ -789,7 +789,7 @@ def test_buy_hands_over_the_object_it_found(discord, booted_world):
     later = _bread(keeper)
     found = _bread(keeper)
     hidden = _bread(keeper)
-    hidden.flags.invis = True
+    hidden.extra_flags |= ExtraFlag.INVIS
     try:
         out = run(pc, "buy aoxbread")
 
@@ -814,14 +814,14 @@ def test_buy_resets_a_timer_the_shop_gave(discord, booted_world, had_timer, time
     pc = make_pc(name="Aobuytimer%d" % had_timer, room_vnum=SHOP, level=10)
     pc.gold = 100
     bread = _bread(keeper, timer=30)
-    bread.flags.had_timer = had_timer
+    bread.extra_flags = bread.extra_flags | ExtraFlag.HAD_TIMER if had_timer else bread.extra_flags & ~ExtraFlag.HAD_TIMER
     try:
         out = run(pc, "buy aoxbread")
 
         assert out.startswith("You buy a aox bread for ")
         assert bread.instance_id in pc.inventory
         assert bread.timer == timer_after
-        assert not bread.flags.had_timer
+        assert not bread.extra_flags & ExtraFlag.HAD_TIMER
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -971,7 +971,7 @@ def test_get_cost_uses_profit_buy_profit_sell_and_the_inventory_discount(discord
         assert shop_utils.get_cost(keeper, bread, False) == 40
         assert shop_utils.get_cost(keeper, sword, False) == 0
         twin = _bread(keeper)
-        twin.flags.inventory = True
+        twin.extra_flags |= ExtraFlag.INVENTORY
         assert shop_utils.get_cost(keeper, bread, False) == 20
         assert discord.drain() == []
     finally:
@@ -989,7 +989,7 @@ def test_buy_haggles_and_unlimited_stock_stays(discord, booted_world, monkeypatc
     keeper = _grocer()
     lantern = next(
         instance.items[i] for i in keeper.inventory
-        if instance.items[i].vnum == LANTERN and instance.items[i].flags.inventory
+        if instance.items[i].vnum == LANTERN and instance.items[i].extra_flags & ExtraFlag.INVENTORY
     )
     pc = make_pc(name="Aohaggle", guild="thief", room_vnum=SHOP, level=50)
     pc.learned = {"haggle": 100}

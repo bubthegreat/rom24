@@ -8,6 +8,7 @@ from rom24 import object_creator
 from rom24 import state_checks
 from rom24 import instance
 from rom24 import game_utils
+from rom24.flags import ExtraFlag
 
 
 @api.spell(
@@ -30,7 +31,7 @@ def spell_floating_disc(ctx: api.SpellCtx) -> None:
     victim = ctx.target
     target = ctx.target_type
     floating = ch.slots.float
-    if floating and floating.flags.no_remove:
+    if floating and floating.extra_flags & ExtraFlag.NO_REMOVE:
         handler_game.act("You can't remove $p.", ch, floating, None, merc.TO_CHAR)
         return
 

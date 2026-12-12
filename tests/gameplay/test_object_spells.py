@@ -26,6 +26,7 @@ Root causes fixed:
 """
 from rom24 import const, handler_game, handler_magic, instance, merc
 from helpers import _room, make_pc, pin_range, spawn_item, spawn_mob, run
+from rom24.flags import ExtraFlag
 
 
 def test_cast_enchant_weapon_raises_hit_and_dam(booted_world, monkeypatch, discord):
@@ -46,7 +47,7 @@ def test_cast_enchant_weapon_raises_hit_and_dam(booted_world, monkeypatch, disco
     assert any(af.location == merc.APPLY_DAMROLL for af in sword.affected), (
         "no damroll affect added: %r" % sword.affected
     )
-    assert sword.flags.magic, "enchanted weapon should be flagged magic"
+    assert sword.extra_flags & ExtraFlag.MAGIC, "enchanted weapon should be flagged magic"
 
 
 def test_enchant_armor_lowers_ac(booted_world, monkeypatch, discord):
@@ -75,7 +76,7 @@ def test_enchant_armor_lowers_ac(booted_world, monkeypatch, discord):
     assert ac_affects[0].modifier < 0, (
         "AC affect should lower (improve) AC: %r" % ac_affects[0].modifier
     )
-    assert armor.flags.magic, "enchanted armor should be flagged magic"
+    assert armor.extra_flags & ExtraFlag.MAGIC, "enchanted armor should be flagged magic"
 
 
 def test_enchant_armor_destroyed_returns_without_falling_into_disenchant(
@@ -125,14 +126,14 @@ def test_cast_remove_curse_clears_nodrop_and_noremove(booted_world, monkeypatch,
     pc.learned["remove curse"] = 100
     pc.mana = 100
     bag = spawn_item(3032, pc)
-    bag.flags.no_drop = True
-    bag.flags.no_remove = True
+    bag.extra_flags |= ExtraFlag.NO_DROP
+    bag.extra_flags |= ExtraFlag.NO_REMOVE
 
     out = run(pc, "cast 'remove curse' bag")
 
     assert discord.drain() == []
-    assert not bag.flags.no_drop, "no_drop was not cleared: %r" % out
-    assert not bag.flags.no_remove, "no_remove was not cleared: %r" % out
+    assert not bag.extra_flags & ExtraFlag.NO_DROP, "no_drop was not cleared: %r" % out
+    assert not bag.extra_flags & ExtraFlag.NO_REMOVE, "no_remove was not cleared: %r" % out
 
 
 def test_cast_bless_item_sets_bless_flag(booted_world, monkeypatch, discord):
@@ -146,7 +147,7 @@ def test_cast_bless_item_sets_bless_flag(booted_world, monkeypatch, discord):
     out = run(pc, "cast bless bag")
 
     assert discord.drain() == []
-    assert bag.flags.bless, "bless did not set the BLESS flag: %r" % out
+    assert bag.extra_flags & ExtraFlag.BLESS, "bless did not set the BLESS flag: %r" % out
 
 
 def test_cast_bless_evil_item_without_curse_affect_clears_evil(
@@ -166,12 +167,12 @@ def test_cast_bless_evil_item_without_curse_affect_clears_evil(
     pc.learned["bless"] = 100
     pc.mana = 100
     bag = spawn_item(3032, pc)
-    bag.flags.evil = True  # no matching "curse" affect in bag.affected
+    bag.extra_flags |= ExtraFlag.EVIL  # no matching "curse" affect in bag.affected
 
     out = run(pc, "cast bless bag")
 
     assert discord.drain() == []
-    assert not bag.flags.evil, "EVIL was not cleared: %r" % out
+    assert not bag.extra_flags & ExtraFlag.EVIL, "EVIL was not cleared: %r" % out
     assert "pale blue" in out.lower(), "expected the pale-blue message: %r" % out
 
 
@@ -191,7 +192,7 @@ def test_cast_invis_item_in_inventory_makes_it_invisible(booted_world, monkeypat
     out = run(pc, "cast invis bag")
 
     assert discord.drain() == []
-    assert bag.flags.invis, "invis did not set the INVIS flag: %r" % out
+    assert bag.extra_flags & ExtraFlag.INVIS, "invis did not set the INVIS flag: %r" % out
 
 
 def test_dragon_fire_breath_damages_player_without_crashing(booted_world, monkeypatch, discord):

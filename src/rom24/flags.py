@@ -20,7 +20,7 @@ from __future__ import annotations
 import enum
 import functools
 import operator
-from typing import Any
+from typing import Any, NamedTuple
 
 
 class FlagError(ValueError):
@@ -449,6 +449,9 @@ _names: dict[type[enum.IntFlag], dict[str, enum.IntFlag]] = {
     )
 }
 
+# The names before any pack adds one: the names a file may hold.
+_CORE = {family: dict(known) for family, known in _names.items()}
+
 # The flags stock's tables.c marks as not settable: the flag command leaves
 # them alone.
 _unsettable: dict[type[enum.IntFlag], enum.IntFlag] = {
@@ -562,3 +565,108 @@ def from_saved(data: dict[str, Any]) -> int:
     if found & _names[ActFlag].keys() >= {"npc"}:
         return _act(bits)
     return max(_TABLES.values(), key=lambda family: len(found & _names[family].keys()))(bits)
+
+
+# --- an object's saved flags -------------------------------------------------
+#
+# Files hold an object's flags as the old ItemFlags class wrote them: four
+# sets of names. The names are the members' own, but a wear flag is written as
+# the slots it opens. The "light" slot is no flag: it stands for the item type.
+
+ITEM_KEY = "__class__/rom24.item_flags.ItemFlags"
+
+# Each wear flag and the slots it opens, in the order stock act_obj.c wear_obj
+# tests them. A pair is tried left before right, NECK_1 ("neck") before NECK_2
+# ("collar").
+WEAR_SLOTS: dict[WearFlag, tuple[str, ...]] = {
+    WearFlag.FINGER: ("left_finger", "right_finger"),
+    WearFlag.NECK: ("neck", "collar"),
+    WearFlag.BODY: ("body",),
+    WearFlag.HEAD: ("head",),
+    WearFlag.LEGS: ("legs",),
+    WearFlag.FEET: ("feet",),
+    WearFlag.HANDS: ("hands",),
+    WearFlag.ARMS: ("arms",),
+    WearFlag.ABOUT: ("about_body",),
+    WearFlag.WAIST: ("waist",),
+    WearFlag.WRIST: ("left_wrist", "right_wrist"),
+    WearFlag.SHIELD: ("off_hand",),
+    WearFlag.WIELD: ("main_hand",),
+    WearFlag.HOLD: ("held",),
+    WearFlag.FLOAT: ("float",),
+}
+# The extra flags a file holds with the restrictions; the rest are attributes.
+_RESTRICTIONS = (
+    ExtraFlag.NO_DROP
+    | ExtraFlag.ANTI_GOOD
+    | ExtraFlag.ANTI_EVIL
+    | ExtraFlag.ANTI_NEUTRAL
+    | ExtraFlag.NO_REMOVE
+    | ExtraFlag.NO_PURGE
+    | ExtraFlag.NO_LOCATE
+    | ExtraFlag.NO_UNCURSE
+)
+
+
+class ItemFlags(NamedTuple):
+    """The flags a file's four name sets stand for."""
+
+    extra: ExtraFlag
+    wear: WearFlag
+    weapon: WeaponFlag
+
+
+def _core_names(value: enum.IntFlag) -> list[str]:
+    return [name for name, member in _CORE[type(value)].items() if value & member]
+
+
+def core(value: enum.IntFlag) -> int:
+    """The bits of a value that its class names: not a pack's."""
+    return sum(int(_CORE[type(value)][name]) for name in _core_names(value))
+
+
+def saved_item(flags: ItemFlags, light: bool) -> dict[str, object]:
+    """The four name sets a file holds. Only core flags have a name in a
+    file: a pack's could be gone at the next load."""
+    extra, wear, weapon = flags
+    slots = [slot for bit, opened in WEAR_SLOTS.items() if wear & bit for slot in opened]
+    sets = {
+        "equips_to": slots + ["light"] * light,
+        "item_attributes": _core_names(extra & ~_RESTRICTIONS) + ["take"] * bool(wear & WearFlag.TAKE),
+        "item_restrictions": _core_names(extra & _RESTRICTIONS) + ["no_sac"] * bool(wear & WearFlag.NO_SAC),
+        "weapon_attributes": _core_names(weapon),
+    }
+    return {ITEM_KEY: {key: {"__type__/set": names} for key, names in sets.items()}}
+
+
+def item_from_saved(data: dict[str, Any]) -> ItemFlags:
+    """The flags of the four name sets, before or after json.load's object
+    hook decodes them. A name no core flag has is dropped."""
+    found: set[str] = set()
+    for key in ("equips_to", "item_attributes", "item_restrictions"):
+        found |= _saved_set(data[ITEM_KEY][key])
+    weapon = _saved_set(data[ITEM_KEY]["weapon_attributes"])
+    # Old resets stored "inventory" under another name.
+    if "shop_inventory" in found:
+        found.add("inventory")
+    wear = WearFlag(0)
+    for bit, opened in WEAR_SLOTS.items():
+        if found & set(opened):
+            wear |= bit
+    if "take" in found:
+        wear |= WearFlag.TAKE
+    if "no_sac" in found:
+        wear |= WearFlag.NO_SAC
+    return ItemFlags(_named(ExtraFlag, found), wear, _named(WeaponFlag, weapon))
+
+
+def _saved_set(value: Any) -> set[str]:  # noqa: ANN401 a set, or the JSON object that stands for one
+    return set(value["__type__/set"] if isinstance(value, dict) else value)
+
+
+def _named[F: enum.IntFlag](family: type[F], found: set[str]) -> F:
+    value = family(0)
+    for name, member in _CORE[family].items():
+        if name in found:
+            value |= member
+    return value

@@ -8,6 +8,7 @@ from rom24 import merc
 from rom24 import object_creator
 from rom24 import state_checks
 from rom24 import instance
+from rom24.flags import ExtraFlag
 
 
 @api.spell(
@@ -39,11 +40,11 @@ def spell_continual_light(ctx: api.SpellCtx) -> None:
             ch.send("You don't see that here.\n")
             return
 
-        if light.flags.glow:
+        if light.extra_flags & ExtraFlag.GLOW:
             handler_game.act("$p is already glowing.", ch, light, None, merc.TO_CHAR)
             return
 
-        light.flags.glow = True
+        light.extra_flags |= ExtraFlag.GLOW
         handler_game.act("$p glows with a white light.", ch, light, None, merc.TO_ALL)
         return
 

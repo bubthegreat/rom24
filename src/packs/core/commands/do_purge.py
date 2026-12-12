@@ -12,7 +12,7 @@ from rom24 import interp
 from rom24 import api
 from rom24 import game_utils
 from rom24 import instance
-from rom24.flags import ActFlag
+from rom24.flags import ActFlag, ExtraFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -37,7 +37,7 @@ def do_purge(ctx: api.CommandCtx) -> None:
                 victim.extract(True)
         for item_id in cast("Room", ch.in_room).items:  # Room: the people loop above read ch.in_room, which raises AttributeError for None
             item = instance.items[item_id]
-            if not item.flags.no_purge:
+            if not item.extra_flags & ExtraFlag.NO_PURGE:
                 cast("Room", ch.in_room).get(item)  # Room: the people loop above read ch.in_room, which raises AttributeError for None
                 item.extract()
         handler_game.act("$n purges the room!", ch, None, None, merc.TO_ROOM)

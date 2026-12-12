@@ -24,7 +24,7 @@ from rom24 import (
     settings,
     world_classes,
 )
-from rom24.flags import AffectFlag, PlrFlag, WizFlag
+from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WizFlag
 
 ROOM = 3008  # The Defunct Reception: lit, not safe, one exit (down)
 TEMPLE = 3001  # The Temple Of Mota: north leads to 3054
@@ -227,7 +227,7 @@ def _restrung(item):
     item.timer = 5
     item.condition = 50
     item.material = "glass"
-    item.flags.glow = True
+    item.extra_flags |= ExtraFlag.GLOW
     item.enchanted = True
     item.affected = []
     item.affect_add(
@@ -246,7 +246,7 @@ def _fields(item):
     return (
         item.name, item.short_descr, item.description, item.item_type,
         list(item.value), item.level, item.cost, item.weight, item.timer,
-        item.condition, item.material, bool(item.flags.glow), item.enchanted,
+        item.condition, item.material, bool(item.extra_flags & ExtraFlag.GLOW), item.enchanted,
         [(a.where, a.type, a.level, a.duration, a.location, a.modifier)
          for a in item.affected],
         [(e.keyword, e.description) for e in item.extra_descr],

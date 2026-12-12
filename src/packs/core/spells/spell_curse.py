@@ -9,7 +9,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
-from rom24.flags import AffectFlag
+from rom24.flags import AffectFlag, ExtraFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -38,13 +38,13 @@ def spell_curse(ctx: api.SpellCtx) -> None:
     # deal with the object case first */
     if target == merc.TARGET_ITEM:
         obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)
-        if obj.flags.evil:
+        if obj.extra_flags & ExtraFlag.EVIL:
             handler_game.act(
                 "$p is already filled with evil.", ch, obj, None, merc.TO_CHAR
             )
             return
 
-        if obj.flags.bless:
+        if obj.extra_flags & ExtraFlag.BLESS:
             paf = state_checks.affect_find(obj.affected, "bless")
             if not handler_magic.saves_dispel(
                 level, paf.level if paf is not None else obj.level, 0
@@ -54,7 +54,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
                 handler_game.act(
                     "$p glows with a red aura.", ch, obj, None, merc.TO_ALL
                 )
-                obj.flags.bless = False
+                obj.extra_flags &= ~ExtraFlag.BLESS
                 return
             else:
                 handler_game.act(
@@ -72,7 +72,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
         af.duration = 2 * level
         af.location = merc.APPLY_SAVES
         af.modifier = +1
-        af.bitvector = merc.ITEM_EVIL
+        af.bitvector = ExtraFlag.EVIL
         obj.affect_add(af)
 
         handler_game.act("$p glows with a malevolent aura.", ch, obj, None, merc.TO_ALL)

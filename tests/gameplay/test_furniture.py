@@ -22,7 +22,7 @@ from rom24 import handler_game, instance, merc, update  # noqa: F401 (handler_ga
 # import order avoids rom24's known update<->environment circular-import quirk)
 
 from helpers import make_pc, run, spawn_item, _room
-from rom24.flags import FurnitureFlag
+from rom24.flags import FurnitureFlag, WearFlag
 
 
 def _furniture(room, name, flags, max_users=1, hit_pct=100, mana_pct=100):
@@ -33,7 +33,7 @@ def _furniture(room, name, flags, max_users=1, hit_pct=100, mana_pct=100):
     item.name = name
     item.short_descr = name
     item.value = [max_users, 0, flags, hit_pct, mana_pct]
-    item.flags.take = False  # real furniture isn't pickupable
+    item.wear_flags &= ~WearFlag.TAKE  # real furniture isn't pickupable
     return item
 
 

@@ -12,7 +12,7 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import const, instance, interp, merc, passwords
-from rom24.flags import AffectFlag, CommFlag, ExitFlag, PlrFlag
+from rom24.flags import AffectFlag, CommFlag, ExitFlag, ExtraFlag, PlrFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 TEMPLE = 3001  # The Temple Of Mota: a north exit and a "plaque" extra descr
@@ -68,8 +68,9 @@ def test_format_obj_shows_every_aura_under_detect_spells(booted_world):
     good or magic crashed on every item list."""
     pc = make_pc(name="Auditaura", room_vnum=ROOM)
     sword = spawn_item(SWORD, pc)
-    for flag in ("invis", "evil", "bless", "magic", "glow", "hum"):
-        setattr(sword.flags, flag, True)
+    sword.extra_flags |= (
+        ExtraFlag.INVIS | ExtraFlag.EVIL | ExtraFlag.BLESS | ExtraFlag.MAGIC | ExtraFlag.GLOW | ExtraFlag.HUM
+    )
     for aff in (
         AffectFlag.DETECT_EVIL,
         AffectFlag.DETECT_GOOD,

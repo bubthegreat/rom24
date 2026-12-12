@@ -8,6 +8,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import state_checks
+from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -33,7 +34,7 @@ def spell_fireproof(ctx: api.SpellCtx) -> None:
     victim = ctx.target
     target = ctx.target_type
     obj = cast("Items", victim)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
-    if obj.flags.burn_proof:
+    if obj.extra_flags & ExtraFlag.BURN_PROOF:
         handler_game.act(
             "$p is already protected from burning.", ch, obj, None, merc.TO_CHAR
         )
@@ -45,7 +46,7 @@ def spell_fireproof(ctx: api.SpellCtx) -> None:
     af.duration = game_utils.number_fuzzy(game_utils.c_div(level, 4))
     af.location = merc.APPLY_NONE
     af.modifier = 0
-    af.bitvector = merc.ITEM_BURN_PROOF
+    af.bitvector = ExtraFlag.BURN_PROOF
 
     obj.affect_add(af)
 

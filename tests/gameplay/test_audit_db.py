@@ -20,11 +20,10 @@ from rom24 import (
     fight,
     game_utils,
     instance,
-    item_flags,
     merc,
     object_creator,
 )
-from rom24.flags import ActFlag, AffectFlag, CommFlag, ExitFlag, PlrFlag, RoomFlag
+from rom24.flags import ActFlag, AffectFlag, CommFlag, ExitFlag, ExtraFlag, PlrFlag, RoomFlag
 
 pytestmark = pytest.mark.usefixtures("booted_world")
 
@@ -56,7 +55,7 @@ def test_an_index_inventory_flag_is_the_flag_every_reader_checks():
     stock."""
     potion = object_creator.create_item(instance.item_templates[MISTY_POTION], 0)
     try:
-        assert potion.flags.inventory
+        assert potion.extra_flags & ExtraFlag.INVENTORY
     finally:
         _gone(potion)
 
@@ -81,14 +80,6 @@ def test_a_dead_mobs_inventory_flagged_object_is_destroyed(monkeypatch):
         assert potion.instance_id not in instance.items
     finally:
         _gone(potion, corpse, wraith)
-
-
-def test_an_object_saved_with_the_old_shop_name_reads_as_inventory():
-    """The reset stored ITEM_INVENTORY as "shop_inventory" before the names
-    were unified; an object saved then still loads with the flag."""
-    flags = item_flags.ItemFlags(iaf_data={"shop_inventory", "glow"})
-    assert flags.inventory
-    assert flags._item_attributes == {"inventory", "glow"}
 
 
 # --- The area data: what db2.c load_mobiles / load_objects and db.c

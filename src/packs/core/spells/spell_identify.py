@@ -21,44 +21,6 @@ if TYPE_CHECKING:
     from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
 
-# The port keeps an item's stock extra_flags and weapon value[4] bits as
-# flag names. Rebuild the stock bit vectors for the stock *_bit_name text.
-_EXTRA_BITS = (
-    ("glow", merc.ITEM_GLOW),
-    ("hum", merc.ITEM_HUM),
-    ("dark", merc.ITEM_DARK),
-    ("lock", merc.ITEM_LOCK),
-    ("evil", merc.ITEM_EVIL),
-    ("invis", merc.ITEM_INVIS),
-    ("magic", merc.ITEM_MAGIC),
-    ("no_drop", merc.ITEM_NODROP),
-    ("bless", merc.ITEM_BLESS),
-    ("anti_good", merc.ITEM_ANTI_GOOD),
-    ("anti_evil", merc.ITEM_ANTI_EVIL),
-    ("anti_neutral", merc.ITEM_ANTI_NEUTRAL),
-    ("no_remove", merc.ITEM_NOREMOVE),
-    ("inventory", merc.ITEM_INVENTORY),
-    ("no_purge", merc.ITEM_NOPURGE),
-    ("rot_death", merc.ITEM_ROT_DEATH),
-    ("vis_death", merc.ITEM_VIS_DEATH),
-    ("non_metal", merc.ITEM_NONMETAL),
-    ("no_locate", merc.ITEM_NOLOCATE),
-    ("melt_drop", merc.ITEM_MELT_DROP),
-    ("had_timer", merc.ITEM_HAD_TIMER),
-    ("sell_extract", merc.ITEM_SELL_EXTRACT),
-    ("burn_proof", merc.ITEM_BURN_PROOF),
-    ("no_uncurse", merc.ITEM_NOUNCURSE),
-)
-_WEAPON_BITS = (
-    ("flaming", merc.WEAPON_FLAMING),
-    ("frost", merc.WEAPON_FROST),
-    ("vampiric", merc.WEAPON_VAMPIRIC),
-    ("sharp", merc.WEAPON_SHARP),
-    ("vorpal", merc.WEAPON_VORPAL),
-    ("two_handed", merc.WEAPON_TWO_HANDS),
-    ("shocking", merc.WEAPON_SHOCKING),
-    ("poison", merc.WEAPON_POISON),
-)
 # Stock's weapon-type switch. The port stores the weapon class by name;
 # "staff" is stock's WEAPON_SPEAR (const.c weapon_table).
 _WEAPON_TYPES = {
@@ -73,14 +35,6 @@ _WEAPON_TYPES = {
     "whip": "whip",
     "polearm": "polearm",
 }
-
-
-def _bits(names: set[str], table: tuple[tuple[str, int], ...]) -> int:
-    bits = 0
-    for name, bit in table:
-        if name in names:
-            bits |= bit
-    return bits
 
 
 def _spell_name(value: int | str) -> str | None:
@@ -128,7 +82,6 @@ def spell_identify(ctx: api.SpellCtx) -> None:
     item = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if type(item) is int:
         item = instance.items[item]
-    extra = _bits(item.item_attributes | item.item_restrictions, _EXTRA_BITS)
     ch.send(
         "Object '%s' is type %s, extra flags %s.\n"
         "Weight is %d, value is %d, level is %d.\n"
@@ -136,7 +89,7 @@ def spell_identify(ctx: api.SpellCtx) -> None:
             # Stock magic.c 3234-3237: the object's name as typed.
             terminal.as_typed(item.name),
             item.item_type,
-            extra_bit_name(extra),
+            extra_bit_name(item.extra_flags),
             game_utils.c_div(item.weight, 10),
             item.cost,
             item.level,
@@ -187,9 +140,8 @@ def spell_identify(ctx: api.SpellCtx) -> None:
                     game_utils.c_div(cast("int", item.value[1]) + cast("int", item.value[2]), 2),  # a weapon (item type tested above): value[1] and value[2] are its dice numbers (only value[0], its class, is a name)
                 )
             )
-        weapon_flags = _bits(item.weapon_attributes, _WEAPON_BITS)
-        if weapon_flags:
-            ch.send("Weapons flags: %s\n" % weapon_bit_name(weapon_flags))
+        if item.weapon_flags:
+            ch.send("Weapons flags: %s\n" % weapon_bit_name(item.weapon_flags))
     elif item.item_type == merc.ITEM_ARMOR:
         ch.send(
             "Armor class is %d pierce, %d bash, %d slash, and %d vs. magic.\n"

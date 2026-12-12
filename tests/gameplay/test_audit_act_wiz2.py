@@ -24,7 +24,7 @@ from rom24 import (
     merc,
     settings,
 )
-from rom24.flags import CommFlag, RoomFlag, WizFlag
+from rom24.flags import CommFlag, ExtraFlag, RoomFlag, WeaponFlag, WearFlag, WizFlag
 
 ROOM = 3008  # The Defunct Reception: a notice and a letter, no mobs
 TEMPLE = 3001  # The Temple Of Mota: a plaque, three exits
@@ -417,8 +417,8 @@ def test_oset_values_use_the_stock_numbers(discord, booted_world):
     try:
         assert run(imm, "set obj osetsword v0 %d" % merc.WEAPON_DAGGER) == ""
         assert sword.value[0] == "dagger"
-        assert run(imm, "set obj osetsword v4 %d" % merc.WEAPON_FLAMING) == ""
-        assert sword.flags.flaming
+        assert run(imm, "set obj osetsword v4 %d" % WeaponFlag.FLAMING) == ""
+        assert sword.weapon_flags & WeaponFlag.FLAMING
         assert run(imm, "set obj osetpotion v1 %d" % _sn("bless")) == ""
         assert potion.value[1] == "bless"
         assert run(imm, "set obj osetpotion v2 -1") == ""
@@ -432,22 +432,20 @@ def test_oset_values_use_the_stock_numbers(discord, booted_world):
 
 def test_oset_extra_and_wear_set_the_flags(discord, booted_world):
     """act_wiz.c do_oset 3931-3941: "extra" sets obj->extra_flags and
-    "wear" sets obj->wear_flags to the number. The port set attributes
-    nothing reads; it keeps the flags as names in item.flags."""
+    "wear" sets obj->wear_flags to the number."""
     imm = make_pc(name="Osetflags", level=merc.MAX_LEVEL, room_vnum=ROOM)
     item = spawn_item(SWORD, imm)
     item.name = "osetflagthing"
     try:
-        assert run(imm, "set obj osetflagthing extra %d" % (merc.ITEM_GLOW | merc.ITEM_NODROP)) == ""
-        assert item.flags.glow and item.flags.no_drop
-        assert not item.flags.melt_drop
-        assert item.flags.take  # a wear flag: extra leaves it alone
-        assert run(imm, "set obj osetflagthing wear %d" % (merc.ITEM_TAKE | merc.ITEM_HOLD)) == ""
-        assert item.equips_to == {"held"}
-        assert item.flags.take
-        assert item.flags.glow  # an extra flag: wear leaves it alone
+        assert run(imm, "set obj osetflagthing extra %d" % (ExtraFlag.GLOW | ExtraFlag.NO_DROP)) == ""
+        assert item.extra_flags & ExtraFlag.GLOW and item.extra_flags & ExtraFlag.NO_DROP
+        assert not item.extra_flags & ExtraFlag.MELT_DROP
+        assert item.wear_flags & WearFlag.TAKE  # a wear flag: extra leaves it alone
+        assert run(imm, "set obj osetflagthing wear %d" % (WearFlag.TAKE | WearFlag.HOLD)) == ""
+        assert item.wear_flags == WearFlag.TAKE | WearFlag.HOLD
+        assert item.extra_flags & ExtraFlag.GLOW  # an extra flag: wear leaves it alone
         assert run(imm, "set obj osetflagthing wear 0") == ""
-        assert item.equips_to == set() and not item.flags.take
+        assert item.wear_flags == 0
         assert discord.drain() == []
     finally:
         _gone(imm, item)
@@ -473,14 +471,14 @@ def test_ostat_and_oset_treat_shop_stock_as_inventory(discord, booted_world):
     item = instance.items[keeper.inventory[0]]
     item.name = "osetshopthing"
     try:
-        assert item.vnum == SHOP_ITEM and item.flags.inventory
+        assert item.vnum == SHOP_ITEM and item.extra_flags & ExtraFlag.INVENTORY
         extra = [line for line in run(imm, "ostat osetshopthing").split("\n") if line.startswith("Extra bits: ")]
         assert "inventory" in extra[0].split(": ", 1)[1].split()
         assert run(imm, "set obj osetshopthing extra 0") == ""
-        assert not item.flags.inventory
+        assert not item.extra_flags & ExtraFlag.INVENTORY
         assert "Extra bits: none\n" in run(imm, "ostat osetshopthing")
-        assert run(imm, "set obj osetshopthing extra %d" % merc.ITEM_INVENTORY) == ""
-        assert item.flags.inventory
+        assert run(imm, "set obj osetshopthing extra %d" % ExtraFlag.INVENTORY) == ""
+        assert item.extra_flags & ExtraFlag.INVENTORY
         assert "Extra bits: inventory\n" in run(imm, "ostat osetshopthing")
         assert discord.drain() == []
     finally:
@@ -537,9 +535,8 @@ def test_ostat_prints_the_stock_lines_for_a_weapon(discord, booted_world):
     imm = make_pc(name="Ostatsword", level=merc.MAX_LEVEL, room_vnum=ROOM)
     item = spawn_item(SWORD, imm)
     item.name = "ostatblade"
-    item.item_attributes = {"take", "glow", "magic"}
-    item.item_restrictions = {"no_drop"}
-    item.weapon_attributes = {"flaming"}
+    item.extra_flags = ExtraFlag.GLOW | ExtraFlag.MAGIC | ExtraFlag.NO_DROP
+    item.weapon_flags = WeaponFlag.FLAMING
     try:
         imm.raw_equip(item, "main_hand")
         out = run(imm, "ostat ostatblade")
@@ -549,11 +546,11 @@ def test_ostat_prints_the_stock_lines_for_a_weapon(discord, booted_world):
             item.reset_num,
         )
         # The port's wear_bit_name keeps a leading space (Task 14's).
-        assert lines[4] == "Wear bits: %s" % merc.wear_bit_name(merc.ITEM_TAKE | merc.ITEM_WIELD)
+        assert lines[4] == "Wear bits: %s" % merc.wear_bit_name(WearFlag.TAKE | WearFlag.WIELD)
         assert lines[4].endswith(" take wield")
         assert lines[5] == "Extra bits: glow magic nodrop"
         assert lines[8] == "In room: 0  In object: (none)  Carried by: Ostatsword  Wear_loc: %d" % merc.WEAR_WIELD
-        assert lines[9] == "Values: 1 1 6 3 %d" % merc.WEAPON_FLAMING
+        assert lines[9] == "Values: 1 1 6 3 %d" % WeaponFlag.FLAMING
         assert lines[10] == "Weapon type is sword"
         assert lines[11] == "Damage is 1d6 (average 3)"
         assert lines[12] == "Damage noun is slash."

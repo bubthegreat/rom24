@@ -103,8 +103,8 @@ def do_ostat(ctx: api.CommandCtx) -> None:
     ch.send(
         "Wear bits: %s\nExtra bits: %s\n"
         % (
-            merc.wear_bit_name(handler_item.stock_wear_flags(obj)),
-            merc.extra_bit_name(handler_item.stock_extra_flags(obj)),
+            merc.wear_bit_name(obj.wear_flags),
+            merc.extra_bit_name(obj.extra_flags),
         )
     )
     ch.send(
@@ -188,11 +188,8 @@ def do_ostat(ctx: api.CommandCtx) -> None:
                 else "undefined"
             )
         )
-        # Stock reads the weapon flags from value[4]; the port keeps them,
-        # current, in item.flags.
-        weapon_flags = handler_item.stock_weapon_flags(obj)
-        if weapon_flags:
-            ch.send("Weapons flags: %s\n" % merc.weapon_bit_name(weapon_flags))
+        if obj.weapon_flags:
+            ch.send("Weapons flags: %s\n" % merc.weapon_bit_name(obj.weapon_flags))
     elif obj.item_type == merc.ITEM_ARMOR:
         ch.send(
             "Armor class is %d pierce, %d bash, %d slash, and %d vs. magic\n"

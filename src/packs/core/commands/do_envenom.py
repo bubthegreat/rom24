@@ -12,6 +12,7 @@ from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import api
 from rom24 import game_utils
+from rom24.flags import ExtraFlag, WeaponFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -34,7 +35,7 @@ def do_envenom(ctx: api.CommandCtx) -> None:
         ch.send("Are you crazy? You'd poison yourself!\n")
         return
     if item.item_type == merc.ITEM_FOOD or item.item_type == merc.ITEM_DRINK_CON:
-        if item.flags.bless or item.flags.burn_proof:
+        if item.extra_flags & ExtraFlag.BLESS or item.extra_flags & ExtraFlag.BURN_PROOF:
             handler_game.act("You fail to poison $p.", ch, item, None, merc.TO_CHAR)
             return
         if game_utils.number_percent() < skill:  # success!
@@ -60,14 +61,14 @@ def do_envenom(ctx: api.CommandCtx) -> None:
         return
     if item.item_type == merc.ITEM_WEAPON:
         if (
-            item.flags.flaming
-            or item.flags.frost
-            or item.flags.vampiric
-            or item.flags.sharp
-            or item.flags.vorpal
-            or item.flags.shocking
-            or item.flags.bless
-            or item.flags.burn_proof
+            item.weapon_flags & WeaponFlag.FLAMING
+            or item.weapon_flags & WeaponFlag.FROST
+            or item.weapon_flags & WeaponFlag.VAMPIRIC
+            or item.weapon_flags & WeaponFlag.SHARP
+            or item.weapon_flags & WeaponFlag.VORPAL
+            or item.weapon_flags & WeaponFlag.SHOCKING
+            or item.extra_flags & ExtraFlag.BLESS
+            or item.extra_flags & ExtraFlag.BURN_PROOF
         ):
             handler_game.act(
                 "You can't seem to envenom $p.", ch, item, None, merc.TO_CHAR
@@ -83,7 +84,7 @@ def do_envenom(ctx: api.CommandCtx) -> None:
         # WEAPON_POISON). The port keeps live weapon flags on item.flags
         # (a TO_WEAPON affect sets them there, and in value[4] too since
         # Task 14); item.flags is the copy every reader uses.
-        if item.flags.poison:
+        if item.weapon_flags & WeaponFlag.POISON:
             handler_game.act("$p is already envenomed.", ch, item, None, merc.TO_CHAR)
             return
         percent = game_utils.number_percent()
@@ -95,7 +96,7 @@ def do_envenom(ctx: api.CommandCtx) -> None:
             af.duration = game_utils.c_div(game_utils.c_div(ch.level, 2) * percent, 100)
             af.location = 0
             af.modifier = 0
-            af.bitvector = merc.WEAPON_POISON
+            af.bitvector = WeaponFlag.POISON
             item.affect_add(af)
 
             handler_game.act(

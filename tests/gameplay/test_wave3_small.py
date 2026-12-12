@@ -32,7 +32,7 @@ from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _type,
     new_login,
 )
-from rom24.flags import ActFlag, AffectFlag, OffFlag, PlrFlag, WizFlag
+from rom24.flags import ActFlag, AffectFlag, ExtraFlag, OffFlag, PlrFlag, WizFlag
 
 
 def test_say_spell_npc_caster_matches_mage_pc(discord, booted_world):
@@ -743,7 +743,7 @@ def test_get_item_list_skips_an_invisible_newer_match(discord, booted_world):
     pc = make_pc(name="Itemseer", room_vnum=merc.ROOM_VNUM_SCHOOL)
     visible = spawn_item(LONGSWORD, room)
     invisible = spawn_item(LONGSWORD, room)
-    invisible.flags.invis = True
+    invisible.extra_flags |= ExtraFlag.INVIS
 
     found = pc.get_item_list("sword", room.items)
     assert found is visible, found
@@ -763,7 +763,7 @@ def test_get_item_world_skips_an_invisible_newer_match(discord, booted_world):
     # own pair is the only possible match.
     invisible = spawn_item(LONGSWORD, other_room)  # older: lower id
     invisible.name = "zqxcv sword"
-    invisible.flags.invis = True
+    invisible.extra_flags |= ExtraFlag.INVIS
     visible = spawn_item(LONGSWORD, other_room)  # newer: higher id
     visible.name = "zqxcv sword"
 

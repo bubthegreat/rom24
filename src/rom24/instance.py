@@ -211,6 +211,9 @@ def from_json(data: Any) -> Any:  # noqa: ANN401 the JSON codec: json.load's obj
     if flags.SAVED_KEY in data:
         return flags.from_saved(data)
 
+    if flags.ITEM_KEY in data:
+        return flags.item_from_saved(data)
+
     # In the case of an OrderedDict(), we just pass the data to the class.
     if "__type__/OrderedDict" in data:
         return OrderedDict(data["__type__/OrderedDict"])

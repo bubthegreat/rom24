@@ -22,21 +22,11 @@ from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
-    from typing import Protocol
 
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
     from rom24.world_classes import ExtraDescrData
-
-    class _FlagSets(Protocol):
-        """The named-flag sets item_flags_from_bits fills (handler_item
-        builds one as a types.SimpleNamespace)."""
-
-        attributes: set[str]
-        restrictions: set[str]
-        weapon: set[str]
-        slots: set[str]
 
 
 def read_word(pstr: str | None, to_lower: bool = True) -> tuple[str, str]:
@@ -115,114 +105,6 @@ def read_int(pstr: str | None) -> tuple[str, int] | tuple[None, None]:
         pstr = pstr[len(number) + 1 :]
         number = int(number) * -1
         return pstr, number
-
-
-def item_flags_from_bits(bits: int, out_data: _FlagSets, in_type: str = "wear flags") -> None:
-    if not out_data or not bits or not in_type:
-        return None
-    if bits == 0:
-        return None
-    if "wear flags" in in_type:
-        if bits & merc.ITEM_TAKE:
-            out_data.attributes.update({"take"})
-        if bits & merc.ITEM_WEAR_FINGER:
-            out_data.slots.update({"left_finger", "right_finger"})
-        if bits & merc.ITEM_WEAR_NECK:
-            out_data.slots.update({"neck", "collar"})
-        if bits & merc.ITEM_WEAR_BODY:
-            out_data.slots.update({"body"})
-        if bits & merc.ITEM_WEAR_HEAD:
-            out_data.slots.update({"head"})
-        if bits & merc.ITEM_WEAR_LEGS:
-            out_data.slots.update({"legs"})
-        if bits & merc.ITEM_WEAR_FEET:
-            out_data.slots.update({"feet"})
-        if bits & merc.ITEM_WEAR_HANDS:
-            out_data.slots.update({"hands"})
-        if bits & merc.ITEM_WEAR_ARMS:
-            out_data.slots.update({"arms"})
-        if bits & merc.ITEM_WEAR_SHIELD:
-            out_data.slots.update({"off_hand"})
-        if bits & merc.ITEM_WEAR_ABOUT:
-            out_data.slots.update({"about_body"})
-        if bits & merc.ITEM_WEAR_WAIST:
-            out_data.slots.update({"waist"})
-        if bits & merc.ITEM_WEAR_WRIST:
-            out_data.slots.update({"left_wrist", "right_wrist"})
-        if bits & merc.ITEM_WIELD:
-            out_data.slots.update({"main_hand"})
-        if bits & merc.ITEM_HOLD:
-            out_data.slots.update({"held"})
-        if bits & merc.ITEM_NO_SAC:
-            out_data.restrictions.update({"no_sac"})
-        if bits & merc.ITEM_WEAR_FLOAT:
-            out_data.slots.update({"float"})
-    if "extra flags" in in_type:
-        if bits & merc.ITEM_GLOW:
-            out_data.attributes.update({"glow"})
-        if bits & merc.ITEM_HUM:
-            out_data.attributes.update({"hum"})
-        if bits & merc.ITEM_DARK:
-            out_data.attributes.update({"dark"})
-        if bits & merc.ITEM_LOCK:
-            out_data.attributes.update({"lock"})
-        if bits & merc.ITEM_EVIL:
-            out_data.attributes.update({"evil"})
-        if bits & merc.ITEM_INVIS:
-            out_data.attributes.update({"invis"})
-        if bits & merc.ITEM_MAGIC:
-            out_data.attributes.update({"magic"})
-        if bits & merc.ITEM_NODROP:
-            out_data.restrictions.update({"no_drop"})
-        if bits & merc.ITEM_BLESS:
-            out_data.attributes.update({"bless"})
-        if bits & merc.ITEM_ANTI_GOOD:
-            out_data.restrictions.update({"anti_good"})
-        if bits & merc.ITEM_ANTI_EVIL:
-            out_data.restrictions.update({"anti_evil"})
-        if bits & merc.ITEM_ANTI_NEUTRAL:
-            out_data.restrictions.update({"anti_neutral"})
-        if bits & merc.ITEM_NOREMOVE:
-            out_data.restrictions.update({"no_remove"})
-        if bits & merc.ITEM_INVENTORY:
-            out_data.attributes.update({"inventory"})
-        if bits & merc.ITEM_NOPURGE:
-            out_data.restrictions.update({"no_purge"})
-        if bits & merc.ITEM_ROT_DEATH:
-            out_data.attributes.update({"rot_death"})
-        if bits & merc.ITEM_VIS_DEATH:
-            out_data.attributes.update({"vis_death"})
-        if bits & merc.ITEM_NONMETAL:
-            out_data.attributes.update({"non_metal"})
-        if bits & merc.ITEM_NOLOCATE:
-            out_data.restrictions.update({"no_locate"})
-        if bits & merc.ITEM_MELT_DROP:
-            out_data.attributes.update({"melt_drop"})
-        if bits & merc.ITEM_HAD_TIMER:
-            out_data.attributes.update({"had_timer"})
-        if bits & merc.ITEM_SELL_EXTRACT:
-            out_data.attributes.update({"sell_extract"})
-        if bits & merc.ITEM_BURN_PROOF:
-            out_data.attributes.update({"burn_proof"})
-        if bits & merc.ITEM_NOUNCURSE:
-            out_data.restrictions.update({"no_uncurse"})
-    if "weapon flags" in in_type:
-        if bits & merc.WEAPON_FLAMING:
-            out_data.weapon.update({"flaming"})
-        if bits & merc.WEAPON_FROST:
-            out_data.weapon.update({"frost"})
-        if bits & merc.WEAPON_VAMPIRIC:
-            out_data.weapon.update({"vampiric"})
-        if bits & merc.WEAPON_SHARP:
-            out_data.weapon.update({"sharp"})
-        if bits & merc.WEAPON_VORPAL:
-            out_data.weapon.update({"vorpal"})
-        if bits & merc.WEAPON_TWO_HANDS:
-            out_data.weapon.update({"two_handed"})
-        if bits & merc.WEAPON_SHOCKING:
-            out_data.weapon.update({"shocking"})
-        if bits & merc.WEAPON_POISON:
-            out_data.weapon.update({"poison"})
 
 
 def find_location(ch: Living, arg: str) -> Room | None:

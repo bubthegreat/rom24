@@ -1,25 +1,11 @@
-"""The two runtime changes wave 7 Task 10 made in handler_item.py.
+"""Items.load with ``fresh_id``.
 
-Typing handler_item changed two things that typing_ast_diff reports. Each
-keeps the old behavior; these tests pin it (they pass on the code before
-the change too).
-
-1. ``ItemValue`` names its element type in its base,
-   ``collections.abc.Sequence["int | str"]``. At run time the subscript is
-   a GenericAlias whose ``__mro_entries__`` gives the plain Sequence ABC,
-   so the bases, the MRO and the slots are as before.
-
-2. ``Items.load`` with ``fresh_id`` makes the fresh copy inside the branch
-   that reads the file (it was a second ``if fresh:`` after the ``with``,
-   which ty cannot match with the first). The steps and their order are
-   the same: read the raw JSON, give the object a new id and no holder,
-   record the copy, then decode it. Only the file is still open while the
-   copy is made. Stock has no ids: fread_obj (save.c 1375) makes a new
+It reads the raw JSON, gives the object a new id and no holder, records the
+copy, then decodes it. Stock has no ids: fread_obj (save.c 1375) makes a new
    object for every one a pfile holds (wave-5 ruling "an object id held by
    two pfiles becomes two objects").
 """
 
-import collections.abc
 import json
 import os
 
@@ -32,35 +18,6 @@ pytestmark = pytest.mark.usefixtures("booted_world")
 
 BAG = 3032  # a container (Midgaard's general store bag)
 SWORD = 3021  # a sword (as tests/gameplay/test_wave5_pfile_ids.py)
-
-
-def test_item_value_keeps_the_plain_sequence_base():
-    cls = handler_item.ItemValue
-    assert cls.__bases__ == (collections.abc.Sequence,)
-    assert cls.__mro__ == (
-        cls,
-        collections.abc.Sequence,
-        collections.abc.Reversible,
-        collections.abc.Collection,
-        collections.abc.Sized,
-        collections.abc.Iterable,
-        collections.abc.Container,
-        object,
-    )
-    assert cls.__slots__ == ("_item",)
-
-
-def test_item_value_is_still_a_slotted_sequence_view():
-    pc = make_pc(name="Valview", level=10)
-    sword = spawn_item(SWORD, pc)
-    try:
-        view = sword.value
-        assert isinstance(view, collections.abc.Sequence)
-        assert not hasattr(view, "__dict__")
-        assert list(view) == list(sword._value[:4]) + [handler_item.stock_weapon_flags(sword)]
-        assert view[1:3] == sword._value[1:3]
-    finally:
-        pc.extract(True)
 
 
 def test_a_fresh_load_records_the_copy_of_a_bag_and_of_its_content():

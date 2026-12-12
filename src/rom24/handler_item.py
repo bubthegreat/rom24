@@ -1,15 +1,12 @@
 """All item handlers we could ever need."""
 
 from __future__ import annotations
-
-import collections.abc
 import json
 import os
 import copy
 import hashlib
 import time
 import logging
-import types
 from typing import TYPE_CHECKING, Any, Self, cast, overload, override
 
 logger = logging.getLogger(__name__)
@@ -28,12 +25,12 @@ from rom24 import object_creator
 from rom24 import merc
 from rom24.miniboa import terminal
 from rom24 import state_checks
-from rom24 import item_flags
-from rom24.flags import AffectFlag, PlrFlag
+from rom24 import flags
+from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WeaponFlag, WearFlag
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence
-    from typing import Protocol, TypeVar
+    from typing import TypeVar
 
     from rom24.handler_room import Room
     from rom24.living import Living
@@ -42,35 +39,6 @@ if TYPE_CHECKING:
     # An extra-description entry: an ExtraDescrData, or what a caller's own
     # key and text read (tools/pfile_scan.py passes a pfile's raw dicts).
     _Entry = TypeVar("_Entry")
-
-    class _Flagged(Protocol):
-        """What has an ItemFlags: an object, or _index_flags' stand-in."""
-
-        flags: item_flags.ItemFlags
-
-# Equip "Flags":
-# Keyword: internal identifier
-# Value: String Representation
-
-item_attribute_strings = {
-    "magic": "Magic",
-    "glow": "Glowing",
-    "hum": "Humming",
-    "dark": "Dark",
-    "lock": "Lock",
-    "evil": "Evil",
-    "invis": "Invisible",
-    "bless": "Bless",
-    "non_metal": "Non Metal",
-    "had_timer": "Had Timer",
-    "burn_proof": "Burn Proof",
-    "melt_drop": "Melt Drop",
-    "rot_death": "Rot Death",
-    "vis_death": "Vis Death",
-    "inventory": "Inventory",
-    "sell_extract": "Sell Extract",
-    "take": "Take",
-}
 
 def saved_affect(paf: handler_game.AFFECT_DATA) -> bool:
     """Stock save.c writes an affect only when `0 <= paf->type < MAX_SKILL`
@@ -82,104 +50,6 @@ def saved_affect(paf: handler_game.AFFECT_DATA) -> bool:
     if isinstance(paf.type, int):
         return paf.type >= 0
     return paf.type in const.skill_table
-
-
-class ItemValue(collections.abc.Sequence["int | str"]):
-    """An object's value[0..4] (stock obj->value), a view of its own list.
-
-    Stock keeps a weapon's flags in value[4] (merc.h IS_WEAPON_STAT reads
-    them there; handler.c affect_to_obj 1137-1140 and affect_remove_obj
-    1218-1221 set and clear them there). The port keeps them as names in
-    item.flags, which fight.py and every other reader use. So for a
-    weapon, value[4] reads those names as stock's bits, and a write to it
-    sets the names (wave-4 backlog item 5): the two can never disagree.
-    Every other index, and every index of another item type, is a plain
-    list entry."""
-
-    __slots__ = ("_item",)
-    _item: Items
-
-    def __init__(self, item: Items) -> None:
-        self._item = item
-
-    def _weapon_flags_at(self, index: int) -> bool:
-        if self._item.item_type != merc.ITEM_WEAPON:
-            return False
-        raw = self._item._value
-        return (index + len(raw) if index < 0 else index) == 4 and len(raw) == 5
-
-    @override
-    def __len__(self) -> int:
-        return len(self._item._value)
-
-    if TYPE_CHECKING:
-
-        @overload
-        def __getitem__(self, index: int) -> int | str: ...
-        @overload
-        def __getitem__(self, index: slice) -> list[int | str]: ...
-
-    @override
-    def __getitem__(self, index: int | slice) -> int | str | list[int | str]:
-        if isinstance(index, slice):
-            return [self[i] for i in range(*index.indices(len(self)))]
-        if self._weapon_flags_at(index):
-            return stock_weapon_flags(self._item)
-        return self._item._value[index]
-
-    if TYPE_CHECKING:
-
-        @overload
-        def __setitem__(self, index: int, value: int | str) -> None: ...
-        @overload
-        def __setitem__(self, index: slice, value: Iterable[int | str]) -> None: ...
-
-    def __setitem__(self, index: int | slice, value: int | str | Iterable[int | str]) -> None:
-        if isinstance(index, slice):
-            positions = range(*index.indices(len(self)))
-            # A slice takes an iterable of values (the overloads above).
-            values = list(cast("Iterable[int | str]", value))
-            if len(values) != len(positions):
-                raise ValueError("an object's value list keeps its length")
-            for i, item_value in zip(positions, values):
-                self[i] = item_value
-            return
-        if self._weapon_flags_at(index):
-            _apply_weapon_flags(self._item.flags, value)
-        # An index takes one value (the overloads above).
-        self._item._value[index] = cast("int | str", value)
-
-    @override
-    def __iter__(self) -> collections.abc.Iterator[int | str]:
-        return (self[i] for i in range(len(self)))
-
-    @override
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, ItemValue):
-            other = list(other)
-        if isinstance(other, list):
-            return list(self) == other
-        return NotImplemented
-
-    __hash__ = None
-
-    @override
-    def __repr__(self) -> str:
-        return repr(list(self))
-
-    def copy(self) -> list[int | str]:
-        return list(self)
-
-    def __copy__(self) -> list[int | str]:
-        return list(self)
-
-    def __deepcopy__(self, memo: dict[int, object]) -> list[int | str]:
-        return copy.deepcopy(list(self), memo)
-
-    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> list[int | str] | list[object]:
-        if outer_encoder is None:
-            return list(self)
-        return [outer_encoder(v) for v in self]
 
 
 def _ed_keyword(ed: ExtraDescrData) -> str:
@@ -247,41 +117,12 @@ def index_copy_unknown(own: Sequence[object], tail: Sequence[object], index_entr
 
 
 _ITEM_KEY = "__class__/" + __name__ + ".Items"
-# Stock save.c fwrite_obj 433-467 writes Name, ShD, Desc, Ityp, Wt, Lev and
-# Val only when they differ from the index. (ExtF and WeaF, the other two,
-# are in the port's "flags": see _drop_index_fields.)
-_INDEX_FIELDS = ("name", "short_descr", "description", "item_type", "weight", "level", "value")
-
-
-def _same_flags(one: item_flags.ItemFlags, other: item_flags.ItemFlags) -> bool:
-    return (
-        one._equips_to == other._equips_to
-        and one._item_attributes == other._item_attributes
-        and one._item_restrictions == other._item_restrictions
-        and one._weapon_attributes == other._weapon_attributes
-    )
-
-
-def _index_flags(
-    template: Items,
-    item_type: str | int,
-    extra_bits: int | None,
-    wear_bits: int | None,
-    value: Sequence[int | str] | None,
-) -> item_flags.ItemFlags:
-    """The flags stock fread_obj ends with: create_object's copy of the
-    index's extra_flags, wear_flags and (a weapon's) value[4] (db.c
-    1853-1859), then ExtF, WeaF and Val when the pfile wrote them (save.c
-    1478, 1649, 1622-1630). None is a field not written."""
-    flags = copy.deepcopy(template.flags)
-    holder = types.SimpleNamespace(flags=flags)
-    if extra_bits is not None:
-        set_stock_extra_flags(holder, extra_bits)
-    if wear_bits is not None:
-        set_stock_wear_flags(holder, wear_bits)
-    if value is not None and item_type == merc.ITEM_WEAPON and len(value) == 5:
-        _apply_weapon_flags(flags, value[4])
-    return flags
+# Stock save.c fwrite_obj 433-467 writes Name, ShD, Desc, ExtF, WeaF, Ityp,
+# Wt, Lev and Val only when they differ from the index. A weapon's flags are
+# its value[4], so they go with Val.
+_INDEX_FIELDS = (
+    "name", "short_descr", "description", "extra_flags", "wear_flags", "item_type", "weight", "level", "value",
+)
 
 
 def _drop_index_fields(item: Items, fields: dict[str, object]) -> None:
@@ -295,39 +136,19 @@ def _drop_index_fields(item: Items, fields: dict[str, object]) -> None:
     LIGHT's 999, a JUKEBOX and an old-format index (the port's areas have
     none): there stock always writes the field, and reads back the same.
 
-    The port keeps extra_flags, wear_flags and a weapon's value[4] as
-    names, in one "flags" key. Each of ExtF and WeaF that differs is
-    written as stock's bits ("extra_flags", "wear_flags"), and a weapon's
-    flags go with "value" (its value[4]). "flags" is kept only when those
-    cannot rebuild the object's own names from the index, so no name is
-    ever lost."""
+    The whole "flags" key (Items.to_json) is for an area file. A pfile
+    holds ExtF and WeaF as stock's numbers."""
     template = instance.item_templates.get(item.vnum)
     if template is None:
         return
     fresh = object_creator.index_fields(template)
+    fields.pop("flags", None)
     for key in _INDEX_FIELDS:
-        mine = list(item.value) if key == "value" else getattr(item, key)
+        mine = getattr(item, key)
+        if key in ("extra_flags", "wear_flags"):
+            fields[key] = int(mine)
         if key in fields and mine == fresh[key]:
             del fields[key]
-    extra_bits = stock_extra_flags(item)
-    if extra_bits == stock_extra_flags(template):
-        extra_bits = None
-    wear_bits = stock_wear_flags(item)
-    if wear_bits == stock_wear_flags(template):
-        wear_bits = None
-    rebuilt = _index_flags(
-        template,
-        item.item_type,
-        extra_bits,
-        wear_bits,
-        list(item.value) if "value" in fields else None,
-    )
-    if "flags" in fields and _same_flags(rebuilt, item.flags):
-        del fields["flags"]
-        if extra_bits is not None:
-            fields["extra_flags"] = extra_bits
-        if wear_bits is not None:
-            fields["wear_flags"] = wear_bits
     # fwrite_obj writes only obj->extra_descr (520-524); look reads the
     # index's live (act_info.c 1121 and 1130, 1153 and 1161). Write the own
     # head only, and mark it, so the load adds the index's list as it is
@@ -384,9 +205,10 @@ class Items(
     condition: int
     timer: int
     # Stock value[0..4]: numbers, and the port's names (a weapon's class, a
-    # spell, a liquid). Read it through value (ItemValue).
-    _value: list[int | str]
-    flags: item_flags.ItemFlags
+    # spell, a liquid). A weapon's value[4] is its flags (weapon_flags).
+    value: list[int | str]
+    extra_flags: ExtraFlag
+    wear_flags: WearFlag
     _last_saved: float | None  # time.time() of the last save
     _md5: str | None  # the md5 of the last saved JSON
 
@@ -408,14 +230,22 @@ class Items(
         self.level = 0
         self.condition = 0
         self.timer = 0
-        self._value = [0] * 5
-        self.flags = item_flags.ItemFlags()
+        self.value = [0] * 5
+        self.extra_flags = ExtraFlag(0)
+        self.wear_flags = WearFlag(0)
         if kwargs:
-            # A saved "value" is the list as it was; it never rewrites the
-            # flags it was saved with (see the value setter below).
-            if "value" in kwargs:
-                kwargs["_value"] = list(kwargs.pop("value"))
+            # The "flags" key: instance.from_json makes it a flags.ItemFlags.
+            saved = cast("flags.ItemFlags | None", kwargs.pop("flags", None))
+            if saved is not None:
+                self.extra_flags, self.wear_flags = saved.extra, saved.wear
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
+            # A file holds these as numbers when the name sets cannot.
+            self.extra_flags = ExtraFlag(self.extra_flags)
+            self.wear_flags = WearFlag(self.wear_flags)
+            if saved is not None:
+                # In an old pfile a weapon's value[4] can be stale: the
+                # names are right.
+                self.weapon_flags = WeaponFlag(self.weapon_flags & ~flags.core(self.weapon_flags) | saved.weapon)
         if template:
             [setattr(self, k, copy.deepcopy(v)) for k, v in template.__dict__.items()]
             self.instancer()
@@ -464,17 +294,16 @@ class Items(
             )
 
     @property
-    def value(self) -> ItemValue:
-        """Stock obj->value[0..4]: a list-like view (ItemValue) in which a
-        weapon's value[4] is its flags (wave-4 backlog item 5)."""
-        return ItemValue(self)
+    def weapon_flags(self) -> WeaponFlag:
+        """Stock keeps a weapon's flags in value[4] (merc.h IS_WEAPON_STAT).
+        Any other object has none."""
+        bits = self.value[4] if self.item_type == merc.ITEM_WEAPON else 0
+        return WeaponFlag(bits if isinstance(bits, int) else 0)
 
-    @value.setter
-    def value(self, values: Iterable[int | str]) -> None:
-        """`obj->value[0..4] = ...`: a weapon's value[4] sets its flags."""
-        self._value = list(values)
-        if self.item_type == merc.ITEM_WEAPON and len(self._value) == 5:
-            _apply_weapon_flags(self.flags, self._value[4])
+    @weapon_flags.setter
+    def weapon_flags(self, bits: int) -> None:
+        if self.item_type == merc.ITEM_WEAPON:
+            self.value[4] = int(bits)
 
     # Equipped/Equips To
     @property
@@ -490,95 +319,6 @@ class Items(
                     return k
         else:
             return None
-
-    @property
-    def equips_to(self) -> set[str]:
-        """
-        Equips To getter
-
-        :return: equips_to set, current slot list it can equip to
-        :rtype: set
-        """
-        return self.flags._equips_to
-
-    @equips_to.setter
-    # Default of the equippable flag is True, because the
-    # caller will either want to set or clear that status.
-    def equips_to(self, slots: Iterable[str]) -> None:
-        """
-        Clear, and re-set wear slot(s)
-
-        :param slots: iterable
-        """
-        if self.flags._equips_to:
-            self.flags._equips_to.clear()
-        self.flags._equips_to |= set(slots)
-
-    # Item Attributes
-    @property
-    def item_attributes(self) -> set[str]:
-        # Item Attribute getter
-        """
-        return the item_attributes set
-
-        :return: :rtype: set
-        """
-        return self.flags._item_attributes
-
-    @item_attributes.setter
-    def item_attributes(self, attr_set: Iterable[str]) -> None:
-        """
-        Clear and re-set the attribute set.
-
-        :param attr_set:
-        :raise TypeError:
-        """
-        if self.flags._item_attributes:
-            self.flags._item_attributes.clear()
-        self.flags._item_attributes |= set(attr_set)
-
-    # Restrictions
-    @property
-    def item_restrictions(self) -> set[str]:
-        # Item Restrictions getter
-        """
-        return item_restriction flags as set
-
-        :return: :rtype: set
-        """
-        return self.flags._item_restrictions
-
-    @item_restrictions.setter
-    def item_restrictions(self, restrictions: Iterable[str]) -> None:
-        """
-        clear and re-set the restriction set
-
-        :param restrictions: input flags
-        """
-        if self.flags._item_restrictions:
-            self.flags._item_restrictions.clear()
-        self.flags._item_restrictions |= set(restrictions)
-
-    # Weapons
-    @property
-    def weapon_attributes(self) -> set[str]:
-        """
-        return weapon_attributes flags as set
-
-        :return: :rtype: set
-        """
-        return self.flags._weapon_attributes
-
-    @weapon_attributes.setter
-    def weapon_attributes(self, weap_attr: Iterable[str]) -> None:
-        """
-        Clear and re-set weapon_attribute flags
-
-        :param weap_attr: input data
-        """
-        if self.flags._weapon_attributes:
-            self.flags._weapon_attributes.clear()
-        self.flags._weapon_attributes |= set(weap_attr)
 
     def _carrier_and_container(self) -> tuple[Living, Items] | tuple[None, None]:
         """Stock obj_to_obj / obj_from_obj walk `for (; obj_to != NULL;
@@ -708,17 +448,6 @@ class Items(
                 af_new.modifier = paf.modifier
                 af_new.bitvector = paf.bitvector
 
-    # given a bitvector of extra/weapon flags, apply or clear the matching
-    # named flags on self.flags (mirrors stock's SET_BIT/REMOVE_BIT on
-    # obj->extra_flags / obj->value[4], but the port stores flags as names).
-    def _set_bitvector_flags(self, bitvector: int, in_type: str, want_set: bool) -> None:
-        out_data = types.SimpleNamespace(
-            attributes=set(), restrictions=set(), weapon=set(), slots=set()
-        )
-        game_utils.item_flags_from_bits(bitvector, out_data, in_type)
-        for flag_name in out_data.attributes | out_data.restrictions | out_data.weapon:
-            setattr(self.flags, flag_name, want_set)
-
     # give an affect to an object */
 
     def affect_add(self, paf: handler_game.AFFECT_DATA) -> None:
@@ -736,13 +465,9 @@ class Items(
         # apply any affect vectors to the object's extra_flags
         if paf.bitvector:
             if paf.where == merc.TO_OBJECT:
-                self._set_bitvector_flags(paf.bitvector, "extra flags", True)
+                self.extra_flags |= paf.bitvector
             elif paf.where == merc.TO_WEAPON:
-                if self.item_type == merc.ITEM_WEAPON:
-                    # Stock handler.c affect_to_obj 1137-1140:
-                    # SET_BIT(obj->value[4], paf->bitvector). A weapon's
-                    # value[4] is a view of these flags (ItemValue).
-                    self._set_bitvector_flags(paf.bitvector, "weapon flags", True)
+                self.weapon_flags |= paf.bitvector
 
     def affect_remove(self, paf: handler_game.AFFECT_DATA) -> None:
         if not self.affected:
@@ -761,13 +486,9 @@ class Items(
         # remove flags from the object if needed */
         if paf.bitvector:
             if paf.where == merc.TO_OBJECT:
-                self._set_bitvector_flags(paf.bitvector, "extra flags", False)
+                self.extra_flags &= ~paf.bitvector
             elif paf.where == merc.TO_WEAPON:
-                if self.item_type == merc.ITEM_WEAPON:
-                    # Stock handler.c affect_remove_obj 1218-1221:
-                    # REMOVE_BIT(obj->value[4], paf->bitvector). A weapon's
-                    # value[4] is a view of these flags (ItemValue).
-                    self._set_bitvector_flags(paf.bitvector, "weapon flags", False)
+                self.weapon_flags &= ~paf.bitvector
 
         if paf not in self.affected:
             print("BUG: Affect_remove_object: cannot find paf.")
@@ -821,13 +542,20 @@ class Items(
                 continue
             elif str(k) in ("_last_saved", "_md5"):
                 continue
-            elif k == "_value":
-                # Saved as "value", with a weapon's value[4] read from its
-                # flags (ItemValue).
+            elif k == "value":
                 # Flags in it (a portal's, a container's) are plain numbers.
                 tmp_dict["value"] = [int(v) if isinstance(v, int) else v for v in self.value]
+            elif k in ("extra_flags", "wear_flags"):
+                # The name sets below hold the core flags. A pack's flag is
+                # kept as a number, which no name table needs to read.
+                if flags.core(v) != v:
+                    tmp_dict[k] = int(v)
             else:
                 tmp_dict[k] = v
+        tmp_dict["flags"] = flags.saved_item(
+            flags.ItemFlags(self.extra_flags, self.wear_flags, self.weapon_flags),
+            light=self.item_type == merc.ITEM_LIGHT,
+        )
 
         cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
         return {cls_name: outer_encoder(tmp_dict)}
@@ -1119,24 +847,13 @@ class Items(
             self.instance_destructor()
             raise ValueError("Fread_obj: bad vnum %d." % self.vnum)
         ed_own_only = self.__dict__.pop("ed_own_only", False)
-        extra_bits = self.__dict__.pop("extra_flags", None)
-        wear_bits = self.__dict__.pop("wear_flags", None)
         if saved_keys is not None:
+            if "flags" in saved_keys:  # the name sets: both flag words
+                saved_keys = saved_keys | {"extra_flags", "wear_flags"}
             fresh = object_creator.index_fields(template)
             for key in _INDEX_FIELDS:
                 if key not in saved_keys:
-                    if key == "value":
-                        self._value = list(fresh["value"])
-                    else:
-                        setattr(self, key, fresh[key])
-            if "flags" not in saved_keys:
-                self.flags = _index_flags(
-                    template,
-                    self.item_type,
-                    extra_bits,
-                    wear_bits,
-                    self._value if "value" in saved_keys else None,
-                )
+                    setattr(self, key, fresh[key])
         self.owner = ""
         self.material = template.material
         if self.condition == template.condition:
@@ -1293,7 +1010,7 @@ def holder_name(item: Items) -> str:
 
 def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
     # variables for AUTOSPLIT
-    if not item.flags.take:
+    if not item.wear_flags & WearFlag.TAKE:
         ch.send("You can't take that.\n")
         return
     if ch.carry_number + item.get_number() > ch.can_carry_n():
@@ -1342,13 +1059,13 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
         # gave the object its timer unless it already had one (HAD_TIMER).
         elif (
             this_container.vnum == merc.OBJ_VNUM_PIT
-            and not this_container.flags.take
-            and not item.flags.had_timer
+            and not this_container.wear_flags & WearFlag.TAKE
+            and not item.extra_flags & ExtraFlag.HAD_TIMER
         ):
             item.timer = 0
         handler_game.act("You get $p from $P.", ch, item, this_container, merc.TO_CHAR)
         handler_game.act("$n gets $p from $P.", ch, item, this_container, merc.TO_ROOM)
-        item.flags.had_timer = False
+        item.extra_flags &= ~ExtraFlag.HAD_TIMER
         this_container.get(item)
     # Get a normal thing.
     else:
@@ -1399,71 +1116,12 @@ def item_check(ch: Living, obj: Items) -> bool:
 
 
 # --- Stock numbers for the port's named item data ---------------------------
-# Stock keeps an object's extra_flags and wear_flags, and a weapon's flags
-# (value[4]), as bit vectors, and every value[] as a number. The port keeps
-# the flags as names in item.flags, and some values as names: a weapon's
-# class (value[0]), the spells of a scroll, potion or pill (value[1..4]) and
-# of a wand or staff (value[3]), and the liquid of a drink container or
-# fountain (value[2]). act_wiz.c do_ostat prints stock's numbers and do_oset
-# takes them; these helpers convert both ways.
+# Stock keeps every value[] as a number. The port keeps some as names: a
+# weapon's class (value[0]), the spells of a scroll, potion or pill
+# (value[1..4]) and of a wand or staff (value[3]), and the liquid of a drink
+# container or fountain (value[2]). act_wiz.c do_ostat prints stock's numbers
+# and do_oset takes them; these helpers convert both ways.
 
-_EXTRA_FLAG_NAMES = (
-    ("glow", merc.ITEM_GLOW),
-    ("hum", merc.ITEM_HUM),
-    ("dark", merc.ITEM_DARK),
-    ("lock", merc.ITEM_LOCK),
-    ("evil", merc.ITEM_EVIL),
-    ("invis", merc.ITEM_INVIS),
-    ("magic", merc.ITEM_MAGIC),
-    ("no_drop", merc.ITEM_NODROP),
-    ("bless", merc.ITEM_BLESS),
-    ("anti_good", merc.ITEM_ANTI_GOOD),
-    ("anti_evil", merc.ITEM_ANTI_EVIL),
-    ("anti_neutral", merc.ITEM_ANTI_NEUTRAL),
-    ("no_remove", merc.ITEM_NOREMOVE),
-    ("inventory", merc.ITEM_INVENTORY),
-    ("no_purge", merc.ITEM_NOPURGE),
-    ("rot_death", merc.ITEM_ROT_DEATH),
-    ("vis_death", merc.ITEM_VIS_DEATH),
-    ("non_metal", merc.ITEM_NONMETAL),
-    ("no_locate", merc.ITEM_NOLOCATE),
-    ("melt_drop", merc.ITEM_MELT_DROP),
-    ("had_timer", merc.ITEM_HAD_TIMER),
-    ("sell_extract", merc.ITEM_SELL_EXTRACT),
-    ("burn_proof", merc.ITEM_BURN_PROOF),
-    ("no_uncurse", merc.ITEM_NOUNCURSE),
-)
-# Each stock wear bit and the port slots it opens (game_utils
-# item_flags_from_bits). ITEM_TAKE is the "take" attribute and ITEM_NO_SAC
-# the "no_sac" restriction. The port's "light" slot comes from the item
-# type (stock wears a light in WEAR_LIGHT by type), not from a wear bit.
-_WEAR_FLAG_SLOTS = (
-    (merc.ITEM_WEAR_FINGER, ("left_finger", "right_finger")),
-    (merc.ITEM_WEAR_NECK, ("neck", "collar")),
-    (merc.ITEM_WEAR_BODY, ("body",)),
-    (merc.ITEM_WEAR_HEAD, ("head",)),
-    (merc.ITEM_WEAR_LEGS, ("legs",)),
-    (merc.ITEM_WEAR_FEET, ("feet",)),
-    (merc.ITEM_WEAR_HANDS, ("hands",)),
-    (merc.ITEM_WEAR_ARMS, ("arms",)),
-    (merc.ITEM_WEAR_SHIELD, ("off_hand",)),
-    (merc.ITEM_WEAR_ABOUT, ("about_body",)),
-    (merc.ITEM_WEAR_WAIST, ("waist",)),
-    (merc.ITEM_WEAR_WRIST, ("left_wrist", "right_wrist")),
-    (merc.ITEM_WIELD, ("main_hand",)),
-    (merc.ITEM_HOLD, ("held",)),
-    (merc.ITEM_WEAR_FLOAT, ("float",)),
-)
-_WEAPON_FLAG_NAMES = (
-    ("flaming", merc.WEAPON_FLAMING),
-    ("frost", merc.WEAPON_FROST),
-    ("vampiric", merc.WEAPON_VAMPIRIC),
-    ("sharp", merc.WEAPON_SHARP),
-    ("vorpal", merc.WEAPON_VORPAL),
-    ("two_handed", merc.WEAPON_TWO_HANDS),
-    ("shocking", merc.WEAPON_SHOCKING),
-    ("poison", merc.WEAPON_POISON),
-)
 # merc.h WEAPON_*. The areas name the spear class "staff" (const.c
 # weapon_table: "staff" is WEAPON_SPEAR), so both names read as 3.
 _WEAPON_CLASSES = {
@@ -1499,88 +1157,6 @@ _SPELL_VALUES = {
 _LIQUID_TYPES = (merc.ITEM_DRINK_CON, merc.ITEM_FOUNTAIN)
 
 
-def _flag_sets() -> types.SimpleNamespace:
-    return types.SimpleNamespace(
-        attributes=set(), restrictions=set(), weapon=set(), slots=set()
-    )
-
-
-def stock_extra_flags(item: Items) -> int:
-    """Stock obj->extra_flags for the port's named flags."""
-    names = item.item_attributes | item.item_restrictions
-    bits = 0
-    for name, bit in _EXTRA_FLAG_NAMES:
-        if name in names:
-            bits |= bit
-    return bits
-
-
-def stock_wear_flags(item: Items) -> int:
-    """Stock obj->wear_flags for the port's take, no_sac and slot names."""
-    bits = 0
-    if "take" in item.item_attributes:
-        bits |= merc.ITEM_TAKE
-    if "no_sac" in item.item_restrictions:
-        bits |= merc.ITEM_NO_SAC
-    for bit, slots in _WEAR_FLAG_SLOTS:
-        if any(slot in item.equips_to for slot in slots):
-            bits |= bit
-    return bits
-
-
-def stock_weapon_flags(item: Items) -> int:
-    """Stock weapon flags (value[4]) for the port's named weapon flags."""
-    bits = 0
-    for name, bit in _WEAPON_FLAG_NAMES:
-        if name in item.weapon_attributes:
-            bits |= bit
-    return bits
-
-
-def set_stock_extra_flags(item: _Flagged, bits: int) -> None:
-    """Stock `obj->extra_flags = bits`: the extra flag names become exactly
-    those of `bits`. Wear flags ("take", "no_sac") are left alone."""
-    names = {name for name, _ in _EXTRA_FLAG_NAMES}
-    item.flags._item_attributes -= names
-    item.flags._item_restrictions -= names
-    out = _flag_sets()
-    game_utils.item_flags_from_bits(bits, out, "extra flags")
-    item.flags._item_attributes |= out.attributes
-    item.flags._item_restrictions |= out.restrictions
-
-
-def set_stock_wear_flags(item: _Flagged, bits: int) -> None:
-    """Stock `obj->wear_flags = bits`: take, no_sac and the wear slots
-    become exactly those of `bits`. Extra flags are left alone."""
-    item.flags._item_attributes.discard("take")
-    item.flags._item_restrictions.discard("no_sac")
-    keep = item.flags._equips_to & {"light"}
-    item.flags._equips_to.clear()
-    item.flags._equips_to |= keep
-    out = _flag_sets()
-    game_utils.item_flags_from_bits(bits, out, "wear flags")
-    item.flags._item_attributes |= out.attributes
-    item.flags._item_restrictions |= out.restrictions
-    item.flags._equips_to |= out.slots
-
-
-def _apply_weapon_flags(flags: item_flags.ItemFlags, bits: object) -> None:
-    """The weapon flag names of an ItemFlags become exactly those of stock's
-    weapon bits (value[4]). Anything but a number names no flag."""
-    flags._weapon_attributes.clear()
-    if isinstance(bits, int):
-        out = _flag_sets()
-        game_utils.item_flags_from_bits(bits, out, "weapon flags")
-        flags._weapon_attributes |= out.weapon
-
-
-def set_stock_weapon_flags(item: Items, bits: int) -> None:
-    """Stock `obj->value[4] = bits` on a weapon. The port reads a weapon's
-    flags from item.flags, and a weapon's value[4] is a view of them
-    (ItemValue), so this sets both."""
-    item.value[4] = bits
-
-
 def stock_value(item: Items, index: int) -> int:
     """Stock obj->value[index] as a number. A spell is its sn (its index in
     skill_table, -1 for none), a liquid its liq_table index, and a weapon's
@@ -1591,8 +1167,6 @@ def stock_value(item: Items, index: int) -> int:
             return value
         # const.c weapon_type: an unknown name is WEAPON_EXOTIC.
         return _WEAPON_CLASSES.get(value, merc.WEAPON_EXOTIC)
-    if item.item_type == merc.ITEM_WEAPON and index == 4:
-        return stock_weapon_flags(item)
     if index in _SPELL_VALUES.get(item.item_type, ()) and isinstance(value, str):
         from rom24 import const
 
@@ -1616,9 +1190,6 @@ def set_stock_value(item: Items, index: int, value: int) -> None:
     if item.item_type == merc.ITEM_WEAPON and index == 0:
         item.value[0] = _WEAPON_CLASS_NAMES.get(value, "exotic")
         return
-    if item.item_type == merc.ITEM_WEAPON and index == 4:
-        set_stock_weapon_flags(item, value)
-        return
     if index in _SPELL_VALUES.get(item.item_type, ()):
         from rom24 import const
 
@@ -1641,20 +1212,19 @@ def format_item_to_char(item: Items, ch: Living, fShort: bool) -> str:
     if (fShort and not item.short_descr) or not item.description:
         return buf
 
-    if item.flags.invis:
+    if item.extra_flags & ExtraFlag.INVIS:
         buf += "(Invis) "
     # Stock act_info.c format_obj_to_char 98-103: IS_OBJ_STAT(obj, ITEM_EVIL
-    # / ITEM_BLESS / ITEM_MAGIC). The extra flags live on item.flags; there
-    # is no item.evil, so these lines raised AttributeError.
-    if ch.is_affected(AffectFlag.DETECT_EVIL) and item.flags.evil:
+    # / ITEM_BLESS / ITEM_MAGIC).
+    if ch.is_affected(AffectFlag.DETECT_EVIL) and item.extra_flags & ExtraFlag.EVIL:
         buf += "(Red Aura) "
-    if ch.is_affected(AffectFlag.DETECT_GOOD) and item.flags.bless:
+    if ch.is_affected(AffectFlag.DETECT_GOOD) and item.extra_flags & ExtraFlag.BLESS:
         buf += "(Blue Aura) "
-    if ch.is_affected(AffectFlag.DETECT_MAGIC) and item.flags.magic:
+    if ch.is_affected(AffectFlag.DETECT_MAGIC) and item.extra_flags & ExtraFlag.MAGIC:
         buf += "(Magical) "
-    if item.flags.glow:
+    if item.extra_flags & ExtraFlag.GLOW:
         buf += "(Glowing) "
-    if item.flags.hum:
+    if item.extra_flags & ExtraFlag.HUM:
         buf += "(Humming) "
 
     # Stock act_info.c format_obj_to_char 109-116 copies the description as

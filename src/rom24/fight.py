@@ -21,7 +21,18 @@ from rom24 import settings
 from rom24 import instance
 from rom24 import boundary
 from rom24.miniboa import terminal
-from rom24.flags import ActFlag, AffectFlag, FormFlag, OffFlag, PartFlag, PlrFlag, RoomFlag, WizFlag
+from rom24.flags import (
+    ActFlag,
+    AffectFlag,
+    ExtraFlag,
+    FormFlag,
+    OffFlag,
+    PartFlag,
+    PlrFlag,
+    RoomFlag,
+    WeaponFlag,
+    WizFlag,
+)
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -468,7 +479,7 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
             if not ch.get_eq("off_hand"):  # no shield = more */
                 dam = game_utils.c_div(dam * 11, 10)
             # sharpness! */
-            if wield.flags.sharp:
+            if wield.weapon_flags & WeaponFlag.SHARP:
                 percent = game_utils.number_percent()
                 if percent <= game_utils.c_div(skill, 8):
                     dam = 2 * dam + game_utils.c_div(dam * 2 * percent, 100)
@@ -510,7 +521,7 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
     # but do we have a funky weapon? */
     if result and wield is not None:
 
-        if ch.fighting == victim and wield.flags.poison:
+        if ch.fighting == victim and wield.weapon_flags & WeaponFlag.POISON:
             poison = state_checks.affect_find(wield.affected, "poison")
             # Stock: `if ((poison = affect_find(...)) == NULL) level =
             # wield->level; else level = poison->level`. This was
@@ -546,7 +557,7 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
 
         # Stock: the vampiric/flaming/frost/shocking blocks sit beside the
         # poison block, not inside it (fight.c one_hit 628-667).
-        if ch.fighting == victim and wield.flags.vampiric:
+        if ch.fighting == victim and wield.weapon_flags & WeaponFlag.VAMPIRIC:
             dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 1)
             handler_game.act("$p draws life from $n.", victim, wield, None, TO_ROOM)
             handler_game.act(
@@ -555,13 +566,13 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
             damage(ch, victim, dam, 0, DAM_NEGATIVE, False)
             ch.alignment = max(-1000, ch.alignment - 1)
             ch.hit += game_utils.c_div(dam, 2)
-        if ch.fighting == victim and wield.flags.flaming:
+        if ch.fighting == victim and wield.weapon_flags & WeaponFlag.FLAMING:
             dam = game_utils.number_range(1, game_utils.c_div(wield.level, 4) + 1)
             handler_game.act("$n is burned by $p.", victim, wield, None, TO_ROOM)
             handler_game.act("$p sears your flesh.", victim, wield, None, TO_CHAR)
             effects.fire_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
             damage(ch, victim, dam, 0, DAM_FIRE, False)
-        if ch.fighting == victim and wield.flags.frost:
+        if ch.fighting == victim and wield.weapon_flags & WeaponFlag.FROST:
             dam = game_utils.number_range(1, game_utils.c_div(wield.level, 6) + 2)
             handler_game.act("$p freezes $n.", victim, wield, None, TO_ROOM)
             handler_game.act(
@@ -573,7 +584,7 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
             )
             effects.cold_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
             damage(ch, victim, dam, 0, DAM_COLD, False)
-        if ch.fighting == victim and wield.flags.shocking:
+        if ch.fighting == victim and wield.weapon_flags & WeaponFlag.SHOCKING:
             dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 2)
             handler_game.act(
                 "$n is struck by lightning from $p.", victim, wield, None, TO_ROOM
@@ -1181,15 +1192,15 @@ def make_corpse(ch: Living) -> None:
             item.timer = game_utils.number_range(500, 1000)
         if item.item_type == ITEM_SCROLL:
             item.timer = game_utils.number_range(1000, 2500)
-        if item.flags.rot_death and not floating:
+        if item.extra_flags & ExtraFlag.ROT_DEATH and not floating:
             item.timer = game_utils.number_range(5, 10)
-            item.flags.rot_death = False
-        item.flags.vis_death = False
+            item.extra_flags &= ~ExtraFlag.ROT_DEATH
+        item.extra_flags &= ~ExtraFlag.VIS_DEATH
 
-        if item.flags.inventory:
+        if item.extra_flags & ExtraFlag.INVENTORY:
             item.extract()
         elif floating:
-            if item.flags.rot_death:  # get rid of it! */
+            if item.extra_flags & ExtraFlag.ROT_DEATH:  # get rid of it! */
                 if item.inventory:
                     handler_game.act(
                         "$p evaporates,scattering its contents.",
@@ -1359,9 +1370,9 @@ def group_gain(ch: Living, victim: Living) -> None:
             if item is None or not item.equipped_to:
                 continue
             if (
-                (item.flags.anti_evil and ch.is_evil())
-                or (item.flags.anti_good and ch.is_good())
-                or (item.flags.anti_neutral and ch.is_neutral())
+                (item.extra_flags & ExtraFlag.ANTI_EVIL and ch.is_evil())
+                or (item.extra_flags & ExtraFlag.ANTI_GOOD and ch.is_good())
+                or (item.extra_flags & ExtraFlag.ANTI_NEUTRAL and ch.is_neutral())
             ):
                 handler_game.act("You are zapped by $p.", ch, item, None, TO_CHAR)
                 handler_game.act("$n is zapped by $p.", ch, item, None, TO_ROOM)
@@ -1626,7 +1637,7 @@ def disarm(ch: Living, victim: Living) -> None:
     if not item:
         return
 
-    if item.flags.no_remove:
+    if item.extra_flags & ExtraFlag.NO_REMOVE:
         handler_game.act("$S weapon won't budge!", ch, None, victim, TO_CHAR)
         handler_game.act(
             "$n tries to disarm you, but your weapon won't budge!",
@@ -1646,7 +1657,7 @@ def disarm(ch: Living, victim: Living) -> None:
     handler_game.act("$n disarms $N!", ch, None, victim, TO_NOTVICT)
     # Stock obj_from_char: unequip and remove from the victim in one step.
     victim.get(item)
-    if item.flags.no_drop or item.flags.inventory:
+    if item.extra_flags & ExtraFlag.NO_DROP or item.extra_flags & ExtraFlag.INVENTORY:
         victim.put(item)
     else:
         victim.in_room.put(item)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock disarm (fight.c 2113) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)

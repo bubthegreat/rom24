@@ -8,7 +8,9 @@ import json
 import pytest
 
 from rom24 import const, flags, instance, merc
-from rom24.flags import ActFlag, AffectFlag, CommFlag, FormFlag, ImmFlag, PlrFlag, RoomFlag, WizFlag
+from rom24.flags import (
+    ActFlag, AffectFlag, CommFlag, ExtraFlag, FormFlag, ImmFlag, PlrFlag, RoomFlag, WeaponFlag, WearFlag, WizFlag,
+)
 
 FAMILIES = [
     v for v in vars(flags).values() if isinstance(v, type) and issubclass(v, enum.IntFlag) and v is not enum.IntFlag
@@ -201,3 +203,53 @@ def test_a_saved_act_is_a_mobs_when_it_has_the_npc_bit(bits, family):
 
 def test_a_saved_value_with_no_table_is_a_number():
     assert flags.from_saved({KEY: {"bits": 5, "flags": None}}) == 5
+
+
+# --- an object's saved flags -------------------------------------------------
+
+
+def _sets(**names):
+    keys = ("equips_to", "item_attributes", "item_restrictions", "weapon_attributes")
+    return {flags.ITEM_KEY: {key: {"__type__/set": names.get(key, [])} for key in keys}}
+
+
+def test_an_objects_flags_are_saved_as_the_old_name_sets():
+    held = flags.ItemFlags(
+        ExtraFlag.GLOW | ExtraFlag.NO_DROP, WearFlag.TAKE | WearFlag.FINGER | WearFlag.NO_SAC, WeaponFlag.SHARP
+    )
+    data = flags.saved_item(held, light=False)
+    assert data == _sets(
+        equips_to=["left_finger", "right_finger"],
+        item_attributes=["glow", "take"],
+        item_restrictions=["no_drop", "no_sac"],
+        weapon_attributes=["sharp"],
+    )
+    assert flags.item_from_saved(json.loads(json.dumps(data))) == held
+
+
+def test_a_lights_slot_is_written_and_is_no_wear_flag():
+    data = flags.saved_item(flags.ItemFlags(ExtraFlag(0), WearFlag.TAKE, WeaponFlag(0)), light=True)
+    assert data[flags.ITEM_KEY]["equips_to"] == {"__type__/set": ["light"]}
+    assert flags.item_from_saved(data).wear == WearFlag.TAKE
+
+
+def test_every_object_flag_survives_the_name_sets():
+    for member in ExtraFlag:
+        held = flags.ItemFlags(member, WearFlag(0), WeaponFlag(0))
+        assert flags.item_from_saved(flags.saved_item(held, False)) == held
+    for member in WearFlag:
+        held = flags.ItemFlags(ExtraFlag(0), member, WeaponFlag(0))
+        assert flags.item_from_saved(flags.saved_item(held, False)) == held
+    for member in WeaponFlag:
+        held = flags.ItemFlags(ExtraFlag(0), WearFlag(0), member)
+        assert flags.item_from_saved(flags.saved_item(held, False)) == held
+
+
+def test_the_old_shop_inventory_name_is_the_inventory_flag():
+    """The reset used to store ITEM_INVENTORY as "shop_inventory"."""
+    loaded = flags.item_from_saved(_sets(item_attributes=["shop_inventory", "glow"]))
+    assert loaded.extra == ExtraFlag.INVENTORY | ExtraFlag.GLOW
+
+
+def test_a_name_no_core_flag_has_is_dropped():
+    assert flags.item_from_saved(_sets(item_attributes=["camouflage"])) == (0, 0, 0)

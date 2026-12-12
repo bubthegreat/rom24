@@ -15,7 +15,7 @@ from rom24 import api
 from rom24 import object_creator
 from rom24 import shop_utils
 from rom24 import instance
-from rom24.flags import ActFlag, AffectFlag, CommFlag, RoomFlag
+from rom24.flags import ActFlag, AffectFlag, CommFlag, ExtraFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -119,7 +119,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
             return
         obj = cast("Items", obj)  # shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
         items = [obj]
-        if not obj.flags.inventory:
+        if not obj.extra_flags & ExtraFlag.INVENTORY:
             # Stock act_obj.c do_buy 2638-2658: count from obj along the
             # keeper's list while each next object is a twin (same index,
             # str_cmp short description); the first other object ends it.
@@ -176,7 +176,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
             return
         # haggle
         roll = game_utils.number_percent()
-        if not obj.flags.sell_extract and roll < ch.get_skill("haggle"):
+        if not obj.extra_flags & ExtraFlag.SELL_EXTRACT and roll < ch.get_skill("haggle"):
             cost -= game_utils.c_div(game_utils.c_div(obj.cost, 2) * roll, 100)
             handler_game.act("You haggle with $N.", ch, None, keeper, merc.TO_CHAR)
             if ch.is_pc:
@@ -200,7 +200,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
         ch.deduct_cost(cost * number)
         keeper.gold += game_utils.c_div(cost * number, 100)
         keeper.silver += cost * number - game_utils.c_div(cost * number, 100) * 100
-        if obj.flags.inventory:
+        if obj.extra_flags & ExtraFlag.INVENTORY:
             # Stock act_obj.c do_buy 2721-2722: unlimited stock is never
             # handed over; each copy is a new object.
             items = [
@@ -208,13 +208,13 @@ def do_buy(ctx: api.CommandCtx) -> None:
                 for _ in range(number)
             ]
         for t_obj in items:
-            if not obj.flags.inventory:
+            if not obj.extra_flags & ExtraFlag.INVENTORY:
                 keeper.get(t_obj)
             # Stock act_obj.c do_buy 2730-2732: a timer the shop gave (no
             # HAD_TIMER) is cleared, then HAD_TIMER is.
-            if t_obj.timer > 0 and not t_obj.flags.had_timer:
+            if t_obj.timer > 0 and not t_obj.extra_flags & ExtraFlag.HAD_TIMER:
                 t_obj.timer = 0
-            t_obj.flags.had_timer = False
+            t_obj.extra_flags &= ~ExtraFlag.HAD_TIMER
             ch.put(t_obj)
             if cost < t_obj.cost:
                 t_obj.cost = cost

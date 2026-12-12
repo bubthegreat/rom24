@@ -13,7 +13,7 @@ from rom24 import interp
 from rom24 import api
 from rom24 import instance
 from rom24.miniboa import terminal
-from rom24.flags import ActFlag, PlrFlag, RoomFlag
+from rom24.flags import ActFlag, ExtraFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -78,7 +78,7 @@ def do_list(ctx: api.CommandCtx) -> None:
             if not found:
                 found = True
                 ch.send("[[Lv Price Qty]] Item\n")
-            if item.flags.inventory:
+            if item.extra_flags & ExtraFlag.INVENTORY:
                 count = "--"
             else:
                 count = 1

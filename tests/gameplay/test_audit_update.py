@@ -35,7 +35,7 @@ from rom24 import (
     special,
     update,
 )
-from rom24.flags import ActFlag, AffectFlag
+from rom24.flags import ActFlag, AffectFlag, WearFlag
 
 VOID = 1  # The Void (Limbo area): no exits, no objects, city sector
 LIMBO = merc.ROOM_VNUM_LIMBO  # 2, Limbo: one exit up, no objects
@@ -152,7 +152,7 @@ def test_mobile_update_scavenger_takes_the_first_most_valuable_object(
     free = spawn_item(BREAD, room)
     older.cost = newer.cost = 80
     heavy.cost = 500
-    heavy.flags.take = False  # not takeable: skipped
+    heavy.wear_flags &= ~WearFlag.TAKE  # not takeable: skipped
     free.cost = 1  # not above max (1): skipped
     newer.short_descr = "the newer loaf"
     draws = []
@@ -546,7 +546,7 @@ def test_obj_update_wear_off_message_follows_paf_next(booted_world, discord, dur
 
 def _float_bag(wearer):
     bag = spawn_item(BAG, wearer)
-    bag.flags.float = True
+    bag.wear_flags |= WearFlag.FLOAT
     wearer.equip(bag, to_loc="float")
     assert bag.equipped_to == "float"
     return bag

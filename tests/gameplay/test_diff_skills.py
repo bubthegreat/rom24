@@ -8,6 +8,7 @@ import pytest
 
 from helpers import _room, make_pc, spawn_item, spawn_mob
 from rom24 import fight, game_utils, instance, merc, state_checks
+from rom24.flags import WeaponFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, indoors, not safe
 CITYGUARD = 3068
@@ -37,7 +38,7 @@ def _backstab_damage(monkeypatch, level, vnum):
     mob.hit = mob.max_hit = 30000
     weapon = spawn_item(vnum, pc)
     weapon.value[1], weapon.value[2] = 10, 4  # the same dice for both weapons
-    weapon.flags.sharp = False
+    weapon.weapon_flags &= ~WeaponFlag.SHARP
     pc.equip(weapon, to_loc="main_hand")
     dealt = []
     monkeypatch.setattr(fight, "damage", lambda ch, victim, dam, dt, dtype, show: dealt.append(dam) or True)

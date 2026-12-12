@@ -20,7 +20,7 @@ from rom24 import (
     instance,
     merc,
 )
-from rom24.flags import ActFlag, AffectFlag, OffFlag, PlrFlag
+from rom24.flags import ActFlag, AffectFlag, ExtraFlag, OffFlag, PlrFlag, WeaponFlag
 
 CITYGUARD = 3068
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
@@ -234,8 +234,7 @@ def test_one_hit_weapon_flags_fire_without_poison(monkeypatch, discord, booted_w
     mob = _plain_mob(room)
     sword = spawn_item(SWORD, pc)
     pc.equip(sword, to_loc="main_hand")
-    setattr(sword.flags, flag, True)
-    assert not sword.flags.poison
+    sword.weapon_flags = WeaponFlag[flag.upper()]
     _fight(pc, mob)
     dealt = []
 
@@ -416,8 +415,8 @@ def test_group_gain_zaps_worn_gear_in_carrying_order(monkeypatch, discord, boote
     pc.equip(vest, to_loc="body")
     sword = spawn_item(SWORD, pc)  # newer: first in ch->carrying
     pc.equip(sword, to_loc="main_hand")
-    vest.flags.anti_evil = True
-    sword.flags.anti_evil = True
+    vest.extra_flags |= ExtraFlag.ANTI_EVIL
+    sword.extra_flags |= ExtraFlag.ANTI_EVIL
     pc.alignment = -1000
     victim.alignment = -1000
     pc.captured.clear()

@@ -45,7 +45,7 @@ from rom24 import state_checks
 from rom24 import update
 from rom24 import instance
 from rom24 import game_utils
-from rom24.flags import AffectFlag
+from rom24.flags import AffectFlag, ExtraFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -83,7 +83,7 @@ def acid_effect(vo: Target, level: int, dam: int, target: int) -> None:
         return
     if target == merc.TARGET_ITEM:  # toast an object */
         item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
-        if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
+        if item.extra_flags & ExtraFlag.BURN_PROOF or item.extra_flags & ExtraFlag.NO_PURGE or game_utils.number_range(0, 4) == 0:
             return
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
         if chance > 25:
@@ -91,7 +91,7 @@ def acid_effect(vo: Target, level: int, dam: int, target: int) -> None:
         if chance > 50:
             chance = game_utils.c_div(chance - 50, 2) + 50
 
-        if item.flags.bless:
+        if item.extra_flags & ExtraFlag.BLESS:
             chance -= 5
 
         chance -= item.level * 2
@@ -202,7 +202,7 @@ def cold_effect(vo: Target, level: int, dam: int, target: int) -> None:
         return
     if target == merc.TARGET_ITEM:  # toast an object */
         item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
-        if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
+        if item.extra_flags & ExtraFlag.BURN_PROOF or item.extra_flags & ExtraFlag.NO_PURGE or game_utils.number_range(0, 4) == 0:
             return
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
         if chance > 25:
@@ -210,7 +210,7 @@ def cold_effect(vo: Target, level: int, dam: int, target: int) -> None:
         if chance > 50:
             chance = game_utils.c_div(chance - 50, 2) + 50
 
-        if item.flags.bless:
+        if item.extra_flags & ExtraFlag.BLESS:
             chance -= 5
 
         chance -= item.level * 2
@@ -278,7 +278,7 @@ def fire_effect(vo: Target, level: int, dam: int, target: int) -> None:
     if target == merc.TARGET_ITEM:  # toast an object */
         item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
 
-        if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
+        if item.extra_flags & ExtraFlag.BURN_PROOF or item.extra_flags & ExtraFlag.NO_PURGE or game_utils.number_range(0, 4) == 0:
             return
 
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
@@ -288,7 +288,7 @@ def fire_effect(vo: Target, level: int, dam: int, target: int) -> None:
         if chance > 50:
             chance = game_utils.c_div(chance - 50, 2) + 50
 
-        if item.flags.bless:
+        if item.extra_flags & ExtraFlag.BLESS:
             chance -= 5
         chance -= item.level * 2
 
@@ -369,7 +369,7 @@ def poison_effect(vo: Target, level: int, dam: int, target: int) -> None:
         return
     if target == merc.TARGET_ITEM:  # do some poisoning */
         item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
-        if item.flags.burn_proof or item.flags.bless or game_utils.number_range(0, 4) == 0:
+        if item.extra_flags & ExtraFlag.BURN_PROOF or item.extra_flags & ExtraFlag.BLESS or game_utils.number_range(0, 4) == 0:
             return
 
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
@@ -419,7 +419,7 @@ def shock_effect(vo: Target, level: int, dam: int, target: int) -> None:
         return
     if target == merc.TARGET_ITEM:
         item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
-        if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
+        if item.extra_flags & ExtraFlag.BURN_PROOF or item.extra_flags & ExtraFlag.NO_PURGE or game_utils.number_range(0, 4) == 0:
             return
 
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
@@ -429,7 +429,7 @@ def shock_effect(vo: Target, level: int, dam: int, target: int) -> None:
         if chance > 50:
             chance = game_utils.c_div(chance - 50, 2) + 50
 
-        if item.flags.bless:
+        if item.extra_flags & ExtraFlag.BLESS:
             chance -= 5
 
         chance -= item.level * 2

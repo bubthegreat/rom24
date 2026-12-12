@@ -19,7 +19,7 @@ import pytest
 
 from helpers import _room, make_pc, pin_range, run, spawn_item, spawn_mob
 from rom24 import const, db, effects, handler_pc, instance, merc, settings, update
-from rom24.flags import FurnitureFlag
+from rom24.flags import ExtraFlag, FurnitureFlag, WearFlag
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 VEST = merc.OBJ_VNUM_SCHOOL_VEST
@@ -40,7 +40,7 @@ def test_expiring_affect_on_a_worn_item_leaves_item_and_wearer(
     pc = make_pc(name="Finalblesser", level=30, room_vnum=3001)
     sword = spawn_item(SWORD, pc)
     const.skill_table["bless"].spell_fun("bless", 30, pc, sword, merc.TARGET_ITEM)
-    assert sword.flags.bless
+    assert sword.extra_flags & ExtraFlag.BLESS
     saves = pc.saving_throw
     run(pc, "wield sword")
     assert sword.equipped_to == "main_hand"
@@ -54,7 +54,7 @@ def test_expiring_affect_on_a_worn_item_leaves_item_and_wearer(
 
     assert discord.drain() == []
     assert sword.affected == []
-    assert not sword.flags.bless
+    assert not sword.extra_flags & ExtraFlag.BLESS
     assert pc.saving_throw == saves  # the wearer's modifier is gone too
     assert "holy aura fades" in "".join(pc.captured[start:])
 
@@ -67,7 +67,7 @@ def _chair(room, name):
     chair.item_type = merc.ITEM_FURNITURE
     chair.name = chair.short_descr = name
     chair.value = [2, 0, FurnitureFlag.SIT_ON | FurnitureFlag.SLEEP_ON, 100, 100]
-    chair.flags.take = False
+    chair.wear_flags &= ~WearFlag.TAKE
     return chair
 
 
@@ -232,17 +232,17 @@ def test_disenchant_clears_extra_flags_but_keeps_take_and_no_sac(
     item.name = keyword
     item.enchanted = True  # judge the roll by the item's own, empty affects
     item.affected = []
-    item.flags.glow = True
-    item.flags.no_drop = True
-    item.flags.no_sac = True
-    assert item.flags.take
+    item.extra_flags |= ExtraFlag.GLOW
+    item.extra_flags |= ExtraFlag.NO_DROP
+    item.wear_flags |= WearFlag.NO_SAC
+    assert item.wear_flags & WearFlag.TAKE
     with monkeypatch.context() as pinned:
         pin_range(pinned, lambda a, b: 4)  # the disenchant band at level 1
         const.skill_table[spell].spell_fun(spell, 1, pc, item, merc.TARGET_ITEM)
 
     assert "glows brightly, then fades" in "".join(pc.captured)
-    assert not item.flags.glow and not item.flags.no_drop  # extra flags cleared
-    assert item.flags.take and item.flags.no_sac  # wear flags kept
+    assert not item.extra_flags & ExtraFlag.GLOW and not item.extra_flags & ExtraFlag.NO_DROP  # extra flags cleared
+    assert item.wear_flags & WearFlag.TAKE and item.wear_flags & WearFlag.NO_SAC  # wear flags kept
     try:
         run(pc, "drop " + keyword)
         assert item.instance_id in pc.in_room.items

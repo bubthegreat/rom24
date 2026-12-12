@@ -13,7 +13,7 @@ from rom24 import instance
 from rom24 import merc
 from rom24 import state_checks
 from rom24 import game_utils
-from rom24.flags import AffectFlag, CommFlag, PlrFlag
+from rom24.flags import AffectFlag, CommFlag, PlrFlag, WearFlag
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
@@ -691,7 +691,7 @@ def spec_janitor(ch: Npc) -> bool:
 
     for trash_id in ch.in_room.items:  # ty: ignore[missing-union-attribute] a mob in no room raises AttributeError here, as before: stock spec_janitor (special.c 858) walks the NULL in_room's contents
         trash = instance.items[trash_id]
-        if not trash.flags.take or not ch.can_loot(trash):
+        if not trash.wear_flags & WearFlag.TAKE or not ch.can_loot(trash):
             continue
         if (
             trash.item_type == merc.ITEM_DRINK_CON

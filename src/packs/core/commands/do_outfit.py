@@ -11,6 +11,7 @@ from rom24 import interp
 from rom24 import const
 from rom24 import object_creator
 from rom24 import instance
+from rom24.flags import WeaponFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -70,7 +71,7 @@ def do_outfit(ctx: api.CommandCtx) -> None:
 
     item = ch.slots.main_hand
     shield = ch.slots.off_hand
-    if (not item or not item.flags.two_handed) and not shield:
+    if (not item or not item.weapon_flags & WeaponFlag.TWO_HANDED) and not shield:
         item = object_creator.create_item(
             instance.item_templates[merc.OBJ_VNUM_SCHOOL_SHIELD], 0
         )

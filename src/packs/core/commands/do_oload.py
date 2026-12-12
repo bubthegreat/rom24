@@ -11,7 +11,7 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
-from rom24.flags import WizFlag
+from rom24.flags import WearFlag, WizFlag
 
 
 def do_oload(ctx: api.CommandCtx) -> None:
@@ -39,7 +39,7 @@ def do_oload(ctx: api.CommandCtx) -> None:
         ch.send("No object has that vnum.\n")
         return
     item = object_creator.create_item(instance.item_templates[vnum], level)
-    if item.flags.take:
+    if item.wear_flags & WearFlag.TAKE:
         ch.put(item)
     else:
         ch.in_room.put(item)  # ty: ignore[missing-union-attribute] a loader in no room raises AttributeError here, as before: stock do_oload (act_wiz.c 2536) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)

@@ -7,6 +7,7 @@ the buy/sell/list loop in the Midgaard general store (room 3010, the grocer).
 """
 from helpers import make_pc, spawn_item, run
 from rom24 import shop_utils
+from rom24.flags import ExtraFlag
 
 
 def test_list_shows_stock(booted_world):
@@ -37,7 +38,7 @@ def test_list_shows_unlimited_quantity_for_shop_inventory_items(booted_world):
     keeper = shop_utils.find_keeper(pc)
     assert keeper is not None, "no shopkeeper found in the grocer's room"
     torch = spawn_item(3030, keeper)
-    torch.flags.inventory = True
+    torch.extra_flags |= ExtraFlag.INVENTORY
 
     out = run(pc, "list")
 

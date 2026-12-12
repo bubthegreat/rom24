@@ -55,7 +55,7 @@ from rom24 import (
     update,
 )
 from rom24.miniboa.telnet import TelnetClient
-from rom24.flags import ActFlag, AffectFlag, OffFlag, PlrFlag
+from rom24.flags import ActFlag, AffectFlag, OffFlag, PlrFlag, WearFlag
 
 ROOM = 1  # The Void (Limbo area): no exits, city sector, not safe
 BASE_MOB = 3068  # the cityguard, used as a plain body for each spec_fun
@@ -234,7 +234,7 @@ def _populate(room, ran):
     # decays: a floating bag spills to the room, a carried PC corpse to the
     # immortal, and a carried sword's last bless affect tells only it.
     float_bag = spawn_item(BAG, imm)
-    float_bag.flags.float = True
+    float_bag.wear_flags |= WearFlag.FLOAT
     imm.equip(float_bag, to_loc="float")
     float_bag.timer = 2
     carried_corpse = spawn_item(merc.OBJ_VNUM_CORPSE_PC, imm)
@@ -344,7 +344,7 @@ def _populate(room, ran):
         item.timer = 2
         items.append(item)
     empty_float = spawn_item(BAG, idler)
-    empty_float.flags.float = True
+    empty_float.wear_flags |= WearFlag.FLOAT
     idler.equip(empty_float, to_loc="float")
     empty_float.timer = 4  # "$p flickers and vanishes." (the idler is in limbo by then)
     loaf_in_bag = spawn_item(BREAD, room)

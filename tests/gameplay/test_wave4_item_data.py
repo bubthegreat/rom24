@@ -2,9 +2,7 @@
 
 Item 5 (merc.h IS_WEAPON_STAT; handler.c affect_to_obj 1137-1140 and
 affect_remove_obj 1218-1221): stock keeps a weapon's flags in one place,
-obj->value[4]. The port keeps them as names in item.flags, and value[4]
-went stale when code wrote item.flags directly. A weapon's value[4] is now
-a view of item.flags, so both always give one answer.
+obj->value[4]. So does the port: item.weapon_flags is a view of it.
 
 Item 21 (save.c fwrite_obj 433-467; fread_obj 1375): stock writes Name,
 ShD, Desc, ExtF, WeaF, Ityp, Wt, Lev and Val only when they differ from
@@ -12,8 +10,7 @@ the object's index. fread_obj starts from create_object, so a field that
 was not written comes from the index as it is at load. The port's pfile
 keys for these are name, short_descr, description, item_type, weight,
 level and value; ExtF and WeaF are extra_flags and wear_flags (stock's
-bits). The port's own "flags" key (all the flag names) is written only
-when those bits cannot rebuild the object's flags from the index.
+bits).
 
 Item 21 also covers extra descriptions. fwrite_obj writes only the
 object's own obj->extra_descr (save.c 520-524), and look reads the
@@ -32,7 +29,8 @@ import pytest
 
 from helpers import copy_pfile_with_fresh_ids, make_pc, run, spawn_item
 
-from rom24 import handler_pc, instance, merc, object_creator, world_classes
+from rom24 import flags, handler_game, handler_pc, instance, merc, object_creator, world_classes
+from rom24.flags import ExtraFlag, WeaponFlag, WearFlag
 
 ITEM_KEY = "__class__/rom24.handler_item.Items"
 ED_KEY = "__class__/rom24.world_classes.ExtraDescrData"
@@ -124,65 +122,48 @@ def _set_index_value(request, index, i, value):
     request.addfinalizer(lambda: index.value.__setitem__(i, old))
 
 
-def _flag_sets(flags):
-    return (
-        set(flags._equips_to),
-        set(flags._item_attributes),
-        set(flags._item_restrictions),
-        set(flags._weapon_attributes),
-    )
-
-
-def _saved_flag_sets(fields):
-    saved = fields["flags"]["__class__/rom24.item_flags.ItemFlags"]
-    return tuple(
-        set(saved[key]["__type__/set"])
-        for key in ("equips_to", "item_attributes", "item_restrictions", "weapon_attributes")
-    )
+def _flags(item):
+    return (item.extra_flags, item.wear_flags, item.weapon_flags)
 
 
 # --- item 5: a weapon's value[4] is its flags -----------------------------------
 
 
 def test_weapon_value_4_follows_item_flags(booted_world, discord):
-    """merc.h IS_WEAPON_STAT reads value[4]. A flag set on item.flags
-    directly (no affect) must show there, a write to value[4] must set the
-    flags (stock's value[4] is the flags), and a pfile round trip keeps one
-    answer. Every other value stays an ordinary list entry."""
+    """merc.h IS_WEAPON_STAT reads value[4]. A flag set on
+    item.weapon_flags shows there, a write to value[4] sets the flags, and a
+    pfile round trip keeps them. A bag's value[4] is no flag."""
     pc = make_pc(name="Wfivevalue", level=10)
     sword = spawn_item(LONG_SWORD, pc)
     bag = spawn_item(BAG, pc)
     loaded = None
     try:
         assert sword.value[4] == 0
-        sword.flags.flaming = True
-        assert sword.value[4] == merc.WEAPON_FLAMING
-        assert sword.value[4] & merc.WEAPON_FLAMING
+        sword.weapon_flags |= WeaponFlag.FLAMING
+        assert sword.value[4] == WeaponFlag.FLAMING
+        assert sword.value[4] & WeaponFlag.FLAMING
 
-        sword.value[4] = merc.WEAPON_FROST | merc.WEAPON_SHARP
-        assert sword.flags.frost and sword.flags.sharp
-        assert not sword.flags.flaming
-        sword.value[4] |= merc.WEAPON_FLAMING
-        bits = merc.WEAPON_FLAMING | merc.WEAPON_FROST | merc.WEAPON_SHARP
+        sword.value[4] = WeaponFlag.FROST | WeaponFlag.SHARP
+        assert sword.weapon_flags & WeaponFlag.FROST and sword.weapon_flags & WeaponFlag.SHARP
+        assert not sword.weapon_flags & WeaponFlag.FLAMING
+        sword.value[4] |= WeaponFlag.FLAMING
+        bits = WeaponFlag.FLAMING | WeaponFlag.FROST | WeaponFlag.SHARP
         assert sword.value[4] == bits
-        assert sword.flags.flaming
+        assert sword.weapon_flags & WeaponFlag.FLAMING
 
-        # Still list-like, and only a weapon's value[4] is a view.
         assert sword.value == ["sword", 2, 5, 3, bits]
-        assert list(sword.value) == ["sword", 2, 5, 3, bits]
-        assert sword.value[1:3] == [2, 5]
-        assert sword.value[-1] == bits
-        assert len(sword.value) == 5
         assert bag.value[4] == 100
         bag.value[4] = 50
         assert bag.value[4] == 50
-        assert bag.flags._weapon_attributes == set()
+        assert bag.weapon_flags == 0
+        bag.weapon_flags |= WeaponFlag.FLAMING  # no weapon: nothing to set
+        assert bag.value[4] == 50
 
         _quit_to_disk(pc)
         assert _item_fields("Wfivevalue", sword.instance_id)["value"][4] == bits
         loaded = _load("Wfivevalue")
         new_sword = instance.items[sword.instance_id]
-        assert new_sword.flags.flaming and new_sword.flags.frost and new_sword.flags.sharp
+        assert new_sword.weapon_flags & WeaponFlag.FLAMING and new_sword.weapon_flags & WeaponFlag.FROST and new_sword.weapon_flags & WeaponFlag.SHARP
         assert new_sword.value[4] == bits
         assert instance.items[bag.instance_id].value[4] == 50
     finally:
@@ -193,13 +174,13 @@ def test_weapon_value_4_follows_item_flags(booted_world, discord):
 def test_an_old_weapon_file_keeps_its_flags_over_a_stale_value_4(booted_world, discord):
     """A pfile written before this change holds both copies. Its value[4]
     can be stale: an affect before Task 14, or a direct write to
-    item.flags, changed only the flags, and fight.py read only the flags.
+    the flag names, changed only the names, and fight.py read only the flags.
     The flags are what played, so they win, and value[4] shows them."""
     pc = make_pc(name="Wfivestale", level=10)
     sword = spawn_item(LONG_SWORD, pc)
     loaded = None
     try:
-        sword.flags.poison = True
+        sword.weapon_flags |= WeaponFlag.POISON
         # Every field, as the old save wrote it, with value[4] still 0.
         old = _old_file_fields(sword, value=["sword", 2, 5, 3, 0])
         assert old["item_type"] == merc.ITEM_WEAPON
@@ -207,8 +188,8 @@ def test_an_old_weapon_file_keeps_its_flags_over_a_stale_value_4(booted_world, d
         _write_item_file("Wfivestale", sword.instance_id, old)
         loaded = _load("Wfivestale")
         new_sword = instance.items[sword.instance_id]
-        assert new_sword.flags.poison
-        assert new_sword.value[4] == merc.WEAPON_POISON
+        assert new_sword.weapon_flags & WeaponFlag.POISON
+        assert new_sword.value[4] == WeaponFlag.POISON
     finally:
         _gone(loaded if loaded is not None else pc)
     assert discord.drain() == []
@@ -225,9 +206,9 @@ def test_fields_matching_the_index_are_not_saved(booted_world, discord):
     renamed = spawn_item(LONG_SWORD, pc)
     renamed.name = "sword long renamed"
     blessed = spawn_item(LONG_SWORD, pc)
-    blessed.flags.bless = True
+    blessed.extra_flags |= ExtraFlag.BLESS
     poisoned = spawn_item(LONG_SWORD, pc)
-    poisoned.flags.poison = True
+    poisoned.weapon_flags |= WeaponFlag.POISON
     try:
         pc.save(force=True)
 
@@ -241,12 +222,12 @@ def test_fields_matching_the_index_are_not_saved(booted_world, discord):
         # ExtF alone: the wear flags still match.
         fields = _item_fields("Wfiveunsaved", blessed.instance_id)
         assert [key for key in INDEX_KEYS if key in fields] == ["extra_flags"]
-        assert fields["extra_flags"] == merc.ITEM_BLESS
+        assert fields["extra_flags"] == ExtraFlag.BLESS
 
         # A weapon flag is value[4], so it is Val (all five values).
         fields = _item_fields("Wfiveunsaved", poisoned.instance_id)
         assert [key for key in INDEX_KEYS if key in fields] == ["value"]
-        assert fields["value"] == ["sword", 2, 5, 3, merc.WEAPON_POISON]
+        assert fields["value"] == ["sword", 2, 5, 3, WeaponFlag.POISON]
     finally:
         _gone(pc)
     assert discord.drain() == []
@@ -262,7 +243,7 @@ def test_missing_fields_are_filled_from_the_index_at_load(
     pc = make_pc(name="Wfivefill", level=10)
     sword = spawn_item(LONG_SWORD, pc)
     blessed = spawn_item(LONG_SWORD, pc)
-    blessed.flags.bless = True
+    blessed.extra_flags |= ExtraFlag.BLESS
     light_index = instance.item_templates[LANTERN]
     _set_index_value(request, light_index, 2, 999)
     lantern = object_creator.create_item(light_index, 0)
@@ -282,13 +263,12 @@ def test_missing_fields_are_filled_from_the_index_at_load(
         assert new_sword.weight == 51
         assert new_sword.name == "sword long"
         assert list(new_sword.value) == ["sword", 2, 5, 3, 0]
-        assert _flag_sets(new_sword.flags) == _flag_sets(sword_index.flags)
+        assert _flags(new_sword) == _flags(sword_index)
         # The wear flags come from the index; the saved ExtF overlays it.
         new_blessed = instance.items[blessed.instance_id]
         assert new_blessed.short_descr == "a gleaming long sword"
-        assert new_blessed.flags.bless
-        assert new_blessed.flags.take and new_blessed.flags.main_hand
-        assert not hasattr(new_blessed, "extra_flags")
+        assert new_blessed.extra_flags & ExtraFlag.BLESS
+        assert new_blessed.wear_flags & WearFlag.TAKE and new_blessed.wear_flags & WearFlag.WIELD
         assert "value" not in _item_fields("Wfivefill", lantern.instance_id)
         assert instance.items[lantern.instance_id].value[2] == -1
     finally:
@@ -314,7 +294,7 @@ def test_index_fields_are_create_objects_values(booted_world, discord, request):
             for key, value in fresh.items():
                 got = list(item.value) if key == "value" else getattr(item, key)
                 assert got == value, (template.vnum, key)
-            assert _flag_sets(item.flags) == _flag_sets(template.flags), template.vnum
+            assert _flags(item) == _flags(template), template.vnum
         finally:
             item.extract()
     assert object_creator.index_fields(instance.item_templates[LANTERN])["value"][2] == -1
@@ -340,7 +320,7 @@ def test_an_object_saved_with_every_field_keeps_its_values(
         monkeypatch.setattr(index, "weight", index.weight + 1)
         monkeypatch.setattr(index, "level", index.level + 1)
         _set_index_value(request, index, 1, 7)
-        monkeypatch.setattr(index.flags, "_item_attributes", index.flags._item_attributes | {"glow"})
+        monkeypatch.setattr(index, "extra_flags", index.extra_flags | ExtraFlag.GLOW)
 
     def check(loaded):
         for item_id, fields in files.items():
@@ -348,7 +328,7 @@ def test_an_object_saved_with_every_field_keeps_its_values(
             for key in ("name", "short_descr", "description", "item_type", "weight", "level"):
                 assert getattr(item, key) == fields[key], (item_id, key)
             assert list(item.value) == fields["value"], item_id
-            assert _flag_sets(item.flags) == _saved_flag_sets(fields), item_id
+            assert _flags(item) == flags.item_from_saved(fields["flags"]), item_id
 
     loaded = _load(name)
     try:
@@ -366,57 +346,56 @@ def test_an_object_saved_with_every_field_keeps_its_values(
     assert discord.drain() == []
 
 
-# --- item 21: flag names that stock's bits cannot hold ---------------------------
+# --- a pack's flags on an object ----------------------------------------------
 
 
-def _ring_on_one_finger(item):
-    item.flags._equips_to.discard("right_finger")
-
-
-def _bag_with_a_weapon_flag(item):
-    item.flags._weapon_attributes.add("flaming")
-
-
-def _a_port_only_attribute(item):
-    item.flags._item_attributes.add("custom_port_flag")
-
-
-def _no_drop_filed_as_an_attribute(item):
-    item.flags._item_attributes.add("no_drop")
-
-
-@pytest.mark.parametrize(
-    "change, pick",
-    [
-        (_ring_on_one_finger, lambda t: "left_finger" in t.flags._equips_to),
-        (_bag_with_a_weapon_flag, lambda t: t.item_type == merc.ITEM_CONTAINER),
-        (_a_port_only_attribute, lambda t: t.item_type == merc.ITEM_ARMOR),
-        (_no_drop_filed_as_an_attribute, lambda t: t.item_type == merc.ITEM_ARMOR),
-    ],
-    ids=["ring_on_one_finger", "bag_with_a_weapon_flag", "port_only_attribute", "no_drop_as_attribute"],
-)
-def test_flags_that_stock_bits_cannot_hold_are_saved_whole(booted_world, discord, change, pick):
-    """Stock's ExtF, WeaF and Val bits cannot hold these flag names (one
-    finger of a pair, a weapon flag on a bag, a name stock has no bit for,
-    a restriction filed with the attributes). The pfile must keep the
-    port's whole "flags" key, so the names survive two loads."""
+def test_a_flag_no_pack_names_survives_two_saves(booted_world, discord):
+    """The pack that added bit 40 may be off when the pfile loads. Its flag
+    must still be there when the pack is back."""
     pc = make_pc(name="Wfiveflags", level=merc.MAX_LEVEL)
-    item = spawn_item(_first_index(pick), pc)
-    change(item)
-    want = _flag_sets(item.flags)
+    sword = spawn_item(LONG_SWORD, pc)
+    high = 1 << 40
+    sword.extra_flags |= high | ExtraFlag.GLOW
+    sword.wear_flags |= high
+    sword.weapon_flags |= high | WeaponFlag.SHARP
+    want = _flags(sword)
     loaded = None
     try:
-        pc.save(force=True)
-        assert "flags" in _item_fields("Wfiveflags", item.instance_id)
-        pc.extract(True)
+        # An area file's form, which holds the core flags as names.
+        data = json.loads(json.dumps(instance.to_json(sword)))
+        data[ITEM_KEY]["instance_id"] = None
+        whole = json.loads(json.dumps(data), object_hook=instance.from_json)
+        assert _flags(whole) == want
+
+        _quit_to_disk(pc)
+        for _ in range(2):
+            loaded = _load("Wfiveflags")
+            assert _flags(instance.items[sword.instance_id]) == want
+            loaded.save(force=True)
+            _gone(loaded)
         loaded = _load("Wfiveflags")
-        assert _flag_sets(instance.items[item.instance_id].flags) == want
-        loaded.save(force=True)
-        _gone(loaded)
-        loaded = _load("Wfiveflags")
-        assert _flag_sets(instance.items[item.instance_id].flags) == want
     finally:
         _gone(loaded if loaded is not None else pc)
+    assert discord.drain() == []
+
+
+def test_a_weapon_affect_sets_and_clears_only_its_own_bits(booted_world, discord):
+    """handler.c affect_to_obj 1126-1143 and affect_remove_obj 1205-1225."""
+    pc = make_pc(name="Wfiveaffect", level=10)
+    sword = spawn_item(LONG_SWORD, pc)
+    sword.weapon_flags |= WeaponFlag.SHARP
+    before = _flags(sword)
+    try:
+        for where, bits in ((merc.TO_WEAPON, WeaponFlag.FLAMING), (merc.TO_OBJECT, ExtraFlag.BLESS)):
+            sword.affect_add(handler_game.AFFECT_DATA(where=where, type="bless", bitvector=bits))
+        assert sword.value[4] == WeaponFlag.SHARP | WeaponFlag.FLAMING
+        assert sword.extra_flags == before[0] | ExtraFlag.BLESS
+        for paf in list(sword.affected):
+            sword.affect_remove(paf)
+        assert _flags(sword) == before
+        assert sword.value[4] == WeaponFlag.SHARP
+    finally:
+        _gone(pc)
     assert discord.drain() == []
 
 

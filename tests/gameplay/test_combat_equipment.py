@@ -23,6 +23,7 @@ from rom24 import (
     merc,
     settings,
 )
+from rom24.flags import ExtraFlag
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 VEST = merc.OBJ_VNUM_SCHOOL_VEST
@@ -52,7 +53,7 @@ def test_disarm_moves_the_weapon_exactly_once(booted_world, discord, no_drop, ex
     victim = make_pc(name="Disarmvictim", room_vnum=3001, level=20)
     sword = spawn_item(SWORD, victim)
     victim.equip(sword, to_loc="main_hand")
-    sword.flags.no_drop = no_drop
+    sword.extra_flags = sword.extra_flags | ExtraFlag.NO_DROP if no_drop else sword.extra_flags & ~ExtraFlag.NO_DROP
     try:
         fight.disarm(attacker, victim)
 
@@ -127,7 +128,7 @@ def test_make_corpse_does_not_message_a_no_remove_item(booted_world, discord):
     victim = make_pc(name="Corpsenoremove", room_vnum=3005, level=20)
     room = victim.in_room
     sword = spawn_item(SWORD, victim)
-    sword.flags.no_remove = True
+    sword.extra_flags |= ExtraFlag.NO_REMOVE
     victim.equip(sword, to_loc="main_hand")
     try:
         fight.make_corpse(victim)

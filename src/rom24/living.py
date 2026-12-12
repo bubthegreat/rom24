@@ -19,7 +19,19 @@ from rom24 import fight
 from rom24 import game_utils
 from rom24 import immortal
 from rom24 import environment
-from rom24.flags import ActFlag, AffectFlag, CommFlag, ImmFlag, OffFlag, PlrFlag, RoomFlag
+from rom24.flags import (
+    ActFlag,
+    AffectFlag,
+    CommFlag,
+    ExtraFlag,
+    ImmFlag,
+    OffFlag,
+    PlrFlag,
+    RoomFlag,
+    WEAR_SLOTS,
+    WeaponFlag,
+    WearFlag,
+)
 
 if TYPE_CHECKING:
     import collections
@@ -844,15 +856,15 @@ class Living(
             # same error; no caller passes an id with no live item.
             if item is None:
                 raise AttributeError("can_see_item: no live item for that id")
-        if item.flags.vis_death:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
+        if item.extra_flags & ExtraFlag.VIS_DEATH:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
             return False
         if self.is_affected(AffectFlag.BLIND) and item.item_type != merc.ITEM_POTION:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
             return False
-        if item.flags.light and item.value[2] != 0:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
+        if item.item_type == merc.ITEM_LIGHT and item.value[2] != 0:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
             return True
-        if item.flags.invis and not self.is_affected(AffectFlag.DETECT_INVIS):  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
+        if item.extra_flags & ExtraFlag.INVIS and not self.is_affected(AffectFlag.DETECT_INVIS):  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
             return False
-        if item.flags.glow:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
+        if item.extra_flags & ExtraFlag.GLOW:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
             return True
         if self.in_room.is_dark() and not self.is_affected(AffectFlag.DARK_VISION):  # ty: ignore[missing-union-attribute] a viewer in no room raises AttributeError here, as before: stock can_see_obj (handler.c 2516) passes the NULL in_room to room_is_dark (handler.c 2356), which dereferences it
             return False
@@ -1103,7 +1115,7 @@ class Living(
 
     # * True if char can drop obj.
     def can_drop_item(self, item: Items) -> bool:
-        if not item.flags.no_drop:
+        if not item.extra_flags & ExtraFlag.NO_DROP:
             return True
         if not self.is_npc() and self.level >= merc.LEVEL_IMMORTAL:
             return True
@@ -1294,7 +1306,7 @@ class Living(
         for i in range(4):
             self.armor[i] -= item.apply_ac(i)
         self.apply_affect(item)
-        if item.flags.light and item.value[2] != 0 and self.in_room:
+        if item.item_type == merc.ITEM_LIGHT and item.value[2] != 0 and self.in_room:
             self.in_room.available_light += 1
 
     def can_equip(self, item: Items, loc: str) -> bool:
@@ -1315,7 +1327,7 @@ class Living(
         # so it speaks on "wear all" too.
         if loc == "off_hand":
             weapon = self.slots.main_hand
-            if weapon and weapon.flags.two_handed and self.size < merc.SIZE_LARGE:
+            if weapon and weapon.weapon_flags & WeaponFlag.TWO_HANDED and self.size < merc.SIZE_LARGE:
                 self.send("Your hands are tied up with your weapon!\n")
                 return False
         if not (self.is_npc() or loc != "main_hand"):
@@ -1325,7 +1337,7 @@ class Living(
                 return False
             # Stock wear_obj: a PC below SIZE_LARGE can't wield a two-handed
             # weapon while wearing a shield. Also unconditional in stock.
-            if item.flags.two_handed and self.slots.off_hand and self.size < merc.SIZE_LARGE:
+            if item.weapon_flags & WeaponFlag.TWO_HANDED and self.slots.off_hand and self.size < merc.SIZE_LARGE:
                 self.send("You need two hands free for that weapon.\n")
                 return False
         # Stock equip_char: the anti-alignment zap is the last check, after
@@ -1338,9 +1350,9 @@ class Living(
         """Stock equip_char: an anti-alignment item zaps its wearer, who
         drops it. Returns True when the item was refused this way."""
         if not (
-            (item.flags.anti_evil and self.is_evil())
-            or (item.flags.anti_good and self.is_good())
-            or (item.flags.anti_neutral and self.is_neutral())
+            (item.extra_flags & ExtraFlag.ANTI_EVIL and self.is_evil())
+            or (item.extra_flags & ExtraFlag.ANTI_GOOD and self.is_good())
+            or (item.extra_flags & ExtraFlag.ANTI_NEUTRAL and self.is_neutral())
         ):
             return False
         handler_game.act(
@@ -1371,7 +1383,7 @@ class Living(
         fReplace alone, so `verbose` and `verbose_all` are not read.
         """
         if to_loc:
-            if not item.equips_to:
+            if not item.wear_flags & ~(WearFlag.TAKE | WearFlag.NO_SAC) and item.item_type != merc.ITEM_LIGHT:
                 return
             if self.can_equip(item, to_loc):
                 self.raw_equip(item, to_loc)
@@ -1398,26 +1410,6 @@ class Living(
         if not self.zapped_by(item):
             self.raw_equip(item, slot)
 
-    # Stock act_obj.c wear_obj tests the wear flags in this order (after
-    # ITEM_LIGHT, which is tested by item type). A pair is a two-slot
-    # category: left before right, NECK_1 ("neck") before NECK_2 ("collar").
-    _WEAR_ORDER = (
-        ("left_finger", "right_finger"),
-        ("neck", "collar"),
-        ("body",),
-        ("head",),
-        ("legs",),
-        ("feet",),
-        ("hands",),
-        ("arms",),
-        ("about_body",),
-        ("waist",),
-        ("left_wrist", "right_wrist"),
-        ("off_hand",),
-        ("main_hand",),
-        ("held",),
-        ("float",),
-    )
     _PAIR_FULL = {
         "left_finger": ("finger", "You already wear two rings.\n"),
         "neck": ("neck", "You already wear two neck items.\n"),
@@ -1447,8 +1439,8 @@ class Living(
             category = next(
                 (
                     slots
-                    for slots in self._WEAR_ORDER
-                    if any(slot in item.equips_to for slot in slots)
+                    for flag, slots in WEAR_SLOTS.items()
+                    if item.wear_flags & flag
                 ),
                 None,
             )
@@ -1482,7 +1474,7 @@ class Living(
             if (
                 weapon is not None
                 and self.size < merc.SIZE_LARGE
-                and weapon.flags.two_handed
+                and weapon.weapon_flags & WeaponFlag.TWO_HANDED
             ):
                 self.send("Your hands are tied up with your weapon!\n")
                 return
@@ -1492,7 +1484,7 @@ class Living(
                 return
             if (
                 self.size < merc.SIZE_LARGE
-                and item.flags.two_handed
+                and item.weapon_flags & WeaponFlag.TWO_HANDED
                 and self.get_eq("off_hand") is not None
             ):
                 self.send("You need two hands free for that weapon.\n")
@@ -1568,7 +1560,7 @@ class Living(
             raise TypeError("Expected item on unequip, got %r" % type(item))
         if not forced:
             return False
-        if item.flags.no_remove:
+        if item.extra_flags & ExtraFlag.NO_REMOVE:
             handler_game.act("You can't remove $p.", self, item, None, merc.TO_CHAR)
             return False
         # AC Removal preceeds the actual clearing of the item from the character equipped dict, and list
@@ -1593,7 +1585,7 @@ class Living(
         self.equipped[item.equipped_to] = None
         self.remove_affect(item)
         if (
-            item.flags.light
+            item.item_type == merc.ITEM_LIGHT
             and item.value[2] != 0
             and self.in_room
             and self.in_room.available_light > 0

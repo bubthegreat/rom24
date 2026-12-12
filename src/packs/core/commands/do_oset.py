@@ -5,6 +5,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24.flags import ExtraFlag, WearFlag
 from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
@@ -50,10 +51,10 @@ def do_oset(ctx: api.CommandCtx) -> None:
         handler_item.set_stock_value(obj, 4, value)
         return
     if "extra".startswith(arg2):
-        handler_item.set_stock_extra_flags(obj, value)
+        obj.extra_flags = ExtraFlag(value)
         return
     if "wear".startswith(arg2):
-        handler_item.set_stock_wear_flags(obj, value)
+        obj.wear_flags = WearFlag(value)
         return
     if "level".startswith(arg2):
         obj.level = value

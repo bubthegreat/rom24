@@ -1,6 +1,6 @@
 """The JSON codecs of the row-10 object and world classes.
 
-Items, Room, ItemFlags, Area, ExtraDescrData, Exit, Reset, Shop and Gen each
+Items, Room, Area, ExtraDescrData, Exit, Reset, Shop and Gen each
 have ``to_json(outer_encoder=None)`` and ``from_json(data,
 outer_decoder=None)``. instance.to_json and instance.from_json pass
 themselves in as the outer codec. Before wave 7 Task 10 each default was
@@ -16,7 +16,8 @@ areas.
 import pytest
 from helpers import _room, spawn_item
 
-from rom24 import handler_item, handler_room, instance, item_flags, merc, world_classes
+from rom24 import handler_item, handler_room, instance, merc, world_classes
+from rom24.flags import ExtraFlag
 
 pytestmark = pytest.mark.usefixtures("booted_world")
 
@@ -52,17 +53,13 @@ def _extra_descr():
 @pytest.fixture
 def item():
     obj = spawn_item(merc.OBJ_VNUM_SCHOOL_DAGGER, _room(merc.ROOM_VNUM_TEMPLE))
-    obj.flags.glow = True
+    obj.extra_flags |= ExtraFlag.GLOW
     yield obj
     obj.extract()
 
 
 def test_items_to_json_with_no_encoder_uses_the_instance_codec(item):
     assert item.to_json() == item.to_json(instance.to_json)
-
-
-def test_item_flags_to_json_with_no_encoder_uses_the_instance_codec(item):
-    assert item.flags.to_json() == item.flags.to_json(instance.to_json)
 
 
 def test_room_to_json_with_no_encoder_uses_the_instance_codec():
@@ -130,30 +127,11 @@ def test_world_class_from_json_with_no_decoder_uses_the_instance_codec(make):
     assert loaded.to_json(instance.to_json) == expected.to_json(instance.to_json) == data
 
 
-def test_item_flags_from_json_with_no_decoder_uses_the_instance_codec(item):
-    # The ItemFlags as json.load's object_hook hands it over: the sets
-    # inside it are already decoded.
-    data = {
-        "__class__/rom24.item_flags.ItemFlags": {
-            "equips_to": {"held"},
-            "item_attributes": {"glow", "take"},
-            "item_restrictions": {"no_drop"},
-            "weapon_attributes": set(),
-        }
-    }
-    loaded = item_flags.ItemFlags.from_json(data)
-    expected = item_flags.ItemFlags.from_json(data, instance.from_json)
-    assert type(loaded) is type(expected) is item_flags.ItemFlags
-    assert loaded.__dict__ == expected.__dict__
-    assert loaded._item_attributes == {"glow", "take"}
-
-
 @pytest.mark.parametrize(
     "cls",
     [
         handler_item.Items,
         handler_room.Room,
-        item_flags.ItemFlags,
         world_classes.Area,
         world_classes.ExtraDescrData,
         world_classes.Exit,

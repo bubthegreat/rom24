@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 __author__ = "syn"
-
-import copy
 import sys
 import logging
 from typing import TYPE_CHECKING, cast
@@ -19,7 +17,7 @@ from rom24 import handler_npc
 from rom24 import special
 from rom24 import state_checks
 from rom24 import instance
-from rom24.flags import ActFlag, AffectFlag, CommFlag, OffFlag
+from rom24.flags import ActFlag, AffectFlag, CommFlag, ExtraFlag, OffFlag, WearFlag
 
 if TYPE_CHECKING:
     from typing import TypedDict
@@ -39,6 +37,8 @@ if TYPE_CHECKING:
         weight: int
         level: int
         value: list[int | str]
+        extra_flags: ExtraFlag
+        wear_flags: WearFlag
 
 
 def create_room(room_template: Room) -> Room:
@@ -316,7 +316,7 @@ def clone_mobile(parent: Npc, clone: Npc) -> None:
 def index_fields(item_template: Items) -> IndexFields:
     """What stock db.c create_object(pObjIndex, -1) (1824-1966) gives the
     fields save.c fwrite_obj writes only when they differ (433-467: Name,
-    ShD, Desc, Ityp, Wt, Lev and Val; ExtF and WeaF are the index's flags).
+    ShD, Desc, ExtF, WeaF, Ityp, Wt, Lev and Val).
     fread_obj starts from create_object(index, -1) (save.c 1375), so these
     are what a field the pfile did not write reads as. Level -1 draws no
     random number: no fuzzed level, cost or value."""
@@ -340,6 +340,8 @@ def index_fields(item_template: Items) -> IndexFields:
         # db.c 1842-1845: an old-format index gives UMAX(0, level).
         "level": item_template.level if item_template.new_format else 0,
         "value": value,
+        "extra_flags": item_template.extra_flags,
+        "wear_flags": item_template.wear_flags,
     }
 
 
@@ -470,9 +472,8 @@ def clone_item(parent: Items, clone: Items) -> None:
     clone.short_descr = parent.short_descr
     clone.description = parent.description
     clone.item_type = parent.item_type
-    # extra_flags and wear_flags. The port keeps them, and the weapon flags
-    # stock keeps in value[4], as names in item.flags.
-    clone.flags = copy.deepcopy(parent.flags)
+    clone.extra_flags = parent.extra_flags
+    clone.wear_flags = parent.wear_flags
     clone.weight = parent.weight
     clone.cost = parent.cost
     clone.level = parent.level

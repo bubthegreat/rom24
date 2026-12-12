@@ -27,7 +27,7 @@ import pytest
 
 from helpers import make_pc, run, spawn_item
 from rom24 import handler_game, instance, merc
-from rom24.flags import AffectFlag
+from rom24.flags import AffectFlag, ExtraFlag
 
 ITEM_VNUM = 3032  # a plain item (no glow, no light), short_descr starts lowercase
 
@@ -94,7 +94,7 @@ def test_dollar_p_is_substituted_per_viewer(booted_world, discord, order):
     actor = make_pc(name="Actholder" + order[0], room_vnum=room_vnum)
     seer, blind = _viewers(order, room_vnum, "P" + order[0])
     item = spawn_item(ITEM_VNUM, actor)
-    item.flags.invis = True
+    item.extra_flags |= ExtraFlag.INVIS
     try:
         assert item.short_descr[:1].islower()
         assert seer.can_see_item(item) and not blind.can_see_item(item)

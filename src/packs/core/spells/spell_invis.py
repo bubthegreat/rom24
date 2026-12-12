@@ -7,7 +7,7 @@ from rom24 import const
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import state_checks
-from rom24.flags import AffectFlag
+from rom24.flags import AffectFlag, ExtraFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -36,7 +36,7 @@ def spell_invis(ctx: api.SpellCtx) -> None:
     # object invisibility */
     if target == merc.TARGET_ITEM:
         obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)
-        if obj.flags.invis:
+        if obj.extra_flags & ExtraFlag.INVIS:
             handler_game.act("$p is already invisible.", ch, obj, None, merc.TO_CHAR)
             return
 
@@ -47,7 +47,7 @@ def spell_invis(ctx: api.SpellCtx) -> None:
         af.duration = level + 12
         af.location = merc.APPLY_NONE
         af.modifier = 0
-        af.bitvector = merc.ITEM_INVIS
+        af.bitvector = ExtraFlag.INVIS
         obj.affect_add(af)
         handler_game.act("$p fades out of sight.", ch, obj, None, merc.TO_ALL)
         return

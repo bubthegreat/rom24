@@ -26,7 +26,7 @@ from rom24 import (
     special,
     update,
 )
-from rom24.flags import ActFlag, AffectFlag, RoomFlag
+from rom24.flags import ActFlag, AffectFlag, ExtraFlag, RoomFlag, WeaponFlag
 
 MOB_VNUM = 3068  # a cityguard: killable, not protected
 FIDO = 3062
@@ -76,7 +76,7 @@ def test_spell_heat_metal_handles_a_level_zero_item_without_crashing(
     sword = spawn_item(SWORD, victim)
     victim.equip(sword, to_loc="main_hand")
     sword.level = 0
-    sword.flags.no_drop = True  # forces the "can't drop it, YOWCH" branch,
+    sword.extra_flags |= ExtraFlag.NO_DROP  # forces the "can't drop it, YOWCH" branch,
     # which is the one that rolls number_range(1, item.level)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
     try:
@@ -212,7 +212,7 @@ def test_one_hit_poisoned_weapon_without_a_poison_affect_does_not_crash(
     victim = make_pc(name="Poisonvictim", room_vnum=merc.ROOM_VNUM_LIMBO, level=20)
     sword = spawn_item(SWORD, ch)
     ch.equip(sword, to_loc="main_hand")
-    sword.flags.poison = True
+    sword.weapon_flags |= WeaponFlag.POISON
     sword.level = 32  # so af.level == 32 * 3 // 4 == 24, distinct from any default
     fight.set_fighting(ch, victim)
     fight.set_fighting(victim, ch)

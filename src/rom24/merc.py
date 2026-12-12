@@ -11,11 +11,14 @@ from rom24.flags import (
     AffectFlag,
     CommFlag,
     ContainerFlag,
+    ExtraFlag,
     FormFlag,
     ImmFlag,
     OffFlag,
     PartFlag,
     PlrFlag,
+    WeaponFlag,
+    WearFlag,
 )
 
 logger = logging.getLogger(__name__)
@@ -619,59 +622,10 @@ WEAR_FLOAT = 18
 MAX_WEAR = 19
 
 # Extra flags - Legacy
-ITEM_GLOW = A
-ITEM_HUM = B
-ITEM_DARK = C
-ITEM_LOCK = D
-ITEM_EVIL = E
-ITEM_INVIS = F
-ITEM_MAGIC = G
-ITEM_NODROP = H
-ITEM_BLESS = I
-ITEM_ANTI_GOOD = J
-ITEM_ANTI_EVIL = K
-ITEM_ANTI_NEUTRAL = L
-ITEM_NOREMOVE = M
-ITEM_INVENTORY = N
-ITEM_NOPURGE = O
-ITEM_ROT_DEATH = P
-ITEM_VIS_DEATH = Q
-ITEM_NONMETAL = S
-ITEM_NOLOCATE = T
-ITEM_MELT_DROP = U
-ITEM_HAD_TIMER = V
-ITEM_SELL_EXTRACT = W
-ITEM_BURN_PROOF = Y
-ITEM_NOUNCURSE = Z
 
 # Wear flags - Legacy
-ITEM_TAKE = A
-ITEM_WEAR_FINGER = B
-ITEM_WEAR_NECK = C
-ITEM_WEAR_BODY = D
-ITEM_WEAR_HEAD = E
-ITEM_WEAR_LEGS = F
-ITEM_WEAR_FEET = G
-ITEM_WEAR_HANDS = H
-ITEM_WEAR_ARMS = I
-ITEM_WEAR_SHIELD = J
-ITEM_WEAR_ABOUT = K
-ITEM_WEAR_WAIST = L
-ITEM_WEAR_WRIST = M
-ITEM_WIELD = N
-ITEM_HOLD = O
-ITEM_NO_SAC = P
-ITEM_WEAR_FLOAT = Q
 
 # Weapon Types - Legacy
-WEAPON_FLAMING = A
-WEAPON_FROST = B
-WEAPON_VAMPIRIC = C
-WEAPON_SHARP = D
-WEAPON_VORPAL = E
-WEAPON_TWO_HANDS = F
-WEAPON_SHOCKING = G
-WEAPON_POISON = H
 
 # Return ascii name of an affect location.
 def affect_loc_name(location: int) -> str:
@@ -771,47 +725,47 @@ def affect_bit_name(vector: int) -> str:
 # Return ascii name of extra flags vector.
 def extra_bit_name(extra_flags: int) -> str:
     buf = ""
-    if extra_flags & ITEM_GLOW:
+    if extra_flags & ExtraFlag.GLOW:
         buf += " glow"
-    if extra_flags & ITEM_HUM:
+    if extra_flags & ExtraFlag.HUM:
         buf += " hum"
-    if extra_flags & ITEM_DARK:
+    if extra_flags & ExtraFlag.DARK:
         buf += " dark"
-    if extra_flags & ITEM_LOCK:
+    if extra_flags & ExtraFlag.LOCK:
         buf += " lock"
-    if extra_flags & ITEM_EVIL:
+    if extra_flags & ExtraFlag.EVIL:
         buf += " evil"
-    if extra_flags & ITEM_INVIS:
+    if extra_flags & ExtraFlag.INVIS:
         buf += " invis"
-    if extra_flags & ITEM_MAGIC:
+    if extra_flags & ExtraFlag.MAGIC:
         buf += " magic"
-    if extra_flags & ITEM_NODROP:
+    if extra_flags & ExtraFlag.NO_DROP:
         buf += " nodrop"
-    if extra_flags & ITEM_BLESS:
+    if extra_flags & ExtraFlag.BLESS:
         buf += " bless"
-    if extra_flags & ITEM_ANTI_GOOD:
+    if extra_flags & ExtraFlag.ANTI_GOOD:
         buf += " anti-good"
-    if extra_flags & ITEM_ANTI_EVIL:
+    if extra_flags & ExtraFlag.ANTI_EVIL:
         buf += " anti-evil"
-    if extra_flags & ITEM_ANTI_NEUTRAL:
+    if extra_flags & ExtraFlag.ANTI_NEUTRAL:
         buf += " anti-neutral"
-    if extra_flags & ITEM_NOREMOVE:
+    if extra_flags & ExtraFlag.NO_REMOVE:
         buf += " noremove"
-    if extra_flags & ITEM_INVENTORY:
+    if extra_flags & ExtraFlag.INVENTORY:
         buf += " inventory"
-    if extra_flags & ITEM_NOPURGE:
+    if extra_flags & ExtraFlag.NO_PURGE:
         buf += " nopurge"
-    if extra_flags & ITEM_VIS_DEATH:
+    if extra_flags & ExtraFlag.VIS_DEATH:
         buf += " vis_death"
-    if extra_flags & ITEM_ROT_DEATH:
+    if extra_flags & ExtraFlag.ROT_DEATH:
         buf += " rot_death"
-    if extra_flags & ITEM_NOLOCATE:
+    if extra_flags & ExtraFlag.NO_LOCATE:
         buf += " no_locate"
-    if extra_flags & ITEM_SELL_EXTRACT:
+    if extra_flags & ExtraFlag.SELL_EXTRACT:
         buf += " sell_extract"
-    if extra_flags & ITEM_BURN_PROOF:
+    if extra_flags & ExtraFlag.BURN_PROOF:
         buf += " burn_proof"
-    if extra_flags & ITEM_NOUNCURSE:
+    if extra_flags & ExtraFlag.NO_UNCURSE:
         buf += " no_uncurse"
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
@@ -981,39 +935,39 @@ def imm_bit_name(imm_flags: int) -> str:
 
 def wear_bit_name(wear_flags: int) -> str:
     buf = ""
-    if wear_flags & ITEM_TAKE:
+    if wear_flags & WearFlag.TAKE:
         buf += " take"
-    if wear_flags & ITEM_WEAR_FINGER:
+    if wear_flags & WearFlag.FINGER:
         buf += " finger"
-    if wear_flags & ITEM_WEAR_NECK:
+    if wear_flags & WearFlag.NECK:
         buf += " neck"
-    if wear_flags & ITEM_WEAR_BODY:
+    if wear_flags & WearFlag.BODY:
         buf += " torso"
-    if wear_flags & ITEM_WEAR_HEAD:
+    if wear_flags & WearFlag.HEAD:
         buf += " head"
-    if wear_flags & ITEM_WEAR_LEGS:
+    if wear_flags & WearFlag.LEGS:
         buf += " legs"
-    if wear_flags & ITEM_WEAR_FEET:
+    if wear_flags & WearFlag.FEET:
         buf += " feet"
-    if wear_flags & ITEM_WEAR_HANDS:
+    if wear_flags & WearFlag.HANDS:
         buf += " hands"
-    if wear_flags & ITEM_WEAR_ARMS:
+    if wear_flags & WearFlag.ARMS:
         buf += " arms"
-    if wear_flags & ITEM_WEAR_SHIELD:
+    if wear_flags & WearFlag.SHIELD:
         buf += " shield"
-    if wear_flags & ITEM_WEAR_ABOUT:
+    if wear_flags & WearFlag.ABOUT:
         buf += " body"
-    if wear_flags & ITEM_WEAR_WAIST:
+    if wear_flags & WearFlag.WAIST:
         buf += " waist"
-    if wear_flags & ITEM_WEAR_WRIST:
+    if wear_flags & WearFlag.WRIST:
         buf += " wrist"
-    if wear_flags & ITEM_WIELD:
+    if wear_flags & WearFlag.WIELD:
         buf += " wield"
-    if wear_flags & ITEM_HOLD:
+    if wear_flags & WearFlag.HOLD:
         buf += " hold"
-    if wear_flags & ITEM_NO_SAC:
+    if wear_flags & WearFlag.NO_SAC:
         buf += " nosac"
-    if wear_flags & ITEM_WEAR_FLOAT:
+    if wear_flags & WearFlag.FLOAT:
         buf += " float"
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
@@ -1124,21 +1078,21 @@ def part_bit_name(part_flags: int) -> str:
 
 def weapon_bit_name(weapon_flags: int) -> str:
     buf = ""
-    if weapon_flags & WEAPON_FLAMING:
+    if weapon_flags & WeaponFlag.FLAMING:
         buf += " flaming"
-    if weapon_flags & WEAPON_FROST:
+    if weapon_flags & WeaponFlag.FROST:
         buf += " frost"
-    if weapon_flags & WEAPON_VAMPIRIC:
+    if weapon_flags & WeaponFlag.VAMPIRIC:
         buf += " vampiric"
-    if weapon_flags & WEAPON_SHARP:
+    if weapon_flags & WeaponFlag.SHARP:
         buf += " sharp"
-    if weapon_flags & WEAPON_VORPAL:
+    if weapon_flags & WeaponFlag.VORPAL:
         buf += " vorpal"
-    if weapon_flags & WEAPON_TWO_HANDS:
+    if weapon_flags & WeaponFlag.TWO_HANDED:
         buf += " two-handed"
-    if weapon_flags & WEAPON_SHOCKING:
+    if weapon_flags & WeaponFlag.SHOCKING:
         buf += " shocking"
-    if weapon_flags & WEAPON_POISON:
+    if weapon_flags & WeaponFlag.POISON:
         buf += " poison"
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 

@@ -10,6 +10,7 @@ from rom24 import merc
 from rom24 import handler_game
 from rom24 import game_utils
 from rom24 import instance
+from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -64,7 +65,7 @@ def obj_to_keeper(item: Items, ch: Living) -> None:
     for t_item_id in ch.inventory:
         t_item = instance.items[t_item_id]
         if is_twin(item, t_item):
-            if t_item.flags.inventory:
+            if t_item.extra_flags & ExtraFlag.INVENTORY:
                 item.extract()
                 return
             item.cost = t_item.cost  # keep it standard
@@ -93,13 +94,13 @@ def get_cost(keeper: Npc, item: Items | None, fBuy: bool) -> int:
                 cost = game_utils.c_div(item.cost * pShop.profit_sell, 100)
                 break
 
-        if not item.flags.sell_extract:
+        if not item.extra_flags & ExtraFlag.SELL_EXTRACT:
             for item2_id in keeper.inventory[:]:
                 item2 = instance.items[item2_id]
                 # Stock act_obj.c get_cost 2477-2486: each twin halves the
                 # price if it is ITEM_INVENTORY, else takes a quarter off.
                 if is_twin(item, item2):
-                    if item2.flags.inventory:
+                    if item2.extra_flags & ExtraFlag.INVENTORY:
                         cost = game_utils.c_div(cost, 2)
                     else:
                         cost = game_utils.c_div(cost * 3, 4)

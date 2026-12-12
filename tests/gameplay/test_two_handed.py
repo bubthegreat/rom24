@@ -22,6 +22,7 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import db, handler_pc, instance, merc, settings
+from rom24.flags import WeaponFlag
 
 CLAYMORE = 630  # two-handed; damroll +5, hitroll -2; weight 160
 SHIELD = merc.OBJ_VNUM_SCHOOL_SHIELD
@@ -55,7 +56,7 @@ def _gear(ch, tag):
     claymore.name = "%sblade claymore" % tag
     shield = spawn_item(SHIELD, ch)
     shield.name = "%sguard shield" % tag
-    assert claymore.flags.two_handed
+    assert claymore.weapon_flags & WeaponFlag.TWO_HANDED
     return claymore, shield
 
 

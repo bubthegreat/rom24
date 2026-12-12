@@ -22,6 +22,7 @@ import pytest
 
 from helpers import _room, make_pc, spawn_item, spawn_mob
 from rom24 import boundary, fight, instance, merc
+from rom24.flags import WearFlag
 
 ROOM = 3008  # The Defunct Reception: lit, not safe; a notice and a letter
 SHOP = 3010  # The General Store: the grocer (a real area shopkeeper)
@@ -197,7 +198,7 @@ def _restock(pc, magic="armor"):
         _make(WAND, pc, "fuzzwand", value=[5, 5, 5, magic, 0], level=0)
     if _named(pc, "fuzzstaff") is None:
         staff = _make(VEST, pc, "fuzzstaff", merc.ITEM_STAFF, [5, 5, 5, magic, 0], 0)
-        staff.equips_to = {"held"}
+        staff.wear_flags = WearFlag.TAKE | WearFlag.HOLD
     if _named(pc, "fuzzring") is None:
         _make(RING, pc, "fuzzring", level=0)
     if _named(pc, "fuzzlight") is None:
@@ -221,7 +222,7 @@ def _furnish(room):
     pit = _make(merc.OBJ_VNUM_PIT, room, "fuzzpit")
     _make(DAGGER, pit, "fuzzpitted", level=55)
     corpse = _make(VEST, room, "fuzzcorpse", merc.ITEM_CORPSE_NPC, [0, 0, 0, 0, 0])
-    corpse.flags.take = False
+    corpse.wear_flags &= ~WearFlag.TAKE
     _make(DAGGER, corpse, "fuzzloot")
     pccorpse = _make(VEST, room, "fuzzpccorpse", merc.ITEM_CORPSE_PC, [0, 0, 0, 0, 0])
     pccorpse.owner = "Someoneelse"

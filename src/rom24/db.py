@@ -22,7 +22,7 @@ from rom24 import ban
 from rom24 import music
 from rom24 import notes
 from rom24 import stock_rng
-from rom24.flags import ActFlag, ExitFlag, RoomFlag, WizFlag
+from rom24.flags import ActFlag, ExitFlag, ExtraFlag, RoomFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -433,7 +433,7 @@ def g_e_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[b
         # is always 0.
         item = object_creator.create_item(itemTemplate, 0)
         # Stock db.c 1419: SET_BIT(obj->extra_flags, ITEM_INVENTORY).
-        item.flags.inventory = True
+        item.extra_flags |= ExtraFlag.INVENTORY
     else:
         if pReset.arg2 > 50:  # old format */
             limit = 6

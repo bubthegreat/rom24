@@ -33,7 +33,7 @@ that an earlier step in the very same loop already extracted.
 """
 from helpers import make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob, _room
 from rom24 import const, fight, handler_ch, handler_magic, instance, merc
-from rom24.flags import ActFlag, AffectFlag, OffFlag, RoomFlag
+from rom24.flags import ActFlag, AffectFlag, ExtraFlag, OffFlag, RoomFlag, WeaponFlag
 
 ROOM = 3001
 PET_VNUM = 3062  # a fido
@@ -173,7 +173,7 @@ def test_brandish_survives_a_target_dying_mid_loop(booted_world, monkeypatch):
     caster = make_pc(name="Brandisher", room_vnum=room, level=50)
     staff = spawn_item(SWORD, caster)
     staff.item_type = merc.ITEM_STAFF
-    staff.flags.two_handed = False
+    staff.weapon_flags &= ~WeaponFlag.TWO_HANDED
     staff.value = [50, 0, 3, "armor", 0]
     caster.raw_equip(staff, "held")
 
@@ -291,7 +291,7 @@ def test_raw_equip_two_handed_check_survives_an_unresolved_equipper(booted_world
     instance.global_instances) without raising."""
     pc = make_pc(name="Eqrobust", room_vnum=ROOM, level=20)
     sword = spawn_item(SWORD, pc)
-    sword.flags.two_handed = True
+    sword.weapon_flags |= WeaponFlag.TWO_HANDED
     del instance.global_instances[pc.instance_id]
     try:
         pc.raw_equip(sword, "main_hand")  # must not raise TypeError
@@ -310,7 +310,7 @@ def test_remove_curse_on_a_character_uncurses_a_carried_item(booted_world, monke
     caster = make_pc(name="Curecaster", room_vnum=ROOM, level=30)
     target = make_pc(name="Cursedholder", room_vnum=ROOM, level=10)
     item = spawn_item(VEST, target)
-    item.flags.no_drop = True
+    item.extra_flags |= ExtraFlag.NO_DROP
 
     monkeypatch.setattr(handler_magic, "saves_dispel", lambda *a, **k: False)
     try:
@@ -318,7 +318,7 @@ def test_remove_curse_on_a_character_uncurses_a_carried_item(booted_world, monke
             "remove curse", 30, caster, target, merc.TARGET_CHAR
         )
 
-        assert not item.flags.no_drop
+        assert not item.extra_flags & ExtraFlag.NO_DROP
     finally:
         _gone(caster)
         _gone(target)

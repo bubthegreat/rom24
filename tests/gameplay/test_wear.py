@@ -5,6 +5,7 @@ equip_char; act_info.c show_char_to_char_1.
 """
 from helpers import make_pc, run, spawn_item
 from rom24 import instance, merc
+from rom24.flags import ExtraFlag
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 VEST = merc.OBJ_VNUM_SCHOOL_VEST
@@ -117,7 +118,7 @@ def test_wear_replace_shows_cannot_remove_on_a_no_remove_item(booted_world, disc
     pc = make_pc(name="Wearnoremove", room_vnum=3001, level=20)
     old = spawn_item(VEST, pc)
     old.name = "wnrold vest"
-    old.flags.no_remove = True
+    old.extra_flags |= ExtraFlag.NO_REMOVE
     new = spawn_item(VEST, pc)
     new.name = "wnrnew vest"
     run(pc, "wear wnrold")
@@ -249,7 +250,7 @@ def test_refused_wear_does_not_zap_an_anti_aligned_item(booted_world, discord):
     shield.name = "zrguard shield"
     claymore = spawn_item(630, pc)
     claymore.name = "zrblade claymore"
-    claymore.flags.anti_good = True
+    claymore.extra_flags |= ExtraFlag.ANTI_GOOD
     run(pc, "wear zrguard")
     try:
         out = run(pc, "wield zrblade")
@@ -268,7 +269,7 @@ def test_successful_wear_still_zaps_an_anti_aligned_item(booted_world, discord):
     pc.alignment = 500  # good
     sword = spawn_item(SWORD, pc)
     sword.name = "zsblade sword"
-    sword.flags.anti_good = True
+    sword.extra_flags |= ExtraFlag.ANTI_GOOD
     try:
         out = run(pc, "wield zsblade")
 

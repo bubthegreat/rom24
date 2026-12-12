@@ -12,7 +12,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import instance
-from rom24.flags import ContainerFlag
+from rom24.flags import ContainerFlag, ExtraFlag, WearFlag
 
 
 def do_put(ctx: api.CommandCtx) -> None:
@@ -61,9 +61,9 @@ def do_put(ctx: api.CommandCtx) -> None:
         ) or item.get_weight() > (cast("int", container.value[3]) * 10):  # a container (item type tested above): value[3] is its largest item's weight, a number
             ch.send("It won't fit.\n")
             return
-        if container.vnum == merc.OBJ_VNUM_PIT and not container.flags.take:
+        if container.vnum == merc.OBJ_VNUM_PIT and not container.wear_flags & WearFlag.TAKE:
             if item.timer:
-                item.flags.had_timer = True
+                item.extra_flags |= ExtraFlag.HAD_TIMER
             else:
                 item.timer = game_utils.number_range(100, 200)
         ch.get(item)
@@ -91,9 +91,9 @@ def do_put(ctx: api.CommandCtx) -> None:
                 <= (cast("int", container.value[0]) * 10)  # a container (item type tested above): value[0] is its capacity, a number
                 and item.get_weight() < (cast("int", container.value[3]) * 10)  # a container (item type tested above): value[3] is its largest item's weight, a number
             ):
-                if container.vnum == merc.OBJ_VNUM_PIT and not item.flags.take:
+                if container.vnum == merc.OBJ_VNUM_PIT and not item.wear_flags & WearFlag.TAKE:
                     if item.timer:
-                        item.flags.had_timer = True
+                        item.extra_flags |= ExtraFlag.HAD_TIMER
                     else:
                         item.timer = game_utils.number_range(100, 200)
                 ch.get(item)

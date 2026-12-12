@@ -8,6 +8,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import merc
+from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -70,9 +71,9 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
     # apply other modifiers */
     fail -= game_utils.c_div(3 * level, 2)
 
-    if obj.flags.bless:
+    if obj.extra_flags & ExtraFlag.BLESS:
         fail -= 15
-    if obj.flags.glow:
+    if obj.extra_flags & ExtraFlag.GLOW:
         fail -= 5
 
     fail = max(5, min(fail, 95))
@@ -100,10 +101,7 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
         obj.affected[:] = []
 
         # clear all flags */
-        # Stock clears extra_flags only. The port keeps two stock wear
-        # flags beside them, take and no_sac; leave those alone.
-        obj.item_attributes = obj.item_attributes & {"take"}
-        obj.item_restrictions = obj.item_restrictions & {"no_sac"}
+        obj.extra_flags = ExtraFlag(0)
         return
 
     if result <= fail:  # failed, no bad result */
@@ -127,13 +125,13 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
     if result <= (100 - game_utils.c_div(level, 5)):  # success!  */
         handler_game.act("$p glows blue.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows blue.", ch, obj, None, merc.TO_ROOM)
-        obj.flags.magic = True
+        obj.extra_flags |= ExtraFlag.MAGIC
         added = 1
     else:  # exceptional enchant */
         handler_game.act("$p glows a brillant blue!", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows a brillant blue!", ch, obj, None, merc.TO_ROOM)
-        obj.flags.magic = True
-        obj.flags.glow = True
+        obj.extra_flags |= ExtraFlag.MAGIC
+        obj.extra_flags |= ExtraFlag.GLOW
         added = 2
 
     # now add the enchantments */
@@ -147,7 +145,7 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
                 paf.modifier += added
                 paf.level = max(paf.level, level)
                 if paf.modifier > 4:
-                    obj.flags.hum = True
+                    obj.extra_flags |= ExtraFlag.HUM
     else:  # add a new affect */
         paf = handler_game.AFFECT_DATA()
 
@@ -168,7 +166,7 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
                 paf.modifier += added
                 paf.level = max(paf.level, level)
                 if paf.modifier > 4:
-                    obj.flags.hum = True
+                    obj.extra_flags |= ExtraFlag.HUM
     else:  # add a new affect */
         paf = handler_game.AFFECT_DATA()
 

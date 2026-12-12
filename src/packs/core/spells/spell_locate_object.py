@@ -11,6 +11,7 @@ from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
 from rom24.miniboa import terminal
+from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -46,7 +47,7 @@ def spell_locate_object(ctx: api.SpellCtx) -> None:
         if (
             not ch.can_see_item(item)
             or not game_utils.is_name(handler_magic.target_name, item.name)
-            or item.flags.no_locate
+            or item.extra_flags & ExtraFlag.NO_LOCATE
             or game_utils.number_percent() > 2 * level
             or ch.level < item.level
         ):

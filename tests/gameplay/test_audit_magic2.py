@@ -23,7 +23,7 @@ from rom24 import (
     magic,
     merc,
 )
-from rom24.flags import AffectFlag
+from rom24.flags import AffectFlag, WeaponFlag
 
 CITYGUARD = 3068
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
@@ -147,7 +147,7 @@ def test_poison_weapon_is_already_envenomed_after_one_cast(discord, booted_world
     sword = spawn_item(SWORD, pc)
     try:
         _cast("poison", 30, pc, sword, merc.TARGET_ITEM)
-        assert sword.flags.poison
+        assert sword.weapon_flags & WeaponFlag.POISON
         _clear(pc)
         _cast("poison", 30, pc, sword, merc.TARGET_ITEM)
         assert "".join(pc.captured) == "A sub issue sword is already envenomed.\n", pc.captured
@@ -160,12 +160,12 @@ def test_poison_weapon_is_already_envenomed_after_one_cast(discord, booted_world
 @pytest.mark.parametrize(
     "bit",
     [
-        merc.WEAPON_FLAMING,
-        merc.WEAPON_FROST,
-        merc.WEAPON_VAMPIRIC,
-        merc.WEAPON_SHARP,
-        merc.WEAPON_VORPAL,
-        merc.WEAPON_SHOCKING,
+        WeaponFlag.FLAMING,
+        WeaponFlag.FROST,
+        WeaponFlag.VAMPIRIC,
+        WeaponFlag.SHARP,
+        WeaponFlag.VORPAL,
+        WeaponFlag.SHOCKING,
     ],
 )
 def test_poison_refuses_a_weapon_enchanted_by_an_affect(discord, booted_world, bit):
@@ -188,7 +188,7 @@ def test_poison_refuses_a_weapon_enchanted_by_an_affect(discord, booted_world, b
         _clear(pc)
         _cast("poison", 30, pc, sword, merc.TARGET_ITEM)
         assert "".join(pc.captured) == "You can't seem to envenom a sub issue sword.\n", pc.captured
-        assert not sword.flags.poison
+        assert not sword.weapon_flags & WeaponFlag.POISON
         assert discord.drain() == []
     finally:
         _gone(sword, pc)

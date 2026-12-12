@@ -11,19 +11,15 @@ from rom24 import interp
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import api
+from rom24.flags import WearFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
 
 
 def _share_wear_flag(obj1: Items, obj2: Items) -> bool:
-    """Stock act_info.c 2180: (wear_flags & wear_flags & ~ITEM_TAKE) != 0.
-    The port keeps wear flags as slot names plus a no_sac restriction (stock
-    ITEM_NO_SAC is a wear flag). A light's "light" slot is not a stock wear
-    flag: stock wears a light by its item type."""
-    if (obj1.equips_to & obj2.equips_to) - {"light"}:
-        return True
-    return bool(obj1.flags.no_sac and obj2.flags.no_sac)
+    """Stock act_info.c 2180."""
+    return bool(obj1.wear_flags & obj2.wear_flags & ~WearFlag.TAKE)
 
 
 def do_compare(ctx: api.CommandCtx) -> None:

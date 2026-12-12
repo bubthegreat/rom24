@@ -29,7 +29,7 @@ from rom24 import (
     settings,
     update,
 )
-from rom24.flags import ActFlag, AffectFlag, RoomFlag
+from rom24.flags import ActFlag, AffectFlag, ExtraFlag, RoomFlag
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 VEST = merc.OBJ_VNUM_SCHOOL_VEST
@@ -469,7 +469,7 @@ def test_replace_tries_the_right_finger_when_the_left_is_noremove(
     the first (left) slot's removal failed, never trying the right."""
     pc = make_pc(name="Eqnoremoveleft", room_vnum=3001, level=20)
     ring_left = spawn_item(RING, pc)
-    ring_left.flags.no_remove = True
+    ring_left.extra_flags |= ExtraFlag.NO_REMOVE
     ring_right = spawn_item(RING, pc)
     ring3 = spawn_item(RING, pc)
     try:
@@ -491,7 +491,7 @@ def test_replace_tries_the_right_finger_when_the_left_is_noremove(
         )
         assert discord.drain() == []
     finally:
-        ring_left.flags.no_remove = False
+        ring_left.extra_flags &= ~ExtraFlag.NO_REMOVE
         _gone(pc)
 
 
@@ -501,9 +501,9 @@ def test_replace_aborts_when_both_slots_are_noremove(booted_world, discord):
     message."""
     pc = make_pc(name="Eqnoremoveboth", room_vnum=3001, level=20)
     ring_left = spawn_item(RING, pc)
-    ring_left.flags.no_remove = True
+    ring_left.extra_flags |= ExtraFlag.NO_REMOVE
     ring_right = spawn_item(RING, pc)
-    ring_right.flags.no_remove = True
+    ring_right.extra_flags |= ExtraFlag.NO_REMOVE
     ring3 = spawn_item(RING, pc)
     try:
         pc.equip(ring_left, to_loc="left_finger")
@@ -519,8 +519,8 @@ def test_replace_aborts_when_both_slots_are_noremove(booted_world, discord):
         assert ring3.instance_id not in pc.equipped.values()
         assert discord.drain() == []
     finally:
-        ring_left.flags.no_remove = False
-        ring_right.flags.no_remove = False
+        ring_left.extra_flags &= ~ExtraFlag.NO_REMOVE
+        ring_right.extra_flags &= ~ExtraFlag.NO_REMOVE
         _gone(pc)
 
 
@@ -697,7 +697,7 @@ def test_make_corpse_takes_each_worn_and_carried_item_once(booted_world, discord
     else:
         victim = make_pc(name="Eqcorpser", room_vnum=3005, level=20)
     worn = [spawn_item(vnum, victim) for vnum in (SWORD, VEST, SHIELD)]
-    worn[1].flags.no_remove = True  # obj_from_char unequips it all the same
+    worn[1].extra_flags |= ExtraFlag.NO_REMOVE  # obj_from_char unequips it all the same
     for item, slot in zip(worn, ("main_hand", "body", "off_hand")):
         victim.equip(item, to_loc=slot)
     carried = [spawn_item(3032, victim), spawn_item(RING, victim)]

@@ -8,6 +8,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import instance
 from rom24 import merc
+from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -38,12 +39,12 @@ def spell_remove_curse(ctx: api.SpellCtx) -> None:
     if target == merc.TARGET_ITEM:
         obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)
 
-        if obj.flags.no_drop or obj.flags.no_remove:
-            if not obj.flags.no_uncurse and not handler_magic.saves_dispel(
+        if obj.extra_flags & ExtraFlag.NO_DROP or obj.extra_flags & ExtraFlag.NO_REMOVE:
+            if not obj.extra_flags & ExtraFlag.NO_UNCURSE and not handler_magic.saves_dispel(
                 level + 2, obj.level, 0
             ):
-                obj.flags.no_drop = False
-                obj.flags.no_remove = False
+                obj.extra_flags &= ~ExtraFlag.NO_DROP
+                obj.extra_flags &= ~ExtraFlag.NO_REMOVE
                 handler_game.act("$p glows blue.", ch, obj, None, merc.TO_ALL)
                 return
             handler_game.act(
@@ -66,11 +67,11 @@ def spell_remove_curse(ctx: api.SpellCtx) -> None:
     # still-resolvable ids in it) is the equivalent full carrying list.
     for item_id in cast("Living", victim).items:  # Living: as above
         obj = instance.items[item_id]
-        if (obj.flags.no_drop or obj.flags.no_remove) and not obj.flags.no_uncurse:
+        if (obj.extra_flags & ExtraFlag.NO_DROP or obj.extra_flags & ExtraFlag.NO_REMOVE) and not obj.extra_flags & ExtraFlag.NO_UNCURSE:
             # attempt to remove curse */
             if not handler_magic.saves_dispel(level, obj.level, 0):
-                obj.flags.no_drop = False
-                obj.flags.no_remove = False
+                obj.extra_flags &= ~ExtraFlag.NO_DROP
+                obj.extra_flags &= ~ExtraFlag.NO_REMOVE
                 handler_game.act("Your $p glows blue.", cast("Living", victim), obj, None, merc.TO_CHAR)  # Living: as above
                 handler_game.act("$n's $p glows blue.", cast("Living", victim), obj, None, merc.TO_ROOM)  # Living: as above
                 break

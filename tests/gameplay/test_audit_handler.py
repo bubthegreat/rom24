@@ -23,7 +23,20 @@ from rom24 import (
     instance,
     merc,
 )
-from rom24.flags import ActFlag, AffectFlag, CommFlag, FormFlag, ImmFlag, OffFlag, PartFlag, PlrFlag, RoomFlag
+from rom24.flags import (
+    ActFlag,
+    AffectFlag,
+    CommFlag,
+    ExtraFlag,
+    FormFlag,
+    ImmFlag,
+    OffFlag,
+    PartFlag,
+    PlrFlag,
+    RoomFlag,
+    WeaponFlag,
+    WearFlag,
+)
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 FAR_ROOM = 3005  # The Temple Square
@@ -806,7 +819,7 @@ def test_can_see_room_follows_stock_order(monkeypatch, discord, booted_world, fl
         ("act_bit_name", ActFlag.NPC | ActFlag.SENTINEL, "npc sentinel"),
         ("act_bit_name", PlrFlag.HOLYLIGHT, "player holy_light"),
         ("comm_bit_name", CommFlag.QUIET | CommFlag.BRIEF, "quiet brief"),
-        ("wear_bit_name", merc.ITEM_TAKE | merc.ITEM_HOLD, "take hold"),
+        ("wear_bit_name", WearFlag.TAKE | WearFlag.HOLD, "take hold"),
         ("form_bit_name", FormFlag.EDIBLE | FormFlag.BIPED, "edible biped"),
         ("part_bit_name", PartFlag.HEAD | PartFlag.ARMS, "head arms"),
         ("off_bit_name", OffFlag.BASH | OffFlag.ASSIST_VNUM, "bash assist_vnum"),
@@ -869,9 +882,9 @@ def test_affect_to_obj_puts_the_newest_first(discord, booted_world):
     try:
         sword.affect_add(_af(type="bless", location=merc.APPLY_SAVES, modifier=-1))
         sword.affect_add(_af(type="poison", where=merc.TO_WEAPON, location=merc.APPLY_NONE,
-                             modifier=0, bitvector=merc.WEAPON_POISON))
+                             modifier=0, bitvector=WeaponFlag.POISON))
         assert [paf.type for paf in sword.affected] == ["poison", "bless"]
-        assert sword.flags.poison
+        assert sword.weapon_flags & WeaponFlag.POISON
     finally:
         _gone(sword)
 
@@ -1206,13 +1219,13 @@ def test_affect_remove_obj_on_a_worn_object(discord, booted_world):
     try:
         pc.equip(ring, to_loc="left_finger")
         paf = _af(type="bless", where=merc.TO_OBJECT, location=merc.APPLY_HITROLL,
-                  modifier=2, bitvector=merc.ITEM_HUM)
+                  modifier=2, bitvector=ExtraFlag.HUM)
         ring.affect_add(paf)
-        assert ring.flags.hum
+        assert ring.extra_flags & ExtraFlag.HUM
         hitroll = pc.hitroll
         ring.affect_remove(ring.affected[0])
         assert pc.hitroll == hitroll - 2
-        assert not ring.flags.hum
+        assert not ring.extra_flags & ExtraFlag.HUM
         assert ring.affected == []
     finally:
         _gone(ring, pc)
@@ -1397,16 +1410,16 @@ def test_can_see_obj_rules(monkeypatch, discord, booted_world):
     sword = spawn_item(SWORD, pc)
     lantern = spawn_item(LANTERN, pc)
     try:
-        sword.flags.glow = False
+        sword.extra_flags &= ~ExtraFlag.GLOW
         assert pc.can_see_item(sword)
-        sword.flags.vis_death = True
+        sword.extra_flags |= ExtraFlag.VIS_DEATH
         assert not pc.can_see_item(sword)
-        sword.flags.vis_death = False
-        sword.flags.invis = True
+        sword.extra_flags &= ~ExtraFlag.VIS_DEATH
+        sword.extra_flags |= ExtraFlag.INVIS
         assert not pc.can_see_item(sword)
         pc.affected_by |= AffectFlag.DETECT_INVIS
         assert pc.can_see_item(sword)
-        sword.flags.invis = False
+        sword.extra_flags &= ~ExtraFlag.INVIS
         pc.affected_by |= AffectFlag.BLIND
         assert not pc.can_see_item(sword)
         sword.item_type = merc.ITEM_POTION
@@ -1417,13 +1430,13 @@ def test_can_see_obj_rules(monkeypatch, discord, booted_world):
         monkeypatch.setattr(_room(ROOM), "available_light", 0)
         assert not pc.can_see_item(sword)
         assert pc.can_see_item(lantern)  # a lit light
-        sword.flags.glow = True
+        sword.extra_flags |= ExtraFlag.GLOW
         assert pc.can_see_item(sword)
-        sword.flags.glow = False
+        sword.extra_flags &= ~ExtraFlag.GLOW
         pc.affected_by |= AffectFlag.DARK_VISION
         assert pc.can_see_item(sword)
         pc.act |= PlrFlag.HOLYLIGHT
-        sword.flags.vis_death = True
+        sword.extra_flags |= ExtraFlag.VIS_DEATH
         assert pc.can_see_item(sword)
     finally:
         _gone(sword, lantern, pc)
@@ -1435,7 +1448,7 @@ def test_can_drop_obj(discord, booted_world):
     sword = spawn_item(SWORD, pc)
     try:
         assert pc.can_drop_item(sword)
-        sword.flags.no_drop = True
+        sword.extra_flags |= ExtraFlag.NO_DROP
         assert not pc.can_drop_item(sword)
         pc.level = merc.LEVEL_IMMORTAL
         assert pc.can_drop_item(sword)
@@ -1506,12 +1519,12 @@ def test_a_weapon_affect_sets_and_clears_value_4(discord, booted_world):
     try:
         before = sword.value[4]
         sword.affect_add(_af(type="poison", where=merc.TO_WEAPON, location=merc.APPLY_NONE,
-                             modifier=0, bitvector=merc.WEAPON_POISON))
-        assert sword.flags.poison
-        assert sword.value[4] == before | merc.WEAPON_POISON
+                             modifier=0, bitvector=WeaponFlag.POISON))
+        assert sword.weapon_flags & WeaponFlag.POISON
+        assert sword.value[4] == before | WeaponFlag.POISON
         sword.affect_remove(sword.affected[0])
-        assert not sword.flags.poison
-        assert sword.value[4] == before & ~merc.WEAPON_POISON
+        assert not sword.weapon_flags & WeaponFlag.POISON
+        assert sword.value[4] == before & ~WeaponFlag.POISON
     finally:
         _gone(sword)
 

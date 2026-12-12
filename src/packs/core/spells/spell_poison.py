@@ -8,7 +8,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
-from rom24.flags import AffectFlag
+from rom24.flags import AffectFlag, ExtraFlag, WeaponFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -38,7 +38,7 @@ def spell_poison(ctx: api.SpellCtx) -> None:
         obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)
 
         if obj.item_type == merc.ITEM_FOOD or obj.item_type == merc.ITEM_DRINK_CON:
-            if obj.flags.bless or obj.flags.burn_proof:
+            if obj.extra_flags & ExtraFlag.BLESS or obj.extra_flags & ExtraFlag.BURN_PROOF:
                 handler_game.act(
                     "Your spell fails to corrupt $p.", ch, obj, None, merc.TO_CHAR
                 )
@@ -54,20 +54,20 @@ def spell_poison(ctx: api.SpellCtx) -> None:
             # the live weapon flags in obj.flags (Items.affect_add sets them,
             # and value[4] too since Task 14); obj.flags is the copy read.
             if (
-                obj.flags.flaming
-                or obj.flags.frost
-                or obj.flags.vampiric
-                or obj.flags.sharp
-                or obj.flags.vorpal
-                or obj.flags.shocking
-                or obj.flags.bless
-                or obj.flags.burn_proof
+                obj.weapon_flags & WeaponFlag.FLAMING
+                or obj.weapon_flags & WeaponFlag.FROST
+                or obj.weapon_flags & WeaponFlag.VAMPIRIC
+                or obj.weapon_flags & WeaponFlag.SHARP
+                or obj.weapon_flags & WeaponFlag.VORPAL
+                or obj.weapon_flags & WeaponFlag.SHOCKING
+                or obj.extra_flags & ExtraFlag.BLESS
+                or obj.extra_flags & ExtraFlag.BURN_PROOF
             ):
                 handler_game.act(
                     "You can't seem to envenom $p.", ch, obj, None, merc.TO_CHAR
                 )
                 return
-            if obj.flags.poison:
+            if obj.weapon_flags & WeaponFlag.POISON:
                 handler_game.act(
                     "$p is already envenomed.", ch, obj, None, merc.TO_CHAR
                 )
@@ -79,7 +79,7 @@ def spell_poison(ctx: api.SpellCtx) -> None:
             af.duration = game_utils.c_div(level, 8)
             af.location = 0
             af.modifier = 0
-            af.bitvector = merc.WEAPON_POISON
+            af.bitvector = WeaponFlag.POISON
             obj.affect_add(af)
             handler_game.act(
                 "$p is coated with deadly venom.", ch, obj, None, merc.TO_ALL

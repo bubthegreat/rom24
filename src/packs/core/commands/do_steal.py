@@ -13,7 +13,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import const
-from rom24.flags import AffectFlag, PlrFlag, WizFlag
+from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -132,7 +132,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
     if not item:
         ch.send("You can't find it.\n")
         return
-    if not ch.can_drop_item(item) or item.flags.inventory or item.level > ch.level:
+    if not ch.can_drop_item(item) or item.extra_flags & ExtraFlag.INVENTORY or item.level > ch.level:
         ch.send("You can't pry it away.\n")
         return
     if ch.carry_number + item.get_number() > ch.can_carry_n():

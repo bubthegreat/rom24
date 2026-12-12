@@ -11,6 +11,7 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import shop_utils
+from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -57,7 +58,7 @@ def do_sell(ctx: api.CommandCtx) -> None:
     handler_game.act("$n sells $p.", ch, item, None, merc.TO_ROOM)
     # haggle
     roll = game_utils.number_percent()
-    if not item.flags.sell_extract and roll < ch.get_skill("haggle"):
+    if not item.extra_flags & ExtraFlag.SELL_EXTRACT and roll < ch.get_skill("haggle"):
         ch.send("You haggle with the shopkeeper.\n")
         cost += game_utils.c_div(game_utils.c_div(item.cost, 2) * roll, 100)
         cost = min(cost, game_utils.c_div(95 * shop_utils.get_cost(keeper, item, True), 100))
@@ -80,12 +81,12 @@ def do_sell(ctx: api.CommandCtx) -> None:
         keeper.gold = 0
     if keeper.silver < 0:
         keeper.silver = 0
-    if item.item_type == merc.ITEM_TRASH or item.flags.sell_extract:
+    if item.item_type == merc.ITEM_TRASH or item.extra_flags & ExtraFlag.SELL_EXTRACT:
         item.extract()
     else:
         ch.get(item)
         if item.timer:
-            item.flags.had_timer = True
+            item.extra_flags |= ExtraFlag.HAD_TIMER
         else:
             item.timer = game_utils.number_range(50, 100)
         shop_utils.obj_to_keeper(item, keeper)
