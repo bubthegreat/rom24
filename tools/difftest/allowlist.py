@@ -537,7 +537,7 @@ _PORT_TOOLS = (
     "`mstat`, `ofind`, `oload`, `omni` (with PLR_OMNI; item 7), `oset`, `ostat`, `reload`, `rstat`, `slookup`, "
     '`sset`, `tabledump` and `tableload`". Stock interp.c do_wizhelp 772-794 lists cmd_table in order, six to a '
     "line; the harness commands rngseed and rngstat end stock's list, and the port's tools join that last line. "
-    "The cleanup wave (2026-12-11) took `reload` out."
+    "The cleanup wave (2026-12-11) took `reload` out; platform step 5 brought a new one."
 )
 _PREFIX = (
     'PORT-DESIGN. Stock bugs the port fixes: "`prefix` confirms the new prefix". Stock act_wiz.c do_prefix '
@@ -566,8 +566,8 @@ ALLOWS += [
         _padded(
             "apickle     debug       freset      mfind       mload       mset",
             "mstat       ofind       oload       omni        oset        ostat",
-            "rngseed     rngstat     rstat       slookup     sset        tabledump",
-            "tableload",
+            "reload      rngseed     rngstat     rstat       slookup     sset",
+            "tabledump   tableload",
         ),
         _padded("rngseed     rngstat"),
         _PORT_TOOLS,

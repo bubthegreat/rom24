@@ -100,7 +100,7 @@ def lich_pack(booted_world, tmp_path, monkeypatch):
         json.dumps({"testlich": {**elf, "name": "testlich", "phylactery": 7}})
     )
     (pack / "guild_table.json").write_text(json.dumps({"testnecro": {**mage, "name": "testnecro"}}))
-    packs.load_code(str(pack / "races"), "zzlich/races")
+    packs.load_code(packs.folder_files(str(pack / "races"), "zzlich/races"))
     locs = [str(core), str(pack)]
     yield locs
     registry.unload("zzlich/races/lich.py")
@@ -148,7 +148,7 @@ def test_a_class_file_that_failed_does_not_stop_the_boot(lich_pack, caplog, disc
         fp.write("import nothing_of_that_name\n")
     registry.unload("zzlich/races/lich.py")
     loading.start()
-    packs.load_code(os.path.join(lich_pack[1], "races"), "zzlich/races")
+    packs.load_code(packs.folder_files(os.path.join(lich_pack[1], "races"), "zzlich/races"))
     try:
         read_tables.read_tables(locs=lich_pack)
         assert "testlich" not in const.race_table and "human" in const.race_table

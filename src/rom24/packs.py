@@ -115,9 +115,24 @@ def active() -> list[Pack]:
     return resolve_load_order(list(chosen.values()))
 
 
-def load_code(directory: str, owner: str) -> None:
-    """Load every .py file of a folder but _*.py, so that it registers what it
-    has (rom24.registry). ``owner`` comes first in each file's source name.
+def folder_files(directory: str, owner: str) -> list[tuple[str, str]]:
+    """Each .py file of a folder but _*.py: its path and its source name,
+    which starts with ``owner``."""
+    return [
+        (os.path.join(directory, name), "%s/%s" % (owner, name))
+        for name in sorted(os.listdir(directory))
+        if name.endswith(".py") and not name.startswith("_")
+    ]
+
+
+def code_files(pack: Pack) -> list[tuple[str, str]]:
+    """Each code file of a pack, in load order."""
+    folders = [(os.path.join(pack.path, code_dir), "%s/%s" % (pack.name, code_dir)) for code_dir in pack.code_dirs]
+    return [file for folder, owner in folders if os.path.isdir(folder) for file in folder_files(folder, owner)]
+
+
+def load_code(files: list[tuple[str, str]]) -> None:
+    """Load code files, so that each registers what it has (rom24.registry).
 
     A file that raises is skipped whole and reported once (wave-6 backlog
     Robustness 2): a command that vanishes is never only a log line. The
@@ -126,10 +141,7 @@ def load_code(directory: str, owner: str) -> None:
     """
     from rom24 import loading  # it imports hooks, and so the engine's circle
 
-    for fname in sorted(os.listdir(directory)):
-        if not fname.endswith(".py") or fname.startswith("_"):
-            continue
-        path, source = os.path.join(directory, fname), "%s/%s" % (owner, fname)
+    for path, source in files:
         try:
             registry.load(path, source)
         except flags.FlagError:
@@ -151,7 +163,4 @@ def load_pack_code(packs_root: str | None = None) -> None:
 
     loading.start()
     for pack in resolve_load_order(discover_packs(packs_root)) if packs_root else active():
-        for code_dir in pack.code_dirs:
-            directory = os.path.join(pack.path, code_dir)
-            if os.path.isdir(directory):
-                load_code(directory, "%s/%s" % (pack.name, code_dir))
+        load_code(code_files(pack))

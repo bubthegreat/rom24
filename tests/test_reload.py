@@ -1,0 +1,239 @@
+"""A pack's new version goes into the running game whole, or not at all."""
+import json
+import os
+import shutil
+import sys
+
+import pytest
+
+from helpers import _room, make_pc, run, spawn_item, spawn_mob
+
+from rom24 import const, hooks, instance, interp, loading, merc, packs, registry, reload, sections, settings
+from rom24.reload import ReloadError
+
+CITYGUARD = 3060
+BAG = 3032
+COMMAND = """
+from rom24 import api
+
+@api.command("{name}", pos=api.POS_DEAD)
+def do_{name}(ctx):
+    ctx.send("{said}")
+"""
+SECTION = """
+from rom24 import api
+
+@api.section("player", "zzpack")
+@api.section("mob", "zzpack")
+@api.section("object", "zzpack")
+class Deeds(api.Section):
+    {fields}
+    def told(self):
+        return "{said} %d" % self.count
+"""
+
+
+@pytest.fixture
+def pack(booted_world, tmp_path, monkeypatch):
+    """pack(files): write the files of the pack zzpack (None: take one away),
+    which is on next to core."""
+    (tmp_path / "core").symlink_to(os.path.join(settings.PACKS_DIR, "core"))
+    monkeypatch.setattr(settings, "PACKS_DIR", str(tmp_path))
+    monkeypatch.setattr(settings, "PACKS", ["zzpack"])
+    monkeypatch.setattr(loading, "report", loading.Report())
+    folder = tmp_path / "zzpack"
+    (folder / "code").mkdir(parents=True)
+    manifest = {"name": "zzpack", "version": "1", "depends": ["core"], "code_dirs": ["code"]}
+    (folder / "pack.json").write_text(json.dumps(manifest))
+
+    def write(files):
+        for path, text in files.items():
+            if text is None:
+                (folder / path).unlink()
+            else:
+                (folder / path).write_text(text if isinstance(text, str) else json.dumps(text))
+
+    yield write
+    shutil.rmtree(folder / "code")
+    (folder / "code").mkdir()
+    for table in folder.glob("*_table.json"):
+        table.unlink()
+    reload.reload_pack("zzpack")
+
+
+@pytest.fixture
+def events(booted_world):
+    told = []
+
+    @hooks.hook(hooks.reload_finished)
+    def finished(target):
+        told.append(target)
+
+    @hooks.hook(hooks.reload_failed)
+    def failed(target, error):
+        told.append((target, error))
+
+    yield told
+    for point in (finished, failed):
+        hooks.HOOKS._put(("reload_" + point.__name__, "the engine", point.__name__), [])
+
+
+def test_new_changed_and_gone(pack, events):
+    pack({"code/a.py": COMMAND.format(name="zzone", said="one"), "code/b.py": COMMAND.format(name="zztwo", said="two")})
+    assert reload.reload_pack("zzpack") == "zzpack: command 2, command function 2"
+    ch = make_pc(name="Reloader")
+    order = list(interp.cmd_table)
+    assert (run(ch, "zzone"), run(ch, "zztwo")) == ("one\n", "two\n")
+    pack({
+        "code/a.py": COMMAND.format(name="zzone", said="uno"), "code/b.py": None,
+        "code/c.py": COMMAND.format(name="zzthree", said="three"),
+    })
+    assert reload.reload_pack("zzpack") == "zzpack: command 2, command function 2"
+    assert run(ch, "zzone") == "uno\n"
+    assert run(ch, "zztwo") == "Huh?\n"
+    assert run(ch, "zzthree") == "three\n"
+    assert list(interp.cmd_table) == [name for name in order if name != "zztwo"] + ["zzthree"]
+    assert events == ["zzpack", "zzpack"]
+    ch.extract(True)
+
+
+def test_one_bad_file_changes_nothing(pack, events, discord):
+    pack({"code/a.py": COMMAND.format(name="zzone", said="one")})
+    reload.reload_pack("zzpack")
+    before = (list(interp.cmd_table.items()), registry.sources())
+    for bad, why in (("import nothing_like_it\n", "ModuleNotFoundError: No module named"), ("def (:\n", "invalid syntax")):
+        pack({"code/a.py": COMMAND.format(name="zzother", said="new"), "code/z.py": bad})
+        with pytest.raises(ReloadError, match=why):
+            reload.reload_pack("zzpack")
+        assert (list(interp.cmd_table.items()), registry.sources()) == before
+    assert [target for target, _error in events[1:]] == ["zzpack", "zzpack"]
+    assert discord.drain() == []
+
+
+def test_a_wrong_row_takes_the_code_back(pack):
+    elf = dict(const.race_table["elf"].model_dump(mode="json"))
+    pack({"code/a.py": COMMAND.format(name="zzone", said="one")})
+    reload.reload_pack("zzpack")
+    races = dict(const.race_table)
+    pack({
+        "code/a.py": COMMAND.format(name="zzone", said="uno"),
+        "race_table.json": {"zzkin": {**elf, "name": "zzkin", "points": "many"}},
+    })
+    with pytest.raises(ReloadError, match="row 'zzkin', field 'points'"):
+        reload.reload_pack("zzpack")
+    ch = make_pc(name="Reloadrow")
+    assert run(ch, "zzone") == "one\n"
+    assert dict(const.race_table) == races and "zzkin" not in const.pc_race_table
+    ch.extract(True)
+
+
+def test_a_race_gains_a_field_in_its_class_and_its_row(pack):
+    code = "from rom24 import api\n@api.race('zzkin')\nclass Kin(api.PcRace):\n    %s\n"
+    row = {**const.race_table["elf"].model_dump(mode="json"), "name": "zzkin"}
+    pack({"code/kin.py": code % "def stat_cap(self, stat, prime): return 9", "race_table.json": {"zzkin": row}})
+    reload.reload_pack("zzpack")
+    ch = make_pc(name="Reloadkin", race="zzkin")
+    assert ch.stat(merc.STAT_STR) == 9
+    pack({
+        "code/kin.py": code % "claws: int\n    def stat_cap(self, stat, prime): return self.claws",
+        "race_table.json": {"zzkin": {**row, "claws": 12}},
+    })
+    reload.reload_pack("zzpack")
+    assert ch.race.claws == 12 and ch.stat(merc.STAT_STR) == 12
+    ch.extract(True)
+
+
+def test_live_things_keep_their_pack_data(pack, monkeypatch):
+    pack({"code/deeds.py": SECTION.format(fields="count: int = 0", said="old")})
+    reload.reload_pack("zzpack")
+    ch = make_pc(name="Reloadsec")
+    mob, bag = spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_SCHOOL)), spawn_item(BAG, ch)
+    for number, thing in enumerate((ch, mob, bag), 1):
+        thing.packs["zzpack"].count = number
+    ch.packs["off"] = {"kept": [1]}
+    pack({"code/deeds.py": SECTION.format(fields="count: int = 0\n    more: list[str] = ['x']", said="new")})
+    reload.reload_pack("zzpack")
+    assert [thing.packs["zzpack"].told() for thing in (ch, mob, bag)] == ["new 1", "new 2", "new 3"]
+    assert ch.packs["zzpack"].more == ["x"] and ch.packs["off"] == {"kept": [1]}
+    assert type(instance.npc_templates[CITYGUARD].packs["zzpack"]) is type(ch.packs["zzpack"])
+
+    # A class that cannot read what is there: the old one stays.
+    pack({"code/deeds.py": SECTION.format(fields="count: str = ''", said="bad")})
+    with pytest.raises(ReloadError, match="Reloadsec.* cannot keep its data: section 'zzpack', field 'count'"):
+        reload.reload_pack("zzpack")
+    assert ch.packs["zzpack"].told() == "new 1"
+    assert type(ch.packs["zzpack"]) is sections.SECTIONS.table["player", "zzpack"]
+    for thing in (mob, bag, ch):
+        thing.extract(True) if thing is not bag else thing.extract()
+
+
+def test_a_file_that_failed_at_boot_is_mended(pack, discord):
+    pack({"code/a.py": "import nothing_like_it\n"})
+    packs.load_code(packs.code_files(packs.active()[-1]))
+    assert list(loading.report.failed) == ["zzpack/code/a.py"]
+    assert len(discord.drain()) == 1
+    with pytest.raises(ReloadError):
+        reload.reload_pack("zzpack")
+    assert list(loading.report.failed) == ["zzpack/code/a.py"]
+    pack({"code/a.py": COMMAND.format(name="zzone", said="one")})
+    reload.reload_pack("zzpack")
+    assert loading.report.failed == {}
+
+
+def test_a_flag_keeps_its_bit(pack, monkeypatch):
+    from rom24 import flags
+
+    monkeypatch.setattr(flags, "_names", {family: dict(held) for family, held in flags._names.items()})
+    flag = "from rom24 import api\nMARK = api.flag(api.PlrFlag, 'zzmark', 1 << %d)\n"
+    pack({"code/flag.py": flag % 41})
+    reload.reload_pack("zzpack")
+    reload.reload_pack("zzpack")  # the same flag again
+    pack({"code/flag.py": flag % 42})
+    with pytest.raises(ReloadError, match="zzmark"):
+        reload.reload_pack("zzpack")
+
+
+def test_core_again(booted_world, discord, monkeypatch):
+    """Every command, spell and table, with a fight going on."""
+    monkeypatch.setattr(loading, "report", loading.Report())
+    commands, skills = list(interp.cmd_table), list(const.skill_table)
+    abbreviations = {name[:n]: interp.find_command(name[:n], 60).name for name in commands for n in range(1, len(name) + 1) if interp.find_command(name[:n], 60)}
+    ch = make_pc(name="Reloadcore", level=40, guild="mage")
+    mob = spawn_mob(CITYGUARD, ch.in_room, level=1)
+    mob.max_hit = mob.hit = 30000
+    mob.name = "reloadguard"
+    run(ch, "kill reloadguard")
+    old = interp.cmd_table["look"]
+    assert "command %d," % len(commands) in reload.reload_pack("core")
+    assert interp.cmd_table["look"] is not old
+    assert (list(interp.cmd_table), list(const.skill_table)) == (commands, skills)
+    assert abbreviations == {a: interp.find_command(a, 60).name for a in abbreviations}
+    assert ch.fighting is mob
+    assert ch.in_room.name in run(ch, "look")
+    ch.learned["magic missile"] = 100
+    ch.mana = 1000
+    assert "magic missile" in run(ch, "cast 'magic missile' reloadguard")
+    assert type(const.race_table["human"]).__name__ == "Human"
+    assert discord.drain() == []
+    mob.extract(True)
+    ch.extract(True)
+
+
+# --- the command --------------------------------------------------------------------
+
+
+def test_the_command(pack, discord):
+    imm = make_pc(name="Reloadimm", level=merc.MAX_LEVEL)
+    pack({"code/a.py": COMMAND.format(name="zzone", said="one")})
+    assert run(imm, "reload zzpack") == "Reloaded zzpack: command 1, command function 1.\n"
+    assert run(imm, "reload zzgone") == (
+        "Not reloaded; the old version stays.\nno pack 'zzgone' is on; these are: core, zzpack\n"
+    )
+    pack({"code/a.py": "1 / 0\n"})
+    assert run(imm, "reload zzpack") == "Not reloaded; the old version stays.\nZeroDivisionError: division by zero\n"
+    told = run(imm, "reload")
+    assert told.startswith("Loaded:\n") and "\n  zzpack: command 1, command function 1\n" in told
+    imm.extract(True)
+    mortal = make_pc(name="Reloadmort", level=50)
+    assert run(mortal, "reload zzpack") == "Huh?\n"
+    mortal.extract(True)

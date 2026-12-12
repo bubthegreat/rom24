@@ -97,6 +97,16 @@ def load_failed(source: str, error: str) -> None:
 
 
 @_point(None)
+def reload_finished(target: str) -> None:
+    """A pack or an area has its new version."""
+
+
+@_point(None)
+def reload_failed(target: str, error: str) -> None:
+    """A pack or an area keeps its old version."""
+
+
+@_point(None)
 def logged_in(ch: Pc) -> None:
     """A player has entered the game and stands in a room."""
 

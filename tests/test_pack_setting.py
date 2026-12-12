@@ -31,7 +31,7 @@ def game(booted_world, tmp_path, monkeypatch):
             (folder / path).write_text(text if isinstance(text, str) else json.dumps(text))
         monkeypatch.setattr(settings, "PACKS", [name])
         for code in manifest.get("code_dirs", ()):
-            packs.load_code(str(folder / code), "%s/%s" % (name, code))
+            packs.load_code(packs.folder_files(str(folder / code), "%s/%s" % (name, code)))
 
     yield write
     monkeypatch.undo()

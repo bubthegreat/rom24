@@ -181,7 +181,7 @@ def load_area(folder: str, owner: str | None = None) -> Area:
         return area_files.load(os.path.join(folder, name + ".json"), cls)
 
     owner = owner or "areas/" + os.path.basename(folder)
-    packs.load_code(folder, owner)
+    packs.load_code(packs.folder_files(folder, owner))
     try:
         area = _area_row(folder)
         rooms = rows("rooms", area_files.RoomRow)

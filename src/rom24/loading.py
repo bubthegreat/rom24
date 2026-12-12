@@ -22,8 +22,11 @@ class Report:
     rows: dict[str, int] = field(default_factory=dict)  # each pack's table rows
     areas: dict[str, int] = field(default_factory=dict)  # each pack's areas
 
-    def text(self) -> str:
-        """A line for each pack and each area with code, then what is special."""
+    def line(self, owner: str) -> str:
+        """What one pack or area has: "core: command 254, spell 97"."""
+        return "%s: %s" % (owner, ", ".join("%s %d" % one for one in self._counts().get(owner, {}).items()) or "nothing")
+
+    def _counts(self) -> dict[str, dict[str, int]]:
         counts: dict[str, dict[str, int]] = {name: {} for name in (*self.rows, *self.areas)}
         for source, kinds in registry.sources().items():
             parts = source.split("/")
@@ -34,8 +37,11 @@ class Report:
         for what, found in (("table row", self.rows), ("area", self.areas)):
             for name, count in found.items():
                 counts[name][what] = count
-        lines = ["Loaded:"]
-        lines += ["  %s: %s" % (owner, ", ".join("%s %d" % one for one in held.items())) for owner, held in counts.items()]
+        return counts
+
+    def text(self) -> str:
+        """A line for each pack and each area with code, then what is special."""
+        lines = ["Loaded:", *("  " + self.line(owner) for owner in self._counts())]
         for title, told in (
             ("Overrides:", registry.overrides() + self.overrides),
             ("Missing:", [line for lines in self.missing.values() for line in lines]),
