@@ -13,6 +13,7 @@ game_loop is gone. So each boot failure is reported exactly once.
 """
 import errno
 import logging
+import json
 import os
 import signal
 import sys
@@ -225,14 +226,6 @@ def _tables_now():
     return {tok.name: _table_copy(tok.table) for tok in tracker.tables}
 
 
-def _entries(copies):
-    """The tables in `copies` with each dict table's order dropped."""
-    from rom24.database import tracker
-
-    is_dict = {tok.name: isinstance(tok.table, dict) for tok in tracker.tables}
-    return {name: dict(entries) if is_dict[name] else entries for name, entries in copies.items()}
-
-
 def _implementor(name):
     from helpers import make_pc
 
@@ -245,12 +238,9 @@ def test_tabledump_writes_every_table_and_tableload_reads_it_back(
     """tabledump writes each table to <DATA_DIR>/<name>.json. Here
     DATA_DIR is a temporary folder: the test never writes into the real
     one. Then tableload, pointed at that folder, clears the live tables
-    and reads them back from it. Every entry comes back unchanged.
-
-    The order does not: write_table writes each table with its keys
-    sorted (json sort_keys), so a flag table read from a dump is in
-    name order. The live tableload reads the packs, not a dump, and
-    keeps the boot's order (the next test)."""
+    and reads them back from it. Every entry comes back unchanged and in
+    its place. A dumped file holds what the core pack's does, so it can
+    start a pack's own table."""
     from helpers import run
 
     from rom24 import settings
@@ -274,7 +264,10 @@ def test_tabledump_writes_every_table_and_tableload_reads_it_back(
     out = run(imm, "tableload")
 
     assert out == "Reloading all tables.Tables cleared. Rebuilding...\n"
-    assert _entries(_tables_now()) == _entries(live_tables)
+    assert _tables_now() == live_tables
+    for name in names:
+        with open(dump / (name + ".json")) as dumped, open(os.path.join(settings.PACKS_DIR, "core", name + ".json")) as core:
+            assert json.load(dumped) == json.load(core), name
     assert discord.drain() == []
 
 

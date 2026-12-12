@@ -1,78 +1,78 @@
 {
-    "rom basics": [
-        "rom basics",
-        {
+    "rom basics": {
+        "name": "rom basics",
+        "rating": {
             "cleric": 0,
             "thief": 0,
             "mage": 0,
             "warrior": 0
         },
-        [
+        "spells": [
             "scrolls",
             "staves",
             "wands",
             "recall"
         ]
-    ],
-    "mage basics": [
-        "mage basics",
-        {
+    },
+    "mage basics": {
+        "name": "mage basics",
+        "rating": {
             "cleric": -1,
             "thief": -1,
             "mage": 0,
             "warrior": -1
         },
-        [
+        "spells": [
             "dagger"
         ]
-    ],
-    "cleric basics": [
-        "cleric basics",
-        {
+    },
+    "cleric basics": {
+        "name": "cleric basics",
+        "rating": {
             "cleric": 0,
             "thief": -1,
             "mage": -1,
             "warrior": -1
         },
-        [
+        "spells": [
             "mace"
         ]
-    ],
-    "thief basics": [
-        "thief basics",
-        {
+    },
+    "thief basics": {
+        "name": "thief basics",
+        "rating": {
             "cleric": -1,
             "thief": 0,
             "mage": -1,
             "warrior": -1
         },
-        [
+        "spells": [
             "dagger",
             "steal"
         ]
-    ],
-    "warrior basics": [
-        "warrior basics",
-        {
+    },
+    "warrior basics": {
+        "name": "warrior basics",
+        "rating": {
             "cleric": -1,
             "thief": -1,
             "mage": -1,
             "warrior": 0
         },
-        [
+        "spells": [
             "sword",
             "second attack"
         ]
-    ],
-    "mage default": [
-        "mage default",
-        {
+    },
+    "mage default": {
+        "name": "mage default",
+        "rating": {
             "cleric": -1,
             "thief": -1,
             "mage": 40,
             "warrior": -1
         },
-        [
+        "spells": [
             "lore",
             "beguiling",
             "combat",
@@ -84,16 +84,16 @@
             "transportation",
             "weather"
         ]
-    ],
-    "cleric default": [
-        "cleric default",
-        {
+    },
+    "cleric default": {
+        "name": "cleric default",
+        "rating": {
             "cleric": 40,
             "thief": -1,
             "mage": -1,
             "warrior": -1
         },
-        [
+        "spells": [
             "flail",
             "attack",
             "creation",
@@ -107,16 +107,16 @@
             "transportation",
             "weather"
         ]
-    ],
-    "thief default": [
-        "thief default",
-        {
+    },
+    "thief default": {
+        "name": "thief default",
+        "rating": {
             "cleric": -1,
             "thief": 40,
             "mage": -1,
             "warrior": -1
         },
-        [
+        "spells": [
             "mace",
             "sword",
             "backstab",
@@ -129,16 +129,16 @@
             "pick lock",
             "sneak"
         ]
-    ],
-    "warrior default": [
-        "warrior default",
-        {
+    },
+    "warrior default": {
+        "name": "warrior default",
+        "rating": {
             "cleric": -1,
             "thief": -1,
             "mage": -1,
             "warrior": 40
         },
-        [
+        "spells": [
             "weaponsmaster",
             "shield block",
             "bash",
@@ -148,16 +148,16 @@
             "rescue",
             "third attack"
         ]
-    ],
-    "weaponsmaster": [
-        "weaponsmaster",
-        {
+    },
+    "weaponsmaster": {
+        "name": "weaponsmaster",
+        "rating": {
             "cleric": 40,
             "thief": 40,
             "mage": 40,
             "warrior": 20
         },
-        [
+        "spells": [
             "axe",
             "dagger",
             "flail",
@@ -167,16 +167,16 @@
             "sword",
             "whip"
         ]
-    ],
-    "attack": [
-        "attack",
-        {
+    },
+    "attack": {
+        "name": "attack",
+        "rating": {
             "cleric": 5,
             "thief": -1,
             "mage": -1,
             "warrior": 8
         },
-        [
+        "spells": [
             "demonfire",
             "dispel evil",
             "dispel good",
@@ -185,46 +185,46 @@
             "heat metal",
             "ray of truth"
         ]
-    ],
-    "beguiling": [
-        "beguiling",
-        {
+    },
+    "beguiling": {
+        "name": "beguiling",
+        "rating": {
             "cleric": -1,
             "thief": 6,
             "mage": 4,
             "warrior": -1
         },
-        [
+        "spells": [
             "calm",
             "charm person",
             "sleep"
         ]
-    ],
-    "benedictions": [
-        "benedictions",
-        {
+    },
+    "benedictions": {
+        "name": "benedictions",
+        "rating": {
             "cleric": 4,
             "thief": -1,
             "mage": -1,
             "warrior": 8
         },
-        [
+        "spells": [
             "bless",
             "calm",
             "frenzy",
             "holy word",
             "remove curse"
         ]
-    ],
-    "combat": [
-        "combat",
-        {
+    },
+    "combat": {
+        "name": "combat",
+        "rating": {
             "cleric": -1,
             "thief": 10,
             "mage": 6,
             "warrior": 9
         },
-        [
+        "spells": [
             "acid blast",
             "burning hands",
             "chain lightning",
@@ -235,16 +235,16 @@
             "magic missile",
             "shocking grasp"
         ]
-    ],
-    "creation": [
-        "creation",
-        {
+    },
+    "creation": {
+        "name": "creation",
+        "rating": {
             "cleric": 4,
             "thief": 8,
             "mage": 4,
             "warrior": 8
         },
-        [
+        "spells": [
             "continual light",
             "create food",
             "create spring",
@@ -252,30 +252,30 @@
             "create rose",
             "floating disc"
         ]
-    ],
-    "curative": [
-        "curative",
-        {
+    },
+    "curative": {
+        "name": "curative",
+        "rating": {
             "cleric": 4,
             "thief": -1,
             "mage": -1,
             "warrior": 8
         },
-        [
+        "spells": [
             "cure blindness",
             "cure disease",
             "cure poison"
         ]
-    ],
-    "detection": [
-        "detection",
-        {
+    },
+    "detection": {
+        "name": "detection",
+        "rating": {
             "cleric": 3,
             "thief": 6,
             "mage": 4,
             "warrior": -1
         },
-        [
+        "spells": [
             "detect evil",
             "detect good",
             "detect hidden",
@@ -287,77 +287,77 @@
             "know alignment",
             "locate object"
         ]
-    ],
-    "draconian": [
-        "draconian",
-        {
+    },
+    "draconian": {
+        "name": "draconian",
+        "rating": {
             "cleric": -1,
             "thief": -1,
             "mage": 8,
             "warrior": -1
         },
-        [
+        "spells": [
             "acid breath",
             "fire breath",
             "frost breath",
             "gas breath",
             "lightning breath"
         ]
-    ],
-    "enchantment": [
-        "enchantment",
-        {
+    },
+    "enchantment": {
+        "name": "enchantment",
+        "rating": {
             "cleric": -1,
             "thief": -1,
             "mage": 6,
             "warrior": -1
         },
-        [
+        "spells": [
             "enchant armor",
             "enchant weapon",
             "fireproof",
             "recharge"
         ]
-    ],
-    "enhancement": [
-        "enhancement",
-        {
+    },
+    "enhancement": {
+        "name": "enhancement",
+        "rating": {
             "cleric": -1,
             "thief": 9,
             "mage": 5,
             "warrior": 9
         },
-        [
+        "spells": [
             "giant strength",
             "haste",
             "infravision",
             "refresh"
         ]
-    ],
-    "harmful": [
-        "harmful",
-        {
+    },
+    "harmful": {
+        "name": "harmful",
+        "rating": {
             "cleric": 3,
             "thief": -1,
             "mage": -1,
             "warrior": 6
         },
-        [
+        "spells": [
             "cause critical",
             "cause light",
             "cause serious",
             "harm"
         ]
-    ],
-    "healing": [
-        "healing",
-        {
+    },
+    "healing": {
+        "name": "healing",
+        "rating": {
             "cleric": 3,
             "thief": -1,
             "mage": -1,
             "warrior": 6
         },
-        [
+        "spells": [
             "cure critical",
             "cure light",
             "cure serious",
@@ -365,30 +365,30 @@
             "mass healing",
             "refresh"
         ]
-    ],
-    "illusion": [
-        "illusion",
-        {
+    },
+    "illusion": {
+        "name": "illusion",
+        "rating": {
             "cleric": -1,
             "thief": 7,
             "mage": 4,
             "warrior": -1
         },
-        [
+        "spells": [
             "invis",
             "mass invis",
             "ventriloquate"
         ]
-    ],
-    "maladictions": [
-        "maladictions",
-        {
+    },
+    "maladictions": {
+        "name": "maladictions",
+        "rating": {
             "cleric": 5,
             "thief": 9,
             "mage": 5,
             "warrior": 9
         },
-        [
+        "spells": [
             "blindness",
             "change sex",
             "curse",
@@ -398,16 +398,16 @@
             "slow",
             "weaken"
         ]
-    ],
-    "protective": [
-        "protective",
-        {
+    },
+    "protective": {
+        "name": "protective",
+        "rating": {
             "cleric": 4,
             "thief": 7,
             "mage": 4,
             "warrior": 8
         },
-        [
+        "spells": [
             "armor",
             "cancellation",
             "dispel magic",
@@ -418,16 +418,16 @@
             "shield",
             "stone skin"
         ]
-    ],
-    "transportation": [
-        "transportation",
-        {
+    },
+    "transportation": {
+        "name": "transportation",
+        "rating": {
             "cleric": 4,
             "thief": 8,
             "mage": 4,
             "warrior": 9
         },
-        [
+        "spells": [
             "fly",
             "gate",
             "nexus",
@@ -437,21 +437,21 @@
             "teleport",
             "word of recall"
         ]
-    ],
-    "weather": [
-        "weather",
-        {
+    },
+    "weather": {
+        "name": "weather",
+        "rating": {
             "cleric": 4,
             "thief": 8,
             "mage": 4,
             "warrior": 8
         },
-        [
+        "spells": [
             "call lightning",
             "control weather",
             "faerie fire",
             "faerie fog",
             "lightning bolt"
         ]
-    ]
+    }
 }

@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, NamedTuple
+from typing import TYPE_CHECKING, Any
 
 from rom24.const import (
+    Row,
     liq_table,
     wiznet_table,
     attack_table,
@@ -56,19 +57,19 @@ class SaveToken:
     # by name or by number, or size_table's list), and read_tables and
     # write_tables treat each one alike, through JSON.
     table: Any
-    tupletype: type[NamedTuple] | None
+    row: type[Row] | None  # None: the values are plain (a name, a list)
     filter: Callable[[dict[str, skill_type]], dict[str, skill_type]] | None
 
     def __init__(
         self,
         name: str,
         table: Any,  # noqa: ANN401 the JSON table codec: any of the tables below (a dict by name or by number, or a list)
-        tupletype: type[NamedTuple] | None,
+        row: type[Row] | None,
         filter: Callable[[dict[str, skill_type]], dict[str, skill_type]] | None = None,
     ) -> None:
         self.name = name
         self.table = table
-        self.tupletype = tupletype
+        self.row = row
         self.filter = filter
 
 

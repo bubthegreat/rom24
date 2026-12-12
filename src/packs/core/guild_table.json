@@ -1,74 +1,74 @@
 {
-    "mage": [
-        "mage",
-        "Mag",
-        1,
-        3701,
-        [
+    "mage": {
+        "name": "mage",
+        "who_name": "Mag",
+        "attr_prime": 1,
+        "weapon": 3701,
+        "guild_rooms": [
             3018,
             9618
         ],
-        75,
-        20,
-        6,
-        6,
-        8,
-        true,
-        "mage basics",
-        "mage default"
-    ],
-    "cleric": [
-        "cleric",
-        "Cle",
-        2,
-        3700,
-        [
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": 6,
+        "hp_min": 6,
+        "hp_max": 8,
+        "fMana": true,
+        "base_group": "mage basics",
+        "default_group": "mage default"
+    },
+    "cleric": {
+        "name": "cleric",
+        "who_name": "Cle",
+        "attr_prime": 2,
+        "weapon": 3700,
+        "guild_rooms": [
             3003,
             9619
         ],
-        75,
-        20,
-        2,
-        7,
-        10,
-        true,
-        "cleric basics",
-        "cleric default"
-    ],
-    "thief": [
-        "thief",
-        "Thi",
-        3,
-        3701,
-        [
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": 2,
+        "hp_min": 7,
+        "hp_max": 10,
+        "fMana": true,
+        "base_group": "cleric basics",
+        "default_group": "cleric default"
+    },
+    "thief": {
+        "name": "thief",
+        "who_name": "Thi",
+        "attr_prime": 3,
+        "weapon": 3701,
+        "guild_rooms": [
             3028,
             9639
         ],
-        75,
-        20,
-        -4,
-        8,
-        13,
-        false,
-        "thief basics",
-        "thief default"
-    ],
-    "warrior": [
-        "warrior",
-        "War",
-        0,
-        3702,
-        [
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -4,
+        "hp_min": 8,
+        "hp_max": 13,
+        "fMana": false,
+        "base_group": "thief basics",
+        "default_group": "thief default"
+    },
+    "warrior": {
+        "name": "warrior",
+        "who_name": "War",
+        "attr_prime": 0,
+        "weapon": 3702,
+        "guild_rooms": [
             3022,
             9633
         ],
-        75,
-        20,
-        -10,
-        11,
-        15,
-        false,
-        "warrior basics",
-        "warrior default"
-    ]
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -10,
+        "hp_min": 11,
+        "hp_max": 15,
+        "fMana": false,
+        "base_group": "warrior basics",
+        "default_group": "warrior default"
+    }
 }

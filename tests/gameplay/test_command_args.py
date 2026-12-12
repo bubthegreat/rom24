@@ -193,8 +193,9 @@ def test_cast_sets_target_name_to_whole_remainder(booted_world, monkeypatch, dis
         seen["target_name"] = handler_magic.target_name
 
     fake_sn = const.skill_type(
-        "fakespell", {"mage": 1}, {"mage": 1}, _fake_spell_fun,
-        merc.TAR_IGNORE, merc.POS_STANDING, None, 1, 0, 0, "", "", "",
+        name="fakespell", skill_level={"mage": 1}, rating={"mage": 1}, spell_fun=_fake_spell_fun,
+        target=merc.TAR_IGNORE, minimum_position=merc.POS_STANDING, pgsn=None, slot=1, min_mana=0, beats=0,
+        noun_damage="", msg_off="", msg_obj="",
     )
     # get_skill() (do_cast's concentration roll) reads const.skill_table
     # directly, not handler_magic.find_spell's result, so the fake spell

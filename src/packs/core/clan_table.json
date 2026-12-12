@@ -1,20 +1,20 @@
 {
-    "": [
-        "",
-        "",
-        3054,
-        true
-    ],
-    "loner": [
-        "loner",
-        "[ Loner ] ",
-        3054,
-        true
-    ],
-    "rom": [
-        "rom",
-        "[  ROM  ] ",
-        3054,
-        false
-    ]
+    "": {
+        "name": "",
+        "who_name": "",
+        "hall": 3054,
+        "independent": true
+    },
+    "loner": {
+        "name": "loner",
+        "who_name": "[ Loner ] ",
+        "hall": 3054,
+        "independent": true
+    },
+    "rom": {
+        "name": "rom",
+        "who_name": "[  ROM  ] ",
+        "hall": 3054,
+        "independent": false
+    }
 }

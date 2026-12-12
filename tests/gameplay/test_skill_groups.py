@@ -102,7 +102,7 @@ def test_tabledump_writes_null_spell_fun_as_null(booted_world, tmp_path):
     write_tables.write_table(str(path), token)
 
     with open(path) as fp:
-        assert json.load(fp)["reserved"][3] == "NULL"
+        assert json.load(fp)["reserved"]["spell_fun"] == "NULL"
 
 
 # --- do_gain and do_groups ---------------------------------------------------------

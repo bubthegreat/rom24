@@ -367,8 +367,19 @@ def spell(
         shim.__name__ = func.__name__
         const.register_spell(
             const.skill_type(
-                name, skill_level, rating, shim, target, min_pos, pgsn,
-                slot, min_mana, beats, noun_damage, msg_off, msg_obj,
+                name=name,
+                skill_level=skill_level,
+                rating=rating,
+                spell_fun=shim,
+                target=target,
+                minimum_position=min_pos,
+                pgsn=pgsn,
+                slot=slot,
+                min_mana=min_mana,
+                beats=beats,
+                noun_damage=noun_damage,
+                msg_off=msg_off,
+                msg_obj=msg_obj,
             )
         )
         return func

@@ -5,18 +5,18 @@ import logging
 import os
 from typing import TYPE_CHECKING
 
+from pydantic import ValidationError
+
 from rom24 import const, settings
 from rom24.database.tracker import tables
 
 if TYPE_CHECKING:
+    from pydantic_core import ErrorDetails
+
     from rom24.database.tracker import SaveToken
     from rom24.living import Living
 
 logger = logging.getLogger(__name__)
-
-# skill_table.json spells stock's NULL spell_fun (only "reserved", const.c's
-# sn-0 placeholder) as "NULL" (write_tables._encode writes it so).
-_SPELL_FUN = const.skill_type._fields.index("spell_fun")
 
 
 def _default_locs() -> list[str]:
@@ -30,12 +30,21 @@ def _default_locs() -> list[str]:
 type _Op = tuple[str | int | None, object]
 
 
+def _mistake(error: ErrorDetails) -> str:
+    """One pydantic error as ", field 'aff': AffectFlag has no flag 'nope'"."""
+    field = ".".join(str(part) for part in error["loc"])
+    reason = error["msg"].removeprefix("Value error, ")
+    return (", field %r: %s" % (field, reason)) if field else ": %s" % reason
+
+
 def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, list[_Op]]]:
     """Read and check every table file, and return the writes to make.
 
     No table is touched here, so an error leaves every table as it was.
-    At boot (``live`` False) a bad file is logged and skipped, as before;
-    in a live reload it raises, so the reload keeps the old tables.
+    At boot (``live`` False) a file that is not JSON is logged and skipped;
+    in a live reload it raises, so the reload keeps the old tables. A bad
+    row raises in both: ValueError names the file, the row and the field of
+    each mistake in the file.
     """
     staged: list[tuple[SaveToken, list[_Op]]] = []
     for tok in tables:
@@ -53,9 +62,12 @@ def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, list
                     raise ValueError("bad table file %s: %s" % (path, exc)) from exc
                 logger.error("Skipping bad table file %s: %s", path, exc)
                 continue
+            if tok.row is not None and not isinstance(data, dict):
+                raise ValueError("bad table file %s: expected one object, each row under its key" % path)
             if isinstance(data, list):
                 ops.extend((None, v) for v in data)
                 continue
+            mistakes: list[str] = []
             for k, v in data.items():
                 if isinstance(k, str) and k.isdigit():
                     k = int(k)
@@ -67,19 +79,15 @@ def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, list
                     )
                 if k in seen_source and override:
                     logger.info("Table '%s' key %r overridden by %s", tok.name, k, loc)
-                if (
-                    tok.tupletype is const.skill_type
-                    and isinstance(v, list)
-                    and len(v) > _SPELL_FUN
-                    and v[_SPELL_FUN] == "NULL"
-                ):
-                    # Put the one SPELL_FUN_NULL in place before the skill is
-                    # built, so no skill ever holds the text: it is truthy,
-                    # and stock's NULL is not a spell. (A short entry still
-                    # fails in _make, as before.)
-                    v = v[:_SPELL_FUN] + [const.SPELL_FUN_NULL] + v[_SPELL_FUN + 1 :]
-                ops.append((k, tok.tupletype._make(v) if tok.tupletype else v))
+                if tok.row is not None:
+                    try:
+                        v = tok.row.model_validate(v)
+                    except ValidationError as exc:
+                        mistakes += ["row %r%s" % (k, _mistake(error)) for error in exc.errors()]
+                ops.append((k, v))
                 seen_source[k] = loc
+            if mistakes:
+                raise ValueError("bad table file %s: %s" % (path, "\n".join(mistakes)))
         staged.append((tok, ops))
     return staged
 
@@ -95,7 +103,7 @@ def read_tables(listener: Living | None = None, locs: list[str] | None = None, e
         # old tables instead of leaving the live game with empty ones.
         try:
             staged = _stage(locs, extn, live=True)
-        except (ValueError, TypeError) as exc:
+        except ValueError as exc:
             logger.error("Tables not reloaded; the old tables are kept: %s", exc)
             listener.send("Tables not reloaded; the old tables are kept: %s\n" % exc)
             return

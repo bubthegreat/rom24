@@ -1,50 +1,50 @@
 {
-    "sword": [
-        "sword",
-        3702,
-        1,
-        "sword"
-    ],
-    "mace": [
-        "mace",
-        3700,
-        4,
-        "mace"
-    ],
-    "dagger": [
-        "dagger",
-        3701,
-        2,
-        "dagger"
-    ],
-    "axe": [
-        "axe",
-        3719,
-        5,
-        "axe"
-    ],
-    "staff": [
-        "staff",
-        3718,
-        3,
-        "spear"
-    ],
-    "flail": [
-        "flail",
-        3720,
-        6,
-        "flail"
-    ],
-    "whip": [
-        "whip",
-        3721,
-        7,
-        "whip"
-    ],
-    "polearm": [
-        "polearm",
-        3722,
-        8,
-        "polearm"
-    ]
+    "sword": {
+        "name": "sword",
+        "vnum": 3702,
+        "type": 1,
+        "gsn": "sword"
+    },
+    "mace": {
+        "name": "mace",
+        "vnum": 3700,
+        "type": 4,
+        "gsn": "mace"
+    },
+    "dagger": {
+        "name": "dagger",
+        "vnum": 3701,
+        "type": 2,
+        "gsn": "dagger"
+    },
+    "axe": {
+        "name": "axe",
+        "vnum": 3719,
+        "type": 5,
+        "gsn": "axe"
+    },
+    "staff": {
+        "name": "staff",
+        "vnum": 3718,
+        "type": 3,
+        "gsn": "spear"
+    },
+    "flail": {
+        "name": "flail",
+        "vnum": 3720,
+        "type": 6,
+        "gsn": "flail"
+    },
+    "whip": {
+        "name": "whip",
+        "vnum": 3721,
+        "type": 7,
+        "gsn": "whip"
+    },
+    "polearm": {
+        "name": "polearm",
+        "vnum": 3722,
+        "type": 8,
+        "gsn": "polearm"
+    }
 }

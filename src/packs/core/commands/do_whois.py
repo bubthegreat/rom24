@@ -72,7 +72,7 @@ def do_whois(ctx: api.CommandCtx) -> None:
                     guild,
                     ("(Incog) " if wch.incog_level >= merc.LEVEL_HERO else ""),
                     ("(Wizi) " if wch.invis_level >= merc.LEVEL_HERO else ""),
-                    wch.clan.who_name if wch.clan else "",  # ty: ignore[redundant-condition] clan is a clan_type (a non-empty namedtuple), so the test is always true and an unclanned player shows the empty who_name, as before
+                    wch.clan.who_name if wch.clan else "",  # clan is a clan_type, always true: an unclanned player shows the empty who_name, as before
                     ("[[AFK]] " if wch.comm & CommFlag.AFK else ""),
                     ("(KILLER) " if wch.act & PlrFlag.KILLER else ""),
                     ("(THIEF) " if wch.act & PlrFlag.THIEF else ""),

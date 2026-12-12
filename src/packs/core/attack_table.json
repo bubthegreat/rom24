@@ -1,202 +1,202 @@
 {
-    "0": [
-        "none",
-        "hit",
-        -1
-    ],
-    "1": [
-        "slice",
-        "slice",
-        3
-    ],
-    "2": [
-        "stab",
-        "stab",
-        2
-    ],
-    "3": [
-        "slash",
-        "slash",
-        3
-    ],
-    "4": [
-        "whip",
-        "whip",
-        3
-    ],
-    "5": [
-        "claw",
-        "claw",
-        3
-    ],
-    "6": [
-        "blast",
-        "blast",
-        1
-    ],
-    "7": [
-        "pound",
-        "pound",
-        1
-    ],
-    "8": [
-        "crush",
-        "crush",
-        1
-    ],
-    "9": [
-        "grep",
-        "grep",
-        3
-    ],
-    "10": [
-        "bite",
-        "bite",
-        2
-    ],
-    "11": [
-        "pierce",
-        "pierce",
-        2
-    ],
-    "12": [
-        "suction",
-        "suction",
-        1
-    ],
-    "13": [
-        "beating",
-        "beating",
-        1
-    ],
-    "14": [
-        "digestion",
-        "digestion",
-        7
-    ],
-    "15": [
-        "charge",
-        "charge",
-        1
-    ],
-    "16": [
-        "slap",
-        "slap",
-        1
-    ],
-    "17": [
-        "punch",
-        "punch",
-        1
-    ],
-    "18": [
-        "wrath",
-        "wrath",
-        11
-    ],
-    "19": [
-        "magic",
-        "magic",
-        11
-    ],
-    "20": [
-        "divine",
-        "divine power",
-        10
-    ],
-    "21": [
-        "cleave",
-        "cleave",
-        3
-    ],
-    "22": [
-        "scratch",
-        "scratch",
-        2
-    ],
-    "23": [
-        "peck",
-        "peck",
-        2
-    ],
-    "24": [
-        "peckb",
-        "peck",
-        1
-    ],
-    "25": [
-        "chop",
-        "chop",
-        3
-    ],
-    "26": [
-        "sting",
-        "sting",
-        2
-    ],
-    "27": [
-        "smash",
-        "smash",
-        1
-    ],
-    "28": [
-        "shbite",
-        "shocking bite",
-        6
-    ],
-    "29": [
-        "flbite",
-        "flaming bite",
-        4
-    ],
-    "30": [
-        "frbite",
-        "freezing bite",
-        5
-    ],
-    "31": [
-        "acbite",
-        "acidic bite",
-        7
-    ],
-    "32": [
-        "chomp",
-        "chomp",
-        2
-    ],
-    "33": [
-        "drain",
-        "life drain",
-        9
-    ],
-    "34": [
-        "thrust",
-        "thrust",
-        2
-    ],
-    "35": [
-        "slime",
-        "slime",
-        7
-    ],
-    "36": [
-        "shock",
-        "shock",
-        6
-    ],
-    "37": [
-        "thwack",
-        "thwack",
-        1
-    ],
-    "38": [
-        "flame",
-        "flame",
-        4
-    ],
-    "39": [
-        "chill",
-        "chill",
-        5
-    ]
+    "0": {
+        "name": "none",
+        "noun": "hit",
+        "damage": -1
+    },
+    "1": {
+        "name": "slice",
+        "noun": "slice",
+        "damage": 3
+    },
+    "2": {
+        "name": "stab",
+        "noun": "stab",
+        "damage": 2
+    },
+    "3": {
+        "name": "slash",
+        "noun": "slash",
+        "damage": 3
+    },
+    "4": {
+        "name": "whip",
+        "noun": "whip",
+        "damage": 3
+    },
+    "5": {
+        "name": "claw",
+        "noun": "claw",
+        "damage": 3
+    },
+    "6": {
+        "name": "blast",
+        "noun": "blast",
+        "damage": 1
+    },
+    "7": {
+        "name": "pound",
+        "noun": "pound",
+        "damage": 1
+    },
+    "8": {
+        "name": "crush",
+        "noun": "crush",
+        "damage": 1
+    },
+    "9": {
+        "name": "grep",
+        "noun": "grep",
+        "damage": 3
+    },
+    "10": {
+        "name": "bite",
+        "noun": "bite",
+        "damage": 2
+    },
+    "11": {
+        "name": "pierce",
+        "noun": "pierce",
+        "damage": 2
+    },
+    "12": {
+        "name": "suction",
+        "noun": "suction",
+        "damage": 1
+    },
+    "13": {
+        "name": "beating",
+        "noun": "beating",
+        "damage": 1
+    },
+    "14": {
+        "name": "digestion",
+        "noun": "digestion",
+        "damage": 7
+    },
+    "15": {
+        "name": "charge",
+        "noun": "charge",
+        "damage": 1
+    },
+    "16": {
+        "name": "slap",
+        "noun": "slap",
+        "damage": 1
+    },
+    "17": {
+        "name": "punch",
+        "noun": "punch",
+        "damage": 1
+    },
+    "18": {
+        "name": "wrath",
+        "noun": "wrath",
+        "damage": 11
+    },
+    "19": {
+        "name": "magic",
+        "noun": "magic",
+        "damage": 11
+    },
+    "20": {
+        "name": "divine",
+        "noun": "divine power",
+        "damage": 10
+    },
+    "21": {
+        "name": "cleave",
+        "noun": "cleave",
+        "damage": 3
+    },
+    "22": {
+        "name": "scratch",
+        "noun": "scratch",
+        "damage": 2
+    },
+    "23": {
+        "name": "peck",
+        "noun": "peck",
+        "damage": 2
+    },
+    "24": {
+        "name": "peckb",
+        "noun": "peck",
+        "damage": 1
+    },
+    "25": {
+        "name": "chop",
+        "noun": "chop",
+        "damage": 3
+    },
+    "26": {
+        "name": "sting",
+        "noun": "sting",
+        "damage": 2
+    },
+    "27": {
+        "name": "smash",
+        "noun": "smash",
+        "damage": 1
+    },
+    "28": {
+        "name": "shbite",
+        "noun": "shocking bite",
+        "damage": 6
+    },
+    "29": {
+        "name": "flbite",
+        "noun": "flaming bite",
+        "damage": 4
+    },
+    "30": {
+        "name": "frbite",
+        "noun": "freezing bite",
+        "damage": 5
+    },
+    "31": {
+        "name": "acbite",
+        "noun": "acidic bite",
+        "damage": 7
+    },
+    "32": {
+        "name": "chomp",
+        "noun": "chomp",
+        "damage": 2
+    },
+    "33": {
+        "name": "drain",
+        "noun": "life drain",
+        "damage": 9
+    },
+    "34": {
+        "name": "thrust",
+        "noun": "thrust",
+        "damage": 2
+    },
+    "35": {
+        "name": "slime",
+        "noun": "slime",
+        "damage": 7
+    },
+    "36": {
+        "name": "shock",
+        "noun": "shock",
+        "damage": 6
+    },
+    "37": {
+        "name": "thwack",
+        "noun": "thwack",
+        "damage": 1
+    },
+    "38": {
+        "name": "flame",
+        "noun": "flame",
+        "damage": 4
+    },
+    "39": {
+        "name": "chill",
+        "noun": "chill",
+        "damage": 5
+    }
 }

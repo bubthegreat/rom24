@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 
-from rom24 import const, settings
+from rom24 import settings
 from rom24.database.tracker import tables
 from rom24.settings import DATA_EXTN
 
@@ -34,20 +34,14 @@ def write_tables(listener: Living | None = None, loc: str | None = None, extn: s
         write_table(path, tok)
 
 
-def _encode(obj: object) -> str:
-    # Stock's NULL spell_fun ("reserved"); read_tables turns it back.
-    # This round trip relies on tracker.skill_filter dropping every skill
-    # with a real spell function: only a falsy spell_fun (None, the port's
-    # spell_null, or SPELL_FUN_NULL) reaches this encoder. A real spell
-    # function would raise the TypeError below.
-    if obj is const.SPELL_FUN_NULL:
-        return "NULL"
-    raise TypeError("%r is not JSON serializable" % (obj,))
-
-
 def write_table(path: str, tok: SaveToken) -> None:
+    """Write a table as read_tables reads it: its rows in order, each field
+    by name. tracker.skill_filter drops every skill with a real spell
+    function, which a file cannot hold."""
+    table = tok.filter(tok.table) if tok.filter else tok.table
+    if tok.row is not None:
+        table = {key: row.model_dump(mode="json") for key, row in table.items()}
+    # Before the file is opened: an error leaves the old file whole.
+    text = json.dumps(table, indent=4) + "\n"
     with open(path, "w") as fp:
-        if tok.filter:
-            fp.write(json.dumps(tok.filter(tok.table), indent=4, sort_keys=True, default=_encode))
-        else:
-            fp.write(json.dumps(tok.table, indent=4, sort_keys=True, default=_encode))
+        fp.write(text)

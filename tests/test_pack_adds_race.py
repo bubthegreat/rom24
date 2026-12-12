@@ -6,12 +6,14 @@ race table (never the global ``const.race_table``) so the session stays clean.
 import json
 import os
 import shutil
+import types
 
 import pytest
 
 from rom24 import settings, packs, const
 from rom24.database import tracker
 from rom24.database.read import read_tables as rt
+from rom24.flags import AffectFlag
 
 
 def _core_dir():
@@ -42,11 +44,13 @@ def _fresh_race_only(monkeypatch):
     return table
 
 
+def _race(name, **change):
+    empty = {field: [] for field in ("act", "aff", "off", "imm", "res", "vuln", "form", "parts")}
+    return {"name": name, "pc_race": False, **empty, **change}
+
+
 def test_addon_pack_adds_race(tmp_path, monkeypatch):
-    # race_type arity: (name, pc_race, act, aff, off, imm, res, vuln, form, parts)
-    locs = _assemble_root(
-        tmp_path, "zzaddon", {"testkin": ["testkin", False, 0, 0, 0, 0, 0, 0, 0, 0]}
-    )
+    locs = _assemble_root(tmp_path, "zzaddon", {"testkin": _race("testkin")})
     table = _fresh_race_only(monkeypatch)
     rt.read_tables(locs=locs)
     assert "testkin" in table  # addon race present
@@ -56,9 +60,58 @@ def test_addon_pack_adds_race(tmp_path, monkeypatch):
 
 def test_duplicate_race_across_packs_is_rejected(tmp_path, monkeypatch):
     # Addon redefines a core race ("human") without __override__ -> hard error.
-    locs = _assemble_root(
-        tmp_path, "zzdupe", {"human": ["human", True, 0, 0, 0, 0, 0, 0, 0, 0]}
-    )
+    locs = _assemble_root(tmp_path, "zzdupe", {"human": _race("human")})
     _fresh_race_only(monkeypatch)
     with pytest.raises(ValueError):
         rt.read_tables(locs=locs)
+
+
+def test_a_pack_overrides_a_core_race_it_says_it_overrides(tmp_path, monkeypatch):
+    """The new row takes the old one's place: prefix lookups walk the table
+    in order."""
+    locs = _assemble_root(
+        tmp_path, "zzover", {"human": {**_race("human", aff=["flying"]), "__override__": True}, "testkin": _race("testkin")}
+    )
+    table = _fresh_race_only(monkeypatch)
+    rt.read_tables(locs=locs[:1])
+    core = list(table)
+    table.clear()
+    rt.read_tables(locs=locs)
+    assert table["human"].aff == AffectFlag.FLYING
+    assert list(table) == core + ["testkin"]
+
+
+def test_every_mistake_in_a_file_is_named(tmp_path, monkeypatch):
+    bad = {"testkin": {**_race("testkin", aff=["flyng"]), "pc_race": "yes"}, "otherkin": _race("otherkin", afff=[])}
+    locs = _assemble_root(tmp_path, "zzbad", bad)
+    table = _fresh_race_only(monkeypatch)
+    with pytest.raises(ValueError) as caught:
+        rt.read_tables(locs=locs)
+    assert str(caught.value).splitlines() == [
+        "bad table file %s: row 'testkin', field 'pc_race': Input should be a valid boolean"
+        % os.path.join(locs[1], "race_table.json"),
+        "row 'testkin', field 'aff': AffectFlag has no flag 'flyng'",
+        "row 'otherkin', field 'afff': Extra inputs are not permitted",
+    ]
+    assert table == {}
+
+
+@pytest.mark.parametrize("body", [{"testkin": ["testkin", False]}, ["testkin"]], ids=["row", "file"])
+def test_the_old_list_form_is_refused(tmp_path, monkeypatch, body):
+    locs = _assemble_root(tmp_path, "zzold", body)
+    _fresh_race_only(monkeypatch)
+    with pytest.raises(ValueError, match="bad table file .*race_table.json: "):
+        rt.read_tables(locs=locs)
+
+
+def test_tableload_with_a_bad_row_keeps_the_old_tables(tmp_path, monkeypatch):
+    """The immortal sees what is wrong, and the game keeps playing."""
+    locs = _assemble_root(tmp_path, "zzlive", {"testkin": _race("testkin", aff=["flyng"])})
+    table = _fresh_race_only(monkeypatch)
+    table["old"] = "kept"
+    heard = []
+    rt.read_tables(types.SimpleNamespace(send=heard.append), locs=locs)
+    assert table == {"old": "kept"}
+    (line,) = heard
+    assert line.startswith("Tables not reloaded; the old tables are kept: bad table file ")
+    assert "row 'testkin', field 'aff': AffectFlag has no flag 'flyng'" in line

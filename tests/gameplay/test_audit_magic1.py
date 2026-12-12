@@ -179,7 +179,7 @@ def test_obj_cast_spell_clears_target_name(monkeypatch, discord, booted_world):
     monkeypatch.setitem(
         const.skill_table,
         "farsight",
-        entry._replace(spell_fun=lambda *a: seen.append(handler_magic.target_name)),
+        entry.model_copy(update={"spell_fun": lambda *a: seen.append(handler_magic.target_name)}),
     )
     pc = _caster("Reciter")
     try:

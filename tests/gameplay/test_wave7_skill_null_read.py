@@ -29,13 +29,12 @@ def test_a_skill_read_holds_stock_null_before_a_later_table_fails(booted_world, 
     # The entry is put back after the test (setitem keeps its place).
     monkeypatch.setitem(const.skill_table, "reserved", const.skill_table["reserved"])
     raw = _core_reserved()
-    assert raw[3] == "NULL"
+    assert raw["spell_fun"] == "NULL"
     (tmp_path / "skill_table.json").write_text(json.dumps({"reserved": raw}))
-    # group_table is read after skill_table; an entry with one field of
-    # group_type's three makes namedtuple._make raise TypeError.
-    (tmp_path / "group_table.json").write_text(json.dumps({"broken": ["broken"]}))
+    # group_table is read after skill_table.
+    (tmp_path / "group_table.json").write_text(json.dumps({"broken": {"name": "broken"}}))
 
-    with pytest.raises(TypeError):
+    with pytest.raises(ValueError, match="row 'broken'"):
         read_tables.read_tables(locs=[str(tmp_path)])
 
     assert const.skill_table["reserved"].spell_fun is const.SPELL_FUN_NULL

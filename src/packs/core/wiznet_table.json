@@ -1,102 +1,102 @@
 {
-    "on": [
-        "on",
-        1,
-        52
-    ],
-    "prefix": [
-        "prefix",
-        262144,
-        52
-    ],
-    "ticks": [
-        "ticks",
-        2,
-        52
-    ],
-    "logins": [
-        "logins",
-        4,
-        52
-    ],
-    "sites": [
-        "sites",
-        8,
-        56
-    ],
-    "links": [
-        "links",
-        16,
-        53
-    ],
-    "newbies": [
-        "newbies",
-        131072,
-        52
-    ],
-    "spam": [
-        "spam",
-        524288,
-        55
-    ],
-    "deaths": [
-        "deaths",
-        32,
-        52
-    ],
-    "resets": [
-        "resets",
-        64,
-        56
-    ],
-    "mobdeaths": [
-        "mobdeaths",
-        128,
-        56
-    ],
-    "flags": [
-        "flags",
-        256,
-        55
-    ],
-    "penalties": [
-        "penalties",
-        512,
-        55
-    ],
-    "saccing": [
-        "saccing",
-        1024,
-        55
-    ],
-    "levels": [
-        "levels",
-        2048,
-        52
-    ],
-    "load": [
-        "load",
-        65536,
-        58
-    ],
-    "restore": [
-        "restore",
-        32768,
-        58
-    ],
-    "snoops": [
-        "snoops",
-        16384,
-        58
-    ],
-    "switches": [
-        "switches",
-        8192,
-        58
-    ],
-    "secure": [
-        "secure",
-        4096,
-        59
-    ]
+    "on": {
+        "name": "on",
+        "bit": "on",
+        "level": 52
+    },
+    "prefix": {
+        "name": "prefix",
+        "bit": "prefix",
+        "level": 52
+    },
+    "ticks": {
+        "name": "ticks",
+        "bit": "ticks",
+        "level": 52
+    },
+    "logins": {
+        "name": "logins",
+        "bit": "logins",
+        "level": 52
+    },
+    "sites": {
+        "name": "sites",
+        "bit": "sites",
+        "level": 56
+    },
+    "links": {
+        "name": "links",
+        "bit": "links",
+        "level": 53
+    },
+    "newbies": {
+        "name": "newbies",
+        "bit": "newbies",
+        "level": 52
+    },
+    "spam": {
+        "name": "spam",
+        "bit": "spam",
+        "level": 55
+    },
+    "deaths": {
+        "name": "deaths",
+        "bit": "deaths",
+        "level": 52
+    },
+    "resets": {
+        "name": "resets",
+        "bit": "resets",
+        "level": 56
+    },
+    "mobdeaths": {
+        "name": "mobdeaths",
+        "bit": "mobdeaths",
+        "level": 56
+    },
+    "flags": {
+        "name": "flags",
+        "bit": "flags",
+        "level": 55
+    },
+    "penalties": {
+        "name": "penalties",
+        "bit": "penalties",
+        "level": 55
+    },
+    "saccing": {
+        "name": "saccing",
+        "bit": "saccing",
+        "level": 55
+    },
+    "levels": {
+        "name": "levels",
+        "bit": "levels",
+        "level": 52
+    },
+    "load": {
+        "name": "load",
+        "bit": "load",
+        "level": 58
+    },
+    "restore": {
+        "name": "restore",
+        "bit": "restore",
+        "level": 58
+    },
+    "snoops": {
+        "name": "snoops",
+        "bit": "snoops",
+        "level": 58
+    },
+    "switches": {
+        "name": "switches",
+        "bit": "switches",
+        "level": 58
+    },
+    "secure": {
+        "name": "secure",
+        "bit": "secure",
+        "level": 59
+    }
 }

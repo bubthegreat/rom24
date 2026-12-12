@@ -1,350 +1,962 @@
 {
-    "unique": [
-        "unique",
-        false,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-    ],
-    "human": [
-        "human",
-        true,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2101377,
-        2047
-    ],
-    "elf": [
-        "elf",
-        true,
-        0,
-        512,
-        0,
-        0,
-        2,
-        33554432,
-        2101377,
-        2047
-    ],
-    "dwarf": [
-        "dwarf",
-        true,
-        0,
-        512,
-        0,
-        0,
-        67584,
-        131072,
-        2101377,
-        2047
-    ],
-    "giant": [
-        "giant",
-        true,
-        0,
-        0,
-        0,
-        0,
-        384,
-        33280,
-        2101377,
-        2047
-    ],
-    "bat": [
-        "bat",
-        false,
-        0,
-        34078720,
-        160,
-        0,
-        0,
-        262144,
-        2097217,
-        34493
-    ],
-    "bear": [
-        "bear",
-        false,
-        0,
-        0,
-        16408,
-        0,
-        272,
-        0,
-        2097217,
-        3147455
-    ],
-    "cat": [
-        "cat",
-        false,
-        0,
-        33554432,
-        160,
-        0,
-        0,
-        0,
-        2097217,
-        3212989
-    ],
-    "centipede": [
-        "centipede",
-        false,
-        0,
-        33554432,
-        0,
-        0,
-        288,
-        16,
-        16451,
-        1029
-    ],
-    "dog": [
-        "dog",
-        false,
-        0,
-        0,
-        128,
-        0,
-        0,
-        0,
-        2097217,
-        3147453
-    ],
-    "doll": [
-        "doll",
-        false,
-        0,
-        0,
-        0,
-        243968,
-        262160,
-        18112,
-        268440080,
-        1223
-    ],
-    "dragon": [
-        "dragon",
-        false,
-        0,
-        524800,
-        0,
-        0,
-        146,
-        288,
-        33554561,
-        11634685
-    ],
-    "fido": [
-        "fido",
-        false,
-        0,
-        0,
-        131104,
-        0,
-        0,
-        4,
-        2097219,
-        2164413
-    ],
-    "fox": [
-        "fox",
-        false,
-        0,
-        33554432,
-        160,
-        0,
-        0,
-        0,
-        2097217,
-        2164413
-    ],
-    "goblin": [
-        "goblin",
-        false,
-        0,
-        512,
-        0,
-        0,
-        65536,
-        4,
-        2101377,
-        2047
-    ],
-    "hobgoblin": [
-        "hobgoblin",
-        false,
-        0,
-        512,
-        0,
-        0,
-        67584,
-        0,
-        2101377,
-        16779263
-    ],
-    "kobold": [
-        "kobold",
-        false,
-        0,
-        512,
-        0,
-        0,
-        2048,
-        4,
-        2101379,
-        67583
-    ],
-    "lizard": [
-        "lizard",
-        false,
-        0,
-        0,
-        0,
-        0,
-        2048,
-        256,
-        276824129,
-        2163901
-    ],
-    "modron": [
-        "modron",
-        false,
-        0,
-        512,
-        196608,
-        110594,
-        1408,
-        0,
-        128,
-        1735
-    ],
-    "orc": [
-        "orc",
-        false,
-        0,
-        512,
-        0,
-        0,
-        65536,
-        262144,
-        2101377,
-        2047
-    ],
-    "pig": [
-        "pig",
-        false,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2097217,
-        1725
-    ],
-    "rabbit": [
-        "rabbit",
-        false,
-        0,
-        0,
-        160,
-        0,
-        0,
-        0,
-        2097217,
-        1725
-    ],
-    "school monster": [
-        "school monster",
-        false,
-        1048576,
-        0,
-        0,
-        3,
-        0,
-        4,
-        2101249,
-        1115839
-    ],
-    "snake": [
-        "snake",
-        false,
-        0,
-        0,
-        0,
-        0,
-        2048,
-        256,
-        293601345,
-        10554425
-    ],
-    "song bird": [
-        "song bird",
-        false,
-        0,
-        524288,
-        160,
-        0,
-        0,
-        0,
-        4194369,
-        33981
-    ],
-    "troll": [
-        "troll",
-        false,
-        0,
-        268436000,
-        8,
-        0,
-        18,
-        1152,
-        2101379,
-        3147775
-    ],
-    "water fowl": [
-        "water fowl",
-        false,
-        0,
-        134742016,
-        0,
-        0,
-        131072,
-        0,
-        4194369,
-        33981
-    ],
-    "wolf": [
-        "wolf",
-        false,
-        0,
-        33554432,
-        160,
-        0,
-        0,
-        0,
-        2097217,
-        2164285
-    ],
-    "wyvern": [
-        "wyvern",
-        false,
-        0,
-        524328,
-        164,
-        2048,
-        0,
-        262144,
-        33554499,
-        10553021
-    ]
+    "unique": {
+        "name": "unique",
+        "pc_race": false,
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [],
+        "parts": []
+    },
+    "human": {
+        "name": "human",
+        "pc_race": true,
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "elf": {
+        "name": "elf",
+        "pc_race": true,
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "charm"
+        ],
+        "vuln": [
+            "iron"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "dwarf": {
+        "name": "dwarf",
+        "pc_race": true,
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison",
+            "disease"
+        ],
+        "vuln": [
+            "drowning"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "giant": {
+        "name": "giant",
+        "pc_race": true,
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [
+            "fire",
+            "cold"
+        ],
+        "vuln": [
+            "lightning",
+            "mental"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "bat": {
+        "name": "bat",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "flying",
+            "dark_vision"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [
+            "light"
+        ],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "wings"
+        ]
+    },
+    "bear": {
+        "name": "bear",
+        "pc_race": false,
+        "act": [],
+        "aff": [],
+        "off": [
+            "berserk",
+            "disarm",
+            "crush"
+        ],
+        "imm": [],
+        "res": [
+            "bash",
+            "cold"
+        ],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "claws",
+            "fangs"
+        ]
+    },
+    "cat": {
+        "name": "cat",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "dark_vision"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "claws",
+            "fangs"
+        ]
+    },
+    "centipede": {
+        "name": "centipede",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "dark_vision"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "pierce",
+            "cold"
+        ],
+        "vuln": [
+            "bash"
+        ],
+        "form": [
+            "edible",
+            "poison",
+            "animal",
+            "insect"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "eye"
+        ]
+    },
+    "dog": {
+        "name": "dog",
+        "pc_race": false,
+        "act": [],
+        "aff": [],
+        "off": [
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "claws",
+            "fangs"
+        ]
+    },
+    "doll": {
+        "name": "doll",
+        "pc_race": false,
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [
+            "cold",
+            "poison",
+            "negative",
+            "holy",
+            "mental",
+            "disease",
+            "drowning"
+        ],
+        "res": [
+            "bash",
+            "light"
+        ],
+        "vuln": [
+            "slash",
+            "fire",
+            "lightning",
+            "acid",
+            "energy"
+        ],
+        "form": [
+            "other",
+            "construct",
+            "biped",
+            "cold_blood"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "hands",
+            "feet",
+            "eye"
+        ]
+    },
+    "dragon": {
+        "name": "dragon",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "infrared",
+            "flying"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "charm",
+            "bash",
+            "fire"
+        ],
+        "vuln": [
+            "pierce",
+            "cold"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "dragon"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye",
+            "wings",
+            "tail",
+            "claws",
+            "fangs",
+            "scales"
+        ]
+    },
+    "fido": {
+        "name": "fido",
+        "pc_race": false,
+        "act": [],
+        "aff": [],
+        "off": [
+            "dodge",
+            "assist_race"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [
+            "magic"
+        ],
+        "form": [
+            "edible",
+            "poison",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "fangs"
+        ]
+    },
+    "fox": {
+        "name": "fox",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "dark_vision"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "fangs"
+        ]
+    },
+    "goblin": {
+        "name": "goblin",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "disease"
+        ],
+        "vuln": [
+            "magic"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "hobgoblin": {
+        "name": "hobgoblin",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison",
+            "disease"
+        ],
+        "vuln": [],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye",
+            "tusks"
+        ]
+    },
+    "kobold": {
+        "name": "kobold",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison"
+        ],
+        "vuln": [
+            "magic"
+        ],
+        "form": [
+            "edible",
+            "poison",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye",
+            "tail"
+        ]
+    },
+    "lizard": {
+        "name": "lizard",
+        "pc_race": false,
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison"
+        ],
+        "vuln": [
+            "cold"
+        ],
+        "form": [
+            "edible",
+            "animal",
+            "reptile",
+            "cold_blood"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "eye",
+            "tail",
+            "fangs"
+        ]
+    },
+    "modron": {
+        "name": "modron",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [
+            "assist_align",
+            "assist_race"
+        ],
+        "imm": [
+            "charm",
+            "negative",
+            "holy",
+            "mental",
+            "disease"
+        ],
+        "res": [
+            "fire",
+            "cold",
+            "acid"
+        ],
+        "vuln": [],
+        "form": [
+            "sentient"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "hands",
+            "feet",
+            "ear",
+            "eye"
+        ]
+    },
+    "orc": {
+        "name": "orc",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "disease"
+        ],
+        "vuln": [
+            "light"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "pig": {
+        "name": "pig",
+        "pc_race": false,
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye"
+        ]
+    },
+    "rabbit": {
+        "name": "rabbit",
+        "pc_race": false,
+        "act": [],
+        "aff": [],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye"
+        ]
+    },
+    "school monster": {
+        "name": "school monster",
+        "pc_race": false,
+        "act": [
+            "noalign"
+        ],
+        "aff": [],
+        "off": [],
+        "imm": [
+            "summon",
+            "charm"
+        ],
+        "res": [],
+        "vuln": [
+            "magic"
+        ],
+        "form": [
+            "edible",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "claws"
+        ]
+    },
+    "snake": {
+        "name": "snake",
+        "pc_race": false,
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison"
+        ],
+        "vuln": [
+            "cold"
+        ],
+        "form": [
+            "edible",
+            "animal",
+            "reptile",
+            "snake",
+            "cold_blood"
+        ],
+        "parts": [
+            "head",
+            "heart",
+            "brains",
+            "guts",
+            "eye",
+            "long_tongue",
+            "tail",
+            "fangs",
+            "scales"
+        ]
+    },
+    "song bird": {
+        "name": "song bird",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "flying"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "bird"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "eye",
+            "wings"
+        ]
+    },
+    "troll": {
+        "name": "troll",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "detect_hidden",
+            "infrared",
+            "regeneration"
+        ],
+        "off": [
+            "berserk"
+        ],
+        "imm": [],
+        "res": [
+            "charm",
+            "bash"
+        ],
+        "vuln": [
+            "fire",
+            "acid"
+        ],
+        "form": [
+            "edible",
+            "poison",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye",
+            "claws",
+            "fangs"
+        ]
+    },
+    "water fowl": {
+        "name": "water fowl",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "flying",
+            "swim"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "drowning"
+        ],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "bird"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "eye",
+            "wings"
+        ]
+    },
+    "wolf": {
+        "name": "wolf",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "dark_vision"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "ear",
+            "eye",
+            "tail",
+            "fangs"
+        ]
+    },
+    "wyvern": {
+        "name": "wyvern",
+        "pc_race": false,
+        "act": [],
+        "aff": [
+            "detect_invis",
+            "detect_hidden",
+            "flying"
+        ],
+        "off": [
+            "bash",
+            "dodge",
+            "fast"
+        ],
+        "imm": [
+            "poison"
+        ],
+        "res": [],
+        "vuln": [
+            "light"
+        ],
+        "form": [
+            "edible",
+            "poison",
+            "animal",
+            "dragon"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "fangs",
+            "scales"
+        ]
+    }
 }

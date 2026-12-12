@@ -23,6 +23,8 @@ import operator
 import re
 from typing import Any, NamedTuple
 
+from pydantic_core import core_schema
+
 
 class FlagError(ValueError):
     """A pack asked for a flag it cannot have. The game must not start: wrong
@@ -513,6 +515,42 @@ def flag[F: enum.IntFlag](
     kept = family(_unsettable.get(family, 0)) & ~value
     _unsettable[family] = kept if settable else kept | value
     return value
+
+
+class Names:
+    """A pydantic field that holds a flag value and is a list of flag names in
+    JSON (with `one`, a single name). A name a pack added works too: pack code
+    loads before the tables."""
+
+    def __init__(self, family: type[enum.IntFlag], one: bool = False) -> None:
+        self.family = family
+        self.one = one
+
+    def read(self, value: object) -> enum.IntFlag:
+        if isinstance(value, self.family):
+            return value
+        found = [value] if self.one else value
+        if not isinstance(found, list):
+            raise ValueError("expected a list of flag names")
+        known = names(self.family)
+        flag_value = self.family(0)
+        for name in found:
+            if name not in known:
+                raise ValueError("%s has no flag %r" % (self.family.__name__, name))
+            flag_value |= known[name]
+        return flag_value
+
+    def write(self, value: enum.IntFlag) -> str | list[str]:
+        found = [name for name, flag_value in names(self.family).items() if value & flag_value]
+        rest = value & ~sum(names(self.family)[name] for name in found)
+        if rest:
+            raise ValueError("no name for %s bits %#x" % (self.family.__name__, rest))
+        return found[0] if self.one else found
+
+    def __get_pydantic_core_schema__(self, source: object, handler: object) -> core_schema.CoreSchema:
+        return core_schema.no_info_plain_validator_function(
+            self.read, serialization=core_schema.plain_serializer_function_ser_schema(self.write)
+        )
 
 
 # --- the text immortals read --------------------------------------------------
