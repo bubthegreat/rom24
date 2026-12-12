@@ -45,6 +45,7 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 [tool.ruff.lint.per-file-ignores]
 # Tests are exempt from the strict profile (permanent).
 "src/areas/*/tests/**" = ["ANN"]
+"src/packs/*/tests/**" = ["ANN"]
 
 [tool.black]
 line-length = 120
@@ -54,16 +55,16 @@ target-version = ["py312"]
 python-version = "3.12"
 
 [tool.ty.src]
-# Per-area test files live under src/areas/<name>/tests/ but are pytest files,
+# Tests under src/areas/<name>/tests/ and src/packs/<name>/tests/ are pytest files,
 # not shipped game logic. They import the gameplay `helpers` module off sys.path
 # (wired in the repo-root conftest), which ty cannot resolve statically. CI runs
 # `ty check src tools`, so exclude these test dirs to keep it meaningful for real code.
-exclude = ["src/areas/*/tests/"]
+exclude = ["src/areas/*/tests/", "src/packs/*/tests/"]
 
 # The strict profile (wave 7, ruled 2026-11-24): every ty rule is an error,
 # except the three below. A rule named after `all` wins over it.
 # Every file under src and tools is strict. There are no overrides and no
-# per-file ANN ignores, except for per-area tests. New code is strict from
+# per-file ANN ignores, except for area and pack tests. New code is strict from
 # its first commit. tests/tools/test_typing_ratchet.py runs this profile over
 # every file in src and tools (untracked ones too) and pins these settings.
 [tool.ty.rules]
@@ -79,7 +80,7 @@ truthiness-test-of-none-union = "ignore"
 # tests/ is the core suite; src/areas is where each self-contained area ships
 # its own behavior tests (progs, area commands). The area contract test enforces
 # that any area with progs has tests here.
-testpaths = ["tests", "src/areas"]
+testpaths = ["tests", "src/areas", "src/packs"]
 python_files = ["test_*.py", "*_test.py"]
 addopts = "-v --cov=rom24 --cov-report=term-missing"
 markers = [

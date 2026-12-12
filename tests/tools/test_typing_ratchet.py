@@ -130,7 +130,7 @@ def test_every_file_is_strict():
 
 
 def test_candidates_include_untracked_files(tmp_path, monkeypatch):
-    for path in ("src/kept.py", "src/new.py", "tools/new_tool.py", "src/areas/a/tests/test_x.py", "src/ignored.py"):
+    for path in ("src/kept.py", "src/new.py", "tools/new_tool.py", "src/areas/a/tests/test_x.py", "src/packs/p/tests/test_x.py", "src/ignored.py"):
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / path).write_text("")
     (tmp_path / ".gitignore").write_text("src/ignored.py\n")
@@ -138,7 +138,7 @@ def test_candidates_include_untracked_files(tmp_path, monkeypatch):
     subprocess.run(["git", "add", "src/kept.py"], cwd=tmp_path, check=True)
     monkeypatch.setattr(typing_ratchet, "REPO", tmp_path)
 
-    # A git-ignored file and the per-area tests stay out.
+    # A git-ignored file and the tests of areas and packs stay out.
     assert typing_ratchet._candidates() == ["src/kept.py", "src/new.py", "tools/new_tool.py"]
 
 
@@ -153,12 +153,12 @@ def test_pinned_ty_rules():
 
 
 def test_pinned_ty_src_exclude():
-    assert _pyproject()["tool"]["ty"]["src"]["exclude"] == ["src/areas/*/tests/"]
+    assert _pyproject()["tool"]["ty"]["src"]["exclude"] == ["src/areas/*/tests/", "src/packs/*/tests/"]
 
 
 def test_pinned_ruff_ann():
     lint = _pyproject()["tool"]["ruff"]["lint"]
     assert "ANN" in lint["select"]
     assert [code for code in lint.get("ignore", []) if code.startswith("ANN")] == []
-    # The only per-file ignore is the permanent per-area test exemption.
-    assert lint["per-file-ignores"] == {"src/areas/*/tests/**": ["ANN"]}
+    # The only per-file ignores are for the tests of areas and packs.
+    assert lint["per-file-ignores"] == {"src/areas/*/tests/**": ["ANN"], "src/packs/*/tests/**": ["ANN"]}

@@ -1,0 +1,8 @@
+{
+    "name": "kbk",
+    "version": "0.1.0",
+    "_comment": "KBK (Tartarus 1.0), being ported. It replaces stock's areas, and layers over stock for everything else until a kind is complete.",
+    "depends": ["core"],
+    "replaces": ["areas"],
+    "code_dirs": ["flags", "sections"]
+}

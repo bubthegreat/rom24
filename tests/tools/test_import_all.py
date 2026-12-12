@@ -36,6 +36,8 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import pytest
+
 REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "src"
 ENGINE = SRC / "rom24"
@@ -250,15 +252,21 @@ def test_every_engine_module_imports_first(tmp_path):
     assert now_pass == [], "these import now: remove them from EXPECTED_ENGINE_FAILURES"
 
 
-def test_every_pack_module_loads(tmp_path):
+def _with_what_it_needs(name: str) -> set[str]:
+    needs = json.loads((PACKS / name / "pack.json").read_text()).get("depends", [])
+    return {name}.union(*(_with_what_it_needs(other) for other in needs))
+
+
+@pytest.mark.parametrize("pack", sorted(manifest.parent.name for manifest in PACKS.glob("*/pack.json")))
+def test_every_pack_module_loads(tmp_path, monkeypatch, pack):
+    """Each pack in a game that runs it, with the packs that it needs."""
+    monkeypatch.setenv("PYROM_PACKS", pack)
     expected = []
-    for manifest in sorted(PACKS.glob("*/pack.json")):
-        for code_dir in json.loads(manifest.read_text()).get("code_dirs", []):
-            if code_dir.startswith("rom24"):
-                continue
+    for name in _with_what_it_needs(pack):
+        for code_dir in json.loads((PACKS / name / "pack.json").read_text()).get("code_dirs", []):
             expected += [
                 path.relative_to(PACKS).as_posix()
-                for path in (manifest.parent / code_dir).glob("*.py")
+                for path in (PACKS / name / code_dir).glob("*.py")
                 if not path.name.startswith("_")
             ]
     assert len(expected) > 0

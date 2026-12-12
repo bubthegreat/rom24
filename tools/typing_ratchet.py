@@ -3,7 +3,7 @@
 The strict profile is ty with every rule at "error" (three rules stay off;
 see ``[tool.ty.rules]`` in pyproject.toml) plus ruff's ANN rules. Every
 file under ``src`` and ``tools`` passes it, so pyproject.toml holds no
-``[[tool.ty.overrides]]`` block and no per-file ANN ignore (per-area tests
+``[[tool.ty.overrides]]`` block and no per-file ANN ignore (area and pack tests
 keep a permanent exemption). The list readers below stay as a guard: an
 empty list is the clean result, and a file added back to it shows up.
 ``tests/tools/test_typing_ratchet.py`` holds the gate.
@@ -32,7 +32,7 @@ import tomllib
 from pathlib import Path
 
 REPO: Path = Path(__file__).resolve().parent.parent
-PERMANENT_EXEMPT: tuple[str, ...] = ("src/areas/*/tests/**",)
+PERMANENT_EXEMPT: tuple[str, ...] = ("src/areas/*/tests/**", "src/packs/*/tests/**")
 
 # One diagnostic line in ty's and ruff's "concise" output: "path:line:col: ..."
 _DIAGNOSTIC = re.compile(r"^(?P<path>[^\s:][^:]*):\d+:\d+: ")
