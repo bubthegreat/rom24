@@ -41,11 +41,8 @@ def test_a_skill_read_holds_stock_null_before_a_later_table_fails(booted_world, 
     assert "broken" not in const.group_table
 
 
-def test_a_full_read_still_gives_reserved_stock_null(booted_world, monkeypatch, tmp_path):
-    monkeypatch.setitem(const.skill_table, "reserved", const.skill_table["reserved"])
-    (tmp_path / "skill_table.json").write_text(json.dumps({"reserved": _core_reserved()}))
-
-    read_tables.read_tables(locs=[str(tmp_path)])
+def test_a_full_read_still_gives_reserved_stock_null(booted_world):
+    read_tables.read_tables()
 
     assert const.skill_table["reserved"].spell_fun is const.SPELL_FUN_NULL
     assert not const.skill_table["reserved"].spell_fun

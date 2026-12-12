@@ -8,7 +8,6 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "jsonschema>=4.26.0",
     "pluggy>=1.6",
     "pydantic>=2.14.4",
 ]

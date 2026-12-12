@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
-from rom24 import hooks, registry
+from rom24 import boundary, hooks, registry
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 logger = logging.getLogger(__name__)
 
@@ -13,29 +17,32 @@ logger = logging.getLogger(__name__)
 @dataclass
 class Report:
     failed: dict[str, tuple[str, str]] = field(default_factory=dict)  # each source to its path and what is wrong
-    missing: list[str] = field(default_factory=list)  # what something names and nothing has
-    overrides: list[str] = field(default_factory=list)  # the rows of tables; code's are in the registry
-    areas: dict[str, int] = field(default_factory=dict)  # each pack's areas that loaded
+    missing: dict[str, list[str]] = field(default_factory=dict)  # who looked, and what is named but not there
+    overrides: list[str] = field(default_factory=list)  # in the tables; code's are in the registry
+    rows: dict[str, int] = field(default_factory=dict)  # each pack's table rows
+    areas: dict[str, int] = field(default_factory=dict)  # each pack's areas
 
     def text(self) -> str:
         """A line for each pack and each area with code, then what is special."""
-        counts: dict[str, dict[str, int]] = {}
+        counts: dict[str, dict[str, int]] = {name: {} for name in (*self.rows, *self.areas)}
         for source, kinds in registry.sources().items():
             parts = source.split("/")
             owner = "/".join(parts[: parts.index("areas") + 2] if "areas" in parts else parts[:1])
             for kind, count in kinds.items():
                 held = counts.setdefault(owner, {})
                 held[kind] = held.get(kind, 0) + count
+        for what, found in (("table row", self.rows), ("area", self.areas)):
+            for name, count in found.items():
+                counts[name][what] = count
         lines = ["Loaded:"]
         lines += ["  %s: %s" % (owner, ", ".join("%s %d" % one for one in held.items())) for owner, held in counts.items()]
-        lines += ["  %s: area %d" % one for one in self.areas.items()]
-        for title, found in (
+        for title, told in (
             ("Overrides:", registry.overrides() + self.overrides),
-            ("Missing:", self.missing),
+            ("Missing:", [line for lines in self.missing.values() for line in lines]),
             ("Failed:", ["%s: %s" % (source, error) for source, (_path, error) in self.failed.items()]),
         ):
-            if found:
-                lines += [title, *("  " + line for line in found)]
+            if told:
+                lines += [title, *("  " + line for line in told)]
         return "\n".join(lines)
 
 
@@ -48,14 +55,18 @@ def start() -> None:
     report = Report()
 
 
-def failed(source: str, path: str, error: Exception) -> None:
-    """A code file or an area did not load. The caller reports the error itself
-    through its boundary guard."""
+def failed(what: str, source: str, path: str, error: Exception) -> None:
+    """A code file or an area did not load. It is left out and reported, and
+    the rest goes on."""
     line = ("%s: %s" % (type(error).__name__, error)).splitlines()[0]
     report.failed[source] = (path, line)
     hooks.load_failed(source, line)
+    with boundary.guard("%s %s" % (what, source), trips=False):
+        raise error
 
 
-def missing(what: str) -> None:
-    logger.error("%s", what)
-    report.missing.append(what)
+def missing(who: str, found: Iterable[str]) -> None:
+    """What ``who`` (the tables, an area) names and nothing has."""
+    report.missing[who] = list(found)
+    for line in report.missing[who]:
+        logger.error("%s", line)

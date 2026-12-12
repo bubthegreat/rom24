@@ -1,153 +1,85 @@
-"""Content-pack discovery and load ordering.
+"""Content packs: which there are, which are on, and loading their code.
 
-A pack is a directory under ``settings.PACKS_DIR`` containing a ``pack.json``
-manifest. Packs contribute static game tables (races, classes, skills, ...) and
-declare the code directories that self-register commands/spells. This module
-finds packs and orders them so every pack loads after the packs it depends on.
+A pack is a directory under ``settings.PACKS_DIR`` with a ``pack.json``
+manifest. It holds game tables (races, classes, skills, ...), code that
+registers commands, spells and the rest (rom24.registry), and areas.
 """
 from __future__ import annotations
 
+import graphlib
 import importlib
 import json
 import logging
 import os
-from typing import TYPE_CHECKING, override
 
-import jsonschema
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from rom24 import boundary, flags, registry, settings
-
-if TYPE_CHECKING:
-    from collections.abc import Iterable
+from rom24 import flags, registry, settings
 
 logger = logging.getLogger(__name__)
 
-# Schema for a pack.json manifest. Extra keys are allowed (forward-compatible).
-MANIFEST_SCHEMA = {
-    "type": "object",
-    "required": ["name", "version"],
-    "properties": {
-        "name": {"type": "string", "minLength": 1},
-        "version": {"type": "string", "minLength": 1},
-        "depends": {"type": "array", "items": {"type": "string"}},
-        "data_dir": {"type": "string"},
-        "code_dirs": {"type": "array", "items": {"type": "string"}},
-        "provides": {"type": "array", "items": {"type": "string"}},
-        "replaces": {"type": "array", "items": {"type": "string"}},
-        "_comment": {"type": "string"},
-    },
-    "additionalProperties": True,
-}
+ORDER_FILES = {"commands": "command_order.json", "skills": "skill_order.json"}
 
 
-class Pack:
-    name: str
-    path: str  # the pack's directory
-    version: str
-    depends: list[str]  # the names of the packs it loads after
-    data_dir: str  # where its <table>.json files are
-    code_dirs: list[str]  # its code directories, relative to path
-    # The whole sets it replaces, so that nothing of an earlier pack's is
-    # left: a table's name ("race_table"), "areas", or "commands" or "skills"
-    # (then only the names in its command_order.json or skill_order.json).
-    replaces: set[str]
-    areas: str  # its folder of area folders
+class Pack(BaseModel):
+    """A pack.json, and the folder it is in. Other keys are left alone."""
 
-    def __init__(
-        self,
-        name: str,
-        path: str,
-        version: str = "0.0.0",
-        depends: Iterable[str] | None = None,
-        data_dir: str = ".",
-        code_dirs: Iterable[str] | None = None,
-        replaces: Iterable[str] | None = None,
-    ) -> None:
-        self.name = name
-        self.path = path
-        self.version = version
-        self.depends = list(depends or [])
-        self.data_dir = os.path.normpath(os.path.join(path, data_dir))
-        self.code_dirs = list(code_dirs or [])
-        self.replaces = set(replaces or [])
-        self.areas = settings.AREAS_DIR if name == "core" else os.path.join(path, "areas")
+    model_config = ConfigDict(strict=True, frozen=True)
 
-    @override
-    def __repr__(self) -> str:
-        return "Pack(%s @ %s)" % (self.name, self.path)
+    name: str = Field(min_length=1)
+    version: str = Field(min_length=1)
+    path: str
+    depends: list[str] = []  # the names of the packs it loads after
+    data: str = Field(".", alias="data_dir")  # where its <table>.json files are
+    code_dirs: list[str] = []  # the folders of its code files
+    # The whole sets it replaces, so that nothing is left of the packs before
+    # it: a table's name ("race_table"); "areas", with their helps and socials;
+    # or "commands" or "skills", of which the names in its command_order.json
+    # or skill_order.json stay.
+    replaces: list[str] = []
 
+    @property
+    def data_dir(self) -> str:
+        return os.path.normpath(os.path.join(self.path, self.data))
 
-def _load_manifest(pack_dir: str) -> Pack | None:
-    manifest_path = os.path.join(pack_dir, "pack.json")
-    if not os.path.isfile(manifest_path):
-        return None
-    try:
-        with open(manifest_path, "r") as fp:
-            data = json.load(fp)
-    except (ValueError, OSError) as exc:
-        logger.error("Skipping pack '%s': bad manifest: %s", pack_dir, exc)
-        return None
-    try:
-        jsonschema.validate(data, MANIFEST_SCHEMA)
-    except jsonschema.ValidationError as exc:
-        field = "/".join(str(p) for p in exc.absolute_path) or "(root)"
-        logger.error(
-            "Skipping pack '%s': manifest invalid at %s: %s", manifest_path, field, exc.message
-        )
-        return None
-    name = data.get("name")
-    return Pack(
-        name=name,
-        path=pack_dir,
-        version=data.get("version", "0.0.0"),
-        depends=data.get("depends", []),
-        data_dir=data.get("data_dir", "."),
-        code_dirs=data.get("code_dirs", []),
-        replaces=data.get("replaces", []),
-    )
+    @property
+    def areas(self) -> str:
+        """Its folder of area folders."""
+        return settings.AREAS_DIR if self.name == "core" else os.path.join(self.path, "areas")
 
 
 def discover_packs(packs_root: str | None = None) -> list[Pack]:
-    if packs_root is None:
-        packs_root = settings.PACKS_DIR
+    """Every pack of a folder whose manifest is right."""
+    packs_root = packs_root or settings.PACKS_DIR
     found: list[Pack] = []
     if not os.path.isdir(packs_root):
         logger.warning("Packs root does not exist: %s", packs_root)
         return found
     for name in sorted(os.listdir(packs_root)):
-        pack_dir = os.path.join(packs_root, name)
-        if not os.path.isdir(pack_dir):
+        path = os.path.join(packs_root, name, "pack.json")
+        if not os.path.isfile(path):
             continue
-        pack = _load_manifest(pack_dir)
-        if pack is not None:
-            found.append(pack)
+        try:
+            with open(path, encoding="utf-8") as fp:
+                found.append(Pack.model_validate({**json.load(fp), "path": os.path.dirname(path)}))
+        except ValidationError as exc:
+            told = "; ".join("%s: %s" % (".".join(map(str, e["loc"])), e["msg"]) for e in exc.errors())
+            logger.error("Skipping pack '%s': manifest invalid at %s", path, told)
+        except (ValueError, OSError, TypeError) as exc:
+            logger.error("Skipping pack '%s': bad manifest: %s", path, exc)
     return found
 
 
 def resolve_load_order(packs: list[Pack]) -> list[Pack]:
-    by_name = {p.name: p for p in packs}
-    ordered: list[Pack] = []
-    done: set[str] = set()
-    visiting: set[str] = set()
-
-    def visit(pack: Pack, chain: list[str]) -> None:
-        if pack.name in done:
-            return
-        if pack.name in visiting:
-            raise ValueError("Pack dependency cycle: %s" % " -> ".join(chain + [pack.name]))
-        visiting.add(pack.name)
-        for dep in pack.depends:
-            dep_pack = by_name.get(dep)
-            if dep_pack is None:
-                raise ValueError("Pack %r needs pack %r, and there is none" % (pack.name, dep))
-            visit(dep_pack, chain + [pack.name])
-        visiting.discard(pack.name)
-        done.add(pack.name)
-        ordered.append(pack)
-
-    for pack in sorted(packs, key=lambda p: p.name):
-        visit(pack, [])
-    return ordered
+    """Each pack after those it depends on, else by name. ValueError for one
+    that is not there, or for a circle."""
+    by_name = {pack.name: pack for pack in sorted(packs, key=lambda pack: pack.name)}
+    order = graphlib.TopologicalSorter({name: pack.depends for name, pack in by_name.items()}).static_order()
+    try:
+        return [by_name[name] for name in order]
+    except KeyError as exc:
+        needs = next(pack.name for pack in packs if exc.args[0] in pack.depends)
+        raise ValueError("pack %r needs pack %r, and there is none (or its pack.json is wrong)" % (needs, exc.args[0])) from None
 
 
 def active() -> list[Pack]:
@@ -156,71 +88,54 @@ def active() -> list[Pack]:
     says it does."""
     from rom24.database.tracker import tables
 
-    found = {pack.name: pack for pack in discover_packs()}
+    found: dict[str, Pack] = {}
+    for pack in discover_packs():
+        if pack.name in found:
+            raise ValueError("two packs have the name %r: %s and %s" % (pack.name, found[pack.name].path, pack.path))
+        found[pack.name] = pack
     chosen: dict[str, Pack] = {}
     todo = list(settings.PACKS)
     for name in todo:
-        if name not in found:
-            raise ValueError("there is no pack %r in %s (PYROM_PACKS names it, or a pack's depends)" % (name, settings.PACKS_DIR))
-        if name not in chosen:
+        if name not in chosen and name in found:
             chosen[name] = found[name]
             todo += found[name].depends
-    whole = {"areas", "commands", "skills"} | {tok.name for tok in tables}
+    for name in settings.PACKS:
+        if name not in found:
+            raise ValueError(
+                "PYROM_PACKS names the pack %r, and %s has none (or its pack.json is wrong)" % (name, settings.PACKS_DIR)
+            )
+    files = {"areas": "areas", **ORDER_FILES, **{tok.name: tok.name + settings.DATA_EXTN for tok in tables}}
     for pack in chosen.values():
-        if unknown := pack.replaces - whole:
-            raise ValueError("pack %r replaces %s, which is no set" % (pack.name, ", ".join(sorted(unknown))))
-        for word, file in ORDER_FILES.items():
-            if word in pack.replaces and not os.path.isfile(os.path.join(pack.data_dir, file)):
-                raise ValueError("pack %r replaces the %s, so it needs a %s" % (pack.name, word, file))
+        for word in pack.replaces:
+            if word not in files:
+                raise ValueError("pack %r replaces %r, which is no set" % (pack.name, word))
+            folder = pack.path if word == "areas" else pack.data_dir
+            if not os.path.exists(os.path.join(folder, files[word])):
+                raise ValueError("pack %r replaces the %s, so it needs %s" % (pack.name, word, files[word]))
     return resolve_load_order(list(chosen.values()))
-
-
-ORDER_FILES = {"commands": "command_order.json", "skills": "skill_order.json"}
-
-
-def read_order(word: str, locs: list[str]) -> dict[str, int] | None:
-    """Each name's place in the order file of the last folder that has one."""
-    for loc in reversed(locs):
-        path = os.path.join(loc, ORDER_FILES[word])
-        if os.path.isfile(path):
-            with open(path, encoding="utf-8") as fp:
-                names = json.load(fp)
-            if not isinstance(names, list) or not all(isinstance(name, str) for name in names) or len(set(names)) != len(names):
-                raise ValueError("%s: expected a list of different names" % path)
-            return {name: place for place, name in enumerate(names)}
-    return None
 
 
 def load_code(directory: str, owner: str) -> None:
     """Load every .py file of a folder but _*.py, so that it registers what it
     has (rom24.registry). ``owner`` comes first in each file's source name.
 
-    A file that raises is skipped whole, and the rest still load. The
-    failure goes through ``boundary.guard``, so it is logged and reported
-    to Discord once per file (wave-6 backlog Robustness 2): a command
-    that vanishes is never only a log line. The guard does not trip the
-    halt breaker, because the failure is contained to that one file.
-
-    A flag clash (``flags.FlagError``) is not contained: the game must not
-    start with wrong flag bits, because it would save them.
+    A file that raises is skipped whole and reported once (wave-6 backlog
+    Robustness 2): a command that vanishes is never only a log line. The
+    rest still load. A flag clash (``flags.FlagError``) is not contained: the
+    game must not start with wrong flag bits, because it would save them.
     """
     from rom24 import loading  # it imports hooks, and so the engine's circle
 
     for fname in sorted(os.listdir(directory)):
         if not fname.endswith(".py") or fname.startswith("_"):
             continue
-        source = "%s/%s" % (owner, fname)
-        clash = None
-        with boundary.guard("load_pack_code %s" % source, trips=False):
-            try:
-                registry.load(os.path.join(directory, fname), source)
-            except flags.FlagError as exc:
-                clash = exc
-            except Exception as exc:
-                loading.failed(source, os.path.join(directory, fname), exc)
-                raise
-        if clash is not None:
-            raise clash
+        path, source = os.path.join(directory, fname), "%s/%s" % (owner, fname)
+        try:
+            registry.load(path, source)
+        except flags.FlagError:
+            raise
+        except Exception as exc:
+            loading.failed("load_pack_code", source, path, exc)
 
 
 def load_pack_code(packs_root: str | None = None) -> None:

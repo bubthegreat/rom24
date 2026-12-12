@@ -48,7 +48,7 @@ PACKS_DIR = os.environ.get("PYROM_PACKS_DIR", os.path.join(SOURCE_DIR, "packs"))
 logger.info("PACKS_DIR: %s", PACKS_DIR)
 # The packs that are on, by name; what they depend on comes with them. With
 # "core" alone the game is stock ROM 2.4b6.
-PACKS = [name.strip() for name in os.environ.get("PYROM_PACKS", "core").split(",") if name.strip()]
+PACKS = [name.strip() for name in (os.environ.get("PYROM_PACKS") or "core").split(",") if name.strip()]
 logger.info("PACKS: %s", ", ".join(PACKS))
 AREAS_DIR = os.environ.get("PYROM_AREAS_DIR", os.path.join(SOURCE_DIR, "areas"))
 logger.info("AREAS_DIR: %s", AREAS_DIR)

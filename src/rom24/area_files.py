@@ -225,7 +225,7 @@ def load[R: Row](path: str, cls: type[R]) -> list[R]:
     try:
         with open(path, encoding="utf-8") as fp:
             data = json.load(fp)
-    except ValueError as exc:
+    except (ValueError, OSError) as exc:
         raise AreaFileError("bad area file %s: %s" % (path, exc)) from exc
     rows: list[R] = []
     mistakes: list[str] = []

@@ -85,6 +85,10 @@ class Kind[K: Hashable, V]:
             return self._layers[key]
         return [Layer(ENGINE, self.table[key], False)] if key in self.table else []
 
+    def registered(self) -> Iterable[K]:
+        """The keys some file has added to."""
+        return self._layers.keys()
+
     def restore(self) -> None:
         """Put back what files registered and something else took out of the table."""
         for key, layers in self._layers.items():

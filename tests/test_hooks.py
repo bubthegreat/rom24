@@ -1,7 +1,7 @@
 """rom24.hooks: what a pack may listen to, and the rules it may change."""
 import pytest
 
-from helpers import _room, make_pc, run, spawn_mob
+from helpers import _room, corpse_in_room, make_pc, run, spawn_mob
 
 from rom24 import fight, game_utils, hooks, instance, merc, registry, stock_rng, update
 
@@ -66,6 +66,17 @@ def test_a_decision_is_the_packs_or_else_stocks(pack, discord):
     ch.extract(True)
 
 
+def test_an_answer_of_the_wrong_type_is_none(pack, discord):
+    """A float in a character's experience would spoil every later save."""
+    for answer in ("2.5", "'many'", "True"):
+        pack("a/one.py", "@api.hook(api.hooks.exp_for_kill)\ndef answer(ch, victim, group_levels, members):\n    return %s\n" % answer)
+        ch, mob = make_pc(name="Hookfloat", level=5), spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_SCHOOL), level=5)
+        assert type(hooks.exp_for_kill(ch, mob, 5, 1)) is int
+        ch.extract(True)
+        mob.extract(True)
+    assert "the answer must be of type int, not 2.5" in discord.drain()[0]
+
+
 def test_one_file_takes_a_decision(pack):
     answer = "@api.hook(api.hooks.exp_for_kill%s)\ndef answer(ch, victim, group_levels, members):\n    return %d\n"
     pack("a/one.py", answer % ("", 1))
@@ -78,8 +89,9 @@ def test_one_file_takes_a_decision(pack):
 
 
 def test_a_handler_must_fit_its_hook(pack):
-    with pytest.raises(Exception, match="Argument.*corpse"):
-        pack("a/one.py", "@api.hook(api.hooks.character_died)\ndef wrong(victim, corpse):\n    pass\n")
+    for parameters, named in (("victim, corpse", "corpse"), ("victim, killer=None", "killer=None"), ("*victims", "victims")):
+        with pytest.raises(TypeError, match=r"%s' is no parameter of the hook character_died\(victim, killer\)" % named):
+            pack("a/one.py", "@api.hook(api.hooks.character_died)\ndef wrong(%s):\n    pass\n" % parameters)
     with pytest.raises(TypeError, match="is no hook of rom24.hooks"):
         pack("a/one.py", "@api.hook(api.damage if hasattr(api, 'damage') else print)\ndef wrong(x):\n    pass\n")
     with pytest.raises(AttributeError, match="character_dies"):
@@ -131,6 +143,22 @@ def test_a_kill_and_a_death(pack, discord):
     assert told == ["Hookkill", (ch, killer, vnum)]
     assert ch.exp == 49999
     killer.extract(True)
+    ch.extract(True)
+
+
+@pytest.mark.parametrize("how", ["kill", "slay"])
+def test_a_handler_may_take_the_victim_away(pack, discord, how):
+    told = pack("a/one.py", _event("character_died", "victim, killer", "told.append(killer); victim.extract(True)"))
+    ch = make_pc(name="Hooktake", level=merc.MAX_LEVEL)
+    mob = spawn_mob(CITYGUARD, ch.in_room, level=1)
+    mob.name = "takenmob"
+    if how == "kill":
+        assert fight.damage(ch, mob, 30000, merc.TYPE_UNDEFINED, merc.DAM_NONE, False) is True
+    else:
+        run(ch, "slay takenmob")
+    assert told == [ch]
+    assert mob.instance_id not in instance.characters and not corpse_in_room(ch.in_room)
+    assert discord.drain() == []
     ch.extract(True)
 
 

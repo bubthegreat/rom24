@@ -12,7 +12,7 @@ import logging
 import os
 from typing import TYPE_CHECKING
 
-from rom24 import area_files, boundary, instance, loading, merc, object_creator, packs, registry, sections, settings, special
+from rom24 import area_files, instance, loading, merc, object_creator, packs, registry, sections, settings, special
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -23,19 +23,25 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
+def _area_row(folder: str) -> area_files.AreaRow:
+    path = os.path.join(folder, "area.json")
+    rows = area_files.load(path, area_files.AreaRow)
+    if len(rows) != 1:
+        raise area_files.AreaFileError("bad area file %s: expected one object, not %d" % (path, len(rows)))
+    return rows[0]
+
+
 def _area_dirs(areas_dir: str) -> list[str]:
-    """Each area folder, in the order of the areas' index (stock area.lst)."""
+    """Each area folder, in the order of the areas' index (stock area.lst).
+    One whose index cannot be read comes first: load_area tells why."""
     dirs: dict[str, int] = {}
     for name in sorted(os.listdir(areas_dir)):
-        path = os.path.join(areas_dir, name, "area.json")
-        if name != "_global" and os.path.isfile(path):
+        folder = os.path.join(areas_dir, name)
+        if os.path.isdir(folder) and not name.startswith(("_", ".")):
             try:
-                (row,) = area_files.load(path, area_files.AreaRow)
+                dirs[folder] = _area_row(folder).index
             except area_files.AreaFileError:
-                index = 0  # load_area tells what is wrong
-            else:
-                index = row.index
-            dirs[os.path.join(areas_dir, name)] = index
+                dirs[folder] = -1
     return sorted(dirs, key=dirs.__getitem__)
 
 
@@ -177,7 +183,7 @@ def load_area(folder: str, owner: str | None = None) -> Area:
     owner = owner or "areas/" + os.path.basename(folder)
     packs.load_code(folder, owner)
     try:
-        (area,) = rows("area", area_files.AreaRow)
+        area = _area_row(folder)
         rooms = rows("rooms", area_files.RoomRow)
         mobs = rows("mobiles", area_files.MobRow)
         objects = rows("objects", area_files.ObjectRow)
@@ -198,12 +204,12 @@ def load_area(folder: str, owner: str | None = None) -> Area:
         object_creator.create_room(room).environment = live.instance_id
     for mob_row in mobs:
         instance.npc_templates[mob_row.vnum] = _mob(mob_row, template.name)
-    for name in dict.fromkeys(row.spec_fun for row in mobs):
-        if name and name not in special.spec_table:  # its mobs act without one
-            loading.missing(
-                "area %s: no loaded code has special procedure %r (mobs %s)"
-                % (template.name, name, ", ".join(str(row.vnum) for row in mobs if row.spec_fun == name))
-            )
+    wanted = dict.fromkeys(row.spec_fun for row in mobs if row.spec_fun and row.spec_fun not in special.spec_table)
+    loading.missing(owner, [  # their mobs act without one
+        "area %s: no loaded code has special procedure %r (mobs %s)"
+        % (template.name, name, ", ".join(str(row.vnum) for row in mobs if row.spec_fun == name))
+        for name in wanted
+    ])
     for object_row in objects:
         instance.item_templates[object_row.vnum] = _object(object_row, template.name)
     live.reset_list = [world_classes.Reset(area=template.name, **dict(reset)) for reset in resets]
@@ -245,10 +251,8 @@ def load_areas_json() -> None:
                 load_area(folder, source)
                 loaded += 1
             except area_files.AreaFileError as exc:
-                loading.failed(source, folder, exc)
-                with boundary.guard("load_area %s" % source, trips=False):
-                    raise
-        loading.report.areas[owner.removesuffix("/areas")] = loaded
+                loading.failed("load_area", source, folder, exc)
+        loading.report.areas[owner.removesuffix("/areas") if owner != "areas" else "core"] = loaded
     for vnum in _NEEDED:
         if vnum not in instance.room_templates:
             raise ValueError("no area that loaded has room %d, where the game puts characters" % vnum)
@@ -262,3 +266,5 @@ def load_areas_json() -> None:
                 template.reset_num += 1
 
     _load_globals(list(roots))
+    if not merc.greeting_list:
+        raise ValueError("no pack that is on has a help with the keyword 'greeting', which a new connection sees")

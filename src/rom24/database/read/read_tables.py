@@ -7,89 +7,182 @@ from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 
-from rom24 import const, interp, loading, sections, settings
+from rom24 import const, interp, loading, packs, registry, sections, settings
 from rom24.database.tracker import tables
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable
+
     from rom24.database.tracker import SaveToken
     from rom24.living import Living
 
 logger = logging.getLogger(__name__)
 
-
 # A table as it will be: rows by key, or (size_table) a list.
 type _Rows = dict[str | int, object] | list[object]
 
 
-def _stage(locs: list[str], extn: str, live: bool, replaces: dict[str, set[str]]) -> list[tuple[SaveToken, _Rows]]:
-    """Read and check every table file, and return the tables to be.
-    ``replaces``: the tables that each folder's pack replaces whole.
+def stage(chosen: list[packs.Pack]) -> Callable[[], None]:
+    """Read and check the tables and the orders of those packs. ValueError
+    names the file, the row and the field of each mistake, and nothing is
+    changed. Returns the function that puts them in the live ones' place.
 
-    No table is touched here, so an error leaves every table as it was.
-    At boot (``live`` False) a file that is not JSON is logged and skipped;
-    in a live reload it raises, so the reload keeps the old tables. A bad
-    row raises in both: ValueError names the file, the row and the field of
-    each mistake. Only the row that is left after every override is checked
-    against its class: an earlier pack's row may not know a field of it.
-    """
+    Only the row that is left after every override is checked against its
+    class: an earlier pack's row may not know a field of it."""
+    orders = {word: [(pack, order) for pack in chosen if (order := _order(pack, word)) is not None] for word in packs.ORDER_FILES}
+    # For commands and skills: the names that stay of the packs before the one
+    # that replaces them, and those packs.
+    kept: dict[str, dict[str, int]] = {}
+    before: dict[str, set[str]] = {}
+    for word, found in orders.items():
+        for pack, order in found:
+            if word in pack.replaces:
+                kept[word] = order
+                before[word] = {earlier.name for earlier in chosen[: chosen.index(pack)]}
+
     staged: list[tuple[SaveToken, _Rows]] = []
-    overrides: list[str] = []
+    told: list[str] = []  # for the load report
+    counts: dict[str, int] = {}
     for tok in tables:
-        items: list[object] = []
-        rows: dict[str | int, object] = {}
-        paths: dict[str | int, str] = {}  # each row's file
-        mistakes: dict[str, list[str]] = {}  # of each file
-        for loc in locs:
-            if tok.name in replaces.get(loc, ()):
-                items.clear()
-                rows.clear()
-                paths.clear()
-                mistakes.clear()
-            path = "%s%s" % (os.path.join(loc, tok.name), extn)
-            if not os.path.isfile(path):
+        rows, owners = _merge(tok, chosen, told)
+        if tok.name == "skill_table" and "skills" in kept:
+            for name in [n for n, pack in owners.items() if pack.name in before["skills"] and n not in kept["skills"]]:
+                del rows[name], owners[name]
+        for pack in owners.values():
+            counts[pack.name] = counts.get(pack.name, 0) + 1
+        if isinstance(tok.table, list):
+            staged.append((tok, list(rows.values())))
+            continue
+        _check(tok, rows, owners)
+        staged.append((tok, rows))
+
+    def swap() -> None:
+        for tok, rows in staged:
+            if isinstance(rows, list):
+                tok.table[:] = rows
                 continue
-            try:
-                with open(path, "r") as fp:
-                    data = json.load(fp)
-            except (ValueError, OSError) as exc:
-                if live:
-                    raise ValueError("bad table file %s: %s" % (path, exc)) from exc
-                logger.error("Skipping bad table file %s: %s", path, exc)
-                continue
-            if tok.row is not None and not isinstance(data, dict):
-                raise ValueError("bad table file %s: expected one object, each row under its key" % path)
-            if isinstance(data, list):
-                items.extend(data)
-                continue
-            wrong = mistakes.setdefault(path, [])
-            for k, v in data.items():
-                if isinstance(k, str) and k.isdigit():
-                    k = int(k)
-                override = isinstance(v, dict) and v.pop("__override__", False)
-                if not isinstance(override, bool):
-                    wrong.append("row %r: __override__ must be true or false, not %r" % (k, override))
-                elif override and k not in rows:
-                    wrong.append("row %r: __override__ is true, but no earlier pack has this row" % k)
-                elif k in rows and not override:
-                    raise ValueError("Table '%s' key %r defined by both %s and %s" % (tok.name, k, paths[k], path))
-                elif override:
-                    overrides.append("%s %r: %s over %s" % (tok.name, k, path, paths[k]))
-                rows[k], paths[k] = v, path
-        for k, path in paths.items():
-            told = _check(tok, k, rows, path)
-            if told:
-                mistakes[path] += told
-        if any(mistakes.values()):
-            raise ValueError(
-                "\n".join("bad table file %s: %s" % (path, "\n".join(wrong)) for path, wrong in mistakes.items() if wrong)
+            for key in list(tok.filter(tok.table) if tok.filter else tok.table):
+                del tok.table[key]
+            tok.table.update(rows)
+        for order, word in ((interp.command_order, "commands"), (const.skill_order, "skills")):
+            if orders[word]:
+                order.clear()
+                order.update(orders[word][-1][1])
+        interp.hidden.clear()
+        const.SPELLS.restore()  # an earlier read may have left some out
+        for kind, word in ((interp.COMMANDS, "commands"), (const.SPELLS, "skills")):
+            gone = {
+                name for name in kind.table
+                if word in kept and name not in kept[word]
+                and (kind.source(name) or registry.ENGINE).split("/")[0] in before[word]
+            }
+            if word == "commands":
+                interp.hidden |= gone
+            else:
+                for name in gone & const.skill_table.keys():
+                    if const.skill_table[name].spell_fun:
+                        del const.skill_table[name]
+            if word in kept:
+                told.append("%s: %s replaces those of %s; %d hidden" % (word, orders[word][-1][0].name, ", ".join(sorted(before[word])), len(gone)))
+        # Spells register before the rows: put them all in order for prefixes.
+        const.sort_skill_table()
+        const.link_pc_races()
+        loading.report.overrides = told
+        loading.report.rows = counts
+        loading.missing("tables", _missing())
+
+    return swap
+
+
+def _order(pack: packs.Pack, word: str) -> dict[str, int] | None:
+    """Each name's place in a pack's order file, if it has one."""
+    path = os.path.join(pack.data_dir, packs.ORDER_FILES[word])
+    if not os.path.isfile(path):
+        return None
+    names = _read(path)
+    if not isinstance(names, list) or not all(isinstance(name, str) for name in names) or len(set(names)) != len(names):
+        raise ValueError("%s: expected a list of different names" % path)
+    return {name: place for place, name in enumerate(names)}
+
+
+def _read(path: str) -> object:
+    try:
+        with open(path, encoding="utf-8") as fp:
+            return json.load(fp)
+    except (ValueError, OSError) as exc:
+        raise ValueError("bad table file %s: %s" % (path, exc)) from exc
+
+
+def _path(tok: SaveToken, pack: packs.Pack) -> str:
+    return os.path.join(pack.data_dir, tok.name + settings.DATA_EXTN)
+
+
+def _merge(tok: SaveToken, chosen: list[packs.Pack], told: list[str]) -> tuple[dict[str | int, object], dict[str | int, packs.Pack]]:
+    """One table's rows from every pack's file, and the pack each is from. A
+    list's entries count as rows 0, 1, ..."""
+    rows: dict[str | int, object] = {}
+    owners: dict[str | int, packs.Pack] = {}
+    lines: list[str] = []
+    for pack in chosen:
+        if tok.name in pack.replaces:
+            rows.clear()
+            owners.clear()
+            lines = ["%s: %s replaces all before it" % (tok.name, pack.name)]
+        path = _path(tok, pack)
+        if not os.path.isfile(path):
+            continue
+        data = _read(path)
+        if isinstance(tok.table, list) and isinstance(data, list):
+            for value in data:
+                owners[len(rows)], rows[len(rows)] = pack, value
+            continue
+        if not isinstance(data, dict):
+            raise ValueError("bad table file %s: expected one object, each row under its key" % path)
+        wrong: list[str] = []
+        for name, value in data.items():
+            key = int(name) if isinstance(name, str) and name.isdigit() else name
+            override = isinstance(value, dict) and value.pop("__override__", False)
+            if not isinstance(override, bool):
+                wrong.append("row %r: __override__ must be true or false, not %r" % (key, override))
+            elif override and key not in rows:
+                wrong.append("row %r: __override__ is true, but no earlier pack has this row" % key)
+            elif key in rows and not override:
+                raise ValueError(
+                    "Table '%s' key %r defined by both %s and %s" % (tok.name, key, _path(tok, owners[key]), path)
+                )
+            elif override:
+                lines.append("%s %r: %s over %s" % (tok.name, key, pack.name, owners[key].name))
+            rows[key], owners[key] = value, pack
+        if wrong:
+            raise ValueError("bad table file %s: %s" % (path, "\n".join(wrong)))
+    told += lines
+    return rows, owners
+
+
+def _check(tok: SaveToken, rows: dict[str | int, object], owners: dict[str | int, packs.Pack]) -> None:
+    """Turn each row into its class, in place."""
+    mistakes: dict[str, list[str]] = {}  # of each file
+    for key, pack in owners.items():
+        wrong = _check_row(tok, key, rows)
+        if not wrong:
+            continue
+        if tok.pick and key not in tok.table and any(
+            source.startswith(pack.name + "/") and source.endswith(".py") for source in loading.report.failed
+        ):
+            # The file with this row's class did not load at this boot, so
+            # nothing knows its extra fields. That is reported; the game
+            # starts without the row.
+            logger.error(
+                "%s: row %r left out, because a file of its pack failed: %s", _path(tok, pack), key, "\n".join(wrong)
             )
-        staged.append((tok, items if isinstance(tok.table, list) else rows))
-    loading.report.overrides = overrides
-    return staged
+            del rows[key]
+            continue
+        mistakes.setdefault(_path(tok, pack), []).extend(wrong)
+    if mistakes:
+        raise ValueError("\n".join("bad table file %s: %s" % (path, "\n".join(wrong)) for path, wrong in mistakes.items()))
 
 
-def _check(tok: SaveToken, key: str | int, rows: dict[str | int, object], path: str) -> list[str]:
-    """Turn a row into its class, in place. Returns what is wrong with it."""
+def _check_row(tok: SaveToken, key: str | int, rows: dict[str | int, object]) -> list[str]:
     row = rows[key]
     if tok.row is None:
         return []
@@ -97,84 +190,43 @@ def _check(tok: SaveToken, key: str | int, rows: dict[str | int, object], path: 
         return ["row %r: expected one object" % key]
     if isinstance(key, str) and row.get("name", key) != key:
         return ["row %r: its name is %r" % (key, row["name"])]
-    spell = const.SPELLS.source(key) if tok.table is const.skill_table and isinstance(key, str) else None
-    if spell and key in const.skill_table and const.skill_table[key].spell_fun:
-        return ["row %r: %s registers a spell of that name" % (key, spell)]
+    if tok.name == "skill_table" and isinstance(key, str) and key in const.SPELLS.registered():
+        return ["row %r: %s registers a spell of that name" % (key, const.SPELLS.source(key))]
     try:
         rows[key] = (tok.pick(str(key), row) if tok.pick else tok.row).model_validate(row)
     except ValidationError as exc:
-        told = ["row %r%s" % (key, sections.mistake(error)) for error in exc.errors()]
-        folder = os.path.dirname(path) + os.sep
-        if tok.pick and any(file.startswith(folder) for file, _error in loading.report.failed.values()):
-            # The file with this row's class did not load, so nothing knows
-            # its extra fields. That is reported; the game goes on without it.
-            logger.error("%s: row %r left out, because a file of its pack failed: %s", path, key, "\n".join(told))
-            del rows[key]
-            return []
-        return told
+        return ["row %r%s" % (key, sections.mistake(error)) for error in exc.errors()]
     return []
 
 
-def read_tables(listener: Living | None = None, locs: list[str] | None = None, extn: str = settings.DATA_EXTN) -> None:
-    from rom24 import packs
-
-    replaces: dict[str, set[str]] = {}
-    if locs is None:
-        replaces = {pack.data_dir: pack.replaces for pack in packs.active()}
-        locs = list(replaces)
-
-    logger.info("    Loading Tables from %d location(s).", len(locs))
-    if listener:
-        # The game is running (tableload). Read and check every file before
-        # any table is cleared, so a bad file or a key conflict keeps the
-        # old tables instead of leaving the live game with empty ones.
-        try:
-            staged = _stage(locs, extn, True, replaces)
-        except ValueError as exc:
-            logger.error("Tables not reloaded; the old tables are kept: %s", exc)
-            listener.send("Tables not reloaded; the old tables are kept: %s\n" % exc)
-            return
-        logger.debug("Clearing all tables.")
-        for tok in tables:
-            if not tok.filter:
-                tok.table.clear()
-            else:
-                affected = tok.filter(tok.table)
-                for k in list(tok.table.keys()):
-                    if k in affected:
-                        del tok.table[k]
-        listener.send("Tables cleared. Rebuilding...\n")
-    else:
-        staged = _stage(locs, extn, False, replaces)
-
-    for tok, rows in staged:
-        if isinstance(rows, list):
-            tok.table.extend(rows)
-        else:
-            tok.table.update(rows)
-
-    _set_order(interp.command_order, packs.read_order("commands", locs))
-    _set_order(const.skill_order, packs.read_order("skills", locs))
-    interp.order_is_all = any("commands" in replaced for replaced in replaces.values())
-    const.SPELLS.restore()  # an earlier read may have left some out, as below
-    if any("skills" in replaced for replaced in replaces.values()):
-        for name in const.skill_table.keys() - const.skill_order:
-            del const.skill_table[name]
-    const.sort_skill_table()
-    const.link_pc_races()
-    for kind, table in ((const.RACES, const.race_table), (const.GUILDS, const.guild_table)):
+def _missing() -> Iterable[str]:
+    for kind, rows in ((const.RACES, const.race_table), (const.GUILDS, const.guild_table)):
         for name in kind.table:
-            if name not in table:
-                loading.missing("%s has a class for %s %r, but no table has that row" % (kind.source(name), kind.name, name))
+            if name not in rows:
+                yield "%s has a class for %s %r, but no table has that row" % (kind.source(name), kind.name, name)
     for order, there, what in (
-        (interp.command_order, interp.cmd_table, "command"), (const.skill_order, const.skill_table, "skill"),
+        (interp.command_order, interp.cmd_table, "command"),
+        (const.skill_order, const.skill_table, "skill"),
     ):
         for name in order:
             if name not in there:
-                loading.missing("the %s order names %r, but no pack has it" % (what, name))
+                yield "the %s order names %r, but no pack has it" % (what, name)
 
 
-def _set_order(order: dict[str, int], new: dict[str, int] | None) -> None:
-    if new is not None:
-        order.clear()
-        order.update(new)
+def read_tables(listener: Living | None = None, locs: list[str] | None = None) -> None:
+    """Fill the tables from the packs that are on (or from the folders
+    ``locs``, each as a pack of its own). With a listener the game is running
+    (tableload): it hears what is wrong, and the old tables stay."""
+    try:
+        chosen = packs.active() if locs is None else [packs.Pack(name=os.path.basename(loc), version="0", path=loc) for loc in locs]
+        logger.info("    Loading Tables from %d location(s).", len(chosen))
+        swap = stage(chosen)
+    except ValueError as exc:
+        if listener is None:
+            raise
+        logger.error("Tables not reloaded; the old tables are kept: %s", exc)
+        listener.send("Tables not reloaded; the old tables are kept: %s\n" % exc)
+        return
+    if listener:
+        listener.send("Tables cleared. Rebuilding...\n")
+    swap()

@@ -49,15 +49,16 @@ def test_override_allows_replace(tmp_path, monkeypatch):
     assert table["elf"]["name"] == "elf2"
 
 
-def test_bad_file_is_skipped_not_fatal(tmp_path, monkeypatch):
+def test_a_bad_file_is_fatal(tmp_path, monkeypatch):
     table = _mini_token(monkeypatch)
     a, b = str(tmp_path / "a"), str(tmp_path / "b")
     os.makedirs(a, exist_ok=True)
     with open(os.path.join(a, "mini_table.json"), "w") as fp:
         fp.write("{ broken json")
     _write(b, {"gnome": {"name": "gnome"}})
-    rt.read_tables(locs=[a, b])  # must not raise
-    assert "gnome" in table
+    with pytest.raises(ValueError, match="bad table file .*mini_table.json"):
+        rt.read_tables(locs=[a, b])
+    assert table == {}
 
 
 # A live tableload (an immortal's listener is given) reads and checks every

@@ -262,7 +262,7 @@ def test_tabledump_writes_every_table_and_tableload_reads_it_back(
     assert sorted(os.listdir(dump)) == sorted("%s.json" % n for n in names)
     assert sorted(os.listdir(real_data_dir)) == real_before
 
-    monkeypatch.setattr(packs, "active", lambda: [packs.Pack("core", str(dump))])
+    monkeypatch.setattr(packs, "active", lambda: [packs.Pack(name="core", version="1", path=str(dump))])
     out = run(imm, "tableload")
 
     assert out == "Reloading all tables.Tables cleared. Rebuilding...\n"

@@ -758,6 +758,8 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
             handler_game.wiznet(log_buf, None, None, WizFlag.DEATHS, 0, 0)
 
         hooks.character_died(victim, ch)
+        if victim.in_room is None:
+            return True  # a handler took it out of the game
         raw_kill(victim)
         # dump the flags */
         if ch != victim and not ch.is_npc() and not ch.is_same_clan(victim):

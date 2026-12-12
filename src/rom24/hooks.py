@@ -38,7 +38,8 @@ if TYPE_CHECKING:
 _manager = pluggy.PluginManager("rom24")
 _spec = pluggy.HookspecMarker("rom24")
 _impl = pluggy.HookimplMarker("rom24")
-_decisions: dict[str, bool] = {}  # each hook's name, and whether it is a decision
+# Each hook's name to its parameters and, for a decision, the type of its answer.
+_points: dict[str, tuple[tuple[str, ...], type | None]] = {}
 
 
 def _holder(name: str, func: object) -> type:
@@ -46,20 +47,20 @@ def _holder(name: str, func: object) -> type:
     return type("Holder", (), {name: func})
 
 
-def _point[**P, R](decision: bool) -> Callable[[Callable[P, R]], Callable[P, R]]:
+def _point[**P, R](answer: type[R] | None) -> Callable[[Callable[P, R]], Callable[P, R]]:
     def deco(spec: Callable[P, R]) -> Callable[P, R]:
         name = cast("Any", spec).__name__  # a def
         names = tuple(inspect.signature(spec).parameters)
-        _decisions[name] = decision
-        _manager.add_hookspecs(_holder(name, _spec(spec, firstresult=decision)))
-        if decision:
+        _points[name] = names, answer
+        _manager.add_hookspecs(_holder(name, _spec(spec, firstresult=answer is not None)))
+        if answer:
             _manager.register(_holder(name, _impl(spec, trylast=True)), name="stock " + name)
         call = getattr(_manager.hook, name)
 
         @functools.wraps(spec)
         def ask(*args: P.args, **kwargs: P.kwargs) -> R:
             result = call(**dict(zip(names, args)), **kwargs)
-            return cast("R", result if decision else None)
+            return cast("R", result if answer else None)
 
         return ask
 
@@ -69,48 +70,51 @@ def _point[**P, R](decision: bool) -> Callable[[Callable[P, R]], Callable[P, R]]
 # --- events ---------------------------------------------------------------------
 
 
-@_point(decision=False)
+@_point(None)
 def boot_finished(port: int, areas: int, seconds: float) -> None:
     """The world is up, and players can connect."""
 
 
-@_point(decision=False)
+@_point(None)
 def boot_failed(error: BaseException) -> None:
     """The boot raised. The process ends after this."""
 
 
-@_point(decision=False)
+@_point(None)
 def recovered(started: str) -> None:
     """At a boot: the run that started then did not end cleanly."""
 
 
-@_point(decision=False)
+@_point(None)
 def shutting_down(reason: str) -> None:
-    """The game loop has ended."""
+    """The game loop has ended. A shutdown or a reboot has saved and
+    disconnected the players by then; that is no logged_out."""
 
 
-@_point(decision=False)
+@_point(None)
 def load_failed(source: str, error: str) -> None:
     """A pack's code file or an area did not load. The rest did."""
 
 
-@_point(decision=False)
+@_point(None)
 def logged_in(ch: Pc) -> None:
     """A player has entered the game and stands in a room."""
 
 
-@_point(decision=False)
+@_point(None)
 def logged_out(ch: Pc) -> None:
-    """A player quits. The last save comes right after."""
+    """A player quits, by hand or sent off for idling. The last save comes
+    right after. A lost link is no quit: the character stays in the game."""
 
 
-@_point(decision=False)
+@_point(None)
 def character_died(victim: Living, killer: Living) -> None:
-    """After the killer's experience and the victim's loss, before the corpse:
-    the victim is still in its room with all that it wears."""
+    """A kill, or an immortal's slay. After the killer's experience and the
+    victim's loss, before the corpse: the victim is still in its room with all
+    that it wears."""
 
 
-@_point(decision=False)
+@_point(None)
 def pulse(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
     """After the engine's own work of that pulse (merc.PULSE_*)."""
 
@@ -118,7 +122,7 @@ def pulse(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
 # --- decisions --------------------------------------------------------------------
 
 
-@_point(decision=True)
+@_point(int)
 def exp_for_kill(ch: Pc, victim: Living, group_levels: int, members: int) -> int:
     """The experience one player gets for a kill, alone or in a group.
     ``group_levels`` is the sum of the group's levels in the room (a mob counts
@@ -128,7 +132,7 @@ def exp_for_kill(ch: Pc, victim: Living, group_levels: int, members: int) -> int
     return fight.xp_compute(ch, victim, group_levels)
 
 
-@_point(decision=True)
+@_point(int)
 def exp_change_at_death(victim: Pc) -> int:
     """What a dying player's experience changes by. Stock fight.c damage
     874-884: two thirds of the way back to the level's start, and 50 up."""
@@ -159,24 +163,28 @@ def hook[**P, R](
 ) -> Callable[[Callable[P, R | None]], Callable[P, R | None]]:
     """Register a handler for one of the functions above."""
     name = getattr(point, "__name__", "")
-    if globals().get(name) is not point or name not in _decisions:
+    if globals().get(name) is not point or name not in _points:
         raise TypeError("%r is no hook of rom24.hooks" % (point,))
+    names, answer = _points[name]
 
     def deco(func: Callable[P, R | None]) -> Callable[P, R | None]:
         source = registry.loading()
+        for parameter in inspect.signature(func).parameters.values():
+            # One with a default would never get its value from pluggy.
+            if parameter.name not in names or parameter.default is not parameter.empty:
+                raise TypeError("%r is no parameter of the hook %s(%s)" % (str(parameter), name, ", ".join(names)))
 
         @functools.wraps(func)
         def guarded(*args: P.args, **kwargs: P.kwargs) -> R | None:
             with boundary.guard("hook %s (%s)" % (name, source), trips=False):
-                return func(*args, **kwargs)
+                result = func(*args, **kwargs)
+                if answer and result is not None and type(result) is not answer:
+                    raise TypeError("the answer must be of type %s, not %r" % (answer.__name__, result))
+                return result
             return None
 
-        _impl(guarded)
-        probe = pluggy.PluginManager("rom24")  # refuses parameters the hook does not have
-        probe.add_hookspecs(_holder(name, _spec(inspect.unwrap(point))))
-        probe.register(_holder(name, guarded))
-        key = (name,) if _decisions[name] else (name, source, cast("Any", func).__name__)
-        HOOKS.add(key, guarded, override)
+        key = (name, source, cast("Any", func).__name__) if answer is None else (name,)
+        HOOKS.add(key, _impl(guarded), override)
         return func
 
     return deco

@@ -85,13 +85,13 @@ def register_command(entry: cmd_type, override: bool | None = False) -> None:
 # (interp.c), so "n" is north. It comes from the last pack on that ships a
 # command_order.json (packs.read_order), whatever order the files load in.
 command_order: dict[str, int] = {}  # each name's place
-order_is_all: bool = False  # a pack replaces the commands: only those in the order can be typed
+hidden: set[str] = set()  # those that a pack replaced: engine code has them, nobody can type them
 
 
 def _typed() -> list[str]:
     """The names a character can type, first match first. One that the order
     lacks comes after it, in load order."""
-    names = [name for name in cmd_table if name in command_order or not order_is_all]
+    names = (name for name in cmd_table if name not in hidden)
     return sorted(names, key=lambda name: command_order.get(name, len(command_order)))
 
 

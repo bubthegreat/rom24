@@ -8,6 +8,7 @@ from rom24 import api
 from rom24 import merc
 from rom24 import interp
 from rom24 import fight
+from rom24 import hooks
 from rom24 import game_utils
 from rom24 import handler_game
 
@@ -32,7 +33,9 @@ def do_slay(ctx: api.CommandCtx) -> None:
     handler_game.act("You slay $M in cold blood!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n slays you in cold blood!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n slays $N in cold blood!", ch, None, victim, merc.TO_NOTVICT)
-    fight.raw_kill(victim)
+    hooks.character_died(victim, ch)
+    if victim.in_room is not None:
+        fight.raw_kill(victim)
     return
 
 

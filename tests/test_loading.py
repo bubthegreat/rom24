@@ -93,11 +93,10 @@ def test_the_boot_goes_on_and_tells(boot):
     assert lines[0] == "Loaded:" and lines[1].startswith("  core: ")
     overrides = lines.index("Overrides:")
     assert lines[2:overrides] == [
-        "  zz: command 1, command function 1",
+        "  zz: command 1, command function 1, area 1",
         "  zz/areas/good: command 1, command function 1",
-        "  areas: area 3",
-        "  zz: area 1",
     ]
+    assert ", table row " in lines[1] and lines[1].endswith(", area 3")
     assert lines[overrides : lines.index("Failed:") + 1][:3] == [
         "Overrides:",
         "  command 'look': zz/commands/look.py over core/commands/do_look.py",
@@ -106,6 +105,25 @@ def test_the_boot_goes_on_and_tells(boot):
     failed = lines[lines.index("Failed:") + 1 :]
     assert failed[0] == "  zz/commands/bad.py: ModuleNotFoundError: No module named 'nothing_like_it'"
     assert failed[1].startswith("  zz/areas/broken: AreaFileError: bad area file ") and "row 9001, field 'sektor'" in failed[1]
+
+
+@pytest.mark.parametrize("file, text", [("rooms", None), ("area", None), ("area", "[]"), ("shops", "{")])
+def test_a_lost_or_empty_file_costs_one_area(boot, file, text):
+    folder = boot.areas / "zzhalf"
+    shutil.copytree(os.path.join(settings.AREAS_DIR, "limbo"), folder)
+    if text is None:
+        (folder / (file + ".json")).unlink()
+    else:
+        (folder / (file + ".json")).write_text(text)
+    told = boot({})
+    assert told["rooms"] == [3001, 3014]
+    assert [subsystem for subsystem, _text in told["reported"]] == ["load_area areas/zzhalf"]
+
+
+def test_no_greeting_no_boot(boot):
+    """A new connection is shown one."""
+    (boot.areas / "_global" / "helps.json").write_text("[]")
+    assert "ValueError: no pack that is on has a help with the keyword 'greeting'" in boot({})
 
 
 def test_no_temple_no_boot(boot):
@@ -126,7 +144,7 @@ def test_a_vnum_belongs_to_one_area(booted_world, tmp_path):
     assert "objects.json: vnum 3700 is in area" in text and "mobiles.json: vnum" in text
 
 
-def test_a_failure_is_an_event(booted_world, monkeypatch):
+def test_a_failure_is_an_event(booted_world, monkeypatch, discord):
     monkeypatch.setattr(loading, "report", loading.Report())
     told = []
 
@@ -135,7 +153,7 @@ def test_a_failure_is_an_event(booted_world, monkeypatch):
         told.append((source, error))
 
     try:
-        loading.failed("zz/areas/x", "/x", ValueError("first\nsecond"))
+        loading.failed("load_area", "zz/areas/x", "/x", ValueError("first\nsecond"))
         assert told == [("zz/areas/x", "ValueError: first")]
         assert loading.report.failed == {"zz/areas/x": ("/x", "ValueError: first")}
     finally:

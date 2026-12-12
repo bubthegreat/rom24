@@ -154,6 +154,11 @@ def test_a_class_file_that_failed_does_not_stop_the_boot(lich_pack, caplog, disc
         assert "testlich" not in const.race_table and "human" in const.race_table
         assert "race_table.json: row 'testlich' left out" in caplog.text
         assert len(discord.drain()) == 1
+        # An area that failed is no reason to drop a row that a typo spoils.
+        loading.start()
+        loading.report.failed["zzlich/areas/x"] = ("/x", "wrong")
+        with pytest.raises(ValueError, match="row 'testlich'"):
+            read_tables.read_tables(locs=lich_pack)
     finally:
         loading.start()
 
