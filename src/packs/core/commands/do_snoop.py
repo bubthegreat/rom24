@@ -56,7 +56,7 @@ def do_snoop(ctx: api.CommandCtx) -> None:
     ):
         ch.send("That character is in a private room.\n")
         return
-    if victim.trust >= ch.trust or victim.comm.is_set(merc.COMM_SNOOP_PROOF):
+    if victim.trust >= ch.trust or victim.comm & merc.COMM_SNOOP_PROOF:
         ch.send("You failed.\n")
         return
     if ch.desc:

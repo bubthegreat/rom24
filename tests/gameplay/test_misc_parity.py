@@ -210,10 +210,10 @@ def test_flag_plr_sets_and_removes(booted_world):
     # Stock flags.c 55-58: the operator is its own word ("+ holylight");
     # "+holylight" would take the flag with it (Task 18).
     run(wizard, "flag char flaggable plr + holylight")
-    assert target.act.is_set(merc.PLR_HOLYLIGHT)
+    assert target.act & merc.PLR_HOLYLIGHT
 
     run(wizard, "flag char flaggable plr - holylight")
-    assert target.act.is_set(merc.PLR_HOLYLIGHT)  # sticky: settable=FALSE
+    assert target.act & merc.PLR_HOLYLIGHT  # sticky: settable=FALSE
 
 
 def test_flag_plr_sets_and_removes_spaced_operator(booted_world):
@@ -230,10 +230,10 @@ def test_flag_plr_sets_and_removes_spaced_operator(booted_world):
     wizard = make_pc(name="Flagwizard2", level=merc.L4)
 
     run(wizard, "flag char flaggable2 plr + permit")
-    assert target.act.is_set(merc.PLR_PERMIT)
+    assert target.act & merc.PLR_PERMIT
 
     run(wizard, "flag char flaggable2 plr - permit")
-    assert not target.act.is_set(merc.PLR_PERMIT)
+    assert not target.act & merc.PLR_PERMIT
 
 
 def test_new_pc_condition_not_drunk_or_starving(booted_world):

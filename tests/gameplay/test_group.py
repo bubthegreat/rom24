@@ -100,7 +100,7 @@ def test_order_charmed_mob_speaks(booted_world):
     mob = spawn_mob(3068, owner.in_room, level=1)  # "cityguard guard"
     mob.name = "taskocharmling cityguard guard"  # unique keyword, avoids room-wide collisions
     handler_ch.add_follower(mob, owner)
-    mob.affected_by.set_bit(merc.AFF_CHARM)
+    mob.affected_by |= merc.AFF_CHARM
 
     out = run(owner, "order taskocharmling say hi")
     assert "says" in out.lower() and "hi" in out.lower(), out
@@ -150,7 +150,7 @@ def test_charmed_pet_survives_master_extract(booted_world):
     room = owner.in_room
     mob = spawn_mob(3068, room, level=1)
     handler_ch.add_follower(mob, owner)
-    mob.affected_by.set_bit(merc.AFF_CHARM)
+    mob.affected_by |= merc.AFF_CHARM
     assert mob.master == owner.instance_id
 
     owner.extract(True)

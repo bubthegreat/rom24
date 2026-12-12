@@ -21,7 +21,8 @@ import pytest
 
 from helpers import copy_pfile_with_fresh_ids, make_pc
 
-from rom24 import bit, game_utils, handler_pc, instance, merc, settings, tables
+from rom24 import game_utils, handler_pc, instance, merc, settings
+from rom24.flags import PlrFlag
 
 PC_KEY = "__class__/rom24.handler_pc.Pc"
 FIXTURES = {
@@ -319,7 +320,7 @@ def _old_pet_block(vnum, armor, act_bits):
         "max_mana": 10,
         "move": 10,
         "max_move": 10,
-        "act": bit.Bit(act_bits, [tables.act_flags, tables.plr_flags]),
+        "act": PlrFlag(act_bits),
         "position": merc.POS_STANDING,
         "armor": armor,
         "perm_stat": [11, 11, 11, 11, 11],
@@ -333,7 +334,7 @@ def _template_with_act_cleric():
     from it must keep the bit (the leak the repair clears is the exact
     opposite case: a saved act with it that the index lacks)."""
     for template in instance.npc_templates.values():
-        if template.act.is_set(merc.ACT_CLERIC):
+        if template.act & merc.ACT_CLERIC:
             return template
     return None
 
@@ -342,7 +343,7 @@ def test_old_pet_gets_stock_armor_and_loses_leaked_act_cleric(booted_world, disc
     vnum = merc.MOB_VNUM_FIDO  # the Midgaard kitten
     template = instance.npc_templates[vnum]
     weak_armor = [game_utils.c_div(a, 10) for a in template.armor]
-    leaked_act = template.act.bits | merc.ACT_CLERIC
+    leaked_act = template.act | merc.ACT_CLERIC
 
     pc = make_pc("Reppet", level=10)
     pc._pet_save = _old_pet_block(vnum, list(weak_armor), leaked_act)
@@ -354,7 +355,7 @@ def test_old_pet_gets_stock_armor_and_loses_leaked_act_cleric(booted_world, disc
     try:
         block = loaded._pet_save
         assert block["armor"] == list(template.armor)
-        assert not block["act"].is_set(merc.ACT_CLERIC)
+        assert not block["act"] & merc.ACT_CLERIC
 
         # A second load changes nothing further.
         loaded.save(force=True)
@@ -362,7 +363,7 @@ def test_old_pet_gets_stock_armor_and_loses_leaked_act_cleric(booted_world, disc
         try:
             block2 = reloaded._pet_save
             assert block2["armor"] == list(template.armor)
-            assert not block2["act"].is_set(merc.ACT_CLERIC)
+            assert not block2["act"] & merc.ACT_CLERIC
         finally:
             _gone(reloaded)
     finally:
@@ -376,7 +377,7 @@ def test_old_pet_gets_stock_armor_and_loses_leaked_act_cleric(booted_world, disc
     # to catch a repair that checks "roughly a tenth" instead of exactly).
     spelled_armor = [game_utils.c_div(a, 10) - 20 for a in template.armor]
     pc2 = make_pc("Reppetspell", level=10)
-    pc2._pet_save = _old_pet_block(vnum, list(spelled_armor), template.act.bits)
+    pc2._pet_save = _old_pet_block(vnum, list(spelled_armor), template.act)
     pc2.save(force=True)
     pc2.extract(True)
     _edit_pfile("Reppetspell", repairs=[])
@@ -399,14 +400,14 @@ def test_old_pet_act_cleric_from_the_index_itself_is_kept(booted_world, discord)
     assert template is not None, "no mob index carries ACT_CLERIC; pick another fixture mob"
 
     pc = make_pc("Reppetcleric", level=10)
-    pc._pet_save = _old_pet_block(template.vnum, list(template.armor), template.act.bits)
+    pc._pet_save = _old_pet_block(template.vnum, list(template.armor), template.act)
     pc.save(force=True)
     pc.extract(True)
     _edit_pfile("Reppetcleric", repairs=[])
 
     loaded = _load("Reppetcleric")
     try:
-        assert loaded._pet_save["act"].is_set(merc.ACT_CLERIC)
+        assert loaded._pet_save["act"] & merc.ACT_CLERIC
     finally:
         _gone(loaded)
 

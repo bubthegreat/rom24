@@ -25,7 +25,7 @@ def test_sacrifice_autosplit_pays_once_and_removes_item(booted_world, discord):
     run(partner, "follow tasksacpayer")
     run(payer, "group tasksacpartner")
 
-    payer.act.set_bit(merc.PLR_AUTOSPLIT)
+    payer.act |= merc.PLR_AUTOSPLIT
 
     item = spawn_item(3032, room)  # a bag
     item.name = "tasksacoffering bag"

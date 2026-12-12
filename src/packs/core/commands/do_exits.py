@@ -31,11 +31,11 @@ def do_exits(ctx: api.CommandCtx) -> None:
         # (to_room NULL). Port-only omni mode shows every exit (a player
         # only: PLR_OMNI is ACT_GAIN's bit).
         if pexit and (
-            (not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI))
+            (not ch.is_npc() and ch.act & merc.PLR_OMNI)
             or (
                 pexit.to_room
                 and ch.can_see_room(pexit.to_room)
-                and not pexit.exit_info.is_set(merc.EX_CLOSED)
+                and not pexit.exit_info & merc.EX_CLOSED
             )
         ):
             found = True
@@ -49,11 +49,11 @@ def do_exits(ctx: api.CommandCtx) -> None:
                 continue
             pto_room = instance.rooms[cast("int", pexit.to_room)]  # an exit that is not broken leads to a room (Exit.__init__ marks it broken when its vnum has none)
             if fAuto:
-                if pexit.exit_info.is_set(merc.EX_CLOSED):
+                if pexit.exit_info & merc.EX_CLOSED:
                     buf += " [[%s]]" % (merc.dir_name[door])
                 else:
                     buf += " %s" % merc.dir_name[door]
-                if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
+                if not ch.is_npc() and ch.act & merc.PLR_OMNI:
                     buf += "(%d)" % pto_room.vnum
             elif pto_room:
                 buf += "%-5s - %s" % (

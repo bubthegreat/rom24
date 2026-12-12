@@ -47,8 +47,8 @@ def spell_faerie_fog(ctx: api.SpellCtx) -> None:
         ich.affect_strip(cast("str", handler_magic.skill_lookup("invis")))  # str: invis is a core spell, so skill_lookup finds it
         ich.affect_strip(cast("str", handler_magic.skill_lookup("mass invis")))  # str: mass invis is a core spell, so skill_lookup finds it
         ich.affect_strip("sneak")
-        ich.affected_by.rem_bit(merc.AFF_HIDE)
-        ich.affected_by.rem_bit(merc.AFF_INVISIBLE)
-        ich.affected_by.rem_bit(merc.AFF_SNEAK)
+        ich.affected_by &= ~merc.AFF_HIDE
+        ich.affected_by &= ~merc.AFF_INVISIBLE
+        ich.affected_by &= ~merc.AFF_SNEAK
         handler_game.act("$n is revealed!", ich, None, None, merc.TO_ROOM)
         ich.send("You are revealed!\n")

@@ -157,7 +157,7 @@ def _global_song_update() -> None:
         if not d.is_connected(nanny.con_playing):
             continue
         victim = cast("Living", handler_ch.CH(d))
-        if victim.comm.is_set(merc.COMM_NOMUSIC) or victim.comm.is_set(merc.COMM_QUIET):
+        if victim.comm & merc.COMM_NOMUSIC or victim.comm & merc.COMM_QUIET:
             continue
         # Stock music.c 94: act_new("$t", d->character, buf, NULL, TO_CHAR,
         # POS_SLEEPING), which skips a character below sleeping.

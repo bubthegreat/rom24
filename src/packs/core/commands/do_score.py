@@ -171,7 +171,7 @@ def do_score(ctx: api.CommandCtx) -> None:
     # RT wizinvis and holy light
     if ch.is_immortal():
         ch.send("Holy Light: ")
-        if ch.act.is_set(merc.PLR_HOLYLIGHT):
+        if ch.act & merc.PLR_HOLYLIGHT:
             ch.send("on")
         else:
             ch.send("off")
@@ -209,7 +209,7 @@ def do_score(ctx: api.CommandCtx) -> None:
     else:
         ch.send("satanic.\n")
 
-    if ch.comm.is_set(merc.COMM_SHOW_AFFECTS):
+    if ch.comm & merc.COMM_SHOW_AFFECTS:
         ch.do_affects("")
 
 

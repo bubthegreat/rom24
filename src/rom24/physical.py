@@ -3,9 +3,7 @@ from __future__ import annotations
 import logging
 
 logger = logging.getLogger(__name__)
-
-from rom24 import bit
-from rom24 import tables
+from rom24.flags import FormFlag, PartFlag
 
 
 class Physical:
@@ -15,8 +13,8 @@ class Physical:
         self.short_descr = ""
         self.long_descr = ""
         self.description = ""
-        self.form = bit.Bit(flags=tables.form_flags)
-        self.parts = bit.Bit(flags=tables.part_flags)
+        self.form = FormFlag(0)
+        self.parts = PartFlag(0)
         self.size = 0
         self.material = ""
         self.weight = 0

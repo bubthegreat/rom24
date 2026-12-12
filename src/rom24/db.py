@@ -14,7 +14,6 @@ from rom24 import area_loader_json
 from rom24 import object_creator
 from rom24 import handler_item
 from rom24 import settings
-from rom24 import state_checks
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24.database.read import read_tables as read
@@ -309,8 +308,8 @@ def m_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[boo
     if roomInstance.vnum - 1 in instance.room_templates.keys():
         prevRoomInstance_id = instance.instances_by_room[roomInstance.vnum - 1][0]
         prevRoomInstance = cast("Room", instance.global_instances[prevRoomInstance_id])  # instances_by_room holds room ids
-        if state_checks.IS_SET(prevRoomInstance.room_flags, merc.ROOM_PET_SHOP):
-            npc.act.set_bit(merc.ACT_PET)
+        if prevRoomInstance.room_flags & merc.ROOM_PET_SHOP:
+            npc.act |= merc.ACT_PET
 
     # set area */
     npc.zone = roomInstance.area
@@ -496,14 +495,14 @@ def d_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[boo
         return last, level, npc
 
     if pReset.arg3 == 0:
-        pexit.exit_info = state_checks.REMOVE_BIT(pexit.exit_info, merc.EX_CLOSED)
-        pexit.exit_info = state_checks.REMOVE_BIT(pexit.exit_info, merc.EX_LOCKED)
+        pexit.exit_info &= ~merc.EX_CLOSED
+        pexit.exit_info &= ~merc.EX_LOCKED
     elif pReset.arg3 == 1:
-        pexit.exit_info = state_checks.SET_BIT(pexit.exit_info, merc.EX_CLOSED)
-        pexit.exit_info = state_checks.REMOVE_BIT(pexit.exit_info, merc.EX_LOCKED)
+        pexit.exit_info |= merc.EX_CLOSED
+        pexit.exit_info &= ~merc.EX_LOCKED
     elif pReset.arg3 == 2:
-        pexit.exit_info = state_checks.SET_BIT(pexit.exit_info, merc.EX_CLOSED)
-        pexit.exit_info = state_checks.SET_BIT(pexit.exit_info, merc.EX_LOCKED)
+        pexit.exit_info |= merc.EX_CLOSED
+        pexit.exit_info |= merc.EX_LOCKED
     last = True
     return last, level, npc
 

@@ -21,6 +21,7 @@ from rom24 import (
     instance,
     merc,
 )
+from rom24.flags import OffFlag
 
 CITYGUARD = 3068
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
@@ -68,7 +69,7 @@ def _never_saves(monkeypatch):
 
 def _plain_mob(room, level=10):
     mob = spawn_mob(CITYGUARD, room, level=level)
-    mob.off_flags.bits = 0
+    mob.off_flags = OffFlag(0)
     mob.hit = mob.max_hit = 1000
     return mob
 
@@ -461,7 +462,7 @@ def test_dispel_magic_strips_a_permanent_sanctuary_bit(monkeypatch, discord, boo
     monkeypatch.setattr(handler_magic, "saves_dispel", lambda *a, **k: False)
     pc = _caster("Dispeller")
     mob = _plain_mob(_room(ROOM))
-    mob.affected_by.set_bit(merc.AFF_SANCTUARY)
+    mob.affected_by |= merc.AFF_SANCTUARY
     try:
         _cast("dispel magic", 30, pc, mob)
         assert not mob.is_affected(merc.AFF_SANCTUARY)
@@ -481,7 +482,7 @@ def test_dispel_magic_permanent_sanctuary_runs_before_shield(monkeypatch, discor
     pc = _caster("Orderdispeller")
     watcher = make_pc(name="Orderwatcher", room_vnum=ROOM)
     mob = _plain_mob(_room(ROOM))
-    mob.affected_by.set_bit(merc.AFF_SANCTUARY)
+    mob.affected_by |= merc.AFF_SANCTUARY
     shield = _affect(merc.TO_AFFECTS, merc.APPLY_AC, -20, duration=10)
     shield.type = "shield"
     mob.affect_add(shield)
@@ -848,7 +849,7 @@ def _msg_energy_drain(monkeypatch):
 
 def _msg_faerie_fog(monkeypatch):
     c, h, o = _pc("Mcaster"), _pc("Mhider"), _pc("Mobserver")
-    h.affected_by.set_bit(merc.AFF_HIDE)
+    h.affected_by |= merc.AFF_HIDE
     _clear(c, h, o)
     _cast("faerie fog", 20, c, None, merc.TARGET_NONE)
     return [c, h, o], {h: ["You are revealed!\n"], o: ["Mhider is revealed!\n"]}

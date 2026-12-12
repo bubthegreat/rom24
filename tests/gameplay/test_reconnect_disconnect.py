@@ -274,7 +274,7 @@ def test_relogin_after_real_drop_reconnects_same_pc_no_duplicate(monkeypatch, bo
     pet = spawn_mob(3062, pc.in_room)  # a fido, standing in for a real pet
     pet.master = pc.instance_id
     pet.leader = pc.instance_id
-    pet.act.set_bit(merc.ACT_PET)
+    pet.act |= merc.ACT_PET
     pc.pet = pet.instance_id
     before_ids = set(instance.characters.keys())
 
@@ -595,8 +595,8 @@ def test_disconnect_command_shows_lost_link_exactly_once(monkeypatch, booted_wor
     d_imm.character = imm
     imm.desc = d_imm
     d_imm.set_connected(nanny.con_playing)
-    imm.wiznet.set_bit(merc.WIZ_ON)
-    imm.wiznet.set_bit(merc.WIZ_LINKS)
+    imm.wiznet |= merc.WIZ_ON
+    imm.wiznet |= merc.WIZ_LINKS
     d_victim = _playing_client(victim, fileno=2)
 
     assert "Ok." in run(imm, "disconnect Discvictim")

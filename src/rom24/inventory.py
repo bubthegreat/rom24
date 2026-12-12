@@ -40,7 +40,7 @@ class Inventory:
     def can_carry_n(self: Living) -> int:
         if not self.is_npc() and self.level >= merc.LEVEL_IMMORTAL:
             return 1000
-        if self.is_npc() and self.act.is_set(merc.ACT_PET):
+        if self.is_npc() and self.act & merc.ACT_PET:
             return 0
         return merc.MAX_WEAR + 2 * self.stat(merc.STAT_DEX) + self.level
 
@@ -48,6 +48,6 @@ class Inventory:
     def can_carry_w(self: Living) -> int:
         if not self.is_npc() and self.level >= merc.LEVEL_IMMORTAL:
             return 10000000
-        if self.is_npc() and self.act.is_set(merc.ACT_PET):
+        if self.is_npc() and self.act & merc.ACT_PET:
             return 0
         return const.str_app[self.stat(merc.STAT_STR)].carry * 10 + self.level * 25

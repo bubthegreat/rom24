@@ -53,10 +53,10 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
         return
     to_room = instance.rooms[pexit.to_room]
     if (
-        pexit.exit_info.is_set(merc.EX_CLOSED)
+        pexit.exit_info & merc.EX_CLOSED
         and (
             not ch.is_affected(merc.AFF_PASS_DOOR)
-            or pexit.exit_info.is_set(merc.EX_NOPASS)
+            or pexit.exit_info & merc.EX_NOPASS
         )
         and not state_checks.IS_TRUSTED(ch, merc.L7)
     ):
@@ -147,8 +147,8 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
             and fch.position == merc.POS_STANDING
             and fch.can_see_room(to_room.instance_id)
         ):
-            if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_LAW) and (  # ty: ignore[missing-union-attribute] to_room.put(ch) above put ch in a room (a None here would raise AttributeError, as before)
-                fch.is_npc() and fch.act.is_set(merc.ACT_AGGRESSIVE)
+            if ch.in_room.room_flags & merc.ROOM_LAW and (  # ty: ignore[missing-union-attribute] to_room.put(ch) above put ch in a room (a None here would raise AttributeError, as before)
+                fch.is_npc() and fch.act & merc.ACT_AGGRESSIVE
             ):
                 handler_game.act(
                     "You can't bring $N into the city.", ch, None, fch, merc.TO_CHAR
@@ -209,7 +209,7 @@ def stop_follower(ch: Living) -> None:
         return
 
     if ch.is_affected(merc.AFF_CHARM):
-        ch.affected_by.rem_bit(merc.AFF_CHARM)
+        ch.affected_by &= ~merc.AFF_CHARM
         ch.affect_strip("charm person")
 
     if instance.characters[ch.master].can_see(ch) and ch.in_room:
@@ -241,7 +241,7 @@ def show_list_to_char(clist: Iterable[int], ch: Living, fShort: bool, fShowNothi
     # Stock act_info.c show_list_to_char (127-239).
     if not ch.desc:
         return
-    combine = ch.is_npc() or ch.comm.is_set(merc.COMM_COMBINE)
+    combine = ch.is_npc() or ch.comm & merc.COMM_COMBINE
     # One [text, count] per line shown, in list order. Only a combining
     # viewer folds a repeated text into the line that first showed it.
     shown: list[list[str | int]] = []
@@ -282,7 +282,7 @@ def show_list_to_char(clist: Iterable[int], ch: Living, fShort: bool, fShowNothi
 
 def show_char_to_char_0(victim: Living, ch: Living) -> None:
     buf = ""
-    if victim.comm.is_set(merc.COMM_AFK):
+    if victim.comm & merc.COMM_AFK:
         buf += "[[AFK]] "
     if victim.is_affected(merc.AFF_INVISIBLE):
         buf += "(Invis) "
@@ -302,9 +302,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
         buf += "(Golden Aura) "
     if victim.is_affected(merc.AFF_SANCTUARY):
         buf += "(White Aura) "
-    if not victim.is_npc() and victim.act.is_set(merc.PLR_KILLER):
+    if not victim.is_npc() and victim.act & merc.PLR_KILLER:
         buf += "(KILLER) "
-    if not victim.is_npc() and victim.act.is_set(merc.PLR_THIEF):
+    if not victim.is_npc() and victim.act & merc.PLR_THIEF:
         buf += "(THIEF) "
 
     if victim.is_npc() and victim.position == cast("Npc", victim).start_pos and victim.long_descr:  # Npc: victim.is_npc() first (see Living.is_npc)
@@ -313,7 +313,7 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
         # none. `string` can set it, so it goes in as typed.
         buf += terminal.as_typed(victim.long_descr)
         # PLR_OMNI is ACT_GAIN's bit: a player's only.
-        if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI) and buf.endswith("\n"):
+        if not ch.is_npc() and ch.act & merc.PLR_OMNI and buf.endswith("\n"):
             buf = buf[:-1] + "(%d)\n" % cast("Npc", victim).vnum  # Npc: victim.is_npc() above (see Living.is_npc)
         ch.send(buf)
         return
@@ -323,7 +323,7 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
     buf += terminal.as_typed(state_checks.PERS(victim, ch))
     if (
         not victim.is_npc()
-        and not ch.comm.is_set(merc.COMM_BRIEF)
+        and not ch.comm & merc.COMM_BRIEF
         and victim.position == merc.POS_STANDING
         and not ch.on
     ):
@@ -344,9 +344,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
         buf += " is lying here stunned."
     elif victim.position == merc.POS_SLEEPING:
         if on_item:
-            if state_checks.IS_SET(cast(int, on_item.value[2]), merc.SLEEP_AT):
+            if cast(int, on_item.value[2]) & merc.SLEEP_AT:
                 buf += " is sleeping at %s." % on_short
-            elif state_checks.IS_SET(cast(int, on_item.value[2]), merc.SLEEP_ON):
+            elif cast(int, on_item.value[2]) & merc.SLEEP_ON:
                 buf += " is sleeping on %s." % on_short
             else:
                 buf += " is sleeping in %s." % on_short
@@ -354,9 +354,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
             buf += " is sleeping here."
     elif victim.position == merc.POS_RESTING:
         if on_item:
-            if state_checks.IS_SET(cast(int, on_item.value[2]), merc.REST_AT):
+            if cast(int, on_item.value[2]) & merc.REST_AT:
                 buf += " is resting at %s." % on_short
-            elif state_checks.IS_SET(cast(int, on_item.value[2]), merc.REST_ON):
+            elif cast(int, on_item.value[2]) & merc.REST_ON:
                 buf += " is resting on %s." % on_short
             else:
                 buf += " is resting in %s." % on_short
@@ -364,9 +364,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
             buf += " is resting here."
     elif victim.position == merc.POS_SITTING:
         if on_item:
-            if state_checks.IS_SET(cast(int, on_item.value[2]), merc.SIT_AT):
+            if cast(int, on_item.value[2]) & merc.SIT_AT:
                 buf += " is sitting at %s." % on_short
-            elif state_checks.IS_SET(cast(int, on_item.value[2]), merc.SIT_ON):
+            elif cast(int, on_item.value[2]) & merc.SIT_ON:
                 buf += " is sitting on %s." % on_short
             else:
                 buf += " is sitting in %s." % on_short
@@ -374,9 +374,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
             buf += " is sitting here."
     elif victim.position == merc.POS_STANDING:
         if on_item:
-            if state_checks.IS_SET(cast(int, on_item.value[2]), merc.STAND_AT):
+            if cast(int, on_item.value[2]) & merc.STAND_AT:
                 buf += " is standing at %s." % on_short
-            elif state_checks.IS_SET(cast(int, on_item.value[2]), merc.STAND_ON):
+            elif cast(int, on_item.value[2]) & merc.STAND_ON:
                 buf += " is standing on %s." % on_short
             else:
                 buf += " is standing in %s." % on_short
@@ -395,7 +395,7 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
     # Stock 399-401: add the line end, then raise only the first letter
     # (buf[0] = UPPER(buf[0])). str.capitalize() lower-cased the rest.
     buf = buf[:1].upper() + buf[1:]
-    if victim.is_npc() and not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
+    if victim.is_npc() and not ch.is_npc() and ch.act & merc.PLR_OMNI:
         buf += "(%s)" % cast("Npc", victim).vnum  # Npc: victim.is_npc() above (see Living.is_npc)
     ch.send(buf + "\n")
     return

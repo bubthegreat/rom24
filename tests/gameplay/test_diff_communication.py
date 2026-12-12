@@ -148,12 +148,12 @@ def test_a_kept_tell_replays_as_typed(talker_and_hearer):
     from rom24 import merc
 
     talker, d_talker, hearer, d_hearer = talker_and_hearer
-    hearer.comm.set_bit(merc.COMM_AFK)
+    hearer.comm |= merc.COMM_AFK
     talker.interpret("tell wirehearer %s" % DOUBLED)
     hearer.reply = talker
     talker.reply = hearer
     talker.interpret("reply %s" % DOUBLED)
-    hearer.comm.rem_bit(merc.COMM_AFK)
+    hearer.comm &= ~merc.COMM_AFK
     hearer.lines = 0
     d_hearer.send_buffer = ""
     hearer.interpret("replay")

@@ -15,7 +15,6 @@ from rom24 import handler_game
 from rom24 import instance
 from rom24 import environment
 from rom24 import game_utils
-from rom24 import state_checks
 from rom24 import inventory
 from rom24 import type_bypass
 from rom24 import settings
@@ -239,7 +238,7 @@ class Room(
     def is_dark(room_instance) -> bool:
         if room_instance.available_light > 0:
             return False
-        if state_checks.IS_SET(room_instance.room_flags, merc.ROOM_DARK):
+        if room_instance.room_flags & merc.ROOM_DARK:
             return True
         if (
             room_instance.sector_type == merc.SECT_INSIDE
@@ -259,16 +258,16 @@ class Room(
             return True
         count = len(room_instance.people)
         if (
-            state_checks.IS_SET(room_instance.room_flags, merc.ROOM_PRIVATE)
+            room_instance.room_flags & merc.ROOM_PRIVATE
             and count >= 2
         ):
             return True
         if (
-            state_checks.IS_SET(room_instance.room_flags, merc.ROOM_SOLITARY)
+            room_instance.room_flags & merc.ROOM_SOLITARY
             and count >= 1
         ):
             return True
-        if state_checks.IS_SET(room_instance.room_flags, merc.ROOM_IMP_ONLY):
+        if room_instance.room_flags & merc.ROOM_IMP_ONLY:
             return True
         return False
 
@@ -425,13 +424,13 @@ def get_random_room(ch: Living) -> Room:
         if (
             ch.can_see_room(room.instance_id)
             and not room.is_private()
-            and not state_checks.IS_SET(room.room_flags, merc.ROOM_PRIVATE)
-            and not state_checks.IS_SET(room.room_flags, merc.ROOM_SOLITARY)
-            and not state_checks.IS_SET(room.room_flags, merc.ROOM_SAFE)
+            and not room.room_flags & merc.ROOM_PRIVATE
+            and not room.room_flags & merc.ROOM_SOLITARY
+            and not room.room_flags & merc.ROOM_SAFE
             and (
                 ch.is_npc()
-                or ch.act.is_set(merc.ACT_AGGRESSIVE)
-                or not state_checks.IS_SET(room.room_flags, merc.ROOM_LAW)
+                or ch.act & merc.ACT_AGGRESSIVE
+                or not room.room_flags & merc.ROOM_LAW
             )
         ):
             break
@@ -458,7 +457,7 @@ def find_door(ch: Living, arg: str) -> int:
             pexit = ch.in_room.exit[door]  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError, as before: stock find_door (act_move.c 302) dereferences the NULL in_room
             if (
                 pexit
-                and pexit.exit_info.is_set(merc.EX_ISDOOR)
+                and pexit.exit_info & merc.EX_ISDOOR
                 and pexit.keyword
                 and game_utils.is_name(arg, pexit.keyword)
             ):
@@ -469,7 +468,7 @@ def find_door(ch: Living, arg: str) -> int:
     if not pexit:
         handler_game.act("I see no door $T here.", ch, None, arg, merc.TO_CHAR)
         return -1
-    if not pexit.exit_info.is_set(merc.EX_ISDOOR):
+    if not pexit.exit_info & merc.EX_ISDOOR:
         ch.send("You can't do that.\n")
         return -1
     return door

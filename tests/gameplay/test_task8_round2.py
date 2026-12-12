@@ -118,7 +118,7 @@ def test_level_zero_npc_steals_coins_without_crashing(discord, booted_world):
 def test_death_cry_rolls_number_bits_four(monkeypatch, booted_world):
     room = _room(merc.ROOM_VNUM_LIMBO)
     corpse = spawn_mob(3068, room, level=10)  # cityguard: has PART_BRAINS
-    assert corpse.parts.is_set(merc.PART_BRAINS)
+    assert corpse.parts & merc.PART_BRAINS
     observer = make_pc(name="Deathcrywitness11", room_vnum=merc.ROOM_VNUM_LIMBO)
     items_before = set(room.items)
     # number_bits(4) == 8 matches no case. Any inclusive draw returns its

@@ -120,11 +120,11 @@ def west_door():
     pexit = room.exit[merc.DIR_WEST]
     other = instance.rooms[pexit.to_room]
     rev = other.exit[merc.rev_dir[merc.DIR_WEST]]
-    saved = (pexit.exit_info.bits, rev.exit_info.bits)
-    pexit.exit_info.bits |= merc.EX_CLOSED | merc.EX_LOCKED
-    rev.exit_info.bits |= merc.EX_CLOSED | merc.EX_LOCKED
+    saved = (pexit.exit_info, rev.exit_info)
+    pexit.exit_info |= merc.EX_CLOSED | merc.EX_LOCKED
+    rev.exit_info |= merc.EX_CLOSED | merc.EX_LOCKED
     yield pexit, rev
-    pexit.exit_info.bits, rev.exit_info.bits = saved
+    pexit.exit_info, rev.exit_info = saved
 
 
 def test_pick_a_locked_door_unlocks_both_sides(monkeypatch, discord, booted_world, west_door):
@@ -139,8 +139,8 @@ def test_pick_a_locked_door_unlocks_both_sides(monkeypatch, discord, booted_worl
     try:
         out = run(pc, "pick west")
         assert out.count("*Click*") == 1, out
-        assert not pexit.exit_info.is_set(merc.EX_LOCKED)
-        assert not rev.exit_info.is_set(merc.EX_LOCKED)
+        assert not pexit.exit_info & merc.EX_LOCKED
+        assert not rev.exit_info & merc.EX_LOCKED
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -156,12 +156,12 @@ def test_unlock_then_lock_a_door_does_both_sides(discord, booted_world, west_doo
     try:
         out = run(pc, "unlock west")
         assert "*Click*" in out, out
-        assert not pexit.exit_info.is_set(merc.EX_LOCKED)
-        assert not rev.exit_info.is_set(merc.EX_LOCKED)
+        assert not pexit.exit_info & merc.EX_LOCKED
+        assert not rev.exit_info & merc.EX_LOCKED
         out = run(pc, "lock west")
         assert "*Click*" in out, out
-        assert pexit.exit_info.is_set(merc.EX_LOCKED)
-        assert rev.exit_info.is_set(merc.EX_LOCKED)
+        assert pexit.exit_info & merc.EX_LOCKED
+        assert rev.exit_info & merc.EX_LOCKED
         assert discord.drain() == []
     finally:
         _extract(key)
@@ -176,11 +176,11 @@ def test_freeze_sets_plr_freeze_and_stops_commands(discord, booted_world):
     try:
         out = run(imm, "freeze Freezevictim")
         assert "FREEZE set." in out
-        assert victim.act.is_set(merc.PLR_FREEZE)
+        assert victim.act & merc.PLR_FREEZE
         assert run(victim, "look") == "You're totally frozen!\n"
         out = run(imm, "freeze Freezevictim")
         assert "FREEZE removed." in out
-        assert not victim.act.is_set(merc.PLR_FREEZE)
+        assert not victim.act & merc.PLR_FREEZE
         assert run(victim, "look") != "You're totally frozen!\n"
         assert discord.drain() == []
     finally:

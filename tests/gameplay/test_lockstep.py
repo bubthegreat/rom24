@@ -508,8 +508,8 @@ def _player(lockstep, name):
     pc.send = d.send
     d.set_connected(nanny.con_playing)
     pc.prompt = "<P> "
-    pc.comm.set_bit(merc.COMM_PROMPT)
-    pc.comm.rem_bit(merc.COMM_COMPACT)
+    pc.comm |= merc.COMM_PROMPT
+    pc.comm &= ~merc.COMM_COMPACT
     d.send_buffer = ""  # drop the greeting
     d.send_pending = False
     return peer, d, pc

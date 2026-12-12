@@ -9,7 +9,6 @@ from rom24 import api
 from rom24 import handler_game
 from rom24 import interp
 from rom24 import merc
-from rom24 import state_checks
 
 
 def do_stand(ctx: api.CommandCtx) -> None:
@@ -25,9 +24,9 @@ def do_stand(ctx: api.CommandCtx) -> None:
             ch.send("You don't see that here.\n")
             return
         if obj.item_type != merc.ITEM_FURNITURE or (
-            not state_checks.IS_SET(cast("int", obj.value[2]), merc.STAND_AT)  # furniture (item type tested first on the line above): value[2] is its stand flags, a number
-            and not state_checks.IS_SET(cast("int", obj.value[2]), merc.STAND_ON)  # furniture (item type tested above): value[2] is its stand flags, a number
-            and not state_checks.IS_SET(cast("int", obj.value[2]), merc.STAND_IN)  # furniture (item type tested above): value[2] is its stand flags, a number
+            not cast("int", obj.value[2]) & merc.STAND_AT  # furniture (item type tested first on the line above): value[2] is its stand flags, a number
+            and not cast("int", obj.value[2]) & merc.STAND_ON  # furniture (item type tested above): value[2] is its stand flags, a number
+            and not cast("int", obj.value[2]) & merc.STAND_IN  # furniture (item type tested above): value[2] is its stand flags, a number
         ):
             ch.send("You can't seem to find a place to stand.\n")
             return
@@ -51,12 +50,12 @@ def do_stand(ctx: api.CommandCtx) -> None:
             ch.send("You wake and stand up.\n")
             handler_game.act("$n wakes and stands up.", ch, None, None, merc.TO_ROOM)
             ch.on = None
-        elif state_checks.IS_SET(cast("int", obj.value[2]), merc.STAND_AT):  # furniture (item type tested above): value[2] is its stand flags, a number
+        elif cast("int", obj.value[2]) & merc.STAND_AT:  # furniture (item type tested above): value[2] is its stand flags, a number
             handler_game.act(
                 "You wake and stand at $p.", ch, obj, None, merc.TO_CHAR, merc.POS_DEAD
             )
             handler_game.act("$n wakes and stands at $p.", ch, obj, None, merc.TO_ROOM)
-        elif state_checks.IS_SET(cast("int", obj.value[2]), merc.STAND_ON):  # furniture (item type tested above): value[2] is its stand flags, a number
+        elif cast("int", obj.value[2]) & merc.STAND_ON:  # furniture (item type tested above): value[2] is its stand flags, a number
             handler_game.act(
                 "You wake and stand on $p.", ch, obj, None, merc.TO_CHAR, merc.POS_DEAD
             )
@@ -74,10 +73,10 @@ def do_stand(ctx: api.CommandCtx) -> None:
             ch.send("You stand up.\n")
             handler_game.act("$n stands up.", ch, None, None, merc.TO_ROOM)
             ch.on = None
-        elif state_checks.IS_SET(cast("int", obj.value[2]), merc.STAND_AT):  # furniture (item type tested above): value[2] is its stand flags, a number
+        elif cast("int", obj.value[2]) & merc.STAND_AT:  # furniture (item type tested above): value[2] is its stand flags, a number
             handler_game.act("You stand at $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n stands at $p.", ch, obj, None, merc.TO_ROOM)
-        elif state_checks.IS_SET(cast("int", obj.value[2]), merc.STAND_ON):  # furniture (item type tested above): value[2] is its stand flags, a number
+        elif cast("int", obj.value[2]) & merc.STAND_ON:  # furniture (item type tested above): value[2] is its stand flags, a number
             handler_game.act("You stand on $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n stands on $p.", ch, obj, None, merc.TO_ROOM)
         else:

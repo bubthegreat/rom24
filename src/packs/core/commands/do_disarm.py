@@ -34,7 +34,7 @@ def do_disarm(ctx: api.CommandCtx) -> None:
     if not ch.get_eq("main_hand"):
         hth = ch.get_skill("hand to hand")
     if not ch.get_eq("main_hand") and (
-        hth == 0 or (ch.is_npc() and not cast("Npc", ch).off_flags.is_set(merc.OFF_DISARM))  # Npc: is_npc() on the line (see Living.is_npc)
+        hth == 0 or (ch.is_npc() and not cast("Npc", ch).off_flags & merc.OFF_DISARM)  # Npc: is_npc() on the line (see Living.is_npc)
     ):
         ch.send("You must wield a weapon to disarm.\n")
         return

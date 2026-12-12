@@ -64,7 +64,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
         # Failure.
         ch.send("Oops.\n")
         ch.affect_strip("sneak")
-        ch.affected_by.rem_bit(merc.AFF_SNEAK)
+        ch.affected_by &= ~merc.AFF_SNEAK
         handler_game.act(
             "$n tried to steal from you.\n", ch, None, victim, merc.TO_VICT
         )
@@ -102,8 +102,8 @@ def do_steal(ctx: api.CommandCtx) -> None:
                     0,
                     0,
                 )
-                if not ch.act.is_set(merc.PLR_THIEF):
-                    ch.act.set_bit(merc.PLR_THIEF)
+                if not ch.act & merc.PLR_THIEF:
+                    ch.act |= merc.PLR_THIEF
                     ch.send("*** You are now a THIEF!! ***\n")
                     cast("Pc", ch).save()  # Pc: not is_npc() above (see Living.is_npc)
         return

@@ -58,7 +58,7 @@ def do_order(ctx: api.CommandCtx) -> None:
         if och is None:
             continue  # an earlier order's command extracted it
         if (
-            state_checks.IS_AFFECTED(och, merc.AFF_CHARM)
+            och.affected_by & merc.AFF_CHARM
             and och.master == ch.instance_id
             and (fAll or och == victim)
         ):

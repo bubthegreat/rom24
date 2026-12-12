@@ -7,7 +7,6 @@ logger = logging.getLogger(__name__)
 
 from rom24 import handler_game
 from rom24 import handler_ch
-from rom24 import state_checks
 from rom24 import merc
 from rom24 import interp
 from rom24 import fight
@@ -37,13 +36,11 @@ def do_flee(ctx: api.CommandCtx) -> None:
         if (
             not pexit
             or not pexit.to_room
-            or pexit.exit_info.is_set(merc.EX_CLOSED)
+            or pexit.exit_info & merc.EX_CLOSED
             or game_utils.number_range(0, ch.daze) != 0
             or (
                 ch.is_npc()
-                and state_checks.IS_SET(
-                    instance.rooms[pexit.to_room].room_flags, merc.ROOM_NO_MOB
-                )
+                and instance.rooms[pexit.to_room].room_flags & merc.ROOM_NO_MOB
             )
         ):
             continue

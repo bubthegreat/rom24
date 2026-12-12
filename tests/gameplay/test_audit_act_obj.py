@@ -928,7 +928,7 @@ def test_find_keeper_will_not_trade_with_the_unseen(discord, booted_world):
     """act_obj.c 2368-2372: `if (!can_see(keeper, ch))` the keeper says
     "I don't trade with folks I can't see."."""
     pc = make_pc(name="Aounseen", room_vnum=SHOP, level=10)
-    pc.affected_by.set_bit(merc.AFF_INVISIBLE)
+    pc.affected_by |= merc.AFF_INVISIBLE
     try:
         out = run(pc, "list")
 
@@ -944,7 +944,7 @@ def test_find_keeper_serves_killers_and_thieves(discord, booted_world, flag):
     """act_obj.c 2331-2349: stock's KILLER and THIEF refusals are inside a
     comment, so a keeper serves them."""
     pc = make_pc(name="Aooutlaw%d" % flag, room_vnum=SHOP, level=10)
-    pc.act.set_bit(flag)
+    pc.act |= flag
     try:
         out = run(pc, "list")
 

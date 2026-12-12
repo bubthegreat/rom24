@@ -37,9 +37,7 @@ def do_where(ctx: api.CommandCtx) -> None:
                 and victim
                 and not cast("Living", victim).is_npc()  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
                 and cast("Living", victim).in_room  # Living: as above
-                and not state_checks.IS_SET(
-                    cast("Room", cast("Living", victim).in_room).room_flags, merc.ROOM_NOWHERE  # Living: as above; Room: the in_room test above
-                )
+                and not cast("Room", cast("Living", victim).in_room).room_flags & merc.ROOM_NOWHERE  # Living: as above; Room: the in_room test above
                 and (
                     ch.is_room_owner(cast("Room", cast("Living", victim).in_room))  # Living: as above; Room: the in_room test above
                     or not cast("Room", cast("Living", victim).in_room).is_private()  # Living: as above; Room: the in_room test above

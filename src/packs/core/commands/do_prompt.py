@@ -21,12 +21,12 @@ def do_prompt(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
-        if ch.comm.is_set(merc.COMM_PROMPT):
+        if ch.comm & merc.COMM_PROMPT:
             ch.send("You will no longer see prompts.\n")
-            ch.comm.rem_bit(merc.COMM_PROMPT)
+            ch.comm &= ~merc.COMM_PROMPT
         else:
             ch.send("You will now see prompts.\n")
-            ch.comm.set_bit(merc.COMM_PROMPT)
+            ch.comm |= merc.COMM_PROMPT
         return
     # Stock: !strcmp(argument, "all") -- case-sensitive; any other case
     # is a literal custom prompt, not the default.

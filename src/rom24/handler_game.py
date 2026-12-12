@@ -375,17 +375,13 @@ def wiznet(
             d.is_connected(con_playing)
             and d.character is not None
             and cast("Living", d.character).is_immortal()
-            and cast("Living", d.character).wiznet.is_set(merc.WIZ_ON)
-            and (not flag or cast("Living", d.character).wiznet.is_set(flag))
-            and (not flag_skip or not cast("Living", d.character).wiznet.is_set(flag_skip))
+            and cast("Living", d.character).wiznet & merc.WIZ_ON
+            and (not flag or cast("Living", d.character).wiznet & flag)
+            and (not flag_skip or not cast("Living", d.character).wiznet & flag_skip)
             and cast("Living", d.character).trust >= min_level
             and d.character != ch
         ):
-            # Stock: IS_SET(d->character->wiznet, WIZ_PREFIX) -- a read,
-            # never a write. set_bit()/.set() here both mutated the
-            # recipient's flags (and set_bit() always returns None, so the
-            # "-->" prefix never actually printed).
-            if cast("Living", d.character).wiznet.is_set(merc.WIZ_PREFIX):
+            if cast("Living", d.character).wiznet & merc.WIZ_PREFIX:
                 d.character.send("--> ")
             act(string, cast("Living", d.character), obj, ch, merc.TO_CHAR, merc.POS_DEAD)
 

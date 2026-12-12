@@ -13,6 +13,7 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import game_utils, instance, merc
+from rom24.flags import ExitFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 CITYGUARD = 3068
@@ -144,7 +145,7 @@ def test_a_log_never_command_is_logged_with_an_empty_line(booted_world, discord,
     blanked, but a logged player still logs "Log <name>: ". The port
     skipped the log line."""
     pc = make_pc(name="Lognever", room_vnum=ROOM)
-    pc.act.set_bit(merc.PLR_LOG)
+    pc.act |= merc.PLR_LOG
     try:
         # DEBUG too: the port's own trace of each line printed the password.
         with caplog.at_level("DEBUG"):
@@ -375,7 +376,7 @@ def test_gain_trains_a_skill_at_zero(booted_world, discord):
     room = _room(ROOM)
     pc = make_pc(name="Zerogain", guild="warrior", room_vnum=ROOM, level=10)
     trainer = spawn_mob(CITYGUARD, room)
-    trainer.act.set_bit(merc.ACT_GAIN)
+    trainer.act |= merc.ACT_GAIN
     pc.learned = {"bash": 0}
     pc.train = 10
     try:
@@ -481,7 +482,7 @@ def test_heal_price_list_is_stocks_text_with_its_tabs(booted_world, discord):
     room = _room(ROOM)
     pc = make_pc(name="Healist", room_vnum=ROOM)
     healer = spawn_mob(CITYGUARD, room)
-    healer.act.set_bit(merc.ACT_IS_HEALER)
+    healer.act |= merc.ACT_IS_HEALER
     try:
         assert run(pc, "heal") == (
             "The cityguard says 'I offer the following spells:'\n"
@@ -541,17 +542,17 @@ def test_flag_operator_takes_its_whole_word(booted_world, discord):
     vict = make_pc(name="Flagvict", room_vnum=ROOM, level=10)
     try:
         assert run(imm, "flag char flagvict plr +holylight") == "Which flags do you wish to change?\n"
-        assert not vict.act.is_set(merc.PLR_HOLYLIGHT)
+        assert not vict.act & merc.PLR_HOLYLIGHT
         assert run(imm, "flag char flagvict plr + holylight") == ""
-        assert vict.act.is_set(merc.PLR_HOLYLIGHT)
+        assert vict.act & merc.PLR_HOLYLIGHT
         # holylight is not settable (tables.c plr_flags): once on, it stays.
         assert run(imm, "flag char flagvict plr - holylight") == ""
-        assert vict.act.is_set(merc.PLR_HOLYLIGHT)
+        assert vict.act & merc.PLR_HOLYLIGHT
         # permit is settable; "-x" is the operator word, "permit" the flag.
         assert run(imm, "flag char flagvict plr + permit") == ""
-        assert vict.act.is_set(merc.PLR_PERMIT)
+        assert vict.act & merc.PLR_PERMIT
         assert run(imm, "flag char flagvict plr -x permit") == ""
-        assert not vict.act.is_set(merc.PLR_PERMIT)
+        assert not vict.act & merc.PLR_PERMIT
         assert discord.drain() == []
     finally:
         _gone(vict, imm)
@@ -737,8 +738,8 @@ def _pass(line_for=None):
 def _plain_prompt(*pcs):
     for pc in pcs:
         pc.prompt = "<P> "
-        pc.comm.set_bit(merc.COMM_PROMPT)
-        pc.comm.rem_bit(merc.COMM_COMPACT)
+        pc.comm |= merc.COMM_PROMPT
+        pc.comm &= ~merc.COMM_COMPACT
 
 
 def test_output_to_an_idle_player_starts_on_a_new_line(booted_world, discord, descriptors):
@@ -932,11 +933,9 @@ def test_prompt_exits_need_a_room_behind_them_even_with_infravision(
     nowhere for a character with infravision."""
     from types import SimpleNamespace
 
-    from rom24 import bit
-
     pc = make_pc(name="Promptinfra", room_vnum=1)
-    pc.affected_by.set_bit(merc.AFF_INFRARED)
-    nowhere = SimpleNamespace(to_room=None, exit_info=bit.Bit(flags=0))
+    pc.affected_by |= merc.AFF_INFRARED
+    nowhere = SimpleNamespace(to_room=None, exit_info=ExitFlag(0))
     monkeypatch.setattr(pc.in_room, "exit", [nowhere, None, None, None, None, None])
     try:
         assert _prompt(pc, "<%e>") == "<none>"

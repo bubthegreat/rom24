@@ -137,9 +137,9 @@ def test_play_loud_succeeds_for_an_immortal_and_broadcasts(booted_world, discord
 
     listener = make_pc(name="Listener")
     quiet_listener = make_pc(name="Hush")
-    quiet_listener.comm.set_bit(merc.COMM_QUIET)
+    quiet_listener.comm |= merc.COMM_QUIET
     nomusic_listener = make_pc(name="Earplugs")
-    nomusic_listener.comm.set_bit(merc.COMM_NOMUSIC)
+    nomusic_listener.comm |= merc.COMM_NOMUSIC
 
     from rom24 import nanny
     from types import MethodType

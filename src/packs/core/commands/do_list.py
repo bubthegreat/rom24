@@ -7,7 +7,6 @@ logger = logging.getLogger(__name__)
 
 from rom24 import game_utils
 from rom24 import shop_utils
-from rom24 import state_checks
 from rom24 import merc
 from rom24 import handler_room
 from rom24 import interp
@@ -22,7 +21,7 @@ if TYPE_CHECKING:
 def do_list(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_PET_SHOP):  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_list (act_obj.c 2746) reads the NULL in_room's room_flags
+    if ch.in_room.room_flags & merc.ROOM_PET_SHOP:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_list (act_obj.c 2746) reads the NULL in_room's room_flags
         # hack to make new thalos pets work
         pRoomIndexNext = None
         if cast("Room", ch.in_room).vnum == 9621:  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
@@ -38,7 +37,7 @@ def do_list(ctx: api.CommandCtx) -> None:
         found = False
         for pet_id in pRoomIndexNext.people[:]:
             pet = instance.characters[pet_id]
-            if pet.act.is_set(merc.ACT_PET):
+            if pet.act & merc.ACT_PET:
                 if not found:
                     found = True
                     ch.send("Pets for sale:\n")
@@ -90,7 +89,7 @@ def do_list(ctx: api.CommandCtx) -> None:
                     count += 1
             # Stock act_obj.c 2828-2829: the short description as typed.
             ch.send("[[%2d %5d %2s ]] %s" % (item.level, cost, count, terminal.as_typed(item.short_descr)))
-            if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):  # ACT_GAIN on a mob
+            if not ch.is_npc() and ch.act & merc.PLR_OMNI:  # ACT_GAIN on a mob
                 ch.send("(%d)" % item.vnum)
             ch.send("\n")
         if not found:

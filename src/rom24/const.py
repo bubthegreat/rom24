@@ -309,11 +309,6 @@ else:
     wiznet_type = namedtuple("wiznet_type", "name bit level")
 wiznet_table: OrderedDict[str, wiznet_type] = OrderedDict()
 
-# Register wiznet_table so bit.Bit serializes a name reference, not the table.
-from rom24 import flag_registry as _flag_registry
-
-_flag_registry.register("wiznet_table", wiznet_table)
-
 if TYPE_CHECKING:
 
     class liq_type(NamedTuple):

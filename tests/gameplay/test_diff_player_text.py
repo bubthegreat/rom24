@@ -35,7 +35,7 @@ def test_the_battle_prompt_names_a_strung_mob_as_typed(booted_world, monkeypatch
     mob.short_descr = TEXT
     with on_the_wire(monkeypatch, pc, first_fileno=81) as (d,):
         pc.prompt = "<P> "
-        pc.comm.set_bit(merc.COMM_PROMPT)
+        pc.comm |= merc.COMM_PROMPT
         try:
             pc.fighting = mob
             pc.position = merc.POS_FIGHTING
@@ -57,7 +57,7 @@ def test_colour_codes_on_the_battle_prompt_is_left_as_it_is(booted_world, monkey
     mob.short_descr = TEXT
     with on_the_wire(monkeypatch, pc, first_fileno=81) as (d,):
         pc.prompt = "<P> "
-        pc.comm.set_bit(merc.COMM_PROMPT)
+        pc.comm |= merc.COMM_PROMPT
         try:
             pc.fighting = mob
             pc.position = merc.POS_FIGHTING

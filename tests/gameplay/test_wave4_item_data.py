@@ -32,7 +32,7 @@ import pytest
 
 from helpers import copy_pfile_with_fresh_ids, make_pc, run, spawn_item
 
-from rom24 import handler_pc, instance, merc, object_creator, state_checks, world_classes
+from rom24 import handler_pc, instance, merc, object_creator, world_classes
 
 ITEM_KEY = "__class__/rom24.handler_item.Items"
 ED_KEY = "__class__/rom24.world_classes.ExtraDescrData"
@@ -157,7 +157,7 @@ def test_weapon_value_4_follows_item_flags(booted_world, discord):
         assert sword.value[4] == 0
         sword.flags.flaming = True
         assert sword.value[4] == merc.WEAPON_FLAMING
-        assert state_checks.IS_WEAPON_STAT(sword, merc.WEAPON_FLAMING)
+        assert sword.value[4] & merc.WEAPON_FLAMING
 
         sword.value[4] = merc.WEAPON_FROST | merc.WEAPON_SHARP
         assert sword.flags.frost and sword.flags.sharp

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 __author__ = "syn"
 import logging
-from typing import TYPE_CHECKING, TypeVar, cast, overload
+from typing import TYPE_CHECKING, TypeVar, cast
 
 logger = logging.getLogger(__name__)
 
@@ -12,7 +12,6 @@ from rom24 import game_utils
 if TYPE_CHECKING:
     from collections.abc import Hashable, Mapping
 
-    from rom24.bit import Bit
     from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
     from rom24.handler_pc import Pc
@@ -21,36 +20,6 @@ if TYPE_CHECKING:
 
 _K = TypeVar("_K", bound="Hashable")
 _V = TypeVar("_V")
-
-# A flag value is a plain int, or a Bit (the port's ch->act, ch->comm, ...).
-# The bit operations give back the same kind they are given.
-if TYPE_CHECKING:
-
-    @overload
-    def IS_SET(flag: int, bit: int) -> int: ...
-    @overload
-    def IS_SET(flag: Bit, bit: int) -> Bit: ...
-    @overload
-    def SET_BIT(var: int, bit: int) -> int: ...
-    @overload
-    def SET_BIT(var: Bit, bit: int) -> Bit: ...
-    @overload
-    def REMOVE_BIT(var: int, bit: int) -> int: ...
-    @overload
-    def REMOVE_BIT(var: Bit, bit: int) -> Bit: ...
-
-
-def IS_SET(flag: int | Bit, bit: int) -> int | Bit:
-    return flag & bit
-
-
-def SET_BIT(var: int | Bit, bit: int) -> int | Bit:
-    return var | bit
-
-
-def REMOVE_BIT(var: int | Bit, bit: int) -> int | Bit:
-    return var & ~bit
-
 
 # utility functions
 def name_lookup(pdict: Mapping[_K, object], arg: str, key: str = "name") -> _K | None:
@@ -92,7 +61,7 @@ def OPERS(looker: Living, item: Items) -> str:
 
 
 def IS_NPC(ch: Living) -> int:
-    return ch.act.is_set(merc.ACT_IS_NPC)
+    return ch.act & merc.ACT_IS_NPC
 
 
 def IS_IMMORTAL(ch: Living) -> bool:
@@ -109,10 +78,6 @@ def IS_TRUSTED(ch: Living, level: int) -> bool:
 
 def is_affected(ch: Living, sn: str) -> bool:
     return True if [paf for paf in ch.affected if paf.type == sn][:1] else False
-
-
-def IS_AFFECTED(ch: Living, bit: int) -> Bit:
-    return IS_SET(ch.affected_by, bit)
 
 
 def GET_AGE(ch: Pc) -> int:
@@ -159,7 +124,7 @@ def GET_DAMROLL(ch: Living) -> int:
 
 
 def IS_OUTSIDE(ch: Living) -> bool:
-    return not IS_SET(ch.in_room.room_flags, merc.ROOM_INDOORS)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock IS_OUTSIDE (merc.h 1837) reads the NULL in_room's room_flags
+    return not ch.in_room.room_flags & merc.ROOM_INDOORS  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock IS_OUTSIDE (merc.h 1837) reads the NULL in_room's room_flags
 
 
 def WAIT_STATE(ch: Living, npulse: int) -> None:
@@ -177,10 +142,6 @@ def get_carry_weight(ch: Living) -> int:
 # Object macros.
 
 
-def IS_WEAPON_STAT(item: Items, stat: int) -> int:
-    return IS_SET(item.value[4], stat)  # ty: ignore[no-matching-overload, unsound-return] a weapon's value[4] is its flag bits (handler_item.ItemValue), but ty reads any value[4] as int | str, so no IS_SET overload matches and the result reads as Unknown; another object's spell name there raises TypeError, as before (nothing calls this today)
-
-
 def WEIGHT_MULT(item: Items) -> int:
     # merc.h WEIGHT_MULT: a container's value[4], else 100. Compare the type
     # with ==: a type string read from an area file is not the same object
@@ -191,10 +152,10 @@ def WEIGHT_MULT(item: Items) -> int:
 
 
 def check_blind(ch: Living) -> bool:
-    if not IS_NPC(ch) and IS_SET(ch.act, merc.PLR_HOLYLIGHT):
+    if not IS_NPC(ch) and ch.act & merc.PLR_HOLYLIGHT:
         return True
 
-    if IS_AFFECTED(ch, merc.AFF_BLIND):
+    if ch.affected_by & merc.AFF_BLIND:
         ch.send("You can't see a thing!\n\r")
         return False
     return True

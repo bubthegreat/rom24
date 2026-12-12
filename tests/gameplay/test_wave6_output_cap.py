@@ -60,8 +60,8 @@ def _play(d, pc):
     pc.send = d.send
     d.set_connected(nanny.con_playing)
     pc.prompt = "<P> "
-    pc.comm.set_bit(merc.COMM_PROMPT)
-    pc.comm.rem_bit(merc.COMM_COMPACT)
+    pc.comm |= merc.COMM_PROMPT
+    pc.comm &= ~merc.COMM_COMPACT
     return d
 
 
@@ -315,8 +315,8 @@ def test_a_wiznet_listener_closed_by_net_death_skips_no_other_listener(wire, dis
     first, d1 = wire("Imma", 8, room=OTHER_ROOM, sex=merc.SEX_FEMALE, level=60)
     second, d2 = wire("Immb", 9, room=OTHER_ROOM, level=60)
     for imm in (first, second):
-        imm.wiznet.set_bit(merc.WIZ_ON)
-        imm.wiznet.set_bit(merc.WIZ_LINKS)
+        imm.wiznet |= merc.WIZ_ON
+        imm.wiznet |= merc.WIZ_LINKS
     merc.descriptor_list[:] = [dlost, d1, d2]  # the first listener is walked first
     d1.queue_output("x" * (CAP - 10))  # "Net death has claimed Lost.\r\n" overflows
     dlost.deactivate()  # the socket failed

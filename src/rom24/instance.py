@@ -25,6 +25,7 @@ Likewise you can effect a change TO mob from accessing either dict:
 
 from __future__ import annotations
 
+import enum
 import os
 import json
 from collections import OrderedDict, namedtuple
@@ -34,7 +35,7 @@ from typing import TYPE_CHECKING, Any
 
 logger = logging.getLogger(__name__)
 
-from rom24 import settings
+from rom24 import flags, settings
 
 if TYPE_CHECKING:
     from rom24.handler_game import HELP_DATA, SOCIAL_DATA
@@ -133,6 +134,10 @@ def to_json(data: Any) -> object:  # noqa: ANN401 the JSON codec: json.dumps's d
     :rtype:
     """
 
+    # Before the base types: a flag value is an int too.
+    if isinstance(data, enum.IntFlag):
+        return flags.saved(data)
+
     # Order matters here.  It's important to immediately return a base type.
     if data is None or isinstance(data, (bool, int, float, str)):
         return data
@@ -202,6 +207,9 @@ def from_json(data: Any) -> Any:  # noqa: ANN401 the JSON codec: json.load's obj
 
     if "__type__/dict" in data:
         return dict(data["__type__/dict"])
+
+    if flags.SAVED_KEY in data:
+        return flags.from_saved(data)
 
     # In the case of an OrderedDict(), we just pass the data to the class.
     if "__type__/OrderedDict" in data:

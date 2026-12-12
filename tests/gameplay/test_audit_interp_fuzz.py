@@ -134,10 +134,10 @@ def test_interp_module_commands_survive_odd_input(discord, booted_world, monkeyp
     pc.train = 20
     pc.practice = 20
     trainer = spawn_mob(CITYGUARD, room)
-    trainer.act.set_bit(merc.ACT_GAIN)
+    trainer.act |= merc.ACT_GAIN
     trainer.name = "fuzztrainer"
     healer = spawn_mob(CITYGUARD, room)
-    healer.act.set_bit(merc.ACT_IS_HEALER)
+    healer.act |= merc.ACT_IS_HEALER
     healer.name = "fuzzhealer"
     target = spawn_mob(CITYGUARD, room)
     target.name = "fuzzmob x a b"

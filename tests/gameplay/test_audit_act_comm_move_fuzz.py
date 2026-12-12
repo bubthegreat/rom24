@@ -29,7 +29,8 @@ is then put back as booted.
 import pytest
 
 from helpers import _room, make_pc, spawn_item, spawn_mob
-from rom24 import bit, boundary, fight, instance, merc, nanny, tables, world_classes
+from rom24 import boundary, fight, instance, merc, nanny, world_classes
+from rom24.flags import CommFlag, ExitFlag, OffFlag
 
 ROOM = 3008  # The Defunct Reception: lit, not safe; a notice and a letter
 SQUARE = 3005  # The Temple Square: the far room
@@ -127,7 +128,7 @@ class _Conn:
 def _exit(keyword, to_vnum, flags=0, key=-1):
     pexit = world_classes.Exit()
     pexit.keyword = keyword
-    pexit.exit_info = bit.Bit(flags, tables.exit_flags)
+    pexit.exit_info = ExitFlag(flags)
     pexit.key = key
     pexit.to_room = _room(to_vnum).instance_id if to_vnum else None
     pexit.to_room_vnum = to_vnum if to_vnum else -1
@@ -162,12 +163,12 @@ def _real_exits():
 
 
 def _exit_state(exits):
-    return [(e, e.exit_info.bits, e.key) for e in exits]
+    return [(e, e.exit_info, e.key) for e in exits]
 
 
 def _restore_exits(state):
     for e, bits, key in state:
-        e.exit_info.bits = bits
+        e.exit_info = ExitFlag(bits)
         e.key = key
 
 
@@ -269,7 +270,7 @@ class _Cast:
         self.linkdead = make_pc(name="Fuzzlinkdead", room_vnum=ROOM)
         self.linkdead.desc = None
         self.afk = make_pc(name="Fuzzafk", room_vnum=ROOM)
-        self.afk.comm.set_bit(merc.COMM_AFK)
+        self.afk.comm |= merc.COMM_AFK
         self.follower = make_pc(name="Fuzzfollow", room_vnum=ROOM)
         self.made += [self.listen, self.far, self.linkdead, self.afk, self.follower]
         self.guard = None
@@ -296,11 +297,11 @@ class _Cast:
                 mob = spawn_mob(CITYGUARD, room, level=5)
                 mob.name = name + " " + mob.name
                 mob.hit = mob.max_hit = 100000
-                mob.off_flags.bits = 0
+                mob.off_flags = OffFlag(0)
                 setattr(self, attr, mob)
                 self.made.append(mob)
-        self.trainer.act.set_bit(merc.ACT_TRAIN)
-        self.pet.affected_by.set_bit(merc.AFF_CHARM)
+        self.trainer.act |= merc.ACT_TRAIN
+        self.pet.affected_by |= merc.AFF_CHARM
         for ch in (self.pc, self.listen, self.far, self.guard, self.sleeper, self.trainer):
             ch.master = ch.leader = None
         self.pet.master = self.pc.instance_id
@@ -341,9 +342,9 @@ class _Cast:
         pc.move = pc.max_move = 500
         pc.silver = pc.gold = 1000
         pc.train = 3
-        pc.affected_by.rem_bit(merc.AFF_CURSE)
+        pc.affected_by &= ~merc.AFF_CURSE
         # deaf, quiet, afk and the channel toggles change these.
-        pc.comm = bit.Bit(merc.COMM_COMBINE | merc.COMM_PROMPT, tables.comm_flags)
+        pc.comm = CommFlag(merc.COMM_COMBINE | merc.COMM_PROMPT)
         if not pc.is_npc():
             pc.confirm_delete = False
         _fuzz_exits()

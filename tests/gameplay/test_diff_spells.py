@@ -61,7 +61,7 @@ def test_locate_object_carried_by_an_unseen_character_is_somewhere(monkeypatch, 
     _pin_percent(monkeypatch, 1)
     pc = _caster("Locunseen", spells=["locate object"])
     mob = spawn_mob(CITYGUARD, _room(FAR_ROOM))
-    mob.affected_by.set_bit(merc.AFF_INVISIBLE)
+    mob.affected_by |= merc.AFF_INVISIBLE
     bag = spawn_item(BAG, mob) if bagged else None
     thing = spawn_item(SWORD, bag if bagged else mob)
     thing.name = "zzunseenthing"

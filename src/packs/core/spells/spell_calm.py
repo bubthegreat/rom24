@@ -67,7 +67,7 @@ def spell_calm(ctx: api.SpellCtx) -> None:
         for vch_id in cast("Room", ch.in_room).people:  # Room: the first walk above read ch.in_room.people, which raises AttributeError for None
             vch = instance.characters[vch_id]
             if vch.is_npc() and (
-                vch.imm_flags.is_set(merc.IMM_MAGIC) or vch.act.is_set(merc.ACT_UNDEAD)
+                vch.imm_flags & merc.IMM_MAGIC or vch.act & merc.ACT_UNDEAD
             ):
                 return
 

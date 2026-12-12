@@ -28,14 +28,12 @@ def _make_mob(vnum, level=None):
 
 
 def _non_law_non_safe_room():
-    from rom24 import instance, merc, state_checks
+    from rom24 import instance, merc
 
     room_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
     room = instance.global_instances[room_id]
     original = room.room_flags
-    room.room_flags = state_checks.REMOVE_BIT(
-        room.room_flags, merc.ROOM_LAW | merc.ROOM_SAFE
-    )
+    room.room_flags &= ~(merc.ROOM_LAW | merc.ROOM_SAFE)
     return room, original
 
 
@@ -55,7 +53,7 @@ def test_charm_person_makes_follower_not_enemy(booted_world, monkeypatch):
         # Make the victim a plain, charmable mob (not a shop/trainer/etc.).
         victim.pShop = None
         for flag in (merc.ACT_TRAIN, merc.ACT_PRACTICE, merc.ACT_IS_HEALER, merc.ACT_IS_CHANGER):
-            victim.act.rem_bit(flag)
+            victim.act &= ~flag
         victim.imm_flags = 0
 
         room.put(caster)

@@ -353,7 +353,7 @@ class _Targets:
             self.pc = make_pc(name="Fuzztarget", level=5, room_vnum=ROOM)
         _move(self.pc, self.room)
         self.pc.name = "Fuzztarget"
-        self.pc.act.rem_bit(merc.PLR_FREEZE)
+        self.pc.act &= ~merc.PLR_FREEZE
         self.pc.position = merc.POS_STANDING
         self.pc.trust = 5
         if self.pc.desc is not None:
@@ -427,7 +427,7 @@ def _reset(actor, room, targets):
     actor.wait = actor.daze = 0
     actor.invis_level = actor.incog_level = 0
     if not actor.is_npc():
-        actor.act.rem_bit(merc.PLR_FREEZE)
+        actor.act &= ~merc.PLR_FREEZE
         actor.prefix = ""
     targets.ensure()
     merc.descriptor_list[:] = [

@@ -4,10 +4,8 @@ import logging
 from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
-
-from rom24 import bit
-from rom24 import const
 from rom24 import merc
+from rom24.flags import WizFlag
 
 if TYPE_CHECKING:
     from rom24.living import Descriptor
@@ -17,7 +15,7 @@ class Immortal:
     _trust: int
     invis_level: int
     incog_level: int
-    wiznet: bit.Bit
+    wiznet: WizFlag
 
     if TYPE_CHECKING:
         # Immortal is mixed into Living (living.py), which defines these.
@@ -33,7 +31,7 @@ class Immortal:
         self._trust = 0
         self.invis_level = 0
         self.incog_level = 0
-        self.wiznet = bit.Bit(flags=const.wiznet_table)
+        self.wiznet = WizFlag(0)
 
     def is_immortal(self) -> bool:
         return self.trust >= merc.LEVEL_IMMORTAL

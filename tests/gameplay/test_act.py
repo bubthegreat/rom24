@@ -54,7 +54,7 @@ def _viewers(order, room_vnum, tag):
     made = {}
     for who in (("seer", "blind") if order == "seer_first" else ("blind", "seer")):
         made[who] = make_pc(name="Act%s%s" % (who.capitalize(), tag), room_vnum=room_vnum)
-    made["seer"].affected_by.set_bit(merc.AFF_DETECT_INVIS)
+    made["seer"].affected_by |= merc.AFF_DETECT_INVIS
     return made["seer"], made["blind"]
 
 
@@ -67,7 +67,7 @@ def test_dollar_n_is_substituted_per_viewer(booted_world, discord, order):
     room_vnum = _empty_lit_room()
     actor = make_pc(name="Actsmiler" + order[0], room_vnum=room_vnum)
     seer, blind = _viewers(order, room_vnum, "N" + order[0])
-    actor.affected_by.set_bit(merc.AFF_INVISIBLE)
+    actor.affected_by |= merc.AFF_INVISIBLE
     try:
         assert seer.can_see(actor) and not blind.can_see(actor)
         for ch in (actor, seer, blind):
@@ -127,7 +127,7 @@ def test_victim_codes_per_viewer_and_notvict_skips_both(booted_world, discord, o
     seer, blind = _viewers(order, room_vnum, "V" + order[0])
     actor.sex = 1
     victim.sex = 2
-    victim.affected_by.set_bit(merc.AFF_INVISIBLE)
+    victim.affected_by |= merc.AFF_INVISIBLE
     try:
         assert seer.can_see(victim) and not blind.can_see(victim)
         assert seer.can_see(actor) and blind.can_see(actor)

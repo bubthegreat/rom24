@@ -115,7 +115,7 @@ def test_tell_to_a_sleeper_passes_none_for_arg1(w, act_calls):
 
 
 def _quiet(w):
-    w.mort.comm.set_bit(merc.COMM_QUIET)
+    w.mort.comm |= merc.COMM_QUIET
 
 
 def test_a_quiet_player_is_not_receiving_tells(w):

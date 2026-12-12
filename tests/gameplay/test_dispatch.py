@@ -111,9 +111,9 @@ def test_blank_line_does_not_remove_hide(booted_world):
     REMOVE_BIT(ch->affected_by, AFF_HIDE). A hidden player sending a blank
     line keeps hide; a real command still removes it."""
     pc = make_pc(name="Hider1")
-    pc.affected_by.set_bit(merc.AFF_HIDE)
+    pc.affected_by |= merc.AFF_HIDE
     run(pc, "   ")
-    assert pc.affected_by.is_set(merc.AFF_HIDE), "blank line removed AFF_HIDE"
+    assert pc.affected_by & merc.AFF_HIDE, "blank line removed AFF_HIDE"
 
     run(pc, "look")
-    assert not pc.affected_by.is_set(merc.AFF_HIDE), "'look' did not remove AFF_HIDE"
+    assert not pc.affected_by & merc.AFF_HIDE, "'look' did not remove AFF_HIDE"

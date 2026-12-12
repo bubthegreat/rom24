@@ -38,7 +38,7 @@ def spell_haste(ctx: api.SpellCtx) -> None:
     if (
         state_checks.is_affected(victim, sn)
         or victim.is_affected(merc.AFF_HASTE)
-        or (victim.is_npc() and state_checks.IS_SET(cast("Npc", victim).off_flags, merc.OFF_FAST))  # Npc: is_npc() on the line (see Living.is_npc)
+        or (victim.is_npc() and cast("Npc", victim).off_flags & merc.OFF_FAST)  # Npc: is_npc() on the line (see Living.is_npc)
     ):
         if victim == ch:
             ch.send("You can't move any faster!\n")

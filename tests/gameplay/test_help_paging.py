@@ -431,7 +431,7 @@ def test_inventory_list_is_paged(booted_world, discord):
     the object list."""
     pc = make_pc(name="Pagerpacker")
     try:
-        pc.comm.rem_bit(merc.COMM_COMBINE)  # one line per bag
+        pc.comm &= ~merc.COMM_COMBINE  # one line per bag
         for _ in range(10):
             spawn_item(3032, pc)
         d = _connect(pc)

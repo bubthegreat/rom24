@@ -36,10 +36,9 @@ from rom24 import skills
 from rom24 import state_checks
 from rom24 import update
 from rom24 import handler_item
-from rom24 import tables
-from rom24 import bit
 from rom24 import pet_persist
 from rom24.miniboa import terminal
+from rom24.flags import AffectFlag, CommFlag, FormFlag, ImmFlag, PartFlag, PlrFlag
 
 # The order the pfile's item lists are saved in. Stock char_to_room and
 # obj_to_char/obj_to_obj prepend, so every list is newest-first (Task 2).
@@ -263,19 +262,15 @@ class Pc(living.Living):
                 # assignment bug) must not keep crashing every load. Replace
                 # a None bit field with a fresh, empty one.
                 if self.affected_by is None:
-                    self.affected_by = bit.Bit(flags=tables.affect_flags)
+                    self.affected_by = AffectFlag(0)
                 if self.act is None:
-                    self.act = bit.Bit(
-                        merc.PLR_NOSUMMON, [tables.act_flags, tables.plr_flags]
-                    )
+                    self.act = PlrFlag(merc.PLR_NOSUMMON)
                 # Stock writes Act only when it is not 0 (save.c 214-215), so
                 # an act of 0 reads back as load_char_obj's PLR_NOSUMMON (556).
-                if not self.act.bits:
-                    self.act.set_bit(merc.PLR_NOSUMMON)
+                if not self.act:
+                    self.act |= merc.PLR_NOSUMMON
                 if self.comm is None:
-                    self.comm = bit.Bit(
-                        merc.COMM_COMBINE | merc.COMM_PROMPT, tables.comm_flags
-                    )
+                    self.comm = CommFlag(merc.COMM_COMBINE | merc.COMM_PROMPT)
                 # A half-made pfile from the pre-Task-20 autosave bug saved
                 # "_guild": null. Stock fread_char leaves ch->class at
                 # new_char's 0, the mage, when the pfile names no class.
@@ -533,17 +528,17 @@ class Pc(living.Living):
             if not skill:
                 break
             self.group_add(skill, False)
-        self.affected_by.set_bit(race.aff)
-        self.imm_flags = bit.Bit(flags=tables.imm_flags)
-        self.imm_flags.set_bit(race.imm)
-        self.res_flags = bit.Bit(flags=tables.imm_flags)
-        self.res_flags.set_bit(race.res)
-        self.vuln_flags = bit.Bit(flags=tables.imm_flags)
-        self.vuln_flags.set_bit(race.vuln)
-        self.form = bit.Bit(flags=tables.form_flags)
-        self.form.set_bit(race.form)
-        self.parts = bit.Bit(flags=tables.part_flags)
-        self.parts.set_bit(race.parts)
+        self.affected_by |= race.aff
+        self.imm_flags = ImmFlag(0)
+        self.imm_flags |= race.imm
+        self.res_flags = ImmFlag(0)
+        self.res_flags |= race.res
+        self.vuln_flags = ImmFlag(0)
+        self.vuln_flags |= race.vuln
+        self.form = FormFlag(0)
+        self.form |= race.form
+        self.parts = PartFlag(0)
+        self.parts |= race.parts
 
     def _upgrade_version(self) -> None:
         """Stock load_char_obj's version fixups (save.c 656-691). Every
@@ -1178,7 +1173,7 @@ class Pc(living.Living):
                 break
         if not cmd:
             return False
-        if not ch.is_npc() and ch.comm.is_set(merc.COMM_NOEMOTE):
+        if not ch.is_npc() and ch.comm & merc.COMM_NOEMOTE:
             ch.send("You are anti-social!\n")
             return True
 
@@ -1247,10 +1242,10 @@ class Pc(living.Living):
             return
 
         # No hiding.
-        self.affected_by.rem_bit(merc.AFF_HIDE)
+        self.affected_by &= ~merc.AFF_HIDE
 
         # Implement freeze command.
-        if not self.is_npc() and self.act.is_set(merc.PLR_FREEZE):
+        if not self.is_npc() and self.act & merc.PLR_FREEZE:
             self.send("You're totally frozen!\n")
             return
         # Grab the command word.
@@ -1277,7 +1272,7 @@ class Pc(living.Living):
         # (it printed a password line whole).
         logger.debug("Char %s ran %s", self.name, logline)
         if (
-            (not self.is_npc() and self.act.is_set(merc.PLR_LOG))
+            (not self.is_npc() and self.act & merc.PLR_LOG)
             or settings.LOGALL
             or log == merc.LOG_ALWAYS
         ):
@@ -1508,11 +1503,11 @@ class Pc(living.Living):
         stub["pwd"] = self.pwd
         stub["auth"] = self.auth
         stub["is_immortal"] = self.is_immortal()
-        stub["is_banned"] = self.act.is_set(merc.PLR_DENY)
+        stub["is_banned"] = self.act & merc.PLR_DENY
         # PLR_PERMIT (BAN_PERMIT's exemption) must be readable before the
         # full pfile loads, at con_get_name's password-gate point -- so it
         # goes in the save_stub, not the player.json-only path.
-        stub["is_permit"] = bool(self.act.is_set(merc.PLR_PERMIT))
+        stub["is_permit"] = bool(self.act & merc.PLR_PERMIT)
         stub["instance_id"] = self.instance_id
         stub["last_login"] = self._last_login
         stub["last_logout"] = self._last_logout

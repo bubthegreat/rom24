@@ -696,16 +696,16 @@ def process_output(self: TelnetClient) -> None:
                     # (str.capitalize lowercased the rest).
                     wound = wound[:1].upper() + wound[1:]
                     body.send(wound)
-            if not cast("Living", ch).comm.is_set(merc.COMM_COMPACT):
+            if not cast("Living", ch).comm & merc.COMM_COMPACT:
                 self.send("\n")
-            if cast("Living", ch).comm.is_set(merc.COMM_PROMPT):
+            if cast("Living", ch).comm & merc.COMM_PROMPT:
                 bust_a_prompt(cast("Living", body))
             # Stock comm.c 1277-1278: `if (IS_SET(ch->comm, COMM_TELNET_GA))
             # write_to_buffer(d, go_ahead_str, 0);` -- IAC GA after the
             # prompt, only for that flag (wave-4 backlog item 26, ruled
             # 2026-10-12). As a telnet command it goes out raw
             # (write_to_buffer), past the snoop.
-            if cast("Living", ch).comm.is_set(merc.COMM_TELNET_GA):
+            if cast("Living", ch).comm & merc.COMM_TELNET_GA:
                 self.send(IAC + GA)
         _snoop_output(self)
     _flush(self)
@@ -1197,7 +1197,7 @@ def _prompt_exits(ch: Living) -> str:
                     and not ch.is_affected(merc.AFF_BLIND)
                 )
             )
-            and not pexit.exit_info.is_set(merc.EX_CLOSED)
+            and not pexit.exit_info & merc.EX_CLOSED
         ):
             doors += _PROMPT_DOORS[door]
     return doors or "none"
@@ -1236,7 +1236,7 @@ def _prompt_code(ch: Living, code: str) -> str:
     if code == "r":
         if ch.in_room is None:
             return " "
-        if (not ch.is_npc() and ch.act.is_set(merc.PLR_HOLYLIGHT)) or (
+        if (not ch.is_npc() and ch.act & merc.PLR_HOLYLIGHT) or (
             not ch.is_affected(merc.AFF_BLIND) and not ch.in_room.is_dark()
         ):
             return ch.in_room.name
@@ -1273,7 +1273,7 @@ def bust_a_prompt(ch: Living) -> None:
     if not pstr:
         ch.send("<%dhp %dm %dmv> %s" % (ch.hit, ch.mana, ch.move, prefix))
         return
-    if ch.comm.is_set(merc.COMM_AFK):
+    if ch.comm & merc.COMM_AFK:
         ch.send("<AFK> ")
         return
     out = []

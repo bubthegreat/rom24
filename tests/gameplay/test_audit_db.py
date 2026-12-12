@@ -133,9 +133,9 @@ def test_only_a_cleric_mob_has_act_cleric():
     (db.c 1622-1627) gave them WIS +3, DEX -1, STR +1, and one_hit used
     the cleric thac0 (fight.c 452)."""
     template = instance.npc_templates[WIZARD]
-    assert not template.act.is_set(merc.ACT_CLERIC)
-    assert template.act.bits == merc.ACT_IS_NPC | merc.ACT_SENTINEL | merc.ACT_NOPURGE
-    clerics = [v for v, m in instance.npc_templates.items() if m.act.is_set(merc.ACT_CLERIC)]
+    assert not template.act & merc.ACT_CLERIC
+    assert template.act == merc.ACT_IS_NPC | merc.ACT_SENTINEL | merc.ACT_NOPURGE
+    clerics = [v for v, m in instance.npc_templates.items() if m.act & merc.ACT_CLERIC]
     assert len(clerics) == 93
     wizard = object_creator.create_mobile(template)
     try:
@@ -172,10 +172,10 @@ def test_a_none_sex_mob_stays_neuter_and_an_either_mob_is_male_or_female(monkeyp
 def test_f_lines_remove_flags_from_a_mob():
     """db2.c load_mobiles 293-331: "F <field> <flags>" removes the flags.
     The old loader read and dropped those lines."""
-    assert instance.npc_templates[RECEPTIONIST].parts.bits == 63
+    assert instance.npc_templates[RECEPTIONIST].parts == 63
     hatchling = instance.npc_templates[HATCHLING]
-    assert hatchling.res_flags.bits == 18
-    assert hatchling.vuln_flags.bits == 32
+    assert hatchling.res_flags == 18
+    assert hatchling.vuln_flags == 32
 
 
 def test_mob_names_keep_their_case():
@@ -188,9 +188,9 @@ def test_a_locks_2_exit_is_a_pickproof_door():
     old loader kept the raw 2 (EX_CLOSED) for 134 exits, so each was a
     closed wall no one could open."""
     pexit = _room(DUNGEON).exit[0]
-    assert pexit.exit_info.bits & merc.EX_ISDOOR
-    assert pexit.exit_info.bits & merc.EX_PICKPROOF
-    assert not pexit.exit_info.bits & ~(merc.EX_ISDOOR | merc.EX_PICKPROOF | merc.EX_CLOSED | merc.EX_LOCKED)
+    assert pexit.exit_info & merc.EX_ISDOOR
+    assert pexit.exit_info & merc.EX_PICKPROOF
+    assert not pexit.exit_info & ~(merc.EX_ISDOOR | merc.EX_PICKPROOF | merc.EX_CLOSED | merc.EX_LOCKED)
 
 
 def test_an_endless_light_keeps_its_minus_one():
@@ -280,7 +280,7 @@ def test_look_shows_the_room_description_as_stock_does():
     """act_info.c do_look 1038-1043: "  " and then the description, which
     ends in its own newline. No blank line follows it."""
     pc = make_pc(name="Smurfwatcher", room_vnum=SMURF_ENTRANCE)
-    pc.act.set_bit(merc.PLR_HOLYLIGHT)  # see in an outdoor room at night
+    pc.act |= merc.PLR_HOLYLIGHT  # see in an outdoor room at night
     try:
         out = run(pc, "look")
         head = "Entrance to Smurf Village\n  " + SMURF_ENTRANCE_TEXT
@@ -404,7 +404,7 @@ def test_a_new_mobs_comm_is_exactly_no_channels_no_shout_no_tell():
     comm, which held Living's default COMM_PROMPT and COMM_COMBINE."""
     wizard = object_creator.create_mobile(instance.npc_templates[WIZARD])
     try:
-        assert wizard.comm.bits == merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL
+        assert wizard.comm == merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL
     finally:
         _gone(wizard)
 
@@ -492,9 +492,8 @@ def test_clone_object_reverses_the_parents_own_extra_descriptions():
 
 
 def test_a_cloned_mobs_flags_are_its_own():
-    """db.c clone_mobile 1775-1797 copies each flag word by value. The port
-    assigned the parent's Bit objects, so the clone and the parent shared
-    them: charming the clone charmed the parent too."""
+    """db.c clone_mobile 1775-1797 copies each flag word by value:
+    charming the clone must not charm the parent."""
     room = _room(ROOM)
     parent = spawn_mob(CITYGUARD, room)
     clone = object_creator.create_mobile(instance.npc_templates[CITYGUARD])
@@ -503,9 +502,8 @@ def test_a_cloned_mobs_flags_are_its_own():
         object_creator.clone_mobile(parent, clone)
         for field in ("act", "comm", "imm_flags", "res_flags", "vuln_flags",
                       "affected_by", "form", "parts", "off_flags"):
-            assert getattr(clone, field) is not getattr(parent, field), field
-            assert getattr(clone, field).bits == getattr(parent, field).bits, field
-        clone.affected_by.set_bit(merc.AFF_CHARM)
+            assert getattr(clone, field) == getattr(parent, field), field
+        clone.affected_by |= merc.AFF_CHARM
         assert not parent.is_affected(merc.AFF_CHARM)
     finally:
         _gone(parent, clone)

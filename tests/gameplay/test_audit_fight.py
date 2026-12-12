@@ -20,6 +20,7 @@ from rom24 import (
     instance,
     merc,
 )
+from rom24.flags import OffFlag
 
 CITYGUARD = 3068
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
@@ -46,7 +47,7 @@ def _plain_mob(room, level=10):
     """A cityguard with no off_flags, so no assist or skill branch fires
     unless a test sets one."""
     mob = spawn_mob(CITYGUARD, room, level=level)
-    mob.off_flags.bits = 0
+    mob.off_flags = OffFlag(0)
     return mob
 
 
@@ -84,13 +85,13 @@ def test_check_assist_only_awake_idle_rch_assist(monkeypatch, discord, booted_wo
     busy with another foe - must not get a second round on the victim."""
     room = _room(FIGHT_ROOM)
     pc = make_pc(name="Auditassist%s" % who.capitalize(), room_vnum=FIGHT_ROOM, level=20)
-    pc.act.set_bit(merc.PLR_AUTOASSIST)
+    pc.act |= merc.PLR_AUTOASSIST
     mob = _plain_mob(room)
     _fight(pc, mob)
     member = other = None
     if who == "busy_member":
         member = make_pc(name="Auditassistmember", room_vnum=FIGHT_ROOM, level=20)
-        member.act.set_bit(merc.PLR_AUTOASSIST)
+        member.act |= merc.PLR_AUTOASSIST
         member.leader = pc.instance_id
         other = _plain_mob(room)
         _fight(member, other)
@@ -118,7 +119,7 @@ def test_check_assist_npc_target_walks_char_list_from_room_head(monkeypatch, dis
     far.leader = victim.instance_id
     ch = _plain_mob(room)
     rch = _plain_mob(room)  # newest: the room's first person
-    rch.off_flags.set_bit(merc.ASSIST_ALL)
+    rch.off_flags |= merc.ASSIST_ALL
     _fight(ch, victim)
     draws = []
 
@@ -159,7 +160,7 @@ def test_mob_hit_area_attack_walks_char_list_from_room_head(monkeypatch, discord
     a_new = _plain_mob(room)  # newest in char_list
     room.get(victim)
     room.put(victim)  # victim is now the room's first person, a_new second
-    ch.off_flags.set_bit(merc.OFF_AREA_ATTACK)
+    ch.off_flags |= merc.OFF_AREA_ATTACK
     ch.wait = 1  # skip the special-attack roll at the end of mob_hit
     ch.fighting = victim
     a_old.fighting = ch
@@ -186,7 +187,7 @@ def test_mob_hit_unarmed_warrior_does_not_try_disarm(monkeypatch, discord, boote
     room = _room(FIGHT_ROOM)
     ch = _plain_mob(room)
     victim = _plain_mob(room)
-    ch.act.set_bit(merc.ACT_WARRIOR)
+    ch.act |= merc.ACT_WARRIOR
     assert ch.get_eq("main_hand") is None
     ch.wait = 0
     ch.fighting = victim
@@ -303,14 +304,14 @@ def test_check_killer_sets_plr_killer_once(monkeypatch, discord, booted_world):
     banner = "*** You are now a KILLER!! ***"
     try:
         out = run(attacker, "kill Auditkillee")
-        assert attacker.act.is_set(merc.PLR_KILLER)
+        assert attacker.act & merc.PLR_KILLER
         assert out.count(banner) == 1
         # A second fight: already a KILLER, so no new banner.
         fight.stop_fighting(attacker, True)
         attacker.wait = 0
         out = run(attacker, "kill Auditkillee")
         assert banner not in out
-        assert attacker.act.is_set(merc.PLR_KILLER)
+        assert attacker.act & merc.PLR_KILLER
         assert discord.drain() == []
     finally:
         _gone(attacker, victim)
@@ -378,7 +379,7 @@ def test_do_disarm_armed_npc_without_off_disarm(monkeypatch, discord, booted_wor
     and thieves here) still gets to try."""
     room = _room(FIGHT_ROOM)
     ch = _plain_mob(room, level=50)
-    ch.act.set_bit(merc.ACT_WARRIOR)
+    ch.act |= merc.ACT_WARRIOR
     ch_sword = spawn_item(SWORD, ch)
     ch.equip(ch_sword, to_loc="main_hand")
     victim = make_pc(name="Auditdisarmvictim", room_vnum=FIGHT_ROOM, level=5)

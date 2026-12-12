@@ -964,7 +964,7 @@ def test_race_pick_sets_no_autoexit(new_login, discord):
     try:
         _create_to(d, "Nlnoautoexit", "con_get_new_sex")
 
-        assert not d.character.act.is_set(merc.PLR_AUTOEXIT)
+        assert not d.character.act & merc.PLR_AUTOEXIT
         assert discord.drain() == []
     finally:
         comm.close_socket(d)
@@ -976,14 +976,14 @@ def test_race_pick_assigns_form_and_parts(new_login, discord):
         _create_to(d, "Nlformparts", "con_get_new_race")
         ch = d.character
         elf = const.race_table["elf"]
-        ch.form.set_bit(2)  # bits the race does not have
-        ch.parts.set_bit(2048)
-        assert ch.form.bits & ~elf.form and ch.parts.bits & ~elf.parts
+        ch.form |= 2  # bits the race does not have
+        ch.parts |= 2048
+        assert ch.form & ~elf.form and ch.parts & ~elf.parts
 
         _type(d, "elf")
 
-        assert ch.form.bits == elf.form
-        assert ch.parts.bits == elf.parts
+        assert ch.form == elf.form
+        assert ch.parts == elf.parts
         assert discord.drain() == []
     finally:
         comm.close_socket(d)

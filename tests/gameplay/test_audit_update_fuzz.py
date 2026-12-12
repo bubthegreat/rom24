@@ -133,7 +133,7 @@ def _plain(room, level):
     so it joins a fight only when its own code (or a blow) starts one."""
     mob = spawn_mob(BASE_MOB, room, level=level)
     mob.spec_fun = None
-    mob.off_flags.rem_bit(merc.ASSIST_VNUM | merc.ASSIST_GUARD)
+    mob.off_flags &= ~(merc.ASSIST_VNUM | merc.ASSIST_GUARD)
     mob.group = 0
     return mob
 
@@ -219,8 +219,8 @@ def _populate(room, ran):
     quitter.timer = 31
     quitter.desc = None  # link-dead: do_quit closes no socket
     dying.position, dying.hit = merc.POS_MORTAL, -7
-    killer.act.set_bit(merc.PLR_KILLER)
-    thief.act.set_bit(merc.PLR_THIEF)
+    killer.act |= merc.PLR_KILLER
+    thief.act |= merc.PLR_THIEF
     for p in pcs:
         p.gold, p.silver = 100, 500
         if p is not dying:
@@ -254,10 +254,10 @@ def _populate(room, ran):
     # aggr_update (update.c 1033-1068).
     for _ in range(2):
         guard = _plain(room, 12)
-        guard.act.set_bit(merc.ACT_AGGRESSIVE)
+        guard.act |= merc.ACT_AGGRESSIVE
         chars.append(guard)
     wimp = _plain(room, 12)
-    wimp.act.set_bit(merc.ACT_AGGRESSIVE | merc.ACT_WIMPY)
+    wimp.act |= merc.ACT_AGGRESSIVE | merc.ACT_WIMPY
     chars.append(wimp)
     for name, fn in special.spec_table.items():
         mob = _plain(room, SPEC_LEVELS.get(name, 15))
@@ -278,7 +278,7 @@ def _populate(room, ran):
     items.append(stale)
     scavenger = spawn_mob(BASE_MOB, room, level=10)
     scavenger.spec_fun = None
-    scavenger.act.set_bit(merc.ACT_SCAVENGER)
+    scavenger.act |= merc.ACT_SCAVENGER
     chars.append(scavenger)
     sick = spawn_mob(BASE_MOB, room, level=10)
     sick.spec_fun = None
@@ -299,10 +299,10 @@ def _populate(room, ran):
     chars += [stunned, incap]
     for mob in chars:
         if mob.is_npc():
-            mob.act.set_bit(merc.ACT_SENTINEL)
+            mob.act |= merc.ACT_SENTINEL
     wanderer = spawn_mob(BASE_MOB, room, level=10)
     wanderer.spec_fun = None  # not SENTINEL: rolls to wander (the Void has no exits)
-    wanderer.act.rem_bit(merc.ACT_SENTINEL)
+    wanderer.act &= ~merc.ACT_SENTINEL
     chars.append(wanderer)
 
     whistle = spawn_item(WHISTLE, mobs["spec_patrolman"])
@@ -310,14 +310,14 @@ def _populate(room, ran):
     items.append(whistle)
     by_name = {"pc": pc, "mage": mage, **mobs}
     idle_foe = _plain(room, 10)
-    idle_foe.act.set_bit(merc.ACT_SENTINEL)
+    idle_foe.act |= merc.ACT_SENTINEL
     chars.append(idle_foe)
     _fight(idler, idle_foe)  # the void stops the idler's fight
     for name, other in FIGHTS.items():
         if other == "partner":
             partner = _plain(room, 10)
             partner.max_hit = partner.hit = 30000  # outlasts the 200 pulses
-            partner.act.set_bit(merc.ACT_SENTINEL)
+            partner.act |= merc.ACT_SENTINEL
             for vnum in GEAR:
                 item = spawn_item(vnum, partner)
                 if vnum == 667:  # the chest holds a scroll: dumped when it burns

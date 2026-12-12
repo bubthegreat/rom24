@@ -15,7 +15,7 @@ def do_kick(ctx: api.CommandCtx) -> None:
     if not ch.is_npc() and ch.level < ctx.skill_level("kick"):
         ctx.send("You better leave the martial arts to fighters.")
         return
-    if ch.is_npc() and not cast("Npc", ch).off_flags.is_set(api.OFF_KICK):  # Npc: is_npc() on the line (see Living.is_npc)
+    if ch.is_npc() and not cast("Npc", ch).off_flags & api.OFF_KICK:  # Npc: is_npc() on the line (see Living.is_npc)
         return
 
     victim = ctx.fighting

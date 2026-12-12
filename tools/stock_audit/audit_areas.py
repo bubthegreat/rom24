@@ -34,13 +34,12 @@ import collections
 import logging
 import os
 import sys
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
     from typing import Any
 
-    from rom24.bit import Bit
 
     # A stock record (area, room, mob, ...) is a dict that gains keys while
     # the loader reads it. Its values mix int, str, list and dict, hence `Any`.
@@ -626,8 +625,8 @@ def load_port() -> None:
     db.fix_exits()  # as boot_db runs it
 
 
-def bits(v: Bit | int | None) -> int:
-    return cast("int", v.bits) if hasattr(v, "bits") else int(v or 0)
+def bits(v: int | None) -> int:
+    return int(v or 0)
 
 
 class Report:

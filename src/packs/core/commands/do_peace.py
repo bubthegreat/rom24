@@ -8,7 +8,6 @@ from rom24 import api
 from rom24 import merc
 from rom24 import fight
 from rom24 import interp
-from rom24 import state_checks
 from rom24 import instance
 
 
@@ -19,8 +18,8 @@ def do_peace(ctx: api.CommandCtx) -> None:
         rch = instance.characters[rch_id]
         if rch.fighting:
             fight.stop_fighting(rch, True)
-        if rch.is_npc() and rch.act.is_set(merc.ACT_AGGRESSIVE):
-            rch.act = state_checks.REMOVE_BIT(rch.act, merc.ACT_AGGRESSIVE)
+        if rch.is_npc() and rch.act & merc.ACT_AGGRESSIVE:
+            rch.act &= ~merc.ACT_AGGRESSIVE
     ch.send("Ok.\n")
     return
 

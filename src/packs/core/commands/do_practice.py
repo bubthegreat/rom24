@@ -52,7 +52,7 @@ def do_practice(ctx: api.CommandCtx) -> None:
         practitioner = None
         for mob_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_practice (act_info.c 2562) walks the NULL in_room's people
             mob = instance.characters[mob_id]
-            if mob.is_npc() and mob.act.is_set(merc.ACT_PRACTICE):
+            if mob.is_npc() and mob.act & merc.ACT_PRACTICE:
                 practitioner = mob
                 break
 

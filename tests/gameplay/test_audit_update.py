@@ -118,8 +118,8 @@ def test_mobile_update_rolls_for_scavenging_only_when_the_floor_has_objects(
     assert room.items == ()
     mob = spawn_mob(CITYGUARD, room)
     mob.spec_fun = None
-    mob.act.set_bit(merc.ACT_SCAVENGER)
-    mob.act.rem_bit(merc.ACT_SENTINEL)
+    mob.act |= merc.ACT_SCAVENGER
+    mob.act &= ~merc.ACT_SENTINEL
     draws = []
     pin_bits(monkeypatch, lambda n: draws.append(n) or 1)
     _awake_area(monkeypatch, room)
@@ -144,7 +144,7 @@ def test_mobile_update_scavenger_takes_the_first_most_valuable_object(
     watcher = make_pc(name="Auditupdscav", room_vnum=VOID)
     mob = spawn_mob(CITYGUARD, room)
     mob.spec_fun = None
-    mob.act.set_bit(merc.ACT_SCAVENGER | merc.ACT_SENTINEL)
+    mob.act |= merc.ACT_SCAVENGER | merc.ACT_SENTINEL
     older = spawn_item(BREAD, room)
     newer = spawn_item(BREAD, room)
     heavy = spawn_item(BREAD, room)
@@ -187,9 +187,7 @@ def test_mobile_update_wanders_through_an_open_exit(
     room = _room(start)
     mob = spawn_mob(CITYGUARD, room)
     mob.spec_fun = None
-    mob.act.rem_bit(
-        merc.ACT_SENTINEL | merc.ACT_SCAVENGER | merc.ACT_STAY_AREA | merc.ACT_OUTDOORS | merc.ACT_INDOORS
-    )
+    mob.act &= ~(merc.ACT_SENTINEL | merc.ACT_SCAVENGER | merc.ACT_STAY_AREA | merc.ACT_OUTDOORS | merc.ACT_INDOORS)
     draws = []
     pin_bits(monkeypatch, lambda n: draws.append(n) or {3: 0, 5: door}[n])
     _awake_area(monkeypatch, room)
@@ -616,8 +614,8 @@ def test_aggr_update_walks_char_list_newest_first(booted_world, monkeypatch, dis
     mob_old = spawn_mob(CITYGUARD, _room(VOID), level=10)
     mob_new = spawn_mob(CITYGUARD, _room(LIMBO), level=10)
     for mob in (mob_old, mob_new):
-        mob.act.set_bit(merc.ACT_AGGRESSIVE)
-        mob.act.rem_bit(merc.ACT_WIMPY)
+        mob.act |= merc.ACT_AGGRESSIVE
+        mob.act &= ~merc.ACT_WIMPY
     attacks = []
     monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: attacks.append((ch, victim)))
     monkeypatch.setattr(game_utils, "number_range", lambda a, b: b)

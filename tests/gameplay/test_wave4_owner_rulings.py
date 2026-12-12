@@ -244,7 +244,7 @@ def test_fire_random_draws_nothing_without_progs(booted_world, monkeypatch):
 
     mob = spawn_mob(CITYGUARD, _room(ROOM))
     mob.spec_fun = None
-    mob.act.rem_bit(merc.ACT_UPDATE_ALWAYS)
+    mob.act &= ~merc.ACT_UPDATE_ALWAYS
     monkeypatch.setattr(instance, "characters", {mob.instance_id: mob})
     monkeypatch.setattr(mob.in_area, "empty", True)
 

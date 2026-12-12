@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING, Any, cast, override
 logger = logging.getLogger(__name__)
 
 from rom24 import ban
-from rom24 import bit
 from rom24 import const
 from rom24 import object_creator
 from rom24 import passwords
@@ -27,6 +26,7 @@ from rom24 import tables
 from rom24 import update
 from rom24 import instance
 from rom24 import pet_persist
+from rom24.flags import ActFlag, AffectFlag, FormFlag, PartFlag, PlrFlag
 
 if TYPE_CHECKING:
     from rom24.auth import TwoFactorAuth
@@ -123,16 +123,14 @@ class PfileView(handler_pc.Pc):
         self.name = name_field if isinstance(name_field, str) and name_field else name
         self.instance_id = None  # registered nowhere
         self.desc = None
-        self.act = _decoded(fields.get("act")) or bit.Bit(
-            merc.PLR_NOSUMMON, [tables.act_flags, tables.plr_flags]
-        )
-        self.affected_by = _decoded(fields.get("affected_by")) or bit.Bit(flags=tables.affect_flags)
-        if not isinstance(self.act, bit.Bit) or not isinstance(self.affected_by, bit.Bit):
+        self.act = _decoded(fields.get("act")) or PlrFlag(merc.PLR_NOSUMMON)
+        self.affected_by = _decoded(fields.get("affected_by")) or AffectFlag(0)
+        if not isinstance(self.act, (ActFlag, PlrFlag)) or not isinstance(self.affected_by, AffectFlag):
             raise ValueError("act or affected_by is not a flag set")
         # Stock never writes an NPC to a pfile (save.c save_char_obj
         # 111-112). With ACT_IS_NPC, is_npc() would be true and get_skill
         # would take its mobile branch (handler.c 367-377).
-        if self.act.is_set(merc.ACT_IS_NPC):
+        if self.act & merc.ACT_IS_NPC:
             raise ValueError("act holds ACT_IS_NPC")
         self.affected = []
         self._trust = _number(fields.get("_trust") or 0, "_trust")
@@ -316,8 +314,8 @@ def con_get_name(self: TelnetClient) -> None:
         ch_dummy.send = self.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (save.legacy_load_char_obj does the same); the two send methods differ only in their parameter's name
         ch_dummy.desc = self
         self.character = ch_dummy
-        denied = ch_dummy.act.is_set(merc.PLR_DENY)
-        permitted = ch_dummy.act.is_set(merc.PLR_PERMIT)
+        denied = ch_dummy.act & merc.PLR_DENY
+        permitted = ch_dummy.act & merc.PLR_PERMIT
 
     if denied:
         logger.info("Denying access to %s@%s" % (name, self.host))
@@ -451,15 +449,15 @@ def con_get_new_race(self: TelnetClient) -> None:
     # initialize stats */
     for i in range(merc.MAX_STATS):
         ch.perm_stat[i] = race.stats[i]
-    ch.affected_by.set_bit(const.race_table[race.name].aff)
-    ch.imm_flags.set_bit(const.race_table[race.name].imm)
-    ch.res_flags.set_bit(const.race_table[race.name].res)
-    ch.vuln_flags.set_bit(const.race_table[race.name].vuln)
+    ch.affected_by |= const.race_table[race.name].aff
+    ch.imm_flags |= const.race_table[race.name].imm
+    ch.res_flags |= const.race_table[race.name].res
+    ch.vuln_flags |= const.race_table[race.name].vuln
     # Stock assigns form and parts (ch->form = race_table[race].form).
-    ch.form = bit.Bit(flags=tables.form_flags)
-    ch.form.set_bit(const.race_table[race.name].form)
-    ch.parts = bit.Bit(flags=tables.part_flags)
-    ch.parts.set_bit(const.race_table[race.name].parts)
+    ch.form = FormFlag(0)
+    ch.form |= const.race_table[race.name].form
+    ch.parts = PartFlag(0)
+    ch.parts |= const.race_table[race.name].parts
 
     # add skills */
     for i in race.skills:

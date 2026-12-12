@@ -42,9 +42,7 @@ def spell_slow(ctx: api.SpellCtx) -> None:
             )
         return
 
-    if handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or state_checks.IS_SET(
-        victim.imm_flags, merc.IMM_MAGIC
-    ):
+    if handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.imm_flags & merc.IMM_MAGIC:
         if victim != ch:
             ch.send("Nothing seemed to happen.\n")
         victim.send("You feel momentarily lethargic.\n")

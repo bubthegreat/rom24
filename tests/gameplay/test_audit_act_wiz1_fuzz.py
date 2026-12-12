@@ -133,7 +133,7 @@ def _reset(actor, room):
     actor.wait = actor.daze = 0
     actor.invis_level = actor.incog_level = 0
     if not actor.is_npc():
-        actor.act.rem_bit(merc.PLR_FREEZE)
+        actor.act &= ~merc.PLR_FREEZE
 
 
 def _world():
@@ -208,7 +208,7 @@ class _Targets:
         if self.pc is None or self.pc.instance_id not in instance.characters:
             self.pc = make_pc(name="Fuzztarget", level=5, room_vnum=ROOM)
         _move(self.pc, self.room)
-        self.pc.act.rem_bit(merc.PLR_FREEZE)
+        self.pc.act &= ~merc.PLR_FREEZE
         self.pc.position = merc.POS_STANDING
         if self.mob is None or self.mob.instance_id not in instance.characters:
             self.mob = spawn_mob(CITYGUARD, self.room, level=5)

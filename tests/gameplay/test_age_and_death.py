@@ -95,16 +95,16 @@ def test_raw_kill_resets_affected_by_to_exactly_the_race_base_affects(
     the assignment is a replace, not an OR."""
     pc = make_pc(name="Racialdier", race="elf", room_vnum=3001, level=20)
     assert pc.race.aff == merc.AFF_INFRARED
-    pc.affected_by.set_bit(merc.AFF_SNEAK)  # not part of elf's race affects
-    assert not pc.affected_by.is_set(merc.AFF_INFRARED)  # make_pc skips the creation-time OR
-    assert pc.affected_by.is_set(merc.AFF_SNEAK)
+    pc.affected_by |= merc.AFF_SNEAK  # not part of elf's race affects
+    assert not pc.affected_by & merc.AFF_INFRARED  # make_pc skips the creation-time OR
+    assert pc.affected_by & merc.AFF_SNEAK
 
     try:
         fight.raw_kill(pc)
 
-        assert pc.affected_by.bits == merc.AFF_INFRARED
-        assert pc.affected_by.is_set(merc.AFF_INFRARED)
-        assert not pc.affected_by.is_set(merc.AFF_SNEAK)
+        assert pc.affected_by == merc.AFF_INFRARED
+        assert pc.affected_by & merc.AFF_INFRARED
+        assert not pc.affected_by & merc.AFF_SNEAK
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -122,13 +122,13 @@ def test_pc_load_reseeds_missing_race_affects(booted_world, player_dir):
     load."""
     pc = make_pc(name="Elfreloader", race="elf", level=10)
     assert pc.race.aff == merc.AFF_INFRARED
-    assert not pc.affected_by.is_set(merc.AFF_INFRARED)
+    assert not pc.affected_by & merc.AFF_INFRARED
     try:
         pc.save(force=True)
 
         loaded = handler_pc.Pc.load("Elfreloader")
         try:
-            assert loaded.affected_by.is_set(merc.AFF_INFRARED)
+            assert loaded.affected_by & merc.AFF_INFRARED
         finally:
             _gone(loaded)
     finally:
@@ -141,14 +141,14 @@ def test_pc_load_with_no_race_affects_is_unchanged(booted_world, player_dir):
     were saved."""
     pc = make_pc(name="Humanreloader", race="human", level=10)
     assert pc.race.aff == 0
-    pc.affected_by.set_bit(merc.AFF_SNEAK)
-    saved_bits = pc.affected_by.bits
+    pc.affected_by |= merc.AFF_SNEAK
+    saved_bits = pc.affected_by
     try:
         pc.save(force=True)
 
         loaded = handler_pc.Pc.load("Humanreloader")
         try:
-            assert loaded.affected_by.bits == saved_bits
+            assert loaded.affected_by == saved_bits
         finally:
             _gone(loaded)
     finally:

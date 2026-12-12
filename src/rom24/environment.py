@@ -104,7 +104,7 @@ class Environment:
     def spread_plague(self: Room, plague_carrier: Living) -> None:
         af = [af for af in plague_carrier.affected if af.type == "plague"]
         if not af:
-            plague_carrier.affected_by.rem_bit(merc.AFF_PLAGUE)
+            plague_carrier.affected_by &= ~merc.AFF_PLAGUE
             return
         af = af[0]
         if af.level == 1:

@@ -34,7 +34,7 @@ def spell_plague(ctx: api.SpellCtx) -> None:
     target = ctx.target_type
     # RT plague spell, very nasty */
     if handler_magic.saves_spell(level, victim, merc.DAM_DISEASE) or (
-        victim.is_npc() and victim.act.is_set(merc.ACT_UNDEAD)
+        victim.is_npc() and victim.act & merc.ACT_UNDEAD
     ):
         if ch == victim:
             ch.send("You feel momentarily ill, but it passes.\n")

@@ -34,23 +34,12 @@ from rom24.const import (
     con_app_type,
 )
 from rom24.tables import (
-    comm_flags,
-    part_flags,
-    form_flags,
-    imm_flags,
-    off_flags,
-    affect_flags,
-    plr_flags,
-    act_flags,
     size_table,
     sex_table,
     position_table,
     clan_table,
     clan_type,
     position_type,
-    flag_type,
-    exit_flags,
-    vuln_flags,
 )
 
 if TYPE_CHECKING:
@@ -88,14 +77,6 @@ tables = [
     SaveToken("position_table", position_table, position_type),
     SaveToken("sex_table", sex_table, None),
     SaveToken("size_table", size_table, None),
-    SaveToken("act_flags", act_flags, flag_type),
-    SaveToken("plr_flags", plr_flags, flag_type),
-    SaveToken("affect_flags", affect_flags, flag_type),
-    SaveToken("off_flags", off_flags, flag_type),
-    SaveToken("imm_flags", imm_flags, flag_type),
-    SaveToken("form_flags", form_flags, flag_type),
-    SaveToken("part_flags", part_flags, flag_type),
-    SaveToken("comm_flags", comm_flags, flag_type),
     SaveToken("race_table", race_table, race_type),
     SaveToken("pc_race_table", pc_race_table, pc_race_type),
     SaveToken("skill_table", skill_table, skill_type, skill_filter),
@@ -111,6 +92,4 @@ tables = [
     SaveToken("attack_table", attack_table, attack_type),
     SaveToken("wiznet_table", wiznet_table, wiznet_type),
     SaveToken("liq_table", liq_table, liq_type),
-    SaveToken("exit_flags", exit_flags, flag_type),
-    SaveToken("vuln_flags", vuln_flags, flag_type),
 ]

@@ -12,15 +12,12 @@ import logging
 from typing import TYPE_CHECKING, Any, cast
 
 logger = logging.getLogger(__name__)
-
-from rom24 import bit
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_item
 from rom24 import instance
 from rom24 import merc
 from rom24 import object_creator
-from rom24 import tables
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -84,14 +81,12 @@ def pet_block(ch: Pc) -> dict[str, object] | None:
     for field in ("gold", "silver", "exp"):
         if getattr(pet, field) > 0:
             block[field] = getattr(pet, field)
-    # A mob's bit fields hold deep copies of the flag tables. Save them with
-    # the shared tables, so the JSON stores table names, not whole tables.
-    if pet.act.bits != template.act.bits:
-        block["act"] = bit.Bit(pet.act.bits, [tables.act_flags, tables.plr_flags])
-    if pet.affected_by.bits != template.affected_by.bits:
-        block["affected_by"] = bit.Bit(pet.affected_by.bits, tables.affect_flags)
-    if pet.comm.bits:
-        block["comm"] = bit.Bit(pet.comm.bits, tables.comm_flags)
+    if pet.act != template.act:
+        block["act"] = pet.act
+    if pet.affected_by != template.affected_by:
+        block["affected_by"] = pet.affected_by
+    if pet.comm:
+        block["comm"] = pet.comm
     # Stock writes "Pos" as `pet->position = POS_FIGHTING ? POS_STANDING :
     # pet->position` (save.c 367, an = for ==): the saved position is always
     # standing, and every save stands the live pet up as well.
@@ -158,10 +153,10 @@ def repair_old_pet(block: dict[str, Any]) -> bool:
     act = block.get("act")
     if (
         act is not None
-        and act.is_set(merc.ACT_CLERIC)
-        and not template.act.is_set(merc.ACT_CLERIC)
+        and act & merc.ACT_CLERIC
+        and not template.act & merc.ACT_CLERIC
     ):
-        act.rem_bit(merc.ACT_CLERIC)
+        block["act"] = act & ~merc.ACT_CLERIC
         changed = True
     return changed
 

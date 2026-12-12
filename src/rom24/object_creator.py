@@ -19,6 +19,7 @@ from rom24 import handler_npc
 from rom24 import special
 from rom24 import state_checks
 from rom24 import instance
+from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
     from typing import TypedDict
@@ -82,11 +83,9 @@ def create_mobile(npc_template: Npc) -> Npc:
         # load in new style */
         # read from prototype */
         # npc.group = npc_template.group
-        # npc.act.bits = npc_template.act.bits
         # Stock db.c 1562 assigns comm. The template's comm is Living's
         # default (COMM_PROMPT | COMM_COMBINE), which a stock index has not.
-        npc.comm.bits = merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL
-        # npc.affected_by.bits = npc_template.affected_by.bits
+        npc.comm = CommFlag(merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL)
         # npc.alignment = npc_template.alignment
         # npc.level = npc_template.level
         # npc.hitroll = npc_template.hitroll
@@ -121,10 +120,6 @@ def create_mobile(npc_template: Npc) -> Npc:
                 npc.dam_type = 11  # pierce */
         for i in range(4):
             npc.armor[i] = npc_template.armor[i]
-        # npc.off_flags.bits = npc_template.off_flags.bits
-        # npc.imm_flags.bits = npc_template.imm_flags.bits
-        # npc.res_flags.bits = npc_template.res_flags.bits
-        # npc.vuln_flags.bits = npc_template.vuln_flags.bits
         # npc.start_pos = npc_template.start_pos
         # npc.default_pos = npc_template.default_pos
         # npc.sex = npc_template.sex
@@ -132,8 +127,6 @@ def create_mobile(npc_template: Npc) -> Npc:
         if npc.sex == 3:  # random sex */
             npc.sex = game_utils.number_range(1, 2)
         # npc.race = npc_template.race
-        # npc.form.bits = npc_template.form.bits
-        # npc.parts.bits = npc_template.parts.bits
         # npc.size = int(npc_template.size)
         # npc.material = npc_template.material
 
@@ -141,27 +134,27 @@ def create_mobile(npc_template: Npc) -> Npc:
         for i in range(merc.MAX_STATS):
             npc.perm_stat[i] = min(25, 11 + game_utils.c_div(npc.level, 4))
 
-        if npc.act.is_set(merc.ACT_WARRIOR):
+        if npc.act & merc.ACT_WARRIOR:
             npc.perm_stat[merc.STAT_STR] += 3
             npc.perm_stat[merc.STAT_INT] -= 1
             npc.perm_stat[merc.STAT_CON] += 2
 
-        if npc.act.is_set(merc.ACT_THIEF):
+        if npc.act & merc.ACT_THIEF:
             npc.perm_stat[merc.STAT_DEX] += 3
             npc.perm_stat[merc.STAT_INT] += 1
             npc.perm_stat[merc.STAT_WIS] -= 1
 
-        if npc.act.is_set(merc.ACT_CLERIC):
+        if npc.act & merc.ACT_CLERIC:
             npc.perm_stat[merc.STAT_WIS] += 3
             npc.perm_stat[merc.STAT_DEX] -= 1
             npc.perm_stat[merc.STAT_STR] += 1
 
-        if npc.act.is_set(merc.ACT_MAGE):
+        if npc.act & merc.ACT_MAGE:
             npc.perm_stat[merc.STAT_INT] += 3
             npc.perm_stat[merc.STAT_STR] -= 1
             npc.perm_stat[merc.STAT_DEX] += 1
 
-        if npc.is_npc() and npc.off_flags.is_set(merc.OFF_FAST):
+        if npc.is_npc() and npc.off_flags & merc.OFF_FAST:
             npc.perm_stat[merc.STAT_DEX] += 2
 
         npc.perm_stat[merc.STAT_STR] += npc.size - merc.SIZE_MEDIUM
@@ -212,8 +205,6 @@ def create_mobile(npc_template: Npc) -> Npc:
             af.bitvector = merc.AFF_PROTECT_GOOD
             npc.affect_add(af)
     else:  # read in old format and convert */
-        # npc.act.bits = npc_template.act.bits
-        # npc.affected_by.bits = npc_template.affected_by.bits
         # npc.alignment = npc_template.alignment
         # npc.level = npc_template.level
         # npc.hitroll = npc_template.hitroll
@@ -239,15 +230,9 @@ def create_mobile(npc_template: Npc) -> Npc:
             npc.armor[i] = game_utils.interpolate(npc.level, 100, -100)
         npc.armor[3] = game_utils.interpolate(npc.level, 100, 0)
         # npc.race = npc_template.race
-        # npc.off_flags.bits = npc_template.off_flags.bits
-        # npc.imm_flags.bits = npc_template.imm_flags.bits
-        # npc.res_flags.bits = npc_template.res_flags.bits
-        # npc.vuln_flags.bits = npc_template.vuln_flags.bits
         # npc.start_pos = npc_template.start_pos
         # npc.default_pos = npc_template.default_pos
         # npc.sex = npc_template.sex
-        # npc.form.bits = npc_template.form.bits
-        # npc.parts.bits = npc_template.parts.bits
         npc.size = merc.SIZE_MEDIUM
         npc.material = ""
 
@@ -287,15 +272,13 @@ def clone_mobile(parent: Npc, clone: Npc) -> None:
     clone.gold = parent.gold
     clone.silver = parent.silver
     clone.exp = parent.exp
-    # Stock copies each flag word by value; a Bit is an object, so copy it
-    # (an assignment made the clone share the parent's flags).
-    clone.act = copy.copy(parent.act)
-    clone.comm = copy.copy(parent.comm)
-    clone.imm_flags = copy.copy(parent.imm_flags)
-    clone.res_flags = copy.copy(parent.res_flags)
-    clone.vuln_flags = copy.copy(parent.vuln_flags)
+    clone.act = parent.act
+    clone.comm = parent.comm
+    clone.imm_flags = parent.imm_flags
+    clone.res_flags = parent.res_flags
+    clone.vuln_flags = parent.vuln_flags
     clone.invis_level = parent.invis_level
-    clone.affected_by = copy.copy(parent.affected_by)
+    clone.affected_by = parent.affected_by
     clone.position = parent.position
     clone.practice = getattr(parent, "practice", 0)  # ty: ignore[invalid-assignment] a PC-only field: stock clone_mobile copies practice (db.c 1783); the port's Npc has none until this sets it on the clone
     clone.train = getattr(parent, "train", 0)  # ty: ignore[invalid-assignment] a PC-only field: stock clone_mobile copies train (db.c 1784); the port's Npc has none until this sets it on the clone
@@ -304,11 +287,11 @@ def clone_mobile(parent: Npc, clone: Npc) -> None:
     clone.hitroll = parent.hitroll
     clone.damroll = parent.damroll
     clone.wimpy = parent.wimpy
-    clone.form = copy.copy(parent.form)
-    clone.parts = copy.copy(parent.parts)
+    clone.form = parent.form
+    clone.parts = parent.parts
     clone.size = parent.size
     clone.material = parent.material
-    clone.off_flags = copy.copy(parent.off_flags)
+    clone.off_flags = parent.off_flags
     clone.dam_type = parent.dam_type
     clone.start_pos = parent.start_pos
     clone.default_pos = parent.default_pos

@@ -9,14 +9,13 @@ from typing import TYPE_CHECKING, Any, Self, override
 logger = logging.getLogger(__name__)
 
 from rom24 import living
-from rom24 import bit
-from rom24 import tables
 from rom24 import handler_item
 from rom24 import settings
 from rom24 import instance
 from rom24 import interp
 from rom24 import game_utils
 from rom24 import merc
+from rom24.flags import OffFlag
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -36,7 +35,7 @@ class Npc(living.Living):
     # made from it holds the function (object_creator.create_mobile).
     spec_fun: str | SpecFun | None
     new_format: bool
-    off_flags: bit.Bit
+    off_flags: OffFlag
     damage: list[int]
     start_pos: int
     default_pos: int
@@ -70,7 +69,7 @@ class Npc(living.Living):
         self.spec_fun = None
         self.new_format = True
         self.area = ""
-        self.off_flags = bit.Bit(flags=tables.off_flags)
+        self.off_flags = OffFlag(0)
         self.damage = [0, 0, 0]
         self.start_pos = 0
         self.default_pos = 0

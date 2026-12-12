@@ -181,7 +181,7 @@ def test_get_random_room_law_room_rejects_only_a_plain_pc(
     !IS_SET(room_flags, ROOM_LAW). For a PC that act bit is PLR_AUTOSAC."""
     pc = make_pc(name="Teleportee3d", room_vnum=3001, level=10)
     autosac = make_pc(name="Teleportee3e", room_vnum=3001, level=10)
-    autosac.act.set_bit(merc.ACT_AGGRESSIVE)
+    autosac.act |= merc.ACT_AGGRESSIVE
     npc = spawn_mob(MOB_VNUM, limbo, level=10)
     law_room, accepted = _open_rooms(2)
     law_room.room_flags |= merc.ROOM_LAW
@@ -245,7 +245,7 @@ def test_damage_wimpy_flee_uses_number_bits_two(monkeypatch, booted_world):
     room = _room(merc.ROOM_VNUM_LIMBO)
     ch = make_pc(name="Wimpslapper", room_vnum=merc.ROOM_VNUM_LIMBO, level=10)
     victim = spawn_mob(MOB_VNUM, room, level=10)
-    victim.act.set_bit(merc.ACT_WIMPY)
+    victim.act |= merc.ACT_WIMPY
     victim.max_hit = 100
     victim.hit = 25  # 25 - 10 (dam below) == 15, which is < max_hit // 5 (20)
     victim.wait = 0

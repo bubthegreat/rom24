@@ -152,7 +152,7 @@ def test_train_uppercase_stat(booted_world, discord):
     pc = make_pc(name="CaseTrainee", room_vnum=3001)
     trainer = spawn_mob(3068, pc.in_room)
     try:
-        trainer.act.set_bit(merc.ACT_TRAIN)
+        trainer.act |= merc.ACT_TRAIN
         pc.train = 1
         pc.perm_stat[merc.STAT_STR] = 13
         out = run(pc, "train STR")
@@ -169,7 +169,7 @@ def test_practice_mixed_case_skill(booted_world, discord):
     pc = make_pc(name="CasePracticer", room_vnum=3001)
     teacher = spawn_mob(3068, pc.in_room)
     try:
-        teacher.act.set_bit(merc.ACT_PRACTICE)
+        teacher.act |= merc.ACT_PRACTICE
         pc.practice = 1
         pc.learned["dagger"] = 1
         out = run(pc, "practice Dagger")

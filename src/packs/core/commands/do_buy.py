@@ -14,7 +14,6 @@ from rom24 import interp
 from rom24 import api
 from rom24 import object_creator
 from rom24 import shop_utils
-from rom24 import state_checks
 from rom24 import instance
 
 if TYPE_CHECKING:
@@ -30,7 +29,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
     if not argument:
         ch.send("Buy what?\n")
         return
-    if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_PET_SHOP):  # ty: ignore[missing-union-attribute] a buyer in no room raises AttributeError here, as before: stock do_buy (act_obj.c 2513) reads the NULL in_room's room_flags
+    if ch.in_room.room_flags & merc.ROOM_PET_SHOP:  # ty: ignore[missing-union-attribute] a buyer in no room raises AttributeError here, as before: stock do_buy (act_obj.c 2513) reads the NULL in_room's room_flags
         # Stock act_obj.c do_buy 2521: smash_tilde(argument), so a "~" in
         # the pet's new name becomes "-".
         argument = game_utils.smash_tilde(argument)
@@ -56,7 +55,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
         finally:
             ch.environment = old_environment
 
-        if not pet or not state_checks.IS_SET(pet.act, merc.ACT_PET):
+        if not pet or not pet.act & merc.ACT_PET:
             ch.send("Sorry, you can't buy that here.\n")
             return
         if ch.pet:
@@ -79,9 +78,9 @@ def do_buy(ctx: api.CommandCtx) -> None:
                 cast("Pc", ch).check_improve("haggle", True, 4)  # Pc: is_pc above (see Living.is_npc)
         ch.deduct_cost(cost)
         pet = object_creator.create_mobile(instance.npc_templates[cast("Npc", pet).vnum])  # Npc: only a mob holds ACT_PET (tested above; bit I is no plr flag)
-        pet.act.set_bit(merc.ACT_PET)
-        pet.affected_by.set_bit(merc.AFF_CHARM)
-        pet.comm.set_bit(merc.COMM_NOTELL | merc.COMM_NOSHOUT | merc.COMM_NOCHANNELS)
+        pet.act |= merc.ACT_PET
+        pet.affected_by |= merc.AFF_CHARM
+        pet.comm |= merc.COMM_NOTELL | merc.COMM_NOSHOUT | merc.COMM_NOCHANNELS
 
         argument, arg = game_utils.read_word(argument)
         if arg:

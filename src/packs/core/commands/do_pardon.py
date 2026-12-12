@@ -26,14 +26,14 @@ def do_pardon(ctx: api.CommandCtx) -> None:
         ch.send("Not on NPC's.\n")
         return
     if arg2 == "killer":
-        if victim.act.is_set(merc.PLR_KILLER):
-            victim.act.rem_bit(merc.PLR_KILLER)
+        if victim.act & merc.PLR_KILLER:
+            victim.act &= ~merc.PLR_KILLER
             ch.send("Killer flag removed.\n")
             victim.send("You are no longer a KILLER.\n")
         return
     if arg2 == "thief":
-        if victim.act.is_set(merc.PLR_THIEF):
-            victim.act.rem_bit(merc.PLR_THIEF)
+        if victim.act & merc.PLR_THIEF:
+            victim.act &= ~merc.PLR_THIEF
             ch.send("Thief flag removed.\n")
             victim.send("You are no longer a THIEF.\n")
         return

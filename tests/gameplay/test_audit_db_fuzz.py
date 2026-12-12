@@ -22,6 +22,7 @@ import pytest
 
 from helpers import make_pc, run
 from rom24 import db, instance, merc
+from rom24.flags import ExitFlag
 
 ARGS = ["", "x", "nosuchthing", "0", "-1", "99999", "all", "all.x", "2.x", "'a b'", "a" * 300]
 COMMANDS = ["areas", "memory", "dump"]
@@ -74,7 +75,7 @@ def _expected_mob_counts():
 
 def test_reset_area_three_times_over_every_area(discord, booted_world):
     saved_exits = {
-        room.instance_id: [(pexit, pexit.exit_info.bits if pexit else None) for pexit in room.exit]
+        room.instance_id: [(pexit, pexit.exit_info if pexit else None) for pexit in room.exit]
         for room in instance.rooms.values()
     }
     saved_locks = {
@@ -111,7 +112,7 @@ def test_reset_area_three_times_over_every_area(discord, booted_world):
             room.exit[:] = [pexit for pexit, _ in exits]
             for pexit, bits in exits:
                 if pexit is not None:
-                    pexit.exit_info.bits = bits
+                    pexit.exit_info = ExitFlag(bits)
         for item_id, lock in saved_locks.items():
             if item_id in instance.items:
                 instance.items[item_id].value[1] = lock

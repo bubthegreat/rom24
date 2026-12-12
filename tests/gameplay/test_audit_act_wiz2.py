@@ -150,10 +150,10 @@ def test_switch_copies_the_comm_flags(discord, booted_world):
     mob.name = "switchbody"
     try:
         assert run(imm, "switch switchbody") == "Ok.\n"
-        assert not imm.comm.is_set(merc.COMM_DEAF)
+        assert not imm.comm & merc.COMM_DEAF
         mob.interpret("deaf")
-        assert mob.comm.is_set(merc.COMM_DEAF)
-        assert not imm.comm.is_set(merc.COMM_DEAF)
+        assert mob.comm & merc.COMM_DEAF
+        assert not imm.comm & merc.COMM_DEAF
         mob.interpret("return")
         assert imm.desc is not None
         assert discord.drain() == []
@@ -218,8 +218,8 @@ def test_restore_sends_the_wiznet_line(discord, booted_world, monkeypatch):
     imm = make_pc(name="Restoreimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
     victim = make_pc(name="Restorevictim", level=5, room_vnum=ROOM)
     listener = make_pc(name="Restorewatch", level=merc.MAX_LEVEL, room_vnum=ROOM)
-    listener.wiznet.set_bit(merc.WIZ_ON)
-    listener.wiznet.set_bit(merc.WIZ_RESTORE)
+    listener.wiznet |= merc.WIZ_ON
+    listener.wiznet |= merc.WIZ_RESTORE
     monkeypatch.setattr(merc, "descriptor_list", [_PlayingDesc(listener)])
     try:
         victim.hit = 1

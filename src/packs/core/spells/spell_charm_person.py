@@ -10,7 +10,6 @@ from rom24 import handler_ch
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
-from rom24 import state_checks
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -46,12 +45,12 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
         victim.is_affected(merc.AFF_CHARM)
         or ch.is_affected(merc.AFF_CHARM)
         or level < victim.level
-        or state_checks.IS_SET(victim.imm_flags, merc.IMM_CHARM)
+        or victim.imm_flags & merc.IMM_CHARM
         or handler_magic.saves_spell(level, victim, merc.DAM_CHARM)
     ):
         return
 
-    if state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_LAW):  # ty: ignore[missing-union-attribute] a victim in no room raises AttributeError here, as before: stock spell_charm_person (magic.c 1334) reads the NULL in_room's room_flags
+    if victim.in_room.room_flags & merc.ROOM_LAW:  # ty: ignore[missing-union-attribute] a victim in no room raises AttributeError here, as before: stock spell_charm_person (magic.c 1334) reads the NULL in_room's room_flags
         ch.send("The mayor does not allow charming in the city limits.\n")
         return
 

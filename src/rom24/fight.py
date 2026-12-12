@@ -21,6 +21,7 @@ from rom24 import settings
 from rom24 import instance
 from rom24 import boundary
 from rom24.miniboa import terminal
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -97,7 +98,7 @@ def check_assist(ch: Living, victim: Living) -> None:
         if (
             not ch.is_npc()
             and rch.is_npc()
-            and cast("Npc", rch).off_flags.is_set(ASSIST_PLAYERS)  # Npc: is_npc() above (see Living.is_npc)
+            and cast("Npc", rch).off_flags & ASSIST_PLAYERS  # Npc: is_npc() above (see Living.is_npc)
             and rch.level + 6 > victim.level
         ):
             rch.do_emote("screams and attacks!")
@@ -108,7 +109,7 @@ def check_assist(ch: Living, victim: Living) -> None:
         if not ch.is_npc() or ch.is_affected(AFF_CHARM):
             if (
                 (
-                    (not rch.is_npc() and rch.act.is_set(PLR_AUTOASSIST))
+                    (not rch.is_npc() and rch.act & PLR_AUTOASSIST)
                     or rch.is_affected(AFF_CHARM)
                 )
                 and ch.is_same_group(rch)
@@ -120,16 +121,16 @@ def check_assist(ch: Living, victim: Living) -> None:
         # now check the NPC cases */
         if ch.is_npc() and not ch.is_affected(AFF_CHARM):
             if (
-                (rch.is_npc() and cast("Npc", rch).off_flags.is_set(ASSIST_ALL))  # Npc: is_npc() above (see Living.is_npc)
+                (rch.is_npc() and cast("Npc", rch).off_flags & ASSIST_ALL)  # Npc: is_npc() above (see Living.is_npc)
                 or (rch.is_npc() and rch.group and rch.group == ch.group)
                 or (
                     rch.is_npc()
                     and rch.race == ch.race
-                    and cast("Npc", rch).off_flags.is_set(ASSIST_RACE)  # Npc: is_npc() above (see Living.is_npc)
+                    and cast("Npc", rch).off_flags & ASSIST_RACE  # Npc: is_npc() above (see Living.is_npc)
                 )
                 or (
                     rch.is_npc()
-                    and cast("Npc", rch).off_flags.is_set(ASSIST_ALIGN)  # Npc: is_npc() above (see Living.is_npc)
+                    and cast("Npc", rch).off_flags & ASSIST_ALIGN  # Npc: is_npc() above (see Living.is_npc)
                     and (
                         (rch.is_good() and ch.is_good())
                         or (rch.is_evil() and ch.is_evil())
@@ -139,7 +140,7 @@ def check_assist(ch: Living, victim: Living) -> None:
                 or (
                     rch.is_npc()
                     and cast("Npc", rch).vnum == cast("Npc", ch).vnum  # Npc: rch.is_npc() and ch.is_npc() above (see Living.is_npc)
-                    and cast("Npc", rch).off_flags.is_set(ASSIST_VNUM)  # Npc: is_npc() above (see Living.is_npc)
+                    and cast("Npc", rch).off_flags & ASSIST_VNUM  # Npc: is_npc() above (see Living.is_npc)
                 )
             ):
                 if game_utils.number_bits(1) == 0:  # fight.c 156
@@ -233,7 +234,7 @@ def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
     if ch.fighting != victim:
         return
     # Area attack -- BALLS nasty! */
-    if ch.off_flags.is_set(OFF_AREA_ATTACK):
+    if ch.off_flags & OFF_AREA_ATTACK:
         # Stock: `for (vch = ch->in_room->people; vch; vch = vch_next)
         # vch_next = vch->next` - the char_list link, not next_in_room. The
         # loop starts at the room's first person and walks only OLDER
@@ -246,7 +247,7 @@ def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
                 one_hit(ch, vch, dt)
 
     if ch.is_affected(AFF_HASTE) or (
-        ch.off_flags.is_set(OFF_FAST) and not ch.is_affected(AFF_SLOW)
+        ch.off_flags & OFF_FAST and not ch.is_affected(AFF_SLOW)
     ):
         one_hit(ch, victim, dt)
 
@@ -255,7 +256,7 @@ def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
 
     chance = game_utils.c_div(ch.get_skill("second attack"), 2)
 
-    if ch.is_affected(AFF_SLOW) and not ch.off_flags.is_set(OFF_FAST):
+    if ch.is_affected(AFF_SLOW) and not ch.off_flags & OFF_FAST:
         chance = game_utils.c_div(chance, 2)
 
     if game_utils.number_percent() < chance:
@@ -264,7 +265,7 @@ def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
             return
     chance = game_utils.c_div(ch.get_skill("third attack"), 4)
 
-    if ch.is_affected(AFF_SLOW) and not ch.off_flags.is_set(OFF_FAST):
+    if ch.is_affected(AFF_SLOW) and not ch.off_flags & OFF_FAST:
         chance = 0
 
     if game_utils.number_percent() < chance:
@@ -278,11 +279,11 @@ def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
 
     number = game_utils.number_range(0, 2)
 
-    if number == 1 and ch.act.is_set(ACT_MAGE):
+    if number == 1 and ch.act & ACT_MAGE:
         pass
         # { mob_cast_mage(ch,victim) return } */
 
-    if number == 2 and ch.act.is_set(ACT_CLERIC):
+    if number == 2 and ch.act & ACT_CLERIC:
         pass
         # { mob_cast_cleric(ch,victim) return } */
 
@@ -291,36 +292,36 @@ def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
     number = game_utils.number_range(0, 8)
 
     if number == 0:
-        if ch.off_flags.is_set(OFF_BASH):
+        if ch.off_flags & OFF_BASH:
             ch.do_bash("")
     elif number == 1:
-        if ch.off_flags.is_set(OFF_BERSERK) and not ch.is_affected(AFF_BERSERK):
+        if ch.off_flags & OFF_BERSERK and not ch.is_affected(AFF_BERSERK):
             ch.do_berserk("")
     elif number == 2:
         # Stock: get_weapon_sn(ch) != gsn_hand_to_hand. The port's
         # get_weapon_sn returns the skill NAME "hand to hand".
-        if ch.off_flags.is_set(OFF_DISARM) or (
+        if ch.off_flags & OFF_DISARM or (
             ch.get_weapon_sn() != "hand to hand"
-            and (ch.act.is_set(ACT_WARRIOR) or ch.act.is_set(ACT_THIEF))
+            and (ch.act & ACT_WARRIOR or ch.act & ACT_THIEF)
         ):
             ch.do_disarm("")
     elif number == 3:
-        if ch.off_flags.is_set(OFF_KICK):
+        if ch.off_flags & OFF_KICK:
             ch.do_kick("")
     elif number == 4:
-        if ch.off_flags.is_set(OFF_KICK_DIRT):
+        if ch.off_flags & OFF_KICK_DIRT:
             ch.do_dirt("")
     elif number == 5:
-        if ch.off_flags.is_set(OFF_TAIL):
+        if ch.off_flags & OFF_TAIL:
             pass  # do_function(ch, &do_tail, "") */
     elif number == 6:
-        if ch.off_flags.is_set(OFF_TRIP):
+        if ch.off_flags & OFF_TRIP:
             ch.do_trip("")
     elif number == 7:
-        if ch.off_flags.is_set(OFF_CRUSH):
+        if ch.off_flags & OFF_CRUSH:
             pass  # do_function(ch, &do_crush, "") */
     elif number == 8:
-        if ch.off_flags.is_set(OFF_BACKSTAB):
+        if ch.off_flags & OFF_BACKSTAB:
             ch.do_backstab("")
 
 
@@ -378,13 +379,13 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
     if ch.is_npc():
         thac0_00 = 20
         thac0_32 = -4  # as good as a thief */
-        if ch.act.is_set(ACT_WARRIOR):
+        if ch.act & ACT_WARRIOR:
             thac0_32 = -10
-        elif ch.act.is_set(ACT_THIEF):
+        elif ch.act & ACT_THIEF:
             thac0_32 = -4
-        elif ch.act.is_set(ACT_CLERIC):
+        elif ch.act & ACT_CLERIC:
             thac0_32 = 2
-        elif ch.act.is_set(ACT_MAGE):
+        elif ch.act & ACT_MAGE:
             thac0_32 = 6
     else:
         thac0_00 = ch.guild.thac0_00  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
@@ -630,7 +631,7 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
         # a name.
         ch.affect_strip(cast("str", handler_magic.skill_lookup("invis")))
         ch.affect_strip(cast("str", handler_magic.skill_lookup("mass invis")))
-        ch.affected_by.rem_bit(AFF_INVISIBLE)
+        ch.affected_by &= ~AFF_INVISIBLE
         handler_game.act("$n fades into existence.", ch, None, None, TO_ROOM)
 
         # Damage modifiers.
@@ -762,10 +763,10 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
         raw_kill(victim)
         # dump the flags */
         if ch != victim and not ch.is_npc() and not ch.is_same_clan(victim):
-            if victim.act.is_set(PLR_KILLER):
-                victim.act.rem_bit(PLR_KILLER)
+            if victim.act & PLR_KILLER:
+                victim.act &= ~PLR_KILLER
             else:
-                victim.act.rem_bit(PLR_THIEF)
+                victim.act &= ~PLR_THIEF
                 # RT new auto commands */
         # Stock fight.c 908-909: `!IS_NPC(ch) && (corpse = get_obj_list(ch,
         # "corpse", ch->in_room->contents))`, the NPC test first. A mob that
@@ -780,22 +781,22 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
             and ch.can_see_item(corpse.instance_id)
         ):
             if (
-                ch.act.is_set(PLR_AUTOLOOT) and corpse and corpse.inventory
+                ch.act & PLR_AUTOLOOT and corpse and corpse.inventory
             ):  # exists and not empty */
                 ch.do_get("all corpse")
 
             if (
-                ch.act.is_set(PLR_AUTOGOLD)
+                ch.act & PLR_AUTOGOLD
                 and corpse
                 and corpse.inventory
-                and not ch.act.is_set(PLR_AUTOLOOT)
+                and not ch.act & PLR_AUTOLOOT
             ):
                 coins = ch.get_item_list("gcash", corpse.inventory)
                 if coins:
                     ch.do_get("all.gcash corpse")
 
-            if ch.act.is_set(PLR_AUTOSAC):
-                if ch.act.is_set(PLR_AUTOLOOT) and corpse and corpse.inventory:
+            if ch.act & PLR_AUTOSAC:
+                if ch.act & PLR_AUTOLOOT and corpse and corpse.inventory:
                     return True  # leave if corpse has treasure */
                 else:
                     ch.do_sacrifice("corpse")
@@ -813,7 +814,7 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
     # * Wimp out?
     if victim.is_npc() and dam > 0 and victim.wait < PULSE_VIOLENCE // 2:
         if (
-            victim.act.is_set(ACT_WIMPY)
+            victim.act & ACT_WIMPY
             # Stock: number_bits(2) == 0 (1/4), not randint(0, 4) == 0 (1/5).
             and game_utils.number_bits(2) == 0
             and victim.hit < game_utils.c_div(victim.max_hit, 5)
@@ -843,7 +844,7 @@ def is_safe(ch: Living, victim: Living) -> bool:
     # killing mobiles */
     if victim.is_npc():
         # safe room? */
-        if state_checks.IS_SET(victim.in_room.room_flags, ROOM_SAFE):
+        if victim.in_room.room_flags & ROOM_SAFE:
             ch.send("Not in this room.\n")
             return True
         if cast("Npc", victim).pShop:  # Npc: is_npc() above (see Living.is_npc)
@@ -851,16 +852,16 @@ def is_safe(ch: Living, victim: Living) -> bool:
             return True
         # no killing healers, trainers, etc */
         if (
-            victim.act.is_set(ACT_TRAIN)
-            or victim.act.is_set(ACT_PRACTICE)
-            or victim.act.is_set(ACT_IS_HEALER)
-            or victim.act.is_set(ACT_IS_CHANGER)
+            victim.act & ACT_TRAIN
+            or victim.act & ACT_PRACTICE
+            or victim.act & ACT_IS_HEALER
+            or victim.act & ACT_IS_CHANGER
         ):
             ch.send("I don't think Mota would approve.\n")
             return True
         if not ch.is_npc():
             # no pets */
-            if victim.act.is_set(ACT_PET):
+            if victim.act & ACT_PET:
                 handler_game.act(
                     "But $N looks so cute and cuddly...", ch, None, victim, TO_CHAR
                 )
@@ -875,7 +876,7 @@ def is_safe(ch: Living, victim: Living) -> bool:
         # NPC doing the killing */
         if ch.is_npc():
             # safe room check */
-            if state_checks.IS_SET(victim.in_room.room_flags, ROOM_SAFE):
+            if victim.in_room.room_flags & ROOM_SAFE:
                 ch.send("Not in this room.\n")
                 return True
 
@@ -893,7 +894,7 @@ def is_safe(ch: Living, victim: Living) -> bool:
                 ch.send("Join a clan if you want to kill players.\n")
                 return True
 
-            if victim.act.is_set(PLR_KILLER) or victim.act.is_set(PLR_THIEF):
+            if victim.act & PLR_KILLER or victim.act & PLR_THIEF:
                 return False
 
             if not victim.is_clan():
@@ -918,21 +919,21 @@ def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
     # killing mobiles */
     if victim.is_npc():
         # safe room? */
-        if state_checks.IS_SET(victim.in_room.room_flags, ROOM_SAFE):
+        if victim.in_room.room_flags & ROOM_SAFE:
             return True
         if cast("Npc", victim).pShop:  # Npc: is_npc() above (see Living.is_npc)
             return True
         # no killing healers, trainers, etc */
         if (
-            victim.act.is_set(ACT_TRAIN)
-            or victim.act.is_set(ACT_PRACTICE)
-            or victim.act.is_set(ACT_IS_HEALER)
-            or victim.act.is_set(ACT_IS_CHANGER)
+            victim.act & ACT_TRAIN
+            or victim.act & ACT_PRACTICE
+            or victim.act & ACT_IS_HEALER
+            or victim.act & ACT_IS_CHANGER
         ):
             return True
         if not ch.is_npc():
             # no pets */
-            if victim.act.is_set(ACT_PET):
+            if victim.act & ACT_PET:
                 return True
             # no charmed creatures unless owner */
             if victim.is_affected(AFF_CHARM) and (
@@ -955,13 +956,13 @@ def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
         if ch.is_npc():
             # charmed mobs and pets cannot attack players while owned */
             if (
-                state_checks.IS_AFFECTED(ch, AFF_CHARM)
+                ch.affected_by & AFF_CHARM
                 and ch.master
                 and instance.characters[ch.master].fighting != victim
             ):
                 return True
             # safe room? */
-            if state_checks.IS_SET(victim.in_room.room_flags, ROOM_SAFE):
+            if victim.in_room.room_flags & ROOM_SAFE:
                 return True
 
             # legal kill? -- mobs only hit players grouped with opponent*/
@@ -971,7 +972,7 @@ def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
         else:
             if not ch.is_clan():
                 return True
-            if victim.act.is_set(PLR_KILLER) or victim.act.is_set(PLR_THIEF):
+            if victim.act & PLR_KILLER or victim.act & PLR_THIEF:
                 return False
             if not victim.is_clan():
                 return True
@@ -991,18 +992,18 @@ def check_killer(ch: Living, victim: Living) -> None:
 
         # NPC's are fair game.
         # So are killers and thieves.
-    if victim.is_npc() or victim.act.is_set(PLR_KILLER) or victim.act.is_set(PLR_THIEF):
+    if victim.is_npc() or victim.act & PLR_KILLER or victim.act & PLR_THIEF:
         return
 
         # Charm-o-rama.
-    if ch.affected_by.is_set(AFF_CHARM):
+    if ch.affected_by & AFF_CHARM:
         if ch.master is None:
             logger.warning(
                 "BUG: Check_killer: %s bad AFF_CHARM",
                 ch.short_descr if ch.is_npc() else ch.name,
             )
             ch.affect_strip("charm person")
-            ch.affected_by.rem_bit(AFF_CHARM)
+            ch.affected_by &= ~AFF_CHARM
             return
             #    send_to_char( "*** You are now a KILLER!! ***\n", ch.master )
             #    SET_BIT(ch.master.act, PLR_KILLER)
@@ -1018,15 +1019,13 @@ def check_killer(ch: Living, victim: Living) -> None:
         or ch == victim
         or ch.level >= LEVEL_IMMORTAL
         or not ch.is_clan()
-        or ch.act.is_set(PLR_KILLER)
+        or ch.act & PLR_KILLER
         or ch.fighting == victim
     ):
         return
 
     ch.send("*** You are now a KILLER!! ***\n")
-    # Stock SET_BIT sets the flag in place. state_checks.SET_BIT returns a
-    # new value instead, so a bare call did nothing: mutate the Bit itself.
-    ch.act.set_bit(PLR_KILLER)
+    ch.act |= PLR_KILLER
     handler_game.wiznet(
         "$N is attempting to murder %s" % victim.name, ch, None, WIZ_FLAGS, 0, 0
     )
@@ -1156,7 +1155,7 @@ def make_corpse(ch: Living) -> None:
             instance.item_templates[OBJ_VNUM_CORPSE_PC], 0
         )
         corpse.timer = game_utils.number_range(25, 40)
-        ch.act.rem_bit(PLR_CANLOOT)
+        ch.act &= ~PLR_CANLOOT
         if not ch.is_clan():
             corpse.owner = ch.name
         else:
@@ -1232,27 +1231,27 @@ def death_cry(ch: Living) -> None:
         # create_mobile always sets it, so only a player stops at case 1.
         if num == 1 and not ch.is_npc():
             msg = "$n splatters blood on your armor."
-        elif ch.parts.is_set(PART_GUTS):
+        elif ch.parts & PART_GUTS:
             msg = "$n spills $s guts all over the floor."
             vnum = OBJ_VNUM_GUTS
     elif num == 3:
-        if ch.parts.is_set(PART_HEAD):
+        if ch.parts & PART_HEAD:
             msg = "$n's severed head plops on the ground."
             vnum = OBJ_VNUM_SEVERED_HEAD
     elif num == 4:
-        if ch.parts.is_set(PART_HEART):
+        if ch.parts & PART_HEART:
             msg = "$n's heart is torn from $s chest."
             vnum = OBJ_VNUM_TORN_HEART
     elif num == 5:
-        if ch.parts.is_set(PART_ARMS):
+        if ch.parts & PART_ARMS:
             msg = "$n's arm is sliced from $s dead body."
             vnum = OBJ_VNUM_SLICED_ARM
     elif num == 6:
-        if ch.parts.is_set(PART_LEGS):
+        if ch.parts & PART_LEGS:
             msg = "$n's leg is sliced from $s dead body."
             vnum = OBJ_VNUM_SLICED_LEG
     elif num == 7:
-        if ch.parts.is_set(PART_BRAINS):
+        if ch.parts & PART_BRAINS:
             msg = "$n's head is shattered, and $s brains splash all over you."
             vnum = OBJ_VNUM_BRAINS
     handler_game.act(msg, ch, None, None, TO_ROOM)
@@ -1264,9 +1263,9 @@ def death_cry(ch: Living) -> None:
         item.short_descr = item.short_descr % name
         item.description = item.description % name
         if item.item_type == ITEM_FOOD:
-            if ch.form.is_set(FORM_POISON):
+            if ch.form & FORM_POISON:
                 item.value[3] = 1
-            elif not ch.form.is_set(FORM_EDIBLE):
+            elif not ch.form & FORM_EDIBLE:
                 item.item_type = ITEM_TRASH
         ch.in_room.put(item)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock death_cry (fight.c 1632) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
 
@@ -1306,7 +1305,7 @@ def raw_kill(victim: Living) -> None:
     # Stock: victim->affected_by = race_table[victim->race].aff - a straight
     # assignment, not an OR. Any affect bit outside the race's base set must
     # be cleared at death, not kept alongside it.
-    victim.affected_by.bits = victim.race.aff
+    victim.affected_by = AffectFlag(victim.race.aff)
     victim.armor = [100 for i in range(4)]
     victim.position = POS_RESTING
     victim.hit = max(1, victim.hit)
@@ -1412,7 +1411,7 @@ def xp_compute(gch: Pc, victim: Living, total_levels: int) -> int:
         base_exp = 160 + 20 * (level_range - 4)
     # do alignment computations */
     align = victim.alignment - gch.alignment
-    if victim.act.is_set(ACT_NOALIGN):
+    if victim.act & ACT_NOALIGN:
         pass  # no change */
     elif align > 500:  # monster is more good than slayer */
         change = game_utils.c_div(game_utils.c_div((align - 500) * base_exp, 500) * gch.level, total_levels)
@@ -1431,7 +1430,7 @@ def xp_compute(gch: Pc, victim: Living, total_levels: int) -> int:
         )
         gch.alignment -= change
     # calculate exp multiplier */
-    if victim.act.is_set(ACT_NOALIGN):
+    if victim.act & ACT_NOALIGN:
         xp = base_exp
     elif gch.alignment > 500:  # for goodie two shoes */
         if victim.alignment < -750:

@@ -36,6 +36,7 @@ from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _type,
     new_login,
 )
+from rom24.flags import ExitFlag
 
 ROOM = 3008  # The Defunct Reception: lit, not safe, one exit (down)
 TEMPLE = 3001  # The Temple Of Mota: north leads to 3054
@@ -71,21 +72,21 @@ def _door(vnum, door):
     far = instance.rooms.get(pexit.to_room) if pexit.to_room else None
     if far is not None and far.exit[merc.rev_dir[door]] is not None:
         exits.append(far.exit[merc.rev_dir[door]])
-    saved = [(e, e.exit_info.bits, e.key) for e in exits]
+    saved = [(e, e.exit_info, e.key) for e in exits]
     try:
         yield pexit
     finally:
         for e, bits, key in saved:
-            e.exit_info.bits = bits
+            e.exit_info = ExitFlag(bits)
             e.key = key
 
 
 def _closed(pexit, locked=False):
-    pexit.exit_info.set_bit(merc.EX_CLOSED)
+    pexit.exit_info |= merc.EX_CLOSED
     if locked:
-        pexit.exit_info.set_bit(merc.EX_LOCKED)
+        pexit.exit_info |= merc.EX_LOCKED
     else:
-        pexit.exit_info.rem_bit(merc.EX_LOCKED)
+        pexit.exit_info &= ~merc.EX_LOCKED
 
 
 # --- act_comm.c: channels --------------------------------------------------------
@@ -98,7 +99,7 @@ def test_channel_refusal_spells_priviliges_as_stock(discord, booted_world, comma
     channel in the port already used)."""
     pc = make_pc(name="Chanpriv" + command[:3], room_vnum=ROOM)
     try:
-        pc.comm.set_bit(merc.COMM_NOCHANNELS)
+        pc.comm |= merc.COMM_NOCHANNELS
         out = run(pc, "%s hello" % command)
         assert out == "The gods have revoked your channel priviliges.\n"
         assert discord.drain() == []
@@ -118,11 +119,11 @@ def test_tell_to_an_absent_player_buffers_a_capitalized_line(discord, booted_wor
     teller = make_pc(name="Telltell" + why[:2], room_vnum=ROOM)
     victim = make_pc(name="Tellvict" + why[:2], room_vnum=ROOM)
     try:
-        teller.affected_by.set_bit(merc.AFF_INVISIBLE)
+        teller.affected_by |= merc.AFF_INVISIBLE
         if why == "linkdead":
             victim.desc = None
         else:
-            victim.comm.set_bit(merc.COMM_AFK)
+            victim.comm |= merc.COMM_AFK
         run(teller, "tell %s hello there" % victim.name)
         assert victim.buffer.string == "Someone tells you 'hello there'\n"
         assert discord.drain() == []
@@ -156,8 +157,8 @@ def test_reply_to_an_afk_player_buffers_a_capitalized_line(discord, booted_world
     second = make_pc(name="Replyafktwo", room_vnum=ROOM)
     try:
         run(first, "tell replyafktwo ping")
-        first.comm.set_bit(merc.COMM_AFK)
-        second.affected_by.set_bit(merc.AFF_INVISIBLE)
+        first.comm |= merc.COMM_AFK
+        second.affected_by |= merc.AFF_INVISIBLE
         out = run(second, "reply pong")
         # $E is he_she[sex]; make_pc leaves sex 0, so "it".
         assert out == "It is AFK, but your tell will go through when it returns.\n"
@@ -325,7 +326,7 @@ def test_order_compares_the_raw_trust_fields(discord, booted_world):
     try:
         boss.trust = 0
         imm.trust = 0
-        imm.affected_by.set_bit(merc.AFF_CHARM)
+        imm.affected_by |= merc.AFF_CHARM
         imm.master = boss.instance_id
         out = run(boss, "order orderimm say hi")
         assert out == "Do it yourself!\n"
@@ -456,7 +457,7 @@ def test_find_door_finds_a_door_down(discord, booted_world):
             _closed(pexit)
             out = run(pc, "open trapdoor")
             assert out == "Ok.\n"
-            assert not pexit.exit_info.is_set(merc.EX_CLOSED)
+            assert not pexit.exit_info & merc.EX_CLOSED
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -503,7 +504,7 @@ def test_open_and_close_a_door_that_leads_nowhere(discord, booted_world, command
                 if command == "open":
                     _closed(pexit)
                 else:
-                    pexit.exit_info.rem_bit(merc.EX_CLOSED)
+                    pexit.exit_info &= ~merc.EX_CLOSED
                 assert run(pc, "%s door" % command) == "Ok.\n"
             finally:
                 pexit.to_room = to_room
@@ -573,7 +574,7 @@ def test_a_keyed_door_without_its_key_says_so(discord, booted_world, command):
             assert pexit.key == 3133
             _closed(pexit, locked=(command == "unlock"))
             assert run(pc, "%s gate" % command) == "You lack the key.\n"
-            assert bool(pexit.exit_info.is_set(merc.EX_LOCKED)) == (command == "unlock")
+            assert bool(pexit.exit_info & merc.EX_LOCKED) == (command == "unlock")
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -625,14 +626,14 @@ def test_pick_a_pickproof_door(monkeypatch, discord, booted_world, immortal):
     try:
         with _door(HQ, merc.DIR_WEST) as pexit:
             _closed(pexit, locked=True)
-            pexit.exit_info.set_bit(merc.EX_PICKPROOF)
+            pexit.exit_info |= merc.EX_PICKPROOF
             out = run(pc, "pick west")
             if immortal:
                 assert out == "*Click*\n"
-                assert not pexit.exit_info.is_set(merc.EX_LOCKED)
+                assert not pexit.exit_info & merc.EX_LOCKED
             else:
                 assert out == "You failed.\n"
-                assert pexit.exit_info.is_set(merc.EX_LOCKED)
+                assert pexit.exit_info & merc.EX_LOCKED
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -659,7 +660,7 @@ def test_pick_rolls_once_and_a_failed_roll_leaves_the_lock(monkeypatch, discord,
         with _door(HQ, merc.DIR_WEST) as pexit:
             _closed(pexit, locked=True)
             assert run(pc, "pick west") == "You failed.\n"
-            assert pexit.exit_info.is_set(merc.EX_LOCKED)
+            assert pexit.exit_info & merc.EX_LOCKED
             assert rolls == [1]
         assert discord.drain() == []
     finally:
@@ -675,7 +676,7 @@ def test_train_lists_what_can_be_trained_with_a_period(discord, booted_world):
     pc = make_pc(name="Trainlist", room_vnum=ROOM)
     trainer = spawn_mob(CITYGUARD, _room(ROOM))
     try:
-        trainer.act.set_bit(merc.ACT_TRAIN)
+        trainer.act |= merc.ACT_TRAIN
         pc.train = 3
         for stat in range(merc.MAX_STATS):
             pc.perm_stat[stat] = 3

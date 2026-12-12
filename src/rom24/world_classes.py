@@ -11,11 +11,10 @@ from typing import TYPE_CHECKING, Any, Self, cast, override
 logger = logging.getLogger(__name__)
 
 from rom24 import environment
-from rom24 import tables
 from rom24 import instance
 from rom24 import settings
 from rom24 import type_bypass
-from rom24 import bit
+from rom24.flags import ExitFlag
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -307,7 +306,7 @@ class Exit:
     name: str
     to_room_vnum: int | None
     to_room: int | None  # the room's instance id
-    exit_info: bit.Bit
+    exit_info: ExitFlag
     key: int | None  # an object vnum: -1 is no lock, 0 a key nothing matches
     key_vnum: None  # never set but here; still saved
     keyword: str
@@ -318,7 +317,7 @@ class Exit:
         self.name = ""
         self.to_room_vnum = None
         self.to_room = None
-        self.exit_info = bit.Bit(flags=tables.exit_flags)
+        self.exit_info = ExitFlag(0)
         self.key = None
         self.key_vnum = None
         self.keyword = ""

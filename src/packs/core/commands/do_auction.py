@@ -21,29 +21,29 @@ def do_auction(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
-        if ch.comm.is_set(merc.COMM_NOAUCTION):
+        if ch.comm & merc.COMM_NOAUCTION:
             ch.send("Auction channel is now ON.\n")
-            ch.comm.rem_bit(merc.COMM_NOAUCTION)
+            ch.comm &= ~merc.COMM_NOAUCTION
         else:
             ch.send("Auction channel is now OFF.\n")
-            ch.comm.set_bit(merc.COMM_NOAUCTION)
+            ch.comm |= merc.COMM_NOAUCTION
     else:  # auction message sent, turn auction on if it is off */
-        if ch.comm.is_set(merc.COMM_QUIET):
+        if ch.comm & merc.COMM_QUIET:
             ch.send("You must turn off quiet mode first.\n")
             return
-        if ch.comm.is_set(merc.COMM_NOCHANNELS):
+        if ch.comm & merc.COMM_NOCHANNELS:
             ch.send("The gods have revoked your channel priviliges.\n")
             return
 
-        ch.comm.rem_bit(merc.COMM_NOAUCTION)
+        ch.comm &= ~merc.COMM_NOAUCTION
         ch.send("You auction '%s'\n" % terminal.as_typed(argument))
         for d in merc.descriptor_list:
             victim = handler_ch.CH(d)
             if (
                 d.is_connected(nanny.con_playing)
                 and d.character != ch
-                and not cast("Living", victim).comm.is_set(merc.COMM_NOAUCTION)  # Living: a playing descriptor (is_connected(con_playing) comes first) holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
-                and not cast("Living", victim).comm.is_set(merc.COMM_QUIET)  # Living: a playing descriptor (is_connected(con_playing) comes first) holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
+                and not cast("Living", victim).comm & merc.COMM_NOAUCTION  # Living: a playing descriptor (is_connected(con_playing) comes first) holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
+                and not cast("Living", victim).comm & merc.COMM_QUIET  # Living: a playing descriptor (is_connected(con_playing) comes first) holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
             ):
                 handler_game.act(
                     "$n auctions '$t'",

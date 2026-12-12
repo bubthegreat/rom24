@@ -21,7 +21,7 @@ def _pet(owner):
     mob = spawn_mob(CITYGUARD, owner.in_room, level=1)
     mob.name = "termpet cityguard guard"
     handler_ch.add_follower(mob, owner)
-    mob.affected_by.set_bit(merc.AFF_CHARM)
+    mob.affected_by |= merc.AFF_CHARM
     mob.captured = []
     mob.send = lambda text: mob.captured.append(text)
     return mob

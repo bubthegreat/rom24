@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 def do_reply(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    if ch.comm.is_set(merc.COMM_NOTELL):
+    if ch.comm & merc.COMM_NOTELL:
         ch.send("Your message didn't get through.\n")
         return
     # Stock act_comm.c do_reply (912-916): victim = ch->reply, the last
@@ -47,7 +47,7 @@ def do_reply(ctx: api.CommandCtx) -> None:
         return
 
     if (
-        (victim.comm.is_set(merc.COMM_QUIET) or victim.comm.is_set(merc.COMM_DEAF))
+        (victim.comm & merc.COMM_QUIET or victim.comm & merc.COMM_DEAF)
         and not ch.is_immortal()
         and not state_checks.IS_IMMORTAL(victim)
     ):
@@ -58,7 +58,7 @@ def do_reply(ctx: api.CommandCtx) -> None:
     if not state_checks.IS_IMMORTAL(victim) and not ch.is_awake():
         ch.send("In your dreams, or what?\n")
         return
-    if victim.comm.is_set(merc.COMM_AFK):
+    if victim.comm & merc.COMM_AFK:
         if victim.is_npc():
             handler_game.act(
                 "$E is AFK, and not receiving tells.",

@@ -53,7 +53,7 @@ def test_summon_message_has_no_trailing_space(booted_world):
     victim = make_pc(name="Summonedtarget", level=10, room_vnum=3005)
     # Stock clear_char defaults PLR_NOSUMMON on; the victim must opt in to
     # being summoned, same as a player who has toggled it off.
-    victim.act.rem_bit(merc.PLR_NOSUMMON)
+    victim.act &= ~merc.PLR_NOSUMMON
     pc.learned["summon"] = 100
     heard = ""
     for _ in range(8):

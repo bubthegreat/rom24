@@ -7,7 +7,7 @@ import json
 
 import pytest
 
-from rom24 import const, flags, instance, merc, tables
+from rom24 import const, flags, instance, merc
 from rom24.flags import ActFlag, AffectFlag, CommFlag, FormFlag, ImmFlag, PlrFlag, RoomFlag, WizFlag
 
 FAMILIES = [
@@ -37,24 +37,28 @@ def test_clearing_a_flag_keeps_a_bit_above_the_class(family):
 
 # --- names ------------------------------------------------------------------
 
-JSON_TABLES = [
-    ("act_flags", ActFlag),
-    ("plr_flags", PlrFlag),
-    ("affect_flags", AffectFlag),
-    ("off_flags", flags.OffFlag),
-    ("imm_flags", ImmFlag),
-    ("vuln_flags", ImmFlag),
-    ("form_flags", FormFlag),
-    ("part_flags", flags.PartFlag),
-    ("comm_flags", CommFlag),
-    ("exit_flags", flags.ExitFlag),
-]
+# tables.c affect_flags, in its order. Bit 11 (AFF_UNUSED_FLAG) has no name.
+AFFECT_NAMES = (
+    "blind invisible detect_evil detect_invis detect_magic detect_hidden detect_good sanctuary faerie_fire "
+    "infrared curse - poison protect_evil protect_good sneak hide sleep charm flying pass_door haste calm plague "
+    "weaken dark_vision berserk swim regeneration slow"
+).split()
 
 
-@pytest.mark.parametrize("table, family", JSON_TABLES)
-def test_names_bits_order_and_settable_match_the_json_table(booted_world, table, family):
-    rows = [(row.name, row.bit, row.settable) for row in getattr(tables, table).values()]
-    assert [(name, int(f), flags.is_settable(f)) for name, f in flags.names(family).items()] == rows
+def test_the_affect_names_and_bits_are_stocks():
+    expected = {name: 1 << bit for bit, name in enumerate(AFFECT_NAMES) if name != "-"}
+    assert list(flags.names(AffectFlag).items()) == list(expected.items())
+
+
+def test_the_flags_the_flag_command_leaves_alone_are_stocks():
+    """tables.c marks these FALSE."""
+    fixed = {family.__name__: [name for name, flag in flags.names(family).items() if not flags.is_settable(flag)]
+             for family in FAMILIES}
+    assert {family: found for family, found in fixed.items() if found} == {
+        "ActFlag": ["npc"],
+        "PlrFlag": [name for name in flags.names(PlrFlag) if name != "permit"],
+        "CommFlag": ["noemote", "noshout", "notell", "nochannels", "snoop_proof"],
+    }
 
 
 def test_wiznet_names_match_the_table(booted_world):

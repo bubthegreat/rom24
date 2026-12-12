@@ -31,8 +31,8 @@ def connect(monkeypatch):
         pc.send = d.send
         d.set_connected(nanny.con_playing)
         pc.prompt = "<P> "
-        pc.comm.set_bit(merc.COMM_PROMPT)
-        pc.comm.rem_bit(merc.COMM_COMPACT)
+        pc.comm |= merc.COMM_PROMPT
+        pc.comm &= ~merc.COMM_COMPACT
         return d
 
     return _connect

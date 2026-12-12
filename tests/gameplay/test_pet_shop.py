@@ -52,8 +52,8 @@ def test_buy_pet_charges_gold_and_creates_charmed_follower(booted_world, discord
     assert pc.pet is not None, "ch.pet was not set"
     assert isinstance(pc.pet, int), "ch.pet must hold an instance id, not an object"
     pet = instance.characters[pc.pet]
-    assert pet.act.is_set(merc.ACT_PET), "cloned pet is missing ACT_PET"
-    assert pet.affected_by.is_set(merc.AFF_CHARM), "cloned pet is missing AFF_CHARM"
+    assert pet.act & merc.ACT_PET, "cloned pet is missing ACT_PET"
+    assert pet.affected_by & merc.AFF_CHARM, "cloned pet is missing AFF_CHARM"
     assert pet.master == pc.instance_id, "pet's master was not set to the buyer"
     assert pet.leader == pc.instance_id, "pet's leader was not set to the buyer"
     assert pet.in_room.vnum == PET_SHOP_ROOM, "pet did not follow into the shop room"
@@ -77,9 +77,7 @@ def test_cannot_buy_a_second_pet(booted_world, discord):
 
 
 def test_buy_pet_sets_comm_bits_not_a_plain_int(booted_world, discord):
-    """``pet.comm = int_or_flags`` used to overwrite the Bit() wrapper with a
-    plain int, so later ``pet.comm.is_set(...)`` calls (do_tell, etc.) would
-    crash. Stock SET_BIT(pet->comm, ...)."""
+    """Stock SET_BIT(pet->comm, ...)."""
     pc = make_pc(name="Petcommer", room_vnum=PET_SHOP_ROOM, level=5)
     pc.gold = 10
     pc.silver = 0
@@ -88,9 +86,9 @@ def test_buy_pet_sets_comm_bits_not_a_plain_int(booted_world, discord):
 
     assert discord.drain() == []
     pet = instance.characters[pc.pet]
-    assert pet.comm.is_set(merc.COMM_NOTELL), "pet.comm lost COMM_NOTELL"
-    assert pet.comm.is_set(merc.COMM_NOSHOUT), "pet.comm lost COMM_NOSHOUT"
-    assert pet.comm.is_set(merc.COMM_NOCHANNELS), "pet.comm lost COMM_NOCHANNELS"
+    assert pet.comm & merc.COMM_NOTELL, "pet.comm lost COMM_NOTELL"
+    assert pet.comm & merc.COMM_NOSHOUT, "pet.comm lost COMM_NOSHOUT"
+    assert pet.comm & merc.COMM_NOCHANNELS, "pet.comm lost COMM_NOCHANNELS"
 
 
 def test_buy_pet_restores_buyer_room_even_if_lookup_raises(booted_world):

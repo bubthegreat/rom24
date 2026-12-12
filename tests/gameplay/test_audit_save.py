@@ -40,6 +40,7 @@ from rom24 import (
     pet_persist,
     world_classes,
 )
+from rom24.flags import PlrFlag
 
 PC_KEY = "__class__/rom24.handler_pc.Pc"
 ITEM_KEY = "__class__/rom24.handler_item.Items"
@@ -384,10 +385,10 @@ def test_an_act_of_zero_reads_back_as_nosummon(booted_world):
     """save.c fwrite_char 214-215 writes Act only when it is not 0, so a
     load keeps load_char_obj's PLR_NOSUMMON (556)."""
     pc = make_pc(name="Auactzero", level=10)
-    pc.act.bits = 0
+    pc.act = PlrFlag(0)
     loaded = _reload(pc)
     try:
-        assert loaded.act.bits == merc.PLR_NOSUMMON
+        assert loaded.act == merc.PLR_NOSUMMON
     finally:
         _gone(loaded)
 
@@ -434,22 +435,22 @@ def test_race_values_are_set_again_at_load(booted_world):
     elf = const.race_table["elf"]
     pc.size = 4
     pc.dam_type = 3
-    pc.form.set_bit(merc.FORM_UNDEAD)
-    pc.parts.rem_bit(merc.PART_HEAD)
-    pc.imm_flags.set_bit(merc.IMM_FIRE)
-    pc.res_flags.set_bit(merc.RES_COLD)
-    pc.vuln_flags.set_bit(merc.VULN_LIGHT)
+    pc.form |= merc.FORM_UNDEAD
+    pc.parts &= ~merc.PART_HEAD
+    pc.imm_flags |= merc.IMM_FIRE
+    pc.res_flags |= merc.RES_COLD
+    pc.vuln_flags |= merc.VULN_LIGHT
     pc.learned.pop("sneak", None)
     pc.learned["hide"] = 0
     loaded = _reload(pc)
     try:
         assert loaded.size == const.pc_race_table["elf"].size
         assert loaded.dam_type == 17
-        assert loaded.form.bits == elf.form
-        assert loaded.parts.bits == elf.parts
-        assert loaded.imm_flags.bits == elf.imm
-        assert loaded.res_flags.bits == elf.res
-        assert loaded.vuln_flags.bits == elf.vuln
+        assert loaded.form == elf.form
+        assert loaded.parts == elf.parts
+        assert loaded.imm_flags == elf.imm
+        assert loaded.res_flags == elf.res
+        assert loaded.vuln_flags == elf.vuln
         assert loaded.learned.get("sneak") == 1
         assert loaded.learned.get("hide") == 1
     finally:
@@ -576,7 +577,7 @@ def test_time_offline_restores_nothing_while_poisoned(booted_world, monkeypatch)
     monkeypatch.setattr(merc, "current_time", 1_000_000)
     pc = make_pc(name="Auregenpois", level=10)
     pc.max_hit, pc.hit = 100, 10
-    pc.affected_by.set_bit(merc.AFF_POISON)
+    pc.affected_by |= merc.AFF_POISON
     _quit_to_disk(pc)
     monkeypatch.setattr(merc, "current_time", 1_000_000 + 8 * 60 * 60)
     loaded = _load("Auregenpois")

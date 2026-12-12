@@ -221,23 +221,24 @@ def _trainer_pair(pc, flag):
     """Two trainers with `flag`. The second arrived last, so stock's people
     loop meets it first and stops there."""
     older = spawn_mob(3020, pc.in_room)
-    older.act.set_bit(flag)
+    older.act |= flag
     newer = spawn_mob(3020, pc.in_room)
-    newer.act.set_bit(flag)
+    newer.act |= flag
     return older, newer
 
 
 def _spy_flag_checks(monkeypatch, mob, flag):
     """Record each time a command asks whether `mob` has `flag`."""
     seen = []
-    real = mob.act.is_set
+    real = mob.act
 
-    def is_set(bits):
-        if bits == flag:
-            seen.append(mob.instance_id)
-        return real(bits)
+    class SpiedAct:
+        def __and__(self, bits):
+            if bits == flag:
+                seen.append(mob.instance_id)
+            return real & bits
 
-    monkeypatch.setattr(mob.act, "is_set", is_set)
+    monkeypatch.setattr(mob, "act", SpiedAct())
     return seen
 
 

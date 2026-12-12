@@ -145,9 +145,9 @@ def do_who(ctx: api.CommandCtx) -> None:
                 "(Incog) " if wch.incog_level >= merc.LEVEL_HERO else "",
                 "(Wizi) " if wch.invis_level >= merc.LEVEL_HERO else "",
                 wch.clan.who_name,
-                "[[AFK]] " if wch.comm.is_set(merc.COMM_AFK) else "",
-                "(KILLER) " if wch.act.is_set(merc.PLR_KILLER) else "",
-                "(THIEF) " if wch.act.is_set(merc.PLR_THIEF) else "",
+                "[[AFK]] " if wch.comm & merc.COMM_AFK else "",
+                "(KILLER) " if wch.act & merc.PLR_KILLER else "",
+                "(THIEF) " if wch.act & merc.PLR_THIEF else "",
                 wch.name,
                 # Stock act_info.c 2071 copies the title as it is.
                 "" if wch.is_npc() else terminal.as_typed(cast("Pc", wch).title),  # Pc: is_npc() on the line (see Living.is_npc)

@@ -89,7 +89,7 @@ def spell_dispel_magic(ctx: api.SpellCtx) -> None:
         ):
             # Stock REMOVE_BIT changes the flag in place; state_checks.REMOVE_BIT
             # only returns a new value.
-            victim.affected_by.rem_bit(merc.AFF_SANCTUARY)
+            victim.affected_by &= ~merc.AFF_SANCTUARY
             handler_game.act(
                 "The white aura around $n's body vanishes.",
                 victim,

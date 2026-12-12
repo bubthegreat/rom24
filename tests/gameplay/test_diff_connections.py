@@ -83,7 +83,7 @@ def test_sockets_in_a_dark_room_hides_a_connection_at_the_password_prompt(new_lo
         assert "Cxdark@" not in out, out
         assert "No one by that name is connected." in out
 
-        imp.act.set_bit(merc.PLR_HOLYLIGHT)
+        imp.act |= merc.PLR_HOLYLIGHT
         out = run(imp, "sockets")
         assert "[  1  2] Cxdark@" in out, out
         assert discord.drain() == []
@@ -96,13 +96,17 @@ def test_sockets_hides_a_character_saved_invisible_until_detect_invis(new_login,
     """handler.c can_see 2463-2465: the saved AFF_INVISIBLE (save.c
     fwrite_char "AfBy") hides the waiting character from an imp without
     AFF_DETECT_INVIS."""
-    waiting = _saved_then_waiting(new_login, "Cxinvis", lambda ch: ch.affected_by.set_bit(merc.AFF_INVISIBLE))
+
+    def hide(ch):
+        ch.affected_by |= merc.AFF_INVISIBLE
+
+    waiting = _saved_then_waiting(new_login, "Cxinvis", hide)
     imp = _imp("Cxinvisimp", LIT_ROOM)
     try:
         out = run(imp, "sockets")
         assert "Cxinvis@" not in out, out
 
-        imp.affected_by.set_bit(merc.AFF_DETECT_INVIS)
+        imp.affected_by |= merc.AFF_DETECT_INVIS
         out = run(imp, "sockets cxinvis")
         assert "[  1  2] Cxinvis@" in out, out
         assert "1 user" in out
@@ -116,7 +120,7 @@ def _sneaker(ch):
     """A level-30 warrior with sneak at 100, saved sneaking."""
     ch.level = 30
     ch.learned["sneak"] = 100
-    ch.affected_by.set_bit(merc.AFF_SNEAK)
+    ch.affected_by |= merc.AFF_SNEAK
 
 
 def test_sockets_rolls_the_sneak_check_on_a_character_saved_sneaking(new_login, monkeypatch, discord):
@@ -141,7 +145,7 @@ def test_sockets_rolls_the_sneak_check_on_a_character_saved_sneaking(new_login, 
         assert high.calls == 1
         assert "[  1  2] Cxsneak@" in out, out
 
-        imp.affected_by.set_bit(merc.AFF_DETECT_HIDDEN)
+        imp.affected_by |= merc.AFF_DETECT_HIDDEN
         out = run(imp, "sockets")
         assert high.calls == 1, "detect hidden: no roll"
         assert "[  1  2] Cxsneak@" in out, out
@@ -248,7 +252,7 @@ def test_sockets_hides_a_character_saved_hidden_until_detect_hidden(new_login, d
     for line in _creation("Cxhide"):
         _type(d, line)
     ch = d.character
-    ch.affected_by.set_bit(merc.AFF_HIDE)
+    ch.affected_by |= merc.AFF_HIDE
     ch.do_quit("")
     waiting = _connect()
     _type(waiting, "Cxhide")
@@ -257,7 +261,7 @@ def test_sockets_hides_a_character_saved_hidden_until_detect_hidden(new_login, d
     try:
         out = run(imp, "sockets")
         assert "Cxhide@" not in out, out
-        imp.affected_by.set_bit(merc.AFF_DETECT_HIDDEN)
+        imp.affected_by |= merc.AFF_DETECT_HIDDEN
         out = run(imp, "sockets")
         assert "[  1  2] Cxhide@" in out, out
         assert discord.drain() == []
@@ -289,7 +293,7 @@ def _edit_pfile(name, change):
 
 
 def _sneaking(ch):
-    ch.affected_by.set_bit(merc.AFF_SNEAK)
+    ch.affected_by |= merc.AFF_SNEAK
 
 
 def test_a_deeply_nested_pfile_leaves_sockets_listing(new_login, discord):

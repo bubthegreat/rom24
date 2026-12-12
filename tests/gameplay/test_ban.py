@@ -335,7 +335,7 @@ def test_old_stub_without_is_permit_key_treated_as_not_permitted(monkeypatch, bo
 
 def test_save_stub_persists_is_permit_from_plr_permit_bit(booted_world):
     pc = make_pc(name="Permitholder")
-    pc.act.set_bit(merc.PLR_PERMIT)
+    pc.act |= merc.PLR_PERMIT
     pc.save_stub()
 
     pathname = os.path.join(settings.PLAYER_DIR, "p", "Permitholder")

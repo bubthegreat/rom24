@@ -6,7 +6,6 @@ from rom24 import fight
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import merc
-from rom24 import state_checks
 from rom24 import instance
 
 
@@ -45,7 +44,7 @@ def spell_earthquake(ctx: api.SpellCtx) -> None:
             continue
         if vch.in_room == ch.in_room:
             if vch != ch and not fight.is_safe_spell(ch, vch, True):
-                if state_checks.IS_AFFECTED(vch, merc.AFF_FLYING):
+                if vch.affected_by & merc.AFF_FLYING:
                     fight.damage(ch, vch, 0, sn, merc.DAM_BASH, True)
                 else:
                     fight.damage(

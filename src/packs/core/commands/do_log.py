@@ -9,7 +9,6 @@ from rom24 import interp
 from rom24 import api
 from rom24 import game_utils
 from rom24 import settings
-from rom24 import state_checks
 
 
 def do_log(ctx: api.CommandCtx) -> None:
@@ -38,11 +37,11 @@ def do_log(ctx: api.CommandCtx) -> None:
         ch.send("Not on NPC's.\n")
         return
     # No level check, gods can log anyone.
-    if victim.act.is_set(merc.PLR_LOG):
-        victim.act.rem_bit(merc.PLR_LOG)
+    if victim.act & merc.PLR_LOG:
+        victim.act &= ~merc.PLR_LOG
         ch.send("LOG removed.\n")
     else:
-        victim.act = state_checks.SET_BIT(victim.act, merc.PLR_LOG)
+        victim.act |= merc.PLR_LOG
         ch.send("LOG set.\n")
     return
 

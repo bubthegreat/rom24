@@ -16,9 +16,9 @@ def do_visible(ctx: api.CommandCtx) -> None:
     ch.affect_strip("invisibility")
     ch.affect_strip("mass invis")
     ch.affect_strip("sneak")
-    ch.affected_by.rem_bit(merc.AFF_HIDE)
-    ch.affected_by.rem_bit(merc.AFF_INVISIBLE)
-    ch.affected_by.rem_bit(merc.AFF_SNEAK)
+    ch.affected_by &= ~merc.AFF_HIDE
+    ch.affected_by &= ~merc.AFF_INVISIBLE
+    ch.affected_by &= ~merc.AFF_SNEAK
     ch.send("Ok.\n")
 
 

@@ -31,10 +31,10 @@ from rom24 import fight, game_utils, merc, state_checks
 def test_one_hit_ac_division_truncates_toward_zero(monkeypatch, booted_world):
     room = _room(merc.ROOM_VNUM_LIMBO)
     attacker = spawn_mob(3068, room, level=10)
-    attacker.act.rem_bit(merc.ACT_WARRIOR)
-    attacker.act.rem_bit(merc.ACT_THIEF)
-    attacker.act.rem_bit(merc.ACT_CLERIC)
-    attacker.act.rem_bit(merc.ACT_MAGE)
+    attacker.act &= ~merc.ACT_WARRIOR
+    attacker.act &= ~merc.ACT_THIEF
+    attacker.act &= ~merc.ACT_CLERIC
+    attacker.act &= ~merc.ACT_MAGE
     attacker.new_format = False
 
     victim = make_pc(name="Targetdummy", room_vnum=merc.ROOM_VNUM_LIMBO, level=10)

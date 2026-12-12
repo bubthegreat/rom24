@@ -1,32 +1,32 @@
 from __future__ import annotations
 
+import enum
 import logging
-from typing import cast
 
 logger = logging.getLogger(__name__)
 
 from rom24 import merc
+from rom24 import flags
 from rom24 import game_utils
-from rom24 import state_checks
-from rom24 import tables
 from rom24 import api
 
 __author__ = "venom"
 
 # Stock reference: flags.c do_flag. Fields, in stock's exact lookup order,
-# each as (field name, victim attribute, flag table, npc_requirement):
+# each as (field name, victim attribute, flag family, npc_requirement,
+# the message for the wrong kind of target):
 #   npc_requirement is True/False to require/forbid IS_NPC, or None for
 #   fields that apply to both mobs and PCs.
-_FIELDS = (
-    ("act", "act", lambda: tables.act_flags, True, "Use plr for PCs.\n"),
-    ("plr", "act", lambda: tables.plr_flags, False, "Use act for NPCs.\n"),
-    ("aff", "affected_by", lambda: tables.affect_flags, None, None),
-    ("immunity", "imm_flags", lambda: tables.imm_flags, None, None),
-    ("resist", "res_flags", lambda: tables.imm_flags, None, None),
-    ("vuln", "vuln_flags", lambda: tables.imm_flags, None, None),
-    ("form", "form", lambda: tables.form_flags, True, "Form can't be set on PCs.\n"),
-    ("parts", "parts", lambda: tables.part_flags, True, "Parts can't be set on PCs.\n"),
-    ("comm", "comm", lambda: tables.comm_flags, False, "Comm can't be set on NPCs.\n"),
+_FIELDS: tuple[tuple[str, str, type[enum.IntFlag], bool | None, str], ...] = (
+    ("act", "act", flags.ActFlag, True, "Use plr for PCs.\n"),
+    ("plr", "act", flags.PlrFlag, False, "Use act for NPCs.\n"),
+    ("aff", "affected_by", flags.AffectFlag, None, ""),
+    ("immunity", "imm_flags", flags.ImmFlag, None, ""),
+    ("resist", "res_flags", flags.ImmFlag, None, ""),
+    ("vuln", "vuln_flags", flags.ImmFlag, None, ""),
+    ("form", "form", flags.FormFlag, True, "Form can't be set on PCs.\n"),
+    ("parts", "parts", flags.PartFlag, True, "Parts can't be set on PCs.\n"),
+    ("comm", "comm", flags.CommFlag, False, "Comm can't be set on NPCs.\n"),
 )
 
 
@@ -81,26 +81,25 @@ def do_flags(ctx: api.CommandCtx) -> None:
     # typed word must be a PREFIX of the field name (so "res" matches
     # "resist", "imm" matches "immunity"), not the other way around.
     selected = None
-    for name, attr, table_fn, npc_required, wrong_target_msg in _FIELDS:
+    for name, attr, family, npc_required, wrong_target_msg in _FIELDS:
         if not name.startswith(arg3):
             continue
         if npc_required is True and not victim.is_npc():
-            ch.send(cast("str", wrong_target_msg))  # each field with an npc requirement names its message
+            ch.send(wrong_target_msg)
             return
         if npc_required is False and victim.is_npc():
-            ch.send(cast("str", wrong_target_msg))  # each field with an npc requirement names its message
+            ch.send(wrong_target_msg)
             return
-        selected = (attr, table_fn())
+        selected = (attr, family)
         break
 
     if selected is None:
         ch.send("That's not an acceptable flag.\n")
         return
 
-    attr_name, flag_table = selected
+    attr_name, family = selected
 
-    flag_obj = getattr(victim, attr_name)
-    old = flag_obj.bits
+    old = int(getattr(victim, attr_name))
     victim.zone = None
 
     new = old if op != "=" else 0
@@ -113,36 +112,36 @@ def do_flags(ctx: api.CommandCtx) -> None:
         remaining, word = game_utils.read_word(remaining)
         if not word:
             break
-        entry = state_checks.prefix_lookup(flag_table, word)
+        entry = flags.lookup(family, word)
         if entry is None:
             ch.send("That flag doesn't exist!\n")
             return
-        marked |= entry.bit
+        marked |= entry
 
-    for entry in flag_table.values():
-        if not entry.settable and (old & entry.bit):
-            new |= entry.bit
+    for entry in flags.names(family).values():
+        if not flags.is_settable(entry) and old & entry:
+            new |= entry
             continue
 
         # Stock flags.c 223-239 still sets a marked npc bit that is not set
         # yet, so `flag char <player> plr + npc` would make a Pc read as an
         # NPC (merc.h 1217: PLR_IS_NPC "Don't EVER set"). The port refuses
         # it; the bit stays as it was (Living.is_npc's invariant).
-        if not entry.settable and attr_name == "act" and entry.bit == merc.ACT_IS_NPC:
+        if attr_name == "act" and entry == merc.ACT_IS_NPC:
             continue
 
-        if marked & entry.bit:
+        if marked & entry:
             if op in ("=", "+"):
-                new |= entry.bit
+                new |= entry
             elif op == "-":
-                new &= ~entry.bit
+                new &= ~entry
             else:
-                if new & entry.bit:
-                    new &= ~entry.bit
+                if new & entry:
+                    new &= ~entry
                 else:
-                    new |= entry.bit
+                    new |= entry
 
-    flag_obj.bits = new
+    setattr(victim, attr_name, family(new))
 
 
 api.register("flag", do_flags, pos=merc.POS_DEAD, level=merc.L4, log=merc.LOG_ALWAYS, show=1)

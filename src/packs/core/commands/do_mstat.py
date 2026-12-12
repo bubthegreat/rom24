@@ -156,9 +156,7 @@ def do_mstat(ctx: api.CommandCtx) -> None:
                 victim.timer,
             )
         )
-    # Stock act_wiz.c 1645-1686: the handler.c *_bit_name helpers. repr() of a Bit
-    # names a player's PLR_ bits from the mob flag table, and uses the
-    # port's own flag names.
+    # Stock act_wiz.c 1645-1686: the handler.c *_bit_name helpers.
     ch.send("Act: %s\n" % merc.act_bit_name(victim.act))
     if victim.comm:
         ch.send("Comm: %s\n" % merc.comm_bit_name(victim.comm))

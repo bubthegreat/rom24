@@ -15,13 +15,13 @@ cannot clear it. The imm_punish, fight_specs and imm_world sweeps type those.
 """
 from helpers import make_pc, run, spawn_mob
 
-from rom24 import merc, tables
+from rom24 import flags, merc
 
 
 def test_plus_npc_on_a_player_changes_nothing(booted_world):
     wizard = make_pc(name="Flagwiz15a", level=merc.L4)
     target = make_pc(name="Flagtgt15a")
-    before = target.act.bits
+    before = target.act
 
     out = run(wizard, "flag char flagtgt15a plr + npc")
 
@@ -29,22 +29,22 @@ def test_plus_npc_on_a_player_changes_nothing(booted_world):
     # (flags.c 242-243 store the bits and return); the refusal prints nothing.
     assert out == ""
     assert target.captured == []
-    assert not target.act.is_set(merc.PLR_IS_NPC)
+    assert not target.act & merc.PLR_IS_NPC
     assert not target.is_npc()
-    assert target.act.bits == before
+    assert target.act == before
 
 
 def test_toggling_npc_on_a_player_changes_nothing(booted_world):
     wizard = make_pc(name="Flagwiz15b", level=merc.L4)
     target = make_pc(name="Flagtgt15b")
-    before = target.act.bits
+    before = target.act
 
     out = run(wizard, "flag char flagtgt15b plr npc")
 
     assert out == ""
     assert target.captured == []
     assert not target.is_npc()
-    assert target.act.bits == before
+    assert target.act == before
 
 
 def test_equals_npc_on_a_player_keeps_only_the_sticky_bits(booted_world):
@@ -52,17 +52,17 @@ def test_equals_npc_on_a_player_keeps_only_the_sticky_bits(booted_world):
     194-195, 217-221), as before. The marked npc bit is not set."""
     wizard = make_pc(name="Flagwiz15c", level=merc.L4)
     target = make_pc(name="Flagtgt15c")
-    before = target.act.bits
+    before = target.act
     sticky = 0
-    for entry in tables.plr_flags.values():
-        if not entry.settable and before & entry.bit:
-            sticky |= entry.bit
+    for entry in flags.names(flags.PlrFlag).values():
+        if not flags.is_settable(entry) and before & entry:
+            sticky |= entry
 
     out = run(wizard, "flag char flagtgt15c plr = npc")
 
     assert out == ""
     assert not target.is_npc()
-    assert target.act.bits == sticky
+    assert target.act == sticky
 
 
 def test_npc_is_refused_but_killer_is_still_set_as_stock_does(booted_world):
@@ -70,11 +70,11 @@ def test_npc_is_refused_but_killer_is_still_set_as_stock_does(booted_world):
     when it is not set yet. Only the npc bit is refused."""
     wizard = make_pc(name="Flagwiz15d", level=merc.L4)
     target = make_pc(name="Flagtgt15d")
-    assert not target.act.is_set(merc.PLR_KILLER)
+    assert not target.act & merc.PLR_KILLER
 
     run(wizard, "flag char flagtgt15d plr + npc killer")
 
-    assert target.act.is_set(merc.PLR_KILLER)
+    assert target.act & merc.PLR_KILLER
     assert not target.is_npc()
 
 
@@ -85,10 +85,10 @@ def test_a_mob_keeps_its_npc_bit(booted_world):
     mob.name = "cityguard15e"
 
     run(wizard, "flag mob cityguard15e act = sentinel")
-    assert mob.act.is_set(merc.ACT_IS_NPC)
-    assert mob.act.is_set(merc.ACT_SENTINEL)
+    assert mob.act & merc.ACT_IS_NPC
+    assert mob.act & merc.ACT_SENTINEL
 
     run(wizard, "flag mob cityguard15e act - npc")
-    assert mob.act.is_set(merc.ACT_IS_NPC)
+    assert mob.act & merc.ACT_IS_NPC
     assert mob.is_npc()
 

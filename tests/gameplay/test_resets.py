@@ -192,14 +192,14 @@ def walker(booted_world, monkeypatch):
         merc.ACT_SENTINEL, merc.ACT_SCAVENGER, merc.ACT_STAY_AREA,
         merc.ACT_OUTDOORS, merc.ACT_INDOORS,
     ):
-        mob.act.rem_bit(bit)
+        mob.act &= ~bit
     spawned = [mob]
     monkeypatch.setattr(instance, "characters", {mob.instance_id: mob})
     monkeypatch.setattr(mob.in_area, "empty", False)
     # The old port rolled randint for these checks; pin it to "yes".
     pin_range(monkeypatch, lambda a, b: a)
     north = room.exit[merc.DIR_NORTH]
-    assert north and north.to_room and not north.exit_info.is_set(merc.EX_CLOSED)
+    assert north and north.to_room and not north.exit_info & merc.EX_CLOSED
     yield SimpleNamespace(
         mob=mob, room=room, north_room=instance.rooms[north.to_room], spawned=spawned
     )
@@ -249,8 +249,8 @@ def test_mob_wanders_through_the_rolled_door(walker, monkeypatch, discord):
 @pytest.mark.parametrize("roll, takes", [(1, False), (0, True)])
 def test_scavenger_uses_number_bits_6(walker, monkeypatch, discord, roll, takes):
     mob = walker.mob
-    mob.act.set_bit(merc.ACT_SENTINEL)
-    mob.act.set_bit(merc.ACT_SCAVENGER)
+    mob.act |= merc.ACT_SENTINEL
+    mob.act |= merc.ACT_SCAVENGER
     loot = spawn_item(3011, walker.room)  # bread: takeable
     loot.cost = 10 ** 9  # the most valuable thing in the room
     bits = _Bits(b6=roll)
@@ -519,7 +519,7 @@ def test_d_reset_sets_last(booted_world, monkeypatch, discord):
     last, _, _ = db.d_reset(_reset("D", 3014, merc.DIR_NORTH, 1), False, 0, None)
 
     assert last is True
-    assert door.exit_info.is_set(merc.EX_CLOSED)
+    assert door.exit_info & merc.EX_CLOSED
     assert discord.drain() == []
 
 

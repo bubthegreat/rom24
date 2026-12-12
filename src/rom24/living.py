@@ -14,13 +14,12 @@ from rom24 import handler_game
 from rom24 import physical
 from rom24 import tables
 from rom24 import affects
-from rom24 import bit
 from rom24 import const
 from rom24 import fight
 from rom24 import game_utils
 from rom24 import immortal
 from rom24 import environment
-from rom24 import state_checks
+from rom24.flags import ActFlag, CommFlag, ImmFlag, PlrFlag
 
 if TYPE_CHECKING:
     import collections
@@ -121,21 +120,21 @@ class Grouping:
         if not ch.is_npc():
             return False
         if not victim.is_npc():
-            return bool(cast("Npc", ch).off_flags.is_set(merc.ASSIST_PLAYERS))  # Npc: is_npc() above (see Living.is_npc)
+            return bool(cast("Npc", ch).off_flags & merc.ASSIST_PLAYERS)  # Npc: is_npc() above (see Living.is_npc)
         if ch.is_affected(merc.AFF_CHARM):
             return False
-        if cast("Npc", ch).off_flags.is_set(merc.ASSIST_ALL):  # Npc: is_npc() above (see Living.is_npc)
+        if cast("Npc", ch).off_flags & merc.ASSIST_ALL:  # Npc: is_npc() above (see Living.is_npc)
             return True
         if ch.group and ch.group == victim.group:
             return True
-        if cast("Npc", ch).off_flags.is_set(merc.ASSIST_VNUM) and cast("Npc", ch).vnum == cast("Npc", victim).vnum:  # Npc: ch and victim, is_npc() above (see Living.is_npc)
+        if cast("Npc", ch).off_flags & merc.ASSIST_VNUM and cast("Npc", ch).vnum == cast("Npc", victim).vnum:  # Npc: ch and victim, is_npc() above (see Living.is_npc)
             return True
-        if cast("Npc", ch).off_flags.is_set(merc.ASSIST_RACE) and ch.race == victim.race:  # Npc: is_npc() above (see Living.is_npc)
+        if cast("Npc", ch).off_flags & merc.ASSIST_RACE and ch.race == victim.race:  # Npc: is_npc() above (see Living.is_npc)
             return True
         if (
-            cast("Npc", ch).off_flags.is_set(merc.ASSIST_ALIGN)  # Npc: is_npc() above (see Living.is_npc)
-            and not ch.act.is_set(merc.ACT_NOALIGN)
-            and not victim.act.is_set(merc.ACT_NOALIGN)
+            cast("Npc", ch).off_flags & merc.ASSIST_ALIGN  # Npc: is_npc() above (see Living.is_npc)
+            and not ch.act & merc.ACT_NOALIGN
+            and not victim.act & merc.ACT_NOALIGN
             and (
                 (ch.is_good() and victim.is_good())
                 or (ch.is_evil() and victim.is_evil())
@@ -170,7 +169,7 @@ class Grouping:
             return True
         if ch.name.lower() == owner.name.lower():
             return True
-        if not owner.is_npc() and owner.act.is_set(merc.PLR_CANLOOT):
+        if not owner.is_npc() and owner.act & merc.PLR_CANLOOT:
             return True
         if ch.is_same_group(owner):
             return True
@@ -190,9 +189,9 @@ class Fight:
     daze: int
     hit: int
     max_hit: int
-    imm_flags: bit.Bit
-    res_flags: bit.Bit
-    vuln_flags: bit.Bit
+    imm_flags: ImmFlag
+    res_flags: ImmFlag
+    vuln_flags: ImmFlag
 
     def __init__(self) -> None:
         super().__init__()
@@ -208,9 +207,9 @@ class Fight:
         self.daze = 0
         self.hit = 20
         self.max_hit = 20
-        self.imm_flags = bit.Bit(flags=tables.imm_flags)
-        self.res_flags = bit.Bit(flags=tables.imm_flags)
-        self.vuln_flags = bit.Bit(flags=tables.imm_flags)
+        self.imm_flags = ImmFlag(0)
+        self.res_flags = ImmFlag(0)
+        self.vuln_flags = ImmFlag(0)
 
     @property
     def fighting(self) -> Living | None:
@@ -240,18 +239,18 @@ class Fight:
             return immune
 
         if dam_type <= 3:
-            if self.imm_flags.is_set(merc.IMM_WEAPON):
+            if self.imm_flags & merc.IMM_WEAPON:
                 defence = merc.IS_IMMUNE
-            elif self.res_flags.is_set(merc.RES_WEAPON):
+            elif self.res_flags & merc.RES_WEAPON:
                 defence = merc.IS_RESISTANT
-            elif self.vuln_flags.is_set(merc.VULN_WEAPON):
+            elif self.vuln_flags & merc.VULN_WEAPON:
                 defence = merc.IS_VULNERABLE
         else:  # magical attack */
-            if self.imm_flags.is_set(merc.IMM_MAGIC):
+            if self.imm_flags & merc.IMM_MAGIC:
                 defence = merc.IS_IMMUNE
-            elif self.res_flags.is_set(merc.RES_MAGIC):
+            elif self.res_flags & merc.RES_MAGIC:
                 defence = merc.IS_RESISTANT
-            elif self.vuln_flags.is_set(merc.VULN_MAGIC):
+            elif self.vuln_flags & merc.VULN_MAGIC:
                 defence = merc.IS_VULNERABLE
 
         bit = {
@@ -281,11 +280,11 @@ class Fight:
         # Stock handler.c check_immune 308-325: the IS_VULNERABLE `else`
         # belongs to the vuln branch. It sat on the outer chain, so a
         # character with no flag for the type was IS_VULNERABLE to it.
-        if self.imm_flags.is_set(bit):
+        if self.imm_flags & bit:
             immune = merc.IS_IMMUNE
-        elif self.res_flags.is_set(bit) and immune != merc.IS_IMMUNE:
+        elif self.res_flags & bit and immune != merc.IS_IMMUNE:
             immune = merc.IS_RESISTANT
-        elif self.vuln_flags.is_set(bit):
+        elif self.vuln_flags & bit:
             if immune == merc.IS_IMMUNE:
                 immune = merc.IS_RESISTANT
             elif immune == merc.IS_RESISTANT:
@@ -304,12 +303,12 @@ class Communication:
     # 0 at first; then a character (do_tell, do_give, do_buy) or None
     # (do_invis, extract_char).
     reply: Living | int | None
-    comm: bit.Bit
+    comm: CommFlag
 
     def __init__(self) -> None:
         super().__init__()
         self.reply = 0
-        self.comm = bit.Bit(merc.COMM_COMBINE | merc.COMM_PROMPT, tables.comm_flags)
+        self.comm = CommFlag(merc.COMM_COMBINE | merc.COMM_PROMPT)
 
 
 class Living(
@@ -328,7 +327,7 @@ class Living(
     id: int
     version: int
     level: int
-    act: bit.Bit
+    act: ActFlag | PlrFlag  # a mob's, or a player's
     _race: str
     _guild: str | None
     sex: int
@@ -413,7 +412,7 @@ class Living(
         self.id = 0
         self.version = 5
         self.level = 0
-        self.act = bit.Bit(merc.PLR_NOSUMMON, [tables.act_flags, tables.plr_flags])
+        self.act = PlrFlag(merc.PLR_NOSUMMON)
         self._race = "human"
         self._guild = None
         self.sex = 0
@@ -522,14 +521,14 @@ class Living(
           or by from_json from a saved Npc.
         - Pc.__init__ clears the bit (`self.is_pc = True`).
         - nanny.PfileView rejects a pfile whose act holds the bit.
-        - The "npc" flag is not settable (act_flags.json, plr_flags.json),
+        - The "npc" flag is not settable (flags.is_settable),
           so do_flags never clears it from an Npc.
         - do_flags never sets it on a Pc. Stock do_flag (flags.c 223-239)
           sets an unset bit that is not settable, so stock's
           `flag char <player> plr + npc` gives a Pc the bit; the port
           refuses that one bit (wave 7 Task 15).
         """
-        return self.act.is_set(merc.ACT_IS_NPC)
+        return self.act & merc.ACT_IS_NPC
 
     def is_old_mob(self) -> bool:
         """Stock handler.c is_old_mob 342-349: FALSE with no pIndexData (a
@@ -543,14 +542,14 @@ class Living(
 
     @property
     def is_pc(self) -> bool:
-        return not self.act.is_set(merc.ACT_IS_NPC)
+        return not self.act & merc.ACT_IS_NPC
 
     @is_pc.setter
     def is_pc(self, val: bool) -> None:
         if val is True:
-            self.act.rem_bit(merc.ACT_IS_NPC)
+            self.act &= ~merc.ACT_IS_NPC
         elif val is False:
-            self.act.set_bit(merc.ACT_IS_NPC)
+            self.act |= merc.ACT_IS_NPC
         else:
             raise ValueError(
                 f"Invalid bit set for is_pc: {val}.  Values can only be true or false."
@@ -569,7 +568,7 @@ class Living(
         return self.position > merc.POS_SLEEPING
 
     def check_blind(self) -> bool:
-        if not self.is_npc() and self.act.is_set(merc.PLR_HOLYLIGHT):
+        if not self.is_npc() and self.act & merc.PLR_HOLYLIGHT:
             return True
 
         if self.is_affected(merc.AFF_BLIND):
@@ -798,7 +797,7 @@ class Living(
             return False
         if self.trust < victim.incog_level and self.in_room != victim.in_room:
             return False
-        if (not self.is_npc() and self.act.is_set(merc.PLR_HOLYLIGHT)) or (
+        if (not self.is_npc() and self.act & merc.PLR_HOLYLIGHT) or (
             self.is_npc() and self.is_immortal()
         ):
             return True
@@ -836,7 +835,7 @@ class Living(
 
     # * True if char can see obj.
     def can_see_item(self, item: Items | int | None) -> bool:
-        if not self.is_npc() and self.act.is_set(merc.PLR_HOLYLIGHT):
+        if not self.is_npc() and self.act & merc.PLR_HOLYLIGHT:
             return True
         if type(item) == int:
             item = instance.items.get(item, None)
@@ -871,22 +870,22 @@ class Living(
             logger.error("No room found for room_id: %s", room_id)
             return False
         if (
-            state_checks.IS_SET(room.room_flags, merc.ROOM_IMP_ONLY)
+            room.room_flags & merc.ROOM_IMP_ONLY
             and self.trust < merc.MAX_LEVEL
         ):
             return False
         if (
-            state_checks.IS_SET(room.room_flags, merc.ROOM_GODS_ONLY)
+            room.room_flags & merc.ROOM_GODS_ONLY
             and not self.is_immortal()
         ):
             return False
         if (
-            state_checks.IS_SET(room.room_flags, merc.ROOM_HEROES_ONLY)
+            room.room_flags & merc.ROOM_HEROES_ONLY
             and not self.is_immortal()
         ):
             return False
         if (
-            state_checks.IS_SET(room.room_flags, merc.ROOM_NEWBIES_ONLY)
+            room.room_flags & merc.ROOM_NEWBIES_ONLY
             and self.level > 5
             and not self.is_immortal()
         ):
@@ -1129,35 +1128,35 @@ class Living(
                 skill = 40 + 2 * self.level
             elif sn == "sneak" or sn == "hide":
                 skill = self.level * 2 + 20
-            elif (sn == "dodge" and cast("Npc", self).off_flags.is_set(merc.OFF_DODGE)) or (  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
-                sn == "parry" and cast("Npc", self).off_flags.is_set(merc.OFF_PARRY)  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+            elif (sn == "dodge" and cast("Npc", self).off_flags & merc.OFF_DODGE) or (  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+                sn == "parry" and cast("Npc", self).off_flags & merc.OFF_PARRY  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
             ):
                 skill = self.level * 2
             elif sn == "shield block":
                 skill = 10 + 2 * self.level
             elif sn == "second attack" and (
-                self.act.is_set(merc.ACT_WARRIOR) or self.act.is_set(merc.ACT_THIEF)
+                self.act & merc.ACT_WARRIOR or self.act & merc.ACT_THIEF
             ):
                 skill = 10 + 3 * self.level
-            elif sn == "third attack" and self.act.is_set(merc.ACT_WARRIOR):
+            elif sn == "third attack" and self.act & merc.ACT_WARRIOR:
                 skill = 4 * self.level - 40
             elif sn == "hand to hand":
                 skill = 40 + 2 * self.level
-            elif sn == "trip" and cast("Npc", self).off_flags.is_set(merc.OFF_TRIP):  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+            elif sn == "trip" and cast("Npc", self).off_flags & merc.OFF_TRIP:  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 skill = 10 + 3 * self.level
-            elif sn == "bash" and cast("Npc", self).off_flags.is_set(merc.OFF_BASH):  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+            elif sn == "bash" and cast("Npc", self).off_flags & merc.OFF_BASH:  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 skill = 10 + 3 * self.level
             elif sn == "disarm" and (
-                cast("Npc", self).off_flags.is_set(merc.OFF_DISARM)  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
-                or self.act.is_set(merc.ACT_WARRIOR)
-                or self.act.is_set(merc.ACT_THIEF)
+                cast("Npc", self).off_flags & merc.OFF_DISARM  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+                or self.act & merc.ACT_WARRIOR
+                or self.act & merc.ACT_THIEF
             ):
                 skill = 20 + 3 * self.level
-            elif sn == "berserk" and cast("Npc", self).off_flags.is_set(merc.OFF_BERSERK):  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+            elif sn == "berserk" and cast("Npc", self).off_flags & merc.OFF_BERSERK:  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 skill = 3 * self.level
             elif sn == "kick":
                 skill = 10 + 3 * self.level
-            elif sn == "backstab" and self.act.is_set(merc.ACT_THIEF):
+            elif sn == "backstab" and self.act & merc.ACT_THIEF:
                 skill = 20 + 2 * self.level
             elif sn == "rescue":
                 skill = 40 + self.level

@@ -9,10 +9,7 @@ from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 
-from rom24 import state_checks
-
 if TYPE_CHECKING:
-    from rom24.bit import Bit
     from rom24.handler_game import HELP_DATA, SOCIAL_DATA
     from rom24.miniboa.telnet import TelnetClient
 
@@ -1002,7 +999,7 @@ def affect_loc_name(location: int) -> str:
 
 
 # Return ascii name of an affect bit vector.
-def affect_bit_name(vector: int | Bit) -> str:
+def affect_bit_name(vector: int) -> str:
     buf = ""
     if vector & AFF_BLIND:
         buf += " blind"
@@ -1062,7 +1059,7 @@ def affect_bit_name(vector: int | Bit) -> str:
 
 
 # Return ascii name of extra flags vector.
-def extra_bit_name(extra_flags: int | Bit) -> str:
+def extra_bit_name(extra_flags: int) -> str:
     buf = ""
     if extra_flags & ITEM_GLOW:
         buf += " glow"
@@ -1110,10 +1107,10 @@ def extra_bit_name(extra_flags: int | Bit) -> str:
 
 
 # return ascii name of an act vector
-def act_bit_name(act_flags: int | Bit) -> str:
+def act_bit_name(act_flags: int) -> str:
     buf = ""
 
-    if state_checks.IS_SET(act_flags, ACT_IS_NPC):
+    if act_flags & ACT_IS_NPC:
         buf += " npc"
         if act_flags & ACT_SENTINEL:
             buf += " sentinel"
@@ -1186,7 +1183,7 @@ def act_bit_name(act_flags: int | Bit) -> str:
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def comm_bit_name(comm_flags: int | Bit) -> str:
+def comm_bit_name(comm_flags: int) -> str:
     buf = ""
     if comm_flags & COMM_QUIET:
         buf += " quiet"
@@ -1223,7 +1220,7 @@ def comm_bit_name(comm_flags: int | Bit) -> str:
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def imm_bit_name(imm_flags: int | Bit) -> str:
+def imm_bit_name(imm_flags: int) -> str:
     buf = ""
     if imm_flags & IMM_SUMMON:
         buf += " summon"
@@ -1272,7 +1269,7 @@ def imm_bit_name(imm_flags: int | Bit) -> str:
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def wear_bit_name(wear_flags: int | Bit) -> str:
+def wear_bit_name(wear_flags: int) -> str:
     buf = ""
     if wear_flags & ITEM_TAKE:
         buf += " take"
@@ -1311,7 +1308,7 @@ def wear_bit_name(wear_flags: int | Bit) -> str:
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def form_bit_name(form_flags: int | Bit) -> str:
+def form_bit_name(form_flags: int) -> str:
     buf = ""
     if form_flags & FORM_POISON:
         buf += " poison"
@@ -1368,7 +1365,7 @@ def form_bit_name(form_flags: int | Bit) -> str:
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def part_bit_name(part_flags: int | Bit) -> str:
+def part_bit_name(part_flags: int) -> str:
     buf = ""
     if part_flags & PART_HEAD:
         buf += " head"
@@ -1415,7 +1412,7 @@ def part_bit_name(part_flags: int | Bit) -> str:
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def weapon_bit_name(weapon_flags: int | Bit) -> str:
+def weapon_bit_name(weapon_flags: int) -> str:
     buf = ""
     if weapon_flags & WEAPON_FLAMING:
         buf += " flaming"
@@ -1436,7 +1433,7 @@ def weapon_bit_name(weapon_flags: int | Bit) -> str:
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def cont_bit_name(cont_flags: int | Bit) -> str:
+def cont_bit_name(cont_flags: int) -> str:
     buf = ""
     if cont_flags & CONT_CLOSEABLE:
         buf += " closable"
@@ -1449,7 +1446,7 @@ def cont_bit_name(cont_flags: int | Bit) -> str:
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def off_bit_name(off_flags: int | Bit) -> str:
+def off_bit_name(off_flags: int) -> str:
     buf = ""
     if off_flags & OFF_AREA_ATTACK:
         buf += " area attack"

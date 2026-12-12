@@ -51,16 +51,3 @@ def test_letter_codes_present_and_correct():
         assert getattr(merc, letter) == (1 << i), "%s should be 1<<%d" % (letter, i)
     for j, name in enumerate(EXTENDED):
         assert getattr(merc, name) == (1 << (26 + j)), "%s should be 1<<%d" % (name, 26 + j)
-
-
-def test_flag_tables_cover_all_merc_constants(booted_world):
-    missing = []
-    for prefixes, get_table in GROUPS:
-        table = get_table()
-        table_bits = {entry.bit for entry in table.values()}
-        for name, val in _merc_constants(prefixes).items():
-            if val not in table_bits:
-                missing.append((name, val, prefixes[0], sorted(table_bits)))
-    assert not missing, "flag table(s) missing/incorrect bits:\n" + "\n".join(
-        "  %s=%d not in %s table (has %s)" % (n, v, p, bits) for n, v, p, bits in missing
-    )

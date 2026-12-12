@@ -33,8 +33,8 @@ def do_freeze(ctx: api.CommandCtx) -> None:
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    if victim.act.is_set(merc.PLR_FREEZE):
-        victim.act.rem_bit(merc.PLR_FREEZE)
+    if victim.act & merc.PLR_FREEZE:
+        victim.act &= ~merc.PLR_FREEZE
         victim.send("You can play again.\n")
         ch.send("FREEZE removed.\n")
         handler_game.wiznet(
@@ -46,9 +46,7 @@ def do_freeze(ctx: api.CommandCtx) -> None:
             0,
         )
     else:
-        # Stock SET_BIT sets the flag in place; the port's returns a new
-        # value, so set the Bit itself.
-        victim.act.set_bit(merc.PLR_FREEZE)
+        victim.act |= merc.PLR_FREEZE
         victim.send("You can't do ANYthing!\n")
         ch.send("FREEZE set.\n")
         handler_game.wiznet(

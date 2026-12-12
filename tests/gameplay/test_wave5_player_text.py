@@ -262,7 +262,7 @@ def force_line(w):
 
 def order_line(w):
     w.mort.master = w.imp.instance_id
-    w.mort.affected_by.set_bit(merc.AFF_CHARM)
+    w.mort.affected_by |= merc.AFF_CHARM
     return _mort_hears(w, "order wiremort say " + TEXT), "Wireimp orders you to 'say %s'.\r\n" % TEXT
 
 

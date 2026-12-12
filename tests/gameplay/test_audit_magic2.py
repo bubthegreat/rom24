@@ -318,7 +318,7 @@ def _msg_refresh(monkeypatch):
 
 def _msg_slow(monkeypatch):
     c = _pc("Mcaster")
-    c.affected_by.set_bit(merc.AFF_SLOW)
+    c.affected_by |= merc.AFF_SLOW
     _clear(c)
     _cast("slow", 20, c, c)
     return [c], {c: ["You can't move any slower!\n"]}

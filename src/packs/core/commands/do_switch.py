@@ -1,6 +1,4 @@
 from __future__ import annotations
-
-import copy
 import logging
 from typing import TYPE_CHECKING, cast
 
@@ -79,9 +77,7 @@ def do_switch(ctx: api.CommandCtx) -> None:
     # change communications to match
     if cast("Pc | Npc", ch).prompt:  # Pc | Npc: every Living is a Pc or an Npc (the only two subclasses), and both declare prompt
         cast("Npc", victim).prompt = cast("Pc | Npc", ch).prompt  # Npc: the is_npc() test above returned for a player (see Living.is_npc); Pc | Npc: as above
-    # Stock copies the bits (act_wiz.c 2241); a shared Bit would let the
-    # switched body's channel toggles change the player's own flags.
-    victim.comm = copy.copy(ch.comm)
+    victim.comm = ch.comm  # act_wiz.c 2241
     victim.lines = ch.lines
     victim.send("Ok.\n")
     return

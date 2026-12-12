@@ -17,7 +17,7 @@ def do_gtell(ctx: api.CommandCtx) -> None:
     if not argument:
         ch.send("Tell your group what?\n")
         return
-    if ch.comm.is_set(merc.COMM_NOTELL):
+    if ch.comm & merc.COMM_NOTELL:
         ch.send("Your message didn't get through!\n")
         return
     # Stock act_comm.c do_gtell: only the TO_VICT loop over is_same_group.

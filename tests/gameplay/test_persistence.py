@@ -90,14 +90,14 @@ def test_load_repairs_none_bit_fields(booted_world):
         assert loaded.act is not None, "act stayed None after load"
         assert loaded.comm is not None, "comm stayed None after load"
         # Each repaired field is a real, working (empty) bit field.
-        assert loaded.affected_by.is_set(merc.AFF_SNEAK) == 0
-        assert loaded.act.is_set(merc.PLR_KILLER) == 0
-        assert loaded.comm.is_set(merc.COMM_QUIET) == 0
+        assert (loaded.affected_by & merc.AFF_SNEAK) == 0
+        assert (loaded.act & merc.PLR_KILLER) == 0
+        assert (loaded.comm & merc.COMM_QUIET) == 0
         # Task 10 brief item 6: the repaired act/comm must carry living.py's
         # defaults (Living.__init__), not an all-zero bit field.
-        assert loaded.act.is_set(merc.PLR_NOSUMMON), "repaired act lost PLR_NOSUMMON default"
-        assert loaded.comm.is_set(merc.COMM_COMBINE), "repaired comm lost COMM_COMBINE default"
-        assert loaded.comm.is_set(merc.COMM_PROMPT), "repaired comm lost COMM_PROMPT default"
+        assert loaded.act & merc.PLR_NOSUMMON, "repaired act lost PLR_NOSUMMON default"
+        assert loaded.comm & merc.COMM_COMBINE, "repaired comm lost COMM_COMBINE default"
+        assert loaded.comm & merc.COMM_PROMPT, "repaired comm lost COMM_PROMPT default"
     finally:
         settings.PLAYER_DIR = orig_dir
 

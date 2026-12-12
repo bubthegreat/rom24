@@ -141,8 +141,8 @@ def _play(d, pc):
     pc.send = d.send
     d.set_connected(nanny.con_playing)
     pc.prompt = "<P> "
-    pc.comm.set_bit(merc.COMM_PROMPT)
-    pc.comm.rem_bit(merc.COMM_COMPACT)
+    pc.comm |= merc.COMM_PROMPT
+    pc.comm &= ~merc.COMM_COMPACT
     return d
 
 
@@ -814,10 +814,10 @@ def test_ga_only_with_comm_telnet_ga(net, quiet_pulses, discord):
         assert _line(net, peer, d, "say plain") == "You say 'plain'\n\n<P> "
 
         _line(net, peer, d, "flag char Netga comm telnet_ga")
-        assert imm.comm.is_set(merc.COMM_TELNET_GA)
+        assert imm.comm & merc.COMM_TELNET_GA
         assert _line(net, peer, d, "say ahead") == "You say 'ahead'\n\n<P> " + GA
 
-        imm.comm.rem_bit(merc.COMM_PROMPT)
+        imm.comm &= ~merc.COMM_PROMPT
         assert _line(net, peer, d, "say bare") == "You say 'bare'\n\n" + GA
         assert discord.drain() == []
     finally:

@@ -58,7 +58,7 @@ def test_dispel_magic_removes_invisibility(booted_world, discord, monkeypatch):
     victim = spawn_mob(MOB_VNUM, caster.in_room, level=20)
     victim.affect_add(_invis_affect())
     assert victim.is_affected(merc.AFF_INVISIBLE)
-    caster.affected_by.set_bit(merc.AFF_DETECT_INVIS)  # so caster can target it
+    caster.affected_by |= merc.AFF_DETECT_INVIS  # so caster can target it
     try:
         # Isolate targeting from any other "cityguard guard" left in the
         # shared school room by other tests.

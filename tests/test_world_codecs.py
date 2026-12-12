@@ -6,7 +6,7 @@ outer_decoder=None)``. instance.to_json and instance.from_json pass
 themselves in as the outer codec. Before wave 7 Task 10 each default was
 json.JSONEncoder.default or json.JSONDecoder.decode, taken unbound, so a
 call with no codec raised TypeError ("missing 1 required positional
-argument"). Task 8 fixed the same fault in Bit (tests/test_bit_codec.py),
+argument"). Task 8 fixed the same fault in Bit (since deleted),
 and Task 9 in the character classes (tests/test_character_codecs.py). With
 no codec, each class now uses the instance codec. No stock counterpart:
 stock writes a pfile as text (save.c fwrite_obj), and saves no rooms or

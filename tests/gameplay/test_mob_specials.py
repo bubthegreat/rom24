@@ -29,7 +29,7 @@ def test_freshly_created_mob_act_bits_match_its_template(limbo):
     already equal its template's -- this guards that staying true."""
     template = instance.npc_templates[MOB_VNUM]
     mob = spawn_mob(MOB_VNUM, limbo)
-    assert mob.act.bits == template.act.bits
+    assert mob.act == template.act
 
 
 def test_janitor_picks_up_trash(limbo):
@@ -64,8 +64,8 @@ def test_mage_casts_at_its_opponent(limbo, monkeypatch):
 def test_scavenger_picks_up_a_valuable_item(limbo, monkeypatch, discord):
     scavenger = spawn_mob(MOB_VNUM, limbo)
     scavenger.spec_fun = None
-    scavenger.act.set_bit(merc.ACT_SCAVENGER)
-    scavenger.act.set_bit(merc.ACT_SENTINEL)  # stay put after scavenging
+    scavenger.act |= merc.ACT_SCAVENGER
+    scavenger.act |= merc.ACT_SENTINEL  # stay put after scavenging
     loot = spawn_item(TRASH_VNUM, limbo)
     loot.cost = 50
     monkeypatch.setattr(limbo.in_area, "empty", False)

@@ -1361,7 +1361,7 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
         # Money's value[0] and value[1] are its silver and gold (numbers).
         ch.silver += cast(int, item.value[0])
         ch.gold += cast(int, item.value[1])
-        if ch.act.is_set(merc.PLR_AUTOSPLIT):
+        if ch.act & merc.PLR_AUTOSPLIT:
             # AUTOSPLIT code
             members = len(
                 [
@@ -1664,7 +1664,7 @@ def format_item_to_char(item: Items, ch: Living, fShort: bool) -> str:
         if item.description:
             buf += terminal.as_typed(item.description)
     # PLR_OMNI is ACT_GAIN's bit: a player's only.
-    if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
+    if not ch.is_npc() and ch.act & merc.PLR_OMNI:
         buf += "(%d)" % item.instance_id
     return buf
 

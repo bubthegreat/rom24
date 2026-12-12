@@ -75,7 +75,7 @@ def test_check_assist_rolls_number_bits_1_for_an_assisting_mob(room, trace, monk
     pc = make_pc(name="Brawler", room_vnum=ROOM, level=20)
     attacker = spawn_mob(MOB_VNUM, room, level=10)
     helper = spawn_mob(MOB_VNUM, room, level=10)
-    helper.off_flags.set_bit(merc.ASSIST_ALL)
+    helper.off_flags |= merc.ASSIST_ALL
     attacker.fighting, pc.fighting = pc, attacker
     try:
         stock_rng.srandom(2)
@@ -91,8 +91,8 @@ def test_aggr_update_rolls_number_bits_1_for_an_aggressor(room, trace, monkeypat
     monkeypatch.setattr(room.in_area, "empty", False)
     pc = make_pc(name="Wanderer", room_vnum=ROOM, level=10)
     mob = spawn_mob(MOB_VNUM, room, level=10)
-    mob.act.set_bit(merc.ACT_AGGRESSIVE)
-    mob.act.rem_bit(merc.ACT_WIMPY)
+    mob.act |= merc.ACT_AGGRESSIVE
+    mob.act &= ~merc.ACT_WIMPY
     try:
         # Only these two in char_list for the update. The patch is undone
         # before the cleanup, so the player is extracted from the real

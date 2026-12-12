@@ -22,9 +22,9 @@ if TYPE_CHECKING:
 def spec_troll_member(ch: Npc) -> bool:
     if (
         not ch.is_awake()
-        or state_checks.IS_AFFECTED(ch, merc.AFF_CALM)
+        or ch.affected_by & merc.AFF_CALM
         or ch.in_room is None
-        or state_checks.IS_AFFECTED(ch, merc.AFF_CHARM)
+        or ch.affected_by & merc.AFF_CHARM
         or ch.fighting is not None
     ):
         return False
@@ -75,9 +75,9 @@ def spec_troll_member(ch: Npc) -> bool:
 def spec_ogre_member(ch: Npc) -> bool:
     if (
         not ch.is_awake()
-        or state_checks.IS_AFFECTED(ch, merc.AFF_CALM)
+        or ch.affected_by & merc.AFF_CALM
         or not ch.in_room
-        or state_checks.IS_AFFECTED(ch, merc.AFF_CHARM)
+        or ch.affected_by & merc.AFF_CHARM
         or ch.fighting
     ):
         return False
@@ -123,9 +123,9 @@ def spec_ogre_member(ch: Npc) -> bool:
 def spec_patrolman(ch: Npc) -> bool:
     if (
         not ch.is_awake()
-        or state_checks.IS_AFFECTED(ch, merc.AFF_CALM)
+        or ch.affected_by & merc.AFF_CALM
         or not ch.in_room
-        or state_checks.IS_AFFECTED(ch, merc.AFF_CHARM)
+        or ch.affected_by & merc.AFF_CHARM
         or ch.fighting
     ):
         return False
@@ -604,12 +604,12 @@ def spec_executioner(ch: Npc) -> bool:
     victim = None
     for vch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a mob in no room raises AttributeError here, as before: stock spec_executioner (special.c 732) walks the NULL in_room's people
         vch = instance.characters[vch_id]
-        if not vch.is_npc() and vch.act.is_set(merc.PLR_KILLER) and ch.can_see(vch):
+        if not vch.is_npc() and vch.act & merc.PLR_KILLER and ch.can_see(vch):
             victim = vch
             crime = "KILLER"
             break
 
-        if not vch.is_npc() and vch.act.is_set(merc.PLR_THIEF) and ch.can_see(vch):
+        if not vch.is_npc() and vch.act & merc.PLR_THIEF and ch.can_see(vch):
             victim = vch
             crime = "THIEF"
             break
@@ -617,7 +617,7 @@ def spec_executioner(ch: Npc) -> bool:
     if victim is None:
         return False
 
-    ch.comm.rem_bit(merc.COMM_NOSHOUT)
+    ch.comm &= ~merc.COMM_NOSHOUT
     ch.do_yell(
         "%s is a %s!  PROTECT THE INNOCENT!  MORE BLOOOOD!!!" % (victim.name, crime)
     )
@@ -654,12 +654,12 @@ def spec_guard(ch: Npc) -> bool:
     victim = None
     for vch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a mob in no room raises AttributeError here, as before: stock spec_guard (special.c 806) walks the NULL in_room's people
         vch = instance.characters[vch_id]
-        if not vch.is_npc() and vch.act.is_set(merc.PLR_KILLER) and ch.can_see(vch):
+        if not vch.is_npc() and vch.act & merc.PLR_KILLER and ch.can_see(vch):
             victim = vch
             crime = "KILLER"
             break
 
-        if not vch.is_npc() and vch.act.is_set(merc.PLR_THIEF) and ch.can_see(vch):
+        if not vch.is_npc() and vch.act & merc.PLR_THIEF and ch.can_see(vch):
             crime = "THIEF"
             victim = vch
             break
@@ -670,7 +670,7 @@ def spec_guard(ch: Npc) -> bool:
 
     if victim:
         buf = "%s is a %s!  PROTECT THE INNOCENT!!  BANZAI!!" % (victim.name, crime)
-        ch.comm.rem_bit(merc.COMM_NOSHOUT)
+        ch.comm &= ~merc.COMM_NOSHOUT
         ch.do_yell(buf)
         fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
         return True

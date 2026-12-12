@@ -213,7 +213,7 @@ def test_a_denied_character_is_told_and_closed(new_login, discord):
     d = new_login
     try:
         _to(d, _creation("Denyme"))
-        d.character.act.set_bit(merc.PLR_DENY)
+        d.character.act |= merc.PLR_DENY
         _type(d, "quit")
         d = _connect()
         assert _type(d, "Denyme") == "You are denied access.\n"

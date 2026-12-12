@@ -13,7 +13,7 @@ from rom24 import api
 def do_emote(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    if not ch.is_npc() and ch.comm.is_set(merc.COMM_NOEMOTE):
+    if not ch.is_npc() and ch.comm & merc.COMM_NOEMOTE:
         ch.send("You can't show your emotions.\n")
         return
     if not argument:

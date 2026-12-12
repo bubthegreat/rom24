@@ -25,13 +25,13 @@ def test_flag_plr_equals_sets_flag_without_crashing(booted_world):
     target = make_pc(name="Flagtarget5a")
     wizard = make_pc(name="Flagwizard5a", level=merc.L4)
 
-    before = target.act.bits
-    assert not target.act.is_set(merc.PLR_HOLYLIGHT)
+    before = target.act
+    assert not target.act & merc.PLR_HOLYLIGHT
 
     out = run(wizard, "flag char flagtarget5a plr = holylight")
 
-    assert target.act.is_set(merc.PLR_HOLYLIGHT), out
-    assert target.act.bits == before | merc.PLR_HOLYLIGHT
+    assert target.act & merc.PLR_HOLYLIGHT, out
+    assert target.act == before | merc.PLR_HOLYLIGHT
 
 
 def test_flag_mob_resist_abbreviation_adds(booted_world):
@@ -44,11 +44,11 @@ def test_flag_mob_resist_abbreviation_adds(booted_world):
     # leftover mob from an earlier test instead of this one.
     mob.name = "cityguard5b"
 
-    assert not mob.res_flags.is_set(merc.IMM_FIRE)
+    assert not mob.res_flags & merc.IMM_FIRE
 
     out = run(wizard, "flag mob cityguard5b res + fire")
 
-    assert mob.res_flags.is_set(merc.IMM_FIRE), out
+    assert mob.res_flags & merc.IMM_FIRE, out
 
 
 def test_flag_act_equals_does_not_crash_with_existing_flags(booted_world):
@@ -62,12 +62,12 @@ def test_flag_act_equals_does_not_crash_with_existing_flags(booted_world):
     mob.name = "cityguard5d"
 
     run(wizard, "flag mob cityguard5d act + sentinel")
-    assert mob.act.is_set(merc.ACT_SENTINEL)
+    assert mob.act & merc.ACT_SENTINEL
 
     out = run(wizard, "flag mob cityguard5d act = aggressive")
 
-    assert mob.act.is_set(merc.ACT_AGGRESSIVE), out
-    assert not mob.act.is_set(merc.ACT_SENTINEL), out
+    assert mob.act & merc.ACT_AGGRESSIVE, out
+    assert not mob.act & merc.ACT_SENTINEL, out
 
 
 def test_flag_act_on_a_pc_is_refused_with_stock_message(booted_world):
@@ -75,12 +75,12 @@ def test_flag_act_on_a_pc_is_refused_with_stock_message(booted_world):
     "Use plr for PCs.\\n" (flags.c ~105) and never touches the flags."""
     wizard = make_pc(name="Flagwizard10a", level=merc.L4)
     target = make_pc(name="Flagtarget10a")
-    before = target.act.bits
+    before = target.act
 
     out = run(wizard, "flag char flagtarget10a act + sentinel")
 
     assert "Use plr for PCs." in out, out
-    assert target.act.bits == before
+    assert target.act == before
 
 
 def test_flag_plr_on_an_npc_is_refused_with_stock_message(booted_world):
@@ -89,12 +89,12 @@ def test_flag_plr_on_an_npc_is_refused_with_stock_message(booted_world):
     wizard = make_pc(name="Flagwizard10b", level=merc.L4)
     mob = spawn_mob(3068, wizard.in_room)
     mob.name = "cityguard10b"
-    before = mob.act.bits
+    before = mob.act
 
     out = run(wizard, "flag mob cityguard10b plr + holylight")
 
     assert "Use act for NPCs." in out, out
-    assert mob.act.bits == before
+    assert mob.act == before
 
 
 def test_flag_form_on_a_pc_is_refused_with_stock_message(booted_world):
@@ -133,12 +133,12 @@ def test_flag_unknown_flag_name_aborts_with_stock_message(booted_world):
     with "That flag doesn't exist!\\n", changing nothing."""
     wizard = make_pc(name="Flagwizard10f", level=merc.L4)
     target = make_pc(name="Flagtarget10f")
-    before = target.act.bits
+    before = target.act
 
     out = run(wizard, "flag char flagtarget10f plr + nosuchflagexists")
 
     assert "That flag doesn't exist!" in out, out
-    assert target.act.bits == before
+    assert target.act == before
 
 
 def test_flag_bare_toggle_flips_the_named_flag(booted_world):
@@ -149,13 +149,13 @@ def test_flag_bare_toggle_flips_the_named_flag(booted_world):
     guard keeps it set), so toggling it back off is not a valid probe."""
     wizard = make_pc(name="Flagwizard10g", level=merc.L4)
     target = make_pc(name="Flagtarget10g")
-    assert not target.act.is_set(merc.PLR_PERMIT)
+    assert not target.act & merc.PLR_PERMIT
 
     run(wizard, "flag char flagtarget10g plr permit")
-    assert target.act.is_set(merc.PLR_PERMIT)
+    assert target.act & merc.PLR_PERMIT
 
     run(wizard, "flag char flagtarget10g plr permit")
-    assert not target.act.is_set(merc.PLR_PERMIT)
+    assert not target.act & merc.PLR_PERMIT
 
 
 def test_flag_mob_immunity_abbreviation_removes(booted_world):
@@ -165,9 +165,38 @@ def test_flag_mob_immunity_abbreviation_removes(booted_world):
     mob = spawn_mob(3068, wizard.in_room)
     mob.name = "cityguard5c"
 
-    mob.imm_flags.set_bit(merc.IMM_POISON)
-    assert mob.imm_flags.is_set(merc.IMM_POISON)
+    mob.imm_flags |= merc.IMM_POISON
+    assert mob.imm_flags & merc.IMM_POISON
 
     out = run(wizard, "flag mob cityguard5c imm - poison")
 
-    assert not mob.imm_flags.is_set(merc.IMM_POISON), out
+    assert not mob.imm_flags & merc.IMM_POISON, out
+
+
+def test_flag_does_not_know_the_omni_flag(booted_world):
+    """Omni is the port's own flag (the omni command toggles it), and stock's
+    plr_flags has no such name."""
+    target = make_pc(name="Flagtarget5omni")
+    wizard = make_pc(name="Flagwizard5omni", level=merc.L4)
+    before = target.act
+
+    out = run(wizard, "flag char flagtarget5omni plr + omni")
+
+    assert "That flag doesn't exist!" in out
+    assert target.act == before
+
+
+def test_changing_a_mobs_flags_leaves_its_template_and_its_kin_alone(booted_world):
+    from rom24 import instance
+
+    wizard = make_pc(name="Flagwizard5kin", level=merc.L4)
+    mob, kin = (spawn_mob(3020, wizard.in_room) for _ in range(2))
+    template = instance.npc_templates[3020]
+    before = int(template.affected_by)
+    try:
+        kin.affected_by |= merc.AFF_PLAGUE
+        assert not mob.affected_by & merc.AFF_PLAGUE
+        assert template.affected_by == before
+    finally:
+        mob.extract(True)
+        kin.extract(True)

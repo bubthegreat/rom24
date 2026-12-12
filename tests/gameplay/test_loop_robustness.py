@@ -67,8 +67,8 @@ def _give_pet(pc, pet=None):
     the room before the owner arrives and pass it in as ``pet``."""
     if pet is None:
         pet = spawn_mob(PET_VNUM, pc.in_room)
-    pet.act.set_bit(merc.ACT_PET)
-    pet.affected_by.set_bit(merc.AFF_CHARM)
+    pet.act |= merc.ACT_PET
+    pet.affected_by |= merc.AFF_CHARM
     handler_ch.add_follower(pet, pc)
     pet.leader = pc.instance_id
     pc.pet = pet.instance_id
@@ -92,7 +92,7 @@ def test_check_assist_survives_an_assister_killing_a_pet_owner_mid_loop(
     victim = make_pc(name="Assistvictim", room_vnum=room, level=10)
     _give_pet(victim, pet)
     helper = spawn_mob(PET_VNUM, _room(room), level=10)
-    helper.off_flags.set_bit(merc.ASSIST_ALL)
+    helper.off_flags |= merc.ASSIST_ALL
     attacker = spawn_mob(PET_VNUM, _room(room), level=10)
 
     assert list(attacker.in_room.people) == [
@@ -210,7 +210,7 @@ def test_mob_hit_area_attack_survives_a_victim_dying_mid_loop(booted_world, monk
     _give_pet(side_target, pet)
     main_target = make_pc(name="Areamain", room_vnum=room, level=10)
     brute = spawn_mob(PET_VNUM, _room(room), level=30)
-    brute.off_flags.set_bit(merc.OFF_AREA_ATTACK)
+    brute.off_flags |= merc.OFF_AREA_ATTACK
     main_target.fighting = brute
     side_target.fighting = brute
     brute.fighting = main_target

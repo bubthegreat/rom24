@@ -75,7 +75,7 @@ def _stock(pc):
         merc.AFF_DETECT_MAGIC,
         merc.AFF_DETECT_INVIS,
     ):
-        pc.affected_by.set_bit(aff)
+        pc.affected_by |= aff
     for vnum in (3022, 3032, 3000):  # a long sword, a bag, a beer
         spawn_item(vnum, pc)
     money = spawn_item(3032, pc)

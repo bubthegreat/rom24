@@ -42,14 +42,14 @@ def do_follow(ctx: api.CommandCtx) -> None:
         return
     if (
         not victim.is_npc()
-        and victim.act.is_set(merc.PLR_NOFOLLOW)
+        and victim.act & merc.PLR_NOFOLLOW
         and not ch.is_immortal()
     ):
         handler_game.act(
             "$N doesn't seem to want any followers.\n", ch, None, victim, merc.TO_CHAR
         )
         return
-    ch.act.rem_bit(merc.PLR_NOFOLLOW)
+    ch.act &= ~merc.PLR_NOFOLLOW
     if ch.master:
         handler_ch.stop_follower(ch)
     handler_ch.add_follower(ch, victim)

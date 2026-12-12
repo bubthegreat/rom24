@@ -24,7 +24,7 @@ def do_berserk(ctx: api.CommandCtx) -> None:
     chance = ch.get_skill("berserk")
     if (
         chance == 0
-        or (ch.is_npc() and not cast("Npc", ch).off_flags.is_set(merc.OFF_BERSERK))  # Npc: is_npc() on the line (see Living.is_npc)
+        or (ch.is_npc() and not cast("Npc", ch).off_flags & merc.OFF_BERSERK)  # Npc: is_npc() on the line (see Living.is_npc)
         or (
             not ch.is_npc()
             and ch.level < const.skill_table["berserk"].skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before

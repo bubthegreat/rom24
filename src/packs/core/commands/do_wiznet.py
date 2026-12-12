@@ -15,29 +15,29 @@ def do_wiznet(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
-        if state_checks.IS_SET(ch.wiznet, merc.WIZ_ON):
+        if ch.wiznet & merc.WIZ_ON:
             ch.send("Signing off of Wiznet.\n")
-            ch.wiznet = state_checks.REMOVE_BIT(ch.wiznet, merc.WIZ_ON)
+            ch.wiznet &= ~merc.WIZ_ON
         else:
             ch.send("Welcome to Wiznet!\n")
-            ch.wiznet = state_checks.SET_BIT(ch.wiznet, merc.WIZ_ON)
+            ch.wiznet |= merc.WIZ_ON
         return
 
     if "on".startswith(argument.lower()):
         ch.send("Welcome to Wiznet!\n")
-        ch.wiznet = state_checks.SET_BIT(ch.wiznet, merc.WIZ_ON)
+        ch.wiznet |= merc.WIZ_ON
         return
     if "off".startswith(argument.lower()):
         ch.send("Signing off of Wiznet.\n")
-        ch.wiznet = state_checks.REMOVE_BIT(ch.wiznet, merc.WIZ_ON)
+        ch.wiznet &= ~merc.WIZ_ON
         return
     buf = ""
     # show wiznet status
     if "status".startswith(argument.lower()):
-        if not state_checks.IS_SET(ch.wiznet, merc.WIZ_ON):
+        if not ch.wiznet & merc.WIZ_ON:
             buf += "off "
         for name, flag in const.wiznet_table.items():
-            if state_checks.IS_SET(ch.wiznet, flag.bit):
+            if ch.wiznet & flag.bit:
                 buf += name + " "
         # Stock act_wiz.c 90-101: send once, after the whole table.
         ch.send("Wiznet status:\n%s\n" % buf)
@@ -54,13 +54,13 @@ def do_wiznet(ctx: api.CommandCtx) -> None:
     if not flag or ch.trust < flag.level:
         ch.send("No such option.\n")
         return
-    if state_checks.IS_SET(ch.wiznet, flag.bit):
+    if ch.wiznet & flag.bit:
         ch.send("You will no longer see %s on wiznet.\n" % flag.name)
-        ch.wiznet = state_checks.REMOVE_BIT(ch.wiznet, flag.bit)
+        ch.wiznet &= ~flag.bit
         return
     else:
         ch.send("You will now see %s on wiznet.\n" % flag.name)
-        ch.wiznet = state_checks.SET_BIT(ch.wiznet, flag.bit)
+        ch.wiznet |= flag.bit
         return
 
 

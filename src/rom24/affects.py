@@ -5,14 +5,12 @@ import logging
 from typing import TYPE_CHECKING, Any, Self
 
 logger = logging.getLogger(__name__)
-
-from rom24 import bit
 from rom24 import const
 from rom24 import handler_game
 from rom24 import merc
-from rom24 import tables
 from rom24 import instance
 from rom24 import game_utils
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -27,14 +25,14 @@ depth = 0
 
 class Affects:
     affected: list[handler_game.AFFECT_DATA]
-    affected_by: bit.Bit
+    affected_by: AffectFlag
 
     # Affects is mixed into Living only (living.py), so the methods that
     # read a character's other parts take a Living.
     def __init__(self, **kwargs: object) -> None:
         super().__init__()
         self.affected = []
-        self.affected_by = bit.Bit(flags=tables.affect_flags)
+        self.affected_by = AffectFlag(0)
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 
@@ -72,11 +70,11 @@ class Affects:
     def is_affected(self, aff: const.skill_type | str | int) -> bool | int:
         if isinstance(aff, const.skill_type):
             aff = aff.name
-        if type(aff) == str:
+        if isinstance(aff, str):
             return (
                 True if [paf for paf in self.affected if paf.type == aff][:1] else False
             )
-        return self.affected_by.is_set(aff)
+        return self.affected_by & aff
 
     def affect_add(self: Living, paf: handler_game.AFFECT_DATA) -> None:
         paf_new = handler_game.AFFECT_DATA()
@@ -125,13 +123,13 @@ class Affects:
         for paf in self.affected:
             if paf.where == where and paf.bitvector == vector:
                 if where == merc.TO_AFFECTS:
-                    self.affected_by.set_bit(vector)
+                    self.affected_by |= vector
                 elif where == merc.TO_IMMUNE:
-                    self.imm_flags.set_bit(vector)
+                    self.imm_flags |= vector
                 elif where == merc.TO_RESIST:
-                    self.res_flags.set_bit(vector)
+                    self.res_flags |= vector
                 elif where == merc.TO_VULN:
-                    self.vuln_flags.set_bit(vector)
+                    self.vuln_flags |= vector
                 return
 
         for item_id in self.inventory[:]:
@@ -141,26 +139,26 @@ class Affects:
             for paf in item.affected:
                 if paf.where == where and paf.bitvector == vector:
                     if where == merc.TO_AFFECTS:
-                        self.affected_by.set_bit(vector)
+                        self.affected_by |= vector
                     elif where == merc.TO_IMMUNE:
-                        self.imm_flags.set_bit(vector)
+                        self.imm_flags |= vector
                     elif where == merc.TO_RESIST:
-                        self.res_flags.set_bit(vector)
+                        self.res_flags |= vector
                     elif where == merc.TO_VULN:
-                        self.vuln_flags.set_bit(vector)
+                        self.vuln_flags |= vector
                     return
             if item.enchanted:
                 continue
             for paf in instance.item_templates[item.vnum].affected:
                 if paf.where == where and paf.bitvector == vector:
                     if where == merc.TO_AFFECTS:
-                        self.affected_by.set_bit(vector)
+                        self.affected_by |= vector
                     elif where == merc.TO_IMMUNE:
-                        self.imm_flags.set_bit(vector)
+                        self.imm_flags |= vector
                     elif where == merc.TO_RESIST:
-                        self.res_flags.set_bit(vector)
+                        self.res_flags |= vector
                     elif where == merc.TO_VULN:
-                        self.vuln_flags.set_bit(vector)
+                        self.vuln_flags |= vector
                     return
 
     # * Apply or remove an affect to a character.
@@ -168,22 +166,22 @@ class Affects:
         mod = paf.modifier
         if fAdd:
             if paf.where == merc.TO_AFFECTS:
-                self.affected_by.set_bit(paf.bitvector)
+                self.affected_by |= paf.bitvector
             elif paf.where == merc.TO_IMMUNE:
-                self.imm_flags.set_bit(paf.bitvector)
+                self.imm_flags |= paf.bitvector
             elif paf.where == merc.TO_RESIST:
-                self.res_flags.set_bit(paf.bitvector)
+                self.res_flags |= paf.bitvector
             elif paf.where == merc.TO_VULN:
-                self.vuln_flags.set_bit(paf.bitvector)
+                self.vuln_flags |= paf.bitvector
         else:
             if paf.where == merc.TO_AFFECTS:
-                self.affected_by.rem_bit(paf.bitvector)
+                self.affected_by &= ~paf.bitvector
             elif paf.where == merc.TO_IMMUNE:
-                self.imm_flags.rem_bit(paf.bitvector)
+                self.imm_flags &= ~paf.bitvector
             elif paf.where == merc.TO_RESIST:
-                self.res_flags.rem_bit(paf.bitvector)
+                self.res_flags &= ~paf.bitvector
             elif paf.where == merc.TO_VULN:
-                self.vuln_flags.rem_bit(paf.bitvector)
+                self.vuln_flags &= ~paf.bitvector
             mod = 0 - mod
 
         if paf.location == merc.APPLY_NONE:

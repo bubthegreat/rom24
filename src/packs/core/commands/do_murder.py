@@ -22,7 +22,7 @@ def do_murder(ctx: api.CommandCtx) -> None:
         ch.send("Murder whom?\n")
         return
 
-    if ch.is_affected(merc.AFF_CHARM) or (ch.is_npc() and ch.act.is_set(merc.ACT_PET)):
+    if ch.is_affected(merc.AFF_CHARM) or (ch.is_npc() and ch.act & merc.ACT_PET):
         return
     victim = ch.get_char_room(arg)
     if victim is None:

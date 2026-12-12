@@ -21,14 +21,14 @@ def test_closed_door_blocks_movement(booted_world):
     pc = make_pc(name="Doortester", room_vnum=3001)
     room = pc.in_room
     pexit = room.exit[merc.DIR_SOUTH]
-    pexit.exit_info.set_bit(merc.EX_CLOSED)
+    pexit.exit_info |= merc.EX_CLOSED
     try:
         before = pc.in_room.instance_id
         out = run(pc, "south")
         assert pc.in_room.instance_id == before, "moved through a closed door"
         assert "closed" in out.lower(), "no 'closed' message: %r" % out
     finally:
-        pexit.exit_info.rem_bit(merc.EX_CLOSED)
+        pexit.exit_info &= ~merc.EX_CLOSED
 
 
 def test_flee_moves_pc_stops_fighting_and_loses_exp(booted_world, discord, monkeypatch, tmp_path):

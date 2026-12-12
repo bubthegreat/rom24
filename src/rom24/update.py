@@ -302,7 +302,7 @@ def npc_update() -> None:
             prog_triggers.fire_random(cast("Npc", npc))  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
 
             # Mobs in areas with no players stay idle (ROM: area->empty).
-            if npc.in_area.empty and not npc.act.is_set(merc.ACT_UPDATE_ALWAYS):  # ty: ignore[missing-union-attribute] a character in a room is in an area (each room's holder is its area); a None raises AttributeError, as before
+            if npc.in_area.empty and not npc.act & merc.ACT_UPDATE_ALWAYS:  # ty: ignore[missing-union-attribute] a character in a room is in an area (each room's holder is its area); a None raises AttributeError, as before
                 continue
 
             # Examine call for special procedure */
@@ -327,7 +327,7 @@ def npc_update() -> None:
             # Stock update.c 412-414: `ch->in_room->contents != NULL`, so an
             # empty floor draws no number_bits(6).
             if (
-                npc.act.is_set(merc.ACT_SCAVENGER)
+                npc.act & merc.ACT_SCAVENGER
                 and npc.in_room.items
                 and game_utils.number_bits(6) == 0
             ):
@@ -351,30 +351,24 @@ def npc_update() -> None:
 
             # Wander */
             if (
-                not npc.act.is_set(merc.ACT_SENTINEL)
+                not npc.act & merc.ACT_SENTINEL
                 and game_utils.number_bits(3) == 0
                 and (door := game_utils.number_bits(5)) <= 5
                 and (pexit := npc.in_room.exit[door])
                 and pexit.to_room
-                and not pexit.exit_info.is_set(merc.EX_CLOSED)
-                and not state_checks.IS_SET(
-                    instance.rooms[pexit.to_room].room_flags, merc.ROOM_NO_MOB
-                )
+                and not pexit.exit_info & merc.EX_CLOSED
+                and not instance.rooms[pexit.to_room].room_flags & merc.ROOM_NO_MOB
                 and (
-                    not npc.act.is_set(merc.ACT_STAY_AREA)
+                    not npc.act & merc.ACT_STAY_AREA
                     or instance.rooms[pexit.to_room].area == npc.in_room.area
                 )
                 and (
-                    not npc.act.is_set(merc.ACT_OUTDOORS)
-                    or not state_checks.IS_SET(
-                        instance.rooms[pexit.to_room].room_flags, merc.ROOM_INDOORS
-                    )
+                    not npc.act & merc.ACT_OUTDOORS
+                    or not instance.rooms[pexit.to_room].room_flags & merc.ROOM_INDOORS
                 )
                 and (
-                    not npc.act.is_set(merc.ACT_INDOORS)
-                    or state_checks.IS_SET(
-                        instance.rooms[pexit.to_room].room_flags, merc.ROOM_INDOORS
-                    )
+                    not npc.act & merc.ACT_INDOORS
+                    or instance.rooms[pexit.to_room].room_flags & merc.ROOM_INDOORS
                 )
             ):
                 handler_ch.move_char(npc, door, False)
@@ -630,7 +624,7 @@ def char_update() -> None:
                 ch.send("You writhe in agony from the plague.\n")
                 af = next((a for a in ch.affected if a.type == "plague"), None)
                 if not af:
-                    ch.affected_by.rem_bit(merc.AFF_PLAGUE)
+                    ch.affected_by &= ~merc.AFF_PLAGUE
                     continue
                 if af.level == 1:
                     continue
@@ -882,13 +876,13 @@ def aggr_update() -> None:
                 if (
                     ch is None  # extracted by an earlier kill in this loop
                     or not ch.is_npc()
-                    or not ch.act.is_set(merc.ACT_AGGRESSIVE)
-                    or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_SAFE)  # ty: ignore[missing-union-attribute] a character on the char list is in a room; a None raises AttributeError, as before
+                    or not ch.act & merc.ACT_AGGRESSIVE
+                    or ch.in_room.room_flags & merc.ROOM_SAFE  # ty: ignore[missing-union-attribute] a character on the char list is in a room; a None raises AttributeError, as before
                     or ch.is_affected(merc.AFF_CALM)
                     or ch.fighting is not None
                     or ch.is_affected(merc.AFF_CHARM)
                     or not ch.is_awake()
-                    or (ch.act.is_set(merc.ACT_WIMPY) and wch.is_awake())
+                    or (ch.act & merc.ACT_WIMPY and wch.is_awake())
                     or not ch.can_see(wch)
                     or game_utils.number_bits(1) == 0  # update.c 1037
                 ):
@@ -906,7 +900,7 @@ def aggr_update() -> None:
                         not vch.is_npc()
                         and vch.level < merc.LEVEL_IMMORTAL
                         and ch.level >= vch.level - 5
-                        and (not ch.act.is_set(merc.ACT_WIMPY) or not vch.is_awake())
+                        and (not ch.act & merc.ACT_WIMPY or not vch.is_awake())
                         and ch.can_see(vch)
                     ):
                         if game_utils.number_range(0, count) == 0:

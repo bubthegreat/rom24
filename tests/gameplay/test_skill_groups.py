@@ -110,7 +110,7 @@ def test_tabledump_writes_null_spell_fun_as_null(booted_world, tmp_path):
 def _trainee(name):
     pc = make_pc(name=name, guild="warrior")
     trainer = spawn_mob(3020, pc.in_room)
-    trainer.act.set_bit(merc.ACT_GAIN)
+    trainer.act |= merc.ACT_GAIN
     pc.train = 50
     pc.practice = 20
     return pc
@@ -157,19 +157,19 @@ def test_gain_uses_the_first_trainer_in_the_room(booted_world, discord):
     assert not [
         i for i in room.people
         if instance.characters[i].is_npc()
-        and instance.characters[i].act.is_set(merc.ACT_GAIN)
+        and instance.characters[i].act & merc.ACT_GAIN
     ]
     # char_to_room prepends: the hidden trainer arrives last, so it is the
     # first one in the people list.
     seen = spawn_mob(3020, room)
-    seen.act.set_bit(merc.ACT_GAIN)
+    seen.act |= merc.ACT_GAIN
     hidden = spawn_mob(3020, room)
-    hidden.act.set_bit(merc.ACT_GAIN)
-    hidden.affected_by.set_bit(merc.AFF_INVISIBLE)
+    hidden.act |= merc.ACT_GAIN
+    hidden.affected_by |= merc.AFF_INVISIBLE
     trainers = [
         i for i in room.people
         if instance.characters[i].is_npc()
-        and instance.characters[i].act.is_set(merc.ACT_GAIN)
+        and instance.characters[i].act & merc.ACT_GAIN
     ]
     assert trainers == [hidden.instance_id, seen.instance_id]
 

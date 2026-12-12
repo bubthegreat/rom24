@@ -22,7 +22,7 @@ def lone_mob(booted_world, monkeypatch):
         return True  # "handled": skip the rest of this mob's tick
 
     mob.spec_fun = spec_record
-    mob.act.rem_bit(merc.ACT_UPDATE_ALWAYS)
+    mob.act &= ~merc.ACT_UPDATE_ALWAYS
     monkeypatch.setattr(instance, "characters", {mob.instance_id: mob})
     return mob, ran
 
@@ -48,7 +48,7 @@ def test_mob_in_empty_area_stays_idle(lone_mob, monkeypatch):
 def test_update_always_mob_acts_in_empty_area(lone_mob, monkeypatch):
     mob, ran = lone_mob
     monkeypatch.setattr(mob.in_area, "empty", True)
-    mob.act.set_bit(merc.ACT_UPDATE_ALWAYS)
+    mob.act |= merc.ACT_UPDATE_ALWAYS
 
     update.npc_update()
 

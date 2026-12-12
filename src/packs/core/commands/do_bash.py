@@ -21,7 +21,7 @@ def do_bash(ctx: api.CommandCtx) -> None:
     chance = ctx.skill("bash")
     if (
         chance == 0
-        or (ch.is_npc() and not cast("Npc", ch).off_flags.is_set(api.OFF_BASH))  # Npc: is_npc() on the line (see Living.is_npc)
+        or (ch.is_npc() and not cast("Npc", ch).off_flags & api.OFF_BASH)  # Npc: is_npc() on the line (see Living.is_npc)
         or (not ch.is_npc() and ch.level < ctx.skill_level("bash"))
     ):
         ctx.send("Bashing? What's that?")
@@ -66,9 +66,9 @@ def do_bash(ctx: api.CommandCtx) -> None:
     # GET_AC can be negative (good armor); c_div matches stock's truncating `/`.
     chance -= game_utils.c_div(ctx.engine.state_checks.GET_AC(victim, api.AC_BASH), 25)
     # speed
-    if (ch.is_npc() and cast("Npc", ch).off_flags.is_set(api.OFF_FAST)) or ch.is_affected(api.AFF_HASTE):  # Npc: is_npc() on the line (see Living.is_npc)
+    if (ch.is_npc() and cast("Npc", ch).off_flags & api.OFF_FAST) or ch.is_affected(api.AFF_HASTE):  # Npc: is_npc() on the line (see Living.is_npc)
         chance += 10
-    if (victim.is_npc() and cast("Npc", victim).off_flags.is_set(api.OFF_FAST)) or victim.is_affected(api.AFF_HASTE):  # Npc: is_npc() on the line (see Living.is_npc)
+    if (victim.is_npc() and cast("Npc", victim).off_flags & api.OFF_FAST) or victim.is_affected(api.AFF_HASTE):  # Npc: is_npc() on the line (see Living.is_npc)
         chance -= 30
     # level
     chance += ch.level - victim.level

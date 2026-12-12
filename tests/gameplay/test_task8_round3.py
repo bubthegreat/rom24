@@ -83,7 +83,7 @@ def _death_cry(monkeypatch, victim, bits):
 
 def test_death_cry_case_one_mob_falls_through_to_guts(monkeypatch, booted_world):
     mob = spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_LIMBO), level=10)
-    assert mob.parts.is_set(merc.PART_GUTS)
+    assert mob.parts & merc.PART_GUTS
     left = []
     try:
         out, left = _death_cry(monkeypatch, mob, 1)
@@ -111,7 +111,7 @@ def test_death_cry_case_one_player_splatters_blood(monkeypatch, booted_world):
 def test_death_cry_puts_a_non_food_part_in_the_room(monkeypatch, booted_world):
     """Case 3: the severed head (OBJ_VNUM_SEVERED_HEAD) is ITEM_TRASH."""
     mob = spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_LIMBO), level=10)
-    assert mob.parts.is_set(merc.PART_HEAD)
+    assert mob.parts & merc.PART_HEAD
     left = []
     try:
         out, left = _death_cry(monkeypatch, mob, 3)

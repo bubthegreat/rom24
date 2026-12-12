@@ -20,13 +20,13 @@ if TYPE_CHECKING:
 def do_tell(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    if ch.comm.is_set(merc.COMM_NOTELL) or ch.comm.is_set(merc.COMM_DEAF):
+    if ch.comm & merc.COMM_NOTELL or ch.comm & merc.COMM_DEAF:
         ch.send("Your message didn't get through.\n")
         return
-    if ch.comm.is_set(merc.COMM_QUIET):
+    if ch.comm & merc.COMM_QUIET:
         ch.send("You must turn off quiet mode first.\n")
         return
-    if ch.comm.is_set(merc.COMM_DEAF):
+    if ch.comm & merc.COMM_DEAF:
         ch.send("You must turn off deaf mode first.\n")
         return
     argument, arg = game_utils.read_word(argument)
@@ -61,13 +61,13 @@ def do_tell(ctx: api.CommandCtx) -> None:
         return
 
     if (
-        victim.comm.is_set(merc.COMM_QUIET)
-        or state_checks.IS_SET(victim.comm, merc.COMM_DEAF)
+        victim.comm & merc.COMM_QUIET
+        or victim.comm & merc.COMM_DEAF
     ) and not state_checks.IS_IMMORTAL(ch):
         handler_game.act("$E is not receiving tells.", ch, None, victim, merc.TO_CHAR)  # stock act_comm.c 872 passes 0 (NULL)
         return
 
-    if victim.comm.is_set(merc.COMM_AFK):
+    if victim.comm & merc.COMM_AFK:
         if victim.is_npc():
             handler_game.act(
                 "$E is AFK, and not receiving tells.", ch, None, victim, merc.TO_CHAR

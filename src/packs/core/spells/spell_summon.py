@@ -7,7 +7,6 @@ from rom24 import const
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
-from rom24 import state_checks
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -38,18 +37,18 @@ def spell_summon(ctx: api.SpellCtx) -> None:
         not victim
         or victim == ch
         or victim.in_room == None
-        or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_SAFE)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_summon (magic.c 4321) reads the NULL in_room's room_flags
-        or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_SAFE)
-        or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_PRIVATE)
-        or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_SOLITARY)
-        or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_NO_RECALL)
-        or (victim.is_npc() and victim.act.is_set(merc.ACT_AGGRESSIVE))
+        or ch.in_room.room_flags & merc.ROOM_SAFE  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_summon (magic.c 4321) reads the NULL in_room's room_flags
+        or victim.in_room.room_flags & merc.ROOM_SAFE
+        or victim.in_room.room_flags & merc.ROOM_PRIVATE
+        or victim.in_room.room_flags & merc.ROOM_SOLITARY
+        or victim.in_room.room_flags & merc.ROOM_NO_RECALL
+        or (victim.is_npc() and victim.act & merc.ACT_AGGRESSIVE)
         or victim.level >= level + 3
         or (not victim.is_npc() and victim.level >= merc.LEVEL_IMMORTAL)
         or victim.fighting is not None
-        or (victim.is_npc() and victim.imm_flags.is_set(merc.IMM_SUMMON))
+        or (victim.is_npc() and victim.imm_flags & merc.IMM_SUMMON)
         or (victim.is_npc() and cast("Npc", victim).pShop is not None)  # Npc: is_npc() on the line (see Living.is_npc)
-        or (not victim.is_npc() and victim.act.is_set(merc.PLR_NOSUMMON))
+        or (not victim.is_npc() and victim.act & merc.PLR_NOSUMMON)
         or (
             victim.is_npc() and handler_magic.saves_spell(level, victim, merc.DAM_OTHER)
         )

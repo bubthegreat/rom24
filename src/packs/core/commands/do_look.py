@@ -9,7 +9,6 @@ from rom24 import merc
 from rom24 import game_utils
 from rom24 import handler_ch
 from rom24 import handler_game
-from rom24 import state_checks
 from rom24 import interp
 from rom24 import api
 from rom24 import const
@@ -52,7 +51,7 @@ def _show_container(ch: Living, item: Items) -> bool:
         or item_type == merc.ITEM_CORPSE_NPC
         or item_type == merc.ITEM_CORPSE_PC
     ):
-        if state_checks.IS_SET(cast("int", item.value[1]), merc.CONT_CLOSED):  # a container or a corpse (item types tested above): value[1] is its flags, a number
+        if cast("int", item.value[1]) & merc.CONT_CLOSED:  # a container or a corpse (item types tested above): value[1] is its flags, a number
             ch.send("It is closed.\n")
             return True
         handler_game.act("$p holds:", ch, item, None, merc.TO_CHAR)
@@ -85,7 +84,7 @@ def do_look(ctx: api.CommandCtx) -> None:
     room = ch.in_room
     if (
         not ch.is_npc()
-        and not ch.act.is_set(merc.PLR_HOLYLIGHT)
+        and not ch.act & merc.PLR_HOLYLIGHT
         and ch.in_room.is_dark()  # ty: ignore[missing-union-attribute] a looker in no room raises AttributeError here, as before: stock do_look (act_info.c 1013) hands room_is_dark the NULL in_room, which it dereferences (handler.c 2356)
     ):
         ch.send("It is pitch black ... \n")
@@ -99,19 +98,19 @@ def do_look(ctx: api.CommandCtx) -> None:
         # 'look' or 'look auto'
         ch.send(room.name)  # ty: ignore[missing-union-attribute] a looker in no room raises AttributeError here, as before: stock do_look (act_info.c 1028) reads the NULL in_room's name
         # Stock 1030-1034: " [Room %d]" for an immortal NPC or holylight.
-        if ch.is_immortal() and (ch.is_npc() or ch.act.is_set(merc.PLR_HOLYLIGHT)):
+        if ch.is_immortal() and (ch.is_npc() or ch.act & merc.PLR_HOLYLIGHT):
             ch.send(" [[Room %d]]" % cast("Room", room).vnum)  # Room: room is ch.in_room, whose name the send above read (it raises AttributeError for None)
         # Port-only immortal omni mode: the room's instance id. PLR_OMNI
         # is ACT_GAIN's bit, so read it only on a player, as stock reads
         # every PLR_ bit (`!IS_NPC(ch) && IS_SET(ch->act, ...)`).
-        if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
+        if not ch.is_npc() and ch.act & merc.PLR_OMNI:
             ch.send(" Room[[{room.instance_id}]]".format(room=room))
         ch.send("\n")
         # Stock 1038-1043: "  " and the description, which ends in its own
         # newline (db.c fread_string keeps it).
-        if not arg1 or (not ch.is_npc() and not ch.comm.is_set(merc.COMM_BRIEF)):
+        if not arg1 or (not ch.is_npc() and not ch.comm & merc.COMM_BRIEF):
             ch.send("  " + cast("Room", room).description)  # Room: room is ch.in_room, whose name the send above read (it raises AttributeError for None)
-        if not ch.is_npc() and ch.act.is_set(merc.PLR_AUTOEXIT):
+        if not ch.is_npc() and ch.act & merc.PLR_AUTOEXIT:
             ch.send("\n")
             ch.do_exits("auto")
         handler_ch.show_list_to_char(cast("Room", room).items, ch, False, False)  # Room: room is ch.in_room, whose name the send above read (it raises AttributeError for None)
@@ -207,9 +206,9 @@ def do_look(ctx: api.CommandCtx) -> None:
         ch.send("Nothing special there.\n")
     # Stock 1224-1226: no door line when the keyword starts with a space.
     if pexit.keyword and pexit.keyword[0] != " ":
-        if pexit.exit_info.is_set(merc.EX_CLOSED):
+        if pexit.exit_info & merc.EX_CLOSED:
             handler_game.act("The $d is closed.", ch, None, pexit.keyword, merc.TO_CHAR)
-        elif pexit.exit_info.is_set(merc.EX_ISDOOR):
+        elif pexit.exit_info & merc.EX_ISDOOR:
             handler_game.act("The $d is open.", ch, None, pexit.keyword, merc.TO_CHAR)
     return
 

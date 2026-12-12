@@ -10,7 +10,6 @@ from rom24 import interp
 from rom24 import fight
 from rom24 import game_utils
 from rom24 import handler_game
-from rom24 import state_checks
 from rom24 import api
 
 if TYPE_CHECKING:
@@ -34,7 +33,7 @@ def do_deny(ctx: api.CommandCtx) -> None:
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    victim.act = state_checks.SET_BIT(victim.act, merc.PLR_DENY)
+    victim.act |= merc.PLR_DENY
     victim.send("You are denied access!\n")
     handler_game.wiznet(
         "$N denies access to %s" % victim.name,

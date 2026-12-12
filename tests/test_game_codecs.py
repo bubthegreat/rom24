@@ -6,7 +6,7 @@ instance.from_json pass themselves in as the outer codec. Before wave 7 Task 12
 each default was json.JSONEncoder.default or json.JSONDecoder.decode, taken
 unbound, so a call with no codec raised TypeError ("missing 1 required
 positional argument"). Tasks 8, 9 and 10 fixed the same fault in Bit, the
-character classes and the world classes (tests/test_bit_codec.py,
+character classes and the world classes (since deleted,
 tests/test_character_codecs.py, tests/test_world_codecs.py). With no codec,
 each class now uses the instance codec. No stock counterpart: stock writes an
 affect as text (save.c fwrite_char "Affc"), and saves no socials or helps.

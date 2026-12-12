@@ -156,7 +156,7 @@ def test_raising_spec_fun_does_not_stop_other_mobs(booted_world, discord, monkey
 
     for mob, fn in ((broken, spec_boom), (healthy, spec_ok)):
         mob.spec_fun = fn
-        mob.act.set_bit(merc.ACT_UPDATE_ALWAYS)
+        mob.act |= merc.ACT_UPDATE_ALWAYS
     # Only these two mobs tick, in this order: broken first.
     monkeypatch.setattr(
         instance, "characters", {broken.instance_id: broken, healthy.instance_id: healthy}
@@ -200,7 +200,7 @@ def test_one_spec_fun_shared_by_many_mobs_does_not_halt(booted_world, monkeypatc
 
     for mob in mobs:
         mob.spec_fun = spec_boom
-        mob.act.set_bit(merc.ACT_UPDATE_ALWAYS)
+        mob.act |= merc.ACT_UPDATE_ALWAYS
     monkeypatch.setattr(instance, "characters", {mob.instance_id: mob for mob in mobs})
 
     for _ in range(3):
@@ -378,7 +378,7 @@ def test_wound_message_does_not_re_roll_can_see(discord, monkeypatch, booted_wor
     victim = make_pc(name="Woundtarget", level=20, room_vnum=body.in_room.vnum)
     body.fighting = victim
     victim.hit = victim.max_hit = 100  # deterministic wound text
-    body.comm.rem_bit(merc.COMM_PROMPT)  # skip bust_a_prompt; irrelevant here
+    body.comm &= ~merc.COMM_PROMPT  # skip bust_a_prompt; irrelevant here
 
     calls = {"n": 0}
 

@@ -175,8 +175,8 @@ def _play(d, pc):
     pc.send = d.send
     d.set_connected(nanny.con_playing)
     pc.prompt = "<P> "
-    pc.comm.set_bit(merc.COMM_PROMPT)
-    pc.comm.rem_bit(merc.COMM_COMPACT)
+    pc.comm |= merc.COMM_PROMPT
+    pc.comm &= ~merc.COMM_COMPACT
     return d
 
 
@@ -272,7 +272,7 @@ def test_look_in_a_huge_container_is_cut_between_stocks_pieces(wire, discord, ca
     is three adds, the count column, the text and "\\n\\r". The cut can fall
     after the column: stock then shows the column with no text after it."""
     pc, d = wire("Bufbagger", 8)
-    pc.comm.set_bit(merc.COMM_COMBINE)
+    pc.comm |= merc.COMM_COMBINE
     bag = spawn_item(BAG, pc)
     for i in range(160):
         item = spawn_item(SMALL_SWORD, bag)
@@ -321,7 +321,7 @@ def test_the_tell_replay_buffer_is_cut_and_cleared_like_stock(wire, discord, cap
     to pcdata->buffer. do_replay (258-265) pages it and clear_buf empties
     it, so the next tell is kept again."""
     victim, d = wire("Afkbuffy", 8)
-    victim.comm.set_bit(merc.COMM_AFK)
+    victim.comm |= merc.COMM_AFK
     teller = make_pc(name="Tellsend", room_vnum=ROOM)
     try:
         lines = []

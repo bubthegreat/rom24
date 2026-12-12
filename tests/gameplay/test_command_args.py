@@ -476,8 +476,8 @@ def test_wiznet_prefix_only_for_recipients_with_it_set(booted_world, discord, mo
     without_prefix = make_pc(name="WizWithoutPrefix", level=merc.MAX_LEVEL)
 
     for ch in (with_prefix, without_prefix):
-        ch.wiznet.set_bit(merc.WIZ_ON)
-    with_prefix.wiznet.set_bit(merc.WIZ_PREFIX)
+        ch.wiznet |= merc.WIZ_ON
+    with_prefix.wiznet |= merc.WIZ_PREFIX
 
     d1 = _WizDesc(with_prefix)
     d2 = _WizDesc(without_prefix)
@@ -490,7 +490,7 @@ def test_wiznet_prefix_only_for_recipients_with_it_set(booted_world, discord, mo
 
     assert "--> " in out1, out1
     assert "--> " not in out2, out2
-    assert not without_prefix.wiznet.is_set(merc.WIZ_PREFIX)
+    assert not without_prefix.wiznet & merc.WIZ_PREFIX
     assert discord.drain() == []
 
 

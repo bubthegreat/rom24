@@ -63,7 +63,7 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
     else:
         ch.send("Mota gives you %d silver coins for your sacrifice.\n" % silver)
     ch.silver += silver
-    if ch.act.is_set(merc.PLR_AUTOSPLIT):
+    if ch.act & merc.PLR_AUTOSPLIT:
         # AUTOSPLIT code
         members = 0
         for gch_id in cast("Room", ch.in_room).people:  # Room: get_item_list above read ch.in_room, which raises AttributeError for None

@@ -14,11 +14,11 @@ def do_holylight(ctx: api.CommandCtx) -> None:
     argument = ctx.arg
     if ch.is_npc():
         return
-    if ch.act.is_set(merc.PLR_HOLYLIGHT):
-        ch.act.rem_bit(merc.PLR_HOLYLIGHT)
+    if ch.act & merc.PLR_HOLYLIGHT:
+        ch.act &= ~merc.PLR_HOLYLIGHT
         ch.send("Holy light mode off.\n")
     else:
-        ch.act.set_bit(merc.PLR_HOLYLIGHT)
+        ch.act |= merc.PLR_HOLYLIGHT
         ch.send("Holy light mode on.\n")
     return
 

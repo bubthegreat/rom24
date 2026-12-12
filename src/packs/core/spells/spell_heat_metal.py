@@ -9,7 +9,6 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
-from rom24 import state_checks
 from rom24 import instance
 
 if TYPE_CHECKING:
@@ -40,7 +39,7 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
 
     if not handler_magic.saves_spell(
         level + 2, victim, merc.DAM_FIRE
-    ) and not state_checks.IS_SET(victim.imm_flags, merc.IMM_FIRE):
+    ) and not victim.imm_flags & merc.IMM_FIRE:
         # Stock iterates victim->carrying: one list holding both worn and
         # carried objects. This port's equivalent is ch.inventory (a worn
         # item lives there too; see Task 20's equipment model).

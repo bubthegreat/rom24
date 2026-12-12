@@ -9,7 +9,6 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
-from rom24 import state_checks
 
 
 # RT nochannels command, for those spammers
@@ -27,8 +26,8 @@ def do_nochannels(ctx: api.CommandCtx) -> None:
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    if victim.comm.is_set(merc.COMM_NOCHANNELS):
-        victim.comm = state_checks.REMOVE_BIT(victim.comm, merc.COMM_NOCHANNELS)
+    if victim.comm & merc.COMM_NOCHANNELS:
+        victim.comm &= ~merc.COMM_NOCHANNELS
         victim.send("The gods have restored your channel priviliges.\n")
         ch.send("NOCHANNELS removed.\n")
         handler_game.wiznet(
@@ -40,7 +39,7 @@ def do_nochannels(ctx: api.CommandCtx) -> None:
             0,
         )
     else:
-        victim.comm = state_checks.SET_BIT(victim.comm, merc.COMM_NOCHANNELS)
+        victim.comm |= merc.COMM_NOCHANNELS
         victim.send("The gods have revoked your channel priviliges.\n")
         ch.send("NOCHANNELS set.\n")
         handler_game.wiznet(

@@ -9,7 +9,6 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
-from rom24 import state_checks
 
 
 def do_notell(ctx: api.CommandCtx) -> None:
@@ -26,8 +25,8 @@ def do_notell(ctx: api.CommandCtx) -> None:
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    if victim.comm.is_set(merc.COMM_NOTELL):
-        victim.comm = state_checks.REMOVE_BIT(victim.comm, merc.COMM_NOTELL)
+    if victim.comm & merc.COMM_NOTELL:
+        victim.comm &= ~merc.COMM_NOTELL
         victim.send("You can tell again.\n")
         ch.send("NOTELL removed.\n")
         handler_game.wiznet(
@@ -39,7 +38,7 @@ def do_notell(ctx: api.CommandCtx) -> None:
             0,
         )
     else:
-        victim.comm = state_checks.SET_BIT(victim.comm, merc.COMM_NOTELL)
+        victim.comm |= merc.COMM_NOTELL
         victim.send("You can't tell!\n")
         ch.send("NOTELL set.\n")
         handler_game.wiznet(
