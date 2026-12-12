@@ -33,6 +33,7 @@ class Mob(api.Section):
 
 @api.section("object", "kbk")
 class Object(api.Section):
+    item_type: str = ""  # KBK's, where the engine has none: "skeleton", "instrument"
     restrict: list[str] = []  # who may use it: restrict_flags
     limit: int = 0  # how many may be in the game; 0: any number
     cabal: int = 0

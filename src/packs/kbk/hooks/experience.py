@@ -58,11 +58,15 @@ def exp_change_at_death(victim: Pc) -> int:
 @api.hook(api.hooks.character_died)
 def con_death(victim: Living, killer: Living) -> None:
     """KBK raw_kill_new 4283-4296: each fourth death, and each by a lich,
-    takes a point of constitution. What KBK does at fewer than 3, deleting the
+    takes a point of constitution. A charmed mob kills for its master, who is
+    there (fight.c 4043). What KBK does at fewer than 3, deleting the
     character, is not here."""
     if victim.is_npc():
         return
     held = cast("Pc", victim).packs["kbk"]  # Pc: is_npc() above
+    master = instance.characters.get(killer.master) if killer.is_npc() and killer.master else None
+    if master and killer.is_affected(api.AffectFlag.CHARM) and master.in_room is killer.in_room:
+        killer = master
     held.death_count = 4 if killer.race.name == "lich" else held.death_count + 1
     if held.death_count >= 4 and not state_checks.IS_IMMORTAL(victim) and victim.perm_stat[merc.STAT_CON] >= 3:
         victim.perm_stat[merc.STAT_CON] -= 1

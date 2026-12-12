@@ -732,11 +732,9 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
 
     # Payoff for killing things.
     if victim.position == POS_DEAD:
-        for number in victim.inventory[:]:
-            if number in instance.items and prog_triggers.fire_object("death", instance.items[number], victim):
-                victim.position = POS_STANDING
-                return True
         group_gain(ch, victim)
+        if is_saved(victim):
+            return True
 
         if not victim.is_npc():
             logger.warning(
@@ -1134,6 +1132,15 @@ def set_fighting(ch: Living, victim: Living) -> None:
 
 
 # Stop fights.
+def is_saved(victim: Living) -> bool:
+    """Does something the victim carries stop its death (api.on_death)?"""
+    for number in victim.inventory[:]:
+        if number in instance.items and prog_triggers.fire_object("death", instance.items[number], victim):
+            victim.position = POS_STANDING
+            return True
+    return False
+
+
 def stop_fighting(ch: Living, fBoth: bool) -> None:
     for fch in instance.characters.values():
         if fch.instance_id == ch.instance_id or (fBoth and fch.fighting == ch):

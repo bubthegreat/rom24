@@ -122,6 +122,10 @@ class Pc(living.Living):
     _char_list_name: str | None
     _pet_save: player_files.PetFile | None
     packs: dict[str, Any]  # each pack's section (rom24.sections)
+    # What a pack that is off has, kept for the file: objects, skills, groups.
+    waiting: list[int]
+    _unknown_learned: dict[str, int]
+    _unknown_groups: list[str]
     pnote: Note | None
 
     def __init__(self, template: str | None = None, file: player_files.PlayerFile | None = None) -> None:
@@ -183,6 +187,9 @@ class Pc(living.Living):
         # nanny.con_read_motd rebuilds the pet (pet_persist.restore_pet).
         self._pet_save = None
         self.packs = sections.read("player", {})
+        self.waiting = []
+        self._unknown_learned = {}
+        self._unknown_groups = []
         # The note/idea/penalty/news/changes post currently being composed
         # (stock ch->pnote). Never persisted -- stock never saves it either,
         # so it is lost at quit, same as stock.
@@ -359,6 +366,7 @@ class Pc(living.Living):
         self.slots = equipment.Equipped(dict(file.worn))
         self._pet_save = file.pet
         self.packs = sections.read("player", file.packs)
+        self.waiting = list(file.waiting)
 
     def _read_room(self) -> None:
         """Stock fread_char "Room" (save.c 1036-1043) reads a room vnum:
@@ -407,14 +415,16 @@ class Pc(living.Living):
     def _read_learned(self) -> None:
         """Stock fread_char "Sk" (save.c 1057-1075): a skill is written only
         when learned > 0 (291-298), and a name skill_lookup cannot find is
-        bugged and dropped."""
+        bugged and dropped. The file keeps it: its pack may be off."""
         learned = {}
+        self._unknown_learned = {}
         for name, value in self.learned.items():
             if not value or value <= 0:
                 continue
             sn = name if name in const.skill_table else handler_magic.skill_lookup(name)
             if sn is None:
                 logger.error("BUG: Fread_char: unknown skill. %s", name)
+                self._unknown_learned[name] = value
                 continue
             learned[sn] = value
         self.learned = learned
@@ -725,12 +735,15 @@ class Pc(living.Living):
     def load_groups(self, saved: Iterable[str]) -> None:
         """Stock fread_char calls gn_add for each saved group ("Gr"), so a
         skill added to a group later reaches existing characters. A name
-        group_lookup cannot find is dropped (stock bugs it)."""
+        group_lookup cannot find is dropped (stock bugs it). The file keeps
+        it: its pack may be off."""
         self.group_known = {}
+        self._unknown_groups = []
         for name in saved:
             gn = skills.group_lookup(name)
             if gn is None:
                 logger.error("BUG: Fread_char: unknown group %r for %s.", name, self.name)
+                self._unknown_groups.append(name)
             else:
                 self.gn_add(gn)
 
@@ -1257,7 +1270,7 @@ class Pc(living.Living):
         if self.position == merc.POS_FIGHTING:
             fields["position"] = merc.POS_STANDING
         # A skill only when it is learned (291-298).
-        fields["learned"] = {sn: v for sn, v in self.learned.items() if v > 0}
+        fields["learned"] = self._unknown_learned | {sn: v for sn, v in self.learned.items() if v > 0}
         return player_files.make(
             player_files.PlayerFile,
             path,
@@ -1277,7 +1290,8 @@ class Pc(living.Living):
             # this session does not count the time twice.
             played=self.played + int(merc.current_time - self.logon),
             alias=[[name, text] for name, text in self.alias.items()],
-            groups=[name for name, known in self.group_known.items() if known],
+            groups=[name for name, known in self.group_known.items() if known] + self._unknown_groups,
+            waiting=self.waiting,
             last_login=self._last_login,
             last_logout=self._last_logout,
             # LogO (173): fread_char's End reads it to give back hit, mana
@@ -1341,7 +1355,7 @@ class Pc(living.Living):
         # leave an object listed twice (the first holder loads it), but never
         # in no list. Only then are those containers written as they are, and
         # the files of objects no longer carried removed.
-        kept = {file.id for _path, file in objects}
+        kept = {file.id for _path, file in objects} | handler_item.files_of(self.name, self.waiting).keys()
         lost_some: list[tuple[str, player_files.ObjectFile]] = []
         for path, file in objects:
             moved = [number for number in _old_contents(path) if number in kept and number not in file.contents]
@@ -1377,8 +1391,15 @@ class Pc(living.Living):
             return None
         logger.info("Loading %s player data", player_name)
         file = player_files.read(path, player_files.PlayerFile)
-        handler_item.check_files(player_name, [*file.inventory, *file.worn.values()])
-        ch = cls(file=file)
+        objects = handler_item.files_of(player_name, [*file.inventory, *file.worn.values(), *file.waiting])
+        # One whose vnum no area has is not made (stock fread_obj frees it).
+        # Its pack may be off, or its area have a mistake, so its file waits.
+        lost = {number for number, row in objects.items() if row.vnum not in instance.item_templates}
+        inside = {number for holder in lost for number in objects[holder].contents}
+        if lost:
+            logger.error("%s has objects that no area has now. They wait in the player's files: %s", player_name, sorted(lost))
+        back = [number for number in file.waiting if number not in lost]
+        ch = cls(file=file.model_copy(update={"inventory": file.inventory + back, "waiting": sorted(lost - inside)}))
         ch._last_login = time.time()
         ch._last_logout = None
         # Stock sets ch->logon = current_time where a connection starts

@@ -75,12 +75,12 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
         if members > 1 and silver > 1:
             ch.do_split("%d" % silver)
     handler_game.act("$n sacrifices $p to Mota.", ch, item, None, merc.TO_ROOM)
-    if prog_triggers.fire_object("sacrifice", item, ch):
+    if prog_triggers.fire_object("sacrifice", item, ch) or item.in_room is None:
         return
     handler_game.wiznet(
         "$N sends up $p as a burnt offering.", ch, item, WizFlag.SACCING, 0, 0
     )
-    cast("Room", ch.in_room).get(item)  # Room: get_item_list above read ch.in_room, which raises AttributeError for None
+    item.in_room.get(item)  # the prog may have moved ch
     item.extract()
     return
 

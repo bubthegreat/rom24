@@ -37,12 +37,9 @@ def saved_affect(paf: handler_game.AFFECT_DATA) -> bool:
     """Stock save.c writes an affect only when `0 <= paf->type < MAX_SKILL`
     (fwrite_char 311, fwrite_pet 389, fwrite_obj 507). The port's affect
     type is a skill name; an int type is 0 (sn 0, "reserved", which stock
-    writes) or -1 (an index affect, which it skips)."""
-    from rom24 import const
-
-    if isinstance(paf.type, int):
-        return paf.type >= 0
-    return paf.type in const.skill_table
+    writes) or -1 (an index affect, which it skips). A name that no skill has
+    is written too: its pack may be off."""
+    return paf.type >= 0 if isinstance(paf.type, int) else bool(paf.type)
 
 
 # The fields stock save.c fwrite_obj (433-467: Name, ShD, Desc, ExtF, WeaF,
@@ -613,17 +610,18 @@ class Items(
             obj._environment = self.instance_id
 
 
-def check_files(player_name: str, numbers: list[int]) -> None:
-    """Read the file of each object, and of what it holds. A wrong one raises
+def files_of(player_name: str, numbers: Iterable[int]) -> dict[int, player_files.ObjectFile]:
+    """The file of each object, and of what it holds. A wrong one raises
     (player_files.PlayerFileError): a load would drop that object, and the
     next save would delete its file. One that is gone is a load's matter."""
-    todo, seen = list(numbers), set()
+    todo, found = list(numbers), dict[int, player_files.ObjectFile]()
     while todo:
         number = todo.pop()
         path = _pfile_path(player_name, number)
-        if number not in seen and os.path.isfile(path):
-            todo += player_files.read(path, player_files.ObjectFile).contents
-        seen.add(number)
+        if number not in found and os.path.isfile(path):
+            found[number] = player_files.read(path, player_files.ObjectFile)
+            todo += found[number].contents
+    return found
 
 
 def _pfile_path(player_name: str, number: int) -> str:
@@ -708,10 +706,9 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
     else:
         handler_game.act("You get $p.", ch, item, this_container, merc.TO_CHAR)
         handler_game.act("$n gets $p.", ch, item, this_container, merc.TO_ROOM)
-        # Room: each caller with no container read ch.in_room first, which
-        # raises AttributeError for None (do_get's lookup in ch.in_room.items;
-        # disarm's victim.in_room.put), and nothing here moves ch.
-        cast("Room", ch.in_room).get(item)
+        # Room: the item lies in one. It is not always ch's: in a "get all",
+        # the prog of the object before this one may have moved ch.
+        cast("Room", item.in_room).get(item)
 
     if item.item_type == merc.ITEM_MONEY:
         # Money's value[0] and value[1] are its silver and gold (numbers).

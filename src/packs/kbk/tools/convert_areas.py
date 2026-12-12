@@ -131,10 +131,11 @@ class Reader:
 
 # --- KBK's names ---------------------------------------------------------------
 
-# Flags that the engine does not have (flags/flags.py), by KBK's bit. Every
-# other bit that KBK names has the same name and meaning here.
+# Flags that the engine does not have (flags/flags.py), by KBK's bit. The
+# others that KBK's tables name are the same here. A bit that no table names
+# stays a bit ("bit_23").
 _OWN: dict[type[enum.IntFlag], dict[int, str]] = {
-    F.ActFlag: {3: "inner_guardian", 11: "no_track", 25: "outer_guardian"},
+    F.ActFlag: {3: "inner_guardian", 11: "no_track", 25: "outer_guardian", 30: "banker"},
     F.AffectFlag: {11: "looking_glass", 27: "waterbreathing", 30: "camouflage"},
     F.OffFlag: {22: "static_tracking", 23: "spam_murder", 25: "undead_drain", 26: "attack_evil", 27: "attack_good"},
     F.ImmFlag: {26: "sleep"},
@@ -182,6 +183,7 @@ _WEAPONS: Sequence[str] = "sword,mace,dagger,axe,spear,flail,whip,polearm,staff,
 _WHERE = {
     "A": merc.TO_AFFECTS, "I": merc.TO_IMMUNE, "R": merc.TO_RESIST, "V": merc.TO_VULN, "O": merc.TO_OBJECT,
 }
+_DUAL_WIELD = 18  # KBK merc.h WEAR_*: the second weapon, then a brand and what is strapped on
 _LAST_APPLY = merc.APPLY_SPELL_AFFECT  # KBK's later ones are its own
 
 
@@ -492,6 +494,8 @@ def _read_type(read: Reader, vnum: int, row: _Row) -> None:
     kind = _prefix(_ITEM_TYPES, word)
     if kind is None:
         raise read.error("object %d: no item type %r" % (vnum, word))
+    if kind in ("skeleton", "instrument"):  # the engine has no such type
+        row["packs"]["item_type"], kind = kind, merc.ITEM_TRASH
     row["item_type"] = kind
     if kind == merc.ITEM_WEAPON:
         weapon = _prefix(_WEAPONS, read.word(), "exotic")
@@ -560,6 +564,8 @@ def _read_resets(read: Reader, resets: list[ResetRow]) -> None:
             arg1, arg2 = read.number(), read.number()
             arg3 = 0 if letter in "GR" else read.number()
             arg4 = read.number() if letter in "PM" else 0
+            if letter == "E" and arg3 >= _DUAL_WIELD:  # no such place here (18 floats): the mob carries it
+                letter, arg3 = "G", 0
             resets.append(ResetRow(command=cast("Any", letter), arg1=arg1, arg2=arg2, arg3=arg3, arg4=arg4))
         read.line()
 
@@ -623,18 +629,18 @@ def _read_socials(read: Reader, socials: list[SocialRow]) -> None:
 
 def read_materials(folder: str) -> dict[str, list[int]]:
     """materials.lst: what comes after the line MATS."""
-    with open(os.path.join(folder, "materials.lst"), encoding="latin-1") as fp:
+    with open(os.path.join(folder, "materials.lst"), encoding="latin-1", newline="") as fp:
         text = re.split(r"(?m)^MATS\b", fp.read(), maxsplit=1)[1]
     return {name.strip(): [int(n) for n in numbers.split()] for name, numbers in re.findall(r"([^~]+)~([\s\d]+)", text)}
 
 
 def area_names(folder: str) -> list[str]:
-    with open(os.path.join(folder, "area.lst"), encoding="latin-1") as fp:
+    with open(os.path.join(folder, "area.lst"), encoding="latin-1", newline="") as fp:
         return [line.strip().removesuffix(".are") for line in fp if line.strip().endswith(".are")]
 
 
 def read_file(folder: str, name: str, index: int, materials: dict[str, list[int]]) -> Area:
-    with open(os.path.join(folder, name + ".are"), encoding="latin-1") as fp:
+    with open(os.path.join(folder, name + ".are"), encoding="latin-1", newline="") as fp:
         return parse(name, fp.read(), index, materials)
 
 
@@ -698,7 +704,7 @@ def main(argv: list[str] | None = None) -> int:
         for kind, count in counts.items():
             total[kind] = total.get(kind, 0) + count
         if args.check:
-            with open(os.path.join(args.source, name + ".are"), encoding="latin-1") as fp:
+            with open(os.path.join(args.source, name + ".are"), encoding="latin-1", newline="") as fp:
                 want = count_source(fp.read())
             for kind, count in want.items():
                 if counts[kind] != count:

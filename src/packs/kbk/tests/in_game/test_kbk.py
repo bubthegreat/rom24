@@ -72,8 +72,15 @@ def test_the_report_tells_what_is_not_written_yet(booted_world):
     assert not any("28025" in line and "sac_prog" in line for line in progs)
 
 
-def test_every_exit_key_and_mob_race_is_there(booted_world):
-    assert {mob.race.name for mob in instance.npc_templates.values()} >= {"cloud", "storm", "changeling", "lich"}
+def test_every_race_of_the_mobs_is_there(booted_world):
+    told = [line for lines in loading.report.missing.values() for line in lines]
+    assert not any("has race" in line for line in told)
+    assert {mob.race.name for mob in instance.npc_templates.values()} >= {"cloud", "storm", "lich", "fire", "fish", "nymph"}
+
+
+def test_the_spells_of_objects_that_are_not_written_yet(booted_world):
+    told = [line for lines in loading.report.missing.values() for line in lines if "has spell" in line]
+    assert told and any("'power word kill' (objects 7, 18)" in line for line in told), told
 
 
 @pytest.mark.parametrize("target", ["kbk", "obsidian"])
@@ -294,10 +301,15 @@ def test_a_death_takes_constitution_and_no_experience(ch):
         assert ch.exp == 900000
         assert ch.perm_stat[merc.STAT_CON] == (18 if death < 4 else 17)
     assert "With this death you feel your vitality draining away from you.\n" in text(ch)
-    guard.race = const.race_table["lich"]
+    # A lich's zombie kills for the lich.
+    lich = make_pc(name="Kbkmaster")
+    lich.race = const.race_table["lich"]
+    guard.master, guard.affected_by = lich.instance_id, guard.affected_by | AffectFlag.CHARM
     hooks.character_died(ch, guard)
+    lich.extract(True)
     assert ch.perm_stat[merc.STAT_CON] == 16 and ch.packs["kbk"].death_count == 0
     ch.perm_stat[merc.STAT_CON] = 2
+    ch.packs["kbk"].death_count = 3
     hooks.character_died(ch, guard)
     assert ch.perm_stat[merc.STAT_CON] == 2
     guard.extract(True)

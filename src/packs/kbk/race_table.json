@@ -165,5 +165,105 @@
         ],
         "size": 2,
         "new_characters": false
+    },
+    "fire": {
+        "name": "fire",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [
+            "weapon",
+            "bash",
+            "fire"
+        ],
+        "vuln": [
+            "cold"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "fish": {
+        "name": "fish",
+        "act": [],
+        "aff": [
+            "waterbreathing"
+        ],
+        "off": [
+            "dodge"
+        ],
+        "imm": [],
+        "res": [
+            "summon",
+            "charm"
+        ],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "heart",
+            "guts",
+            "eye",
+            "fins",
+            "tail",
+            "scales"
+        ]
+    },
+    "nymph": {
+        "name": "nymph",
+        "act": [],
+        "aff": [
+            "detect_invis",
+            "infrared"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [
+            "lightning"
+        ],
+        "res": [],
+        "vuln": [
+            "slash"
+        ],
+        "form": [
+            "edible",
+            "poison",
+            "animal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "fangs",
+            "scales"
+        ]
     }
 }

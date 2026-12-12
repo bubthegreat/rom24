@@ -8,6 +8,7 @@ from rom24.flags import AffectFlag
 
 SWORD = 3022
 CITYGUARD = 3060
+CLUB = 3023
 
 
 @pytest.fixture
@@ -108,6 +109,63 @@ def test_a_mob_and_an_object_of_one_vnum_are_apart(booted_world):
     with pytest.raises(TypeError, match="speech prog needs"):
         prog_triggers.on_speech(mob=1, obj=1)
     assert prog_triggers._vnum_of("death", 5, None) != prog_triggers._vnum_of("death", None, 5)
+
+
+def test_the_killer_is_paid_before_a_death_is_stopped(prog, ch, monkeypatch):
+    """KBK fight.c 1840-1863: group_gain, then raw_kill, which asks the prog."""
+    monkeypatch.setattr(fight, "is_safe", lambda ch, victim: False)
+    prog("death", True)
+    spawn_item(SWORD, ch)
+    killer = make_pc(name="Objkiller", level=20)
+    before = killer.exp
+    fight.damage(killer, ch, 30000, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
+    assert ch.position == merc.POS_STANDING
+    assert "experience points" in "".join(killer.captured) and killer.exp != before
+    fight.stop_fighting(killer, True)
+    killer.extract(True)
+
+
+def test_a_slay_asks_the_object_too(prog, ch):
+    """KBK act_wiz.c do_slay calls raw_kill."""
+    saved = prog("death", True)
+    sword = spawn_item(SWORD, ch)
+    imm = make_pc(name="Objimm", level=merc.MAX_LEVEL)
+    run(imm, "slay objprog")
+    assert saved == [(ch, sword, "")] and ch.position == merc.POS_STANDING and corpse_in_room(ch.in_room) is None
+    imm.extract(True)
+
+
+def test_a_prog_may_kill_the_mob_that_gets(ch, monkeypatch):
+    mob = spawn_mob(CITYGUARD, ch.in_room)
+    items = [spawn_item(vnum, ch.in_room) for vnum in (CLUB, SWORD)]
+    for vnum in (CLUB, SWORD):
+        monkeypatch.setitem(prog_triggers.PROGS.table, ("object get", vnum), [(None, lambda ctx: ctx.actor.extract(True))])
+    mob.do_get("all")
+    assert mob.instance_id not in instance.characters
+    assert sum(item.in_room is ch.in_room for item in items) == 1  # the other went with the mob
+
+
+def test_a_prog_may_move_the_one_who_gets_or_sacrifices(ch, monkeypatch):
+    """The command goes on with the object where it lies."""
+
+    def away(ctx):
+        ctx.actor.in_room.get(ctx.actor)
+        _room(merc.ROOM_VNUM_TEMPLE).put(ctx.actor)
+
+    first, second = spawn_item(CLUB, ch.in_room), spawn_item(SWORD, ch.in_room)
+    lies = [instance.items[number].vnum for number in ch.in_room.items if number in (first.instance_id, second.instance_id)]
+    here = ch.in_room
+    monkeypatch.setitem(prog_triggers.PROGS.table, ("object get", lies[0]), [(None, away)])
+    run(ch, "get all")
+    assert ch.in_room.vnum == merc.ROOM_VNUM_TEMPLE
+    assert {first.instance_id, second.instance_id} <= set(ch.inventory)
+    ch.get(second)
+    ch.in_room.put(second)
+    monkeypatch.setitem(
+        prog_triggers.PROGS.table, ("object sacrifice", SWORD), [(None, lambda ctx: (ctx.actor.in_room.get(ctx.actor), here.put(ctx.actor))[:0])]
+    )
+    run(ch, "sacrifice sword")
+    assert second.instance_id not in instance.items and ch.in_room is here
 
 
 # --- what a race shrugs off ---------------------------------------------------------

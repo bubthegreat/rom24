@@ -597,10 +597,10 @@ def char_update() -> None:
                 else:
                     if (
                         _tells_wear_off(affected, i)
-                        and paf.type
-                        and const.skill_table[paf.type].msg_off  # ty: ignore[invalid-argument-type] a character's affect holds a spell name (the port's affect types are names; -1 is only an object's apply type); an int raises KeyError, as before
+                        and (spell := const.skill_table.get(cast("str", paf.type)))  # none when its pack is off
+                        and spell.msg_off
                     ):
-                        ch.send(const.skill_table[paf.type].msg_off + "\n")  # ty: ignore[invalid-argument-type] a character's affect holds a spell name (the port's affect types are names; -1 is only an object's apply type); an int raises KeyError, as before
+                        ch.send(spell.msg_off + "\n")
 
                     ch.affect_remove(paf)
                     #

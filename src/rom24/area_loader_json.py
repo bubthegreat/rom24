@@ -14,7 +14,7 @@ import os
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from rom24 import area_files, instance, loading, merc, object_creator, packs, registry, sections, settings, special
+from rom24 import area_files, const, instance, loading, merc, object_creator, packs, registry, sections, settings, special
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -208,6 +208,22 @@ def _check_vnums(found: AreaRows) -> None:
         raise area_files.AreaFileError("bad area %s: %s" % (found.folder, "\n".join(told)))
 
 
+def _missing(area: str, found: AreaRows) -> list[str]:
+    """What the rows name and nothing loaded has. The game goes on: the mob has
+    no special or is a human, and the spell does nothing."""
+    wants: dict[str, list[int]] = {}
+    for mob in found.mobs:
+        if mob.spec_fun and mob.spec_fun not in special.spec_table:
+            wants.setdefault("no loaded code has special procedure %r (mobs %%s)" % mob.spec_fun, []).append(mob.vnum)
+        if mob.race not in const.race_table:
+            wants.setdefault("no table has race %r (mobs %%s)" % mob.race, []).append(mob.vnum)
+    for row in found.objects:
+        for value in (row.value[place] for place in _SPELL_VALUES.get(row.item_type, ())):
+            if isinstance(value, str) and value and value not in const.skill_table:
+                wants.setdefault("no loaded code has spell %r (objects %%s)" % value, []).append(row.vnum)
+    return ["area %s: %s" % (area, text % ", ".join(str(vnum) for vnum in vnums)) for text, vnums in wants.items()]
+
+
 def make_area(found: AreaRows) -> Area:
     """Put an area in the game, or its new version in the place of the old one
     (rom24.reload does the rest of that). Returns the live area."""
@@ -245,12 +261,7 @@ def make_area(found: AreaRows) -> Area:
         if mob.vnum in instance.npc_templates:
             mob.killed = instance.npc_templates[mob.vnum].killed
         instance.npc_templates[mob.vnum] = mob
-    wanted = dict.fromkeys(row.spec_fun for row in found.mobs if row.spec_fun and row.spec_fun not in special.spec_table)
-    loading.missing(found.owner, [  # their mobs act without one
-        "area %s: no loaded code has special procedure %r (mobs %s)"
-        % (name, wants, ", ".join(str(row.vnum) for row in found.mobs if row.spec_fun == wants))
-        for wants in wanted
-    ])
+    loading.missing(found.owner, _missing(name, found))
     for object_row in found.objects:
         instance.item_templates[object_row.vnum] = _object(object_row, name)
     live.reset_list = [world_classes.Reset(area=name, **dict(reset)) for reset in found.resets]
@@ -294,6 +305,11 @@ def area_roots() -> dict[str, str]:
     return roots
 
 
+# Which of an object's values name spells, by its type.
+_SPELL_VALUES = {
+    **dict.fromkeys((merc.ITEM_SCROLL, merc.ITEM_POTION, merc.ITEM_PILL), (1, 2, 3, 4)),
+    **dict.fromkeys((merc.ITEM_WAND, merc.ITEM_STAFF), (3,)),
+}
 # Where the engine itself puts characters.
 NEEDED = (merc.ROOM_VNUM_LIMBO, merc.ROOM_VNUM_TEMPLE, merc.ROOM_VNUM_SCHOOL)
 

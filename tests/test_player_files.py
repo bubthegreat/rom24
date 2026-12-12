@@ -280,3 +280,78 @@ def test_a_login_file_that_holds_no_object_does_not_stop_the_boot(tmp_path):
     (tmp_path / "login.json").write_text("[]")
     (tmp_path / "7-item.json").write_text("{}")
     assert db._max_pfile_instance_id(str(tmp_path)) == 7
+
+
+# --- what belongs to a pack, or an area, that is not loaded ---------------------------
+
+
+def test_objects_wait_until_their_area_is_back(saved, monkeypatch):
+    """A whole bag, and one thing inside another bag: they are not in the
+    game, and no save loses them."""
+    bag, sword = saved.ids
+    ch = handler_pc.Pc.load("Rowtest")
+    other = object_creator.create_item(instance.item_templates[BAG], 0)
+    inner = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_MAP], 0)
+    ch.put(other)
+    other.put(inner)
+    ch.equipped["hold"] = None
+    ch.save()
+    ids = other.instance_id, inner.instance_id
+    _gone(ch)
+    before = _texts(saved.folder)
+
+    # The sword's area is off: it was in the first bag.
+    with monkeypatch.context() as off:
+        off.delitem(instance.item_templates, SWORD)
+        ch = handler_pc.Pc.load("Rowtest")
+        assert set(ch.inventory) == {bag, ids[0]} and instance.items[bag].inventory == [] and ch.waiting == [sword]
+        ch.save()
+        ch.save()
+        _gone(ch)
+        assert _texts(saved.folder)["inventory/%d-item.json" % sword] == before["inventory/%d-item.json" % sword]
+    # The bags' area is off: what they hold waits with them.
+    with monkeypatch.context() as off:
+        off.delitem(instance.item_templates, BAG)
+        ch = handler_pc.Pc.load("Rowtest")
+        assert ch.inventory == [sword] and sorted(ch.waiting) == sorted([bag, ids[0]])
+        ch.save()
+        _gone(ch)
+    ch = handler_pc.Pc.load("Rowtest")
+    assert set(ch.inventory) == {sword, bag, ids[0]} and ch.waiting == []
+    assert instance.items[ids[0]].inventory == [ids[1]]
+    ch.save()
+    assert "waiting" not in json.loads(_texts(saved.folder)["player.json"])
+    _gone(ch)
+
+
+def test_skills_and_groups_wait_until_their_pack_is_back(saved, monkeypatch):
+    path = os.path.join(saved.folder, "player.json")
+    _edit(path, learned={"sword": 70, "zzdark touch": 90}, groups=["rom basics", "zzdark arts"])
+    ch = handler_pc.Pc.load("Rowtest")
+    assert ch.learned["sword"] == 70 and "zzdark touch" not in ch.learned
+    assert "zzdark arts" not in ch.group_known
+    ch.save()
+    _gone(ch)
+    held = player_files.read(path, PlayerFile)
+    assert held.learned["zzdark touch"] == 90 and held.learned["sword"] == 70
+    assert set(held.groups) == {"rom basics", "zzdark arts"}
+
+
+def test_an_affect_of_a_spell_that_is_gone_wears_off(saved, monkeypatch, discord):
+    from rom24 import update
+
+    ch = handler_pc.Pc.load("Rowtest")
+    ch.affect_add(handler_game.AFFECT_DATA(type="zzdark touch", level=5, duration=1, location=merc.APPLY_STR, modifier=2, bitvector=0))
+    strong = ch.mod_stat[merc.STAT_STR]
+    game_utils.find_location(ch, str(merc.ROOM_VNUM_TEMPLE)).put(ch)
+    with monkeypatch.context() as only:
+        only.setattr(instance, "characters", {ch.instance_id: ch})
+        update.char_update()
+        assert [af.type for af in ch.affected] == ["zzdark touch"]
+        ch.save()
+        held = player_files.read(os.path.join(saved.folder, "player.json"), PlayerFile)
+        assert [row.type for row in held.affects] == ["zzdark touch"]
+        update.char_update()
+    assert ch.affected == [] and ch.mod_stat[merc.STAT_STR] == strong - 2
+    assert discord.drain() == []
+    ch.extract(True)

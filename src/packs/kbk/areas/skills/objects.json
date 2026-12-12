@@ -296,12 +296,17 @@
   "cost": 0
  },
  {
+  "packs": {
+   "kbk": {
+    "item_type": "skeleton"
+   }
+  },
   "vnum": 2925,
   "name": "skeleton npcskeleton npc_skeleton",
   "short_descr": "a skeleton",
   "description": "A rotting skeleton lies here.",
   "material": "bone",
-  "item_type": "skeleton",
+  "item_type": "trash",
   "wear_flags": ["take"],
   "value": [0, 0, 0, 0, 0],
   "level": 1,

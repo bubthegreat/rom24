@@ -235,8 +235,8 @@ def test_saved_affects_load_without_reapplying_modifiers(booted_world, discord, 
     pet.affect_add(af)
     strength_mod = pet.mod_stat[merc.STAT_STR]
     unknown = handler_game.AFFECT_DATA()
-    unknown.type = "no such skill"
-    pet.affected.append(unknown)  # fwrite_pet skips an unknown skill
+    unknown.type = -1
+    pet.affected.append(unknown)  # fwrite_pet skips what is no skill
 
     run(pc, "quit")
     loaded = _login("Petbuffer", monkeypatch)
@@ -244,7 +244,7 @@ def test_saved_affects_load_without_reapplying_modifiers(booted_world, discord, 
         assert discord.drain() == []
         new_pet = instance.characters[loaded.pet]
         assert new_pet.is_affected("giant strength")
-        assert not new_pet.is_affected("no such skill")
+        assert [af.type for af in new_pet.affected if af.type == -1] == []
         assert new_pet.mod_stat[merc.STAT_STR] == strength_mod, "the modifier was applied twice"
     finally:
         _gone(loaded)

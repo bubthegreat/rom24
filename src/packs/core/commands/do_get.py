@@ -58,6 +58,8 @@ def do_get(ctx: api.CommandCtx) -> None:
                 ) and ch.can_see_item(item):
                     found = True
                     handler_item.get_item(ch, item, None)
+                    if ch.in_room is None:
+                        return  # the object's prog killed a mob, which is gone
             if not found:
                 if len(arg1) == 3:
                     ch.send("I see nothing here.\n")

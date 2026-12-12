@@ -153,6 +153,7 @@ S
 #RESETS
 M 0 3 1 5 2  a guard
 E 0 1 0 16
+E 0 1 0 18
 G 0 2 0
 O 0 4 0 5
 P 0 4 1 2 1
@@ -289,6 +290,12 @@ def test_a_material_the_list_lacks_is_none(area):
     assert area.objects[2].weight == 9  # 0.3 (worn nowhere) * 30
 
 
+def test_a_type_the_engine_lacks(tool):
+    words = "#OBJDATA\n#1\nNAME x~\nMAT wood~\nTYPE instrument 1 2 3 4 5\nEnd\n#0\n#$\n"
+    (harp,) = tool.parse("test", words).objects
+    assert (harp.item_type, harp.value) == ("trash", [1, 2, 3, 4, 5]) and harp.packs == {"kbk": {"item_type": "instrument"}}
+
+
 def test_rooms(area):
     hall, plain = area.rooms
     assert area_files.dump(hall) == {
@@ -303,7 +310,7 @@ def test_rooms(area):
 
 def test_the_rest(area):
     assert [tuple(dict(reset).values()) for reset in area.resets] == [
-        ("M", 3, 1, 5, 2), ("E", 1, 0, 16, 0), ("G", 2, 0, 0, 0), ("O", 4, 0, 5, 0), ("P", 4, 1, 2, 1), ("D", 5, 1, 1, 0),
+        ("M", 3, 1, 5, 2), ("E", 1, 0, 16, 0), ("G", 1, 0, 0, 0), ("G", 2, 0, 0, 0), ("O", 4, 0, 5, 0), ("P", 4, 1, 2, 1), ("D", 5, 1, 1, 0),
         ("R", 6, 4, 0, 0),
     ]
     assert area_files.dump(area.shops[0]) == {
@@ -318,7 +325,7 @@ def test_the_rest(area):
 
 def test_the_count_of_the_source_is_the_same(tool, area):
     assert tool.count_source(AREA) == tool._counts(area) == {
-        "rooms": 2, "mobiles": 1, "objects": 3, "resets": 7, "shops": 1, "specials": 1, "helps": 1, "progs": 4,
+        "rooms": 2, "mobiles": 1, "objects": 3, "resets": 8, "shops": 1, "specials": 1, "helps": 1, "progs": 4,
     }
 
 

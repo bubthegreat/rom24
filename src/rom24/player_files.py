@@ -204,6 +204,7 @@ class PlayerFile(File, Thing):
     logoff: int  # when it was saved
     affects: list[AffectFile] = []  # newest first
     inventory: list[int] = []  # the ids of the objects it carries, newest first
+    waiting: list[int] = []  # the ids of those that no pack or area which is on has; they come back with it
     worn: dict[str, int] = {}  # a slot's name to the id of the object in it
     pet: PetFile | None = None
 

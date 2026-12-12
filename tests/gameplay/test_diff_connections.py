@@ -322,10 +322,10 @@ def test_a_deeply_nested_pfile_leaves_sockets_listing(new_login, discord):
     ids=["unknown class", "an npc race", "unknown race", "level not a number", "too few stats"],
 )
 def test_a_pfile_with_a_field_can_see_cannot_use_leaves_sockets_listing(new_login, discord, field, value):
-    """A view whose class is not in guild_table (guild None) or whose race
-    has no pc_race_table entry would raise in get_skill or stat, inside
-    can_see's sneak branch (handler.c 2468-2480), where no guard catches
-    it. The view refuses such a pfile, and the connection is listed."""
+    """A view whose race only mobs have would raise in stat, inside can_see's
+    sneak branch (handler.c 2468-2480), where no guard catches it. The view
+    refuses such a pfile, and the connection is listed. A race or a class that
+    is gone reads as human and mage, as it plays."""
     broken = _saved_then_waiting(new_login, "Cxbadfield", _sneaking)
     _edit_pfile("Cxbadfield", lambda fields: fields.__setitem__(field, value))
     fine = _saved_then_waiting(_connect(), "Cxgoodfield")
@@ -334,7 +334,7 @@ def test_a_pfile_with_a_field_can_see_cannot_use_leaves_sockets_listing(new_logi
         out = run(imp, "sockets")
         assert "[  1  2] Cxbadfield@" in out, out
         assert "[  1  2] Cxgoodfield@" in out, out
-        assert broken.character.pfile_view() is None
+        assert (broken.character.pfile_view() is None) is (value not in ("bard", "nosuchrace"))
         assert discord.drain() == []
     finally:
         comm.close_socket(broken)

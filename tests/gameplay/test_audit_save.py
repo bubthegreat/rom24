@@ -342,13 +342,15 @@ def test_a_character_in_no_room_is_saved_in_the_temple(booted_world):
 
 
 def test_an_affect_of_no_skill_is_not_saved(booted_world):
-    """save.c 309-312: an affect whose type is not a skill is skipped."""
+    """save.c 309-312: an affect whose type is not a skill (-1) is skipped. A
+    skill's name that is not here now stays: its pack may be off."""
     pc = make_pc(name="Aubadaff", level=10)
-    pc.affected.insert(0, _aff("no such skill"))
+    pc.affected.insert(0, _aff(-1))
+    pc.affected.insert(0, _aff("a pack's skill"))
     pc.affected.insert(0, _aff("bless"))
     pc.save()
     types = [a["type"] for a in _read_pfile("Aubadaff")["affects"]]
-    assert types == ["bless"]
+    assert types == ["bless", "a pack's skill"]
     _gone(pc)
 
 

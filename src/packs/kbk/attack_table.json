@@ -58,5 +58,10 @@
         "name": "sflame",
         "noun": "searing flame",
         "damage": 11
+    },
+    "52": {
+        "name": "wrath",
+        "noun": "wrath",
+        "damage": 10
     }
 }

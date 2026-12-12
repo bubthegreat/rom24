@@ -167,7 +167,7 @@
   "item_type": "weapon",
   "extra_flags": ["glow", "magic", "bless", "anti_evil", "anti_neutral", "rot_death"],
   "wear_flags": ["take", "wield", "bit_22"],
-  "value": ["exotic", 1, 1, 18, 0],
+  "value": ["exotic", 1, 1, 52, 0],
   "level": 0,
   "weight": 10,
   "cost": 0
@@ -351,12 +351,17 @@
   "cost": 0
  },
  {
+  "packs": {
+   "kbk": {
+    "item_type": "instrument"
+   }
+  },
   "vnum": 24,
   "name": "guitar fender jazzmaster",
   "short_descr": "a Fender Jazzmaster with Marijuana inlays",
   "description": "A beautifully crafted guitar lies here catching your eye.",
   "material": "wood",
-  "item_type": "instrument",
+  "item_type": "trash",
   "extra_flags": ["glow", "hum"],
   "wear_flags": ["take", "hold"],
   "value": [0, 0, 0, 0, 0],

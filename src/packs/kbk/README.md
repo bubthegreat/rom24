@@ -11,7 +11,9 @@ PYROM_PACKS=kbk uv run pytest src/packs/kbk/tests/in_game
 
 It depends on `core` and takes the place of stock's areas (`pack.json`). With
 the pack off, nothing of it is in the game. A character of a race or class of
-this pack then plays as a human and a mage, and its file keeps what it is.
+this pack then plays as a human and a mage. Its file keeps the race, the class,
+the skills, the groups, the pack's own data and the objects. They are back when
+the pack is. An object comes back carried, not worn.
 
 ## What is here
 
@@ -59,6 +61,13 @@ a sum is involved.
 - The fields of `sections/sections.py` are kept, and most have no effect: a
   mob's extra attacks, its regeneration and its share of damage, an object's
   limit and who may use it, the cabals.
+- **Armor and weight are on KBK's scales, under stock's rules.** KBK counts 75
+  points of armor as 1% less damage, and its best pieces add up to about 1600;
+  stock counts 10 points as one step of the hit roll. KBK compares a weapon's
+  weight with the strength limit as it is; stock takes ten times the limit, so
+  here strength never limits a weapon. Settle both rules before areas for high
+  levels come in.
+- A mob's second weapon (and a brand, and what is strapped on) is only carried.
 - A level costs stock's experience. KBK's is 1500 and more for some races and
   classes, and 8% more with each level. KBK also has quest credits, a group's
   limit of 8 levels, and alignments that a race or a class must have.

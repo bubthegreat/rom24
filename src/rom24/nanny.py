@@ -96,10 +96,9 @@ class PfileView(handler_pc.Pc):
     _view_room: Room | None
 
     def __init__(self, file: player_files.PlayerFile) -> None:  # Pc.__init__ is skipped on purpose (see above)
-        """Only the fields can_see's path reads. A class not in guild_table, a
-        race with no pc_race_table entry, or an act with the npc bit raises
-        ValueError, and read() returns None: get_skill and stat would raise
-        inside can_see, where nothing guards them."""
+        """Only the fields can_see's path reads. A race that only mobs have, or
+        an act with the npc bit, raises ValueError, and read() returns None:
+        stat would raise inside can_see, where nothing guards it."""
         self.name = file.name
         self.instance_id = None  # registered nowhere
         self.desc = None
@@ -115,11 +114,9 @@ class PfileView(handler_pc.Pc):
         self.level = file.level
         self.invis_level = file.invis_level
         self.incog_level = file.incog_level
-        if file.race not in const.pc_race_table:
+        if file.race in const.race_table and file.race not in const.pc_race_table:
             raise ValueError("no player race %r" % file.race)
         self._race = file.race
-        if file.guild not in const.guild_table:
-            raise ValueError("no class %r" % file.guild)
         self._guild = file.guild
         self.perm_stat = file.perm_stat
         self.mod_stat = file.mod_stat

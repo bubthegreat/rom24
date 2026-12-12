@@ -1000,12 +1000,17 @@
   ]
  },
  {
+  "packs": {
+   "kbk": {
+    "item_type": "instrument"
+   }
+  },
   "vnum": 3079,
   "name": "newbie recorder",
   "short_descr": "a newbie recorder",
   "description": "A newbie recorder lies here.",
   "material": "wood",
-  "item_type": "instrument",
+  "item_type": "trash",
   "extra_flags": ["glow"],
   "wear_flags": ["take", "hold"],
   "value": [0, 0, 0, 0, 0],
