@@ -7,12 +7,10 @@ from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 
-from rom24 import const, settings
+from rom24 import const, sections, settings
 from rom24.database.tracker import tables
 
 if TYPE_CHECKING:
-    from pydantic_core import ErrorDetails
-
     from rom24.database.tracker import SaveToken
     from rom24.living import Living
 
@@ -28,13 +26,6 @@ def _default_locs() -> list[str]:
 
 # One staged write: (key, value) sets table[key]; (None, value) appends to a list table.
 type _Op = tuple[str | int | None, object]
-
-
-def _mistake(error: ErrorDetails) -> str:
-    """One pydantic error as ", field 'aff': AffectFlag has no flag 'nope'"."""
-    field = ".".join(str(part) for part in error["loc"])
-    reason = error["msg"].removeprefix("Value error, ")
-    return (", field %r: %s" % (field, reason)) if field else ": %s" % reason
 
 
 def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, list[_Op]]]:
@@ -87,7 +78,7 @@ def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, list
                     try:
                         v = tok.row.model_validate(v)
                     except ValidationError as exc:
-                        mistakes += ["row %r%s" % (k, _mistake(error)) for error in exc.errors()]
+                        mistakes += ["row %r%s" % (k, sections.mistake(error)) for error in exc.errors()]
                 ops.append((k, v))
                 seen_source[k] = loc
             if mistakes:

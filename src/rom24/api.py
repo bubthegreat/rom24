@@ -96,6 +96,9 @@ from rom24.flags import (  # noqa: E402 after the merc loop above
     flag as flag,
 )
 
+# A pack's own data on a player, an area, a room, a mob or an object.
+from rom24.sections import Section as Section, section as section  # noqa: E402 as above
+
 # Spell slot helper (api.SLOT(n)).
 SLOT = const.SLOT
 
