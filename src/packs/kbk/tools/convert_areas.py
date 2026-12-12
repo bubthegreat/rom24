@@ -564,6 +564,8 @@ def _read_resets(read: Reader, resets: list[ResetRow]) -> None:
             arg1, arg2 = read.number(), read.number()
             arg3 = 0 if letter in "GR" else read.number()
             arg4 = read.number() if letter in "PM" else 0
+            if letter in "GE" and arg2 == 0:
+                arg2 = -1  # no limit, for KBK (db.c 2510)
             if letter == "E" and arg3 >= _DUAL_WIELD:  # no such place here (18 floats): the mob carries it
                 letter, arg3 = "G", 0
             resets.append(ResetRow(command=cast("Any", letter), arg1=arg1, arg2=arg2, arg3=arg3, arg4=arg4))

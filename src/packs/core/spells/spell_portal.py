@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
+from rom24 import hooks
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -55,6 +56,8 @@ def spell_portal(ctx: api.SpellCtx) -> None:
     ):
         ch.send("You failed.\n")
         return
+    if hooks.refused(ch, "cast", victim):
+        return
 
     stone = ch.slots.held
     if not ch.is_immortal() and (
@@ -83,6 +86,7 @@ def spell_portal(ctx: api.SpellCtx) -> None:
     portal.value[3] = victim.in_room.vnum
 
     cast("Room", ch.in_room).put(portal)  # Room: the ROOM_NO_RECALL test above read ch.in_room, which raises AttributeError for None
+    hooks.brought(ch, portal)
 
     handler_game.act("$p rises up from the ground.", ch, portal, None, merc.TO_ROOM)
     handler_game.act("$p rises up before you.", ch, portal, None, merc.TO_CHAR)

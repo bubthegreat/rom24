@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
+from rom24 import hooks
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -60,6 +61,8 @@ def spell_nexus(ctx: api.SpellCtx) -> None:
     ):
         ch.send("You failed.\n")
         return
+    if hooks.refused(ch, "cast", victim):
+        return
 
     stone = ch.slots.held
     if not ch.is_immortal() and (
@@ -89,6 +92,7 @@ def spell_nexus(ctx: api.SpellCtx) -> None:
     portal.value[3] = to_room.vnum
 
     cast("Room", from_room).put(portal)  # Room: as above
+    hooks.brought(ch, portal)
 
     handler_game.act("$p rises up from the ground.", ch, portal, None, merc.TO_ROOM)
     handler_game.act("$p rises up before you.", ch, portal, None, merc.TO_CHAR)
@@ -105,6 +109,7 @@ def spell_nexus(ctx: api.SpellCtx) -> None:
     portal.value[3] = cast("Room", from_room).vnum  # Room: as above
 
     to_room.put(portal)
+    hooks.brought(ch, portal)
 
     if to_room.people:
         vch = instance.characters[to_room.people[0]]

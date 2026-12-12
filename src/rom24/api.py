@@ -407,7 +407,7 @@ def spell(
 
     def deco(func: _SpellF) -> _SpellF:
         def shim(sn: str, lvl: int, ch: Living, vo: Living | Items | None, tgt: int) -> None:
-            if tgt == merc.TARGET_CHAR and vo and vo is not ch and hooks.refused(ch, "cast", vo):
+            if handler_magic.cast_refused(ch, vo):
                 return None
             return func(SpellCtx(sn, lvl, ch, vo, tgt))
 

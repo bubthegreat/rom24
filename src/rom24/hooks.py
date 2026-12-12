@@ -145,6 +145,12 @@ def carried(ch: Living, obj: Items) -> None:
 
 
 @_point(None)
+def brought(ch: Living, obj: Items) -> None:
+    """An object lies in the room by a deed of ``ch``: its spell made it, or it
+    was torn from the hands of another. Not: one that ``ch`` dropped."""
+
+
+@_point(None)
 def pulse(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
     """After the engine's own work of that pulse (merc.PULSE_*)."""
 
@@ -187,7 +193,7 @@ def age_of(ch: Living) -> int:
 # What one may do to another, to an object, or where it may go.
 type Deed = Literal[
     "attack", "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "wear", "sacrifice",
-    "sell", "buy", "buy many", "enter",
+    "sell", "buy", "buy many", "use", "steal", "enter",
 ]
 
 
@@ -195,8 +201,10 @@ type Deed = Literal[
 def refusal(ch: Living, deed: Deed, target: Living | Items | Room | None) -> str:
     """Why ``ch`` may not do this; "": it may. "attack" is asked at each blow,
     for a mob too, and by a spell or a skill that harms; "cast" by every spell
-    at another; "take" of an object in a room or a container; "buy" of what
-    the keeper shows; "enter" wherever the engine asks if one can see a room."""
+    at another; "take" of an object in a room or a container, also by a spell
+    at one; "use" to drink of, fill from or go through what lies in the room;
+    "buy" of what the keeper shows; "steal" by a thief among the mobs, at its
+    victim; "enter" wherever the engine asks if one can see a room."""
     return ""
 
 

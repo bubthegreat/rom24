@@ -71,6 +71,8 @@ def years_pass(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
     for ch in list(instance.players.values()):
         if ch.in_room is None or not _held(ch).age_mod or _held(ch).ghost or state_checks.IS_IMMORTAL(ch):
             continue
+        if ch.was_in_room is not None:
+            continue  # it idles in limbo, where nobody could reach its corpse
         if hooks.age_of(ch) >= last_year(ch):
             ch.send("Your years are over. Your heart slows, and stops.\n")
             _held(ch).die_for_good("OLD-AGE", _played(ch))

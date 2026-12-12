@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from rom24 import hooks
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -34,6 +35,7 @@ def spell_create_food(ctx: api.SpellCtx) -> None:
     mushroom.value[0] = game_utils.c_div(level, 2)
     mushroom.value[1] = level
     ch.in_room.put(mushroom)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_create_food (magic.c 1487) passes the NULL in_room to obj_to_room, which reads it
+    hooks.brought(ch, mushroom)
     handler_game.act("$p suddenly appears.", ch, mushroom, None, merc.TO_ROOM)
     handler_game.act("$p suddenly appears.", ch, mushroom, None, merc.TO_CHAR)
     return

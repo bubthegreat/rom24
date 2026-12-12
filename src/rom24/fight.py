@@ -1674,6 +1674,7 @@ def disarm(ch: Living, victim: Living) -> None:
         victim.put(item)
     else:
         victim.in_room.put(item)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock disarm (fight.c 2113) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
+        hooks.brought(ch, item)
         if victim.is_npc() and victim.wait == 0 and victim.can_see_item(item):
             handler_item.get_item(victim, item, None)
     return

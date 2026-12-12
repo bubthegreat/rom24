@@ -28,6 +28,7 @@ class Mob(api.Section):
     regen: int = 0
     quest_credits: int = 0
     specs: list[str] = []  # WSPEC: extended_flags
+    ghosts: bool = False  # in its last fight only ghosts were its foes
     progs: dict[str, str] = {}
 
 

@@ -19,6 +19,7 @@ from rom24 import (
     handler_ch,
     handler_game,
     handler_item,
+    handler_pc,
     hooks,
     instance,
     merc,
@@ -61,6 +62,11 @@ def _make_ghostly(thing: Items) -> None:
             one.description = "(Ghostly) " + one.description
 
 
+def _now_of_the_living(thing: Items) -> None:
+    for one in _with_contents(thing):
+        _held(one).held = True
+
+
 # --- who has it ----------------------------------------------------------------------
 
 
@@ -69,26 +75,55 @@ def carried(ch: Living, obj: Items) -> None:
     if _is_ghost(ch):
         _make_ghostly(obj)
     elif not ch.is_npc():
-        for one in _with_contents(obj):
-            _held(one).held = True
-            if _held(one).ghostly and not state_checks.IS_IMMORTAL(ch):
-                one.timer = 1  # no living player keeps one, by whatever way it came
-    elif _limit(obj.vnum) and not obj.extra_flags & api.ExtraFlag.INVENTORY and real_copies(obj.vnum) > _limit(obj.vnum):
+        _now_of_the_living(obj)
+        if not state_checks.IS_IMMORTAL(ch):
+            for one in _with_contents(obj):
+                if _held(one).ghostly:
+                    one.timer = 1  # no living player keeps one, by whatever way it came
+    elif (
+        _limit(obj.vnum)
+        and not _held(obj).held
+        and not obj.extra_flags & api.ExtraFlag.INVENTORY
+        and real_copies(obj.vnum) > _limit(obj.vnum)
+    ):
         _make_ghostly(obj)  # a reset made one more than there may be
+
+
+@api.hook(api.hooks.logged_in)
+def logged_in(ch: Pc) -> None:
+    """What it had before this rule came."""
+    for number in ch.inventory:
+        carried(ch, instance.items[number])
+
+
+@api.hook(api.hooks.brought)
+def brought(ch: Living, obj: Items) -> None:
+    """A ghost's mushroom is for ghosts, and so is the sword that it struck from
+    a mob's hand; the living's are theirs."""
+    one = handler_ch.answers_for(ch)
+    if one.is_npc() or _held(obj).held:
+        return
+    if _is_ghost(one):
+        _make_ghostly(obj)
+    else:
+        _now_of_the_living(obj)
 
 
 @api.hook(api.hooks.character_died)
 def a_mob_died(victim: Living, killer: Living) -> None:
-    """What a ghost's kill leaves is the ghost's. At any other's, ghostly
-    things crumble."""
+    """What a ghost's kill leaves is the ghost's, but for what the living had.
+    At any other's, ghostly things crumble. A poison kills in the mob's own
+    name, so there the last fight tells (ghosts.py)."""
     if not victim.is_npc():
         return
-    if _is_ghost(handler_ch.answers_for(killer)) or killer is victim and _only_ghosts_fought(victim):
+    ghosts = victim.packs["kbk"].ghosts if killer is victim else _is_ghost(handler_ch.answers_for(killer))  # ty: ignore[missing-attribute] a mob has its sections
+    if ghosts:
         if victim.gold > 0:  # as the corpse would hold it (fight.make_corpse)
             victim.put(object_creator.create_money(victim.gold, victim.silver))
             victim.gold = victim.silver = 0
         for number in victim.inventory:
-            _make_ghostly(instance.items[number])
+            if not any(_held(one).held for one in _with_contents(instance.items[number])):
+                _make_ghostly(instance.items[number])
         return
     for number in victim.inventory[:]:
         thing = instance.items[number]
@@ -97,18 +132,13 @@ def a_mob_died(victim: Living, killer: Living) -> None:
             thing.extract()
 
 
-def _only_ghosts_fought(mob: Living) -> bool:
-    """A poison kills in the mob's own name: whose was it?"""
-    here = [instance.characters[number] for number in cast("Room", mob.in_room).people] if mob.in_room else []
-    fighters = [handler_ch.answers_for(one) for one in here if one.fighting is mob and not handler_ch.answers_for(one).is_npc()]
-    return all(_is_ghost(one) for one in fighters) and any(_is_ghost(one) for one in here)
-
-
 @api.hook(api.hooks.refusal)
 def refusal(ch: Living, deed: hooks.Deed, target: Living | Items | Room | None) -> str | None:
     """Of things. An immortal may do anything, and a mob too."""
     one = handler_ch.answers_for(ch)
-    if deed not in ("take", "wear", "sacrifice", "sell", "buy", "buy many") or one.is_npc() or state_checks.IS_IMMORTAL(one):
+    if deed not in ("take", "use", "wear", "sacrifice", "sell", "buy", "buy many"):
+        return None
+    if one.is_npc() or state_checks.IS_IMMORTAL(one):
         return None
     ghost = _is_ghost(one)
     thing = cast("Items", target)
@@ -128,13 +158,13 @@ def refusal(ch: Living, deed: hooks.Deed, target: Living | Items | Room | None) 
         return None
     if not ghost:
         return "Your hand passes through it." if ghostly else None
+    if any(_held(part).held and not _held(part).ghostly for part in _with_contents(thing)):
+        return "That belongs to the living."
     if deed == "wear" or ghostly:
         return None
     if _held(thing).cabal:
         return "The dead have no part in cabals."
-    if _lies_in_a_corpse(thing) or any(
-        _held(part).held or part.item_type == merc.ITEM_CORPSE_PC for part in _with_contents(thing)
-    ):
+    if thing.item_type == merc.ITEM_CORPSE_PC or _lies_in_a_corpse(thing):
         return "That belongs to the living."
     return None
 
@@ -165,7 +195,9 @@ def real_copies(vnum: int) -> int:
         for number in instance.instances_by_item.get(vnum, ())
         if (thing := instance.items.get(number))
     )
-    playing = {player.name.capitalize() for player in instance.players.values()}
+    # One who reads the message of the day has its things in the game already.
+    waiting = [d.character for d in merc.descriptor_list if isinstance(d.character, handler_pc.Pc)]
+    playing = {player.name.capitalize() for player in (*instance.players.values(), *waiting)}
     return here + sum(
         things[vnum]
         for name, things in _away(settings.PLAYER_DIR).items()

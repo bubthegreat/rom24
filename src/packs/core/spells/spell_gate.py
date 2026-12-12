@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
+from rom24 import hooks
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -54,6 +55,8 @@ def spell_gate(ctx: api.SpellCtx) -> None:
         )
     ):
         ch.send("You failed.\n")
+        return
+    if hooks.refused(ch, "cast", victim):
         return
 
     if ch.pet and ch.in_room == instance.characters[ch.pet].in_room:

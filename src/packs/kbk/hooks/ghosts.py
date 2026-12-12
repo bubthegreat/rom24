@@ -70,8 +70,10 @@ def con_death(victim: Living, killer: Living) -> None:
     if victim.is_npc() or state_checks.IS_IMMORTAL(victim):
         return
     held = _held(victim)
-    # fight.c 4043: a charmed mob kills for its master
-    held.death_count = 4 if handler_ch.answers_for(killer).race.name == "lich" else held.death_count + 1
+    # fight.c 4043: a charmed mob kills for its master, if the master is there
+    slayer = handler_ch.answers_for(killer)
+    by_lich = (slayer if slayer.in_room is killer.in_room else killer).race.name == "lich"
+    held.death_count = 4 if by_lich else held.death_count + 1
     if held.death_count >= 4:
         held.death_count = 0
         victim.perm_stat[merc.STAT_CON] -= 1
@@ -92,10 +94,15 @@ def rise(dead: Living, corpse: Items) -> None:
     if dead.gold or dead.silver:  # stock lets one who is in no clan keep them
         corpse.put(object_creator.create_money(dead.gold, dead.silver))
         dead.gold = dead.silver = 0
-    handler_ch.die_follower(dead)
+    _leave_the_group(dead)
     dead.send("You have died and become a permanent ghost. Type 'go to the light' when you are ready to leave.\n")
     handler_game.act("The ghost of $n rises from $s body.", dead, None, None, merc.TO_ROOM)
     handler_game.wiznet("$N is a permanent ghost now.", dead, None, 0, 0, 0)
+
+
+def _leave_the_group(ch: Living) -> None:
+    handler_ch.nuke_pets(ch)
+    handler_ch.die_follower(ch)
 
 
 @api.hook(api.hooks.logged_in)
@@ -116,6 +123,8 @@ def mark(ch: Living) -> str:
 def refusal(ch: Living, deed: hooks.Deed, target: Living | Items | Room | None) -> str | None:
     """Among characters, and of rooms. An immortal may do anything."""
     one = handler_ch.answers_for(ch)
+    if deed == "steal":
+        return "The coins of the dead stick to their fingers." if _is_ghost(cast("Living", target)) else None
     if one.is_npc() or state_checks.IS_IMMORTAL(one):
         return None
     ghost = _is_ghost(one)
@@ -148,14 +157,34 @@ def _of_a_mob(ch: Living, deed: hooks.Deed, mob: Living) -> str | None:
         return None
     if cast("Npc", mob).packs["kbk"].cabal:
         return "The dead have no part in cabals."
-    if ch.fighting is mob or mob.fighting is ch:
-        return None
-    for number in cast("Room", mob.in_room).people if mob.in_room else ():
-        fighter = instance.characters[number]
-        foe = handler_ch.answers_for(fighter)
-        if fighter.fighting is mob and not foe.is_npc() and not _is_ghost(foe):
-            return "That is a fight of the living."
-    return None
+    if ch.fighting is mob:
+        return None  # whose_fight settles it
+    return "That is a fight of the living." if any(not _is_ghost(one) for _foe, one in _foes_of(mob)) else None
+
+
+def _foes_of(mob: Living) -> list[tuple[Living, Living]]:
+    """Each who fights the mob for a player, and that player."""
+    here = [instance.characters[number] for number in cast("Room", mob.in_room).people] if mob.in_room else []
+    foes = [(foe, handler_ch.answers_for(foe)) for foe in here if foe.fighting is mob]
+    return [(foe, one) for foe, one in foes if not one.is_npc()]
+
+
+@api.hook(api.hooks.pulse)
+def whose_fight(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
+    """When the living join a ghost's fight it is theirs, and the ghost is out
+    of it: it neither shields them nor keeps a mob from them."""
+    if kind != "violence":
+        return
+    for mob in list(instance.npcs.values()):
+        if mob.fighting is None or not (foes := _foes_of(mob)):
+            continue
+        ghosts = [foe for foe, one in foes if _is_ghost(one)]
+        mob.packs["kbk"].ghosts = len(ghosts) == len(foes)
+        for foe in ghosts if len(ghosts) < len(foes) else ():
+            fight.stop_fighting(foe, False)
+            foe.send("The living have joined this fight, and it slips out of your hands.\n")
+            if mob.fighting is foe:
+                mob.fighting = next(other for other, one in foes if not _is_ghost(one))
 
 
 # --- a ghost's death --------------------------------------------------------------------
@@ -235,6 +264,15 @@ def _write_down(ch: Living, hours: int) -> None:
         fp.write("||".join(row) + "\n")
 
 
+@api.command("delete", pos=merc.POS_STANDING, log=merc.LOG_ALWAYS, override=True)
+def do_end_life(ctx: api.CommandCtx) -> None:
+    """A ghost has only the light. Any other `delete` is stock's."""
+    if _is_ghost(ctx.ch):
+        ctx.ch.send("You are dead already. Type 'go to the light'.\n")
+    else:
+        ctx.ch.do_delete(ctx.arg)
+
+
 @api.hook(api.hooks.name_refused)
 def name_of_the_dead(name: str) -> bool:
     return os.path.isdir(os.path.join(settings.PLAYER_DIR, "dead", name.capitalize()))
@@ -272,17 +310,21 @@ def do_ghost(ctx: api.CommandCtx) -> None:
         ch.send("Syntax: ghost <name> <yes|no>\n")
     elif victim is None or victim.is_npc():
         ch.send("They aren't here.\n")
+    elif victim is not ch and victim.trust >= ch.trust:
+        ch.send("You failed.\n")
     elif _is_ghost(victim) == (answer == "yes"):
         ch.send("They are one already.\n" if answer == "yes" else "They are no ghost.\n")
     elif answer == "yes":
+        fight.stop_fighting(victim, True)
         _held(victim).die_for_good("BY-WORD", _played(victim))
         for number in victim.inventory:
             hooks.carried(victim, instance.items[number])  # limits.py: what a ghost has is ghostly
-        handler_ch.die_follower(victim)
+        _leave_the_group(victim)
         victim.send("You are a permanent ghost now.\n")
         ch.send("Ok.\n")
     else:
         _crumble(victim)
+        _leave_the_group(victim)
         _held(victim).ghost = ""
         victim.perm_stat[merc.STAT_CON] = max(victim.perm_stat[merc.STAT_CON], 3)
         victim.send("Warmth comes back to your limbs. You live! All that the ghost had crumbles to dust.\n")

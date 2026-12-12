@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
+from rom24 import hooks
 from rom24 import merc
 from rom24 import handler_game
 from rom24 import state_checks
@@ -193,6 +194,16 @@ def find_spell(ch: Living, name: str) -> const.skill_type | None:
 
 
 # Cast spells at targets using a magical object.
+def cast_refused(ch: Living, vo: Living | Items | None) -> bool:
+    """Ask if ``ch`` may cast at another, or at an object that is not its own,
+    and tell it the reason."""
+    if vo is None or vo is ch:
+        return False
+    if not vo.is_item:
+        return hooks.refused(ch, "cast", vo)
+    return cast("Items", vo).in_living is not ch and hooks.refused(ch, "take", vo)
+
+
 def obj_cast_spell(sn: str, level: int, ch: Living, victim: Living | None, obj: Items | None) -> None:
     from rom24 import const
     from rom24 import fight

@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
+from rom24 import hooks
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import interp
@@ -37,6 +38,8 @@ def do_enter(ctx: api.CommandCtx) -> None:
             and not state_checks.IS_TRUSTED(ch, merc.L7)
         ):
             ch.send("You can't seem to find a way in.\n")
+            return
+        if hooks.refused(ch, "use", portal):
             return
         if (
             not state_checks.IS_TRUSTED(ch, merc.L7)

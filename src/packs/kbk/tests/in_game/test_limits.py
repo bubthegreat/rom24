@@ -159,16 +159,115 @@ def test_the_kill_of_a_ghost(players, said):
     assert corpse.instance_id not in instance.items
 
 
-def test_a_mob_that_dies_of_a_ghosts_poison(players):
+def test_a_mob_that_dies_of_a_poison(players):
+    """It is the ghost's when its last fight was with ghosts alone."""
     ghost, living = players("Ghosta", ghost=True), players("Ghostb")
-    for helper, ghostly in ((None, True), (living, False)):
+    for foes, ghostly in (((), False), ((ghost,), True), ((ghost, living), False)):
         guard = spawn_mob(CITYGUARD, ghost.in_room)
         sword = spawn_item(SWORD, guard)
-        if helper:
-            fight.set_fighting(helper, guard)
+        for foe in foes:
+            fight.set_fighting(foe, guard)
+            fight.set_fighting(guard, foe)
+            hooks.pulse("violence")
+            fight.stop_fighting(foe, True)  # it left
         fight.damage(guard, guard, 30000, "poison", merc.DAM_POISON, False)
         assert kbk(sword).ghostly is ghostly
         corpse_in_room(ghost.in_room).extract()
+
+
+def test_a_charmed_mob_kills_for_its_master_wherever_it_is(players):
+    ghost = players("Ghosta", ghost=True)
+    guard, zombie = (spawn_mob(vnum, ghost.in_room) for vnum in (CITYGUARD, ZOMBIE))
+    sword, room = spawn_item(SWORD, guard), ghost.in_room
+    zombie.master, zombie.affected_by = ghost.instance_id, zombie.affected_by | AffectFlag.CHARM
+    room.get(ghost)
+    _room(merc.ROOM_VNUM_TEMPLE).put(ghost)
+    fight.damage(zombie, guard, 30000, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
+    assert kbk(sword).ghostly
+    corpse_in_room(room).extract()
+    zombie.master = None
+    zombie.extract(True)
+
+
+def test_what_is_torn_from_a_mob_and_what_a_spell_makes(players, said):
+    ghost, living = players("Ghosta", ghost=True), players("Ghostb")
+    for ch, ghostly in ((ghost, True), (living, False)):
+        guard = spawn_mob(CITYGUARD, ch.in_room)
+        sword = spawn_item(SWORD, guard)
+        guard.raw_equip(sword, "main_hand")
+        guard.wait = 10
+        fight.disarm(ch, guard)
+        assert sword.in_room is ch.in_room and kbk(sword).ghostly is ghostly and kbk(sword).held is not ghostly
+        handler_magic.target_name = ""
+        const.skill_table["create spring"].spell_fun("create spring", 50, ch, None, merc.TARGET_NONE)
+        spring = next(one for n in ch.in_room.items if (one := instance.items[n]).vnum == merc.OBJ_VNUM_SPRING)
+        other = living if ghostly else ghost
+        run(other, "drink spring")
+        assert ("Your hand passes through it." if ghostly else "That belongs to the living.") in said(other)
+        for one in (sword, spring):
+            one.extract()
+        guard.extract(True)
+
+
+def test_what_the_living_had_stays_theirs(players, said):
+    ghost, living = players("Ghosta", ghost=True), players("Ghostb")
+    guard = spawn_mob(CITYGUARD, ghost.in_room)
+    sword = spawn_item(SWORD, living)
+    run(living, "give sword cityguard")
+    assert sword.in_living is guard
+    kill(ghost, guard)
+    assert not kbk(sword).ghostly
+    run(ghost, "get all corpse")
+    assert ghost.inventory == []
+    run(living, "get sword corpse")
+    assert sword.in_living is living
+    corpse_in_room(ghost.in_room).extract()
+    # In a ghost's bag on the floor.
+    bag = spawn_item(BAG, ghost)
+    run(ghost, "drop bag")
+    run(living, "put sword bag")
+    for command in ("get sword bag", "get bag"):
+        run(ghost, command)
+        assert "That belongs to the living." in said(ghost), command
+    assert not kbk(sword).ghostly
+    run(living, "get sword bag")
+    run(ghost, "get bag")
+    assert bag.in_living is ghost and sword.in_living is living
+
+
+def test_what_one_had_before_this_rule(players):
+    ch = players("Ghostb")
+    sword = spawn_item(SWORD, ch)
+    kbk(sword).held = False
+    hooks.logged_in(ch)
+    assert kbk(sword).held
+
+
+def test_a_mob_that_picks_up_a_real_one_too_many(players, limit, copies):
+    living = players("Ghostb")
+    sword = spawn_item(SWORD, living)
+    spawn_item(SWORD, living)
+    limit(SWORD, copies(SWORD) - 1)
+    guard = spawn_mob(CITYGUARD, living.in_room)
+    run(living, "give sword cityguard")
+    assert not any(kbk(instance.items[n]).ghostly for n in guard.inventory) and guard.inventory and sword
+    guard.extract(True)
+
+
+def test_one_who_waits_at_the_message_of_the_day_counts_once(players, limit, copies, monkeypatch):
+    from types import SimpleNamespace
+
+    limit(SWORD, 5)
+    start, ch = copies(SWORD), players("Ghostb")
+    spawn_item(SWORD, ch)
+    hooks.logged_out(ch)
+    ch.save(force=True)
+    assert copies(SWORD) == start + 1
+    ch.remove_from_char_list()
+    monkeypatch.setattr(merc, "descriptor_list", [SimpleNamespace(character=ch)])
+    assert copies(SWORD) == start + 1
+    monkeypatch.undo()
+    ch.add_to_char_list()
 
 
 def test_a_charmed_mob_is_no_way_round(players, said):

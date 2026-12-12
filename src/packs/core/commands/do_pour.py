@@ -5,6 +5,7 @@ from typing import cast
 
 logger = logging.getLogger(__name__)
 
+from rom24 import hooks
 from rom24 import merc
 from rom24 import const
 from rom24 import interp
@@ -84,6 +85,8 @@ def do_pour(ctx: api.CommandCtx) -> None:
         handler_game.act(
             "$p is already filled to the top.", ch, into, None, merc.TO_CHAR
         )
+        return
+    if hooks.refused(ch, "give", vch) if vch else hooks.refused(ch, "use", into):
         return
     amount = min(cast("int", out.value[1]), cast("int", into.value[0]) - cast("int", into.value[1]))  # drink containers (item types tested above): value[1] is the amount, value[0] the capacity, numbers
 

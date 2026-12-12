@@ -5,6 +5,7 @@ from typing import cast
 
 logger = logging.getLogger(__name__)
 
+from rom24 import hooks
 from rom24 import merc
 from rom24 import const
 from rom24 import interp
@@ -35,6 +36,8 @@ def do_fill(ctx: api.CommandCtx) -> None:
             break
     if not fountain:
         ch.send("There is no fountain here!\n")
+        return
+    if hooks.refused(ch, "use", fountain):
         return
     if obj.item_type != merc.ITEM_DRINK_CON:
         ch.send("You can't fill that.\n")

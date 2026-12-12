@@ -6,7 +6,7 @@ import pytest
 
 from helpers import _room, corpse_in_room, make_pc, run, spawn_item, spawn_mob
 
-from rom24 import comm, const, db, fight, handler_pc, hooks, instance, interp, merc, nanny, registry, settings
+from rom24 import comm, const, db, fight, handler_magic, handler_pc, hooks, instance, interp, merc, nanny, registry, settings
 from rom24.flags import AffectFlag, PlrFlag
 
 CITYGUARD, SWORD, BAG = 3060, 3022, 3032
@@ -104,8 +104,6 @@ def test_cast_reaches_each_spell_at_another(no, two, monkeypatch):
         other.affected_by |= AffectFlag.HIDE
         const.skill_table[spell].spell_fun(spell, 50, ch, None, merc.TARGET_NONE)
         assert other.affected == [] and other.affected_by & AffectFlag.HIDE, spell
-    from rom24 import handler_magic
-
     other.in_room.get(other)
     _room(merc.ROOM_VNUM_ALTAR).put(other)
     handler_magic.target_name = "asktwo"
@@ -175,6 +173,82 @@ def test_buy_many_asks_twice(no, two):
     assert said(ch) == "No buy many.\n"
     run(ch, "buy sword")
     assert "You buy" in said(ch)
+
+
+def test_use_of_what_lies_in_the_room(no, two):
+    ch, _other = two
+    ch.in_room.get(ch)
+    _room(3005).put(ch)  # the temple square, with a fountain
+    skin = spawn_item(3138, ch)
+    skin.value[1] = 0
+    no("use")
+    for command in ("drink", "fill buffalo"):
+        run(ch, command)
+        assert said(ch) == "No use.\n", command
+    portal = spawn_item(merc.OBJ_VNUM_PORTAL, ch.in_room)
+    portal.value = [1, 0, 0, 3001, 0]
+    run(ch, "enter %s" % portal.name.split()[0])
+    assert said(ch) == "No use.\n" and ch.in_room.vnum == 3005
+    portal.extract()
+
+
+def test_pour_for_another_is_a_gift(no, two):
+    ch, other = two
+    skin, cup = spawn_item(3138, ch), spawn_item(3138, other)
+    skin.value[1], cup.value[1] = 5, 0
+    other.raw_equip(cup, "held")
+    no("give")
+    run(ch, "pour buffalo asktwo")
+    assert said(ch) == "No give.\n" and cup.value[1] == 0
+
+
+def test_a_spell_at_what_is_not_ones_own(no, two):
+    ch, _other = two
+    ch.guild = const.guild_table["cleric"]
+    ch.learned = dict.fromkeys(const.skill_table, 100)
+    mine, floor = spawn_item(SWORD, ch), spawn_item(BAG, ch.in_room)
+    heard = no("take", "cast")
+    run(ch, "cast curse bag")
+    assert said(ch) == "No take.\n" and ("take", floor) in heard and not floor.extra_flags
+    mana = ch.mana
+    run(ch, "cast 'cure light' asktwo")
+    assert said(ch) == "No cast.\n" and ch.mana == mana and ch.wait == 0
+    floor.extract()
+    assert mine.in_living is ch
+
+
+def test_brought(pack, two, monkeypatch):
+    ch, other = two
+    told = pack("@api.hook(api.hooks.brought)\ndef made(ch, obj):\n    told.append((ch, obj.vnum, obj.in_room))\n")
+    for spell, vnum in (("create food", merc.OBJ_VNUM_MUSHROOM), ("create spring", merc.OBJ_VNUM_SPRING), ("continual light", merc.OBJ_VNUM_LIGHT_BALL)):
+        handler_magic.target_name = ""
+        const.skill_table[spell].spell_fun(spell, 50, ch, None, merc.TARGET_NONE)
+        assert told.pop() == (ch, vnum, ch.in_room)
+    sword = spawn_item(SWORD, other)
+    other.raw_equip(sword, "main_hand")
+    fight.disarm(ch, other)
+    assert told == [(ch, SWORD, ch.in_room)] and sword.in_room is ch.in_room
+    for number in list(ch.in_room.items):
+        if instance.items[number].vnum in (merc.OBJ_VNUM_MUSHROOM, merc.OBJ_VNUM_SPRING, merc.OBJ_VNUM_LIGHT_BALL, SWORD):
+            instance.items[number].extract()
+
+
+def test_a_thief_is_refused_and_a_purge_is_a_logout(no, pack, two, monkeypatch):
+    from rom24 import game_utils, special
+
+    ch, other = two
+    other.gold = 1000
+    thief = spawn_mob(CITYGUARD, ch.in_room, level=50)
+    monkeypatch.setattr(game_utils, "number_bits", lambda width: 0)
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: high)
+    heard = no("steal")
+    special.spec_thief(thief)
+    assert other.gold == 1000 and ("steal", other) in heard
+    thief.extract(True)
+    told = pack("@api.hook(api.hooks.logged_out)\ndef bye(ch):\n    told.append(ch.name)\n", "b/two.py")
+    ch.trust = ch.level = merc.MAX_LEVEL
+    run(ch, "purge asktwo")
+    assert told == ["Asktwo"] and other.instance_id not in instance.characters
 
 
 def test_enter(no, two):
@@ -277,7 +351,7 @@ def test_who_answers_for_a_charmed_mob(two):
     assert handler_ch.answers_for(mob) is ch
     mob.in_room.get(mob)
     _room(merc.ROOM_VNUM_TEMPLE).put(mob)
-    assert handler_ch.answers_for(mob) is mob
+    assert handler_ch.answers_for(mob) is ch  # wherever it is
     mob.master = None
     mob.extract(True)
 

@@ -22,13 +22,13 @@
  {
   "command": "G",
   "arg1": 7,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "E",
   "arg1": 7,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 17
  }
 ]

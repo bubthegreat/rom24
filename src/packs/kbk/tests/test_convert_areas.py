@@ -153,7 +153,7 @@ S
 #RESETS
 M 0 3 1 5 2  a guard
 E 0 1 0 16
-E 0 1 0 18
+E 0 1 1 18
 G 0 2 0
 O 0 4 0 5
 P 0 4 1 2 1
@@ -310,7 +310,7 @@ def test_rooms(area):
 
 def test_the_rest(area):
     assert [tuple(dict(reset).values()) for reset in area.resets] == [
-        ("M", 3, 1, 5, 2), ("E", 1, 0, 16, 0), ("G", 1, 0, 0, 0), ("G", 2, 0, 0, 0), ("O", 4, 0, 5, 0), ("P", 4, 1, 2, 1), ("D", 5, 1, 1, 0),
+        ("M", 3, 1, 5, 2), ("E", 1, -1, 16, 0), ("G", 1, 1, 0, 0), ("G", 2, -1, 0, 0), ("O", 4, 0, 5, 0), ("P", 4, 1, 2, 1), ("D", 5, 1, 1, 0),
         ("R", 6, 4, 0, 0),
     ]
     assert area_files.dump(area.shops[0]) == {

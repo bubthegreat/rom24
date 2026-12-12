@@ -180,14 +180,59 @@ def test_a_fight_of_the_living(players, said):
     assert "That is a fight of the living." in said(ghost) and ghost.fighting is None
     assert hooks.refusal(ghost, "cast", guard)
     fight.stop_fighting(living, True)
-    # One that the ghost began stays its own, also when the living join.
+    # One that the ghost began is the living's as soon as they join.
     fight.set_fighting(ghost, guard)
     fight.set_fighting(guard, ghost)
+    hooks.pulse("violence")
+    assert guard.fighting is ghost and kbk(guard).ghosts
     fight.set_fighting(living, guard)
     assert hooks.refusal(ghost, "attack", guard) == ""
+    hooks.pulse("violence")
+    assert ghost.fighting is None and guard.fighting is living and not kbk(guard).ghosts
+    assert "slips out of your hands" in said(ghost)
+    assert hooks.refusal(ghost, "attack", guard)
     fight.stop_fighting(guard, True)
     fight.stop_fighting(living, True)
     guard.extract(True)
+
+
+def test_a_thief_finds_nothing_on_a_ghost(players):
+    ghost, living = players("Ghosta", ghost=True), players("Ghostb")
+    guard = spawn_mob(CITYGUARD, ghost.in_room)
+    assert hooks.refusal(guard, "steal", ghost) and hooks.refusal(guard, "steal", living) == ""
+    guard.extract(True)
+
+
+def test_a_new_ghosts_pet_goes(players):
+    ch = players("Ghosta")
+    pet = spawn_mob(ZOMBIE, ch.in_room)
+    pet.master, pet.leader, ch.pet = ch.instance_id, ch.instance_id, pet.instance_id
+    pet.affected_by |= AffectFlag.CHARM
+    ch.perm_stat[merc.STAT_CON], kbk(ch).death_count = 3, 3
+    room = ch.in_room
+    fight.damage(ch, ch, 30000, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
+    assert kbk(ch).ghost and pet.instance_id not in instance.characters and ch.pet is None
+    corpse_in_room(room).extract()
+
+
+def test_an_idle_one_does_not_die_of_age_in_limbo(players):
+    ch = players("Ghosta")
+    kbk(ch).age_mod, ch.played, ch.was_in_room = 5, 900 * HOUR, _room(merc.ROOM_VNUM_TEMPLE)
+    tick()
+    assert kbk(ch).ghost == ""
+    ch.was_in_room = None
+    tick()
+    assert kbk(ch).ghost == "OLD-AGE"
+    corpse_in_room(_room(merc.ROOM_VNUM_SCHOOL)).extract()
+
+
+def test_delete_is_no_way_round_the_light(players, said):
+    ghost, living = players("Ghosta", ghost=True), players("Ghostb")
+    for _ in range(2):
+        run(ghost, "delete")
+        assert said(ghost) == "You are dead already. Type 'go to the light'.\n"
+    run(living, "delete")
+    assert "Type delete again" in said(living)
 
 
 def test_cabals(players, said):
@@ -338,5 +383,19 @@ def test_the_ghost_command(players, said):
     assert kbk(ch).ghost == "" and ch.inventory == [] and ch.perm_stat[merc.STAT_CON] == 3
     run(ch, "ghost ghosta yes")
     assert kbk(ch).ghost == ""
+    # In a fight with a player, and in a group.
+    foe = players("Ghostfoe")
+    fight.set_fighting(ch, foe)
+    fight.set_fighting(foe, ch)
+    run(imm, "ghost ghosta yes")
+    assert ch.fighting is None and foe.fighting is None
+    friend = players("Ghostfriend", ghost=True)
+    ch.master = ch.leader = friend.instance_id
+    run(imm, "ghost ghosta no")
+    assert ch.master is None and not ch.is_same_group(friend)
+    higher = players("Ghosthigh", level=merc.MAX_LEVEL)
+    higher.trust = imm.trust
+    run(imm, "ghost ghosthigh yes")
+    assert kbk(higher).ghost == "" and "You failed." in said(imm)
 
 

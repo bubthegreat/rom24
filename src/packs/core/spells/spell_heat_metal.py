@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
+from rom24 import hooks
 from rom24 import api
 from rom24 import const
 from rom24 import fight
@@ -80,6 +81,7 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
                             dam += game_utils.c_div(game_utils.number_range(1, item.level), 3)
                             victim.get(item)
                             victim.in_room.put(item)  # ty: ignore[missing-union-attribute] a victim in no room raises AttributeError here, as before: stock spell_heat_metal (magic.c 3071) passes the NULL in_room to obj_to_room, which reads it
+                            hooks.brought(ch, item)
                             fail = False
                         else:  # stuck on the body!  ouch!  */
                             handler_game.act(
@@ -110,6 +112,7 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
                             dam += game_utils.c_div(game_utils.number_range(1, item.level), 6)
                             victim.get(item)
                             victim.in_room.put(item)  # ty: ignore[missing-union-attribute] a victim in no room raises AttributeError here, as before: stock spell_heat_metal (magic.c 3093) passes the NULL in_room to obj_to_room, which reads it
+                            hooks.brought(ch, item)
                             fail = False
                         else:  # can! drop */
                             handler_game.act(
@@ -141,6 +144,7 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
                             dam += 1
                             victim.get(item)
                             victim.in_room.put(item)  # ty: ignore[missing-union-attribute] a victim in no room raises AttributeError here, as before: stock spell_heat_metal (magic.c 3121) passes the NULL in_room to obj_to_room, which reads it
+                            hooks.brought(ch, item)
                             fail = False
                         else:  # YOWCH!  */
                             victim.send("Your weapon sears your flesh!\n")
@@ -165,6 +169,7 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
                             dam += game_utils.c_div(game_utils.number_range(1, item.level), 6)
                             victim.get(item)
                             victim.in_room.put(item)  # ty: ignore[missing-union-attribute] a victim in no room raises AttributeError here, as before: stock spell_heat_metal (magic.c 3142) passes the NULL in_room to obj_to_room, which reads it
+                            hooks.brought(ch, item)
                             fail = False
                         else:  # can! drop */
                             handler_game.act(

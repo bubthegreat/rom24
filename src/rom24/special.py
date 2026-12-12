@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
+from rom24 import hooks
 from rom24 import handler_ch
 from rom24 import const
 from rom24 import fight
@@ -829,6 +830,7 @@ def spec_thief(ch: Npc) -> bool:
             or victim.level >= merc.LEVEL_IMMORTAL
             or game_utils.number_bits(5) != 0  # special.c 1014
             or not ch.can_see(victim)
+            or hooks.refusal(ch, "steal", victim)
         ):
             continue
 

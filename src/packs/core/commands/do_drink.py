@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
+from rom24 import hooks
 from rom24 import merc
 from rom24 import const
 from rom24 import interp
@@ -38,6 +39,8 @@ def do_drink(ctx: api.CommandCtx) -> None:
         if not obj:
             ch.send("You can't find it.\n")
             return
+    if hooks.refused(ch, "use", obj):
+        return
 
     if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_DRUNK] > 10:  # Pc: not is_npc() on the line (see Living.is_npc)
         ch.send("You fail to reach your mouth.  *Hic*\n")

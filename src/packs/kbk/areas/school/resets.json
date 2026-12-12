@@ -51,67 +51,67 @@
  {
   "command": "G",
   "arg1": 3758,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3757,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3756,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3755,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3754,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3753,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3752,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3751,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3750,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3759,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3760,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
@@ -145,13 +145,13 @@
  {
   "command": "E",
   "arg1": 3707,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 7
  },
  {
   "command": "E",
   "arg1": 3712,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 13
  },
  {
@@ -164,13 +164,13 @@
  {
   "command": "E",
   "arg1": 3708,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 8
  },
  {
   "command": "E",
   "arg1": 3713,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 14
  },
  {
@@ -183,13 +183,13 @@
  {
   "command": "E",
   "arg1": 3706,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 6
  },
  {
   "command": "E",
   "arg1": 3711,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 12
  },
  {
@@ -202,13 +202,13 @@
  {
   "command": "E",
   "arg1": 3705,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 3
  },
  {
   "command": "E",
   "arg1": 3705,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 4
  },
  {
@@ -221,13 +221,13 @@
  {
   "command": "G",
   "arg1": 3138,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
   "command": "G",
   "arg1": 3031,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 0
  },
  {
@@ -240,25 +240,25 @@
  {
   "command": "E",
   "arg1": 3709,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 9
  },
  {
   "command": "E",
   "arg1": 3710,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 10
  },
  {
   "command": "E",
   "arg1": 3714,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 17
  },
  {
   "command": "E",
   "arg1": 3713,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 14
  },
  {
@@ -271,7 +271,7 @@
  {
   "command": "E",
   "arg1": 3715,
-  "arg2": 0,
+  "arg2": -1,
   "arg3": 17
  },
  {

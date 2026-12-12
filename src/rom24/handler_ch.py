@@ -176,12 +176,9 @@ def add_follower(ch: Living, master: Living) -> None:
 
 
 def answers_for(ch: Living) -> Living:
-    """Whose deeds these are: a charmed mob's are its master's, when the master
-    is in the room."""
+    """Whose deeds these are: a charmed mob's are its master's."""
     master = instance.characters.get(ch.master) if ch.master and ch.is_npc() else None
-    if master and ch.is_affected(AffectFlag.CHARM) and master.in_room is ch.in_room:
-        return master
-    return ch
+    return master if master and ch.is_affected(AffectFlag.CHARM) else ch
 
 
 # nukes charmed monsters and pets */

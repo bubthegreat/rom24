@@ -181,6 +181,8 @@ def do_cast(ctx: api.CommandCtx) -> None:
         logging.error("BUG: Do_cast: bad target for sn %s.", sn)
         return
 
+    if handler_magic.cast_refused(ch, vo):
+        return
     if not ch.is_npc() and ch.mana < mana:
         ch.send("You don't have enough mana.\n")
         return

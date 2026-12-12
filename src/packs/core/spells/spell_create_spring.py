@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from rom24 import hooks
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -32,5 +33,6 @@ def spell_create_spring(ctx: api.SpellCtx) -> None:
     )
     spring.timer = level
     ch.in_room.put(spring)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_create_spring (magic.c 1509) passes the NULL in_room to obj_to_room, which reads it
+    hooks.brought(ch, spring)
     handler_game.act("$p flows from the ground.", ch, spring, None, merc.TO_ROOM)
     handler_game.act("$p flows from the ground.", ch, spring, None, merc.TO_CHAR)

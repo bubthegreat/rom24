@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
+from rom24 import hooks
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import comm
@@ -57,6 +58,7 @@ def do_purge(ctx: api.CommandCtx) -> None:
             return
         handler_game.act("$n disintegrates $N.", ch, None, victim, merc.TO_NOTVICT)
 
+        hooks.logged_out(cast("Pc", victim))  # Pc: the not is_npc() test above (see Living.is_npc)
         if victim.level > 1:
             cast("Pc", victim).save(logout=True, force=True)  # Pc: the not is_npc() test above (see Living.is_npc)
         d = cast("TelnetClient | None", victim.desc)  # a character's desc is the TelnetClient it plays on (Descriptor is the part of that client a character reads; comm.page_to_char)

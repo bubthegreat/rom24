@@ -64,11 +64,13 @@ Each is refused with one line to the player.
 
 - Attack, steal from, or cast anything at a living player or a living player's
   pet. The same holds the other way round. Healing and protection count too.
-- Attack a mob that a living player is fighting.
+- Attack a mob that a living player is fighting. When the living join a ghost's
+  fight, it is theirs, and the ghost is out of it.
 - Group with the living, follow them, or be followed by them.
 - Take anything from a player's corpse, or sacrifice one.
 - Enter a cabal's rooms, carry a cabal's item, or attack its guards.
-- Give things or money to the living.
+- Give things or money to the living, or be given any.
+- Touch what a living player has had, wherever it lies.
 
 ### Ghostly things
 
@@ -134,8 +136,8 @@ asked. Tests must cover each "cannot" above from both sides, each way a thing
 can get from a ghost to the living (drop, give, put, corpse, shop, pet, quit
 and return), and a limit counted over a restart.
 
-## Open: the owner's
+## Death by age
 
-**Death by age.** KBK has the numbers (a human lives about 440 hours of play,
-an elf about 690), but nothing in its code uses them. Its only death by age is
-a lich potion that failed. Should years end a life now?
+KBK has the numbers (a human lives about 440 hours of play, an elf about 690),
+but nothing in its code uses them. Its only death by age is a lich potion that
+failed. The owner switched it on, 2026-12-12.
