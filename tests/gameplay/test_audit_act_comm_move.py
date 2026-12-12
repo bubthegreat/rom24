@@ -207,9 +207,9 @@ def test_a_pfile_holding_an_inlined_reply_loads_without_it(discord, booted_world
         path = os.path.join(handler_pc.pfile_dir(pc.name), "player.json")
         with open(path) as fp:
             data = json.load(fp)
-        next(iter(data.values()))["reply"] = json.loads(
-            json.dumps(mob, default=instance.to_json)
-        )
+        next(iter(data.values()))["reply"] = {
+            "__class__/rom24.handler_npc.Npc": {"instance_id": mob.instance_id, "vnum": mob.vnum}
+        }
         with open(path, "w") as fp:
             json.dump(data, fp)
         pc.extract(True)
@@ -894,9 +894,9 @@ def test_an_old_pfile_with_an_inlined_room_loads_without_replacing_it(discord, b
         path = os.path.join(handler_pc.pfile_dir(pc.name), "player.json")
         with open(path) as fp:
             data = json.load(fp)
-        next(iter(data.values()))["was_in_room"] = json.loads(
-            json.dumps(square, default=instance.to_json)
-        )
+        next(iter(data.values()))["was_in_room"] = {
+            "__class__/rom24.handler_room.Room": {"instance_id": square.instance_id, "vnum": square.vnum}
+        }
         with open(path, "w") as fp:
             json.dump(data, fp)
         pc.extract(True)

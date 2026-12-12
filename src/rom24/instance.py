@@ -26,8 +26,6 @@ Likewise you can effect a change TO mob from accessing either dict:
 from __future__ import annotations
 
 import enum
-import os
-import json
 from collections import OrderedDict, namedtuple
 import re
 import logging
@@ -35,7 +33,7 @@ from typing import TYPE_CHECKING, Any
 
 logger = logging.getLogger(__name__)
 
-from rom24 import flags, settings
+from rom24 import flags
 
 if TYPE_CHECKING:
     from rom24.handler_game import HELP_DATA, SOCIAL_DATA
@@ -256,25 +254,6 @@ def save() -> None:
     # Only save players
     for i in players:
         players[i].save(force=True)
-
-
-def load() -> None:
-    filename = os.path.join(settings.INSTANCE_DIR, "list.json")
-    if os.path.isfile(filename):
-        with open(filename, "r") as fp:
-            tmp_dict = json.load(fp, object_hook=from_json)
-        global max_instance_id
-        global global_instances
-        max_instance_id = tmp_dict["max_instance_id"]
-        import importlib
-
-        for k, v in tmp_dict["data"]:
-            module_ref = importlib.import_module(v[0])
-            class_ref = getattr(module_ref, v[1])
-            if hasattr(class_ref, "load"):
-                obj = class_ref.load(instance_id=k)
-                if isinstance(obj, class_ref):
-                    logger.info("Restored instance %d (%r)", k, repr(obj))
 
 
 class Instancer:

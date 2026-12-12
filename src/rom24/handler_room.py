@@ -1,12 +1,8 @@
 from __future__ import annotations
 
 import copy
-import os
-import json
-import hashlib
-import time
 import logging
-from typing import TYPE_CHECKING, Any, Self, cast, overload, override
+from typing import TYPE_CHECKING, Any, cast, overload, override
 
 logger = logging.getLogger(__name__)
 
@@ -18,11 +14,9 @@ from rom24 import game_utils
 from rom24 import inventory
 from rom24 import type_bypass
 from rom24 import sections
-from rom24 import settings
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
 
     from rom24.handler_item import Items
     from rom24.living import Living
@@ -40,7 +34,6 @@ class Room(
     vnum: int
     extra_descr: list[ExtraDescrData]
     exit: list[Exit | None]  # by door number (merc.DIR_*)
-    old_exit: list[None]  # never set but here; still saved
     name: str
     description: str
     owner: str
@@ -50,10 +43,6 @@ class Room(
     heal_rate: int
     mana_rate: int
     clan: str | None  # None in rooms.json; the dead legacy loader read a name
-    # A saved room's contents as (instance id, "module.Class") pairs.
-    special_inventory: list[tuple[int, str]]
-    _last_saved: float | None  # time.time() of the last save
-    _md5: str | None  # the md5 of the last saved JSON
 
     def __init__(self, template: Room | None = None, **kwargs: object) -> None:
         super().__init__()
@@ -62,7 +51,6 @@ class Room(
         self.extra_descr = []
         self.area = ""
         self.exit = [None, None, None, None, None, None]
-        self.old_exit = [None, None, None, None, None, None]
         self.name = ""
         self.description = ""
         self.owner = ""
@@ -73,38 +61,16 @@ class Room(
         self.heal_rate = 100
         self.mana_rate = 100
         self.clan = None
-        self.special_inventory = []
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
         if template:
             [setattr(self, k, copy.deepcopy(v)) for k, v in template.__dict__.items()]
             self.instancer()
-        if self.environment:
-            if self._environment not in instance.global_instances.keys():
-                self.environment = None
-        if self.special_inventory:
-            # A saved room (to_json, port-only: stock saves no rooms) lists
-            # its contents as (id, class) pairs in room order, newest first
-            # as stock obj_to_room keeps it. Keep that order and load each.
-            import importlib
-
-            saved = list(self.special_inventory)
-            self.special_inventory = []
-            for instance_id, class_path in saved:
-                if instance_id not in self.inventory:
-                    self.inventory.append(instance_id)
-                module_name, _, class_name = class_path.rpartition(".")
-                if module_name and class_name:
-                    class_ref = getattr(importlib.import_module(module_name), class_name)
-                    if hasattr(class_ref, "load"):
-                        class_ref.load(instance_id=instance_id)
         if self.instance_id:
             self.instance_setup()
             Room.instance_count += 1
         else:
             Room.template_count += 1
-        self._last_saved = None
-        self._md5 = None
 
     def __del__(self) -> None:
         try:
@@ -274,135 +240,6 @@ class Room(
         if room_instance.room_flags & RoomFlag.IMP_ONLY:
             return True
         return False
-
-    # Serialization
-    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
-        if outer_encoder is None:
-            # The codec instance.to_json passes in. json.JSONEncoder.default,
-            # taken unbound, raised TypeError (wave 7 Task 10).
-            outer_encoder = instance.to_json
-
-        tmp_dict: dict[str, object] = {}
-        for k, v in self.__dict__.items():
-            if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
-                continue
-            elif str(k) in ("_last_saved", "_md5"):
-                continue
-            elif str(k) == "inventory" and v is not None:
-                # We need to save the inventory special to keep the type data with it.
-                t = "special_inventory"
-                tmp_dict[t] = []
-                for i in v:
-                    if i in instance.players:
-                        pass
-                    elif i in instance.rooms:
-                        pass
-                    elif i in instance.areas:
-                        pass
-                    else:
-                        # tmp_dict[t] is the list made above.
-                        cast("list[tuple[int, str]]", tmp_dict[t]).append(
-                            tuple(
-                                (
-                                    i,
-                                    instance.global_instances[i].__module__
-                                    + "."
-                                    + instance.global_instances[i].__class__.__name__,
-                                )
-                            )
-                        )
-            else:
-                tmp_dict[k] = v
-
-        cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
-        return {cls_name: outer_encoder(tmp_dict)}
-
-    @classmethod
-    def from_json(
-        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
-    ) -> Self | dict[str, Any]:
-        if outer_decoder is None:
-            # The codec instance.from_json passes in. json.JSONDecoder.decode,
-            # taken unbound, raised TypeError (wave 7 Task 10).
-            outer_decoder = instance.from_json
-
-        cls_name = "__class__/" + __name__ + "." + cls.__name__
-        if cls_name in data:
-            tmp_data = outer_decoder(data[cls_name])
-            return cls(**tmp_data)
-        return data
-
-    def save(self, force: bool = False) -> None:
-        if self._last_saved is None:
-            self._last_saved = time.time() - settings.SAVE_LIMITER - 2
-        if not force and time.time() < self._last_saved + settings.SAVE_LIMITER:
-            return
-
-        if self.instance_id:
-            top_dir = settings.INSTANCE_DIR
-            number = self.instance_id
-        else:
-            top_dir = settings.AREA_DIR
-            number = self.vnum
-        if self.in_area.instance_id:  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
-            area_number = self.in_area.instance_id  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
-        else:
-            area_number = self.in_area.index  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
-        pathname = os.path.join(
-            top_dir, "%d-%s" % (area_number, self.in_area.name), "rooms"  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
-        )
-
-        os.makedirs(pathname, 0o755, True)
-        filename = os.path.join(pathname, "%d-room.json" % number)
-        # logger.info('Saving %s', filename)
-        js = json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
-        md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
-        if self._md5 != md5:
-            self._md5 = md5
-            with open(filename, "w") as fp:
-                fp.write(js)
-
-        if self.inventory:
-            for item_id in self.inventory[:]:
-                if item_id not in instance.items:
-                    # logger.error('Item %d is in Room %d\'s inventory, but does not exist?', item_id, self.instance_id)
-                    continue
-                item = instance.items[item_id]
-                item.save(in_inventory=True, force=force)
-
-    @classmethod
-    def load(cls, vnum: int | None = None, instance_id: int | None = None) -> Room | None:
-        if instance_id:
-            if instance_id in instance.rooms:
-                logger.warning("Instance %d of room already loaded!", instance_id)
-                return
-            pathname = settings.INSTANCE_DIR
-            number = instance_id
-        elif vnum:
-            pathname = settings.AREA_DIR
-            number = vnum
-        else:
-            raise ValueError(
-                "To load a Room, you must provide either a VNUM or an Instance_ID!"
-            )
-
-        target_file = "%d-room.json" % number
-        filename = None
-        for a_path, a_directory, i_files in os.walk(pathname):
-            if target_file in i_files:
-                filename = os.path.join(a_path, target_file)
-                break
-        if not filename:
-            raise ValueError("Cannot find %s" % target_file)
-
-        with open(filename, "r") as fp:
-            obj = json.load(fp, object_hook=instance.from_json)
-        if isinstance(obj, Room):
-            # Inventory is already loaded by Room's __init__ function.
-            return obj
-        else:
-            logger.error("Could not load room data for %d", number)
-            return None
 
 
 def get_room_by_vnum(vnum: int) -> Room:

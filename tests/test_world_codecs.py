@@ -1,6 +1,6 @@
 """The JSON codecs of the row-10 object and world classes.
 
-Items, Room, Area, ExtraDescrData, Exit, Reset, Shop and Gen each
+Items, ExtraDescrData and Gen each
 have ``to_json(outer_encoder=None)`` and ``from_json(data,
 outer_decoder=None)``. instance.to_json and instance.from_json pass
 themselves in as the outer codec. Before wave 7 Task 10 each default was
@@ -16,27 +16,10 @@ areas.
 import pytest
 from helpers import _room, spawn_item
 
-from rom24 import handler_item, handler_room, instance, merc, world_classes
+from rom24 import handler_item, instance, merc, world_classes
 from rom24.flags import ExtraFlag
 
 pytestmark = pytest.mark.usefixtures("booted_world")
-
-
-def _area():
-    return next(iter(instance.areas.values()))
-
-
-def _exit():
-    room = _room(merc.ROOM_VNUM_TEMPLE)
-    return next(pexit for pexit in room.exit if pexit is not None)
-
-
-def _reset():
-    return next(area.reset_list[0] for area in instance.areas.values() if area.reset_list)
-
-
-def _shop():
-    return next(iter(instance.shop_templates.values()))
 
 
 def _gen():
@@ -62,12 +45,7 @@ def test_items_to_json_with_no_encoder_uses_the_instance_codec(item):
     assert item.to_json() == item.to_json(instance.to_json)
 
 
-def test_room_to_json_with_no_encoder_uses_the_instance_codec():
-    room = _room(merc.ROOM_VNUM_TEMPLE)
-    assert room.to_json() == room.to_json(instance.to_json)
-
-
-@pytest.mark.parametrize("make", [_area, _extra_descr, _exit, _reset, _shop, _gen])
+@pytest.mark.parametrize("make", [_extra_descr, _gen])
 def test_world_class_to_json_with_no_encoder_uses_the_instance_codec(make):
     obj = make()
     assert obj.to_json() == obj.to_json(instance.to_json)
@@ -83,27 +61,7 @@ class _ItemsProbe(handler_item.Items):
         pass
 
 
-class _RoomProbe(handler_room.Room):
-    """Records what from_json builds it with, and builds nothing else."""
-
-    def __init__(self, **kwargs):
-        self.kwargs = kwargs
-
-    def __del__(self):
-        pass
-
-
-class _AreaProbe(world_classes.Area):
-    """Records what from_json builds it with, and builds nothing else."""
-
-    def __init__(self, **kwargs):
-        self.kwargs = kwargs
-
-    def __del__(self):
-        pass
-
-
-@pytest.mark.parametrize("probe", [_ItemsProbe, _RoomProbe, _AreaProbe])
+@pytest.mark.parametrize("probe", [_ItemsProbe])
 def test_registered_class_from_json_with_no_decoder_uses_the_instance_codec(probe):
     # from_json builds its key from the module that defines from_json and
     # the class it is called on. A real Items, Room or Area would register
@@ -116,7 +74,7 @@ def test_registered_class_from_json_with_no_decoder_uses_the_instance_codec(prob
     assert loaded.kwargs == expected.kwargs == {"name": "Probe", "vnum": 3}
 
 
-@pytest.mark.parametrize("make", [_extra_descr, _exit, _reset, _shop, _gen])
+@pytest.mark.parametrize("make", [_extra_descr, _gen])
 def test_world_class_from_json_with_no_decoder_uses_the_instance_codec(make):
     original = make()
     data = original.to_json(instance.to_json)
@@ -131,12 +89,7 @@ def test_world_class_from_json_with_no_decoder_uses_the_instance_codec(make):
     "cls",
     [
         handler_item.Items,
-        handler_room.Room,
-        world_classes.Area,
         world_classes.ExtraDescrData,
-        world_classes.Exit,
-        world_classes.Reset,
-        world_classes.Shop,
         world_classes.Gen,
     ],
 )

@@ -71,7 +71,7 @@ def boot_db() -> None:
         ),
     )
     logger.info("-----------------------------------------")
-    logger.info("    Loaded %d Resets", world_classes.Reset.load_count)
+    logger.info("    Loaded %d Resets", sum(len(area.reset_list) for area in instance.areas.values()))
     logger.info("-----------------------------------------")
     logger.info("    Loaded %d Area Instances", world_classes.Area.instance_count)
     logger.info("    Loaded %d Npc Instances", handler_npc.Npc.instance_count)
@@ -101,7 +101,7 @@ def init_instance() -> None:
     )  # in case the file doesnt exist open in append mode to not wipe
     fp.close()
     fp = open(settings.INSTANCE_NUM_FILE, "r")
-    junk, instance.max_instance_id = game_utils.read_int(fp.read())
+    instance.max_instance_id = game_utils.read_int(fp.read())[1] or 0
     fp.close()
     if instance.max_instance_id == 0 or not instance.max_instance_id:
         logger.info("First run, or problem with instance, setting 0")

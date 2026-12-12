@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import copy
 import logging
-from typing import TYPE_CHECKING, Any, Self
+from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 from rom24 import const
@@ -13,7 +13,6 @@ from rom24 import game_utils
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
 
     from rom24.living import Living
 
@@ -35,37 +34,6 @@ class Affects:
         self.affected_by = AffectFlag(0)
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
-
-    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
-        if outer_encoder is None:
-            # The codec instance.to_json passes in. json.JSONEncoder.default,
-            # taken unbound, raised TypeError (wave 7 Task 9).
-            outer_encoder = instance.to_json
-
-        tmp_dict: dict[str, object] = {}
-        for k, v in self.__dict__.items():
-            if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
-                continue
-            else:
-                tmp_dict[k] = v
-
-        cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
-        return {cls_name: outer_encoder(tmp_dict)}
-
-    @classmethod
-    def from_json(
-        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
-    ) -> Self | dict[str, Any]:
-        if outer_decoder is None:
-            # The codec instance.from_json passes in. json.JSONDecoder.decode,
-            # taken unbound, raised TypeError (wave 7 Task 9).
-            outer_decoder = instance.from_json
-
-        cls_name = "__class__/" + __name__ + "." + cls.__name__
-        if cls_name in data:
-            tmp_data = outer_decoder(data[cls_name])
-            return cls(**tmp_data)
-        return data
 
     def is_affected(self, aff: const.skill_type | str | int) -> bool | int:
         if isinstance(aff, const.skill_type):

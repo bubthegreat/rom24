@@ -1361,7 +1361,6 @@ class Pc(living.Living):
                     stack.append(child)
         return ids
 
-    @override
     def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
@@ -1477,7 +1476,6 @@ class Pc(living.Living):
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    @override
     def from_json(
         cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
     ) -> Self | dict[str, Any]:

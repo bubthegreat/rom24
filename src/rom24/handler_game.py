@@ -54,35 +54,6 @@ class SOCIAL_DATA:
         self.char_auto = ""
         self.others_auto = ""
 
-    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
-        if outer_encoder is None:
-            # The codec instance.to_json passes in. json.JSONEncoder.default,
-            # taken unbound, raised TypeError (wave 7 Task 12).
-            outer_encoder = instance.to_json
-        tmp_dict = {
-            k: v
-            for k, v in self.__dict__.items()
-            if str(type(v)) not in ("<class 'function'>", "<class 'method'>")
-        }
-        cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
-        return {cls_name: outer_encoder(tmp_dict)}
-
-    @classmethod
-    def from_json(
-        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
-    ) -> Self | dict[str, Any]:
-        if outer_decoder is None:
-            # The codec instance.from_json passes in. json.JSONDecoder.decode,
-            # taken unbound, raised TypeError (wave 7 Task 12).
-            outer_decoder = instance.from_json
-        cls_name = "__class__/" + __name__ + "." + cls.__name__
-        if cls_name in data:
-            tmp_data = outer_decoder(data[cls_name])
-            obj = cls()
-            obj.__dict__.update(tmp_data)
-            return obj
-        return data
-
 
 # An affect.
 class AFFECT_DATA:
@@ -186,35 +157,6 @@ class HELP_DATA:
     @override
     def __repr__(self) -> str:
         return "<%s:%d>" % (self.keyword, self.level)
-
-    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
-        if outer_encoder is None:
-            # The codec instance.to_json passes in. json.JSONEncoder.default,
-            # taken unbound, raised TypeError (wave 7 Task 12).
-            outer_encoder = instance.to_json
-        tmp_dict = {
-            k: v
-            for k, v in self.__dict__.items()
-            if str(type(v)) not in ("<class 'function'>", "<class 'method'>")
-        }
-        cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
-        return {cls_name: outer_encoder(tmp_dict)}
-
-    @classmethod
-    def from_json(
-        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
-    ) -> Self | dict[str, Any]:
-        if outer_decoder is None:
-            # The codec instance.from_json passes in. json.JSONDecoder.decode,
-            # taken unbound, raised TypeError (wave 7 Task 12).
-            outer_decoder = instance.from_json
-        cls_name = "__class__/" + __name__ + "." + cls.__name__
-        if cls_name in data:
-            tmp_data = outer_decoder(data[cls_name])
-            obj = cls()
-            obj.__dict__.update(tmp_data)
-            return obj
-        return data
 
 
 class time_info_data:
