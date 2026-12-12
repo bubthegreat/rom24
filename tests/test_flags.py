@@ -39,17 +39,70 @@ def test_clearing_a_flag_keeps_a_bit_above_the_class(family):
 
 # --- names ------------------------------------------------------------------
 
-# tables.c affect_flags, in its order. Bit 11 (AFF_UNUSED_FLAG) has no name.
-AFFECT_NAMES = (
-    "blind invisible detect_evil detect_invis detect_magic detect_hidden detect_good sanctuary faerie_fire "
-    "infrared curse - poison protect_evil protect_good sneak hide sleep charm flying pass_door haste calm plague "
-    "weaken dark_vision berserk swim regeneration slow"
-).split()
+# Every family's names by bit, from bit 0; "-" is a bit stock gives no name
+# (tables.c, merc.h). test_flag_parity.py checks them against merc.h itself,
+# where the stock source is at hand.
+BITS = {
+    ActFlag: (
+        "npc sentinel scavenger - - aggressive stay_area wimpy pet train practice - - - undead - cleric mage "
+        "thief warrior noalign nopurge outdoors - indoors - healer gain update_always changer"
+    ),
+    PlrFlag: (
+        "npc - autoassist autoexit autoloot autosac autogold autosplit - - - - - holylight - can_loot "
+        "nosummon nofollow - - permit - log deny freeze thief killer omni"
+    ),
+    AffectFlag: (
+        "blind invisible detect_evil detect_invis detect_magic detect_hidden detect_good sanctuary "
+        "faerie_fire infrared curse - poison protect_evil protect_good sneak hide sleep charm flying "
+        "pass_door haste calm plague weaken dark_vision berserk swim regeneration slow"
+    ),
+    flags.OffFlag: (
+        "area_attack backstab bash berserk disarm dodge fade fast kick dirt_kick parry rescue tail trip crush "
+        "assist_all assist_align assist_race assist_players assist_guard assist_vnum"
+    ),
+    ImmFlag: (
+        "summon charm magic weapon bash pierce slash fire cold lightning acid poison negative holy energy "
+        "mental disease drowning light sound - - - wood silver iron"
+    ),
+    FormFlag: (
+        "edible poison magical instant_decay other - animal sentient undead construct mist intangible biped "
+        "centaur insect spider crustacean worm blob - - mammal bird reptile snake dragon amphibian fish "
+        "cold_blood"
+    ),
+    flags.PartFlag: (
+        "head arms legs heart brains guts hands feet fingers ear eye long_tongue eyestalks tentacles fins "
+        "wings tail - - - claws fangs horns scales tusks"
+    ),
+    CommFlag: (
+        "quiet deaf nowiz noclangossip nogossip noquestion nomusic noclan noquote shoutsoff - compact brief "
+        "prompt combine telnet_ga show_affects nograts - noemote noshout notell nochannels - snoop_proof afk"
+    ),
+    flags.ExitFlag: "isdoor closed locked - - pickproof nopass easy hard infuriating noclose nolock",
+    RoomFlag: (
+        "dark - no_mob indoors - - - - - private safe solitary pet_shop no_recall imp_only gods_only "
+        "heroes_only newbies_only law nowhere"
+    ),
+    flags.GateFlag: "normal_exit nocurse gowith buggy random",
+    flags.FurnitureFlag: (
+        "stand_at stand_on stand_in sit_at sit_on sit_in rest_at rest_on rest_in sleep_at sleep_on sleep_in "
+        "put_at put_on put_in put_inside"
+    ),
+    flags.ContainerFlag: "closeable pickproof closed locked put_on",
+    ExtraFlag: (
+        "glow hum dark lock evil invis magic no_drop bless anti_good anti_evil anti_neutral no_remove "
+        "inventory no_purge rot_death vis_death - non_metal no_locate melt_drop had_timer sell_extract - "
+        "burn_proof no_uncurse"
+    ),
+    WearFlag: "take finger neck body head legs feet hands arms shield about waist wrist wield hold no_sac float",
+    WeaponFlag: "flaming frost vampiric sharp vorpal two_handed shocking poison",
+}
 
 
-def test_the_affect_names_and_bits_are_stocks():
-    expected = {name: 1 << bit for bit, name in enumerate(AFFECT_NAMES) if name != "-"}
-    assert list(flags.names(AffectFlag).items()) == list(expected.items())
+@pytest.mark.parametrize("family", BITS)
+def test_each_member_has_its_bit(family):
+    expected = {name: 1 << bit for bit, name in enumerate(BITS[family].split()) if name != "-"}
+    assert {member.name.lower(): int(member) for member in family} == expected
+    assert list(flags.names(family)) == [name for name in expected if name != "omni"]
 
 
 def test_the_flags_the_flag_command_leaves_alone_are_stocks():
@@ -132,6 +185,32 @@ def test_a_declared_override_takes_the_bit_and_its_place(registry):
     names = flags.names(AffectFlag)
     assert "swim" not in names
     assert list(names).index("waterbreathing") == place and names["waterbreathing"] == flag
+
+
+def test_an_override_takes_only_a_core_flags_bit(registry):
+    """Two packs on one bit would save it with two meanings."""
+    flags.flag(AffectFlag, "waterbreathing", 1 << 27, override=True)
+    with pytest.raises(flags.FlagError, match="frostbite.*waterbreathing"):
+        flags.flag(AffectFlag, "frostbite", 1 << 27, override=True)
+    assert "waterbreathing" in flags.names(AffectFlag)
+
+
+def test_the_npc_bit_is_never_a_packs(registry):
+    """It tells a mob from a player (Living.is_npc)."""
+    for family in (ActFlag, PlrFlag):
+        with pytest.raises(flags.FlagError, match="npc"):
+            flags.flag(family, "golem", 1, override=True)
+
+
+def test_an_overridden_flag_is_as_settable_as_the_pack_says(registry):
+    """Stock's noemote is not settable."""
+    assert flags.is_settable(flags.flag(CommFlag, "mute", int(CommFlag.NOEMOTE), override=True))
+
+
+@pytest.mark.parametrize("name", ["", "Camo", "two words"])
+def test_a_name_the_flag_command_could_not_find_is_refused(registry, name):
+    with pytest.raises(flags.FlagError, match="lower-case word"):
+        flags.flag(AffectFlag, name, CAMOUFLAGE)
 
 
 def test_names_gives_a_copy():

@@ -20,6 +20,7 @@ from __future__ import annotations
 import enum
 import functools
 import operator
+import re
 from typing import Any, NamedTuple
 
 
@@ -485,10 +486,12 @@ def flag[F: enum.IntFlag](
 ) -> F:
     """Add a pack's flag to a family and return it.
 
-    The bit must be free, unless the pack says it overrides the flag that has
-    it. Adding the same name and bit again changes nothing.
+    The bit must be free, unless the pack says it overrides the core flag that
+    has it. Adding the same name and bit again changes nothing.
     """
     asked = "flag %r of %s" % (name, family.__name__)
+    if not re.fullmatch("[a-z0-9_]+", name):
+        raise FlagError("%s: the name is not one lower-case word" % asked)
     if bit.bit_count() != 1 or not 0 < bit < family["ANY"]:
         raise FlagError("%s: %d is not one bit of 64" % (asked, bit))
     known = _names[family]
@@ -498,14 +501,17 @@ def flag[F: enum.IntFlag](
     if name in known:
         raise FlagError("%s: the name %r already has bit %d" % (asked, name, known[name]))
     holder = next((other for other, held in known.items() if held == value), None)
-    if not override and (holder or value.name):
+    # An override takes a core flag's bit only: on another pack's, one saved
+    # bit would have two meanings. The npc bit tells a mob from a player.
+    ours = override and holder != "npc" and (holder is None or holder in _CORE[family])
+    if not ours and (holder or value.name):
         raise FlagError("%s: %r has bit %d" % (asked, holder or str(value.name).lower(), bit))
     if holder:
         _names[family] = {name if other == holder else other: held for other, held in known.items()}
     else:
         known[name] = value
-    if not settable:
-        _unsettable[family] = family(_unsettable.get(family, 0) | value)
+    kept = family(_unsettable.get(family, 0)) & ~value
+    _unsettable[family] = kept if settable else kept | value
     return value
 
 

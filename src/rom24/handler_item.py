@@ -303,7 +303,9 @@ class Items(
     @weapon_flags.setter
     def weapon_flags(self, bits: int) -> None:
         if self.item_type == merc.ITEM_WEAPON:
-            self.value[4] = int(bits)
+            # value[4] can be any number (`set obj`), and ostat prints it: a
+            # negative one stays negative.
+            self.value[4] = int(bits) - (1 << 64) * (int(bits) >> 63)
 
     # Equipped/Equips To
     @property

@@ -1,10 +1,6 @@
-"""Wave 3, Task 6 fix round 1: discarded SET_BIT / REMOVE_BIT results.
-
-Stock SET_BIT and REMOVE_BIT are macros that change the flag word in place.
-The port's state_checks.SET_BIT / REMOVE_BIT return a new value instead.
-A bare call (`state_checks.SET_BIT(obj.value[1], CONT_LOCKED)`) threw the
-result away, so lock, unlock, pick and freeze did nothing. Each test drives
-the real command, as a player would.
+"""lock, unlock, pick and freeze store the flag they change (stock's SET_BIT
+and REMOVE_BIT on value[1] and act). Each test drives the real command, as a
+player would.
 
 Stock references: act_move.c do_lock / do_unlock / do_pick / has_key,
 act_wiz.c do_freeze, interp.c interpret (the PLR_FREEZE check).
@@ -12,8 +8,8 @@ act_wiz.c do_freeze, interp.c interpret (the PLR_FREEZE check).
 import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
-from rom24 import game_utils, instance, merc
-from rom24.flags import ContainerFlag, ExitFlag, PlrFlag
+from rom24 import game_utils, handler_game, instance, merc
+from rom24.flags import ContainerFlag, ExitFlag, PlrFlag, WeaponFlag
 
 ROOM = 3008  # The Defunct Reception: no mobs, so no guard blocks a pick
 DOOR_ROOM = 3110  # its west door leads to 3142, key 3120 (its east door is also "door")
@@ -186,3 +182,27 @@ def test_freeze_sets_plr_freeze_and_stops_commands(discord, booted_world):
         assert discord.drain() == []
     finally:
         _gone(imm, victim)
+
+
+def test_a_negative_value_stays_the_number_stock_prints(booted_world, discord):
+    """`set obj ... v1 -9` stores any number (act_wiz.c do_oset), and ostat
+    prints it with %d. Opening and closing changes one bit of it."""
+    imm = make_pc(name="Negvalue", level=merc.MAX_LEVEL, room_vnum=ROOM)
+    bag = spawn_item(BAG, imm)
+    bag.name = "zbag"
+    sword = spawn_item(3022, imm)
+    try:
+        run(imm, "set obj zbag v1 -9")
+        run(imm, "open zbag")
+        assert bag.value[1] == -13
+        run(imm, "close zbag")
+        assert bag.value[1] == -9
+        sword.value[4] = -1
+        paf = handler_game.AFFECT_DATA(where=merc.TO_WEAPON, type="poison", bitvector=WeaponFlag.POISON)
+        sword.affect_add(paf)
+        assert sword.value[4] == -1
+        sword.affect_remove(sword.affected[0])
+        assert sword.value[4] == -129
+        assert discord.drain() == []
+    finally:
+        imm.extract(True)

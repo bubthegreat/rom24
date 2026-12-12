@@ -46,8 +46,7 @@ def do_unlock(ctx: api.CommandCtx) -> None:
             if not cast("int", obj.value[1]) & ExitFlag.LOCKED:  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("It's already unlocked.\n")
                 return
-            # Stock REMOVE_BIT changes value[1] in place; the port's returns it.
-            obj.value[1] = cast("int", obj.value[1]) & ~ExitFlag.LOCKED  # a portal (item type tested above): value[1] is its exit flags, a number
+            obj.value[1] = cast("int", obj.value[1]) & ~ExitFlag.LOCKED.value  # a portal (item type tested above): value[1] is its exit flags, a number
             handler_game.act("You unlock $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n unlocks $p.", ch, obj, None, merc.TO_ROOM)
             return
@@ -68,7 +67,7 @@ def do_unlock(ctx: api.CommandCtx) -> None:
             ch.send("It's already unlocked.\n")
             return
 
-        obj.value[1] = cast("int", obj.value[1]) & ~ContainerFlag.LOCKED  # a container (item type tested above): value[1] is its flags, a number
+        obj.value[1] = cast("int", obj.value[1]) & ~ContainerFlag.LOCKED.value  # a container (item type tested above): value[1] is its flags, a number
         handler_game.act("You unlock $p.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$n unlocks $p.", ch, obj, None, merc.TO_ROOM)
         return

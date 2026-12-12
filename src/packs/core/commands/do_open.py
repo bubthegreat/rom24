@@ -40,7 +40,7 @@ def do_open(ctx: api.CommandCtx) -> None:
             if cast("int", item.value[1]) & ExitFlag.LOCKED:  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("It's locked.\n")
                 return
-            item.value[1] = cast("int", item.value[1]) & ~ExitFlag.CLOSED  # a portal (item type tested above): value[1] is its exit flags, a number
+            item.value[1] = cast("int", item.value[1]) & ~ExitFlag.CLOSED.value  # a portal (item type tested above): value[1] is its exit flags, a number
             handler_game.act("You open $p.", ch, item, None, merc.TO_CHAR)
             handler_game.act("$n opens $p.", ch, item, None, merc.TO_ROOM)
             return
@@ -57,7 +57,7 @@ def do_open(ctx: api.CommandCtx) -> None:
         if cast("int", item.value[1]) & ContainerFlag.LOCKED:  # a container (item type tested above): value[1] is its flags, a number
             ch.send("It's locked.\n")
             return
-        item.value[1] = cast("int", item.value[1]) & ~ContainerFlag.CLOSED  # a container (item type tested above): value[1] is its flags, a number
+        item.value[1] = cast("int", item.value[1]) & ~ContainerFlag.CLOSED.value  # a container (item type tested above): value[1] is its flags, a number
         handler_game.act("You open $p.", ch, item, None, merc.TO_CHAR)
         handler_game.act("$n opens $p.", ch, item, None, merc.TO_ROOM)
         return

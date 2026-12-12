@@ -45,8 +45,7 @@ def do_lock(ctx: api.CommandCtx) -> None:
             if cast("int", obj.value[1]) & ExitFlag.LOCKED:  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("It's already locked.\n")
                 return
-            # Stock SET_BIT changes value[1] in place; the port's returns it.
-            obj.value[1] = cast("int", obj.value[1]) | ExitFlag.LOCKED  # a portal (item type tested above): value[1] is its exit flags, a number
+            obj.value[1] = cast("int", obj.value[1]) | ExitFlag.LOCKED.value  # a portal (item type tested above): value[1] is its exit flags, a number
             handler_game.act("You lock $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n locks $p.", ch, obj, None, merc.TO_ROOM)
             return
@@ -67,7 +66,7 @@ def do_lock(ctx: api.CommandCtx) -> None:
             ch.send("It's already locked.\n")
             return
 
-        obj.value[1] = cast("int", obj.value[1]) | ContainerFlag.LOCKED  # a container (item type tested above): value[1] is its flags, a number
+        obj.value[1] = cast("int", obj.value[1]) | ContainerFlag.LOCKED.value  # a container (item type tested above): value[1] is its flags, a number
         handler_game.act("You lock $p.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$n locks $p.", ch, obj, None, merc.TO_ROOM)
         return

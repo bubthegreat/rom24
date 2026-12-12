@@ -38,7 +38,7 @@ def do_close(ctx: api.CommandCtx) -> None:
             if cast("int", obj.value[1]) & ExitFlag.CLOSED:  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("It's already closed.\n")
                 return
-            obj.value[1] = cast("int", obj.value[1]) | ExitFlag.CLOSED  # a portal (item type tested above): value[1] is its exit flags, a number
+            obj.value[1] = cast("int", obj.value[1]) | ExitFlag.CLOSED.value  # a portal (item type tested above): value[1] is its exit flags, a number
             handler_game.act("You close $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n closes $p.", ch, obj, None, merc.TO_ROOM)
             return
@@ -52,7 +52,7 @@ def do_close(ctx: api.CommandCtx) -> None:
         if not cast("int", obj.value[1]) & ContainerFlag.CLOSEABLE:  # a container (item type tested above): value[1] is its flags, a number
             ch.send("You can't do that.\n")
             return
-        obj.value[1] = cast("int", obj.value[1]) | ContainerFlag.CLOSED  # a container (item type tested above): value[1] is its flags, a number
+        obj.value[1] = cast("int", obj.value[1]) | ContainerFlag.CLOSED.value  # a container (item type tested above): value[1] is its flags, a number
         handler_game.act("You close $p.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$n closes $p.", ch, obj, None, merc.TO_ROOM)
         return
