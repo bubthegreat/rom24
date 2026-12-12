@@ -171,7 +171,7 @@ def fix_helps(helps: Blob, stock: aa.StockWorld) -> list[Blob]:
     else:
         port = helps
     out = [
-        {HELP: {"keyword": h["keyword"], "level": h["level"], "text": escape(text(h["text"]), "pyom")}}
+        {HELP: {"keyword": h["keyword"], "level": h["level"], "text": escape(text(h["text"]))}}
         for h in stock.helps
     ]
     for keyword in PORT_ONLY_HELPS:
