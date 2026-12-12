@@ -9,32 +9,33 @@ from rom24 import interp
 from rom24 import const
 from rom24 import state_checks
 from rom24 import api
+from rom24.flags import WizFlag
 
 
 def do_wiznet(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
-        if ch.wiznet & merc.WIZ_ON:
+        if ch.wiznet & WizFlag.ON:
             ch.send("Signing off of Wiznet.\n")
-            ch.wiznet &= ~merc.WIZ_ON
+            ch.wiznet &= ~WizFlag.ON
         else:
             ch.send("Welcome to Wiznet!\n")
-            ch.wiznet |= merc.WIZ_ON
+            ch.wiznet |= WizFlag.ON
         return
 
     if "on".startswith(argument.lower()):
         ch.send("Welcome to Wiznet!\n")
-        ch.wiznet |= merc.WIZ_ON
+        ch.wiznet |= WizFlag.ON
         return
     if "off".startswith(argument.lower()):
         ch.send("Signing off of Wiznet.\n")
-        ch.wiznet &= ~merc.WIZ_ON
+        ch.wiznet &= ~WizFlag.ON
         return
     buf = ""
     # show wiznet status
     if "status".startswith(argument.lower()):
-        if not ch.wiznet & merc.WIZ_ON:
+        if not ch.wiznet & WizFlag.ON:
             buf += "off "
         for name, flag in const.wiznet_table.items():
             if ch.wiznet & flag.bit:

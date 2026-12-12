@@ -12,6 +12,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24.miniboa import terminal
+from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -20,13 +21,13 @@ if TYPE_CHECKING:
 def do_tell(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    if ch.comm & merc.COMM_NOTELL or ch.comm & merc.COMM_DEAF:
+    if ch.comm & CommFlag.NOTELL or ch.comm & CommFlag.DEAF:
         ch.send("Your message didn't get through.\n")
         return
-    if ch.comm & merc.COMM_QUIET:
+    if ch.comm & CommFlag.QUIET:
         ch.send("You must turn off quiet mode first.\n")
         return
-    if ch.comm & merc.COMM_DEAF:
+    if ch.comm & CommFlag.DEAF:
         ch.send("You must turn off deaf mode first.\n")
         return
     argument, arg = game_utils.read_word(argument)
@@ -61,13 +62,13 @@ def do_tell(ctx: api.CommandCtx) -> None:
         return
 
     if (
-        victim.comm & merc.COMM_QUIET
-        or victim.comm & merc.COMM_DEAF
+        victim.comm & CommFlag.QUIET
+        or victim.comm & CommFlag.DEAF
     ) and not state_checks.IS_IMMORTAL(ch):
         handler_game.act("$E is not receiving tells.", ch, None, victim, merc.TO_CHAR)  # stock act_comm.c 872 passes 0 (NULL)
         return
 
-    if victim.comm & merc.COMM_AFK:
+    if victim.comm & CommFlag.AFK:
         if victim.is_npc():
             handler_game.act(
                 "$E is AFK, and not receiving tells.", ch, None, victim, merc.TO_CHAR

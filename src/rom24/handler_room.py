@@ -18,6 +18,7 @@ from rom24 import game_utils
 from rom24 import inventory
 from rom24 import type_bypass
 from rom24 import settings
+from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -42,7 +43,7 @@ class Room(
     name: str
     description: str
     owner: str
-    room_flags: int
+    room_flags: int  # RoomFlag bits; a number, as `set room` takes and rstat prints any (-1)
     sector_type: int
     heal_rate: int
     mana_rate: int
@@ -164,7 +165,7 @@ class Room(
         # Stock char_to_room links the character into the room first and
         # spreads the plague last. Spreading earlier left the carrier's
         # in_room unset, and the "shivers" act() crashed on it.
-        if instance_object.is_living and cast("Living", instance_object).is_affected(merc.AFF_PLAGUE):
+        if instance_object.is_living and cast("Living", instance_object).is_affected(AffectFlag.PLAGUE):
             self.spread_plague(cast("Living", instance_object))
         return instance_object
 
@@ -238,7 +239,7 @@ class Room(
     def is_dark(room_instance) -> bool:
         if room_instance.available_light > 0:
             return False
-        if room_instance.room_flags & merc.ROOM_DARK:
+        if room_instance.room_flags & RoomFlag.DARK:
             return True
         if (
             room_instance.sector_type == merc.SECT_INSIDE
@@ -258,16 +259,16 @@ class Room(
             return True
         count = len(room_instance.people)
         if (
-            room_instance.room_flags & merc.ROOM_PRIVATE
+            room_instance.room_flags & RoomFlag.PRIVATE
             and count >= 2
         ):
             return True
         if (
-            room_instance.room_flags & merc.ROOM_SOLITARY
+            room_instance.room_flags & RoomFlag.SOLITARY
             and count >= 1
         ):
             return True
-        if room_instance.room_flags & merc.ROOM_IMP_ONLY:
+        if room_instance.room_flags & RoomFlag.IMP_ONLY:
             return True
         return False
 
@@ -424,13 +425,13 @@ def get_random_room(ch: Living) -> Room:
         if (
             ch.can_see_room(room.instance_id)
             and not room.is_private()
-            and not room.room_flags & merc.ROOM_PRIVATE
-            and not room.room_flags & merc.ROOM_SOLITARY
-            and not room.room_flags & merc.ROOM_SAFE
+            and not room.room_flags & RoomFlag.PRIVATE
+            and not room.room_flags & RoomFlag.SOLITARY
+            and not room.room_flags & RoomFlag.SAFE
             and (
                 ch.is_npc()
-                or ch.act & merc.ACT_AGGRESSIVE
-                or not room.room_flags & merc.ROOM_LAW
+                or ch.act & ActFlag.AGGRESSIVE
+                or not room.room_flags & RoomFlag.LAW
             )
         ):
             break
@@ -457,7 +458,7 @@ def find_door(ch: Living, arg: str) -> int:
             pexit = ch.in_room.exit[door]  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError, as before: stock find_door (act_move.c 302) dereferences the NULL in_room
             if (
                 pexit
-                and pexit.exit_info & merc.EX_ISDOOR
+                and pexit.exit_info & ExitFlag.ISDOOR
                 and pexit.keyword
                 and game_utils.is_name(arg, pexit.keyword)
             ):
@@ -468,7 +469,7 @@ def find_door(ch: Living, arg: str) -> int:
     if not pexit:
         handler_game.act("I see no door $T here.", ch, None, arg, merc.TO_CHAR)
         return -1
-    if not pexit.exit_info & merc.EX_ISDOOR:
+    if not pexit.exit_info & ExitFlag.ISDOOR:
         ch.send("You can't do that.\n")
         return -1
     return door

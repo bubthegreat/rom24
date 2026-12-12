@@ -24,6 +24,7 @@ from rom24 import (
     merc,
     settings,
 )
+from rom24.flags import CommFlag, RoomFlag, WizFlag
 
 ROOM = 3008  # The Defunct Reception: a notice and a letter, no mobs
 TEMPLE = 3001  # The Temple Of Mota: a plaque, three exits
@@ -150,10 +151,10 @@ def test_switch_copies_the_comm_flags(discord, booted_world):
     mob.name = "switchbody"
     try:
         assert run(imm, "switch switchbody") == "Ok.\n"
-        assert not imm.comm & merc.COMM_DEAF
+        assert not imm.comm & CommFlag.DEAF
         mob.interpret("deaf")
-        assert mob.comm & merc.COMM_DEAF
-        assert not imm.comm & merc.COMM_DEAF
+        assert mob.comm & CommFlag.DEAF
+        assert not imm.comm & CommFlag.DEAF
         mob.interpret("return")
         assert imm.desc is not None
         assert discord.drain() == []
@@ -218,8 +219,8 @@ def test_restore_sends_the_wiznet_line(discord, booted_world, monkeypatch):
     imm = make_pc(name="Restoreimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
     victim = make_pc(name="Restorevictim", level=5, room_vnum=ROOM)
     listener = make_pc(name="Restorewatch", level=merc.MAX_LEVEL, room_vnum=ROOM)
-    listener.wiznet |= merc.WIZ_ON
-    listener.wiznet |= merc.WIZ_RESTORE
+    listener.wiznet |= WizFlag.ON
+    listener.wiznet |= WizFlag.RESTORE
     monkeypatch.setattr(merc, "descriptor_list", [_PlayingDesc(listener)])
     try:
         victim.hit = 1
@@ -276,8 +277,8 @@ def test_set_room_runs_stock_rset(discord, booted_world):
         assert run(imm, "set room %d sector x" % ROOM) == "Value must be numeric.\n"
         assert run(imm, "set room %d sec +5" % ROOM) == ""
         assert room.sector_type == 5
-        assert run(imm, "set room %d f %d" % (ROOM, merc.ROOM_DARK)) == ""
-        assert room.room_flags == merc.ROOM_DARK
+        assert run(imm, "set room %d f %d" % (ROOM, RoomFlag.DARK)) == ""
+        assert room.room_flags == RoomFlag.DARK
         assert run(imm, "set room %d nosuchfield 1" % ROOM) == syntax
         assert discord.drain() == []
     finally:

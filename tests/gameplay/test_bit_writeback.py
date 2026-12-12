@@ -13,6 +13,7 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import game_utils, instance, merc
+from rom24.flags import ContainerFlag, ExitFlag, PlrFlag
 
 ROOM = 3008  # The Defunct Reception: no mobs, so no guard blocks a pick
 DOOR_ROOM = 3110  # its west door leads to 3142, key 3120 (its east door is also "door")
@@ -37,13 +38,13 @@ def _locked_thing(kind, holder):
     """A closed, lockable bag (carried) or portal (in the room), keyed to KEY."""
     if kind == "bag":
         thing = spawn_item(BAG, holder)
-        thing.value[1] = merc.CONT_CLOSEABLE | merc.CONT_CLOSED
+        thing.value[1] = ContainerFlag.CLOSEABLE | ContainerFlag.CLOSED
         thing.value[2] = KEY
-        return thing, "bag", merc.CONT_LOCKED
+        return thing, "bag", ContainerFlag.LOCKED
     thing = spawn_item(PORTAL, holder.in_room)
-    thing.value[1] = merc.EX_ISDOOR | merc.EX_CLOSED
+    thing.value[1] = ExitFlag.ISDOOR | ExitFlag.CLOSED
     thing.value[4] = KEY
-    return thing, "portal", merc.EX_LOCKED
+    return thing, "portal", ExitFlag.LOCKED
 
 
 @pytest.mark.parametrize("kind", ["bag", "portal"])
@@ -121,8 +122,8 @@ def west_door():
     other = instance.rooms[pexit.to_room]
     rev = other.exit[merc.rev_dir[merc.DIR_WEST]]
     saved = (pexit.exit_info, rev.exit_info)
-    pexit.exit_info |= merc.EX_CLOSED | merc.EX_LOCKED
-    rev.exit_info |= merc.EX_CLOSED | merc.EX_LOCKED
+    pexit.exit_info |= ExitFlag.CLOSED | ExitFlag.LOCKED
+    rev.exit_info |= ExitFlag.CLOSED | ExitFlag.LOCKED
     yield pexit, rev
     pexit.exit_info, rev.exit_info = saved
 
@@ -139,8 +140,8 @@ def test_pick_a_locked_door_unlocks_both_sides(monkeypatch, discord, booted_worl
     try:
         out = run(pc, "pick west")
         assert out.count("*Click*") == 1, out
-        assert not pexit.exit_info & merc.EX_LOCKED
-        assert not rev.exit_info & merc.EX_LOCKED
+        assert not pexit.exit_info & ExitFlag.LOCKED
+        assert not rev.exit_info & ExitFlag.LOCKED
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -156,12 +157,12 @@ def test_unlock_then_lock_a_door_does_both_sides(discord, booted_world, west_doo
     try:
         out = run(pc, "unlock west")
         assert "*Click*" in out, out
-        assert not pexit.exit_info & merc.EX_LOCKED
-        assert not rev.exit_info & merc.EX_LOCKED
+        assert not pexit.exit_info & ExitFlag.LOCKED
+        assert not rev.exit_info & ExitFlag.LOCKED
         out = run(pc, "lock west")
         assert "*Click*" in out, out
-        assert pexit.exit_info & merc.EX_LOCKED
-        assert rev.exit_info & merc.EX_LOCKED
+        assert pexit.exit_info & ExitFlag.LOCKED
+        assert rev.exit_info & ExitFlag.LOCKED
         assert discord.drain() == []
     finally:
         _extract(key)
@@ -176,11 +177,11 @@ def test_freeze_sets_plr_freeze_and_stops_commands(discord, booted_world):
     try:
         out = run(imm, "freeze Freezevictim")
         assert "FREEZE set." in out
-        assert victim.act & merc.PLR_FREEZE
+        assert victim.act & PlrFlag.FREEZE
         assert run(victim, "look") == "You're totally frozen!\n"
         out = run(imm, "freeze Freezevictim")
         assert "FREEZE removed." in out
-        assert not victim.act & merc.PLR_FREEZE
+        assert not victim.act & PlrFlag.FREEZE
         assert run(victim, "look") != "You're totally frozen!\n"
         assert discord.drain() == []
     finally:

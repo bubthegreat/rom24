@@ -9,6 +9,7 @@ remainder came back lowercased too. Every command that prints its argument
 
 from helpers import make_pc, pin_range, spawn_item, spawn_mob, run
 from rom24 import game_utils, handler_game, instance, merc, passwords
+from rom24.flags import ActFlag
 
 
 def _gone(ch):
@@ -147,12 +148,11 @@ def test_prefix_lookup_ignores_case(booted_world):
 
 
 def test_train_uppercase_stat(booted_world, discord):
-    from rom24 import merc
 
     pc = make_pc(name="CaseTrainee", room_vnum=3001)
     trainer = spawn_mob(3068, pc.in_room)
     try:
-        trainer.act |= merc.ACT_TRAIN
+        trainer.act |= ActFlag.TRAIN
         pc.train = 1
         pc.perm_stat[merc.STAT_STR] = 13
         out = run(pc, "train STR")
@@ -164,12 +164,11 @@ def test_train_uppercase_stat(booted_world, discord):
 
 
 def test_practice_mixed_case_skill(booted_world, discord):
-    from rom24 import merc
 
     pc = make_pc(name="CasePracticer", room_vnum=3001)
     teacher = spawn_mob(3068, pc.in_room)
     try:
-        teacher.act |= merc.ACT_PRACTICE
+        teacher.act |= ActFlag.PRACTICE
         pc.practice = 1
         pc.learned["dagger"] = 1
         out = run(pc, "practice Dagger")
@@ -189,7 +188,6 @@ def test_exits_uppercase_auto(booted_world, discord):
 
 
 def test_wiznet_uppercase_option(booted_world, discord):
-    from rom24 import merc
 
     imm = make_pc(name="CaseWiznetter", level=merc.MAX_LEVEL)
     out = run(imm, "wiznet ON")
@@ -198,7 +196,6 @@ def test_wiznet_uppercase_option(booted_world, discord):
 
 
 def test_mwhere_mixed_case_name(booted_world, discord):
-    from rom24 import merc
 
     imm = make_pc(name="CaseMwherer", level=merc.MAX_LEVEL, room_vnum=3001)
     mob = spawn_mob(3068, imm.in_room)
@@ -216,7 +213,6 @@ def test_outfit_equips_banner_vest_weapon_and_shield(booted_world, discord):
     the character knows best, over weapon_table order. "mace" is fed as
     the argument below to prove it's ignored; the dagger skill decides.
     """
-    from rom24 import merc
 
     pc = make_pc(name="CaseOutfitter", level=1)
     pc.learned["dagger"] = 75

@@ -15,6 +15,7 @@ import pytest
 from helpers import _room, make_pc, spawn_mob
 
 from rom24 import affects, equipment, handler_npc, handler_pc, instance, merc
+from rom24.flags import AffectFlag
 
 pytestmark = pytest.mark.usefixtures("booted_world")
 
@@ -28,7 +29,7 @@ def _equipped():
 
 def test_affects_to_json_with_no_encoder_uses_the_instance_codec():
     holder = affects.Affects()
-    holder.affected_by |= merc.AFF_BLIND
+    holder.affected_by |= AffectFlag.BLIND
     assert holder.to_json() == holder.to_json(instance.to_json)
 
 

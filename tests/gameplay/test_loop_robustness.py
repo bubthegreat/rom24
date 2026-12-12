@@ -33,6 +33,7 @@ that an earlier step in the very same loop already extracted.
 """
 from helpers import make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob, _room
 from rom24 import const, fight, handler_ch, handler_magic, instance, merc
+from rom24.flags import ActFlag, AffectFlag, OffFlag, RoomFlag
 
 ROOM = 3001
 PET_VNUM = 3062  # a fido
@@ -51,7 +52,7 @@ def _empty_room():
         if 3000 <= room.vnum < 3100
         and not room.people
         and not room.items
-        and not room.room_flags & merc.ROOM_SAFE
+        and not room.room_flags & RoomFlag.SAFE
     )
 
 
@@ -67,8 +68,8 @@ def _give_pet(pc, pet=None):
     the room before the owner arrives and pass it in as ``pet``."""
     if pet is None:
         pet = spawn_mob(PET_VNUM, pc.in_room)
-    pet.act |= merc.ACT_PET
-    pet.affected_by |= merc.AFF_CHARM
+    pet.act |= ActFlag.PET
+    pet.affected_by |= AffectFlag.CHARM
     handler_ch.add_follower(pet, pc)
     pet.leader = pc.instance_id
     pc.pet = pet.instance_id
@@ -92,7 +93,7 @@ def test_check_assist_survives_an_assister_killing_a_pet_owner_mid_loop(
     victim = make_pc(name="Assistvictim", room_vnum=room, level=10)
     _give_pet(victim, pet)
     helper = spawn_mob(PET_VNUM, _room(room), level=10)
-    helper.off_flags |= merc.ASSIST_ALL
+    helper.off_flags |= OffFlag.ASSIST_ALL
     attacker = spawn_mob(PET_VNUM, _room(room), level=10)
 
     assert list(attacker.in_room.people) == [
@@ -210,7 +211,7 @@ def test_mob_hit_area_attack_survives_a_victim_dying_mid_loop(booted_world, monk
     _give_pet(side_target, pet)
     main_target = make_pc(name="Areamain", room_vnum=room, level=10)
     brute = spawn_mob(PET_VNUM, _room(room), level=30)
-    brute.off_flags |= merc.OFF_AREA_ATTACK
+    brute.off_flags |= OffFlag.AREA_ATTACK
     main_target.fighting = brute
     side_target.fighting = brute
     brute.fighting = main_target

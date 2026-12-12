@@ -66,27 +66,6 @@ def test_wiznet_names_match_the_table(booted_world):
     assert [(name, int(f)) for name, f in flags.names(WizFlag).items()] == rows
 
 
-MERC_PREFIXES = [
-    (ActFlag, "ACT_"), (PlrFlag, "PLR_"), (AffectFlag, "AFF_"), (flags.OffFlag, "OFF_"), (ImmFlag, "IMM_"),
-    (ImmFlag, "RES_"), (ImmFlag, "VULN_"), (FormFlag, "FORM_"), (flags.PartFlag, "PART_"), (CommFlag, "COMM_"),
-    (flags.ExitFlag, "EX_"), (WizFlag, "WIZ_"), (RoomFlag, "ROOM_"), (flags.GateFlag, "GATE_"),
-    (flags.ContainerFlag, "CONT_"), (flags.OffFlag, "ASSIST_"),
-]
-# The members that take stock's table name, not the constant's.
-RENAMED = {
-    "ACT_IS_NPC": "NPC", "ACT_IS_HEALER": "HEALER", "ACT_IS_CHANGER": "CHANGER", "PLR_IS_NPC": "NPC",
-    "PLR_CANLOOT": "CAN_LOOT", "OFF_KICK_DIRT": "DIRT_KICK", "WIZ_NEWBIE": "NEWBIES",
-}
-
-
-@pytest.mark.parametrize("family, prefix", MERC_PREFIXES)
-def test_every_constant_has_its_member(family, prefix):
-    for name, bit in vars(merc).items():
-        if name.startswith(prefix) and not name.startswith("ROOM_VNUM_") and name != "AFF_UNUSED_FLAG":
-            member = name if prefix == "ASSIST_" else RENAMED.get(name, name[len(prefix):])
-            assert family[member] == bit, name
-
-
 def test_lookup_takes_the_first_prefix_in_any_case():
     assert flags.lookup(AffectFlag, "DETECT") is AffectFlag.DETECT_EVIL
     assert flags.lookup(AffectFlag, "sl") is AffectFlag.SLEEP

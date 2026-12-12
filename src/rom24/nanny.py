@@ -26,7 +26,7 @@ from rom24 import tables
 from rom24 import update
 from rom24 import instance
 from rom24 import pet_persist
-from rom24.flags import ActFlag, AffectFlag, FormFlag, PartFlag, PlrFlag
+from rom24.flags import ActFlag, AffectFlag, FormFlag, PartFlag, PlrFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.auth import TwoFactorAuth
@@ -123,14 +123,14 @@ class PfileView(handler_pc.Pc):
         self.name = name_field if isinstance(name_field, str) and name_field else name
         self.instance_id = None  # registered nowhere
         self.desc = None
-        self.act = _decoded(fields.get("act")) or PlrFlag(merc.PLR_NOSUMMON)
+        self.act = _decoded(fields.get("act")) or PlrFlag(PlrFlag.NOSUMMON)
         self.affected_by = _decoded(fields.get("affected_by")) or AffectFlag(0)
         if not isinstance(self.act, (ActFlag, PlrFlag)) or not isinstance(self.affected_by, AffectFlag):
             raise ValueError("act or affected_by is not a flag set")
         # Stock never writes an NPC to a pfile (save.c save_char_obj
         # 111-112). With ACT_IS_NPC, is_npc() would be true and get_skill
         # would take its mobile branch (handler.c 367-377).
-        if self.act & merc.ACT_IS_NPC:
+        if self.act & ActFlag.NPC:
             raise ValueError("act holds ACT_IS_NPC")
         self.affected = []
         self._trust = _number(fields.get("_trust") or 0, "_trust")
@@ -314,8 +314,8 @@ def con_get_name(self: TelnetClient) -> None:
         ch_dummy.send = self.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (save.legacy_load_char_obj does the same); the two send methods differ only in their parameter's name
         ch_dummy.desc = self
         self.character = ch_dummy
-        denied = ch_dummy.act & merc.PLR_DENY
-        permitted = ch_dummy.act & merc.PLR_PERMIT
+        denied = ch_dummy.act & PlrFlag.DENY
+        permitted = ch_dummy.act & PlrFlag.PERMIT
 
     if denied:
         logger.info("Denying access to %s@%s" % (name, self.host))
@@ -507,8 +507,8 @@ def con_get_new_class(self: TelnetClient) -> None:
 
     log_buf = "%s@%s new player." % (ch.name, self.host)  # stock comm.c 1908: d->host
     logger.info(log_buf)
-    handler_game.wiznet("Newbie alert!  $N sighted.", ch, None, merc.WIZ_NEWBIE, 0, 0)
-    handler_game.wiznet(log_buf, None, None, merc.WIZ_SITES, 0, ch.trust)
+    handler_game.wiznet("Newbie alert!  $N sighted.", ch, None, WizFlag.NEWBIES, 0, 0)
+    handler_game.wiznet(log_buf, None, None, WizFlag.SITES, 0, ch.trust)
 
     ch.send("\nYou may be good, neutral, or evil.\n")
     ch.send("Which alignment (G/N/E)? ")
@@ -728,7 +728,7 @@ def _password_accepted(self: TelnetClient, ch_dummy: CharDummy | handler_pc.Pc) 
     self.character = ch
     log_buf = "%s@%s has connected." % (ch.name, self.host)  # stock comm.c 1667: d->host
     logger.info(log_buf)
-    handler_game.wiznet(log_buf, None, None, merc.WIZ_SITES, 0, ch.trust)
+    handler_game.wiznet(log_buf, None, None, WizFlag.SITES, 0, ch.trust)
     if ch.is_immortal():
         ch.do_help("imotd")
         self.set_connected(con_read_imotd)
@@ -870,8 +870,8 @@ def con_read_motd(self: TelnetClient) -> None:
         "$N has left real life behind.",
         ch,
         None,
-        merc.WIZ_LOGINS,
-        merc.WIZ_SITES,
+        WizFlag.LOGINS,
+        WizFlag.SITES,
         ch.trust,
     )
     if ch.pet:

@@ -9,6 +9,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -81,7 +82,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
         return
 
     # character curses */
-    if cast("Living", victim).is_affected(merc.AFF_CURSE) or handler_magic.saves_spell(  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
+    if cast("Living", victim).is_affected(AffectFlag.CURSE) or handler_magic.saves_spell(  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
         level, cast("Living", victim), merc.DAM_NEGATIVE  # Living: as above
     ):
         return
@@ -92,7 +93,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
     af.duration = 2 * level
     af.location = merc.APPLY_HITROLL
     af.modifier = -1 * game_utils.c_div(level, 8)
-    af.bitvector = merc.AFF_CURSE
+    af.bitvector = AffectFlag.CURSE
     cast("Living", victim).affect_add(af)  # Living: as above
 
     af.location = merc.APPLY_SAVING_SPELL

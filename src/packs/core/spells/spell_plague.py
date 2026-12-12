@@ -8,6 +8,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
+from rom24.flags import ActFlag, AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -34,7 +35,7 @@ def spell_plague(ctx: api.SpellCtx) -> None:
     target = ctx.target_type
     # RT plague spell, very nasty */
     if handler_magic.saves_spell(level, victim, merc.DAM_DISEASE) or (
-        victim.is_npc() and victim.act & merc.ACT_UNDEAD
+        victim.is_npc() and victim.act & ActFlag.UNDEAD
     ):
         if ch == victim:
             ch.send("You feel momentarily ill, but it passes.\n")
@@ -51,7 +52,7 @@ def spell_plague(ctx: api.SpellCtx) -> None:
     af.duration = level
     af.location = merc.APPLY_STR
     af.modifier = -5
-    af.bitvector = merc.AFF_PLAGUE
+    af.bitvector = AffectFlag.PLAGUE
     victim.affect_join(af)
 
     victim.send("You scream in agony as plague sores erupt from your skin.\n")

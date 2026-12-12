@@ -11,6 +11,7 @@ unconditionally.
 """
 from helpers import make_pc, run
 from rom24 import handler_game, merc
+from rom24.flags import AffectFlag
 
 
 def _add_affect(pc, sn, location, modifier, duration, bitvector=0):
@@ -29,7 +30,7 @@ def test_affects_lists_spells_with_details_at_level_20(booted_world, discord):
     """At level >= 20, stock shows location/modifier/duration for each affect."""
     pc = make_pc(name="Affectseer", level=30, room_vnum=3001)
     _add_affect(pc, "armor", merc.APPLY_AC, -20, 24)
-    _add_affect(pc, "sneak", merc.APPLY_NONE, 0, 30, bitvector=merc.AFF_SNEAK)
+    _add_affect(pc, "sneak", merc.APPLY_NONE, 0, 30, bitvector=AffectFlag.SNEAK)
 
     out = run(pc, "affects")
 

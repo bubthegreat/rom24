@@ -13,6 +13,7 @@ from rom24 import state_checks
 from rom24 import handler_item
 from rom24 import instance
 from rom24.miniboa import terminal
+from rom24.flags import ActFlag, AffectFlag, CommFlag, ExitFlag, FurnitureFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -53,17 +54,17 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
         return
     to_room = instance.rooms[pexit.to_room]
     if (
-        pexit.exit_info & merc.EX_CLOSED
+        pexit.exit_info & ExitFlag.CLOSED
         and (
-            not ch.is_affected(merc.AFF_PASS_DOOR)
-            or pexit.exit_info & merc.EX_NOPASS
+            not ch.is_affected(AffectFlag.PASS_DOOR)
+            or pexit.exit_info & ExitFlag.NOPASS
         )
         and not state_checks.IS_TRUSTED(ch, merc.L7)
     ):
         handler_game.act("The $d is closed.", ch, None, pexit.keyword, merc.TO_CHAR)
         return
     if (
-        ch.is_affected(merc.AFF_CHARM)
+        ch.is_affected(AffectFlag.CHARM)
         and ch.master
         and in_room == instance.characters[ch.master].in_room
     ):
@@ -82,13 +83,13 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
                         ch.send("You aren't allowed in there.\n")
                         return
         if in_room.sector_type == merc.SECT_AIR or to_room.sector_type == merc.SECT_AIR:  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
-            if not ch.is_affected(merc.AFF_FLYING) and not ch.is_immortal():
+            if not ch.is_affected(AffectFlag.FLYING) and not ch.is_immortal():
                 ch.send("You can't fly.\n")
                 return
         if (
             in_room.sector_type == merc.SECT_WATER_NOSWIM  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
             or to_room.sector_type == merc.SECT_WATER_NOSWIM
-        ) and not ch.is_affected(merc.AFF_FLYING):
+        ) and not ch.is_affected(AffectFlag.FLYING):
             # Look for a boat.
             boats = [
                 item_id
@@ -101,9 +102,9 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
         move = _sector_loss(in_room.sector_type) + _sector_loss(to_room.sector_type)  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
         move = game_utils.c_div(move, 2)  # i.e. the average */ (movement_loss entries are non-negative)
         # conditional effects */
-        if ch.is_affected(merc.AFF_FLYING) or ch.is_affected(merc.AFF_HASTE):
+        if ch.is_affected(AffectFlag.FLYING) or ch.is_affected(AffectFlag.HASTE):
             move = game_utils.c_div(move, 2)
-        if ch.is_affected(merc.AFF_SLOW):
+        if ch.is_affected(AffectFlag.SLOW):
             move *= 2
         if ch.move < move:
             ch.send("You are too exhausted.\n")
@@ -113,11 +114,11 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
     # Stock act_move.c move_char (192-200): every character without
     # AFF_SNEAK and below invis level LEVEL_HERO is seen leaving and
     # arriving, mobs included.
-    if not ch.is_affected(merc.AFF_SNEAK) and ch.invis_level < merc.LEVEL_HERO:
+    if not ch.is_affected(AffectFlag.SNEAK) and ch.invis_level < merc.LEVEL_HERO:
         handler_game.act("$n leaves $T.", ch, None, merc.dir_name[door], merc.TO_ROOM)
     ch.in_room.get(ch)  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
     to_room.put(ch)
-    if not ch.is_affected(merc.AFF_SNEAK) and ch.invis_level < merc.LEVEL_HERO:
+    if not ch.is_affected(AffectFlag.SNEAK) and ch.invis_level < merc.LEVEL_HERO:
         handler_game.act("$n has arrived.", ch, None, None, merc.TO_ROOM)
     # Fire entry/greet progs for the room the character just entered.
     from rom24 import prog_triggers
@@ -137,7 +138,7 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
             continue  # extracted while an earlier follower moved
         if (
             fch.master == ch.instance_id
-            and fch.is_affected(merc.AFF_CHARM)
+            and fch.is_affected(AffectFlag.CHARM)
             and fch.position < merc.POS_STANDING
         ):
             fch.do_stand("")
@@ -147,8 +148,8 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
             and fch.position == merc.POS_STANDING
             and fch.can_see_room(to_room.instance_id)
         ):
-            if ch.in_room.room_flags & merc.ROOM_LAW and (  # ty: ignore[missing-union-attribute] to_room.put(ch) above put ch in a room (a None here would raise AttributeError, as before)
-                fch.is_npc() and fch.act & merc.ACT_AGGRESSIVE
+            if ch.in_room.room_flags & RoomFlag.LAW and (  # ty: ignore[missing-union-attribute] to_room.put(ch) above put ch in a room (a None here would raise AttributeError, as before)
+                fch.is_npc() and fch.act & ActFlag.AGGRESSIVE
             ):
                 handler_game.act(
                     "You can't bring $N into the city.", ch, None, fch, merc.TO_CHAR
@@ -208,8 +209,8 @@ def stop_follower(ch: Living) -> None:
         logger.error("BUG: Stop_follower: null master.")
         return
 
-    if ch.is_affected(merc.AFF_CHARM):
-        ch.affected_by &= ~merc.AFF_CHARM
+    if ch.is_affected(AffectFlag.CHARM):
+        ch.affected_by &= ~AffectFlag.CHARM
         ch.affect_strip("charm person")
 
     if instance.characters[ch.master].can_see(ch) and ch.in_room:
@@ -241,7 +242,7 @@ def show_list_to_char(clist: Iterable[int], ch: Living, fShort: bool, fShowNothi
     # Stock act_info.c show_list_to_char (127-239).
     if not ch.desc:
         return
-    combine = ch.is_npc() or ch.comm & merc.COMM_COMBINE
+    combine = ch.is_npc() or ch.comm & CommFlag.COMBINE
     # One [text, count] per line shown, in list order. Only a combining
     # viewer folds a repeated text into the line that first showed it.
     shown: list[list[str | int]] = []
@@ -282,29 +283,29 @@ def show_list_to_char(clist: Iterable[int], ch: Living, fShort: bool, fShowNothi
 
 def show_char_to_char_0(victim: Living, ch: Living) -> None:
     buf = ""
-    if victim.comm & merc.COMM_AFK:
+    if victim.comm & CommFlag.AFK:
         buf += "[[AFK]] "
-    if victim.is_affected(merc.AFF_INVISIBLE):
+    if victim.is_affected(AffectFlag.INVISIBLE):
         buf += "(Invis) "
     if victim.invis_level >= merc.LEVEL_HERO:
         buf += "(Wizi) "
-    if victim.is_affected(merc.AFF_HIDE):
+    if victim.is_affected(AffectFlag.HIDE):
         buf += "(Hide) "
-    if victim.is_affected(merc.AFF_CHARM):
+    if victim.is_affected(AffectFlag.CHARM):
         buf += "(Charmed) "
-    if victim.is_affected(merc.AFF_PASS_DOOR):
+    if victim.is_affected(AffectFlag.PASS_DOOR):
         buf += "(Translucent) "
-    if victim.is_affected(merc.AFF_FAERIE_FIRE):
+    if victim.is_affected(AffectFlag.FAERIE_FIRE):
         buf += "(Pink Aura) "
-    if victim.is_evil() and ch.is_affected(merc.AFF_DETECT_EVIL):
+    if victim.is_evil() and ch.is_affected(AffectFlag.DETECT_EVIL):
         buf += "(Red Aura) "
-    if victim.is_good() and ch.is_affected(merc.AFF_DETECT_GOOD):
+    if victim.is_good() and ch.is_affected(AffectFlag.DETECT_GOOD):
         buf += "(Golden Aura) "
-    if victim.is_affected(merc.AFF_SANCTUARY):
+    if victim.is_affected(AffectFlag.SANCTUARY):
         buf += "(White Aura) "
-    if not victim.is_npc() and victim.act & merc.PLR_KILLER:
+    if not victim.is_npc() and victim.act & PlrFlag.KILLER:
         buf += "(KILLER) "
-    if not victim.is_npc() and victim.act & merc.PLR_THIEF:
+    if not victim.is_npc() and victim.act & PlrFlag.THIEF:
         buf += "(THIEF) "
 
     if victim.is_npc() and victim.position == cast("Npc", victim).start_pos and victim.long_descr:  # Npc: victim.is_npc() first (see Living.is_npc)
@@ -313,7 +314,7 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
         # none. `string` can set it, so it goes in as typed.
         buf += terminal.as_typed(victim.long_descr)
         # PLR_OMNI is ACT_GAIN's bit: a player's only.
-        if not ch.is_npc() and ch.act & merc.PLR_OMNI and buf.endswith("\n"):
+        if not ch.is_npc() and ch.act & PlrFlag.OMNI and buf.endswith("\n"):
             buf = buf[:-1] + "(%d)\n" % cast("Npc", victim).vnum  # Npc: victim.is_npc() above (see Living.is_npc)
         ch.send(buf)
         return
@@ -323,7 +324,7 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
     buf += terminal.as_typed(state_checks.PERS(victim, ch))
     if (
         not victim.is_npc()
-        and not ch.comm & merc.COMM_BRIEF
+        and not ch.comm & CommFlag.BRIEF
         and victim.position == merc.POS_STANDING
         and not ch.on
     ):
@@ -344,9 +345,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
         buf += " is lying here stunned."
     elif victim.position == merc.POS_SLEEPING:
         if on_item:
-            if cast(int, on_item.value[2]) & merc.SLEEP_AT:
+            if cast(int, on_item.value[2]) & FurnitureFlag.SLEEP_AT:
                 buf += " is sleeping at %s." % on_short
-            elif cast(int, on_item.value[2]) & merc.SLEEP_ON:
+            elif cast(int, on_item.value[2]) & FurnitureFlag.SLEEP_ON:
                 buf += " is sleeping on %s." % on_short
             else:
                 buf += " is sleeping in %s." % on_short
@@ -354,9 +355,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
             buf += " is sleeping here."
     elif victim.position == merc.POS_RESTING:
         if on_item:
-            if cast(int, on_item.value[2]) & merc.REST_AT:
+            if cast(int, on_item.value[2]) & FurnitureFlag.REST_AT:
                 buf += " is resting at %s." % on_short
-            elif cast(int, on_item.value[2]) & merc.REST_ON:
+            elif cast(int, on_item.value[2]) & FurnitureFlag.REST_ON:
                 buf += " is resting on %s." % on_short
             else:
                 buf += " is resting in %s." % on_short
@@ -364,9 +365,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
             buf += " is resting here."
     elif victim.position == merc.POS_SITTING:
         if on_item:
-            if cast(int, on_item.value[2]) & merc.SIT_AT:
+            if cast(int, on_item.value[2]) & FurnitureFlag.SIT_AT:
                 buf += " is sitting at %s." % on_short
-            elif cast(int, on_item.value[2]) & merc.SIT_ON:
+            elif cast(int, on_item.value[2]) & FurnitureFlag.SIT_ON:
                 buf += " is sitting on %s." % on_short
             else:
                 buf += " is sitting in %s." % on_short
@@ -374,9 +375,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
             buf += " is sitting here."
     elif victim.position == merc.POS_STANDING:
         if on_item:
-            if cast(int, on_item.value[2]) & merc.STAND_AT:
+            if cast(int, on_item.value[2]) & FurnitureFlag.STAND_AT:
                 buf += " is standing at %s." % on_short
-            elif cast(int, on_item.value[2]) & merc.STAND_ON:
+            elif cast(int, on_item.value[2]) & FurnitureFlag.STAND_ON:
                 buf += " is standing on %s." % on_short
             else:
                 buf += " is standing in %s." % on_short
@@ -395,7 +396,7 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
     # Stock 399-401: add the line end, then raise only the first letter
     # (buf[0] = UPPER(buf[0])). str.capitalize() lower-cased the rest.
     buf = buf[:1].upper() + buf[1:]
-    if victim.is_npc() and not ch.is_npc() and ch.act & merc.PLR_OMNI:
+    if victim.is_npc() and not ch.is_npc() and ch.act & PlrFlag.OMNI:
         buf += "(%s)" % cast("Npc", victim).vnum  # Npc: victim.is_npc() above (see Living.is_npc)
     ch.send(buf + "\n")
     return
@@ -476,5 +477,5 @@ def show_char_to_char(plist: Iterable[int], ch: Living) -> None:
             continue
         if ch.can_see(character):
             show_char_to_char_0(character, ch)
-        elif ch.in_room.is_dark() and character.is_affected(merc.AFF_INFRARED):  # ty: ignore[missing-union-attribute] a viewer in no room raises AttributeError here, as before: stock show_char_to_char (act_info.c 510) passes the NULL in_room to room_is_dark
+        elif ch.in_room.is_dark() and character.is_affected(AffectFlag.INFRARED):  # ty: ignore[missing-union-attribute] a viewer in no room raises AttributeError here, as before: stock show_char_to_char (act_info.c 510) passes the NULL in_room to room_is_dark
             ch.send("You see glowing red eyes watching YOU!\n")

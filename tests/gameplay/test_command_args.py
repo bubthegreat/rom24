@@ -11,6 +11,7 @@ from types import MethodType
 from helpers import make_pc, pin_range, run, spawn_mob
 
 from rom24 import comm, handler_game, instance, merc, nanny
+from rom24.flags import WizFlag
 
 
 def _gone(ch):
@@ -476,8 +477,8 @@ def test_wiznet_prefix_only_for_recipients_with_it_set(booted_world, discord, mo
     without_prefix = make_pc(name="WizWithoutPrefix", level=merc.MAX_LEVEL)
 
     for ch in (with_prefix, without_prefix):
-        ch.wiznet |= merc.WIZ_ON
-    with_prefix.wiznet |= merc.WIZ_PREFIX
+        ch.wiznet |= WizFlag.ON
+    with_prefix.wiznet |= WizFlag.PREFIX
 
     d1 = _WizDesc(with_prefix)
     d2 = _WizDesc(without_prefix)
@@ -490,7 +491,7 @@ def test_wiznet_prefix_only_for_recipients_with_it_set(booted_world, discord, mo
 
     assert "--> " in out1, out1
     assert "--> " not in out2, out2
-    assert not without_prefix.wiznet & merc.WIZ_PREFIX
+    assert not without_prefix.wiznet & WizFlag.PREFIX
     assert discord.drain() == []
 
 

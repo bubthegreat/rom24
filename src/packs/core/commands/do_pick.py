@@ -14,6 +14,7 @@ from rom24 import handler_game
 from rom24 import handler_room
 from rom24 import state_checks
 from rom24 import instance
+from rom24.flags import ContainerFlag, ExitFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -62,20 +63,20 @@ def do_pick(ctx: api.CommandCtx) -> None:
     if obj:
         # portal stuff
         if obj.item_type == merc.ITEM_PORTAL:
-            if not cast("int", obj.value[1]) & merc.EX_ISDOOR:  # a portal (item type tested above): value[1] is its exit flags, a number
+            if not cast("int", obj.value[1]) & ExitFlag.ISDOOR:  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("You can't do that.\n")
                 return
-            if not cast("int", obj.value[1]) & merc.EX_CLOSED:  # a portal (item type tested above): value[1] is its exit flags, a number
+            if not cast("int", obj.value[1]) & ExitFlag.CLOSED:  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("It's not closed.\n")
                 return
             if cast("int", obj.value[4]) < 0:  # a portal (item type tested above): value[4] is its key vnum, a number
                 ch.send("It can't be unlocked.\n")
                 return
-            if cast("int", obj.value[1]) & merc.EX_PICKPROOF:  # a portal (item type tested above): value[1] is its exit flags, a number
+            if cast("int", obj.value[1]) & ExitFlag.PICKPROOF:  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("You failed.\n")
                 return
             # Stock REMOVE_BIT changes value[1] in place; the port's returns it.
-            obj.value[1] = cast("int", obj.value[1]) & ~merc.EX_LOCKED  # a portal (item type tested above): value[1] is its exit flags, a number
+            obj.value[1] = cast("int", obj.value[1]) & ~ExitFlag.LOCKED  # a portal (item type tested above): value[1] is its exit flags, a number
             handler_game.act("You pick the lock on $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n picks the lock on $p.", ch, obj, None, merc.TO_ROOM)
             if ch.is_pc:
@@ -86,20 +87,20 @@ def do_pick(ctx: api.CommandCtx) -> None:
         if obj.item_type != merc.ITEM_CONTAINER:
             ch.send("That's not a container.\n")
             return
-        if not cast("int", obj.value[1]) & merc.CONT_CLOSED:  # a container (item type tested above): value[1] is its flags, a number
+        if not cast("int", obj.value[1]) & ContainerFlag.CLOSED:  # a container (item type tested above): value[1] is its flags, a number
             ch.send("It's not closed.\n")
             return
         if cast("int", obj.value[2]) < 0:  # a container (item type tested above): value[2] is its key vnum, a number
             ch.send("It can't be unlocked.\n")
             return
-        if not cast("int", obj.value[1]) & merc.CONT_LOCKED:  # a container (item type tested above): value[1] is its flags, a number
+        if not cast("int", obj.value[1]) & ContainerFlag.LOCKED:  # a container (item type tested above): value[1] is its flags, a number
             ch.send("It's already unlocked.\n")
             return
-        if cast("int", obj.value[1]) & merc.CONT_PICKPROOF:  # a container (item type tested above): value[1] is its flags, a number
+        if cast("int", obj.value[1]) & ContainerFlag.PICKPROOF:  # a container (item type tested above): value[1] is its flags, a number
             ch.send("You failed.\n")
             return
 
-        obj.value[1] = cast("int", obj.value[1]) & ~merc.CONT_LOCKED  # a container (item type tested above): value[1] is its flags, a number
+        obj.value[1] = cast("int", obj.value[1]) & ~ContainerFlag.LOCKED  # a container (item type tested above): value[1] is its flags, a number
         handler_game.act("You pick the lock on $p.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$n picks the lock on $p.", ch, obj, None, merc.TO_ROOM)
         if ch.is_pc:
@@ -110,7 +111,7 @@ def do_pick(ctx: api.CommandCtx) -> None:
     if door >= 0:
         # 'pick door'
         pexit = cast("Exit", cast("Room", ch.in_room).exit[door])  # find_door gives a door only after it read ch.in_room.exit[door] and found an exit there
-        if not pexit.exit_info & merc.EX_CLOSED and not ch.is_immortal():
+        if not pexit.exit_info & ExitFlag.CLOSED and not ch.is_immortal():
             ch.send("It's not closed.\n")
             return
         # An exit built with no key has None; stock's is a number.
@@ -118,13 +119,13 @@ def do_pick(ctx: api.CommandCtx) -> None:
         if key < 0 and not ch.is_immortal():
             ch.send("It can't be picked.\n")
             return
-        if not pexit.exit_info & merc.EX_LOCKED:
+        if not pexit.exit_info & ExitFlag.LOCKED:
             ch.send("It's already unlocked.\n")
             return
-        if pexit.exit_info & merc.EX_PICKPROOF and not ch.is_immortal():
+        if pexit.exit_info & ExitFlag.PICKPROOF and not ch.is_immortal():
             ch.send("You failed.\n")
             return
-        pexit.exit_info &= ~merc.EX_LOCKED
+        pexit.exit_info &= ~ExitFlag.LOCKED
         ch.send("*Click*\n")
         handler_game.act("$n picks the $d.", ch, None, pexit.keyword, merc.TO_ROOM)
         if ch.is_pc:
@@ -135,7 +136,7 @@ def do_pick(ctx: api.CommandCtx) -> None:
         to_room = instance.rooms.get(pexit.to_room) if pexit.to_room else None
         pexit_rev = to_room.exit[merc.rev_dir[door]] if to_room else None
         if pexit_rev and pexit_rev.to_room == cast("Room", ch.in_room).instance_id:  # Room: find_door read ch.in_room above, which raises AttributeError for None
-            pexit_rev.exit_info &= ~merc.EX_LOCKED
+            pexit_rev.exit_info &= ~ExitFlag.LOCKED
 
 
 api.register("pick", do_pick, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

@@ -8,6 +8,7 @@ from rom24 import api
 from rom24 import merc
 from rom24 import interp
 from rom24 import handler_ch
+from rom24.flags import PlrFlag
 
 
 def do_nofollow(ctx: api.CommandCtx) -> None:
@@ -15,12 +16,12 @@ def do_nofollow(ctx: api.CommandCtx) -> None:
     argument = ctx.arg
     if ch.is_npc():
         return
-    if ch.act & merc.PLR_NOFOLLOW:
+    if ch.act & PlrFlag.NOFOLLOW:
         ch.send("You now accept followers.\n")
-        ch.act &= ~merc.PLR_NOFOLLOW
+        ch.act &= ~PlrFlag.NOFOLLOW
     else:
         ch.send("You no longer accept followers.\n")
-        ch.act |= merc.PLR_NOFOLLOW
+        ch.act |= PlrFlag.NOFOLLOW
         handler_ch.die_follower(ch)
 
 

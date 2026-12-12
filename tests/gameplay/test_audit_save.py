@@ -40,7 +40,7 @@ from rom24 import (
     pet_persist,
     world_classes,
 )
-from rom24.flags import PlrFlag
+from rom24.flags import AffectFlag, ExitFlag, FormFlag, ImmFlag, PartFlag, PlrFlag
 
 PC_KEY = "__class__/rom24.handler_pc.Pc"
 ITEM_KEY = "__class__/rom24.handler_item.Items"
@@ -388,7 +388,7 @@ def test_an_act_of_zero_reads_back_as_nosummon(booted_world):
     pc.act = PlrFlag(0)
     loaded = _reload(pc)
     try:
-        assert loaded.act == merc.PLR_NOSUMMON
+        assert loaded.act == PlrFlag.NOSUMMON
     finally:
         _gone(loaded)
 
@@ -435,11 +435,11 @@ def test_race_values_are_set_again_at_load(booted_world):
     elf = const.race_table["elf"]
     pc.size = 4
     pc.dam_type = 3
-    pc.form |= merc.FORM_UNDEAD
-    pc.parts &= ~merc.PART_HEAD
-    pc.imm_flags |= merc.IMM_FIRE
-    pc.res_flags |= merc.RES_COLD
-    pc.vuln_flags |= merc.VULN_LIGHT
+    pc.form |= FormFlag.UNDEAD
+    pc.parts &= ~PartFlag.HEAD
+    pc.imm_flags |= ImmFlag.FIRE
+    pc.res_flags |= ImmFlag.COLD
+    pc.vuln_flags |= ImmFlag.LIGHT
     pc.learned.pop("sneak", None)
     pc.learned["hide"] = 0
     loaded = _reload(pc)
@@ -577,7 +577,7 @@ def test_time_offline_restores_nothing_while_poisoned(booted_world, monkeypatch)
     monkeypatch.setattr(merc, "current_time", 1_000_000)
     pc = make_pc(name="Auregenpois", level=10)
     pc.max_hit, pc.hit = 100, 10
-    pc.affected_by |= merc.AFF_POISON
+    pc.affected_by |= AffectFlag.POISON
     _quit_to_disk(pc)
     monkeypatch.setattr(merc, "current_time", 1_000_000 + 8 * 60 * 60)
     loaded = _load("Auregenpois")
@@ -996,3 +996,22 @@ def test_every_load_takes_a_fresh_pc_id(booted_world, monkeypatch):
         assert game_utils.last_pc_id == 501
     finally:
         _gone(loaded)
+
+
+def test_numbers_on_affects_and_objects_are_saved_as_numbers(booted_world):
+    """An affect's bitvector is a number whose family its `where` names, and
+    a portal's or container's flags sit in its value list (save.c writes
+    both as %d). They may be set from flag members, but a file holds plain
+    numbers, as every older build reads them."""
+    paf = handler_game.AFFECT_DATA(bitvector=AffectFlag.BLIND)
+    (saved,) = json.loads(json.dumps(instance.to_json(paf))).values()
+    assert saved["bitvector"] == 1
+
+    bag = spawn_item(3032, _room(merc.ROOM_VNUM_SCHOOL))
+    try:
+        bag.value[1] = bag.value[1] | ExitFlag.CLOSED
+        (saved,) = json.loads(json.dumps(instance.to_json(bag))).values()
+        assert saved["value"][1] == bag.value[1]
+        assert all(type(v) in (int, str) for v in saved["value"])
+    finally:
+        bag.extract()

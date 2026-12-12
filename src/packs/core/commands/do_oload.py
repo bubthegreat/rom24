@@ -11,6 +11,7 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
+from rom24.flags import WizFlag
 
 
 def do_oload(ctx: api.CommandCtx) -> None:
@@ -44,7 +45,7 @@ def do_oload(ctx: api.CommandCtx) -> None:
         ch.in_room.put(item)  # ty: ignore[missing-union-attribute] a loader in no room raises AttributeError here, as before: stock do_oload (act_wiz.c 2536) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
     handler_game.act("$n has created $p!", ch, item, None, merc.TO_ROOM)
     handler_game.wiznet(
-        "$N loads $p.", ch, item, merc.WIZ_LOAD, merc.WIZ_SECURE, ch.trust
+        "$N loads $p.", ch, item, WizFlag.LOAD, WizFlag.SECURE, ch.trust
     )
     ch.send("Ok.\n")
     return

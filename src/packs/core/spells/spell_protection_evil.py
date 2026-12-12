@@ -6,6 +6,7 @@ from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import merc
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -30,8 +31,8 @@ def spell_protection_evil(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
-    if victim.is_affected(merc.AFF_PROTECT_EVIL) or victim.is_affected(
-        merc.AFF_PROTECT_GOOD
+    if victim.is_affected(AffectFlag.PROTECT_EVIL) or victim.is_affected(
+        AffectFlag.PROTECT_GOOD
     ):
         if victim == ch:
             ch.send("You are already protected.\n")
@@ -45,7 +46,7 @@ def spell_protection_evil(ctx: api.SpellCtx) -> None:
     af.duration = 24
     af.location = merc.APPLY_SAVING_SPELL
     af.modifier = -1
-    af.bitvector = merc.AFF_PROTECT_EVIL
+    af.bitvector = AffectFlag.PROTECT_EVIL
     victim.affect_add(af)
     victim.send("You feel holy and pure.\n")
     if ch != victim:

@@ -12,6 +12,7 @@ from rom24 import api
 from rom24 import nanny
 from rom24 import handler_game
 from rom24.miniboa import terminal
+from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -22,28 +23,28 @@ def do_answer(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
-        if ch.comm & merc.COMM_NOQUESTION:
+        if ch.comm & CommFlag.NOQUESTION:
             ch.send("Q/A channel is now ON.\n")
-            ch.comm &= ~merc.COMM_NOQUESTION
+            ch.comm &= ~CommFlag.NOQUESTION
         else:
             ch.send("Q/A channel is now OFF.\n")
-            ch.comm |= merc.COMM_NOQUESTION
+            ch.comm |= CommFlag.NOQUESTION
     else:  # answer sent, turn Q/A on if it isn't already */
-        if ch.comm & merc.COMM_QUIET:
+        if ch.comm & CommFlag.QUIET:
             ch.send("You must turn off quiet mode first.\n")
             return
-        if ch.comm & merc.COMM_NOCHANNELS:
+        if ch.comm & CommFlag.NOCHANNELS:
             ch.send("The gods have revoked your channel priviliges.\n")
             return
-        ch.comm &= ~merc.COMM_NOQUESTION
+        ch.comm &= ~CommFlag.NOQUESTION
         ch.send("You answer '%s'\n" % terminal.as_typed(argument))
         for d in merc.descriptor_list:
             victim = handler_ch.CH(d)
             if (
                 d.is_connected(nanny.con_playing)
                 and d.character != ch
-                and not cast("Living", victim).comm & merc.COMM_NOQUESTION  # Living: a playing descriptor (is_connected(con_playing) comes first) holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
-                and not cast("Living", victim).comm & merc.COMM_QUIET  # Living: a playing descriptor (is_connected(con_playing) comes first) holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
+                and not cast("Living", victim).comm & CommFlag.NOQUESTION  # Living: a playing descriptor (is_connected(con_playing) comes first) holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
+                and not cast("Living", victim).comm & CommFlag.QUIET  # Living: a playing descriptor (is_connected(con_playing) comes first) holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
             ):
                 handler_game.act(
                     "$n answers '$t'",

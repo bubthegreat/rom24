@@ -12,6 +12,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import api
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -57,7 +58,7 @@ def do_eat(ctx: api.CommandCtx) -> None:
             af.duration = 2 * cast("int", obj.value[0])  # food (item type tested above): value[0] is a number
             af.location = merc.APPLY_NONE
             af.modifier = 0
-            af.bitvector = merc.AFF_POISON
+            af.bitvector = AffectFlag.POISON
             ch.affect_join(af)
     elif obj.item_type == merc.ITEM_PILL:
         handler_magic.obj_cast_spell(cast("str", obj.value[1]), cast("int", obj.value[0]), ch, ch, None)  # a pill (item type tested above): value[1] is a spell name ("" for none), value[0] its level, a number

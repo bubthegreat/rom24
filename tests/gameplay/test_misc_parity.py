@@ -12,6 +12,7 @@ from types import SimpleNamespace
 from helpers import make_pc, spawn_mob, spawn_item, run
 
 from rom24 import merc, handler_pc, comm, nanny, shop_utils, interp
+from rom24.flags import PlrFlag
 
 
 def test_nanny_timecode_login_does_not_crash(monkeypatch):
@@ -210,10 +211,10 @@ def test_flag_plr_sets_and_removes(booted_world):
     # Stock flags.c 55-58: the operator is its own word ("+ holylight");
     # "+holylight" would take the flag with it (Task 18).
     run(wizard, "flag char flaggable plr + holylight")
-    assert target.act & merc.PLR_HOLYLIGHT
+    assert target.act & PlrFlag.HOLYLIGHT
 
     run(wizard, "flag char flaggable plr - holylight")
-    assert target.act & merc.PLR_HOLYLIGHT  # sticky: settable=FALSE
+    assert target.act & PlrFlag.HOLYLIGHT  # sticky: settable=FALSE
 
 
 def test_flag_plr_sets_and_removes_spaced_operator(booted_world):
@@ -230,10 +231,10 @@ def test_flag_plr_sets_and_removes_spaced_operator(booted_world):
     wizard = make_pc(name="Flagwizard2", level=merc.L4)
 
     run(wizard, "flag char flaggable2 plr + permit")
-    assert target.act & merc.PLR_PERMIT
+    assert target.act & PlrFlag.PERMIT
 
     run(wizard, "flag char flaggable2 plr - permit")
-    assert not target.act & merc.PLR_PERMIT
+    assert not target.act & PlrFlag.PERMIT
 
 
 def test_new_pc_condition_not_drunk_or_starving(booted_world):

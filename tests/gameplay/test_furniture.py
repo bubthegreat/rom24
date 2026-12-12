@@ -22,6 +22,7 @@ from rom24 import handler_game, instance, merc, update  # noqa: F401 (handler_ga
 # import order avoids rom24's known update<->environment circular-import quirk)
 
 from helpers import make_pc, run, spawn_item, _room
+from rom24.flags import FurnitureFlag
 
 
 def _furniture(room, name, flags, max_users=1, hit_pct=100, mana_pct=100):
@@ -39,7 +40,7 @@ def _furniture(room, name, flags, max_users=1, hit_pct=100, mana_pct=100):
 def test_sleep_on_furniture_sets_position_and_on_id(booted_world, discord):
     room = _room(merc.ROOM_VNUM_ALTAR)
     pc = make_pc(name="Sleeper1", room_vnum=merc.ROOM_VNUM_ALTAR)
-    bed = _furniture(room, "sleepbedF6", merc.SLEEP_ON)
+    bed = _furniture(room, "sleepbedF6", FurnitureFlag.SLEEP_ON)
 
     out = run(pc, "sleep sleepbedF6")
 
@@ -55,7 +56,7 @@ def test_look_shows_is_sleeping_on_for_another_player(booted_world, discord):
     room = _room(merc.ROOM_VNUM_ALTAR)
     sleeper = make_pc(name="Sleeper2", room_vnum=merc.ROOM_VNUM_ALTAR)
     looker = make_pc(name="Looker2", room_vnum=merc.ROOM_VNUM_ALTAR)
-    bed = _furniture(room, "sleepbedF7", merc.SLEEP_ON)
+    bed = _furniture(room, "sleepbedF7", FurnitureFlag.SLEEP_ON)
 
     run(sleeper, "sleep sleepbedF7")
     out = run(looker, "look")
@@ -72,7 +73,7 @@ def test_hit_gain_includes_furniture_heal_bonus(booted_world, discord):
     pc.position = merc.POS_RESTING
     pc.hit = 1
     pc.max_hit = 1000
-    bed = _furniture(room, "healbedF8", merc.REST_ON, hit_pct=200)
+    bed = _furniture(room, "healbedF8", FurnitureFlag.REST_ON, hit_pct=200)
 
     pc.on = None
     baseline = update.hit_gain(pc)
@@ -88,7 +89,7 @@ def test_hit_gain_includes_furniture_heal_bonus(booted_world, discord):
 def test_sit_and_bare_rest_use_the_named_object(booted_world, discord):
     room = _room(merc.ROOM_VNUM_ALTAR)
     pc = make_pc(name="Sitter1", room_vnum=merc.ROOM_VNUM_ALTAR)
-    chair = _furniture(room, "chairF9", merc.SIT_ON | merc.REST_ON)
+    chair = _furniture(room, "chairF9", FurnitureFlag.SIT_ON | FurnitureFlag.REST_ON)
 
     out = run(pc, "sit chairF9")
     assert "sit on" in out
@@ -113,7 +114,7 @@ def test_extract_occupied_furniture_clears_bystanders_on(booted_world, discord):
     room = _room(merc.ROOM_VNUM_ALTAR)
     sitter = make_pc(name="Sitter2", room_vnum=merc.ROOM_VNUM_ALTAR)
     looker = make_pc(name="Looker3", room_vnum=merc.ROOM_VNUM_ALTAR)
-    chair = _furniture(room, "chairF11", merc.SIT_ON)
+    chair = _furniture(room, "chairF11", FurnitureFlag.SIT_ON)
 
     run(sitter, "sit chairF11")
     assert sitter.on == chair.instance_id
@@ -129,7 +130,7 @@ def test_extract_occupied_furniture_clears_bystanders_on(booted_world, discord):
 def test_stand_clears_on(booted_world, discord):
     room = _room(merc.ROOM_VNUM_ALTAR)
     pc = make_pc(name="Stander1", room_vnum=merc.ROOM_VNUM_ALTAR)
-    chair = _furniture(room, "chairF10", merc.SIT_ON)
+    chair = _furniture(room, "chairF10", FurnitureFlag.SIT_ON)
 
     run(pc, "sit chairF10")
     assert pc.on == chair.instance_id

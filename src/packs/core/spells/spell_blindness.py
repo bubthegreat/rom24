@@ -7,6 +7,7 @@ from rom24 import const
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -31,7 +32,7 @@ def spell_blindness(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
-    if victim.is_affected(merc.AFF_BLIND) or handler_magic.saves_spell(
+    if victim.is_affected(AffectFlag.BLIND) or handler_magic.saves_spell(
         level, victim, merc.DAM_OTHER
     ):
         return
@@ -43,7 +44,7 @@ def spell_blindness(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_HITROLL
     af.modifier = -4
     af.duration = 1 + level
-    af.bitvector = merc.AFF_BLIND
+    af.bitvector = AffectFlag.BLIND
     victim.affect_add(af)
     victim.send("You are blinded!\n")
     handler_game.act("$n appears to be blinded.", victim, send_to=merc.TO_ROOM)

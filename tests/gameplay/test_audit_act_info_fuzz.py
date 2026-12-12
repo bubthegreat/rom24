@@ -11,6 +11,7 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import boundary, instance, merc
+from rom24.flags import AffectFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 GUILD = 3019  # the guildmaster (ACT_PRACTICE)
@@ -70,10 +71,10 @@ def _stock(pc):
     """Give the pc something to look at, compare and examine, and every
     detect affect format_obj_to_char reads."""
     for aff in (
-        merc.AFF_DETECT_EVIL,
-        merc.AFF_DETECT_GOOD,
-        merc.AFF_DETECT_MAGIC,
-        merc.AFF_DETECT_INVIS,
+        AffectFlag.DETECT_EVIL,
+        AffectFlag.DETECT_GOOD,
+        AffectFlag.DETECT_MAGIC,
+        AffectFlag.DETECT_INVIS,
     ):
         pc.affected_by |= aff
     for vnum in (3022, 3032, 3000):  # a long sword, a bag, a beer

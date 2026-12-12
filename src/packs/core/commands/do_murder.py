@@ -11,6 +11,7 @@ from rom24 import fight
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24.flags import ActFlag, AffectFlag
 
 
 def do_murder(ctx: api.CommandCtx) -> None:
@@ -22,7 +23,7 @@ def do_murder(ctx: api.CommandCtx) -> None:
         ch.send("Murder whom?\n")
         return
 
-    if ch.is_affected(merc.AFF_CHARM) or (ch.is_npc() and ch.act & merc.ACT_PET):
+    if ch.is_affected(AffectFlag.CHARM) or (ch.is_npc() and ch.act & ActFlag.PET):
         return
     victim = ch.get_char_room(arg)
     if victim is None:
@@ -36,7 +37,7 @@ def do_murder(ctx: api.CommandCtx) -> None:
     if victim.is_npc() and victim.fighting and not ch.is_same_group(victim.fighting):
         ch.send("Kill stealing is not permitted.\n")
         return
-    if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
+    if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
         handler_game.act("$N is your beloved master.", ch, None, victim, merc.TO_CHAR)
         return
     if ch.position == merc.POS_FIGHTING:

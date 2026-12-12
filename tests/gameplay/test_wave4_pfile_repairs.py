@@ -22,7 +22,7 @@ import pytest
 from helpers import copy_pfile_with_fresh_ids, make_pc
 
 from rom24 import game_utils, handler_pc, instance, merc, settings
-from rom24.flags import PlrFlag
+from rom24.flags import ActFlag, PlrFlag
 
 PC_KEY = "__class__/rom24.handler_pc.Pc"
 FIXTURES = {
@@ -334,7 +334,7 @@ def _template_with_act_cleric():
     from it must keep the bit (the leak the repair clears is the exact
     opposite case: a saved act with it that the index lacks)."""
     for template in instance.npc_templates.values():
-        if template.act & merc.ACT_CLERIC:
+        if template.act & ActFlag.CLERIC:
             return template
     return None
 
@@ -343,7 +343,7 @@ def test_old_pet_gets_stock_armor_and_loses_leaked_act_cleric(booted_world, disc
     vnum = merc.MOB_VNUM_FIDO  # the Midgaard kitten
     template = instance.npc_templates[vnum]
     weak_armor = [game_utils.c_div(a, 10) for a in template.armor]
-    leaked_act = template.act | merc.ACT_CLERIC
+    leaked_act = template.act | ActFlag.CLERIC
 
     pc = make_pc("Reppet", level=10)
     pc._pet_save = _old_pet_block(vnum, list(weak_armor), leaked_act)
@@ -355,7 +355,7 @@ def test_old_pet_gets_stock_armor_and_loses_leaked_act_cleric(booted_world, disc
     try:
         block = loaded._pet_save
         assert block["armor"] == list(template.armor)
-        assert not block["act"] & merc.ACT_CLERIC
+        assert not block["act"] & ActFlag.CLERIC
 
         # A second load changes nothing further.
         loaded.save(force=True)
@@ -363,7 +363,7 @@ def test_old_pet_gets_stock_armor_and_loses_leaked_act_cleric(booted_world, disc
         try:
             block2 = reloaded._pet_save
             assert block2["armor"] == list(template.armor)
-            assert not block2["act"] & merc.ACT_CLERIC
+            assert not block2["act"] & ActFlag.CLERIC
         finally:
             _gone(reloaded)
     finally:
@@ -407,7 +407,7 @@ def test_old_pet_act_cleric_from_the_index_itself_is_kept(booted_world, discord)
 
     loaded = _load("Reppetcleric")
     try:
-        assert loaded._pet_save["act"] & merc.ACT_CLERIC
+        assert loaded._pet_save["act"] & ActFlag.CLERIC
     finally:
         _gone(loaded)
 

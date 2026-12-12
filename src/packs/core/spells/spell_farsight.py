@@ -4,6 +4,7 @@ from rom24 import api
 from rom24 import const
 from rom24 import handler_magic
 from rom24 import merc
+from rom24.flags import AffectFlag
 
 
 @api.spell(
@@ -25,7 +26,7 @@ def spell_farsight(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    if ch.is_affected(merc.AFF_BLIND):
+    if ch.is_affected(AffectFlag.BLIND):
         ch.send("Maybe it would help if you could see?\n")
         return
 

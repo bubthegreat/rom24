@@ -7,6 +7,7 @@ from rom24 import const
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import merc
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -31,7 +32,7 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
-    if victim.is_affected(merc.AFF_SANCTUARY):
+    if victim.is_affected(AffectFlag.SANCTUARY):
         if victim == ch:
             ch.send("You are already in sanctuary.\n")
         else:
@@ -47,7 +48,7 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
     af.duration = game_utils.c_div(level, 6)
     af.location = merc.APPLY_NONE
     af.modifier = 0
-    af.bitvector = merc.AFF_SANCTUARY
+    af.bitvector = AffectFlag.SANCTUARY
     victim.affect_add(af)
     handler_game.act(
         "$n is surrounded by a white aura.", victim, None, None, merc.TO_ROOM

@@ -34,6 +34,7 @@ from helpers import make_pc
 from rom24 import comm, handler_pc, instance, merc, nanny, pyom, settings
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
+from rom24.flags import CommFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, indoors, not safe
 
@@ -62,8 +63,8 @@ def _play(d, pc):
     pc.send = d.send
     d.set_connected(nanny.con_playing)
     pc.prompt = "<P> "
-    pc.comm |= merc.COMM_PROMPT
-    pc.comm &= ~merc.COMM_COMPACT
+    pc.comm |= CommFlag.PROMPT
+    pc.comm &= ~CommFlag.COMPACT
     return d
 
 

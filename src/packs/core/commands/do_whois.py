@@ -14,6 +14,7 @@ from rom24 import nanny
 from rom24 import handler_ch
 from rom24 import api
 from rom24.miniboa import terminal
+from rom24.flags import CommFlag, PlrFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -72,9 +73,9 @@ def do_whois(ctx: api.CommandCtx) -> None:
                     ("(Incog) " if wch.incog_level >= merc.LEVEL_HERO else ""),
                     ("(Wizi) " if wch.invis_level >= merc.LEVEL_HERO else ""),
                     wch.clan.who_name if wch.clan else "",  # ty: ignore[redundant-condition] clan is a clan_type (a non-empty namedtuple), so the test is always true and an unclanned player shows the empty who_name, as before
-                    ("[[AFK]] " if wch.comm & merc.COMM_AFK else ""),
-                    ("(KILLER) " if wch.act & merc.PLR_KILLER else ""),
-                    ("(THIEF) " if wch.act & merc.PLR_THIEF else ""),
+                    ("[[AFK]] " if wch.comm & CommFlag.AFK else ""),
+                    ("(KILLER) " if wch.act & PlrFlag.KILLER else ""),
+                    ("(THIEF) " if wch.act & PlrFlag.THIEF else ""),
                     wch.name,
                     # Stock act_info.c 1873 copies the title as it is.
                     ("" if wch.is_npc() else terminal.as_typed(cast("Pc", wch).title)),  # Pc: is_npc() on the line (see Living.is_npc)

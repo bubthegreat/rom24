@@ -12,7 +12,8 @@ across the whole test session, so a generic name could collide with a
 leftover character from another test file.
 """
 from helpers import make_pc, pin_range, spawn_mob, run
-from rom24 import merc, fight, update, settings, handler_pc
+from rom24 import fight, update, settings, handler_pc
+from rom24.flags import ActFlag
 
 
 def _pin_randint_low(monkeypatch):
@@ -37,7 +38,7 @@ def test_xp_compute_follows_stock_level_range_table(booted_world, monkeypatch):
 
     def kill_vs(victim_level):
         victim = spawn_mob(3068, killer.in_room, level=victim_level)
-        victim.act |= merc.ACT_NOALIGN
+        victim.act |= ActFlag.NOALIGN
         # total_levels=21 makes the final "adjust for grouping" step in
         # xp_compute a no-op (xp * 20 // 20), isolating the level-range table.
         return fight.xp_compute(killer, victim, 21)
@@ -61,7 +62,7 @@ def test_xp_compute_good_on_good_reduces_xp(booted_world, monkeypatch):
     baseline_killer = make_pc(name="Taskxpneutral", level=20)
     baseline_killer.alignment = 0
     baseline_victim = spawn_mob(3068, baseline_killer.in_room, level=20)
-    baseline_victim.act |= merc.ACT_NOALIGN
+    baseline_victim.act |= ActFlag.NOALIGN
     baseline_xp = fight.xp_compute(baseline_killer, baseline_victim, 21)
 
     good_killer = make_pc(name="Taskxpgood", level=20)
@@ -87,7 +88,7 @@ def test_group_gain_splits_xp_by_level(booted_world, monkeypatch):
     run(high, "group taskxplow")
 
     mob = spawn_mob(3068, high.in_room, level=20)
-    mob.act |= merc.ACT_NOALIGN
+    mob.act |= ActFlag.NOALIGN
 
     fight.group_gain(high, mob)
 
@@ -113,7 +114,7 @@ def test_group_gain_has_no_level_filter(booted_world, monkeypatch):
     run(leader, "group taskxpmember")
 
     mob = spawn_mob(3068, leader.in_room, level=16)
-    mob.act |= merc.ACT_NOALIGN
+    mob.act |= ActFlag.NOALIGN
 
     # member lands the kill: ch=member in group_gain, member.leader=leader's
     # id, so lch resolves to leader (level 10) - member.level - lch.level = 6.
@@ -152,7 +153,7 @@ def test_xp_compute_negative_alignment_truncates_toward_zero(booted_world, monke
     # (which only ever multiply non-negative operands and were never buggy).
     victim = spawn_mob(3068, killer.in_room, level=4)
     victim.alignment = -600
-    assert not victim.act & merc.ACT_NOALIGN
+    assert not victim.act & ActFlag.NOALIGN
 
     xp = fight.xp_compute(killer, victim, 11)
 

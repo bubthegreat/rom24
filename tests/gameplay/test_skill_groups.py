@@ -15,6 +15,7 @@ from test_new_character_login import _creation, _type, new_login  # noqa: F401
 from rom24 import comm, const, handler_pc, instance, merc, nanny
 from rom24.database.tracker import tables
 from rom24.database.write import write_tables
+from rom24.flags import ActFlag, AffectFlag
 
 # --- group_add / group_remove -------------------------------------------------
 
@@ -110,7 +111,7 @@ def test_tabledump_writes_null_spell_fun_as_null(booted_world, tmp_path):
 def _trainee(name):
     pc = make_pc(name=name, guild="warrior")
     trainer = spawn_mob(3020, pc.in_room)
-    trainer.act |= merc.ACT_GAIN
+    trainer.act |= ActFlag.GAIN
     pc.train = 50
     pc.practice = 20
     return pc
@@ -157,19 +158,19 @@ def test_gain_uses_the_first_trainer_in_the_room(booted_world, discord):
     assert not [
         i for i in room.people
         if instance.characters[i].is_npc()
-        and instance.characters[i].act & merc.ACT_GAIN
+        and instance.characters[i].act & ActFlag.GAIN
     ]
     # char_to_room prepends: the hidden trainer arrives last, so it is the
     # first one in the people list.
     seen = spawn_mob(3020, room)
-    seen.act |= merc.ACT_GAIN
+    seen.act |= ActFlag.GAIN
     hidden = spawn_mob(3020, room)
-    hidden.act |= merc.ACT_GAIN
-    hidden.affected_by |= merc.AFF_INVISIBLE
+    hidden.act |= ActFlag.GAIN
+    hidden.affected_by |= AffectFlag.INVISIBLE
     trainers = [
         i for i in room.people
         if instance.characters[i].is_npc()
-        and instance.characters[i].act & merc.ACT_GAIN
+        and instance.characters[i].act & ActFlag.GAIN
     ]
     assert trainers == [hidden.instance_id, seen.instance_id]
 

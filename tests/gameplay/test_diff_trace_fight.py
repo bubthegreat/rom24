@@ -18,6 +18,7 @@ import pytest
 
 from helpers import pin_bits_by_caller, _room, make_pc, spawn_item, spawn_mob
 from rom24 import fight, game_utils, instance, merc, rng_trace, stock_rng, update
+from rom24.flags import ActFlag, OffFlag
 
 ROOM = 3008
 MOB_VNUM = 3068
@@ -75,7 +76,7 @@ def test_check_assist_rolls_number_bits_1_for_an_assisting_mob(room, trace, monk
     pc = make_pc(name="Brawler", room_vnum=ROOM, level=20)
     attacker = spawn_mob(MOB_VNUM, room, level=10)
     helper = spawn_mob(MOB_VNUM, room, level=10)
-    helper.off_flags |= merc.ASSIST_ALL
+    helper.off_flags |= OffFlag.ASSIST_ALL
     attacker.fighting, pc.fighting = pc, attacker
     try:
         stock_rng.srandom(2)
@@ -91,8 +92,8 @@ def test_aggr_update_rolls_number_bits_1_for_an_aggressor(room, trace, monkeypat
     monkeypatch.setattr(room.in_area, "empty", False)
     pc = make_pc(name="Wanderer", room_vnum=ROOM, level=10)
     mob = spawn_mob(MOB_VNUM, room, level=10)
-    mob.act |= merc.ACT_AGGRESSIVE
-    mob.act &= ~merc.ACT_WIMPY
+    mob.act |= ActFlag.AGGRESSIVE
+    mob.act &= ~ActFlag.WIMPY
     try:
         # Only these two in char_list for the update. The patch is undone
         # before the cleanup, so the player is extracted from the real

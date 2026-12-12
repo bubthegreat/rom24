@@ -16,7 +16,8 @@ shop with two items sharing (vnum, short_descr) used to crash on
 import pytest
 
 from helpers import make_pc, spawn_item, run
-from rom24 import merc, instance, shop_utils
+from rom24 import instance, shop_utils
+from rom24.flags import ActFlag, AffectFlag, CommFlag
 
 PET_SHOP_ROOM = 3031
 KENNEL_ROOM = 3032
@@ -52,8 +53,8 @@ def test_buy_pet_charges_gold_and_creates_charmed_follower(booted_world, discord
     assert pc.pet is not None, "ch.pet was not set"
     assert isinstance(pc.pet, int), "ch.pet must hold an instance id, not an object"
     pet = instance.characters[pc.pet]
-    assert pet.act & merc.ACT_PET, "cloned pet is missing ACT_PET"
-    assert pet.affected_by & merc.AFF_CHARM, "cloned pet is missing AFF_CHARM"
+    assert pet.act & ActFlag.PET, "cloned pet is missing ACT_PET"
+    assert pet.affected_by & AffectFlag.CHARM, "cloned pet is missing AFF_CHARM"
     assert pet.master == pc.instance_id, "pet's master was not set to the buyer"
     assert pet.leader == pc.instance_id, "pet's leader was not set to the buyer"
     assert pet.in_room.vnum == PET_SHOP_ROOM, "pet did not follow into the shop room"
@@ -86,9 +87,9 @@ def test_buy_pet_sets_comm_bits_not_a_plain_int(booted_world, discord):
 
     assert discord.drain() == []
     pet = instance.characters[pc.pet]
-    assert pet.comm & merc.COMM_NOTELL, "pet.comm lost COMM_NOTELL"
-    assert pet.comm & merc.COMM_NOSHOUT, "pet.comm lost COMM_NOSHOUT"
-    assert pet.comm & merc.COMM_NOCHANNELS, "pet.comm lost COMM_NOCHANNELS"
+    assert pet.comm & CommFlag.NOTELL, "pet.comm lost COMM_NOTELL"
+    assert pet.comm & CommFlag.NOSHOUT, "pet.comm lost COMM_NOSHOUT"
+    assert pet.comm & CommFlag.NOCHANNELS, "pet.comm lost COMM_NOCHANNELS"
 
 
 def test_buy_pet_restores_buyer_room_even_if_lookup_raises(booted_world):

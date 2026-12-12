@@ -23,6 +23,7 @@ import pytest
 from helpers import _room, make_pc, spawn_mob
 from rom24 import boundary, comm, instance, merc, nanny, settings
 from rom24.miniboa.telnet import TelnetClient
+from rom24.flags import ActFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 CITYGUARD = 3068
@@ -134,10 +135,10 @@ def test_interp_module_commands_survive_odd_input(discord, booted_world, monkeyp
     pc.train = 20
     pc.practice = 20
     trainer = spawn_mob(CITYGUARD, room)
-    trainer.act |= merc.ACT_GAIN
+    trainer.act |= ActFlag.GAIN
     trainer.name = "fuzztrainer"
     healer = spawn_mob(CITYGUARD, room)
-    healer.act |= merc.ACT_IS_HEALER
+    healer.act |= ActFlag.HEALER
     healer.name = "fuzzhealer"
     target = spawn_mob(CITYGUARD, room)
     target.name = "fuzzmob x a b"

@@ -9,6 +9,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -44,7 +45,7 @@ def spell_weaken(ctx: api.SpellCtx) -> None:
     af.duration = game_utils.c_div(level, 2)
     af.location = merc.APPLY_STR
     af.modifier = -1 * game_utils.c_div(level, 5)
-    af.bitvector = merc.AFF_WEAKEN
+    af.bitvector = AffectFlag.WEAKEN
     victim.affect_add(af)
     victim.send("You feel your strength slip away.\n")
     handler_game.act("$n looks tired and weak.", victim, None, None, merc.TO_ROOM)

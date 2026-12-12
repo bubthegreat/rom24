@@ -9,6 +9,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
+from rom24.flags import AffectFlag, OffFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -37,8 +38,8 @@ def spell_haste(ctx: api.SpellCtx) -> None:
     # RT haste spell */
     if (
         state_checks.is_affected(victim, sn)
-        or victim.is_affected(merc.AFF_HASTE)
-        or (victim.is_npc() and cast("Npc", victim).off_flags & merc.OFF_FAST)  # Npc: is_npc() on the line (see Living.is_npc)
+        or victim.is_affected(AffectFlag.HASTE)
+        or (victim.is_npc() and cast("Npc", victim).off_flags & OffFlag.FAST)  # Npc: is_npc() on the line (see Living.is_npc)
     ):
         if victim == ch:
             ch.send("You can't move any faster!\n")
@@ -51,7 +52,7 @@ def spell_haste(ctx: api.SpellCtx) -> None:
                 merc.TO_CHAR,
             )
         return
-    if victim.is_affected(merc.AFF_SLOW):
+    if victim.is_affected(AffectFlag.SLOW):
         if not handler_magic.check_dispel(level, victim, "slow"):
             if victim != ch:
                 ch.send("Spell failed.\n")
@@ -69,7 +70,7 @@ def spell_haste(ctx: api.SpellCtx) -> None:
         af.duration = game_utils.c_div(level, 4)
     af.location = merc.APPLY_DEX
     af.modifier = 1 + (level >= 18) + (level >= 25) + (level >= 32)
-    af.bitvector = merc.AFF_HASTE
+    af.bitvector = AffectFlag.HASTE
     victim.affect_add(af)
     victim.send("You feel yourself moving more quickly.\n")
     handler_game.act("$n is moving more quickly.", victim, None, None, merc.TO_ROOM)

@@ -25,6 +25,7 @@ from rom24 import settings
 from rom24 import instance
 from rom24 import handler_ch
 from rom24 import handler_game
+from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -157,7 +158,7 @@ def _global_song_update() -> None:
         if not d.is_connected(nanny.con_playing):
             continue
         victim = cast("Living", handler_ch.CH(d))
-        if victim.comm & merc.COMM_NOMUSIC or victim.comm & merc.COMM_QUIET:
+        if victim.comm & CommFlag.NOMUSIC or victim.comm & CommFlag.QUIET:
             continue
         # Stock music.c 94: act_new("$t", d->character, buf, NULL, TO_CHAR,
         # POS_SLEEPING), which skips a character below sleeping.

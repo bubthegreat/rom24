@@ -6,6 +6,7 @@ checks are deterministic (they hold whether or not the roll succeeds).
 """
 from helpers import make_pc, spawn_mob, run
 from rom24 import const, fight, instance, merc
+from rom24.flags import PlrFlag
 
 
 def test_cast_deducts_mana(booted_world):
@@ -53,7 +54,7 @@ def test_summon_message_has_no_trailing_space(booted_world):
     victim = make_pc(name="Summonedtarget", level=10, room_vnum=3005)
     # Stock clear_char defaults PLR_NOSUMMON on; the victim must opt in to
     # being summoned, same as a player who has toggled it off.
-    victim.act &= ~merc.PLR_NOSUMMON
+    victim.act &= ~PlrFlag.NOSUMMON
     pc.learned["summon"] = 100
     heard = ""
     for _ in range(8):

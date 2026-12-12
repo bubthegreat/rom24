@@ -9,6 +9,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
+from rom24.flags import CommFlag, WizFlag
 
 
 def do_noshout(ctx: api.CommandCtx) -> None:
@@ -28,28 +29,28 @@ def do_noshout(ctx: api.CommandCtx) -> None:
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    if victim.comm & merc.COMM_NOSHOUT:
-        victim.comm &= ~merc.COMM_NOSHOUT
+    if victim.comm & CommFlag.NOSHOUT:
+        victim.comm &= ~CommFlag.NOSHOUT
         victim.send("You can shout again.\n")
         ch.send("NOSHOUT removed.\n")
         handler_game.wiznet(
             "$N restores shouts to %s." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     else:
-        victim.comm |= merc.COMM_NOSHOUT
+        victim.comm |= CommFlag.NOSHOUT
         victim.send("You can't shout!\n")
         ch.send("NOSHOUT set.\n")
         handler_game.wiznet(
             "$N revokes %s's shouts." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     return

@@ -13,6 +13,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import api
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -107,7 +108,7 @@ def do_drink(ctx: api.CommandCtx) -> None:
         af.duration = 3 * amount
         af.location = merc.APPLY_NONE
         af.modifier = 0
-        af.bitvector = merc.AFF_POISON
+        af.bitvector = AffectFlag.POISON
         ch.affect_join(af)
     if cast("int", obj.value[0]) > 0:  # a fountain or drink container (item types tested above): value[0] is its capacity, a number
         obj.value[1] -= amount  # ty: ignore[unsupported-operator] a fountain or drink container (item types tested above): value[1] is its amount, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before

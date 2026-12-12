@@ -8,6 +8,7 @@ import pytest
 
 from helpers import _room, make_pc, pin_bits, pin_range, spawn_item, spawn_mob
 from rom24 import handler_game, handler_magic, instance, merc, special, update
+from rom24.flags import ActFlag, AffectFlag
 
 TRASH_VNUM = 614  # a takeable ITEM_TRASH object
 MOB_VNUM = 3068
@@ -64,8 +65,8 @@ def test_mage_casts_at_its_opponent(limbo, monkeypatch):
 def test_scavenger_picks_up_a_valuable_item(limbo, monkeypatch, discord):
     scavenger = spawn_mob(MOB_VNUM, limbo)
     scavenger.spec_fun = None
-    scavenger.act |= merc.ACT_SCAVENGER
-    scavenger.act |= merc.ACT_SENTINEL  # stay put after scavenging
+    scavenger.act |= ActFlag.SCAVENGER
+    scavenger.act |= ActFlag.SENTINEL  # stay put after scavenging
     loot = spawn_item(TRASH_VNUM, limbo)
     loot.cost = 50
     monkeypatch.setattr(limbo.in_area, "empty", False)
@@ -88,7 +89,7 @@ def test_plague_damages_its_host(limbo, monkeypatch, discord):
         duration=10,
         location=merc.APPLY_STR,
         modifier=-5,
-        bitvector=merc.AFF_PLAGUE,
+        bitvector=AffectFlag.PLAGUE,
     )
     host.affect_add(plague)
     monkeypatch.setattr(instance, "characters", {host.instance_id: host})

@@ -16,6 +16,7 @@ from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
 )
 
 from rom24 import comm, merc, nanny, settings
+from rom24.flags import PlrFlag, WizFlag
 
 PASSWORD = "secret1"
 WILL_ECHO = "\xff\xfb\x01"  # IAC WILL ECHO, as cp1252 text
@@ -213,7 +214,7 @@ def test_a_denied_character_is_told_and_closed(new_login, discord):
     d = new_login
     try:
         _to(d, _creation("Denyme"))
-        d.character.act |= merc.PLR_DENY
+        d.character.act |= PlrFlag.DENY
         _type(d, "quit")
         d = _connect()
         assert _type(d, "Denyme") == "You are denied access.\n"
@@ -350,7 +351,7 @@ def _sites(monkeypatch):
     real = handler_game.wiznet
 
     def spy(text, ch, obj, flag, flag_skip, min_level):
-        if flag == merc.WIZ_SITES:
+        if flag == WizFlag.SITES:
             heard.append(text)
         return real(text, ch, obj, flag, flag_skip, min_level)
 

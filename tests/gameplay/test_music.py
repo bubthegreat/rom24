@@ -15,6 +15,7 @@ just spawned.
 """
 from helpers import make_pc, _room, run, spawn_item
 from rom24 import merc, music, update
+from rom24.flags import CommFlag
 
 
 JUKEBOX_VNUM = 3200
@@ -137,9 +138,9 @@ def test_play_loud_succeeds_for_an_immortal_and_broadcasts(booted_world, discord
 
     listener = make_pc(name="Listener")
     quiet_listener = make_pc(name="Hush")
-    quiet_listener.comm |= merc.COMM_QUIET
+    quiet_listener.comm |= CommFlag.QUIET
     nomusic_listener = make_pc(name="Earplugs")
-    nomusic_listener.comm |= merc.COMM_NOMUSIC
+    nomusic_listener.comm |= CommFlag.NOMUSIC
 
     from rom24 import nanny
     from types import MethodType

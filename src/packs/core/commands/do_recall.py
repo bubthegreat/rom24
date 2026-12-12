@@ -15,6 +15,7 @@ from rom24 import handler_room
 from rom24 import state_checks
 from rom24 import update
 from rom24 import instance
+from rom24.flags import ActFlag, AffectFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -24,7 +25,7 @@ if TYPE_CHECKING:
 def do_recall(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    if ch.is_npc() and not ch.act & merc.ACT_PET:
+    if ch.is_npc() and not ch.act & ActFlag.PET:
         ch.send("Only players can recall.\n")
         return
     handler_game.act("$n prays for transportation!", ch, None, None, merc.TO_ROOM)
@@ -34,7 +35,7 @@ def do_recall(ctx: api.CommandCtx) -> None:
         return
     if ch.in_room == location:
         return
-    if ch.in_room.room_flags & merc.ROOM_NO_RECALL or ch.is_affected(merc.AFF_CURSE):  # ty: ignore[missing-union-attribute] a recaller in no room raises AttributeError here, as before: stock do_recall (act_move.c 1425) reads the NULL in_room's room_flags
+    if ch.in_room.room_flags & RoomFlag.NO_RECALL or ch.is_affected(AffectFlag.CURSE):  # ty: ignore[missing-union-attribute] a recaller in no room raises AttributeError here, as before: stock do_recall (act_move.c 1425) reads the NULL in_room's room_flags
         ch.send("Mota has forsaken you.\n")
         return
     victim = ch.fighting

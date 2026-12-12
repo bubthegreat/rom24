@@ -6,6 +6,7 @@ from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import merc
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -30,7 +31,7 @@ def spell_fly(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
-    if victim.is_affected(merc.AFF_FLYING):
+    if victim.is_affected(AffectFlag.FLYING):
         if victim == ch:
             ch.send("You are already airborne.\n")
         else:
@@ -45,7 +46,7 @@ def spell_fly(ctx: api.SpellCtx) -> None:
     af.duration = level + 3
     af.location = 0
     af.modifier = 0
-    af.bitvector = merc.AFF_FLYING
+    af.bitvector = AffectFlag.FLYING
     victim.affect_add(af)
     victim.send("Your feet rise off the ground.\n")
     handler_game.act("$n's feet rise off the ground.", victim, None, None, merc.TO_ROOM)

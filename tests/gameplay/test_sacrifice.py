@@ -14,7 +14,8 @@ across the whole gameplay test session, and `is_name` keyword matching could
 otherwise pick up a leftover item from another test.
 """
 from helpers import make_pc, spawn_item, run
-from rom24 import merc, instance
+from rom24 import instance
+from rom24.flags import PlrFlag
 
 
 def test_sacrifice_autosplit_pays_once_and_removes_item(booted_world, discord):
@@ -25,7 +26,7 @@ def test_sacrifice_autosplit_pays_once_and_removes_item(booted_world, discord):
     run(partner, "follow tasksacpayer")
     run(payer, "group tasksacpartner")
 
-    payer.act |= merc.PLR_AUTOSPLIT
+    payer.act |= PlrFlag.AUTOSPLIT
 
     item = spawn_item(3032, room)  # a bag
     item.name = "tasksacoffering bag"

@@ -7,6 +7,7 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24.flags import PlrFlag
 
 
 def do_holylight(ctx: api.CommandCtx) -> None:
@@ -14,11 +15,11 @@ def do_holylight(ctx: api.CommandCtx) -> None:
     argument = ctx.arg
     if ch.is_npc():
         return
-    if ch.act & merc.PLR_HOLYLIGHT:
-        ch.act &= ~merc.PLR_HOLYLIGHT
+    if ch.act & PlrFlag.HOLYLIGHT:
+        ch.act &= ~PlrFlag.HOLYLIGHT
         ch.send("Holy light mode off.\n")
     else:
-        ch.act |= merc.PLR_HOLYLIGHT
+        ch.act |= PlrFlag.HOLYLIGHT
         ch.send("Holy light mode on.\n")
     return
 

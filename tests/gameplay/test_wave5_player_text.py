@@ -29,6 +29,7 @@ from rom24.miniboa import terminal
 
 from tests.gameplay.helpers import make_pc, spawn_item, spawn_mob
 from tests.gameplay.wire import on_the_wire, wire_text
+from rom24.flags import AffectFlag, ContainerFlag, FurnitureFlag
 
 TEXT = "a ]]b[[ c"
 # What the colour pass makes of TEXT when nothing escapes it: the bug.
@@ -262,7 +263,7 @@ def force_line(w):
 
 def order_line(w):
     w.mort.master = w.imp.instance_id
-    w.mort.affected_by |= merc.AFF_CHARM
+    w.mort.affected_by |= AffectFlag.CHARM
     return _mort_hears(w, "order wiremort say " + TEXT), "Wireimp orders you to 'say %s'.\r\n" % TEXT
 
 
@@ -390,7 +391,7 @@ def string_obj_extra_description(w):
 
 def string_obj_short_on_furniture(w):
     w.imp.interpret("string obj wireitem short " + TEXT)
-    w.item.value[2] = merc.SIT_ON
+    w.item.value[2] = FurnitureFlag.SIT_ON
     w.mort.on = w.item.instance_id
     w.mort.position = merc.POS_SITTING
     return _imp_sees(w, "look"), "Wiremort is sitting on %s.\r\n" % TEXT
@@ -766,7 +767,7 @@ def act_d_container(w):
     bag = spawn_item(BAG, w.mort.in_room)
     try:
         bag.name = "]]b[[ wirebag"
-        bag.value[1] = merc.CONT_CLOSED
+        bag.value[1] = ContainerFlag.CLOSED
         w.mort.interpret("get wireitem")
         return _mort_sees(w, "put wireitem wirebag"), "The ]]b[[ is closed.\r\n"
     finally:

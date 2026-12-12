@@ -12,6 +12,7 @@ from rom24 import state_checks
 from rom24 import handler_game
 from rom24 import instance
 from rom24.miniboa import terminal
+from rom24.flags import AffectFlag
 
 
 def do_group(ctx: api.CommandCtx) -> None:
@@ -57,10 +58,10 @@ def do_group(ctx: api.CommandCtx) -> None:
             "$N isn't following you.", ch, None, victim, merc.TO_CHAR, merc.POS_SLEEPING
         )
         return
-    if victim.is_affected(merc.AFF_CHARM):
+    if victim.is_affected(AffectFlag.CHARM):
         ch.send("You can't remove charmed mobs from your group.\n")
         return
-    if ch.is_affected(merc.AFF_CHARM):
+    if ch.is_affected(AffectFlag.CHARM):
         handler_game.act(
             "You like your master too much to leave $m!",
             ch,

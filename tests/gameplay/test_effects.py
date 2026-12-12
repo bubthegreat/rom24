@@ -24,6 +24,7 @@ clears the stock chance clamp (minimum 5).
 """
 from helpers import _room, make_pc, pin_range, spawn_item
 from rom24 import effects, handler_magic, instance, merc
+from rom24.flags import AffectFlag
 
 
 def _pin_rolls(monkeypatch):
@@ -145,7 +146,7 @@ def test_fire_effect_on_character_does_not_crash_at_non_multiple_of_ten_level(
 
     effects.fire_effect(victim, 25, 50, merc.TARGET_CHAR)  # must not raise
 
-    assert victim.is_affected(merc.AFF_BLIND), "the blind affect never landed"
+    assert victim.is_affected(AffectFlag.BLIND), "the blind affect never landed"
     assert (0, 2) in bounds
     assert all(type(a) is int and type(b) is int for a, b in bounds), bounds
 

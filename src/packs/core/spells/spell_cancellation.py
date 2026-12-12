@@ -7,6 +7,7 @@ from rom24 import const
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -39,7 +40,7 @@ def spell_cancellation(ctx: api.SpellCtx) -> None:
     if (
         not ch.is_npc()
         and victim.is_npc()
-        and not (ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id)
+        and not (ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id)
     ) or (ch.is_npc() and not victim.is_npc()):
         ch.send("You failed, try dispel magic.\n")
         return

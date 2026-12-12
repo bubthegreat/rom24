@@ -11,6 +11,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import object_creator
 from rom24 import instance
+from rom24.flags import WizFlag
 
 
 def do_mload(ctx: api.CommandCtx) -> None:
@@ -34,8 +35,8 @@ def do_mload(ctx: api.CommandCtx) -> None:
         "$N loads %s." % victim.short_descr,
         ch,
         None,
-        merc.WIZ_LOAD,
-        merc.WIZ_SECURE,
+        WizFlag.LOAD,
+        WizFlag.SECURE,
         ch.trust,
     )
     ch.send("Ok.\n")

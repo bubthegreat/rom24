@@ -13,6 +13,7 @@ from rom24 import state_checks
 from rom24 import game_utils
 from rom24 import instance
 from rom24 import const
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
@@ -98,7 +99,7 @@ def say_spell(ch: Living, spell: const.skill_type) -> None:
 
 def saves_spell(level: int, victim: Living, dam_type: int) -> bool:
     save = 50 + (victim.level - level) * 5 - victim.saving_throw * 2
-    if victim.is_affected(merc.AFF_BERSERK):
+    if victim.is_affected(AffectFlag.BERSERK):
         save += game_utils.c_div(victim.level, 2)
 
     immunity = victim.check_immune(dam_type)

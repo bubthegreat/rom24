@@ -45,6 +45,7 @@ from rom24 import state_checks
 from rom24 import update
 from rom24 import instance
 from rom24 import game_utils
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -242,7 +243,7 @@ def fire_effect(vo: Target, level: int, dam: int, target: int) -> None:
     if target == merc.TARGET_CHAR:  # do the effect on a victim */
         victim = cast("Living", vo)  # TARGET_CHAR: a character, as stock casts it
         # chance of blindness */
-        if not victim.is_affected(merc.AFF_BLIND) and not handler_magic.saves_spell(
+        if not victim.is_affected(AffectFlag.BLIND) and not handler_magic.saves_spell(
             game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_FIRE
         ):
             handler_game.act(
@@ -262,7 +263,7 @@ def fire_effect(vo: Target, level: int, dam: int, target: int) -> None:
             af.duration = game_utils.number_range(0, game_utils.c_div(level, 10))
             af.location = merc.APPLY_HITROLL
             af.modifier = -4
-            af.bitvector = merc.AFF_BLIND
+            af.bitvector = AffectFlag.BLIND
             victim.affect_add(af)
         # getting thirsty */
         if not victim.is_npc():
@@ -359,7 +360,7 @@ def poison_effect(vo: Target, level: int, dam: int, target: int) -> None:
             af.duration = game_utils.c_div(level, 2)
             af.location = merc.APPLY_STR
             af.modifier = -1
-            af.bitvector = merc.AFF_POISON
+            af.bitvector = AffectFlag.POISON
             victim.affect_join(af)
             # equipment */
         for item_id in victim.items:

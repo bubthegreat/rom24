@@ -11,6 +11,7 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -42,7 +43,7 @@ def do_split(ctx: api.CommandCtx) -> None:
     members = 0
     for gch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a splitter in no room raises AttributeError here, as before: stock do_split (act_comm.c 1830) walks the NULL in_room's people
         gch = instance.characters[gch_id]
-        if gch.is_same_group(ch) and not gch.affected_by & merc.AFF_CHARM:
+        if gch.is_same_group(ch) and not gch.affected_by & AffectFlag.CHARM:
             members += 1
     if members < 2:
         ch.send("Just keep it all.\n")
@@ -89,7 +90,7 @@ def do_split(ctx: api.CommandCtx) -> None:
         if (
             gch != ch
             and gch.is_same_group(ch)
-            and not gch.affected_by & merc.AFF_CHARM
+            and not gch.affected_by & AffectFlag.CHARM
         ):
             handler_game.act(buf, ch, None, gch, merc.TO_VICT)
             gch.gold += share_gold

@@ -26,15 +26,16 @@ direct, deterministic witness of truncating vs. floor division.
 from helpers import _room, make_pc, pin_bits_by_caller, spawn_mob
 
 from rom24 import fight, game_utils, merc, state_checks
+from rom24.flags import ActFlag
 
 
 def test_one_hit_ac_division_truncates_toward_zero(monkeypatch, booted_world):
     room = _room(merc.ROOM_VNUM_LIMBO)
     attacker = spawn_mob(3068, room, level=10)
-    attacker.act &= ~merc.ACT_WARRIOR
-    attacker.act &= ~merc.ACT_THIEF
-    attacker.act &= ~merc.ACT_CLERIC
-    attacker.act &= ~merc.ACT_MAGE
+    attacker.act &= ~ActFlag.WARRIOR
+    attacker.act &= ~ActFlag.THIEF
+    attacker.act &= ~ActFlag.CLERIC
+    attacker.act &= ~ActFlag.MAGE
     attacker.new_format = False
 
     victim = make_pc(name="Targetdummy", room_vnum=merc.ROOM_VNUM_LIMBO, level=10)

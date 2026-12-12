@@ -11,6 +11,7 @@ from rom24 import fight
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import api
+from rom24.flags import PlrFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -33,14 +34,14 @@ def do_deny(ctx: api.CommandCtx) -> None:
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    victim.act |= merc.PLR_DENY
+    victim.act |= PlrFlag.DENY
     victim.send("You are denied access!\n")
     handler_game.wiznet(
         "$N denies access to %s" % victim.name,
         ch,
         None,
-        merc.WIZ_PENALTIES,
-        merc.WIZ_SECURE,
+        WizFlag.PENALTIES,
+        WizFlag.SECURE,
         0,
     )
     ch.send("OK.\n")

@@ -55,6 +55,7 @@ from rom24 import (
     update,
 )
 from rom24.miniboa.telnet import TelnetClient
+from rom24.flags import ActFlag, AffectFlag, OffFlag, PlrFlag
 
 ROOM = 1  # The Void (Limbo area): no exits, city sector, not safe
 BASE_MOB = 3068  # the cityguard, used as a plain body for each spec_fun
@@ -133,7 +134,7 @@ def _plain(room, level):
     so it joins a fight only when its own code (or a blow) starts one."""
     mob = spawn_mob(BASE_MOB, room, level=level)
     mob.spec_fun = None
-    mob.off_flags &= ~(merc.ASSIST_VNUM | merc.ASSIST_GUARD)
+    mob.off_flags &= ~(OffFlag.ASSIST_VNUM | OffFlag.ASSIST_GUARD)
     mob.group = 0
     return mob
 
@@ -203,7 +204,7 @@ def _populate(room, ran):
     pcs = [pc, mage, imm, idler, quitter, dying, killer, thief]
     chars += pcs
 
-    mage.affect_add(_af(type="poison", bitvector=merc.AFF_POISON, location=merc.APPLY_STR, modifier=-1))
+    mage.affect_add(_af(type="poison", bitvector=AffectFlag.POISON, location=merc.APPLY_STR, modifier=-1))
     mage.affect_add(_af(type="bless", duration=1, location=merc.APPLY_HITROLL, modifier=1))
     mage.affect_add(_af(type="bless", duration=1, location=merc.APPLY_SAVES, modifier=-1))
     mage.condition[merc.COND_HUNGER] = 1
@@ -219,8 +220,8 @@ def _populate(room, ran):
     quitter.timer = 31
     quitter.desc = None  # link-dead: do_quit closes no socket
     dying.position, dying.hit = merc.POS_MORTAL, -7
-    killer.act |= merc.PLR_KILLER
-    thief.act |= merc.PLR_THIEF
+    killer.act |= PlrFlag.KILLER
+    thief.act |= PlrFlag.THIEF
     for p in pcs:
         p.gold, p.silver = 100, 500
         if p is not dying:
@@ -254,10 +255,10 @@ def _populate(room, ran):
     # aggr_update (update.c 1033-1068).
     for _ in range(2):
         guard = _plain(room, 12)
-        guard.act |= merc.ACT_AGGRESSIVE
+        guard.act |= ActFlag.AGGRESSIVE
         chars.append(guard)
     wimp = _plain(room, 12)
-    wimp.act |= merc.ACT_AGGRESSIVE | merc.ACT_WIMPY
+    wimp.act |= ActFlag.AGGRESSIVE | ActFlag.WIMPY
     chars.append(wimp)
     for name, fn in special.spec_table.items():
         mob = _plain(room, SPEC_LEVELS.get(name, 15))
@@ -278,12 +279,12 @@ def _populate(room, ran):
     items.append(stale)
     scavenger = spawn_mob(BASE_MOB, room, level=10)
     scavenger.spec_fun = None
-    scavenger.act |= merc.ACT_SCAVENGER
+    scavenger.act |= ActFlag.SCAVENGER
     chars.append(scavenger)
     sick = spawn_mob(BASE_MOB, room, level=10)
     sick.spec_fun = None
     sick.affect_add(
-        _af(type="plague", duration=6, bitvector=merc.AFF_PLAGUE, location=merc.APPLY_STR, modifier=-5)
+        _af(type="plague", duration=6, bitvector=AffectFlag.PLAGUE, location=merc.APPLY_STR, modifier=-5)
     )
     chars.append(sick)
     stunned = spawn_mob(BASE_MOB, room, level=10)
@@ -299,10 +300,10 @@ def _populate(room, ran):
     chars += [stunned, incap]
     for mob in chars:
         if mob.is_npc():
-            mob.act |= merc.ACT_SENTINEL
+            mob.act |= ActFlag.SENTINEL
     wanderer = spawn_mob(BASE_MOB, room, level=10)
     wanderer.spec_fun = None  # not SENTINEL: rolls to wander (the Void has no exits)
-    wanderer.act &= ~merc.ACT_SENTINEL
+    wanderer.act &= ~ActFlag.SENTINEL
     chars.append(wanderer)
 
     whistle = spawn_item(WHISTLE, mobs["spec_patrolman"])
@@ -310,14 +311,14 @@ def _populate(room, ran):
     items.append(whistle)
     by_name = {"pc": pc, "mage": mage, **mobs}
     idle_foe = _plain(room, 10)
-    idle_foe.act |= merc.ACT_SENTINEL
+    idle_foe.act |= ActFlag.SENTINEL
     chars.append(idle_foe)
     _fight(idler, idle_foe)  # the void stops the idler's fight
     for name, other in FIGHTS.items():
         if other == "partner":
             partner = _plain(room, 10)
             partner.max_hit = partner.hit = 30000  # outlasts the 200 pulses
-            partner.act |= merc.ACT_SENTINEL
+            partner.act |= ActFlag.SENTINEL
             for vnum in GEAR:
                 item = spawn_item(vnum, partner)
                 if vnum == 667:  # the chest holds a scroll: dumped when it burns

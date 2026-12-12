@@ -10,6 +10,7 @@ from rom24 import merc
 from rom24 import object_creator
 from rom24 import instance
 from rom24 import game_utils
+from rom24.flags import ImmFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -45,15 +46,15 @@ def spell_nexus(ctx: api.SpellCtx) -> None:
         or not to_room
         or not ch.can_see_room(to_room.instance_id)
         or not ch.can_see_room(from_room.instance_id)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_nexus (magic2.c 116) passes the NULL from_room to can_see_room, which reads it
-        or to_room.room_flags & merc.ROOM_SAFE
-        or cast("Room", from_room).room_flags & merc.ROOM_SAFE  # Room: the can_see_room test above read from_room, which raises AttributeError for None
-        or to_room.room_flags & merc.ROOM_PRIVATE
-        or to_room.room_flags & merc.ROOM_SOLITARY
-        or to_room.room_flags & merc.ROOM_NO_RECALL
-        or cast("Room", from_room).room_flags & merc.ROOM_NO_RECALL  # Room: as above
+        or to_room.room_flags & RoomFlag.SAFE
+        or cast("Room", from_room).room_flags & RoomFlag.SAFE  # Room: the can_see_room test above read from_room, which raises AttributeError for None
+        or to_room.room_flags & RoomFlag.PRIVATE
+        or to_room.room_flags & RoomFlag.SOLITARY
+        or to_room.room_flags & RoomFlag.NO_RECALL
+        or cast("Room", from_room).room_flags & RoomFlag.NO_RECALL  # Room: as above
         or victim.level >= level + 3
         or (not victim.is_npc() and victim.level >= merc.LEVEL_HERO)
-        or (victim.is_npc() and victim.imm_flags & merc.IMM_SUMMON)
+        or (victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON)
         or (victim.is_npc() and handler_magic.saves_spell(level, victim, merc.DAM_NONE))
         or (victim.is_clan() and not ch.is_same_clan(victim))
     ):

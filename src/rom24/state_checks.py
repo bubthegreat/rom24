@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 from rom24 import merc
 from rom24 import game_utils
+from rom24.flags import ActFlag, AffectFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
     from collections.abc import Hashable, Mapping
@@ -61,7 +62,7 @@ def OPERS(looker: Living, item: Items) -> str:
 
 
 def IS_NPC(ch: Living) -> int:
-    return ch.act & merc.ACT_IS_NPC
+    return ch.act & ActFlag.NPC
 
 
 def IS_IMMORTAL(ch: Living) -> bool:
@@ -124,7 +125,7 @@ def GET_DAMROLL(ch: Living) -> int:
 
 
 def IS_OUTSIDE(ch: Living) -> bool:
-    return not ch.in_room.room_flags & merc.ROOM_INDOORS  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock IS_OUTSIDE (merc.h 1837) reads the NULL in_room's room_flags
+    return not ch.in_room.room_flags & RoomFlag.INDOORS  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock IS_OUTSIDE (merc.h 1837) reads the NULL in_room's room_flags
 
 
 def WAIT_STATE(ch: Living, npulse: int) -> None:
@@ -152,10 +153,10 @@ def WEIGHT_MULT(item: Items) -> int:
 
 
 def check_blind(ch: Living) -> bool:
-    if not IS_NPC(ch) and ch.act & merc.PLR_HOLYLIGHT:
+    if not IS_NPC(ch) and ch.act & PlrFlag.HOLYLIGHT:
         return True
 
-    if ch.affected_by & merc.AFF_BLIND:
+    if ch.affected_by & AffectFlag.BLIND:
         ch.send("You can't see a thing!\n\r")
         return False
     return True

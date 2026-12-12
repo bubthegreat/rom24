@@ -12,6 +12,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
+from rom24.flags import PlrFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -63,7 +64,7 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
     else:
         ch.send("Mota gives you %d silver coins for your sacrifice.\n" % silver)
     ch.silver += silver
-    if ch.act & merc.PLR_AUTOSPLIT:
+    if ch.act & PlrFlag.AUTOSPLIT:
         # AUTOSPLIT code
         members = 0
         for gch_id in cast("Room", ch.in_room).people:  # Room: get_item_list above read ch.in_room, which raises AttributeError for None
@@ -74,7 +75,7 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
             ch.do_split("%d" % silver)
     handler_game.act("$n sacrifices $p to Mota.", ch, item, None, merc.TO_ROOM)
     handler_game.wiznet(
-        "$N sends up $p as a burnt offering.", ch, item, merc.WIZ_SACCING, 0, 0
+        "$N sends up $p as a burnt offering.", ch, item, WizFlag.SACCING, 0, 0
     )
     cast("Room", ch.in_room).get(item)  # Room: get_item_list above read ch.in_room, which raises AttributeError for None
     item.extract()

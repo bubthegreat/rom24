@@ -11,6 +11,7 @@ from rom24 import api
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24.miniboa import terminal
+from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -20,7 +21,7 @@ if TYPE_CHECKING:
 def do_reply(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    if ch.comm & merc.COMM_NOTELL:
+    if ch.comm & CommFlag.NOTELL:
         ch.send("Your message didn't get through.\n")
         return
     # Stock act_comm.c do_reply (912-916): victim = ch->reply, the last
@@ -47,7 +48,7 @@ def do_reply(ctx: api.CommandCtx) -> None:
         return
 
     if (
-        (victim.comm & merc.COMM_QUIET or victim.comm & merc.COMM_DEAF)
+        (victim.comm & CommFlag.QUIET or victim.comm & CommFlag.DEAF)
         and not ch.is_immortal()
         and not state_checks.IS_IMMORTAL(victim)
     ):
@@ -58,7 +59,7 @@ def do_reply(ctx: api.CommandCtx) -> None:
     if not state_checks.IS_IMMORTAL(victim) and not ch.is_awake():
         ch.send("In your dreams, or what?\n")
         return
-    if victim.comm & merc.COMM_AFK:
+    if victim.comm & CommFlag.AFK:
         if victim.is_npc():
             handler_game.act(
                 "$E is AFK, and not receiving tells.",

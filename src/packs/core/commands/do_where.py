@@ -15,6 +15,7 @@ from rom24 import handler_game
 from rom24 import instance
 from rom24 import api
 from rom24.miniboa import terminal
+from rom24.flags import AffectFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -37,7 +38,7 @@ def do_where(ctx: api.CommandCtx) -> None:
                 and victim
                 and not cast("Living", victim).is_npc()  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
                 and cast("Living", victim).in_room  # Living: as above
-                and not cast("Room", cast("Living", victim).in_room).room_flags & merc.ROOM_NOWHERE  # Living: as above; Room: the in_room test above
+                and not cast("Room", cast("Living", victim).in_room).room_flags & RoomFlag.NOWHERE  # Living: as above; Room: the in_room test above
                 and (
                     ch.is_room_owner(cast("Room", cast("Living", victim).in_room))  # Living: as above; Room: the in_room test above
                     or not cast("Room", cast("Living", victim).in_room).is_private()  # Living: as above; Room: the in_room test above
@@ -58,8 +59,8 @@ def do_where(ctx: api.CommandCtx) -> None:
             if (
                 victim.in_room
                 and victim.in_room.area == ch.in_room.area  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_where (act_info.c 2298) reads the NULL in_room's area
-                and not victim.is_affected(merc.AFF_HIDE)
-                and not victim.is_affected(merc.AFF_SNEAK)
+                and not victim.is_affected(AffectFlag.HIDE)
+                and not victim.is_affected(AffectFlag.SNEAK)
                 and ch.can_see(victim)
                 and game_utils.is_name(arg, victim.name)
             ):

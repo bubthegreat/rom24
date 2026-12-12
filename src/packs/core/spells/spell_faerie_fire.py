@@ -6,6 +6,7 @@ from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import merc
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -30,7 +31,7 @@ def spell_faerie_fire(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
-    if victim.is_affected(merc.AFF_FAERIE_FIRE):
+    if victim.is_affected(AffectFlag.FAERIE_FIRE):
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
@@ -39,7 +40,7 @@ def spell_faerie_fire(ctx: api.SpellCtx) -> None:
     af.duration = level
     af.location = merc.APPLY_AC
     af.modifier = 2 * level
-    af.bitvector = merc.AFF_FAERIE_FIRE
+    af.bitvector = AffectFlag.FAERIE_FIRE
     victim.affect_add(af)
     victim.send("You are surrounded by a pink outline.\n")
     handler_game.act(

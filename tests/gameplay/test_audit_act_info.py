@@ -12,6 +12,7 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import const, instance, interp, merc, passwords
+from rom24.flags import AffectFlag, CommFlag, ExitFlag, PlrFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 TEMPLE = 3001  # The Temple Of Mota: a north exit and a "plaque" extra descr
@@ -70,10 +71,10 @@ def test_format_obj_shows_every_aura_under_detect_spells(booted_world):
     for flag in ("invis", "evil", "bless", "magic", "glow", "hum"):
         setattr(sword.flags, flag, True)
     for aff in (
-        merc.AFF_DETECT_EVIL,
-        merc.AFF_DETECT_GOOD,
-        merc.AFF_DETECT_MAGIC,
-        merc.AFF_DETECT_INVIS,
+        AffectFlag.DETECT_EVIL,
+        AffectFlag.DETECT_GOOD,
+        AffectFlag.DETECT_MAGIC,
+        AffectFlag.DETECT_INVIS,
     ):
         pc.affected_by |= aff
     try:
@@ -94,7 +95,7 @@ def test_list_without_combine_keeps_order_and_has_no_indent(booted_world):
     column, and each object keeps its own line in list order. The port
     grouped equal lines together and indented them anyway."""
     pc = make_pc(name="Auditlong", room_vnum=ROOM)
-    pc.comm &= ~merc.COMM_COMBINE
+    pc.comm &= ~CommFlag.COMBINE
     first = spawn_item(SWORD, pc)
     vest = spawn_item(VEST, pc)
     spawn_item(SWORD, pc)  # newest: inventory is sword, vest, sword
@@ -113,7 +114,7 @@ def test_list_with_combine_counts_duplicates(booted_world):
     first-seen order and "     " before a single one (already right; kept
     as a guard for the rewrite)."""
     pc = make_pc(name="Auditcombine", room_vnum=ROOM)
-    pc.comm |= merc.COMM_COMBINE
+    pc.comm |= CommFlag.COMBINE
     sword = spawn_item(SWORD, pc)
     vest = spawn_item(VEST, pc)
     spawn_item(SWORD, pc)
@@ -132,7 +133,7 @@ def test_list_skips_an_object_with_no_description(booted_world):
     shown, so "Nothing." is not printed either. The port printed an
     indented blank line."""
     pc = make_pc(name="Auditblank", room_vnum=ROOM)
-    pc.comm |= merc.COMM_COMBINE
+    pc.comm |= CommFlag.COMBINE
     vest = spawn_item(VEST, pc)
     vest.description = ""
     try:
@@ -338,7 +339,7 @@ def test_switched_npc_can_look(booted_world):
 def test_holylight_look_shows_room_vnum_in_stock_form(booted_world):
     """Stock 1030-1034: " [Room %d]" after the room name."""
     imm = make_pc(name="Auditholy", room_vnum=TEMPLE, level=60)
-    imm.act |= merc.PLR_HOLYLIGHT
+    imm.act |= PlrFlag.HOLYLIGHT
     try:
         out = run(imm, "look")
         assert out.split("\n")[0] == "%s [[Room %d]]" % (_room(TEMPLE).name, TEMPLE)
@@ -391,8 +392,8 @@ def test_look_direction_door_keyword_starting_with_space(booted_world):
     pexit = _room(TEMPLE).exit[0]
     saved = (pexit.keyword, pexit.exit_info)
     pexit.keyword = " gate"
-    pexit.exit_info |= merc.EX_ISDOOR
-    pexit.exit_info |= merc.EX_CLOSED
+    pexit.exit_info |= ExitFlag.ISDOOR
+    pexit.exit_info |= ExitFlag.CLOSED
     try:
         out = run(pc, "look north")
         assert "closed" not in out

@@ -13,6 +13,7 @@ from rom24 import fight
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import api
+from rom24.flags import AffectFlag, OffFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -26,7 +27,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
     chance = ch.get_skill("trip")
     if (
         chance == 0
-        or (ch.is_npc() and not cast("Npc", ch).off_flags & merc.OFF_TRIP)  # Npc: is_npc() on the line (see Living.is_npc)
+        or (ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.TRIP)  # Npc: is_npc() on the line (see Living.is_npc)
         or (
             not ch.is_npc()
             and ch.level < const.skill_table["trip"].skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
@@ -49,7 +50,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
     if victim.is_npc() and victim.fighting and not ch.is_same_group(victim.fighting):
         ch.send("Kill stealing is not permitted.\n\r")
         return
-    if victim.is_affected(merc.AFF_FLYING):
+    if victim.is_affected(AffectFlag.FLYING):
         handler_game.act(
             "$S feet aren't on the ground.", ch, None, victim, merc.TO_CHAR
         )
@@ -63,7 +64,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
         handler_game.act("$n trips over $s own feet!", ch, None, None, merc.TO_ROOM)
         return
 
-    if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
+    if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
         handler_game.act("$N is your beloved master.", ch, None, victim, merc.TO_CHAR)
         return
     # modifiers */
@@ -76,13 +77,13 @@ def do_trip(ctx: api.CommandCtx) -> None:
     chance -= game_utils.c_div(victim.stat(merc.STAT_DEX) * 3, 2)
 
     # speed */
-    if (ch.is_npc() and cast("Npc", ch).off_flags & merc.OFF_FAST) or ch.is_affected(  # Npc: is_npc() on the line (see Living.is_npc)
-        merc.AFF_HASTE
+    if (ch.is_npc() and cast("Npc", ch).off_flags & OffFlag.FAST) or ch.is_affected(  # Npc: is_npc() on the line (see Living.is_npc)
+        AffectFlag.HASTE
     ):
         chance += 10
     if (
-        victim.is_npc() and cast("Npc", victim).off_flags & merc.OFF_FAST  # Npc: is_npc() on the line (see Living.is_npc)
-    ) or victim.is_affected(merc.AFF_HASTE):
+        victim.is_npc() and cast("Npc", victim).off_flags & OffFlag.FAST  # Npc: is_npc() on the line (see Living.is_npc)
+    ) or victim.is_affected(AffectFlag.HASTE):
         chance -= 20
     # level */
     chance += (ch.level - victim.level) * 2

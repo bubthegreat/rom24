@@ -9,6 +9,7 @@ from rom24 import interp
 from rom24 import api
 from rom24 import handler_game
 from rom24 import instance
+from rom24.flags import CommFlag
 
 
 def do_gtell(ctx: api.CommandCtx) -> None:
@@ -17,7 +18,7 @@ def do_gtell(ctx: api.CommandCtx) -> None:
     if not argument:
         ch.send("Tell your group what?\n")
         return
-    if ch.comm & merc.COMM_NOTELL:
+    if ch.comm & CommFlag.NOTELL:
         ch.send("Your message didn't get through!\n")
         return
     # Stock act_comm.c do_gtell: only the TO_VICT loop over is_same_group.

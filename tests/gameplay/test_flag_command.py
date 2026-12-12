@@ -15,6 +15,7 @@ Stock reference: flags.c do_flag. Two bugs:
 from helpers import make_pc, spawn_mob, run
 
 from rom24 import merc
+from rom24.flags import ActFlag, AffectFlag, ImmFlag, PlrFlag
 
 
 def test_flag_plr_equals_sets_flag_without_crashing(booted_world):
@@ -26,12 +27,12 @@ def test_flag_plr_equals_sets_flag_without_crashing(booted_world):
     wizard = make_pc(name="Flagwizard5a", level=merc.L4)
 
     before = target.act
-    assert not target.act & merc.PLR_HOLYLIGHT
+    assert not target.act & PlrFlag.HOLYLIGHT
 
     out = run(wizard, "flag char flagtarget5a plr = holylight")
 
-    assert target.act & merc.PLR_HOLYLIGHT, out
-    assert target.act == before | merc.PLR_HOLYLIGHT
+    assert target.act & PlrFlag.HOLYLIGHT, out
+    assert target.act == before | PlrFlag.HOLYLIGHT
 
 
 def test_flag_mob_resist_abbreviation_adds(booted_world):
@@ -44,11 +45,11 @@ def test_flag_mob_resist_abbreviation_adds(booted_world):
     # leftover mob from an earlier test instead of this one.
     mob.name = "cityguard5b"
 
-    assert not mob.res_flags & merc.IMM_FIRE
+    assert not mob.res_flags & ImmFlag.FIRE
 
     out = run(wizard, "flag mob cityguard5b res + fire")
 
-    assert mob.res_flags & merc.IMM_FIRE, out
+    assert mob.res_flags & ImmFlag.FIRE, out
 
 
 def test_flag_act_equals_does_not_crash_with_existing_flags(booted_world):
@@ -62,12 +63,12 @@ def test_flag_act_equals_does_not_crash_with_existing_flags(booted_world):
     mob.name = "cityguard5d"
 
     run(wizard, "flag mob cityguard5d act + sentinel")
-    assert mob.act & merc.ACT_SENTINEL
+    assert mob.act & ActFlag.SENTINEL
 
     out = run(wizard, "flag mob cityguard5d act = aggressive")
 
-    assert mob.act & merc.ACT_AGGRESSIVE, out
-    assert not mob.act & merc.ACT_SENTINEL, out
+    assert mob.act & ActFlag.AGGRESSIVE, out
+    assert not mob.act & ActFlag.SENTINEL, out
 
 
 def test_flag_act_on_a_pc_is_refused_with_stock_message(booted_world):
@@ -149,13 +150,13 @@ def test_flag_bare_toggle_flips_the_named_flag(booted_world):
     guard keeps it set), so toggling it back off is not a valid probe."""
     wizard = make_pc(name="Flagwizard10g", level=merc.L4)
     target = make_pc(name="Flagtarget10g")
-    assert not target.act & merc.PLR_PERMIT
+    assert not target.act & PlrFlag.PERMIT
 
     run(wizard, "flag char flagtarget10g plr permit")
-    assert target.act & merc.PLR_PERMIT
+    assert target.act & PlrFlag.PERMIT
 
     run(wizard, "flag char flagtarget10g plr permit")
-    assert not target.act & merc.PLR_PERMIT
+    assert not target.act & PlrFlag.PERMIT
 
 
 def test_flag_mob_immunity_abbreviation_removes(booted_world):
@@ -165,12 +166,12 @@ def test_flag_mob_immunity_abbreviation_removes(booted_world):
     mob = spawn_mob(3068, wizard.in_room)
     mob.name = "cityguard5c"
 
-    mob.imm_flags |= merc.IMM_POISON
-    assert mob.imm_flags & merc.IMM_POISON
+    mob.imm_flags |= ImmFlag.POISON
+    assert mob.imm_flags & ImmFlag.POISON
 
     out = run(wizard, "flag mob cityguard5c imm - poison")
 
-    assert not mob.imm_flags & merc.IMM_POISON, out
+    assert not mob.imm_flags & ImmFlag.POISON, out
 
 
 def test_flag_does_not_know_the_omni_flag(booted_world):
@@ -194,9 +195,23 @@ def test_changing_a_mobs_flags_leaves_its_template_and_its_kin_alone(booted_worl
     template = instance.npc_templates[3020]
     before = int(template.affected_by)
     try:
-        kin.affected_by |= merc.AFF_PLAGUE
-        assert not mob.affected_by & merc.AFF_PLAGUE
+        kin.affected_by |= AffectFlag.PLAGUE
+        assert not mob.affected_by & AffectFlag.PLAGUE
         assert template.affected_by == before
     finally:
         mob.extract(True)
         kin.extract(True)
+
+
+def test_a_rooms_flags_take_and_show_any_number(booted_world):
+    """act_wiz.c do_rset stores the number as typed, and do_rstat prints it
+    with %d."""
+    wizard = make_pc(name="Flagwizard5room", level=merc.MAX_LEVEL)
+    room = wizard.in_room
+    before = room.room_flags
+    try:
+        run(wizard, "set room %d flags -1" % room.vnum)
+        assert room.room_flags == -1
+        assert "Room flags: -1." in run(wizard, "rstat")
+    finally:
+        room.room_flags = before

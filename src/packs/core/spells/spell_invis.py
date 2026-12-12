@@ -7,6 +7,7 @@ from rom24 import const
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import state_checks
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -51,7 +52,7 @@ def spell_invis(ctx: api.SpellCtx) -> None:
         handler_game.act("$p fades out of sight.", ch, obj, None, merc.TO_ALL)
         return
     # character invisibility */
-    if cast("Living", victim).is_affected(merc.AFF_INVISIBLE):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
+    if cast("Living", victim).is_affected(AffectFlag.INVISIBLE):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
         return
 
     handler_game.act("$n fades out of existence.", cast("Living", victim), None, None, merc.TO_ROOM)  # Living: as above
@@ -62,7 +63,7 @@ def spell_invis(ctx: api.SpellCtx) -> None:
     af.duration = level + 12
     af.location = merc.APPLY_NONE
     af.modifier = 0
-    af.bitvector = merc.AFF_INVISIBLE
+    af.bitvector = AffectFlag.INVISIBLE
     cast("Living", victim).affect_add(af)  # Living: as above
     cast("Living", victim).send("You fade out of existence.\n")  # Living: as above
     return

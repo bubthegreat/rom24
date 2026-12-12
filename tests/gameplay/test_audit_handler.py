@@ -23,7 +23,7 @@ from rom24 import (
     instance,
     merc,
 )
-from rom24.flags import OffFlag
+from rom24.flags import ActFlag, AffectFlag, CommFlag, FormFlag, ImmFlag, OffFlag, PartFlag, PlrFlag, RoomFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 FAR_ROOM = 3005  # The Temple Square
@@ -65,14 +65,14 @@ def _af(**fields):
     "flags, expected",
     [
         ({}, merc.IS_NORMAL),
-        ({"vuln_flags": merc.VULN_SLASH}, merc.IS_VULNERABLE),
-        ({"res_flags": merc.RES_SLASH}, merc.IS_RESISTANT),
-        ({"imm_flags": merc.IMM_SLASH}, merc.IS_IMMUNE),
-        ({"imm_flags": merc.IMM_WEAPON}, merc.IS_IMMUNE),
-        ({"vuln_flags": merc.VULN_WEAPON}, merc.IS_VULNERABLE),
+        ({"vuln_flags": ImmFlag.SLASH}, merc.IS_VULNERABLE),
+        ({"res_flags": ImmFlag.SLASH}, merc.IS_RESISTANT),
+        ({"imm_flags": ImmFlag.SLASH}, merc.IS_IMMUNE),
+        ({"imm_flags": ImmFlag.WEAPON}, merc.IS_IMMUNE),
+        ({"vuln_flags": ImmFlag.WEAPON}, merc.IS_VULNERABLE),
         # The weapon default is overridden by the specific bit (308-325).
-        ({"imm_flags": merc.IMM_WEAPON, "vuln_flags": merc.VULN_SLASH}, merc.IS_VULNERABLE),
-        ({"res_flags": merc.RES_SLASH, "vuln_flags": merc.VULN_SLASH}, merc.IS_RESISTANT),
+        ({"imm_flags": ImmFlag.WEAPON, "vuln_flags": ImmFlag.SLASH}, merc.IS_VULNERABLE),
+        ({"res_flags": ImmFlag.SLASH, "vuln_flags": ImmFlag.SLASH}, merc.IS_RESISTANT),
     ],
 )
 def test_check_immune_follows_stock_chain(discord, booted_world, flags, expected):
@@ -240,7 +240,7 @@ def test_get_skill_mob_rules(discord, booted_world):
         assert mob.get_skill("fireball") == 60
         assert mob.get_skill("kick") == 40
         assert mob.get_skill("dodge") == 0
-        mob.off_flags |= merc.OFF_DODGE
+        mob.off_flags |= OffFlag.DODGE
         assert mob.get_skill("dodge") == 20
         assert mob.get_skill("sword") == 65
         mob.daze = 2
@@ -475,14 +475,14 @@ def test_wearing_a_spell_affect_object_gives_and_takes_the_spell(discord, booted
     try:
         ring.affect_add(
             _af(type="sanctuary", duration=-1, location=merc.APPLY_SPELL_AFFECT,
-                modifier=0, bitvector=merc.AFF_SANCTUARY)
+                modifier=0, bitvector=AffectFlag.SANCTUARY)
         )
         pc.equip(ring, to_loc="left_finger")
         assert [paf.type for paf in pc.affected] == ["sanctuary"]
-        assert pc.is_affected(merc.AFF_SANCTUARY)
+        assert pc.is_affected(AffectFlag.SANCTUARY)
         pc.unequip(ring, silent=True)
         assert pc.affected == []
-        assert not pc.is_affected(merc.AFF_SANCTUARY)
+        assert not pc.is_affected(AffectFlag.SANCTUARY)
         assert discord.drain() == []
     finally:
         _gone(ring, pc)
@@ -773,14 +773,14 @@ def test_extract_char_clears_every_characters_reply(discord, booted_world):
 @pytest.mark.parametrize(
     "flag, level, seen",
     [
-        (merc.ROOM_IMP_ONLY, merc.MAX_LEVEL - 1, False),
-        (merc.ROOM_IMP_ONLY, merc.MAX_LEVEL, True),
-        (merc.ROOM_GODS_ONLY, merc.LEVEL_IMMORTAL - 1, False),
-        (merc.ROOM_GODS_ONLY, merc.LEVEL_IMMORTAL, True),
-        (merc.ROOM_HEROES_ONLY, merc.LEVEL_HERO, False),
-        (merc.ROOM_NEWBIES_ONLY, 5, True),
-        (merc.ROOM_NEWBIES_ONLY, 6, False),
-        (merc.ROOM_NEWBIES_ONLY, merc.LEVEL_IMMORTAL, True),
+        (RoomFlag.IMP_ONLY, merc.MAX_LEVEL - 1, False),
+        (RoomFlag.IMP_ONLY, merc.MAX_LEVEL, True),
+        (RoomFlag.GODS_ONLY, merc.LEVEL_IMMORTAL - 1, False),
+        (RoomFlag.GODS_ONLY, merc.LEVEL_IMMORTAL, True),
+        (RoomFlag.HEROES_ONLY, merc.LEVEL_HERO, False),
+        (RoomFlag.NEWBIES_ONLY, 5, True),
+        (RoomFlag.NEWBIES_ONLY, 6, False),
+        (RoomFlag.NEWBIES_ONLY, merc.LEVEL_IMMORTAL, True),
     ],
 )
 def test_can_see_room_follows_stock_order(monkeypatch, discord, booted_world, flag, level, seen):
@@ -803,13 +803,13 @@ def test_can_see_room_follows_stock_order(monkeypatch, discord, booted_world, fl
 @pytest.mark.parametrize(
     "func, bits, expected",
     [
-        ("act_bit_name", merc.ACT_IS_NPC | merc.ACT_SENTINEL, "npc sentinel"),
-        ("act_bit_name", merc.PLR_HOLYLIGHT, "player holy_light"),
-        ("comm_bit_name", merc.COMM_QUIET | merc.COMM_BRIEF, "quiet brief"),
+        ("act_bit_name", ActFlag.NPC | ActFlag.SENTINEL, "npc sentinel"),
+        ("act_bit_name", PlrFlag.HOLYLIGHT, "player holy_light"),
+        ("comm_bit_name", CommFlag.QUIET | CommFlag.BRIEF, "quiet brief"),
         ("wear_bit_name", merc.ITEM_TAKE | merc.ITEM_HOLD, "take hold"),
-        ("form_bit_name", merc.FORM_EDIBLE | merc.FORM_BIPED, "edible biped"),
-        ("part_bit_name", merc.PART_HEAD | merc.PART_ARMS, "head arms"),
-        ("off_bit_name", merc.OFF_BASH | merc.ASSIST_VNUM, "bash assist_vnum"),
+        ("form_bit_name", FormFlag.EDIBLE | FormFlag.BIPED, "edible biped"),
+        ("part_bit_name", PartFlag.HEAD | PartFlag.ARMS, "head arms"),
+        ("off_bit_name", OffFlag.BASH | OffFlag.ASSIST_VNUM, "bash assist_vnum"),
         ("comm_bit_name", 0, "none"),
         ("off_bit_name", 0, "none"),
     ],
@@ -947,7 +947,7 @@ def test_a_reload_reverses_both_affect_lists_and_copies_no_index_affects(monkeyp
     loaded = None
     try:
         pc.affect_add(_af(type="armor", location=merc.APPLY_AC, modifier=-20))
-        pc.affect_add(_af(type="sneak", location=merc.APPLY_NONE, modifier=0, bitvector=merc.AFF_SNEAK))
+        pc.affect_add(_af(type="sneak", location=merc.APPLY_NONE, modifier=0, bitvector=AffectFlag.SNEAK))
         ring.affect_add(_af(type="bless", location=merc.APPLY_SAVES, modifier=-1))
         ring.affect_add(_af(type="curse", location=merc.APPLY_HITROLL, modifier=-1))
         pc.save(force=True)
@@ -972,7 +972,7 @@ def _friend_pair(room):
     b = spawn_mob(CITYGUARD, room)
     for mob in (a, b):
         mob.off_flags = OffFlag(0)
-        mob.act &= ~merc.ACT_NOALIGN
+        mob.act &= ~ActFlag.NOALIGN
         mob.group = 0
         mob.alignment = 0
     return a, b
@@ -998,20 +998,20 @@ def test_is_friend_npc_rules(discord, booted_world, setup, expected):
     a, b = _friend_pair(_room(ROOM))
     try:
         if setup.startswith("assist_all"):
-            a.off_flags |= merc.ASSIST_ALL
+            a.off_flags |= OffFlag.ASSIST_ALL
             if setup.endswith("charmed"):
-                a.affected_by |= merc.AFF_CHARM
+                a.affected_by |= AffectFlag.CHARM
         elif setup == "same_group_number":
             a.group = b.group = 7
         elif setup == "assist_vnum":
-            a.off_flags |= merc.ASSIST_VNUM
+            a.off_flags |= OffFlag.ASSIST_VNUM
         elif setup == "assist_race":
-            a.off_flags |= merc.ASSIST_RACE
+            a.off_flags |= OffFlag.ASSIST_RACE
         elif setup.startswith("assist_align"):
-            a.off_flags |= merc.ASSIST_ALIGN
+            a.off_flags |= OffFlag.ASSIST_ALIGN
             a.alignment = b.alignment = 500
             if setup.endswith("noalign"):
-                b.act |= merc.ACT_NOALIGN
+                b.act |= ActFlag.NOALIGN
             if setup.endswith("other_side"):
                 b.alignment = -500
         elif setup == "same_leader":
@@ -1031,7 +1031,7 @@ def test_is_friend_with_players(discord, booted_world):
         mob.off_flags = OffFlag(0)
         assert pc.is_friend(mob) is False
         assert mob.is_friend(pc) is False
-        mob.off_flags |= merc.ASSIST_PLAYERS
+        mob.off_flags |= OffFlag.ASSIST_PLAYERS
         assert mob.is_friend(pc) is True
         mob.off_flags = OffFlag(0)
         mob.leader = pc.instance_id
@@ -1134,7 +1134,7 @@ def test_can_carry_limits(discord, booted_world):
         assert pc.can_carry_w() == const.str_app[pc.stat(merc.STAT_STR)].carry * 10 + 250
         pc.level = merc.LEVEL_IMMORTAL
         assert (pc.can_carry_n(), pc.can_carry_w()) == (1000, 10000000)
-        mob.act |= merc.ACT_PET
+        mob.act |= ActFlag.PET
         assert (mob.can_carry_n(), mob.can_carry_w()) == (0, 0)
     finally:
         _gone(mob, pc)
@@ -1186,12 +1186,12 @@ def test_affect_join_strip_find_and_check(discord, booted_world):
         assert state_checks.affect_find(pc.affected, "bless") is joined
         assert state_checks.affect_find(pc.affected, "armor") is None
         assert pc.is_affected("bless") and not pc.is_affected("armor")
-        pc.affect_add(_af(type="sneak", location=merc.APPLY_NONE, modifier=0, bitvector=merc.AFF_SNEAK))
-        pc.affect_add(_af(type="hide", location=merc.APPLY_NONE, modifier=0, bitvector=merc.AFF_SNEAK))
+        pc.affect_add(_af(type="sneak", location=merc.APPLY_NONE, modifier=0, bitvector=AffectFlag.SNEAK))
+        pc.affect_add(_af(type="hide", location=merc.APPLY_NONE, modifier=0, bitvector=AffectFlag.SNEAK))
         pc.affect_strip("sneak")
-        assert pc.is_affected(merc.AFF_SNEAK)  # "hide" still gives the bit
+        assert pc.is_affected(AffectFlag.SNEAK)  # "hide" still gives the bit
         pc.affect_strip("hide")
-        assert not pc.is_affected(merc.AFF_SNEAK)
+        assert not pc.is_affected(AffectFlag.SNEAK)
         pc.affect_strip("bless")
         assert pc.affected == [] and pc.hitroll == 0
     finally:
@@ -1266,7 +1266,7 @@ def test_get_char_room_self_number_and_visibility(discord, booted_world):
     hidden = spawn_mob(CITYGUARD, _room(ROOM))  # newest: first in the room
     try:
         seen.name = hidden.name = "zzroommob"
-        hidden.affected_by |= merc.AFF_INVISIBLE
+        hidden.affected_by |= AffectFlag.INVISIBLE
         assert pc.get_char_room("self") is pc
         assert pc.get_char_room("zzroommob") is seen
         assert pc.get_char_room("2.zzroommob") is None
@@ -1311,8 +1311,8 @@ def test_deduct_cost(discord, booted_world):
 @pytest.mark.parametrize(
     "light, flags, sector, sun, dark",
     [
-        (1, merc.ROOM_DARK, merc.SECT_FIELD, merc.SUN_DARK, False),
-        (0, merc.ROOM_DARK, merc.SECT_INSIDE, merc.SUN_LIGHT, True),
+        (1, RoomFlag.DARK, merc.SECT_FIELD, merc.SUN_DARK, False),
+        (0, RoomFlag.DARK, merc.SECT_INSIDE, merc.SUN_LIGHT, True),
         (0, 0, merc.SECT_INSIDE, merc.SUN_DARK, False),
         (0, 0, merc.SECT_CITY, merc.SUN_DARK, False),
         (0, 0, merc.SECT_FIELD, merc.SUN_DARK, True),
@@ -1342,11 +1342,11 @@ def test_room_is_private_and_owner(monkeypatch, discord, booted_world):
         assert room.is_private() is True
         assert pc.is_room_owner(room) is True
         monkeypatch.setattr(room, "owner", "")
-        monkeypatch.setattr(room, "room_flags", merc.ROOM_SOLITARY)
+        monkeypatch.setattr(room, "room_flags", RoomFlag.SOLITARY)
         assert room.is_private() is (len(room.people) >= 1)
-        monkeypatch.setattr(room, "room_flags", merc.ROOM_PRIVATE)
+        monkeypatch.setattr(room, "room_flags", RoomFlag.PRIVATE)
         assert room.is_private() is (len(room.people) >= 2)
-        monkeypatch.setattr(room, "room_flags", merc.ROOM_IMP_ONLY)
+        monkeypatch.setattr(room, "room_flags", RoomFlag.IMP_ONLY)
         assert room.is_private() is True
     finally:
         _gone(pc)
@@ -1366,23 +1366,23 @@ def test_can_see_rules(monkeypatch, discord, booted_world):
         other.incog_level = 20
         assert pc.can_see(other)  # same room
         other.incog_level = 0
-        other.affected_by |= merc.AFF_HIDE
+        other.affected_by |= AffectFlag.HIDE
         assert not pc.can_see(other)
-        pc.affected_by |= merc.AFF_DETECT_HIDDEN
+        pc.affected_by |= AffectFlag.DETECT_HIDDEN
         assert pc.can_see(other)
-        other.affected_by |= merc.AFF_INVISIBLE
+        other.affected_by |= AffectFlag.INVISIBLE
         assert not pc.can_see(other)
-        pc.act |= merc.PLR_HOLYLIGHT
+        pc.act |= PlrFlag.HOLYLIGHT
         assert pc.can_see(other)
-        pc.act &= ~merc.PLR_HOLYLIGHT
-        other.affected_by &= ~merc.AFF_INVISIBLE
-        pc.affected_by |= merc.AFF_BLIND
+        pc.act &= ~PlrFlag.HOLYLIGHT
+        other.affected_by &= ~AffectFlag.INVISIBLE
+        pc.affected_by |= AffectFlag.BLIND
         assert not pc.can_see(other)
-        pc.affected_by &= ~merc.AFF_BLIND
-        monkeypatch.setattr(_room(ROOM), "room_flags", merc.ROOM_DARK)
+        pc.affected_by &= ~AffectFlag.BLIND
+        monkeypatch.setattr(_room(ROOM), "room_flags", RoomFlag.DARK)
         monkeypatch.setattr(_room(ROOM), "available_light", 0)
         assert not pc.can_see(other)
-        pc.affected_by |= merc.AFF_INFRARED
+        pc.affected_by |= AffectFlag.INFRARED
         assert pc.can_see(other)
     finally:
         _gone(pc, other)
@@ -1404,25 +1404,25 @@ def test_can_see_obj_rules(monkeypatch, discord, booted_world):
         sword.flags.vis_death = False
         sword.flags.invis = True
         assert not pc.can_see_item(sword)
-        pc.affected_by |= merc.AFF_DETECT_INVIS
+        pc.affected_by |= AffectFlag.DETECT_INVIS
         assert pc.can_see_item(sword)
         sword.flags.invis = False
-        pc.affected_by |= merc.AFF_BLIND
+        pc.affected_by |= AffectFlag.BLIND
         assert not pc.can_see_item(sword)
         sword.item_type = merc.ITEM_POTION
         assert pc.can_see_item(sword)
         sword.item_type = merc.ITEM_WEAPON
-        pc.affected_by &= ~merc.AFF_BLIND
-        monkeypatch.setattr(_room(ROOM), "room_flags", merc.ROOM_DARK)
+        pc.affected_by &= ~AffectFlag.BLIND
+        monkeypatch.setattr(_room(ROOM), "room_flags", RoomFlag.DARK)
         monkeypatch.setattr(_room(ROOM), "available_light", 0)
         assert not pc.can_see_item(sword)
         assert pc.can_see_item(lantern)  # a lit light
         sword.flags.glow = True
         assert pc.can_see_item(sword)
         sword.flags.glow = False
-        pc.affected_by |= merc.AFF_DARK_VISION
+        pc.affected_by |= AffectFlag.DARK_VISION
         assert pc.can_see_item(sword)
-        pc.act |= merc.PLR_HOLYLIGHT
+        pc.act |= PlrFlag.HOLYLIGHT
         sword.flags.vis_death = True
         assert pc.can_see_item(sword)
     finally:
@@ -1456,14 +1456,14 @@ def test_char_to_room_spreads_plague_only_above_level_one(monkeypatch, discord, 
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
     pin_bits(monkeypatch, lambda bits: 0)
     try:
-        carrier.affected_by |= merc.AFF_PLAGUE
+        carrier.affected_by |= AffectFlag.PLAGUE
         _room(ROOM).get(carrier)
         room.put(carrier)
-        assert not carrier.is_affected(merc.AFF_PLAGUE)
+        assert not carrier.is_affected(AffectFlag.PLAGUE)
         assert bystander.affected == []
         room.get(carrier)
         carrier.affect_add(_af(type="plague", level=1, location=merc.APPLY_STR,
-                               modifier=-5, bitvector=merc.AFF_PLAGUE))
+                               modifier=-5, bitvector=AffectFlag.PLAGUE))
         room.put(carrier)
         assert bystander.affected == []
         room.get(carrier)
@@ -1489,7 +1489,7 @@ def test_can_loot_owner_search_walks_char_list_newest_first(discord, booted_worl
     corpse = spawn_item(SWORD, _room(ROOM))
     try:
         namesake.name = "Lootowner"
-        owner.act |= merc.PLR_CANLOOT
+        owner.act |= PlrFlag.CAN_LOOT
         corpse.owner = "Lootowner"
         assert looter.can_loot(corpse) is True
     finally:
@@ -1554,7 +1554,7 @@ def _spell_index_affect():
     paf.duration = -1
     paf.location = merc.APPLY_SPELL_AFFECT
     paf.modifier = 0
-    paf.bitvector = merc.AFF_SANCTUARY
+    paf.bitvector = AffectFlag.SANCTUARY
     return paf
 
 
@@ -1576,11 +1576,11 @@ def test_create_object_copies_spell_affect_index_affects(monkeypatch, discord, b
         max_hit = pc.max_hit
         pc.equip(ring, to_loc="left_finger")
         assert [(paf.type, paf.location) for paf in pc.affected] == [(-1, merc.APPLY_SPELL_AFFECT)]
-        assert pc.is_affected(merc.AFF_SANCTUARY)
+        assert pc.is_affected(AffectFlag.SANCTUARY)
         assert pc.max_hit == max_hit + 4
         pc.unequip(ring, silent=True)
         assert pc.affected == []
-        assert not pc.is_affected(merc.AFF_SANCTUARY)
+        assert not pc.is_affected(AffectFlag.SANCTUARY)
         assert pc.max_hit == max_hit
         assert discord.drain() == []
     finally:

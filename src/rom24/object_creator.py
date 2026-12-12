@@ -19,7 +19,7 @@ from rom24 import handler_npc
 from rom24 import special
 from rom24 import state_checks
 from rom24 import instance
-from rom24.flags import CommFlag
+from rom24.flags import ActFlag, AffectFlag, CommFlag, OffFlag
 
 if TYPE_CHECKING:
     from typing import TypedDict
@@ -85,7 +85,7 @@ def create_mobile(npc_template: Npc) -> Npc:
         # npc.group = npc_template.group
         # Stock db.c 1562 assigns comm. The template's comm is Living's
         # default (COMM_PROMPT | COMM_COMBINE), which a stock index has not.
-        npc.comm = CommFlag(merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL)
+        npc.comm = CommFlag(CommFlag.NOCHANNELS | CommFlag.NOSHOUT | CommFlag.NOTELL)
         # npc.alignment = npc_template.alignment
         # npc.level = npc_template.level
         # npc.hitroll = npc_template.hitroll
@@ -134,27 +134,27 @@ def create_mobile(npc_template: Npc) -> Npc:
         for i in range(merc.MAX_STATS):
             npc.perm_stat[i] = min(25, 11 + game_utils.c_div(npc.level, 4))
 
-        if npc.act & merc.ACT_WARRIOR:
+        if npc.act & ActFlag.WARRIOR:
             npc.perm_stat[merc.STAT_STR] += 3
             npc.perm_stat[merc.STAT_INT] -= 1
             npc.perm_stat[merc.STAT_CON] += 2
 
-        if npc.act & merc.ACT_THIEF:
+        if npc.act & ActFlag.THIEF:
             npc.perm_stat[merc.STAT_DEX] += 3
             npc.perm_stat[merc.STAT_INT] += 1
             npc.perm_stat[merc.STAT_WIS] -= 1
 
-        if npc.act & merc.ACT_CLERIC:
+        if npc.act & ActFlag.CLERIC:
             npc.perm_stat[merc.STAT_WIS] += 3
             npc.perm_stat[merc.STAT_DEX] -= 1
             npc.perm_stat[merc.STAT_STR] += 1
 
-        if npc.act & merc.ACT_MAGE:
+        if npc.act & ActFlag.MAGE:
             npc.perm_stat[merc.STAT_INT] += 3
             npc.perm_stat[merc.STAT_STR] -= 1
             npc.perm_stat[merc.STAT_DEX] += 1
 
-        if npc.is_npc() and npc.off_flags & merc.OFF_FAST:
+        if npc.is_npc() and npc.off_flags & OffFlag.FAST:
             npc.perm_stat[merc.STAT_DEX] += 2
 
         npc.perm_stat[merc.STAT_STR] += npc.size - merc.SIZE_MEDIUM
@@ -165,44 +165,44 @@ def create_mobile(npc_template: Npc) -> Npc:
         )
         af = handler_game.AFFECT_DATA()
         # let's get some spell action */
-        if npc.is_affected(merc.AFF_SANCTUARY):
+        if npc.is_affected(AffectFlag.SANCTUARY):
             af.where = merc.TO_AFFECTS
             af.type = "sanctuary"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_NONE
             af.modifier = 0
-            af.bitvector = merc.AFF_SANCTUARY
+            af.bitvector = AffectFlag.SANCTUARY
             npc.affect_add(af)
 
-        if npc.is_affected(merc.AFF_HASTE):
+        if npc.is_affected(AffectFlag.HASTE):
             af.where = merc.TO_AFFECTS
             af.type = "haste"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_DEX
             af.modifier = 1 + (npc.level >= 18) + (npc.level >= 25) + (npc.level >= 32)
-            af.bitvector = merc.AFF_HASTE
+            af.bitvector = AffectFlag.HASTE
             npc.affect_add(af)
 
-        if npc.is_affected(merc.AFF_PROTECT_EVIL):
+        if npc.is_affected(AffectFlag.PROTECT_EVIL):
             af.where = merc.TO_AFFECTS
             af.type = "protection evil"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_SAVES
             af.modifier = -1
-            af.bitvector = merc.AFF_PROTECT_EVIL
+            af.bitvector = AffectFlag.PROTECT_EVIL
             npc.affect_add(af)
 
-        if npc.is_affected(merc.AFF_PROTECT_GOOD):
+        if npc.is_affected(AffectFlag.PROTECT_GOOD):
             af.where = merc.TO_AFFECTS
             af.type = "protection good"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_SAVES
             af.modifier = -1
-            af.bitvector = merc.AFF_PROTECT_GOOD
+            af.bitvector = AffectFlag.PROTECT_GOOD
             npc.affect_add(af)
     else:  # read in old format and convert */
         # npc.alignment = npc_template.alignment

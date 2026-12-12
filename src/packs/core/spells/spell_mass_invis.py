@@ -7,6 +7,7 @@ from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
 from rom24 import game_utils
+from rom24.flags import AffectFlag
 
 
 @api.spell(
@@ -30,7 +31,7 @@ def spell_mass_invis(ctx: api.SpellCtx) -> None:
     target = ctx.target_type
     for gch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_mass_invis (magic.c 3695) reads the NULL in_room's people
         gch = instance.characters[gch_id]
-        if not gch.is_same_group(ch) or gch.is_affected(merc.AFF_INVISIBLE):
+        if not gch.is_same_group(ch) or gch.is_affected(AffectFlag.INVISIBLE):
             continue
         handler_game.act(
             "$n slowly fades out of existence.", gch, None, None, merc.TO_ROOM
@@ -43,6 +44,6 @@ def spell_mass_invis(ctx: api.SpellCtx) -> None:
         af.duration = 24
         af.location = merc.APPLY_NONE
         af.modifier = 0
-        af.bitvector = merc.AFF_INVISIBLE
+        af.bitvector = AffectFlag.INVISIBLE
         gch.affect_add(af)
     ch.send("Ok.\n")

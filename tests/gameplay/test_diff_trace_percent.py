@@ -20,6 +20,7 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_mob
 from rom24 import handler_magic, instance, merc, rng_trace, stock_rng
+from rom24.flags import AffectFlag
 
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "src"
 ROOM = 3008
@@ -87,7 +88,7 @@ def test_can_see_rolls_number_percent_against_a_sneaker(room, trace):
     """handler.c 2478: a sneaking victim, `if (number_percent() < chance)`."""
     looker = make_pc(name="Looker", room_vnum=ROOM, level=10)
     sneaker = make_pc(name="Sneaker", guild="thief", room_vnum=ROOM, level=10)
-    sneaker.affected_by |= merc.AFF_SNEAK
+    sneaker.affected_by |= AffectFlag.SNEAK
     try:
         looker.can_see(sneaker)
     finally:

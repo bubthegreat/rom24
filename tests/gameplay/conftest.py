@@ -5,6 +5,7 @@ import pytest
 from rom24 import comm, merc, nanny, update
 from rom24.miniboa.telnet import TelnetClient
 from test_new_character_login import _FakeSock
+from rom24.flags import CommFlag
 
 
 @pytest.fixture
@@ -31,8 +32,8 @@ def connect(monkeypatch):
         pc.send = d.send
         d.set_connected(nanny.con_playing)
         pc.prompt = "<P> "
-        pc.comm |= merc.COMM_PROMPT
-        pc.comm &= ~merc.COMM_COMPACT
+        pc.comm |= CommFlag.PROMPT
+        pc.comm &= ~CommFlag.COMPACT
         return d
 
     return _connect

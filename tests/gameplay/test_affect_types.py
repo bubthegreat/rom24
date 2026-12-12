@@ -21,6 +21,7 @@ from rom24 import (
     special,
     update,
 )
+from rom24.flags import AffectFlag
 
 POTION_ARMOR = 3089  # midgaard "potion armor": [10, 'armor', '', '', '']
 SCROLL_DETECT_EVIL = 7819  # valley of the elves scroll: [10, 'detect evil', ...]
@@ -136,7 +137,7 @@ def test_cure_poison_removes_poison_spell(booted_world, discord, monkeypatch):
 
     assert "A warm feeling runs through your body." in out
     assert pc.affected == []
-    assert not pc.is_affected(merc.AFF_POISON)
+    assert not pc.is_affected(AffectFlag.POISON)
     assert discord.drain() == []
 
 

@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 from rom24 import const
 from rom24 import merc
 from rom24 import instance
+from rom24.flags import ActFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -40,7 +41,7 @@ class Inventory:
     def can_carry_n(self: Living) -> int:
         if not self.is_npc() and self.level >= merc.LEVEL_IMMORTAL:
             return 1000
-        if self.is_npc() and self.act & merc.ACT_PET:
+        if self.is_npc() and self.act & ActFlag.PET:
             return 0
         return merc.MAX_WEAR + 2 * self.stat(merc.STAT_DEX) + self.level
 
@@ -48,6 +49,6 @@ class Inventory:
     def can_carry_w(self: Living) -> int:
         if not self.is_npc() and self.level >= merc.LEVEL_IMMORTAL:
             return 10000000
-        if self.is_npc() and self.act & merc.ACT_PET:
+        if self.is_npc() and self.act & ActFlag.PET:
             return 0
         return const.str_app[self.stat(merc.STAT_STR)].carry * 10 + self.level * 25

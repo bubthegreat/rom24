@@ -13,6 +13,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import const
+from rom24.flags import AffectFlag, PlrFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -64,7 +65,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
         # Failure.
         ch.send("Oops.\n")
         ch.affect_strip("sneak")
-        ch.affected_by &= ~merc.AFF_SNEAK
+        ch.affected_by &= ~AffectFlag.SNEAK
         handler_game.act(
             "$n tried to steal from you.\n", ch, None, victim, merc.TO_VICT
         )
@@ -98,12 +99,12 @@ def do_steal(ctx: api.CommandCtx) -> None:
                     "$N tried to steal from %s." % victim.name,
                     ch,
                     None,
-                    merc.WIZ_FLAGS,
+                    WizFlag.FLAGS,
                     0,
                     0,
                 )
-                if not ch.act & merc.PLR_THIEF:
-                    ch.act |= merc.PLR_THIEF
+                if not ch.act & PlrFlag.THIEF:
+                    ch.act |= PlrFlag.THIEF
                     ch.send("*** You are now a THIEF!! ***\n")
                     cast("Pc", ch).save()  # Pc: not is_npc() above (see Living.is_npc)
         return

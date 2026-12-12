@@ -5,7 +5,7 @@ and do_log did the same to ``ch.act``: the next test of a flag, or the next
 save, then crashed the character.
 """
 from helpers import make_pc, run, spawn_mob
-from rom24 import merc
+from rom24.flags import AffectFlag, CommFlag, PlrFlag
 
 CITYGUARD = 3068  # midgaard "cityguard guard" -- killable, non-hostile mob
 
@@ -20,16 +20,16 @@ def test_failed_steal_leaves_affected_by_a_working_bit_field(booted_world, disco
     """
     thief = make_pc(name="Taskstealthief", level=10)
     guard = spawn_mob(CITYGUARD, thief.in_room, level=1)  # weak retaliation hit
-    thief.affected_by |= merc.AFF_SNEAK
-    assert thief.affected_by & merc.AFF_SNEAK
+    thief.affected_by |= AffectFlag.SNEAK
+    assert thief.affected_by & AffectFlag.SNEAK
 
     out = run(thief, "steal dagger guard")
 
     assert "Oops." in out, out
     assert thief.affected_by is not None, "affected_by was replaced with None"
-    assert not thief.affected_by & merc.AFF_SNEAK, "AFF_SNEAK still set after a failed steal"
+    assert not thief.affected_by & AffectFlag.SNEAK, "AFF_SNEAK still set after a failed steal"
     # Any other flag can still be tested, not just AFF_SNEAK.
-    assert (thief.affected_by & merc.AFF_CHARM) == 0
+    assert (thief.affected_by & AffectFlag.CHARM) == 0
     assert discord.drain() == []
 
 
@@ -37,30 +37,30 @@ def test_pardon_killer_clears_flag_and_leaves_act_intact(booted_world):
     """pardon <pc> killer clears PLR_KILLER without corrupting ch.act."""
     victim = make_pc(name="Taskpardonee", level=10)
     god = make_pc(name="Taskpardoner", level=60, room_vnum=victim.in_room.vnum)
-    victim.act |= merc.PLR_KILLER
-    assert victim.act & merc.PLR_KILLER
+    victim.act |= PlrFlag.KILLER
+    assert victim.act & PlrFlag.KILLER
 
     out = run(god, "pardon taskpardonee killer")
 
     assert "Killer flag removed." in out, out
     assert victim.act is not None, "act was replaced with None"
-    assert not victim.act & merc.PLR_KILLER
+    assert not victim.act & PlrFlag.KILLER
     # act is still a working bit field for other flags too.
-    assert (victim.act & merc.PLR_THIEF) == 0
+    assert (victim.act & PlrFlag.THIEF) == 0
 
 
 def test_pardon_thief_clears_flag_and_leaves_act_intact(booted_world):
     """pardon <pc> thief clears PLR_THIEF without corrupting ch.act."""
     victim = make_pc(name="Taskpardonthief", level=10)
     god = make_pc(name="Taskpardonerthief", level=60, room_vnum=victim.in_room.vnum)
-    victim.act |= merc.PLR_THIEF
-    assert victim.act & merc.PLR_THIEF
+    victim.act |= PlrFlag.THIEF
+    assert victim.act & PlrFlag.THIEF
 
     out = run(god, "pardon taskpardonthief thief")
 
     assert "Thief flag removed." in out, out
     assert victim.act is not None, "act was replaced with None"
-    assert not victim.act & merc.PLR_THIEF
+    assert not victim.act & PlrFlag.THIEF
 
 
 def test_log_toggles_without_corrupting_act(booted_world):
@@ -71,12 +71,12 @@ def test_log_toggles_without_corrupting_act(booted_world):
     out_on = run(god, "log taskwatched")
     assert "LOG set." in out_on, out_on
     assert victim.act is not None
-    assert victim.act & merc.PLR_LOG
+    assert victim.act & PlrFlag.LOG
 
     out_off = run(god, "log taskwatched")
     assert "LOG removed." in out_off, out_off
     assert victim.act is not None, "act was replaced with None"
-    assert not victim.act & merc.PLR_LOG
+    assert not victim.act & PlrFlag.LOG
 
 
 def test_quote_off_leaves_comm_intact(booted_world):
@@ -87,11 +87,11 @@ def test_quote_off_leaves_comm_intact(booted_world):
     working bit field.
     """
     pc = make_pc(name="Taskquoter", level=10)
-    pc.comm |= merc.COMM_NOQUOTE
+    pc.comm |= CommFlag.NOQUOTE
 
     out = run(pc, "quote hello")
 
     assert "Quote channel is now ON." not in out  # argument form, not toggle form
     assert pc.comm is not None, "comm was replaced with None"
-    assert not pc.comm & merc.COMM_NOQUOTE
+    assert not pc.comm & CommFlag.NOQUOTE
     assert not hasattr(pc, "commm"), "stray typo'd ch.commm attribute present"

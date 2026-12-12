@@ -24,6 +24,7 @@ from rom24 import (
     settings,
     world_classes,
 )
+from rom24.flags import AffectFlag, PlrFlag, WizFlag
 
 ROOM = 3008  # The Defunct Reception: lit, not safe, one exit (down)
 TEMPLE = 3001  # The Temple Of Mota: north leads to 3054
@@ -59,11 +60,11 @@ def test_wiznet_status_lists_every_flag_that_is_set(discord, booted_world):
     table entry, so only "on" could ever show."""
     imm = make_pc(name="Wizstatus", level=merc.MAX_LEVEL, room_vnum=ROOM)
     try:
-        imm.wiznet |= merc.WIZ_ON
-        imm.wiznet |= merc.WIZ_PREFIX
-        imm.wiznet |= merc.WIZ_DEATHS
+        imm.wiznet |= WizFlag.ON
+        imm.wiznet |= WizFlag.PREFIX
+        imm.wiznet |= WizFlag.DEATHS
         assert run(imm, "wiznet status") == "Wiznet status:\non prefix deaths \n"
-        imm.wiznet &= ~merc.WIZ_ON
+        imm.wiznet &= ~WizFlag.ON
         assert run(imm, "wiznet status") == "Wiznet status:\noff prefix deaths \n"
         assert discord.drain() == []
     finally:
@@ -580,7 +581,7 @@ def test_mstat_flag_lines_use_the_stock_bit_names(discord, booted_world):
     imm = make_pc(name="Mstatflags", level=merc.MAX_LEVEL, room_vnum=ROOM)
     mob = spawn_mob(CITYGUARD, _room(ROOM))
     try:
-        imm.act |= merc.PLR_HOLYLIGHT
+        imm.act |= PlrFlag.HOLYLIGHT
         out = run(imm, "mstat mstatflags")
         assert "Act: %s\n" % merc.act_bit_name(imm.act) in out
         assert "player" in _line(out, "Act:") and "cleric" not in _line(out, "Act:")
@@ -593,7 +594,7 @@ def test_mstat_flag_lines_use_the_stock_bit_names(discord, booted_world):
         assert "Form: %s\nParts: %s\n" % (
             merc.form_bit_name(mob.form), merc.part_bit_name(mob.parts)
         ) in out
-        mob.affected_by |= merc.AFF_SANCTUARY
+        mob.affected_by |= AffectFlag.SANCTUARY
         assert "Affected by sanctuary\n" in run(imm, "mstat cityguard")
         assert discord.drain() == []
     finally:

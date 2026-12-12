@@ -22,6 +22,7 @@ import pytest
 from rom24 import fight, handler_game, instance, merc
 from tests.gameplay.helpers import make_pc, spawn_item, spawn_mob
 from tests.gameplay.wire import on_the_wire
+from rom24.flags import CommFlag
 
 RABBIT = 3709  # school.are "the rabbit": no spec_fun, no act triggers
 SCHOOL = merc.ROOM_VNUM_SCHOOL  # mud school's entrance
@@ -115,7 +116,7 @@ def test_tell_to_a_sleeper_passes_none_for_arg1(w, act_calls):
 
 
 def _quiet(w):
-    w.mort.comm |= merc.COMM_QUIET
+    w.mort.comm |= CommFlag.QUIET
 
 
 def test_a_quiet_player_is_not_receiving_tells(w):

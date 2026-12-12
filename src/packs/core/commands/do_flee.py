@@ -14,6 +14,7 @@ from rom24 import update
 from rom24 import instance
 from rom24 import api
 from rom24 import game_utils
+from rom24.flags import ExitFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -36,11 +37,11 @@ def do_flee(ctx: api.CommandCtx) -> None:
         if (
             not pexit
             or not pexit.to_room
-            or pexit.exit_info & merc.EX_CLOSED
+            or pexit.exit_info & ExitFlag.CLOSED
             or game_utils.number_range(0, ch.daze) != 0
             or (
                 ch.is_npc()
-                and instance.rooms[pexit.to_room].room_flags & merc.ROOM_NO_MOB
+                and instance.rooms[pexit.to_room].room_flags & RoomFlag.NO_MOB
             )
         ):
             continue

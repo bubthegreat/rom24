@@ -16,6 +16,7 @@ cannot clear it. The imm_punish, fight_specs and imm_world sweeps type those.
 from helpers import make_pc, run, spawn_mob
 
 from rom24 import flags, merc
+from rom24.flags import ActFlag, PlrFlag
 
 
 def test_plus_npc_on_a_player_changes_nothing(booted_world):
@@ -29,7 +30,7 @@ def test_plus_npc_on_a_player_changes_nothing(booted_world):
     # (flags.c 242-243 store the bits and return); the refusal prints nothing.
     assert out == ""
     assert target.captured == []
-    assert not target.act & merc.PLR_IS_NPC
+    assert not target.act & PlrFlag.NPC
     assert not target.is_npc()
     assert target.act == before
 
@@ -70,11 +71,11 @@ def test_npc_is_refused_but_killer_is_still_set_as_stock_does(booted_world):
     when it is not set yet. Only the npc bit is refused."""
     wizard = make_pc(name="Flagwiz15d", level=merc.L4)
     target = make_pc(name="Flagtgt15d")
-    assert not target.act & merc.PLR_KILLER
+    assert not target.act & PlrFlag.KILLER
 
     run(wizard, "flag char flagtgt15d plr + npc killer")
 
-    assert target.act & merc.PLR_KILLER
+    assert target.act & PlrFlag.KILLER
     assert not target.is_npc()
 
 
@@ -85,10 +86,10 @@ def test_a_mob_keeps_its_npc_bit(booted_world):
     mob.name = "cityguard15e"
 
     run(wizard, "flag mob cityguard15e act = sentinel")
-    assert mob.act & merc.ACT_IS_NPC
-    assert mob.act & merc.ACT_SENTINEL
+    assert mob.act & ActFlag.NPC
+    assert mob.act & ActFlag.SENTINEL
 
     run(wizard, "flag mob cityguard15e act - npc")
-    assert mob.act & merc.ACT_IS_NPC
+    assert mob.act & ActFlag.NPC
     assert mob.is_npc()
 

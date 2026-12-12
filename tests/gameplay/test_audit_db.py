@@ -24,6 +24,7 @@ from rom24 import (
     merc,
     object_creator,
 )
+from rom24.flags import ActFlag, AffectFlag, CommFlag, ExitFlag, PlrFlag, RoomFlag
 
 pytestmark = pytest.mark.usefixtures("booted_world")
 
@@ -133,9 +134,9 @@ def test_only_a_cleric_mob_has_act_cleric():
     (db.c 1622-1627) gave them WIS +3, DEX -1, STR +1, and one_hit used
     the cleric thac0 (fight.c 452)."""
     template = instance.npc_templates[WIZARD]
-    assert not template.act & merc.ACT_CLERIC
-    assert template.act == merc.ACT_IS_NPC | merc.ACT_SENTINEL | merc.ACT_NOPURGE
-    clerics = [v for v, m in instance.npc_templates.items() if m.act & merc.ACT_CLERIC]
+    assert not template.act & ActFlag.CLERIC
+    assert template.act == ActFlag.NPC | ActFlag.SENTINEL | ActFlag.NOPURGE
+    clerics = [v for v, m in instance.npc_templates.items() if m.act & ActFlag.CLERIC]
     assert len(clerics) == 93
     wizard = object_creator.create_mobile(template)
     try:
@@ -188,9 +189,9 @@ def test_a_locks_2_exit_is_a_pickproof_door():
     old loader kept the raw 2 (EX_CLOSED) for 134 exits, so each was a
     closed wall no one could open."""
     pexit = _room(DUNGEON).exit[0]
-    assert pexit.exit_info & merc.EX_ISDOOR
-    assert pexit.exit_info & merc.EX_PICKPROOF
-    assert not pexit.exit_info & ~(merc.EX_ISDOOR | merc.EX_PICKPROOF | merc.EX_CLOSED | merc.EX_LOCKED)
+    assert pexit.exit_info & ExitFlag.ISDOOR
+    assert pexit.exit_info & ExitFlag.PICKPROOF
+    assert not pexit.exit_info & ~(ExitFlag.ISDOOR | ExitFlag.PICKPROOF | ExitFlag.CLOSED | ExitFlag.LOCKED)
 
 
 def test_an_endless_light_keeps_its_minus_one():
@@ -224,10 +225,10 @@ def test_f_affects_are_index_affects():
     invisibility and the winged sandals' flight."""
     assert _affects(instance.item_templates[ONE_RING]) == [
         (merc.TO_OBJECT, merc.APPLY_STR, -1, 0, 20, -1, -1),
-        (merc.TO_AFFECTS, merc.APPLY_NONE, 0, merc.AFF_INVISIBLE, 20, -1, -1),
+        (merc.TO_AFFECTS, merc.APPLY_NONE, 0, AffectFlag.INVISIBLE, 20, -1, -1),
     ]
     assert _affects(instance.item_templates[SANDALS]) == [
-        (merc.TO_AFFECTS, merc.APPLY_NONE, 0, merc.AFF_FLYING, 25, -1, -1),
+        (merc.TO_AFFECTS, merc.APPLY_NONE, 0, AffectFlag.FLYING, 25, -1, -1),
     ]
 
 
@@ -240,10 +241,10 @@ def test_wearing_the_one_ring_makes_its_wearer_invisible():
     try:
         run(pc, "wear ring")
         assert ring.equipped_to in ("left_finger", "right_finger")
-        assert pc.is_affected(merc.AFF_INVISIBLE)
+        assert pc.is_affected(AffectFlag.INVISIBLE)
         run(pc, "remove ring")
         assert not ring.equipped_to
-        assert not pc.is_affected(merc.AFF_INVISIBLE)
+        assert not pc.is_affected(AffectFlag.INVISIBLE)
     finally:
         _gone(ring, pc)
 
@@ -280,7 +281,7 @@ def test_look_shows_the_room_description_as_stock_does():
     """act_info.c do_look 1038-1043: "  " and then the description, which
     ends in its own newline. No blank line follows it."""
     pc = make_pc(name="Smurfwatcher", room_vnum=SMURF_ENTRANCE)
-    pc.act |= merc.PLR_HOLYLIGHT  # see in an outdoor room at night
+    pc.act |= PlrFlag.HOLYLIGHT  # see in an outdoor room at night
     try:
         out = run(pc, "look")
         head = "Entrance to Smurf Village\n  " + SMURF_ENTRANCE_TEXT
@@ -324,8 +325,8 @@ def test_fix_exits_marks_a_room_with_no_way_out_no_mob():
     """db.c fix_exits 1116-1136: a room with no exit that leads to a real
     room gets ROOM_NO_MOB. The port never ran fix_exits; the old converter
     had baked the flag into every such room but this one."""
-    assert instance.room_templates[PET_BACK_ROOM].room_flags & merc.ROOM_NO_MOB
-    assert _room(PET_BACK_ROOM).room_flags & merc.ROOM_NO_MOB
+    assert instance.room_templates[PET_BACK_ROOM].room_flags & RoomFlag.NO_MOB
+    assert _room(PET_BACK_ROOM).room_flags & RoomFlag.NO_MOB
 
 
 def test_fix_exits_logs_each_one_way_exit(caplog):
@@ -404,7 +405,7 @@ def test_a_new_mobs_comm_is_exactly_no_channels_no_shout_no_tell():
     comm, which held Living's default COMM_PROMPT and COMM_COMBINE."""
     wizard = object_creator.create_mobile(instance.npc_templates[WIZARD])
     try:
-        assert wizard.comm == merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL
+        assert wizard.comm == CommFlag.NOCHANNELS | CommFlag.NOSHOUT | CommFlag.NOTELL
     finally:
         _gone(wizard)
 
@@ -503,8 +504,8 @@ def test_a_cloned_mobs_flags_are_its_own():
         for field in ("act", "comm", "imm_flags", "res_flags", "vuln_flags",
                       "affected_by", "form", "parts", "off_flags"):
             assert getattr(clone, field) == getattr(parent, field), field
-        clone.affected_by |= merc.AFF_CHARM
-        assert not parent.is_affected(merc.AFF_CHARM)
+        clone.affected_by |= AffectFlag.CHARM
+        assert not parent.is_affected(AffectFlag.CHARM)
     finally:
         _gone(parent, clone)
 

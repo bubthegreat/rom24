@@ -29,6 +29,7 @@ from rom24 import (
     settings,
     update,
 )
+from rom24.flags import ActFlag, AffectFlag, RoomFlag
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 VEST = merc.OBJ_VNUM_SCHOOL_VEST
@@ -97,8 +98,8 @@ def test_quit_with_gear_succeeds_and_saves_the_gear(booted_world, player_dir, di
 def test_quitting_player_with_a_pet_extracts_the_pet(booted_world, player_dir, discord):
     pc = make_pc(name="Eqpetowner", room_vnum=3001, level=20)
     pet = spawn_mob(3062, pc.in_room)  # a fido
-    pet.act |= merc.ACT_PET
-    pet.affected_by |= merc.AFF_CHARM
+    pet.act |= ActFlag.PET
+    pet.affected_by |= AffectFlag.CHARM
     handler_ch.add_follower(pet, pc)
     pet.leader = pc.instance_id
     pc.pet = pet.instance_id
@@ -113,7 +114,7 @@ def test_quitting_player_with_a_pet_extracts_the_pet(booted_world, player_dir, d
 def test_nuke_pets_resolves_the_pet_id(booted_world, discord):
     pc = make_pc(name="Eqnuker", room_vnum=3001, level=20)
     pet = spawn_mob(3062, pc.in_room)
-    pet.act |= merc.ACT_PET
+    pet.act |= ActFlag.PET
     handler_ch.add_follower(pet, pc)
     pc.pet = pet.instance_id
     try:
@@ -133,8 +134,8 @@ def _give_pet(pc, pet=None):
     sort after the owner instead."""
     if pet is None:
         pet = spawn_mob(3062, pc.in_room)  # a fido
-    pet.act |= merc.ACT_PET
-    pet.affected_by |= merc.AFF_CHARM
+    pet.act |= ActFlag.PET
+    pet.affected_by |= AffectFlag.CHARM
     handler_ch.add_follower(pet, pc)
     pet.leader = pc.instance_id
     pc.pet = pet.instance_id
@@ -224,15 +225,15 @@ def test_aggr_update_survives_a_pet_owner_killed_mid_loop(
         room.vnum for room in instance.rooms.values()
         if 3000 <= room.vnum < 3100
         and not room.people
-        and not room.room_flags & merc.ROOM_SAFE
+        and not room.room_flags & RoomFlag.SAFE
     )
     # Newest-first people list: arrive in the reverse of the wanted order,
     # so the pet sorts after the brute.
     pet = spawn_mob(3062, _room(empty))
     brute = spawn_mob(3062, _room(empty), level=30)
-    brute.act |= merc.ACT_AGGRESSIVE
-    brute.act &= ~merc.ACT_WIMPY
-    brute.affected_by |= merc.AFF_INFRARED  # sees in the dark too
+    brute.act |= ActFlag.AGGRESSIVE
+    brute.act &= ~ActFlag.WIMPY
+    brute.affected_by |= AffectFlag.INFRARED  # sees in the dark too
     pc = make_pc(name="Eqaggrvictim", room_vnum=empty, level=20)
     _give_pet(pc, pet)
     assert list(pc.in_room.people) == [pc.instance_id, brute.instance_id, pet.instance_id]

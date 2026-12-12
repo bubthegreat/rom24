@@ -8,6 +8,7 @@ from rom24 import api
 from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
+from rom24.flags import PlrFlag
 
 
 def do_pardon(ctx: api.CommandCtx) -> None:
@@ -26,14 +27,14 @@ def do_pardon(ctx: api.CommandCtx) -> None:
         ch.send("Not on NPC's.\n")
         return
     if arg2 == "killer":
-        if victim.act & merc.PLR_KILLER:
-            victim.act &= ~merc.PLR_KILLER
+        if victim.act & PlrFlag.KILLER:
+            victim.act &= ~PlrFlag.KILLER
             ch.send("Killer flag removed.\n")
             victim.send("You are no longer a KILLER.\n")
         return
     if arg2 == "thief":
-        if victim.act & merc.PLR_THIEF:
-            victim.act &= ~merc.PLR_THIEF
+        if victim.act & PlrFlag.THIEF:
+            victim.act &= ~PlrFlag.THIEF
             ch.send("Thief flag removed.\n")
             victim.send("You are no longer a THIEF.\n")
         return

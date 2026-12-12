@@ -8,6 +8,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -83,13 +84,13 @@ def spell_dispel_magic(ctx: api.SpellCtx) -> None:
         # after the sanctuary check_dispel and before shield, so its line
         # and its saves_dispel roll come in that place.
         if k == "sanctuary" and (
-            victim.is_affected(merc.AFF_SANCTUARY)
+            victim.is_affected(AffectFlag.SANCTUARY)
             and not handler_magic.saves_dispel(level, victim.level, -1)
             and not state_checks.is_affected(victim, "sanctuary")
         ):
             # Stock REMOVE_BIT changes the flag in place; state_checks.REMOVE_BIT
             # only returns a new value.
-            victim.affected_by &= ~merc.AFF_SANCTUARY
+            victim.affected_by &= ~AffectFlag.SANCTUARY
             handler_game.act(
                 "The white aura around $n's body vanishes.",
                 victim,

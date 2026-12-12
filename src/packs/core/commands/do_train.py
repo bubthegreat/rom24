@@ -10,6 +10,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import instance
 from rom24 import api
+from rom24.flags import ActFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -27,7 +28,7 @@ def do_train(ctx: api.CommandCtx) -> None:
     trainer = None
     for mob_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a trainee in no room raises AttributeError here, as before: stock do_train (act_move.c 1485) walks the NULL in_room's people
         mob = instance.characters[mob_id]
-        if mob.is_npc() and mob.act & merc.ACT_TRAIN:
+        if mob.is_npc() and mob.act & ActFlag.TRAIN:
             trainer = mob
             break
 

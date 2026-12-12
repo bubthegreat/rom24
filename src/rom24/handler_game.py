@@ -17,6 +17,7 @@ from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
 from rom24.miniboa import terminal
+from rom24.flags import WizFlag
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -121,6 +122,9 @@ class AFFECT_DATA:
                 continue
             else:
                 tmp_dict[k] = v
+
+        # A number in a file: its flag family depends on `where`.
+        tmp_dict["bitvector"] = int(self.bitvector)
 
         cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
         return {cls_name: outer_encoder(tmp_dict)}
@@ -375,13 +379,13 @@ def wiznet(
             d.is_connected(con_playing)
             and d.character is not None
             and cast("Living", d.character).is_immortal()
-            and cast("Living", d.character).wiznet & merc.WIZ_ON
+            and cast("Living", d.character).wiznet & WizFlag.ON
             and (not flag or cast("Living", d.character).wiznet & flag)
             and (not flag_skip or not cast("Living", d.character).wiznet & flag_skip)
             and cast("Living", d.character).trust >= min_level
             and d.character != ch
         ):
-            if cast("Living", d.character).wiznet & merc.WIZ_PREFIX:
+            if cast("Living", d.character).wiznet & WizFlag.PREFIX:
                 d.character.send("--> ")
             act(string, cast("Living", d.character), obj, ch, merc.TO_CHAR, merc.POS_DEAD)
 

@@ -18,6 +18,7 @@ import os
 from helpers import _room, make_pc, run
 from rom24 import comm, fight, handler_game, handler_pc, instance, merc, nanny, settings
 from rom24.miniboa.telnet import TelnetClient
+from rom24.flags import ActFlag, AffectFlag
 
 PET_SHOP_ROOM = 3031
 OTHER_ROOM = 3001
@@ -101,8 +102,8 @@ def test_pet_survives_quit_and_login(booted_world, discord, monkeypatch):
         assert new_pet.instance_id in loaded.in_room.people
         assert "fluffy" in new_pet.name.lower(), "the custom name was lost"
         assert "I belong to Petkeeper" in new_pet.description, "the neck tag was lost"
-        assert new_pet.affected_by & merc.AFF_CHARM, "AFF_CHARM was lost"
-        assert new_pet.act & merc.ACT_PET, "ACT_PET was lost"
+        assert new_pet.affected_by & AffectFlag.CHARM, "AFF_CHARM was lost"
+        assert new_pet.act & ActFlag.PET, "ACT_PET was lost"
         assert new_pet.master == loaded.instance_id
         assert new_pet.leader == loaded.instance_id
         assert new_pet.position == merc.POS_STANDING
@@ -152,7 +153,7 @@ def _save_pet_at_quarter_regen(name, monkeypatch, owner_poisoned):
     pet.max_mana, pet.mana = 100, 20
     pet.max_move, pet.move = 100, 20
     if owner_poisoned:
-        pc.affected_by |= merc.AFF_POISON
+        pc.affected_by |= AffectFlag.POISON
     run(pc, "quit")
     # Two hours later: percent = 7200 * 25 / 7200 = 25.
     monkeypatch.setattr(merc, "current_time", 1_000_000 + 2 * 60 * 60)

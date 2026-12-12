@@ -21,7 +21,7 @@ from rom24 import (
     instance,
     merc,
 )
-from rom24.flags import OffFlag
+from rom24.flags import AffectFlag, ContainerFlag, ImmFlag, OffFlag
 
 CITYGUARD = 3068
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
@@ -132,7 +132,7 @@ def test_do_cast_char_self_accepts_own_name_in_any_case(discord, booted_world):
     try:
         out = run(pc, "cast 'detect evil' Selfer")
         assert "Your eyes tingle." in out, out
-        assert pc.is_affected(merc.AFF_DETECT_EVIL)
+        assert pc.is_affected(AffectFlag.DETECT_EVIL)
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -161,7 +161,7 @@ def test_do_cast_obj_char_off_no_arg_uses_fighting_victim(monkeypatch, discord, 
     try:
         _fight(pc, mob)
         run(pc, "cast curse")
-        assert mob.is_affected(merc.AFF_CURSE)
+        assert mob.is_affected(AffectFlag.CURSE)
         assert discord.drain() == []
     finally:
         _gone(mob, pc)
@@ -462,10 +462,10 @@ def test_dispel_magic_strips_a_permanent_sanctuary_bit(monkeypatch, discord, boo
     monkeypatch.setattr(handler_magic, "saves_dispel", lambda *a, **k: False)
     pc = _caster("Dispeller")
     mob = _plain_mob(_room(ROOM))
-    mob.affected_by |= merc.AFF_SANCTUARY
+    mob.affected_by |= AffectFlag.SANCTUARY
     try:
         _cast("dispel magic", 30, pc, mob)
-        assert not mob.is_affected(merc.AFF_SANCTUARY)
+        assert not mob.is_affected(AffectFlag.SANCTUARY)
         assert discord.drain() == []
     finally:
         _gone(mob, pc)
@@ -482,7 +482,7 @@ def test_dispel_magic_permanent_sanctuary_runs_before_shield(monkeypatch, discor
     pc = _caster("Orderdispeller")
     watcher = make_pc(name="Orderwatcher", room_vnum=ROOM)
     mob = _plain_mob(_room(ROOM))
-    mob.affected_by |= merc.AFF_SANCTUARY
+    mob.affected_by |= AffectFlag.SANCTUARY
     shield = _affect(merc.TO_AFFECTS, merc.APPLY_AC, -20, duration=10)
     shield.type = "shield"
     mob.affect_add(shield)
@@ -650,13 +650,13 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
     monkeypatch.setattr(
         instance.item_templates[SWORD],
         "affected",
-        [_affect(merc.TO_AFFECTS, merc.APPLY_STR, 2, bitvector=merc.AFF_SANCTUARY)],
+        [_affect(merc.TO_AFFECTS, merc.APPLY_STR, 2, bitvector=AffectFlag.SANCTUARY)],
     )
     staff.affected.append(
         _affect(merc.TO_WEAPON, merc.APPLY_HITROLL, 3, duration=5, bitvector=merc.WEAPON_SHARP)
     )
     staff.affected.append(
-        _affect(merc.TO_IMMUNE, merc.APPLY_DAMROLL, 1, bitvector=merc.IMM_FIRE | merc.IMM_COLD)
+        _affect(merc.TO_IMMUNE, merc.APPLY_DAMROLL, 1, bitvector=ImmFlag.FIRE | ImmFlag.COLD)
     )
     try:
         pc.captured.clear()
@@ -687,7 +687,7 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
         (merc.ITEM_DRINK_CON, [10, 5, "water", 0, 0],
          "It holds clear-colored water.\n"),
         # cont_bit_name spells CONT_CLOSEABLE "closable" (handler.c 2872).
-        (merc.ITEM_CONTAINER, [100, merc.CONT_CLOSEABLE | merc.CONT_CLOSED, 0, 10, 50],
+        (merc.ITEM_CONTAINER, [100, ContainerFlag.CLOSEABLE | ContainerFlag.CLOSED, 0, 10, 50],
          "Capacity: 100#  Maximum weight: 10#  flags: closable closed\n"
          "Weight multiplier: 50%\n"),
         (merc.ITEM_ARMOR, [1, 2, 3, 4, 0],
@@ -849,7 +849,7 @@ def _msg_energy_drain(monkeypatch):
 
 def _msg_faerie_fog(monkeypatch):
     c, h, o = _pc("Mcaster"), _pc("Mhider"), _pc("Mobserver")
-    h.affected_by |= merc.AFF_HIDE
+    h.affected_by |= AffectFlag.HIDE
     _clear(c, h, o)
     _cast("faerie fog", 20, c, None, merc.TARGET_NONE)
     return [c, h, o], {h: ["You are revealed!\n"], o: ["Mhider is revealed!\n"]}

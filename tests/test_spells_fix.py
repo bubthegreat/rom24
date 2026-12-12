@@ -14,6 +14,7 @@
 import random
 
 import pytest
+from rom24.flags import ActFlag, AffectFlag, RoomFlag
 
 
 def _make_mob(vnum, level=None):
@@ -33,7 +34,7 @@ def _non_law_non_safe_room():
     room_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
     room = instance.global_instances[room_id]
     original = room.room_flags
-    room.room_flags &= ~(merc.ROOM_LAW | merc.ROOM_SAFE)
+    room.room_flags &= ~(RoomFlag.LAW | RoomFlag.SAFE)
     return room, original
 
 
@@ -52,7 +53,7 @@ def test_charm_person_makes_follower_not_enemy(booted_world, monkeypatch):
 
         # Make the victim a plain, charmable mob (not a shop/trainer/etc.).
         victim.pShop = None
-        for flag in (merc.ACT_TRAIN, merc.ACT_PRACTICE, merc.ACT_IS_HEALER, merc.ACT_IS_CHANGER):
+        for flag in (ActFlag.TRAIN, ActFlag.PRACTICE, ActFlag.HEALER, ActFlag.CHANGER):
             victim.act &= ~flag
         victim.imm_flags = 0
 
@@ -63,7 +64,7 @@ def test_charm_person_makes_follower_not_enemy(booted_world, monkeypatch):
         sn.spell_fun(sn.name, caster.level, caster, victim, merc.TARGET_CHAR)
 
         # The charm actually took hold.
-        assert victim.is_affected(merc.AFF_CHARM), "victim not AFF_CHARM after charm"
+        assert victim.is_affected(AffectFlag.CHARM), "victim not AFF_CHARM after charm"
         assert victim.master == caster.instance_id, "victim is not following the caster"
 
         # The spell itself started no fight.

@@ -8,6 +8,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import handler_room
 from rom24 import merc
+from rom24.flags import ImmFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -34,8 +35,8 @@ def spell_teleport(ctx: api.SpellCtx) -> None:
     target = ctx.target_type
     if (
         victim.in_room == None
-        or victim.in_room.room_flags & merc.ROOM_NO_RECALL
-        or (victim != ch and victim.imm_flags & merc.IMM_SUMMON)
+        or victim.in_room.room_flags & RoomFlag.NO_RECALL
+        or (victim != ch and victim.imm_flags & ImmFlag.SUMMON)
         or (not ch.is_npc() and victim.fighting is not None)
         or (
             victim != ch

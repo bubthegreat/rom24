@@ -6,6 +6,7 @@ from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import merc
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -30,7 +31,7 @@ def spell_detect_hidden(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
-    if victim.is_affected(merc.AFF_DETECT_HIDDEN):
+    if victim.is_affected(AffectFlag.DETECT_HIDDEN):
         if victim == ch:
             ch.send("You are already as alert as you can be. \n")
         else:
@@ -45,7 +46,7 @@ def spell_detect_hidden(ctx: api.SpellCtx) -> None:
     af.duration = level
     af.location = merc.APPLY_NONE
     af.modifier = 0
-    af.bitvector = merc.AFF_DETECT_HIDDEN
+    af.bitvector = AffectFlag.DETECT_HIDDEN
     victim.affect_add(af)
     victim.send("Your awareness improves.\n")
     if ch != victim:

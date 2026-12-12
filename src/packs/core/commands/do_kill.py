@@ -11,6 +11,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import handler_game
+from rom24.flags import AffectFlag
 
 
 def do_kill(ctx: api.CommandCtx) -> None:
@@ -39,7 +40,7 @@ def do_kill(ctx: api.CommandCtx) -> None:
     if victim.fighting and not ch.is_same_group(victim.fighting):
         ch.send("Kill stealing is not permitted.\n")
         return
-    if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
+    if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
         handler_game.act("$N is your beloved master.", ch, None, victim, merc.TO_CHAR)
         return
     if ch.position == merc.POS_FIGHTING:

@@ -19,6 +19,7 @@ with stock:
 """
 from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
 from rom24 import const, fight, handler_game, handler_magic, instance, merc, special
+from rom24.flags import AffectFlag
 
 MOB_VNUM = 3068  # a cityguard (killable, not protected)
 SCROLL_DETECT_EVIL = 7819  # valley of the elves scroll: [10, 'detect evil', ...]
@@ -32,7 +33,7 @@ def _invis_affect(level=15, duration=20):
         duration=duration,
         location=merc.APPLY_NONE,
         modifier=0,
-        bitvector=merc.AFF_INVISIBLE,
+        bitvector=AffectFlag.INVISIBLE,
     )
 
 
@@ -44,7 +45,7 @@ def _mass_invis_affect(level=15, duration=24):
         duration=duration,
         location=merc.APPLY_NONE,
         modifier=0,
-        bitvector=merc.AFF_INVISIBLE,
+        bitvector=AffectFlag.INVISIBLE,
     )
 
 
@@ -57,8 +58,8 @@ def test_dispel_magic_removes_invisibility(booted_world, discord, monkeypatch):
     caster.mana = 200
     victim = spawn_mob(MOB_VNUM, caster.in_room, level=20)
     victim.affect_add(_invis_affect())
-    assert victim.is_affected(merc.AFF_INVISIBLE)
-    caster.affected_by |= merc.AFF_DETECT_INVIS  # so caster can target it
+    assert victim.is_affected(AffectFlag.INVISIBLE)
+    caster.affected_by |= AffectFlag.DETECT_INVIS  # so caster can target it
     try:
         # Isolate targeting from any other "cityguard guard" left in the
         # shared school room by other tests.
@@ -71,7 +72,7 @@ def test_dispel_magic_removes_invisibility(booted_world, discord, monkeypatch):
             run(caster, "cast 'dispel magic' guard")
 
         assert discord.drain() == []
-        assert not victim.is_affected(merc.AFF_INVISIBLE), "dispel magic did not strip invisibility"
+        assert not victim.is_affected(AffectFlag.INVISIBLE), "dispel magic did not strip invisibility"
         assert "invisibility" not in [af.type for af in victim.affected]
     finally:
         victim.extract(True)
@@ -84,7 +85,7 @@ def test_attacking_while_invisible_strips_invisibility(booted_world, discord):
     attacker.hitroll = 300
     attacker.damroll = 300
     attacker.affect_add(_invis_affect())
-    assert attacker.is_affected(merc.AFF_INVISIBLE)
+    assert attacker.is_affected(AffectFlag.INVISIBLE)
     victim = spawn_mob(MOB_VNUM, attacker.in_room, level=1)
 
     fight.set_fighting(attacker, victim)
@@ -92,7 +93,7 @@ def test_attacking_while_invisible_strips_invisibility(booted_world, discord):
     try:
         for _ in range(30):
             fight.multi_hit(attacker, victim, merc.TYPE_UNDEFINED)
-            if not attacker.is_affected(merc.AFF_INVISIBLE):
+            if not attacker.is_affected(AffectFlag.INVISIBLE):
                 break
     finally:
         fight.stop_fighting(attacker, True)
@@ -100,7 +101,7 @@ def test_attacking_while_invisible_strips_invisibility(booted_world, discord):
         victim.extract(True)
 
     assert discord.drain() == []
-    assert not attacker.is_affected(merc.AFF_INVISIBLE), "attacking never stripped invisibility"
+    assert not attacker.is_affected(AffectFlag.INVISIBLE), "attacking never stripped invisibility"
     assert "invisibility" not in [af.type for af in attacker.affected]
 
 
@@ -112,12 +113,12 @@ def test_faerie_fog_strips_mass_invis(booted_world, discord, monkeypatch):
     caster.mana = 200
     target = make_pc(name="Fogged", room_vnum=merc.ROOM_VNUM_SCHOOL)
     target.affect_add(_mass_invis_affect())
-    assert target.is_affected(merc.AFF_INVISIBLE)
+    assert target.is_affected(AffectFlag.INVISIBLE)
 
     run(caster, "cast 'faerie fog'")
 
     assert discord.drain() == []
-    assert not target.is_affected(merc.AFF_INVISIBLE), "faerie fog did not strip mass invis"
+    assert not target.is_affected(AffectFlag.INVISIBLE), "faerie fog did not strip mass invis"
     assert "mass invis" not in [af.type for af in target.affected]
     assert "you are revealed" in "".join(target.captured).lower()
 

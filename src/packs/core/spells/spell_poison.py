@@ -8,6 +8,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -101,7 +102,7 @@ def spell_poison(ctx: api.SpellCtx) -> None:
     af.duration = level
     af.location = merc.APPLY_STR
     af.modifier = -2
-    af.bitvector = merc.AFF_POISON
+    af.bitvector = AffectFlag.POISON
     cast("Living", victim).affect_join(af)  # Living: as above
     cast("Living", victim).send("You feel very sick.\n")  # Living: as above
     handler_game.act("$n looks very ill.", cast("Living", victim), None, None, merc.TO_ROOM)  # Living: as above

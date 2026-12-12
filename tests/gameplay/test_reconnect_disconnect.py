@@ -22,6 +22,7 @@ from helpers import make_pc, run, spawn_item, spawn_mob
 from rom24 import comm, handler_game, handler_pc, instance, merc, nanny, passwords, pyom
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
+from rom24.flags import ActFlag, WizFlag
 
 
 class _FakeSock:
@@ -274,7 +275,7 @@ def test_relogin_after_real_drop_reconnects_same_pc_no_duplicate(monkeypatch, bo
     pet = spawn_mob(3062, pc.in_room)  # a fido, standing in for a real pet
     pet.master = pc.instance_id
     pet.leader = pc.instance_id
-    pet.act |= merc.ACT_PET
+    pet.act |= ActFlag.PET
     pc.pet = pet.instance_id
     before_ids = set(instance.characters.keys())
 
@@ -595,8 +596,8 @@ def test_disconnect_command_shows_lost_link_exactly_once(monkeypatch, booted_wor
     d_imm.character = imm
     imm.desc = d_imm
     d_imm.set_connected(nanny.con_playing)
-    imm.wiznet |= merc.WIZ_ON
-    imm.wiznet |= merc.WIZ_LINKS
+    imm.wiznet |= WizFlag.ON
+    imm.wiznet |= WizFlag.LINKS
     d_victim = _playing_client(victim, fileno=2)
 
     assert "Ok." in run(imm, "disconnect Discvictim")

@@ -45,6 +45,7 @@ from rom24 import (
 )
 from rom24.miniboa import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
+from rom24.flags import CommFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 FAR_ROOM = 3005  # The Temple Square
@@ -508,8 +509,8 @@ def _player(lockstep, name):
     pc.send = d.send
     d.set_connected(nanny.con_playing)
     pc.prompt = "<P> "
-    pc.comm |= merc.COMM_PROMPT
-    pc.comm &= ~merc.COMM_COMPACT
+    pc.comm |= CommFlag.PROMPT
+    pc.comm &= ~CommFlag.COMPACT
     d.send_buffer = ""  # drop the greeting
     d.send_pending = False
     return peer, d, pc

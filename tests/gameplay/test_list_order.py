@@ -18,6 +18,7 @@ import os
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
 from rom24 import handler_pc, instance, merc, object_creator, settings
+from rom24.flags import ActFlag
 
 ROOM = merc.ROOM_VNUM_LIMBO
 GUARD = 3060  # "cityguard guard"
@@ -245,10 +246,10 @@ def _spy_flag_checks(monkeypatch, mob, flag):
 def test_train_uses_the_first_trainer_in_the_room(booted_world, discord, monkeypatch):
     pc = make_pc("Ordertrain", room_vnum=ROOM)
     pc.train = 1
-    older, newer = _trainer_pair(pc, merc.ACT_TRAIN)
+    older, newer = _trainer_pair(pc, ActFlag.TRAIN)
     try:
-        newer_seen = _spy_flag_checks(monkeypatch, newer, merc.ACT_TRAIN)
-        older_seen = _spy_flag_checks(monkeypatch, older, merc.ACT_TRAIN)
+        newer_seen = _spy_flag_checks(monkeypatch, newer, ActFlag.TRAIN)
+        older_seen = _spy_flag_checks(monkeypatch, older, ActFlag.TRAIN)
         out = run(pc, "train hp")
         assert "Your durability increases!" in out
         assert newer_seen == [newer.instance_id]
@@ -261,10 +262,10 @@ def test_train_uses_the_first_trainer_in_the_room(booted_world, discord, monkeyp
 
 def test_practice_uses_the_first_trainer_in_the_room(booted_world, discord, monkeypatch):
     pc = make_pc("Orderpractice", room_vnum=ROOM)
-    older, newer = _trainer_pair(pc, merc.ACT_PRACTICE)
+    older, newer = _trainer_pair(pc, ActFlag.PRACTICE)
     try:
-        newer_seen = _spy_flag_checks(monkeypatch, newer, merc.ACT_PRACTICE)
-        older_seen = _spy_flag_checks(monkeypatch, older, merc.ACT_PRACTICE)
+        newer_seen = _spy_flag_checks(monkeypatch, newer, ActFlag.PRACTICE)
+        older_seen = _spy_flag_checks(monkeypatch, older, ActFlag.PRACTICE)
         pc.practice = 0
         out = run(pc, "practice dodge")
         assert out == "You have no practice sessions left.\n"

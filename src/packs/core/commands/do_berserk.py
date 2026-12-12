@@ -12,6 +12,7 @@ from rom24 import const
 from rom24 import interp
 from rom24 import api
 from rom24 import state_checks
+from rom24.flags import AffectFlag, OffFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -24,7 +25,7 @@ def do_berserk(ctx: api.CommandCtx) -> None:
     chance = ch.get_skill("berserk")
     if (
         chance == 0
-        or (ch.is_npc() and not cast("Npc", ch).off_flags & merc.OFF_BERSERK)  # Npc: is_npc() on the line (see Living.is_npc)
+        or (ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.BERSERK)  # Npc: is_npc() on the line (see Living.is_npc)
         or (
             not ch.is_npc()
             and ch.level < const.skill_table["berserk"].skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
@@ -34,13 +35,13 @@ def do_berserk(ctx: api.CommandCtx) -> None:
         return
 
     if (
-        ch.is_affected(merc.AFF_BERSERK)
+        ch.is_affected(AffectFlag.BERSERK)
         or state_checks.is_affected(ch, "berserk")
         or state_checks.is_affected(ch, "frenzy")
     ):
         ch.send("You get a little madder.\n")
         return
-    if ch.is_affected(merc.AFF_CALM):
+    if ch.is_affected(AffectFlag.CALM):
         ch.send("You're feeling to mellow to berserk.\n")
         return
     if ch.mana < 50:
@@ -78,7 +79,7 @@ def do_berserk(ctx: api.CommandCtx) -> None:
         af.level = ch.level
         af.duration = game_utils.number_fuzzy(game_utils.c_div(ch.level, 8))
         af.modifier = max(1, game_utils.c_div(ch.level, 5))
-        af.bitvector = merc.AFF_BERSERK
+        af.bitvector = AffectFlag.BERSERK
 
         af.location = merc.APPLY_HITROLL
         ch.affect_add(af)

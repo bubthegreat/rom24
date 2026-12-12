@@ -39,6 +39,7 @@ from rom24 import rng_trace
 from rom24.miniboa import terminal
 from rom24.miniboa.asyncio import wait_fds
 from rom24.miniboa.telnet import GA, IAC, INPUT_CAP
+from rom24.flags import AffectFlag, CommFlag, ExitFlag, PlrFlag, WizFlag
 
 
 done = False
@@ -310,11 +311,11 @@ def read_from_buffer(d: TelnetClient, line: str) -> str:
                 # lasts only until the password).
                 handler_game.wiznet(
                     "Spam spam spam $N spam spam spam spam spam!",
-                    cast("Living", ch), None, merc.WIZ_SPAM, 0, cast("Living", ch).trust,
+                    cast("Living", ch), None, WizFlag.SPAM, 0, cast("Living", ch).trust,
                 )
                 handler_game.wiznet(
                     inlast if text[0] == "!" else text,
-                    cast("Living", ch), None, merc.WIZ_SPAM, 0, cast("Living", ch).trust,
+                    cast("Living", ch), None, WizFlag.SPAM, 0, cast("Living", ch).trust,
                 )
                 d.repeat = 0
 
@@ -696,16 +697,16 @@ def process_output(self: TelnetClient) -> None:
                     # (str.capitalize lowercased the rest).
                     wound = wound[:1].upper() + wound[1:]
                     body.send(wound)
-            if not cast("Living", ch).comm & merc.COMM_COMPACT:
+            if not cast("Living", ch).comm & CommFlag.COMPACT:
                 self.send("\n")
-            if cast("Living", ch).comm & merc.COMM_PROMPT:
+            if cast("Living", ch).comm & CommFlag.PROMPT:
                 bust_a_prompt(cast("Living", body))
             # Stock comm.c 1277-1278: `if (IS_SET(ch->comm, COMM_TELNET_GA))
             # write_to_buffer(d, go_ahead_str, 0);` -- IAC GA after the
             # prompt, only for that flag (wave-4 backlog item 26, ruled
             # 2026-10-12). As a telnet command it goes out raw
             # (write_to_buffer), past the snoop.
-            if cast("Living", ch).comm & merc.COMM_TELNET_GA:
+            if cast("Living", ch).comm & CommFlag.TELNET_GA:
                 self.send(IAC + GA)
         _snoop_output(self)
     _flush(self)
@@ -885,7 +886,7 @@ def check_reconnect(d: TelnetClient, name: str, fConn: bool) -> bool:
                 handler_game.act("$n has reconnected.", ch, None, None, merc.TO_ROOM)
                 logger.info("%s@%s reconnected.", ch.name, d.host)
                 handler_game.wiznet(
-                    "$N groks the fullness of $S link.", ch, None, merc.WIZ_LINKS, 0, 0
+                    "$N groks the fullness of $S link.", ch, None, WizFlag.LINKS, 0, 0
                 )
                 d.set_connected(nanny.con_playing)
             return True
@@ -1049,7 +1050,7 @@ def close_socket(d: TelnetClient) -> None:
                     # Playing, so a Living (a CharDummy lasts only until the password).
                     handler_game.act("$n has lost $s link.", cast("Living", ch), None, None, merc.TO_ROOM)
                     handler_game.wiznet(
-                        "Net death has claimed $N.", cast("Living", ch), None, merc.WIZ_LINKS, 0, 0
+                        "Net death has claimed $N.", cast("Living", ch), None, WizFlag.LINKS, 0, 0
                     )
             else:
                 # Not playing yet (still in nanny): this login never
@@ -1193,11 +1194,11 @@ def _prompt_exits(ch: Living) -> str:
             and (
                 ch.can_see_room(target)
                 or (
-                    ch.is_affected(merc.AFF_INFRARED)
-                    and not ch.is_affected(merc.AFF_BLIND)
+                    ch.is_affected(AffectFlag.INFRARED)
+                    and not ch.is_affected(AffectFlag.BLIND)
                 )
             )
-            and not pexit.exit_info & merc.EX_CLOSED
+            and not pexit.exit_info & ExitFlag.CLOSED
         ):
             doors += _PROMPT_DOORS[door]
     return doors or "none"
@@ -1236,8 +1237,8 @@ def _prompt_code(ch: Living, code: str) -> str:
     if code == "r":
         if ch.in_room is None:
             return " "
-        if (not ch.is_npc() and ch.act & merc.PLR_HOLYLIGHT) or (
-            not ch.is_affected(merc.AFF_BLIND) and not ch.in_room.is_dark()
+        if (not ch.is_npc() and ch.act & PlrFlag.HOLYLIGHT) or (
+            not ch.is_affected(AffectFlag.BLIND) and not ch.in_room.is_dark()
         ):
             return ch.in_room.name
         return "darkness"
@@ -1273,7 +1274,7 @@ def bust_a_prompt(ch: Living) -> None:
     if not pstr:
         ch.send("<%dhp %dm %dmv> %s" % (ch.hit, ch.mana, ch.move, prefix))
         return
-    if ch.comm & merc.COMM_AFK:
+    if ch.comm & CommFlag.AFK:
         ch.send("<AFK> ")
         return
     out = []

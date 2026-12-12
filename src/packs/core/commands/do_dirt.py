@@ -13,6 +13,7 @@ from rom24 import const
 from rom24 import interp
 from rom24 import fight
 from rom24 import api
+from rom24.flags import AffectFlag, OffFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -27,7 +28,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     chance = ch.get_skill("dirt kicking")
     if (
         chance == 0
-        or (ch.is_npc() and not cast("Npc", ch).off_flags & merc.OFF_KICK_DIRT)  # Npc: is_npc() on the line (see Living.is_npc)
+        or (ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.DIRT_KICK)  # Npc: is_npc() on the line (see Living.is_npc)
         or (
             not ch.is_npc()
             and ch.level < const.skill_table["dirt kicking"].skill_level[ch.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
@@ -45,7 +46,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         if victim is None:
             ch.send("They aren't here.\n")
             return
-    if victim.is_affected(merc.AFF_BLIND):
+    if victim.is_affected(AffectFlag.BLIND):
         handler_game.act("$E's already been blinded.", ch, None, victim, merc.TO_CHAR)
         return
     if victim == ch:
@@ -60,7 +61,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     ):
         ch.send("Kill stealing is not permitted.\n")
         return
-    if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
+    if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
         handler_game.act(
             "But $N is such a good friend!", ch, None, victim, merc.TO_CHAR
         )
@@ -72,13 +73,13 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     chance -= 2 * victim.stat(merc.STAT_DEX)
 
     # speed
-    if (ch.is_npc() and cast("Npc", ch).off_flags & merc.OFF_FAST) or ch.is_affected(  # Npc: is_npc() on the line (see Living.is_npc)
-        merc.AFF_HASTE
+    if (ch.is_npc() and cast("Npc", ch).off_flags & OffFlag.FAST) or ch.is_affected(  # Npc: is_npc() on the line (see Living.is_npc)
+        AffectFlag.HASTE
     ):
         chance += 10
     if (
-        victim.is_npc() and cast("Npc", victim).off_flags & merc.OFF_FAST  # Npc: is_npc() first (see Living.is_npc)
-    ) or victim.is_affected(merc.AFF_HASTE):
+        victim.is_npc() and cast("Npc", victim).off_flags & OffFlag.FAST  # Npc: is_npc() first (see Living.is_npc)
+    ) or victim.is_affected(AffectFlag.HASTE):
         chance -= 25
     # level
     chance += (ch.level - victim.level) * 2
@@ -123,7 +124,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         af.duration = 0
         af.location = merc.APPLY_HITROLL
         af.modifier = -4
-        af.bitvector = merc.AFF_BLIND
+        af.bitvector = AffectFlag.BLIND
         victim.affect_add(af)
     else:
         fight.damage(ch, victim, 0, "dirt kicking", merc.DAM_NONE, True)

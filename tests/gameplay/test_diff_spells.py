@@ -61,7 +61,7 @@ def test_locate_object_carried_by_an_unseen_character_is_somewhere(monkeypatch, 
     _pin_percent(monkeypatch, 1)
     pc = _caster("Locunseen", spells=["locate object"])
     mob = spawn_mob(CITYGUARD, _room(FAR_ROOM))
-    mob.affected_by |= merc.AFF_INVISIBLE
+    mob.affected_by |= AffectFlag.INVISIBLE
     bag = spawn_item(BAG, mob) if bagged else None
     thing = spawn_item(SWORD, bag if bagged else mob)
     thing.name = "zzunseenthing"
@@ -102,6 +102,7 @@ def test_locate_object_in_a_container_on_the_floor_names_the_room(monkeypatch, d
 # "Timer: 1" (spells_10 steps 513 and 642, skills steps 110, 242, ...).
 
 from rom24 import comm  # noqa: E402  (connect and quiet_pulses: tests/gameplay/conftest.py)
+from rom24.flags import AffectFlag
 
 
 def test_a_line_waiting_out_a_lag_does_not_reset_the_idle_timer(booted_world, discord, connect, quiet_pulses):

@@ -12,6 +12,7 @@ from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import instance
 from rom24.miniboa import terminal
+from rom24.flags import AffectFlag
 
 
 def do_order(ctx: api.CommandCtx) -> None:
@@ -27,7 +28,7 @@ def do_order(ctx: api.CommandCtx) -> None:
         ch.send("Order whom to do what?\n")
         return
 
-    if ch.is_affected(merc.AFF_CHARM):
+    if ch.is_affected(AffectFlag.CHARM):
         ch.send("You feel like taking, not giving, orders.\n")
         return
     victim = None
@@ -44,7 +45,7 @@ def do_order(ctx: api.CommandCtx) -> None:
             ch.send("Aye aye, right away!\n")
             return
         if (
-            not victim.is_affected(merc.AFF_CHARM)
+            not victim.is_affected(AffectFlag.CHARM)
             or victim.master != ch.instance_id
             # Stock act_comm.c do_order (1660-1661) compares the raw trust
             # fields (victim->trust >= ch->trust), not get_trust.
@@ -58,7 +59,7 @@ def do_order(ctx: api.CommandCtx) -> None:
         if och is None:
             continue  # an earlier order's command extracted it
         if (
-            och.affected_by & merc.AFF_CHARM
+            och.affected_by & AffectFlag.CHARM
             and och.master == ch.instance_id
             and (fAll or och == victim)
         ):

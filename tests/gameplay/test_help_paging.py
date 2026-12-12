@@ -26,6 +26,7 @@ from rom24 import comm, game_utils, handler_game, handler_pc, instance, merc, na
 from rom24 import pyom, settings
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
+from rom24.flags import CommFlag
 
 CONTINUE = "[Hit Return to continue]\n"
 LONG_TEXT = "\n".join("Pager line %02d" % i for i in range(1, 31))
@@ -431,7 +432,7 @@ def test_inventory_list_is_paged(booted_world, discord):
     the object list."""
     pc = make_pc(name="Pagerpacker")
     try:
-        pc.comm &= ~merc.COMM_COMBINE  # one line per bag
+        pc.comm &= ~CommFlag.COMBINE  # one line per bag
         for _ in range(10):
             spawn_item(3032, pc)
         d = _connect(pc)

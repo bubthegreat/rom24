@@ -14,6 +14,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import api
 from rom24 import instance
+from rom24.flags import ActFlag
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
@@ -30,7 +31,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
     mob = None
     for mob_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_heal (healer.c 50) walks the NULL in_room's people
         healer = instance.characters[mob_id]
-        if healer.is_npc() and healer.act & merc.ACT_IS_HEALER:
+        if healer.is_npc() and healer.act & ActFlag.HEALER:
             mob = healer
             break
     if not mob:

@@ -11,8 +11,9 @@ once when ch->desc is NULL (do_switch, act_wiz.c 2191-2192; do_return,
 act_wiz.c 2253-2254). So `term` does the same: a character with no
 connection gets nothing, and nothing changes.
 """
-from rom24 import handler_ch, instance, merc
+from rom24 import handler_ch, instance
 from tests.gameplay.helpers import make_pc, run, spawn_mob
+from rom24.flags import AffectFlag
 
 CITYGUARD = 3068
 
@@ -21,7 +22,7 @@ def _pet(owner):
     mob = spawn_mob(CITYGUARD, owner.in_room, level=1)
     mob.name = "termpet cityguard guard"
     handler_ch.add_follower(mob, owner)
-    mob.affected_by |= merc.AFF_CHARM
+    mob.affected_by |= AffectFlag.CHARM
     mob.captured = []
     mob.send = lambda text: mob.captured.append(text)
     return mob

@@ -7,6 +7,7 @@ logger = logging.getLogger(__name__)
 from rom24 import interp
 from rom24 import merc
 from rom24 import api
+from rom24.flags import AffectFlag
 
 
 # Contributed by Alander.
@@ -16,9 +17,9 @@ def do_visible(ctx: api.CommandCtx) -> None:
     ch.affect_strip("invisibility")
     ch.affect_strip("mass invis")
     ch.affect_strip("sneak")
-    ch.affected_by &= ~merc.AFF_HIDE
-    ch.affected_by &= ~merc.AFF_INVISIBLE
-    ch.affected_by &= ~merc.AFF_SNEAK
+    ch.affected_by &= ~AffectFlag.HIDE
+    ch.affected_by &= ~AffectFlag.INVISIBLE
+    ch.affected_by &= ~AffectFlag.SNEAK
     ch.send("Ok.\n")
 
 

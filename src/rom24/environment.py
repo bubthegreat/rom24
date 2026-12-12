@@ -11,6 +11,7 @@ from rom24 import handler_magic
 from rom24 import state_checks
 from rom24 import game_utils
 from rom24 import instance
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -104,7 +105,7 @@ class Environment:
     def spread_plague(self: Room, plague_carrier: Living) -> None:
         af = [af for af in plague_carrier.affected if af.type == "plague"]
         if not af:
-            plague_carrier.affected_by &= ~merc.AFF_PLAGUE
+            plague_carrier.affected_by &= ~AffectFlag.PLAGUE
             return
         af = af[0]
         if af.level == 1:
@@ -116,13 +117,13 @@ class Environment:
         plague.duration = game_utils.number_range(1, 2 * plague.level)
         plague.location = merc.APPLY_STR
         plague.modifier = -5
-        plague.bitvector = merc.AFF_PLAGUE
+        plague.bitvector = AffectFlag.PLAGUE
         for vch_id in self.people[:]:
             vch = instance.characters[vch_id]
             if (
                 not handler_magic.saves_spell(plague.level - 2, vch, merc.DAM_DISEASE)
                 and not vch.is_immortal()
-                and not vch.is_affected(merc.AFF_PLAGUE)
+                and not vch.is_affected(AffectFlag.PLAGUE)
                 # Stock: number_bits(6) == 0 (1/64), not randint(0, 5) == 0 (1/6).
                 and game_utils.number_bits(6) == 0
             ):

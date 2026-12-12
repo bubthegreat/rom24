@@ -11,6 +11,7 @@ from rom24 import interp
 from rom24 import api
 from rom24 import game_utils
 from rom24.miniboa import terminal
+from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -21,12 +22,12 @@ def do_prompt(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
-        if ch.comm & merc.COMM_PROMPT:
+        if ch.comm & CommFlag.PROMPT:
             ch.send("You will no longer see prompts.\n")
-            ch.comm &= ~merc.COMM_PROMPT
+            ch.comm &= ~CommFlag.PROMPT
         else:
             ch.send("You will now see prompts.\n")
-            ch.comm |= merc.COMM_PROMPT
+            ch.comm |= CommFlag.PROMPT
         return
     # Stock: !strcmp(argument, "all") -- case-sensitive; any other case
     # is a literal custom prompt, not the default.

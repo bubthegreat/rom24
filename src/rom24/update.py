@@ -20,6 +20,7 @@ from rom24 import game_utils
 from rom24 import instance
 from rom24 import boundary
 from rom24 import music
+from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_game import AFFECT_DATA
@@ -101,7 +102,7 @@ def gain_exp(ch: Living, gain: int) -> None:
         # Stock update.c 132: log_string, which the port's log is.
         logger.info("%s gained level %d", ch.name, ch.level)
         handler_game.wiznet(
-            "$N has attained level %d!" % ch.level, ch, None, merc.WIZ_LEVELS, 0, 0
+            "$N has attained level %d!" % ch.level, ch, None, WizFlag.LEVELS, 0, 0
         )
         advance_level(cast("Pc", ch), False)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         # Stock update.c 136: save_char_obj never skips a save.
@@ -115,7 +116,7 @@ def hit_gain(ch: Living) -> int:
 
     if ch.is_npc():
         gain = 5 + ch.level
-        if ch.is_affected(merc.AFF_REGENERATION):
+        if ch.is_affected(AffectFlag.REGENERATION):
             gain *= 2
 
         if ch.position == merc.POS_SLEEPING:
@@ -157,13 +158,13 @@ def hit_gain(ch: Living) -> int:
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
         gain = game_utils.c_div(gain * cast("int", furniture.value[3]), 100)  # furniture's value[3] is its heal bonus, a number
 
-    if ch.is_affected(merc.AFF_POISON):
+    if ch.is_affected(AffectFlag.POISON):
         gain = game_utils.c_div(gain, 4)
 
-    if ch.is_affected(merc.AFF_PLAGUE):
+    if ch.is_affected(AffectFlag.PLAGUE):
         gain = game_utils.c_div(gain, 8)
 
-    if ch.is_affected(merc.AFF_HASTE) or ch.is_affected(merc.AFF_SLOW):
+    if ch.is_affected(AffectFlag.HASTE) or ch.is_affected(AffectFlag.SLOW):
         gain = game_utils.c_div(gain, 2)
 
     return int(min(gain, ch.max_hit - ch.hit))
@@ -215,13 +216,13 @@ def mana_gain(ch: Living) -> int:
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
         gain = game_utils.c_div(gain * cast("int", furniture.value[4]), 100)  # furniture's value[4] is its mana bonus, a number
 
-    if ch.is_affected(merc.AFF_POISON):
+    if ch.is_affected(AffectFlag.POISON):
         gain = game_utils.c_div(gain, 4)
 
-    if ch.is_affected(merc.AFF_PLAGUE):
+    if ch.is_affected(AffectFlag.PLAGUE):
         gain = game_utils.c_div(gain, 8)
 
-    if ch.is_affected(merc.AFF_HASTE) or ch.is_affected(merc.AFF_SLOW):
+    if ch.is_affected(AffectFlag.HASTE) or ch.is_affected(AffectFlag.SLOW):
         gain = game_utils.c_div(gain, 2)
 
     return int(min(gain, ch.max_mana - ch.mana))
@@ -253,13 +254,13 @@ def move_gain(ch: Living) -> int:
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
         gain = game_utils.c_div(gain * cast("int", furniture.value[3]), 100)  # furniture's value[3] is its heal bonus, a number
 
-    if ch.is_affected(merc.AFF_POISON):
+    if ch.is_affected(AffectFlag.POISON):
         gain = game_utils.c_div(gain, 4)
 
-    if ch.is_affected(merc.AFF_PLAGUE):
+    if ch.is_affected(AffectFlag.PLAGUE):
         gain = game_utils.c_div(gain, 8)
 
-    if ch.is_affected(merc.AFF_HASTE) or ch.is_affected(merc.AFF_SLOW):
+    if ch.is_affected(AffectFlag.HASTE) or ch.is_affected(AffectFlag.SLOW):
         gain = game_utils.c_div(gain, 2)
 
     return int(min(gain, ch.max_move - ch.move))
@@ -295,14 +296,14 @@ def npc_update() -> None:
     # reversed).
     for npc in reversed(list(instance.characters.values())):
         with boundary.guard("npc_update", entity=npc, trips=False):
-            if not npc.is_npc() or npc.in_room is None or npc.is_affected(merc.AFF_CHARM):
+            if not npc.is_npc() or npc.in_room is None or npc.is_affected(AffectFlag.CHARM):
                 continue
 
             # Random-tick progs fire each update for any mob that registered one.
             prog_triggers.fire_random(cast("Npc", npc))  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
 
             # Mobs in areas with no players stay idle (ROM: area->empty).
-            if npc.in_area.empty and not npc.act & merc.ACT_UPDATE_ALWAYS:  # ty: ignore[missing-union-attribute] a character in a room is in an area (each room's holder is its area); a None raises AttributeError, as before
+            if npc.in_area.empty and not npc.act & ActFlag.UPDATE_ALWAYS:  # ty: ignore[missing-union-attribute] a character in a room is in an area (each room's holder is its area); a None raises AttributeError, as before
                 continue
 
             # Examine call for special procedure */
@@ -327,7 +328,7 @@ def npc_update() -> None:
             # Stock update.c 412-414: `ch->in_room->contents != NULL`, so an
             # empty floor draws no number_bits(6).
             if (
-                npc.act & merc.ACT_SCAVENGER
+                npc.act & ActFlag.SCAVENGER
                 and npc.in_room.items
                 and game_utils.number_bits(6) == 0
             ):
@@ -351,24 +352,24 @@ def npc_update() -> None:
 
             # Wander */
             if (
-                not npc.act & merc.ACT_SENTINEL
+                not npc.act & ActFlag.SENTINEL
                 and game_utils.number_bits(3) == 0
                 and (door := game_utils.number_bits(5)) <= 5
                 and (pexit := npc.in_room.exit[door])
                 and pexit.to_room
-                and not pexit.exit_info & merc.EX_CLOSED
-                and not instance.rooms[pexit.to_room].room_flags & merc.ROOM_NO_MOB
+                and not pexit.exit_info & ExitFlag.CLOSED
+                and not instance.rooms[pexit.to_room].room_flags & RoomFlag.NO_MOB
                 and (
-                    not npc.act & merc.ACT_STAY_AREA
+                    not npc.act & ActFlag.STAY_AREA
                     or instance.rooms[pexit.to_room].area == npc.in_room.area
                 )
                 and (
-                    not npc.act & merc.ACT_OUTDOORS
-                    or not instance.rooms[pexit.to_room].room_flags & merc.ROOM_INDOORS
+                    not npc.act & ActFlag.OUTDOORS
+                    or not instance.rooms[pexit.to_room].room_flags & RoomFlag.INDOORS
                 )
                 and (
-                    not npc.act & merc.ACT_INDOORS
-                    or instance.rooms[pexit.to_room].room_flags & merc.ROOM_INDOORS
+                    not npc.act & ActFlag.INDOORS
+                    or instance.rooms[pexit.to_room].room_flags & RoomFlag.INDOORS
                 )
             ):
                 handler_ch.move_char(npc, door, False)
@@ -520,7 +521,7 @@ def char_update() -> None:
                     and ch.zone != ch.in_room.area  # ty: ignore[missing-union-attribute] a character on the char list is in a room; a None raises AttributeError, as before
                     and not ch.desc
                     and not ch.fighting
-                    and not ch.is_affected(merc.AFF_CHARM)
+                    and not ch.is_affected(AffectFlag.CHARM)
                     and game_utils.number_percent() < 5
                 ):
                     handler_game.act("$n wanders on home.", ch, None, None, merc.TO_ROOM)
@@ -624,7 +625,7 @@ def char_update() -> None:
                 ch.send("You writhe in agony from the plague.\n")
                 af = next((a for a in ch.affected if a.type == "plague"), None)
                 if not af:
-                    ch.affected_by &= ~merc.AFF_PLAGUE
+                    ch.affected_by &= ~AffectFlag.PLAGUE
                     continue
                 if af.level == 1:
                     continue
@@ -635,7 +636,7 @@ def char_update() -> None:
                 plague.duration = game_utils.number_range(1, 2 * plague.level)
                 plague.location = merc.APPLY_STR
                 plague.modifier = -5
-                plague.bitvector = merc.AFF_PLAGUE
+                plague.bitvector = AffectFlag.PLAGUE
 
                 for vch_id in ch.in_room.people[:]:
                     vch = instance.characters[vch_id]
@@ -644,7 +645,7 @@ def char_update() -> None:
                             plague.level - 2, vch, merc.DAM_DISEASE
                         )
                         and not vch.is_immortal()
-                        and not vch.is_affected(merc.AFF_PLAGUE)
+                        and not vch.is_affected(AffectFlag.PLAGUE)
                         # Stock: number_bits(4) == 0 (1/16), not randint(0, 4) == 0 (1/5).
                         and game_utils.number_bits(4) == 0
                     ):
@@ -658,7 +659,7 @@ def char_update() -> None:
                 ch.move -= dam
                 fight.damage(ch, ch, dam, "plague", merc.DAM_DISEASE, False)
             elif (
-                ch.is_affected(merc.AFF_POISON) and ch and not ch.is_affected(merc.AFF_SLOW)
+                ch.is_affected(AffectFlag.POISON) and ch and not ch.is_affected(AffectFlag.SLOW)
             ):
                 poison = state_checks.affect_find(ch.affected, "poison")
                 if poison:
@@ -876,13 +877,13 @@ def aggr_update() -> None:
                 if (
                     ch is None  # extracted by an earlier kill in this loop
                     or not ch.is_npc()
-                    or not ch.act & merc.ACT_AGGRESSIVE
-                    or ch.in_room.room_flags & merc.ROOM_SAFE  # ty: ignore[missing-union-attribute] a character on the char list is in a room; a None raises AttributeError, as before
-                    or ch.is_affected(merc.AFF_CALM)
+                    or not ch.act & ActFlag.AGGRESSIVE
+                    or ch.in_room.room_flags & RoomFlag.SAFE  # ty: ignore[missing-union-attribute] a character on the char list is in a room; a None raises AttributeError, as before
+                    or ch.is_affected(AffectFlag.CALM)
                     or ch.fighting is not None
-                    or ch.is_affected(merc.AFF_CHARM)
+                    or ch.is_affected(AffectFlag.CHARM)
                     or not ch.is_awake()
-                    or (ch.act & merc.ACT_WIMPY and wch.is_awake())
+                    or (ch.act & ActFlag.WIMPY and wch.is_awake())
                     or not ch.can_see(wch)
                     or game_utils.number_bits(1) == 0  # update.c 1037
                 ):
@@ -900,7 +901,7 @@ def aggr_update() -> None:
                         not vch.is_npc()
                         and vch.level < merc.LEVEL_IMMORTAL
                         and ch.level >= vch.level - 5
-                        and (not ch.act & merc.ACT_WIMPY or not vch.is_awake())
+                        and (not ch.act & ActFlag.WIMPY or not vch.is_awake())
                         and ch.can_see(vch)
                     ):
                         if game_utils.number_range(0, count) == 0:
@@ -1000,7 +1001,7 @@ def pulse_once() -> None:
     if pulse_point <= 0:
         pulse_point = merc.PULSE_TICK
         with boundary.guard("wiznet_tick"):
-            handler_game.wiznet("TICK!", None, None, merc.WIZ_TICKS, 0, 0)
+            handler_game.wiznet("TICK!", None, None, WizFlag.TICKS, 0, 0)
         with boundary.guard("weather_update"):
             weather_update()
         with boundary.guard("char_update"):

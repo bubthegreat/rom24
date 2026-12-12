@@ -10,6 +10,7 @@ from rom24 import handler_ch
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
+from rom24.flags import AffectFlag, ImmFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -42,15 +43,15 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
         return
 
     if (
-        victim.is_affected(merc.AFF_CHARM)
-        or ch.is_affected(merc.AFF_CHARM)
+        victim.is_affected(AffectFlag.CHARM)
+        or ch.is_affected(AffectFlag.CHARM)
         or level < victim.level
-        or victim.imm_flags & merc.IMM_CHARM
+        or victim.imm_flags & ImmFlag.CHARM
         or handler_magic.saves_spell(level, victim, merc.DAM_CHARM)
     ):
         return
 
-    if victim.in_room.room_flags & merc.ROOM_LAW:  # ty: ignore[missing-union-attribute] a victim in no room raises AttributeError here, as before: stock spell_charm_person (magic.c 1334) reads the NULL in_room's room_flags
+    if victim.in_room.room_flags & RoomFlag.LAW:  # ty: ignore[missing-union-attribute] a victim in no room raises AttributeError here, as before: stock spell_charm_person (magic.c 1334) reads the NULL in_room's room_flags
         ch.send("The mayor does not allow charming in the city limits.\n")
         return
 
@@ -65,7 +66,7 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
     af.duration = game_utils.number_fuzzy(game_utils.c_div(level, 4))
     af.location = 0
     af.modifier = 0
-    af.bitvector = merc.AFF_CHARM
+    af.bitvector = AffectFlag.CHARM
     victim.affect_add(af)
     handler_game.act("Isn't $n just so nice?", ch, None, victim, merc.TO_VICT)
     if ch is not victim:

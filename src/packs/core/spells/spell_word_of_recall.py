@@ -9,6 +9,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_room
 from rom24 import merc
+from rom24.flags import AffectFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -43,7 +44,7 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
         victim.send("You are completely lost.\n")
         return
 
-    if victim.in_room.room_flags & merc.ROOM_NO_RECALL or victim.is_affected(merc.AFF_CURSE):  # ty: ignore[missing-union-attribute] a target in no room raises AttributeError here, as before: stock spell_word_of_recall (magic.c 4445) reads the NULL in_room's room_flags
+    if victim.in_room.room_flags & RoomFlag.NO_RECALL or victim.is_affected(AffectFlag.CURSE):  # ty: ignore[missing-union-attribute] a target in no room raises AttributeError here, as before: stock spell_word_of_recall (magic.c 4445) reads the NULL in_room's room_flags
         victim.send("Spell failed.\n")
         return
 

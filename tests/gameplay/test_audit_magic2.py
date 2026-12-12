@@ -23,6 +23,7 @@ from rom24 import (
     magic,
     merc,
 )
+from rom24.flags import AffectFlag
 
 CITYGUARD = 3068
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
@@ -318,7 +319,7 @@ def _msg_refresh(monkeypatch):
 
 def _msg_slow(monkeypatch):
     c = _pc("Mcaster")
-    c.affected_by |= merc.AFF_SLOW
+    c.affected_by |= AffectFlag.SLOW
     _clear(c)
     _cast("slow", 20, c, c)
     return [c], {c: ["You can't move any slower!\n"]}

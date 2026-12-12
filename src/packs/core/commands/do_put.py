@@ -12,6 +12,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import instance
+from rom24.flags import ContainerFlag
 
 
 def do_put(ctx: api.CommandCtx) -> None:
@@ -37,7 +38,7 @@ def do_put(ctx: api.CommandCtx) -> None:
     if container.item_type != merc.ITEM_CONTAINER:
         ch.send("That's not a container.\n")
         return
-    if cast("int", container.value[1]) & merc.CONT_CLOSED:  # a container (item type tested above): value[1] is its flags, a number
+    if cast("int", container.value[1]) & ContainerFlag.CLOSED:  # a container (item type tested above): value[1] is its flags, a number
         handler_game.act("The $d is closed.", ch, None, container.name, merc.TO_CHAR)
         return
     if arg1 != "all" and not arg1.startswith("all."):
@@ -68,7 +69,7 @@ def do_put(ctx: api.CommandCtx) -> None:
         ch.get(item)
         container.put(item)
 
-        if cast("int", container.value[1]) & merc.CONT_PUT_ON:  # a container (item type tested above): value[1] is its flags, a number
+        if cast("int", container.value[1]) & ContainerFlag.PUT_ON:  # a container (item type tested above): value[1] is its flags, a number
             handler_game.act("$n puts $p on $P.", ch, item, container, merc.TO_ROOM)
             handler_game.act("You put $p on $P.", ch, item, container, merc.TO_CHAR)
         else:
@@ -97,7 +98,7 @@ def do_put(ctx: api.CommandCtx) -> None:
                         item.timer = game_utils.number_range(100, 200)
                 ch.get(item)
                 container.put(item)
-                if cast("int", container.value[1]) & merc.CONT_PUT_ON:  # a container (item type tested above): value[1] is its flags, a number
+                if cast("int", container.value[1]) & ContainerFlag.PUT_ON:  # a container (item type tested above): value[1] is its flags, a number
                     handler_game.act(
                         "$n puts $p on $P.", ch, item, container, merc.TO_ROOM
                     )

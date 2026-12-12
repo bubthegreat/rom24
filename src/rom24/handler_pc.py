@@ -38,7 +38,7 @@ from rom24 import update
 from rom24 import handler_item
 from rom24 import pet_persist
 from rom24.miniboa import terminal
-from rom24.flags import AffectFlag, CommFlag, FormFlag, ImmFlag, PartFlag, PlrFlag
+from rom24.flags import AffectFlag, CommFlag, FormFlag, ImmFlag, PartFlag, PlrFlag, WizFlag
 
 # The order the pfile's item lists are saved in. Stock char_to_room and
 # obj_to_char/obj_to_obj prepend, so every list is newest-first (Task 2).
@@ -264,13 +264,13 @@ class Pc(living.Living):
                 if self.affected_by is None:
                     self.affected_by = AffectFlag(0)
                 if self.act is None:
-                    self.act = PlrFlag(merc.PLR_NOSUMMON)
+                    self.act = PlrFlag(PlrFlag.NOSUMMON)
                 # Stock writes Act only when it is not 0 (save.c 214-215), so
                 # an act of 0 reads back as load_char_obj's PLR_NOSUMMON (556).
                 if not self.act:
-                    self.act |= merc.PLR_NOSUMMON
+                    self.act |= PlrFlag.NOSUMMON
                 if self.comm is None:
-                    self.comm = CommFlag(merc.COMM_COMBINE | merc.COMM_PROMPT)
+                    self.comm = CommFlag(CommFlag.COMBINE | CommFlag.PROMPT)
                 # A half-made pfile from the pre-Task-20 autosave bug saved
                 # "_guild": null. Stock fread_char leaves ch->class at
                 # new_char's 0, the mage, when the pfile names no class.
@@ -505,8 +505,8 @@ class Pc(living.Living):
         percent = min(percent, 100)
         if (
             percent > 0
-            and not self.is_affected(merc.AFF_POISON)
-            and not self.is_affected(merc.AFF_PLAGUE)
+            and not self.is_affected(AffectFlag.POISON)
+            and not self.is_affected(AffectFlag.PLAGUE)
         ):
             self.hit += game_utils.c_div((self.max_hit - self.hit) * percent, 100)
             self.mana += game_utils.c_div((self.max_mana - self.mana) * percent, 100)
@@ -1173,7 +1173,7 @@ class Pc(living.Living):
                 break
         if not cmd:
             return False
-        if not ch.is_npc() and ch.comm & merc.COMM_NOEMOTE:
+        if not ch.is_npc() and ch.comm & CommFlag.NOEMOTE:
             ch.send("You are anti-social!\n")
             return True
 
@@ -1210,7 +1210,7 @@ class Pc(living.Living):
             if (
                 not ch.is_npc()
                 and victim.is_npc()
-                and not victim.is_affected(merc.AFF_CHARM)
+                and not victim.is_affected(AffectFlag.CHARM)
                 and state_checks.IS_AWAKE(victim)
                 and victim.desc is None
             ):
@@ -1242,10 +1242,10 @@ class Pc(living.Living):
             return
 
         # No hiding.
-        self.affected_by &= ~merc.AFF_HIDE
+        self.affected_by &= ~AffectFlag.HIDE
 
         # Implement freeze command.
-        if not self.is_npc() and self.act & merc.PLR_FREEZE:
+        if not self.is_npc() and self.act & PlrFlag.FREEZE:
             self.send("You're totally frozen!\n")
             return
         # Grab the command word.
@@ -1272,7 +1272,7 @@ class Pc(living.Living):
         # (it printed a password line whole).
         logger.debug("Char %s ran %s", self.name, logline)
         if (
-            (not self.is_npc() and self.act & merc.PLR_LOG)
+            (not self.is_npc() and self.act & PlrFlag.LOG)
             or settings.LOGALL
             or log == merc.LOG_ALWAYS
         ):
@@ -1286,7 +1286,7 @@ class Pc(living.Living):
                 "Log %s: %s" % (terminal.as_typed(self.name), terminal.as_typed(logline)),
                 self,
                 None,
-                merc.WIZ_SECURE,
+                WizFlag.SECURE,
                 0,
                 self.trust,
             )
@@ -1503,11 +1503,11 @@ class Pc(living.Living):
         stub["pwd"] = self.pwd
         stub["auth"] = self.auth
         stub["is_immortal"] = self.is_immortal()
-        stub["is_banned"] = self.act & merc.PLR_DENY
+        stub["is_banned"] = self.act & PlrFlag.DENY
         # PLR_PERMIT (BAN_PERMIT's exemption) must be readable before the
         # full pfile loads, at con_get_name's password-gate point -- so it
         # goes in the save_stub, not the player.json-only path.
-        stub["is_permit"] = bool(self.act & merc.PLR_PERMIT)
+        stub["is_permit"] = bool(self.act & PlrFlag.PERMIT)
         stub["instance_id"] = self.instance_id
         stub["last_login"] = self._last_login
         stub["last_logout"] = self._last_logout

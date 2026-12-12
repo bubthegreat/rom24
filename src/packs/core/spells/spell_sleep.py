@@ -8,6 +8,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
+from rom24.flags import ActFlag, AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -33,8 +34,8 @@ def spell_sleep(ctx: api.SpellCtx) -> None:
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     if (
-        victim.is_affected(merc.AFF_SLEEP)
-        or (victim.is_npc() and victim.act & merc.ACT_UNDEAD)
+        victim.is_affected(AffectFlag.SLEEP)
+        or (victim.is_npc() and victim.act & ActFlag.UNDEAD)
         or (level + 2) < victim.level
         or handler_magic.saves_spell(level - 4, victim, merc.DAM_CHARM)
     ):
@@ -46,7 +47,7 @@ def spell_sleep(ctx: api.SpellCtx) -> None:
     af.duration = 4 + level
     af.location = merc.APPLY_NONE
     af.modifier = 0
-    af.bitvector = merc.AFF_SLEEP
+    af.bitvector = AffectFlag.SLEEP
     victim.affect_join(af)
 
     if state_checks.IS_AWAKE(victim):

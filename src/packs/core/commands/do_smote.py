@@ -9,6 +9,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import instance
 from rom24.miniboa import terminal
+from rom24.flags import CommFlag
 
 
 def do_smote(ctx: api.CommandCtx) -> None:
@@ -17,7 +18,7 @@ def do_smote(ctx: api.CommandCtx) -> None:
     15; see the comment in the loop below)."""
     ch = ctx.ch
     argument = ctx.arg
-    if not ch.is_npc() and ch.comm & merc.COMM_NOEMOTE:
+    if not ch.is_npc() and ch.comm & CommFlag.NOEMOTE:
         ch.send("You can't show your emotions.\n")
         return
     if not argument:

@@ -20,6 +20,7 @@ from helpers import make_pc, run
 from rom24 import ban, comm, handler_pc, merc, nanny, pyom, settings
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
+from rom24.flags import PlrFlag
 
 
 class _FakeSock:
@@ -335,7 +336,7 @@ def test_old_stub_without_is_permit_key_treated_as_not_permitted(monkeypatch, bo
 
 def test_save_stub_persists_is_permit_from_plr_permit_bit(booted_world):
     pc = make_pc(name="Permitholder")
-    pc.act |= merc.PLR_PERMIT
+    pc.act |= PlrFlag.PERMIT
     pc.save_stub()
 
     pathname = os.path.join(settings.PLAYER_DIR, "p", "Permitholder")

@@ -8,12 +8,13 @@ from rom24 import handler_game
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24.flags import CommFlag
 
 
 def do_emote(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    if not ch.is_npc() and ch.comm & merc.COMM_NOEMOTE:
+    if not ch.is_npc() and ch.comm & CommFlag.NOEMOTE:
         ch.send("You can't show your emotions.\n")
         return
     if not argument:

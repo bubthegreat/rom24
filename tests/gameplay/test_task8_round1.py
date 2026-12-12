@@ -26,6 +26,7 @@ from rom24 import (
     special,
     update,
 )
+from rom24.flags import ActFlag, AffectFlag, RoomFlag
 
 MOB_VNUM = 3068  # a cityguard: killable, not protected
 FIDO = 3062
@@ -139,11 +140,11 @@ def test_get_random_room_retries_a_vnum_with_no_room(monkeypatch, booted_world):
 def test_get_random_room_skips_a_room_the_char_cannot_see(monkeypatch, booted_world):
     ch = make_pc(name="Teleportee3a", room_vnum=3001, level=10)
     rejected, accepted = _open_rooms(2)
-    rejected.room_flags |= merc.ROOM_GODS_ONLY  # can_see_room: mortals can't
+    rejected.room_flags |= RoomFlag.GODS_ONLY  # can_see_room: mortals can't
     try:
         assert _pick_after(monkeypatch, ch, rejected, accepted) is accepted
     finally:
-        rejected.room_flags &= ~merc.ROOM_GODS_ONLY
+        rejected.room_flags &= ~RoomFlag.GODS_ONLY
         _gone(ch)
 
 
@@ -159,7 +160,7 @@ def test_get_random_room_skips_a_private_room(monkeypatch, booted_world):
 
 
 @pytest.mark.parametrize(
-    "flag", [merc.ROOM_PRIVATE, merc.ROOM_SOLITARY, merc.ROOM_SAFE]
+    "flag", [RoomFlag.PRIVATE, RoomFlag.SOLITARY, RoomFlag.SAFE]
 )
 def test_get_random_room_skips_a_flagged_room(monkeypatch, booted_world, flag):
     """An empty PRIVATE or SOLITARY room is not room_is_private (that needs
@@ -181,16 +182,16 @@ def test_get_random_room_law_room_rejects_only_a_plain_pc(
     !IS_SET(room_flags, ROOM_LAW). For a PC that act bit is PLR_AUTOSAC."""
     pc = make_pc(name="Teleportee3d", room_vnum=3001, level=10)
     autosac = make_pc(name="Teleportee3e", room_vnum=3001, level=10)
-    autosac.act |= merc.ACT_AGGRESSIVE
+    autosac.act |= ActFlag.AGGRESSIVE
     npc = spawn_mob(MOB_VNUM, limbo, level=10)
     law_room, accepted = _open_rooms(2)
-    law_room.room_flags |= merc.ROOM_LAW
+    law_room.room_flags |= RoomFlag.LAW
     try:
         assert _pick_after(monkeypatch, pc, law_room, accepted) is accepted
         assert _pick_after(monkeypatch, npc, law_room, accepted) is law_room
         assert _pick_after(monkeypatch, autosac, law_room, accepted) is law_room
     finally:
-        law_room.room_flags &= ~merc.ROOM_LAW
+        law_room.room_flags &= ~RoomFlag.LAW
         _gone(pc)
         _gone(autosac)
         _gone(npc)
@@ -245,7 +246,7 @@ def test_damage_wimpy_flee_uses_number_bits_two(monkeypatch, booted_world):
     room = _room(merc.ROOM_VNUM_LIMBO)
     ch = make_pc(name="Wimpslapper", room_vnum=merc.ROOM_VNUM_LIMBO, level=10)
     victim = spawn_mob(MOB_VNUM, room, level=10)
-    victim.act |= merc.ACT_WIMPY
+    victim.act |= ActFlag.WIMPY
     victim.max_hit = 100
     victim.hit = 25  # 25 - 10 (dam below) == 15, which is < max_hit // 5 (20)
     victim.wait = 0
@@ -303,7 +304,7 @@ def test_char_update_plague_spread_uses_number_bits_four(
         duration=10,
         location=merc.APPLY_STR,
         modifier=-5,
-        bitvector=merc.AFF_PLAGUE,
+        bitvector=AffectFlag.PLAGUE,
     )
     host.affect_add(plague)
     real_characters = instance.characters
@@ -328,7 +329,7 @@ def test_char_update_plague_spread_uses_number_bits_four(
         update.char_update()
 
         assert discord.drain() == []
-        assert victim.is_affected(merc.AFF_PLAGUE)
+        assert victim.is_affected(AffectFlag.PLAGUE)
     finally:
         # Restore the real instance.characters first, so extract() removes
         # the two characters from it and not just from the stand-in dict.
@@ -353,7 +354,7 @@ def test_spread_plague_uses_number_bits_six(monkeypatch, booted_world):
         duration=5,
         location=merc.APPLY_STR,
         modifier=-5,
-        bitvector=merc.AFF_PLAGUE,
+        bitvector=AffectFlag.PLAGUE,
     )
     host.affect_add(plague)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
@@ -372,7 +373,7 @@ def test_spread_plague_uses_number_bits_six(monkeypatch, booted_world):
 
     try:
         room.spread_plague(host)
-        assert victim.is_affected(merc.AFF_PLAGUE)
+        assert victim.is_affected(AffectFlag.PLAGUE)
     finally:
         _gone(host)
         _gone(victim)

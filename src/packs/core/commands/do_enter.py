@@ -13,6 +13,7 @@ from rom24 import state_checks
 from rom24 import instance
 from rom24 import api
 from rom24 import game_utils
+from rom24.flags import ActFlag, AffectFlag, ExitFlag, GateFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -32,29 +33,29 @@ def do_enter(ctx: api.CommandCtx) -> None:
             ch.send("You don't see that here.\n")
             return
         if portal.item_type != merc.ITEM_PORTAL or (
-            cast("int", portal.value[1]) & merc.EX_CLOSED  # a portal (item type tested first): value[1] is its exit flags, a number
+            cast("int", portal.value[1]) & ExitFlag.CLOSED  # a portal (item type tested first): value[1] is its exit flags, a number
             and not state_checks.IS_TRUSTED(ch, merc.L7)
         ):
             ch.send("You can't seem to find a way in.\n")
             return
         if (
             not state_checks.IS_TRUSTED(ch, merc.L7)
-            and not cast("int", portal.value[2]) & merc.GATE_NOCURSE  # a portal (item type tested above): value[2] is its gate flags, a number
+            and not cast("int", portal.value[2]) & GateFlag.NOCURSE  # a portal (item type tested above): value[2] is its gate flags, a number
             and (
-                ch.is_affected(merc.AFF_CURSE)
-                or cast("Room", old_room).room_flags & merc.ROOM_NO_RECALL  # Room: old_room is the room whose items the get_item_list call above read (it raises AttributeError for None)
+                ch.is_affected(AffectFlag.CURSE)
+                or cast("Room", old_room).room_flags & RoomFlag.NO_RECALL  # Room: old_room is the room whose items the get_item_list call above read (it raises AttributeError for None)
             )
         ):
             ch.send("Something prevents you from leaving...\n")
             return
         location = None
         if (
-            cast("int", portal.value[2]) & merc.GATE_RANDOM  # a portal (item type tested above): value[2] is its gate flags, a number
+            cast("int", portal.value[2]) & GateFlag.RANDOM  # a portal (item type tested above): value[2] is its gate flags, a number
             or portal.value[3] == -1
         ):
             location = handler_room.get_random_room(ch)
             portal.value[3] = location.vnum  # for record keeping :)
-        elif cast("int", portal.value[2]) & merc.GATE_BUGGY and (  # a portal (item type tested above): value[2] is its gate flags, a number
+        elif cast("int", portal.value[2]) & GateFlag.BUGGY and (  # a portal (item type tested above): value[2] is its gate flags, a number
             game_utils.number_percent() < 5
         ):
             location = handler_room.get_random_room(ch)
@@ -79,14 +80,14 @@ def do_enter(ctx: api.CommandCtx) -> None:
             return
         if (
             ch.is_npc()
-            and ch.act & merc.ACT_AGGRESSIVE
-            and location.room_flags & merc.ROOM_LAW
+            and ch.act & ActFlag.AGGRESSIVE
+            and location.room_flags & RoomFlag.LAW
         ):
             ch.send("Something prevents you from leaving...\n")
             return
         handler_game.act("$n steps into $p.", ch, portal, None, merc.TO_ROOM)
 
-        if cast("int", portal.value[2]) & merc.GATE_NORMAL_EXIT:  # a portal (item type tested above): value[2] is its gate flags, a number
+        if cast("int", portal.value[2]) & GateFlag.NORMAL_EXIT:  # a portal (item type tested above): value[2] is its gate flags, a number
             handler_game.act("You enter $p.", ch, portal, None, merc.TO_CHAR)
         else:
             handler_game.act(
@@ -98,11 +99,11 @@ def do_enter(ctx: api.CommandCtx) -> None:
             )
         cast("Room", ch.in_room).get(ch)  # Room: get_item_list above read ch.in_room (it raises AttributeError for None), and ch has not moved
         location.put(ch)
-        if cast("int", portal.value[2]) & merc.GATE_GOWITH:  # a portal (item type tested above): value[2] is its gate flags, a number
+        if cast("int", portal.value[2]) & GateFlag.GOWITH:  # a portal (item type tested above): value[2] is its gate flags, a number
             # take the gate along (stock obj_from_room, obj_to_room)
             cast("Room", old_room).get(portal)  # Room: old_room is the room whose items the get_item_list call above read (it raises AttributeError for None)
             location.put(portal)
-        if cast("int", portal.value[2]) & merc.GATE_NORMAL_EXIT:  # a portal (item type tested above): value[2] is its gate flags, a number
+        if cast("int", portal.value[2]) & GateFlag.NORMAL_EXIT:  # a portal (item type tested above): value[2] is its gate flags, a number
             handler_game.act("$n has arrived.", ch, portal, None, merc.TO_ROOM)
         else:
             handler_game.act(
@@ -127,13 +128,13 @@ def do_enter(ctx: api.CommandCtx) -> None:
                 continue
             if (
                 fch.master == ch.instance_id
-                and fch.affected_by & merc.AFF_CHARM
+                and fch.affected_by & AffectFlag.CHARM
                 and fch.position < merc.POS_STANDING
             ):
                 fch.do_stand("")
             if fch.master == ch.instance_id and fch.position == merc.POS_STANDING:
-                if cast("Room", ch.in_room).room_flags & merc.ROOM_LAW and (  # Room: location.put(ch) above put ch in location
-                    state_checks.IS_NPC(fch) and fch.act & merc.ACT_AGGRESSIVE
+                if cast("Room", ch.in_room).room_flags & RoomFlag.LAW and (  # Room: location.put(ch) above put ch in location
+                    state_checks.IS_NPC(fch) and fch.act & ActFlag.AGGRESSIVE
                 ):
                     handler_game.act(
                         "You can't bring $N into the city.", ch, None, fch, merc.TO_CHAR

@@ -22,6 +22,7 @@ from rom24 import ban
 from rom24 import music
 from rom24 import notes
 from rom24 import stock_rng
+from rom24.flags import ActFlag, ExitFlag, RoomFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -202,9 +203,9 @@ def fix_exits() -> None:
 
     for vnum, template in instance.room_templates.items():
         if not any(leads_to(pexit) for pexit in template.exit):
-            template.room_flags |= merc.ROOM_NO_MOB
+            template.room_flags |= RoomFlag.NO_MOB
             for room_id in instance.instances_by_room.get(vnum, ()):
-                instance.rooms[room_id].room_flags |= merc.ROOM_NO_MOB
+                instance.rooms[room_id].room_flags |= RoomFlag.NO_MOB
 
     for vnum, template in instance.room_templates.items():
         for door, pexit in enumerate(template.exit):
@@ -241,7 +242,7 @@ def area_update() -> None:
         ) or area.age >= 31:
             reset_area(area)
             handler_game.wiznet(
-                "%s has just been reset." % area.name, None, None, merc.WIZ_RESETS, 0, 0
+                "%s has just been reset." % area.name, None, None, WizFlag.RESETS, 0, 0
             )
 
             area.age = game_utils.number_range(0, 3)
@@ -308,8 +309,8 @@ def m_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[boo
     if roomInstance.vnum - 1 in instance.room_templates.keys():
         prevRoomInstance_id = instance.instances_by_room[roomInstance.vnum - 1][0]
         prevRoomInstance = cast("Room", instance.global_instances[prevRoomInstance_id])  # instances_by_room holds room ids
-        if prevRoomInstance.room_flags & merc.ROOM_PET_SHOP:
-            npc.act |= merc.ACT_PET
+        if prevRoomInstance.room_flags & RoomFlag.PET_SHOP:
+            npc.act |= ActFlag.PET
 
     # set area */
     npc.zone = roomInstance.area
@@ -495,14 +496,14 @@ def d_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[boo
         return last, level, npc
 
     if pReset.arg3 == 0:
-        pexit.exit_info &= ~merc.EX_CLOSED
-        pexit.exit_info &= ~merc.EX_LOCKED
+        pexit.exit_info &= ~ExitFlag.CLOSED
+        pexit.exit_info &= ~ExitFlag.LOCKED
     elif pReset.arg3 == 1:
-        pexit.exit_info |= merc.EX_CLOSED
-        pexit.exit_info &= ~merc.EX_LOCKED
+        pexit.exit_info |= ExitFlag.CLOSED
+        pexit.exit_info &= ~ExitFlag.LOCKED
     elif pReset.arg3 == 2:
-        pexit.exit_info |= merc.EX_CLOSED
-        pexit.exit_info |= merc.EX_LOCKED
+        pexit.exit_info |= ExitFlag.CLOSED
+        pexit.exit_info |= ExitFlag.LOCKED
     last = True
     return last, level, npc
 

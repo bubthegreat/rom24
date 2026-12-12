@@ -14,6 +14,7 @@ from rom24 import handler_game
 from rom24 import instance
 from rom24 import nanny
 from rom24.miniboa import terminal
+from rom24.flags import WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -41,8 +42,8 @@ def do_restore(ctx: api.CommandCtx) -> None:
             "$N restored room %d." % cast("Room", ch.in_room).vnum,  # Room: the people loop above read ch.in_room, which raises AttributeError for None
             ch,
             None,
-            merc.WIZ_RESTORE,
-            merc.WIZ_SECURE,
+            WizFlag.RESTORE,
+            WizFlag.SECURE,
             ch.trust,
         )
         ch.send("Room restored.\n")
@@ -87,7 +88,7 @@ def do_restore(ctx: api.CommandCtx) -> None:
     handler_game.act("$n has restored you.", ch, None, victim, merc.TO_VICT)
     # Stock act_wiz.c 2835-2836: the short description as typed.
     buf = "$N restored %s" % terminal.as_typed(victim.short_descr if victim.is_npc() else victim.name)
-    handler_game.wiznet(buf, ch, None, merc.WIZ_RESTORE, merc.WIZ_SECURE, ch.trust)
+    handler_game.wiznet(buf, ch, None, WizFlag.RESTORE, WizFlag.SECURE, ch.trust)
     ch.send("Ok.\n")
     return
 

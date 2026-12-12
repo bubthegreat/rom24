@@ -13,6 +13,7 @@ from rom24 import interp
 from rom24 import api
 from rom24 import fight
 from rom24 import instance
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
@@ -93,7 +94,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
 
             fight.check_killer(ch, victim)
 
-        if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
+        if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
             ch.send("You can't do that on your own follower.\n")
             return
         vo = victim
@@ -144,7 +145,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
             if fight.is_safe_spell(ch, cast("Living", victim), False) and victim != ch:  # Living: target is TARGET_CHAR only when victim was found above
                 ch.send("Not on that target.\n")
                 return
-            if ch.is_affected(merc.AFF_CHARM) and ch.master == cast("Living", victim).instance_id:  # Living: target is TARGET_CHAR only when victim was found above
+            if ch.is_affected(AffectFlag.CHARM) and ch.master == cast("Living", victim).instance_id:  # Living: target is TARGET_CHAR only when victim was found above
                 ch.send("You can't do that on your own follower.\n")
                 return
             if not ch.is_npc():

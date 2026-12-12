@@ -6,6 +6,7 @@ Non-spell skills store ``spell_fun == magic.spell_null`` (a real function, never
 "You must learn the full group." The fix compares against ``magic.spell_null``.
 """
 import pytest
+from rom24.flags import ActFlag
 
 
 def _find_gainable_skill(guild_name):
@@ -41,7 +42,7 @@ def test_do_gain_grants_skill(booted_world, command):
     room_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
     room = instance.global_instances[room_id]
     trainer = object_creator.create_mobile(next(iter(instance.npc_templates.values())))
-    trainer.act |= merc.ACT_GAIN
+    trainer.act |= ActFlag.GAIN
     room.put(trainer)
     room.put(pc)
 

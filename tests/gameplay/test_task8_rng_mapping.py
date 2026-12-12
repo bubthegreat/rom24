@@ -24,6 +24,7 @@ import pytest
 
 from helpers import _room, make_pc, pin_bits, pin_range, spawn_mob
 from rom24 import fight, game_utils, instance, merc, special
+from rom24.flags import AffectFlag
 
 
 MOB_VNUM = 3068
@@ -183,12 +184,12 @@ def test_spell_calm_ignores_idle_bystanders_level(monkeypatch, booted_world):
             "idle, high-level bystanders must not inflate mlevel and block "
             "the calm"
         )
-        assert fighter_a.is_affected(merc.AFF_CALM)
+        assert fighter_a.is_affected(AffectFlag.CALM)
         for bystander in bystanders:
             # unaffected by the chance roll either way: the *effect* loop
             # (unlike the chance loop) always applies to every occupant,
             # matching stock -- this is not what Round 2 changed.
-            assert bystander.is_affected(merc.AFF_CALM)
+            assert bystander.is_affected(AffectFlag.CALM)
     finally:
         fight.stop_fighting(fighter_a, True)
         fight.stop_fighting(fighter_b, True)

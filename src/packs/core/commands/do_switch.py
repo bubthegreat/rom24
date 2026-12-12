@@ -11,6 +11,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24.miniboa import terminal
+from rom24.flags import WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -58,8 +59,8 @@ def do_switch(ctx: api.CommandCtx) -> None:
         "$N switches into %s" % terminal.as_typed(victim.short_descr),
         ch,
         None,
-        merc.WIZ_SWITCHES,
-        merc.WIZ_SECURE,
+        WizFlag.SWITCHES,
+        WizFlag.SECURE,
         ch.trust,
     )
 

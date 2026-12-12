@@ -7,6 +7,7 @@ logger = logging.getLogger(__name__)
 from rom24 import api
 from rom24 import merc
 from rom24 import interp
+from rom24.flags import PlrFlag
 
 
 def do_omni(ctx: api.CommandCtx) -> None:
@@ -16,12 +17,12 @@ def do_omni(ctx: api.CommandCtx) -> None:
     # `if (IS_NPC(ch)) return;`), a mob (a switched immortal) does nothing.
     if ch.is_npc():
         return
-    if ch.act & merc.PLR_OMNI:
+    if ch.act & PlrFlag.OMNI:
         ch.send("Omnimode removed\n")
-        ch.act &= ~merc.PLR_OMNI
+        ch.act &= ~PlrFlag.OMNI
     else:
         ch.send("Omnimode enabled.\n")
-        ch.act |= merc.PLR_OMNI
+        ch.act |= PlrFlag.OMNI
 
 
 api.register("omni", do_omni, pos=merc.POS_DEAD, level=merc.IM, log=merc.LOG_NORMAL, show=1)

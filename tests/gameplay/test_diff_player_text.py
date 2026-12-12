@@ -11,6 +11,7 @@ from rom24.miniboa import terminal
 
 from tests.gameplay.helpers import make_pc, spawn_mob
 from tests.gameplay.wire import on_the_wire
+from rom24.flags import CommFlag
 
 TEXT = "a ]]b[[ c"
 RABBIT = 3709  # school.are "the rabbit"
@@ -35,7 +36,7 @@ def test_the_battle_prompt_names_a_strung_mob_as_typed(booted_world, monkeypatch
     mob.short_descr = TEXT
     with on_the_wire(monkeypatch, pc, first_fileno=81) as (d,):
         pc.prompt = "<P> "
-        pc.comm |= merc.COMM_PROMPT
+        pc.comm |= CommFlag.PROMPT
         try:
             pc.fighting = mob
             pc.position = merc.POS_FIGHTING
@@ -57,7 +58,7 @@ def test_colour_codes_on_the_battle_prompt_is_left_as_it_is(booted_world, monkey
     mob.short_descr = TEXT
     with on_the_wire(monkeypatch, pc, first_fileno=81) as (d,):
         pc.prompt = "<P> "
-        pc.comm |= merc.COMM_PROMPT
+        pc.comm |= CommFlag.PROMPT
         try:
             pc.fighting = mob
             pc.position = merc.POS_FIGHTING

@@ -6,6 +6,7 @@ teleporting through it.
 """
 from helpers import make_pc, spawn_mob, run, _room
 from rom24 import game_utils, merc, settings
+from rom24.flags import ExitFlag, RoomFlag
 
 
 def test_move_changes_room(booted_world):
@@ -21,14 +22,14 @@ def test_closed_door_blocks_movement(booted_world):
     pc = make_pc(name="Doortester", room_vnum=3001)
     room = pc.in_room
     pexit = room.exit[merc.DIR_SOUTH]
-    pexit.exit_info |= merc.EX_CLOSED
+    pexit.exit_info |= ExitFlag.CLOSED
     try:
         before = pc.in_room.instance_id
         out = run(pc, "south")
         assert pc.in_room.instance_id == before, "moved through a closed door"
         assert "closed" in out.lower(), "no 'closed' message: %r" % out
     finally:
-        pexit.exit_info &= ~merc.EX_CLOSED
+        pexit.exit_info &= ~ExitFlag.CLOSED
 
 
 def test_flee_moves_pc_stops_fighting_and_loses_exp(booted_world, discord, monkeypatch, tmp_path):
@@ -146,7 +147,7 @@ def test_violate_enters_a_private_room_with_custom_bamfout_and_bamfin(
     witness_old = make_pc(name="Violatewitold", room_vnum=3001)
     target_room = _room(3005)
     witness_new = make_pc(name="Violatewitnew", room_vnum=3005)
-    target_room.room_flags |= merc.ROOM_IMP_ONLY  # always private, any headcount
+    target_room.room_flags |= RoomFlag.IMP_ONLY  # always private, any headcount
     try:
         out = run(imm, "violate 3005")
 
@@ -163,7 +164,7 @@ def test_violate_enters_a_private_room_with_custom_bamfout_and_bamfin(
         )
         assert "swirling mist" not in new_out
     finally:
-        target_room.room_flags &= ~merc.ROOM_IMP_ONLY
+        target_room.room_flags &= ~RoomFlag.IMP_ONLY
 
 
 def test_violate_refuses_a_room_that_is_not_private(booted_world, discord):

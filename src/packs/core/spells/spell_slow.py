@@ -9,6 +9,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
+from rom24.flags import AffectFlag, ImmFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -33,7 +34,7 @@ def spell_slow(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
-    if state_checks.is_affected(victim, sn) or victim.is_affected(merc.AFF_SLOW):
+    if state_checks.is_affected(victim, sn) or victim.is_affected(AffectFlag.SLOW):
         if victim == ch:
             ch.send("You can't move any slower!\n")
         else:
@@ -42,13 +43,13 @@ def spell_slow(ctx: api.SpellCtx) -> None:
             )
         return
 
-    if handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.imm_flags & merc.IMM_MAGIC:
+    if handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.imm_flags & ImmFlag.MAGIC:
         if victim != ch:
             ch.send("Nothing seemed to happen.\n")
         victim.send("You feel momentarily lethargic.\n")
         return
 
-    if victim.is_affected(merc.AFF_HASTE):
+    if victim.is_affected(AffectFlag.HASTE):
         if not handler_magic.check_dispel(level, victim, "haste"):
             if victim != ch:
                 ch.send("Spell failed.\n")
@@ -64,7 +65,7 @@ def spell_slow(ctx: api.SpellCtx) -> None:
     af.duration = game_utils.c_div(level, 2)
     af.location = merc.APPLY_DEX
     af.modifier = -1 - (level >= 18) - (level >= 25) - (level >= 32)
-    af.bitvector = merc.AFF_SLOW
+    af.bitvector = AffectFlag.SLOW
     victim.affect_add(af)
     victim.send("You feel yourself slowing d o w n...\n")
     handler_game.act(

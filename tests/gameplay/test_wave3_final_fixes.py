@@ -10,6 +10,7 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import instance, merc, settings
+from rom24.flags import ActFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 CITYGUARD = 3068
@@ -64,7 +65,7 @@ def omni_room(booted_world):
     imm = make_pc(name="Omniimm", room_vnum=ROOM, level=60)
     gainer = spawn_mob(CITYGUARD, room)
     gainer.name = "zzgainer"
-    gainer.act |= merc.ACT_GAIN  # a gain guildmaster
+    gainer.act |= ActFlag.GAIN  # a gain guildmaster
     guard = spawn_mob(CITYGUARD, room)
     sword = spawn_item(3022, room)
     yield room, imm, gainer, guard, sword
@@ -97,7 +98,7 @@ def test_omni_in_a_switched_mob_leaves_its_act_bits_alone(omni_room, discord):
     assert run(imm, "switch zzgainer") == "Ok.\n"
     try:
         assert _as_mob(imm, gainer, "omni") == ""
-        assert gainer.act & merc.ACT_GAIN
+        assert gainer.act & ActFlag.GAIN
         assert discord.drain() == []
     finally:
         _as_mob(imm, gainer, "return")
@@ -133,7 +134,7 @@ def test_list_shows_the_omni_vnum_to_a_player_only(booted_world, discord):
     torch = spawn_item(3030, keeper)
     gainer = spawn_mob(CITYGUARD, room)
     gainer.name = "zzgainer"
-    gainer.act |= merc.ACT_GAIN  # a gain guildmaster
+    gainer.act |= ActFlag.GAIN  # a gain guildmaster
 
     def torch_line(out):
         return [line for line in out.splitlines() if "torch" in line.lower()][0]

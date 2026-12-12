@@ -14,6 +14,7 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import const, fight, game_utils, handler_game, instance, merc, shop_utils
+from rom24.flags import AffectFlag, PlrFlag
 
 ROOM = 3008  # The Defunct Reception: lit, not safe
 SHOP = 3010  # The General Store: the grocer
@@ -928,7 +929,7 @@ def test_find_keeper_will_not_trade_with_the_unseen(discord, booted_world):
     """act_obj.c 2368-2372: `if (!can_see(keeper, ch))` the keeper says
     "I don't trade with folks I can't see."."""
     pc = make_pc(name="Aounseen", room_vnum=SHOP, level=10)
-    pc.affected_by |= merc.AFF_INVISIBLE
+    pc.affected_by |= AffectFlag.INVISIBLE
     try:
         out = run(pc, "list")
 
@@ -939,7 +940,7 @@ def test_find_keeper_will_not_trade_with_the_unseen(discord, booted_world):
         _gone(pc)
 
 
-@pytest.mark.parametrize("flag", [merc.PLR_KILLER, merc.PLR_THIEF])
+@pytest.mark.parametrize("flag", [PlrFlag.KILLER, PlrFlag.THIEF])
 def test_find_keeper_serves_killers_and_thieves(discord, booted_world, flag):
     """act_obj.c 2331-2349: stock's KILLER and THIEF refusals are inside a
     comment, so a keeper serves them."""

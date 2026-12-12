@@ -29,6 +29,7 @@ from rom24 import merc
 from rom24.miniboa import terminal
 from rom24 import state_checks
 from rom24 import item_flags
+from rom24.flags import AffectFlag, PlrFlag
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence
@@ -823,7 +824,8 @@ class Items(
             elif k == "_value":
                 # Saved as "value", with a weapon's value[4] read from its
                 # flags (ItemValue).
-                tmp_dict["value"] = list(self.value)
+                # Flags in it (a portal's, a container's) are plain numbers.
+                tmp_dict["value"] = [int(v) if isinstance(v, int) else v for v in self.value]
             else:
                 tmp_dict[k] = v
 
@@ -1361,13 +1363,13 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
         # Money's value[0] and value[1] are its silver and gold (numbers).
         ch.silver += cast(int, item.value[0])
         ch.gold += cast(int, item.value[1])
-        if ch.act & merc.PLR_AUTOSPLIT:
+        if ch.act & PlrFlag.AUTOSPLIT:
             # AUTOSPLIT code
             members = len(
                 [
                     gch
                     for gch in ch.in_room.people[:]  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError, as before: stock get_obj (act_obj.c 167) walks the NULL in_room's people
-                    if not instance.characters[gch].is_affected(merc.AFF_CHARM)
+                    if not instance.characters[gch].is_affected(AffectFlag.CHARM)
                     and instance.characters[gch].is_same_group(ch)
                 ]
             )
@@ -1644,11 +1646,11 @@ def format_item_to_char(item: Items, ch: Living, fShort: bool) -> str:
     # Stock act_info.c format_obj_to_char 98-103: IS_OBJ_STAT(obj, ITEM_EVIL
     # / ITEM_BLESS / ITEM_MAGIC). The extra flags live on item.flags; there
     # is no item.evil, so these lines raised AttributeError.
-    if ch.is_affected(merc.AFF_DETECT_EVIL) and item.flags.evil:
+    if ch.is_affected(AffectFlag.DETECT_EVIL) and item.flags.evil:
         buf += "(Red Aura) "
-    if ch.is_affected(merc.AFF_DETECT_GOOD) and item.flags.bless:
+    if ch.is_affected(AffectFlag.DETECT_GOOD) and item.flags.bless:
         buf += "(Blue Aura) "
-    if ch.is_affected(merc.AFF_DETECT_MAGIC) and item.flags.magic:
+    if ch.is_affected(AffectFlag.DETECT_MAGIC) and item.flags.magic:
         buf += "(Magical) "
     if item.flags.glow:
         buf += "(Glowing) "
@@ -1664,7 +1666,7 @@ def format_item_to_char(item: Items, ch: Living, fShort: bool) -> str:
         if item.description:
             buf += terminal.as_typed(item.description)
     # PLR_OMNI is ACT_GAIN's bit: a player's only.
-    if not ch.is_npc() and ch.act & merc.PLR_OMNI:
+    if not ch.is_npc() and ch.act & PlrFlag.OMNI:
         buf += "(%d)" % item.instance_id
     return buf
 

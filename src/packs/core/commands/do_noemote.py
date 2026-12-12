@@ -9,6 +9,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
+from rom24.flags import CommFlag, WizFlag
 
 
 def do_noemote(ctx: api.CommandCtx) -> None:
@@ -25,28 +26,28 @@ def do_noemote(ctx: api.CommandCtx) -> None:
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    if victim.comm & merc.COMM_NOEMOTE:
-        victim.comm &= ~merc.COMM_NOEMOTE
+    if victim.comm & CommFlag.NOEMOTE:
+        victim.comm &= ~CommFlag.NOEMOTE
         victim.send("You can emote again.\n")
         ch.send("NOEMOTE removed.\n")
         handler_game.wiznet(
             "$N restores emotes to %s." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     else:
-        victim.comm |= merc.COMM_NOEMOTE
+        victim.comm |= CommFlag.NOEMOTE
         victim.send("You can't emote!\n")
         ch.send("NOEMOTE set.\n")
         handler_game.wiznet(
             "$N revokes %s's emotes." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     return

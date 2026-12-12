@@ -16,6 +16,7 @@ Items 2-3: fight.death_cry (stock fight.c:1552).
 """
 from helpers import _room, make_pc, pin_bits, run, spawn_mob
 from rom24 import fight, handler_game, handler_magic, instance, merc
+from rom24.flags import AffectFlag, PartFlag
 
 CITYGUARD = 3068
 
@@ -40,7 +41,7 @@ def test_plague_carrier_walks_in_and_infects_a_bystander(
             duration=10,
             location=merc.APPLY_STR,
             modifier=-5,
-            bitvector=merc.AFF_PLAGUE,
+            bitvector=AffectFlag.PLAGUE,
         )
     )
     host.move = 100
@@ -83,7 +84,7 @@ def _death_cry(monkeypatch, victim, bits):
 
 def test_death_cry_case_one_mob_falls_through_to_guts(monkeypatch, booted_world):
     mob = spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_LIMBO), level=10)
-    assert mob.parts & merc.PART_GUTS
+    assert mob.parts & PartFlag.GUTS
     left = []
     try:
         out, left = _death_cry(monkeypatch, mob, 1)
@@ -111,7 +112,7 @@ def test_death_cry_case_one_player_splatters_blood(monkeypatch, booted_world):
 def test_death_cry_puts_a_non_food_part_in_the_room(monkeypatch, booted_world):
     """Case 3: the severed head (OBJ_VNUM_SEVERED_HEAD) is ITEM_TRASH."""
     mob = spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_LIMBO), level=10)
-    assert mob.parts & merc.PART_HEAD
+    assert mob.parts & PartFlag.HEAD
     left = []
     try:
         out, left = _death_cry(monkeypatch, mob, 3)

@@ -9,6 +9,7 @@ from rom24 import interp
 from rom24 import api
 from rom24 import game_utils
 from rom24 import settings
+from rom24.flags import PlrFlag
 
 
 def do_log(ctx: api.CommandCtx) -> None:
@@ -37,11 +38,11 @@ def do_log(ctx: api.CommandCtx) -> None:
         ch.send("Not on NPC's.\n")
         return
     # No level check, gods can log anyone.
-    if victim.act & merc.PLR_LOG:
-        victim.act &= ~merc.PLR_LOG
+    if victim.act & PlrFlag.LOG:
+        victim.act &= ~PlrFlag.LOG
         ch.send("LOG removed.\n")
     else:
-        victim.act |= merc.PLR_LOG
+        victim.act |= PlrFlag.LOG
         ch.send("LOG set.\n")
     return
 

@@ -15,6 +15,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import instance
+from rom24.flags import ActFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -30,7 +31,7 @@ def do_gain(ctx: api.CommandCtx) -> None:
     trainer = None
     for t_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_gain (skills.c 55) walks the NULL in_room's people
         t = instance.characters[t_id]
-        if t.is_npc() and t.act & merc.ACT_GAIN:
+        if t.is_npc() and t.act & ActFlag.GAIN:
             trainer = t
             break
     if not trainer or not ch.can_see(trainer):

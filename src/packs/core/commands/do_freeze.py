@@ -11,6 +11,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24.flags import PlrFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -33,28 +34,28 @@ def do_freeze(ctx: api.CommandCtx) -> None:
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    if victim.act & merc.PLR_FREEZE:
-        victim.act &= ~merc.PLR_FREEZE
+    if victim.act & PlrFlag.FREEZE:
+        victim.act &= ~PlrFlag.FREEZE
         victim.send("You can play again.\n")
         ch.send("FREEZE removed.\n")
         handler_game.wiznet(
             "$N thaws %s." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     else:
-        victim.act |= merc.PLR_FREEZE
+        victim.act |= PlrFlag.FREEZE
         victim.send("You can't do ANYthing!\n")
         ch.send("FREEZE set.\n")
         handler_game.wiznet(
             "$N puts %s in the deep freeze." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
 

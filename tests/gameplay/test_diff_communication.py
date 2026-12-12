@@ -27,6 +27,7 @@ from rom24.miniboa import terminal
 
 from tests.gameplay.helpers import make_pc
 from tests.gameplay.wire import on_the_wire
+from rom24.flags import CommFlag
 
 
 @pytest.fixture
@@ -145,15 +146,14 @@ def test_a_kept_tell_replays_as_typed(talker_and_hearer):
     """act_comm.c do_tell 886-888: a tell to an AFK player is kept with
     sprintf("%s tells you '%s'") and add_buf; do_replay (act_comm.c
     250-266) pages it out later. do_reply 958-960 keeps one the same way."""
-    from rom24 import merc
 
     talker, d_talker, hearer, d_hearer = talker_and_hearer
-    hearer.comm |= merc.COMM_AFK
+    hearer.comm |= CommFlag.AFK
     talker.interpret("tell wirehearer %s" % DOUBLED)
     hearer.reply = talker
     talker.reply = hearer
     talker.interpret("reply %s" % DOUBLED)
-    hearer.comm &= ~merc.COMM_AFK
+    hearer.comm &= ~CommFlag.AFK
     hearer.lines = 0
     d_hearer.send_buffer = ""
     hearer.interpret("replay")

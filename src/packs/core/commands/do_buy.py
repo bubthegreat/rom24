@@ -15,6 +15,7 @@ from rom24 import api
 from rom24 import object_creator
 from rom24 import shop_utils
 from rom24 import instance
+from rom24.flags import ActFlag, AffectFlag, CommFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -29,7 +30,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
     if not argument:
         ch.send("Buy what?\n")
         return
-    if ch.in_room.room_flags & merc.ROOM_PET_SHOP:  # ty: ignore[missing-union-attribute] a buyer in no room raises AttributeError here, as before: stock do_buy (act_obj.c 2513) reads the NULL in_room's room_flags
+    if ch.in_room.room_flags & RoomFlag.PET_SHOP:  # ty: ignore[missing-union-attribute] a buyer in no room raises AttributeError here, as before: stock do_buy (act_obj.c 2513) reads the NULL in_room's room_flags
         # Stock act_obj.c do_buy 2521: smash_tilde(argument), so a "~" in
         # the pet's new name becomes "-".
         argument = game_utils.smash_tilde(argument)
@@ -55,7 +56,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
         finally:
             ch.environment = old_environment
 
-        if not pet or not pet.act & merc.ACT_PET:
+        if not pet or not pet.act & ActFlag.PET:
             ch.send("Sorry, you can't buy that here.\n")
             return
         if ch.pet:
@@ -78,9 +79,9 @@ def do_buy(ctx: api.CommandCtx) -> None:
                 cast("Pc", ch).check_improve("haggle", True, 4)  # Pc: is_pc above (see Living.is_npc)
         ch.deduct_cost(cost)
         pet = object_creator.create_mobile(instance.npc_templates[cast("Npc", pet).vnum])  # Npc: only a mob holds ACT_PET (tested above; bit I is no plr flag)
-        pet.act |= merc.ACT_PET
-        pet.affected_by |= merc.AFF_CHARM
-        pet.comm |= merc.COMM_NOTELL | merc.COMM_NOSHOUT | merc.COMM_NOCHANNELS
+        pet.act |= ActFlag.PET
+        pet.affected_by |= AffectFlag.CHARM
+        pet.comm |= CommFlag.NOTELL | CommFlag.NOSHOUT | CommFlag.NOCHANNELS
 
         argument, arg = game_utils.read_word(argument)
         if arg:

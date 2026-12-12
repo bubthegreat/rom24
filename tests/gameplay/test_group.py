@@ -14,6 +14,7 @@ import tempfile
 
 from helpers import make_pc, spawn_mob, run
 from rom24 import merc, fight, handler_ch, handler_pc, settings
+from rom24.flags import AffectFlag
 
 
 def test_follow_then_group_lists_both(booted_world):
@@ -100,7 +101,7 @@ def test_order_charmed_mob_speaks(booted_world):
     mob = spawn_mob(3068, owner.in_room, level=1)  # "cityguard guard"
     mob.name = "taskocharmling cityguard guard"  # unique keyword, avoids room-wide collisions
     handler_ch.add_follower(mob, owner)
-    mob.affected_by |= merc.AFF_CHARM
+    mob.affected_by |= AffectFlag.CHARM
 
     out = run(owner, "order taskocharmling say hi")
     assert "says" in out.lower() and "hi" in out.lower(), out
@@ -150,7 +151,7 @@ def test_charmed_pet_survives_master_extract(booted_world):
     room = owner.in_room
     mob = spawn_mob(3068, room, level=1)
     handler_ch.add_follower(mob, owner)
-    mob.affected_by |= merc.AFF_CHARM
+    mob.affected_by |= AffectFlag.CHARM
     assert mob.master == owner.instance_id
 
     owner.extract(True)

@@ -35,6 +35,7 @@ from rom24 import (
     special,
     update,
 )
+from rom24.flags import ActFlag, AffectFlag
 
 VOID = 1  # The Void (Limbo area): no exits, no objects, city sector
 LIMBO = merc.ROOM_VNUM_LIMBO  # 2, Limbo: one exit up, no objects
@@ -118,8 +119,8 @@ def test_mobile_update_rolls_for_scavenging_only_when_the_floor_has_objects(
     assert room.items == ()
     mob = spawn_mob(CITYGUARD, room)
     mob.spec_fun = None
-    mob.act |= merc.ACT_SCAVENGER
-    mob.act &= ~merc.ACT_SENTINEL
+    mob.act |= ActFlag.SCAVENGER
+    mob.act &= ~ActFlag.SENTINEL
     draws = []
     pin_bits(monkeypatch, lambda n: draws.append(n) or 1)
     _awake_area(monkeypatch, room)
@@ -144,7 +145,7 @@ def test_mobile_update_scavenger_takes_the_first_most_valuable_object(
     watcher = make_pc(name="Auditupdscav", room_vnum=VOID)
     mob = spawn_mob(CITYGUARD, room)
     mob.spec_fun = None
-    mob.act |= merc.ACT_SCAVENGER | merc.ACT_SENTINEL
+    mob.act |= ActFlag.SCAVENGER | ActFlag.SENTINEL
     older = spawn_item(BREAD, room)
     newer = spawn_item(BREAD, room)
     heavy = spawn_item(BREAD, room)
@@ -187,7 +188,7 @@ def test_mobile_update_wanders_through_an_open_exit(
     room = _room(start)
     mob = spawn_mob(CITYGUARD, room)
     mob.spec_fun = None
-    mob.act &= ~(merc.ACT_SENTINEL | merc.ACT_SCAVENGER | merc.ACT_STAY_AREA | merc.ACT_OUTDOORS | merc.ACT_INDOORS)
+    mob.act &= ~(ActFlag.SENTINEL | ActFlag.SCAVENGER | ActFlag.STAY_AREA | ActFlag.OUTDOORS | ActFlag.INDOORS)
     draws = []
     pin_bits(monkeypatch, lambda n: draws.append(n) or {3: 0, 5: door}[n])
     _awake_area(monkeypatch, room)
@@ -419,7 +420,7 @@ def test_a_mob_killed_by_its_own_poison_tick_leaves_cleanly(booted_world, monkey
     room = _room(VOID)
     mob = spawn_mob(CITYGUARD, room, level=10)
     mob.affect_add(
-        _af(type="poison", level=20, bitvector=merc.AFF_POISON, location=merc.APPLY_STR, modifier=-1)
+        _af(type="poison", level=20, bitvector=AffectFlag.POISON, location=merc.APPLY_STR, modifier=-1)
     )
     mob.position, mob.hit = merc.POS_MORTAL, -9
     monkeypatch.setattr(update, "save_number", 5)
@@ -614,8 +615,8 @@ def test_aggr_update_walks_char_list_newest_first(booted_world, monkeypatch, dis
     mob_old = spawn_mob(CITYGUARD, _room(VOID), level=10)
     mob_new = spawn_mob(CITYGUARD, _room(LIMBO), level=10)
     for mob in (mob_old, mob_new):
-        mob.act |= merc.ACT_AGGRESSIVE
-        mob.act &= ~merc.ACT_WIMPY
+        mob.act |= ActFlag.AGGRESSIVE
+        mob.act &= ~ActFlag.WIMPY
     attacks = []
     monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: attacks.append((ch, victim)))
     monkeypatch.setattr(game_utils, "number_range", lambda a, b: b)

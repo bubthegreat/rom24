@@ -12,6 +12,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24.miniboa import terminal
+from rom24.flags import CommFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -37,8 +38,8 @@ def do_snoop(ctx: api.CommandCtx) -> None:
             "$N stops being such a snoop.",
             ch,
             None,
-            merc.WIZ_SNOOPS,
-            merc.WIZ_SECURE,
+            WizFlag.SNOOPS,
+            WizFlag.SECURE,
             ch.trust,
         )
         for d in merc.descriptor_list:
@@ -56,7 +57,7 @@ def do_snoop(ctx: api.CommandCtx) -> None:
     ):
         ch.send("That character is in a private room.\n")
         return
-    if victim.trust >= ch.trust or victim.comm & merc.COMM_SNOOP_PROOF:
+    if victim.trust >= ch.trust or victim.comm & CommFlag.SNOOP_PROOF:
         ch.send("You failed.\n")
         return
     if ch.desc:
@@ -71,7 +72,7 @@ def do_snoop(ctx: api.CommandCtx) -> None:
     buf = "$N starts snooping on %s" % terminal.as_typed(
         victim.short_descr if ch.is_npc() else victim.name
     )
-    handler_game.wiznet(buf, ch, None, merc.WIZ_SNOOPS, merc.WIZ_SECURE, ch.trust)
+    handler_game.wiznet(buf, ch, None, WizFlag.SNOOPS, WizFlag.SECURE, ch.trust)
     ch.send("Ok.\n")
     return
 

@@ -31,6 +31,7 @@ import pytest
 
 from rom24 import auth, ban, comm, const, handler_pc, instance, merc, nanny, settings, update
 from rom24.miniboa.telnet import TelnetClient
+from rom24.flags import PlrFlag
 
 
 class _FakeSock:
@@ -964,7 +965,7 @@ def test_race_pick_sets_no_autoexit(new_login, discord):
     try:
         _create_to(d, "Nlnoautoexit", "con_get_new_sex")
 
-        assert not d.character.act & merc.PLR_AUTOEXIT
+        assert not d.character.act & PlrFlag.AUTOEXIT
         assert discord.drain() == []
     finally:
         comm.close_socket(d)

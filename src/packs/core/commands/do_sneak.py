@@ -11,6 +11,7 @@ from rom24 import handler_game
 from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -22,7 +23,7 @@ def do_sneak(ctx: api.CommandCtx) -> None:
     ch.send("You attempt to move silently.\n")
     ch.affect_strip("sneak")
 
-    if ch.is_affected(merc.AFF_SNEAK):
+    if ch.is_affected(AffectFlag.SNEAK):
         return
 
     if game_utils.number_percent() < ch.get_skill("sneak"):
@@ -35,7 +36,7 @@ def do_sneak(ctx: api.CommandCtx) -> None:
         af.duration = ch.level
         af.location = merc.APPLY_NONE
         af.modifier = 0
-        af.bitvector = merc.AFF_SNEAK
+        af.bitvector = AffectFlag.SNEAK
         ch.affect_add(af)
     else:
         if ch.is_pc:

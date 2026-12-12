@@ -9,6 +9,7 @@ from rom24 import merc
 from rom24 import flags
 from rom24 import game_utils
 from rom24 import api
+from rom24.flags import ActFlag
 
 __author__ = "venom"
 
@@ -127,7 +128,7 @@ def do_flags(ctx: api.CommandCtx) -> None:
         # yet, so `flag char <player> plr + npc` would make a Pc read as an
         # NPC (merc.h 1217: PLR_IS_NPC "Don't EVER set"). The port refuses
         # it; the bit stays as it was (Living.is_npc's invariant).
-        if attr_name == "act" and entry == merc.ACT_IS_NPC:
+        if attr_name == "act" and entry == ActFlag.NPC:
             continue
 
         if marked & entry:

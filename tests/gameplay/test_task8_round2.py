@@ -19,6 +19,7 @@ the time; the port dropped a part on every death.
 """
 from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_mob
 from rom24 import fight, handler_game, handler_magic, instance, merc, update
+from rom24.flags import AffectFlag, PartFlag
 
 
 def _level_zero_plague():
@@ -29,7 +30,7 @@ def _level_zero_plague():
         duration=10,
         location=merc.APPLY_STR,
         modifier=-5,
-        bitvector=merc.AFF_PLAGUE,
+        bitvector=AffectFlag.PLAGUE,
     )
 
 
@@ -88,7 +89,7 @@ def test_level_zero_plague_spreads_on_char_update_without_crashing(
         update.char_update()
 
         assert discord.drain() == []
-        assert victim.is_affected(merc.AFF_PLAGUE)
+        assert victim.is_affected(AffectFlag.PLAGUE)
     finally:
         # Restore the real instance.characters first, so extract() removes
         # the two characters from it and not just from the stand-in dict.
@@ -118,7 +119,7 @@ def test_level_zero_npc_steals_coins_without_crashing(discord, booted_world):
 def test_death_cry_rolls_number_bits_four(monkeypatch, booted_world):
     room = _room(merc.ROOM_VNUM_LIMBO)
     corpse = spawn_mob(3068, room, level=10)  # cityguard: has PART_BRAINS
-    assert corpse.parts & merc.PART_BRAINS
+    assert corpse.parts & PartFlag.BRAINS
     observer = make_pc(name="Deathcrywitness11", room_vnum=merc.ROOM_VNUM_LIMBO)
     items_before = set(room.items)
     # number_bits(4) == 8 matches no case. Any inclusive draw returns its

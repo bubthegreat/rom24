@@ -23,6 +23,7 @@ import time as time_mod
 from helpers import make_pc, pin_range, spawn_mob
 
 from rom24 import comm, merc, fight, settings, handler_pc
+from rom24.flags import ActFlag
 
 
 def _pin_randint_low(monkeypatch):
@@ -128,9 +129,9 @@ def test_xp_compute_reduces_for_low_played_time(booted_world, monkeypatch):
     seasoned.logon = current - 216_000
 
     victim_fresh = spawn_mob(3068, fresh.in_room, level=20)
-    victim_fresh.act |= merc.ACT_NOALIGN
+    victim_fresh.act |= ActFlag.NOALIGN
     victim_seasoned = spawn_mob(3068, seasoned.in_room, level=20)
-    victim_seasoned.act |= merc.ACT_NOALIGN
+    victim_seasoned.act |= ActFlag.NOALIGN
 
     xp_fresh = fight.xp_compute(fresh, victim_fresh, 21)
     xp_seasoned = fight.xp_compute(seasoned, victim_seasoned, 21)

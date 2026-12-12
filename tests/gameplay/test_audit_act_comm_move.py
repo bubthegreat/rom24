@@ -36,7 +36,7 @@ from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _type,
     new_login,
 )
-from rom24.flags import ExitFlag
+from rom24.flags import ActFlag, AffectFlag, CommFlag, ContainerFlag, ExitFlag, GateFlag
 
 ROOM = 3008  # The Defunct Reception: lit, not safe, one exit (down)
 TEMPLE = 3001  # The Temple Of Mota: north leads to 3054
@@ -82,11 +82,11 @@ def _door(vnum, door):
 
 
 def _closed(pexit, locked=False):
-    pexit.exit_info |= merc.EX_CLOSED
+    pexit.exit_info |= ExitFlag.CLOSED
     if locked:
-        pexit.exit_info |= merc.EX_LOCKED
+        pexit.exit_info |= ExitFlag.LOCKED
     else:
-        pexit.exit_info &= ~merc.EX_LOCKED
+        pexit.exit_info &= ~ExitFlag.LOCKED
 
 
 # --- act_comm.c: channels --------------------------------------------------------
@@ -99,7 +99,7 @@ def test_channel_refusal_spells_priviliges_as_stock(discord, booted_world, comma
     channel in the port already used)."""
     pc = make_pc(name="Chanpriv" + command[:3], room_vnum=ROOM)
     try:
-        pc.comm |= merc.COMM_NOCHANNELS
+        pc.comm |= CommFlag.NOCHANNELS
         out = run(pc, "%s hello" % command)
         assert out == "The gods have revoked your channel priviliges.\n"
         assert discord.drain() == []
@@ -119,11 +119,11 @@ def test_tell_to_an_absent_player_buffers_a_capitalized_line(discord, booted_wor
     teller = make_pc(name="Telltell" + why[:2], room_vnum=ROOM)
     victim = make_pc(name="Tellvict" + why[:2], room_vnum=ROOM)
     try:
-        teller.affected_by |= merc.AFF_INVISIBLE
+        teller.affected_by |= AffectFlag.INVISIBLE
         if why == "linkdead":
             victim.desc = None
         else:
-            victim.comm |= merc.COMM_AFK
+            victim.comm |= CommFlag.AFK
         run(teller, "tell %s hello there" % victim.name)
         assert victim.buffer.string == "Someone tells you 'hello there'\n"
         assert discord.drain() == []
@@ -157,8 +157,8 @@ def test_reply_to_an_afk_player_buffers_a_capitalized_line(discord, booted_world
     second = make_pc(name="Replyafktwo", room_vnum=ROOM)
     try:
         run(first, "tell replyafktwo ping")
-        first.comm |= merc.COMM_AFK
-        second.affected_by |= merc.AFF_INVISIBLE
+        first.comm |= CommFlag.AFK
+        second.affected_by |= AffectFlag.INVISIBLE
         out = run(second, "reply pong")
         # $E is he_she[sex]; make_pc leaves sex 0, so "it".
         assert out == "It is AFK, but your tell will go through when it returns.\n"
@@ -326,7 +326,7 @@ def test_order_compares_the_raw_trust_fields(discord, booted_world):
     try:
         boss.trust = 0
         imm.trust = 0
-        imm.affected_by |= merc.AFF_CHARM
+        imm.affected_by |= AffectFlag.CHARM
         imm.master = boss.instance_id
         out = run(boss, "order orderimm say hi")
         assert out == "Do it yourself!\n"
@@ -457,7 +457,7 @@ def test_find_door_finds_a_door_down(discord, booted_world):
             _closed(pexit)
             out = run(pc, "open trapdoor")
             assert out == "Ok.\n"
-            assert not pexit.exit_info & merc.EX_CLOSED
+            assert not pexit.exit_info & ExitFlag.CLOSED
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -504,7 +504,7 @@ def test_open_and_close_a_door_that_leads_nowhere(discord, booted_world, command
                 if command == "open":
                     _closed(pexit)
                 else:
-                    pexit.exit_info &= ~merc.EX_CLOSED
+                    pexit.exit_info &= ~ExitFlag.CLOSED
                 assert run(pc, "%s door" % command) == "Ok.\n"
             finally:
                 pexit.to_room = to_room
@@ -574,7 +574,7 @@ def test_a_keyed_door_without_its_key_says_so(discord, booted_world, command):
             assert pexit.key == 3133
             _closed(pexit, locked=(command == "unlock"))
             assert run(pc, "%s gate" % command) == "You lack the key.\n"
-            assert bool(pexit.exit_info & merc.EX_LOCKED) == (command == "unlock")
+            assert bool(pexit.exit_info & ExitFlag.LOCKED) == (command == "unlock")
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -583,14 +583,14 @@ def test_a_keyed_door_without_its_key_says_so(discord, booted_world, command):
 def _pickproof_bag(room):
     bag = spawn_item(BAG, room)
     bag.name = "pickbag " + bag.name
-    bag.value[1] = merc.CONT_CLOSEABLE | merc.CONT_CLOSED | merc.CONT_LOCKED | merc.CONT_PICKPROOF
+    bag.value[1] = ContainerFlag.CLOSEABLE | ContainerFlag.CLOSED | ContainerFlag.LOCKED | ContainerFlag.PICKPROOF
     bag.value[2] = 3133
     return bag
 
 
 def _pickproof_portal(room):
     portal = spawn_item(merc.OBJ_VNUM_PORTAL, room)
-    portal.value[1] = merc.EX_ISDOOR | merc.EX_CLOSED | merc.EX_LOCKED | merc.EX_PICKPROOF
+    portal.value[1] = ExitFlag.ISDOOR | ExitFlag.CLOSED | ExitFlag.LOCKED | ExitFlag.PICKPROOF
     portal.value[4] = 3133
     return portal
 
@@ -608,7 +608,7 @@ def test_pick_a_pickproof_object_fails(monkeypatch, discord, booted_world, kind)
     try:
         word = "pickbag" if kind == "container" else "gate"
         assert run(pc, "pick %s" % word) == "You failed.\n"
-        locked = merc.CONT_LOCKED if kind == "container" else merc.EX_LOCKED
+        locked = ContainerFlag.LOCKED if kind == "container" else ExitFlag.LOCKED
         assert obj.value[1] & locked
         assert discord.drain() == []
     finally:
@@ -626,14 +626,14 @@ def test_pick_a_pickproof_door(monkeypatch, discord, booted_world, immortal):
     try:
         with _door(HQ, merc.DIR_WEST) as pexit:
             _closed(pexit, locked=True)
-            pexit.exit_info |= merc.EX_PICKPROOF
+            pexit.exit_info |= ExitFlag.PICKPROOF
             out = run(pc, "pick west")
             if immortal:
                 assert out == "*Click*\n"
-                assert not pexit.exit_info & merc.EX_LOCKED
+                assert not pexit.exit_info & ExitFlag.LOCKED
             else:
                 assert out == "You failed.\n"
-                assert pexit.exit_info & merc.EX_LOCKED
+                assert pexit.exit_info & ExitFlag.LOCKED
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -660,7 +660,7 @@ def test_pick_rolls_once_and_a_failed_roll_leaves_the_lock(monkeypatch, discord,
         with _door(HQ, merc.DIR_WEST) as pexit:
             _closed(pexit, locked=True)
             assert run(pc, "pick west") == "You failed.\n"
-            assert pexit.exit_info & merc.EX_LOCKED
+            assert pexit.exit_info & ExitFlag.LOCKED
             assert rolls == [1]
         assert discord.drain() == []
     finally:
@@ -676,7 +676,7 @@ def test_train_lists_what_can_be_trained_with_a_period(discord, booted_world):
     pc = make_pc(name="Trainlist", room_vnum=ROOM)
     trainer = spawn_mob(CITYGUARD, _room(ROOM))
     try:
-        trainer.act |= merc.ACT_TRAIN
+        trainer.act |= ActFlag.TRAIN
         pc.train = 3
         for stat in range(merc.MAX_STATS):
             pc.perm_stat[stat] = 3
@@ -734,7 +734,7 @@ def test_enter_a_go_with_portal_takes_it_along(discord, booted_world):
     new room (obj_from_room, obj_to_room). The port called portal.get()
     and portal.put(location), which raised."""
     pc = make_pc(name="Entergowith", room_vnum=ROOM)
-    portal = _portal(_room(ROOM), SQUARE, merc.GATE_GOWITH)
+    portal = _portal(_room(ROOM), SQUARE, GateFlag.GOWITH)
     try:
         run(pc, "enter gate")
         assert pc.in_room is _room(SQUARE)

@@ -12,6 +12,7 @@ from rom24 import interp
 from rom24 import api
 from rom24 import game_utils
 from rom24 import instance
+from rom24.flags import ActFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -30,7 +31,7 @@ def do_purge(ctx: api.CommandCtx) -> None:
                 continue
             if (
                 victim.is_npc()
-                and not victim.act & merc.ACT_NOPURGE
+                and not victim.act & ActFlag.NOPURGE
                 and victim != ch
             ):  # safety precaution
                 victim.extract(True)

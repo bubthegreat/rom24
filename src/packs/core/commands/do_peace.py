@@ -9,6 +9,7 @@ from rom24 import merc
 from rom24 import fight
 from rom24 import interp
 from rom24 import instance
+from rom24.flags import ActFlag
 
 
 def do_peace(ctx: api.CommandCtx) -> None:
@@ -18,8 +19,8 @@ def do_peace(ctx: api.CommandCtx) -> None:
         rch = instance.characters[rch_id]
         if rch.fighting:
             fight.stop_fighting(rch, True)
-        if rch.is_npc() and rch.act & merc.ACT_AGGRESSIVE:
-            rch.act &= ~merc.ACT_AGGRESSIVE
+        if rch.is_npc() and rch.act & ActFlag.AGGRESSIVE:
+            rch.act &= ~ActFlag.AGGRESSIVE
     ch.send("Ok.\n")
     return
 

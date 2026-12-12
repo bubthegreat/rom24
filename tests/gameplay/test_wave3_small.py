@@ -32,6 +32,7 @@ from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _type,
     new_login,
 )
+from rom24.flags import ActFlag, AffectFlag, OffFlag, PlrFlag, WizFlag
 
 
 def test_say_spell_npc_caster_matches_mage_pc(discord, booted_world):
@@ -406,8 +407,8 @@ def test_close_socket_skips_link_death_spam_while_rebooting(
     d_imm.character = imm
     imm.desc = d_imm
     d_imm.set_connected(nanny.con_playing)
-    imm.wiznet |= merc.WIZ_ON
-    imm.wiznet |= merc.WIZ_LINKS
+    imm.wiznet |= WizFlag.ON
+    imm.wiznet |= WizFlag.LINKS
     d_victim = _playing_client(victim, fileno=2)
 
     imm.captured.clear()
@@ -506,7 +507,7 @@ def test_pet_round_trip_matches_stocks_duplicate_innate_affect(
     owner = make_pc(name="Pettamer", room_vnum=merc.ROOM_VNUM_SCHOOL)
     template = instance.npc_templates[3068]
     monkeypatch.setattr(
-        template, "affected_by", template.affected_by | merc.AFF_HASTE
+        template, "affected_by", template.affected_by | AffectFlag.HASTE
     )
 
     pet = object_creator.create_mobile(template)
@@ -686,7 +687,7 @@ def test_get_char_room_skips_an_invisible_newer_match(discord, booted_world):
     pc = make_pc(name="Roomseer", room_vnum=merc.ROOM_VNUM_SCHOOL)
     visible = spawn_mob(3068, room)
     invisible = spawn_mob(3068, room)  # arrives after -- newest, listed first
-    invisible.affected_by |= merc.AFF_INVISIBLE
+    invisible.affected_by |= AffectFlag.INVISIBLE
 
     found = pc.get_char_room("guard")
 
@@ -720,7 +721,7 @@ def test_get_char_world_skips_an_invisible_newer_match(discord, booted_world):
     # A keyword no booted-world mob/player name collides with, so this
     # test's own pair is the only possible match.
     invisible = make_pc(name="Zqxcvinv", room_vnum=3001)  # older: lower id
-    invisible.affected_by |= merc.AFF_INVISIBLE
+    invisible.affected_by |= AffectFlag.INVISIBLE
     visible = make_pc(name="Zqxcvvis", room_vnum=3001)  # newer: higher id
     try:
         found = pc.get_char_world("zqxcv")
@@ -785,9 +786,9 @@ def test_spec_executioner_picks_the_first_criminal_in_room_order(
     room = _room(merc.ROOM_VNUM_SCHOOL)
     executioner = spawn_mob(3068, room)
     killer = make_pc(name="Firstcrim", room_vnum=merc.ROOM_VNUM_SCHOOL)  # older
-    killer.act |= merc.PLR_KILLER
+    killer.act |= PlrFlag.KILLER
     thief = make_pc(name="Secondcrim", room_vnum=merc.ROOM_VNUM_SCHOOL)  # newer
-    thief.act |= merc.PLR_THIEF
+    thief.act |= PlrFlag.THIEF
     # room.people is newest-first (Task 2): thief, then killer, then
     # executioner. Stock's break means the FIRST one found (thief) wins.
 
@@ -810,10 +811,10 @@ def test_do_heal_uses_the_first_healer_in_room_order(discord, booted_world):
     room = _room(merc.ROOM_VNUM_SCHOOL)
     pc = make_pc(name="Healpatient", room_vnum=merc.ROOM_VNUM_SCHOOL)
     older_healer = spawn_mob(3068, room)
-    older_healer.act |= merc.ACT_IS_HEALER
+    older_healer.act |= ActFlag.HEALER
     older_healer.short_descr = "the old healer"
     newer_healer = spawn_mob(3068, room)  # arrives after: first in room.people
-    newer_healer.act |= merc.ACT_IS_HEALER
+    newer_healer.act |= ActFlag.HEALER
     newer_healer.short_descr = "the new healer"
 
     out = run(pc, "heal")
@@ -1057,7 +1058,7 @@ def test_multi_hit_wait_drop_lets_a_mob_bash_again(discord, booted_world, monkey
     gate lets a forced bash roll through in the SAME call."""
     room = _room(merc.ROOM_VNUM_SCHOOL)
     mob = spawn_mob(3068, room)
-    mob.off_flags |= merc.OFF_BASH
+    mob.off_flags |= OffFlag.BASH
     mob.position = merc.POS_FIGHTING
     mob.wait = merc.PULSE_VIOLENCE  # "just bashed" last round
     victim = make_pc(name="Bashtarget", room_vnum=merc.ROOM_VNUM_SCHOOL)

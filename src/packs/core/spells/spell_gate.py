@@ -8,6 +8,7 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
 from rom24 import instance
+from rom24.flags import ImmFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -39,15 +40,15 @@ def spell_gate(ctx: api.SpellCtx) -> None:
         or victim == ch
         or victim.in_room == None
         or not ch.can_see_room(victim.in_room.instance_id)
-        or victim.in_room.room_flags & merc.ROOM_SAFE
-        or victim.in_room.room_flags & merc.ROOM_PRIVATE
-        or victim.in_room.room_flags & merc.ROOM_SOLITARY
-        or victim.in_room.room_flags & merc.ROOM_NO_RECALL
-        or ch.in_room.room_flags & merc.ROOM_NO_RECALL  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_gate (magic.c 2895) reads the NULL in_room's room_flags
+        or victim.in_room.room_flags & RoomFlag.SAFE
+        or victim.in_room.room_flags & RoomFlag.PRIVATE
+        or victim.in_room.room_flags & RoomFlag.SOLITARY
+        or victim.in_room.room_flags & RoomFlag.NO_RECALL
+        or ch.in_room.room_flags & RoomFlag.NO_RECALL  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_gate (magic.c 2895) reads the NULL in_room's room_flags
         or victim.level >= level + 3
         or (victim.is_clan() and not ch.is_same_clan(victim))
         or (not victim.is_npc() and victim.level >= merc.LEVEL_HERO)
-        or (victim.is_npc() and victim.imm_flags & merc.IMM_SUMMON)
+        or (victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON)
         or (
             victim.is_npc() and handler_magic.saves_spell(level, victim, merc.DAM_OTHER)
         )

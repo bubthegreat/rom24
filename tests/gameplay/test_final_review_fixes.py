@@ -19,6 +19,7 @@ import pytest
 
 from helpers import _room, make_pc, pin_range, run, spawn_item, spawn_mob
 from rom24 import const, db, effects, handler_pc, instance, merc, settings, update
+from rom24.flags import FurnitureFlag
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 VEST = merc.OBJ_VNUM_SCHOOL_VEST
@@ -65,7 +66,7 @@ def _chair(room, name):
     chair = spawn_item(3011, room)  # bread's template, reshaped into furniture
     chair.item_type = merc.ITEM_FURNITURE
     chair.name = chair.short_descr = name
-    chair.value = [2, 0, merc.SIT_ON | merc.SLEEP_ON, 100, 100]
+    chair.value = [2, 0, FurnitureFlag.SIT_ON | FurnitureFlag.SLEEP_ON, 100, 100]
     chair.flags.take = False
     return chair
 

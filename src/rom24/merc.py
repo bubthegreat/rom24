@@ -6,6 +6,17 @@ import time
 import collections
 import logging
 from typing import TYPE_CHECKING
+from rom24.flags import (
+    ActFlag,
+    AffectFlag,
+    CommFlag,
+    ContainerFlag,
+    FormFlag,
+    ImmFlag,
+    OffFlag,
+    PartFlag,
+    PlrFlag,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -82,26 +93,6 @@ social_list: list[SOCIAL_DATA] = []
 # Game Defines
 
 # Wiznet Flags
-WIZ_ON = A
-WIZ_TICKS = B
-WIZ_LOGINS = C
-WIZ_SITES = D
-WIZ_LINKS = E
-WIZ_DEATHS = F
-WIZ_RESETS = G
-WIZ_MOBDEATHS = H
-WIZ_FLAGS = I
-WIZ_PENALTIES = J
-WIZ_SACCING = K
-WIZ_LEVELS = L
-WIZ_SECURE = M
-WIZ_SWITCHES = N
-WIZ_SNOOPS = O
-WIZ_RESTORE = P
-WIZ_LOAD = Q
-WIZ_NEWBIE = R
-WIZ_PREFIX = S
-WIZ_SPAM = T
 
 MAX_TRADE = 5
 MAX_GUILDROOMS = 2
@@ -228,36 +219,6 @@ TYPE_UNDEFINED = -1
 TYPE_HIT = 1000
 
 # Affected by Bits
-AFF_BLIND = A
-AFF_INVISIBLE = B
-AFF_DETECT_EVIL = C
-AFF_DETECT_INVIS = D
-AFF_DETECT_MAGIC = E
-AFF_DETECT_HIDDEN = F
-AFF_DETECT_GOOD = G
-AFF_SANCTUARY = H
-AFF_FAERIE_FIRE = I
-AFF_INFRARED = J
-AFF_CURSE = K
-AFF_UNUSED_FLAG = L  # unused
-AFF_POISON = M
-AFF_PROTECT_EVIL = N
-AFF_PROTECT_GOOD = O
-AFF_SNEAK = P
-AFF_HIDE = Q
-AFF_SLEEP = R
-AFF_CHARM = S
-AFF_FLYING = T
-AFF_PASS_DOOR = U
-AFF_HASTE = V
-AFF_CALM = W
-AFF_PLAGUE = X
-AFF_WEAKEN = Y
-AFF_DARK_VISION = Z
-AFF_BERSERK = aa
-AFF_SWIM = bb
-AFF_REGENERATION = cc
-AFF_SLOW = dd
 
 
 ## Character Defines
@@ -290,79 +251,10 @@ eq_slot_strings = collections.OrderedDict(
 )
 
 # Immunity Bits
-IMM_SUMMON = A
-IMM_CHARM = B
-IMM_MAGIC = C
-IMM_WEAPON = D
-IMM_BASH = E
-IMM_PIERCE = F
-IMM_SLASH = G
-IMM_FIRE = H
-IMM_COLD = I
-IMM_LIGHTNING = J
-IMM_ACID = K
-IMM_POISON = L
-IMM_NEGATIVE = M
-IMM_HOLY = N
-IMM_ENERGY = O
-IMM_MENTAL = P
-IMM_DISEASE = Q
-IMM_DROWNING = R
-IMM_LIGHT = S
-IMM_SOUND = T
-IMM_WOOD = X
-IMM_SILVER = Y
-IMM_IRON = Z
 
 # Resist Bits
-RES_SUMMON = A
-RES_CHARM = B
-RES_MAGIC = C
-RES_WEAPON = D
-RES_BASH = E
-RES_PIERCE = F
-RES_SLASH = G
-RES_FIRE = H
-RES_COLD = I
-RES_LIGHTNING = J
-RES_ACID = K
-RES_POISON = L
-RES_NEGATIVE = M
-RES_HOLY = N
-RES_ENERGY = O
-RES_MENTAL = P
-RES_DISEASE = Q
-RES_DROWNING = R
-RES_LIGHT = S
-RES_SOUND = T
-RES_WOOD = X
-RES_SILVER = Y
-RES_IRON = Z
 
 # Vulnerable Bits
-VULN_SUMMON = A
-VULN_CHARM = B
-VULN_MAGIC = C
-VULN_WEAPON = D
-VULN_BASH = E
-VULN_PIERCE = F
-VULN_SLASH = G
-VULN_FIRE = H
-VULN_COLD = I
-VULN_LIGHTNING = J
-VULN_ACID = K
-VULN_POISON = L
-VULN_NEGATIVE = M
-VULN_HOLY = N
-VULN_ENERGY = O
-VULN_MENTAL = P
-VULN_DISEASE = Q
-VULN_DROWNING = R
-VULN_LIGHT = S
-VULN_SOUND = T
-VULN_WOOD = X
-VULN_SILVER = Y
-VULN_IRON = Z
 
 # Sexes
 SEX_NEUTRAL = 0
@@ -402,30 +294,12 @@ POS_FIGHTING = 7
 POS_STANDING = 8
 
 # ACT bits for players.
-PLR_IS_NPC = A  # Don't EVER set.  */
 
 # RT auto flags */
-PLR_AUTOASSIST = C
-PLR_AUTOEXIT = D
-PLR_AUTOLOOT = E
-PLR_AUTOSAC = F
-PLR_AUTOGOLD = G
-PLR_AUTOSPLIT = H
 
 # RT personal flags */
-PLR_HOLYLIGHT = N
-PLR_CANLOOT = P
-PLR_NOSUMMON = Q
-PLR_NOFOLLOW = R
 
 # penalty flags */
-PLR_PERMIT = U
-PLR_LOG = W
-PLR_DENY = X
-PLR_FREEZE = Y
-PLR_THIEF = Z
-PLR_KILLER = aa
-PLR_OMNI = bb
 
 # Player Conditions
 COND_DRUNK = 0
@@ -434,138 +308,24 @@ COND_THIRST = 2
 COND_HUNGER = 3
 
 # RT Comm Flags
-COMM_QUIET = A
-COMM_DEAF = B
-COMM_NOWIZ = C
-COMM_NOAUCTION = D
-COMM_NOGOSSIP = E
-COMM_NOQUESTION = F
-COMM_NOMUSIC = G
-COMM_NOCLAN = H
-COMM_NOQUOTE = I
-COMM_SHOUTSOFF = J
 
 # Display Flags
-COMM_COMPACT = L
-COMM_BRIEF = M
-COMM_PROMPT = N
-COMM_COMBINE = O
-COMM_TELNET_GA = P
-COMM_SHOW_AFFECTS = Q
-COMM_NOGRATS = R
 
 # Comm Penalties
-COMM_NOEMOTE = T
-COMM_NOSHOUT = U
-COMM_NOTELL = V
-COMM_NOCHANNELS = W
-COMM_SNOOP_PROOF = Y
-COMM_AFK = Z
 
 # Assist Bits
-ASSIST_ALL = P
-ASSIST_ALIGN = Q
-ASSIST_RACE = R
-ASSIST_PLAYERS = S
-ASSIST_GUARD = T
-ASSIST_VNUM = U
 
 # ACT Bits for NPCs
-ACT_IS_NPC = A  # Auto set for mobs    */
-ACT_SENTINEL = B  # Stays in one room    */
-ACT_SCAVENGER = C  # Picks up objects */
-ACT_AGGRESSIVE = F  # Attacks PC's     */
-ACT_STAY_AREA = G  # Won't leave area */
-ACT_WIMPY = H
-ACT_PET = I  # Auto set for pets    */
-ACT_TRAIN = J  # Can train PC's   */
-ACT_PRACTICE = K  # Can practice PC's    */
-ACT_UNDEAD = O
-ACT_CLERIC = Q
-ACT_MAGE = R
-ACT_THIEF = S
-ACT_WARRIOR = T
-ACT_NOALIGN = U
-ACT_NOPURGE = V
-ACT_OUTDOORS = W
-ACT_INDOORS = Y
-ACT_IS_HEALER = aa
-ACT_GAIN = bb
-ACT_UPDATE_ALWAYS = cc
-ACT_IS_CHANGER = dd
 
 # Offensive Bits
-OFF_AREA_ATTACK = A
-OFF_BACKSTAB = B
-OFF_BASH = C
-OFF_BERSERK = D
-OFF_DISARM = E
-OFF_DODGE = F
-OFF_FADE = G
-OFF_FAST = H
-OFF_KICK = I
-OFF_KICK_DIRT = J
-OFF_PARRY = K
-OFF_RESCUE = L
-OFF_TAIL = M
-OFF_TRIP = N
-OFF_CRUSH = O
 
 # Body Form Bits, descriptive
-FORM_EDIBLE = A
-FORM_POISON = B
-FORM_MAGICAL = C
-FORM_INSTANT_DECAY = D
-FORM_OTHER = E  # defined by material bit */
 
 # Character Form Bits
-FORM_ANIMAL = G
-FORM_SENTIENT = H
-FORM_UNDEAD = I
-FORM_CONSTRUCT = J
-FORM_MIST = K
-FORM_INTANGIBLE = L
-FORM_BIPED = M
-FORM_CENTAUR = N
-FORM_INSECT = O
-FORM_SPIDER = P
-FORM_CRUSTACEAN = Q
-FORM_WORM = R
-FORM_BLOB = S
-FORM_MAMMAL = V
-FORM_BIRD = W
-FORM_REPTILE = X
-FORM_SNAKE = Y
-FORM_DRAGON = Z
-FORM_AMPHIBIAN = aa
-FORM_FISH = bb
-FORM_COLD_BLOOD = cc
 
 # Body Parts Bits
-PART_HEAD = A
-PART_ARMS = B
-PART_LEGS = C
-PART_HEART = D
-PART_BRAINS = E
-PART_GUTS = F
-PART_HANDS = G
-PART_FEET = H
-PART_FINGERS = I
-PART_EAR = J
-PART_EYE = K
-PART_LONG_TONGUE = L
-PART_EYESTALKS = M
-PART_TENTACLES = N
-PART_FINS = O
-PART_WINGS = P
-PART_TAIL = Q
 
 # Parts Combat Bits
-PART_CLAWS = U
-PART_FANGS = V
-PART_HORNS = W
-PART_SCALES = X
-PART_TUSKS = Y
 
 # NPC Memory Flags
 MEM_CUSTOMER = A
@@ -622,32 +382,8 @@ ROOM_VNUM_DEMISE = 4201
 ROOM_VNUM_HONOR = 4300
 
 # Room Flags
-ROOM_DARK = A
-ROOM_NO_MOB = C
-ROOM_INDOORS = D
-ROOM_PRIVATE = J
-ROOM_SAFE = K
-ROOM_SOLITARY = L
-ROOM_PET_SHOP = M
-ROOM_NO_RECALL = N
-ROOM_IMP_ONLY = O
-ROOM_GODS_ONLY = P
-ROOM_HEROES_ONLY = Q
-ROOM_NEWBIES_ONLY = R
-ROOM_LAW = S
-ROOM_NOWHERE = T
 
 # Exit Flags
-EX_ISDOOR = A
-EX_CLOSED = B
-EX_LOCKED = C
-EX_PICKPROOF = F
-EX_NOPASS = G
-EX_EASY = H
-EX_HARD = I
-EX_INFURIATING = J
-EX_NOCLOSE = K
-EX_NOLOCK = L
 
 
 # Item Defines
@@ -797,36 +533,10 @@ OBJ_VNUM_MAP = 3162
 OBJ_VNUM_WHISTLE = 2116
 
 # Gate Flags
-GATE_NORMAL_EXIT = A
-GATE_NOCURSE = B
-GATE_GOWITH = C
-GATE_BUGGY = D
-GATE_RANDOM = E
 
 # Furniture Flags
-STAND_AT = A
-STAND_ON = B
-STAND_IN = C
-SIT_AT = D
-SIT_ON = E
-SIT_IN = F
-REST_AT = G
-REST_ON = H
-REST_IN = I
-SLEEP_AT = J
-SLEEP_ON = K
-SLEEP_IN = L
-PUT_AT = M
-PUT_ON = N
-PUT_IN = O
-PUT_INSIDE = P
 
 # Container Values (EG, Bags, etc)
-CONT_CLOSEABLE = 1
-CONT_PICKPROOF = 2
-CONT_CLOSED = 4
-CONT_LOCKED = 8
-CONT_PUT_ON = 16
 
 
 # Item Bits
@@ -1001,57 +711,57 @@ def affect_loc_name(location: int) -> str:
 # Return ascii name of an affect bit vector.
 def affect_bit_name(vector: int) -> str:
     buf = ""
-    if vector & AFF_BLIND:
+    if vector & AffectFlag.BLIND:
         buf += " blind"
-    if vector & AFF_INVISIBLE:
+    if vector & AffectFlag.INVISIBLE:
         buf += " invisible"
-    if vector & AFF_DETECT_EVIL:
+    if vector & AffectFlag.DETECT_EVIL:
         buf += " detect_evil"
-    if vector & AFF_DETECT_GOOD:
+    if vector & AffectFlag.DETECT_GOOD:
         buf += " detect_good"
-    if vector & AFF_DETECT_INVIS:
+    if vector & AffectFlag.DETECT_INVIS:
         buf += " detect_invis"
-    if vector & AFF_DETECT_MAGIC:
+    if vector & AffectFlag.DETECT_MAGIC:
         buf += " detect_magic"
-    if vector & AFF_DETECT_HIDDEN:
+    if vector & AffectFlag.DETECT_HIDDEN:
         buf += " detect_hidden"
-    if vector & AFF_SANCTUARY:
+    if vector & AffectFlag.SANCTUARY:
         buf += " sanctuary"
-    if vector & AFF_FAERIE_FIRE:
+    if vector & AffectFlag.FAERIE_FIRE:
         buf += " faerie_fire"
-    if vector & AFF_INFRARED:
+    if vector & AffectFlag.INFRARED:
         buf += " infrared"
-    if vector & AFF_CURSE:
+    if vector & AffectFlag.CURSE:
         buf += " curse"
-    if vector & AFF_POISON:
+    if vector & AffectFlag.POISON:
         buf += " poison"
-    if vector & AFF_PROTECT_EVIL:
+    if vector & AffectFlag.PROTECT_EVIL:
         buf += " prot_evil"
-    if vector & AFF_PROTECT_GOOD:
+    if vector & AffectFlag.PROTECT_GOOD:
         buf += " prot_good"
-    if vector & AFF_SLEEP:
+    if vector & AffectFlag.SLEEP:
         buf += " sleep"
-    if vector & AFF_SNEAK:
+    if vector & AffectFlag.SNEAK:
         buf += " sneak"
-    if vector & AFF_HIDE:
+    if vector & AffectFlag.HIDE:
         buf += " hide"
-    if vector & AFF_CHARM:
+    if vector & AffectFlag.CHARM:
         buf += " charm"
-    if vector & AFF_FLYING:
+    if vector & AffectFlag.FLYING:
         buf += " flying"
-    if vector & AFF_PASS_DOOR:
+    if vector & AffectFlag.PASS_DOOR:
         buf += " pass_door"
-    if vector & AFF_BERSERK:
+    if vector & AffectFlag.BERSERK:
         buf += " berserk"
-    if vector & AFF_CALM:
+    if vector & AffectFlag.CALM:
         buf += " calm"
-    if vector & AFF_HASTE:
+    if vector & AffectFlag.HASTE:
         buf += " haste"
-    if vector & AFF_SLOW:
+    if vector & AffectFlag.SLOW:
         buf += " slow"
-    if vector & AFF_PLAGUE:
+    if vector & AffectFlag.PLAGUE:
         buf += " plague"
-    if vector & AFF_DARK_VISION:
+    if vector & AffectFlag.DARK_VISION:
         buf += " dark_vision"
     if not buf:
         return "none"
@@ -1110,161 +820,161 @@ def extra_bit_name(extra_flags: int) -> str:
 def act_bit_name(act_flags: int) -> str:
     buf = ""
 
-    if act_flags & ACT_IS_NPC:
+    if act_flags & ActFlag.NPC:
         buf += " npc"
-        if act_flags & ACT_SENTINEL:
+        if act_flags & ActFlag.SENTINEL:
             buf += " sentinel"
-        if act_flags & ACT_SCAVENGER:
+        if act_flags & ActFlag.SCAVENGER:
             buf += " scavenger"
-        if act_flags & ACT_AGGRESSIVE:
+        if act_flags & ActFlag.AGGRESSIVE:
             buf += " aggressive"
-        if act_flags & ACT_STAY_AREA:
+        if act_flags & ActFlag.STAY_AREA:
             buf += " stay_area"
-        if act_flags & ACT_WIMPY:
+        if act_flags & ActFlag.WIMPY:
             buf += " wimpy"
-        if act_flags & ACT_PET:
+        if act_flags & ActFlag.PET:
             buf += " pet"
-        if act_flags & ACT_TRAIN:
+        if act_flags & ActFlag.TRAIN:
             buf += " train"
-        if act_flags & ACT_PRACTICE:
+        if act_flags & ActFlag.PRACTICE:
             buf += " practice"
-        if act_flags & ACT_UNDEAD:
+        if act_flags & ActFlag.UNDEAD:
             buf += " undead"
-        if act_flags & ACT_CLERIC:
+        if act_flags & ActFlag.CLERIC:
             buf += " cleric"
-        if act_flags & ACT_MAGE:
+        if act_flags & ActFlag.MAGE:
             buf += " mage"
-        if act_flags & ACT_THIEF:
+        if act_flags & ActFlag.THIEF:
             buf += " thief"
-        if act_flags & ACT_WARRIOR:
+        if act_flags & ActFlag.WARRIOR:
             buf += " warrior"
-        if act_flags & ACT_NOALIGN:
+        if act_flags & ActFlag.NOALIGN:
             buf += " no_align"
-        if act_flags & ACT_NOPURGE:
+        if act_flags & ActFlag.NOPURGE:
             buf += " no_purge"
-        if act_flags & ACT_IS_HEALER:
+        if act_flags & ActFlag.HEALER:
             buf += " healer"
-        if act_flags & ACT_IS_CHANGER:
+        if act_flags & ActFlag.CHANGER:
             buf += " changer"
-        if act_flags & ACT_GAIN:
+        if act_flags & ActFlag.GAIN:
             buf += " skill_train"
-        if act_flags & ACT_UPDATE_ALWAYS:
+        if act_flags & ActFlag.UPDATE_ALWAYS:
             buf += " update_always"
     else:
         buf += " player"
-        if act_flags & PLR_AUTOASSIST:
+        if act_flags & PlrFlag.AUTOASSIST:
             buf += " autoassist"
-        if act_flags & PLR_AUTOEXIT:
+        if act_flags & PlrFlag.AUTOEXIT:
             buf += " autoexit"
-        if act_flags & PLR_AUTOLOOT:
+        if act_flags & PlrFlag.AUTOLOOT:
             buf += " autoloot"
-        if act_flags & PLR_AUTOSAC:
+        if act_flags & PlrFlag.AUTOSAC:
             buf += " autosac"
-        if act_flags & PLR_AUTOGOLD:
+        if act_flags & PlrFlag.AUTOGOLD:
             buf += " autogold"
-        if act_flags & PLR_AUTOSPLIT:
+        if act_flags & PlrFlag.AUTOSPLIT:
             buf += " autosplit"
-        if act_flags & PLR_HOLYLIGHT:
+        if act_flags & PlrFlag.HOLYLIGHT:
             buf += " holy_light"
-        if act_flags & PLR_CANLOOT:
+        if act_flags & PlrFlag.CAN_LOOT:
             buf += " loot_corpse"
-        if act_flags & PLR_NOSUMMON:
+        if act_flags & PlrFlag.NOSUMMON:
             buf += " no_summon"
-        if act_flags & PLR_NOFOLLOW:
+        if act_flags & PlrFlag.NOFOLLOW:
             buf += " no_follow"
-        if act_flags & PLR_FREEZE:
+        if act_flags & PlrFlag.FREEZE:
             buf += " frozen"
-        if act_flags & PLR_THIEF:
+        if act_flags & PlrFlag.THIEF:
             buf += " thief"
-        if act_flags & PLR_KILLER:
+        if act_flags & PlrFlag.KILLER:
             buf += " killer"
-        if act_flags & PLR_OMNI:
+        if act_flags & PlrFlag.OMNI:
             buf += " omni"
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def comm_bit_name(comm_flags: int) -> str:
     buf = ""
-    if comm_flags & COMM_QUIET:
+    if comm_flags & CommFlag.QUIET:
         buf += " quiet"
-    if comm_flags & COMM_DEAF:
+    if comm_flags & CommFlag.DEAF:
         buf += " deaf"
-    if comm_flags & COMM_NOWIZ:
+    if comm_flags & CommFlag.NOWIZ:
         buf += " no_wiz"
-    if comm_flags & COMM_NOAUCTION:
+    if comm_flags & CommFlag.NOAUCTION:
         buf += " no_auction"
-    if comm_flags & COMM_NOGOSSIP:
+    if comm_flags & CommFlag.NOGOSSIP:
         buf += " no_gossip"
-    if comm_flags & COMM_NOQUESTION:
+    if comm_flags & CommFlag.NOQUESTION:
         buf += " no_question"
-    if comm_flags & COMM_NOMUSIC:
+    if comm_flags & CommFlag.NOMUSIC:
         buf += " no_music"
-    if comm_flags & COMM_NOQUOTE:
+    if comm_flags & CommFlag.NOQUOTE:
         buf += " no_quote"
-    if comm_flags & COMM_COMPACT:
+    if comm_flags & CommFlag.COMPACT:
         buf += " compact"
-    if comm_flags & COMM_BRIEF:
+    if comm_flags & CommFlag.BRIEF:
         buf += " brief"
-    if comm_flags & COMM_PROMPT:
+    if comm_flags & CommFlag.PROMPT:
         buf += " prompt"
-    if comm_flags & COMM_COMBINE:
+    if comm_flags & CommFlag.COMBINE:
         buf += " combine"
-    if comm_flags & COMM_NOEMOTE:
+    if comm_flags & CommFlag.NOEMOTE:
         buf += " no_emote"
-    if comm_flags & COMM_NOSHOUT:
+    if comm_flags & CommFlag.NOSHOUT:
         buf += " no_shout"
-    if comm_flags & COMM_NOTELL:
+    if comm_flags & CommFlag.NOTELL:
         buf += " no_tell"
-    if comm_flags & COMM_NOCHANNELS:
+    if comm_flags & CommFlag.NOCHANNELS:
         buf += " no_channels"
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def imm_bit_name(imm_flags: int) -> str:
     buf = ""
-    if imm_flags & IMM_SUMMON:
+    if imm_flags & ImmFlag.SUMMON:
         buf += " summon"
-    if imm_flags & IMM_CHARM:
+    if imm_flags & ImmFlag.CHARM:
         buf += " charm"
-    if imm_flags & IMM_MAGIC:
+    if imm_flags & ImmFlag.MAGIC:
         buf += " magic"
-    if imm_flags & IMM_WEAPON:
+    if imm_flags & ImmFlag.WEAPON:
         buf += " weapon"
-    if imm_flags & IMM_BASH:
+    if imm_flags & ImmFlag.BASH:
         buf += " blunt"
-    if imm_flags & IMM_PIERCE:
+    if imm_flags & ImmFlag.PIERCE:
         buf += " piercing"
-    if imm_flags & IMM_SLASH:
+    if imm_flags & ImmFlag.SLASH:
         buf += " slashing"
-    if imm_flags & IMM_FIRE:
+    if imm_flags & ImmFlag.FIRE:
         buf += " fire"
-    if imm_flags & IMM_COLD:
+    if imm_flags & ImmFlag.COLD:
         buf += " cold"
-    if imm_flags & IMM_LIGHTNING:
+    if imm_flags & ImmFlag.LIGHTNING:
         buf += " lightning"
-    if imm_flags & IMM_ACID:
+    if imm_flags & ImmFlag.ACID:
         buf += " acid"
-    if imm_flags & IMM_POISON:
+    if imm_flags & ImmFlag.POISON:
         buf += " poison"
-    if imm_flags & IMM_NEGATIVE:
+    if imm_flags & ImmFlag.NEGATIVE:
         buf += " negative"
-    if imm_flags & IMM_HOLY:
+    if imm_flags & ImmFlag.HOLY:
         buf += " holy"
-    if imm_flags & IMM_ENERGY:
+    if imm_flags & ImmFlag.ENERGY:
         buf += " energy"
-    if imm_flags & IMM_MENTAL:
+    if imm_flags & ImmFlag.MENTAL:
         buf += " mental"
-    if imm_flags & IMM_DISEASE:
+    if imm_flags & ImmFlag.DISEASE:
         buf += " disease"
-    if imm_flags & IMM_DROWNING:
+    if imm_flags & ImmFlag.DROWNING:
         buf += " drowning"
-    if imm_flags & IMM_LIGHT:
+    if imm_flags & ImmFlag.LIGHT:
         buf += " light"
-    if imm_flags & VULN_IRON:
+    if imm_flags & ImmFlag.IRON:
         buf += " iron"
-    if imm_flags & VULN_WOOD:
+    if imm_flags & ImmFlag.WOOD:
         buf += " wood"
-    if imm_flags & VULN_SILVER:
+    if imm_flags & ImmFlag.SILVER:
         buf += " silver"
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
@@ -1310,104 +1020,104 @@ def wear_bit_name(wear_flags: int) -> str:
 
 def form_bit_name(form_flags: int) -> str:
     buf = ""
-    if form_flags & FORM_POISON:
+    if form_flags & FormFlag.POISON:
         buf += " poison"
-    elif form_flags & FORM_EDIBLE:
+    elif form_flags & FormFlag.EDIBLE:
         buf += " edible"
-    if form_flags & FORM_MAGICAL:
+    if form_flags & FormFlag.MAGICAL:
         buf += " magical"
-    if form_flags & FORM_INSTANT_DECAY:
+    if form_flags & FormFlag.INSTANT_DECAY:
         buf += " instant_rot"
-    if form_flags & FORM_OTHER:
+    if form_flags & FormFlag.OTHER:
         buf += " other"
-    if form_flags & FORM_ANIMAL:
+    if form_flags & FormFlag.ANIMAL:
         buf += " animal"
-    if form_flags & FORM_SENTIENT:
+    if form_flags & FormFlag.SENTIENT:
         buf += " sentient"
-    if form_flags & FORM_UNDEAD:
+    if form_flags & FormFlag.UNDEAD:
         buf += " undead"
-    if form_flags & FORM_CONSTRUCT:
+    if form_flags & FormFlag.CONSTRUCT:
         buf += " construct"
-    if form_flags & FORM_MIST:
+    if form_flags & FormFlag.MIST:
         buf += " mist"
-    if form_flags & FORM_INTANGIBLE:
+    if form_flags & FormFlag.INTANGIBLE:
         buf += " intangible"
-    if form_flags & FORM_BIPED:
+    if form_flags & FormFlag.BIPED:
         buf += " biped"
-    if form_flags & FORM_CENTAUR:
+    if form_flags & FormFlag.CENTAUR:
         buf += " centaur"
-    if form_flags & FORM_INSECT:
+    if form_flags & FormFlag.INSECT:
         buf += " insect"
-    if form_flags & FORM_SPIDER:
+    if form_flags & FormFlag.SPIDER:
         buf += " spider"
-    if form_flags & FORM_CRUSTACEAN:
+    if form_flags & FormFlag.CRUSTACEAN:
         buf += " crustacean"
-    if form_flags & FORM_WORM:
+    if form_flags & FormFlag.WORM:
         buf += " worm"
-    if form_flags & FORM_BLOB:
+    if form_flags & FormFlag.BLOB:
         buf += " blob"
-    if form_flags & FORM_MAMMAL:
+    if form_flags & FormFlag.MAMMAL:
         buf += " mammal"
-    if form_flags & FORM_BIRD:
+    if form_flags & FormFlag.BIRD:
         buf += " bird"
-    if form_flags & FORM_REPTILE:
+    if form_flags & FormFlag.REPTILE:
         buf += " reptile"
-    if form_flags & FORM_SNAKE:
+    if form_flags & FormFlag.SNAKE:
         buf += " snake"
-    if form_flags & FORM_DRAGON:
+    if form_flags & FormFlag.DRAGON:
         buf += " dragon"
-    if form_flags & FORM_AMPHIBIAN:
+    if form_flags & FormFlag.AMPHIBIAN:
         buf += " amphibian"
-    if form_flags & FORM_FISH:
+    if form_flags & FormFlag.FISH:
         buf += " fish"
-    if form_flags & FORM_COLD_BLOOD:
+    if form_flags & FormFlag.COLD_BLOOD:
         buf += " cold_blooded"
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def part_bit_name(part_flags: int) -> str:
     buf = ""
-    if part_flags & PART_HEAD:
+    if part_flags & PartFlag.HEAD:
         buf += " head"
-    if part_flags & PART_ARMS:
+    if part_flags & PartFlag.ARMS:
         buf += " arms"
-    if part_flags & PART_LEGS:
+    if part_flags & PartFlag.LEGS:
         buf += " legs"
-    if part_flags & PART_HEART:
+    if part_flags & PartFlag.HEART:
         buf += " heart"
-    if part_flags & PART_BRAINS:
+    if part_flags & PartFlag.BRAINS:
         buf += " brains"
-    if part_flags & PART_GUTS:
+    if part_flags & PartFlag.GUTS:
         buf += " guts"
-    if part_flags & PART_HANDS:
+    if part_flags & PartFlag.HANDS:
         buf += " hands"
-    if part_flags & PART_FEET:
+    if part_flags & PartFlag.FEET:
         buf += " feet"
-    if part_flags & PART_FINGERS:
+    if part_flags & PartFlag.FINGERS:
         buf += " fingers"
-    if part_flags & PART_EAR:
+    if part_flags & PartFlag.EAR:
         buf += " ears"
-    if part_flags & PART_EYE:
+    if part_flags & PartFlag.EYE:
         buf += " eyes"
-    if part_flags & PART_LONG_TONGUE:
+    if part_flags & PartFlag.LONG_TONGUE:
         buf += " long_tongue"
-    if part_flags & PART_EYESTALKS:
+    if part_flags & PartFlag.EYESTALKS:
         buf += " eyestalks"
-    if part_flags & PART_TENTACLES:
+    if part_flags & PartFlag.TENTACLES:
         buf += " tentacles"
-    if part_flags & PART_FINS:
+    if part_flags & PartFlag.FINS:
         buf += " fins"
-    if part_flags & PART_WINGS:
+    if part_flags & PartFlag.WINGS:
         buf += " wings"
-    if part_flags & PART_TAIL:
+    if part_flags & PartFlag.TAIL:
         buf += " tail"
-    if part_flags & PART_CLAWS:
+    if part_flags & PartFlag.CLAWS:
         buf += " claws"
-    if part_flags & PART_FANGS:
+    if part_flags & PartFlag.FANGS:
         buf += " fangs"
-    if part_flags & PART_HORNS:
+    if part_flags & PartFlag.HORNS:
         buf += " horns"
-    if part_flags & PART_SCALES:
+    if part_flags & PartFlag.SCALES:
         buf += " scales"
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
@@ -1435,59 +1145,59 @@ def weapon_bit_name(weapon_flags: int) -> str:
 
 def cont_bit_name(cont_flags: int) -> str:
     buf = ""
-    if cont_flags & CONT_CLOSEABLE:
+    if cont_flags & ContainerFlag.CLOSEABLE:
         buf += " closable"
-    if cont_flags & CONT_PICKPROOF:
+    if cont_flags & ContainerFlag.PICKPROOF:
         buf += " pickproof"
-    if cont_flags & CONT_CLOSED:
+    if cont_flags & ContainerFlag.CLOSED:
         buf += " closed"
-    if cont_flags & CONT_LOCKED:
+    if cont_flags & ContainerFlag.LOCKED:
         buf += " locked"
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def off_bit_name(off_flags: int) -> str:
     buf = ""
-    if off_flags & OFF_AREA_ATTACK:
+    if off_flags & OffFlag.AREA_ATTACK:
         buf += " area attack"
-    if off_flags & OFF_BACKSTAB:
+    if off_flags & OffFlag.BACKSTAB:
         buf += " backstab"
-    if off_flags & OFF_BASH:
+    if off_flags & OffFlag.BASH:
         buf += " bash"
-    if off_flags & OFF_BERSERK:
+    if off_flags & OffFlag.BERSERK:
         buf += " berserk"
-    if off_flags & OFF_DISARM:
+    if off_flags & OffFlag.DISARM:
         buf += " disarm"
-    if off_flags & OFF_DODGE:
+    if off_flags & OffFlag.DODGE:
         buf += " dodge"
-    if off_flags & OFF_FADE:
+    if off_flags & OffFlag.FADE:
         buf += " fade"
-    if off_flags & OFF_FAST:
+    if off_flags & OffFlag.FAST:
         buf += " fast"
-    if off_flags & OFF_KICK:
+    if off_flags & OffFlag.KICK:
         buf += " kick"
-    if off_flags & OFF_KICK_DIRT:
+    if off_flags & OffFlag.DIRT_KICK:
         buf += " kick_dirt"
-    if off_flags & OFF_PARRY:
+    if off_flags & OffFlag.PARRY:
         buf += " parry"
-    if off_flags & OFF_RESCUE:
+    if off_flags & OffFlag.RESCUE:
         buf += " rescue"
-    if off_flags & OFF_TAIL:
+    if off_flags & OffFlag.TAIL:
         buf += " tail"
-    if off_flags & OFF_TRIP:
+    if off_flags & OffFlag.TRIP:
         buf += " trip"
-    if off_flags & OFF_CRUSH:
+    if off_flags & OffFlag.CRUSH:
         buf += " crush"
-    if off_flags & ASSIST_ALL:
+    if off_flags & OffFlag.ASSIST_ALL:
         buf += " assist_all"
-    if off_flags & ASSIST_ALIGN:
+    if off_flags & OffFlag.ASSIST_ALIGN:
         buf += " assist_align"
-    if off_flags & ASSIST_RACE:
+    if off_flags & OffFlag.ASSIST_RACE:
         buf += " assist_race"
-    if off_flags & ASSIST_PLAYERS:
+    if off_flags & OffFlag.ASSIST_PLAYERS:
         buf += " assist_players"
-    if off_flags & ASSIST_GUARD:
+    if off_flags & OffFlag.ASSIST_GUARD:
         buf += " assist_guard"
-    if off_flags & ASSIST_VNUM:
+    if off_flags & OffFlag.ASSIST_VNUM:
         buf += " assist_vnum"
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1

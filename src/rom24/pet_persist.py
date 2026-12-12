@@ -18,6 +18,7 @@ from rom24 import handler_item
 from rom24 import instance
 from rom24 import merc
 from rom24 import object_creator
+from rom24.flags import ActFlag, AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -153,10 +154,10 @@ def repair_old_pet(block: dict[str, Any]) -> bool:
     act = block.get("act")
     if (
         act is not None
-        and act & merc.ACT_CLERIC
-        and not template.act & merc.ACT_CLERIC
+        and act & ActFlag.CLERIC
+        and not template.act & ActFlag.CLERIC
     ):
-        block["act"] = act & ~merc.ACT_CLERIC
+        block["act"] = act & ~ActFlag.CLERIC
         changed = True
     return changed
 
@@ -208,8 +209,8 @@ def restore_pet(ch: Pc) -> None:
     percent = game_utils.c_div((merc.current_time - lastlogoff) * 25, 2 * 60 * 60)
     if (
         percent > 0
-        and not ch.is_affected(merc.AFF_POISON)
-        and not ch.is_affected(merc.AFF_PLAGUE)
+        and not ch.is_affected(AffectFlag.POISON)
+        and not ch.is_affected(AffectFlag.PLAGUE)
     ):
         percent = min(percent, 100)
         pet.hit += game_utils.c_div((pet.max_hit - pet.hit) * percent, 100)

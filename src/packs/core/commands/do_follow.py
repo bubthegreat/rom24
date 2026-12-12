@@ -11,6 +11,7 @@ from rom24 import game_utils
 from rom24 import handler_ch
 from rom24 import handler_game
 from rom24 import instance
+from rom24.flags import AffectFlag, PlrFlag
 
 
 def do_follow(ctx: api.CommandCtx) -> None:
@@ -25,7 +26,7 @@ def do_follow(ctx: api.CommandCtx) -> None:
     if not victim:
         ch.send("They aren't here.\n")
         return
-    if ch.is_affected(merc.AFF_CHARM) and ch.master:
+    if ch.is_affected(AffectFlag.CHARM) and ch.master:
         handler_game.act(
             "But you'd rather follow $N!",
             ch,
@@ -42,14 +43,14 @@ def do_follow(ctx: api.CommandCtx) -> None:
         return
     if (
         not victim.is_npc()
-        and victim.act & merc.PLR_NOFOLLOW
+        and victim.act & PlrFlag.NOFOLLOW
         and not ch.is_immortal()
     ):
         handler_game.act(
             "$N doesn't seem to want any followers.\n", ch, None, victim, merc.TO_CHAR
         )
         return
-    ch.act &= ~merc.PLR_NOFOLLOW
+    ch.act &= ~PlrFlag.NOFOLLOW
     if ch.master:
         handler_ch.stop_follower(ch)
     handler_ch.add_follower(ch, victim)

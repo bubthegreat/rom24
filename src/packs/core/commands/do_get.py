@@ -12,6 +12,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import handler_item
 from rom24 import instance
+from rom24.flags import ContainerFlag
 
 
 def _is_all_form(word: str) -> bool:
@@ -83,7 +84,7 @@ def do_get(ctx: api.CommandCtx) -> None:
         ):
             ch.send("That's not a container.\n")
             return
-        if cast("int", container.value[1]) & merc.CONT_CLOSED:  # a container or a corpse (item types tested above): value[1] is its flags, a number
+        if cast("int", container.value[1]) & ContainerFlag.CLOSED:  # a container or a corpse (item types tested above): value[1] is its flags, a number
             handler_game.act(
                 "The $d is closed.", ch, None, container.name, merc.TO_CHAR
             )

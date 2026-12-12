@@ -10,6 +10,7 @@ from rom24 import interp
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import api
+from rom24.flags import AffectFlag
 
 
 def do_wake(ctx: api.CommandCtx) -> None:
@@ -30,7 +31,7 @@ def do_wake(ctx: api.CommandCtx) -> None:
     if state_checks.IS_AWAKE(victim):
         handler_game.act("$N is already awake.", ch, None, victim, merc.TO_CHAR)
         return
-    if victim.is_affected(merc.AFF_SLEEP):
+    if victim.is_affected(AffectFlag.SLEEP):
         handler_game.act("You can't wake $M!", ch, None, victim, merc.TO_CHAR)
         return
     handler_game.act("$n wakes you.", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING)

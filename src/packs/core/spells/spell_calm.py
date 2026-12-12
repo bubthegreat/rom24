@@ -11,6 +11,7 @@ from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
 from rom24 import game_utils
+from rom24.flags import ActFlag, AffectFlag, ImmFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -67,13 +68,13 @@ def spell_calm(ctx: api.SpellCtx) -> None:
         for vch_id in cast("Room", ch.in_room).people:  # Room: the first walk above read ch.in_room.people, which raises AttributeError for None
             vch = instance.characters[vch_id]
             if vch.is_npc() and (
-                vch.imm_flags & merc.IMM_MAGIC or vch.act & merc.ACT_UNDEAD
+                vch.imm_flags & ImmFlag.MAGIC or vch.act & ActFlag.UNDEAD
             ):
                 return
 
             if (
-                vch.is_affected(merc.AFF_CALM)
-                or vch.is_affected(merc.AFF_BERSERK)
+                vch.is_affected(AffectFlag.CALM)
+                or vch.is_affected(AffectFlag.BERSERK)
                 or vch.is_affected("frenzy")
             ):
                 return
@@ -92,7 +93,7 @@ def spell_calm(ctx: api.SpellCtx) -> None:
                 af.modifier = -5
             else:
                 af.modifier = -2
-            af.bitvector = merc.AFF_CALM
+            af.bitvector = AffectFlag.CALM
             vch.affect_add(af)
 
             af.location = merc.APPLY_DAMROLL

@@ -32,6 +32,7 @@ from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
 )
 
 from rom24 import comm, game_utils, instance, merc, nanny
+from rom24.flags import ActFlag, AffectFlag, PlrFlag
 
 DARK_ROOM = 3129  # midgaard.are "On the Concourse": ROOM_DARK, a city street
 LIT_ROOM = merc.ROOM_VNUM_TEMPLE
@@ -83,7 +84,7 @@ def test_sockets_in_a_dark_room_hides_a_connection_at_the_password_prompt(new_lo
         assert "Cxdark@" not in out, out
         assert "No one by that name is connected." in out
 
-        imp.act |= merc.PLR_HOLYLIGHT
+        imp.act |= PlrFlag.HOLYLIGHT
         out = run(imp, "sockets")
         assert "[  1  2] Cxdark@" in out, out
         assert discord.drain() == []
@@ -98,7 +99,7 @@ def test_sockets_hides_a_character_saved_invisible_until_detect_invis(new_login,
     AFF_DETECT_INVIS."""
 
     def hide(ch):
-        ch.affected_by |= merc.AFF_INVISIBLE
+        ch.affected_by |= AffectFlag.INVISIBLE
 
     waiting = _saved_then_waiting(new_login, "Cxinvis", hide)
     imp = _imp("Cxinvisimp", LIT_ROOM)
@@ -106,7 +107,7 @@ def test_sockets_hides_a_character_saved_invisible_until_detect_invis(new_login,
         out = run(imp, "sockets")
         assert "Cxinvis@" not in out, out
 
-        imp.affected_by |= merc.AFF_DETECT_INVIS
+        imp.affected_by |= AffectFlag.DETECT_INVIS
         out = run(imp, "sockets cxinvis")
         assert "[  1  2] Cxinvis@" in out, out
         assert "1 user" in out
@@ -120,7 +121,7 @@ def _sneaker(ch):
     """A level-30 warrior with sneak at 100, saved sneaking."""
     ch.level = 30
     ch.learned["sneak"] = 100
-    ch.affected_by |= merc.AFF_SNEAK
+    ch.affected_by |= AffectFlag.SNEAK
 
 
 def test_sockets_rolls_the_sneak_check_on_a_character_saved_sneaking(new_login, monkeypatch, discord):
@@ -145,7 +146,7 @@ def test_sockets_rolls_the_sneak_check_on_a_character_saved_sneaking(new_login, 
         assert high.calls == 1
         assert "[  1  2] Cxsneak@" in out, out
 
-        imp.affected_by |= merc.AFF_DETECT_HIDDEN
+        imp.affected_by |= AffectFlag.DETECT_HIDDEN
         out = run(imp, "sockets")
         assert high.calls == 1, "detect hidden: no roll"
         assert "[  1  2] Cxsneak@" in out, out
@@ -252,7 +253,7 @@ def test_sockets_hides_a_character_saved_hidden_until_detect_hidden(new_login, d
     for line in _creation("Cxhide"):
         _type(d, line)
     ch = d.character
-    ch.affected_by |= merc.AFF_HIDE
+    ch.affected_by |= AffectFlag.HIDE
     ch.do_quit("")
     waiting = _connect()
     _type(waiting, "Cxhide")
@@ -261,7 +262,7 @@ def test_sockets_hides_a_character_saved_hidden_until_detect_hidden(new_login, d
     try:
         out = run(imp, "sockets")
         assert "Cxhide@" not in out, out
-        imp.affected_by |= merc.AFF_DETECT_HIDDEN
+        imp.affected_by |= AffectFlag.DETECT_HIDDEN
         out = run(imp, "sockets")
         assert "[  1  2] Cxhide@" in out, out
         assert discord.drain() == []
@@ -293,7 +294,7 @@ def _edit_pfile(name, change):
 
 
 def _sneaking(ch):
-    ch.affected_by |= merc.AFF_SNEAK
+    ch.affected_by |= AffectFlag.SNEAK
 
 
 def test_a_deeply_nested_pfile_leaves_sockets_listing(new_login, discord):
@@ -352,7 +353,7 @@ def test_a_pfile_whose_act_holds_the_npc_bit_has_no_view(new_login, discord, cap
 
     def npc_bit(fields):
         ((_key, act),) = fields["act"].items()
-        act["bits"] |= merc.ACT_IS_NPC
+        act["bits"] |= ActFlag.NPC
 
     broken = _saved_then_waiting(new_login, "Cxnpcbit", _sneaking)
     _edit_pfile("Cxnpcbit", npc_bit)

@@ -8,6 +8,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import state_checks
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -33,7 +34,7 @@ def spell_frenzy(ctx: api.SpellCtx) -> None:
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     # RT clerical berserking spell */
-    if state_checks.is_affected(victim, sn) or victim.is_affected(merc.AFF_BERSERK):
+    if state_checks.is_affected(victim, sn) or victim.is_affected(AffectFlag.BERSERK):
         if victim == ch:
             ch.send("You are already in a frenzy.\n")
         else:

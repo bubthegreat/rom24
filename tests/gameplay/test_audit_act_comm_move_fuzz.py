@@ -30,7 +30,16 @@ import pytest
 
 from helpers import _room, make_pc, spawn_item, spawn_mob
 from rom24 import boundary, fight, instance, merc, nanny, world_classes
-from rom24.flags import CommFlag, ExitFlag, OffFlag
+from rom24.flags import (
+    ActFlag,
+    AffectFlag,
+    CommFlag,
+    ContainerFlag,
+    ExitFlag,
+    FurnitureFlag,
+    GateFlag,
+    OffFlag,
+)
 
 ROOM = 3008  # The Defunct Reception: lit, not safe; a notice and a letter
 SQUARE = 3005  # The Temple Square: the far room
@@ -139,13 +148,13 @@ def _fuzz_exits():
     """north: closed door; east: locked door with a key; south: none;
     west: open exit; up: keyless closed door to nowhere; down: as booted."""
     room = _room(ROOM)
-    room.exit[merc.DIR_NORTH] = _exit("fuzzdoor door", SQUARE, merc.EX_ISDOOR | merc.EX_CLOSED)
+    room.exit[merc.DIR_NORTH] = _exit("fuzzdoor door", SQUARE, ExitFlag.ISDOOR | ExitFlag.CLOSED)
     room.exit[merc.DIR_EAST] = _exit(
-        "fuzzgate gate", SQUARE, merc.EX_ISDOOR | merc.EX_CLOSED | merc.EX_LOCKED, key=3133
+        "fuzzgate gate", SQUARE, ExitFlag.ISDOOR | ExitFlag.CLOSED | ExitFlag.LOCKED, key=3133
     )
     room.exit[merc.DIR_SOUTH] = None
     room.exit[merc.DIR_WEST] = _exit("", SQUARE)
-    room.exit[merc.DIR_UP] = _exit("fuzzup", 0, merc.EX_ISDOOR | merc.EX_CLOSED)
+    room.exit[merc.DIR_UP] = _exit("fuzzup", 0, ExitFlag.ISDOOR | ExitFlag.CLOSED)
 
 
 def _real_exits():
@@ -270,7 +279,7 @@ class _Cast:
         self.linkdead = make_pc(name="Fuzzlinkdead", room_vnum=ROOM)
         self.linkdead.desc = None
         self.afk = make_pc(name="Fuzzafk", room_vnum=ROOM)
-        self.afk.comm |= merc.COMM_AFK
+        self.afk.comm |= CommFlag.AFK
         self.follower = make_pc(name="Fuzzfollow", room_vnum=ROOM)
         self.made += [self.listen, self.far, self.linkdead, self.afk, self.follower]
         self.guard = None
@@ -300,8 +309,8 @@ class _Cast:
                 mob.off_flags = OffFlag(0)
                 setattr(self, attr, mob)
                 self.made.append(mob)
-        self.trainer.act |= merc.ACT_TRAIN
-        self.pet.affected_by |= merc.AFF_CHARM
+        self.trainer.act |= ActFlag.TRAIN
+        self.pet.affected_by |= AffectFlag.CHARM
         for ch in (self.pc, self.listen, self.far, self.guard, self.sleeper, self.trainer):
             ch.master = ch.leader = None
         self.pet.master = self.pc.instance_id
@@ -342,9 +351,9 @@ class _Cast:
         pc.move = pc.max_move = 500
         pc.silver = pc.gold = 1000
         pc.train = 3
-        pc.affected_by &= ~merc.AFF_CURSE
+        pc.affected_by &= ~AffectFlag.CURSE
         # deaf, quiet, afk and the channel toggles change these.
-        pc.comm = CommFlag(merc.COMM_COMBINE | merc.COMM_PROMPT)
+        pc.comm = CommFlag(CommFlag.COMBINE | CommFlag.PROMPT)
         if not pc.is_npc():
             pc.confirm_delete = False
         _fuzz_exits()
@@ -367,28 +376,28 @@ class _Cast:
         chair = spawn_item(VEST, room)
         chair.name = "fuzzchair"
         chair.item_type = merc.ITEM_FURNITURE
-        chair.value = [3, 0, merc.STAND_AT | merc.SIT_ON | merc.REST_IN | merc.SLEEP_ON, 0, 0]
+        chair.value = [3, 0, FurnitureFlag.STAND_AT | FurnitureFlag.SIT_ON | FurnitureFlag.REST_IN | FurnitureFlag.SLEEP_ON, 0, 0]
         full = spawn_item(VEST, room)
         full.name = "fuzzfull"
         full.item_type = merc.ITEM_FURNITURE
-        full.value = [0, 0, merc.STAND_ON | merc.SIT_AT | merc.REST_AT | merc.SLEEP_IN, 0, 0]
+        full.value = [0, 0, FurnitureFlag.STAND_ON | FurnitureFlag.SIT_AT | FurnitureFlag.REST_AT | FurnitureFlag.SLEEP_IN, 0, 0]
         bag = spawn_item(BAG, room)
         bag.name = "fuzzbag " + bag.name
-        bag.value[1] = merc.CONT_CLOSEABLE | merc.CONT_CLOSED | merc.CONT_LOCKED
+        bag.value[1] = ContainerFlag.CLOSEABLE | ContainerFlag.CLOSED | ContainerFlag.LOCKED
         bag.value[2] = 3133
         self.items += [chair, full, bag]
         portals = {
             "fuzzportal": ([0, 0, 0, SQUARE, 0]),
-            "fuzzclosed": ([0, merc.EX_ISDOOR | merc.EX_CLOSED, 0, SQUARE, 0]),
-            "fuzzlocked": ([0, merc.EX_ISDOOR | merc.EX_CLOSED | merc.EX_LOCKED, 0, SQUARE, 3133]),
+            "fuzzclosed": ([0, ExitFlag.ISDOOR | ExitFlag.CLOSED, 0, SQUARE, 0]),
+            "fuzzlocked": ([0, ExitFlag.ISDOOR | ExitFlag.CLOSED | ExitFlag.LOCKED, 0, SQUARE, 3133]),
             "fuzznowhere": ([0, 0, 0, 0, 0]),
             "fuzzbadvnum": ([0, 0, 0, 99999, 0]),
             "fuzzsame": ([0, 0, 0, ROOM, 0]),
-            "fuzzrandom": ([0, 0, merc.GATE_RANDOM, SQUARE, 0]),
+            "fuzzrandom": ([0, 0, GateFlag.RANDOM, SQUARE, 0]),
             "fuzzminus": ([0, 0, 0, -1, 0]),
-            "fuzzbuggy": ([0, 0, merc.GATE_BUGGY, SQUARE, 0]),
-            "fuzzgowith": ([0, 0, merc.GATE_GOWITH, SQUARE, 0]),
-            "fuzznormal": ([0, 0, merc.GATE_NORMAL_EXIT, SQUARE, 0]),
+            "fuzzbuggy": ([0, 0, GateFlag.BUGGY, SQUARE, 0]),
+            "fuzzgowith": ([0, 0, GateFlag.GOWITH, SQUARE, 0]),
+            "fuzznormal": ([0, 0, GateFlag.NORMAL_EXIT, SQUARE, 0]),
             "fuzzlast": ([1, 0, 0, SQUARE, 0]),
         }
         for name, value in portals.items():

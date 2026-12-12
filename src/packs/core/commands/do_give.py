@@ -11,6 +11,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24.flags import ActFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -69,7 +70,7 @@ def do_give(ctx: api.CommandCtx) -> None:
             merc.TO_CHAR,
         )
 
-        if victim.is_npc() and victim.act & merc.ACT_IS_CHANGER:
+        if victim.is_npc() and victim.act & ActFlag.CHANGER:
             change = game_utils.c_div(game_utils.c_div(95 * amount, 100), 100) if silver else 95 * amount
             if not silver and change > victim.silver:
                 victim.silver += change
