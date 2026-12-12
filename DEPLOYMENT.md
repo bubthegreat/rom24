@@ -199,6 +199,20 @@ A player file is now checked when it is read. A hand edit with an unknown field,
 
 <!-- Source: src/rom24/player_files.py; src/rom24/db.py, _max_pfile_instance_id; tools/convert_players.py; tests/tools/test_convert_players.py. The Docker image has no tools/ folder, so the converter cannot run in the pod. -->
 
+## Reload in the running game
+
+An implementor can give a pack or an area its new version without a restart:
+
+- `reload <pack>` (for example `reload core`) loads all of the pack's code, and every table, help and social again. With the core pack the game stops for about 0.2 seconds.
+- `reload <area>` takes the name of the area's folder (`reload midgaard`; `reload kbk/limbo` when two packs have one of that name). It loads the area's code and its rooms, mobs, objects, shops and resets. Rooms change under the players in them. Mobs and objects that are in the game stay as they are; the next reset makes new ones.
+- `reload` alone shows the load report.
+
+Everything is read and checked first. When anything is wrong, nothing changes, and the answer is `Not reloaded; the old version stays.` with the reason. An area is also refused when its new version lacks a room someone is in (or an idle player's, or one with a player's corpse), or a mob or an object that the game still has some of.
+
+Copy the new files into place before you type the command. A restart is still needed for `src/rom24`, for a flag that gets another bit, and for an area with another name.
+
+<!-- Source: src/rom24/reload.py; src/packs/core/commands/do_reload.py; tests/test_reload.py; tests/test_reload_area.py. -->
+
 ## Wave 4 and wave 5 upgrade
 
 Read this before you roll out the first build with the stock-parity wave 4 (the `parity/wave-4` branch) or wave 5 (the `parity/wave-5` branch).

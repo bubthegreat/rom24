@@ -10,14 +10,17 @@ another bit.
 
 from __future__ import annotations
 
+import contextlib
 import logging
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from rom24 import handler_pc, hooks, instance, loading, merc, packs, registry, sections
+from rom24 import area_loader_json, db, handler_pc, hooks, instance, loading, merc, packs, registry, sections
 from rom24.database.read import read_tables
+from rom24.world_classes import Exit
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Generator
 
 logger = logging.getLogger(__name__)
 
@@ -26,16 +29,11 @@ class ReloadError(ValueError):
     """Why nothing was changed."""
 
 
-def reload_pack(name: str) -> str:
-    """Load a pack's code and all tables again. Returns the load report's line
-    of the pack."""
-    return _whole(name, _pack)
-
-
-def _whole(target: str, read: Callable[[str], Callable[[], str]]) -> str:
-    """Read and check the new version, then put it in place."""
+def reload(target: str) -> str:
+    """Give a pack ("core") or an area ("midgaard", "kbk/limbo") its new
+    version. Returns a line of what it has now."""
     try:
-        swap = read(target)
+        swap = _read(target)
     except Exception as exc:
         logger.error("%s is not reloaded; the old version stays.", target, exc_info=True)
         told = str(exc) if isinstance(exc, ValueError) else "%s: %s" % (type(exc).__name__, exc)
@@ -47,44 +45,193 @@ def _whole(target: str, read: Callable[[str], Callable[[], str]]) -> str:
     return line
 
 
-def _pack(name: str) -> Callable[[], str]:
+def _read(target: str) -> Callable[[], str]:
+    """Read and check the new version. Returns the function that puts it in
+    place, which cannot fail."""
     chosen = packs.active()
-    pack = next((pack for pack in chosen if pack.name == name), None)
-    if pack is None:
-        raise ReloadError("no pack %r is on; these are: %s" % (name, ", ".join(pack.name for pack in chosen)))
-    files = packs.code_files(pack)
+    for pack in chosen:
+        if pack.name == target:
+            return _pack(pack, chosen)
+    folders = {folder: owner for folder, owner in area_loader_json.area_folders().items() if _area_name(owner) == target}
+    if not folders:  # its folder's name alone will do, when only one has it
+        folders = {
+            folder: owner for folder, owner in area_loader_json.area_folders().items() if owner.split("/")[-1] == target
+        }
+    if len(folders) > 1:
+        raise ReloadError("which one: %s?" % ", ".join(_area_name(owner) for owner in folders.values()))
+    for folder, owner in folders.items():
+        return _area(folder, owner)
+    raise ReloadError("no pack that is on and no area has the name %r; the packs are: %s" % (target, ", ".join(pack.name for pack in chosen)))
+
+
+def _area_name(owner: str) -> str:
+    """"areas/midgaard" is midgaard, "kbk/areas/limbo" kbk/limbo."""
+    return owner.removeprefix("areas/").replace("/areas/", "/")
+
+
+@contextlib.contextmanager
+def _new_code(files: list[tuple[str, str]], owner: str) -> Generator[None]:
+    """Load the code that a pack or an area has now in the place of what it
+    had, and take that back when the block raises."""
     there = {source for _path, source in files}
-    gone = [
-        source
-        for source in registry.sources()
-        if source.startswith(name + "/") and not source.startswith(name + "/areas/") and source not in there
+    old = [
+        source for source in registry.sources()
+        if source.startswith(owner + "/") and ("/areas/" in source) == ("areas/" in owner)
     ]
     failed = {source: loading.report.failed.pop(source) for source in [*loading.report.failed] if source in there}
-    classes = dict(sections.SECTIONS.table)
     undo: Callable[[], None] | None = None
     try:
-        undo = registry.change(files, gone)
-        swap_tables = read_tables.stage(chosen)
-        renewed = _renewed_sections() if sections.SECTIONS.table != classes else []
+        undo = registry.change(files, [source for source in old if source not in there])
+        yield
     except BaseException:
         if undo:
             undo()
         loading.report.failed.update(failed)
         raise
 
+
+def _pack(pack: packs.Pack, chosen: list[packs.Pack]) -> Callable[[], str]:
+    """Its code, and every table, help and social."""
+    classes = dict(sections.SECTIONS.table)
+    with _new_code(packs.code_files(pack), pack.name):
+        swap_tables = read_tables.stage(chosen)
+        swap_globals = area_loader_json.read_globals()
+        renewed = _renewed_sections(classes)
+
     def swap() -> str:
         swap_tables()
+        swap_globals()
         for thing, held in renewed:
             thing.packs = held
-        return loading.report.line(name)
+        return loading.report.line(pack.name)
 
     return swap
 
 
-def _renewed_sections() -> list[tuple[Any, dict[str, Any]]]:
-    """Every thing that holds pack sections, with its data read again: the
-    sections' classes are new ones. SectionError names the first that the new
-    class cannot read."""
+# --- an area ------------------------------------------------------------------
+
+
+def _area(folder: str, owner: str) -> Callable[[], str]:
+    """Its code and its world data. Rooms keep who and what is in them; mobs
+    and objects in the game stay as they are."""
+    name = area_loader_json.loaded.get(owner)
+    classes = dict(sections.SECTIONS.table)
+    with _new_code(packs.folder_files(folder, owner), owner):
+        found = area_loader_json.read_area(folder, owner)
+        gone = _gone(found, name) if name else _Gone([], [], [])
+        renewed = _renewed_sections(classes)
+
+    def swap() -> str:
+        for thing, held in renewed:
+            thing.packs = held
+        loading.report.failed.pop(owner, None)
+        for vnum in [vnum for vnum, shop in instance.shop_templates.items() if vnum in gone.old_mobs]:
+            del instance.shop_templates[vnum]
+        exits = {vnum: room.exit for vnum, room in instance.room_templates.items() if room.area == name}
+        live = area_loader_json.make_area(found)
+        for vnum in gone.rooms:
+            _drop_room(vnum)
+        for vnum in gone.mobs:
+            del instance.npc_templates[vnum]
+        for vnum in gone.objects:
+            del instance.item_templates[vnum]
+        _join_exits({row.vnum for row in found.rooms}, exits)
+        db.flag_closed_rooms()
+        area_loader_json.count_resets()
+        if name is None:
+            db.reset_area(live)
+        return "%s: room %d, mob %d, object %d, reset %d, shop %d" % (
+            _area_name(owner), len(found.rooms), len(found.mobs), len(found.objects), len(found.resets), len(found.shops),
+        )
+
+    return swap
+
+
+@dataclass
+class _Gone:
+    """The vnums that an area's old version had and its new one has not."""
+
+    rooms: list[int]
+    mobs: list[int]
+    objects: list[int]
+    old_mobs: frozenset[int] = frozenset()  # all of its old version's
+
+
+def _gone(found: area_loader_json.AreaRows, name: str) -> _Gone:
+    """ReloadError when something in the game still needs one of them."""
+    told: list[str] = []
+    if found.area.name != name:
+        told.append("the area's name was %r and is %r; that takes a restart" % (name, found.area.name))
+    gone = _Gone(
+        *(
+            [vnum for vnum, template in templates.items() if template.area == name and vnum not in {row.vnum for row in rows}]
+            for templates, rows in (
+                (instance.room_templates, found.rooms),
+                (instance.npc_templates, found.mobs),
+                (instance.item_templates, found.objects),
+            )
+        ),
+        frozenset(vnum for vnum, template in instance.npc_templates.items() if template.area == name),
+    )
+    waiting = {ch.was_in_room.vnum for ch in instance.players.values() if ch.was_in_room}  # idle players' rooms
+    for vnum in gone.rooms:
+        rooms = [instance.rooms[number] for number in instance.instances_by_room[vnum]]
+        if vnum in area_loader_json.NEEDED:
+            told.append("the game needs room %d" % vnum)
+        elif vnum in waiting or any(room.people for room in rooms):
+            told.append("someone is in room %d, which is gone" % vnum)
+        elif any(instance.items[number].item_type == merc.ITEM_CORPSE_PC for room in rooms for number in room.items):
+            told.append("a player's corpse is in room %d, which is gone" % vnum)
+    for what, vnums, living in (
+        ("mob", gone.mobs, instance.instances_by_npc), ("object", gone.objects, instance.instances_by_item),
+    ):
+        told += [
+            "%s %d is gone, and the game has %d of it" % (what, vnum, len(living[vnum])) for vnum in vnums if living.get(vnum)
+        ]
+    if told:
+        raise ReloadError("\n".join(told[:10] + ["and %d more" % (len(told) - 10)] * (len(told) > 10)))
+    return gone
+
+
+def _drop_room(vnum: int) -> None:
+    for number in list(instance.instances_by_room[vnum]):
+        room = instance.rooms[number]
+        for item in room.items:
+            instance.items[item].extract()
+        room.instance_destructor()
+    del instance.instances_by_room[vnum]
+    del instance.room_templates[vnum]
+
+
+def _join_exits(vnums: set[int], old: dict[int, list[Exit | None]]) -> None:
+    """Give the rooms with those vnums the exits of their templates. One that
+    the area files did not change stays as the game has it: a door open, a
+    maze shuffled (a reset "R"). Then every exit leads where its vnum says, or
+    nowhere."""
+    for vnum in vnums:
+        for door, new in enumerate(instance.room_templates[vnum].exit):
+            before = old[vnum][door] if vnum in old else None
+            if before and new and vars(before) == vars(new) or (vnum in old and before is new is None):
+                continue
+            for number in instance.instances_by_room[vnum]:
+                instance.rooms[number].exit[door] = Exit(new) if new else None
+    for room in instance.rooms.values():
+        for pexit in room.exit:
+            if pexit:
+                there = instance.instances_by_room.get(pexit.to_room_vnum or 0)
+                pexit.to_room = there[0] if there else None
+                pexit.is_broken = there is None
+
+
+# --- pack data ------------------------------------------------------------------
+
+
+def _renewed_sections(classes: dict[tuple[sections.Kind, str], type[sections.Section]]) -> list[tuple[Any, dict[str, Any]]]:
+    """When the sections' classes are no longer those: every thing that holds
+    some, with its data read again by the new ones. ReloadError names the first
+    that cannot be."""
+    if sections.SECTIONS.table == classes:
+        return []
     connected = [d.character for d in merc.descriptor_list if isinstance(d.character, handler_pc.Pc)]
     kinds: list[tuple[sections.Kind, list[Any]]] = [
         ("player", [*{id(ch): ch for ch in [*instance.players.values(), *connected]}.values()]),

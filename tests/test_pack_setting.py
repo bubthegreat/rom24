@@ -37,6 +37,7 @@ def game(booted_world, tmp_path, monkeypatch):
     monkeypatch.undo()
     registry.change([], gone=set(registry.sources()) - before)
     reload()
+    area_loader_json.read_globals()()
 
 
 def reload():
@@ -197,18 +198,15 @@ def test_a_pack_has_areas(game, monkeypatch):
     assert area_loader_json.area_roots() == {folder: "zzpack/areas"}
 
 
-def test_a_packs_helps_come_first_and_its_socials_replace(booted_world, tmp_path):
-    helps, socials = list(merc.help_list), list(merc.social_list)
-    (tmp_path / "_global").mkdir()
+def test_a_packs_helps_come_first_and_its_socials_replace(game):
+    helps, socials = [h.keyword for h in merc.help_list], list(merc.social_list)
     with open(os.path.join(settings.AREAS_DIR, "_global", "socials.json")) as fp:
         social = json.load(fp)[3]
-    (tmp_path / "_global" / "helps.json").write_text(json.dumps([{"keyword": "zzhelp", "level": 0, "text": "x"}]))
-    (tmp_path / "_global" / "socials.json").write_text(json.dumps([{**social, "char_no_arg": "Other."}]))
-    try:
-        area_loader_json._load_globals([settings.AREAS_DIR, str(tmp_path)])
-        assert merc.help_list[0].keyword == "zzhelp" and len(merc.help_list) == len(helps) + 1
-        assert len(merc.social_list) == len(socials)
-        assert (merc.social_list[3].name, merc.social_list[3].char_no_arg) == (social["name"], "Other.")
-    finally:
-        area_loader_json._load_globals([settings.AREAS_DIR])
-    assert [h.keyword for h in merc.help_list] == [h.keyword for h in helps]
+    game("zzpack", {}, {
+        "areas/_global/helps.json": [{"keyword": "zzhelp", "level": 0, "text": "x"}],
+        "areas/_global/socials.json": [{**social, "char_no_arg": "Other."}],
+    })
+    area_loader_json.read_globals()()
+    assert [h.keyword for h in merc.help_list] == ["zzhelp", *helps]
+    assert len(merc.social_list) == len(socials)
+    assert (merc.social_list[3].name, merc.social_list[3].char_no_arg) == (social["name"], "Other.")

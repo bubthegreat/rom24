@@ -206,6 +206,22 @@ def _max_pfile_instance_id(player_dir: str) -> int:
     return highest
 
 
+def _leads_to(pexit: Exit | None) -> int | None:
+    vnum = pexit.to_room_vnum if pexit else None
+    if vnum is None or vnum <= 0 or vnum not in instance.room_templates:
+        return None
+    return vnum
+
+
+def flag_closed_rooms() -> None:
+    """A room with no exit to a real room gets ROOM_NO_MOB (fix_exits)."""
+    for vnum, template in instance.room_templates.items():
+        if not any(_leads_to(pexit) for pexit in template.exit):
+            template.room_flags |= RoomFlag.NO_MOB
+            for room_id in instance.instances_by_room.get(vnum, ()):
+                instance.rooms[room_id].room_flags |= RoomFlag.NO_MOB
+
+
 def fix_exits() -> None:
     """Stock db.c fix_exits (1100-1165). The exit's to_room is set later,
     by object_creator.setup_exits (an exit to a vnum that is not a room
@@ -213,25 +229,14 @@ def fix_exits() -> None:
     ROOM_NO_MOB, and an exit whose far room does not lead back is a bug()
     line, except from Valhalla (1200-1299)."""
 
-    def leads_to(pexit: Exit | None) -> int | None:
-        vnum = pexit.to_room_vnum if pexit else None
-        if vnum is None or vnum <= 0 or vnum not in instance.room_templates:
-            return None
-        return vnum
-
-    for vnum, template in instance.room_templates.items():
-        if not any(leads_to(pexit) for pexit in template.exit):
-            template.room_flags |= RoomFlag.NO_MOB
-            for room_id in instance.instances_by_room.get(vnum, ()):
-                instance.rooms[room_id].room_flags |= RoomFlag.NO_MOB
-
+    flag_closed_rooms()
     for vnum, template in instance.room_templates.items():
         for door, pexit in enumerate(template.exit):
-            to_vnum = leads_to(pexit)
+            to_vnum = _leads_to(pexit)
             if to_vnum is None:
                 continue
             pexit_rev = instance.room_templates[to_vnum].exit[merc.rev_dir[door]]
-            if pexit_rev is None or leads_to(pexit_rev) == vnum:
+            if pexit_rev is None or _leads_to(pexit_rev) == vnum:
                 continue
             if 1200 <= int(vnum) <= 1299:
                 continue
@@ -241,7 +246,7 @@ def fix_exits() -> None:
                 door,
                 to_vnum,
                 merc.rev_dir[door],
-                leads_to(pexit_rev) or 0,
+                _leads_to(pexit_rev) or 0,
             )
 
 

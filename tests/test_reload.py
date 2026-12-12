@@ -58,7 +58,7 @@ def pack(booted_world, tmp_path, monkeypatch):
     (folder / "code").mkdir()
     for table in folder.glob("*_table.json"):
         table.unlink()
-    reload.reload_pack("zzpack")
+    reload.reload("zzpack")
 
 
 @pytest.fixture
@@ -80,7 +80,7 @@ def events(booted_world):
 
 def test_new_changed_and_gone(pack, events):
     pack({"code/a.py": COMMAND.format(name="zzone", said="one"), "code/b.py": COMMAND.format(name="zztwo", said="two")})
-    assert reload.reload_pack("zzpack") == "zzpack: command 2, command function 2"
+    assert reload.reload("zzpack") == "zzpack: command 2, command function 2"
     ch = make_pc(name="Reloader")
     order = list(interp.cmd_table)
     assert (run(ch, "zzone"), run(ch, "zztwo")) == ("one\n", "two\n")
@@ -88,7 +88,7 @@ def test_new_changed_and_gone(pack, events):
         "code/a.py": COMMAND.format(name="zzone", said="uno"), "code/b.py": None,
         "code/c.py": COMMAND.format(name="zzthree", said="three"),
     })
-    assert reload.reload_pack("zzpack") == "zzpack: command 2, command function 2"
+    assert reload.reload("zzpack") == "zzpack: command 2, command function 2"
     assert run(ch, "zzone") == "uno\n"
     assert run(ch, "zztwo") == "Huh?\n"
     assert run(ch, "zzthree") == "three\n"
@@ -99,12 +99,12 @@ def test_new_changed_and_gone(pack, events):
 
 def test_one_bad_file_changes_nothing(pack, events, discord):
     pack({"code/a.py": COMMAND.format(name="zzone", said="one")})
-    reload.reload_pack("zzpack")
+    reload.reload("zzpack")
     before = (list(interp.cmd_table.items()), registry.sources())
     for bad, why in (("import nothing_like_it\n", "ModuleNotFoundError: No module named"), ("def (:\n", "invalid syntax")):
         pack({"code/a.py": COMMAND.format(name="zzother", said="new"), "code/z.py": bad})
         with pytest.raises(ReloadError, match=why):
-            reload.reload_pack("zzpack")
+            reload.reload("zzpack")
         assert (list(interp.cmd_table.items()), registry.sources()) == before
     assert [target for target, _error in events[1:]] == ["zzpack", "zzpack"]
     assert discord.drain() == []
@@ -113,14 +113,14 @@ def test_one_bad_file_changes_nothing(pack, events, discord):
 def test_a_wrong_row_takes_the_code_back(pack):
     elf = dict(const.race_table["elf"].model_dump(mode="json"))
     pack({"code/a.py": COMMAND.format(name="zzone", said="one")})
-    reload.reload_pack("zzpack")
+    reload.reload("zzpack")
     races = dict(const.race_table)
     pack({
         "code/a.py": COMMAND.format(name="zzone", said="uno"),
         "race_table.json": {"zzkin": {**elf, "name": "zzkin", "points": "many"}},
     })
     with pytest.raises(ReloadError, match="row 'zzkin', field 'points'"):
-        reload.reload_pack("zzpack")
+        reload.reload("zzpack")
     ch = make_pc(name="Reloadrow")
     assert run(ch, "zzone") == "one\n"
     assert dict(const.race_table) == races and "zzkin" not in const.pc_race_table
@@ -131,28 +131,28 @@ def test_a_race_gains_a_field_in_its_class_and_its_row(pack):
     code = "from rom24 import api\n@api.race('zzkin')\nclass Kin(api.PcRace):\n    %s\n"
     row = {**const.race_table["elf"].model_dump(mode="json"), "name": "zzkin"}
     pack({"code/kin.py": code % "def stat_cap(self, stat, prime): return 9", "race_table.json": {"zzkin": row}})
-    reload.reload_pack("zzpack")
+    reload.reload("zzpack")
     ch = make_pc(name="Reloadkin", race="zzkin")
     assert ch.stat(merc.STAT_STR) == 9
     pack({
         "code/kin.py": code % "claws: int\n    def stat_cap(self, stat, prime): return self.claws",
         "race_table.json": {"zzkin": {**row, "claws": 12}},
     })
-    reload.reload_pack("zzpack")
+    reload.reload("zzpack")
     assert ch.race.claws == 12 and ch.stat(merc.STAT_STR) == 12
     ch.extract(True)
 
 
 def test_live_things_keep_their_pack_data(pack, monkeypatch):
     pack({"code/deeds.py": SECTION.format(fields="count: int = 0", said="old")})
-    reload.reload_pack("zzpack")
+    reload.reload("zzpack")
     ch = make_pc(name="Reloadsec")
     mob, bag = spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_SCHOOL)), spawn_item(BAG, ch)
     for number, thing in enumerate((ch, mob, bag), 1):
         thing.packs["zzpack"].count = number
     ch.packs["off"] = {"kept": [1]}
     pack({"code/deeds.py": SECTION.format(fields="count: int = 0\n    more: list[str] = ['x']", said="new")})
-    reload.reload_pack("zzpack")
+    reload.reload("zzpack")
     assert [thing.packs["zzpack"].told() for thing in (ch, mob, bag)] == ["new 1", "new 2", "new 3"]
     assert ch.packs["zzpack"].more == ["x"] and ch.packs["off"] == {"kept": [1]}
     assert type(instance.npc_templates[CITYGUARD].packs["zzpack"]) is type(ch.packs["zzpack"])
@@ -160,7 +160,7 @@ def test_live_things_keep_their_pack_data(pack, monkeypatch):
     # A class that cannot read what is there: the old one stays.
     pack({"code/deeds.py": SECTION.format(fields="count: str = ''", said="bad")})
     with pytest.raises(ReloadError, match="Reloadsec.* cannot keep its data: section 'zzpack', field 'count'"):
-        reload.reload_pack("zzpack")
+        reload.reload("zzpack")
     assert ch.packs["zzpack"].told() == "new 1"
     assert type(ch.packs["zzpack"]) is sections.SECTIONS.table["player", "zzpack"]
     for thing in (mob, bag, ch):
@@ -173,10 +173,10 @@ def test_a_file_that_failed_at_boot_is_mended(pack, discord):
     assert list(loading.report.failed) == ["zzpack/code/a.py"]
     assert len(discord.drain()) == 1
     with pytest.raises(ReloadError):
-        reload.reload_pack("zzpack")
+        reload.reload("zzpack")
     assert list(loading.report.failed) == ["zzpack/code/a.py"]
     pack({"code/a.py": COMMAND.format(name="zzone", said="one")})
-    reload.reload_pack("zzpack")
+    reload.reload("zzpack")
     assert loading.report.failed == {}
 
 
@@ -186,11 +186,11 @@ def test_a_flag_keeps_its_bit(pack, monkeypatch):
     monkeypatch.setattr(flags, "_names", {family: dict(held) for family, held in flags._names.items()})
     flag = "from rom24 import api\nMARK = api.flag(api.PlrFlag, 'zzmark', 1 << %d)\n"
     pack({"code/flag.py": flag % 41})
-    reload.reload_pack("zzpack")
-    reload.reload_pack("zzpack")  # the same flag again
+    reload.reload("zzpack")
+    reload.reload("zzpack")  # the same flag again
     pack({"code/flag.py": flag % 42})
     with pytest.raises(ReloadError, match="zzmark"):
-        reload.reload_pack("zzpack")
+        reload.reload("zzpack")
 
 
 def test_core_again(booted_world, discord, monkeypatch):
@@ -204,7 +204,7 @@ def test_core_again(booted_world, discord, monkeypatch):
     mob.name = "reloadguard"
     run(ch, "kill reloadguard")
     old = interp.cmd_table["look"]
-    assert "command %d," % len(commands) in reload.reload_pack("core")
+    assert "command %d," % len(commands) in reload.reload("core")
     assert interp.cmd_table["look"] is not old
     assert (list(interp.cmd_table), list(const.skill_table)) == (commands, skills)
     assert abbreviations == {a: interp.find_command(a, 60).name for a in abbreviations}
@@ -227,7 +227,7 @@ def test_the_command(pack, discord):
     pack({"code/a.py": COMMAND.format(name="zzone", said="one")})
     assert run(imm, "reload zzpack") == "Reloaded zzpack: command 1, command function 1.\n"
     assert run(imm, "reload zzgone") == (
-        "Not reloaded; the old version stays.\nno pack 'zzgone' is on; these are: core, zzpack\n"
+        "Not reloaded; the old version stays.\nno pack that is on and no area has the name 'zzgone'; the packs are: core, zzpack\n"
     )
     pack({"code/a.py": "1 / 0\n"})
     assert run(imm, "reload zzpack") == "Not reloaded; the old version stays.\nZeroDivisionError: division by zero\n"

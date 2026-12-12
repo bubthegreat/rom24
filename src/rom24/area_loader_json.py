@@ -8,13 +8,17 @@ Then db.boot_db resets the areas (``area_update``) and links the exits
 
 from __future__ import annotations
 
+import copy
 import logging
 import os
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from rom24 import area_files, instance, loading, merc, object_creator, packs, registry, sections, settings, special
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from rom24.handler_item import Items
     from rom24.handler_npc import Npc
     from rom24.handler_room import Room
@@ -45,39 +49,45 @@ def _area_dirs(areas_dir: str) -> list[str]:
     return sorted(dirs, key=dirs.__getitem__)
 
 
-def _load_globals(roots: list[str]) -> None:
-    """The helps and socials of each folder of areas that has some. A later
-    pack's helps are found first, and its socials take the place of those of
-    the same name."""
-    # Imported here, as world_classes is in load_area.
+def read_globals() -> Callable[[], None]:
+    """Read and check the helps and socials of each folder of areas that has
+    some. A later pack's helps are found first, and its socials take the place
+    of those of the same name. Returns the function that puts them in the game."""
+    # Imported here, as world_classes is in make_area.
     from rom24.handler_game import HELP_DATA, SOCIAL_DATA
 
     helps: list[area_files.HelpRow] = []
     socials: dict[str, area_files.SocialRow] = {}
-    for root in roots:
+    for root in area_roots():
         path = os.path.join(root, "_global", "helps.json")
         if os.path.isfile(path):
             helps = area_files.load(path, area_files.HelpRow) + helps
         path = os.path.join(root, "_global", "socials.json")
         if os.path.isfile(path):
             socials.update({row.name: row for row in area_files.load(path, area_files.SocialRow)})
-    # Stock db.c load_helps (428-455): each help joins the end of the list
-    # in file order (do_help walks it), and two may share a keyword. A
-    # keyword of "greeting" (str_cmp: any case) is the login greeting.
-    merc.help_list.clear()
-    merc.greeting_list.clear()
-    for row in helps:
-        h = HELP_DATA()
-        h.keyword, h.level, h.text = row.keyword, row.level, row.text
-        merc.help_list.append(h)
-        if h.keyword.lower() == "greeting":
-            merc.greeting_list.append(h)
+    # A keyword of "greeting" (str_cmp: any case) is the login greeting.
+    if not any(row.keyword.lower() == "greeting" for row in helps):
+        raise ValueError("no pack that is on has a help with the keyword 'greeting', which a new connection sees")
 
-    merc.social_list.clear()
-    for social_row in socials.values():
-        social = SOCIAL_DATA()
-        social.__dict__.update(dict(social_row))
-        merc.social_list.append(social)
+    def swap() -> None:
+        # Stock db.c load_helps (428-455): each help joins the end of the list
+        # in file order (do_help walks it), and two may share a keyword.
+        merc.help_list.clear()
+        merc.greeting_list.clear()
+        for row in helps:
+            h = HELP_DATA()
+            h.keyword, h.level, h.text = row.keyword, row.level, row.text
+            merc.help_list.append(h)
+            if h.keyword.lower() == "greeting":
+                merc.greeting_list.append(h)
+
+        merc.social_list.clear()
+        for social_row in socials.values():
+            social = SOCIAL_DATA()
+            social.__dict__.update(dict(social_row))
+            merc.social_list.append(social)
+
+    return swap
 
 
 def _extra_descr(rows: list[area_files.ExtraDescrRow]) -> list[ExtraDescrData]:
@@ -138,38 +148,70 @@ def unload_code(owner: str) -> None:
     registry.change([], gone=[source for source in registry.sources() if source.startswith(owner + "/")])
 
 
-def _check_vnums(
-    folder: str,
-    name: str,
-    rooms: list[area_files.RoomRow],
-    mobs: list[area_files.MobRow],
-    objects: list[area_files.ObjectRow],
-) -> None:
+@dataclass
+class AreaRows:
+    """An area folder's files, read and checked."""
+
+    folder: str
+    owner: str  # what its sources start with: "areas/midgaard"
+    area: area_files.AreaRow
+    rooms: list[area_files.RoomRow]
+    mobs: list[area_files.MobRow]
+    objects: list[area_files.ObjectRow]
+    resets: list[area_files.ResetRow]
+    shops: list[area_files.ShopRow]
+
+
+loaded: dict[str, str] = {}  # the owner of each area in the game to its name
+
+
+def read_area(folder: str, owner: str) -> AreaRows:
+    """Read and check an area's rows. Its code is loaded before: a section it
+    adds checks them. AreaFileError tells of every mistake."""
+
+    def rows[R: area_files.Row](name: str, cls: type[R]) -> list[R]:
+        return area_files.load(os.path.join(folder, name + ".json"), cls)
+
+    found = AreaRows(
+        folder,
+        owner,
+        _area_row(folder),
+        rows("rooms", area_files.RoomRow),
+        rows("mobiles", area_files.MobRow),
+        rows("objects", area_files.ObjectRow),
+        rows("resets", area_files.ResetRow),
+        rows("shops", area_files.ShopRow),
+    )
+    _check_vnums(found)
+    return found
+
+
+def _check_vnums(found: AreaRows) -> None:
     """Stock db.c stops at "vnum %d duplicated" (load_rooms, load_mobiles,
     load_objects)."""
     told: list[str] = []
-    if name in instance.area_templates:
-        told.append("another area has the name %r" % name)
+    own = loaded.get(found.owner)  # its old version may be in the game
+    if found.area.name in instance.area_templates and found.area.name != own:
+        told.append("another area has the name %r" % found.area.name)
     for file, rows, templates in (
-        ("rooms", rooms, instance.room_templates),
-        ("mobiles", mobs, instance.npc_templates),
-        ("objects", objects, instance.item_templates),
+        ("rooms", found.rooms, instance.room_templates),
+        ("mobiles", found.mobs, instance.npc_templates),
+        ("objects", found.objects, instance.item_templates),
     ):
         seen: set[int] = set()
         for row in rows:
-            if row.vnum in templates:
+            if row.vnum in templates and templates[row.vnum].area != own:
                 told.append("%s.json: vnum %d is in area %r already" % (file, row.vnum, templates[row.vnum].area))
             elif row.vnum in seen:
                 told.append("%s.json: vnum %d twice" % (file, row.vnum))
             seen.add(row.vnum)
     if told:
-        raise area_files.AreaFileError("bad area %s: %s" % (folder, "\n".join(told)))
+        raise area_files.AreaFileError("bad area %s: %s" % (found.folder, "\n".join(told)))
 
 
-def load_area(folder: str, owner: str | None = None) -> Area:
-    """Load one area folder: its code (a section it adds checks its rows), then
-    its rows. Every file is checked before the first thing is made, so an area
-    that is wrong leaves nothing behind."""
+def make_area(found: AreaRows) -> Area:
+    """Put an area in the game, or its new version in the place of the old one
+    (rom24.reload does the rest of that). Returns the live area."""
     # world_classes is imported here: at the top, when this module was the
     # first engine module imported, it started the cycle world_classes ->
     # environment -> handler_game -> ... -> handler_room, which subclasses
@@ -177,49 +219,71 @@ def load_area(folder: str, owner: str | None = None) -> Area:
     # object_creator, above, imports the engine in a working order.
     from rom24 import world_classes
 
-    def rows[R: area_files.Row](name: str, cls: type[R]) -> list[R]:
-        return area_files.load(os.path.join(folder, name + ".json"), cls)
+    template = world_classes.Area(
+        **found.area.model_dump(exclude={"packs"}), packs=sections.read("area", found.area.packs)
+    )
+    name = template.name
+    old_area = instance.area_templates.get(name)
+    instance.area_templates[name] = template
+    loaded[found.owner] = name
+    if old_area is None:
+        live = world_classes.Area(template)  # live instance -> instance.areas
+    else:
+        live = instance.areas[instance.instances_by_area[name][0]]
+        _renew(live, old_area, template, set(area_files.AreaRow.model_fields) - {"packs"})
 
-    owner = owner or "areas/" + os.path.basename(folder)
-    packs.load_code(packs.folder_files(folder, owner))
-    try:
-        area = _area_row(folder)
-        rooms = rows("rooms", area_files.RoomRow)
-        mobs = rows("mobiles", area_files.MobRow)
-        objects = rows("objects", area_files.ObjectRow)
-        resets = rows("resets", area_files.ResetRow)
-        shops = rows("shops", area_files.ShopRow)
-        _check_vnums(folder, area.name, rooms, mobs, objects)
-    except area_files.AreaFileError:
-        unload_code(owner)
-        raise
-
-    template = world_classes.Area(**area.model_dump(exclude={"packs"}), packs=sections.read("area", area.packs))
-    instance.area_templates[template.name] = template
-    live = world_classes.Area(template)  # live instance -> instance.areas
-
-    for room_row in rooms:
-        room = _room(room_row, template.name)
+    for room_row in found.rooms:
+        room = _room(room_row, name)
+        old_room = instance.room_templates.get(room.vnum)
         instance.room_templates[room.vnum] = room
-        object_creator.create_room(room).environment = live.instance_id
-    for mob_row in mobs:
-        instance.npc_templates[mob_row.vnum] = _mob(mob_row, template.name)
-    wanted = dict.fromkeys(row.spec_fun for row in mobs if row.spec_fun and row.spec_fun not in special.spec_table)
-    loading.missing(owner, [  # their mobs act without one
+        if old_room is None:
+            object_creator.create_room(room).environment = live.instance_id
+            continue
+        for number in instance.instances_by_room[room.vnum]:
+            _renew(instance.rooms[number], old_room, room, set(area_files.RoomRow.model_fields) - {"packs", "exits"})
+    for mob_row in found.mobs:
+        mob = _mob(mob_row, name)
+        if mob.vnum in instance.npc_templates:
+            mob.killed = instance.npc_templates[mob.vnum].killed
+        instance.npc_templates[mob.vnum] = mob
+    wanted = dict.fromkeys(row.spec_fun for row in found.mobs if row.spec_fun and row.spec_fun not in special.spec_table)
+    loading.missing(found.owner, [  # their mobs act without one
         "area %s: no loaded code has special procedure %r (mobs %s)"
-        % (template.name, name, ", ".join(str(row.vnum) for row in mobs if row.spec_fun == name))
-        for name in wanted
+        % (name, wants, ", ".join(str(row.vnum) for row in found.mobs if row.spec_fun == wants))
+        for wants in wanted
     ])
-    for object_row in objects:
-        instance.item_templates[object_row.vnum] = _object(object_row, template.name)
-    live.reset_list = [world_classes.Reset(area=template.name, **dict(reset)) for reset in resets]
-    for shop_row in shops:
+    for object_row in found.objects:
+        instance.item_templates[object_row.vnum] = _object(object_row, name)
+    live.reset_list = [world_classes.Reset(area=name, **dict(reset)) for reset in found.resets]
+    for shop_row in found.shops:
         shop = world_classes.Shop(**shop_row.model_dump(exclude={"buy_type"}), buy_type=dict(enumerate(shop_row.buy_type)))
         instance.shop_templates[shop_row.keeper] = shop
         keeper = instance.npc_templates.get(shop_row.keeper)
         if keeper is not None:
             keeper.pShop = shop
     return live
+
+
+def _renew(live: Area | Room, old: Area | Room, new: Area | Room, fields: set[str]) -> None:
+    """Give a live area or room what its new template says. Its pack data is
+    the game's, unless the area files changed it."""
+    for field in fields:
+        setattr(live, field, copy.deepcopy(getattr(new, field)))
+    if sections.write(old.packs) != sections.write(new.packs):
+        live.packs = copy.deepcopy(new.packs)
+
+
+def load_area(folder: str, owner: str | None = None) -> Area:
+    """Load one area folder: its code, then its rows. Every file is checked
+    before the first thing is made, so an area that is wrong leaves nothing."""
+    owner = owner or "areas/" + os.path.basename(folder)
+    packs.load_code(packs.folder_files(folder, owner))
+    try:
+        found = read_area(folder, owner)
+    except area_files.AreaFileError:
+        unload_code(owner)
+        raise
+    return make_area(found)
 
 
 def area_roots() -> dict[str, str]:
@@ -235,36 +299,43 @@ def area_roots() -> dict[str, str]:
 
 
 # Where the engine itself puts characters.
-_NEEDED = (merc.ROOM_VNUM_LIMBO, merc.ROOM_VNUM_TEMPLE, merc.ROOM_VNUM_SCHOOL)
+NEEDED = (merc.ROOM_VNUM_LIMBO, merc.ROOM_VNUM_TEMPLE, merc.ROOM_VNUM_SCHOOL)
+
+
+def area_folders() -> dict[str, str]:
+    """Each area folder of the packs that are on, in load order, and its owner."""
+    return {
+        folder: "%s/%s" % (owner, os.path.basename(folder))
+        for root, owner in area_roots().items()
+        for folder in _area_dirs(root)
+    }
 
 
 def load_areas_json() -> None:
     """Load every area of the packs that are on. One that is wrong is left out
     and reported; the world has a hole there."""
-    roots = area_roots()
-    for root, owner in roots.items():
+    for owner in loaded:
         unload_code(owner)  # an area that is gone must leave nothing
-        loaded = 0
-        for folder in _area_dirs(root):
-            source = "%s/%s" % (owner, os.path.basename(folder))
-            try:
-                load_area(folder, source)
-                loaded += 1
-            except area_files.AreaFileError as exc:
-                loading.failed("load_area", source, folder, exc)
-        loading.report.areas[owner.removesuffix("/areas") if owner != "areas" else "core"] = loaded
-    for vnum in _NEEDED:
+    loaded.clear()
+    for folder, owner in area_folders().items():
+        try:
+            load_area(folder, owner)
+        except area_files.AreaFileError as exc:
+            loading.failed("load_area", owner, folder, exc)
+    for vnum in NEEDED:
         if vnum not in instance.room_templates:
             raise ValueError("no area that loaded has room %d, where the game puts characters" % vnum)
 
-    # Stock db.c load_resets 792-808: each 'O', 'P', 'G' and 'E' reset adds
-    # one to its object's reset_num (ostat's "Resets:").
-    for area_inst in instance.areas.values():
-        for reset in area_inst.reset_list:
-            template = instance.item_templates.get(reset.arg1)
-            if reset.command in ("O", "P", "G", "E") and template is not None:
-                template.reset_num += 1
+    count_resets()
+    read_globals()()
 
-    _load_globals(list(roots))
-    if not merc.greeting_list:
-        raise ValueError("no pack that is on has a help with the keyword 'greeting', which a new connection sees")
+
+def count_resets() -> None:
+    """Stock db.c load_resets 792-808: each 'O', 'P', 'G' and 'E' reset adds
+    one to its object's reset_num (ostat's "Resets:")."""
+    for template in instance.item_templates.values():
+        template.reset_num = 0
+    for area in instance.areas.values():
+        for reset in area.reset_list:
+            if reset.command in ("O", "P", "G", "E") and reset.arg1 in instance.item_templates:
+                instance.item_templates[reset.arg1].reset_num += 1
