@@ -35,6 +35,7 @@ MANIFEST_SCHEMA = {
         "data_dir": {"type": "string"},
         "code_dirs": {"type": "array", "items": {"type": "string"}},
         "provides": {"type": "array", "items": {"type": "string"}},
+        "replaces": {"type": "array", "items": {"type": "string"}},
         "_comment": {"type": "string"},
     },
     "additionalProperties": True,
@@ -48,6 +49,11 @@ class Pack:
     depends: list[str]  # the names of the packs it loads after
     data_dir: str  # where its <table>.json files are
     code_dirs: list[str]  # its code directories, relative to path
+    # The whole sets it replaces, so that nothing of an earlier pack's is
+    # left: a table's name ("race_table"), "areas", or "commands" or "skills"
+    # (then only the names in its command_order.json or skill_order.json).
+    replaces: set[str]
+    areas: str  # its folder of area folders
 
     def __init__(
         self,
@@ -57,6 +63,7 @@ class Pack:
         depends: Iterable[str] | None = None,
         data_dir: str = ".",
         code_dirs: Iterable[str] | None = None,
+        replaces: Iterable[str] | None = None,
     ) -> None:
         self.name = name
         self.path = path
@@ -64,6 +71,8 @@ class Pack:
         self.depends = list(depends or [])
         self.data_dir = os.path.normpath(os.path.join(path, data_dir))
         self.code_dirs = list(code_dirs or [])
+        self.replaces = set(replaces or [])
+        self.areas = settings.AREAS_DIR if name == "core" else os.path.join(path, "areas")
 
     @override
     def __repr__(self) -> str:
@@ -96,6 +105,7 @@ def _load_manifest(pack_dir: str) -> Pack | None:
         depends=data.get("depends", []),
         data_dir=data.get("data_dir", "."),
         code_dirs=data.get("code_dirs", []),
+        replaces=data.get("replaces", []),
     )
 
 
@@ -131,8 +141,7 @@ def resolve_load_order(packs: list[Pack]) -> list[Pack]:
         for dep in pack.depends:
             dep_pack = by_name.get(dep)
             if dep_pack is None:
-                logger.warning("Pack '%s' depends on missing pack '%s'; ignoring.", pack.name, dep)
-                continue
+                raise ValueError("Pack %r needs pack %r, and there is none" % (pack.name, dep))
             visit(dep_pack, chain + [pack.name])
         visiting.discard(pack.name)
         done.add(pack.name)
@@ -141,6 +150,47 @@ def resolve_load_order(packs: list[Pack]) -> list[Pack]:
     for pack in sorted(packs, key=lambda p: p.name):
         visit(pack, [])
     return ordered
+
+
+def active() -> list[Pack]:
+    """The packs that are on (settings.PACKS) and what they depend on, in load
+    order. ValueError for a pack nobody has, or one that cannot replace what it
+    says it does."""
+    from rom24.database.tracker import tables
+
+    found = {pack.name: pack for pack in discover_packs()}
+    chosen: dict[str, Pack] = {}
+    todo = list(settings.PACKS)
+    for name in todo:
+        if name not in found:
+            raise ValueError("there is no pack %r in %s (PYROM_PACKS names it, or a pack's depends)" % (name, settings.PACKS_DIR))
+        if name not in chosen:
+            chosen[name] = found[name]
+            todo += found[name].depends
+    whole = {"areas", "commands", "skills"} | {tok.name for tok in tables}
+    for pack in chosen.values():
+        if unknown := pack.replaces - whole:
+            raise ValueError("pack %r replaces %s, which is no set" % (pack.name, ", ".join(sorted(unknown))))
+        for word, file in ORDER_FILES.items():
+            if word in pack.replaces and not os.path.isfile(os.path.join(pack.data_dir, file)):
+                raise ValueError("pack %r replaces the %s, so it needs a %s" % (pack.name, word, file))
+    return resolve_load_order(list(chosen.values()))
+
+
+ORDER_FILES = {"commands": "command_order.json", "skills": "skill_order.json"}
+
+
+def read_order(word: str, locs: list[str]) -> dict[str, int] | None:
+    """Each name's place in the order file of the last folder that has one."""
+    for loc in reversed(locs):
+        path = os.path.join(loc, ORDER_FILES[word])
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as fp:
+                names = json.load(fp)
+            if not isinstance(names, list) or not all(isinstance(name, str) for name in names) or len(set(names)) != len(names):
+                raise ValueError("%s: expected a list of different names" % path)
+            return {name: place for place, name in enumerate(names)}
+    return None
 
 
 def load_code(directory: str, owner: str) -> None:
@@ -174,12 +224,13 @@ def load_code(directory: str, owner: str) -> None:
 
 
 def load_pack_code(packs_root: str | None = None) -> None:
-    """Load each pack's code: the folders its ``code_dirs`` names."""
+    """Load the code of each pack that is on (with ``packs_root``, of each pack
+    in that folder): the folders its ``code_dirs`` names."""
     # The engine modules import each other in a circle. Entered here, they
     # load in an order that works, before any pack file enters elsewhere.
     importlib.import_module("rom24.handler_ch")
     failed.clear()
-    for pack in resolve_load_order(discover_packs(packs_root)):
+    for pack in resolve_load_order(discover_packs(packs_root)) if packs_root else active():
         for code_dir in pack.code_dirs:
             directory = os.path.join(pack.path, code_dir)
             if os.path.isdir(directory):

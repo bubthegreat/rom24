@@ -312,7 +312,7 @@ def test_rngseed_and_rngstat_exist_only_with_the_harness_env(booted_world, disco
             merc.LOG_NORMAL,
             1,
         )
-        assert name not in interp.COMMAND_ORDER  # after every stock command
+        assert name not in interp.command_order  # after every stock command
     assert interp.find_command("rngs", merc.ML).name == "rngseed"
     assert interp.find_command("r", merc.ML).name == "rest"
     assert interp.find_command("rngseed", merc.ML - 1) is None

@@ -17,19 +17,13 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-def _default_locs() -> list[str]:
-    from rom24 import packs
-
-    ordered = packs.resolve_load_order(packs.discover_packs())
-    return [p.data_dir for p in ordered]
-
-
 # A table as it will be: rows by key, or (size_table) a list.
 type _Rows = dict[str | int, object] | list[object]
 
 
-def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, _Rows]]:
+def _stage(locs: list[str], extn: str, live: bool, replaces: dict[str, set[str]]) -> list[tuple[SaveToken, _Rows]]:
     """Read and check every table file, and return the tables to be.
+    ``replaces``: the tables that each folder's pack replaces whole.
 
     No table is touched here, so an error leaves every table as it was.
     At boot (``live`` False) a file that is not JSON is logged and skipped;
@@ -45,6 +39,11 @@ def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, _Row
         paths: dict[str | int, str] = {}  # each row's file
         mistakes: dict[str, list[str]] = {}  # of each file
         for loc in locs:
+            if tok.name in replaces.get(loc, ()):
+                items.clear()
+                rows.clear()
+                paths.clear()
+                mistakes.clear()
             path = "%s%s" % (os.path.join(loc, tok.name), extn)
             if not os.path.isfile(path):
                 continue
@@ -59,7 +58,7 @@ def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, _Row
             if tok.row is not None and not isinstance(data, dict):
                 raise ValueError("bad table file %s: expected one object, each row under its key" % path)
             if isinstance(data, list):
-                items += data
+                items.extend(data)
                 continue
             wrong = mistakes.setdefault(path, [])
             for k, v in data.items():
@@ -117,8 +116,12 @@ def _check(tok: SaveToken, key: str | int, rows: dict[str | int, object], path: 
 
 
 def read_tables(listener: Living | None = None, locs: list[str] | None = None, extn: str = settings.DATA_EXTN) -> None:
+    from rom24 import interp, packs
+
+    replaces: dict[str, set[str]] = {}
     if locs is None:
-        locs = _default_locs()
+        replaces = {pack.data_dir: pack.replaces for pack in packs.active()}
+        locs = list(replaces)
 
     logger.info("    Loading Tables from %d location(s).", len(locs))
     if listener:
@@ -126,7 +129,7 @@ def read_tables(listener: Living | None = None, locs: list[str] | None = None, e
         # any table is cleared, so a bad file or a key conflict keeps the
         # old tables instead of leaving the live game with empty ones.
         try:
-            staged = _stage(locs, extn, live=True)
+            staged = _stage(locs, extn, True, replaces)
         except ValueError as exc:
             logger.error("Tables not reloaded; the old tables are kept: %s", exc)
             listener.send("Tables not reloaded; the old tables are kept: %s\n" % exc)
@@ -142,7 +145,7 @@ def read_tables(listener: Living | None = None, locs: list[str] | None = None, e
                         del tok.table[k]
         listener.send("Tables cleared. Rebuilding...\n")
     else:
-        staged = _stage(locs, extn, live=False)
+        staged = _stage(locs, extn, False, replaces)
 
     for tok, rows in staged:
         if isinstance(rows, list):
@@ -150,11 +153,22 @@ def read_tables(listener: Living | None = None, locs: list[str] | None = None, e
         else:
             tok.table.update(rows)
 
-    # Spells registered at import; table skills were just (re)added after
-    # them. Put skill_table back into stock const.c order for prefix lookups.
+    _set_order(interp.command_order, packs.read_order("commands", locs))
+    _set_order(const.skill_order, packs.read_order("skills", locs))
+    interp.order_is_all = any("commands" in replaced for replaced in replaces.values())
+    const.SPELLS.restore()  # an earlier read may have left some out, as below
+    if any("skills" in replaced for replaced in replaces.values()):
+        for name in const.skill_table.keys() - const.skill_order:
+            del const.skill_table[name]
     const.sort_skill_table()
     const.link_pc_races()
     for kind, table in ((const.RACES, const.race_table), (const.GUILDS, const.guild_table)):
         for name in kind.table:
             if name not in table:
                 logger.error("%s has a class for %s %r, but no table has that row.", kind.source(name), kind.name, name)
+
+
+def _set_order(order: dict[str, int], new: dict[str, int] | None) -> None:
+    if new is not None:
+        order.clear()
+        order.update(new)

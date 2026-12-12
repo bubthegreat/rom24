@@ -34,34 +34,39 @@ def _area_dirs(areas_dir: str) -> list[str]:
     return sorted(dirs, key=dirs.__getitem__)
 
 
-def _load_globals(areas_dir: str) -> None:
+def _load_globals(roots: list[str]) -> None:
+    """The helps and socials of each folder of areas that has some. A later
+    pack's helps are found first, and its socials take the place of those of
+    the same name."""
     # Imported here, as world_classes is in load_area.
     from rom24.handler_game import HELP_DATA, SOCIAL_DATA
 
-    gdir = os.path.join(areas_dir, "_global")
+    helps: list[area_files.HelpRow] = []
+    socials: dict[str, area_files.SocialRow] = {}
+    for root in roots:
+        path = os.path.join(root, "_global", "helps.json")
+        if os.path.isfile(path):
+            helps = area_files.load(path, area_files.HelpRow) + helps
+        path = os.path.join(root, "_global", "socials.json")
+        if os.path.isfile(path):
+            socials.update({row.name: row for row in area_files.load(path, area_files.SocialRow)})
     # Stock db.c load_helps (428-455): each help joins the end of the list
     # in file order (do_help walks it), and two may share a keyword. A
     # keyword of "greeting" (str_cmp: any case) is the login greeting.
-    helps = area_files.load(os.path.join(gdir, "helps.json"), area_files.HelpRow)
-    instance.helps.clear()
     merc.help_list.clear()
     merc.greeting_list.clear()
     for row in helps:
         h = HELP_DATA()
         h.keyword, h.level, h.text = row.keyword, row.level, row.text
-        instance.helps.setdefault(h.keyword, h)
         merc.help_list.append(h)
         if h.keyword.lower() == "greeting":
             merc.greeting_list.append(h)
 
-    socials = area_files.load(os.path.join(gdir, "socials.json"), area_files.SocialRow)
     merc.social_list.clear()
-    instance.socials.clear()
-    for row in socials:
+    for social_row in socials.values():
         social = SOCIAL_DATA()
-        social.__dict__.update(dict(row))
+        social.__dict__.update(dict(social_row))
         merc.social_list.append(social)
-        instance.socials[social.name] = social
 
 
 def _extra_descr(rows: list[area_files.ExtraDescrRow]) -> list[ExtraDescrData]:
@@ -122,7 +127,7 @@ def unload_code(owner: str) -> None:
     registry.change([], gone=[source for source in registry.sources() if source.startswith(owner + "/")])
 
 
-def load_area(folder: str) -> Area:
+def load_area(folder: str, owner: str | None = None) -> Area:
     """Load one area folder: its code (a section it adds checks its rows), then
     its rows. Every file is checked before the first thing is made, so an area
     that is wrong leaves nothing behind."""
@@ -136,7 +141,7 @@ def load_area(folder: str) -> Area:
     def rows[R: area_files.Row](name: str, cls: type[R]) -> list[R]:
         return area_files.load(os.path.join(folder, name + ".json"), cls)
 
-    owner = "areas/" + os.path.basename(folder)
+    owner = owner or "areas/" + os.path.basename(folder)
     packs.load_code(folder, owner)
     try:
         (area,) = rows("area", area_files.AreaRow)
@@ -179,11 +184,24 @@ def load_area(folder: str) -> Area:
     return live
 
 
-def load_areas_json(areas_dir: str | None = None) -> None:
-    areas_dir = areas_dir or settings.AREAS_DIR
-    unload_code("areas")  # an area that is gone must leave nothing
-    for folder in _area_dirs(areas_dir):
-        load_area(folder)
+def area_roots() -> dict[str, str]:
+    """The folder of area folders of each pack that is on, and what its areas'
+    sources start with. A pack may replace all that came before."""
+    roots: dict[str, str] = {}
+    for pack in packs.active():
+        if "areas" in pack.replaces:
+            roots.clear()
+        if os.path.isdir(pack.areas):
+            roots[pack.areas] = "areas" if pack.name == "core" else pack.name + "/areas"
+    return roots
+
+
+def load_areas_json() -> None:
+    roots = area_roots()
+    for root, owner in roots.items():
+        unload_code(owner)  # an area that is gone must leave nothing
+        for folder in _area_dirs(root):
+            load_area(folder, "%s/%s" % (owner, os.path.basename(folder)))
 
     # Stock db.c load_resets 792-808: each 'O', 'P', 'G' and 'E' reset adds
     # one to its object's reset_num (ostat's "Resets:").
@@ -193,4 +211,4 @@ def load_areas_json(areas_dir: str | None = None) -> None:
             if reset.command in ("O", "P", "G", "E") and template is not None:
                 template.reset_num += 1
 
-    _load_globals(areas_dir)
+    _load_globals(list(roots))

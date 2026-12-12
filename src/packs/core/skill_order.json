@@ -1,0 +1,20 @@
+[
+  "reserved", "acid blast", "armor", "bless", "blindness", "burning hands", "call lightning", "calm",
+  "cancellation", "cause critical", "cause light", "cause serious", "chain lightning", "change sex",
+  "charm person", "chill touch", "colour spray", "continual light", "control weather", "create food",
+  "create rose", "create spring", "create water", "cure blindness", "cure critical", "cure disease",
+  "cure light", "cure poison", "cure serious", "curse", "demonfire", "detect evil", "detect good",
+  "detect hidden", "detect invis", "detect magic", "detect poison", "dispel evil", "dispel good",
+  "dispel magic", "earthquake", "enchant armor", "enchant weapon", "energy drain", "faerie fire",
+  "faerie fog", "farsight", "fireball", "fireproof", "flamestrike", "fly", "floating disc", "frenzy", "gate",
+  "giant strength", "harm", "haste", "heal", "heat metal", "holy word", "identify", "infravision",
+  "invisibility", "know alignment", "lightning bolt", "locate object", "magic missile", "mass healing",
+  "mass invis", "nexus", "pass door", "plague", "poison", "portal", "protection evil", "protection good",
+  "ray of truth", "recharge", "refresh", "remove curse", "sanctuary", "shield", "shocking grasp", "sleep",
+  "slow", "stone skin", "summon", "teleport", "ventriloquate", "weaken", "word of recall", "acid breath",
+  "fire breath", "frost breath", "gas breath", "lightning breath", "general purpose", "high explosive", "axe",
+  "dagger", "flail", "mace", "polearm", "shield block", "spear", "sword", "whip", "backstab", "bash",
+  "berserk", "dirt kicking", "disarm", "dodge", "enhanced damage", "envenom", "hand to hand", "kick", "parry",
+  "rescue", "trip", "second attack", "third attack", "fast healing", "haggle", "hide", "lore", "meditation",
+  "peek", "pick lock", "sneak", "steal", "scrolls", "staves", "wands", "recall"
+]

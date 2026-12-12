@@ -511,8 +511,8 @@ def diff_cmds(interp: ModuleType) -> Diff:
                     "%s(%r)" % (pf, p.default_arg),
                 )
             )
-    if tuple(c["name"] for c in stock) != tuple(interp.COMMAND_ORDER):
-        rows.append(("(COMMAND_ORDER)", "DIFF", "order", "stock order", "port COMMAND_ORDER differs"))
+    if tuple(c["name"] for c in stock) != tuple(interp.command_order):
+        rows.append(("(command_order)", "DIFF", "order", "stock order", "port command_order differs"))
     return stock, rows, [k for k, v in interp.cmd_table.items() if k not in seen and v is not None]
 
 

@@ -85,6 +85,11 @@ class Kind[K: Hashable, V]:
             return self._layers[key]
         return [Layer(ENGINE, self.table[key], False)] if key in self.table else []
 
+    def restore(self) -> None:
+        """Put back what files registered and something else took out of the table."""
+        for key, layers in self._layers.items():
+            self._show(key, layers[-1].thing)
+
     def _put(self, key: K, layers: list[Layer[V]]) -> None:
         if layers:
             self._layers[key] = layers

@@ -30,7 +30,6 @@ from typing import TYPE_CHECKING
 logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
-    from rom24.handler_game import HELP_DATA, SOCIAL_DATA
     from rom24.handler_item import Items
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
@@ -77,9 +76,6 @@ shops: dict[int, Shop] = {}  # nothing fills it
 players: dict[int, Pc] = {}
 characters: dict[int, Living] = {}  # This is PC and NPC combined
 
-# By keyword or name.
-helps: dict[str, HELP_DATA] = {}
-socials: dict[str, SOCIAL_DATA] = {}
 resets: dict[int, Reset] = {}  # nothing fills it
 
 # Contains lists of instances,

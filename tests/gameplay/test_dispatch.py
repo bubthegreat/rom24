@@ -42,7 +42,7 @@ def test_abbreviation_g_resolves_to_get_not_goto(booted_world):
 
 def test_pack_only_command_resolves_by_full_name_and_abbreviation(booted_world):
     """Task 10 brief item 3: a non-stock (pack-only) command is not in
-    interp.COMMAND_ORDER, so find_command ranks it after every stock
+    interp.command_order, so find_command ranks it after every stock
     command, in cmd_table's own (pack load) order. "mfind" is one such
     command (not in stock ROM's cmd_table at all); no stock or other
     pack command starts with "mf", so it must still resolve both by its

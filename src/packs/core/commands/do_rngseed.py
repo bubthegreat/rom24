@@ -5,7 +5,7 @@ do_rngseed) runs `one_argument(argument, arg); srandom(atoi(arg));
 rng_calls = 0;`. It prints nothing: only the prompt follows. It exists
 only when ROM_HARNESS is set; this one only under PYROM_HARNESS=1
 (settings.harness_on). Level 60 (ML), POS_DEAD, LOG_NORMAL, shown. It is
-not in interp.COMMAND_ORDER, so it ranks after every stock command and no
+not in command_order.json, so it ranks after every stock command and no
 stock abbreviation changes (tools/stock_c/README.md "Harness commands").
 """
 from __future__ import annotations

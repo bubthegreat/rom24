@@ -679,7 +679,7 @@ def test_command_table_entry_matches_stock(booted_world, row):
 
 
 def test_command_order_is_stock_order(booted_world):
-    assert interp.COMMAND_ORDER == tuple(row[0] for row in STOCK_COMMANDS)
+    assert list(interp.command_order) == [row[0] for row in STOCK_COMMANDS]
 
 
 def test_credits_shows_the_diku_help(booted_world, discord):

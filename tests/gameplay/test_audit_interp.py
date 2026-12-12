@@ -242,11 +242,11 @@ def _columns(names):
 def _stock_order(predicate):
     from rom24 import interp
 
-    stock = [n for n in interp.COMMAND_ORDER if interp.cmd_table.get(n) and predicate(interp.cmd_table[n])]
+    stock = [n for n in interp.command_order if interp.cmd_table.get(n) and predicate(interp.cmd_table[n])]
     extra = [
         n
         for n, c in interp.cmd_table.items()
-        if c is not None and n not in interp.COMMAND_ORDER and predicate(c)
+        if c is not None and n not in interp.command_order and predicate(c)
     ]
     return stock + extra
 

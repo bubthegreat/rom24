@@ -247,7 +247,7 @@ def test_tabledump_writes_every_table_and_tableload_reads_it_back(
 
     from rom24 import settings
     from rom24.database import tracker
-    from rom24.database.read import read_tables
+    from rom24 import packs
 
     real_data_dir = settings.DATA_DIR
     real_before = sorted(os.listdir(real_data_dir))
@@ -262,7 +262,7 @@ def test_tabledump_writes_every_table_and_tableload_reads_it_back(
     assert sorted(os.listdir(dump)) == sorted("%s.json" % n for n in names)
     assert sorted(os.listdir(real_data_dir)) == real_before
 
-    monkeypatch.setattr(read_tables, "_default_locs", lambda: [str(dump)])
+    monkeypatch.setattr(packs, "active", lambda: [packs.Pack("core", str(dump))])
     out = run(imm, "tableload")
 
     assert out == "Reloading all tables.Tables cleared. Rebuilding...\n"
@@ -275,7 +275,7 @@ def test_tabledump_writes_every_table_and_tableload_reads_it_back(
 
 def test_tableload_reloads_the_live_tables_from_the_packs(live_tables, discord):
     """On the live server tableload reads every pack's data folder, as
-    the boot does (read_tables._default_locs). It reads, and writes
+    the boot does (packs.active). It reads, and writes
     nothing. The tables it rebuilds are the ones the boot built, in the
     same order (a lookup by prefix takes the first match in order)."""
     from helpers import run

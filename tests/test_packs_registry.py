@@ -56,10 +56,10 @@ def test_load_order_respects_depends():
     assert [p.name for p in order] == ["core", "necro"]
 
 
-def test_load_order_missing_dep_is_ignored():
+def test_load_order_missing_dep_is_refused():
     addon = _pack("necro", depends=["nonexistent"])
-    order = packs.resolve_load_order([addon])
-    assert [p.name for p in order] == ["necro"]
+    with pytest.raises(ValueError, match="Pack 'necro' needs pack 'nonexistent'"):
+        packs.resolve_load_order([addon])
 
 
 def test_load_order_cycle_raises():

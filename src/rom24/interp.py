@@ -81,47 +81,18 @@ def register_command(entry: cmd_type, override: bool | None = False) -> None:
     FUNCTIONS.add(entry.do_fun.__name__, entry.do_fun, False if override is False else None)
 
 
-# Stock interp.c cmd_table order (ROM 2.4b6), command names only, with
-# commented-out (disabled) duplicate rows in the stock source left out.
-# `find_command` ranks prefix matches by this order so an abbreviation
-# resolves to the same command stock's `interpret` would pick, regardless
-# of the order commands happen to load into this port's `cmd_table` (pack
-# load order, effectively alphabetical by file name).
-COMMAND_ORDER = (
-    "north", "east", "south", "west", "up", "down", "at", "cast", "auction",
-    "buy", "channels", "exits", "get", "goto", "group", "guild", "hit",
-    "inventory", "kill", "look", "clan", "music", "order", "practice",
-    "rest", "sit", "sockets", "stand", "tell", "unlock", "wield", "wizhelp",
-    "affects", "areas", "bug", "changes", "commands", "compare", "consider",
-    "count", "credits", "equipment", "examine", "help", "idea", "info",
-    "motd", "news", "read", "report", "rules", "score", "skills", "socials",
-    "show", "spells", "story", "time", "typo", "weather", "who", "whois",
-    "wizlist", "worth", "alia", "alias", "autolist", "autoassist",
-    "autoexit", "autogold", "autoloot", "autosac", "autosplit", "brief",
-    "combine", "compact", "description", "delet", "delete", "nofollow",
-    "noloot", "nosummon", "outfit", "password", "prompt", "scroll", "title",
-    "unalias", "wimpy", "afk", "answer", "deaf", "emote", "pmote", ".",
-    "gossip", ",", "grats", "gtell", ";", "note", "pose", "question",
-    "quote", "quiet", "reply", "replay", "say", "'", "shout", "unread",
-    "yell", "brandish", "close", "drink", "drop", "eat", "envenom", "fill",
-    "give", "heal", "hold", "list", "lock", "open", "pick", "pour", "put",
-    "quaff", "recite", "remove", "sell", "take", "sacrifice", "junk", "tap",
-    "value", "wear", "zap", "backstab", "bash", "bs", "berserk", "dirt",
-    "disarm", "flee", "kick", "murde", "murder", "rescue", "trip", "enter",
-    "follow", "gain", "go", "groups", "hide", "play", "qui", "quit",
-    "recall", "/", "rent", "save", "sleep", "sneak", "split", "steal",
-    "train", "visible", "wake", "where", "advance", "dump", "trust",
-    "violate", "allow", "ban", "deny", "disconnect", "flag", "freeze",
-    "permban", "protect", "reboo", "reboot", "set", "shutdow", "shutdown",
-    "wizlock", "force", "load", "newlock", "nochannels", "noemote",
-    "noshout", "notell", "pecho", "pardon", "purge", "restore", "sla",
-    "slay", "teleport", "transfer", "poofin", "poofout", "gecho",
-    "holylight", "incognito", "invis", "log", "memory", "mwhere", "owhere",
-    "peace", "penalty", "echo", "return", "snoop", "stat", "string",
-    "switch", "wizinvis", "vnum", "zecho", "clone", "wiznet", "immtalk",
-    "imotd", ":", "smote", "prefi", "prefix",
-)
-_COMMAND_RANK = {name: i for i, name in enumerate(COMMAND_ORDER)}
+# The commands in the order that a prefix finds them: stock walks cmd_table
+# (interp.c), so "n" is north. It comes from the last pack on that ships a
+# command_order.json (packs.read_order), whatever order the files load in.
+command_order: dict[str, int] = {}  # each name's place
+order_is_all: bool = False  # a pack replaces the commands: only those in the order can be typed
+
+
+def _typed() -> list[str]:
+    """The names a character can type, first match first. One that the order
+    lacks comes after it, in load order."""
+    names = [name for name in cmd_table if name in command_order or not order_is_all]
+    return sorted(names, key=lambda name: command_order.get(name, len(command_order)))
 
 
 def find_command(command: str, trust: int) -> cmd_type | None:
@@ -133,26 +104,18 @@ def find_command(command: str, trust: int) -> cmd_type | None:
     above the caller's trust is skipped in favor of a later match, instead
     of aborting the search the way a plain prefix lookup would.
 
-    Commands this port has that stock does not are not in `COMMAND_ORDER`;
-    they rank after every stock command, in `cmd_table`'s own order (pack
-    load order), which is a superset of stock behavior and does not change
-    how any stock abbreviation resolves.
+    Commands this port has that stock does not rank after every stock one, so
+    no stock abbreviation changes.
     """
     if not command:
         return None
-    unranked = len(COMMAND_ORDER)
-    candidates = [name for name in cmd_table if name.startswith(command)]
-    candidates.sort(key=lambda name: _COMMAND_RANK.get(name, unranked))
-    for name in candidates:
-        if cmd_table[name].level <= trust:
+    for name in _typed():
+        if name.startswith(command) and cmd_table[name].level <= trust:
             return cmd_table[name]
     return None
 
 
 def ordered_commands() -> list[tuple[str, cmd_type]]:
-    """cmd_table's commands in stock interp.c cmd_table order, which
-    do_commands and do_wizhelp walk (interp.c 753, 778). Port-only commands
-    follow every stock one, in cmd_table's own order, as in find_command."""
-    unranked = len(COMMAND_ORDER)
-    names = sorted(cmd_table, key=lambda name: _COMMAND_RANK.get(name, unranked))
-    return [(name, cmd_table[name]) for name in names]
+    """The commands in order, which do_commands and do_wizhelp walk (interp.c
+    753, 778)."""
+    return [(name, cmd_table[name]) for name in _typed()]
