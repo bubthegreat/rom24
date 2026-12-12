@@ -78,18 +78,7 @@ def link_pc_races() -> None:
     pc_race_table.update({name: race for name, race in race_table.items() if isinstance(race, PcRace)})
 
 
-def _race_changed(name: str, cls: type[Race] | None) -> None:
-    """A race's code came or went while its row is there: a live reload."""
-    if name in race_table:
-        race_table[name] = _rebuilt(race_table[name], cls or race_class(name, dict(race_table[name])))
-        link_pc_races()
-
-
-def _rebuilt[R: Row](row: R, cls: type[R]) -> R:
-    return cls.model_validate({key: value for key, value in dict(row).items() if key in cls.model_fields})
-
-
-RACES: registry.Kind[str, type[Race]] = registry.Kind("race", {}, _race_changed)
+RACES: registry.Kind[str, type[Race]] = registry.Kind("race", {})
 
 
 def SLOT(i: int) -> int:
@@ -170,7 +159,7 @@ class skill_type(Row):
 skill_table: OrderedDict[str, skill_type] = OrderedDict()
 
 
-SPELLS = registry.Kind("spell", skill_table)
+SPELLS = registry.Kind("spell", skill_table, lambda _name, _spell: sort_skill_table())
 
 
 # Stock const.c skill_table order (ROM 2.4b6), skill names only. Stock
@@ -263,12 +252,7 @@ class Guild(Row):
 guild_table: OrderedDict[str, Guild] = OrderedDict()
 
 
-def _guild_changed(name: str, cls: type[Guild] | None) -> None:
-    if name in guild_table:
-        guild_table[name] = _rebuilt(guild_table[name], cls or Guild)
-
-
-GUILDS: registry.Kind[str, type[Guild]] = registry.Kind("class", {}, _guild_changed)
+GUILDS: registry.Kind[str, type[Guild]] = registry.Kind("class", {})
 
 
 class weapon_type(Row):

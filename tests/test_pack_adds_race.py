@@ -147,3 +147,22 @@ def test_the_override_mark_is_true_or_false(tmp_path, monkeypatch):
     _fresh_race_only(monkeypatch)
     with pytest.raises(ValueError, match="row 'human': __override__ must be true or false, not 'false'"):
         rt.read_tables(locs=locs)
+
+
+def test_a_rows_name_is_its_key(tmp_path, monkeypatch):
+    locs = _assemble_root(tmp_path, "zzname", {"testkin": _race("tstkin")})
+    _fresh_race_only(monkeypatch)
+    with pytest.raises(ValueError, match="row 'testkin': its name is 'tstkin'"):
+        rt.read_tables(locs=locs)
+
+
+def test_a_skill_row_cannot_hide_a_spell(booted_world, tmp_path, monkeypatch):
+    """fireball is code (core/spells): a row of that name would take its place
+    and the spell would do nothing."""
+    with open(os.path.join(_core_dir(), "skill_table.json")) as fp:
+        kick = json.load(fp)["kick"]
+    locs = _assemble_root(tmp_path, "zzskill", {})
+    with open(os.path.join(locs[1], "skill_table.json"), "w") as fp:
+        json.dump({"fireball": {**kick, "name": "fireball"}}, fp)
+    with pytest.raises(ValueError, match="row 'fireball': core/spells/spell_fireball.py registers a spell of that name"):
+        rt.read_tables(locs=locs)

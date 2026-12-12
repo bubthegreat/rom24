@@ -118,9 +118,14 @@ def _object(row: area_files.ObjectRow, area: str) -> Items:
     )
 
 
+def unload_code(owner: str) -> None:
+    registry.change([], gone=[source for source in registry.sources() if source.startswith(owner + "/")])
+
+
 def load_area(folder: str) -> Area:
     """Load one area folder: its code (a section it adds checks its rows), then
-    its rows. Every file is checked before the first thing is made."""
+    its rows. Every file is checked before the first thing is made, so an area
+    that is wrong leaves nothing behind."""
     # world_classes is imported here: at the top, when this module was the
     # first engine module imported, it started the cycle world_classes ->
     # environment -> handler_game -> ... -> handler_room, which subclasses
@@ -131,13 +136,18 @@ def load_area(folder: str) -> Area:
     def rows[R: area_files.Row](name: str, cls: type[R]) -> list[R]:
         return area_files.load(os.path.join(folder, name + ".json"), cls)
 
-    packs.load_code(folder, "areas/" + os.path.basename(folder))
-    (area,) = rows("area", area_files.AreaRow)
-    rooms = rows("rooms", area_files.RoomRow)
-    mobs = rows("mobiles", area_files.MobRow)
-    objects = rows("objects", area_files.ObjectRow)
-    resets = rows("resets", area_files.ResetRow)
-    shops = rows("shops", area_files.ShopRow)
+    owner = "areas/" + os.path.basename(folder)
+    packs.load_code(folder, owner)
+    try:
+        (area,) = rows("area", area_files.AreaRow)
+        rooms = rows("rooms", area_files.RoomRow)
+        mobs = rows("mobiles", area_files.MobRow)
+        objects = rows("objects", area_files.ObjectRow)
+        resets = rows("resets", area_files.ResetRow)
+        shops = rows("shops", area_files.ShopRow)
+    except area_files.AreaFileError:
+        unload_code(owner)
+        raise
 
     template = world_classes.Area(**area.model_dump(exclude={"packs"}), packs=sections.read("area", area.packs))
     instance.area_templates[template.name] = template
@@ -171,9 +181,7 @@ def load_area(folder: str) -> Area:
 
 def load_areas_json(areas_dir: str | None = None) -> None:
     areas_dir = areas_dir or settings.AREAS_DIR
-    for source in registry.sources():
-        if source.startswith("areas/"):
-            registry.unload(source)  # an area that is gone must leave nothing
+    unload_code("areas")  # an area that is gone must leave nothing
     for folder in _area_dirs(areas_dir):
         load_area(folder)
 

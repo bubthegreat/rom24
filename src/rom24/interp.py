@@ -71,10 +71,14 @@ COMMANDS = registry.Kind("command", cmd_table)
 FUNCTIONS: registry.Kind[str, DoFun] = registry.Kind("command function", {}, _bind)
 
 
-def register_command(entry: cmd_type, override: bool = False) -> None:
+def register_command(entry: cmd_type, override: bool | None = False) -> None:
+    from rom24 import living
+
+    if entry.do_fun.__name__ not in FUNCTIONS.table and hasattr(living.Living, entry.do_fun.__name__):
+        raise registry.CollisionError("%s is a method of every character already" % entry.do_fun.__name__)
     COMMANDS.add(entry.name, entry, override)
     # An override may bring a function of the old one's name, or its own.
-    FUNCTIONS.add(entry.do_fun.__name__, entry.do_fun, None if override else False)
+    FUNCTIONS.add(entry.do_fun.__name__, entry.do_fun, False if override is False else None)
 
 
 # Stock interp.c cmd_table order (ROM 2.4b6), command names only, with

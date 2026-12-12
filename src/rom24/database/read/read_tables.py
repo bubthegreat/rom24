@@ -24,23 +24,26 @@ def _default_locs() -> list[str]:
     return [p.data_dir for p in ordered]
 
 
-# One staged write: (key, value) sets table[key]; (None, value) appends to a list table.
-type _Op = tuple[str | int | None, object]
+# A table as it will be: rows by key, or (size_table) a list.
+type _Rows = dict[str | int, object] | list[object]
 
 
-def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, list[_Op]]]:
-    """Read and check every table file, and return the writes to make.
+def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, _Rows]]:
+    """Read and check every table file, and return the tables to be.
 
     No table is touched here, so an error leaves every table as it was.
     At boot (``live`` False) a file that is not JSON is logged and skipped;
     in a live reload it raises, so the reload keeps the old tables. A bad
     row raises in both: ValueError names the file, the row and the field of
-    each mistake in the file.
+    each mistake. Only the row that is left after every override is checked
+    against its class: an earlier pack's row may not know a field of it.
     """
-    staged: list[tuple[SaveToken, list[_Op]]] = []
+    staged: list[tuple[SaveToken, _Rows]] = []
     for tok in tables:
-        ops: list[_Op] = []
-        seen_source: dict[str | int, str] = {}  # key -> loc that first supplied it
+        items: list[object] = []
+        rows: dict[str | int, object] = {}
+        paths: dict[str | int, str] = {}  # each row's file
+        mistakes: dict[str, list[str]] = {}  # of each file
         for loc in locs:
             path = "%s%s" % (os.path.join(loc, tok.name), extn)
             if not os.path.isfile(path):
@@ -56,36 +59,61 @@ def _stage(locs: list[str], extn: str, live: bool) -> list[tuple[SaveToken, list
             if tok.row is not None and not isinstance(data, dict):
                 raise ValueError("bad table file %s: expected one object, each row under its key" % path)
             if isinstance(data, list):
-                ops.extend((None, v) for v in data)
+                items += data
                 continue
-            mistakes: list[str] = []
+            wrong = mistakes.setdefault(path, [])
             for k, v in data.items():
                 if isinstance(k, str) and k.isdigit():
                     k = int(k)
                 override = isinstance(v, dict) and v.pop("__override__", False)
                 if not isinstance(override, bool):
-                    mistakes.append("row %r: __override__ must be true or false, not %r" % (k, override))
-                elif override and k not in seen_source:
-                    mistakes.append("row %r: __override__ is true, but no earlier pack has this row" % k)
-                if k in seen_source and not override:
-                    raise ValueError(
-                        "Table '%s' key %r defined by both %s and %s"
-                        % (tok.name, k, seen_source[k], loc)
-                    )
-                if k in seen_source and override:
-                    logger.info("Table '%s' key %r overridden by %s", tok.name, k, loc)
-                if tok.row is not None:
-                    cls = tok.pick(str(k), v) if tok.pick and isinstance(v, dict) else tok.row
-                    try:
-                        v = cls.model_validate(v)
-                    except ValidationError as exc:
-                        mistakes += ["row %r%s" % (k, sections.mistake(error)) for error in exc.errors()]
-                ops.append((k, v))
-                seen_source[k] = loc
-            if mistakes:
-                raise ValueError("bad table file %s: %s" % (path, "\n".join(mistakes)))
-        staged.append((tok, ops))
+                    wrong.append("row %r: __override__ must be true or false, not %r" % (k, override))
+                elif override and k not in rows:
+                    wrong.append("row %r: __override__ is true, but no earlier pack has this row" % k)
+                elif k in rows and not override:
+                    raise ValueError("Table '%s' key %r defined by both %s and %s" % (tok.name, k, paths[k], path))
+                elif override:
+                    logger.info("Table '%s' key %r overridden by %s", tok.name, k, path)
+                rows[k], paths[k] = v, path
+        for k, path in paths.items():
+            told = _check(tok, k, rows, path)
+            if told:
+                mistakes[path] += told
+        if any(mistakes.values()):
+            raise ValueError(
+                "\n".join("bad table file %s: %s" % (path, "\n".join(wrong)) for path, wrong in mistakes.items() if wrong)
+            )
+        staged.append((tok, items if isinstance(tok.table, list) else rows))
     return staged
+
+
+def _check(tok: SaveToken, key: str | int, rows: dict[str | int, object], path: str) -> list[str]:
+    """Turn a row into its class, in place. Returns what is wrong with it."""
+    from rom24 import packs
+
+    row = rows[key]
+    if tok.row is None:
+        return []
+    if not isinstance(row, dict):
+        return ["row %r: expected one object" % key]
+    if isinstance(key, str) and row.get("name", key) != key:
+        return ["row %r: its name is %r" % (key, row["name"])]
+    spell = const.SPELLS.source(key) if tok.table is const.skill_table and isinstance(key, str) else None
+    if spell and key in const.skill_table and const.skill_table[key].spell_fun:
+        return ["row %r: %s registers a spell of that name" % (key, spell)]
+    try:
+        rows[key] = (tok.pick(str(key), row) if tok.pick else tok.row).model_validate(row)
+    except ValidationError as exc:
+        told = ["row %r%s" % (key, sections.mistake(error)) for error in exc.errors()]
+        folder = os.path.dirname(path) + os.sep
+        if tok.pick and any(file.startswith(folder) for file in packs.failed):
+            # The file with this row's class did not load, so nothing knows
+            # its extra fields. That is reported; the game goes on without it.
+            logger.error("%s: row %r left out, because a file of its pack failed: %s", path, key, "\n".join(told))
+            del rows[key]
+            return []
+        return told
+    return []
 
 
 def read_tables(listener: Living | None = None, locs: list[str] | None = None, extn: str = settings.DATA_EXTN) -> None:
@@ -116,12 +144,11 @@ def read_tables(listener: Living | None = None, locs: list[str] | None = None, e
     else:
         staged = _stage(locs, extn, live=False)
 
-    for tok, ops in staged:
-        for k, v in ops:
-            if k is None:
-                tok.table.append(v)
-            else:
-                tok.table[k] = v
+    for tok, rows in staged:
+        if isinstance(rows, list):
+            tok.table.extend(rows)
+        else:
+            tok.table.update(rows)
 
     # Spells registered at import; table skills were just (re)added after
     # them. Put skill_table back into stock const.c order for prefix lookups.

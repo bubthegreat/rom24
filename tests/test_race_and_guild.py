@@ -116,22 +116,54 @@ def test_a_pack_race_brings_its_own_class(lich_pack, discord):
     assert ch.stat(STR) == 7
     assert ch.guild.flees_unseen(ch) is True
     ch.extract(True)
-    # The class goes while the row stays (its file failed at a reload, say).
-    registry.unload("zzlich/races/lich.py")
-    assert type(const.race_table["testlich"]) is const.PcRace
-    assert const.pc_race_table["testlich"] is const.race_table["testlich"]
     assert discord.drain() == []
 
 
-def test_a_class_loaded_after_the_tables_takes_over_its_row(lich_pack):
-    """A live reload: the rows are there already."""
+def test_a_pack_gives_a_stock_race_a_class_with_a_field(lich_pack):
+    """Only the row that wins is checked: core's human has no souls."""
+    folder = lich_pack[1]
+    code = LICH + """
+@api.race("human", override=True)
+class Human(api.PcRace):
+    souls: int
+"""
+    with open(os.path.join(folder, "races", "lich.py"), "w") as fp:
+        fp.write(code)
+    with open(os.path.join(lich_pack[0], "race_table.json")) as fp:
+        human = json.load(fp)["human"]
+    path = os.path.join(folder, "race_table.json")
+    with open(path) as fp:
+        rows = json.load(fp)
+    with open(path, "w") as fp:
+        json.dump({**rows, "human": {**human, "souls": 3, "__override__": True}}, fp)
+    registry.load(os.path.join(folder, "races", "lich.py"), "zzlich/races/lich.py")
     read_tables.read_tables(locs=lich_pack, listener=types.SimpleNamespace(send=lambda text: None))
-    before = const.race_table["testlich"]
-    path = os.path.join(lich_pack[1], "races", "lich.py")
-    registry.load(path, "zzlich/races/lich.py")
-    after = const.race_table["testlich"]
-    assert type(after) is not type(before) and dict(after) == dict(before)
-    assert const.pc_race_table["testlich"] is after
+    assert const.pc_race_table["human"].souls == 3
+    assert list(const.race_table)[:2] == ["unique", "human"]
+
+
+def test_a_class_file_that_failed_does_not_stop_the_boot(lich_pack, caplog, discord):
+    """The row of its race has a field only the class knows."""
+    with open(os.path.join(lich_pack[1], "races", "lich.py"), "w") as fp:
+        fp.write("import nothing_of_that_name\n")
+    registry.unload("zzlich/races/lich.py")
+    packs.failed.clear()
+    packs.load_code(os.path.join(lich_pack[1], "races"), "zzlich/races")
+    try:
+        read_tables.read_tables(locs=lich_pack)
+        assert "testlich" not in const.race_table and "human" in const.race_table
+        assert "race_table.json: row 'testlich' left out" in caplog.text
+        assert len(discord.drain()) == 1
+    finally:
+        packs.failed.clear()
+
+
+def test_a_playable_race_needs_a_playable_class(lich_pack):
+    with open(os.path.join(lich_pack[1], "races", "lich.py"), "w") as fp:
+        fp.write(LICH.replace("api.PcRace", "api.Race"))
+    registry.load(os.path.join(lich_pack[1], "races", "lich.py"), "zzlich/races/lich.py")
+    with pytest.raises(ValueError, match="row 'testlich', field 'points': Extra inputs"):
+        read_tables.read_tables(locs=lich_pack)
 
 
 def test_a_row_without_its_classs_field_is_refused(lich_pack):

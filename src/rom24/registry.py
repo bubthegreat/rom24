@@ -1,9 +1,9 @@
 """What pack and area code registers, and the file each thing came from.
 
 Code registers things with the decorators of rom24.api while its file is
-imported. `load` collects them, checks them all, and then puts them into the
-live tables in one step. A file that fails leaves nothing behind, and a file
-that is loaded again takes the place of its old version.
+loaded. `change` loads one or more files, works out what would then be live,
+checks it, and only then puts it into the live tables. Nothing after the
+checks can fail, so a change is made whole or not at all.
 
 Two files may not claim one key. One that means to replace another's thing
 says `override=True`; it then lies on top, and what it covers comes back when
@@ -12,28 +12,37 @@ it goes.
 
 from __future__ import annotations
 
-import importlib.util
 import sys
-from typing import TYPE_CHECKING, Any
+import types
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any, cast
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Hashable
+    from collections.abc import Callable, Hashable, Iterable
 
 ENGINE = "the engine"  # the source of what no file registered
-
-type _Batch = dict[tuple[Kind[Any, Any], Hashable], tuple[Any, bool | None]]
 
 
 class CollisionError(ValueError):
     """Two things under one key. The text names both sources."""
 
 
+@dataclass(frozen=True)
+class Layer[V]:
+    """What one file has under a key. ``override``: it takes the place of
+    another file's thing (True), must not (False), or may (None)."""
+
+    source: str
+    thing: V
+    override: bool | None
+
+
 class Kind[K: Hashable, V]:
     """One kind of thing, around the live table the engine reads.
 
     ``changed(key, thing)`` is called for each key whose live thing changed;
-    the thing is None when the key is gone. ``many``: the table's values are
-    lists, and one file may add several things under a key."""
+    the thing is None when the key is gone. It must not raise. ``many``: the
+    table's values are lists, and one file may add several things to one."""
 
     def __init__(
         self,
@@ -46,113 +55,179 @@ class Kind[K: Hashable, V]:
         self.table = table
         self.many = many
         self._changed = changed
-        # Who added something under a key, and what; the last is the live one.
-        # Only for the keys a file has added to.
-        self._layers: dict[K, list[tuple[str, V]]] = {}
+        # What each key some file has added to holds; the last is the live one.
+        self._layers: dict[K, list[Layer[V]]] = {}
         _kinds.append(self)
 
     def add(self, key: K, thing: V, override: bool | None = False) -> None:
         """Register a thing (with `many`, a list to join the key's list).
-        ``override``: True takes the place of another file's, None does so if
-        there is one. Outside a load (a test) it goes into the table at once."""
+        Outside a load (a test) it goes into the table at once."""
         if _batch is None:
-            self._set(key, thing)
+            self._show(key, thing)
             return
-        known = _batch.setdefault((self, key), (thing, override))[0]
-        if known is thing:
-            return
-        if not self.many:
-            raise CollisionError("%s %r twice" % (self.name, key))
-        _batch[self, key] = (known + thing, override)
+        known = _batch.get((self, key))
+        if known is not None:
+            if self.many:
+                thing = cast("V", cast("list[object]", known.thing) + cast("list[object]", thing))  # `many` says so
+            elif known.thing is not thing:
+                raise CollisionError("%s %r twice" % (self.name, key))
+            said = (known.override, override)
+            override = True if True in said else None if None in said else False
+        _batch[self, key] = Layer("", thing, override)
 
     def source(self, key: K) -> str | None:
         """The file the live thing is from."""
-        layers = self._of(key)
-        return layers[-1][0] if layers else None
+        layers = self.layers(key)
+        return layers[-1].source if layers else None
 
-    def _of(self, key: K) -> list[tuple[str, V]]:
+    def layers(self, key: K) -> list[Layer[V]]:
         if key in self._layers:
             return self._layers[key]
-        return [(ENGINE, self.table[key])] if key in self.table else []
+        return [Layer(ENGINE, self.table[key], False)] if key in self.table else []
 
-    def _check(self, source: str, key: K, override: bool | None) -> None:
-        below = []
-        for other, _thing in self._of(key):
-            if other == source:
-                break
-            below.append(other)
-        if below and override is False:
-            raise CollisionError("%s %r is %s's already, and it does not say override" % (self.name, key, below[-1]))
-        if override and not below:
-            raise CollisionError("%s %r overrides nothing" % (self.name, key))
-
-    def _put(self, source: str, key: K, thing: V) -> None:
-        layers = self._layers[key] = list(self._of(key))
-        place = next((i for i, (other, _thing) in enumerate(layers) if other == source), len(layers))
-        layers[place : place + 1] = [(source, thing)]
-        self._set(key, layers[-1][1])
-
-    def _drop(self, source: str, key: K) -> None:
-        layers = self._layers[key] = [layer for layer in self._layers[key] if layer[0] != source]
+    def _put(self, key: K, layers: list[Layer[V]]) -> None:
         if layers:
-            self._set(key, layers[-1][1])
+            self._layers[key] = layers
+            self._show(key, layers[-1].thing)
             return
-        del self._layers[key]
-        if self.table.pop(key, None) is not None and self._changed:
-            self._changed(key, None)
+        self._layers.pop(key, None)
+        if key in self.table:
+            del self.table[key]
+            if self._changed:
+                self._changed(key, None)
 
-    def _set(self, key: K, thing: V) -> None:
+    def _show(self, key: K, thing: V) -> None:
         if self.table.get(key) is not thing:
             self.table[key] = thing  # a key keeps its place
             if self._changed:
                 self._changed(key, thing)
 
+    def _order(self, keys: list[K]) -> None:
+        for key in keys:
+            self.table[key] = self.table.pop(key)
+
+
+# What one file registers: the source in each Layer is filled in later.
+type _Batch = dict[tuple[Kind[Any, Any], Hashable], Layer[Any]]
+type _Layers = dict[tuple[Kind[Any, Any], Hashable], list[Layer[Any]]]
 
 _kinds: list[Kind[Any, Any]] = []
 _batch: _Batch | None = None  # what the file being loaded has registered
 
 
 def load(path: str, source: str) -> None:
-    """Import a file as `source` ("core/commands/do_look.py") and register all
-    that it adds, or nothing: whatever is wrong raises first."""
-    global _batch
-    name = "rom24_pack." + source.removesuffix(".py").replace("/", ".")
-    spec = importlib.util.spec_from_file_location(name, path)
-    if spec is None or spec.loader is None:
-        raise ImportError("no import loader for %s" % path)
-    module = importlib.util.module_from_spec(spec)
-    old = sys.modules.get(name)
-    _batch = batch = {}
-    sys.modules[name] = module  # pydantic looks there for the names a class uses
-    try:
-        spec.loader.exec_module(module)
-        for (kind, key), (_thing, override) in batch.items():
-            kind._check(source, key, override)
-    except BaseException as exc:
-        if old is None:
-            del sys.modules[name]
-        else:
-            sys.modules[name] = old
-        if isinstance(exc, CollisionError):
-            raise CollisionError("%s: %s" % (source, exc)) from None
-        raise
-    finally:
-        _batch = None
-    _drop(source, keep=batch)
-    for (kind, key), (thing, _override) in batch.items():
-        kind._put(source, key, thing)
+    """Load a file as `source` ("core/commands/do_look.py")."""
+    change([(path, source)])
 
 
 def unload(source: str) -> None:
     """Take away everything a file registered."""
-    _drop(source, keep={})
+    change([], gone=[source])
 
 
-def _drop(source: str, keep: _Batch) -> None:
+def change(files: Iterable[tuple[str, str]], gone: Iterable[str] = ()) -> Callable[[], None]:
+    """Load each (path, source) and take away the sources in ``gone``, all in
+    one step. Whatever is wrong raises before anything is changed. Returns a
+    function that undoes the change, for a caller whose own next step fails."""
+    modules = {_module_name(source): sys.modules.get(_module_name(source)) for source in gone}
+    batches: dict[str, _Batch] = {}
+    try:
+        for path, source in files:
+            modules.setdefault(_module_name(source), sys.modules.get(_module_name(source)))
+            batches[source] = _read(path, source)
+        new = _plan(batches, {*batches, *gone})
+    except BaseException:
+        _put_back(modules)
+        raise
+    old: _Layers = {(kind, key): list(kind.layers(key)) for kind, key in new}
+    orders = {kind: list(kind.table) for kind, _key in new}
+    for source in gone:
+        if source not in batches:
+            sys.modules.pop(_module_name(source), None)
+    for (kind, key), layers in new.items():
+        kind._put(key, layers)
+
+    def undo() -> None:
+        _put_back(modules)
+        for (kind, key), layers in old.items():
+            kind._put(key, layers)
+        for kind, order in orders.items():
+            kind._order(order)
+
+    return undo
+
+
+def _module_name(source: str) -> str:
+    return "rom24_pack." + source.removesuffix(".py").replace("/", ".")
+
+
+def _put_back(modules: dict[str, types.ModuleType | None]) -> None:
+    for name, module in modules.items():
+        if module is None:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = module
+
+
+def _read(path: str, source: str) -> _Batch:
+    """Run a file and give what it registers."""
+    global _batch
+    # Compiled from the text each time: Python's bytecode cache would miss a
+    # second edit in the same second (and the 320 files take 0.1 s).
+    with open(path, encoding="utf-8") as fp:
+        code = compile(fp.read(), path, "exec", dont_inherit=True)
+    module = types.ModuleType(_module_name(source))
+    module.__file__ = path
+    sys.modules[module.__name__] = module  # pydantic looks there for the names a class uses
+    _batch = batch = {}
+    try:
+        exec(code, module.__dict__)  # noqa: S102 pack code is trusted code (spec, "Non-goals")
+    except CollisionError as exc:
+        raise CollisionError("%s: %s" % (source, exc)) from None
+    finally:
+        _batch = None
+    return batch
+
+
+def _plan(batches: dict[str, _Batch], changing: set[str]) -> _Layers:
+    """The layers of each key the change touches, as they will be. Checks them."""
+    touched: dict[tuple[Kind[Any, Any], Hashable], None] = {}
     for kind in _kinds:
-        for key in [key for key, layers in kind._layers.items() if any(other == source for other, _thing in layers)]:
-            if (kind, key) not in keep:
-                kind._drop(source, key)
+        for key, layers in kind._layers.items():
+            if any(layer.source in changing for layer in layers):
+                touched[kind, key] = None
+    for batch in batches.values():
+        touched.update(dict.fromkeys(batch))
+    plan: _Layers = {}
+    for kind, key in touched:
+        new = {
+            source: Layer(source, batch[kind, key].thing, batch[kind, key].override)
+            for source, batch in batches.items()
+            if (kind, key) in batch
+        }
+        layers: list[Layer[Any]] = []
+        place = None  # where a thing goes that moved here from another file
+        for layer in kind.layers(key):
+            if layer.source not in changing:
+                layers.append(layer)
+            elif layer.source in new:
+                layers.append(new.pop(layer.source))
+            elif place is None:
+                place = len(layers)
+        place = len(layers) if place is None else place
+        layers[place:place] = new.values()
+        for number, layer in enumerate(layers):
+            if layer.source not in batches:
+                continue
+            if number and layer.override is False:
+                raise CollisionError(
+                    "%s: %s %r is %s's already, and it does not say override"
+                    % (layer.source, kind.name, key, layers[number - 1].source)
+                )
+            if not number and layer.override:
+                raise CollisionError("%s: %s %r overrides nothing" % (layer.source, kind.name, key))
+        plan[kind, key] = layers
+    return plan
 
 
 def sources() -> dict[str, dict[str, int]]:
@@ -160,8 +235,8 @@ def sources() -> dict[str, dict[str, int]]:
     found: dict[str, dict[str, int]] = {}
     for kind in _kinds:
         for layers in kind._layers.values():
-            for source, _thing in layers:
-                if source != ENGINE:
-                    counts = found.setdefault(source, {})
+            for layer in layers:
+                if layer.source != ENGINE:
+                    counts = found.setdefault(layer.source, {})
                     counts[kind.name] = counts.get(kind.name, 0) + 1
     return found

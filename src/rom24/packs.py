@@ -22,6 +22,8 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+failed: set[str] = set()  # the path of each code file that did not load
+
 # Schema for a pack.json manifest. Extra keys are allowed (forward-compatible).
 MANIFEST_SCHEMA = {
     "type": "object",
@@ -164,6 +166,9 @@ def load_code(directory: str, owner: str) -> None:
                 registry.load(os.path.join(directory, fname), source)
             except flags.FlagError as exc:
                 clash = exc
+            except Exception:
+                failed.add(os.path.join(directory, fname))
+                raise
         if clash is not None:
             raise clash
 
@@ -173,6 +178,7 @@ def load_pack_code(packs_root: str | None = None) -> None:
     # The engine modules import each other in a circle. Entered here, they
     # load in an order that works, before any pack file enters elsewhere.
     importlib.import_module("rom24.handler_ch")
+    failed.clear()
     for pack in resolve_load_order(discover_packs(packs_root)):
         for code_dir in pack.code_dirs:
             directory = os.path.join(pack.path, code_dir)

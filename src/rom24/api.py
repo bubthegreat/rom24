@@ -335,7 +335,7 @@ def register(
     log: int = merc.LOG_NORMAL,
     show: int = 1,
     default_arg: str | None = None,
-    override: bool = False,
+    override: bool | None = False,
 ) -> _CommandF:
     """Register a ctx-style command under ONE name.
 
@@ -343,7 +343,8 @@ def register(
     pos, level, log, show[, default_arg]))`` call, so a command with several
     names/aliases becomes one ``api.register(...)`` per original registration —
     preserving each name's exact position/level/log/show and any default_arg.
-    ``override`` takes the place of another pack's command of that name.
+    ``override`` takes the place of another pack's command of that name
+    (None: if there is one).
     """
     shim = _command_shim(func)
     interp.register_command(interp.cmd_type(name, shim, pos, level, log, show, default_arg), override)
@@ -365,7 +366,7 @@ def command(
     def deco(func: _CommandF) -> _CommandF:
         register(name, func, pos=pos, level=level, log=log, show=show, override=override)
         for alias in aliases:
-            register(alias, func, pos=pos, level=level, log=log, show=0, override=override)
+            register(alias, func, pos=pos, level=level, log=log, show=0, override=None if override else False)
         return func
 
     return deco
