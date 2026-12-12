@@ -1,20 +1,16 @@
 """All item handlers we could ever need."""
 
 from __future__ import annotations
-import json
 import os
 import copy
-import hashlib
-import time
 import logging
-from typing import TYPE_CHECKING, Any, Self, cast, overload, override
+from typing import TYPE_CHECKING, Any, cast, override
 
 logger = logging.getLogger(__name__)
 
-from rom24 import atomic_file
 from rom24 import instance
+from rom24 import player_files
 from rom24 import sections
-from rom24 import settings
 from rom24 import equipment
 from rom24 import game_utils
 from rom24 import type_bypass
@@ -26,20 +22,15 @@ from rom24 import object_creator
 from rom24 import merc
 from rom24.miniboa import terminal
 from rom24 import state_checks
-from rom24 import flags
 from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WeaponFlag, WearFlag
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Sequence
-    from typing import TypeVar
+    from collections.abc import Callable, Iterable
 
     from rom24.handler_room import Room
     from rom24.living import Living
     from rom24.world_classes import ExtraDescrData
 
-    # An extra-description entry: an ExtraDescrData, or what a caller's own
-    # key and text read (tools/pfile_scan.py passes a pfile's raw dicts).
-    _Entry = TypeVar("_Entry")
 
 def saved_affect(paf: handler_game.AFFECT_DATA) -> bool:
     """Stock save.c writes an affect only when `0 <= paf->type < MAX_SKILL`
@@ -53,116 +44,33 @@ def saved_affect(paf: handler_game.AFFECT_DATA) -> bool:
     return paf.type in const.skill_table
 
 
-def _ed_keyword(ed: ExtraDescrData) -> str:
-    return ed.keyword
-
-
-def _ed_text(ed: ExtraDescrData) -> str:
-    return ed.description
-
-
-if TYPE_CHECKING:
-
-    @overload
-    def split_index_tail(
-        entries: Sequence[ExtraDescrData], index_entries: Sequence[ExtraDescrData]
-    ) -> tuple[list[ExtraDescrData], list[ExtraDescrData]]: ...
-    @overload
-    def split_index_tail(
-        entries: Sequence[_Entry],
-        index_entries: Sequence[_Entry],
-        key: Callable[[_Entry], object],
-        text: Callable[[_Entry], str],
-    ) -> tuple[list[_Entry], list[_Entry]]: ...
-
-
-def split_index_tail(
-    entries: Sequence[Any],
-    index_entries: Sequence[Any],
-    key: Callable[[Any], object] = _ed_keyword,
-    text: Callable[[Any], str] = _ed_text,
-) -> tuple[list[Any], list[Any]]:
-    """(own, tail) of an object's extra descriptions. Stock keeps an
-    object's own list (obj->extra_descr) and reads the index's
-    (pIndexData->extra_descr) live. The port copies the index's list into
-    each new object, and "string obj ... ed" puts own ones at the head, so
-    the copy is the tail: the last len(index_entries) entries, when their
-    keys match the index's in order. Otherwise every entry is own.
-
-    When entries come before that tail, each tail entry must also match
-    the index entry's current text, compared after rstrip (fix round 3,
-    controller ruling). An own entry can carry the index's keyword, and an
-    old loader could leave it last; its text tells it apart. The rstrip
-    lets the old converter's copies, which lack only the final newline,
-    still count. A list that is only the tail is the copy by its keys
-    alone: every port version saved the copy with each object, and an
-    area's text fix must still reach it."""
-    count = len(index_entries)
-    if not count or len(entries) < count:
-        return list(entries), []
-    head, tail = list(entries[:-count]), list(entries[-count:])
-    if [key(e) for e in tail] != [key(e) for e in index_entries]:
-        return list(entries), []
-    if head and any(
-        text(e).rstrip() != text(i).rstrip() for e, i in zip(tail, index_entries)
-    ):
-        return list(entries), []
-    return head, tail
-
-
-def index_copy_unknown(own: Sequence[object], tail: Sequence[object], index_entries: Sequence[object]) -> bool:
-    """True when an object's extra descriptions may hold a stale copy of
-    its index's that split_index_tail cannot find: the index has some,
-    no tail matches them, and there are entries that could be one."""
-    return bool(index_entries) and not tail and bool(own)
-
-
-_ITEM_KEY = "__class__/" + __name__ + ".Items"
-# Stock save.c fwrite_obj 433-467 writes Name, ShD, Desc, ExtF, WeaF, Ityp,
-# Wt, Lev and Val only when they differ from the index. A weapon's flags are
-# its value[4], so they go with Val.
+# The fields stock save.c fwrite_obj (433-467: Name, ShD, Desc, ExtF, WeaF,
+# Ityp, Wt, Lev and Val) writes only when they differ from the index's. A
+# weapon's flags are its value[4], so they go with Val.
 _INDEX_FIELDS = (
     "name", "short_descr", "description", "extra_flags", "wear_flags", "item_type", "weight", "level", "value",
 )
 
 
-def _drop_index_fields(item: Items, fields: dict[str, object]) -> None:
-    """Stock save.c fwrite_obj 433-467: in a pfile, Name, ShD, Desc, ExtF,
-    WeaF, Ityp, Wt, Lev and Val are written only when they differ from the
-    index, and fread_obj (1375) reads each one left out from the index as
-    it is at load (wave-4 backlog item 21). `fields` is the object's
-    to_json dict; take out each field equal to what create_object(index,
-    -1) gives it (object_creator.index_fields). Stock compares with the
-    raw index. That differs from create_object's values only for a
-    LIGHT's 999, a JUKEBOX and an old-format index (the port's areas have
-    none): there stock always writes the field, and reads back the same.
+def affect_rows(affects: Iterable[handler_game.AFFECT_DATA]) -> list[dict[str, object]]:
+    """Affects as player_files.AffectFile holds them: those stock writes."""
+    return [
+        {
+            "type": paf.type,
+            "where": paf.where,
+            "level": paf.level,
+            "duration": paf.duration,
+            "location": paf.location,
+            "modifier": paf.modifier,
+            "bitvector": int(paf.bitvector),
+        }
+        for paf in affects
+        if saved_affect(paf)
+    ]
 
-    The whole "flags" key (Items.to_json) is for an area file. A pfile
-    holds ExtF and WeaF as stock's numbers."""
-    template = instance.item_templates.get(item.vnum)
-    if template is None:
-        return
-    fresh = object_creator.index_fields(template)
-    fields.pop("flags", None)
-    for key in _INDEX_FIELDS:
-        mine = getattr(item, key)
-        if key in ("extra_flags", "wear_flags"):
-            fields[key] = int(mine)
-        if key in fields and mine == fresh[key]:
-            del fields[key]
-    # fwrite_obj writes only obj->extra_descr (520-524); look reads the
-    # index's live (act_info.c 1121 and 1130, 1153 and 1161). Write the own
-    # head only, and mark it, so the load adds the index's list as it is
-    # then. A tail that no longer matches the index (an area renamed a
-    # keyword since the copy was made) cannot be told from own entries:
-    # write the whole list unmarked, as a file written before this change.
-    # The load keeps such a list in the file's order (_read_from_pfile), so
-    # this save sees the list the load saw, and each load decides the same
-    # way.
-    own, tail = split_index_tail(item.extra_descr, template.extra_descr)
-    if not index_copy_unknown(own, tail, template.extra_descr):
-        fields["extra_descr"] = instance.to_json(own)
-        fields["ed_own_only"] = True
+
+def affects_from(rows: Iterable[player_files.AffectFile]) -> list[handler_game.AFFECT_DATA]:
+    return [handler_game.AFFECT_DATA(**dict(row)) for row in rows]
 
 
 def pfile_keeps(ch: Living, item: Items) -> bool:
@@ -211,8 +119,6 @@ class Items(
     extra_flags: ExtraFlag
     wear_flags: WearFlag
     packs: dict[str, Any]  # each pack's section (rom24.sections)
-    _last_saved: float | None  # time.time() of the last save
-    _md5: str | None  # the md5 of the last saved JSON
 
     def __init__(self, template: Items | None = None, **kwargs: Any) -> None:  # noqa: ANN401 the JSON codec: from_json passes each saved field, of any JSON type
         super().__init__()
@@ -237,41 +143,18 @@ class Items(
         self.wear_flags = WearFlag(0)
         self.packs = sections.read("object", {})
         if kwargs:
-            # The "flags" key: instance.from_json makes it a flags.ItemFlags.
-            saved = cast("flags.ItemFlags | None", kwargs.pop("flags", None))
-            if saved is not None:
-                self.extra_flags, self.wear_flags = saved.extra, saved.wear
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
-            # A file holds these as numbers when the name sets cannot.
-            self.extra_flags = ExtraFlag(self.extra_flags)
-            self.wear_flags = WearFlag(self.wear_flags)
-            if saved is not None:
-                # In an old pfile a weapon's value[4] can be stale: the
-                # names are right.
-                self.weapon_flags = WeaponFlag(self.weapon_flags & ~flags.core(self.weapon_flags) | saved.weapon)
         if template:
             [setattr(self, k, copy.deepcopy(v)) for k, v in template.__dict__.items()]
+            # The object's own only. The index's are read from the index, as
+            # stock does (obj->pIndexData->extra_descr).
+            self.extra_descr = []
             self.instancer()
-        elif kwargs and self.instance_id and not self.enchanted:
-            # A saved object (pfile or world save) written before
-            # create_item stopped copying the index's affects holds them
-            # as type -1 copies (the index's type; stock affect_enchant
-            # and every spell use another). Stock reads the index live
-            # while the object is not enchanted, so drop the copies. Keep
-            # an APPLY_SPELL_AFFECT one: stock's create_object makes that
-            # copy too (db.c 1956-1958).
-            self.affected = [
-                paf
-                for paf in self.affected
-                if paf.type != -1 or paf.location == merc.APPLY_SPELL_AFFECT
-            ]
         if self.instance_id:
             self.instance_setup()
             Items.instance_count += 1
         else:
             Items.template_count += 1
-        self._last_saved = None
-        self._md5 = None
 
     def __del__(self) -> None:
         try:
@@ -535,173 +418,48 @@ class Items(
 
         # Serialization
 
-    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
-        if outer_encoder is None:
-            # The codec instance.to_json passes in. json.JSONEncoder.default,
-            # taken unbound, raised TypeError (wave 7 Task 10).
-            outer_encoder = instance.to_json
-
-        tmp_dict: dict[str, object] = {}
-        for k, v in self.__dict__.items():
-            if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
-                continue
-            elif str(k) in ("_last_saved", "_md5", "packs"):
-                continue
-            elif k == "value":
-                # Flags in it (a portal's, a container's) are plain numbers.
-                tmp_dict["value"] = [int(v) if isinstance(v, int) else v for v in self.value]
-            elif k in ("extra_flags", "wear_flags"):
-                # The name sets below hold the core flags. A pack's flag is
-                # kept as a number, which no name table needs to read.
-                if flags.core(v) != v:
-                    tmp_dict[k] = int(v)
-            else:
-                tmp_dict[k] = v
-        tmp_dict["flags"] = flags.saved_item(
-            flags.ItemFlags(self.extra_flags, self.wear_flags, self.weapon_flags),
-            light=self.item_type == merc.ITEM_LIGHT,
+    def file(self, player_name: str, keep: Callable[[Items], bool]) -> tuple[str, player_files.ObjectFile]:
+        """The path and the row of this object's file in a pfile (stock
+        save.c fwrite_obj). `keep` (pfile_keeps for the saving character)
+        picks the contents to write. PlayerFileError when a value is wrong."""
+        path = _pfile_path(player_name, cast(int, self.instance_id))
+        index = instance.item_templates.get(self.vnum)
+        changed: dict[str, object] = {}
+        if index is not None:
+            fresh = object_creator.index_fields(index)
+            changed = {key: getattr(self, key) for key in _INDEX_FIELDS if getattr(self, key) != fresh[key]}
+        if "value" in changed:
+            # Flags in it (a weapon's, a container's) are plain numbers.
+            changed["value"] = [int(v) if isinstance(v, int) else v for v in self.value]
+        packs = sections.write(self.packs)
+        return path, player_files.make(
+            player_files.ObjectFile,
+            path,
+            format=player_files.FORMAT,
+            vnum=self.vnum,
+            id=self.instance_id,
+            contents=[i for i in self.inventory if i in instance.items and keep(instance.items[i])],
+            # Cond (449-450) too, and fread_obj reads none as 0.
+            condition=0 if index is not None and self.condition == index.condition else self.condition,
+            cost=self.cost,
+            timer=self.timer,
+            enchanted=self.enchanted,
+            affects=affect_rows(self.affected),
+            extra_descr=[{"keyword": ed.keyword, "description": ed.description} for ed in self.extra_descr],
+            packs=packs if index is None or packs != sections.write(index.packs) else None,
+            **changed,
         )
-
-        cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
-        return {cls_name: outer_encoder(tmp_dict)}
-
-    @classmethod
-    def from_json(
-        cls,
-        data: dict[str, Any],
-        outer_decoder: Callable[[Any], Any] | None = None,
-        player_name: str | None = None,
-    ) -> Self | dict[str, Any]:
-        if outer_decoder is None:
-            # The codec instance.from_json passes in. json.JSONDecoder.decode,
-            # taken unbound, raised TypeError (wave 7 Task 10).
-            outer_decoder = instance.from_json
-
-        cls_name = "__class__/" + __name__ + "." + cls.__name__
-        if cls_name in data:
-            tmp_data = outer_decoder(data[cls_name])
-            return cls(**tmp_data)
-        return data
-
-    def save(
-        self,
-        is_equipped: bool = False,
-        in_inventory: bool = False,
-        player_name: str | None = None,
-        force: bool = False,
-        keep: Callable[[Items], bool] | None = None,
-    ) -> None:
-        """Write this object and its contents. With a player_name it is part
-        of a pfile (stock save.c fwrite_obj): it is always written, and
-        `keep` (handler_item.pfile_keeps for the saving character) picks
-        the contents to write."""
-        if self._last_saved is None:
-            self._last_saved = time.time() - settings.SAVE_LIMITER - 2
-        if not force and time.time() < self._last_saved + settings.SAVE_LIMITER:
-            return
-
-        if player_name is None:
-            if self.instance_id:
-                top_dir = settings.INSTANCE_DIR
-                number = self.instance_id
-            else:
-                top_dir = settings.AREA_DIR
-                number = self.vnum
-            if self.in_area.instance_id:  # ty: ignore[missing-union-attribute] the world save (no player_name) saves an object in an area's room; one in no area raises AttributeError, as before
-                area_number = self.in_area.instance_id  # ty: ignore[missing-union-attribute] the world save (no player_name) saves an object in an area's room; one in no area raises AttributeError, as before
-            else:
-                area_number = self.in_area.index  # ty: ignore[missing-union-attribute] the world save (no player_name) saves an object in an area's room; one in no area raises AttributeError, as before
-            pathname = os.path.join(
-                top_dir, "%d-%s" % (area_number, self.in_area.name), "items"  # ty: ignore[missing-union-attribute] the world save (no player_name) saves an object in an area's room; one in no area raises AttributeError, as before
-            )
-        else:
-            # handler_pc.pfile_dir raises ValueError if the resolved path
-            # would land outside PLAYER_DIR (defense in depth -- see
-            # handler_pc.pfile_dir). Local import: handler_pc imports this
-            # module at module level, so a top-level import here would be
-            # circular.
-            from rom24 import handler_pc
-
-            top_dir = handler_pc.pfile_dir(player_name)
-            number = self.instance_id
-            if is_equipped and in_inventory:
-                raise ValueError(
-                    "A player item cannot be BOTH equipped AND in their inventory!"
-                )
-            if is_equipped:
-                pathname = os.path.join(top_dir, "equipment")
-            elif in_inventory:
-                pathname = os.path.join(top_dir, "inventory")
-            else:
-                raise ValueError(
-                    "Player items must specify if they are equipped or in their inventory!"
-                )
-
-        os.makedirs(pathname, 0o755, True)
-        filename = os.path.join(pathname, "%d-item.json" % number)
-        # logger.info('Saving %s', filename)
-        if player_name is None:
-            contents = list(self.inventory)
-            js = json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
-        else:
-            # Stock fwrite_obj: what it holds is written only when
-            # fwrite_obj would write it (420-423), and so is an affect
-            # (505-508). A stale id is not written.
-            contents = [
-                item_id
-                for item_id in self.inventory
-                if item_id in instance.items
-                and (keep is None or keep(instance.items[item_id]))
-            ]
-            # An object's to_json: {class key: its fields}.
-            data = cast("dict[str, dict[str, object]]", instance.to_json(self))
-            fields = next(iter(data.values()))
-            fields["inventory"] = list(contents)
-            fields["affected"] = instance.to_json(
-                [paf for paf in self.affected if saved_affect(paf)]
-            )
-            _drop_index_fields(self, fields)
-            js = json.dumps(data, indent=4, sort_keys=True)
-        md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
-        # A pfile's objects are written on every save, as stock does: a
-        # file pruned while the object was elsewhere must come back.
-        if player_name is not None or self._md5 != md5:
-            self._md5 = md5
-            # Stock save.c fwrite_obj truncated the file in place; a crash
-            # or a full disk mid-write lost the old item. Write through a
-            # temp file and os.replace it over the real one instead, the
-            # same way handler_pc's pfile save does.
-            atomic_file.write_text(filename, js)
-
-        for item_id in contents:
-            if item_id not in instance.global_instances:
-                # logger.error('Item %d is in Item %d\'s inventory, but does not exist?', item_id, self.instance_id)
-                continue
-            # An object holds only objects (Items.put takes only an Items),
-            # and an id is never reused.
-            item = cast("Items", instance.global_instances[item_id])
-            item.save(
-                is_equipped=is_equipped,
-                in_inventory=in_inventory,
-                player_name=player_name,
-                force=force,
-                keep=keep,
-            )
 
     @classmethod
     def load(
         cls,
-        instance_id: int | None = None,
-        vnum: int | None = None,
-        player_name: str | None = None,
-        oldest_first: bool = False,
+        instance_id: int,
+        player_name: str,
         fresh_id: bool = False,
         live_before: set[int] | None = None,
         copies: dict[int, int] | None = None,
     ) -> Items | None:
-        """Load an item and its contents. ``oldest_first`` marks a pfile
-        written before Task 2 (handler_pc.LIST_ORDER): its contents lists
-        are reversed once into stock's newest-first order.
+        """Load an object of a pfile, and its contents.
 
         ``fresh_id``: when ``instance_id`` is already live, read the file
         into a new object with a new instance id and return it; the live
@@ -722,203 +480,78 @@ class Items(
         object twice) keeps the old rule: the first holder keeps it.
         Without live_before, a fresh load takes every id live now as
         another holder's."""
-        if not vnum and not instance_id:
-            raise ValueError("You must provide either a vnum or an instance_id!")
-        if vnum and instance_id:
-            raise ValueError(
-                "You must provide either a vnum or an instance_id, not BOTH!"
-            )
-        fresh = bool(fresh_id and instance_id and instance_id in instance.items)
+        fresh = fresh_id and instance_id in instance.items
         if fresh and live_before is None:
             live_before = set(instance.items)
         if live_before is not None and copies is None:
             copies = {}
-        if instance_id and instance_id in instance.items and not fresh:
+        if instance_id in instance.items and not fresh:
             logger.warning("Instance %d of item already loaded!", instance_id)
-            return
-
-        if player_name:
-            # See the save() method above: route through handler_pc.pfile_dir
-            # (defense in depth), local import to avoid a circular import.
-            from rom24 import handler_pc
-
-            pathname = handler_pc.pfile_dir(player_name)
-            number = instance_id
-        elif instance_id:
-            pathname = settings.INSTANCE_DIR
-            number = instance_id
-        else:
-            pathname = settings.AREA_DIR
-            number = vnum
-
-        target_file = f"{number}-item.json"
-        filename = None
-        if player_name:
-            # inventory/ is the folder the current model writes. An
-            # equipment/ copy is a leftover of the old drop/put/sell of a
-            # worn item and must never shadow it, whatever order os.walk
-            # visits the folders in.
-            for folder in ("inventory", "equipment"):
-                candidate = os.path.join(pathname, folder, target_file)
-                if os.path.isfile(candidate):
-                    filename = candidate
-                    break
-        if not filename:
-            for a_path, a_directory, i_files in os.walk(pathname):
-                if target_file in i_files:
-                    filename = os.path.join(a_path, target_file)
-                    break
-        if not filename:
-            raise ValueError("Cannot find %s" % target_file)
-
-        saved: list[set[str]] = []
-
-        def object_hook(data: dict[str, Any]) -> object:
-            # The keys the object's own file holds (an Items dict is
-            # decoded last, after the values inside it).
-            if _ITEM_KEY in data:
-                saved.append(set(data[_ITEM_KEY]))
-            return instance.from_json(data)
-
-        # The fresh copy is made in the file's own branch, so each branch
-        # sets obj (wave 7 Task 10: it was a second `if fresh:` after the
-        # with, which ty cannot match with this one).
-        with open(filename) as fp:
-            if fresh:
-                raw = json.load(fp)
-                # Decoding builds the object with Items(**fields), which
-                # registers it under the id it holds: the saved id would put
-                # this copy in place of the live object. Give the file's
-                # object its new id before it is decoded (Pc.load does the
-                # same with a raw pfile).
-                fields = raw.get(_ITEM_KEY) if isinstance(raw, dict) else None
-                if not isinstance(fields, dict):
-                    raise TypeError("Could not load instance %r!" % number)
-                ticket = instance.Instancer()
-                ticket.instancer()
-                fields["instance_id"] = ticket.instance_id
-                # The copy is not in the live object's holder; the caller
-                # gives it its own.
-                fields["_environment"] = None
-                # Record the copy before its contents load. A content that
-                # names this id again (two files that list each other, left by
-                # a save cut short) is then a repeat inside this pfile, and the
-                # first holder keeps it; copying it again would recurse
-                # without end. A fresh load has copies (set above, as it has
-                # live_before), and instancer() gave the ticket an id.
-                cast("dict[int, int]", copies)[instance_id] = cast(int, ticket.instance_id)
-                obj = json.loads(json.dumps(raw), object_hook=object_hook)
-            else:
-                obj = json.load(fp, object_hook=object_hook)
-        if not isinstance(obj, Items):
-            raise TypeError("Could not load instance %r!" % number)
-        if player_name:
-            obj._read_from_pfile(saved[-1])
-        if obj.inventory:
-            if oldest_first:
-                obj.inventory.reverse()
-            obj.load_inventory(
-                player_name, oldest_first, live_before=live_before, copies=copies
-            )
-        if obj.environment:
-            if (
-                obj.environment.is_room
-                and obj.instance_id not in obj.environment.inventory
-            ):
-                obj.environment.put(obj)
+            return None
+        path = _pfile_path(player_name, instance_id)
+        if not os.path.isfile(path):
+            raise ValueError("Cannot find %s" % os.path.basename(path))
+        file = player_files.read(path, player_files.ObjectFile)
+        # Stock fread_obj: a vnum with no index is bugged and the object
+        # freed (1369-1372, 1495-1500).
+        index = instance.item_templates.get(file.vnum)
+        if index is None:
+            logger.error("BUG: Fread_obj: bad vnum %d.", file.vnum)
+            logger.error("BUG: Fread_obj: incomplete object.")
+            raise ValueError("Fread_obj: bad vnum %d." % file.vnum)
+        number = instance_id
+        if fresh:
+            ticket = instance.Instancer()
+            ticket.instancer()
+            number = cast(int, ticket.instance_id)
+            # Record the copy before its contents load. A content that names
+            # this id again (two files that list each other, left by a save
+            # cut short) is then a repeat inside this pfile, and the first
+            # holder keeps it; copying it again would recurse without end.
+            cast("dict[int, int]", copies)[instance_id] = number
+        obj = cls._from_file(file, index, number)
+        obj.load_inventory(player_name, live_before=live_before, copies=copies)
         return obj
 
-    def _read_from_pfile(self, saved_keys: set[str] | None = None) -> None:
-        """Stock save.c fread_obj (1344-1664) for an object in a pfile.
-
-        A vnum with no index is bugged and the object freed (1369-1372,
-        1495-1500): raise ValueError, which drops its id. Otherwise the
-        object starts as create_object(index, -1) (1375) and the saved
-        keys (`saved_keys`, the keys of the object's file) overlay it.
-        fwrite_obj writes Name, ShD, Desc, ExtF, WeaF, Ityp, Wt, Lev and
-        Val only when they differ from the index (433-467; see
-        _drop_index_fields), so each one the file lacks comes from the
-        index as it is now. A file written before that holds every field,
-        and keeps them all. Owner and material are never written
-        (create_object leaves no owner and copies the index material), and
-        Cond is written only when it differs from the index (449-450), so
-        a condition equal to the index's reads back as create_object's 0.
-        Affc and ExDe put each one at the head of the list (1432-1455,
+    @classmethod
+    def _from_file(cls, file: player_files.ObjectFile, index: Items, number: int) -> Items:
+        """Stock save.c fread_obj (1344-1664): the object starts as
+        create_object(index, -1) (1375), and what the file holds overlays
+        it. Affc and ExDe put each one at the head of the list (1432-1455,
         1480-1491), so both lists come back reversed."""
-        template = instance.item_templates.get(self.vnum)
-        if template is None:
-            logger.error("BUG: Fread_obj: bad vnum %d.", self.vnum)
-            logger.error("BUG: Fread_obj: incomplete object.")
-            self.instance_destructor()
-            raise ValueError("Fread_obj: bad vnum %d." % self.vnum)
-        ed_own_only = self.__dict__.pop("ed_own_only", False)
-        if saved_keys is not None:
-            if "flags" in saved_keys:  # the name sets: both flag words
-                saved_keys = saved_keys | {"extra_flags", "wear_flags"}
-            fresh = object_creator.index_fields(template)
-            for key in _INDEX_FIELDS:
-                if key not in saved_keys:
-                    setattr(self, key, fresh[key])
-        self.owner = ""
-        self.material = template.material
-        if self.condition == template.condition:
-            self.condition = 0
+        fields: dict[str, Any] = dict(object_creator.index_fields(index))
+        for key in _INDEX_FIELDS:
+            if getattr(file, key) is not None:
+                fields[key] = getattr(file, key)
         # create_object copies each index APPLY_SPELL_AFFECT affect (db.c
         # 1957-1959; each at the head, so in reverse), with the index's
         # type -1, which fwrite_obj never writes (save.c 507-508). The
         # saved affects then go in front of them, reversed.
-        own = [
-            paf
-            for paf in self.affected
-            if not (paf.type == -1 and paf.location == merc.APPLY_SPELL_AFFECT)
-        ]
-        copies = []
-        for paf in template.affected:
-            if paf.location == merc.APPLY_SPELL_AFFECT:
-                paf_new = handler_game.AFFECT_DATA()
-                paf_new.__dict__ = paf.__dict__.copy()
-                copies.insert(0, paf_new)
-        self.affected = own[::-1] + copies
-        # The port keeps a copy of the index's extra descriptions as the
-        # tail of the object's list (stock reads pIndexData's live, and
-        # writes only the object's own): the own head comes back reversed,
-        # and the tail is a fresh copy of the index's list as it is now.
-        # A file marked "ed_own_only" holds just the own head
-        # (_drop_index_fields). An older file holds the copy it was made
-        # with too; it is replaced when split_index_tail finds it (the
-        # keywords match the index's, and, when own entries come first,
-        # the text too), or when there is nothing it could be. Otherwise
-        # the copy cannot be told from own entries: keep them all, in the
-        # file's order, and add no copy, which could double one
-        # (index_copy_unknown). Reversing them, as fread_obj does own entries,
-        # could move an own entry whose keyword is the index's to the end,
-        # where the next save would take it for the copy and drop its text.
-        # Kept in order, the save sees this same list, writes it whole and
-        # unmarked, and the next load decides the same way.
-        fresh = copy.deepcopy(template.extra_descr)
-        if ed_own_only:
-            self.extra_descr = list(self.extra_descr)[::-1] + fresh
-        else:
-            own, tail = split_index_tail(self.extra_descr, template.extra_descr)
-            if not index_copy_unknown(own, tail, template.extra_descr):
-                self.extra_descr = own[::-1] + fresh
-            else:
-                logger.warning(
-                    "Fread_obj: object %d (vnum %d) has extra descriptions %s that do "
-                    "not end in a copy of its index's %s (the keywords differ, or own "
-                    "entries come first and the copy's text differs); keeping them and "
-                    "adding no index copy.",
-                    self.instance_id,
-                    self.vnum,
-                    [ed.keyword for ed in own],
-                    [ed.keyword for ed in template.extra_descr],
-                )
-                self.extra_descr = own
+        from rom24 import world_classes
+
+        copied = [paf for paf in index.affected if paf.location == merc.APPLY_SPELL_AFFECT]
+        return cls(
+            instance_id=number,
+            vnum=file.vnum,
+            area=index.area,
+            material=index.material,
+            condition=file.condition,
+            cost=file.cost,
+            timer=file.timer,
+            enchanted=file.enchanted,
+            affected=affects_from(file.affects)[::-1] + copied[::-1],
+            extra_descr=[
+                world_classes.ExtraDescrData(keyword=ed.keyword, description=ed.description)
+                for ed in reversed(file.extra_descr)
+            ],
+            inventory=list(file.contents),
+            packs=sections.read("object", sections.write(index.packs) if file.packs is None else file.packs),
+            **fields,
+        )
 
     def load_inventory(
         self,
-        player_name: str | None = None,
-        oldest_first: bool = False,
+        player_name: str,
         live_before: set[int] | None = None,
         copies: dict[int, int] | None = None,
     ) -> None:
@@ -930,18 +563,9 @@ class Items(
         if copies is None:
             copies = {}
         for number in self.inventory[:]:
-            fresh = bool(
-                player_name
-                and live_before is not None
-                and number in live_before
-                and number not in copies
-                and number in instance.items
-            )
-            if (
-                not fresh
-                and player_name
-                and (number in instance.items or number in copies)
-            ):
+            live = number in instance.items
+            fresh = live and live_before is not None and number in live_before and number not in copies
+            if not fresh and (live or number in copies):
                 # A pfile save cut short before player.json (Pc.save) can
                 # list an object in two holders. It stays with the first
                 # one that loaded it (a copy, when it is another's too).
@@ -954,19 +578,7 @@ class Items(
                 continue
             holder = holder_name(instance.items[number]) if fresh else None
             try:
-                if self.instance_id:
-                    obj = Items.load(
-                        instance_id=number,
-                        player_name=player_name,
-                        oldest_first=oldest_first,
-                        fresh_id=fresh,
-                        live_before=live_before,
-                        copies=copies,
-                    )
-                else:
-                    obj = Items.load(
-                        vnum=number, player_name=player_name, oldest_first=oldest_first
-                    )
+                obj = Items.load(number, player_name, fresh_id=fresh, live_before=live_before, copies=copies)
             except ValueError as exc:
                 # A nested item's save file is gone, or its vnum has no
                 # index (stock fread_obj frees it). Letting this raise
@@ -997,8 +609,27 @@ class Items(
                     holder,
                     obj.instance_id,
                 )
-            if player_name:
-                obj._environment = self.instance_id
+            obj._environment = self.instance_id
+
+
+def check_files(player_name: str, numbers: list[int]) -> None:
+    """Read the file of each object, and of what it holds. A wrong one raises
+    (player_files.PlayerFileError): a load would drop that object, and the
+    next save would delete its file. One that is gone is a load's matter."""
+    todo, seen = list(numbers), set()
+    while todo:
+        number = todo.pop()
+        path = _pfile_path(player_name, number)
+        if number not in seen and os.path.isfile(path):
+            todo += player_files.read(path, player_files.ObjectFile).contents
+        seen.add(number)
+
+
+def _pfile_path(player_name: str, number: int) -> str:
+    # Imported here: handler_pc imports this module at module level.
+    from rom24 import handler_pc
+
+    return os.path.join(handler_pc.pfile_dir(player_name), "inventory", "%d-item.json" % number)
 
 
 def holder_name(item: Items) -> str:

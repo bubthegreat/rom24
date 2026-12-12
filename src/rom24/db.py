@@ -21,6 +21,7 @@ from rom24 import instance
 from rom24 import ban
 from rom24 import music
 from rom24 import notes
+from rom24 import player_files
 from rom24 import stock_rng
 from rom24.flags import ActFlag, ExitFlag, ExtraFlag, RoomFlag, WizFlag
 
@@ -155,8 +156,12 @@ def _max_pfile_instance_id(player_dir: str) -> int:
     on from it could make the next item file name too long to open (Errno
     36). So the walk never puts the counter above MAX_PFILE_ID.
     init_instance warns when the counter it ends with is above
-    PFILE_ID_WARN."""
+    PFILE_ID_WARN.
+
+    A character in the old form stops the boot (OldFileError): the game
+    cannot read it, and a login would fail."""
     highest = 0
+    old = 0
     for folder, _dirs, files in os.walk(player_dir):
         for name in files:
             if name.endswith("-item.json"):
@@ -173,9 +178,13 @@ def _max_pfile_instance_id(player_dir: str) -> int:
             elif name == "login.json":
                 try:
                     with open(os.path.join(folder, name)) as fp:
-                        found = json.load(fp).get("instance_id")
-                except (OSError, ValueError, AttributeError, RecursionError):
+                        data = json.load(fp)
+                except (OSError, ValueError, RecursionError):
                     continue
+                if player_files.is_old(data):
+                    old += 1
+                    continue
+                found = data.get("id")
                 if isinstance(found, int):
                     if found > MAX_PFILE_ID:
                         logger.warning(
@@ -185,6 +194,11 @@ def _max_pfile_instance_id(player_dir: str) -> int:
                         )
                         continue
                     highest = max(highest, found)
+    if old:
+        raise player_files.OldFileError(
+            "%s holds %d characters in the old form. Convert a copy of it and use that: %s"
+            % (player_dir, old, player_files.CONVERT)
+        )
     return highest
 
 

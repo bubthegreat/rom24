@@ -12,7 +12,7 @@ import os
 import pytest
 from helpers import make_pc, spawn_item
 
-from rom24 import handler_item, handler_pc, instance
+from rom24 import handler_item, handler_pc, instance, player_files
 
 pytestmark = pytest.mark.usefixtures("booted_world")
 
@@ -57,7 +57,7 @@ def test_a_fresh_load_of_a_file_with_no_object_raises_and_makes_nothing():
     top = instance.max_instance_id
     copies = {}
     try:
-        with pytest.raises(TypeError, match="Could not load instance"):
+        with pytest.raises(player_files.PlayerFileError, match="is in the old form"):
             handler_item.Items.load(
                 instance_id=bag.instance_id,
                 player_name="Freshbad",

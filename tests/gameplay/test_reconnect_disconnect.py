@@ -19,7 +19,7 @@ from types import MethodType, SimpleNamespace
 import pytest
 from helpers import make_pc, run, spawn_item, spawn_mob
 
-from rom24 import comm, handler_game, handler_pc, instance, merc, nanny, passwords, pyom
+from rom24 import comm, handler_game, handler_pc, instance, merc, nanny, passwords, player_files, pyom
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
 from rom24.flags import ActFlag, WizFlag
@@ -83,7 +83,7 @@ def test_denied_character_receives_message_before_close(monkeypatch, booted_worl
     monkeypatch.setattr(
         handler_pc.Pc,
         "load_stub",
-        classmethod(lambda cls, name: {"is_banned": True, "name": name}),
+        classmethod(lambda cls, name: player_files.LoginFile(format=2, name=name, pwd="", id=1, is_banned=True)),
     )
 
     nanny.con_get_name(d)  # denied: sends a message, then closes
@@ -110,7 +110,7 @@ def test_deny_log_line_uses_descriptor_host(monkeypatch, booted_world, caplog):
     monkeypatch.setattr(
         handler_pc.Pc,
         "load_stub",
-        classmethod(lambda cls, name: {"is_banned": True, "name": name}),
+        classmethod(lambda cls, name: player_files.LoginFile(format=2, name=name, pwd="", id=1, is_banned=True)),
     )
 
     with caplog.at_level("INFO", logger="rom24.nanny"):

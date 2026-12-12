@@ -397,7 +397,6 @@ class PortServer(Server):
 
     name = "port"
     log_name = "port.log"
-    PFILE_CLASS = "__class__/rom24.handler_pc.Pc"
 
     MARKER = ".difftest"
 
@@ -455,16 +454,14 @@ class PortServer(Server):
     @override
     def pfile_set_level(self, name: str, level: int) -> None:
         """The port's pfile is JSON: set ``"level"`` in player.json, and the
-        login stub's ``is_immortal`` that a save would write with it
-        (handler_pc.Pc.save_stub). Every other key, the ``repairs``
-        marker too, is kept as it was."""
+        ``is_immortal`` that a save would write in login.json with it
+        (handler_pc.Pc.login_file). Every other key is kept as it was."""
         folder = self.pfile_dir(name)
         player = folder / "player.json"
         data = json.loads(player.read_text())
-        fields = data.get(self.PFILE_CLASS)
-        if not isinstance(fields, dict) or "level" not in fields:
+        if not isinstance(data, dict) or "level" not in data:
             raise HarnessError(self.name, "pfile %s has no level" % player)
-        fields["level"] = level
+        data["level"] = level
         player.write_text(json.dumps(data, indent=4, sort_keys=True))
         stub_path = folder / "login.json"
         stub = json.loads(stub_path.read_text())

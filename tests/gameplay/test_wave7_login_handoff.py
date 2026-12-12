@@ -445,7 +445,7 @@ def test_a_pc_with_no_instance_id_keeps_no_orphan_object(logins, discord):
     one a pfile holds), and the orphan is left as it was."""
     _saved_player_carrying(logins, "Idless", 1)
     with open(os.path.join(handler_pc.pfile_dir("Idless"), "player.json")) as fp:
-        (item_id,) = json.load(fp)["__class__/rom24.handler_pc.Pc"]["inventory"]
+        (item_id,) = json.load(fp)["inventory"]
     orphan = handler_item.Items.load(instance_id=item_id, player_name="Idless")
     orphan._environment = None  # live, and held by no one
     pc = handler_pc.Pc()  # no pfile and no template: no instance id
@@ -453,7 +453,7 @@ def test_a_pc_with_no_instance_id_keeps_no_orphan_object(logins, discord):
     assert pc.instance_id is None
     copies = {}
 
-    obj = pc._load_pfile_object(item_id, False, set(instance.items), copies)
+    obj = pc._load_pfile_object(item_id, set(instance.items), copies)
 
     assert obj is not orphan
     assert obj.instance_id != item_id

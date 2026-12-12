@@ -191,8 +191,7 @@ def _append_saved_id(path, missing_id):
     (stock prepends, so the end of the list is the oldest)."""
     with open(path) as fp:
         data = json.load(fp)
-    fields = next(iter(data.values()))
-    fields["inventory"].append(missing_id)
+    data.setdefault("inventory" if path.endswith("player.json") else "contents", []).append(missing_id)
     with open(path, "w") as fp:
         json.dump(data, fp)
 
@@ -267,7 +266,7 @@ def test_old_pfile_shape_with_a_missing_equipped_only_item_clears_the_slot(
     pfile = os.path.join(pdir, "player.json")
     with open(pfile) as fp:
         raw = json.load(fp)
-    raw["__class__/rom24.handler_pc.Pc"]["inventory"] = []
+    raw["inventory"] = []
     with open(pfile, "w") as fp:
         json.dump(raw, fp)
     item_file = os.path.join(pdir, "inventory", "%d-item.json" % sword_id)

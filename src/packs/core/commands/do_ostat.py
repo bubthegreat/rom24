@@ -189,12 +189,8 @@ def do_ostat(ctx: api.CommandCtx) -> None:
             ch.send("Weight multiplier: %d%%\n" % obj.value[4])
 
     # Stock walks obj->extra_descr, then pIndexData->extra_descr, each with
-    # a space between keywords, and none between the two lists. The port
-    # copies the index's list into the object's own when it is made, and
-    # string ed puts new ones in front, so the index's copies are the tail.
-    own_eds, index_eds = handler_item.split_index_tail(
-        obj.extra_descr, getattr(_template(obj), "extra_descr", [])
-    )
+    # a space between keywords, and none between the two lists.
+    own_eds, index_eds = obj.extra_descr, getattr(_template(obj), "extra_descr", [])
     if own_eds or index_eds:
         ch.send(
             "Extra description keywords: '%s%s'\n"

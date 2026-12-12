@@ -8,7 +8,7 @@ restores hit/mana/move by (now - LogO) * 25 / 7200 percent unless the OWNER is
 poisoned or plagued. nanny's CON_READ_MOTD then puts the pet in the owner's
 room.
 
-The port keeps the block in player.json under "pet_save". Pc.__init__ holds it
+The port keeps the block in player.json under "pet". Pc.__init__ holds it
 in ch._pet_save, and nanny.con_read_motd rebuilds the pet (pet_persist).
 """
 import json
@@ -37,7 +37,7 @@ def _as_after_reboot(name):
     stale saved room and nanny places the owner at the temple. Clear the
     saved room to take that same path inside one test session."""
     data = _player_json(name)
-    data["__class__/rom24.handler_pc.Pc"]["_environment"] = None
+    data.pop("room", None)
     with open(_player_path(name), "w") as fp:
         json.dump(data, fp)
 
@@ -118,7 +118,7 @@ def test_pet_in_another_room_is_not_saved(booted_world, discord, monkeypatch):
     _room(OTHER_ROOM).put(pet)
 
     run(pc, "quit")
-    assert _player_json("Petstray")["__class__/rom24.handler_pc.Pc"].get("pet_save") is None
+    assert _player_json("Petstray").get("pet") is None
     loaded = _login("Petstray", monkeypatch)
     try:
         assert discord.drain() == []
@@ -188,7 +188,7 @@ def test_unknown_vnum_loads_a_fido_and_logs_a_bug(booted_world, discord, monkeyp
     run(pc, "quit")
 
     data = _player_json("Petorphan")
-    data["__class__/rom24.handler_pc.Pc"]["pet_save"]["vnum"] = 99_999_999
+    data["pet"]["vnum"] = 99_999_999
     with open(_player_path("Petorphan"), "w") as fp:
         json.dump(data, fp)
 
@@ -214,7 +214,7 @@ def test_quit_fades_the_pet_but_keeps_the_saved_block(booted_world, discord, mon
     run(pc, "quit")
 
     assert pet_id not in instance.characters, "quit left the pet in the world"
-    block = _player_json("Petfader")["__class__/rom24.handler_pc.Pc"]["pet_save"]
+    block = _player_json("Petfader")["pet"]
     assert block["vnum"] == pet_vnum
     assert "fluffy" in block["name"].lower()
     assert discord.drain() == []

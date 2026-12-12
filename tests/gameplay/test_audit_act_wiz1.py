@@ -283,10 +283,7 @@ def test_clone_object_reverses_the_affects_and_extra_descriptions(discord, boote
     affects at the head of the clone's list, and each extra description
     goes at the head too, so the clone holds both lists reversed. The
     port matches (Items.affect_add prepends; clone_item reverses the
-    parent's own descriptions); this pins it with two of each. The parent
-    keeps its index's copy at the tail, as every object made from an index
-    does: a list with no such copy cannot be split, and clone_item copies
-    it in its own order (wave 4 Task 5 fix round 3)."""
+    parent's own descriptions); this pins it with two of each. """
     imm = make_pc(name="Cloneorder", level=merc.MAX_LEVEL, room_vnum=ROOM)
     parent = _restrung(spawn_item(SWORD, imm))
     parent.affect_add(
@@ -296,11 +293,6 @@ def test_clone_object_reverses_the_affects_and_extra_descriptions(discord, boote
         )
     )
     parent.extra_descr.append(world_classes.ExtraDescrData(keyword="zzmark", description="A mark.\n"))
-    index_eds = instance.item_templates[SWORD].extra_descr
-    assert [e.keyword for e in index_eds] == ["sword"]
-    parent.extra_descr += [
-        world_classes.ExtraDescrData(keyword=e.keyword, description=e.description) for e in index_eds
-    ]
     before = set(instance.items)
     try:
         run(imm, "clone object zzclonething")
@@ -308,7 +300,7 @@ def test_clone_object_reverses_the_affects_and_extra_descriptions(discord, boote
         clone = instance.items[clone_id]
         assert [a.type for a in parent.affected] == ["curse", "bless"]
         assert [a.type for a in clone.affected] == ["bless", "curse"]
-        assert [e.keyword for e in clone.extra_descr] == ["zzmark", "zzrune", "sword"]
+        assert [e.keyword for e in clone.extra_descr] == ["zzmark", "zzrune"]
         assert discord.drain() == []
     finally:
         _gone(imm)
@@ -457,7 +449,7 @@ def test_advance_always_saves_the_victim(discord, booted_world):
         run(imm, "advance advancesaved 7")
         path = os.path.join(handler_pc.pfile_dir(victim.name), "player.json")
         with open(path) as f:
-            assert next(iter(json.load(f).values()))["level"] == 7
+            assert json.load(f)["level"] == 7
         assert discord.drain() == []
     finally:
         _gone(imm, victim)

@@ -411,9 +411,9 @@ def test_a_saved_pet_keeps_damroll_only_when_it_changed():
     pet = spawn_mob(CITYGUARD, owner.in_room)
     owner.pet = pet.instance_id
     try:
-        assert "damroll" not in pet_persist.pet_block(owner)
+        assert pet_persist.pet_file(owner, "x").damroll is None
         pet.damroll += 1
-        assert pet_persist.pet_block(owner)["damroll"] == 5
+        assert pet_persist.pet_file(owner, "x").damroll == 5
     finally:
         owner.pet = None
         _gone(pet, owner)
@@ -466,8 +466,7 @@ def test_create_object_leaves_the_condition_at_zero():
 def test_clone_object_reverses_the_parents_own_extra_descriptions():
     """db.c clone_object 2003-2010 walks the parent's own extra
     descriptions and puts each at the head of the clone's list, so the
-    clone holds them in reverse. The index's own list (the port's copied
-    tail) stays as it is."""
+    clone holds them in reverse."""
     parent = object_creator.create_item(instance.item_templates[LANTERN], 0)
     clone = object_creator.create_item(instance.item_templates[LANTERN], 0)
     try:
@@ -475,9 +474,9 @@ def test_clone_object_reverses_the_parents_own_extra_descriptions():
 
         parent.extra_descr.insert(0, world_classes.ExtraDescrData(keyword="first", description="1\n"))
         parent.extra_descr.insert(0, world_classes.ExtraDescrData(keyword="second", description="2\n"))
-        assert [ed.keyword for ed in parent.extra_descr] == ["second", "first", "lantern", "letters"]
+        assert [ed.keyword for ed in parent.extra_descr] == ["second", "first"]
         object_creator.clone_item(parent, clone)
-        assert [ed.keyword for ed in clone.extra_descr] == ["first", "second", "lantern", "letters"]
+        assert [ed.keyword for ed in clone.extra_descr] == ["first", "second"]
         assert clone.extra_descr[0] is not parent.extra_descr[1]
     finally:
         _gone(parent, clone)

@@ -185,42 +185,10 @@ def test_players_who_traded_tells_still_save(discord, booted_world):
             path = os.path.join(handler_pc.pfile_dir(pc.name), "player.json")
             with open(path) as fp:
                 data = json.load(fp)
-            fields = next(iter(data.values()))
-            assert "reply" not in fields
+            assert "reply" not in data
         assert discord.drain() == []
     finally:
         _gone(one, two)
-
-
-def test_a_pfile_holding_an_inlined_reply_loads_without_it(discord, booted_world):
-    """save.c fread_char reads no reply, so a loaded character has none.
-    Before reply was left out, a failed "buy" (do_buy sets ch->reply =
-    keeper) inlined the whole shopkeeper into the pfile. Decoding it built a
-    copy of the mob and registered it under the live mob's id, so the live
-    mob dropped out of instance.characters. Pc.load now drops reply before
-    decoding."""
-    pc = make_pc(name="Replyloader", room_vnum=ROOM)
-    mob = spawn_mob(CITYGUARD, _room(ROOM))
-    loaded = None
-    try:
-        pc.save(force=True)
-        path = os.path.join(handler_pc.pfile_dir(pc.name), "player.json")
-        with open(path) as fp:
-            data = json.load(fp)
-        next(iter(data.values()))["reply"] = {
-            "__class__/rom24.handler_npc.Npc": {"instance_id": mob.instance_id, "vnum": mob.vnum}
-        }
-        with open(path, "w") as fp:
-            json.dump(data, fp)
-        pc.extract(True)
-        loaded = handler_pc.Pc.load(player_name="Replyloader")
-        _room(ROOM).put(loaded)  # as nanny does after the load
-        assert not loaded.reply
-        assert instance.characters[mob.instance_id] is mob
-        assert instance.instances_by_npc[mob.vnum].count(mob.instance_id) == 1
-        assert discord.drain() == []
-    finally:
-        _gone(loaded, pc, mob)
 
 
 # --- act_comm.c: pmote ----------------------------------------------------------
@@ -306,7 +274,7 @@ def test_save_writes_the_pfile_even_right_after_a_save(discord, booted_world):
         assert out == "Saving. Remember that ROM has automatic saving now.\n"
         path = os.path.join(handler_pc.pfile_dir(pc.name), "player.json")
         with open(path) as fp:
-            fields = next(iter(json.load(fp).values()))
+            fields = json.load(fp)
         assert fields["gold"] == 4321
         assert discord.drain() == []
     finally:
@@ -863,10 +831,9 @@ def test_a_player_saved_in_the_void_logs_back_in_to_the_room_left(new_login, dis
         ch.save(force=True)  # an autosave while in limbo
         path = os.path.join(handler_pc.pfile_dir("Voidsaver"), "player.json")
         with open(path) as fp:
-            fields = next(iter(json.load(fp).values()))
+            fields = json.load(fp)
         assert "was_in_room" not in fields
-        assert fields["_environment"] == _school().instance_id
-        assert fields["_room_vnum"] == merc.ROOM_VNUM_SCHOOL
+        assert fields["room"] == merc.ROOM_VNUM_SCHOOL
         # The connection drops and the character is gone (a reboot).
         comm.close_socket(d)
         ch.extract(True)
@@ -879,35 +846,3 @@ def test_a_player_saved_in_the_void_logs_back_in_to_the_room_left(new_login, dis
         if d.character is not None and d.character.instance_id in instance.characters:
             d.character.extract(True)
         comm.close_socket(d)
-
-
-def test_an_old_pfile_with_an_inlined_room_loads_without_replacing_it(discord, booted_world):
-    """fread_char never reads was_in_room. A pfile saved while voided held
-    the whole Room; decoding it built a copy and registered it over the
-    live room, so instance.rooms[id] was replaced. Pc.load now drops it
-    before decoding."""
-    pc = make_pc(name="Roomloader", room_vnum=ROOM)
-    square = _room(SQUARE)
-    loaded = None
-    try:
-        pc.save(force=True)
-        path = os.path.join(handler_pc.pfile_dir(pc.name), "player.json")
-        with open(path) as fp:
-            data = json.load(fp)
-        next(iter(data.values()))["was_in_room"] = {
-            "__class__/rom24.handler_room.Room": {"instance_id": square.instance_id, "vnum": square.vnum}
-        }
-        with open(path, "w") as fp:
-            json.dump(data, fp)
-        pc.extract(True)
-        loaded = handler_pc.Pc.load(player_name="Roomloader")
-        _room(ROOM).put(loaded)  # as nanny does after the load
-        assert loaded.was_in_room is None
-        assert instance.rooms[square.instance_id] is square
-        assert instance.global_instances[square.instance_id] is square
-        assert discord.drain() == []
-    finally:
-        # Put the live room back if a regression replaced it.
-        instance.rooms[square.instance_id] = square
-        instance.global_instances[square.instance_id] = square
-        _gone(loaded, pc)

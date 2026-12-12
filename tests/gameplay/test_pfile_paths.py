@@ -37,7 +37,7 @@ def test_do_delete_skips_rmtree_when_pfile_dir_refuses_the_path(booted_world, mo
     """A refused pfile_dir must not stop the quit, and must not rmtree.
 
     do_quit's own ch.save(logout=True, force=True) calls the module-global
-    pfile_dir twice (save_stub, then save) before do_delete makes its own
+    pfile_dir once before do_delete makes its own
     post-quit lookup to find the folder to remove. Let the quit's own calls
     through so the save (stock's do_quit via do_delete) really happens, and
     raise only on do_delete's later lookup -- the one this task guards.
@@ -48,7 +48,7 @@ def test_do_delete_skips_rmtree_when_pfile_dir_refuses_the_path(booted_world, mo
 
     def _flaky(name):
         calls["n"] += 1
-        if calls["n"] <= 2:
+        if calls["n"] <= 1:
             return real_pfile_dir(name)
         raise ValueError("pfile path escapes PLAYER_DIR: %r" % name)
 
@@ -76,7 +76,7 @@ def test_item_save_refuses_an_escaping_player_name_before_writing(booted_world):
     item = spawn_item(3032, pc)  # a bag, landed in pc's inventory
 
     with pytest.raises(ValueError, match="escapes PLAYER_DIR"):
-        item.save(in_inventory=True, player_name="../evil", force=True)
+        item.file("../evil", lambda obj: True)
 
     assert os.listdir(settings.PLAYER_DIR) == []
 
@@ -92,7 +92,7 @@ def test_item_load_refuses_an_escaping_player_name_before_reading(booted_world):
     from rom24 import handler_item
 
     with pytest.raises(ValueError, match="escapes PLAYER_DIR"):
-        handler_item.Items.load(instance_id=999999999, player_name="../evil")
+        handler_item.Items.load(999999999, "../evil")
 
 
 def test_item_save_and_load_round_trip_through_pfile_dir(booted_world):
@@ -100,7 +100,7 @@ def test_item_save_and_load_round_trip_through_pfile_dir(booted_world):
     pc = make_pc(name="Itemrt")
     item = spawn_item(3032, pc)
 
-    item.save(in_inventory=True, player_name=pc.name, force=True)
+    pc.save()
 
     expected_dir = handler_pc.pfile_dir(pc.name)
     saved_file = os.path.join(expected_dir, "inventory", "%d-item.json" % item.instance_id)

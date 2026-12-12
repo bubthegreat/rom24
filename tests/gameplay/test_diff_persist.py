@@ -28,7 +28,7 @@ def _pfile(player_dir, name, pc_id, item_ids=(), equipment_ids=()):
     os.makedirs(os.path.join(folder, "inventory"))
     os.makedirs(os.path.join(folder, "equipment"))
     with open(os.path.join(folder, "login.json"), "w") as fp:
-        json.dump({"name": name, "instance_id": pc_id}, fp)
+        json.dump({"format": 2, "name": name, "id": pc_id}, fp)
     for item_id in item_ids:
         with open(os.path.join(folder, "inventory", "%d-item.json" % item_id), "w") as fp:
             fp.write("{}")

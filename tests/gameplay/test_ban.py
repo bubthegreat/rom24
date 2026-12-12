@@ -4,7 +4,7 @@ Owner decisions (docs/superpowers/specs/2026-10-07-wave2-new-systems-design.md
 section 3): bans match on IP only (``d.host = d.address`` -- no reverse DNS);
 stock's check_ban matching bugs are fixed, not kept (an exact ban with no
 ``*`` matches exactly, and a ``*x*`` ban is a substring test the right way
-round); ``is_permit`` lives in ``login.json`` (the save_stub) so BAN_PERMIT
+round); ``is_permit`` lives in ``login.json`` (Pc.login_file) so BAN_PERMIT
 can be checked before the full pfile loads; ``ban``/``allow`` are L2,
 ``permban`` is L1.
 """
@@ -17,7 +17,7 @@ import pytest
 
 from helpers import make_pc, run
 
-from rom24 import ban, comm, handler_pc, merc, nanny, pyom, settings
+from rom24 import ban, comm, handler_pc, merc, nanny, player_files, pyom, settings
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
 from rom24.flags import PlrFlag
@@ -243,12 +243,7 @@ def test_newbie_ban_does_not_block_an_existing_character(monkeypatch, booted_wor
         handler_pc.Pc,
         "load_stub",
         classmethod(
-            lambda cls, name: {
-                "name": name,
-                "is_banned": False,
-                "is_immortal": False,
-                "is_permit": False,
-            }
+            lambda cls, name: player_files.LoginFile(format=2, name=name, pwd="", id=1)
         ),
     )
     ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_NEWBIES}))
@@ -270,12 +265,7 @@ def test_newbie_ban_does_not_block_an_existing_character(monkeypatch, booted_wor
 
 
 def _stub(name, is_permit):
-    return {
-        "name": name,
-        "is_banned": False,
-        "is_immortal": False,
-        "is_permit": is_permit,
-    }
+    return player_files.LoginFile(format=2, name=name, pwd="", id=1, is_permit=is_permit)
 
 
 def test_permit_ban_refuses_character_without_plr_permit(monkeypatch, booted_world):
@@ -313,31 +303,10 @@ def test_permit_ban_allows_character_with_plr_permit(monkeypatch, booted_world):
     assert "Password:" in d.send_buffer
 
 
-def test_old_stub_without_is_permit_key_treated_as_not_permitted(monkeypatch, booted_world):
-    """An old stub saved before this task has no "is_permit" key at all --
-    must read as not-permitted (False), not crash with a KeyError."""
-    stub_without_key = {"name": "Legacystub", "is_banned": False, "is_immortal": False}
-    monkeypatch.setattr(
-        handler_pc.Pc, "load_stub", classmethod(lambda cls, name: dict(stub_without_key))
-    )
-    ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_PERMIT}))
-
-    d = _client(monkeypatch)
-    d.command_list = ["Legacystub"]
-    d.cmd_ready = True
-
-    nanny.con_get_name(d)
-
-    assert d.active is False
-    assert d not in merc.descriptor_list
-    sent = b"".join(d.sock.sent).decode("cp1252")
-    assert "Your site has been banned from this mud." in sent
-
-
-def test_save_stub_persists_is_permit_from_plr_permit_bit(booted_world):
+def test_the_login_file_holds_is_permit_from_plr_permit_bit(booted_world):
     pc = make_pc(name="Permitholder")
     pc.act |= PlrFlag.PERMIT
-    pc.save_stub()
+    pc.save()
 
     pathname = os.path.join(settings.PLAYER_DIR, "p", "Permitholder")
     with open(os.path.join(pathname, "login.json")) as fp:
@@ -345,14 +314,14 @@ def test_save_stub_persists_is_permit_from_plr_permit_bit(booted_world):
     assert stub["is_permit"] is True
 
 
-def test_save_stub_is_permit_false_without_the_bit(booted_world):
+def test_the_login_file_leaves_is_permit_out_without_the_bit(booted_world):
     pc = make_pc(name="Unpermitted")
-    pc.save_stub()
+    pc.save()
 
     pathname = os.path.join(settings.PLAYER_DIR, "u", "Unpermitted")
     with open(os.path.join(pathname, "login.json")) as fp:
         stub = json.load(fp)
-    assert stub["is_permit"] is False
+    assert "is_permit" not in stub
 
 
 # ---------------------------------------------------------------------------

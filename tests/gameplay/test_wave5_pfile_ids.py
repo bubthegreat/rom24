@@ -38,8 +38,6 @@ from rom24.miniboa.telnet import TelnetClient
 # the character), and a level 1 character may not wield it.
 SWORD = 3021
 BAG = 3032  # midgaard "a bag" (container)
-ITEM_KEY = "__class__/rom24.handler_item.Items"
-PC_KEY = "__class__/rom24.handler_pc.Pc"
 
 
 # --- copied from tests/gameplay/test_unique_player_ids.py -----------------
@@ -140,13 +138,13 @@ def _saved(name):
     """The saved player.json for `name`."""
     path = os.path.join(settings.PLAYER_DIR, name[0].lower(), name, "player.json")
     with open(path) as fp:
-        return json.load(fp)[PC_KEY]
+        return json.load(fp)
 
 
 def _write_saved(name, data):
     path = os.path.join(settings.PLAYER_DIR, name[0].lower(), name, "player.json")
     with open(path, "w") as fp:
-        json.dump({PC_KEY: data}, fp)
+        json.dump(data, fp)
 
 
 def _make_saved_player(logins, name):
@@ -219,8 +217,8 @@ def _without_ids(files):
     order does not matter."""
     out = []
     for data in files.values():
-        fields = dict(data[ITEM_KEY])
-        for key in ("instance_id", "_environment", "inventory"):
+        fields = dict(data)
+        for key in ("id", "contents"):
             fields.pop(key, None)
         out.append(fields)
     return sorted(out, key=lambda f: json.dumps(f, sort_keys=True))
@@ -269,10 +267,8 @@ def two_pfiles_at(logins):
         _quit(d)
         a = _saved(a_name)
         b = _saved(b_name)
-        # Pc.to_json writes the carried list as "inventory" and the worn
-        # slots as "slots".
-        for key in ("inventory", "slots"):
-            b[key] = a[key]
+        for key in ("inventory", "worn"):
+            b[key] = a.get(key, {})
         _write_saved(b_name, b)
         _copy_items(a_name, b_name)
         return a_name, b_name
@@ -370,8 +366,8 @@ def test_the_split_is_stable_over_two_saves_and_loads(two_pfiles_at, logins, whe
     _quit(db_)
     a_files = _item_files(a_name)
     b_files = _item_files(b_name)
-    a_lists = [_saved(a_name)[key] for key in ("inventory", "slots")]
-    b_lists = [_saved(b_name)[key] for key in ("inventory", "slots")]
+    a_lists = [_saved(a_name).get(key) for key in ("inventory", "worn")]
+    b_lists = [_saved(b_name).get(key) for key in ("inventory", "worn")]
     # A's objects kept their ids; B's pfile now holds only its own new ids.
     assert set(a_files) == {f"{i}-item.json" for i in a_first}
     assert set(b_files) == {f"{i}-item.json" for i in b_first}
@@ -390,8 +386,8 @@ def test_the_split_is_stable_over_two_saves_and_loads(two_pfiles_at, logins, whe
     # data.
     assert _item_files(a_name) == a_files
     assert _item_files(b_name) == b_files
-    assert [_saved(a_name)[key] for key in ("inventory", "slots")] == a_lists
-    assert [_saved(b_name)[key] for key in ("inventory", "slots")] == b_lists
+    assert [_saved(a_name).get(key) for key in ("inventory", "worn")] == a_lists
+    assert [_saved(b_name).get(key) for key in ("inventory", "worn")] == b_lists
     assert discord.drain() == []
 
 
@@ -435,7 +431,7 @@ def test_an_own_bag_keeps_a_copy_of_an_object_another_pfile_holds(
     bag_file = os.path.join(_item_dir("Holdd"), f"{bag_id}-item.json")
     with open(bag_file) as fp:
         data = json.load(fp)
-    data[ITEM_KEY]["inventory"] = [sword_id]
+    data["contents"] = [sword_id]
     with open(bag_file, "w") as fp:
         json.dump(data, fp)
 
@@ -468,7 +464,7 @@ def test_an_id_a_world_object_holds_loads_as_a_copy(logins, discord):
     with open(path) as fp:
         data = json.load(fp)
     os.remove(path)
-    data[ITEM_KEY]["instance_id"] = world_id
+    data["id"] = world_id
     with open(os.path.join(_item_dir("Holde"), f"{world_id}-item.json"), "w") as fp:
         json.dump(data, fp)
     saved = _saved("Holde")
@@ -583,15 +579,15 @@ def test_a_cycle_of_two_bags_loads_once_and_leaks_nothing(
     outer_id = next(
         i for i in _saved(a_name)["inventory"]
         if f"{i}-item.json" in os.listdir(_item_dir(b_name))
-        and json.load(open(os.path.join(_item_dir(b_name), f"{i}-item.json")))[ITEM_KEY]["vnum"] == BAG
+        and json.load(open(os.path.join(_item_dir(b_name), f"{i}-item.json")))["vnum"] == BAG
     )
     outer_path = os.path.join(_item_dir(b_name), f"{outer_id}-item.json")
     with open(outer_path) as fp:
-        (inner_id,) = json.load(fp)[ITEM_KEY]["inventory"]
+        (inner_id,) = json.load(fp)["contents"]
     inner_path = os.path.join(_item_dir(b_name), f"{inner_id}-item.json")
     with open(inner_path) as fp:
         data = json.load(fp)
-    data[ITEM_KEY]["inventory"].append(outer_id)
+    data["contents"].append(outer_id)
     with open(inner_path, "w") as fp:
         json.dump(data, fp)
     before = set(instance.items)
@@ -696,7 +692,7 @@ def test_a_failed_nanny_cleanup_leaves_no_object_behind(logins, monkeypatch, dis
 def _stub(tmp_path, name, instance_id):
     folder = tmp_path / name[0].lower() / name
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "login.json").write_text(json.dumps({"name": name, "instance_id": instance_id}))
+    (folder / "login.json").write_text(json.dumps({"format": 2, "name": name, "id": instance_id}))
 
 
 def test_a_huge_item_id_is_ignored_at_boot(tmp_path, caplog):
@@ -760,7 +756,7 @@ def _stub_here(name, instance_id):
     folder = os.path.join(settings.PLAYER_DIR, name[0].lower(), name)
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, "login.json"), "w") as fp:
-        json.dump({"name": name, "instance_id": instance_id}, fp)
+        json.dump({"format": 2, "name": name, "id": instance_id}, fp)
 
 
 def test_an_id_at_the_ceiling_counts_and_the_next_id_is_refused(

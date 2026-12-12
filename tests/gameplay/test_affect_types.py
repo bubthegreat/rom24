@@ -77,20 +77,6 @@ def test_player_with_spell_affect_saves(booted_world, discord, monkeypatch, tmp_
     assert discord.drain() == []
 
 
-def test_old_skill_object_type_loads_as_name(booted_world):
-    """Defensive: an affect saved with a skill object type loads as its name."""
-    key = "__class__/rom24.handler_game.AFFECT_DATA"
-    spell = handler_game.AFFECT_DATA.from_json(
-        {key: {"type": const.skill_table["armor"], "duration": 5}}, instance.from_json
-    )
-    item_af = handler_game.AFFECT_DATA.from_json(
-        {key: {"type": -1, "duration": -1}}, instance.from_json
-    )
-
-    assert spell.type == "armor"
-    assert item_af.type == -1
-
-
 def test_quaffed_potion_stores_spell_name(booted_world, discord):
     pc = make_pc(name="Quaffer", level=30, room_vnum=3001)
     spawn_item(POTION_ARMOR, pc)

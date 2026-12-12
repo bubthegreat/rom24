@@ -85,11 +85,10 @@ def test_quit_with_gear_succeeds_and_saves_the_gear(booted_world, player_dir, di
         assert item.instance_id not in instance.items
     pdir = player_dir / "e" / "Eqquitter"
     with open(pdir / "player.json") as fp:
-        saved = json.load(fp)["__class__/rom24.handler_pc.Pc"]
+        saved = json.load(fp)
     inventory = saved["inventory"]
     assert sorted(inventory) == sorted(i.instance_id for i in items)
-    slots = dict(saved["slots"]["__class__/rom24.equipment.Equipped"]["equipped"]["__type__/OrderedDict"])
-    assert {s: i for s, i in slots.items() if i} == worn
+    assert saved["worn"] == worn
     for item in items:
         assert (pdir / "inventory" / ("%d-item.json" % item.instance_id)).is_file()
     assert discord.drain() == []
@@ -625,7 +624,7 @@ def test_old_pfile_with_a_duplicate_loads_without_it(booted_world, player_dir, d
     with open(pfile) as fp:
         raw = json.load(fp)
     # What the old raw_unequip produced: the worn id appended a second time.
-    raw["__class__/rom24.handler_pc.Pc"]["inventory"] += [sword.instance_id]
+    raw["inventory"] += [sword.instance_id]
     with open(pfile, "w") as fp:
         json.dump(raw, fp)
 
@@ -657,18 +656,9 @@ def test_old_pfile_with_a_slot_missing_from_inventory_carries_it(
     pdir = player_dir / "e" / "Eqslotload"
     with open(pdir / "player.json") as fp:
         raw = json.load(fp)
-    raw["__class__/rom24.handler_pc.Pc"]["inventory"] = []
-    raw["__class__/rom24.handler_pc.Pc"]["carry_weight"] = 0
-    raw["__class__/rom24.handler_pc.Pc"]["carry_number"] = 0
+    raw["inventory"] = []
     with open(pdir / "player.json", "w") as fp:
         json.dump(raw, fp)
-    # The item was dropped while worn: its file says it lies in a room.
-    item_file = pdir / "inventory" / ("%d-item.json" % sword.instance_id)
-    with open(item_file) as fp:
-        iraw = json.load(fp)
-    iraw["__class__/rom24.handler_item.Items"]["_environment"] = _room(3001).instance_id
-    with open(item_file, "w") as fp:
-        json.dump(iraw, fp)
 
     loaded = handler_pc.Pc.load("Eqslotload")
     try:

@@ -148,30 +148,34 @@ def do_look(ctx: api.CommandCtx) -> None:
         ):
             _show_container(ch, citem)
             return
-    # Stock 1117-1177. An item's extra_descr is a copy of its index's (stock
-    # obj->pIndexData->extra_descr; stock obj->extra_descr is empty for an
-    # area object). The carried loop moves on after an extra description
-    # that is not the one asked for; the room loop does not (stock has no
-    # `else continue` there), so its name can count again.
+    # Stock 1117-1177: the object's own extra descriptions, then its index's.
+    # The carried loop moves on after one that is not the one asked for; the
+    # room loop does not (stock has no `else continue` there), so the next
+    # list, and then the name, can count again.
     for obj_list, carried in ((ch.items, True), (cast("Room", room).items, False)):  # Room: room is ch.in_room, whose people get_char_room above walked (it raises AttributeError for None; "self" returned above)
         for obj_id in obj_list:
             item = instance.items[obj_id]
             if not ch.can_see_item(item):
                 continue
-            pdesc = game_utils.get_extra_descr(arg3, item.extra_descr)
-            # Stock tests `pdesc != NULL` (act_info.c 1122 and 1131 for a
-            # carried object, 1154 and 1162 for one in the room): an empty
-            # text still matches (sewer.are object 7209 has one).
+            index = instance.item_templates.get(item.vnum)
+            passed = False
             # `string obj ... ed` and `string obj ... long` set these texts;
             # stock sends them as they are (1125-1172), so they go out as
-            # typed.
-            if pdesc is not None:
+            # typed. Stock tests `pdesc != NULL`: an empty text still
+            # matches (sewer.are object 7209 has one).
+            for texts in (item.extra_descr, index.extra_descr if index is not None else []):
+                pdesc = game_utils.get_extra_descr(arg3, texts)
+                if pdesc is None:
+                    continue
                 count += 1
                 if count == number:
                     ch.send(terminal.as_typed(pdesc))
                     return
                 if carried:
-                    continue
+                    passed = True
+                    break
+            if passed:
+                continue
             if game_utils.is_name(arg3, item.name.lower()):
                 count += 1
                 if count == number:

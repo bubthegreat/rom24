@@ -159,7 +159,7 @@ def test_authenticator_on_and_off_check_the_password(booted_world, old):
     assert not pc.auth
 
 
-@pytest.mark.parametrize("stored", ["", "scrypt$16384$8$1$!!$!!", "plain", 123])
+@pytest.mark.parametrize("stored", ["", "scrypt$16384$8$1$!!$!!", "plain"])
 def test_a_damaged_stored_password_is_a_wrong_password(connect, stored):
     _saved("Damaged", stored)
     d = connect()

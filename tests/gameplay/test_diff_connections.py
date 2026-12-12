@@ -287,8 +287,7 @@ def _edit_pfile(name, change):
     path = _player_json(name)
     with open(path) as fp:
         raw = json.load(fp)
-    (fields,) = raw.values()
-    change(fields)
+    change(raw)
     with open(path, "w") as fp:
         json.dump(raw, fp)
 
@@ -319,7 +318,7 @@ def test_a_deeply_nested_pfile_leaves_sockets_listing(new_login, discord):
 
 @pytest.mark.parametrize(
     "field, value",
-    [("_guild", "bard"), ("_race", "dragon"), ("_race", "nosuchrace"), ("level", "ten"), ("perm_stat", [13])],
+    [("guild", "bard"), ("race", "dragon"), ("race", "nosuchrace"), ("level", "ten"), ("perm_stat", [13])],
     ids=["unknown class", "an npc race", "unknown race", "level not a number", "too few stats"],
 )
 def test_a_pfile_with_a_field_can_see_cannot_use_leaves_sockets_listing(new_login, discord, field, value):
@@ -352,8 +351,7 @@ def test_a_pfile_whose_act_holds_the_npc_bit_has_no_view(new_login, discord, cap
     listed as for any pfile the view cannot read."""
 
     def npc_bit(fields):
-        ((_key, act),) = fields["act"].items()
-        act["bits"] |= ActFlag.NPC
+        fields["act"].append("npc")
 
     broken = _saved_then_waiting(new_login, "Cxnpcbit", _sneaking)
     _edit_pfile("Cxnpcbit", npc_bit)
@@ -405,32 +403,3 @@ def test_a_failed_read_is_kept_and_logged_once(new_login, monkeypatch, discord, 
     finally:
         comm.close_socket(broken)
         imp.extract(True)
-
-
-def test_the_view_reads_the_room_left_for_the_void(new_login, discord):
-    """A pfile saved in Limbo by older port code holds _room_vnum 2 and the
-    room it left inlined as was_in_room. Pc.load reads the room left
-    (handler_pc._room_left_in_the_void; stock fwrite_char, save.c 197-201,
-    writes was_in_room's vnum). The view reads the same room, so the
-    incog check (handler.c can_see 2450-2451) compares the right one."""
-
-    def incog(ch):
-        ch.incog_level = 59
-
-    def saved_in_limbo(fields):
-        fields["_room_vnum"] = merc.ROOM_VNUM_LIMBO
-        fields["was_in_room"] = {"__class__/rom24.handler_room.Room": {"vnum": LIT_ROOM}}
-
-    waiting = _saved_then_waiting(new_login, "Cxvoid", incog)
-    _edit_pfile("Cxvoid", saved_in_limbo)
-    low = make_pc(name="Cxvoidimm", level=58, room_vnum=LIT_ROOM)
-    low.trust = 58
-    try:
-        view = waiting.character.pfile_view()
-        assert view.in_room is low.in_room
-        out = run(low, "sockets")
-        assert "Cxvoid@" in out, out  # the same room: incog does not hide it
-        assert discord.drain() == []
-    finally:
-        comm.close_socket(waiting)
-        low.extract(True)

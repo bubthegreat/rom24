@@ -177,7 +177,7 @@ def test_a_bad_section_names_the_file_and_the_row(templates, tmp_path, monkeypat
         altar: bool = False
 
     folder = _write(tmp_path / "testland", rooms=[{**ROOM, "packs": {"kbk": {"alter": True}}}])
-    with pytest.raises(ValueError, match="rooms.json: row 99001, section 'kbk', field 'alter': Extra"):
+    with pytest.raises(ValueError, match="rooms.json: row 99001: section 'kbk', field 'alter': Extra"):
         area_loader_json.load_area(folder)
     assert 99001 not in instance.room_templates
 

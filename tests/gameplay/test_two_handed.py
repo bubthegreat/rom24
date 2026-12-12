@@ -269,40 +269,6 @@ def test_clone_of_a_mob_with_a_two_hander_wields_one_copy(booted_world, discord)
 # --- pfile load: an old two-hander in both slots keeps only the wield slot ----------
 
 
-def test_old_pfile_with_a_two_hander_in_both_slots_loads_wielded_once(
-    booted_world, player_dir, discord
-):
-    pc = make_pc(name="Twohpfile", room_vnum=ROOM, level=20)
-    pc.size = merc.SIZE_LARGE
-    claymore = spawn_item(CLAYMORE, pc)
-    claymore.name = "twohpblade claymore"
-    run(pc, "wield twohpblade")
-    pc.save(force=True)
-    pc.extract(True)
-    pfile = player_dir / "t" / "Twohpfile" / "player.json"
-    with open(pfile) as fp:
-        raw = json.load(fp)
-    # What the old raw_equip saved: the two-hander's id in the shield slot too.
-    slots = raw["__class__/rom24.handler_pc.Pc"]["slots"]
-    pairs = slots["__class__/rom24.equipment.Equipped"]["equipped"]["__type__/OrderedDict"]
-    for pair in pairs:
-        if pair[0] in ("main_hand", "off_hand"):
-            pair[1] = claymore.instance_id
-    with open(pfile, "w") as fp:
-        json.dump(raw, fp)
-
-    loaded = handler_pc.Pc.load("Twohpfile")
-    try:
-        _room(ROOM).put(loaded)  # as nanny does after the load
-        assert _worn(loaded) == {"main_hand": claymore.instance_id}
-        assert loaded.inventory == [claymore.instance_id]
-        loaded.reset()  # nanny's login reset
-        assert (loaded.hitroll, loaded.damroll) == (-2, 5)
-        assert discord.drain() == []
-    finally:
-        _gone(loaded)
-
-
 # --- do_remove: unequipping the two-hander leaves the shield untouched -------
 
 

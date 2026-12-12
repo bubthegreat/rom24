@@ -1,18 +1,13 @@
 from __future__ import annotations
 
 import os
-import shutil
 import time
-import json
-import copy
-import hashlib
 import logging
-from typing import TYPE_CHECKING, Any, Self, cast, override
+from typing import TYPE_CHECKING, Any, cast, override
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable
+    from collections.abc import Iterable
 
-    from rom24.auth import TwoFactorAuth
     from rom24.handler_item import Items
     from rom24.living import Living
     from rom24.handler_room import Room
@@ -21,7 +16,6 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-from rom24 import atomic_file
 from rom24 import equipment
 from rom24 import game_utils
 from rom24 import instance
@@ -37,22 +31,11 @@ from rom24 import state_checks
 from rom24 import update
 from rom24 import handler_item
 from rom24 import pet_persist
+from rom24 import player_files
+from rom24 import sections
 from rom24.miniboa import terminal
+from rom24.auth import TwoFactorAuth
 from rom24.flags import AffectFlag, CommFlag, FormFlag, ImmFlag, PartFlag, PlrFlag, WizFlag
-
-# The order the pfile's item lists are saved in. Stock char_to_room and
-# obj_to_char/obj_to_obj prepend, so every list is newest-first (Task 2).
-# Pfiles written before that appended and carry no marker: their carried
-# list and every container's list are oldest-first, and load reverses
-# them once (see Pc.__init__). Every save writes the marker.
-LIST_ORDER = "newest_first"
-
-# Parity wave 4 Task 3: the one-time pfile repairs applied below in
-# Pc.__init__ (_repair_wave4). A pfile without "wave4" in its saved
-# "repairs" list has never had them and gets them once, the next time it
-# loads; every save writes the marker, same as LIST_ORDER.
-REPAIRS = ["wave4"]
-
 
 def pfile_dir(player_name: str | None) -> str:
     """The folder that holds one character's pfile: login.json (the login
@@ -78,21 +61,15 @@ def pfile_dir(player_name: str | None) -> str:
     return path
 
 
-def _room_left_in_the_void(fields: dict[str, Any]) -> None:
-    """Stock fwrite_char (save.c 197-201) writes "Room was_in_room->vnum"
-    while the character idles in limbo. A pfile the master branch saved
-    there holds limbo as its room (_room_vnum 2) and the room it left
-    inlined as was_in_room. Read the room left, as stock would have
-    written it: its vnum, and no saved id (_read_room looks it up)."""
-    was = fields.get("was_in_room")
-    if fields.get("_room_vnum") != merc.ROOM_VNUM_LIMBO or not isinstance(was, dict):
-        return
-    if "vnum" not in was and len(was) == 1:
-        was = next(iter(was.values()))  # {"__class__/...Room": {...}}
-    vnum = was.get("vnum") if isinstance(was, dict) else None
-    if isinstance(vnum, int) and not isinstance(vnum, bool):
-        fields["_room_vnum"] = vnum
-        fields["_environment"] = None
+# The fields a pfile holds under the engine's own names.
+_SAME_NAME = (
+    "name", "pwd", "short_descr", "long_descr", "description", "prompt", "lines", "sex", "level", "played", "hit",
+    "max_hit", "mana", "max_mana", "move", "max_move", "gold", "silver", "exp", "act", "affected_by", "comm", "wiznet",
+    "invis_level", "incog_level", "position", "practice", "train", "saving_throw", "alignment", "hitroll", "damroll",
+    "armor", "wimpy", "dampen", "perm_stat", "mod_stat", "bamfin", "bamfout", "points", "true_sex", "last_level",
+    "perm_hit", "perm_mana", "perm_move", "condition", "learned", "last_note", "last_idea", "last_penalty",
+    "last_news", "last_changes", "inventory",
+)
 
 
 class Pc(living.Living):
@@ -134,17 +111,13 @@ class Pc(living.Living):
     dampen: bool
     _last_login: float
     _last_logout: float | None
-    _saved_room_vnum: int
     _char_list_name: str | None
-    _pet_save: dict[str, Any] | None
-    _repairs: list[str]
+    _pet_save: player_files.PetFile | None
+    packs: dict[str, Any]  # each pack's section (rom24.sections)
     pnote: Note | None
-    _last_saved: float | None
-    _md5: str | None
 
-    def __init__(self, template: str | None = None, **kwargs: Any) -> None:  # noqa: ANN401 the pfile codec: from_json passes each saved field, of any JSON type
-        from rom24 import handler_item
-
+    def __init__(self, template: str | None = None, file: player_files.PlayerFile | None = None) -> None:
+        """A new character named `template`, or the one a pfile holds."""
         super().__init__()
         self.is_pc = True
         self.buffer = game_utils.Buffer()  # the tell replay buffer (recycle.c new_pcdata 408)
@@ -194,7 +167,6 @@ class Pc(living.Living):
         self.dampen = False
         self._last_login = time.time()
         self._last_logout = None
-        self._saved_room_vnum = merc.ROOM_VNUM_TEMPLE
         # The name instances_by_player is indexed under while this Pc is on
         # the char list (add_to_char_list/remove_from_char_list). A rename
         # after registration must not change which key gets cleaned up.
@@ -202,54 +174,17 @@ class Pc(living.Living):
         # The pfile's saved pet block (stock #PET), held until
         # nanny.con_read_motd rebuilds the pet (pet_persist.restore_pet).
         self._pet_save = None
-        # The pfile's saved "repairs" marker list (parity wave 4 Task 3),
-        # kept as loaded so a save can add this wave's entry without
-        # dropping one a later wave already wrote (see the save-time use
-        # below and REPAIRS above). to_json skips this; "repairs" is what
-        # it writes instead.
-        self._repairs = []
+        self.packs = sections.read("player", {})
         # The note/idea/penalty/news/changes post currently being composed
         # (stock ch->pnote). Never persisted -- stock never saves it either,
         # so it is lost at quit, same as stock.
         self.pnote = None
-        if template or kwargs:
-            if template and not kwargs:
-                self.name = template
+        if template or file:
+            if file is None:
+                self.name = cast(str, template)
                 self.instancer()
-            if kwargs:
-                # Pfiles saved before ch.on held an id inlined the whole
-                # furniture object there, and decoding that JSON registered
-                # it as a live item. Take the ghost back out before it is
-                # copied in; ch.on itself is reset below.
-                stale_on = kwargs.pop("on", None)
-                if (
-                    isinstance(stale_on, handler_item.Items)
-                    and instance.items.get(stale_on.instance_id) is stale_on
-                ):
-                    stale_on.instance_destructor()
-                self._pet_save = kwargs.pop("pet_save", None)
-                # A pfile saved before reply was left out holds the whole
-                # character it pointed at. Stock never saves reply, so a
-                # loaded character has none.
-                kwargs.pop("reply", None)
-                # Nor was_in_room (stock fread_char reads only the room).
-                kwargs.pop("was_in_room", None)
-                # A pfile with no marker was written oldest-first.
-                oldest_first = kwargs.pop("list_order", None) != LIST_ORDER
-                # A pfile without "wave4" in its saved repairs has never
-                # had the Task 3 one-time fixes (see _repair_wave4 below).
-                # The whole list is kept, not just whether "wave4" is in
-                # it: a later wave's own marker must survive this load and
-                # this save too, even if that wave's code is not running
-                # (a rollback, or this one just not having run yet).
-                self._repairs = list(kwargs.pop("repairs", None) or [])
-                needs_wave4_repairs = "wave4" not in self._repairs
-                # Stock fread_char "LogO" (save.c 997): when the pfile was
-                # saved. It starts at current_time (733) for a pfile with none.
-                lastlogoff = kwargs.pop("logoff", merc.current_time)
-                saved_alias = kwargs.pop("alias", {})
-                [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
-                self.alias = self._read_aliases(saved_alias)
+            else:
+                self._take(file)
                 # Stock writes a fighting character as standing (save.c
                 # 225-226); a pfile saved before that rule may hold either.
                 self._fighting = None
@@ -257,32 +192,17 @@ class Pc(living.Living):
                     self.position = merc.POS_STANDING
                 self._read_room()
                 self._read_session_fields()
-                # Defensive repair: a pfile saved while affected_by/act/comm
-                # was corrupted to None (eg. by the Task 7 rem_bit/set_bit
-                # assignment bug) must not keep crashing every load. Replace
-                # a None bit field with a fresh, empty one.
-                if self.affected_by is None:
-                    self.affected_by = AffectFlag(0)
-                if self.act is None:
-                    self.act = PlrFlag(PlrFlag.NOSUMMON)
                 # Stock writes Act only when it is not 0 (save.c 214-215), so
                 # an act of 0 reads back as load_char_obj's PLR_NOSUMMON (556).
                 if not self.act:
                     self.act |= PlrFlag.NOSUMMON
-                if self.comm is None:
-                    self.comm = CommFlag(CommFlag.COMBINE | CommFlag.PROMPT)
-                # A half-made pfile from the pre-Task-20 autosave bug saved
-                # "_guild": null. Stock fread_char leaves ch->class at
-                # new_char's 0, the mage, when the pfile names no class.
-                if self.guild is None:
-                    self.guild = const.guild_table["mage"]
                 self._read_learned()
                 # Stock fread_char re-adds every saved group with gn_add.
-                self.load_groups(self.group_known)
+                self.load_groups(dict.fromkeys(file.groups, True))
                 # Stock fread_char "Affc" (831-853) puts each affect at the
                 # head of ch->affected, so a load reverses the saved list.
                 self.affected.reverse()
-                self._regain_offline(lastlogoff)
+                self._regain_offline(file.logoff)
                 # Stock never persists master/leader, and saves pets through
                 # a separate fwrite_pet block ("pet_save", held above in
                 # self._pet_save). The ids we do persist are stale the moment
@@ -299,17 +219,6 @@ class Pc(living.Living):
                 # carrying list). Pfiles saved before Task 20 can list a
                 # removed item twice; drop the repeats.
                 self.inventory = list(dict.fromkeys(self.inventory))
-                if oldest_first:
-                    self.inventory.reverse()
-                # A worn item holds one slot (stock's single wear_loc).
-                # Pfiles saved before Wave 2 put a two-handed weapon in
-                # off_hand too; main_hand comes first, so it is kept.
-                worn = set()
-                for slot, item_id in self.equipped.items():
-                    if item_id in worn:
-                        self.equipped[slot] = None
-                    elif item_id:
-                        worn.add(item_id)
                 # A save cut short before player.json (Pc.save) can leave
                 # an object listed here and in a container's newer file.
                 # It stays with the first holder that loads it. An id that
@@ -333,7 +242,7 @@ class Pc(living.Living):
                             continue
                         try:
                             obj = self._load_pfile_object(
-                                instance_id, oldest_first, live_before, copies
+                                instance_id, live_before, copies
                             )
                             if obj is not None:
                                 obj._environment = self.instance_id
@@ -369,7 +278,7 @@ class Pc(living.Living):
                     if item_id and item_id not in self.inventory:
                         try:
                             obj = self._load_pfile_object(
-                                item_id, oldest_first, live_before, copies
+                                item_id, live_before, copies
                             )
                         except ValueError as exc:
                             logger.warning(
@@ -402,9 +311,6 @@ class Pc(living.Living):
                         self.carry_number += item.get_number()
                         self.carry_weight += item.get_weight()
                 self._init_race()
-                self._upgrade_version()
-                if needs_wave4_repairs:
-                    self._repair_wave4()
             # Stock load_char_obj: ch->id = get_pc_id() for every character
             # it makes, new or returning (save.c 554), and fread_char's "Id"
             # key then overwrites it, so a saved character keeps its id but
@@ -422,21 +328,29 @@ class Pc(living.Living):
             Pc.instance_count += 1
         else:
             Pc.template_count += 1
-        self._last_saved = None
-        self._md5 = None
 
-    @staticmethod
-    def _read_aliases(saved: dict[str, str] | list[list[str]]) -> dict[str, str]:
-        """Stock fread_char "Alias" (save.c 774-788): the aliases in the
-        order they were written, at most MAX_ALIAS (a line past that is
-        skipped). A pfile saved before the order was kept holds a dict."""
-        pairs = saved.items() if isinstance(saved, dict) else saved
-        aliases = {}
-        for name, sub in pairs:
-            if len(aliases) >= merc.MAX_ALIAS:
-                break
-            aliases[name] = sub
-        return aliases
+    def _take(self, file: player_files.PlayerFile) -> None:
+        """Every field a pfile holds, as it holds it (stock save.c
+        fread_char). What follows in __init__ is what stock does next."""
+        for name in _SAME_NAME:
+            setattr(self, name, getattr(file, name))
+        self.instance_id = file.id
+        self.id = file.pc_id
+        self.auth = TwoFactorAuth(file.auth) if file.auth else None
+        self._race = file.race
+        self._clan = file.clan or ""
+        self._guild = file.guild
+        self._trust = file.trust
+        self._title = file.title
+        self._room_vnum = file.room
+        self._last_login = file.last_login or 0.0
+        self._last_logout = file.last_logout
+        # Stock fread_char "Alias" (774-788): at most MAX_ALIAS.
+        self.alias = {name: text for name, text in file.alias[: merc.MAX_ALIAS]}
+        self.affected = handler_item.affects_from(file.affects)
+        self.slots = equipment.Equipped(dict(file.worn))
+        self._pet_save = file.pet
+        self.packs = sections.read("player", file.packs)
 
     def _read_room(self) -> None:
         """Stock fread_char "Room" (save.c 1036-1043) reads a room vnum:
@@ -540,73 +454,8 @@ class Pc(living.Living):
         self.parts = PartFlag(0)
         self.parts |= race.parts
 
-    def _upgrade_version(self) -> None:
-        """Stock load_char_obj's version fixups (save.c 656-691). Every
-        pfile the port writes says version 5; these run only for an older
-        one."""
-        if self.version < 2:
-            self.group_add("rom basics", False)
-            self.group_add(self.guild.base_group, False)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-            self.group_add(self.guild.default_group, True)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-            self.learned["recall"] = 50
-        if self.version < 3 and (self.level > 35 or self._trust > 35):
-            self.level = {40: 60, 39: 58, 38: 56, 37: 53}.get(self.level, self.level)
-            self._trust = {40: 60, 39: 58, 38: 56, 37: 53, 36: 51}.get(
-                self._trust, self._trust
-            )
-        if self.version < 4:
-            self.gold = game_utils.c_div(self.gold, 100)
-
-    def _repair_wave4(self) -> None:
-        """Parity wave 4 Task 3, owner ruling 2026-10-12 ("Saved data,
-        repaired once on load"): one-time fixes for data a pfile saved
-        before a bug fix still carries. Each runs at most once per
-        character (see `needs_wave4_repairs` and REPAIRS, both above), and
-        each logs once, by name, only when it actually changes something.
-
-        - item 23 (recycle.c new_char): the port's Pc constructor used to
-          start every new character at trust 1; stock's new_char leaves 0
-          (so get_trust falls through to the level). A saved trust of 1 on
-          a character above level 1 is that old bug, not a deliberate
-          grant; put it back to 0. A level-1 character keeps its 1 (it may
-          be the level the grant was meant for).
-        - item 36 (save.c fread_char "Cnd"): the port once built a new
-          character's condition as [48, 48, 48, 0] (drunk and hunger
-          swapped) instead of stock's [0, 48, 48, 48]. A pfile saved with
-          exactly the old order is corrected; any other value loads as
-          written, drunk or starving though it may be.
-        - wave-3 item 20 (fight.c xp_compute): every pfile saved before
-          Task 20 has played 0. Stock's xp_compute cuts xp hard for a low
-          played/level ratio (time_per_level maxes out at 12 only once
-          played covers 3 hours per level); give such a character credit
-          for that much played time, instead of taxing it as brand new.
-        - item 35 (save.c fwrite_pet / fread_pet): see
-          pet_persist.repair_old_pet.
-        """
-        if self._trust == 1 and self.level > 1:
-            logger.info("Pc.__init__: %s's wave4 repair: trust 1 -> 0.", self.name)
-            self._trust = 0
-        if self.condition == [48, 48, 48, 0]:
-            logger.info(
-                "Pc.__init__: %s's wave4 repair: condition order repaired.",
-                self.name,
-            )
-            self.condition = [0, 48, 48, 48]
-        if self.played == 0 and self.level > 1:
-            self.played = self.level * 3 * 3600
-            logger.info(
-                "Pc.__init__: %s's wave4 repair: played 0 -> %d.",
-                self.name,
-                self.played,
-            )
-        if self._pet_save is not None and pet_persist.repair_old_pet(self._pet_save):
-            logger.info(
-                "Pc.__init__: %s's wave4 repair: pet armor/act repaired.",
-                self.name,
-            )
-
     def _load_pfile_object(
-        self, item_id: int, oldest_first: bool, live_before: set[int], copies: dict[int, int]
+        self, item_id: int, live_before: set[int], copies: dict[int, int]
     ) -> Items | None:
         """Items.load for an object at the top of this pfile (carried or
         worn). Stock fread_obj (save.c 1375) makes a new object for each
@@ -649,9 +498,8 @@ class Pc(living.Living):
         )
         holder = handler_item.holder_name(instance.items[item_id]) if fresh else None
         obj = handler_item.Items.load(
-            instance_id=item_id,
-            player_name=self.name,
-            oldest_first=oldest_first,
+            item_id,
+            self.name,
             fresh_id=fresh,
             live_before=live_before,
             copies=copies,
@@ -1345,6 +1193,22 @@ class Pc(living.Living):
                 top.append(item)
         return top
 
+    def _object_files(self) -> list[tuple[str, player_files.ObjectFile]]:
+        """Every object this character's pfile holds, nested ones too: the
+        path and the row of each one's file."""
+        files = []
+        seen: set[int | None] = set()
+        stack = self._pfile_objects()
+        while stack:
+            item = stack.pop()
+            if item.instance_id in seen:
+                continue
+            seen.add(item.instance_id)
+            path, row = item.file(self.name, lambda obj: handler_item.pfile_keeps(self, obj))
+            files.append((path, row))
+            stack += [instance.items[i] for i in row.contents]
+        return files
+
     def _pfile_object_ids(self) -> set[int | None]:
         """The id of every object this character's pfile holds, nested
         ones too."""
@@ -1361,178 +1225,86 @@ class Pc(living.Living):
                     stack.append(child)
         return ids
 
-    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
-        if outer_encoder is None:
-            # The codec instance.to_json passes in. json.JSONEncoder.default,
-            # taken unbound, raised TypeError (wave 7 Task 9).
-            outer_encoder = instance.to_json
-
-        tmp_dict = {}
-        for k, v in self.__dict__.items():
-            if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
-                continue
-            elif str(k) in ("desc", "send"):
-                continue
-            elif str(k) in (
-                "_last_saved",
-                "_md5",
-                "_pet_save",
-                "_repairs",
-                "pnote",
-                "_char_list_name",
-                # Stock save.c fwrite_char never writes ch->reply: it is a
-                # pointer to a live character. Writing it inlined that whole
-                # character into the pfile, and two players who had traded
-                # tells recursed until RecursionError.
-                "reply",
-                # Nor ch->was_in_room (a live room); see "Room" below.
-                "was_in_room",
-                # Nor pcdata->buffer, the tell replay buffer; a load starts
-                # it empty (_read_session_fields).
-                "buffer",
-            ):
-                continue
-            else:
-                tmp_dict[k] = v
-
-        # Stock save.c fwrite_char (197-201) writes "Room": was_in_room's
-        # vnum while the character idles in limbo, else its own room. The
-        # port's room is _environment (the room's id) and _room_vnum.
-        if (
-            self.was_in_room is not None
-            and self.in_room is not None
-            and self.in_room.vnum == merc.ROOM_VNUM_LIMBO
-        ):
-            tmp_dict["_environment"] = self.was_in_room.instance_id
-            tmp_dict["_room_vnum"] = self.was_in_room.vnum
-        elif self.in_room is None:
-            # In no room at all, stock writes Room 3001 (save.c 201).
-            tmp_dict["_environment"] = None
-            tmp_dict["_room_vnum"] = merc.ROOM_VNUM_TEMPLE
-
-        # The rest of stock fwrite_char's rules (save.c 164-327):
-        # LogO is the time of this save (173); fread_char's End reads it
-        # back to give back hit, mana and move for the time away.
-        tmp_dict["logoff"] = merc.current_time
-        # Vers is always 5 (174); ch->version itself is not changed.
-        tmp_dict["version"] = 5
+    def file(self, path: str) -> player_files.PlayerFile:
+        """This character's player.json (stock save.c fwrite_char 164-327).
+        PlayerFileError when a value is wrong."""
+        # Room (197-201): was_in_room's vnum while the character idles in
+        # limbo, else its own room; 3001 in no room at all.
+        room = self.in_room
+        if room is not None and room.vnum == merc.ROOM_VNUM_LIMBO and self.was_in_room is not None:
+            room = self.was_in_room
+        kept = self._pfile_object_ids()
+        # The #PET block is in the same file. A pet not yet rebuilt (a save
+        # between the pfile load and the MOTD) keeps its loaded block: stock
+        # has already built that pet by then.
+        pet = pet_persist.pet_file(self, path) or self._pet_save
+        fields: dict[str, object] = {name: getattr(self, name) for name in _SAME_NAME if name != "played"}
+        # An object the pfile does not hold (pfile_keeps) leaves the list, and
+        # its slot empty.
+        fields["inventory"] = [i for i in self.inventory if i in kept]
         # Gold and Silv are 0 unless positive (205-212).
-        tmp_dict["gold"] = self.gold if self.gold > 0 else 0
-        tmp_dict["silver"] = self.silver if self.silver > 0 else 0
+        fields["gold"] = max(self.gold, 0)
+        fields["silver"] = max(self.silver, 0)
         # A fighting character is saved standing (225-226).
         if self.position == merc.POS_FIGHTING:
-            tmp_dict["position"] = merc.POS_STANDING
-        # The aliases, in order (281-289). A JSON object would come back
-        # sorted (sort_keys), so they are saved as [name, substitution].
-        tmp_dict["alias"] = [[name, sub] for name, sub in self.alias.items()]
+            fields["position"] = merc.POS_STANDING
         # A skill only when it is learned (291-298).
-        tmp_dict["learned"] = {sn: v for sn, v in self.learned.items() if v > 0}
-        # An affect only when its type is a skill (309-312).
-        tmp_dict["affected"] = [
-            paf for paf in self.affected if handler_item.saved_affect(paf)
-        ]
-        # The objects fwrite_obj writes (420-423); a worn object that is
-        # not written leaves its slot empty.
-        kept = self._pfile_object_ids()
-        tmp_dict["inventory"] = [item_id for item_id in self.inventory if item_id in kept]
-        tmp_dict["slots"] = equipment.Equipped(
-            {
-                slot: (item_id if item_id in kept else None)
-                for slot, item_id in self.equipped.items()
-            }
+        fields["learned"] = {sn: v for sn, v in self.learned.items() if v > 0}
+        return player_files.make(
+            player_files.PlayerFile,
+            path,
+            **fields,
+            format=player_files.FORMAT,
+            id=self.instance_id,
+            pc_id=self.id,
+            auth=self.auth.key if self.auth else None,
+            race=self._race,
+            clan=self._clan or None,
+            guild=self._guild or "mage",  # new_char leaves class 0
+            trust=self._trust,
+            title=self._title,
+            room=room.vnum if room is not None else merc.ROOM_VNUM_TEMPLE,
+            # The total so far: the clock starts again at the next load
+            # (logon), and self.played stays as it is, so a second save in
+            # this session does not count the time twice.
+            played=self.played + int(merc.current_time - self.logon),
+            alias=[[name, text] for name, text in self.alias.items()],
+            groups=[name for name, known in self.group_known.items() if known],
+            last_login=self._last_login,
+            last_logout=self._last_logout,
+            # LogO (173): fread_char's End reads it to give back hit, mana
+            # and move for the time away.
+            logoff=int(merc.current_time),
+            affects=handler_item.affect_rows(self.affected),
+            worn={slot: item_id for slot, item_id in self.equipped.items() if item_id in kept},
+            pet=pet,
+            packs=sections.write(self.packs),
         )
 
-        # Stock writes Plyd as ch->played + (current_time - ch->logon) on
-        # every save (save.c fwrite_char), without ever mutating ch->played
-        # itself mid-session - the next load's base is always "played at
-        # last save/load", and the clock accrues again from the fresh
-        # logon stamped by Pc.load(). Mirror that here: compute the live
-        # total for the saved file, but leave self.played untouched so a
-        # second save in the same session doesn't double-count.
-        tmp_dict["played"] = self.played + int(merc.current_time - self.logon)
-
-        # Stock save_char_obj writes the #PET block in the same file. A pet
-        # not yet rebuilt (a save between the pfile load and the MOTD) keeps
-        # its loaded block: stock has already built that pet by then.
-        pet_save = pet_persist.pet_block(self)
-        if pet_save is None:
-            pet_save = self._pet_save
-        if pet_save is not None:
-            tmp_dict["pet_save"] = pet_save
-        # Every list this save writes is newest-first (see LIST_ORDER).
-        tmp_dict["list_order"] = LIST_ORDER
-        # Every wave4 one-time repair has already run (see REPAIRS,
-        # _repair_wave4): a pfile this save writes never needs them again.
-        # Keep whatever marker this pfile already had (self._repairs, as
-        # loaded) and add only the entries it is missing from REPAIRS, so
-        # an unknown or future marker this code does not know about is
-        # never dropped. Never write the shared REPAIRS list itself: two
-        # characters saving in the same process must not share one list.
-        tmp_dict["repairs"] = self._repairs + [
-            entry for entry in REPAIRS if entry not in self._repairs
-        ]
-
-        cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
-        return {cls_name: outer_encoder(tmp_dict)}
+    def login_file(self, path: str) -> player_files.LoginFile:
+        """What the login prompt needs before the whole pfile loads."""
+        return player_files.make(
+            player_files.LoginFile,
+            path,
+            format=player_files.FORMAT,
+            name=self.name,
+            pwd=self.pwd,
+            auth=self.auth.key if self.auth else None,
+            is_immortal=self.is_immortal(),
+            is_banned=bool(self.act & PlrFlag.DENY),
+            # BAN_PERMIT's exemption, read at con_get_name's password gate.
+            is_permit=bool(self.act & PlrFlag.PERMIT),
+            id=self.instance_id,
+            last_login=self._last_login,
+            last_logout=self._last_logout,
+        )
 
     @classmethod
-    def from_json(
-        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
-    ) -> Self | dict[str, Any]:
-        if outer_decoder is None:
-            # The codec instance.from_json passes in. json.JSONDecoder.decode,
-            # taken unbound, raised TypeError (wave 7 Task 9).
-            outer_decoder = instance.from_json
-
-        cls_name = "__class__/" + __name__ + "." + cls.__name__
-        if cls_name in data:
-            tmp_data = outer_decoder(data[cls_name])
-            return cls(**tmp_data)
-        return data
-
-    def save_stub(self, logout: bool = False) -> None:
-        if logout:
-            self._last_logout = time.time()
-        pathname = pfile_dir(self.name)
-        os.makedirs(pathname, 0o755, True)
-        filename = os.path.join(pathname, "login.json")
-        stub = dict({})
-        stub["name"] = self.name
-        stub["pwd"] = self.pwd
-        stub["auth"] = self.auth
-        stub["is_immortal"] = self.is_immortal()
-        stub["is_banned"] = self.act & PlrFlag.DENY
-        # PLR_PERMIT (BAN_PERMIT's exemption) must be readable before the
-        # full pfile loads, at con_get_name's password-gate point -- so it
-        # goes in the save_stub, not the player.json-only path.
-        stub["is_permit"] = bool(self.act & PlrFlag.PERMIT)
-        stub["instance_id"] = self.instance_id
-        stub["last_login"] = self._last_login
-        stub["last_logout"] = self._last_logout
-        stub["room"] = self._saved_room_vnum
-        js = json.dumps(stub, default=instance.to_json, indent=4, sort_keys=True)
-        atomic_file.write_text(filename, js)
-
-    @classmethod
-    def load_stub(cls, player_name: str | None = None) -> dict[str, Any] | None:
-        if not player_name:
-            raise KeyError("Player name is required to load a player!")
-
-        pathname = pfile_dir(player_name)
-        filename = os.path.join(pathname, "login.json")
-
-        if os.path.isfile(filename):
-            logger.info("Loading %s player stub data", player_name)
-            with open(filename, "r") as fp:
-                data = json.load(fp, object_hook=instance.from_json)
-            if isinstance(data, dict):
-                return data
-            else:
-                logger.error("Could not load player stub file for %s", player_name)
-                return None
-        else:
-            logger.error("Could not open player stub file for %s", player_name)
-            return None
+    def load_stub(cls, player_name: str) -> player_files.LoginFile | None:
+        """The login stub, or None when there is no such player. A stub that
+        cannot be read raises: the name is taken."""
+        path = os.path.join(pfile_dir(player_name), "login.json")
+        return player_files.read(path, player_files.LoginFile) if os.path.isfile(path) else None
 
     def save(self, logout: bool = False, force: bool = False) -> None:
         """Stock save.c save_char_obj (106-157) writes the whole character
@@ -1541,12 +1313,14 @@ class Pc(living.Living):
         force it (do_password, do_steal, the authenticator, the first
         player's promotion) could lose its change. `force` no longer
         matters here; it stays for the callers."""
-        self._last_saved = time.time()
         pathname = pfile_dir(self.name)
-        os.makedirs(pathname, 0o755, True)
-        filename = os.path.join(pathname, "player.json")
-        # logger.info('Saving %s', filename)
-        js = json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
+        player_path = os.path.join(pathname, "player.json")
+        login_path = os.path.join(pathname, "login.json")
+        # Every row is made and checked before the first file is written, so
+        # a wrong value leaves the old pfile whole.
+        objects = self._object_files()
+        player = self.file(player_path)
+        login = self.login_file(login_path)
 
         # Stock writes the whole pfile to TEMP_FILE and renames it over the
         # old one (save.c 136-155), so a save cut short leaves the last
@@ -1558,21 +1332,15 @@ class Pc(living.Living):
         # leaves the old one, whose objects' files all still exist: an
         # object moved since may be listed twice, but none is lost. Only
         # then are the files of objects no longer carried removed.
-        for item in self._pfile_objects():
-            item.save(
-                in_inventory=True,
-                player_name=self.name,
-                force=True,
-                keep=lambda obj: handler_item.pfile_keeps(self, obj),
-            )
-        atomic_file.write_text(filename, js)
-        self._md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
-        self.save_stub(logout)
+        for path, file in objects:
+            player_files.write(path, file)
+        player_files.write(player_path, player)
+        player_files.write(login_path, login)
 
         # Stock rewrites the one pfile, so it holds only what this save
         # wrote. Remove the file of every object it did not write (one the
         # character dropped, sold or gave away since the last save).
-        kept = self._pfile_object_ids()
+        kept = {file.id for _path, file in objects}
         inventory_dir = os.path.join(pathname, "inventory")
         if os.path.isdir(inventory_dir):
             for fname in os.listdir(inventory_dir):
@@ -1582,55 +1350,23 @@ class Pc(living.Living):
                         os.remove(os.path.join(inventory_dir, fname))
                     except FileNotFoundError:
                         pass
-        # Every carried item now lives in inventory/. An equipment/ folder
-        # only holds stale copies from the old drop/put/sell of a worn item
-        # (it lay in a room); left in place, a copy could load the item into
-        # that room as well as onto the player.
-        equipment_dir = os.path.join(pathname, "equipment")
-        if os.path.isdir(equipment_dir):
-            shutil.rmtree(equipment_dir, ignore_errors=True)
-
     @classmethod
-    def load(cls, player_name: str | None = None) -> Pc | None:
-        if not player_name:
-            raise KeyError("Player name is required to load a player!")
-
-        pathname = pfile_dir(player_name)
-        filename = os.path.join(pathname, "player.json")
-
-        if os.path.isfile(filename):
-            logger.info("Loading %s player data", player_name)
-            with open(filename, "r") as fp:
-                raw = json.load(fp)
-            # A pfile saved before to_json left reply and was_in_room out
-            # holds the whole character or room they pointed at. Decoding
-            # that would build (and register over the live one) a copy of
-            # it, so drop them first. Stock never saves either pointer.
-            for fields in raw.values() if isinstance(raw, dict) else ():
-                if isinstance(fields, dict):
-                    _room_left_in_the_void(fields)
-                    fields.pop("reply", None)
-                    fields.pop("was_in_room", None)
-            obj = json.loads(json.dumps(raw), object_hook=instance.from_json)
-            if isinstance(obj, Pc):
-                obj._last_login = time.time()
-                obj._last_logout = None
-                # Stock sets ch->logon = current_time where a connection
-                # starts playing a character (db.c clear_char / recycle.c);
-                # this port's equivalent moment is loading the pfile back
-                # in at login. The pfile's own "logon" value (whatever it
-                # was when last saved) must not survive into this session,
-                # or played-time math below would count the gap between
-                # sessions as played time.
-                obj.logon = merc.current_time
-                # Pc.__init__(**kwargs), called by from_json just above to
-                # build obj, already loaded every inventory and worn item
-                # once; loading them again here only duplicated the work and
-                # logged a spurious "already loaded" warning per item.
-                return obj
-            else:
-                logger.error("Could not load player file for %s", player_name)
-                return None
-        else:
+    def load(cls, player_name: str) -> Pc | None:
+        """The character a pfile holds, or None when there is no such file.
+        A wrong file, its own or an object's, raises before anything is made
+        (player_files.PlayerFileError)."""
+        path = os.path.join(pfile_dir(player_name), "player.json")
+        if not os.path.isfile(path):
             logger.error("Could not open player file for %s", player_name)
             return None
+        logger.info("Loading %s player data", player_name)
+        file = player_files.read(path, player_files.PlayerFile)
+        handler_item.check_files(player_name, [*file.inventory, *file.worn.values()])
+        ch = cls(file=file)
+        ch._last_login = time.time()
+        ch._last_logout = None
+        # Stock sets ch->logon = current_time where a connection starts
+        # playing a character (db.c clear_char / recycle.c): here, where the
+        # pfile comes back in at login.
+        ch.logon = merc.current_time
+        return ch

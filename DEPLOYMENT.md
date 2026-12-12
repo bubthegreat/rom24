@@ -169,11 +169,38 @@ Environment-specific settings are managed via ConfigMaps:
 - **PYROM_DOC_DIR** and **PYROM_AREA_DIR** (wave 5, optional): the server's docs folder and its legacy area folder. Unset, they stay `src/data/docs` and `src/area`, as before. The server creates each one at start when it is missing. Set them only when the server must not write under `src` (for example, a read-only checkout). Most installs leave them unset.
   <!-- Source: src/rom24/settings.py, DOC_DIR and AREA_DIR (os.environ.get with the old defaults). -->
 
+## Player files: convert them before you start this build
+
+Builds from 12 December 2026 on keep player files in a new form (`"format": 2`). They do not read the old form. A boot with old files in the players folder stops at once and changes nothing: `Boot failed: <folder> holds <n> characters in the old form. ...`.
+
+Convert a copy, then swap the folders:
+
+1. Stop the game (scale the deployment to 0), so nothing saves. Players lose what they did since their last save (section 10 below).
+2. Take a snapshot of the players volume and the system volume. Keep it: it is the only way back.
+3. Copy the players folder to a machine with a checkout of the build you are about to start. Run `uv sync` there once.
+4. Convert the copy into a new, empty folder. The converter only reads the old one:
+
+   ```bash
+   .venv/bin/python tools/convert_players.py <copy of the players folder> <new folder>
+   ```
+
+   - Exit code 0: every character converted. The last line says how many.
+   - Exit code 1: the characters named `NOT CONVERTED` were not, each with its reason. The others were. Fix the file in the copy, empty the new folder and run it again. A character that is missing in the new folder does not exist in the game: someone else could create that name.
+   - Exit code 2: a wrong folder. Nothing was written.
+   - Other lines tell of objects the game would have dropped anyway (no file, or a vnum no area has) and of leftover object files that no list names.
+5. Put the new folder's contents in place of the players volume's contents. Then start the new build.
+
+To go back, stop the game, restore the snapshot and start the old image. An older build cannot read the new form, so never roll back the image alone.
+
+A player file is now checked when it is read. A hand edit with an unknown field, a wrong type or an unknown flag name stops that one character's login, and the log names the file and the field.
+
+<!-- Source: src/rom24/player_files.py; src/rom24/db.py, _max_pfile_instance_id; tools/convert_players.py; tests/tools/test_convert_players.py. The Docker image has no tools/ folder, so the converter cannot run in the pod. -->
+
 ## Wave 4 and wave 5 upgrade
 
 Read this before you roll out the first build with the stock-parity wave 4 (the `parity/wave-4` branch) or wave 5 (the `parity/wave-5` branch).
 
-- Wave 4 changes how pfiles are saved. It repairs old pfiles once, and it changes what players see.
+- Wave 4 changes how pfiles are saved. It changes what players see.
 - Wave 5 saves pfiles in the same format as wave 4. It changes more of what players and immortals see (sections 5 and 12).
 - The backup and rollback rules in sections 1 and 2 cover both waves. A rollback from wave 5 to wave 4 reads wave-5 pfiles. A rollback past wave 4 must restore the players snapshot (section 2).
 
@@ -193,20 +220,19 @@ Read this before you roll out the first build with the stock-parity wave 4 (the 
   2. Restore the players volume from the snapshot.
   3. Start the old image.
 
-<!-- Source: src/rom24/handler_item.py, _drop_index_fields (fields in _INDEX_FIELDS), called when an item is saved. The whole-branch review loaded such a pfile with master 6df7696 and got every object blank. -->
+<!-- Source: src/rom24/handler_item.py, Items.file. The whole-branch review loaded such a pfile with master 6df7696 and got every object blank. -->
 
 ### 3. Log lines to look for
 
-- `Pc.__init__: <name>'s wave4 repair: ...`: one line for each repair, on a character's first login with this build.
 - `The pfiles hold instance ids up to N; counting on from there.`: once at boot, when a pfile holds a higher instance id than the id tracker. The id counter then jumps to N.
 - `Pc.__init__: <name>'s item <old> is also <holder>'s; loaded as <new>.` (or `Items.load_inventory: <name>'s item <old> in container <id> is also <holder>'s; loaded as <new>.` for an object in a container): two pfiles held one object id, so this character got its own copy with a new id, and its next save drops the old id's file (wave 5; see section 12).
-- All three are INFO lines. You see them only when the log level is INFO or DEBUG.
+- Both are INFO lines. You see them only when the log level is INFO or DEBUG.
 - `Buffer overflow. Closing.` (ERROR, wave 6): a connection's waiting output would have reached 32000 characters, so the server closed it (section 12). A `Closing link to <name>.` INFO line follows for a character.
 - `POLLNVAL on descriptor <n> (<address>:<port>): its socket was closed elsewhere. Dropping the client.` (WARNING, wave 6): something in the server process closed a connection's socket number that the server still owned. This only happens on the poll path, which the server uses once any descriptor number is 1024 or more. The client is dropped as a lost link: the character goes link-dead and is saved, as when a player hangs up. The socket gives up the number without closing it, because the number may already belong to another file. Nothing should do this. Report it as a bug. `POLLNVAL on the listener's descriptor <n>: it is not open.` (ERROR, logged once; once each ACCEPT_RETRY before wave 7) is the same fault on the listening socket; then no one can connect, so restart the server. On Kubernetes this needs no one: the tcpSocket probes on port 1337 fail once the listener is dead, and the livenessProbe (6 failures, 20 seconds apart) restarts the pod after about two minutes.
 - `buffer overflow past size <n>` (ERROR, wave 6): a list stock builds in a BUFFER would have passed 16384 characters, so it was cut there, as stock cuts it (recycle.c add_buf). <n> is the size the buffer had before the piece that did not fit (1024 to 16384). The player sees the list up to the cut, and the connection stays open (section 12). A tell replay buffer logs it once each time it fills: `replay` empties it (stock clear_buf), so it can fill and log again.
 - Two WARNING lines can show once at boot (wave 5). The boot walk that finds the highest id skips an id above 999999999999999999 (10^18 - 1), so the id counter never jumps past it. Only a hand edit or a corrupt disk makes such an id. Look at the named file by hand.
   - `Ignoring item file <path>: its id is above 999999999999999999.`: an object file whose name holds such an id.
-  - `Ignoring <path>: its instance id is above 999999999999999999.`: a `login.json` whose `instance_id` is such an id.
+  - `Ignoring <path>: its instance id is above 999999999999999999.`: a `login.json` whose `id` is such an id.
 - A pack file that fails to import (wave 6): the server logs it and posts it to Discord once per file. The Discord subsystem is `load_pack_code <pack>/<dir>/<file>`, for example `load_pack_code mypack/commands/do_x.py`. The other files still load, but that file's commands or spells are missing.
 - `Boot failed: <error>` (CRITICAL, wave 6, widened in wave 7): a step before the game loop's first pulse raised. Since wave 7, one wrap covers all of that setup: binding the game port, loading the command and spell code (`load_pack_code`), the signal handlers, the harness setup (`harness_init`, `lockstep_open`), `db.boot_db()`, the first instance save and the boot notice. Wave 6 covered only `db.boot_db()`. The server then posts the error to Discord once, with subsystem `boot`, and exits with the traceback. On k8s this is a crash loop, with about one Discord post per restart (the dedup lives inside one process). A port that is already taken logs `Unable to create the server socket: <error>` (CRITICAL) just before it. A second line, `The boot failure report may not have been delivered.` (WARNING), means the post did not flush in time. `Could not report the boot failure.` (WARNING, with a traceback) means the report itself failed; the boot's own error still ends the process. An error while Python first imports the server's code, before any of this setup runs, is not covered: it shows only in the console log.
 - The id ceiling (wave 6). Only a hand-edited pfile or instance tracker gets near it.
@@ -216,23 +242,21 @@ Read this before you roll out the first build with the stock-parity wave 4 (the 
 - The setting the code reads is `ROM24_LOGGING_LEVEL`. When it is unset, the level is DEBUG, so these lines show. Do not set it to `WARNING` during the rollout, or the INFO lines are hidden.
 - `PYROM_LOG_LEVEL` (WARNING in the prod ConfigMap) does nothing today. No code reads it.
 - The log files rotate at 10 MB and keep 5 old files (10 MB each).
-- Retention is short. At DEBUG, the server logs every line a player types ("Char <name> ran <line>"). So `info.log` and its 5 old files (6 x 10 MB) may hold only hours of play on a busy server. Grep for the one-time repair lines (`wave4 repair`) and the copy lines (`loaded as`) soon after each player's first login with the new build, before rotation drops them.
+- Retention is short. At DEBUG, the server logs every line a player types ("Char <name> ran <line>"). So `info.log` and its 5 old files (6 x 10 MB) may hold only hours of play on a busy server. Grep for the copy lines (`loaded as`) soon after each player's first login with the new build, before rotation drops them.
 - The lines go to the container's console (`kubectl logs`) and to `.rom24/info.log` in the home directory of the user that runs the server.
 
-<!-- Source: src/rom24/__init__.py (ROM24_LOGGING_LEVEL, default DEBUG; console and info.log handlers; RotatingFileHandler maxBytes 10 MB, backupCount 5); src/rom24/handler_pc.py, Pc.interpret (logger.debug "Char %s ran %s"), _repair_wave4 and _load_pfile_object; src/rom24/handler_item.py, Items.load_inventory; src/rom24/db.py, MAX_PFILE_ID, _max_pfile_instance_id (the instance id walk at boot) and init_instance (the warning near the ceiling); src/rom24/pyom.py, pyom (the one boot-failure wrap); src/rom24/lifecycle.py, on_boot_failure. -->
+<!-- Source: src/rom24/__init__.py (ROM24_LOGGING_LEVEL, default DEBUG; console and info.log handlers; RotatingFileHandler maxBytes 10 MB, backupCount 5); src/rom24/handler_pc.py, Pc.interpret (logger.debug "Char %s ran %s"), _load_pfile_object; src/rom24/handler_item.py, Items.load_inventory; src/rom24/db.py, MAX_PFILE_ID, _max_pfile_instance_id (the instance id walk at boot) and init_instance (the warning near the ceiling); src/rom24/pyom.py, pyom (the one boot-failure wrap); src/rom24/lifecycle.py, on_boot_failure. -->
 
 ### 4. One-time pfile repairs
 
-On a character's first login with this build, the game fixes old saved data once. Then it saves the marker `"repairs": ["wave4"]` in the pfile, so the fixes never run again. The four fixes:
+`tools/convert_players.py` does these four fixes, for a character whose file does not say they were done (`"repairs": ["wave4"]`):
 
 - Trust 1 on a character above level 1 becomes 0.
 - Condition `[48, 48, 48, 0]` becomes `[0, 48, 48, 48]` (an old bug swapped two values).
 - Played time 0 on a character above level 1 becomes level × 3 × 3600 seconds. So `score` shows a higher age, and xp gains change.
 - An old pet gets its stock armor (ten times the old value) and loses a leaked ACT_CLERIC flag.
 
-Each fix logs one "wave4 repair" line, and only when it changes something.
-
-<!-- Source: src/rom24/handler_pc.py, REPAIRS and _repair_wave4; src/rom24/pet_persist.py, repair_old_pet. -->
+<!-- Source: tools/convert_players.py, convert_player and convert_pet. -->
 
 ### 5. Behaviour that is now off by default
 
@@ -299,34 +323,12 @@ The live server had these on before. Now each one is off by default, which gives
 
 <!-- Source: src/rom24/pyom.py, on_signal (sets comm.done only); src/rom24/update.py, char_update autosave (descriptor % 30 == save_number); merc.PULSE_TICK. -->
 
-### 11. Scan for stale extra descriptions before deploying
+### 11. Extra descriptions follow the area files
 
-- An area change to an object's extra-description keywords can leave a stale copy on a carried object (wave 4 Task 5 fix rounds 2 and 3; parity wave 5, Task 8). An old build saved, with each carried object, a copy of its area index's extra descriptions at the end of the object's list. The current build saves only the object's own entries and marks the file `"ed_own_only": true`. A load of a marked file always adds the index's current list back, so marked files are never at risk. Only an unmarked file (not yet saved by this build) can go stale.
-- Before the rollout, and again after any area change to extra-description keywords that ships before every pfile has been saved by this build, scan the live pfiles, read only, against the current areas. Run it from a checkout of the build you are about to deploy (it reads that checkout's own `src/areas` and `src/packs`, never an inherited `PYROM_AREAS_DIR`/`PYROM_PACKS_DIR`), and point it at a copy of the players volume, never the live volume directly. The Docker image has no `tools/`, so the scan cannot run inside the pod. Run it from the root of that checkout, with an interpreter that already exists:
+- An object's file holds only its own extra descriptions. Those of its area index are read from the area, as in stock, so a fix to an area's text shows on every object at once.
+- The old files held a copy of the index's. The converter takes it off when it can tell the copy from the object's own ones: by the keywords, and by the texts too when own ones come first. Where it cannot tell, it keeps them all, so such an object may show an outdated text.
 
-  ```bash
-  <python> tools/pfile_scan.py <copy of the players volume>
-  ```
-
-  - `<python>` is Python 3.12 or newer with the project's packages installed (the scan imports `jsonschema`). One choice is `.venv/bin/python` from a working checkout where `uv sync` already ran.
-  - Run it as a plain script, as shown. Do not use `-m`. No environment variable is needed: the script puts this checkout's own `src` on its path, and it turns off bytecode writing itself, so no `__pycache__/` appears in the checkout (changed in wave 6).
-  - Do not use `uv run` here. In a fresh checkout, `uv run` first creates `.venv/` in the checkout and installs the packages into it. In a read-only checkout with no `.venv/`, `uv run` fails ("failed to create directory ... .venv ... Permission denied") before the scan starts.
-
-  Run this way, it writes nothing outside one temporary directory it makes and deletes itself, inside and out: nothing in the checkout, nothing in the scanned copy, and nothing in the account that runs it (not even that account's own `~/.rom24` logs or `~/rom24`), even if that account's environment already points `PYROM_PLAYER_DIR`, `PYROM_WORLD_DIR`, `PYROM_SYSTEM_DIR`, `PYROM_DOC_DIR` or `PYROM_AREA_DIR` at the real, live paths. This holds for a fresh checkout (not every checkout tracks an empty `src/data/docs` or `src/data/system`) and for a read-only one: the scan runs, and finishes, either way. A directory that does not exist is an error (exit 2), not a silent, falsely clean report.
-
-- The scan lists three kinds of unmarked object file (an object file is unmarked when `"ed_own_only"` is not `true` inside its `"__class__/rom24.handler_item.Items"` object; a marker anywhere else in the file, or set to `false`, also reads as unmarked, the same as the load):
-  - **OWN ENTRIES BEFORE A COPY**: the index has extra descriptions, and the file's list has entries before a tail whose keywords match the index's. These are objects with own entries, and also how a stale entry left by a removed keyword looks. They warn in the log on load only when the copy's text differs from the index's current text; otherwise they load silently. Check each by hand.
-  - **NO INDEX COPY AT THE END**: the file's list does not end in the index's keywords at all. These warn in the log on every load, and the load keeps the stale copy.
-  - **INDEX HAS NONE**: the index has no extra descriptions, but the file's list is not empty. This is how "every keyword removed" looks. It does not warn in the log.
-  After the three sections, the scan also prints how many object files it read and how many it skipped, naming each skipped file and why ("no Items object", or "no index for vnum V" -- the load drops such an object for good, so these need the same look as a flagged file), before the final flagged count.
-- **Hand fix**, for one object the scan lists:
-  - Edit only while the character is offline. A saving character overwrites the file.
-  - The file is `<PLAYER_DIR>/<first letter>/<Name>/inventory/<id>-item.json`.
-  - Inside the `"__class__/rom24.handler_item.Items"` object, next to `extra_descr`, keep only the object's own entries in `extra_descr` and add `"ed_own_only": true`. The next load then adds the index's current list.
-  - Put the marker inside that object. A marker at the top level of the JSON is ignored. The file then reads as unmarked, and an own entry that carries the index's keyword is taken for the copy and its text replaced.
-- **Residual risk the scan cannot find.** A list made only of own entries that carry the index's keywords, in order, with no index copy (an object created before its index gained those entries) is taken for the copy on its first load, and its own text is replaced. Copies can also differ from today's index by more than whitespace: an object with only the copy still refreshes, but one with own entries before such a copy warns and keeps the old text.
-
-<!-- Source: src/rom24/handler_item.py, split_index_tail and Items._read_from_pfile; tools/pfile_scan.py; tests/tools/test_pfile_scan.py (wave 6: the copy tests copy the working tree's tracked files and run `python tools/pfile_scan.py` with PYTHONDONTWRITEBYTECODE and PYTHONPATH unset); Dockerfile (copies src/ only). Checked in the wave-5 fix wave: from a fresh clone, an existing interpreter scanned and left `git status --porcelain --ignored` empty; `uv run` left .venv/, and failed in a read-only clone. Wave 6 (Tests 17): the tool sets sys.dont_write_bytecode before its other imports, so the scan leaves no tools/__pycache__/ even with the variable unset. -->
+<!-- Source: tools/convert_players.py, own_extra_descr; src/packs/core/commands/do_look.py. -->
 
 ### 12. Wave 5 changes players and immortals can see
 

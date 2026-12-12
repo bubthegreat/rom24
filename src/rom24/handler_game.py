@@ -6,7 +6,7 @@ import copy
 import enum
 import logging
 import re
-from typing import TYPE_CHECKING, Any, Self, cast, override
+from typing import TYPE_CHECKING, cast, override
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +22,6 @@ from rom24.miniboa import terminal
 from rom24.flags import WizFlag
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
 
     from rom24.handler_item import Items
     from rom24.handler_pc import Pc
@@ -82,45 +81,6 @@ class AFFECT_DATA:
         self.bitvector = 0
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
-
-    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
-        if outer_encoder is None:
-            # The codec instance.to_json passes in. json.JSONEncoder.default,
-            # taken unbound, raised TypeError (wave 7 Task 12).
-            outer_encoder = instance.to_json
-
-        tmp_dict: dict[str, object] = {}
-        for k, v in self.__dict__.items():
-            if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
-                continue
-            else:
-                tmp_dict[k] = v
-
-        # A number in a file: its flag family depends on `where`.
-        tmp_dict["bitvector"] = int(self.bitvector)
-
-        cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
-        return {cls_name: outer_encoder(tmp_dict)}
-
-    @classmethod
-    def from_json(
-        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
-    ) -> Self | dict[str, Any]:
-        if outer_decoder is None:
-            # The codec instance.from_json passes in. json.JSONDecoder.decode,
-            # taken unbound, raised TypeError (wave 7 Task 12).
-            outer_decoder = instance.from_json
-
-        cls_name = "__class__/" + __name__ + "." + cls.__name__
-        if cls_name in data:
-            tmp_data = outer_decoder(data[cls_name])
-            af = cls(**tmp_data)
-            # Affect types are spell names. Only an old save could hold a
-            # skill object here, so keep its name.
-            if hasattr(af.type, "name"):
-                af.type = af.type.name  # ty: ignore[invalid-assignment] an old save's skill object (the hasattr test): its name is the spell name, a str
-            return af
-        return data
 
 
 # An affect's `where`, the line that tells of its flags, and their family.

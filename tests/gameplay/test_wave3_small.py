@@ -516,8 +516,8 @@ def test_pet_round_trip_matches_stocks_duplicate_innate_affect(
     dex_after_create = pet.mod_stat[merc.STAT_DEX]
 
     owner.pet = pet.instance_id
-    block = pet_persist.pet_block(owner)
-    assert any(a.type == "haste" for a in block["affected"])
+    block = pet_persist.pet_file(owner, "x")
+    assert any(a.type == "haste" for a in block.affects)
 
     pet.extract(True)  # simulate quit: the old live pet goes away
     owner._pet_save = block

@@ -40,7 +40,7 @@ should work from a *copy* in `tmp_path`, never this file in place.
 Round 1 review (finding I5): this fixture's own saved ids (7546-7551) can
 collide with ids the booted test world has already handed out by the time
 a test runs -- a plain copy once crashed `extract` on a collision. Copy it
-in with `helpers.copy_pfile_with_fresh_ids(FIXTURE_DIR, "Wave4Fixture")`,
+in with `helpers.copy_pfile(FIXTURE_DIR, "Wave4Fixture")`,
 not a plain `shutil.copytree`: it remaps every instance id in `player.json`
 and every `inventory/*.json` file to a fresh one above anything already
 live, the same way a real reboot's instance tracker would.

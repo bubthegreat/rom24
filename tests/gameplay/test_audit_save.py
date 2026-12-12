@@ -42,8 +42,6 @@ from rom24 import (
 )
 from rom24.flags import AffectFlag, ExitFlag, FormFlag, ImmFlag, PartFlag, PlrFlag
 
-PC_KEY = "__class__/rom24.handler_pc.Pc"
-ITEM_KEY = "__class__/rom24.handler_item.Items"
 
 
 def _player_path(name):
@@ -52,13 +50,13 @@ def _player_path(name):
 
 def _read_pfile(name):
     with open(_player_path(name)) as fp:
-        return json.load(fp)[PC_KEY]
+        return json.load(fp)
 
 
 def _edit_pfile(name, **fields):
     with open(_player_path(name)) as fp:
         data = json.load(fp)
-    data[PC_KEY].update(fields)
+    data.update(fields)
     with open(_player_path(name), "w") as fp:
         json.dump(data, fp)
 
@@ -70,7 +68,7 @@ def _item_path(name, item_id):
 def _edit_item_file(name, item_id, **fields):
     with open(_item_path(name, item_id)) as fp:
         data = json.load(fp)
-    data[ITEM_KEY].update(fields)
+    data.update(fields)
     with open(_item_path(name, item_id), "w") as fp:
         json.dump(data, fp)
 
@@ -246,7 +244,7 @@ def test_a_stale_item_file_is_never_loaded_and_the_next_save_removes_it(booted_w
         stale_id = sword_id + 987654
         with open(_item_path("Austaleload", sword_id)) as fp:
             data = json.load(fp)
-        data[ITEM_KEY]["instance_id"] = stale_id
+        data["id"] = stale_id
         with open(_item_path("Austaleload", stale_id), "w") as fp:
             json.dump(data, fp)
         _gone(pc)
@@ -318,7 +316,7 @@ def test_negative_coins_are_saved_as_zero(booted_world):
     pc.silver = -7
     pc.save()
     data = _read_pfile("Aucoins")
-    assert (data["gold"], data["silver"]) == (0, 0)
+    assert "gold" not in data and "silver" not in data  # 0: left out
     _gone(pc)
 
 
@@ -333,23 +331,13 @@ def test_a_fighting_position_is_saved_as_standing(booted_world):
     _gone(pc)
 
 
-def test_the_version_written_is_always_five(booted_world):
-    """save.c 174: `Vers 5`, whatever ch->version was read as."""
-    pc = make_pc(name="Auversion", level=10)
-    pc.version = 3
-    pc.save()
-    assert _read_pfile("Auversion")["version"] == 5
-    assert pc.version == 3
-    _gone(pc)
-
-
 def test_a_character_in_no_room_is_saved_in_the_temple(booted_world):
     """save.c 197-201: Room is 3001 when ch->in_room is NULL."""
     pc = make_pc(name="Aunoroom", level=10)
     pc.in_room.get(pc)
     pc.save()
     data = _read_pfile("Aunoroom")
-    assert data["_room_vnum"] == merc.ROOM_VNUM_TEMPLE
+    assert data["room"] == merc.ROOM_VNUM_TEMPLE
     _gone(pc)
 
 
@@ -359,7 +347,7 @@ def test_an_affect_of_no_skill_is_not_saved(booted_world):
     pc.affected.insert(0, _aff("no such skill"))
     pc.affected.insert(0, _aff("bless"))
     pc.save()
-    types = [a["__class__/rom24.handler_game.AFFECT_DATA"]["type"] for a in _read_pfile("Aubadaff")["affected"]]
+    types = [a["type"] for a in _read_pfile("Aubadaff")["affects"]]
     assert types == ["bless"]
     _gone(pc)
 
@@ -501,19 +489,6 @@ def test_too_many_aliases_are_cut_at_max_alias(booted_world):
         _gone(loaded)
 
 
-def test_old_dict_aliases_still_load(booted_world):
-    """A pfile written before the alias order was kept holds a dict."""
-    pc = make_pc(name="Aualiasold", level=10)
-    pc.save()
-    _edit_pfile("Aualiasold", alias={"bb": "say b", "aa": "say a"})
-    pc.extract(True)
-    loaded = _load("Aualiasold")
-    try:
-        assert loaded.alias == {"bb": "say b", "aa": "say a"}
-    finally:
-        _gone(loaded)
-
-
 @pytest.mark.parametrize(
     "saved, loaded_title",
     [
@@ -528,7 +503,7 @@ def test_a_title_reads_back_the_stock_way(booted_world, saved, loaded_title):
     space goes in front unless the title starts with . , ! or ?."""
     pc = make_pc(name="Autitle", level=10)
     pc.save()
-    _edit_pfile("Autitle", _title=saved)
+    _edit_pfile("Autitle", title=saved)
     pc.extract(True)
     loaded = _load("Autitle")
     try:
@@ -587,90 +562,7 @@ def test_time_offline_restores_nothing_while_poisoned(booted_world, monkeypatch)
         _gone(loaded)
 
 
-def test_a_pfile_with_no_logoff_restores_nothing(booted_world, monkeypatch):
-    """save.c 733: lastlogoff starts at current_time, so no LogO, no gain."""
-    monkeypatch.setattr(merc, "current_time", 1_000_000)
-    pc = make_pc(name="Auregennone", level=10)
-    pc.max_hit, pc.hit = 100, 10
-    pc.save()
-    with open(_player_path("Auregennone")) as fp:
-        data = json.load(fp)
-    data[PC_KEY].pop("logoff", None)
-    with open(_player_path("Auregennone"), "w") as fp:
-        json.dump(data, fp)
-    pc.extract(True)
-    monkeypatch.setattr(merc, "current_time", 1_000_000 + 8 * 60 * 60)
-    loaded = _load("Auregennone")
-    try:
-        assert loaded.hit == 10
-    finally:
-        _gone(loaded)
-
-
-@pytest.mark.parametrize(
-    "version, level, trust, gold, want_level, want_trust, want_gold",
-    [
-        (3, 40, 0, 500, 40, 0, 5),  # < 4: gold / 100
-        (2, 39, 36, 500, 58, 51, 5),  # < 3: levels and trust remapped
-        (2, 30, 0, 500, 30, 0, 5),  # < 3 but not above 35: unchanged
-        (4, 40, 0, 500, 40, 0, 500),
-        (5, 40, 0, 500, 40, 0, 500),
-    ],
-)
-def test_old_versions_are_brought_up_to_date(
-    booted_world, version, level, trust, gold, want_level, want_trust, want_gold
-):
-    """save.c load_char_obj 666-691: version < 3 maps old immortal levels
-    and trust, version < 4 divides gold by 100."""
-    pc = make_pc(name="Auversup", level=10)
-    pc.save()
-    _edit_pfile("Auversup", version=version, level=level, _trust=trust, gold=gold)
-    pc.extract(True)
-    loaded = _load("Auversup")
-    try:
-        assert (loaded.level, loaded._trust, loaded.gold) == (want_level, want_trust, want_gold)
-    finally:
-        _gone(loaded)
-
-
-def test_version_one_gets_the_basic_skills(booted_world):
-    """save.c load_char_obj 658-664: version < 2 adds rom basics, the class
-    base and default groups (the default group costs points) and recall
-    at 50."""
-    pc = make_pc(name="Auversone", guild="cleric", level=10)
-    pc.save()
-    _edit_pfile("Auversone", version=1, learned={}, group_known={}, points=0)
-    pc.extract(True)
-    loaded = _load("Auversone")
-    try:
-        guild = const.guild_table["cleric"]
-        assert loaded.group_known.get("rom basics")
-        assert loaded.group_known.get(guild.base_group)
-        assert loaded.group_known.get(guild.default_group)
-        assert loaded.learned.get("recall") == 50
-        assert loaded.points > 0
-    finally:
-        _gone(loaded)
-
-
 # --- the room (fread_char 1036-1043, nanny CON_READ_MOTD) --------------------
-
-
-def test_a_stale_room_id_still_returns_the_player_to_the_saved_room(new_login, discord):
-    """save.c fread_char 1036-1043 reads Room as a vnum. Room instance ids
-    change at every reboot, so the port, which looked the room up by its
-    old id, sent every player to the temple after a reboot."""
-    d = new_login
-    try:
-        _create_and_quit(d, "Auroomkeep")
-        _edit_pfile("Auroomkeep", _environment=987654321, _room_vnum=3014)
-        d = _log_back_in("Auroomkeep")
-        assert d.character.in_room.vnum == 3014
-        assert discord.drain() == []
-    finally:
-        if d.character is not None and d.is_connected(nanny.con_playing):
-            d.character.extract(True)
-        comm.close_socket(d)
 
 
 def test_a_room_that_no_longer_exists_means_limbo(new_login, discord):
@@ -678,7 +570,7 @@ def test_a_room_that_no_longer_exists_means_limbo(new_login, discord):
     d = new_login
     try:
         _create_and_quit(d, "Auroomgone")
-        _edit_pfile("Auroomgone", _environment=987654321, _room_vnum=99999)
+        _edit_pfile("Auroomgone", room=99999)
         d = _log_back_in("Auroomgone")
         assert d.character.in_room.vnum == merc.ROOM_VNUM_LIMBO
         assert discord.drain() == []
@@ -686,57 +578,6 @@ def test_a_room_that_no_longer_exists_means_limbo(new_login, discord):
         if d.character is not None and d.is_connected(nanny.con_playing):
             d.character.extract(True)
         comm.close_socket(d)
-
-
-def test_a_master_pfile_saved_in_the_void_logs_in_to_the_room_left(new_login, discord):
-    """save.c fwrite_char (197-201) writes was_in_room->vnum while the
-    character idles in limbo. A pfile the master branch saved in the void
-    holds its own room (limbo: _room_vnum 2) and, inlined, the room it
-    left (was_in_room). Pc.load dropped was_in_room and trusted
-    _room_vnum, so the player logged in to limbo."""
-    d = new_login
-    temple = _room(merc.ROOM_VNUM_TEMPLE)
-    try:
-        _create_and_quit(d, "Auvoidmaster")
-        # The master format, by hand: Room.put set _environment and
-        # _room_vnum to limbo, and to_json inlined the was_in_room Room.
-        _edit_pfile(
-            "Auvoidmaster",
-            _environment=_room(merc.ROOM_VNUM_LIMBO).instance_id,
-            _room_vnum=merc.ROOM_VNUM_LIMBO,
-            was_in_room={
-                "__class__/rom24.handler_room.Room": {
-                    "instance_id": temple.instance_id,
-                    "vnum": merc.ROOM_VNUM_TEMPLE,
-                    "name": temple.name,
-                    "special_inventory": [],
-                }
-            },
-        )
-        d = _log_back_in("Auvoidmaster")
-        assert d.character.in_room is temple
-        assert d.character.was_in_room is None
-        assert discord.drain() == []
-    finally:
-        if d.character is not None and d.is_connected(nanny.con_playing):
-            d.character.extract(True)
-        comm.close_socket(d)
-
-
-def test_a_stale_room_id_that_is_now_a_mob_is_not_used(booted_world):
-    """A reused id that is not a room is not the saved room."""
-    pc = make_pc(name="Auroommob", level=10, room_vnum=3014)
-    pc.save()
-    mob = object_creator.create_mobile(instance.npc_templates[3000])
-    _room(3001).put(mob)
-    _edit_pfile("Auroommob", _environment=mob.instance_id)
-    pc.extract(True)
-    loaded = _load("Auroommob")
-    try:
-        assert loaded._environment == instance.instances_by_room[3014][0]
-    finally:
-        _gone(loaded)
-        mob.extract(True)
 
 
 # --- fwrite_obj / fread_obj (save.c 405-532, 1344-1664) ----------------------
@@ -762,14 +603,14 @@ def test_an_objects_affects_and_extra_descriptions_come_back_reversed(booted_wor
         _gone(loaded)
 
 
-def test_an_objects_own_extra_descriptions_reverse_and_the_index_copies_stay(booted_world):
-    """fwrite_obj writes only obj->extra_descr; the index's are read live.
-    The port keeps a copy of the index's list as the tail of the object's
-    own (Task 13), so a reload reverses only the head before it."""
+def test_an_objects_own_extra_descriptions_reverse_and_the_index_is_read_live(booted_world):
+    """fwrite_obj writes only obj->extra_descr; the index's are read live
+    (act_info.c do_look 1130), so they are never on the object."""
     pc = make_pc(name="Auobjeds", level=10)
     lamp = spawn_item(3031, pc)  # its index has extra descriptions
-    index_keys = [ed.keyword for ed in instance.item_templates[3031].extra_descr]
-    assert len(index_keys) > 1
+    assert lamp.extra_descr == []
+    index = instance.item_templates[3031].extra_descr[0]
+    assert index.description.strip() in run(pc, "look %s" % index.keyword.split()[0])
     for keyword in ("own1", "own2"):
         lamp.extra_descr.insert(
             0, world_classes.ExtraDescrData(keyword=keyword, description=keyword + "\n")
@@ -777,7 +618,7 @@ def test_an_objects_own_extra_descriptions_reverse_and_the_index_copies_stay(boo
     loaded = _reload(pc)
     try:
         keys = [ed.keyword for ed in instance.items[lamp.instance_id].extra_descr]
-        assert keys == ["own1", "own2"] + index_keys
+        assert keys == ["own1", "own2"]
     finally:
         _gone(loaded)
 
@@ -908,14 +749,14 @@ def test_a_pets_affects_come_back_reversed(booted_world):
     pet = instance.characters[pc.pet]
     pet.affected.insert(0, _aff("bless"))
     pet.affected.insert(0, _aff("armor"))
-    block = pet_persist.pet_block(pc)
+    block = pet_persist.pet_file(pc, "x")
     pet.extract(True)
     pc.pet = None
     pc._pet_save = block
     pet_persist.restore_pet(pc)
     try:
         new_pet = instance.characters[pc.pet]
-        saved = [a.type for a in block["affected"]]
+        saved = [a.type for a in block.affects]
         assert saved[:2] == ["armor", "bless"]
         assert [a.type for a in new_pet.affected][: len(saved)] == saved[::-1]
     finally:
@@ -933,7 +774,7 @@ def test_saving_a_pet_stands_it_up(booted_world):
     pc.save()
     try:
         assert pet.position == merc.POS_STANDING
-        assert _read_pfile("Aupetstand")["pet_save"]["position"] == merc.POS_STANDING
+        assert _read_pfile("Aupetstand")["pet"]["position"] == merc.POS_STANDING
     finally:
         _gone(pc)
 
@@ -1003,15 +844,14 @@ def test_numbers_on_affects_and_objects_are_saved_as_numbers(booted_world):
     a portal's or container's flags sit in its value list (save.c writes
     both as %d). They may be set from flag members, but a file holds plain
     numbers, as every older build reads them."""
-    paf = handler_game.AFFECT_DATA(bitvector=AffectFlag.BLIND)
-    (saved,) = json.loads(json.dumps(instance.to_json(paf))).values()
-    assert saved["bitvector"] == 1
+    (saved,) = handler_item.affect_rows([handler_game.AFFECT_DATA(bitvector=AffectFlag.BLIND)])
+    assert type(saved["bitvector"]) is int and saved["bitvector"] == 1
 
     bag = spawn_item(3032, _room(merc.ROOM_VNUM_SCHOOL))
     try:
         bag.value[1] = bag.value[1] | ExitFlag.CLOSED
-        (saved,) = json.loads(json.dumps(instance.to_json(bag))).values()
-        assert saved["value"][1] == bag.value[1]
-        assert all(type(v) in (int, str) for v in saved["value"])
+        _path, saved = bag.file("Aunumbers", lambda obj: True)
+        assert saved.value[1] == bag.value[1]
+        assert all(type(v) in (int, str) for v in saved.value)
     finally:
         bag.extract()

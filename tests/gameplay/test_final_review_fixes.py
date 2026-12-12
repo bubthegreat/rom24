@@ -109,39 +109,6 @@ def test_a_player_saved_on_furniture_loads_on_nothing(booted_world, discord):
         other.extract(True)
 
 
-def test_an_old_pfile_with_inlined_furniture_loads_without_a_ghost(booted_world, discord):
-    """Before ch.on held an id, a save inlined the whole furniture object.
-
-    Decoding that JSON builds an Items instance and registers it. Loading must
-    leave on None and take the ghost back out of the instance registries.
-    """
-    room = _room(3001)
-    chair = _chair(room, "finalghostchair")
-    pc = make_pc(name="Finalghost", level=20, room_vnum=3001)
-    run(pc, "sit finalghostchair")
-    pc.save(force=True)
-    with open(_pfile("Finalghost")) as fp:
-        raw = json.load(fp)
-    raw["__class__/rom24.handler_pc.Pc"]["on"] = json.loads(
-        json.dumps(chair, default=instance.to_json)
-    )
-    with open(_pfile("Finalghost"), "w") as fp:
-        json.dump(raw, fp)
-    ghost_id, ghost_vnum = chair.instance_id, chair.vnum
-    chair.extract()
-    pc.extract(True)
-
-    loaded = _login("Finalghost", room)
-    try:
-        assert loaded.on is None
-        assert ghost_id not in instance.items
-        assert ghost_id not in instance.global_instances
-        assert ghost_id not in instance.instances_by_item.get(ghost_vnum, [])
-        assert discord.drain() == []
-    finally:
-        loaded.extract(True)
-
-
 def test_a_missing_furniture_id_reads_as_no_furniture(booted_world, discord):
     """Defense in depth: every ch.on reader treats a missing id as no furniture."""
     sitter = make_pc(name="Finalstale", level=20, room_vnum=3001)
@@ -256,88 +223,6 @@ def test_disenchant_clears_extra_flags_but_keeps_take_and_no_sac(
 
 
 # --- I3: a stale equipment/ copy of a carried item -----------------------------------
-
-
-def test_a_stale_equipment_copy_never_shadows_the_carried_item(booted_world, discord):
-    """The old drop-a-worn-item bug left players/<x>/<Name>/equipment/<id> copies.
-
-    Items.load took the first os.walk match, so the stale equipment/ copy
-    (lying in a room) could win over inventory/ and put the item in the room
-    as well as on the player.
-    """
-    room = _room(3001)
-    pc = make_pc(name="Finalshadow", level=20, room_vnum=3001)
-    sword = spawn_item(SWORD, pc)
-    run(pc, "wield sword")
-    sid = sword.instance_id
-    pc.save(force=True)
-    pc.extract(True)
-    pdir = os.path.join(settings.PLAYER_DIR, "f", "Finalshadow")
-    with open(os.path.join(pdir, "inventory", "%d-item.json" % sid)) as fp:
-        raw = json.load(fp)
-    raw["__class__/rom24.handler_item.Items"]["_environment"] = room.instance_id
-    os.makedirs(os.path.join(pdir, "equipment"))
-    with open(os.path.join(pdir, "equipment", "%d-item.json" % sid), "w") as fp:
-        json.dump(raw, fp)
-
-    loaded = None
-    try:
-        for _cycle in range(2):
-            loaded = _login("Finalshadow", room)
-            loaded.save(force=True)
-            loaded.extract(True)
-        loaded = _login("Finalshadow", room)
-
-        assert loaded.inventory.count(sid) == 1
-        assert loaded.equipped["main_hand"] == sid
-        assert instance.items[sid].environment is loaded
-        assert not any(sid in r.inventory for r in instance.rooms.values())
-        # the current model never writes equipment/; a save clears it
-        assert not os.path.exists(os.path.join(pdir, "equipment"))
-        assert discord.drain() == []
-    finally:
-        if loaded is not None and loaded.instance_id in instance.characters:
-            loaded.extract(True)
-
-
-def test_an_item_saved_only_in_equipment_survives_the_folder_removal(booted_world, discord):
-    """A worn item whose only copy is in equipment/ (its slot outlived its
-    inventory entry) is carried on load, re-saved to inventory/, and so is
-    not lost when the save removes equipment/."""
-    room = _room(3001)
-    pc = make_pc(name="Finaleqonly", level=20, room_vnum=3001)
-    sword = spawn_item(SWORD, pc)
-    run(pc, "wield sword")
-    sid = sword.instance_id
-    pc.save(force=True)
-    pc.extract(True)
-    pdir = os.path.join(settings.PLAYER_DIR, "f", "Finaleqonly")
-    with open(_pfile("Finaleqonly")) as fp:
-        raw = json.load(fp)
-    raw["__class__/rom24.handler_pc.Pc"]["inventory"] = []
-    with open(_pfile("Finaleqonly"), "w") as fp:
-        json.dump(raw, fp)
-    os.makedirs(os.path.join(pdir, "equipment"))
-    os.rename(
-        os.path.join(pdir, "inventory", "%d-item.json" % sid),
-        os.path.join(pdir, "equipment", "%d-item.json" % sid),
-    )
-
-    loaded = _login("Finaleqonly", room)
-    try:
-        loaded.save(force=True)
-        loaded.extract(True)
-        assert os.path.isfile(os.path.join(pdir, "inventory", "%d-item.json" % sid))
-        assert not os.path.exists(os.path.join(pdir, "equipment"))
-        loaded = _login("Finaleqonly", room)
-
-        assert loaded.inventory == [sid]
-        assert loaded.equipped["main_hand"] == sid
-        assert instance.items[sid].environment is loaded
-        assert discord.drain() == []
-    finally:
-        if loaded.instance_id in instance.characters:
-            loaded.extract(True)
 
 
 # --- M2: a reset into an occupied slot is a known divergence, not an error ------------

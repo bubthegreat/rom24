@@ -11,9 +11,9 @@ from __future__ import annotations
 
 import json
 import re
-from typing import TYPE_CHECKING, Annotated, Any, ClassVar
+from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Self
 
-from pydantic import Field, ValidationError
+from pydantic import Field, ValidationError, model_validator
 
 from rom24 import merc, sections
 from rom24.const import Row
@@ -58,10 +58,16 @@ class AffectRow(Row):
 
 
 class Thing(Row):
-    """A row that may hold pack sections."""
+    """A row that may hold pack sections. They are checked with it."""
 
     KIND: ClassVar[sections.Kind]
     packs: dict[str, Any] = {}
+
+    @model_validator(mode="after")
+    def _check_packs(self) -> Self:
+        if self.packs:
+            sections.read(self.KIND, self.packs)
+        return self
 
 
 class AreaRow(Thing):
@@ -226,14 +232,9 @@ def load[R: Row](path: str, cls: type[R]) -> list[R]:
     for number, one in enumerate(data if isinstance(data, list) else [data]):
         label = "row %s" % (one.get("vnum", number) if isinstance(one, dict) else number)
         try:
-            row = cls.model_validate(one)
-            if isinstance(row, Thing):
-                sections.read(row.KIND, row.packs)
-            rows.append(row)
+            rows.append(cls.model_validate(one))
         except ValidationError as exc:
             mistakes += [label + sections.mistake(error) for error in exc.errors()]
-        except sections.SectionError as exc:
-            mistakes += ["%s, %s" % (label, line) for line in str(exc).splitlines()]
     if mistakes:
         raise AreaFileError("bad area file %s: %s" % (path, "\n".join(mistakes)))
     return rows

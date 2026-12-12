@@ -1,14 +1,14 @@
 from __future__ import annotations
-
-import json
 import os
 import string
 import logging
 from typing import *
-from typing import TYPE_CHECKING, Any, cast, override
+from typing import TYPE_CHECKING, cast, override
 
 logger = logging.getLogger(__name__)
 
+from rom24 import player_files
+from rom24.auth import TwoFactorAuth
 from rom24 import ban
 from rom24 import const
 from rom24 import object_creator
@@ -26,10 +26,9 @@ from rom24 import tables
 from rom24 import update
 from rom24 import instance
 from rom24 import pet_persist
-from rom24.flags import ActFlag, AffectFlag, FormFlag, PartFlag, PlrFlag, WizFlag
+from rom24.flags import FormFlag, PartFlag, PlrFlag, WizFlag
 
 if TYPE_CHECKING:
-    from rom24.auth import TwoFactorAuth
     from rom24.handler_room import Room
     from rom24.miniboa.telnet import TelnetClient
 
@@ -43,7 +42,7 @@ class CharDummy:
     pwd: str | None  # what CON_GET_OLD_PASSWORD checks
     auth: TwoFactorAuth | None  # the authenticator (a port addition)
     desc: TelnetClient | None
-    stub: dict[str, Any] | None  # the login stub (Pc.load_stub)
+    stub: player_files.LoginFile | None  # the login stub (Pc.load_stub)
     failed_attempts: int
     # _UNREAD until the first pfile_view(), then what it read.
     _view: PfileView | None | object
@@ -74,24 +73,6 @@ class CharDummy:
 _UNREAD = object()  # CharDummy._view before the first pfile_view()
 
 
-def _decoded(value: object) -> Any:  # noqa: ANN401 the pfile codec: a saved field decodes to any saved value
-    """One pfile field, decoded the way Pc.load decodes the whole file."""
-    return json.loads(json.dumps(value), object_hook=instance.from_json)
-
-
-def _number(value: object, field: str) -> int:
-    """A pfile number can_see reads; anything else makes the pfile unreadable."""
-    if not isinstance(value, int) or isinstance(value, bool):
-        raise ValueError("%s is not a number: %r" % (field, value))
-    return value
-
-
-def _numbers(value: object, field: str, length: int) -> list[int]:
-    if not isinstance(value, list) or len(value) < length:
-        raise ValueError("%s is not a list of %d numbers: %r" % (field, length, value))
-    return [_number(item, field) for item in value]
-
-
 class PfileView(handler_pc.Pc):
     """Stock's d->character at the password and break-connect prompts, as
     can_see reads it.
@@ -113,57 +94,42 @@ class PfileView(handler_pc.Pc):
 
     _view_room: Room | None
 
-    def __init__(self, name: str, fields: dict[str, Any]) -> None:  # Pc.__init__ is skipped on purpose (see above)
-        """Every field can_see's path reads is checked here. A pfile that
-        holds a field it cannot use (a class not in guild_table, a race
-        with no pc_race_table entry, a level that is not a number, too
-        few stats, an act with ACT_IS_NPC) raises ValueError, and read() returns None: get_skill
-        and stat would raise inside can_see, where nothing guards them."""
-        name_field = fields.get("name")
-        self.name = name_field if isinstance(name_field, str) and name_field else name
+    def __init__(self, file: player_files.PlayerFile) -> None:  # Pc.__init__ is skipped on purpose (see above)
+        """Only the fields can_see's path reads. A class not in guild_table, a
+        race with no pc_race_table entry, or an act with the npc bit raises
+        ValueError, and read() returns None: get_skill and stat would raise
+        inside can_see, where nothing guards them."""
+        self.name = file.name
         self.instance_id = None  # registered nowhere
         self.desc = None
-        self.act = _decoded(fields.get("act")) or PlrFlag(PlrFlag.NOSUMMON)
-        self.affected_by = _decoded(fields.get("affected_by")) or AffectFlag(0)
-        if not isinstance(self.act, (ActFlag, PlrFlag)) or not isinstance(self.affected_by, AffectFlag):
-            raise ValueError("act or affected_by is not a flag set")
         # Stock never writes an NPC to a pfile (save.c save_char_obj
         # 111-112). With ACT_IS_NPC, is_npc() would be true and get_skill
         # would take its mobile branch (handler.c 367-377).
-        if self.act & ActFlag.NPC:
+        if file.act & PlrFlag.NPC:
             raise ValueError("act holds ACT_IS_NPC")
+        self.act = file.act or PlrFlag.NOSUMMON
+        self.affected_by = file.affected_by
         self.affected = []
-        self._trust = _number(fields.get("_trust") or 0, "_trust")
-        self.level = _number(fields.get("level") or 0, "level")
-        self.invis_level = _number(fields.get("invis_level") or 0, "invis_level")
-        self.incog_level = _number(fields.get("incog_level") or 0, "incog_level")
-        self._race = fields.get("_race") or "human"
-        if not isinstance(self._race, str) or self._race not in const.pc_race_table or self._race not in const.race_table:
-            raise ValueError("no player race %r" % (self._race,))
-        self._guild = fields.get("_guild") or "mage"  # stock fread_char leaves new_char's class 0
-        if not isinstance(self._guild, str) or self._guild not in const.guild_table:
-            raise ValueError("no class %r" % (self._guild,))
-        self.perm_stat = _numbers(fields.get("perm_stat") or [13] * merc.MAX_STATS, "perm_stat", merc.MAX_STATS)
-        self.mod_stat = _numbers(fields.get("mod_stat") or [0] * merc.MAX_STATS, "mod_stat", merc.MAX_STATS)
-        self.condition = _numbers(fields.get("condition") or [0, 48, 48, 48], "condition", 4)
-        learned = fields.get("learned") or {}
-        if not isinstance(learned, dict):
-            raise ValueError("learned is not a table: %r" % (learned,))
-        self.learned = dict(learned)
+        self._trust = file.trust
+        self.level = file.level
+        self.invis_level = file.invis_level
+        self.incog_level = file.incog_level
+        if file.race not in const.pc_race_table or file.race not in const.race_table:
+            raise ValueError("no player race %r" % file.race)
+        self._race = file.race
+        if file.guild not in const.guild_table:
+            raise ValueError("no class %r" % file.guild)
+        self._guild = file.guild
+        self.perm_stat = file.perm_stat
+        self.mod_stat = file.mod_stat
+        self.condition = file.condition
+        self.learned = file.learned
         self._read_learned()
-        for skill, value in self.learned.items():
-            _number(value, "learned %s" % skill)
         self.daze = 0  # stock fread_char never reads daze: new_char's 0
         self._fighting = None  # stock saves no fight (save.c 225-226)
-        # The room Pc.load reads: a pfile saved in limbo by older port code
-        # holds the room it left (handler_pc._room_left_in_the_void; stock
-        # fwrite_char, save.c 197-201, writes was_in_room's vnum).
-        fields = dict(fields)
-        handler_pc._room_left_in_the_void(fields)
         self._view_room = None
-        vnum = fields.get("_room_vnum")
-        if vnum is not None:
-            ids = instance.instances_by_room.get(vnum) or instance.instances_by_room.get(merc.ROOM_VNUM_LIMBO)
+        if file.room is not None:
+            ids = instance.instances_by_room.get(file.room) or instance.instances_by_room.get(merc.ROOM_VNUM_LIMBO)
             self._view_room = instance.rooms.get(ids[0]) if ids else None
 
     @property
@@ -190,11 +156,8 @@ class PfileView(handler_pc.Pc):
         leaves the connection listed as before."""
         try:
             path = os.path.join(handler_pc.pfile_dir(name), "player.json")
-            with open(path, "r") as fp:
-                raw = json.load(fp)
-            (fields,) = raw.values()
-            return cls(name, fields)
-        except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError, RecursionError) as exc:
+            return cls(player_files.read(path, player_files.PlayerFile))
+        except (OSError, ValueError, RecursionError) as exc:
             logger.error("Could not read the pfile of %s for sockets: %s", name, exc)
             return None
 
@@ -297,13 +260,13 @@ def con_get_name(self: TelnetClient) -> None:
         ch_dummy.send = self.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (save.legacy_load_char_obj does the same); the two send methods differ only in their parameter's name
         # Stock load_char_obj finds the pfile by capitalize(name) and takes
         # the name the pfile holds (save.c fread_char "Name").
-        name = stub.get("name") or name
+        name = stub.name
         ch_dummy.name = name
         ch_dummy.stub = stub
-        ch_dummy.pwd = stub.get("pwd")
-        ch_dummy.auth = stub.get("auth")
-        denied = stub["is_banned"]
-        permitted = stub.get("is_permit", False)
+        ch_dummy.pwd = stub.pwd
+        ch_dummy.auth = TwoFactorAuth(stub.auth) if stub.auth else None
+        denied = stub.is_banned
+        permitted = stub.is_permit
     else:
         found, ch_dummy = save.legacy_load_char_obj(self, name)
         # Stock load_char_obj makes the character, but only CON_READ_MOTD
@@ -334,7 +297,7 @@ def con_get_name(self: TelnetClient) -> None:
     if comm.check_reconnect(self, name, False):
         found = True
     elif settings.WIZLOCK and not (
-        stub["is_immortal"] if stub else cast("handler_pc.Pc", ch_dummy).is_immortal()  # Pc: with no stub, ch_dummy is the new Pc save.legacy_load_char_obj made above
+        stub.is_immortal if stub else cast("handler_pc.Pc", ch_dummy).is_immortal()  # Pc: with no stub, ch_dummy is the new Pc save.legacy_load_char_obj made above
     ):
         self.send("The game is wizlocked.\n")  # stock comm.c 1601-1610
         comm.close_socket(self)

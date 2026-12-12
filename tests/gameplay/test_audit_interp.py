@@ -580,8 +580,16 @@ def test_a_pfile_keeps_at_most_five_aliases(booted_world):
     """save.c fread_char 776-781 skips an Alias line past MAX_ALIAS."""
     from rom24 import handler_pc
 
-    saved = [["a%d" % i, "say %d" % i] for i in range(7)]
-    assert list(handler_pc.Pc._read_aliases(saved)) == ["a0", "a1", "a2", "a3", "a4"]
+    pc = make_pc(name="Aliasmany", room_vnum=ROOM)
+    pc.alias = {"a%d" % i: "say %d" % i for i in range(7)}
+    pc.save()
+    pc.extract(True)
+    loaded = handler_pc.Pc.load("Aliasmany")
+    _room(ROOM).put(loaded)
+    try:
+        assert list(loaded.alias) == ["a0", "a1", "a2", "a3", "a4"]
+    finally:
+        _gone(loaded)
 
 
 def test_alias_smashes_tildes(booted_world, discord):

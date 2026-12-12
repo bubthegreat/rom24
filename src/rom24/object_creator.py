@@ -500,24 +500,10 @@ def clone_item(parent: Items, clone: Items) -> None:
 
     # extended desc */
     # Stock db.c 2003-2010 puts a copy of each of the parent's own extra
-    # descriptions at the head of the clone's list (so they end up
-    # reversed); both read the index's list live. The port keeps a copy of
-    # the index's list as the tail of each object's own.
-    # A parent whose list cannot be split from its index's copy
-    # (handler_item.index_copy_unknown) is copied in its own order: its
-    # own entries cannot be told from a stale copy, and reversing them
-    # could put an own entry with the index's keyword last, where the
-    # clone's first save would take it for the copy (fix round 3).
-    template = instance.item_templates.get(parent.vnum)
-    index_eds = template.extra_descr if template is not None else []
-    own, tail = handler_item.split_index_tail(parent.extra_descr, index_eds)
-    if handler_item.index_copy_unknown(own, tail, index_eds):
-        order = own
-    else:
-        order = list(reversed(own)) + tail
+    # descriptions at the head of the clone's list, so they end up reversed.
     clone.extra_descr = [
         world_classes.ExtraDescrData(keyword=ed.keyword, description=ed.description)
-        for ed in order
+        for ed in reversed(parent.extra_descr)
     ]
 
 

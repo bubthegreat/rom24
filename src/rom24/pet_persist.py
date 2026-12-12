@@ -1,165 +1,77 @@
 """Pet persistence: stock save.c fwrite_pet / fread_pet.
 
-A pet's saved block lives in player.json under "pet_save". Pc.to_json writes
-it (pet_block) and Pc.__init__ holds a loaded one in ch._pet_save until
-nanny.con_read_motd rebuilds the pet (restore_pet). Saved instance ids are
+A pet is saved in player.json under "pet". Pc.file writes it (pet_file) and a
+loaded one waits in ch._pet_save until nanny.con_read_motd rebuilds the pet
+(restore_pet). Saved instance ids are
 never trusted; the rebuilt pet gets fresh ones.
 """
 
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
+from rom24 import object_creator
 from rom24 import game_utils
-from rom24 import handler_game
 from rom24 import handler_item
 from rom24 import instance
 from rom24 import merc
-from rom24 import object_creator
-from rom24.flags import ActFlag, AffectFlag
+from rom24 import player_files
+from rom24 import sections
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
 
-# Saved as-is and set straight back on load.
+# Set straight back on load, when the pfile holds them.
 _FIELDS = (
-    "name",
-    "short_descr",
-    "long_descr",
-    "description",
-    "sex",
-    "level",
-    "hit",
-    "max_hit",
-    "mana",
-    "max_mana",
-    "move",
-    "max_move",
-    "gold",
-    "silver",
-    "exp",
-    "act",
-    "affected_by",
-    "comm",
-    "position",
-    "saving_throw",
-    "alignment",
-    "hitroll",
-    "damroll",
+    "name", "short_descr", "long_descr", "description", "sex", "level", "hit", "max_hit", "mana", "max_mana", "move",
+    "max_move", "gold", "silver", "exp", "act", "affected_by", "comm", "position", "saving_throw", "alignment",
+    "hitroll", "damroll", "armor", "perm_stat", "mod_stat",
 )
+# Written only when they differ from the mob's index, and only when not 0.
+_INDEX_FIELDS = ("short_descr", "long_descr", "description", "level", "act", "affected_by", "alignment", "hitroll")
+_NUMBERS = ("gold", "silver", "exp", "comm", "saving_throw")
 
 
-def pet_block(ch: Pc) -> dict[str, object] | None:
-    """Stock fwrite_pet: the pet's saved fields, or None for no #PET block.
-
-    save_char_obj writes the block only when ch->pet stands in ch's room.
-    Some fields are written only when they differ from the mob template,
-    and others only when nonzero, as in stock.
-    """
+def pet_file(ch: Pc, path: str) -> player_files.PetFile | None:
+    """Stock fwrite_pet: the pet's part of the owner's pfile, or None for no
+    #PET block. save_char_obj writes it only when ch->pet stands in ch's
+    room."""
     # A pet is a mob: only the pet shop (do_buy) and restore_pet set
     # ch.pet, each to a mob it made (create_mobile).
     pet = cast("Npc | None", instance.characters.get(ch.pet) if ch.pet else None)
     if pet is None or pet.in_room is not ch.in_room:
         return None
     template = instance.npc_templates[pet.vnum]
-
-    block: dict[str, object] = {"vnum": pet.vnum, "name": pet.name, "logoff": merc.current_time}
-    for field in ("short_descr", "long_descr", "description"):
-        if getattr(pet, field) != getattr(template, field):
-            block[field] = getattr(pet, field)
-    if pet._race != template._race:
-        block["race"] = pet._race
-    if pet._clan:
-        block["clan"] = pet._clan
-    block["sex"] = pet.sex
-    if pet.level != template.level:
-        block["level"] = pet.level
-    for field in ("hit", "max_hit", "mana", "max_mana", "move", "max_move"):
-        block[field] = getattr(pet, field)
-    for field in ("gold", "silver", "exp"):
-        if getattr(pet, field) > 0:
-            block[field] = getattr(pet, field)
-    if pet.act != template.act:
-        block["act"] = pet.act
-    if pet.affected_by != template.affected_by:
-        block["affected_by"] = pet.affected_by
-    if pet.comm:
-        block["comm"] = pet.comm
     # Stock writes "Pos" as `pet->position = POS_FIGHTING ? POS_STANDING :
     # pet->position` (save.c 367, an = for ==): the saved position is always
     # standing, and every save stands the live pet up as well.
     pet.position = merc.POS_STANDING
-    block["position"] = merc.POS_STANDING
-    if pet.saving_throw != 0:
-        block["saving_throw"] = pet.saving_throw
-    for field in ("alignment", "hitroll"):
-        if getattr(pet, field) != getattr(template, field):
-            block[field] = getattr(pet, field)
+    some: dict[str, object] = {f: getattr(pet, f) for f in _INDEX_FIELDS if getattr(pet, f) != getattr(template, f)}
+    some |= {f: getattr(pet, f) for f in _NUMBERS if getattr(pet, f) > 0 or (f == "saving_throw" and pet.saving_throw)}
+    if pet._race != template._race:
+        some["race"] = pet._race
+    if pet._clan:
+        some["clan"] = pet._clan
     # Stock save.c 374-375 compares damroll to pIndexData->damage[DICE_BONUS],
     # the value create_mobile (db.c 1567) gives a new mob.
     if pet.damroll != template.dam_dice[merc.DICE_BONUS]:
-        block["damroll"] = pet.damroll
-    block["armor"] = list(pet.armor)
-    block["perm_stat"] = list(pet.perm_stat)
-    block["mod_stat"] = list(pet.mod_stat)
-    # Stock skips an affect whose type is not a valid skill number.
-    block["affected"] = [
-        handler_game.AFFECT_DATA(
-            where=paf.where,
-            type=paf.type,
-            level=paf.level,
-            duration=paf.duration,
-            modifier=paf.modifier,
-            location=paf.location,
-            bitvector=paf.bitvector,
-        )
-        for paf in pet.affected
-        if handler_item.saved_affect(paf)
-    ]
-    return block
-
-
-def repair_old_pet(block: dict[str, Any]) -> bool:
-    """Wave 4 Task 3 one-time repair (backlog item 35; save.c fwrite_pet
-    330-400, its Act write at 361-362 / fread_pet 1150-1231).
-
-    Task 16 fixed two bugs in the mob index loader: a mob's armor was a
-    tenth of the stock value (db2.c 263-266 never multiplied by 10), and
-    893 mobs carried a leaked ACT_CLERIC (bit Q, left over from the Pc
-    default PLR_NOSUMMON). fwrite_pet always saves armor, and saves act
-    whenever it differs from the index, so a pet saved before that fix
-    still carries both bugs forever: every later restore_pet puts the old,
-    weak armor and the leaked flag right back on the rebuilt pet.
-
-    Mutates `block` (the raw "#PET" dict held in Pc._pet_save) in place,
-    to match the now-correct index exactly. Returns True if anything in it
-    changed.
-    """
-    vnum = block.get("vnum")
-    template = instance.npc_templates.get(vnum) if vnum is not None else None
-    if template is None:
-        return False
-    changed = False
-    armor = block.get("armor")
-    if (
-        isinstance(armor, list)
-        and len(armor) == len(template.armor)
-        and all(a == game_utils.c_div(i, 10) for a, i in zip(armor, template.armor))
-    ):
-        block["armor"] = list(template.armor)
-        changed = True
-    act = block.get("act")
-    if (
-        act is not None
-        and act & ActFlag.CLERIC
-        and not template.act & ActFlag.CLERIC
-    ):
-        block["act"] = act & ~ActFlag.CLERIC
-        changed = True
-    return changed
+        some["damroll"] = pet.damroll
+    always = ("name", "sex", "hit", "max_hit", "mana", "max_mana", "move", "max_move", "position", "armor", "perm_stat")
+    return player_files.make(
+        player_files.PetFile,
+        path,
+        vnum=pet.vnum,
+        logoff=int(merc.current_time),
+        mod_stat=pet.mod_stat,
+        affects=handler_item.affect_rows(pet.affected),
+        packs=sections.write(pet.packs),
+        **{f: getattr(pet, f) for f in always},
+        **some,
+    )
 
 
 def restore_pet(ch: Pc) -> None:
@@ -169,35 +81,30 @@ def restore_pet(ch: Pc) -> None:
     owner. The saved affects are linked without affect_modify, because the
     saved stats already include their modifiers.
     """
-    block = ch._pet_save
+    file = ch._pet_save
     ch._pet_save = None
-    if not block:
+    if file is None:
         return
 
-    vnum = block.get("vnum")
-    template = instance.npc_templates.get(vnum) if vnum is not None else None
+    template = instance.npc_templates.get(file.vnum)
     if template is None:
-        if vnum is None:
-            logger.error("BUG: Fread_pet: no vnum in file.")
-        else:
-            logger.error("BUG: Fread_pet: bad vnum %d.", vnum)
+        logger.error("BUG: Fread_pet: bad vnum %d.", file.vnum)
         template = instance.npc_templates[merc.MOB_VNUM_FIDO]
     pet = object_creator.create_mobile(template)
 
     for field in _FIELDS:
-        if field in block:
-            setattr(pet, field, block[field])
-    if "race" in block:
-        pet.race = block["race"]
-    if "clan" in block:
-        pet.clan = block["clan"]
-    for field in ("armor", "perm_stat", "mod_stat"):
-        if field in block:
-            setattr(pet, field, list(block[field]))
+        value = getattr(file, field)
+        if value is not None:
+            setattr(pet, field, value)
+    if file.race is not None:
+        pet.race = file.race
+    if file.clan is not None:
+        pet.clan = file.clan
     # Stock fread_pet "Affc" (1209-1231) puts each saved affect at the head
     # of the list create_mobile made, so they come back reversed, ahead of
     # the new mob's own.
-    pet.affected[:0] = reversed(block.get("affected", []))
+    pet.affected[:0] = reversed(handler_item.affects_from(file.affects))
+    pet.packs = sections.read("mob", file.packs)
 
     pet.master = ch.instance_id
     pet.leader = ch.instance_id
@@ -205,8 +112,7 @@ def restore_pet(ch: Pc) -> None:
 
     # Adjust hp, mana and move up for the time logged off. Stock checks the
     # OWNER's poison and plague here, not the pet's.
-    lastlogoff = block.get("logoff", merc.current_time)
-    percent = game_utils.c_div((merc.current_time - lastlogoff) * 25, 2 * 60 * 60)
+    percent = game_utils.c_div((merc.current_time - file.logoff) * 25, 2 * 60 * 60)
     if (
         percent > 0
         and not ch.is_affected(AffectFlag.POISON)

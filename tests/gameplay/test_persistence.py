@@ -58,50 +58,6 @@ def test_pc_death_respawns_at_altar(booted_world):
     assert corpse_in_room(death_room) is not None, "no corpse left where the player died"
 
 
-def test_load_repairs_none_bit_fields(booted_world):
-    """Task 7: a pfile saved with a corrupted (None) bit field self-heals on load.
-
-    Before the Task 7 fix, a failed steal/pardon/log could assign ``rem_bit``'s
-    ``None`` return value onto ``affected_by``/``act``/``comm`` and save it,
-    so an already-corrupted pfile exists on disk. Loading it must not keep
-    propagating that crash: None becomes an empty, working bit field.
-    """
-    orig_dir = settings.PLAYER_DIR
-    settings.PLAYER_DIR = tempfile.mkdtemp()
-    try:
-        pc = make_pc(name="Taskbitrepair", level=10)
-        pc.save(force=True)
-
-        pathname = os.path.join(settings.PLAYER_DIR, "t", "Taskbitrepair")
-        filename = os.path.join(pathname, "player.json")
-        with open(filename, "r") as fp:
-            raw = json.load(fp)
-        cls_key = "__class__/rom24.handler_pc.Pc"
-        raw[cls_key]["affected_by"] = None
-        raw[cls_key]["act"] = None
-        raw[cls_key]["comm"] = None
-        with open(filename, "w") as fp:
-            json.dump(raw, fp)
-
-        loaded = handler_pc.Pc.load("Taskbitrepair")
-
-        assert loaded is not None, "load returned nothing"
-        assert loaded.affected_by is not None, "affected_by stayed None after load"
-        assert loaded.act is not None, "act stayed None after load"
-        assert loaded.comm is not None, "comm stayed None after load"
-        # Each repaired field is a real, working (empty) bit field.
-        assert (loaded.affected_by & AffectFlag.SNEAK) == 0
-        assert (loaded.act & PlrFlag.KILLER) == 0
-        assert (loaded.comm & CommFlag.QUIET) == 0
-        # Task 10 brief item 6: the repaired act/comm must carry living.py's
-        # defaults (Living.__init__), not an all-zero bit field.
-        assert loaded.act & PlrFlag.NOSUMMON, "repaired act lost PLR_NOSUMMON default"
-        assert loaded.comm & CommFlag.COMBINE, "repaired comm lost COMM_COMBINE default"
-        assert loaded.comm & CommFlag.PROMPT, "repaired comm lost COMM_PROMPT default"
-    finally:
-        settings.PLAYER_DIR = orig_dir
-
-
 # --- Final fix wave: pfile writes are atomic. --------------------------------
 # Pc.save_stub and Pc.save wrote login.json and player.json with
 # open(path, "w"): the file is truncated first, so a crash or a full disk
@@ -184,7 +140,7 @@ def test_failed_pfile_write_leaves_the_old_file_intact(booted_world, target_name
 def test_failed_item_write_leaves_the_old_file_intact(booted_world):
     pc = make_pc(name="Atomicitemsaver")
     bag = spawn_item(3032, pc)
-    bag.save(in_inventory=True, player_name=pc.name, force=True)
+    pc.save()
 
     folder = os.path.join(handler_pc.pfile_dir(pc.name), "inventory")
     target_name = "%d-item.json" % bag.instance_id
@@ -196,7 +152,7 @@ def test_failed_item_write_leaves_the_old_file_intact(booted_world):
     with pytest.MonkeyPatch.context() as mp:
         _fail_mid_write(mp, target_name)
         with pytest.raises(OSError):
-            bag.save(in_inventory=True, player_name=pc.name, force=True)
+            pc.save()
 
     with open(path) as fp:
         assert fp.read() == before

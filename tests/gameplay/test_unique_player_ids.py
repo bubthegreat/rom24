@@ -119,13 +119,13 @@ def _saved(name):
     """The saved player.json for `name`."""
     path = os.path.join(settings.PLAYER_DIR, name[0].lower(), name, "player.json")
     with open(path) as fp:
-        return json.load(fp)["__class__/rom24.handler_pc.Pc"]
+        return json.load(fp)
 
 
 def _write_saved(name, data):
     path = os.path.join(settings.PLAYER_DIR, name[0].lower(), name, "player.json")
     with open(path, "w") as fp:
-        json.dump({"__class__/rom24.handler_pc.Pc": data}, fp)
+        json.dump(data, fp)
 
 
 def _make_saved_player(logins, name):
@@ -246,7 +246,7 @@ def test_autoquit_of_one_player_leaves_the_others_alone(logins, monkeypatch, dis
 
     assert not d1.active and d1 not in merc.descriptor_list
     assert quitter.instance_id not in instance.characters
-    assert _saved("Uqaone")["id"] == quitter.id  # saved on the way out
+    assert _saved("Uqaone")["pc_id"] == quitter.id  # saved on the way out
     (d2, _, ch2), (d3, state3, ch3), (d4, state4, dummy) = others
     _still_playing(d2, ch2)
     _untouched(d3, state3, ch3)
@@ -311,25 +311,21 @@ def test_id_survives_save_and_load(logins, discord):
     assert first
 
     _play(d, "quit")
-    assert _saved("Uqkeeper")["id"] == first
+    assert _saved("Uqkeeper")["pc_id"] == first
 
     d = _log_in(logins, "Uqkeeper")
     assert d.character.id == first
     assert discord.drain() == []
 
 
-@pytest.mark.parametrize("old_id", ["zero", "missing"])
-def test_old_pfile_without_an_id_gets_one_that_sticks(logins, discord, old_id):
-    """Every pfile saved before this fix holds `id: 0`. Stock's fread_char
-    only overwrites the get_pc_id() value when the pfile has an `Id` key,
-    so a pfile without one keeps the fresh id; the port treats 0 the same."""
-    name = {"zero": "Uqoldzero", "missing": "Uqoldnone"}[old_id]
+def test_a_pfile_with_id_0_gets_one_that_sticks(logins, discord):
+    """The oldest pfiles hold no id, or 0, and are converted to 0. Stock's
+    fread_char only overwrites the get_pc_id() value when the pfile has an
+    `Id` key, so a pfile without one keeps the fresh id."""
+    name = "Uqoldzero"
     _make_saved_player(logins, name)
     data = _saved(name)
-    if old_id == "zero":
-        data["id"] = 0
-    else:
-        del data["id"]
+    data["pc_id"] = 0
     _write_saved(name, data)
 
     d = _log_in(logins, name)
@@ -337,7 +333,7 @@ def test_old_pfile_without_an_id_gets_one_that_sticks(logins, discord, old_id):
     assert fresh != 0
 
     _play(d, "quit")
-    assert _saved(name)["id"] == fresh
+    assert _saved(name)["pc_id"] == fresh
 
     d = _log_in(logins, name)
     assert d.character.id == fresh

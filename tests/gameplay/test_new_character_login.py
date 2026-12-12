@@ -202,11 +202,11 @@ def test_autosave_after_login_writes_the_chosen_race_and_class(
 
         path = os.path.join(settings.PLAYER_DIR, "n", "Nlsaved", "player.json")
         with open(path) as fp:
-            saved = json.load(fp)["__class__/rom24.handler_pc.Pc"]
-        assert saved["_race"] == "elf"
-        assert saved["_guild"] == "mage"
+            saved = json.load(fp)
+        assert saved["race"] == "elf"
+        assert saved["guild"] == "mage"
         assert saved["level"] == 1
-        assert saved["instance_id"] == ch.instance_id
+        assert saved["id"] == ch.instance_id
         assert discord.drain() == []
     finally:
         _gone(d.character)
@@ -1156,29 +1156,6 @@ def test_password_after_the_pfile_vanished_goes_back_to_the_name_prompt(
 # load. Before, CON_READ_MOTD crashed on ch.guild.name.
 
 
-def test_pfile_with_a_null_guild_logs_in_as_a_mage(new_login, discord):
-    d = new_login
-    try:
-        _create_and_quit(d, "Nlnoguild")
-        path = os.path.join(_pfile_dir("Nlnoguild"), "player.json")
-        with open(path) as fp:
-            data = json.load(fp)
-        # The half-made pfile: level 0, no class.
-        data["__class__/rom24.handler_pc.Pc"]["_guild"] = None
-        data["__class__/rom24.handler_pc.Pc"]["level"] = 0
-        with open(path, "w") as fp:
-            json.dump(data, fp)
-
-        d = _log_back_in("Nlnoguild")
-
-        assert d.character.guild.name == "mage"
-        assert d.character.level == 1  # CON_READ_MOTD's level 0 block ran
-        assert discord.drain() == []
-    finally:
-        _gone(d.character)
-        comm.close_socket(d)
-
-
 # Stock new_descriptor puts each new connection at the FRONT of
 # descriptor_list (comm.c: dnew->next = descriptor_list; descriptor_list =
 # dnew), so every walk of it - input, output, reboot's saves, who, ... -
@@ -1219,10 +1196,10 @@ def test_reboot_keeps_the_real_character_over_a_blank_one_at_its_password(
 
         path = os.path.join(_pfile_dir("Nlkeeper"), "player.json")
         with open(path) as fp:
-            saved = json.load(fp)["__class__/rom24.handler_pc.Pc"]
-        assert saved["instance_id"] == real.instance_id
+            saved = json.load(fp)
+        assert saved["id"] == real.instance_id
         assert saved["level"] == 1
-        assert (saved["_race"], saved["_guild"]) == ("dwarf", "warrior")
+        assert (saved["race"], saved["guild"]) == ("dwarf", "warrior")
         assert discord.drain() == []
     finally:
         _gone(real)

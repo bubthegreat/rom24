@@ -1,0 +1,215 @@
+"""The player files (rom24.player_files): each is one checked row."""
+import json
+import os
+
+import pytest
+
+from rom24 import db, game_utils, handler_game, handler_pc, instance, merc, object_creator, player_files, sections
+from rom24 import settings, world_classes
+from rom24.flags import ExtraFlag, PlrFlag, WearFlag
+from rom24.player_files import LoginFile, ObjectFile, OldFileError, PlayerFile, PlayerFileError
+from rom24.sections import Section
+
+SWORD = 3022
+BAG = 3032
+
+
+@pytest.fixture
+def saved(booted_world):
+    """A character with a bag holding a sword, saved. Gives back its folder;
+    the character is out of the game."""
+    ch = handler_pc.Pc("Rowtest")
+    bag, sword = (object_creator.create_item(instance.item_templates[vnum], 0) for vnum in (BAG, SWORD))
+    ch.put(bag)
+    bag.put(sword)
+    sword.extra_flags |= ExtraFlag.BLESS | 1 << 40
+    sword.affect_add(handler_game.AFFECT_DATA(type="poison", where=merc.TO_WEAPON, level=5, duration=9, bitvector=4))
+    sword.extra_descr.insert(0, world_classes.ExtraDescrData(keyword="rune", description="Café.\n"))
+    ch.act |= PlrFlag.AUTOLOOT
+    ch.gold, ch.level, ch.title = 12, 10, "the Tester"
+    ch.alias = {"k": "kill"}
+    ch.save()
+    ch.ids = bag.instance_id, sword.instance_id
+    _gone(ch)
+    ch.folder = handler_pc.pfile_dir("Rowtest")
+    return ch
+
+
+def _gone(ch):
+    if ch.in_room is None or ch.instance_id not in ch.in_room.people:
+        ch._environment = None
+        game_utils.find_location(ch, str(merc.ROOM_VNUM_TEMPLE)).put(ch)
+    ch.extract(True)
+
+
+def _texts(folder):
+    found = {}
+    for root, _dirs, files in os.walk(folder):
+        for name in files:
+            with open(os.path.join(root, name), encoding="utf-8") as fp:
+                found[os.path.relpath(os.path.join(root, name), folder)] = fp.read()
+    return found
+
+
+def _edit(path, **fields):
+    with open(path, encoding="utf-8") as fp:
+        data = json.load(fp)
+    data.update(fields)
+    with open(path, "w", encoding="utf-8") as fp:
+        json.dump(data, fp)
+
+
+def test_the_files_hold_names_and_leave_defaults_out(saved):
+    bag, sword = saved.ids
+    files = {path: json.loads(text) for path, text in _texts(saved.folder).items()}
+    assert set(files) == {"login.json", "player.json", "inventory/%d-item.json" % bag, "inventory/%d-item.json" % sword}
+    player = files["player.json"]
+    assert player["format"] == files["login.json"]["format"] == 2
+    assert "autoloot" in player["act"]
+    assert player["alias"] == [["k", "kill"]]
+    assert player["inventory"] == [bag]
+    assert "silver" not in player and "pet" not in player and "packs" not in player
+    # An object equal to its index says only which it is.
+    assert files["inventory/%d-item.json" % bag] == {"format": 2, "vnum": BAG, "id": bag, "contents": [sword], "cost": 9}
+    held = files["inventory/%d-item.json" % sword]
+    assert {"bless", "bit_40"} <= set(held["extra_flags"])
+    assert "name" not in held and "wear_flags" not in held
+    assert held["extra_descr"] == [{"keyword": "rune", "description": "Café.\n"}]
+
+
+def test_a_load_and_a_save_write_the_same_files(saved, monkeypatch):
+    monkeypatch.setattr(handler_pc.time, "time", lambda: 1_800_000_000.0)
+    before = _texts(saved.folder)
+    ch = handler_pc.Pc.load("Rowtest")
+    sword = instance.items[saved.ids[1]]
+    assert sword.extra_flags & 1 << 40 and type(sword.extra_flags) is ExtraFlag
+    assert sword.wear_flags & WearFlag.WIELD
+    ch.save()
+    _gone(ch)
+    after = _texts(saved.folder)
+    for path in before:
+        was, now = json.loads(before[path]), json.loads(after[path])
+        for key in ("last_login", "last_logout", "logoff", "played", "hit", "mana", "move", "pc_id", "learned"):
+            assert (key in was) >= (key in now) or key in ("last_login", "learned")
+            was.pop(key, None), now.pop(key, None)
+        assert was == now, path
+
+
+@pytest.mark.parametrize(
+    "name, row, fields, told",
+    [
+        ("player.json", PlayerFile, {"golds": 3}, "golds"),
+        ("player.json", PlayerFile, {"gold": "3"}, "gold"),
+        ("player.json", PlayerFile, {"act": ["autolot"]}, "autolot"),
+        ("player.json", PlayerFile, {"armor": [1, 2]}, "armor"),
+        ("login.json", LoginFile, {"pwd": 123}, "pwd"),
+        ("login.json", LoginFile, {"format": 3}, "format"),
+    ],
+)
+def test_a_wrong_file_is_refused_by_name(saved, name, row, fields, told):
+    path = os.path.join(saved.folder, name)
+    _edit(path, **fields)
+    with pytest.raises(PlayerFileError) as caught:
+        player_files.read(path, row)
+    assert path in str(caught.value) and told in str(caught.value)
+
+
+def test_a_file_in_the_old_form_says_how_to_convert_it(tmp_path):
+    path = tmp_path / "login.json"
+    path.write_text('{"name": "Old", "pwd": "x", "instance_id": 3}')
+    with pytest.raises(OldFileError, match="python tools/convert_players.py"):
+        player_files.read(str(path), LoginFile)
+
+
+def test_a_value_that_cannot_be_saved_leaves_every_old_file(saved):
+    before = _texts(saved.folder)
+    ch = handler_pc.Pc.load("Rowtest")
+    try:
+        instance.items[saved.ids[1]].cost = "free"
+        ch.gold = 99
+        with pytest.raises(PlayerFileError, match="cost"):
+            ch.save()
+        assert _texts(saved.folder) == before
+        instance.items[saved.ids[1]].cost = 5
+        ch.save()
+        assert json.loads(_texts(saved.folder)["player.json"])["gold"] == 99
+    finally:
+        _gone(ch)
+
+
+def test_a_packs_data_on_a_character_and_an_object_is_saved(saved, monkeypatch):
+    monkeypatch.setattr(sections, "_sections", {})
+
+    @sections.section("player", "kbk")
+    @sections.section("object", "kbk")
+    class _Deed(Section):
+        count: int = 0
+
+    _edit(os.path.join(saved.folder, "player.json"), packs={"kbk": {"count": 1}, "off": {"x": [1]}})
+    item = os.path.join(saved.folder, "inventory", "%d-item.json" % saved.ids[1])
+    _edit(item, packs={"kbk": {"count": 2}})
+
+    ch = handler_pc.Pc.load("Rowtest")
+    assert ch.packs["kbk"] == _Deed(count=1)
+    assert instance.items[saved.ids[1]].packs["kbk"] == _Deed(count=2)
+    ch.packs["kbk"] = _Deed(count=7)
+    ch.save()
+    _gone(ch)
+    # The data of a pack that is off is kept as it was.
+    files = _texts(saved.folder)
+    assert json.loads(files["player.json"])["packs"] == {"kbk": {"count": 7}, "off": {"x": [1]}}
+    assert json.loads(files["inventory/%d-item.json" % saved.ids[1]])["packs"] == {"kbk": {"count": 2}}
+
+
+def test_the_boot_stops_at_a_folder_in_the_old_form(tmp_path, monkeypatch):
+    """Named once for the whole folder, with the command that converts it."""
+    for name in ("Ann", "Bea", "Cat"):
+        folder = tmp_path / name[0].lower() / name
+        folder.mkdir(parents=True)
+        form = {"format": 2, "id": 5} if name == "Cat" else {"instance_id": 5}
+        (folder / "login.json").write_text(json.dumps({"name": name, **form}))
+    monkeypatch.setattr(settings, "PLAYER_DIR", str(tmp_path))
+    with pytest.raises(OldFileError, match="holds 2 characters in the old form.*convert_players"):
+        db._max_pfile_instance_id(str(tmp_path))
+
+
+@pytest.mark.parametrize("fields", [{"golds": 3}, {"packs": {"kbk": {"cuont": 2}}}])
+def test_a_wrong_object_stops_the_login_and_loses_nothing(saved, monkeypatch, fields):
+    """An object whose file is gone is dropped (stock fread_obj frees one it
+    cannot make). One whose file is wrong must not be: the next save would
+    delete it."""
+    monkeypatch.setattr(sections, "_sections", {})
+
+    @sections.section("object", "kbk")
+    class _Deed(Section):
+        count: int = 0
+
+    item = os.path.join(saved.folder, "inventory", "%d-item.json" % saved.ids[1])
+    _edit(item, **fields)
+    before, live, characters = _texts(saved.folder), set(instance.items), set(instance.characters)
+    with pytest.raises(PlayerFileError) as caught:
+        handler_pc.Pc.load("Rowtest")
+    assert item in str(caught.value)
+    assert (set(instance.items), set(instance.characters)) == (live, characters)
+    assert _texts(saved.folder) == before
+
+
+@pytest.mark.parametrize("name", ["player", "mob"])
+def test_a_wrong_pack_section_is_refused_by_name(saved, monkeypatch, name):
+    monkeypatch.setattr(sections, "_sections", {})
+
+    @sections.section(name, "kbk")
+    class _Deed(Section):
+        count: int = 0
+
+    path = os.path.join(saved.folder, "player.json")
+    packs = {"kbk": {"count": "many"}}
+    pet = {
+        "vnum": merc.MOB_VNUM_FIDO, "name": "kitten", "logoff": 1, "sex": 1, "hit": 1, "max_hit": 1, "mana": 1,
+        "max_mana": 1, "move": 1, "max_move": 1, "position": 8, "armor": [0] * 4, "perm_stat": [1] * 5,
+        "mod_stat": [0] * 5, "packs": packs,
+    }
+    _edit(path, **({"packs": packs} if name == "player" else {"pet": pet}))
+    with pytest.raises(PlayerFileError) as caught:
+        player_files.read(path, PlayerFile)
+    assert path in str(caught.value) and "kbk" in str(caught.value) and "count" in str(caught.value)

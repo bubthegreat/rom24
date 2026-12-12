@@ -32,17 +32,14 @@ import hmac
 import hashlib
 import base64
 import random
-import json
 import logging
 
-from typing import TYPE_CHECKING, Any, Optional, Self, override
+from typing import TYPE_CHECKING, Optional
 
 logger = logging.getLogger(__name__)
 
-from rom24 import instance
-
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    pass
 
 
 class TwoFactorAuth:
@@ -167,58 +164,10 @@ class TwoFactorAuth:
         self._raw_secret = s.upper().rjust(16, "A")[0:16]
         self._secret = base64.b32decode(self._raw_secret.encode())
 
-    @override
-    def __repr__(self) -> str:
-        """
-        A printable format of the object's initial value, for use in saving and restoring.
-
-        :return: Secret key token, as set.
-        :rtype: str
-        """
-        return json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
-
-    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, dict[str, object]]:
-        """
-        This method implements the serialization of a TwoFactorAuth() object
-        for the JSON module to use.
-
-        :param outer_encoder:
-        :type outer_encoder:
-        :return: JSON serialization
-        :rtype: str
-        """
-        if outer_encoder is None:
-            # The codec instance.to_json passes in. json.JSONEncoder.default,
-            # taken unbound, raised TypeError (wave 7 Task 13).
-            outer_encoder = instance.to_json
-
-        cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
-        return {cls_name: {"secret": outer_encoder(self._raw_secret)}}
-
-    @classmethod
-    def from_json(
-        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
-    ) -> Self | dict[str, Any]:
-        """
-        This class method implements turning a JSON serialization of the data
-        from a TwoFactorAuth() class back into an actual TwoFactorAuth() object.
-
-        :param data:
-        :type data:
-        :param outer_decoder:
-        :type outer_decoder:
-        :return: TwoFactorAuth() object or unrecognized data
-        :rtype:
-        """
-        if outer_decoder is None:
-            # The codec instance.from_json passes in. json.JSONDecoder.decode,
-            # taken unbound, raised TypeError (wave 7 Task 13).
-            outer_decoder = instance.from_json
-
-        cls_name = "__class__/" + __name__ + "." + cls.__name__
-        if cls_name in data:
-            return cls(s=outer_decoder(data[cls_name]["secret"]))
-        return data
+    @property
+    def key(self) -> str:
+        """The secret key as a pfile holds it."""
+        return self._raw_secret
 
 
 def random_base32_token(

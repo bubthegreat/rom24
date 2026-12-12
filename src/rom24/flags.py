@@ -21,7 +21,6 @@ import enum
 import functools
 import operator
 import re
-from typing import Any, NamedTuple
 
 from pydantic_core import core_schema
 
@@ -630,72 +629,6 @@ def text(value: enum.IntFlag) -> str:
     return " ".join(word for word in words if word) or "none"
 
 
-# --- the saved form ---------------------------------------------------------
-#
-# Player and area files hold a flag value as the old bit.Bit class wrote it:
-# the number, and the name of its flag table. Files from before the table
-# names hold the whole table. Both are read; only the short form is written.
-
-SAVED_KEY = "__class__/rom24.bit.Bit"
-_ACT_TABLES = ["act_flags", "plr_flags"]
-_TABLES: dict[str, type[enum.IntFlag]] = {
-    "affect_flags": AffectFlag,
-    "off_flags": OffFlag,
-    "imm_flags": ImmFlag,
-    "form_flags": FormFlag,
-    "part_flags": PartFlag,
-    "comm_flags": CommFlag,
-    "exit_flags": ExitFlag,
-    "wiznet_table": WizFlag,
-}
-_TABLE_OF = {family: table for table, family in _TABLES.items()}
-
-
-def saved(value: enum.IntFlag) -> object:
-    """What a file holds for a flag value. A family with no table name (a
-    room's) is a plain number."""
-    if isinstance(value, (ActFlag, PlrFlag)):
-        return {SAVED_KEY: {"bits": int(value), "flags_refs": _ACT_TABLES}}
-    table = _TABLE_OF.get(type(value))
-    if table is None:
-        return int(value)
-    return {SAVED_KEY: {"bits": int(value), "flags_ref": table}}
-
-
-def _act(bits: int) -> ActFlag | PlrFlag:
-    # Mobs and players share one saved form. The npc bit tells them apart
-    # (Living.is_npc).
-    return ActFlag(bits) if bits & ActFlag.NPC else PlrFlag(bits)
-
-
-def from_saved(data: dict[str, Any]) -> int:
-    """The flag value a file holds. A value saved with no table stays a plain
-    number."""
-    inner = data[SAVED_KEY]
-    bits = int(inner["bits"])
-    if "flags_refs" in inner:
-        return _act(bits)
-    if "flags_ref" in inner:
-        return _TABLES[inner["flags_ref"]](bits)
-    table = inner["flags"]
-    if not table:
-        return bits
-    # The table's rows, before or after json.load's object hook decodes them.
-    rows = table.get("__type__/OrderedDict")
-    found = {row[0] for row in rows} if rows is not None else set(table)
-    if found & _names[ActFlag].keys() >= {"npc"}:
-        return _act(bits)
-    return max(_TABLES.values(), key=lambda family: len(found & _names[family].keys()))(bits)
-
-
-# --- an object's saved flags -------------------------------------------------
-#
-# Files hold an object's flags as the old ItemFlags class wrote them: four
-# sets of names. The names are the members' own, but a wear flag is written as
-# the slots it opens. The "light" slot is no flag: it stands for the item type.
-
-ITEM_KEY = "__class__/rom24.item_flags.ItemFlags"
-
 # Each wear flag and the slots it opens, in the order stock act_obj.c wear_obj
 # tests them. A pair is tried left before right, NECK_1 ("neck") before NECK_2
 # ("collar").
@@ -716,78 +649,3 @@ WEAR_SLOTS: dict[WearFlag, tuple[str, ...]] = {
     WearFlag.HOLD: ("held",),
     WearFlag.FLOAT: ("float",),
 }
-# The extra flags a file holds with the restrictions; the rest are attributes.
-_RESTRICTIONS = (
-    ExtraFlag.NO_DROP
-    | ExtraFlag.ANTI_GOOD
-    | ExtraFlag.ANTI_EVIL
-    | ExtraFlag.ANTI_NEUTRAL
-    | ExtraFlag.NO_REMOVE
-    | ExtraFlag.NO_PURGE
-    | ExtraFlag.NO_LOCATE
-    | ExtraFlag.NO_UNCURSE
-)
-
-
-class ItemFlags(NamedTuple):
-    """The flags a file's four name sets stand for."""
-
-    extra: ExtraFlag
-    wear: WearFlag
-    weapon: WeaponFlag
-
-
-def _core_names(value: enum.IntFlag) -> list[str]:
-    return [name for name, member in _CORE[type(value)].items() if value & member]
-
-
-def core(value: enum.IntFlag) -> int:
-    """The bits of a value that its class names: not a pack's."""
-    return sum(int(_CORE[type(value)][name]) for name in _core_names(value))
-
-
-def saved_item(flags: ItemFlags, light: bool) -> dict[str, object]:
-    """The four name sets a file holds. Only core flags have a name in a
-    file: a pack's could be gone at the next load."""
-    extra, wear, weapon = flags
-    slots = [slot for bit, opened in WEAR_SLOTS.items() if wear & bit for slot in opened]
-    sets = {
-        "equips_to": slots + ["light"] * light,
-        "item_attributes": _core_names(extra & ~_RESTRICTIONS) + ["take"] * bool(wear & WearFlag.TAKE),
-        "item_restrictions": _core_names(extra & _RESTRICTIONS) + ["no_sac"] * bool(wear & WearFlag.NO_SAC),
-        "weapon_attributes": _core_names(weapon),
-    }
-    return {ITEM_KEY: {key: {"__type__/set": names} for key, names in sets.items()}}
-
-
-def item_from_saved(data: dict[str, Any]) -> ItemFlags:
-    """The flags of the four name sets, before or after json.load's object
-    hook decodes them. A name no core flag has is dropped."""
-    found: set[str] = set()
-    for key in ("equips_to", "item_attributes", "item_restrictions"):
-        found |= _saved_set(data[ITEM_KEY][key])
-    weapon = _saved_set(data[ITEM_KEY]["weapon_attributes"])
-    # Old resets stored "inventory" under another name.
-    if "shop_inventory" in found:
-        found.add("inventory")
-    wear = WearFlag(0)
-    for bit, opened in WEAR_SLOTS.items():
-        if found & set(opened):
-            wear |= bit
-    if "take" in found:
-        wear |= WearFlag.TAKE
-    if "no_sac" in found:
-        wear |= WearFlag.NO_SAC
-    return ItemFlags(_named(ExtraFlag, found), wear, _named(WeaponFlag, weapon))
-
-
-def _saved_set(value: Any) -> set[str]:  # noqa: ANN401 a set, or the JSON object that stands for one
-    return set(value["__type__/set"] if isinstance(value, dict) else value)
-
-
-def _named[F: enum.IntFlag](family: type[F], found: set[str]) -> F:
-    value = family(0)
-    for name, member in _CORE[family].items():
-        if name in found:
-            value |= member
-    return value

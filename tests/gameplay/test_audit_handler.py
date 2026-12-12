@@ -431,48 +431,6 @@ def test_an_enchanted_weapon_applies_its_bonuses_once(monkeypatch, discord, boot
         _gone(broom, pc)
 
 
-def test_a_legacy_saved_object_drops_its_copied_index_affects(monkeypatch, tmp_path, discord, booted_world):
-    """A pfile or world save written before this fix holds each index
-    affect as a type -1 copy in an unenchanted object's own list. Stock
-    reads the index live, so the copies would count twice; loading drops
-    them. An enchanted object keeps its list: stock's affect_enchant made
-    those copies its own (type 0), and acid etching sets type -1 on one."""
-    import json
-    from rom24 import handler_item, settings
-
-    monkeypatch.setattr(settings, "INSTANCE_DIR", str(tmp_path))
-    pc = make_pc(name="Legacyring", room_vnum=ROOM, level=10)
-    room = _room(ROOM)
-    ring = spawn_item(ICE_RING, room)
-    etched = spawn_item(ICE_RING, room)
-    try:
-        for item in (ring, etched):
-            for paf in instance.item_templates[ICE_RING].affected:
-                item.affected.append(handler_game.AFFECT_DATA(**paf.__dict__))
-        etched.enchanted = True
-        own = handler_game.AFFECT_DATA(**_af(type="bless", location=merc.APPLY_HITROLL, modifier=1).__dict__)
-        ring.affected.append(own)
-        ids = []
-        for item in (ring, etched):
-            ids.append(item.instance_id)
-            (tmp_path / ("%d-item.json" % item.instance_id)).write_text(
-                json.dumps(item, default=instance.to_json, indent=4, sort_keys=True)
-            )
-            item.extract()
-        ring = handler_item.Items.load(instance_id=ids[0])
-        etched = handler_item.Items.load(instance_id=ids[1])
-        assert [paf.type for paf in ring.affected] == ["bless"]
-        assert [paf.type for paf in etched.affected] == [-1, -1]
-        room.get(ring)
-        pc.put(ring)
-        hit = pc.max_hit
-        pc.equip(ring, to_loc="left_finger")
-        assert pc.max_hit == hit + 4
-        assert discord.drain() == []
-    finally:
-        _gone(ring, etched, pc)
-
-
 def test_wearing_a_spell_affect_object_gives_and_takes_the_spell(discord, booted_world):
     """handler.c equip_char 1608-1612: an object affect at
     APPLY_SPELL_AFFECT goes on the wearer through affect_to_char; and
@@ -1573,34 +1531,6 @@ def test_create_object_copies_spell_affect_index_affects(monkeypatch, discord, b
         assert discord.drain() == []
     finally:
         _gone(ring, pc)
-
-
-def test_a_legacy_saved_object_keeps_its_spell_affect_copy(monkeypatch, tmp_path, discord, booted_world):
-    """The legacy load filter drops an unenchanted object's type -1 index
-    copies, but an APPLY_SPELL_AFFECT one is stock's own copy (db.c
-    create_object 1956-1958), so it stays."""
-    import json
-    from rom24 import handler_item, settings
-
-    monkeypatch.setattr(settings, "INSTANCE_DIR", str(tmp_path))
-    hit = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type=-1, level=10, duration=-1,
-        location=merc.APPLY_HIT, modifier=4, bitvector=0,
-    )
-    monkeypatch.setattr(instance.item_templates[ICE_RING], "affected", [_spell_index_affect(), hit])
-    room = _room(ROOM)
-    ring = spawn_item(ICE_RING, room)
-    try:
-        ring.affected[:] = [_spell_index_affect(), handler_game.AFFECT_DATA(**hit.__dict__)]
-        ring_id = ring.instance_id
-        (tmp_path / ("%d-item.json" % ring_id)).write_text(
-            json.dumps(ring, default=instance.to_json, indent=4, sort_keys=True)
-        )
-        ring.extract()
-        ring = handler_item.Items.load(instance_id=ring_id)
-        assert [(paf.type, paf.location) for paf in ring.affected] == [(-1, merc.APPLY_SPELL_AFFECT)]
-    finally:
-        _gone(ring)
 
 
 def test_clone_object_adds_the_parents_affects_to_the_new_objects(monkeypatch, discord, booted_world):

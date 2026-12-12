@@ -36,7 +36,7 @@ def write_text(path: str, text: str) -> None:
         os.makedirs(directory, exist_ok=True)
     tmp_path = path + ".tmp"
     try:
-        with open(tmp_path, "w") as fp:
+        with open(tmp_path, "w", encoding="utf-8") as fp:
             fp.write(text)
         try:
             old_mode = stat.S_IMODE(os.stat(path).st_mode)
