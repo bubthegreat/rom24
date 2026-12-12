@@ -610,7 +610,7 @@ def char_update() -> None:
                     # */
 
             if state_checks.is_affected(ch, "plague") and ch:
-                if ch.in_room is None:
+                if ch.in_room is None or ch.race.shrugs_off(ch, "plague", tick=True):
                     continue
 
                 handler_game.act(
@@ -660,7 +660,7 @@ def char_update() -> None:
                 ch.is_affected(AffectFlag.POISON) and ch and not ch.is_affected(AffectFlag.SLOW)
             ):
                 poison = state_checks.affect_find(ch.affected, "poison")
-                if poison:
+                if poison and not ch.race.shrugs_off(ch, "poison", tick=True):
                     handler_game.act(
                         "$n shivers and suffers.", ch, None, None, merc.TO_ROOM
                     )

@@ -19,6 +19,7 @@ from rom24 import fight
 from rom24 import game_utils
 from rom24 import immortal
 from rom24 import environment
+from rom24 import prog_triggers
 from rom24.flags import (
     ActFlag,
     AffectFlag,
@@ -1299,6 +1300,7 @@ class Living(
         self.apply_affect(item)
         if item.item_type == merc.ITEM_LIGHT and item.value[2] != 0 and self.in_room:
             self.in_room.available_light += 1
+        prog_triggers.fire_object("wear", item, self)
 
     def can_equip(self, item: Items, loc: str) -> bool:
         # if item.environment:
@@ -1582,7 +1584,7 @@ class Living(
             and self.in_room.available_light > 0
         ):
             self.in_room.available_light -= 1
-        return
+        prog_triggers.fire_object("remove", item, self)
 
     def verbose_wear_strings(self, item: Items, slot: str) -> None:
         """

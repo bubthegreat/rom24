@@ -34,7 +34,7 @@ def spell_blindness(ctx: api.SpellCtx) -> None:
     target = ctx.target_type
     if victim.is_affected(AffectFlag.BLIND) or handler_magic.saves_spell(
         level, victim, merc.DAM_OTHER
-    ):
+    ) or victim.race.shrugs_off(victim, sn):
         return
 
     af = handler_game.AFFECT_DATA()

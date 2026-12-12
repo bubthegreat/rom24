@@ -21,6 +21,7 @@ from rom24 import settings
 from rom24 import instance
 from rom24 import boundary
 from rom24 import hooks
+from rom24 import prog_triggers
 from rom24.miniboa import terminal
 from rom24.flags import (
     ActFlag,
@@ -85,7 +86,12 @@ def violence_update() -> None:
                     stop_fighting(ch, False)
                 if not ch.fighting:
                     continue
+                for number in ch.inventory[:]:
+                    if number in instance.items:
+                        prog_triggers.fire_object("fight", instance.items[number], ch)
                 victim = ch.fighting
+                if not victim:
+                    continue
                 #
                 # * Fun for the whole family!
                 # */
@@ -726,6 +732,10 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
 
     # Payoff for killing things.
     if victim.position == POS_DEAD:
+        for number in victim.inventory[:]:
+            if number in instance.items and prog_triggers.fire_object("death", instance.items[number], victim):
+                victim.position = POS_STANDING
+                return True
         group_gain(ch, victim)
 
         if not victim.is_npc():
@@ -751,8 +761,6 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
         if victim.is_npc():
             handler_game.wiznet(log_buf, None, None, WizFlag.MOBDEATHS, 0, 0)
             # Fire the victim's death prog before it is removed from the world.
-            from rom24 import prog_triggers
-
             prog_triggers.fire_death(cast("Npc", victim), ch, victim.in_room)  # Npc: is_npc() above (see Living.is_npc)
         else:
             handler_game.wiznet(log_buf, None, None, WizFlag.DEATHS, 0, 0)

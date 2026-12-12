@@ -42,6 +42,13 @@ class Race(Row):
     form: Annotated[FormFlag, flags.Names(FormFlag)]
     parts: Annotated[PartFlag, flags.Names(PartFlag)]
 
+    def shrugs_off(self, ch: Living, skill: str, tick: bool = False) -> bool:
+        """Does a poison, plague or blindness ("poison", ...) do nothing to one
+        of this race? Asked when a spell of it is about to take hold, and
+        (``tick``) each time it would hurt. The race tells those who should
+        know."""
+        return False
+
 
 class PcRace(Race):
     """A race a player may pick (stock's pc_race_table)."""

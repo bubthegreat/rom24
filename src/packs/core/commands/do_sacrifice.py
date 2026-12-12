@@ -12,6 +12,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
+from rom24 import prog_triggers
 from rom24.flags import PlrFlag, WearFlag, WizFlag
 
 if TYPE_CHECKING:
@@ -74,6 +75,8 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
         if members > 1 and silver > 1:
             ch.do_split("%d" % silver)
     handler_game.act("$n sacrifices $p to Mota.", ch, item, None, merc.TO_ROOM)
+    if prog_triggers.fire_object("sacrifice", item, ch):
+        return
     handler_game.wiznet(
         "$N sends up $p as a burnt offering.", ch, item, WizFlag.SACCING, 0, 0
     )

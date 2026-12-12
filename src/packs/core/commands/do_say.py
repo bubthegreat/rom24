@@ -29,3 +29,7 @@ def do_say(ctx: api.CommandCtx) -> None:
             vch = ctx.engine.instance.characters.get(vch_id)
             if vch is not None and vch is not ctx.ch and vch.is_npc():
                 ctx.engine.prog_triggers.fire_speech(cast("Npc", vch), ctx.ch, ctx.arg, room)  # Npc: is_npc() above (see Living.is_npc)
+        for number in (*ctx.ch.inventory, *room.items):
+            item = ctx.engine.instance.items.get(number)
+            if item is not None:
+                ctx.engine.prog_triggers.fire_object("speech", item, ctx.ch, ctx.arg)

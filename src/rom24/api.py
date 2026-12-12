@@ -108,6 +108,9 @@ from rom24.flags import (  # noqa: E402 after the merc loop above
 # The bases of a race and of a class: a pack's subclass says how it plays.
 from rom24.const import Guild as Guild, PcRace as PcRace, Race as Race  # noqa: E402 as above
 
+# missing(who, lines): tell the load report what a pack names and nothing has.
+from rom24.loading import missing as missing  # noqa: E402 as above
+
 # What a pack may listen to or decide: @api.hook(api.hooks.character_died).
 from rom24 import hooks as hooks  # noqa: E402 as above
 from rom24.hooks import hook as hook  # noqa: E402 as above
@@ -116,10 +119,15 @@ from rom24.hooks import hook as hook  # noqa: E402 as above
 from rom24.prog_triggers import (  # noqa: E402 as above
     on_death as on_death,
     on_entry as on_entry,
+    on_fight as on_fight,
+    on_get as on_get,
     on_give as on_give,
     on_greet as on_greet,
     on_random as on_random,
+    on_remove as on_remove,
+    on_sacrifice as on_sacrifice,
     on_speech as on_speech,
+    on_wear as on_wear,
 )
 
 # A pack's own data on a player, an area, a room, a mob or an object.

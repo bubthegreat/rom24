@@ -88,6 +88,8 @@ def spell_poison(ctx: api.SpellCtx) -> None:
         handler_game.act("You can't poison $p.", ch, obj, None, merc.TO_CHAR)
         return
 
+    if cast("Living", victim).race.shrugs_off(cast("Living", victim), sn):  # Living: the TARGET_ITEM branch above returned
+        return
     if handler_magic.saves_spell(level, cast("Living", victim), merc.DAM_POISON):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
         handler_game.act(
             "$n turns slightly green, but it passes.", cast("Living", victim), None, None, merc.TO_ROOM  # Living: as above

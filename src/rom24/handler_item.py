@@ -20,6 +20,7 @@ from rom24 import environment
 from rom24 import handler_game
 from rom24 import object_creator
 from rom24 import merc
+from rom24 import prog_triggers
 from rom24.miniboa import terminal
 from rom24 import state_checks
 from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WeaponFlag, WearFlag
@@ -732,6 +733,7 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
         item.extract()
     else:
         ch.put(item)
+        prog_triggers.fire_object("get", item, ch)
     return
 
 
