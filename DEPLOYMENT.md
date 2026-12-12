@@ -403,7 +403,7 @@ kubectl logs -n pyrom-dev deployment/pyrom-deployment -f
 | Dev Port             | 8987                   | 1339                   |
 | Storage Volumes      | 3 (player/sys/data)    | 3 (player/world/system)|
 | Health Check         | TCP + HTTP             | TCP                    |
-| Special Features     | GDB debugging          | Python hot-reload      |
+| Special Features     | GDB debugging          | Tilt live reload (dev) |
 
 ## Next Steps
 

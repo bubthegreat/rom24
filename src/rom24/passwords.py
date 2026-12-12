@@ -20,12 +20,15 @@ _SCHEME = "scrypt"
 _N, _R, _P = 2**14, 8, 1
 _SALT_BYTES = 16
 _KEY_BYTES = 32
+# hashlib.scrypt stops at 32 MiB by default, which n=2**15 passes. This
+# leaves room to raise the settings, and still bounds a damaged hash.
+_MAX_MEMORY = 256 * 1024 * 1024
 _SETTINGS = "%s$%d$%d$%d$" % (_SCHEME, _N, _R, _P)
 _SHA512 = re.compile(r"[0-9a-f]{128}")
 
 
 def _key(text: str, salt: bytes, n: int, r: int, p: int) -> bytes:
-    return hashlib.scrypt(text.encode("utf8"), salt=salt, n=n, r=r, p=p, dklen=_KEY_BYTES)
+    return hashlib.scrypt(text.encode("utf8"), salt=salt, n=n, r=r, p=p, dklen=_KEY_BYTES, maxmem=_MAX_MEMORY)
 
 
 def hash_password(text: str) -> str:
@@ -37,8 +40,8 @@ def hash_password(text: str) -> str:
 
 def verify(text: str, stored: str | None) -> bool:
     """Whether the password text is the one stored. A missing, damaged or
-    unknown hash matches nothing."""
-    if not stored:
+    unknown hash matches nothing (a hand-edited pfile can hold a number)."""
+    if not isinstance(stored, str):
         return False
     if _SHA512.fullmatch(stored):
         return hmac.compare_digest(hashlib.sha512(text.encode("utf8")).hexdigest(), stored)
@@ -55,7 +58,7 @@ def verify(text: str, stored: str | None) -> bool:
 
 def needs_upgrade(stored: str | None) -> bool:
     """Whether a hash is of an older kind than hash_password makes."""
-    if not stored:
+    if not isinstance(stored, str):
         return False
     if _SHA512.fullmatch(stored):
         return True

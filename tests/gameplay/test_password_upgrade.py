@@ -131,7 +131,35 @@ def test_a_password_changed_during_the_authenticator_step_is_kept(connect):
     assert pc.pwd == changed
 
 
-@pytest.mark.parametrize("stored", ["", "scrypt$16384$8$1$!!$!!", "plain"])
+def test_a_password_saved_during_the_authenticator_step_is_kept(connect):
+    """As above, but the character left the game, so the pfile has the change."""
+    factor = auth.TwoFactorAuth(auth.random_base32_token())
+    _saved("Twogone", _sha512("secret1"), auth=factor)
+    d = connect()
+    _type(d, "Twogone", "secret1")
+    assert d.is_connected(nanny.con_get_timecode)
+    changed = passwords.hash_password("another1")
+    _saved("Twogone", changed, auth=factor)
+    _type(d, str(factor.time_code(time.time())))
+    assert d.is_connected(nanny.con_read_motd)
+    assert d.character.pwd == changed
+
+
+@pytest.mark.parametrize("old", [True, False])
+def test_authenticator_on_and_off_check_the_password(booted_world, old):
+    pc = make_pc(name="Factored", room_vnum=3001)
+    pc.pwd = _sha512("secret1") if old else passwords.hash_password("secret1")
+    assert "Wrong password." in run(pc, "authenticator on secret2")
+    assert not pc.auth
+    assert "Authentication is now active!" in run(pc, "authenticator on secret1")
+    code = pc.auth.time_code(time.time())
+    assert "Wrong password." in run(pc, "authenticator off secret2 %s" % code)
+    assert pc.auth
+    assert "Authentication is now disabled." in run(pc, "authenticator off secret1 %s" % code)
+    assert not pc.auth
+
+
+@pytest.mark.parametrize("stored", ["", "scrypt$16384$8$1$!!$!!", "plain", 123])
 def test_a_damaged_stored_password_is_a_wrong_password(connect, stored):
     _saved("Damaged", stored)
     d = connect()
