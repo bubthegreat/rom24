@@ -38,7 +38,8 @@ if TYPE_CHECKING:
     from rom24.handler_item import Items
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
-os.environ.setdefault("ROM24_LOGGING_LEVEL", "WARNING")  # the notes are what to read
+if __name__ == "__main__":
+    os.environ.setdefault("ROM24_LOGGING_LEVEL", "WARNING")  # the notes are what to read
 
 from rom24 import game_utils, instance, merc, object_creator, packs, player_files  # noqa: E402
 from rom24 import flags as F  # noqa: E402

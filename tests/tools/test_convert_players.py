@@ -143,7 +143,7 @@ def test_the_command(tmp_path):
     assert _tree(old) == before
     command = [sys.executable, convert_players.__file__, old, new]
     ran = subprocess.run(command, capture_output=True, text=True)
-    assert (ran.returncode, ran.stdout.splitlines()[-1]) == (0, "1 characters converted, 0 not."), ran.stderr
+    assert (ran.returncode, ran.stdout) == (0, "1 characters converted, 0 not.\n"), ran.stderr
     assert sorted(p.name for p in (tmp_path / "new" / "f" / "Fixture").iterdir()) == [
         "inventory", "login.json", "player.json",
     ]
