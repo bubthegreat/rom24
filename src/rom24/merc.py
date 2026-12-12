@@ -133,7 +133,7 @@ DAM_SOUND = 19
 PAGELEN = 22
 
 # Pc Tracking
-max_on = 0
+max_on: int = 0
 
 # Where definitions
 TO_AFFECTS = 0

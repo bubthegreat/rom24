@@ -144,10 +144,6 @@ def _object(row: area_files.ObjectRow, area: str) -> Items:
     )
 
 
-def unload_code(owner: str) -> None:
-    registry.change([], gone=[source for source in registry.sources() if source.startswith(owner + "/")])
-
-
 @dataclass
 class AreaRows:
     """An area folder's files, read and checked."""
@@ -163,6 +159,7 @@ class AreaRows:
 
 
 loaded: dict[str, str] = {}  # the owner of each area in the game to its name
+roots: list[str] = []  # what the owners start with, for each pack with areas in the game
 
 
 def read_area(folder: str, owner: str) -> AreaRows:
@@ -205,6 +202,8 @@ def _check_vnums(found: AreaRows) -> None:
             elif row.vnum in seen:
                 told.append("%s.json: vnum %d twice" % (file, row.vnum))
             seen.add(row.vnum)
+    mobs = {row.vnum for row in found.mobs}
+    told += ["shops.json: keeper %d is no mob of this area" % shop.keeper for shop in found.shops if shop.keeper not in mobs]
     if told:
         raise area_files.AreaFileError("bad area %s: %s" % (found.folder, "\n".join(told)))
 
@@ -257,10 +256,7 @@ def make_area(found: AreaRows) -> Area:
     live.reset_list = [world_classes.Reset(area=name, **dict(reset)) for reset in found.resets]
     for shop_row in found.shops:
         shop = world_classes.Shop(**shop_row.model_dump(exclude={"buy_type"}), buy_type=dict(enumerate(shop_row.buy_type)))
-        instance.shop_templates[shop_row.keeper] = shop
-        keeper = instance.npc_templates.get(shop_row.keeper)
-        if keeper is not None:
-            keeper.pShop = shop
+        instance.npc_templates[shop_row.keeper].pShop = shop
     return live
 
 
@@ -281,7 +277,7 @@ def load_area(folder: str, owner: str | None = None) -> Area:
     try:
         found = read_area(folder, owner)
     except area_files.AreaFileError:
-        unload_code(owner)
+        registry.change([], gone=registry.files_of(owner))
         raise
     return make_area(found)
 
@@ -315,8 +311,9 @@ def load_areas_json() -> None:
     """Load every area of the packs that are on. One that is wrong is left out
     and reported; the world has a hole there."""
     for owner in loaded:
-        unload_code(owner)  # an area that is gone must leave nothing
+        registry.change([], gone=registry.files_of(owner))  # an area that is gone must leave nothing
     loaded.clear()
+    roots[:] = area_roots().values()
     for folder, owner in area_folders().items():
         try:
             load_area(folder, owner)

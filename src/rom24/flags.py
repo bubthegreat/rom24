@@ -22,7 +22,14 @@ import functools
 import operator
 import re
 
+from typing import TYPE_CHECKING
+
 from pydantic_core import core_schema
+
+from rom24 import registry
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 class FlagError(ValueError):
@@ -463,6 +470,22 @@ _unsettable: dict[type[enum.IntFlag], enum.IntFlag] = {
         CommFlag.NOEMOTE | CommFlag.NOSHOUT | CommFlag.NOTELL | CommFlag.NOCHANNELS | CommFlag.SNOOP_PROOF
     ),
 }
+
+
+def _note() -> Callable[[], None]:
+    """For registry.change: a file that fails must leave no flag behind."""
+    held, unsettable = {family: dict(known) for family, known in _names.items()}, dict(_unsettable)
+
+    def bring_back() -> None:
+        _names.clear()
+        _names.update(held)
+        _unsettable.clear()
+        _unsettable.update(unsettable)
+
+    return bring_back
+
+
+registry.notes.append(_note)
 
 
 def names[F: enum.IntFlag](family: type[F]) -> dict[str, F]:

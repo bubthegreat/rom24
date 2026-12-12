@@ -61,19 +61,8 @@ def test_a_bad_file_is_fatal(tmp_path, monkeypatch):
     assert table == {}
 
 
-# A live tableload (an immortal's listener is given) reads and checks every
-# file first, then swaps the tables in. Any error keeps the old tables. The
-# old code cleared every table first, so a bad file or a key conflict left a
-# live game with empty tables. tableload is a port tool the owner kept
-# (owner rulings 2026-10-12, "Port extras kept"); no stock code to cite.
-
-
-class _Listener:
-    def __init__(self):
-        self.lines = []
-
-    def send(self, text):
-        self.lines.append(text)
+# Every file is read and checked before the first table changes. Any error
+# keeps the old tables: in a live game (rom24.reload) they are in use.
 
 
 def _two_tokens(monkeypatch):
@@ -96,15 +85,13 @@ def test_live_reload_with_a_bad_file_keeps_every_old_table(tmp_path, monkeypatch
     a = str(tmp_path / "a")
     _write_named(a, "first_table", json.dumps({"new_a": {"name": "new_a"}}))
     _write_named(a, "second_table", "{ broken json")
-    listener = _Listener()
 
-    rt.read_tables(listener, locs=[a])
+    with pytest.raises(ValueError) as caught:
+        rt.read_tables(locs=[a])
 
     assert first == {"old_a": {"name": "old_a"}}
     assert second == {"old_b": {"name": "old_b"}}
-    assert len(listener.lines) == 1
-    assert listener.lines[0].startswith("Tables not reloaded; the old tables are kept: ")
-    assert os.path.join(a, "second_table.json") in listener.lines[0]
+    assert os.path.join(a, "second_table.json") in str(caught.value)
 
 
 def test_live_reload_with_a_key_conflict_keeps_every_old_table(tmp_path, monkeypatch):
@@ -113,14 +100,12 @@ def test_live_reload_with_a_key_conflict_keeps_every_old_table(tmp_path, monkeyp
     _write_named(a, "first_table", json.dumps({"new_a": {"name": "new_a"}}))
     _write_named(a, "second_table", json.dumps({"elf": {"name": "elf"}}))
     _write_named(b, "second_table", json.dumps({"elf": {"name": "elf2"}}))
-    listener = _Listener()
 
-    rt.read_tables(listener, locs=[a, b])  # must not raise
+    with pytest.raises(ValueError, match="key 'elf' defined by both"):
+        rt.read_tables(locs=[a, b])
 
     assert first == {"old_a": {"name": "old_a"}}
     assert second == {"old_b": {"name": "old_b"}}
-    assert len(listener.lines) == 1
-    assert "key 'elf' defined by both" in listener.lines[0]
 
 
 def test_live_reload_with_good_files_swaps_the_tables_in(tmp_path, monkeypatch):
@@ -129,11 +114,9 @@ def test_live_reload_with_good_files_swaps_the_tables_in(tmp_path, monkeypatch):
     _write_named(a, "first_table", json.dumps({"new_a": {"name": "new_a"}}))
     _write_named(a, "second_table", json.dumps({"elf": {"name": "elf"}}))
     _write_named(b, "second_table", json.dumps({"elf": {"name": "elf2", "__override__": True}, "gnome": {}}))
-    listener = _Listener()
 
-    rt.read_tables(listener, locs=[a, b])
+    rt.read_tables(locs=[a, b])
 
     assert first == {"new_a": {"name": "new_a"}}
     assert second == {"elf": {"name": "elf2"}, "gnome": {}}
     assert list(second) == ["elf", "gnome"]
-    assert listener.lines == ["Tables cleared. Rebuilding...\n"]

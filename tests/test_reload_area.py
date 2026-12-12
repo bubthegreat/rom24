@@ -114,7 +114,7 @@ def test_rooms_come_and_go(area):
     area.rooms.append(new)
     area.row("rooms", STAIRS)["exits"]["north"] = {"to": 7950}
     area.save()
-    reload.reload("redferne_s")
+    assert reload.reload("redferne_s").endswith(", shop 0; 1 objects went with the rooms that are gone")
     assert len(instance.rooms) == count
     assert BALCONY not in instance.room_templates and BALCONY not in instance.instances_by_room
     assert gone.instance_id not in instance.global_instances and litter.instance_id not in instance.items
@@ -160,14 +160,13 @@ def test_resets_and_shops_are_the_new_ones(area):
     area.save()
     coins = instance.item_templates[COINS].reset_num
     reload.reload("redferne_s")
-    assert instance.npc_templates[KNIGHT].pShop is instance.shop_templates[KNIGHT]
     assert instance.npc_templates[KNIGHT].pShop.profit_buy == 120
     assert not any(reset.command == "O" for reset in _live(HALL).in_area.reset_list)
     assert (coins, instance.item_templates[COINS].reset_num) == (1, 0)
     area.files["shops"] = []
     area.save()
     reload.reload("redferne_s")
-    assert KNIGHT not in instance.shop_templates and instance.npc_templates[KNIGHT].pShop is None
+    assert instance.npc_templates[KNIGHT].pShop is None
 
 
 @pytest.mark.parametrize(
@@ -175,10 +174,14 @@ def test_resets_and_shops_are_the_new_ones(area):
     [
         ("area.area.update(name='Redfern')", "the area's name was \"Redferne's\" and is 'Redfern'; that takes a restart"),
         ("area.row('rooms', 7914).update(vnum=3001)", "rooms.json: vnum 3001 is in area 'Midgaard' already"),
-        ("area.drop('rooms', 7902)", "someone is in room 7902, which is gone"),
+        ("area.drop('rooms', 7902)", "Areastays is in room 7902, which is gone"),
         ("area.drop('mobiles', 7900)", "mob 7900 is gone, and the game has 1 of it"),
         ("area.drop('objects', 7910)", "object 7910 is gone, and the game has 1 of it"),
         ("area.row('rooms', 7902).update(sector='x')", "row 7902, field 'sector'"),
+        ("area.resets.append({'command': 'D', 'arg1': 7901, 'arg2': 9, 'arg3': 1})", "arg2 of a 'D' reset is 9, which is no door"),
+        ("area.resets.append({'command': 'R', 'arg1': 7901, 'arg2': 7, 'arg3': 0})", "arg2 of a 'R' reset is 7, which is no door"),
+        ("area.resets.append({'command': 'X', 'arg1': 7901, 'arg2': 1, 'arg3': 0})", "field 'command'"),
+        ("area.shops.append({'keeper': 3000, 'profit_buy': 1, 'profit_sell': 1, 'open_hour': 0, 'close_hour': 23})", "keeper 3000 is no mob of this area"),
     ],
 )
 def test_what_cannot_be_done_changes_nothing(area, change, why):
@@ -208,7 +211,7 @@ def test_a_room_an_idle_player_left_cannot_go(area):
     ch.was_in_room = _live(BALCONY)
     area.drop("rooms", BALCONY)
     area.save()
-    with pytest.raises(ReloadError, match="someone is in room 7912"):
+    with pytest.raises(ReloadError, match="Areaidle is in room 7912"):
         reload.reload("redferne_s")
     ch.extract(True)
 
@@ -233,6 +236,66 @@ def test_an_areas_code_is_new_too(area):
         assert text in run(ch, "west")
         run(ch, "east")
     ch.extract(True)
+
+
+def test_an_areas_code_file_may_go_or_get_another_name(area):
+    heard = "from rom24 import api\n@api.on_entry(room=7902)\ndef enter(ctx):\n    pass\n"
+    (area.path / "a.py").write_text(heard)
+    reload.reload("redferne_s")
+    (area.path / "a.py").rename(area.path / "b.py")
+    reload.reload("redferne_s")
+    assert registry.files_of("areas/redferne_s") == ["areas/redferne_s/b.py"]
+    (area.path / "b.py").unlink()
+    reload.reload("redferne_s")
+    assert registry.files_of("areas/redferne_s") == []
+
+
+def test_a_live_keeper_opens_its_shop(area):
+    """Stock reads the index's pShop (fight.c is_safe); a mob in the game has
+    the port's own reference to it."""
+    db.reset_area(_live(HALL).in_area)
+    knight = instance.npcs[instance.instances_by_npc[KNIGHT][0]]
+    assert knight.pShop is None
+    area.files["shops"] = [{"keeper": KNIGHT, "buy_type": [5], "profit_buy": 1, "profit_sell": 1, "open_hour": 0, "close_hour": 23}]
+    area.save()
+    reload.reload("redferne_s")
+    assert knight.pShop is instance.npc_templates[KNIGHT].pShop is not None
+
+
+def test_a_room_that_gets_an_exit_lets_mobs_in(area):
+    """db.c fix_exits: a room with no exit gets ROOM_NO_MOB."""
+    exits = area.row("rooms", LIBRARY)["exits"]
+    area.row("rooms", LIBRARY).update(exits={}, room_flags=[])
+    area.save()
+    reload.reload("redferne_s")
+    assert _live(LIBRARY).room_flags & RoomFlag.NO_MOB
+    area.row("rooms", LIBRARY)["exits"] = exits
+    area.save()
+    reload.reload("redferne_s")
+    assert not _live(LIBRARY).room_flags & RoomFlag.NO_MOB
+    # A neighbour that the flag went to because of this area loses it too.
+    _live(LIBRARY).room_flags |= RoomFlag.NO_MOB
+    instance.room_templates[LIBRARY].room_flags |= RoomFlag.NO_MOB
+    db._closed_rooms.add(LIBRARY)
+    db.flag_closed_rooms()
+    assert not _live(LIBRARY).room_flags & RoomFlag.NO_MOB
+
+
+def test_one_wrong_area_does_not_stop_the_others_resets(booted_world, monkeypatch, discord):
+    from rom24.world_classes import Reset
+
+    areas = list(instance.areas.values())
+    first, last = areas[0], areas[-1]
+    monkeypatch.setattr(first, "reset_list", [Reset(command="D", arg1=HALL, arg2=9, arg3=1)])
+    monkeypatch.setattr(last, "reset_list", [])
+    for area in areas:
+        monkeypatch.setattr(area, "age", 0)
+    for area in (first, last):
+        monkeypatch.setattr(area, "age", 31)
+    db.area_update()
+    assert last.age < 31
+    (post,) = discord.drain()
+    assert "subsystem=area_update %s" % first.name in post
 
 
 def test_an_area_that_was_not_there_comes_in(area):

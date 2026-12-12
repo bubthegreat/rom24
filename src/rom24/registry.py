@@ -112,6 +112,9 @@ class Kind[K: Hashable, V]:
                 self._changed(key, thing)
 
     def _order(self, keys: list[K]) -> None:
+        """Leave only these keys, in this order."""
+        for key in [key for key in self.table if key not in keys]:
+            del self.table[key]
         for key in keys:
             self.table[key] = self.table.pop(key)
 
@@ -123,6 +126,9 @@ type _Layers = dict[tuple[Kind[Any, Any], Hashable], list[Layer[Any]]]
 _kinds: list[Kind[Any, Any]] = []
 _batch: _Batch | None = None  # what the file being loaded has registered
 _loading = ENGINE
+# Functions that note a state the files change on their own (the flags), and
+# return the function that brings it back.
+notes: list[Callable[[], Callable[[], None]]] = []
 
 
 def loading() -> str:
@@ -146,6 +152,7 @@ def change(files: Iterable[tuple[str, str]], gone: Iterable[str] = ()) -> Callab
     function that undoes the change, for a caller whose own next step fails."""
     modules = {_module_name(source): sys.modules.get(_module_name(source)) for source in gone}
     batches: dict[str, _Batch] = {}
+    back = [note() for note in notes]
     try:
         for path, source in files:
             modules.setdefault(_module_name(source), sys.modules.get(_module_name(source)))
@@ -153,6 +160,8 @@ def change(files: Iterable[tuple[str, str]], gone: Iterable[str] = ()) -> Callab
         new = _plan(batches, {*batches, *gone})
     except BaseException:
         _put_back(modules)
+        for bring_back in back:
+            bring_back()
         raise
     old: _Layers = {(kind, key): list(kind.layers(key)) for kind, key in new}
     orders = {kind: list(kind.table) for kind, _key in new}
@@ -164,6 +173,8 @@ def change(files: Iterable[tuple[str, str]], gone: Iterable[str] = ()) -> Callab
 
     def undo() -> None:
         _put_back(modules)
+        for bring_back in back:
+            bring_back()
         for (kind, key), layers in old.items():
             kind._put(key, layers)
         for kind, order in orders.items():
@@ -253,6 +264,14 @@ def overrides() -> list[str]:
         for kind in _kinds
         for key, layers in kind._layers.items()
         if len(layers) > 1
+    ]
+
+
+def files_of(owner: str) -> list[str]:
+    """The sources of a pack ("core"), without those of its areas, or of an
+    area ("areas/midgaard", "kbk/areas/limbo")."""
+    return [
+        source for source in sources() if source.startswith(owner + "/") and not source.startswith(owner + "/areas/")
     ]
 
 

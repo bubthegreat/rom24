@@ -61,7 +61,6 @@ area_templates: dict[str, Area] = {}
 item_templates: dict[int, Items] = {}
 room_templates: dict[int, Room] = {}
 npc_templates: dict[int, Npc] = {}
-shop_templates: dict[int, Shop] = {}  # by the keeper's vnum
 
 global_instances: dict[
     int, GameObject

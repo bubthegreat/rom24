@@ -2,7 +2,6 @@
 import json
 import os
 import shutil
-import sys
 
 import pytest
 
@@ -40,6 +39,7 @@ def pack(booted_world, tmp_path, monkeypatch):
     (tmp_path / "core").symlink_to(os.path.join(settings.PACKS_DIR, "core"))
     monkeypatch.setattr(settings, "PACKS_DIR", str(tmp_path))
     monkeypatch.setattr(settings, "PACKS", ["zzpack"])
+    monkeypatch.setattr(packs, "running", ["core", "zzpack"])
     monkeypatch.setattr(loading, "report", loading.Report())
     folder = tmp_path / "zzpack"
     (folder / "code").mkdir(parents=True)
@@ -190,6 +190,74 @@ def test_a_flag_keeps_its_bit(pack, monkeypatch):
     reload.reload("zzpack")  # the same flag again
     pack({"code/flag.py": flag % 42})
     with pytest.raises(ReloadError, match="zzmark"):
+        reload.reload("zzpack")
+
+
+def test_a_flag_of_a_file_that_failed_is_gone(pack):
+    from rom24 import flags
+
+    flag = "from rom24 import api\nMARK = api.flag(api.PlrFlag, 'zzmark', 1 << %d)\n%s\n"
+    pack({"code/flag.py": flag % (41, "1 / 0")})
+    with pytest.raises(ReloadError):
+        reload.reload("zzpack")
+    assert "zzmark" not in flags.names(flags.PlrFlag)
+    pack({"code/flag.py": flag % (42, "")})
+    reload.reload("zzpack")
+    assert flags.names(flags.PlrFlag)["zzmark"] == 1 << 42
+
+
+def test_spells_that_a_pack_hid_stay_hidden(pack, tmp_path, discord):
+    """The old version stays: also when the reload that fails is core's."""
+    path = tmp_path / "zzpack" / "pack.json"
+    manifest = json.loads(path.read_text())
+    path.write_text(json.dumps({**manifest, "replaces": ["skills"]}))
+    pack({"skill_order.json": ["sword", "armor"]})
+    reload.reload("zzpack")
+    assert list(const.skill_table) == ["sword", "armor"]
+    pack({"race_table.json": {"elf": {}}})
+    with pytest.raises(ReloadError, match="key 'elf' defined by both"):
+        reload.reload("core")
+    assert list(const.skill_table) == ["sword", "armor"]
+    pack({"race_table.json": {}})
+    reload.reload("core")
+    assert list(const.skill_table) == ["sword", "armor"]
+    path.write_text(json.dumps(manifest))
+    pack({"skill_order.json": None})
+
+
+@pytest.mark.parametrize("what, table, field", [("race", "race_table", "_race"), ("class", "guild_table", "_guild")])
+def test_a_class_or_a_race_in_use_cannot_go(pack, what, table, field):
+    row = getattr(const, table)["elf" if what == "race" else "mage"].model_dump(mode="json")
+    pack({table + ".json": {"zzkin": {**row, "name": "zzkin"}}})
+    reload.reload("zzpack")
+    ch = make_pc(name="Reloadkin")
+    setattr(ch, field, "zzkin")
+    pack({table + ".json": {}})
+    with pytest.raises(ReloadError, match="the %s 'zzkin' is gone, and Reloadkin has it" % what):
+        reload.reload("zzpack")
+    assert "zzkin" in getattr(const, table)
+    ch.extract(True)
+
+
+def test_other_packs_take_a_restart(pack, tmp_path, monkeypatch):
+    path = tmp_path / "zzpack" / "pack.json"
+    manifest = json.loads(path.read_text())
+    (tmp_path / "zzother").mkdir()
+    (tmp_path / "zzother" / "pack.json").write_text(json.dumps({"name": "zzother", "version": "1"}))
+    path.write_text(json.dumps({**manifest, "depends": ["core", "zzother"]}))
+    with pytest.raises(ReloadError, match="runs with the packs core, zzpack, and their files now ask for core, zzother, zzpack; that takes a restart"):
+        reload.reload("zzpack")
+    (tmp_path / "zzpack" / "areas").mkdir()
+    path.write_text(json.dumps({**manifest, "replaces": ["areas"]}))
+    with pytest.raises(ReloadError, match="their files now ask for other areas; that takes a restart"):
+        reload.reload("core")
+    path.write_text(json.dumps(manifest))
+    (tmp_path / "zzpack" / "areas").rmdir()
+
+
+def test_a_file_that_exits_does_not_end_the_game(pack):
+    pack({"code/a.py": "import sys\nsys.exit('bye')\n"})
+    with pytest.raises(ReloadError, match="SystemExit: bye"):
         reload.reload("zzpack")
 
 

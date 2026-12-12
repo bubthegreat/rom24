@@ -21,12 +21,15 @@ from rom24 import instance
 from rom24 import ban
 from rom24 import music
 from rom24 import notes
+from rom24 import boundary
 from rom24 import loading
 from rom24 import player_files
 from rom24 import stock_rng
 from rom24.flags import ActFlag, ExitFlag, ExtraFlag, RoomFlag, WizFlag
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
@@ -62,7 +65,7 @@ def boot_db() -> None:
     logger.info("    Loaded %d Npc Templates", handler_npc.Npc.template_count)
     logger.info("    Loaded %d Item Templates", handler_item.Items.template_count)
     logger.info("    Loaded %d Room Templates", handler_room.Room.template_count)
-    logger.info("    Loaded %d Shops", len(instance.shop_templates))
+    logger.info("    Loaded %d Shops", sum(1 for mob in instance.npc_templates.values() if mob.pShop))
     logger.info(
         "    Loaded %d Total Templates",
         (
@@ -213,13 +216,25 @@ def _leads_to(pexit: Exit | None) -> int | None:
     return vnum
 
 
-def flag_closed_rooms() -> None:
-    """A room with no exit to a real room gets ROOM_NO_MOB (fix_exits)."""
+_closed_rooms: set[int] = set()  # the rooms that have ROOM_NO_MOB from here alone
+
+
+def flag_closed_rooms(new: Iterable[int] = ()) -> None:
+    """A room with no exit to a real room gets ROOM_NO_MOB (fix_exits), and
+    loses it when a reload gives it one. ``new``: rooms whose flags are those
+    of the area files again."""
+    _closed_rooms.difference_update(new)
     for vnum, template in instance.room_templates.items():
-        if not any(_leads_to(pexit) for pexit in template.exit):
-            template.room_flags |= RoomFlag.NO_MOB
-            for room_id in instance.instances_by_room.get(vnum, ()):
-                instance.rooms[room_id].room_flags |= RoomFlag.NO_MOB
+        rooms = [template, *(instance.rooms[number] for number in instance.instances_by_room.get(vnum, ()))]
+        closed = not any(_leads_to(pexit) for pexit in template.exit)
+        if closed and not template.room_flags & RoomFlag.NO_MOB:
+            _closed_rooms.add(vnum)
+            for room in rooms:
+                room.room_flags |= RoomFlag.NO_MOB
+        elif not closed and vnum in _closed_rooms:
+            _closed_rooms.discard(vnum)
+            for room in rooms:
+                room.room_flags &= ~RoomFlag.NO_MOB
 
 
 def fix_exits() -> None:
@@ -253,28 +268,34 @@ def fix_exits() -> None:
 # * Repopulate areas periodically.
 def area_update() -> None:
     for area in instance.areas.values():
-        area.age += 1
-        if area.age < 3:
-            continue
-        #
-        # * Check age and reset.
-        # * Note: Mud School resets every 3 minutes (not 15).
-        # */
-        if (
-            not area.empty and (area.player_count == 0 or area.age >= 15)
-        ) or area.age >= 31:
-            reset_area(area)
-            handler_game.wiznet(
-                "%s has just been reset." % area.name, None, None, WizFlag.RESETS, 0, 0
-            )
+        # One area that is wrong must not keep the others from their resets.
+        with boundary.guard("area_update %s" % area.name):
+            _update_area(area)
 
-            area.age = game_utils.number_range(0, 3)
-            school_instance_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
-            school_instance = instance.rooms[school_instance_id]
-            if school_instance and school_instance.in_area is area:
-                area.age = 15 - 2
-            elif area.player_count == 0:
-                area.empty = True
+
+def _update_area(area: Area) -> None:
+    area.age += 1
+    if area.age < 3:
+        return
+    #
+    # * Check age and reset.
+    # * Note: Mud School resets every 3 minutes (not 15).
+    # */
+    if (
+        not area.empty and (area.player_count == 0 or area.age >= 15)
+    ) or area.age >= 31:
+        reset_area(area)
+        handler_game.wiznet(
+            "%s has just been reset." % area.name, None, None, WizFlag.RESETS, 0, 0
+        )
+
+        area.age = game_utils.number_range(0, 3)
+        school_instance_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
+        school_instance = instance.rooms[school_instance_id]
+        if school_instance and school_instance.in_area is area:
+            area.age = 15 - 2
+        elif area.player_count == 0:
+            area.empty = True
 
 
 # Stock pMobIndex->count / pObjIndex->count: how many of a template exist.

@@ -209,7 +209,11 @@ An implementor can give a pack or an area its new version without a restart:
 
 Everything is read and checked first. When anything is wrong, nothing changes, and the answer is `Not reloaded; the old version stays.` with the reason. An area is also refused when its new version lacks a room someone is in (or an idle player's, or one with a player's corpse), or a mob or an object that the game still has some of.
 
-Copy the new files into place before you type the command. A restart is still needed for `src/rom24`, for a flag that gets another bit, and for an area with another name.
+A race or a class that someone in the game has cannot go either. Objects on the floor of a room that goes are lost; the answer counts them.
+
+Copy the new files into place before you type the command. A restart is still needed for `src/rom24`, for a flag that gets another bit, for an area with another name, and when other packs are on than at the start (PYROM_PACKS, or a pack's `depends` or `replaces: ["areas"]`). Take care with `do_reload.py` itself: a version that loads but fails when it runs leaves no way to reload but a restart.
+
+`tableload` is another word for `reload core`.
 
 <!-- Source: src/rom24/reload.py; src/packs/core/commands/do_reload.py; tests/test_reload.py; tests/test_reload_area.py. -->
 

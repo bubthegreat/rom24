@@ -3,7 +3,6 @@ import json
 import os
 import subprocess
 import sys
-import types
 
 import pytest
 
@@ -41,12 +40,7 @@ def game(booted_world, tmp_path, monkeypatch):
 
 
 def reload():
-    """tableload. Raises what it would tell the immortal."""
-    told = []
-    read_tables.read_tables(listener=types.SimpleNamespace(send=told.append))
-    for line in told:
-        if "not reloaded" in line:
-            raise ValueError(line)
+    read_tables.read_tables()
 
 
 def _core(table):

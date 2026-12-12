@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
@@ -14,7 +15,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
 
     from rom24.database.tracker import SaveToken
-    from rom24.living import Living
 
 logger = logging.getLogger(__name__)
 
@@ -22,10 +22,18 @@ logger = logging.getLogger(__name__)
 type _Rows = dict[str | int, object] | list[object]
 
 
-def stage(chosen: list[packs.Pack]) -> Callable[[], None]:
+@dataclass
+class Staged:
+    """Tables that are read and checked."""
+
+    rows: dict[str, _Rows]  # each table's name to what it will hold
+    swap: Callable[[], None]  # puts them in the live ones' place; cannot fail
+
+
+def stage(chosen: list[packs.Pack]) -> Staged:
     """Read and check the tables and the orders of those packs. ValueError
     names the file, the row and the field of each mistake, and nothing is
-    changed. Returns the function that puts them in the live ones' place.
+    changed.
 
     Only the row that is left after every override is checked against its
     class: an earlier pack's row may not know a field of it."""
@@ -91,7 +99,7 @@ def stage(chosen: list[packs.Pack]) -> Callable[[], None]:
         loading.report.rows = counts
         loading.missing("tables", _missing())
 
-    return swap
+    return Staged({tok.name: rows for tok, rows in staged}, swap)
 
 
 def _order(pack: packs.Pack, word: str) -> dict[str, int] | None:
@@ -213,20 +221,9 @@ def _missing() -> Iterable[str]:
                 yield "the %s order names %r, but no pack has it" % (what, name)
 
 
-def read_tables(listener: Living | None = None, locs: list[str] | None = None) -> None:
-    """Fill the tables from the packs that are on (or from the folders
-    ``locs``, each as a pack of its own). With a listener the game is running
-    (tableload): it hears what is wrong, and the old tables stay."""
-    try:
-        chosen = packs.active() if locs is None else [packs.Pack(name=os.path.basename(loc), version="0", path=loc) for loc in locs]
-        logger.info("    Loading Tables from %d location(s).", len(chosen))
-        swap = stage(chosen)
-    except ValueError as exc:
-        if listener is None:
-            raise
-        logger.error("Tables not reloaded; the old tables are kept: %s", exc)
-        listener.send("Tables not reloaded; the old tables are kept: %s\n" % exc)
-        return
-    if listener:
-        listener.send("Tables cleared. Rebuilding...\n")
-    swap()
+def read_tables(locs: list[str] | None = None) -> None:
+    """Fill the tables from the packs that are on, or from the folders
+    ``locs``, each as a pack of its own. ValueError changes nothing."""
+    chosen = packs.active() if locs is None else [packs.Pack(name=os.path.basename(loc), version="0", path=loc) for loc in locs]
+    logger.info("    Loading Tables from %d location(s).", len(chosen))
+    stage(chosen).swap()

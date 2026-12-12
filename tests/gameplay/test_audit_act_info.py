@@ -588,7 +588,7 @@ def test_count_sees_the_switched_body(booted_world, monkeypatch):
     # do_count keeps max_on (stock's file global); put it back afterwards.
     shim = interp.cmd_table["count"].do_fun
     func = shim.__closure__[shim.__code__.co_freevars.index("func")].cell_contents
-    monkeypatch.setitem(func.__globals__, "max_on", 0)
+    monkeypatch.setattr(merc, "max_on", 0)
     try:
         assert run(viewer, "count").startswith("There are 2 characters on")
     finally:

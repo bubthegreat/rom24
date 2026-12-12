@@ -464,7 +464,7 @@ def test_ostat_and_oset_treat_shop_stock_as_inventory(discord, booted_world):
     clears it (3931-3935), and setting ITEM_INVENTORY sets the name the
     shop code reads."""
     imm = make_pc(name="Osetshop", level=merc.MAX_LEVEL, room_vnum=ROOM)
-    keeper_vnum = sorted(instance.shop_templates)[0]
+    keeper_vnum = min(vnum for vnum, mob in instance.npc_templates.items() if mob.pShop)
     keeper = spawn_mob(keeper_vnum, _room(ROOM))
     reset = types.SimpleNamespace(arg1=SHOP_ITEM, arg2=99, arg3=0, arg4=0, command="G")
     db.g_e_reset(reset, True, 0, keeper)

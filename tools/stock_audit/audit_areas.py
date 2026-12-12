@@ -747,8 +747,9 @@ def compare(stock: StockWorld, rep: Report) -> None:
             rep.add("mob-pShop", where, sm["pShop"] is not None, pm.pShop is not None)
 
     # Shops.
-    for keeper in sorted(set(stock.shops) | set(instance.shop_templates)):
-        ss, ps = stock.shops.get(keeper), instance.shop_templates.get(keeper)
+    shops = {vnum: mob.pShop for vnum, mob in instance.npc_templates.items() if mob.pShop}
+    for keeper in sorted(set(stock.shops) | set(shops)):
+        ss, ps = stock.shops.get(keeper), shops.get(keeper)
         if ss is None or ps is None:
             rep.add("shop-missing", keeper, ss is not None, ps is not None)
             continue

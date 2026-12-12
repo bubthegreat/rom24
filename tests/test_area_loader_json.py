@@ -18,7 +18,7 @@ def test_json_loader_matches_baseline():
         "print('NPCS', len(instance.npc_templates));"
         "print('ITEMS', len(instance.item_templates));"
         "print('ROOMS', len(instance.room_templates));"
-        "print('SHOPS', len(instance.shop_templates));"
+        "print('SHOPS', sum(1 for m in instance.npc_templates.values() if m.pShop));"
         "print('ROOMINST', len(instance.rooms));"
         "print('SOCIALS', len(merc.social_list));"
         "print('RESETS', sum(len(getattr(a,'reset_list',[]) or []) for a in instance.areas.values()));"

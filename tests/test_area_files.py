@@ -43,7 +43,7 @@ def _write(folder, **files):
 @pytest.fixture
 def templates(booted_world, monkeypatch):
     """The test's areas and templates go when it ends."""
-    for name in ("area_templates", "room_templates", "npc_templates", "item_templates", "shop_templates", "areas", "rooms"):
+    for name in ("area_templates", "room_templates", "npc_templates", "item_templates", "areas", "rooms"):
         monkeypatch.setattr(instance, name, dict(getattr(instance, name)))
     for name in ("instances_by_room", "instances_by_area", "global_instances"):
         monkeypatch.setattr(instance, name, dict(getattr(instance, name)))

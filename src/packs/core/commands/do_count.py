@@ -14,14 +14,10 @@ from rom24 import api
 if TYPE_CHECKING:
     from rom24.living import Living
 
-# for  keeping track of the player count
-max_on = 0
-
 
 def do_count(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    global max_on
     # Stock act_info.c 2091: can_see(ch, d->character), the body in use
     # (a switched immortal's mob), not the original.
     count = len(
@@ -31,13 +27,13 @@ def do_count(ctx: api.CommandCtx) -> None:
             if d.is_connected(nanny.con_playing) and ch.can_see(cast("Living", d.character))  # Living: con_playing is tested first (a playing descriptor holds its character)
         ]
     )
-    max_on = max(count, max_on)
+    merc.max_on = max(count, merc.max_on)
 
-    if max_on == count:
+    if merc.max_on == count:
         ch.send("There are %d characters on, the most so far today.\n" % count)
     else:
         ch.send(
-            "There are %d characters on, the most on today was %d.\n" % (count, max_on)
+            "There are %d characters on, the most on today was %d.\n" % (count, merc.max_on)
         )
 
 

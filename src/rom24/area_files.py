@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 import re
-from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Self
+from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Literal, Self
 
 from pydantic import Field, ValidationError, model_validator
 
@@ -166,11 +166,19 @@ class ObjectRow(Thing):
 
 
 class ResetRow(Row):
-    command: str
+    command: Literal["M", "O", "P", "G", "E", "D", "R"]
     arg1: int
     arg2: int
     arg3: int
     arg4: int = 0
+
+    @model_validator(mode="after")
+    def _check_door(self) -> Self:
+        """Stock load_resets stops at "'D': exit %d not door" and "'R': bad
+        exit %d"."""
+        if self.command in "DR" and not 0 <= self.arg2 <= (5 if self.command == "D" else 6):
+            raise ValueError("arg2 of a %r reset is %d, which is no door" % (self.command, self.arg2))
+        return self
 
 
 class ShopRow(Row):

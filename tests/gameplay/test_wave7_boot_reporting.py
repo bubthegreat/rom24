@@ -234,20 +234,20 @@ def _implementor(name):
     return make_pc(name=name, level=merc.ML)
 
 
-def test_tabledump_writes_every_table_and_tableload_reads_it_back(
+def test_tabledump_writes_every_table_as_it_is_read(
     live_tables, monkeypatch, tmp_path, discord
 ):
     """tabledump writes each table to <DATA_DIR>/<name>.json. Here
     DATA_DIR is a temporary folder: the test never writes into the real
-    one. Then tableload, pointed at that folder, clears the live tables
-    and reads them back from it. Every entry comes back unchanged and in
+    one. Then a read of that folder clears the live tables and reads them
+    back from it. Every entry comes back unchanged and in
     its place. A dumped file holds what the core pack's does, so it can
     start a pack's own table."""
     from helpers import run
 
     from rom24 import settings
     from rom24.database import tracker
-    from rom24 import packs
+    from rom24.database.read import read_tables
 
     real_data_dir = settings.DATA_DIR
     real_before = sorted(os.listdir(real_data_dir))
@@ -262,10 +262,7 @@ def test_tabledump_writes_every_table_and_tableload_reads_it_back(
     assert sorted(os.listdir(dump)) == sorted("%s.json" % n for n in names)
     assert sorted(os.listdir(real_data_dir)) == real_before
 
-    monkeypatch.setattr(packs, "active", lambda: [packs.Pack(name="core", version="1", path=str(dump))])
-    out = run(imm, "tableload")
-
-    assert out == "Reloading all tables.Tables cleared. Rebuilding...\n"
+    read_tables.read_tables(locs=[str(dump)])
     assert _tables_now() == live_tables
     for name in names:
         with open(dump / (name + ".json")) as dumped, open(os.path.join(settings.PACKS_DIR, "core", name + ".json")) as core:
@@ -273,19 +270,22 @@ def test_tabledump_writes_every_table_and_tableload_reads_it_back(
     assert discord.drain() == []
 
 
-def test_tableload_reloads_the_live_tables_from_the_packs(live_tables, discord):
-    """On the live server tableload reads every pack's data folder, as
-    the boot does (packs.active). It reads, and writes
-    nothing. The tables it rebuilds are the ones the boot built, in the
-    same order (a lookup by prefix takes the first match in order)."""
+def test_tableload_still_works(live_tables, discord):
+    """The owner kept the word. It is `reload core` now: the tables come back
+    with the same rows in the same order."""
     from helpers import run
 
-    imm = _implementor("Tableloader")
+    def plain(tables):
+        return {
+            name: [(key, {**dict(row), "spell_fun": None}) if hasattr(row, "model_dump") else (key, row) for key, row in entries]
+            if entries and isinstance(entries[0], tuple) else entries
+            for name, entries in tables.items()
+        }
 
-    out = run(imm, "tableload")
+    out = run(_implementor("Tableloader"), "tableload")
 
-    assert out == "Reloading all tables.Tables cleared. Rebuilding...\n"
-    assert _tables_now() == live_tables
+    assert out.startswith("Reloaded core: ") and ", command 255, " in out
+    assert plain(_tables_now()) == plain(live_tables)
     assert discord.drain() == []
 
 

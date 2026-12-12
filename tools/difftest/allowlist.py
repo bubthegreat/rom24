@@ -566,8 +566,8 @@ ALLOWS += [
         _padded(
             "apickle     debug       freset      mfind       mload       mset",
             "mstat       ofind       oload       omni        oset        ostat",
-            "reload      rngseed     rngstat     rstat       slookup     sset",
-            "tabledump   tableload",
+            "reload      tableload   rngseed     rngstat     rstat       slookup",
+            "sset        tabledump",
         ),
         _padded("rngseed     rngstat"),
         _PORT_TOOLS,

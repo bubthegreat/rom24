@@ -12,15 +12,34 @@ from __future__ import annotations
 
 import contextlib
 import logging
+import operator
+import os
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import area_loader_json, db, handler_pc, hooks, instance, loading, merc, packs, registry, sections
+from rom24 import (
+    area_loader_json,
+    boundary,
+    const,
+    db,
+    handler_pc,
+    hooks,
+    instance,
+    loading,
+    merc,
+    packs,
+    registry,
+    sections,
+    settings,
+)
 from rom24.database.read import read_tables
 from rom24.world_classes import Exit
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
+
+    from rom24.handler_npc import Npc
+    from rom24.living import Living
 
 logger = logging.getLogger(__name__)
 
@@ -34,9 +53,11 @@ def reload(target: str) -> str:
     version. Returns a line of what it has now."""
     try:
         swap = _read(target)
-    except Exception as exc:
+    except (Exception, SystemExit) as exc:  # a file that calls sys.exit() must not end the game
         logger.error("%s is not reloaded; the old version stays.", target, exc_info=True)
         told = str(exc) if isinstance(exc, ValueError) else "%s: %s" % (type(exc).__name__, exc)
+        for folder in (settings.AREAS_DIR, settings.PACKS_DIR):
+            told = told.replace(folder + os.sep, "")
         hooks.reload_failed(target, told)
         raise ReloadError(told) from exc
     line = swap()
@@ -49,19 +70,25 @@ def _read(target: str) -> Callable[[], str]:
     """Read and check the new version. Returns the function that puts it in
     place, which cannot fail."""
     chosen = packs.active()
-    for pack in chosen:
-        if pack.name == target:
-            return _pack(pack, chosen)
-    folders = {folder: owner for folder, owner in area_loader_json.area_folders().items() if _area_name(owner) == target}
-    if not folders:  # its folder's name alone will do, when only one has it
-        folders = {
-            folder: owner for folder, owner in area_loader_json.area_folders().items() if owner.split("/")[-1] == target
-        }
-    if len(folders) > 1:
-        raise ReloadError("which one: %s?" % ", ".join(_area_name(owner) for owner in folders.values()))
-    for folder, owner in folders.items():
-        return _area(folder, owner)
-    raise ReloadError("no pack that is on and no area has the name %r; the packs are: %s" % (target, ", ".join(pack.name for pack in chosen)))
+    names = [pack.name for pack in chosen]
+    if names != packs.running or [*area_loader_json.area_roots().values()] != area_loader_json.roots:
+        raise ReloadError(
+            "the game runs with the packs %s, and their files now ask for %s; that takes a restart"
+            % (", ".join(packs.running), ", ".join(names) if names != packs.running else "other areas")
+        )
+    if target in names:
+        return _pack(chosen[names.index(target)], chosen)
+    areas = area_loader_json.area_folders().items()
+    found = [(folder, owner) for folder, owner in areas if target in (owner, _area_name(owner))]
+    # The folder's name alone will do, when only one pack has it.
+    found = found or [(folder, owner) for folder, owner in areas if owner.split("/")[-1] == target]
+    if len(found) > 1:
+        raise ReloadError("which one: %s?" % ", ".join(_area_name(owner) for _folder, owner in found))
+    if not found:
+        raise ReloadError(
+            "no pack that is on and no area has the name %r; the packs are: %s" % (target, ", ".join(names))
+        )
+    return _area(*found[0])
 
 
 def _area_name(owner: str) -> str:
@@ -74,14 +101,10 @@ def _new_code(files: list[tuple[str, str]], owner: str) -> Generator[None]:
     """Load the code that a pack or an area has now in the place of what it
     had, and take that back when the block raises."""
     there = {source for _path, source in files}
-    old = [
-        source for source in registry.sources()
-        if source.startswith(owner + "/") and ("/areas/" in source) == ("areas/" in owner)
-    ]
     failed = {source: loading.report.failed.pop(source) for source in [*loading.report.failed] if source in there}
     undo: Callable[[], None] | None = None
     try:
-        undo = registry.change(files, [source for source in old if source not in there])
+        undo = registry.change(files, [source for source in registry.files_of(owner) if source not in there])
         yield
     except BaseException:
         if undo:
@@ -94,18 +117,35 @@ def _pack(pack: packs.Pack, chosen: list[packs.Pack]) -> Callable[[], str]:
     """Its code, and every table, help and social."""
     classes = dict(sections.SECTIONS.table)
     with _new_code(packs.code_files(pack), pack.name):
-        swap_tables = read_tables.stage(chosen)
+        tables = read_tables.stage(chosen)
+        _check_characters(tables)
         swap_globals = area_loader_json.read_globals()
         renewed = _renewed_sections(classes)
 
     def swap() -> str:
-        swap_tables()
+        tables.swap()
         swap_globals()
         for thing, held in renewed:
             thing.packs = held
         return loading.report.line(pack.name)
 
     return swap
+
+
+def _check_characters(tables: read_tables.Staged) -> None:
+    """ReloadError when a character in the game has a race or a class that will
+    be gone."""
+    for what, live, new, of in (
+        ("race", const.race_table, tables.rows["race_table"], operator.attrgetter("_race")),
+        ("class", const.guild_table, tables.rows["guild_table"], operator.attrgetter("_guild")),
+    ):
+        for ch in instance.characters.values():
+            if of(ch) in live and of(ch) not in new:
+                raise ReloadError("the %s %r is gone, and %s has it" % (what, of(ch), _who(ch)))
+
+
+def _who(ch: Living) -> str:
+    return "a mob (%d)" % cast("Npc", ch).vnum if ch.is_npc() else ch.name
 
 
 # --- an area ------------------------------------------------------------------
@@ -125,24 +165,26 @@ def _area(folder: str, owner: str) -> Callable[[], str]:
         for thing, held in renewed:
             thing.packs = held
         loading.report.failed.pop(owner, None)
-        for vnum in [vnum for vnum, shop in instance.shop_templates.items() if vnum in gone.old_mobs]:
-            del instance.shop_templates[vnum]
         exits = {vnum: room.exit for vnum, room in instance.room_templates.items() if room.area == name}
         live = area_loader_json.make_area(found)
-        for vnum in gone.rooms:
-            _drop_room(vnum)
+        lost = sum(_drop_room(vnum) for vnum in gone.rooms)
         for vnum in gone.mobs:
             del instance.npc_templates[vnum]
         for vnum in gone.objects:
             del instance.item_templates[vnum]
         _join_exits({row.vnum for row in found.rooms}, exits)
-        db.flag_closed_rooms()
+        for mob in instance.npcs.values():
+            if mob.vnum in instance.npc_templates:
+                mob.pShop = instance.npc_templates[mob.vnum].pShop  # stock reads its index's
+        db.flag_closed_rooms({row.vnum for row in found.rooms})
         area_loader_json.count_resets()
         if name is None:
-            db.reset_area(live)
-        return "%s: room %d, mob %d, object %d, reset %d, shop %d" % (
+            with boundary.guard("reset_area %s" % owner):
+                db.reset_area(live)
+        line = "%s: room %d, mob %d, object %d, reset %d, shop %d" % (
             _area_name(owner), len(found.rooms), len(found.mobs), len(found.objects), len(found.resets), len(found.shops),
         )
+        return line + ("; %d objects went with the rooms that are gone" % lost if lost else "")
 
     return swap
 
@@ -154,7 +196,6 @@ class _Gone:
     rooms: list[int]
     mobs: list[int]
     objects: list[int]
-    old_mobs: frozenset[int] = frozenset()  # all of its old version's
 
 
 def _gone(found: area_loader_json.AreaRows, name: str) -> _Gone:
@@ -170,16 +211,16 @@ def _gone(found: area_loader_json.AreaRows, name: str) -> _Gone:
                 (instance.npc_templates, found.mobs),
                 (instance.item_templates, found.objects),
             )
-        ),
-        frozenset(vnum for vnum, template in instance.npc_templates.items() if template.area == name),
+        )
     )
-    waiting = {ch.was_in_room.vnum for ch in instance.players.values() if ch.was_in_room}  # idle players' rooms
+    waiting = {ch.was_in_room.vnum: ch for ch in instance.players.values() if ch.was_in_room}  # idle players
     for vnum in gone.rooms:
         rooms = [instance.rooms[number] for number in instance.instances_by_room[vnum]]
+        people = [instance.characters[number] for room in rooms for number in room.people]
         if vnum in area_loader_json.NEEDED:
             told.append("the game needs room %d" % vnum)
-        elif vnum in waiting or any(room.people for room in rooms):
-            told.append("someone is in room %d, which is gone" % vnum)
+        elif people or vnum in waiting:
+            told.append("%s is in room %d, which is gone" % (_who(people[0] if people else waiting[vnum]), vnum))
         elif any(instance.items[number].item_type == merc.ITEM_CORPSE_PC for room in rooms for number in room.items):
             told.append("a player's corpse is in room %d, which is gone" % vnum)
     for what, vnums, living in (
@@ -193,7 +234,9 @@ def _gone(found: area_loader_json.AreaRows, name: str) -> _Gone:
     return gone
 
 
-def _drop_room(vnum: int) -> None:
+def _drop_room(vnum: int) -> int:
+    """Take a room out of the game. Returns how many objects went with it."""
+    before = len(instance.items)
     for number in list(instance.instances_by_room[vnum]):
         room = instance.rooms[number]
         for item in room.items:
@@ -201,6 +244,7 @@ def _drop_room(vnum: int) -> None:
         room.instance_destructor()
     del instance.instances_by_room[vnum]
     del instance.room_templates[vnum]
+    return before - len(instance.items)
 
 
 def _join_exits(vnums: set[int], old: dict[int, list[Exit | None]]) -> None:

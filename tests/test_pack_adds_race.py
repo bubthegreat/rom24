@@ -6,7 +6,6 @@ race table (never the global ``const.race_table``) so the session stays clean.
 import json
 import os
 import shutil
-import types
 
 import pytest
 
@@ -106,17 +105,13 @@ def test_the_old_list_form_is_refused(tmp_path, monkeypatch, body):
         rt.read_tables(locs=locs)
 
 
-def test_tableload_with_a_bad_row_keeps_the_old_tables(tmp_path, monkeypatch):
-    """The immortal sees what is wrong, and the game keeps playing."""
+def test_a_bad_row_keeps_the_old_tables(tmp_path, monkeypatch):
     locs = _assemble_root(tmp_path, "zzlive", {"testkin": _race("testkin", aff=["flyng"])})
     table = _fresh_race_only(monkeypatch)
     table["old"] = "kept"
-    heard = []
-    rt.read_tables(types.SimpleNamespace(send=heard.append), locs=locs)
+    with pytest.raises(ValueError, match="row 'testkin', field 'aff': AffectFlag has no flag 'flyng'"):
+        rt.read_tables(locs=locs)
     assert table == {"old": "kept"}
-    (line,) = heard
-    assert line.startswith("Tables not reloaded; the old tables are kept: bad table file ")
-    assert "row 'testkin', field 'aff': AffectFlag has no flag 'flyng'" in line
 
 
 def test_core_tables_load_when_a_pack_overrides_a_core_flag(tmp_path, monkeypatch):

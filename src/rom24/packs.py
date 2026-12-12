@@ -18,6 +18,8 @@ from rom24 import flags, registry, settings
 
 logger = logging.getLogger(__name__)
 
+running: list[str] = []  # the packs that the game started with
+
 ORDER_FILES = {"commands": "command_order.json", "skills": "skill_order.json"}
 
 
@@ -162,5 +164,7 @@ def load_pack_code(packs_root: str | None = None) -> None:
     from rom24 import loading
 
     loading.start()
-    for pack in resolve_load_order(discover_packs(packs_root)) if packs_root else active():
+    chosen = resolve_load_order(discover_packs(packs_root)) if packs_root else active()
+    running[:] = [pack.name for pack in chosen]
+    for pack in chosen:
         load_code(code_files(pack))

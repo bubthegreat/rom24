@@ -20,3 +20,5 @@ def do_reload(ctx: api.CommandCtx) -> None:
 
 
 api.register("reload", do_reload, pos=merc.POS_DEAD, level=merc.ML, log=merc.LOG_ALWAYS, show=1)
+# The owner kept this older word for it.
+api.register("tableload", do_reload, pos=merc.POS_DEAD, level=merc.ML, log=merc.LOG_ALWAYS, show=1, default_arg="core")

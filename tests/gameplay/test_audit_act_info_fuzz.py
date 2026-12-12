@@ -102,7 +102,7 @@ def _playing(monkeypatch, *descs):
     monkeypatch.setattr(merc, "descriptor_list", list(descs))
     shim = interp.cmd_table["count"].do_fun
     count = shim.__closure__[shim.__code__.co_freevars.index("func")].cell_contents
-    monkeypatch.setitem(count.__globals__, "max_on", count.__globals__["max_on"])
+    monkeypatch.setattr(merc, "max_on", merc.max_on)
 
 
 def _onlookers(room, tag):

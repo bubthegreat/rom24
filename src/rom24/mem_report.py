@@ -35,7 +35,7 @@ def memory_lines() -> list[str]:
         "Objs    %5d(%d new format)" % (len(instance.item_templates), sum(1 for o in items if o.new_format)),
         "Resets  %5d" % sum(len(a.reset_list) for a in instance.areas.values()),
         "Rooms   %5d" % len(instance.room_templates),
-        "Shops   %5d" % len(instance.shop_templates),
+        "Shops   %5d" % sum(1 for mob in instance.npc_templates.values() if mob.pShop),
     ]
 
 

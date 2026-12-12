@@ -2,7 +2,6 @@
 import json
 import os
 import shutil
-import types
 
 import pytest
 
@@ -104,12 +103,12 @@ def lich_pack(booted_world, tmp_path, monkeypatch):
     locs = [str(core), str(pack)]
     yield locs
     registry.unload("zzlich/races/lich.py")
-    read_tables.read_tables(listener=types.SimpleNamespace(send=lambda text: None))
+    read_tables.read_tables()
     assert "testlich" not in const.race_table and "testlich" not in const.pc_race_table
 
 
 def test_a_pack_race_brings_its_own_class(lich_pack, discord):
-    read_tables.read_tables(locs=lich_pack, listener=types.SimpleNamespace(send=lambda text: None))
+    read_tables.read_tables(locs=lich_pack)
     lich = const.pc_race_table["testlich"]
     assert (type(lich).__name__, lich.phylactery, lich.aff) == ("Lich", 7, AffectFlag.INFRARED)
     ch = make_pc(name="Lichone", race="testlich", guild="testnecro")
@@ -137,7 +136,7 @@ class Human(api.PcRace):
     with open(path, "w") as fp:
         json.dump({**rows, "human": {**human, "souls": 3, "__override__": True}}, fp)
     registry.load(os.path.join(folder, "races", "lich.py"), "zzlich/races/lich.py")
-    read_tables.read_tables(locs=lich_pack, listener=types.SimpleNamespace(send=lambda text: None))
+    read_tables.read_tables(locs=lich_pack)
     assert const.pc_race_table["human"].souls == 3
     assert list(const.race_table)[:2] == ["unique", "human"]
 
@@ -183,7 +182,7 @@ def test_a_row_without_its_classs_field_is_refused(lich_pack):
 
 
 def test_a_class_without_a_row_is_told(lich_pack, caplog):
-    read_tables.read_tables(locs=lich_pack[:1], listener=types.SimpleNamespace(send=lambda text: None))
+    read_tables.read_tables(locs=lich_pack[:1])
     assert "zzlich/races/lich.py has a class for race 'testlich', but no table has that row" in caplog.text
 
 
@@ -197,7 +196,7 @@ def test_a_decorator_needs_the_right_base():
 
 
 def test_tableload_keeps_the_behavior(booted_world):
-    read_tables.read_tables(listener=types.SimpleNamespace(send=lambda text: None))
+    read_tables.read_tables()
     assert type(const.race_table["human"]).__name__ == "Human"
     assert const.pc_race_table["human"] is const.race_table["human"]
     assert type(const.guild_table["thief"]).__name__ == "Thief"
