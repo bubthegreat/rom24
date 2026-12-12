@@ -1,7 +1,7 @@
 # KBK: permanent ghosts and ghostly gear
 
 Date: 2026-12-12
-Status: waits for the owner's approval.
+Status: approved by the owner, 2026-12-12, with death by age switched on.
 
 ## What and why
 
