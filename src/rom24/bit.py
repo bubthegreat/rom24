@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, Self, override
 
 logger = logging.getLogger(__name__)
 
-from rom24 import game_utils
 from rom24 import state_checks
 
 if TYPE_CHECKING:
@@ -347,28 +346,11 @@ class Bit:
     def set_bit(self, bit: BitName) -> None:
         self.bits |= self.from_name(bit)
 
-    def clear_bit(self, bit: BitName) -> None:
-        self.bits &= ~self.from_name(bit)
-
     def rem_bit(self, bit: BitName) -> None:
         self.bits &= ~self.from_name(bit)
 
     def is_set(self, bit: BitName) -> int:
         return self.bits & self.from_name(bit)
-
-    def read_bits(self, area: str, default: BitName = 0) -> str | None:
-        area, bits = game_utils.read_flags(area)  # ty: ignore[invalid-assignment] dead code (no caller): read_flags gives None for an empty area, and set_bit(None) below raises AttributeError, as before
-        self.set_bit(bits)  # ty: ignore[invalid-argument-type] dead code (no caller): bits is None only for an empty area (see above)
-        self.set_bit(default)
-        return area
-
-    # lets you chose the flag table. so act/plr flags will save correctly.
-    def print_flags(self, flags: FlagTable | list[FlagTable] | None) -> str:
-        holder = self._flags
-        self._flags = flags
-        as_str = repr(self)
-        self._flags = holder
-        return as_str
 
     def from_name(self, name: BitName) -> int:
         if type(name) is int:

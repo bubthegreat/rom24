@@ -1449,8 +1449,6 @@ def boot_game(server: TelnetServer) -> None:
     db.boot_db()
 
     boot_time = time.time()
-    # boot_snapshot = sysutils.ResourceSnapshot()
-    # logger.info(boot_snapshot.log_data())
 
     logger.info("Pyom database booted in %.3f seconds", (boot_time - startup_time))
     logger.info("Saving instances")
@@ -1473,7 +1471,6 @@ def boot_game(server: TelnetServer) -> None:
 def game_loop(server: TelnetServer) -> None:
     from rom24 import update
 
-    # import sysutils
     global done, shutdown_reason
 
     while not done:

@@ -23,7 +23,6 @@ from rom24 import settings
 from rom24 import state_checks
 from rom24 import handler_pc
 from rom24 import world_classes
-from rom24 import sys_utils
 from rom24 import tables
 from rom24 import update
 from rom24 import instance
@@ -294,16 +293,10 @@ def con_get_name(self: TelnetClient) -> None:
         # Stock load_char_obj reads the whole pfile here; the port reads the
         # login stub and loads the pfile after the password.
         found = True
-        if not self.character:
-            ch_dummy = CharDummy()
-            ch_dummy.desc = self
-            self.character = ch_dummy
-            ch_dummy.send = self.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (save.legacy_load_char_obj does the same); the two send methods differ only in their parameter's name
-        else:
-            # Not reached: every way into this state leaves d.character
-            # None (comm.init_descriptor, and each state that comes back
-            # here clears it). A CharDummy is the only one it could reuse.
-            ch_dummy = cast("CharDummy", self.character)
+        ch_dummy = CharDummy()
+        ch_dummy.desc = self
+        self.character = ch_dummy
+        ch_dummy.send = self.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (save.legacy_load_char_obj does the same); the two send methods differ only in their parameter's name
         # Stock load_char_obj finds the pfile by capitalize(name) and takes
         # the name the pfile holds (save.c fread_char "Name").
         name = stub.get("name") or name

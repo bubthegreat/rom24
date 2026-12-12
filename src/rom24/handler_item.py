@@ -51,40 +51,6 @@ if TYPE_CHECKING:
 # Keyword: internal identifier
 # Value: String Representation
 
-equips_to_strings = {
-    "left_finger": "Left Finger",
-    "right_finger": "Right Finger",
-    "neck": "Neck",
-    "collar": "Collar",
-    "body": "Body",
-    "head": "Head",
-    "legs": "Legs",
-    "feet": "Feet",
-    "hands": "Hands",
-    "arms": "Arms",
-    "about_body": "About Body",
-    "left_wrist": "Left Wrist",
-    "right_wrist": "Right Wrist",
-    "waist": "Waist",
-    "main_hand": "Main Hand",
-    "off_hand": "Off Hand",
-    "held": "Held",
-    "float": "Float",
-    "light": "Light",
-}
-
-item_restriction_strings = {
-    "no_drop": "No Drop",
-    "no_sac": "No Sacrifice",
-    "no_remove": "No Remove",
-    "no_uncurse": "No Uncurse",
-    "no_purge": "No Purge",
-    "anti_good": "Anti-Good",
-    "anti_evil": "Anti-Evil",
-    "anti_neutral": "Anti-Neutral",
-    "no_locate": "No Locate",
-}
-
 item_attribute_strings = {
     "magic": "Magic",
     "glow": "Glowing",
@@ -104,18 +70,6 @@ item_attribute_strings = {
     "sell_extract": "Sell Extract",
     "take": "Take",
 }
-
-weapon_attribute_strings = {
-    "flaming": "Flaming",
-    "frost": "Frost",
-    "vampiric": "Vampiric",
-    "sharp": "Sharp",
-    "vorpal": "Vorpal",
-    "two_handed": "Two-Handed",
-    "shocking": "Shocking",
-    "poison": "Poison",
-}
-
 
 def saved_affect(paf: handler_game.AFFECT_DATA) -> bool:
     """Stock save.c writes an affect only when `0 <= paf->type < MAX_SKILL`
@@ -537,23 +491,6 @@ class Items(
             return None
 
     @property
-    def equips_to_names(self) -> str:
-        """
-        return equips_to flags as string
-
-        :param check_occupied:
-        :return: :rtype: str
-        """
-        check_occupied: bool = False
-        things: set[str] = set({})
-        used = self.equipped_to if check_occupied else None
-        for name in self.equips_to:
-            if used == name:
-                continue
-            things.add(equips_to_strings[name])
-        return ", ".join(name for name in things)
-
-    @property
     def equips_to(self) -> set[str]:
         """
         Equips To getter
@@ -561,10 +498,7 @@ class Items(
         :return: equips_to set, current slot list it can equip to
         :rtype: set
         """
-        if self.is_item:
-            return self.flags._equips_to
-        else:
-            return None  # ty: ignore[invalid-explicit-return] dead: Items.__init__ sets is_item True, and nothing clears it
+        return self.flags._equips_to
 
     @equips_to.setter
     # Default of the equippable flag is True, because the
@@ -604,18 +538,6 @@ class Items(
 
     # Restrictions
     @property
-    def item_restriction_names(self) -> str:
-        """
-        return restriction flags as string
-
-        :return: :rtype: str
-        """
-        restrictions: set[str] = set({})
-        for rstring in self.item_restrictions:
-            restrictions.add(item_restriction_strings[rstring])
-        return ", ".join(name for name in restrictions)
-
-    @property
     def item_restrictions(self) -> set[str]:
         # Item Restrictions getter
         """
@@ -637,18 +559,6 @@ class Items(
         self.flags._item_restrictions |= set(restrictions)
 
     # Weapons
-    @property
-    def weapon_attribute_names(self) -> str:
-        """
-        return weapon_attribute flags as str
-
-        :return: :rtype: str
-        """
-        attributes: set[str] = set({})
-        for wstring in self.item_restrictions:
-            attributes.add(weapon_attribute_strings[wstring])
-        return ", ".join(name for name in attributes)
-
     @property
     def weapon_attributes(self) -> set[str]:
         """

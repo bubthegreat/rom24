@@ -15,7 +15,6 @@ if TYPE_CHECKING:
     from rom24.bit import Bit
     from rom24.handler_game import HELP_DATA, SOCIAL_DATA
     from rom24.miniboa.telnet import TelnetClient
-    from rom24.world_classes import Shop
 
 # Merc Setup
 # Letter->Bit conversion
@@ -79,7 +78,6 @@ current_time: int = 0
 
 # Old Style Lists
 descriptor_list: list[TelnetClient] = []
-shop_list: list[Shop] = []  # unused: only the deleted legacy .are loader (uait.legacy_loads) filled it
 help_list: list[HELP_DATA] = []
 greeting_list: list[HELP_DATA] = []
 social_list: list[SOCIAL_DATA] = []
@@ -834,30 +832,7 @@ CONT_LOCKED = 8
 CONT_PUT_ON = 16
 
 
-# Conversion Maps
-
-
 # Item Bits
-rom_wear_flag_map = {
-    "A": "Take",
-    "B": "Finger",
-    "C": "Neck",
-    "D": "Body",
-    "E": "Head",
-    "F": "Legs",
-    "G": "Feet",
-    "H": "Hands",
-    "I": "Arms",
-    "J": "Shield",
-    "K": "About",
-    "L": "Waist",
-    "M": "Wrist",
-    "N": "Main Hand",
-    "O": "Off Hand",
-    "P": "No Sac",
-    "Q": "Float",
-}
-
 rom_wear_loc_map = {
     -1: None,
     0: "Light",

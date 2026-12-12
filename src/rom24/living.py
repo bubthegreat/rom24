@@ -435,10 +435,7 @@ class Living(
 
     @property
     def equipped(self) -> collections.OrderedDict[str, int | None]:
-        if self.is_living:
-            return self.slots._equipped
-        else:
-            return None  # ty: ignore[invalid-explicit-return] dead: Living.__init__ sets is_living True, and nothing clears it
+        return self.slots._equipped
 
     @property
     def race(self) -> const.race_type:

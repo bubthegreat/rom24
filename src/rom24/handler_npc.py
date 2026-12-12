@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import copy
 import os
-import hashlib
-import time
 import logging
 import json
 from typing import TYPE_CHECKING, Any, Self, override
@@ -197,51 +195,6 @@ class Npc(living.Living):
             tmp_data = outer_decoder(data[cls_name])
             return cls(**tmp_data)
         return data
-
-    def save(self, force: bool = False) -> None:
-        if self._last_saved is None:
-            self._last_saved = time.time() - settings.SAVE_LIMITER - 2
-        if not force and time.time() < self._last_saved + settings.SAVE_LIMITER:
-            return
-
-        if self.instance_id:
-            top_dir = settings.INSTANCE_DIR
-            number = self.instance_id
-        else:
-            top_dir = settings.AREA_DIR
-            number = self.vnum
-        if self.in_area.instance_id:  # ty: ignore[missing-union-attribute] a mob in no area raises AttributeError here, as before (nothing saves a mob today: instance.save saves players only)
-            area_number = self.in_area.instance_id  # ty: ignore[missing-union-attribute] a mob in no area raises AttributeError here, as before (nothing saves a mob today: instance.save saves players only)
-        else:
-            area_number = self.in_area.index  # ty: ignore[missing-union-attribute] a mob in no area raises AttributeError here, as before (nothing saves a mob today: instance.save saves players only)
-        pathname = os.path.join(
-            top_dir, "%d-%s" % (area_number, self.in_area.name), "npcs"  # ty: ignore[missing-union-attribute] a mob in no area raises AttributeError here, as before (nothing saves a mob today: instance.save saves players only)
-        )
-
-        os.makedirs(pathname, 0o755, True)
-        filename = os.path.join(pathname, "%d-npc.json" % number)
-        # logger.info('Saving %s', filename)
-        js = json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
-        md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
-        if self._md5 != md5:
-            self._md5 = md5
-            with open(filename, "w") as fp:
-                fp.write(js)
-
-        if self.inventory:
-            for item_id in self.inventory[:]:
-                if item_id not in instance.items:
-                    # logger.error('Item %d is in NPC %d\'s inventory, but does not exist?', item_id, self.instance_id)
-                    continue
-                item = instance.items[item_id]
-                item.save(in_inventory=True, force=force)
-        for item_id in self.equipped.values():
-            if item_id:
-                if item_id not in instance.items:
-                    # logger.error('Item %d is in NPC %d\'s equipment, but does not exist?', item_id, self.instance_id)
-                    continue
-                item = instance.items[item_id]
-                item.save(is_equipped=True, force=force)
 
     @classmethod
     def load(cls, vnum: int | None = None, instance_id: int | None = None) -> Npc | None:

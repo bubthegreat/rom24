@@ -11,19 +11,12 @@ from rom24 import game_utils
 
 if TYPE_CHECKING:
     from collections.abc import Hashable, Mapping
-    from typing import Protocol
 
     from rom24.bit import Bit
     from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.living import Living
-
-    class _HasWearFlags(Protocol):
-        """An object with stock's wear-flag bits. Only the deleted legacy
-        .are loader (uait.legacy_loads) set ``wear_flags`` on an object."""
-
-        wear_flags: int
 
 
 _K = TypeVar("_K", bound="Hashable")
@@ -81,14 +74,6 @@ def material_lookup(name: str) -> int:
     """Stock handler.c material_lookup 110-113: always 0. The port keeps
     materials as names, and nothing calls this (nor does stock)."""
     return 0
-
-
-def value_lookup(pdict: Mapping[_K, object], arg: object) -> _K | None:
-    if not arg:
-        return None
-    for k, v in pdict.items():
-        if v == arg:
-            return k
 
 
 def PERS(ch: Living, looker: Living) -> str:
@@ -190,10 +175,6 @@ def get_carry_weight(ch: Living) -> int:
 
 
 # Object macros.
-
-
-def CAN_WEAR(item: _HasWearFlags, part: int) -> int:
-    return IS_SET(item.wear_flags, part)
 
 
 def IS_WEAPON_STAT(item: Items, stat: int) -> int:
