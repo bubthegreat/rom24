@@ -340,12 +340,15 @@ choice of content is Claude's call:
    throwaway `telnetlib3` trial. The aim is that the platform starts from the
    least code.
 1. Typed flags (section 7) and typed tables (section 5). Plans:
-   `2026-12-12-typed-flags.md` (done 2026-12-12), then `2026-12-12-typed-tables.md`. Saved files
-   keep their form until step 2.
+   `2026-12-12-typed-flags.md` (done 2026-12-12), then `2026-12-12-typed-tables.md` (done
+   2026-12-12). Saved files keep their form until step 2.
 2. Player-file and area-file layouts and their converters (section 6).
 3. Registries with source tracking, and special procedures stored by name
    (sections 1 and 4).
 4. Hooks, events, the load report and collision checks (sections 2 and 3).
+   Two checks the tables review left for this step: a pack's
+   `skill_table.json` row must not replace a spell that code registered, and a
+   row's `name` must match its key.
 5. Live reload and the `reload` command (section 4).
 6. The KBK slice (section 8).
 
