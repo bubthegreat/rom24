@@ -3,6 +3,7 @@ from __future__ import annotations
 __author__ = "syn"
 
 import copy
+import enum
 import logging
 import re
 from typing import TYPE_CHECKING, Any, Self, cast, override
@@ -13,6 +14,7 @@ from rom24 import handler_ch
 from rom24 import handler_item
 from rom24 import living
 from rom24 import game_utils
+from rom24 import flags
 from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
@@ -148,6 +150,27 @@ class AFFECT_DATA:
                 af.type = af.type.name  # ty: ignore[invalid-assignment] an old save's skill object (the hasattr test): its name is the spell name, a str
             return af
         return data
+
+
+# An affect's `where`, the line that tells of its flags, and their family.
+_BIT_LINES: dict[int, tuple[str, type[enum.IntFlag]]] = {
+    merc.TO_AFFECTS: ("Adds %s affect.\n", flags.AffectFlag),
+    merc.TO_OBJECT: ("Adds %s object flag.\n", flags.ExtraFlag),
+    merc.TO_WEAPON: ("Adds %s weapon flags.\n", flags.WeaponFlag),
+    merc.TO_IMMUNE: ("Adds immunity to %s.\n", flags.ImmFlag),
+    merc.TO_RESIST: ("Adds resistance to %s.\n", flags.ImmFlag),
+    merc.TO_VULN: ("Adds vulnerability to %s.\n", flags.ImmFlag),
+}
+
+
+def bit_line(paf: AFFECT_DATA, weapon_case: bool = True) -> str:
+    """The line ostat and identify print for an affect's flags (act_wiz.c
+    do_ostat, magic.c spell_identify). Stock has no case for TO_WEAPON in an
+    index's affects (weapon_case False)."""
+    if paf.where not in _BIT_LINES or (paf.where == merc.TO_WEAPON and not weapon_case):
+        return "Unknown bit %d: %d\n" % (paf.where, paf.bitvector)
+    line, family = _BIT_LINES[paf.where]
+    return line % flags.text(family(paf.bitvector))
 
 
 class HELP_DATA:

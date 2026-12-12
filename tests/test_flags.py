@@ -253,3 +253,66 @@ def test_the_old_shop_inventory_name_is_the_inventory_flag():
 
 def test_a_name_no_core_flag_has_is_dropped():
     assert flags.item_from_saved(_sets(item_attributes=["camouflage"])) == (0, 0, 0)
+
+
+# --- text: stock handler.c's *_bit_name --------------------------------------
+
+# Every name each stock function can print, in its order.
+STOCK_TEXT = {
+    AffectFlag: "blind invisible detect_evil detect_good detect_invis detect_magic detect_hidden sanctuary "
+    "faerie_fire infrared curse poison prot_evil prot_good sleep sneak hide charm flying pass_door berserk calm "
+    "haste slow plague dark_vision",
+    ExtraFlag: "glow hum dark lock evil invis magic nodrop bless anti-good anti-evil anti-neutral noremove "
+    "inventory nopurge vis_death rot_death no_locate sell_extract burn_proof no_uncurse",
+    ActFlag: "npc sentinel scavenger aggressive stay_area wimpy pet train practice undead cleric mage thief "
+    "warrior no_align no_purge healer changer skill_train update_always",
+    PlrFlag: "player autoassist autoexit autoloot autosac autogold autosplit holy_light loot_corpse no_summon "
+    "no_follow frozen thief killer omni",  # omni is the port's own
+    CommFlag: "quiet deaf no_wiz no_auction no_gossip no_question no_music no_quote compact brief prompt combine "
+    "no_emote no_shout no_tell no_channels",
+    ImmFlag: "summon charm magic weapon blunt piercing slashing fire cold lightning acid poison negative holy "
+    "energy mental disease drowning light iron wood silver",
+    WearFlag: "take finger neck torso head legs feet hands arms shield body waist wrist wield hold nosac float",
+    FormFlag: "poison magical instant_rot other animal sentient undead construct mist intangible biped centaur "
+    "insect spider crustacean worm blob mammal bird reptile snake dragon amphibian fish cold_blooded",
+    flags.PartFlag: "head arms legs heart brains guts hands feet fingers ears eyes long_tongue eyestalks tentacles "
+    "fins wings tail claws fangs horns scales",
+    WeaponFlag: "flaming frost vampiric sharp vorpal two-handed shocking poison",
+    flags.ContainerFlag: "closable pickproof closed locked",
+    flags.OffFlag: "area attack backstab bash berserk disarm dodge fade fast kick kick_dirt parry rescue tail trip "
+    "crush assist_all assist_align assist_race assist_players assist_guard assist_vnum",
+}
+
+
+@pytest.mark.parametrize("family", STOCK_TEXT)
+def test_text_is_stocks_for_every_flag_at_once(family):
+    """handler.c 2542-2910: its spellings, its order, and the flags it does
+    not name. A form that is poison does not say edible."""
+    value = family(0)
+    for member in family:
+        value |= member
+    assert flags.text(value) == STOCK_TEXT[family]
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        (AffectFlag(0), "none"),
+        (AffectFlag.SWIM, "none"),
+        (PlrFlag(0), "player"),
+        (ActFlag.NPC, "npc"),
+        (FormFlag.EDIBLE | FormFlag.BIPED, "edible biped"),
+        (ImmFlag.SOUND, "none"),
+        (flags.ContainerFlag.PUT_ON, "none"),
+    ],
+)
+def test_text_of_single_values(value, expected):
+    assert flags.text(value) == expected
+
+
+def test_text_names_a_packs_flag(registry):
+    """It shows under its own name, last. An overridden flag's old name,
+    hidden or not, is gone."""
+    camouflage = flags.flag(AffectFlag, "camouflage", CAMOUFLAGE)
+    water = flags.flag(AffectFlag, "waterbreathing", 1 << 27, override=True)
+    assert flags.text(AffectFlag.DARK_VISION | camouflage | water) == "dark_vision waterbreathing camouflage"

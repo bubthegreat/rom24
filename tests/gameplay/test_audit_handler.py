@@ -26,17 +26,13 @@ from rom24 import (
 from rom24.flags import (
     ActFlag,
     AffectFlag,
-    CommFlag,
     ExtraFlag,
-    FormFlag,
     ImmFlag,
     OffFlag,
-    PartFlag,
     PlrFlag,
     RoomFlag,
     WeaponFlag,
-    WearFlag,
-)
+    )
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 FAR_ROOM = 3005  # The Temple Square
@@ -811,27 +807,6 @@ def test_can_see_room_follows_stock_order(monkeypatch, discord, booted_world, fl
 
 
 # --- the name helpers (handler.c 2542-2910) -------------------------------------
-
-
-@pytest.mark.parametrize(
-    "func, bits, expected",
-    [
-        ("act_bit_name", ActFlag.NPC | ActFlag.SENTINEL, "npc sentinel"),
-        ("act_bit_name", PlrFlag.HOLYLIGHT, "player holy_light"),
-        ("comm_bit_name", CommFlag.QUIET | CommFlag.BRIEF, "quiet brief"),
-        ("wear_bit_name", WearFlag.TAKE | WearFlag.HOLD, "take hold"),
-        ("form_bit_name", FormFlag.EDIBLE | FormFlag.BIPED, "edible biped"),
-        ("part_bit_name", PartFlag.HEAD | PartFlag.ARMS, "head arms"),
-        ("off_bit_name", OffFlag.BASH | OffFlag.ASSIST_VNUM, "bash assist_vnum"),
-        ("comm_bit_name", 0, "none"),
-        ("off_bit_name", 0, "none"),
-    ],
-)
-def test_bit_names_have_no_leading_space(discord, booted_world, func, bits, expected):
-    """handler.c act/comm/wear/form/part/off_bit_name: `return (buf[0] !=
-    '\\0') ? buf+1 : "none";`. These six still kept the leading space, so
-    mstat printed "Act:  npc ...". (The other five were fixed in Task 7.)"""
-    assert getattr(merc, func)(bits) == expected
 
 
 def test_mstat_act_line_has_one_space(discord, booted_world):

@@ -545,9 +545,7 @@ def test_ostat_prints_the_stock_lines_for_a_weapon(discord, booted_world):
             SWORD,
             item.reset_num,
         )
-        # The port's wear_bit_name keeps a leading space (Task 14's).
-        assert lines[4] == "Wear bits: %s" % merc.wear_bit_name(WearFlag.TAKE | WearFlag.WIELD)
-        assert lines[4].endswith(" take wield")
+        assert lines[4] == "Wear bits: take wield"
         assert lines[5] == "Extra bits: glow magic nodrop"
         assert lines[8] == "In room: 0  In object: (none)  Carried by: Ostatsword  Wear_loc: %d" % merc.WEAR_WIELD
         assert lines[9] == "Values: 1 1 6 3 %d" % WeaponFlag.FLAMING

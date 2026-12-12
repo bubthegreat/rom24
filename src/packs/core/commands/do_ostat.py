@@ -12,10 +12,11 @@ from rom24 import instance
 from rom24 import merc
 from rom24 import const
 from rom24 import interp
+from rom24 import flags
+from rom24 import handler_game
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
-    from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
     from rom24.handler_room import Room
     from rom24.living import Living
@@ -50,22 +51,6 @@ def _spell_name(value: int | str) -> str | None:
 
 def _template(obj: Items) -> Items | None:
     return instance.item_templates.get(obj.vnum)
-
-
-def _bit_line(paf: AFFECT_DATA, weapon_case: bool = True) -> str:
-    if paf.where == merc.TO_AFFECTS:
-        return "Adds %s affect.\n" % merc.affect_bit_name(paf.bitvector)
-    if weapon_case and paf.where == merc.TO_WEAPON:
-        return "Adds %s weapon flags.\n" % merc.weapon_bit_name(paf.bitvector)
-    if paf.where == merc.TO_OBJECT:
-        return "Adds %s object flag.\n" % merc.extra_bit_name(paf.bitvector)
-    if paf.where == merc.TO_IMMUNE:
-        return "Adds immunity to %s.\n" % merc.imm_bit_name(paf.bitvector)
-    if paf.where == merc.TO_RESIST:
-        return "Adds resistance to %s.\n" % merc.imm_bit_name(paf.bitvector)
-    if paf.where == merc.TO_VULN:
-        return "Adds vulnerability to %s.\n" % merc.imm_bit_name(paf.bitvector)
-    return "Unknown bit %d: %d\n" % (paf.where, int(paf.bitvector))
 
 
 def do_ostat(ctx: api.CommandCtx) -> None:
@@ -103,8 +88,8 @@ def do_ostat(ctx: api.CommandCtx) -> None:
     ch.send(
         "Wear bits: %s\nExtra bits: %s\n"
         % (
-            merc.wear_bit_name(obj.wear_flags),
-            merc.extra_bit_name(obj.extra_flags),
+            flags.text(obj.wear_flags),
+            flags.text(obj.extra_flags),
         )
     )
     ch.send(
@@ -189,7 +174,7 @@ def do_ostat(ctx: api.CommandCtx) -> None:
             )
         )
         if obj.weapon_flags:
-            ch.send("Weapons flags: %s\n" % merc.weapon_bit_name(obj.weapon_flags))
+            ch.send("Weapons flags: %s\n" % flags.text(obj.weapon_flags))
     elif obj.item_type == merc.ITEM_ARMOR:
         ch.send(
             "Armor class is %d pierce, %d bash, %d slash, and %d vs. magic\n"
@@ -198,7 +183,7 @@ def do_ostat(ctx: api.CommandCtx) -> None:
     elif obj.item_type == merc.ITEM_CONTAINER:
         ch.send(
             "Capacity: %d#  Maximum weight: %d#  flags: %s\n"
-            % (obj.value[0], obj.value[3], merc.cont_bit_name(cast("int", obj.value[1])))  # a container (item type tested above): value[1] is its flags, a number
+            % (obj.value[0], obj.value[3], flags.text(flags.ContainerFlag(cast("int", obj.value[1]))))  # a container (item type tested above): value[1] is its flags, a number
         )
         if obj.value[4] != 100:
             ch.send("Weight multiplier: %d%%\n" % obj.value[4])
@@ -237,14 +222,14 @@ def do_ostat(ctx: api.CommandCtx) -> None:
         else:
             ch.send(".\n")
         if paf.bitvector:
-            ch.send(_bit_line(paf))
+            ch.send(handler_game.bit_line(paf))
     for paf in index_affects:
         ch.send(
             "Affects %s by %d, level %d.\n"
             % (merc.affect_loc_name(paf.location), paf.modifier, paf.level)
         )
         if paf.bitvector:
-            ch.send(_bit_line(paf, weapon_case=False))
+            ch.send(handler_game.bit_line(paf, weapon_case=False))
 
 
 api.register("ostat", do_ostat, pos=merc.POS_DEAD, level=merc.IM, log=merc.LOG_NORMAL, show=1)

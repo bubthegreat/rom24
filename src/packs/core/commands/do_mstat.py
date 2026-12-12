@@ -14,6 +14,7 @@ from rom24 import db
 from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import flags
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
@@ -156,24 +157,24 @@ def do_mstat(ctx: api.CommandCtx) -> None:
                 victim.timer,
             )
         )
-    # Stock act_wiz.c 1645-1686: the handler.c *_bit_name helpers.
-    ch.send("Act: %s\n" % merc.act_bit_name(victim.act))
+    # Stock act_wiz.c 1645-1686: the handler.c *_bit_name text.
+    ch.send("Act: %s\n" % flags.text(victim.act))
     if victim.comm:
-        ch.send("Comm: %s\n" % merc.comm_bit_name(victim.comm))
+        ch.send("Comm: %s\n" % flags.text(victim.comm))
     if victim.is_npc() and cast("Npc", victim).off_flags:  # Npc: is_npc() on the line (see Living.is_npc)
-        ch.send("Offense: %s\n" % merc.off_bit_name(cast("Npc", victim).off_flags))  # Npc: the is_npc() test above (see Living.is_npc)
+        ch.send("Offense: %s\n" % flags.text(cast("Npc", victim).off_flags))  # Npc: the is_npc() test above (see Living.is_npc)
     if victim.imm_flags:
-        ch.send("Immune: %s\n" % merc.imm_bit_name(victim.imm_flags))
+        ch.send("Immune: %s\n" % flags.text(victim.imm_flags))
     if victim.res_flags:
-        ch.send("Resist: %s\n" % merc.imm_bit_name(victim.res_flags))
+        ch.send("Resist: %s\n" % flags.text(victim.res_flags))
     if victim.vuln_flags:
-        ch.send("Vulnerable: %s\n" % merc.imm_bit_name(victim.vuln_flags))
+        ch.send("Vulnerable: %s\n" % flags.text(victim.vuln_flags))
     ch.send(
         "Form: %s\nParts: %s\n"
-        % (merc.form_bit_name(victim.form), merc.part_bit_name(victim.parts))
+        % (flags.text(victim.form), flags.text(victim.parts))
     )
     if victim.affected_by:
-        ch.send("Affected by %s\n" % merc.affect_bit_name(victim.affected_by))
+        ch.send("Affected by %s\n" % flags.text(victim.affected_by))
     ch.send(
         "Master: %s  Leader: %s  Pet: %s\n"
         % (
@@ -200,7 +201,7 @@ def do_mstat(ctx: api.CommandCtx) -> None:
                 merc.affect_loc_name(paf.location),
                 paf.modifier,
                 paf.duration,
-                merc.affect_bit_name(paf.bitvector),
+                flags.text(flags.AffectFlag(paf.bitvector)),
                 paf.level,
             )
         )

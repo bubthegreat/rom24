@@ -16,6 +16,7 @@ import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import (
     comm,
+    flags,
     handler_game,
     handler_item,
     handler_pc,
@@ -572,27 +573,36 @@ def test_mstat_practices_depend_on_the_viewer(discord, booted_world):
         _gone(imm, mob)
 
 
+def test_mstat_names_a_packs_flag(booted_world, monkeypatch):
+    monkeypatch.setattr(flags, "_names", {family: dict(known) for family, known in flags._names.items()})
+    imm = make_pc(name="Mstatpack", level=merc.MAX_LEVEL, room_vnum=ROOM)
+    try:
+        imm.affected_by |= flags.flag(AffectFlag, "camouflage", 1 << 30) | AffectFlag.HASTE
+        assert "Affected by haste camouflage\n" in run(imm, "mstat mstatpack")
+    finally:
+        _gone(imm)
+
+
 def test_mstat_flag_lines_use_the_stock_bit_names(discord, booted_world):
     """act_wiz.c do_mstat 1645-1686: act_bit_name, comm_bit_name,
     off_bit_name, imm_bit_name, form_bit_name, part_bit_name and
-    affect_bit_name (handler.c). The port printed repr() of the port's Bit,
-    which names a player's PLR_ bits from the mob flag table ("cleric
-    nosummon" for a player) and uses the port's own flag names."""
+    affect_bit_name (handler.c). A player's bits are not
+    named from the mob flag table ("cleric" for "no_summon")."""
     imm = make_pc(name="Mstatflags", level=merc.MAX_LEVEL, room_vnum=ROOM)
     mob = spawn_mob(CITYGUARD, _room(ROOM))
     try:
         imm.act |= PlrFlag.HOLYLIGHT
         out = run(imm, "mstat mstatflags")
-        assert "Act: %s\n" % merc.act_bit_name(imm.act) in out
+        assert "Act: %s\n" % flags.text(imm.act) in out
         assert "player" in _line(out, "Act:") and "cleric" not in _line(out, "Act:")
-        assert "Comm: %s\n" % merc.comm_bit_name(imm.comm) in out
+        assert "Comm: %s\n" % flags.text(imm.comm) in out
         out = run(imm, "mstat cityguard")
-        assert "Act: %s\n" % merc.act_bit_name(mob.act) in out
-        assert "Comm: %s\n" % merc.comm_bit_name(mob.comm) in out
-        assert "Offense: %s\n" % merc.off_bit_name(mob.off_flags) in out
-        assert "Resist: %s\n" % merc.imm_bit_name(mob.res_flags) in out
+        assert "Act: %s\n" % flags.text(mob.act) in out
+        assert "Comm: %s\n" % flags.text(mob.comm) in out
+        assert "Offense: %s\n" % flags.text(mob.off_flags) in out
+        assert "Resist: %s\n" % flags.text(mob.res_flags) in out
         assert "Form: %s\nParts: %s\n" % (
-            merc.form_bit_name(mob.form), merc.part_bit_name(mob.parts)
+            flags.text(mob.form), flags.text(mob.parts)
         ) in out
         mob.affected_by |= AffectFlag.SANCTUARY
         assert "Affected by sanctuary\n" in run(imm, "mstat cityguard")

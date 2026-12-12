@@ -7,18 +7,12 @@ from rom24 import const
 from rom24 import game_utils
 from rom24 import instance
 from rom24 import merc
-from rom24.merc import (
-    affect_loc_name,
-    affect_bit_name,
-    extra_bit_name,
-    imm_bit_name,
-    weapon_bit_name,
-    cont_bit_name,
-)
+from rom24 import flags
+from rom24 import handler_game
+from rom24.merc import affect_loc_name
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
-    from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
 
 # Stock's weapon-type switch. The port stores the weapon class by name;
@@ -47,22 +41,6 @@ def _spell_name(value: int | str) -> str | None:
     return None
 
 
-def _bit_line(paf: AFFECT_DATA, weapon_case: bool) -> str:
-    if paf.where == merc.TO_AFFECTS:
-        return "Adds %s affect.\n" % affect_bit_name(paf.bitvector)
-    if paf.where == merc.TO_OBJECT:
-        return "Adds %s object flag.\n" % extra_bit_name(paf.bitvector)
-    if weapon_case and paf.where == merc.TO_WEAPON:
-        return "Adds %s weapon flags.\n" % weapon_bit_name(paf.bitvector)
-    if paf.where == merc.TO_IMMUNE:
-        return "Adds immunity to %s.\n" % imm_bit_name(paf.bitvector)
-    if paf.where == merc.TO_RESIST:
-        return "Adds resistance to %s.\n" % imm_bit_name(paf.bitvector)
-    if paf.where == merc.TO_VULN:
-        return "Adds vulnerability to %s.\n" % imm_bit_name(paf.bitvector)
-    return "Unknown bit %s: %s\n" % (paf.where, paf.bitvector)
-
-
 @api.spell(
     "identify",
     skill_level={"mage": 15, "cleric": 16, "thief": 18, "warrior": 53},
@@ -89,7 +67,7 @@ def spell_identify(ctx: api.SpellCtx) -> None:
             # Stock magic.c 3234-3237: the object's name as typed.
             terminal.as_typed(item.name),
             item.item_type,
-            extra_bit_name(item.extra_flags),
+            flags.text(item.extra_flags),
             game_utils.c_div(item.weight, 10),
             item.cost,
             item.level,
@@ -116,7 +94,7 @@ def spell_identify(ctx: api.SpellCtx) -> None:
     elif item.item_type == merc.ITEM_CONTAINER:
         ch.send(
             "Capacity: %d#  Maximum weight: %d#  flags: %s\n"
-            % (item.value[0], item.value[3], cont_bit_name(cast("int", item.value[1])))  # a container (item type tested above): value[1] is its flags, a number
+            % (item.value[0], item.value[3], flags.text(flags.ContainerFlag(cast("int", item.value[1]))))  # a container (item type tested above): value[1] is its flags, a number
         )
         if item.value[4] != 100:
             ch.send("Weight multiplier: %d%%\n" % item.value[4])
@@ -141,7 +119,7 @@ def spell_identify(ctx: api.SpellCtx) -> None:
                 )
             )
         if item.weapon_flags:
-            ch.send("Weapons flags: %s\n" % weapon_bit_name(item.weapon_flags))
+            ch.send("Weapons flags: %s\n" % flags.text(item.weapon_flags))
     elif item.item_type == merc.ITEM_ARMOR:
         ch.send(
             "Armor class is %d pierce, %d bash, %d slash, and %d vs. magic.\n"
@@ -155,7 +133,7 @@ def spell_identify(ctx: api.SpellCtx) -> None:
             if paf.location != merc.APPLY_NONE and paf.modifier != 0:
                 ch.send("Affects %s by %d.\n" % (affect_loc_name(paf.location), paf.modifier))
                 if paf.bitvector:
-                    ch.send(_bit_line(paf, weapon_case=False))
+                    ch.send(handler_game.bit_line(paf, weapon_case=False))
 
     for paf in item.affected:
         if paf.location != merc.APPLY_NONE and paf.modifier != 0:
@@ -165,4 +143,4 @@ def spell_identify(ctx: api.SpellCtx) -> None:
             else:
                 ch.send(".\n")
             if paf.bitvector:
-                ch.send(_bit_line(paf, weapon_case=True))
+                ch.send(handler_game.bit_line(paf, weapon_case=True))

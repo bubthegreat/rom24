@@ -509,6 +509,70 @@ def flag[F: enum.IntFlag](
     return value
 
 
+# --- the text immortals read --------------------------------------------------
+
+# What stock handler.c's *_bit_name prints where it is not the flag's name.
+# None: stock does not print the flag.
+_TEXT: dict[type[enum.IntFlag], dict[str, str | None]] = {
+    ActFlag: {
+        "noalign": "no_align", "nopurge": "no_purge", "outdoors": None, "indoors": None, "gain": "skill_train",
+    },
+    PlrFlag: {
+        "npc": None, "holylight": "holy_light", "can_loot": "loot_corpse", "nosummon": "no_summon",
+        "nofollow": "no_follow", "permit": None, "log": None, "deny": None, "freeze": "frozen",
+    },
+    AffectFlag: {
+        "protect_evil": "prot_evil", "protect_good": "prot_good", "weaken": None, "swim": None, "regeneration": None,
+    },
+    OffFlag: {"area_attack": "area attack", "dirt_kick": "kick_dirt"},
+    ImmFlag: {"bash": "blunt", "pierce": "piercing", "slash": "slashing", "sound": None},
+    FormFlag: {"instant_decay": "instant_rot", "cold_blood": "cold_blooded"},
+    PartFlag: {"ear": "ears", "eye": "eyes", "tusks": None},
+    CommFlag: {
+        "nowiz": "no_wiz", "noclangossip": "no_auction", "nogossip": "no_gossip", "noquestion": "no_question",
+        "nomusic": "no_music", "noclan": None, "noquote": "no_quote", "shoutsoff": None, "telnet_ga": None,
+        "show_affects": None, "nograts": None, "noemote": "no_emote", "noshout": "no_shout", "notell": "no_tell",
+        "nochannels": "no_channels", "snoop_proof": None, "afk": None,
+    },
+    ContainerFlag: {"closeable": "closable", "put_on": None},
+    ExtraFlag: {
+        "no_drop": "nodrop", "anti_good": "anti-good", "anti_evil": "anti-evil", "anti_neutral": "anti-neutral",
+        "no_remove": "noremove", "no_purge": "nopurge", "non_metal": None, "melt_drop": None, "had_timer": None,
+    },
+    WearFlag: {"body": "torso", "about": "body", "no_sac": "nosac"},
+    WeaponFlag: {"two_handed": "two-handed"},
+}
+# Stock prints these flags out of table order: each right after another one.
+_AFTER: dict[type[enum.IntFlag], tuple[tuple[str, str], ...]] = {
+    ActFlag: (("changer", "healer"),),
+    AffectFlag: (
+        ("detect_good", "detect_evil"), ("sleep", "protect_good"), ("berserk", "pass_door"), ("calm", "berserk"),
+        ("haste", "calm"), ("slow", "haste"),
+    ),
+    ExtraFlag: (("vis_death", "no_purge"),),
+    ImmFlag: (("iron", "light"),),
+}
+
+
+def text(value: enum.IntFlag) -> str:
+    """The flags of a value, as stock handler.c's *_bit_name functions print
+    them. A pack's flag shows under its own name."""
+    family = type(value)
+    known = names(family)
+    order = list(known)
+    for name, before in _AFTER.get(family, ()):
+        if name in known and before in known:
+            order.remove(name)
+            order.insert(order.index(before) + 1, name)
+    shown = _TEXT.get(family, {})
+    words = [shown.get(name, name) for name in order if value & known[name]]
+    if family is PlrFlag:
+        words = ["player", *words] + ["omni"] * bool(value & _HIDDEN)
+    if family is FormFlag and value & FormFlag.POISON and "edible" in words:
+        words.remove("edible")
+    return " ".join(word for word in words if word) or "none"
+
+
 # --- the saved form ---------------------------------------------------------
 #
 # Player and area files hold a flag value as the old bit.Bit class wrote it:
