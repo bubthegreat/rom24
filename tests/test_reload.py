@@ -369,3 +369,52 @@ def test_a_long_load_report_is_paged_not_overflowed(booted_world, monkeypatch, d
     finally:
         imm.desc = None
         imm.extract(True)
+
+
+def test_a_long_load_report_with_paging_off_is_cut_not_overflowed(booted_world, monkeypatch, discord):
+    """With paging off (`scroll 0`) the pager sends text whole, as stock's
+    does, and KBK's load report closed the immortal's link with "Buffer
+    overflow. Closing." (tools/exercise.py on kbk). 'reload' is the port's
+    own tool: it sends what fits and says how to see the rest."""
+    from rom24 import comm, nanny
+    from rom24.miniboa.telnet import TelnetClient
+
+    class _Sock:
+        def __init__(self):
+            self.sent = []
+
+        def fileno(self):
+            return 91
+
+        def send(self, data):
+            self.sent.append(bytes(data))
+            return len(data)
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    report = "".join("  zzpack: thing %05d has no code yet\n" % i for i in range(2000))
+    monkeypatch.setattr(loading.report, "text", lambda: report)
+    imm = make_pc(name="Reloadlong", level=merc.MAX_LEVEL)
+    imm.lines = 0  # scroll 0
+    d = TelnetClient(_Sock(), ("127.0.0.1", 4091))
+    comm.init_descriptor(d)
+    d.send_buffer = ""
+    d.character = imm
+    imm.desc = d
+    imm.send = d.send
+    d.set_connected(nanny.con_playing)
+    try:
+        d.command_list.append("reload")
+        d.cmd_ready = True
+        comm.process_input()
+        d.socket_send()
+        out = b"".join(d.sock.sent).decode("cp1252")
+        assert not getattr(d, "overflowed", False)
+        assert d in merc.descriptor_list
+        assert "thing 00000" in out and "thing 01999" not in out
+        assert "scroll" in out.lower()
+    finally:
+        imm.desc = None
+        imm.extract(True)
