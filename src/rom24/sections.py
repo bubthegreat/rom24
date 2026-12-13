@@ -3,16 +3,16 @@
 A player, a room or a mob has a fixed set of core fields. A pack that needs
 more declares them as a section:
 
-    @api.section("player", "kbk")
-    class KbkPlayer(api.Section):
-        cabal: str = ""
+    @api.section("player", "mypack")
+    class MypackPlayer(api.Section):
+        guild_rank: str = ""
 
-Every player then has ``ch.packs["kbk"]``, a KbkPlayer, and its file holds
-``"packs": {"kbk": {"cabal": "knight"}}``. While the pack is off its data is
+Every player then has ``ch.packs["mypack"]``, a MypackPlayer, and its file holds
+``"packs": {"mypack": {"guild_rank": "knight"}}``. While the pack is off its data is
 kept as it was read, and written back unchanged.
 
 An affect (handler_game.AFFECT_DATA) has sections too, of the kind "affect":
-``paf.packs["kbk"]``. They are saved with the affects of a player, a pet and an
+``paf.packs["mypack"]``. They are saved with the affects of a player, a pet and an
 object, and a copy of an affect gets a copy of them.
 
 A pack that renames or drops a field must still read the old files: give the

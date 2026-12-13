@@ -188,7 +188,7 @@ def _module_name(source: str) -> str:
 
 
 def module_of(source: str) -> types.ModuleType:
-    """The module of a loaded file ("kbk/lib/fight.py"), as it is now: after
+    """The module of a loaded file ("mypack/lib/helpers.py"), as it is now: after
     a reload, the new one. LookupError when no such file is loaded."""
     found = sys.modules.get(_module_name(source))
     if found is None:
@@ -278,7 +278,7 @@ def overrides() -> list[str]:
 
 def files_of(owner: str) -> list[str]:
     """The sources of a pack ("core"), without those of its areas, or of an
-    area ("areas/midgaard", "kbk/areas/limbo")."""
+    area ("areas/midgaard", "mypack/areas/limbo")."""
     return [
         source for source in sources() if source.startswith(owner + "/") and not source.startswith(owner + "/areas/")
     ]

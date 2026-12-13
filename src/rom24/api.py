@@ -12,7 +12,7 @@ against — engine internals can change behind it.
   the full module.
 - ``ctx.engine`` is an explicit ESCAPE HATCH exposing raw engine modules for
   anything not yet wrapped. It is deliberately UNSTABLE; prefer ``ctx`` methods.
-- ``api.pack_module("kbk/lib/fight.py")``: a pack's shared code, the module of
+- ``api.pack_module("mypack/lib/helpers.py")``: a pack's shared code, the module of
   another of its files, as it is now (see pack_module).
 """
 from __future__ import annotations
@@ -138,7 +138,7 @@ from rom24.prog_triggers import (  # noqa: E402 as above
     on_wear as on_wear,
 )
 
-# A pack's place to wear things: api.wear_slot("brand", BRAND, "<branded>  ", "You wear it.").
+# A pack's place to wear things: api.wear_slot("badge", BADGE, "<pinned on>  ", "You pin it on.").
 from rom24.equipment import wear_slot as wear_slot  # noqa: E402 as above
 
 # A pack's own data on a player, an area, a room, a mob or an object.
@@ -150,16 +150,16 @@ SLOT = const.SLOT
 
 def pack_module(source: str) -> types.ModuleType:
     """A pack's shared code: the loaded module of one of its files, named as
-    the load report names it, "kbk/lib/fight.py".
+    the load report names it, "mypack/lib/helpers.py".
 
     Pack files cannot import each other: each is loaded on its own, and a
     reload loads it again. Ask for the module each time you use it, in the
     function that uses it, and never keep it in a module variable. A reload
     of the pack then gives every caller the new code at once:
 
-        def spell_kbk_fireball(ctx):
-            fight = api.pack_module("kbk/lib/fight.py")
-            fight.damage(ctx.ch, ctx.target, 30, ctx.sn, api.DAM_FIRE)
+        def spell_glimmer(ctx):
+            helpers = api.pack_module("mypack/lib/helpers.py")
+            helpers.dazzle(ctx.ch, ctx.target, ctx.level)
 
     A pack keeps such helpers in a folder that its pack.json names first in
     ``code_dirs`` ("lib"), so that they are loaded before the files that

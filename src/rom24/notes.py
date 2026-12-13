@@ -22,7 +22,7 @@ save a recipient-only ``remove`` (the name silently comes back after a
 reboot). This port persists it instead -- ``note_remove`` saves the board in
 both the "strip one name" and the "delete the whole note" branches.
 
-``note forward`` (not part of stock 2.4b6; a KBK pack feature) is out of
+``note forward`` (not part of stock 2.4b6; a pack's feature) is out of
 scope here, left for a later pack.
 """
 
