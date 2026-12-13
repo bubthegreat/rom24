@@ -1287,7 +1287,7 @@ def track_char(ch: Living, tracking: Living) -> None:
     track_dir = state.char(tracking).track_dir.get(ch.in_room.vnum, 0) - 1
     if ch.is_affected(AffectFlag.CHARM):
         return
-    if ch.off_flags & state.flag(OffFlag, "static_tracking") or track_dir == -1:
+    if cast("Npc", ch).off_flags & state.flag(OffFlag, "static_tracking") or track_dir == -1:  # Npc: is_npc() above
         return
     if ch.act & state.flag(ActFlag, "no_track"):
         return

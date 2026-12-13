@@ -11,12 +11,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, game_utils, handler_game, handler_room, instance, merc, object_creator, state_checks, world_classes
+from rom24 import (
+    api,
+    const,
+    game_utils,
+    handler_game,
+    handler_room,
+    instance,
+    merc,
+    object_creator,
+    state_checks,
+    world_classes,
+)
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
-    from rom24.living import Living
 
 
 def _prefix(word: str, argument: str) -> bool:
