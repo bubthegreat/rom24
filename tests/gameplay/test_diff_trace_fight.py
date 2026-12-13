@@ -84,7 +84,8 @@ def test_check_assist_rolls_number_bits_1_for_an_assisting_mob(room, trace, monk
     finally:
         attacker.fighting = pc.fighting = None
         pc.extract(True)
-    assert own(trace, "check_assist")[0][:3] == ["bits", "1", "-"]
+    # fight.check_assist asks hooks.assist; stock's body is stock_check_assist.
+    assert own(trace, "stock_check_assist")[0][:3] == ["bits", "1", "-"]
 
 
 def test_aggr_update_rolls_number_bits_1_for_an_aggressor(room, trace, monkeypatch):
