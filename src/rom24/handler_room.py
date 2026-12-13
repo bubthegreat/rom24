@@ -308,6 +308,8 @@ class Room(
         instance.instances_by_room[self.vnum].remove(self.instance_id)  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError here, as before
         del instance.rooms[self.instance_id]  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError above, as before
         del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError above, as before
+        if self in affected_rooms:
+            affected_rooms.remove(self)  # a room reloaded away counts down no more
 
     def is_dark(room_instance) -> bool:
         if room_instance.available_light > 0:

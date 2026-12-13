@@ -2,7 +2,6 @@
 of a walk and of an object's end that a pack's room affects use. Stock has
 no affects on rooms: with no pack, nothing changes and nothing is drawn."""
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item
 
 from rom24 import game_utils, handler_game, handler_room, hooks, instance, merc, registry, update
