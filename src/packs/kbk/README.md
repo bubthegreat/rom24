@@ -1,11 +1,14 @@
 # The KBK pack
 
 KBK (Tartarus 1.0, a ROM 2.4 descendant) on this engine, one piece at a time.
-It is a first slice: enough to prove that a game can be added as a pack. It is
-a development setup, not yet a game to open to players.
+All of KBK is here: its areas, races, classes, skills, commands, spells,
+specials and progs (PORT_STATUS.md counts them). It is the reference for
+building a game as a pack.
 
 ```
-PYROM_PACKS=kbk uv run rom24      # stock's commands and rules under KBK's areas, with what is below
+mkdir -p ~/kbk-data/players ~/kbk-data/system ~/kbk-data/world
+export PYROM_PLAYER_DIR=~/kbk-data/players PYROM_SYSTEM_DIR=~/kbk-data/system PYROM_WORLD_DIR=~/kbk-data/world
+PYROM_PACKS=kbk uv run rom24
 PYROM_PACKS=kbk uv run pytest src/packs/kbk/tests/in_game
 ```
 
@@ -21,14 +24,16 @@ the pack is. An object comes back carried, not worn.
 Start the KBK game on your own machine, then connect with any telnet client:
 
 ```
+mkdir -p ~/kbk-data/players ~/kbk-data/system ~/kbk-data/world
+export PYROM_PLAYER_DIR=~/kbk-data/players PYROM_SYSTEM_DIR=~/kbk-data/system PYROM_WORLD_DIR=~/kbk-data/world
 PYROM_PACKS=kbk uv run rom24      # listens on port 1337 (PYROM_PORT changes it)
 telnet localhost 1337
 ```
 
-The game keeps its players in `src/data/players`. To play with a throwaway
-world, point `PYROM_PLAYER_DIR`, `PYROM_SYSTEM_DIR` and `PYROM_WORLD_DIR` at
-empty folders. The first character made in an empty player folder becomes the
-implementor.
+The three folders hold the game's players, its notes and bans, and its
+world's saved state. The repo's own `src/data/players` holds a few test
+characters in an old form, and the game will not start on them. The first
+character made in an empty player folder becomes the implementor.
 
 `tools/play_check.py` proves the game is playable by playing it. It starts a
 real server with its own temporary folders, connects over telnet, and plays:

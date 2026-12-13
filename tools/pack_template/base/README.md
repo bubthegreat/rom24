@@ -8,6 +8,8 @@ is a big pack that shows each kind at full size.
 ## Turn it on
 
 ```
+mkdir -p ~/__PACK__-data/players ~/__PACK__-data/system ~/__PACK__-data/world
+export PYROM_PLAYER_DIR=~/__PACK__-data/players PYROM_SYSTEM_DIR=~/__PACK__-data/system PYROM_WORLD_DIR=~/__PACK__-data/world
 PYROM_PACKS=core,__PACK__ uv run rom24
 PYROM_PACKS=core,__PACK__ uv run pytest <this folder>/tests --no-cov
 ```
@@ -20,10 +22,10 @@ Keep the pack outside the engine's folder if you like. Then tell the game
 where it is: `PYROM_EXTRA_PACKS_DIRS=<the folder that holds this one>`.
 Several folders are separated by `:` (on Windows, `;`).
 
-Give the game folders of its own with `PYROM_PLAYER_DIR`, `PYROM_SYSTEM_DIR`
-and `PYROM_WORLD_DIR`. The first character made in an empty player folder
-becomes the implementor. The engine's own folder, `src/data/players`, is not
-empty.
+The three folders are the game's own: its players, its notes and bans, and
+its world's saved state. The first character made in an empty player folder
+becomes the implementor. The engine's own `src/data/players` holds a few test
+characters in an old form, and the game will not start on them.
 
 ## What is here
 

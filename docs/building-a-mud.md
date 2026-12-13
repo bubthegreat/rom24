@@ -27,6 +27,15 @@ and why the engine needs it.
 
 ## 2. Turn it on
 
+First give your game folders of its own (see below why):
+
+```
+mkdir -p ~/mygame-data/players ~/mygame-data/system ~/mygame-data/world
+export PYROM_PLAYER_DIR=~/mygame-data/players PYROM_SYSTEM_DIR=~/mygame-data/system PYROM_WORLD_DIR=~/mygame-data/world
+```
+
+Then:
+
 ```
 PYROM_PACKS=core,mygame uv run rom24
 PYROM_PACKS=core,mygame uv run pytest src/packs/mygame/tests --no-cov
@@ -42,13 +51,10 @@ PYROM_EXTRA_PACKS_DIRS=<folder> PYROM_PACKS=core,mygame uv run pytest <folder>/m
 
 Connect with any telnet client to port 1337 (`PYROM_PORT` changes it).
 
-Give your game folders of its own for its players, its notes and bans, and
-its world's saved state. Without them it uses `src/data`, which the repo
-already fills with a few test players, and which every game shares:
-
-```
-export PYROM_PLAYER_DIR=~/mygame-data/players PYROM_SYSTEM_DIR=~/mygame-data/system PYROM_WORLD_DIR=~/mygame-data/world
-```
+The folders hold your game's players, its notes and bans, and its world's
+saved state. Without them it uses `src/data`, which every game shares, and
+whose `players` holds a few test characters in an old form that the game
+will not start on.
 
 The first character made in an empty player folder becomes the implementor:
 the highest level, with every immortal command (`goto`, `sset`, `reload`).

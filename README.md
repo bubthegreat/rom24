@@ -21,9 +21,15 @@ Licensing is still in force, please see the docs for licensing information.
 ```
 cd rom24
 uv sync --all-extras
+mkdir -p ~/rom24-data/players ~/rom24-data/system ~/rom24-data/world
+export PYROM_PLAYER_DIR=~/rom24-data/players PYROM_SYSTEM_DIR=~/rom24-data/system PYROM_WORLD_DIR=~/rom24-data/world
 uv run rom24
 ```
-This starts stock ROM 2.4 on port 1337. `uv` (https://docs.astral.sh/uv/)
+This starts stock ROM 2.4 on port 1337. The three folders hold the game's
+players, its notes and bans, and its world's saved state. Give the game its
+own: the repo's `src/data/players` holds a few test characters in an old
+form, and the game will not start on them. The first character made in an
+empty player folder becomes the implementor. `uv` (https://docs.astral.sh/uv/)
 makes the environment and runs the game in it.
 
 ## Build your own MUD ##
