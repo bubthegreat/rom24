@@ -151,6 +151,7 @@ ARGS: dict[str, tuple[str, ...]] = {
     "rename": ("", "{mob}", "self", "{obj} {mob}"),
     "renam": ("",),
     "lagout": ("", "5"),
+    "save": ("", "self"),  # each save holds the next command 12 s (act_comm.c do_save)
 }
 # KBK's own syntax, where it differs (KBK act_info.c do_prompt: "default"
 # is KBK's long prompt, and "all" is a prompt of that word).
@@ -438,12 +439,11 @@ class Worker:
         except DroppedError as exc:
             game.note("drop", self.p, line, str(exc))
             self.relog()
-        except NoPromptError as exc:
-            game.note("prompt", self.p, line, str(exc))
-            try:
-                self.p.run("", 60)
-            except (DroppedError, NoPromptError):
-                self.relog()
+        except NoPromptError:
+            # Its prompt may have come early (an unasked prompt ran the
+            # replies one late). The game is hung only if it does not
+            # answer an echo either: sync() records that.
+            self.sync()
         game.check(self.p, line)
         if self.victim is not None:
             self.victim.drain()
@@ -490,7 +490,9 @@ class Worker:
         word = "Zqsync%s%d" % (letters(self.index), self.syncs)
         try:
             self.p.send("pecho self %s" % word)
-            end = self.p.wait_for(r"personal> %s\n" % word, 60, what="the echo %s" % word).end()
+            # Long enough for the lag of the commands still queued (a save
+            # holds the next one for 12 s).
+            end = self.p.wait_for(r"personal> %s\n" % word, 180, what="the echo %s" % word).end()
             deadline = time.monotonic() + 60
             while not PROMPT_ANY_RE.search(self.p.text, end):
                 if self.p.closed or time.monotonic() > deadline:
@@ -707,17 +709,27 @@ class Exercise:
                 w.do(line, timeout=120)
                 tally.command_runs += 1
             w.do("look")
-        # quit: an immortal leaves, and comes back.
-        other = self.workers[-1]
-        other.p.send("quit")
+        # quit: a mortal leaves, and comes back. (An immortal here may not:
+        # it carries what oload gave it, and KBK keeps one with a cabal's
+        # item in the game.)
+        quitter = game.create("quitter", "Quitterq")
+        quitter.run("recall")  # KBK lets a mortal quit only where the law holds (act_comm.c do_quit)
+        quitter.send("quit")
         try:
-            other.p.wait_for(r"Alas, all good things|Farewell", what="the quit message")
+            quitter.wait_for(r"Alas, all good things|Farewell", what="the quit message")
         except PlayError as exc:
-            game.note("drop", other.p, "quit", str(exc))
+            game.note("drop", quitter, "quit", str(exc))
+        quitter.settle(0.5)
+        quitter.close()
         tally.commands += 1
         tally.command_runs += 1
-        other.relog()
-        other.do("look")
+        game.check(w.p, "quit")
+        back = game.login("quitter-again", "Quitterq")
+        back.run("look")
+        back.send("quit")
+        back.wait_for(r"Alas, all good things|Farewell", what="the quit message")
+        back.settle(0.5)
+        back.close()
         # delete: a mortal deletes itself (two 'delete's), and its name is free.
         doomed = game.create("doomed", "Doomedone")
         doomed.run("delete")
