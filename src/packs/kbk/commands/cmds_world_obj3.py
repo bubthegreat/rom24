@@ -242,7 +242,7 @@ def do_request(ctx: api.CommandCtx) -> None:
     _hands_over(ch, victim, obj)
     victim.get(obj)
     ch.put(obj)
-    prog_triggers.fire_object("give", obj, ch)
+    prog_triggers.fire_object("give", obj, ch, victim=mob)
     prog_triggers.fire_give(mob, ch, obj, ch.in_room)
     ch.send("You stop and contemplate the goodness you have seen in the world.\n")
     ch.move -= obj.level
