@@ -307,7 +307,7 @@ def npc_update() -> None:
                 continue
 
             # Examine call for special procedure */
-            if special.run(cast("Npc", npc)):  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+            if hooks.special_may_run(cast("Npc", npc)) and special.run(cast("Npc", npc)):  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
                 continue
 
             # Npc: the is_npc() test above skipped a player (see Living.is_npc).
