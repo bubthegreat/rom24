@@ -96,12 +96,12 @@ def test_a_ghostly_thing_that_still_reaches_the_living_crumbles(players, said):
 
 def test_shops(players, said):
     ghost = players("Ghosta", ghost=True, room_vnum=SHOP)
-    ghost.gold = 100
+    ghost.gold = 100000  # KBK's shops ask gold for what stock asks in silver
     run(ghost, "buy cap")
     (sword,) = (instance.items[number] for number in ghost.inventory)
     assert kbk(sword).ghostly
-    run(ghost, "sell cap")
-    assert "passes through it" in said(ghost) and sword.in_living is ghost
+    run(ghost, "sell cap")  # KBK's shops buy nothing (act_obj.c do_sell)
+    assert "from the likes of you" in said(ghost) and sword.in_living is ghost
 
 
 # --- what the living have ----------------------------------------------------------
