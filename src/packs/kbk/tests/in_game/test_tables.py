@@ -88,7 +88,7 @@ def test_a_spell_with_no_code_loads_and_is_told(players, said):
     hooks.boot_finished(4000, 5, 1.0)
     told = loading.report.missing["kbk skills"]
     assert "spell 'absorb': KBK's spell_absorb is not written yet" in told
-    assert "skill 'embalm': no code uses it yet" in told
+    assert "skill 'mutilated left hand': no code uses it yet" in told  # embalm has its command now (cmds_world_obj3.py)
     assert not any("'backstab'" in line or "'fireball'" in line or "'reserved'" in line for line in told)
 
 
