@@ -27,6 +27,7 @@ the pack is. An object comes back carried, not worn.
 | `races/races.py` | What a KBK race and class hold that stock's do not (alignment, xpadd, the classes a race may take, ctype); the stat limits; the lich. In creation a race offers only its classes, and the alignment follows KBK (comm.c). |
 | `hooks/combat.py` | All damage is KBK's `damage_newer`, every round KBK's `multi_hit` or `mob_hit` (the engine's decisions `deal_damage` and `round_of_blows`); KBK's affect locations 27-31; regeneration at each round. |
 | `hooks/info.py` | KBK's `score` and `affects`. |
+| `hooks/creation.py`, `lib/creation_helpers.py` | KBK's creation and login (comm.c nanny): its rules for a name (3 to 12 letters, made small after the first, the "Double newbie alert") and a password (4 letters), then the race, sex, class, stats (the race's most), alignment, ethos, cabal and hometown; no customization and no weapon to pick. A new character is a newbie at level 51 in the newbie temple (3058), with 5000 gold and no gear. Each login gives the class's basics and the race's skills, takes cabal items (and limited ones under level 10), and the cabal's guardian greets one of its own. On the engine's decisions `legal_name`, `password_too_short`, `creation_begins`, `welcome` and `first_login`, and the event `wrong_password`. |
 | `commands/` | KBK's commands: `cmds_info_*` (look, who, talk, settings, bank, healer...) and `cmds_world_*` (objects, movement, skills lists...). |
 | `spells/` | Animate dead, vampiric touch, evil eye and power word kill. |
 | `commands/skills_fight_*.py`, `hooks/skills_fight_death.py` | KBK's fight skills of fight.c and morefight.c (bash, trip, kick, berserk, rescue, disarm, flee, backstab, lunge, cleave, blitz, swordplay, ...), and KBK's death (raw_kill_new) on the engine's: what may stop it, the followers that go with the dead, the return at recall, quest credits. Their small shared parts are `lib/skills_fight_helpers.py`. |
@@ -144,10 +145,14 @@ a sum is involved.
   Not yet: the arena, bounties, unholy bless, a strapped item, the duel room,
   the phantom as killer, KBK's own death cry and corpse, and KBK's short ghost
   timer that is_safe reads.
-- Creation: KBK's ethos, cabal and hometown steps are not here (the engine has
-  no hometowns: KBK's 5 are in `tables.c`), nor are its customization rules;
-  stock's steps stay, with stock's 3 more in the class's attribute. The
-  converter takes a class's attribute from KBK's human limits (bard and healer
-  from their kind). In KBK nobody loses experience by fleeing.
+- Creation (`hooks/creation.py`): not yet the cloak of cloak form at a login
+  (it renames the character), KBK's 24 hours as a ghost for a new character
+  (the short ghost timer), the login and site logs, and KBK's own words to the
+  immortals at a login and a reconnect (the engine's stay). Unread notes are
+  told at the end of a login, after the room (KBK: before it). A dead
+  character's name is refused as illegal (`hooks/ghosts.py`); KBK says "You are
+  denied access." and closes. The converter takes a class's attribute from
+  KBK's human limits (bard and healer from their kind). In KBK nobody loses
+  experience by fleeing.
 - A coin weighs as in stock. KBK has a group's limit of 8 levels.
 - A flag that only KBK has is stored and shown, and has no effect of its own.
