@@ -1,11 +1,10 @@
-"""What KBK's class code needs at the engine's events: a room's affects run
-at each area pulse (update.c room_update), a charged weapon gets its own
+"""What KBK's class code needs at the engine's events: a charged weapon gets its own
 attack back (handler.c affect_remove_obj 1658-1660), and a corpse knows the
 class of the dead (fight.c make_corpse 3757)."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING
 
 from rom24 import api, instance, merc
 
@@ -23,13 +22,6 @@ api.register(
     pos=merc.POS_FIGHTING,
     show=1,
 )
-
-
-@api.hook(api.hooks.pulse)
-def rooms(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
-    """KBK update.c 2140-2141: room_update after area_update."""
-    if kind == "area":
-        api.pack_module("kbk/lib/classes_helpers.py").room_update()
 
 
 @api.hook(api.hooks.object_affect_ended)

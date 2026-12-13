@@ -2,8 +2,7 @@
 a weapon (cranial, entwine, legsweep, charge, kotegaeshi, impale, chop,
 weapon trip, dent, crescent, pummel), the kicks of rising phoenix and double
 spin, the thieves' blackjack, garrotte and intercept, the ranger's barkskin,
-throwdown, darkshout, and the immortal's jinx. Tripwire waits for affects on
-rooms (a stub that says so).
+throwdown, darkshout, the immortal's jinx, and tripwire.
 
 Where KBK asks ``is_affected(ch, AFF_BLIND)`` it looks for the skill of that
 number (1, "absorb"); ``is_affected(victim, AFF_HASTE)`` names no skill
@@ -746,11 +745,62 @@ api.register("crescent", do_crescent, pos=merc.POS_FIGHTING, show=1, before="cre
 
 
 def do_trip_wire(ctx: api.CommandCtx) -> None:
-    """KBK tracerah.c do_trip_wire 945-1053: a tripwire hidden in the room
-    (a room affect, and handler.c char_to_room trips who enters). The
-    engine has no affects on rooms yet, so it is not set: the player is
-    told so, and nothing is drawn or spent."""
-    ctx.ch.send("Tripwires do not work here yet: a room cannot hold one.\n")
+    """KBK tracerah.c do_trip_wire 945-1052: a tripwire hidden in the room
+    (a room affect; its level says where: 75 low, 100 high, 125 an advanced
+    one). Who walks in trips (hooks/room_affects.py entered_room); its maker
+    loses it by leaving the room (leaving_room). A word that is neither
+    "high" nor "low" makes a wire of level 0, which trips nobody, as in KBK."""
+    state = api.pack_module("kbk/lib/state.py")
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    prefix = api.pack_module("kbk/lib/extra_helpers.py").prefix
+    ch = ctx.ch
+    skill = state.skill(ch, "tripwire")
+    arg = ctx.word()
+    if raffects.is_affected_room(ch.in_room, "tripwire"):
+        ch.send("There is already a tripwire here.\n")
+        return
+    if ch.is_affected("tripwire"):
+        ch.send("You already have a tripwire setup elsewhere.\n")
+        return
+    if ch.is_affected("wire delay"):
+        ch.send("You cannot set up another tripwire yet.\n")
+        return
+    skill -= 10
+    advanced = state.skill(ch, "advanced tripwire")
+    if not arg and advanced <= 1:
+        ch.send("Set a high tripwire or a low tripwire?\n")
+        return
+    high_or_low = 0
+    if prefix(arg, "high"):
+        high_or_low = 100
+    if prefix(arg, "low"):
+        high_or_low = 75
+    if advanced > 70:
+        high_or_low = 125
+    if game_utils.number_percent() > skill:
+        ch.send("You attempt to set up a tripwire, but botch the effort.\n")
+        state.improve(ch, "tripwire", False, 1)
+        return
+    ch.affect_add(_affect("tripwire", ch.level, 3, state.AFT_INVIS))
+    delay = _affect("wire delay", ch.level, 3, state.AFT_SKILL, message="prevents usage of tripwire")
+    state.affect(delay).name = "tripwire"
+    ch.affect_add(delay)
+    raffects.affect_to_room(
+        ch.in_room,
+        raffects.new_affect(
+            "tripwire", high_or_low, 3, aftype=state.AFT_SKILL, bitvector=raffects.AFF_ROOM_TRIPWIRE,
+            owner=state.original_name(ch),
+        ),
+    )
+    words = {
+        100: ("You carefully conceal a tripwire high in the room.\n", "$n carefully conceals a tripwire high in the room."),
+        75: ("You carefully conceal a tripwire low in the room.\n", "$n carefully conceals a tripwire low in the room."),
+        125: ("You masterfully conceal a tripwire in the room.\n", "$n masterfully conceals a tripwire in the room."),
+    }
+    if high_or_low in words:
+        ch.send(words[high_or_low][0])
+        handler_game.act(words[high_or_low][1], ch, None, None, merc.TO_ROOM)
+    state.improve(ch, "tripwire", True, 1)
 
 
 api.register("tripwire", do_trip_wire, pos=merc.POS_STANDING, show=1)

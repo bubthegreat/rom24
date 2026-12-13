@@ -11,6 +11,7 @@ from rom24 import handler_game
 from rom24 import instance
 from rom24 import environment
 from rom24 import game_utils
+from rom24 import hooks
 from rom24 import inventory
 from rom24 import type_bypass
 from rom24 import sections
@@ -43,6 +44,10 @@ class Room(
     heal_rate: int
     mana_rate: int
     clan: str | None  # None in rooms.json; the dead legacy loader read a name
+    # Its affects, newest first, and their bits (merc.TO_ROOM_AFFECTS). Stock
+    # has none; a pack's spell may give one (affect_add). Saved nowhere.
+    affected: list[handler_game.AFFECT_DATA]
+    affected_by: int
 
     def __init__(self, template: Room | None = None, **kwargs: object) -> None:
         super().__init__()
@@ -61,6 +66,8 @@ class Room(
         self.heal_rate = 100
         self.mana_rate = 100
         self.clan = None
+        self.affected = []
+        self.affected_by = 0
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
         if template:
@@ -136,6 +143,8 @@ class Room(
         # in_room unset, and the "shivers" act() crashed on it.
         if instance_object.is_living and cast("Living", instance_object).is_affected(AffectFlag.PLAGUE):
             self.spread_plague(cast("Living", instance_object))
+        if instance_object.is_living:
+            hooks.entered_room(cast("Living", instance_object), self)
         return instance_object
 
     if TYPE_CHECKING:
@@ -147,6 +156,8 @@ class Room(
 
     @override
     def get(self, instance_object: Items | Living) -> Items | Living:
+        if instance_object.is_living and instance_object.instance_id in self.inventory:
+            hooks.leaving_room(cast("Living", instance_object), self)
         if instance_object.instance_id in self.inventory:
             self.inventory.remove(instance_object.instance_id)
             instance_object._room_vnum = None
@@ -191,6 +202,103 @@ class Room(
             pass
         return instance_object
 
+    # --- affects -----------------------------------------------------------------
+    # Stock ROM has no affects on rooms. These are the generic form of a
+    # derived game's (handler.c affect_to_room and its kin): an affect with a
+    # type, level, duration, location, modifier, bitvector and the packs'
+    # sections. Its duration counts down as the hook room_affects_count_down
+    # says (affect_update below); at 0 it goes.
+
+    def is_affected(self, aff: str | int) -> bool:
+        """An affect of that type (a skill's name), or any of those bits."""
+        if isinstance(aff, str):
+            return any(paf.type == aff for paf in self.affected)
+        return bool(self.affected_by & aff)
+
+    def affect_find(self, sn: str) -> handler_game.AFFECT_DATA | None:
+        """The newest affect of that type."""
+        return next((paf for paf in self.affected if paf.type == sn), None)
+
+    def affect_add(self, paf: handler_game.AFFECT_DATA) -> None:
+        """Give the room a copy of the affect, first of its affects."""
+        if not self.affected:
+            affected_rooms.append(self)
+        paf_new = handler_game.AFFECT_DATA()
+        paf_new.__dict__ = paf.__dict__.copy()
+        paf_new.packs = copy.deepcopy(paf.packs)  # its own, as a struct copy
+        self.affected.insert(0, paf_new)
+        self.affect_modify(paf_new, True)
+
+    def affect_modify(self, paf: handler_game.AFFECT_DATA, add: bool) -> None:
+        """Apply the affect to the room, or take it back."""
+        mod = paf.modifier
+        flag_bits = paf.bitvector
+        if add:
+            if paf.where == merc.TO_ROOM_AFFECTS:
+                self.affected_by |= flag_bits
+            elif paf.where == merc.TO_ROOM_FLAGS:
+                self.room_flags |= flag_bits
+        else:
+            if paf.where == merc.TO_ROOM_AFFECTS:
+                self.affected_by &= ~flag_bits
+            elif paf.where == merc.TO_ROOM_FLAGS:
+                self.room_flags &= ~flag_bits
+            mod = -mod
+        if paf.location == merc.APPLY_ROOM_HEAL:
+            self.heal_rate += mod
+        elif paf.location == merc.APPLY_ROOM_MANA:
+            self.mana_rate += mod
+        elif paf.location == merc.APPLY_ROOM_SECT:
+            self.sector_type += mod
+        elif paf.location != merc.APPLY_ROOM_NONE:
+            logger.error("BUG: Affect_modify_room: unknown location %d." % paf.location)
+
+    def affect_remove(self, paf: handler_game.AFFECT_DATA) -> None:
+        """Take the affect from the room. Another affect that gives the same
+        bits keeps them (affect_check)."""
+        if not self.affected:
+            logger.error("BUG: Affect_remove_room: no affect.")
+            return
+        hooks.room_affect_ended(self, paf)
+        self.affect_modify(paf, False)
+        if paf not in self.affected:
+            logger.error("BUG: Affect_remove_room: cannot find paf.")
+            return
+        self.affected.remove(paf)
+        if not self.affected and self in affected_rooms:
+            affected_rooms.remove(self)
+        self.affect_check(paf.where, paf.bitvector)
+
+    def affect_check(self, where: int, vector: int) -> None:
+        """Set again the bits that another of its affects gives."""
+        if not vector:
+            return
+        for paf in self.affected:
+            if paf.where == where and paf.bitvector == vector:
+                if where == merc.TO_ROOM_AFFECTS:
+                    self.affected_by |= vector
+                elif where == merc.TO_ROOM_FLAGS:
+                    self.room_flags |= vector
+                return
+
+    def affect_strip(self, sn: str) -> None:
+        """Take every affect of that type from the room."""
+        for paf in self.affected[:]:
+            if paf.type == sn and paf in self.affected:
+                self.affect_remove(paf)
+
+    def affect_join(self, paf: handler_game.AFFECT_DATA) -> None:
+        """Add the affect; one of its type already here adds to it (the mean
+        of the levels, the sum of durations and modifiers) and goes."""
+        for paf_old in self.affected:
+            if paf_old.type == paf.type:
+                paf.level = game_utils.c_div(paf.level + paf_old.level, 2)
+                paf.duration += paf_old.duration
+                paf.modifier += paf_old.modifier
+                self.affect_remove(paf_old)
+                break
+        self.affect_add(paf)
+
     def instance_setup(self) -> None:
         # Only __init__ calls this, and only once the room has an id.
         instance.global_instances[cast(int, self.instance_id)] = self
@@ -204,6 +312,8 @@ class Room(
         instance.instances_by_room[self.vnum].remove(self.instance_id)  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError here, as before
         del instance.rooms[self.instance_id]  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError above, as before
         del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError above, as before
+        if self in affected_rooms:
+            affected_rooms.remove(self)  # a room reloaded away counts down no more
 
     def is_dark(room_instance) -> bool:
         if room_instance.available_light > 0:
@@ -240,6 +350,25 @@ class Room(
         if room_instance.room_flags & RoomFlag.IMP_ONLY:
             return True
         return False
+
+
+# The rooms that have an affect, in the order each got its first.
+affected_rooms: list[Room] = []
+
+
+def affect_update() -> None:
+    """Each affect of a room counts down by one; one at 0 goes. One of a
+    negative duration stays. The hook room_affect_ticked hears each that has
+    time left, before it counts down."""
+    for room in affected_rooms[:]:
+        for paf in room.affected[:]:
+            if paf not in room.affected:
+                continue  # taken away while another ticked
+            if paf.duration > 0:
+                hooks.room_affect_ticked(room, paf)
+                paf.duration -= 1
+            elif paf.duration == 0:
+                room.affect_remove(paf)
 
 
 def get_room_by_vnum(vnum: int) -> Room:

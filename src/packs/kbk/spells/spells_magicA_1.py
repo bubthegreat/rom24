@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, handler_game, handler_magic, merc
+from rom24 import api, game_utils, handler_game, handler_magic, merc, state_checks
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -118,13 +118,31 @@ def spell_soulbind(ctx: api.SpellCtx) -> None:
 )
 def spell_electric_storm(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2024-2074: a storm over the room (a room affect,
-    AFF_ROOM_ELECTRIC_STORM). The engine has no room affects, nor KBK's
-    update of them, so past its first check this is a stub."""
-    ch = ctx.ch
-    if ch.is_affected(ctx.sn):
+    AFF_ROOM_ELECTRIC_STORM, which nothing in KBK reads). A failed roll
+    costs a wait, and KBK goes on and calls the storm all the same."""
+    ch, sn, level = ctx.ch, ctx.sn, ctx.level
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    if ch.is_affected(sn):
         ch.send("Your unable to call upon the storm again so soon.\n")
         return
-    api.pack_module("kbk/lib/spells_magicA_helpers.py").not_yet(ch, ctx.sn, "KBK's room affects")
+    if raffects.is_affected_room(ch.in_room, sn):
+        ch.send("The storm already obeys your will here.\n")
+        return
+    if game_utils.number_percent() > magic.learned(ch, sn):
+        ch.send("You call to the storm but it does not heed your summons.\n")
+        state_checks.WAIT_STATE(ch, merc.PULSE_TICK // 2)
+    ch.affect_add(magic.affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="unable to summon an electrical storm"))
+    raffects.affect_to_room(
+        ch.in_room,
+        raffects.new_affect(sn, ch.level, level // 10, aftype=state.AFT_SPELL, bitvector=raffects.AFF_ROOM_ELECTRIC_STORM),
+    )
+    ch.send("The storm heads your summons as a massive electric storm begins to brew overhead!\n")
+    handler_game.act(
+        "$n raises their arms to the sky and a massive storm cloud begins to form overhead.", ch, None, None, merc.TO_ROOM
+    )
+    state_checks.WAIT_STATE(ch, merc.PULSE_TICK)
 
 
 @api.spell(
@@ -141,11 +159,19 @@ def spell_electric_storm(ctx: api.SpellCtx) -> None:
     msg_obj="",
 )
 def spell_globe_of_darkness(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 8646-8698: darkness over the room (a room affect). The
-    engine has no room affects, nor KBK's update of them, so past its first
-    check this is a stub."""
-    ch = ctx.ch
-    if ch.is_affected(ctx.sn):
+    """KBK magic.c 8646-8698: darkness over the room (a room affect), which
+    `look` reads (commands/cmds_info_look.py). KBK works out a chance from
+    the room's flags and never uses it: no roll."""
+    ch, sn, level = ctx.ch, ctx.sn, ctx.level
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    if ch.is_affected(sn):
         ch.send("You are not yet able to call upon your power of the darkness.\n")
         return
-    api.pack_module("kbk/lib/spells_magicA_helpers.py").not_yet(ch, ctx.sn, "KBK's room affects")
+    handler_game.act(
+        "$n utters a word of drow power and the room becomes as black as darkest night.", ch, None, None, merc.TO_ROOM
+    )
+    ch.send("You utter a word of drow power and darkness enshrouds the room!\n")
+    raffects.affect_to_room(ch.in_room, raffects.new_affect(sn, level, 6, aftype=state.AFT_SPELL))
+    ch.affect_add(magic.affect(sn, level, 24, aftype=state.AFT_SPELL, msg="unable to call another globe of darkness"))

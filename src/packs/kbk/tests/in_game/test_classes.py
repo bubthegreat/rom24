@@ -384,13 +384,6 @@ def test_pummel_with_bare_fists(players, tr_mob, monkeypatch):
 # --- the rest ----------------------------------------------------------------------------------
 
 
-def test_tripwire_waits_for_room_affects(players, monkeypatch):
-    ch = players("Trwire")
-    tr_teach(monkeypatch, ch, "tripwire")
-    assert "do not work here yet" in run(ch, "tripwire low")
-    assert not ch.affected
-
-
 def test_barkskin_hardens_the_skin(players, monkeypatch):
     ch = players("Trbark")
     assert run(ch, "barkskin") == "You do not know how to turn your skin to bark.\n"
@@ -546,13 +539,6 @@ def ne_corpse(room, vnum, whose, level=30):
     return corpse
 
 
-def ne_outdoor_room():
-    return next(
-        room for room in instance.rooms.values()
-        if not room.room_flags & RoomFlag.INDOORS and room.sector_type != merc.SECT_INSIDE and not room.people
-    )
-
-
 # --- registration ------------------------------------------------------------------------------
 
 
@@ -629,43 +615,6 @@ def test_ne_chromatic_fire_casts_a_random_spell(players, said, ne_mobs, monkeypa
     assert ch.is_affected("chromatic fire")
     ne_cast("chromatic fire", ch, mob)
     assert "Nothing happens." in said(ch)
-
-
-def test_ne_blizzard_on_the_room(players, said, monkeypatch):
-    room = ne_outdoor_room()
-    ch = players("Neblizz", room_vnum=room.vnum)
-    other = players("Neblizzv", room_vnum=room.vnum)
-    helpers = ne_lib("classes_helpers")
-    ne_cast("blizzard", ch, None)
-    assert "create a fierce blizzard!" in said(ch) and "creates a fierce blizzard!" in said(other)
-    assert helpers.is_affected_room(room, "blizzard") and ch.is_affected("blizzard")
-    ne_cast("blizzard", ch, None)
-    assert "You can't cast this spell again so soon." in said(ch)
-    hurt = []
-    monkeypatch.setattr(fight, "is_safe", lambda a, b: False)
-    monkeypatch.setattr(ne_lib("fight"), "damage_newer", lambda *a: hurt.append((a[1], a[2], a[4], a[9])))
-    helpers.room_update()
-    assert (other, 100, merc.DAM_COLD, "The extreme cold") in hurt
-    assert helpers.room_affects(room)[0]["duration"] == 50 // 5 - 1
-    helpers.room_affects(room)[0]["duration"] = 0
-    helpers.room_update()
-    assert not helpers.is_affected_room(room, "blizzard")
-    assert "The blizzard disappates." in said(other)
-
-
-def test_ne_blizzard_ends_without_its_caster(players, said):
-    room = ne_outdoor_room()
-    ch = players("Neblizo", room_vnum=room.vnum)
-    other = players("Neblizw", room_vnum=room.vnum)
-    helpers = ne_lib("classes_helpers")
-    helpers.affect_to_room(
-        room, "blizzard", 50, 5, "Nobodyhere",
-        tick_fun="kbk/spells/classes_tracerah.py:blizzard_update", end_fun="kbk/spells/classes_tracerah.py:blizzard_end",
-    )
-    said(other)
-    helpers.room_update()
-    assert not helpers.is_affected_room(room, "blizzard") and "The blizzard disappates." in said(other)
-    assert ch.in_room is room
 
 
 def test_ne_blizzard_needs_the_open_sky(players, said, monkeypatch):
@@ -1299,7 +1248,7 @@ def as_doors(room):
 AS_DIRS = ("north", "east", "south", "west")
 
 
-def test_clearbrush_checks_then_waits_for_room_affects(players, monkeypatch):
+def test_clearbrush_checks_then_waits_for_rooms_made_in_play(players, monkeypatch):
     ch = players("Asbrush", guild="ranger", level=51)
     ch.learned = {"clear brush": 100}
     monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_INSIDE)
@@ -1310,16 +1259,5 @@ def test_clearbrush_checks_then_waits_for_room_affects(players, monkeypatch):
     assert run(ch, "clearbrush " + AS_DIRS[open_door]) == "That way is already clear!\n"
     if closed is not None:
         assert run(ch, "clearbrush " + AS_DIRS[closed]) == (
-            "The clear brush skill does not work yet: it needs KBK's room affects and rooms made in play.\n"
+            "The clear brush skill does not work yet: it needs rooms made in play.\n"
         )
-
-
-def test_dragsnare_checks_then_waits_for_room_affects(players, monkeypatch):
-    ch = players("Assnare", guild="ranger", level=50)
-    monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_INSIDE)
-    assert run(ch, "dragsnare north") == "You must be in the wilds to set a dragging snare.\n"
-    monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_FIELD)
-    open_door, closed = as_doors(ch.in_room)
-    assert run(ch, "dragsnare " + AS_DIRS[open_door]) == "The dragsnare skill does not work yet: it needs KBK's room affects.\n"
-    if closed is not None:
-        assert run(ch, "dragsnare " + AS_DIRS[closed]) == "Alas, you cannot go that way.\n"

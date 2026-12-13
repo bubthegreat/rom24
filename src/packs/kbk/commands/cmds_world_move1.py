@@ -5,7 +5,6 @@ line for line, so core's answer for them. KBK's get_max_train is in
 races/races.py.
 
 What KBK has and this does not yet:
-- Room affects (ice slick, wall of thorns): ``_room_affected`` says no.
 - The newbie flag, the hometown and the cabal of a player, and the empire:
   read from the player's KBK section when a part adds them (``_kbk_field``),
   with the defaults below until then.
@@ -59,9 +58,11 @@ def _is_newbie(ch: Living) -> bool:
 
 
 def _room_affected(room: Room | None, name: str) -> bool:
-    """KBK's IS_ROOM_AFFECTED. The engine has no affects on rooms yet, so no room
-    has ice slick or a wall of thorns (KBK merc.h 1224-1226)."""
-    return False
+    """KBK's IS_ROOM_AFFECTED of the room's bit of ice slick or a wall of
+    thorns (KBK merc.h 1224-1226, 3292)."""
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    bits = {"ice slick": raffects.AFF_ROOM_ICE_SLICK, "wall of thorns": raffects.AFF_ROOM_WALL_THORNS}
+    return bool(raffects.room_affected(room, bits[name]))
 
 
 def _improve(ch: Living, name: str, success: bool, mult: int) -> None:
@@ -134,7 +135,7 @@ def _check_ice_slick(ch: Living) -> bool:
     return True
 
 
-def _check_wall_thorns(ch: Living) -> bool:
+def check_wall_thorns(ch: Living) -> bool:
     """KBK act_move.c check_wall_thorns 609. KBK also lets the cabal Sylvan and
     its own short ghosts through (ch->ghost); neither is here."""
     if ch.is_immortal() or api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "sylvan":
@@ -153,7 +154,7 @@ def _check_wall_thorns(ch: Living) -> bool:
 def _go(ch: Living, door: int) -> None:
     """KBK act_move.c do_north 627 (and do_east to do_down, the same)."""
     original_room = ch.in_room
-    if _check_ice_slick(ch) or _check_wall_thorns(ch):
+    if _check_ice_slick(ch) or check_wall_thorns(ch):
         return
     if ch.is_affected("bloody shackles"):
         fight.damage(ch, ch, game_utils.number_range(25, 50), "bloody shackles", merc.DAM_BASH, True)
@@ -161,7 +162,7 @@ def _go(ch: Living, door: int) -> None:
     if ch.in_room is not original_room and _check_ice_slick(ch):
         return
     if ch.in_room is not original_room:
-        _check_wall_thorns(ch)
+        check_wall_thorns(ch)
 
 
 def do_north(ctx: api.CommandCtx) -> None:

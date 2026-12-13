@@ -418,8 +418,8 @@ _WORD_THREE = (
 
 def do_plant_explosive(ctx: api.CommandCtx) -> None:
     """KBK skills.c 1235-1596: hide a timed explosive among a player's
-    things. The explosion itself is KBK update.c obj_update 1459-1505,
-    which is not here yet: the explosive only crumbles when its timer ends.
+    things. The explosion itself is KBK update.c obj_update 1459-1505
+    (hooks/room_affects.py item_expired), when its timer ends.
     KBK's newbies and short ghosts (isNewbie, ch->ghost) are not here, so
     that refusal (1262) never fires."""
     ch = ctx.ch

@@ -193,37 +193,31 @@ def spell_chromatic_fire(ctx: api.SpellCtx) -> None:
 # --- blizzard -------------------------------------------------------------------------------------
 
 
-def blizzard_update(room: Room, raf: dict[str, str | int]) -> None:
-    """KBK tracerah.c blizzard_update 2021-2052: each area pulse, the cold
-    hurts each player here whom its caster could fight. With its caster
-    gone, the blizzard ends."""
-    fight_lib = api.pack_module("kbk/lib/fight.py")
-    state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/classes_helpers.py")
-    owner = next(
-        (ch for ch in list(instance.characters.values()) if ch.is_pc and state.original_name(ch).lower() == str(raf["owner_name"]).lower()),
-        None,
-    )
+def blizzard_update(room: Room, raf: handler_game.AFFECT_DATA) -> None:
+    """KBK tracerah.c blizzard_update 2021-2052, the blizzard's tick_fun at
+    each area pulse (hooks/room_affects.py): the cold strikes each player in
+    the room whom its maker may harm. A blizzard whose maker has left the
+    game goes. KBK's blizzard_end ("The blizzard disappates.") never runs:
+    affect_to_room clears the end_fun (handler.c 3996)."""
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
+    owner = raffects.player_named(raffects.owner_name(raf), case=False)
     if owner is None:
-        helpers.affect_remove_room(room, raf)
+        room.affect_remove(raf)
         return
-    dam = 2 * cast("int", raf["level"])
-    for victim in [instance.characters[n] for n in room.people[:] if n in instance.characters]:
-        if victim.is_npc() or victim.in_room is not room:
+    dam = 2 * raf.level
+    for victim in [instance.characters[i] for i in room.people[:] if i in instance.characters]:
+        if victim.is_npc():
             continue
         if fight.is_safe(victim, owner):
             continue
         if victim.check_immune(merc.DAM_COLD) == merc.IS_IMMUNE:
             continue
-        fight_lib.damage_newer(
-            owner, victim, dam, merc.TYPE_UNDEFINED, merc.DAM_COLD, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
-            fight_lib.HIT_NOMULT, "The extreme cold", fight_lib.PLURAL, fight_lib.DAM_NOT_POSSESSIVE, None, False,
+        kbk_fight.damage_newer(
+            owner, victim, dam, merc.TYPE_UNDEFINED, merc.DAM_COLD, True, kbk_fight.HIT_UNBLOCKABLE,
+            kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "The extreme cold", kbk_fight.PLURAL,
+            kbk_fight.DAM_NOT_POSSESSIVE, None, False,
         )
-
-
-def blizzard_end(room: Room, raf: dict[str, str | int]) -> None:
-    """KBK tracerah.c blizzard_end 2054-2057 (KBK's spelling)."""
-    api.pack_module("kbk/lib/classes_helpers.py").room_echo(room, "The blizzard disappates.")
 
 
 @api.spell(
@@ -234,24 +228,20 @@ def spell_blizzard(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_blizzard 2059-2099: a blizzard on the room, for
     level / 5 area pulses. The refusal's words are KBK's."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/classes_helpers.py")
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
     if not state_checks.IS_OUTSIDE(ch):
         ch.send("You can't cast this spell outside.\n")
         return
     if ch.is_affected(sn):
         ch.send("You can't cast this spell again so soon.\n")
         return
-    if helpers.is_affected_room(room, sn):
+    if raffects.is_affected_room(ch.in_room, sn):
         ch.send("This room is already affected by a blizzard.\n")
         return
     owner = state.original_name(ch)
     ch.affect_add(_affect(sn, level, level // 5, aftype=state.AFT_INVIS, owner=owner))
-    helpers.affect_to_room(
-        room, sn, level, level // 5, owner, aftype=state.AFT_SPELL,
-        tick_fun="kbk/spells/classes_tracerah.py:blizzard_update", end_fun="kbk/spells/classes_tracerah.py:blizzard_end",
-    )
+    raffects.affect_to_room(ch.in_room, raffects.new_affect(sn, level, level // 5, aftype=state.AFT_SPELL, owner=owner))
     ch.send("You intone a word of magic, and with that create a fierce blizzard!\n")
     handler_game.act("$n intones a word of magic, and with that creates a fierce blizzard!", ch, None, None, merc.TO_ROOM)
 

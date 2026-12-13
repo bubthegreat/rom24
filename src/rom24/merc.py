@@ -143,6 +143,17 @@ TO_RESIST = 3
 TO_VULN = 4
 TO_WEAPON = 5
 
+# Where an affect of a room works (handler_room.Room.affect_add; stock has
+# none): its bits go to the room's affected_by, nowhere, or its room_flags.
+TO_ROOM_AFFECTS = 0
+TO_ROOM_CONST = 1
+TO_ROOM_FLAGS = 2
+# What an affect of a room changes by its modifier (its location).
+APPLY_ROOM_NONE = 0
+APPLY_ROOM_HEAL = 1
+APPLY_ROOM_MANA = 2
+APPLY_ROOM_SECT = 3
+
 # Vulnerability States
 IS_NORMAL = 0
 IS_IMMUNE = 1

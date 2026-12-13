@@ -49,13 +49,13 @@ api.register("vlist", do_vlist, pos=merc.POS_DEAD, level=merc.L7)
 def do_forcetick(ctx: api.CommandCtx) -> None:
     """KBK update.c 2184-2193: a tick now. KBK's age_update is the pack's
     tick listener (hooks/aging.py), so the tick's listeners run where KBK
-    ages. KBK's room_update (room affects) is not here: the engine has no
-    room affects yet."""
+    ages; then KBK's room_update (lib/room_affects_helpers.py)."""
     handler_game.wiznet("TICK!", None, None, WizFlag.TICKS, 0, 0)
     update.weather_update()
     update.char_update()
     update.item_update()  # KBK's obj_update
     hooks.pulse("tick")
+    api.pack_module("kbk/lib/room_affects_helpers.py").room_update()
 
 
 api.register("tickforce", do_forcetick, pos=merc.POS_DEAD, level=merc.ML, log=merc.LOG_ALWAYS)

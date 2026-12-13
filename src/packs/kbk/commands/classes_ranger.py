@@ -2,17 +2,16 @@
 dragsnare. check_fam (ranger.c 198-285) is in lib/skills_fight_helpers.py.
 
 Clear brush makes a new room in play and marks both rooms with a room
-affect; dragsnare marks a room with a room affect that act_move.c springs.
-The engine has no room affects yet (nor rooms made in play), so both
-commands make all of KBK's checks and then tell the player they do not
-work yet.
+affect. The engine makes no rooms in play, so it makes all of KBK's checks
+and then tells the player it does not work yet. Dragsnare marks a room with
+a room affect (lib/room_affects_helpers.py) that a walk springs.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, game_utils, handler_game, merc, state_checks
+from rom24 import api, const, game_utils, handler_game, instance, merc, state_checks
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
@@ -109,13 +108,16 @@ api.register("serpentstrike", do_serpent_strike, pos=merc.POS_FIGHTING, show=1)
 
 def do_clearbrush(ctx: api.CommandCtx) -> None:
     """KBK ranger.c do_clearbrush 38-143: in the wild, a way cut through the
-    brush to a new clearing. Its checks are KBK's (a room is never marked:
-    no room affects here); then the stub (module's note)."""
+    brush to a new clearing. Its checks are KBK's (no room is marked yet,
+    since none is cleared); then the stub (module's note)."""
     fight = api.pack_module("kbk/lib/fight.py")
     ch = ctx.ch
     argument = ctx.rest
     if ch.is_affected("clear brush"):
         ch.send("You don't have the energy to clear more brush right now.\n")
+        return
+    if api.pack_module("kbk/lib/room_affects_helpers.py").is_affected_room(ch.in_room, "clear brush"):
+        ch.send("The brush here is too thin to clear.\n")
         return
     if not fight.in_wilderness(ch):
         ch.send("You must be in the wilderness to clear brush.\n")
@@ -130,7 +132,7 @@ def do_clearbrush(ctx: api.CommandCtx) -> None:
     if cast("Room", ch.in_room).exit[door]:  # Room: one who acts is somewhere
         ch.send("That way is already clear!\n")
         return
-    _not_yet(ch, "clear brush", "KBK's room affects and rooms made in play")
+    _not_yet(ch, "clear brush", "rooms made in play")
 
 
 api.register("clearbrush", do_clearbrush, pos=merc.POS_STANDING, show=1)
@@ -141,14 +143,24 @@ api.register("clearbrush", do_clearbrush, pos=merc.POS_STANDING, show=1)
 
 def do_dragsnare(ctx: api.CommandCtx) -> None:
     """KBK ranger.c do_dragsnare 145-196 ("under construction" in KBK): a
-    snare laid in the wild for the next one to come. KBK asks no skill, and
-    gsn_dragsnare has no row (it is 0), which no affect here has. Its checks
-    are KBK's; then the stub (module's note)."""
+    snare laid in the wild in this room, and one steps back by an exit to
+    wait. Who walks in next is pulled to its maker (hooks/room_affects.py
+    arrived). KBK asks for no skill; only n, s, e and w pass its test of the
+    direction."""
     fight = api.pack_module("kbk/lib/fight.py")
+    state = api.pack_module("kbk/lib/state.py")
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     ch = ctx.ch
     argument = ctx.rest
+    room = cast("Room", ch.in_room)  # Room: one who acts is somewhere
     if not fight.in_wilderness(ch):
         ch.send("You must be in the wilds to set a dragging snare.\n")
+        return
+    if ch.is_affected("drag snare"):
+        ch.send("You already have a snare waiting for someone!\n")
+        return
+    if raffects.is_affected_room(room, "drag snare"):
+        ch.send("This room can't be prepared for a dragsnare right now.\n")
         return
     if not argument or not any(_prefix(word, argument) for word in "nsew"):
         ch.send("Invalid direction.\n")
@@ -157,10 +169,23 @@ def do_dragsnare(ctx: api.CommandCtx) -> None:
     for word, number in (("n", merc.DIR_NORTH), ("s", merc.DIR_SOUTH), ("e", merc.DIR_EAST), ("w", merc.DIR_WEST)):
         if _prefix(word, argument):
             door = number
-    if not cast("Room", ch.in_room).exit[door]:  # Room: one who acts is somewhere
+    pexit = room.exit[door]
+    if pexit is None or not pexit.to_room:
         ch.send("Alas, you cannot go that way.\n")
         return
-    _not_yet(ch, "dragsnare", "KBK's room affects")
+    name = state.original_name(ch)
+    af = handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type="drag snare", duration=6)
+    state.affect(af).aftype = state.AFT_SKILL
+    state.affect(af).owner_name = name
+    ch.affect_add(af)
+    raffects.affect_to_room(room, raffects.new_affect("drag snare", 0, 6, aftype=state.AFT_SKILL, owner=name))
+    handler_game.act(
+        "You carefully lay down a snare to catch the foot of the next passerby and step back to catch them.",
+        ch, None, None, merc.TO_CHAR,
+    )
+    room.get(ch)
+    instance.rooms[pexit.to_room].put(ch)
+    ch.do_look("auto")
 
 
 api.register("dragsnare", do_dragsnare, pos=merc.POS_STANDING, show=1)
