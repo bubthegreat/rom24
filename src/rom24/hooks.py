@@ -196,6 +196,26 @@ def exp_for_level(ch: Pc, level: int) -> int:
 
 
 @_point(int)
+def lowest_exp(ch: Pc) -> int:
+    """The least experience a player may have after a gain or a loss. Stock
+    update.c gain_exp: the start of level 1."""
+    return exp_for_level(ch, 1)
+
+
+@_point(bool)
+def weapon_too_heavy(ch: Living, weapon: Items) -> bool:
+    """A player's wielded weapon has become too heavy (strength lost): see to
+    it. True when done. Stock handler.c affect_modify: it falls to the floor."""
+    from rom24 import handler_game, merc
+
+    handler_game.act("You drop $p.", ch, weapon, None, merc.TO_CHAR)
+    handler_game.act("$n drops $p.", ch, weapon, None, merc.TO_ROOM)
+    ch.get(weapon)
+    ch.in_room.put(weapon)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock obj_to_room (handler.c 992, 1775) dereferences the NULL room
+    return True
+
+
+@_point(int)
 def armor_cut(victim: Living, dam: int, dam_type: int) -> int:
     """The damage left of a blow or a spell after ``victim``'s armor, at the
     top of fight.damage. Stock: armor takes none (it is in swing_missed)."""

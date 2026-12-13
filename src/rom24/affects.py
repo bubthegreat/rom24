@@ -225,10 +225,7 @@ class Affects:
                 # try/finally: an exception mid-drop must not leave the
                 # guard set, or no later wield would ever drop.
                 try:
-                    handler_game.act("You drop $p.", self, wield, None, merc.TO_CHAR)
-                    handler_game.act("$n drops $p.", self, wield, None, merc.TO_ROOM)
-                    self.get(wield)
-                    self.in_room.put(wield)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock obj_to_room (handler.c 992, 1775) dereferences the NULL room
+                    hooks.weapon_too_heavy(self, wield)
                 finally:
                     depth -= 1
         return

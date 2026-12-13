@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from rom24 import api, merc
+from rom24 import api, flags, handler_game, merc
 
 if TYPE_CHECKING:
+    from rom24.handler_item import Items
     from rom24.living import Living
 
 MAX_WEAR = 21  # KBK merc.h
@@ -32,3 +33,15 @@ def carry_weight(ch: Living) -> int:
 def wield_weight(ch: Living) -> int:
     """KBK act_obj.c wear_obj 4535: the strength's limit as it is."""
     return STR_WIELD[ch.stat(merc.STAT_STR)]
+
+
+@api.hook(api.hooks.weapon_too_heavy)
+def weapon_too_heavy(ch: Living, weapon: Items) -> bool:
+    """KBK handler.c affect_modify 1364-1373: a weapon that cannot be
+    disarmed stays; another goes back among what one carries."""
+    if weapon.extra_flags & flags.names(api.ExtraFlag)["no_disarm"]:
+        return True
+    handler_game.act("You can no longer find the strength to wield $p.", ch, weapon, None, merc.TO_CHAR)
+    handler_game.act("$n can no longer find the strength to wield $p.", ch, weapon, None, merc.TO_ROOM)
+    ch.raw_unequip(weapon)
+    return True

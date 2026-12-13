@@ -94,3 +94,40 @@ def test_damage_takes_the_cut(players):
     fight.damage(ch, mob, 30, fight.TYPE_HIT, merc.DAM_SLASH, False)
     assert mob.hit == 5000 - 27
     mob.extract(True)
+
+
+def test_a_weapon_too_heavy_goes_back_in_the_bag(players, said):
+    from rom24 import handler_game
+
+    ch = players("Ruleheavy", level=10)
+    sword = spawn_item(SWORD, ch)
+    sword.level, sword.weight = 1, 20
+    run(ch, "wield sword")
+    assert ch.slots.main_hand is sword
+    said(ch)
+    sword.weight = 1000
+    ch.affect_modify(handler_game.AFFECT_DATA(location=merc.APPLY_STR, modifier=0), True)
+    assert ch.slots.main_hand is None and sword.in_living is ch
+    assert "You can no longer find the strength to wield" in said(ch)
+
+
+def test_a_weapon_that_cannot_be_disarmed_stays(players):
+    from rom24 import api, flags, handler_game
+
+    ch = players("Rulestays", level=10)
+    sword = spawn_item(SWORD, ch)
+    sword.level, sword.weight = 1, 20
+    run(ch, "wield sword")
+    sword.weight = 1000
+    sword.extra_flags |= flags.names(api.ExtraFlag)["no_disarm"]
+    ch.affect_modify(handler_game.AFFECT_DATA(location=merc.APPLY_STR, modifier=0), True)
+    assert ch.slots.main_hand is sword
+
+
+def test_experience_has_no_floor(players):
+    from rom24 import update
+
+    ch = players("Rulefloor", level=10)
+    ch.exp = 100
+    update.gain_exp(ch, -1000)
+    assert ch.exp == -900

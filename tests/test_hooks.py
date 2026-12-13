@@ -269,3 +269,40 @@ def test_a_pack_changes_what_one_carries_and_wields(pack):
     ch.level = merc.LEVEL_IMMORTAL
     assert (ch.can_carry_w(), ch.can_carry_n()) == (10000000, 1000)
     ch.extract(True)
+
+
+def test_a_pack_says_what_a_too_heavy_weapon_does(pack):
+    from helpers import spawn_item
+
+    from rom24 import handler_game
+
+    told = pack("a/one.py", _answer("weapon_too_heavy", "ch, weapon", "told.append(weapon.vnum); return True"))
+    ch = make_pc(name="Hookheavy", level=10)
+    sword = spawn_item(SWORD, ch)
+    sword.level = 1
+    run(ch, "wield sword")
+    assert ch.slots.main_hand is sword
+    pack("a/two.py", _answer("wield_weight", "ch", "return 0"))
+    ch.affect_modify(handler_game.AFFECT_DATA(location=merc.APPLY_STR, modifier=0), True)
+    assert told == [SWORD] and ch.slots.main_hand is sword  # the pack kept it
+    ch.extract(True)
+
+
+def test_a_pack_says_how_low_experience_goes(pack):
+    pack("a/one.py", _answer("lowest_exp", "ch", "return -500"))
+    ch = make_pc(name="Hooklow", level=10)
+    ch.exp = 100
+    update.gain_exp(ch, -1000)
+    assert ch.exp == -500
+    ch.extract(True)
+
+
+def test_the_stock_floor_and_drop(booted_world):
+    from helpers import spawn_item
+
+    ch = make_pc(name="Hookdrop", level=10)
+    assert hooks.lowest_exp(ch) == hooks.exp_for_level(ch, 1)
+    sword = spawn_item(SWORD, ch)
+    assert hooks.weapon_too_heavy(ch, sword) is True
+    assert sword.in_room is ch.in_room
+    ch.extract(True)

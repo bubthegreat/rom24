@@ -24,9 +24,9 @@ the pack is. An object comes back carried, not worn.
 | `races/lich.py`, `race_table.json` | The lich. Three more races that its mobs have. |
 | `guild_table.json`, `group_table.json` | The necromancer, with the skills of KBK's table that exist here. |
 | `spells/` | Animate dead and vampiric touch. |
-| `hooks/experience.py` | What a kill gives, and what a level costs: 1500 and the race's and the class's more, 8% more each level. A death takes no experience. |
+| `hooks/experience.py` | What a kill gives, and what a level costs: 1500 and the race's and the class's more, 8% more each level. A death takes no experience, and experience has no floor. |
 | `hooks/armor.py` | Armor cuts damage, 1% for each 75 points and toward 100% past 75%; as in KBK's C, only the armor against magic counts. A blow does not miss by a roll; a ring counts once. |
-| `hooks/weight.py` | What one may carry and the heaviest weapon one may wield, by KBK's tables. |
+| `hooks/weight.py` | What one may carry and the heaviest weapon one may wield, by KBK's tables; a weapon grown too heavy goes back among what one carries. |
 | `hooks/ghosts.py`, `hooks/aging.py` | Each fourth death takes constitution. One who runs out of it, or of years, is a permanent ghost: it hunts and talks, and has no part in what the living do. `go to the light` ends it; after 1000 hours of play it must go. `ghost <name> yes\|no` for immortals. The last deaths are in `permanent_deaths.txt` (the system folder), the files in `dead/` (the players folder). Design: `docs/superpowers/specs/2026-12-12-kbk-ghosts-design.md`. |
 | `hooks/limits.py` | Ghostly things, and how many of a limited thing there may be. |
 | `areas/obsidian/progs.py` | The holy sword Infinity. |
@@ -68,8 +68,6 @@ a sum is involved.
 - `score` shows armor and the weight one may carry as stock does (a tenth of
   the limit); KBK shows armor as a share of damage. A coin weighs as in stock.
 - A mob's second weapon (and a brand, and what is strapped on) is only carried.
-- A weapon that gets too heavy (strength lost) falls to the floor, as in stock;
-  KBK puts it back in the bag, and keeps one that cannot be disarmed.
 - KBK has quest credits, a group's limit of 8 levels, and alignments that a
   race or a class must have.
 - Damage goes through stock's `fight.damage`.

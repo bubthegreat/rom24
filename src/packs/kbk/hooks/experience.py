@@ -80,3 +80,9 @@ def exp_for_level(ch: Pc, level: int) -> int:
     exp_per_level(L) * L."""
     guild = ch.guild.name if ch.guild else ""
     return per_level(ch.race.name, guild, level - 1) * (level - 1)
+
+
+@api.hook(api.hooks.lowest_exp)
+def lowest_exp(ch: Pc) -> int:
+    """KBK update.c gain_exp 92-119 has no floor: as low as a C int goes."""
+    return -(2**31)
