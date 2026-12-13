@@ -17,6 +17,7 @@ from rom24 import handler_magic
 from rom24 import handler_game
 from rom24 import hooks
 from rom24 import handler_ch
+from rom24 import handler_room
 from rom24 import game_utils
 from rom24 import instance
 from rom24 import boundary
@@ -751,6 +752,9 @@ def item_update() -> None:
             item.timer -= 1
             if item.timer > 0:
                 continue
+            hooks.item_expired(item)
+            if item.instance_id not in instance.items:
+                continue  # the listener took it away
 
             if item.item_type == merc.ITEM_FOUNTAIN:
                 message = "$p dries up."
@@ -989,6 +993,9 @@ def pulse_once() -> None:
         pulse_area = merc.PULSE_AREA
         with boundary.guard("area_update"):
             db.area_update()
+        if hooks.room_affects_count_down("area"):
+            with boundary.guard("room_affect_update"):
+                handler_room.affect_update()
         with boundary.guard("instance_number_save"):
             instance_number_save()  # Piggyback on area updates to save the instance number.
         hooks.pulse("area")
@@ -1018,6 +1025,9 @@ def pulse_once() -> None:
             char_update()
         with boundary.guard("item_update"):
             item_update()
+        if hooks.room_affects_count_down("tick"):
+            with boundary.guard("room_affect_update"):
+                handler_room.affect_update()
         hooks.pulse("tick")
     with boundary.guard("aggr_update"):
         aggr_update()

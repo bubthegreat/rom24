@@ -54,6 +54,16 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
         ch.send("Alas, you cannot go that way.\n")
         return
     to_room = instance.rooms[pexit.to_room]
+    turned = hooks.move_direction(ch, door, to_room)
+    if turned < 0:
+        return
+    if turned != door:
+        door = turned
+        pexit = in_room.exit[door]  # ty: ignore[missing-union-attribute] as above
+        if not pexit or not pexit.to_room:
+            ch.send("Alas, you cannot go that way.\n")
+            return
+        to_room = instance.rooms[pexit.to_room]
     if (
         pexit.exit_info & ExitFlag.CLOSED
         and (
@@ -130,6 +140,8 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
         if mob is not None and mob is not ch and mob.is_npc():
             prog_triggers.fire_greet(cast("Npc", mob), ch, to_room)  # Npc: is_npc() above (see Living.is_npc)
     ch.do_look("auto")
+    if hooks.arrived(ch, in_room, to_room):  # ty: ignore[invalid-argument-type] the mover's room is a room here (see above)
+        return
     prog_triggers.fire_object_entry(ch, to_room)
     if in_room.instance_id == to_room.instance_id:  # no circular follows */  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
         return
@@ -162,6 +174,7 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
                 continue
             handler_game.act("You follow $N.", fch, None, ch, merc.TO_CHAR)
             move_char(fch, door, True)
+    hooks.moved(ch, in_room, to_room)  # ty: ignore[invalid-argument-type] the mover's room is a room here (see above)
 
 
 def add_follower(ch: Living, master: Living) -> None:

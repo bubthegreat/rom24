@@ -165,7 +165,46 @@ def pulse(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
     """After the engine's own work of that pulse (merc.PULSE_*)."""
 
 
+@_point(None)
+def item_expired(item: Items) -> None:
+    """An object's timer has run out (update.c obj_update). It is still
+    where it was; next it crumbles, dries up or decays, and goes."""
+
+
+@_point(None)
+def room_affect_ticked(room: Room, paf: AFFECT_DATA) -> None:
+    """An affect of a room has time left, and is about to count down by one
+    (handler_room.affect_update). Stock has no affects on rooms."""
+
+
+@_point(None)
+def room_affect_ended(room: Room, paf: AFFECT_DATA) -> None:
+    """An affect of a room goes: it ran out, or was taken away. The room
+    still has it. What is told of its end is the listener's."""
+
+
+@_point(None)
+def moved(ch: Living, from_room: Room, to_room: Room) -> None:
+    """A walk is over: ``ch`` came into ``to_room`` by an exit, and those who
+    follow it came after it. Not when the exit leads back into the room."""
+
+
 # --- decisions --------------------------------------------------------------------
+
+
+@_point(bool)
+def room_affects_count_down(kind: Literal["area", "tick"]) -> bool:
+    """Whether the affects of rooms count down by one at this pulse. Stock
+    has none; the engine counts them down at each tick."""
+    return kind == "tick"
+
+
+@_point(int)
+def move_direction(ch: Living, door: int, to_room: Room) -> int:
+    """``ch`` sets out by ``door`` (merc.DIR_*) toward ``to_room``, an exit
+    it can see. The door it goes by; -1: it does not go, and the handler has
+    told it why. Stock: the door it chose."""
+    return door
 
 
 @_point(int)
@@ -394,6 +433,13 @@ def death_stopped(victim: Living, killer: Living) -> bool:
 def kept_at_death(victim: Living, paf: AFFECT_DATA) -> bool:
     """A dying player keeps this affect. Stock fight.c raw_kill: it keeps
     none."""
+    return False
+
+
+@_point(bool, "first")
+def arrived(ch: Living, from_room: Room, to_room: Room) -> bool:
+    """``ch`` walked into ``to_room`` by an exit and has looked about. True:
+    its walk ends here (it may be elsewhere now), and nobody follows it."""
     return False
 
 
