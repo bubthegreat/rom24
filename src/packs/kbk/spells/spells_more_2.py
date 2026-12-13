@@ -925,7 +925,10 @@ def spell_create_fire_elemental(ctx: api.SpellCtx) -> None:
         return
     template = instance.npc_templates.get(MOB_VNUM_FIRE_ELEMENTAL)
     if template is None:
-        logger.error("BUG: Create_mobile: no mob %d.", MOB_VNUM_FIRE_ELEMENTAL)
+        # KBK's world has no mob 28025 (it is an object in obsidian.are), and
+        # KBK's create_mobile(NULL) ends the game. Here the caster is told.
+        logger.warning("conjure fire elemental: there is no mob %d in this world", MOB_VNUM_FIRE_ELEMENTAL)
+        ch.send("You try to conjure a fire elemental, but nothing answers.\n")
         return
     elemental = object_creator.create_mobile(template)
     _room(victim).put(elemental)
