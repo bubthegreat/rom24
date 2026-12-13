@@ -52,8 +52,13 @@ class Pack(BaseModel):
 
 
 def roots() -> list[str]:
-    """The folders that hold packs: PACKS_DIR, then EXTRA_PACKS_DIRS."""
-    return [settings.PACKS_DIR, *settings.EXTRA_PACKS_DIRS]
+    """The folders that hold packs: PACKS_DIR, then EXTRA_PACKS_DIRS, each
+    once (a folder named twice, or by two spellings, would find each of its
+    packs twice)."""
+    found: dict[str, str] = {}
+    for folder in (settings.PACKS_DIR, *settings.EXTRA_PACKS_DIRS):
+        found.setdefault(os.path.realpath(folder), folder)
+    return list(found.values())
 
 
 def discover_packs(packs_root: str | None = None) -> list[Pack]:

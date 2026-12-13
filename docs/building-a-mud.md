@@ -32,6 +32,14 @@ PYROM_PACKS=core,mygame uv run rom24
 PYROM_PACKS=core,mygame uv run pytest src/packs/mygame/tests --no-cov
 ```
 
+A pack made with `--into <folder>` lives outside `src/packs`: name its folder
+too, in both commands:
+
+```
+PYROM_EXTRA_PACKS_DIRS=<folder> PYROM_PACKS=core,mygame uv run rom24
+PYROM_EXTRA_PACKS_DIRS=<folder> PYROM_PACKS=core,mygame uv run pytest <folder>/mygame/tests --no-cov
+```
+
 Connect with any telnet client to port 1337 (`PYROM_PORT` changes it). The
 first character made becomes the implementor.
 
@@ -49,7 +57,7 @@ The pack's `README.md` says how to add each kind of thing. In short:
 | --- | --- | --- |
 | A command | `commands/`, `@api.command` | `hooks/ghosts.py` (`ghost`, and `go` over stock's) |
 | A rule of the whole game | `hooks/`, `@api.hook` (the list: `src/rom24/hooks.py`) | `hooks/experience.py`, `hooks/armor.py`, `hooks/weight.py` |
-| A race | `race_table.json`, `races/`, `@api.race` | `race_table.json`, `races/lich.py` |
+| A race | `race_table.json`, `races/`, `@api.race` | `race_table.json`, `races/races.py` |
 | A class | `guild_table.json`, `group_table.json`, `@api.guild` | the necromancer in `guild_table.json` |
 | A spell | `spells/`, `@api.spell` | `spells/` |
 | An area | `areas/<name>/` (fields: `src/rom24/area_files.py`) | `areas/`, and `tools/convert_areas.py` for old `.are` files |
@@ -62,4 +70,5 @@ Code imports `rom24.api`. That is the stable surface; `ctx.engine` reaches
 the rest of the engine and may change.
 
 Keep a test for each thing you add, in `tests/in_game/`. The engine's own test
-run (`uv run pytest`) runs them too, in a process with the pack on.
+run (`uv run pytest`) runs them too, in a process with the pack on, for a pack
+in `src/packs`; run a pack kept elsewhere with the command of step 2.

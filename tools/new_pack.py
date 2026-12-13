@@ -35,7 +35,9 @@ def refusal(name: str, into: pathlib.Path) -> str | None:
         return "%r is no valid name: use letters, digits and _, and start with a letter" % name
     if (into / name).exists():
         return "%s already exists" % (into / name)
-    for folder in {into, PACKS}:
+    from rom24 import settings  # the extra folders of packs (PYROM_EXTRA_PACKS_DIRS)
+
+    for folder in {into, PACKS, *map(pathlib.Path, settings.EXTRA_PACKS_DIRS)}:
         for manifest in folder.glob("*/pack.json") if folder.is_dir() else ():
             try:
                 taken = json.loads(manifest.read_text(encoding="utf-8")).get("name")

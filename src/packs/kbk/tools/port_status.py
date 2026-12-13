@@ -61,7 +61,14 @@ def _block(text: str, start: str) -> str:
 
 def kbk_names(src: str) -> dict[str, list[str]]:
     """KBK's commands, spells, specials and progs, in its tables' order."""
-    commands = re.findall(r'\{\s*"([^"]+)"\s*,\s*do_\w+', _block(_read(os.path.join(src, "interp.c")), "cmd_table[]"))
+    rows = re.findall(r'\{\s*"([^"]+)"\s*,\s*(do_\w+)', _block(_read(os.path.join(src, "interp.c")), "cmd_table[]"))
+    # KBK lists short forms ("l", "lo") as rows of their own, so that they come
+    # first; the engine finds them by the word's start. One per function.
+    longest: dict[str, str] = {}
+    for name, fun in rows:
+        if len(name) > len(longest.get(fun, "")):
+            longest[fun] = name
+    commands = [name for name, fun in rows if longest[fun] == name]
     rows = re.findall(
         r'\{\s*"([^"]+)"\s*,\s*\{[^}]*\}\s*,\s*\{[^}]*\}\s*,\s*(\w+)',
         _block(_read(os.path.join(src, "const.c")), "skill_table[MAX_SKILL]"),

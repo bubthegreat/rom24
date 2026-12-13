@@ -104,10 +104,13 @@ def test_a_weapon_too_heavy_goes_back_in_the_bag(players, said):
     sword.level, sword.weight = 1, 20
     run(ch, "wield sword")
     assert ch.slots.main_hand is sword
+    bread = spawn_item(3010, ch)  # picked up after: it is first of what one carries
+    assert ch.inventory[0] == bread.instance_id
     said(ch)
     sword.weight = 1000
     ch.affect_modify(handler_game.AFFECT_DATA(location=merc.APPLY_STR, modifier=0), True)
     assert ch.slots.main_hand is None and sword.in_living is ch
+    assert ch.inventory[0] == sword.instance_id  # KBK's obj_to_char puts it first again
     assert "You can no longer find the strength to wield" in said(ch)
 
 

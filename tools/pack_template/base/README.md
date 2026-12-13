@@ -49,7 +49,7 @@ folder that `code_dirs` names loads at the next boot, or at `reload`.
    *question* lets every pack add a part (`marks`). KBK: `src/packs/kbk/hooks/`.
 3. **A race.** A row in `race_table.json`. `"points"` makes it a race a player
    may have; `"new_characters": false` hides it from new players. Its behavior
-   is a subclass of `api.PcRace` with `@api.race("name")`. KBK: `src/packs/kbk/races/lich.py`.
+   is a subclass of `api.PcRace` with `@api.race("name")`. KBK: `src/packs/kbk/races/races.py`.
 4. **A class.** A row in `guild_table.json` (61 titles, one for each level 0 to
    60) and its two groups in `group_table.json`: `base_group` (given to all of
    the class) and `default_group` (taken when a new player does not choose).

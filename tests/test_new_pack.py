@@ -50,6 +50,24 @@ def test_the_pack_is_found_in_an_extra_folder(tmp_path, monkeypatch):
         packs.active()
 
 
+def test_a_folder_named_twice_is_read_once(tmp_path, monkeypatch):
+    new_pack.make("mygame", tmp_path)
+    monkeypatch.setattr(settings, "EXTRA_PACKS_DIRS", [str(tmp_path), str(tmp_path) + "/", settings.PACKS_DIR])
+    monkeypatch.setattr(settings, "PACKS", ["mygame"])
+    assert packs.roots() == [settings.PACKS_DIR, str(tmp_path)]
+    assert [pack.name for pack in packs.active()] == ["core", "mygame"]
+
+
+def test_a_name_taken_in_an_extra_folder_is_refused(tmp_path, monkeypatch):
+    elsewhere, into = tmp_path / "elsewhere", tmp_path / "packs"
+    elsewhere.mkdir()
+    into.mkdir()
+    new_pack.make("mygame", elsewhere)
+    monkeypatch.setattr(settings, "EXTRA_PACKS_DIRS", [str(elsewhere)])
+    with pytest.raises(ValueError, match="already exists"):
+        new_pack.make("mygame", into)
+
+
 @pytest.mark.parametrize("name", ["", "my-game", "1game", "class", "_hidden", "two words"])
 def test_a_name_that_is_no_identifier_is_refused(tmp_path, name):
     into = tmp_path / "packs"

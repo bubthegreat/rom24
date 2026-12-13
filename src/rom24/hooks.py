@@ -206,7 +206,8 @@ def lowest_exp(ch: Pc) -> int:
 @_point(bool)
 def weapon_too_heavy(ch: Living, weapon: Items) -> bool:
     """A player's wielded weapon has become too heavy (strength lost): see to
-    it. True when done. Stock handler.c affect_modify: it falls to the floor."""
+    it. Any answer but None counts, False too: the pack's answer is all that
+    happens. Stock handler.c affect_modify: it falls to the floor."""
     from rom24 import handler_game, merc
 
     handler_game.act("You drop $p.", ch, weapon, None, merc.TO_CHAR)

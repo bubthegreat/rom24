@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from rom24 import api, flags, handler_game, merc
 
@@ -44,4 +44,9 @@ def weapon_too_heavy(ch: Living, weapon: Items) -> bool:
     handler_game.act("You can no longer find the strength to wield $p.", ch, weapon, None, merc.TO_CHAR)
     handler_game.act("$n can no longer find the strength to wield $p.", ch, weapon, None, merc.TO_ROOM)
     ch.raw_unequip(weapon)
+    # obj_from_char then obj_to_char (handler.c 2018-2027): it heads the
+    # list again. Not ch.put, which would tell the `carried` listeners.
+    held = cast(int, weapon.instance_id)  # a wielded object is a live one, with an id
+    ch.inventory.remove(held)
+    ch.inventory.insert(0, held)
     return True
