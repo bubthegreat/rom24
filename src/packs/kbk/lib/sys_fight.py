@@ -849,3 +849,76 @@ def _becomes_lich(ch: Pc) -> None:
     ch.send("The power of the undead courses through your veins as your soul becomes one with the Prime Negative Plane.\n")
     _held(ch).ghost_timer += 10
 
+
+
+# --- what is strapped on, and the duel room -------------------------------------------------------
+
+OBJ_VNUM_STRAPPED_EXPLOSIVES, OBJ_VNUM_STRAPPED_VEST = 5750, 5751  # KBK fight.c do_strap 8538, 8567
+ROOM_FORCE_DUEL = 4510  # KBK merc.h 1767
+MOB_VNUM_ZOMBIE = 2901  # KBK merc.h 837
+
+
+def do_strap(victim: Living, strap: Items) -> None:
+    """KBK fight.c do_strap 8533-8574: at a death, a strapped bag of
+    explosives (5750) blows up and kills every player in the room up to a
+    hero, by the dead one's hand; it and a strapped vest (5751) are gone.
+    KBK walks the room as it changes; here those who were there, still
+    there."""
+    room = victim.in_room
+    if strap.vnum == OBJ_VNUM_STRAPPED_EXPLOSIVES and room is not None:
+        handler_game.act("$n's $p explodes in a blinding flash of light!", victim, strap, None, merc.TO_ROOM)
+        handler_game.act("Your $p explodes in a blinding flash of light!", victim, strap, None, merc.TO_CHAR)
+        kfight = api.pack_module("kbk/lib/fight.py")
+        for number in list(room.people):
+            vch = instance.characters.get(number)
+            if vch is None or vch is victim or vch.in_room is not room or vch.is_npc() or vch.level > merc.LEVEL_HERO:
+                continue
+            handler_game.act("$n detonates in an eruption of blood and fluids!", vch, strap, None, merc.TO_ROOM)
+            handler_game.act("You detonate in an eruption of blood and fluids!", vch, strap, None, merc.TO_CHAR)
+            handler_game.act("$n is DEAD!!", vch, None, None, merc.TO_ROOM)
+            vch.send("You have been KILLED!!\n\n")
+            kfight.raw_kill(victim, vch)
+    if strap.vnum in (OBJ_VNUM_STRAPPED_EXPLOSIVES, OBJ_VNUM_STRAPPED_VEST):
+        victim.get(strap)
+        strap.extract()
+
+
+def duel_won(ch: Living, victim: Living) -> None:
+    """KBK fight.c raw_kill_new 4318-4355: a player who kills in the duel
+    room (honorable combat) goes back to where it was called from; the dead
+    one is safe from another call for 50 ticks; the corpse and the zombies
+    go along. KBK's bugs, copied: its walks of the duel room's things and
+    people go on into the other room's lists once one has moved, so only the
+    first thing of the duel room goes, and the first charmed zombie (KBK
+    could walk the other room's zombies for ever; here it does not). With no
+    room to go back to, KBK's char_to_room sends one to room 1, and nothing
+    goes along."""
+    if ch.is_npc() or ch.in_room is None or ch.in_room.vnum != ROOM_FORCE_DUEL:
+        return
+    state = _state()
+    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    victim.affect_add(
+        helpers.affect("honorable combat", ch.level, 50, aftype=state.AFT_POWER, msg="safe from honorable combat")
+    )
+    arena = ch.in_room
+    old = instance.instances_by_room.get(state.char(ch).old_room) or instance.instances_by_room.get(1)
+    if not old:
+        return
+    old_room = instance.rooms[old[0]]
+    arena.get(ch)
+    old_room.put(ch)
+    handler_game.act(
+        "$n arrives in a blaze of white light, having triumphed honorably over $N!\n", ch, None, victim, merc.TO_ROOM
+    )
+    if old_room.vnum != state.char(ch).old_room:
+        return
+    if arena.items:
+        first = instance.items[arena.items[0]]
+        arena.get(first)
+        old_room.put(first)
+    for number in list(arena.people):
+        zombie = instance.characters.get(number)
+        if zombie is not None and zombie.is_npc() and zombie.affected_by & AffectFlag.CHARM and state.mob_vnum(zombie) == MOB_VNUM_ZOMBIE:
+            arena.get(zombie)
+            old_room.put(zombie)
+            break

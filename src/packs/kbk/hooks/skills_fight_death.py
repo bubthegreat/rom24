@@ -5,8 +5,8 @@ constitution; experience is hooks/experience.py's.
 
 The rest of raw_kill_new is in hooks/sys_fight.py and lib/sys_fight.py (the
 arena, the unholy bless, the short ghost) and hooks/cabals_bounty.py (the
-bounties). Not here yet: a strapped item (WEAR_STRAPPED, fight.c 4123-4128)
-and honorable combat's duel room (fight.c 4318-4335)."""
+bounties), what is strapped on the dead (hooks/sys_fight.py) and the duel
+room (lib/sys_fight.py duel_won)."""
 
 from __future__ import annotations
 
@@ -96,7 +96,8 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     """KBK fight.c raw_kill_new 4219-4358: a dead player has half its
     health, mana and moves, is fed, is no criminal, rises as a ghostly spirit
     at its hometown's recall, and looks. A player's kill of a player, not
-    within the last 30 hours, gives the killer quest credits."""
+    within the last 30 hours, gives the killer quest credits. The winner of
+    a duel goes home (lib/sys_fight.py duel_won)."""
     if victim.is_npc():
         return
     state = api.pack_module("kbk/lib/state.py")
@@ -141,6 +142,7 @@ def back_at_recall(victim: Living, killer: Living) -> None:
         state.affect(guard).dispel_at_death = False
         pc.affect_add(guard)
     held.last_fight_name = ""
+    api.pack_module("kbk/lib/sys_fight.py").duel_won(killer, pc)
     held.last_fight_time = 0
     pc.do_look("auto")
 

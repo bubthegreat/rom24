@@ -1808,3 +1808,76 @@ def test_crossslice_tears_a_wound(m_pair, monkeypatch):
     assert (wound.location, wound.modifier, wound.duration) == (merc.APPLY_STR, -3, 2)
     assert kstate().affect(wound).owner_name == "Mfch"
     assert ch.wait == 24
+
+
+# --- a strapped thing, a brand and the duel room at a death ------------------------------------
+
+
+def together(one, other):
+    one.in_room.get(one)
+    other.in_room.put(one)
+
+
+def test_a_strapped_bag_of_explosives_goes_off_at_death(players, said):
+    """KBK fight.c raw_kill_new 4123-4128 and do_strap 8533-8566: the bag
+    explodes; every player here up to a hero dies of it, by the dead one's
+    hand, the killer too; the bag is gone."""
+    ch, victim, near, god = players("Sfstrapk"), players("Sfstrapv"), players("Sfstrapn"), players("Sfstrapg", level=60)
+    for one in (victim, near, god):
+        together(one, ch)
+    bag = spawn_item(5750, victim)
+    victim.raw_equip(bag, "strapped")
+    room = ch.in_room
+    said(near)
+    kfight().raw_kill(ch, victim)
+    heard = said(near)
+    assert "Sfstrapv's small bag of explosives explodes in a blinding flash of light!" in heard
+    assert "You detonate in an eruption of blood and fluids!\nYou have been KILLED!!\n\n" in heard
+    assert near.in_room.vnum == ch.in_room.vnum == 3054 and god.in_room is room
+    assert bag.instance_id not in instance.items
+
+
+def test_a_strapped_vest_is_lost_at_death(players):
+    """KBK do_strap 8567-8572: the vest is gone, with no word."""
+    ch, victim = players("Sfvestk"), players("Sfvestv")
+    vest = spawn_item(5751, victim)
+    victim.raw_equip(vest, "strapped")
+    kfight().raw_kill(ch, victim)
+    assert vest.instance_id not in instance.items
+
+
+def test_a_brand_stays_on_the_dead(players):
+    """KBK fight.c make_corpse 3778, 3816: the brand is not taken."""
+    ch, victim = players("Sfbrandk"), players("Sfbrandv")
+    brand = spawn_item(SWORD, victim)
+    victim.raw_equip(brand, "brand")
+    kfight().raw_kill(ch, victim)
+    assert victim.get_eq("brand") is brand
+
+
+def test_a_duel_won_sends_the_winner_back_with_the_corpse(players, said):
+    """KBK fight.c raw_kill_new 4318-4355: the winner of honorable combat
+    goes back to where it was called from, and the dead one is safe from
+    another call for 50 ticks. KBK's bug, copied: of what lies in the duel
+    room only the first thing goes along (its loop walks on into the other
+    room's list)."""
+    ch, victim, watcher = players("Sfduelk"), players("Sfduelv"), players("Sfduelw")
+    together(watcher, ch)
+    arena = instance.rooms[instance.instances_by_room[4510][0]]
+    home = ch.in_room
+    kstate().char(ch).old_room = home.vnum
+    old_thing = spawn_item(SWORD, ch)
+    ch.get(old_thing)
+    arena.put(old_thing)
+    for one in (ch, victim):
+        one.in_room.get(one)
+        arena.put(one)
+    said(watcher)
+    kfight().raw_kill(ch, victim)
+    assert ch.in_room is home
+    assert "Sfduelk arrives in a blaze of white light, having triumphed honorably over Sfduelv!" in said(watcher)
+    safe = next(paf for paf in victim.affected if paf.type == "honorable combat")
+    assert safe.duration == 50 and kstate().affect(safe).affect_list_msg == "safe from honorable combat"
+    corpse = instance.items[home.items[0]]
+    assert corpse.item_type == merc.ITEM_CORPSE_PC and old_thing.in_room is arena
+    old_thing.extract()

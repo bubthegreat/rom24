@@ -90,22 +90,25 @@ def arena(victim: Living, killer: Living) -> Literal[True] | None:
 
 @api.hook(api.hooks.character_died)
 def logged_and_reaped(victim: Living, killer: Living) -> None:
-    """KBK fight.c raw_kill_new 4099-4116: the log of a player's kill
+    """KBK fight.c raw_kill_new 4099-4128: the log of a player's kill
     (temp_death_log), then the unholy bless of the killer's weapons, which
-    guards the dead one's soul for a while."""
+    guards the dead one's soul for a while; then what is strapped on the
+    dead goes off or is lost (do_strap)."""
     lib = _lib()
     state = api.pack_module("kbk/lib/state.py")
     ch = lib.killer_of(killer)
     lib.temp_death_log(ch, victim)
-    if victim.is_npc():
-        return
-    unholy = (
-        lib.check_unholy_new(ch, victim, ch.get_eq("main_hand"))
-        or lib.check_unholy_new(ch, victim, state.second_weapon(ch))
-        or victim.is_affected("unholy timer")
-    )
-    if unholy:
-        lib.unholy_guard(victim)
+    if not victim.is_npc():
+        unholy = (
+            lib.check_unholy_new(ch, victim, ch.get_eq("main_hand"))
+            or lib.check_unholy_new(ch, victim, state.second_weapon(ch))
+            or victim.is_affected("unholy timer")
+        )
+        if unholy:
+            lib.unholy_guard(victim)
+    strap = victim.get_eq("strapped")
+    if strap is not None:
+        lib.do_strap(victim, strap)
 
 
 @api.hook(api.hooks.character_dead)
