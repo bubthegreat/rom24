@@ -16,6 +16,33 @@ this pack then plays as a human and a mage. Its file keeps the race, the class,
 the skills, the groups, the pack's own data and the objects. They are back when
 the pack is. An object comes back carried, not worn.
 
+## Playing it
+
+Start the KBK game on your own machine, then connect with any telnet client:
+
+```
+PYROM_PACKS=kbk uv run rom24      # listens on port 1337 (PYROM_PORT changes it)
+telnet localhost 1337
+```
+
+The game keeps its players in `src/data/players`. To play with a throwaway
+world, point `PYROM_PLAYER_DIR`, `PYROM_SYSTEM_DIR` and `PYROM_WORLD_DIR` at
+empty folders. The first character made in an empty player folder becomes the
+implementor.
+
+`tools/play_check.py` proves the game is playable by playing it. It starts a
+real server with its own temporary folders, connects over telnet, and plays:
+KBK's creation, the guild, a shop, a KBK skill and spell, a kill, a death and
+the short ghost, a second player who talks, groups and follows, save, quit and
+a second login, then a few idle ticks. It fails on a traceback or an error in
+the server's log, on "Huh?", and on a prompt that does not come back.
+
+```
+uv run --no-sync python tools/play_check.py kbk                  # KBK only
+uv run --no-sync python tools/play_check.py                      # stock, KBK and a new pack
+uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the transcripts; show the play
+```
+
 ## What is here
 
 | Part | From KBK |
