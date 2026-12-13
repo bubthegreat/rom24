@@ -107,15 +107,17 @@ def test_a_new_necromancer(new_player):
     assert "That is not a valid race." in type_in("lich")
     type_in("human")
     assert "necromancer" in type_in("m")
-    told = type_in("necromancer")  # KBK's necromancer is evil (const.c 649): not asked
-    assert "You must be of evil alignment." in told and "Which alignment" not in told
-    for line in ("n", "dagger", "", ""):
+    type_in("necromancer")
+    told = type_in("")  # KBK's necromancer is evil (const.c 649): not asked
+    assert "Which alignment" not in told
+    assert "You must be of evil alignment." in type_in("")
+    for line in ("n", "none", "midgaard", "", ""):  # the ethos, the cabal, the hometown, the motd's two pages
         type_in(line)
     ch = d.character
-    assert ch.guild.name == "necromancer" and ch.level == 1 and ch.in_room.vnum == merc.ROOM_VNUM_SCHOOL
+    assert ch.guild.name == "necromancer" and ch.level == 51 and ch.in_room.vnum == 3058  # KBK's start (hooks/creation.py)
     assert ch.alignment == -1000
     assert {"chill touch", "animate dead", "vampiric touch"} <= set(ch.learned)
-    assert ch.title.strip() == "the Apprentice of Black Magic"
+    assert ch.title.strip() == "the Hero of the Undead"
     for spell, level in (("chill touch", 3), ("plague", 25), ("vampiric touch", 35), ("animate dead", 45), ("fireball", 53)):
         assert ch.guild.level_of(const.skill_table[spell]) == level
     ch.extract(True)

@@ -3,14 +3,25 @@ pack may change there, and that stock's steps stay as they were without one.
 
 legal_name, password_too_short, creation_begins, welcome and first_login
 are decisions; wrong_password is an event."""
+import os
+
 import pytest
+from test_new_character_login import _creation, _FakeSock, _gone, _type
 
-from test_new_character_login import _FakeSock, _creation, _gone, _type, new_login  # noqa: F401 the fixture too
-
-from rom24 import comm, hooks, instance, merc, nanny
+from rom24 import comm, hooks, instance, merc, nanny, settings
 from rom24.miniboa.telnet import TelnetClient
 
 _DECISIONS = ("legal_name", "password_too_short", "creation_begins", "welcome", "first_login")
+
+
+@pytest.fixture
+def new_login(booted_world, monkeypatch):
+    """A new connection at the name (test_new_character_login's)."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    open(os.path.join(settings.PLAYER_DIR, "someone"), "w").close()  # not the first player ever
+    d = TelnetClient(_FakeSock(), ("127.0.0.1", 4000))
+    comm.init_descriptor(d)
+    return d
 
 
 @pytest.fixture

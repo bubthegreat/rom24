@@ -121,21 +121,22 @@ def test_a_new_dwarf_picks_only_kbks_classes(new_player):
     d, type_in = new_player()
     for line in ("Kbkdwarf", "y", "secret1", "secret1", "dwarf"):
         type_in(line)
-    assert "Select a class [warrior zealot paladin healer]: " in type_in("m")
-    assert "That's not a class." in type_in("thief")
-    told = type_in("warrior")
+    assert "Your race may be one of these classes:\r\nwarrior zealot paladin healer \r\n" in type_in("m")
+    assert "Your race may only be one of these classes:" in type_in("thief")
+    type_in("warrior")
+    told = type_in("")  # KBK's creation (hooks/creation.py): a Return for the stats
     assert "You may be good or neutral.\nWhich alignment (G/N)? " in told.replace("\r", "")
     assert "That's not a valid alignment." in type_in("e")
-    assert "Customize (Y/N)?" in type_in("n")
+    assert "Which ethos (L/N/C)?" in type_in("n")
     assert (d.character.guild.name, d.character.alignment) == ("warrior", 0)
 
 
 def test_a_new_dwarf_zealot_is_not_asked(new_player):
     d, type_in = new_player()
-    for line in ("Kbkzealot", "y", "secret1", "secret1", "dwarf", "f"):
+    for line in ("Kbkzealot", "y", "secret1", "secret1", "dwarf", "f", "zealot"):
         type_in(line)
-    told = type_in("zealot")
-    assert "alignment" not in told and "Customize (Y/N)?" in told
+    told = type_in("") + type_in("")  # the stats, then KBK's Return for an alignment not asked
+    assert "alignment" not in told and "Which ethos (L/N/C)?" in told
     assert d.character.alignment == 0
 
 
