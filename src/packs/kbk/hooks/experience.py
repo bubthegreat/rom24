@@ -1,4 +1,4 @@
-"""What a kill gives and a death takes in KBK (fight.c)."""
+"""What a kill gives, a death takes and a level costs in KBK (fight.c, skills.c)."""
 
 from __future__ import annotations
 
@@ -53,3 +53,30 @@ def exp_for_kill(ch: Pc, victim: Living, group_levels: int, members: int) -> int
 def exp_change_at_death(victim: Pc) -> int:
     """A death takes no experience in KBK."""
     return 0
+
+
+# KBK const.c pc_race_table and class_table: the experience each adds to a level.
+RACE_ADDS = {
+    "dwarf": 250, "elf": 400, "svirfnebli": 250, "dark-elf": 400, "centaur": 500, "troll": 450, "cloud": 500,
+    "gnome": 200, "draconian": 300, "ethereal": 400, "changeling": 500, "arial": 400, "fire": 500, "duergar": 250,
+    "storm": 500, "wood-elf": 340, "illithid": 350, "vuuhu": 500, "ruugrah": 500, "malefisti": 500,
+}
+CLASS_ADDS = {
+    "paladin": 500, "anti-paladin": 400, "ranger": 250, "channeler": 100, "necromancer": 100, "elementalist": 200,
+    "bard": 200, "healer": 300,
+}
+
+
+def per_level(race: str, guild: str, level: int) -> int:
+    """KBK skills.c exp_per_level 411-421: 1500 and the race's and the
+    class's more, 8% more for each level past the first (C's double)."""
+    epl = RACE_ADDS.get(race, 0) + CLASS_ADDS.get(guild, 0) + 1500
+    return int(epl + (level - 1) * epl * 0.08)
+
+
+@api.hook(api.hooks.exp_for_level)
+def exp_for_level(ch: Pc, level: int) -> int:
+    """KBK update.c gain_exp 105-106: one at level L goes up at
+    exp_per_level(L) * L."""
+    guild = ch.guild.name if ch.guild else ""
+    return per_level(ch.race.name, guild, level - 1) * (level - 1)
