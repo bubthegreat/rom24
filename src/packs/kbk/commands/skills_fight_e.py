@@ -302,35 +302,6 @@ def do_blitz(ctx: api.CommandCtx) -> None:
 # --- ambush ---------------------------------------------------------------------------------
 
 
-def _check_chargeset(ch: Living, victim: Living) -> bool:
-    """KBK extra.c check_chargeset 3628-3666: the victim's polearm halts a
-    charge. As KBK, the level that counts is that of ``ch``'s class."""
-    state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
-    kbk_fight = api.pack_module("kbk/lib/fight.py")
-    chance = state.skill(victim, "charge set")
-    if chance == 0 or victim.level < helpers.skill_level(ch, "charge set"):
-        return False
-    weapon = victim.get_eq("main_hand")
-    if weapon is None or weapon.value[0] != "polearm":
-        return False
-    if not victim.can_see(ch):
-        chance -= 30
-    if victim.position != merc.POS_FIGHTING and state_checks.IS_AWAKE(victim):
-        if game_utils.number_percent() < chance:
-            handler_game.act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_VICT)
-            handler_game.act("Your attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_CHAR)
-            handler_game.act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_NOTVICT)
-            state.improve(victim, "charge set", True, 1)
-            kbk_fight.one_hit_new(
-                victim, ch, "charge set", kbk_fight.HIT_NOSPECIALS, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, 350, None
-            )
-            return True
-        handler_game.act("Your $p fails to stop $n.", ch, weapon, victim, merc.TO_VICT)
-        state.improve(victim, "charge set", False, 2)
-    return False
-
-
 def do_ambush(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_ambush 10260-10336: from camouflage, a round of blows
     that the victim does not see coming (lib/fight.py multiplies its damage).
@@ -359,7 +330,7 @@ def do_ambush(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    if _check_chargeset(ch, victim):
+    if api.pack_module("kbk/lib/skills_fight_helpers.py").check_chargeset(ch, victim):
         return
     chance = state.skill(ch, "moving ambush")
     if victim.fighting is not None and (chance < 3 or ch.level < helpers.skill_level(ch, "moving ambush")):

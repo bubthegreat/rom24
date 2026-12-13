@@ -1,32 +1,15 @@
-"""KBK's spells of fight.c (part B of skills_fight): evil eye and power word
-kill. A kill outright is KBK's raw_kill (commands/skills_fight_b.py has the
-same small function; pack files cannot import each other)."""
+"""KBK's spells of fight.c: evil eye and power word kill. A kill outright is
+KBK's raw_kill (lib/fight.py)."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, fight, game_utils, handler_game, handler_magic, merc, state_checks
+from rom24 import api, game_utils, handler_game, handler_magic, merc, state_checks
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
-
-
-def _raw_kill(ch: Living, victim: Living) -> None:
-    """KBK fight.c raw_kill 4362: ``victim`` dies at once, with no experience
-    given. KBK's raw_kill_new when the pack has it (lib/fight.py raw_kill);
-    until then the engine's death: the death's hooks, then the corpse."""
-    lib = api.pack_module("kbk/lib/fight.py")
-    kbk_kill = getattr(lib, "raw_kill", None)
-    if kbk_kill is not None:
-        kbk_kill(ch, victim)
-        return
-    if fight.is_saved(victim, ch):
-        return
-    api.hooks.character_died(victim, ch)
-    if victim.in_room is not None:
-        fight.raw_kill(victim)
 
 
 @api.spell(
@@ -68,7 +51,7 @@ def spell_evil_eye(ctx: api.SpellCtx) -> None:
         handler_game.act("$n's surging darkness devestates $N's skull, killing $M instantly!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("Your darkness slays $N!", ch, None, victim, merc.TO_CHAR)
         victim.send("With a violent burning sensation your mind vaporises.\n")
-        _raw_kill(ch, victim)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         return
     dam = game_utils.c_div(game_utils.dice(level, 16), saves + 1)
     fight_lib.damage(ch, victim, dam, ctx.sn, merc.DAM_NEGATIVE, True)
@@ -105,7 +88,7 @@ def spell_power_word_kill(ctx: api.SpellCtx) -> None:
         handler_game.act("$N shudders in shock as $S heart explodes!", ch, None, victim, merc.TO_NOTVICT)
         victim.send("You feel your heart rupture in a violent explosion of pain!\n")
         handler_game.act("Your word of power vaporises $N's heart, killing $M instantly!", ch, None, victim, merc.TO_CHAR)
-        _raw_kill(ch, victim)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         return
     dam = game_utils.c_div(game_utils.dice(level, 14), saves)
     fight_lib.damage(ch, victim, dam, ctx.sn, merc.DAM_NEGATIVE, True)

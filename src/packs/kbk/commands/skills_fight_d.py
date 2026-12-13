@@ -21,8 +21,7 @@ from rom24 import (
 from rom24.flags import AffectFlag, OffFlag
 
 if TYPE_CHECKING:
-    from rom24.handler_pc import Pc
-    from rom24.living import Living
+    pass
 
 OBJ_VNUM_BERRY = 2924  # KBK merc.h 1426
 # KBK fight.c do_breath_fire 8430-8456: what the flames do to what one carries.
@@ -35,22 +34,6 @@ _BURNS = {
     merc.ITEM_FOOD: "$p blackens and crisps!",
     merc.ITEM_PILL: "$p melts and drips!",
 }
-
-
-def _raw_kill(ch: Living, victim: Living) -> None:
-    """KBK fight.c raw_kill 4362: ``ch`` kills ``victim`` outright, with no
-    experience. The engine's death, as core's slay: the death's hooks (ghosts,
-    the count of deaths), then the corpse."""
-    if fight.is_saved(victim, ch):
-        return
-    api.hooks.character_died(victim, ch)
-    if victim.in_room is not None:
-        fight.raw_kill(victim)
-
-
-def _learned(ch: Living, name: str) -> int:
-    """KBK ch->pcdata->learned[sn]: what a player has learned; a mob nothing."""
-    return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else 0
 
 
 def do_shield_cleave(ctx: api.CommandCtx) -> None:
@@ -137,7 +120,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
         handler_game.act("You position yourself to minimize the effectiveness of $n's shield-cleave.", ch, None, victim, merc.TO_VICT)
         chance -= 25
     # KBK reads a mob's pcdata here, which it has not: a mob has learned nothing.
-    if victim.is_affected("shield of truth") and _learned(victim, "shieldbash") > 75:
+    if victim.is_affected("shield of truth") and api.pack_module("kbk/lib/skills_fight_helpers.py").learned(victim, "shieldbash") > 75:
         handler_game.act(
             "Striking preemptively, $N catches you offguard during your shield-cleave attempt and drives at you with $S shield!",
             ch, None, victim, merc.TO_CHAR,
@@ -273,7 +256,7 @@ def do_rear_kick(ctx: api.CommandCtx) -> None:
     helpers.wait_state(ch, 24)
     handler_game.act("$n whips about and kicks out with $s hind legs!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You whip about and kick out with your hind legs!", ch, None, None, merc.TO_CHAR)
-    if ch.is_npc() or game_utils.number_percent() < _learned(ch, "rear kick"):
+    if ch.is_npc() or game_utils.number_percent() < api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "rear kick"):
         levels = helpers.drain(ch) + ch.level
         dam = game_utils.number_range(helpers.c_div(ch.level, 2), ch.level)
         dam += ch.stat(merc.STAT_STR)
@@ -520,7 +503,7 @@ def do_spike(ctx: api.CommandCtx) -> None:
         victim.send("With agonising pain your skull is smashed by the blow!\n")
         handler_game.act("Your blow shatters $N's skull into bloody fragments!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$N's skull is shattered into bits of mangled flesh and bone by $n's strike!", ch, None, victim, merc.TO_NOTVICT)
-        _raw_kill(ch, victim)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         state.improve(ch, "spike", True, 2)
         return

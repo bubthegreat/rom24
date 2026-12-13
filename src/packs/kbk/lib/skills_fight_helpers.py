@@ -459,3 +459,46 @@ def check_fam(ch: Living, attack: str) -> bool:
             rom_fight.set_fighting(ch, victim)
         return True
     return False
+
+
+# KBK const.c str_app 717-747: the todam of each strength, 0 to 25.
+STR_TODAM = (-4, -4, -2, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 3, 4, 5, 6, 6, 7, 8, 9)
+
+
+def str_todam(ch: Living) -> int:
+    """KBK str_app[get_curr_stat(ch, STAT_STR)].todam (the engine's str_app
+    is not KBK's)."""
+    return STR_TODAM[max(0, min(ch.stat(merc.STAT_STR), len(STR_TODAM) - 1))]
+
+
+def learned(ch: Living, name: str) -> int:
+    """KBK ch->pcdata->learned[sn]: what a player has learned, its level
+    aside; a mob, 0 (KBK would read a mob's missing pcdata)."""
+    return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else 0
+
+
+def check_chargeset(ch: Living, victim: Living) -> bool:
+    """KBK extra.c check_chargeset 3628-3666: ``victim`` stops a charge on the
+    tip of its polearm and strikes at 350%. As KBK, the level that counts is
+    the skill's for ``ch``'s class."""
+    fight = _fight()
+    state = _state()
+    chance = state.skill(victim, "charge set")
+    if chance == 0 or victim.level < skill_level(ch, "charge set"):
+        return False
+    weapon = victim.get_eq("main_hand")
+    if weapon is None or weapon.value[0] != "polearm":
+        return False
+    if not victim.can_see(ch):
+        chance -= 30
+    if victim.position != merc.POS_FIGHTING and state_checks.IS_AWAKE(victim):
+        if game_utils.number_percent() < chance:
+            handler_game.act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_VICT)
+            handler_game.act("Your attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_CHAR)
+            handler_game.act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_NOTVICT)
+            state.improve(victim, "charge set", True, 1)
+            fight.one_hit_new(victim, ch, "charge set", fight.HIT_NOSPECIALS, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, 350, None)
+            return True
+        handler_game.act("Your $p fails to stop $n.", ch, weapon, victim, merc.TO_VICT)
+        state.improve(victim, "charge set", False, 2)
+    return False

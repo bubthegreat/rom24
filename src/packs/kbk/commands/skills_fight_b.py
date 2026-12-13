@@ -11,20 +11,11 @@ from rom24 import api, fight, game_utils, handler_game, handler_magic, instance,
 from rom24.flags import AffectFlag, OffFlag
 
 if TYPE_CHECKING:
-    from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
 
-# KBK const.c str_app 717-747: the todam of each strength, 0 to 25.
-STR_TODAM = [-4, -4, -2, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 3, 4, 5, 6, 6, 7, 8, 9]
 # KBK act_move.c isInWilderness 3463-3470: the sectors where herbs grow.
 WILDERNESS = (merc.SECT_FIELD, merc.SECT_FOREST, merc.SECT_HILLS, merc.SECT_MOUNTAIN, merc.SECT_DESERT)
-
-
-def _learned(ch: Living, name: str) -> int:
-    """KBK ch->pcdata->learned[sn]: what a player has learned; a mob, 0 (KBK
-    would read a mob's missing pcdata)."""
-    return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else 0
 
 
 def _imp(ch: Living) -> bool:
@@ -35,53 +26,6 @@ def _imp(ch: Living) -> bool:
 def _victim_here(ch: Living, arg: str) -> Living | None:
     """KBK get_char_room: no word finds no one."""
     return ch.get_char_room(arg) if arg else None
-
-
-def raw_kill(ch: Living, victim: Living) -> None:
-    """KBK fight.c raw_kill 4362: ``victim`` dies at once by ``ch``'s deed,
-    with no experience given (KBK gives it in damage, not here). KBK's
-    raw_kill_new when the pack has it (lib/fight.py raw_kill); until then the
-    engine's death: the death's hooks (ghosts), then the corpse."""
-    lib = api.pack_module("kbk/lib/fight.py")
-    kbk_kill = getattr(lib, "raw_kill", None)
-    if kbk_kill is not None:
-        kbk_kill(ch, victim)
-        return
-    if fight.is_saved(victim, ch):
-        return
-    api.hooks.character_died(victim, ch)
-    if victim.in_room is not None:
-        fight.raw_kill(victim)
-
-
-def check_chargeset(ch: Living, victim: Living) -> bool:
-    """KBK extra.c check_chargeset 3628-3666: ``victim`` stops a charge on the
-    tip of its polearm. KBK reads the level of the skill for ``ch``'s class:
-    as KBK."""
-    fight_lib = api.pack_module("kbk/lib/fight.py")
-    state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
-    chance = state.skill(victim, "charge set")
-    if chance == 0 or victim.level < helpers.skill_level(ch, "charge set"):
-        return False
-    weapon = victim.get_eq("main_hand")
-    if weapon is None or weapon.value[0] != "polearm":
-        return False
-    if not victim.can_see(ch):
-        chance -= 30
-    if victim.position != merc.POS_FIGHTING and state_checks.IS_AWAKE(victim):
-        if game_utils.number_percent() < chance:
-            handler_game.act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_VICT)
-            handler_game.act("Your attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_CHAR)
-            handler_game.act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_NOTVICT)
-            state.improve(victim, "charge set", True, 1)
-            fight_lib.one_hit_new(
-                victim, ch, "charge set", fight_lib.HIT_NOSPECIALS, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD, 350, None
-            )
-            return True
-        handler_game.act("Your $p fails to stop $n.", ch, weapon, victim, merc.TO_VICT)
-        state.improve(victim, "charge set", False, 2)
-    return False
 
 
 # --- circle ---------------------------------------------------------------------------------
@@ -177,7 +121,7 @@ def do_lunge(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    if check_chargeset(ch, victim):
+    if api.pack_module("kbk/lib/skills_fight_helpers.py").check_chargeset(ch, victim):
         return
     chance += helpers.c_div(ch.carry_weight, 25)
     chance -= helpers.c_div(victim.carry_weight, 20)
@@ -202,9 +146,9 @@ def do_lunge(ctx: api.CommandCtx) -> None:
         if state.skill(ch, "enhanced damage") > 0 and game_utils.number_percent() <= state.skill(ch, "enhanced damage"):
             state.improve(ch, "enhanced damage", True, 1)
             share = helpers.c_div(game_utils.number_range(60, 100), 100)
-            dam += helpers.c_div(dam * share * _learned(ch, "enhanced damage"), 100)
+            dam += helpers.c_div(dam * share * api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "enhanced damage"), 100)
         dam += state.damroll(ch)
-        dam *= _learned(ch, "lunge")
+        dam *= api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "lunge")
         dam = helpers.c_div(dam, 100)
         multiplier = game_utils.number_range(helpers.c_div(levels, 8), helpers.c_div(levels, 4))
         multiplier = helpers.c_div(multiplier, 10) + 1  # KBK: += 6 / 4
@@ -258,7 +202,7 @@ def do_bandage(ctx: api.CommandCtx) -> None:
             ch.send("They aren't here.\n")
             return
     assert victim is not None
-    if game_utils.number_percent() > _learned(ch, "bandage"):
+    if game_utils.number_percent() > api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "bandage"):
         handler_game.act("You fail to apply battle dressing to $N's wounds.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n fumbles with $s bandages but fails to use them effectively.", ch, None, None, merc.TO_ROOM)
         ch.mana -= 35
@@ -321,7 +265,7 @@ def do_herb(ctx: api.CommandCtx) -> None:
             ch.send("They aren't here.\n")
             return
     assert victim is not None
-    if game_utils.number_percent() > _learned(ch, "herb"):
+    if game_utils.number_percent() > api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "herb"):
         ch.send("You search for herbs but fail to find any.\n")
         handler_game.act("$n looks about in the bushes but finds nothing.", ch, None, None, merc.TO_ROOM)
         state.improve(ch, "herb", False, 4)
@@ -382,7 +326,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    if check_chargeset(ch, victim):
+    if api.pack_module("kbk/lib/skills_fight_helpers.py").check_chargeset(ch, victim):
         return
     mine, theirs = helpers.drain(ch) + ch.level, helpers.drain(victim)
     chance = helpers.c_div(chance, 5)
@@ -406,7 +350,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
     else:
         buf = "Help! %s just tried to cleave me in half!" % state_checks.PERS(ch, victim)
     sn = ch.get_weapon_sn()
-    skill = ch.get_weapon_skill(sn) + _learned(ch, "cleave") + 10
+    skill = ch.get_weapon_skill(sn) + api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "cleave") + 10
     skill = max(0, min(helpers.c_div(skill, 2), 100))
     if _imp(ch):
         chance += 100
@@ -425,7 +369,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
         handler_game.act(
             "$n makes an attempt to cleave $N in half but misses and chops their own head off!", ch, None, victim, merc.TO_NOTVICT
         )
-        raw_kill(victim, ch)
+        api.pack_module("kbk/lib/fight.py").raw_kill(victim, ch)
         return
     if victim.is_npc():
         state.char(victim).last_fought = ch.instance_id
@@ -447,7 +391,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
     handler_game.act("$n cleaves you in half, tearing your body into two bloody bits!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n cleaves $N into to bits of bloody flesh!", ch, None, victim, merc.TO_NOTVICT)
     state.improve(ch, "cleave", True, 5)
-    raw_kill(ch, victim)
+    api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
 
 
 api.register("cleave", do_cleave, pos=merc.POS_STANDING, show=1)
@@ -508,7 +452,7 @@ def do_deathstrike(ctx: api.CommandCtx) -> None:
         victim.send("With agonising pain your skull is smashed by the blow!\n")
         handler_game.act("Your blow shatters $N's skull into bloody fragments!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$N's skull is shattered into bits of mangled flesh and bone by $n's strike!", ch, None, victim, merc.TO_NOTVICT)
-        raw_kill(ch, victim)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         state.improve(ch, "deathstrike", True, 3)
         return
     victim.send("You feel a sharp pain searing your skull!\n")
@@ -572,7 +516,7 @@ def do_crush(ctx: api.CommandCtx) -> None:
         handler_game.act("$n slams $N to the ground with bone crushing force!", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "crush", True, 4)
         dam = next((dam for most, dam in ((20, 20), (25, 30), (30, 40), (35, 50), (40, 60)) if levels < most), 70)
-        dam += STR_TODAM[ch.stat(merc.STAT_STR)]
+        dam += api.pack_module("kbk/lib/skills_fight_helpers.py").str_todam(ch)
         helpers.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
         helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
         fight_lib.damage(ch, victim, dam, "crush", merc.DAM_BASH, True)

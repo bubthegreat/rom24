@@ -14,8 +14,6 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
 
-# KBK const.c str_app 717-747: todam, strength 0 to 25.
-STR_TODAM = (-4, -4, -2, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 3, 4, 5, 6, 6, 7, 8, 9)
 # KBK fight.c do_throw 7476-7499: the damage of a throw, by the levels (drained ones too).
 THROW_DAMAGE = ((18, 30), (22, 35), (25, 40), (28, 45), (32, 48), (35, 52), (38, 56), (40, 60), (43, 64), (45, 68), (48, 70))
 
@@ -88,7 +86,7 @@ def do_throw(ctx: api.CommandCtx) -> None:
         handler_game.act("$n grabs $N and throws $M to the ground with stunning force!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("You grab $N and throw $M to the ground with stunning force!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n grabs you and throws you to the ground with stunning force!", ch, None, victim, merc.TO_VICT)
-        dam += STR_TODAM[ch.stat(merc.STAT_STR)]
+        dam += api.pack_module("kbk/lib/skills_fight_helpers.py").str_todam(ch)
         state.improve(ch, "throw", True, 3)
         helpers.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
     fight.damage(ch, victim, dam, "throw", merc.DAM_BASH, True)

@@ -54,36 +54,6 @@ def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: one who acts is somewhere
 
 
-def _check_chargeset(ch: Living, victim: Living) -> bool:
-    """KBK extra.c check_chargeset 3628-3666: ``victim``, standing ready with
-    a polearm, halts ``ch``'s charge with its tip. (KBK reads the level of
-    "charge set" for ``ch``'s class, not ``victim``'s: as KBK.)"""
-    fight_k = _fight()
-    state = _state()
-    helpers = _helpers()
-    chance = state.skill(victim, "charge set")
-    if chance == 0 or victim.level < helpers.skill_level(ch, "charge set"):
-        return False
-    weapon = victim.get_eq("main_hand")
-    if weapon is None or weapon.value[0] != "polearm":
-        return False
-    if not victim.can_see(ch):
-        chance -= 30
-    if victim.position != merc.POS_FIGHTING and state_checks.IS_AWAKE(victim):
-        if game_utils.number_percent() < chance:
-            _act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_VICT)
-            _act("Your attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_CHAR)
-            _act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_NOTVICT)
-            state.improve(victim, "charge set", True, 1)
-            fight_k.one_hit_new(
-                victim, ch, "charge set", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, fight_k.HIT_NOADD, 350, None
-            )
-            return True
-        _act("Your $p fails to stop $n.", ch, weapon, victim, merc.TO_VICT)
-        state.improve(victim, "charge set", False, 2)
-    return False
-
-
 def do_pincer(ctx: api.CommandCtx) -> None:
     """KBK morefight.c do_pincer 102-198: two blows of two axes, the second
     at 150%."""
@@ -111,7 +81,7 @@ def do_pincer(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    if _check_chargeset(ch, victim):
+    if api.pack_module("kbk/lib/skills_fight_helpers.py").check_chargeset(ch, victim):
         return
     if ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None):
         helpers.myell(victim, "Help! %s is hacking me to pieces!" % state_checks.PERS(ch, victim))
