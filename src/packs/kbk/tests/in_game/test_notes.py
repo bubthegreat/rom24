@@ -148,31 +148,33 @@ def test_post_says_sent_and_names_the_cabal(players):
     assert run(ch, "note post") == "Note sent.\n"
 
 
-def test_a_quote_is_doubled(players):
-    """KBK note.c 124 with sqlite.c 110-133: a ' is escaped to '' inside a
-    double-quoted value, so it is kept as ''."""
+def test_a_quote_is_kept_as_typed(players):
+    """KBK note.c 124 with sqlite.c 110-133 doubles a ' in the stored note.
+    Ruling: that is KBK's database, not its game; the port keeps the text as
+    the player typed it."""
     ch, reader = players("Quoter"), players("Quotereader")
     write(ch, "quotereader", "don't", "it's here")
     out = run(reader, "note read")
-    assert "Quoter: don''t\n" in out and "it''s here" in out
+    assert "Quoter: don't\n" in out and "it's here" in out
 
 
-def test_a_double_quote_loses_the_note(players):
-    """KBK note.c 124: a " ends the double-quoted value; the INSERT fails, and
-    the player is told "Note sent." all the same."""
+def test_a_double_quote_keeps_the_note(players):
+    """KBK note.c 124: a " breaks KBK's INSERT, and the note is lost while the
+    player is told "Note sent.". Ruling: the port keeps the note."""
     ch = players("Dquoter")
     assert write(ch, "bob", 'say "hi"', "line").endswith("Note sent.\n")
-    assert notes.boards[notes.NOTE_NOTE] == []
+    assert [n.subject for n in notes.boards[notes.NOTE_NOTE]] == ['say "hi"']
 
 
-def test_the_same_key_twice_is_lost(players):
-    """KBK init_sqlite.sql: PRIMARY KEY (type, sender, to_list, timestamp):
-    a second note in the same second to the same list is not kept."""
+def test_the_same_key_twice_is_kept(players):
+    """KBK init_sqlite.sql's PRIMARY KEY (type, sender, to_list, timestamp)
+    drops a second note of the same second to the same list. Ruling: the port
+    keeps both."""
     ch = players("Twicer")
     write(ch, "bob", "one", "a")
     write(ch, "bob", "two", "b")
     write(ch, "sue", "three", "c")
-    assert [n.subject for n in notes.boards[notes.NOTE_NOTE]] == ["one", "three"]
+    assert [n.subject for n in notes.boards[notes.NOTE_NOTE]] == ["one", "two", "three"]
 
 
 # --- remove and delete ---------------------------------------------------------------------

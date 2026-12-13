@@ -70,31 +70,12 @@ def may_write_to_all(ch: Living) -> bool:
     )
 
 
-def _quoted(value: str) -> str | None:
-    """What sqlite keeps of ``"value"`` after sqlite.c's escape (110-133):
-    each ' becomes '' and stays so in a double-quoted value; "" is one ".
-    None: a lone " ends the value, and the INSERT fails."""
-    value = value.replace("'", "''")
-    if value.replace('""', "").count('"'):
-        return None
-    return value.replace('""', '"')
-
-
 def append_note(note: notes.Note) -> None:
-    """KBK note.c append_note 122-126: the INSERT of note.c, with what sqlite
-    does to it. The sender, list, subject and text are in double quotes: a '
-    is kept doubled, and a lone " fails the INSERT, so the note is lost (the
-    player is told "Note sent." all the same). The table's PRIMARY KEY (type,
-    sender, to_list, timestamp; KBK data/init_sqlite.sql 27-35) keeps no
-    second note of the same second to the same list."""
-    kept = [_quoted(value) for value in (note.sender, note.to_list, note.subject, note.text)]
-    fields = [value for value in kept if value is not None]
-    if len(fields) < len(kept):
-        return
-    note.sender, note.to_list, note.subject, note.text = fields
-    key = (note.sender, note.to_list, note.date_stamp)
-    if any((n.sender, n.to_list, n.date_stamp) == key for n in notes.boards[note.type]):
-        return
+    """KBK note.c append_note 122-126 stores the note with an sqlite INSERT.
+    That INSERT doubles a ', loses a note with a lone " (the player is still
+    told "Note sent."), and keeps no second note of the same second to the
+    same list. Ruling: those are KBK's database, not its game, and they lose
+    what players wrote; the port keeps every note as typed."""
     notes.append_note(note)
 
 
