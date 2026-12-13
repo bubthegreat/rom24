@@ -365,7 +365,7 @@ class Bot:
             (3, "wear"), (2, "remove"), (2, "drop"), (1, "put"), (1, "sacrifice"), (2, "buy"), (2, "sell"),
             (2, "list"), (2, "eat"), (2, "drink"), (2, "rest"), (1, "sleep"), (2, "wake"), (1, "recall"),
             (2, "group"), (2, "say"), (2, "tell"), (2, "score"), (3, "inventory"), (2, "equipment"),
-            (1, "skills"), (1, "spells"), (1, "save"), (1, "stand"), (1, "relog"),
+            (1, "skills"), (1, "spells"), (1, "save"), (1, "stand"), (1, "relog"), (4, "other"),
         ]  # fmt: skip
         what = rng.choices([name for _, name in actions], [weight for weight, _ in actions])[0]
         self.counts.actions += 1
@@ -432,6 +432,22 @@ class Bot:
             self._learn_spells()
         elif what == "relog":
             self.relog()
+        elif what == "other":  # more of what a player does, beyond the list asked for
+            other = rng.choice(self.others or [self.name])
+            item = self.pick(self.carried, "coins")
+            self.cmd(
+                rng.choice(
+                    [
+                        "open " + self.pick(self.exits, "door"), "close " + self.pick(self.exits, "door"),
+                        "give %s %s" % (item, other), "give %d silver %s" % (rng.randint(1, 20), other),
+                        "practice", "practice " + self.pick(self.skills or self.spells, "dodge"), "train", "train hp",
+                        "consider " + self.foe(), "who", "where", "affects", "worth", "time", "weather",
+                        "quaff " + item, "recite %s %s" % (item, self.foe()), "zap %s %s" % (item, self.foe()),
+                        "brandish", "split %d" % rng.randint(1, 10), "gtell hello group", "examine " + self.target(),
+                        "look in " + item, "fill " + item, "pour %s out" % item, "compare " + item, "outfit",
+                    ]
+                )
+            )  # fmt: skip
 
     def _learn_skills(self) -> None:
         found = re.findall(r"([a-z][a-z' -]*?)\s+(?:\d+%|n/a)", self.cmd("skills"))
