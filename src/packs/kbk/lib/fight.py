@@ -431,7 +431,7 @@ def raw_kill(ch: Living, victim: Living) -> None:
     api.hooks.character_died(victim, ch)
     if victim.in_room is None:
         return  # a handler took it out of the game
-    fight.raw_kill(victim)
+    fight.raw_kill(victim, killer=ch)
     api.hooks.character_dead(victim, ch)
 
 
@@ -1941,11 +1941,11 @@ def healed(ch: Living) -> None:
 
 def guard_throws_out(ch: Living, victim: Living) -> bool:
     """KBK fight.c multi_hit 405-426: a cabal's guard throws a newbie or a
-    ghost out of the room. (KBK then makes it a ghost for a while; this pack's
-    ghosts are its own.)"""
+    ghost (the pack's own, or KBK's short one: lib/sys_fight.py) out of the
+    room, and it is a short ghost for a tick."""
     state = _state()
     held = state.char(ch)
-    if not state.cabal_guard(victim) or not (held.newbie or held.ghost):
+    if not state.cabal_guard(victim) or not (held.newbie or held.ghost or held.ghost_timer > 0):
         return False
     for _attempt in range(6):
         door = game_utils.number_door()
@@ -1959,6 +1959,7 @@ def guard_throws_out(ch: Living, victim: Living) -> bool:
         cast("Any", here).get(ch)
         there.put(ch)
         ch.do_look("auto")
+        held.ghost_timer = 1
         fight.stop_fighting(victim, True)
         return True
     return False

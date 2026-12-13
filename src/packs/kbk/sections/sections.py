@@ -118,6 +118,7 @@ class Player(Char):
     smite: str = ""
     death_timer: int = 0
     death_status: int = 0
+    ghost_timer: int = 0  # KBK char_data ghost: ticks left as a short ghost after a death (lib/sys_fight.py)
     ethos: int = 0  # 1000 lawful, 0 neutral, -1000 chaotic
     oalign: int = 0
     oethos: int = 0
