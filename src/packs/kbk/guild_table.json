@@ -802,6 +802,10 @@
                 53,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 53,
                 1
@@ -938,6 +942,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -1034,12 +1042,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -1052,6 +1068,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -1078,8 +1098,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -1102,6 +1130,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -1110,11 +1142,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -1128,6 +1180,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -1946,6 +2026,10 @@
                 53,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 53,
                 1
@@ -2082,6 +2166,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -2178,12 +2266,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -2196,6 +2292,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -2222,8 +2322,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -2246,6 +2354,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -2254,11 +2366,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -2272,6 +2404,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -3090,6 +3250,10 @@
                 8,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 28,
                 1
@@ -3226,6 +3390,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -3322,12 +3490,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -3340,6 +3516,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -3366,8 +3546,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -3390,6 +3578,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -3398,11 +3590,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -3416,6 +3628,34 @@
             ],
             "aura": [
                 33,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -4235,6 +4475,10 @@
                 53,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 31,
                 1
@@ -4371,6 +4615,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -4467,12 +4715,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -4485,6 +4741,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -4511,8 +4771,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -4535,6 +4803,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -4543,11 +4815,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -4561,6 +4853,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -5310,6 +5630,10 @@
                 27,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 53,
                 1
@@ -5446,6 +5770,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -5542,12 +5870,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -5560,6 +5896,10 @@
             ],
             "unholy bless": [
                 40,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -5586,8 +5926,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -5610,6 +5958,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -5618,11 +5970,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -5636,6 +6008,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -6387,6 +6787,10 @@
                 53,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 53,
                 1
@@ -6523,6 +6927,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -6619,12 +7027,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -6637,6 +7053,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -6663,8 +7083,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -6687,6 +7115,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -6695,11 +7127,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -6713,6 +7165,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -7461,6 +7941,10 @@
                 53,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 34,
                 1
@@ -7597,6 +8081,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -7693,12 +8181,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -7711,6 +8207,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -7737,8 +8237,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -7761,6 +8269,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -7769,11 +8281,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -7787,6 +8319,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -8535,6 +9095,10 @@
                 53,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 28,
                 1
@@ -8671,6 +9235,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -8767,12 +9335,20 @@
                 18,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -8785,6 +9361,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -8811,8 +9391,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -8835,6 +9423,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -8843,11 +9435,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -8861,6 +9473,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -9610,6 +10250,10 @@
                 53,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 53,
                 1
@@ -9746,6 +10390,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -9842,12 +10490,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -9860,6 +10516,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -9886,8 +10546,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -9910,6 +10578,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -9918,11 +10590,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -9936,6 +10628,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -10685,6 +11405,10 @@
                 29,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 33,
                 1
@@ -10821,6 +11545,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -10917,12 +11645,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -10935,6 +11671,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -10961,8 +11701,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -10985,6 +11733,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -10993,11 +11745,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -11011,6 +11783,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -11759,6 +12559,10 @@
                 53,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 30,
                 1
@@ -11895,6 +12699,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -11991,12 +12799,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -12009,6 +12825,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -12035,8 +12855,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -12059,6 +12887,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -12067,11 +12899,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -12085,6 +12937,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -12833,6 +13713,10 @@
                 53,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 53,
                 1
@@ -12969,6 +13853,10 @@
                 53,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -13065,12 +13953,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -13083,6 +13979,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -13109,8 +14009,16 @@
                 51,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -13133,6 +14041,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -13141,11 +14053,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -13159,6 +14091,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
@@ -13907,6 +14867,10 @@
                 53,
                 1
             ],
+            "web": [
+                45,
+                1
+            ],
             "word of recall": [
                 27,
                 1
@@ -14043,6 +15007,10 @@
                 19,
                 1
             ],
+            "guard call": [
+                20,
+                1
+            ],
             "channel": [
                 10,
                 1
@@ -14139,12 +15107,20 @@
                 53,
                 1
             ],
+            "bloodthirst": [
+                25,
+                1
+            ],
             "mental knife": [
                 25,
                 1
             ],
             "light of heaven": [
                 53,
+                1
+            ],
+            "scourge": [
+                25,
                 1
             ],
             "garble": [
@@ -14157,6 +15133,10 @@
             ],
             "unholy bless": [
                 53,
+                1
+            ],
+            "divine aura": [
+                51,
                 1
             ],
             "eyes of intrigue": [
@@ -14183,8 +15163,16 @@
                 53,
                 1
             ],
+            "darkforge": [
+                51,
+                1
+            ],
             "chaos blade": [
                 51,
+                1
+            ],
+            "stalker": [
+                40,
                 1
             ],
             "randomizer": [
@@ -14207,6 +15195,10 @@
                 51,
                 1
             ],
+            "pandemonium": [
+                30,
+                1
+            ],
             "beast call": [
                 10,
                 1
@@ -14215,11 +15207,31 @@
                 53,
                 1
             ],
+            "wall of thorns": [
+                35,
+                1
+            ],
             "barrier": [
                 53,
                 1
             ],
+            "shield of the onyx vanguard": [
+                53,
+                1
+            ],
+            "mantle of maehslin": [
+                30,
+                1
+            ],
+            "dragonweapon": [
+                51,
+                1
+            ],
             "ward of diminution": [
+                51,
+                1
+            ],
+            "eavesdrop": [
                 51,
                 1
             ],
@@ -14233,6 +15245,34 @@
             ],
             "aura": [
                 53,
+                1
+            ],
+            "informant": [
+                51,
+                1
+            ],
+            "hunters strength": [
+                40,
+                1
+            ],
+            "hire mercenary": [
+                40,
+                1
+            ],
+            "hunters vision": [
+                40,
+                1
+            ],
+            "hallow cry": [
+                40,
+                1
+            ],
+            "vigilance": [
+                10,
+                1
+            ],
+            "shield of order": [
+                40,
                 1
             ],
             "hand of vengeance": [
