@@ -1,6 +1,7 @@
 """KBK's slice in a running game."""
 import json
 import os
+import re
 
 import pytest
 from helpers import _room, corpse_in_room, make_pc, pin_range, run, spawn_item, spawn_mob
@@ -79,7 +80,8 @@ def test_every_race_of_the_mobs_is_there(booted_world):
 
 def test_the_spells_of_objects_that_are_not_written_yet(booted_world):
     told = [line for lines in loading.report.missing.values() for line in lines if "has spell" in line]
-    assert told and any("'power word kill' (objects 7, 18)" in line for line in told), told
+    assert told and all(re.search(r"has spell '[^']+' \(objects [\d, ]+\)", line) for line in told), told
+    assert not any("'power word kill'" in line for line in told), told  # written: spells/skills_fight_spells.py
 
 
 @pytest.mark.parametrize("target", ["kbk", "obsidian"])

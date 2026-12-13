@@ -28,7 +28,8 @@ the pack is. An object comes back carried, not worn.
 | `hooks/combat.py` | All damage is KBK's `damage_newer`, every round KBK's `multi_hit` or `mob_hit` (the engine's decisions `deal_damage` and `round_of_blows`); KBK's affect locations 27-31; regeneration at each round. |
 | `hooks/info.py` | KBK's `score` and `affects`. |
 | `commands/` | KBK's commands: `cmds_info_*` (look, who, talk, settings, bank, healer...) and `cmds_world_*` (objects, movement, skills lists...). |
-| `spells/` | Animate dead and vampiric touch. |
+| `spells/` | Animate dead, vampiric touch, evil eye and power word kill. |
+| `commands/skills_fight_*.py`, `hooks/skills_fight_death.py` | KBK's fight skills of fight.c and morefight.c (bash, trip, kick, berserk, rescue, disarm, flee, backstab, lunge, cleave, blitz, swordplay, ...), and KBK's death (raw_kill_new) on the engine's: what may stop it, the followers that go with the dead, the return at recall, quest credits. Their small shared parts are `lib/skills_fight_helpers.py`. |
 | `hooks/experience.py` | What a kill gives, and what a level costs: 1500 and the race's and the class's xpadd, 8% more each level. A death takes no experience, and experience has no floor. |
 | `hooks/armor.py` | Armor cuts damage, 1% for each 75 points and toward 100% past 75%; as in KBK's C, only the armor against magic counts. A blow does not miss by a roll; a ring counts once. |
 | `hooks/weight.py` | What one may carry and the heaviest weapon one may wield, by KBK's tables; a weapon grown too heavy goes back among what one carries. |
@@ -84,12 +85,12 @@ lives on the world (`thing.packs["kbk"]`).
 | `get_eq_char(ch, WEAR_DUAL_WIELD)`, `count_hands` | `state.second_weapon(ch)`, `state.count_hands(ch)` |
 | `ch->original_name`, `find_char_by_name` | `state.original_name(ch)`, `state.by_name(name)` |
 
-The defenses that KBK's skills give are `fight.check_parry`, `check_dodge`,
-`check_shield_block` (stock's until KBK's are ported), and `check_spin`,
-`check_distance`, `check_ironhands`, `check_unarmed_defense`,
-`check_shield_magnetism`, `check_questdodge`, `check_restrike`,
-`check_ward_diminution`, `check_absorb` (none yet). The porter of each skill
-writes KBK's body in place of the placeholder. KBK's own arithmetic was
+The defenses that KBK's skills give are KBK's: `fight.check_parry`,
+`check_dodge`, `check_shield_block`, `check_spin`, `check_distance`,
+`check_ironhands`, `check_unarmed_defense`, `check_shield_magnetism`,
+`check_questdodge` (the skill "agility"), `check_restrike` and
+`check_ward_diminution`; `check_absorb` waits for its spell. A kill outright is
+`fight.raw_kill(ch, victim)`. KBK's own arithmetic was
 checked against KBK's C compiled with gcc: 1,185,859 sums, no difference.
 
 ## How to bring the next thing over
@@ -134,14 +135,15 @@ a sum is involved.
   out of them), quests, bounties, the empire, styles, forms. A mob's extra
   attacks, regeneration and share of damage work.
 - KBK's skills and spells are not all here yet (PORT_STATUS.md); their parts of
-  combat (parry, dodge, the ripostes, the shields) wait for them. Parry, dodge
-  and shield block are stock's for now.
+  combat (the ripostes, the shields) wait for them.
 - An object's affects of KBK's own locations (its `Object.affects`) do not
   apply when it is worn.
 - A second weapon is carried, and `Char.dual_wield` names it. A mob's second
   weapon (and a brand, and what is strapped on) is only carried.
-- The engine's death is used for KBK's kills (`fight.slain`): KBK's
-  `raw_kill_new` waits for its port.
+- KBK's death is the engine's, with KBK's answers (hooks/skills_fight_death.py).
+  Not yet: the arena, bounties, unholy bless, a strapped item, the duel room,
+  the phantom as killer, KBK's own death cry and corpse, and KBK's short ghost
+  timer that is_safe reads.
 - Creation: KBK's ethos, cabal and hometown steps are not here (the engine has
   no hometowns: KBK's 5 are in `tables.c`), nor are its customization rules;
   stock's steps stay, with stock's 3 more in the class's attribute. The

@@ -120,7 +120,7 @@ PASSES = "Your hand passes through the ghost.\n"
 
 
 @pytest.mark.parametrize(
-    "command", ["kill %s", "follow %s", "give sword %s", "give 5 gold %s", "cast 'cure light' %s", "cast 'magic missile' %s", "backstab %s", "steal sword %s"]
+    "command", ["murder %s", "follow %s", "give sword %s", "give 5 gold %s", "cast 'cure light' %s", "cast 'magic missile' %s", "backstab %s", "steal sword %s"]
 )
 @pytest.mark.parametrize("ghost_first", [True, False])
 def test_the_living_and_the_ghosts_are_apart(players, said, command, ghost_first):
@@ -130,6 +130,9 @@ def test_the_living_and_the_ghosts_are_apart(players, said, command, ghost_first
     ch.learned = dict.fromkeys(const.skill_table, 100)
     sword, ch.gold = spawn_item(SWORD, ch), 5  # KBK's give has only gold (act_obj.c do_give)
     theirs = spawn_item(SWORD, other)
+    if "backstab" in command:  # KBK's backstab asks for a dagger in hand first
+        dagger = spawn_item(3020, ch)
+        ch.equip(dagger, True, False, False)
     other.hit = 500
     said(ch)
     run(ch, command % "ghostb")
@@ -169,7 +172,7 @@ def test_room_spells_reach_only_ones_own_kind(players, said):
 
 def test_ghosts_do_not_fight_each_other_and_may_group(players, said):
     one, two = players("Ghosta", ghost=True), players("Ghostb", ghost=True)
-    run(one, "kill ghostb")
+    run(one, "murder ghostb")  # KBK's kill: "You must MURDER a player."
     assert "nothing left to fight for" in said(one) and one.fighting is None
     run(two, "follow ghosta")
     run(one, "group ghostb")
