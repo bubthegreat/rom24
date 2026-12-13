@@ -521,10 +521,12 @@ def make_corpse(ch: Living, killer: Living) -> None:
     is lost: all goes into the corpse; a thing that rots at death rots in 2
     ticks. An undead's corpse cannot be animated.
 
+    The corpse keeps whom it was (corpse_of: a mob's short description, a
+    player's name), which disguise takes. A brand stays on the dead.
+
     Left out: the killer's name (corpse->talked) and the corpse's max hit
-    points (ohp), which only KBK's ostat shows, and corpse_of (KBK's
-    disguise, which reads the corpse's own name). KBK's brand slot: the
-    engine has none. A mob's coins under 1: KBK's create_money makes none."""
+    points (ohp), which only KBK's ostat shows. A mob's coins under 1: KBK's
+    create_money makes none."""
     state = _state()
     room = cast("Any", ch.in_room)
     if state.mob_vnum(ch) == MOB_VNUM_HYDRA:
@@ -534,6 +536,7 @@ def make_corpse(ch: Living, killer: Living) -> None:
     if ch.is_npc():
         name = ch.short_descr
         corpse = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_CORPSE_NPC], 0)
+        corpse.packs["kbk"].corpse_of = ch.short_descr
         corpse.timer = game_utils.number_range(5, 8)
         gold = _mob_gold(cast("Npc", ch))
         if gold > 0:
@@ -544,6 +547,7 @@ def make_corpse(ch: Living, killer: Living) -> None:
     else:
         name = ch.name
         corpse = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_CORPSE_PC], 0)
+        corpse.packs["kbk"].corpse_of = ch.name
         corpse.timer = game_utils.number_range(20, 35)
         if api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(room):
             corpse.timer = game_utils.number_range(6, 9)
@@ -577,15 +581,17 @@ def _by_a_ghost(mob: Living, killer: Living) -> bool:
 
 
 def _into_corpse(ch: Living, item: Items, corpse: Items) -> None:
-    """KBK fight.c make_corpse 3769-3837: one thing of the dead."""
+    """KBK fight.c make_corpse 3769-3837: one thing of the dead. A brand
+    stays on it (3778, 3816)."""
     state = _state()
     own = bool(item.owner) and item.owner.lower() == state.original_name(ch).lower()
+    brand = item.equipped_to == "brand"
     if own:
         handler_game.act("$p flashes brightly and returns to $n!", ch, item, None, merc.TO_ROOM)
         handler_game.act(
             "$p pulses brightly beside you as you collapse, following you through death itself.", ch, item, None, merc.TO_CHAR
         )
-    else:
+    elif not brand:
         ch.get(item)
     if item.item_type == merc.ITEM_POTION:
         item.timer = game_utils.number_range(500, 1000)
@@ -604,11 +610,11 @@ def _into_corpse(ch: Living, item: Items, corpse: Items) -> None:
             ch, item, None, merc.TO_CHAR,
         )
         gain_quest_credits(ch, 1)
-        if own:
+        if own or brand:
             ch.get(item)
         item.extract()
         return
-    if not own:
+    if not own and not brand:
         corpse.put(item)
 
 

@@ -128,9 +128,7 @@ def can_pk(ch: Living, victim: Living) -> bool:
 
 def true_name(ch: Living) -> str:
     """KBK char_data original_name: one's own name under a disguise."""
-    if ch.is_npc():
-        return ch.name
-    return cast("str", getattr(_kbk(ch), "original_name", "")) or ch.name
+    return ch.true_name
 
 
 def pers(ch: Living, looker: Living) -> str:

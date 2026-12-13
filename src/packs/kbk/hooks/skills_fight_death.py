@@ -60,9 +60,10 @@ def not_dead(victim: Living, killer: Living) -> bool | None:
 
 @api.hook(api.hooks.character_died)
 def siphon(victim: Living, killer: Living) -> None:
-    """KBK fight.c raw_kill_new 3979-3987 and 4176-4181: a bond with the
-    lich Necruvian (darkshout) heals the killer of a good one; and the dead
-    one's charmed followers go with it."""
+    """KBK fight.c raw_kill_new 3979-3990 and 4176-4181: a bond with the
+    lich Necruvian (darkshout) heals the killer of a good one; the dead
+    throws its cloak aside (do_cloak "auto"); and the dead one's charmed
+    followers go with it."""
     lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     if lib.affect_modifier(killer, "darkshout", -1) == DARKSHOUT_NECRUVIAN and state.is_good(victim):
@@ -70,6 +71,8 @@ def siphon(victim: Living, killer: Living) -> None:
             "You invoke your bond with The Lich Necruvian and siphon life from the lifeless body of %s.\n" % victim.name
         )
         killer.hit = min(killer.hit + game_utils.number_fuzzy(victim.level), killer.max_hit)
+    if victim.is_affected("cloak"):
+        state.do_cloak(victim, "auto")
     _gone_with(victim)
 
 

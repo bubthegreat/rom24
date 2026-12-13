@@ -433,7 +433,6 @@ def first_login(ch: Pc) -> bool:
     held.ghost_timer = 24  # KBK 2539: ch->ghost, a new character's short ghost
     held.shifted = -1
     held.newbie = True
-    held.original_name = ch.name
     held.roll_time = merc.current_time
     ch.gold = 5000
     held.base_enhanced_dam_mod = 100
@@ -459,6 +458,7 @@ def logged_in(ch: Pc) -> None:
     wands, the race's skills, and (under level 10) no limited object."""
     ch.comm |= api.CommFlag.TELNET_GA
     _own_rot(ch)
+    _cloak_again(ch)
     ch.group_add("class basics", False)
     if cast("const.Guild", ch.guild).name != "warrior":
         for skill in ("staves", "wands"):
@@ -486,6 +486,20 @@ def logged_in(ch: Pc) -> None:
         template = instance.item_templates.get(obj.vnum)
         if template is not None and template.packs["kbk"].limit != 0 and ch.level < 10:
             obj.extract()
+
+
+def _cloak_again(ch: Pc) -> None:
+    """KBK save.c 456 writes no affect of a disguise or a cloak; the engine
+    writes every affect, so a login takes those away. comm.c 2499-2537: one
+    who was cloaked (IsCloaked) is cloaked again, with no roll."""
+    state = api.pack_module("kbk/lib/state.py")
+    cloaked = state.char(ch).cloaked
+    for name in ("disguise", "cloak"):
+        ch.affect_strip(name)  # their end would say one is not cloaked
+    ch.name = ch.true_name
+    if cloaked:
+        state.cloak(ch)
+        ch.send("You cloak your presence.\n")
 
 
 def _own_rot(ch: Pc) -> None:

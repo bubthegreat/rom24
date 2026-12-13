@@ -758,7 +758,7 @@ def test_gecho_is_level_l8(make_imm, monkeypatch):
 def test_mwhere_finds_a_player_by_own_name(make_imm, players, said):
     ch = make_imm()
     other = players("Wizseen")
-    kstate().char(other).original_name = "Wizseen"
+    other.true_name = "Wizseen"
     other.name = "Masked"
     out = run(ch, "mwhere wizseen")
     assert out.startswith("  1) [[    0]] Masked")

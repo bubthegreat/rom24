@@ -8,11 +8,8 @@ same without them. KBK's ``$f`` and ``$F`` (a character's own name, which
 no disguise hides: comm.c act_new 3142-3147) are filled in here before act
 reads the rest.
 
-Left out, as no part of KBK has them here yet:
-
-- disguises (``original_name``): a character's own name is its name here,
-  so globaltalk's line for an immortal about a disguised speaker never shows;
-- a room's speech prog (the engine has none).
+Left out, as no part of KBK has it here yet: a room's speech prog (the
+engine has none).
 """
 
 from __future__ import annotations
@@ -86,8 +83,8 @@ def timestamp() -> str:
 
 
 def own_name(ch: Living) -> str:
-    """KBK's original_name: here a character's name, as typed."""
-    return terminal.as_typed(ch.name)
+    """KBK's original_name: one's own name, as typed."""
+    return terminal.as_typed(ch.true_name)
 
 
 def names(fmt: str, ch: Living, victim: Living | None = None) -> str:
@@ -533,7 +530,12 @@ def do_globaltalk(ctx: api.CommandCtx) -> None:
     handler_game.act("(GLOBAL) $n: $t", ch, argument, None, merc.TO_CHAR, merc.POS_DEAD)
     for victim in playing():
         if victim is not ch and not victim.comm & NOGLOBAL:
-            handler_game.act("(GLOBAL) $n: $t", ch, argument, victim, merc.TO_VICT, merc.POS_DEAD)
+            if state_checks.IS_IMMORTAL(victim) and ch.name.lower() != ch.true_name.lower():
+                victim.send(
+                    "(GLOBAL) %s (%s): %s\n" % (terminal.as_typed(ch.name), own_name(ch), terminal.as_typed(argument))
+                )
+            else:
+                handler_game.act("(GLOBAL) $n: $t", ch, argument, victim, merc.TO_VICT, merc.POS_DEAD)
 
 
 @api.command("pray", pos=merc.POS_SLEEPING, log=merc.LOG_ALWAYS)

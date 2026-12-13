@@ -7,7 +7,7 @@ import os
 import pytest
 from helpers import pin_range, run, spawn_mob
 
-from rom24 import const, fight, hooks, instance, merc, update
+from rom24 import api, const, fight, hooks, instance, merc, update
 from rom24.flags import ActFlag
 
 CITYGUARD = 3060
@@ -178,13 +178,46 @@ def test_plant_explosive_not_on_a_mob(players, monkeypatch):
 # --- disguise, undisguise ---------------------------------------------------------------
 
 
-def test_disguise_is_a_stub_after_its_checks(players):
+def test_disguise_takes_the_name_of_the_dead(players):
+    """KBK skills.c do_disguise 1613-1649: one takes the name of whom the
+    corpse was (corpse_of, fight.c 3675), and keeps one's own for the file.
+    KBK checks no skill. The affect's end gives the name back (handler.c
+    affect_remove 1590)."""
     ch = players("Skdisg", guild="thief")
+    other = players("Skdisgw")
     assert run(ch, "disguise") == "You must specify a target.\n"
     assert run(ch, "disguise nothinghere") == "That isn't here.\n"
     mob = spawn_mob(CITYGUARD, ch.in_room)
+    who = mob.short_descr
     fight.raw_kill(mob)
-    assert run(ch, "disguise corpse") == "Disguises do not work here yet.\n"
+    assert run(ch, "disguise corpse") == "Using the corpse and its belongings, you cleverly disguise yourself as %s!\n" % who
+    assert ch.name == who and ch.true_name == "Skdisg"
+    assert other.get_char_room(who.split()[-1]) is ch
+    state = api.pack_module("kbk/lib/state.py")
+    disguise = next(paf for paf in ch.affected if paf.type == "disguise")
+    timer = next(paf for paf in ch.affected if paf.type == "disguise timer")
+    assert (disguise.duration, timer.duration) == (ch.level, ch.level // 10)
+    assert state.affect(disguise).affect_list_msg == "disguised as %s" % who
+    assert state.affect(timer).affect_list_msg == "prevents usage of disguise"
+    assert state.affect(disguise).aftype == state.AFT_SKILL
+    assert run(ch, "disguise corpse") == "You have not yet readied yourself to craft a disguise.\n"
+    ch.affect_strip("disguise timer")
+    assert run(ch, "disguise corpse") == "You are already disguised!\n"
+    ch.affect_strip("disguise")
+    assert ch.name == "Skdisg"
+
+
+def test_a_disguise_as_a_thing_that_is_no_corpse(players):
+    """KBK's bug, copied: disguise takes any object here, and one that is no
+    corpse was nobody: its corpse_of is "none" (db.c 2991)."""
+    from helpers import spawn_item
+
+    ch = players("Skdisgn", guild="thief")
+    spawn_item(3022, ch)
+    assert run(ch, "disguise sword") == "Using the corpse and its belongings, you cleverly disguise yourself as none!\n"
+    assert ch.name == "none" and ch.true_name == "Skdisgn"
+    ch.affect_strip("disguise")
+    assert ch.name == "Skdisgn"
 
 
 def test_undisguise_tosses_the_disguise(players):

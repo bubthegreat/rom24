@@ -471,7 +471,7 @@ def do_plant_explosive(ctx: api.CommandCtx) -> None:
         explosive.name = "%s %s" % (two, three)
         explosive.short_descr = "%s %s %s" % (one, two, three)
         explosive.description = "%s %s %s is lying here." % (one, two, three)
-        explosive.owner = ch.name  # KBK: ch->original_name
+        explosive.owner = ch.true_name  # KBK: ch->original_name
         victim.put(explosive)
         ch.affect_add(af)
         ch.send("You have successfully planted an explosive among %s's belongings!\n" % victim.name)
@@ -494,11 +494,11 @@ api.register("plantexplosive", do_plant_explosive, pos=merc.POS_STANDING, show=0
 
 
 def do_disguise(ctx: api.CommandCtx) -> None:
-    """KBK skills.c 1613-1649: take the name of the dead one a corpse was.
-    Port stub past the checks: KBK keeps the dead one's name on the corpse
-    (obj->corpse_of) and one's own (ch->original_name), and puts it back
-    when the affect ends (handler.c affect_remove 1590). None of the three
-    is here yet, and a player's name is the name of its file."""
+    """KBK skills.c do_disguise 1613-1649: take the name of whom a corpse
+    was (its corpse_of); one's own stays (the engine's true_name), and comes
+    back when the affect ends (lib/state.py own_name_back). As in KBK, no
+    skill is checked, and any object here will do: one that is no corpse
+    was "none"."""
     ch = ctx.ch
     if ch.is_affected("disguise timer"):
         ch.send("You have not yet readied yourself to craft a disguise.\n")
@@ -509,10 +509,24 @@ def do_disguise(ctx: api.CommandCtx) -> None:
     if not ctx.arg:
         ch.send("You must specify a target.\n")
         return
-    if ch.get_item_here(ctx.arg) is None:
+    corpse = ch.get_item_here(ctx.arg)
+    if corpse is None:
         ch.send("That isn't here.\n")
         return
-    ch.send("Disguises do not work here yet.\n")
+    state = api.pack_module("kbk/lib/state.py")
+    corpse_of = cast("str", corpse.packs["kbk"].corpse_of)
+    af = handler_game.AFFECT_DATA(
+        where=merc.TO_AFFECTS, type="disguise", level=ch.level, duration=ch.level, location=merc.APPLY_NONE, modifier=0
+    )
+    state.affect(af).aftype = state.AFT_SKILL
+    state.affect(af).affect_list_msg = "disguised as %s" % corpse_of
+    ch.affect_add(af)
+    af.type, af.duration = "disguise timer", game_utils.c_div(ch.level, 10)
+    state.affect(af).affect_list_msg = "prevents usage of disguise"
+    ch.affect_add(af)
+    ch.true_name = ch.true_name  # the name of its file, before it changes
+    ch.name = corpse_of
+    ch.send("Using the corpse and its belongings, you cleverly disguise yourself as %s!\n" % corpse_of)
 
 
 api.register("disguise", do_disguise, pos=merc.POS_STANDING, show=0)

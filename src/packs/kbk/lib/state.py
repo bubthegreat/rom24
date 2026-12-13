@@ -55,8 +55,73 @@ def affect(paf: AFFECT_DATA) -> Any:  # noqa: ANN401 sections.py's Affect
 
 
 def original_name(ch: Living) -> str:
-    """KBK ch->original_name: one's own name, whatever a disguise shows."""
-    return cast("str", char(ch).original_name) or ch.name
+    """KBK ch->original_name: one's own name, whatever a disguise or a cloak
+    shows (the engine's true_name)."""
+    return ch.true_name
+
+
+CLOAKED_NAME = "cloaked figure"  # KBK act_move.c 3448, comm.c 2532
+
+
+def cloak(ch: Living) -> None:
+    """KBK act_move.c do_cloak 3419-3452 and comm.c 2499-2537: the cloak's
+    affects, and the name "cloaked figure"; the true name stays."""
+    from rom24 import handler_game
+
+    af = handler_game.AFFECT_DATA(
+        where=merc.TO_AFFECTS, type="cloak", level=ch.level, duration=-1, location=merc.APPLY_NONE, modifier=0,
+        bitvector=flags.AffectFlag.SNEAK,
+    )
+    affect(af).aftype = AFT_POWER
+    affect(af).affect_list_msg = "grants silent movement and a shrouded disguise"
+    ch.affect_add(af)
+    affect(af).affect_list_msg = ""
+    for location, modifier in (
+        (merc.APPLY_HIT, ch.level * 5),
+        (merc.APPLY_MOVE, ch.level * 2),
+        (merc.APPLY_MANA, ch.level * 2),
+        (merc.APPLY_DAMROLL, 5),
+        (merc.APPLY_HITROLL, 5),
+    ):
+        af.location, af.modifier = location, modifier
+        ch.affect_add(af)
+    ch.true_name = ch.true_name  # the name of its file, before it changes
+    ch.name = CLOAKED_NAME
+    char(ch).cloaked = 1
+
+
+def do_cloak(ch: Living, arg: str) -> None:
+    """KBK act_move.c do_cloak 3394-3460: uncovers one who is cloaked (with
+    no word when ``arg`` is "auto"), else tries to cloak."""
+    from rom24 import game_utils
+
+    if ch.is_affected("cloak"):
+        ch.affect_strip("cloak")
+        ch.name = ch.true_name
+        if ch.is_affected("eye of the predator"):
+            ch.affect_strip("eye of the predator")
+        if arg.lower() != "auto":
+            ch.send("You throw your cloak to the side, exposing yourself.\n")
+        char(ch).cloaked = 0
+        return
+    if game_utils.number_percent() < ch.get_skill("cloak"):
+        cloak(ch)
+        improve(ch, "cloak", True, 6)
+        ch.send("You cloak your presence.\n")
+    else:
+        improve(ch, "cloak", False, 3)
+        ch.send("You fail to cloak yourself.\n")
+
+
+def own_name_back(ch: Living, paf: AFFECT_DATA) -> None:
+    """KBK handler.c affect_remove 1590-1596: the end of a disguise, or of
+    any affect of the cloak, gives one's own name back; the cloak's also
+    ends the cloaked state."""
+    if paf.type == "disguise":
+        ch.name = ch.true_name
+    elif paf.type == "cloak":
+        ch.name = ch.true_name
+        char(ch).cloaked = 0
 
 
 def by_name(name: str) -> Living | None:

@@ -112,3 +112,10 @@ def _barred(ch: Living, room: Room) -> str | None:
     if flags & state.flag(api.RoomFlag, "no_newbie") and newbie:
         return "That place is not for newbies."
     return None
+
+
+@api.hook(api.hooks.character_affect_ended)
+def own_name_back(ch: Living, paf: AFFECT_DATA) -> None:
+    """KBK handler.c affect_remove 1590-1596: a disguise or a cloak ends,
+    and one's own name is back."""
+    api.pack_module("kbk/lib/state.py").own_name_back(ch, paf)

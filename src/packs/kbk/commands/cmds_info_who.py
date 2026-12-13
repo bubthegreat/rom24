@@ -2,8 +2,7 @@
 
 Left out until the empire is here: an empire's rank in a line, and the
 empire's filters
-(anathema, bloodoath, citizen, leader); a disguised one's own name
-(original_name) is its name. KBK's PLR_CRIMINAL ("(WANTED) ", `who
+(anathema, bloodoath, citizen, leader). KBK's PLR_CRIMINAL ("(WANTED) ", `who
 wanted`) has the bit of the engine's own omni flag here, so nobody is
 wanted yet. A permanent ghost shows "(Ghost) " (hooks.marks) before its
 name, as in stock's `who`.
@@ -68,7 +67,7 @@ def cabal(ch: Living) -> str:
 
 def own_name(ch: Living) -> str:
     """KBK's original_name: one's name under a disguise."""
-    return cast("str", held(ch, "original_name", "")) or ch.name
+    return ch.true_name
 
 
 def cloaked(ch: Living) -> bool:

@@ -189,6 +189,18 @@ def test_globaltalk(players, said, online):
     assert said(far) == ""
 
 
+def test_globaltalk_tells_an_immortal_who_is_under_a_disguise(players, said, online):
+    """KBK act_comm.c do_globaltalk 235-238."""
+    ch, god, mortal = players("Globdisg"), players("Globgod", level=53), players("Globmort")
+    online(ch, god, mortal)
+    ch.true_name = ch.name
+    ch.name = "the cityguard"
+    run(ch, "globaltalk hi")
+    assert said(god) == "(GLOBAL) the cityguard (Globdisg): hi\n"
+    assert said(mortal) == "(GLOBAL) the cityguard: hi\n"
+    ch.name = ch.true_name
+
+
 def test_pray_reaches_the_gods(players, said, online):
     ch, god, mortal = players("Prayer", level=10), players("Hearinggod", level=53), players("Nogod", level=52)
     online(ch, god, mortal)

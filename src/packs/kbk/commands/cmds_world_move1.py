@@ -484,9 +484,9 @@ def do_rest(ctx: api.CommandCtx) -> None:
 
 
 def _graelik_chair(ch: Living, obj: Items, you: str, them: str, burnt: str) -> None:
-    """KBK act_move.c 1782-1795: the chair of vnum 27 is Graelik's. KBK also
-    asks its original_name (a disguise), which is not here."""
-    if game_utils.is_name("Graelik", ch.name):
+    """KBK act_move.c 1782-1795: the chair of vnum 27 is Graelik's, by the
+    name he shows or his own."""
+    if game_utils.is_name("Graelik", ch.name) or game_utils.is_name("Graelik", ch.true_name):
         handler_game.act(you, ch, obj, None, merc.TO_CHAR)
         handler_game.act(them, ch, obj, None, merc.TO_ROOM)
     else:

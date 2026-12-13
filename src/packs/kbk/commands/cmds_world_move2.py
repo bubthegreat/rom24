@@ -542,34 +542,7 @@ def do_hometown(ctx: api.CommandCtx) -> None:
 
 @api.command("cloak", pos=merc.POS_STANDING, show=0)
 def do_cloak(ctx: api.CommandCtx) -> None:
-    """KBK act_move.c 3394. KBK renames the cloaked one "cloaked figure" and
-    keeps the true name in original_name; the engine has no second name, so
-    the name is not hidden yet (a stub, which says so)."""
-    ch = ctx.ch
-    arg = ctx.word()
-    if ch.is_affected("cloak"):
-        ch.affect_strip("cloak")
-        if ch.is_affected("eye of the predator"):
-            ch.affect_strip("eye of the predator")
-        if arg.lower() != "auto":
-            ch.send("You throw your cloak to the side, exposing yourself.\n")
-        return
-    if game_utils.number_percent() < ch.get_skill("cloak"):
-        af = handler_game.AFFECT_DATA()
-        af.where, af.type, af.level, af.duration, af.bitvector = merc.TO_AFFECTS, "cloak", ch.level, -1, AffectFlag.SNEAK
-        for location, modifier in (
-            (merc.APPLY_NONE, 0),
-            (merc.APPLY_HIT, ch.level * 5),
-            (merc.APPLY_MOVE, ch.level * 2),
-            (merc.APPLY_MANA, ch.level * 2),
-            (merc.APPLY_DAMROLL, 5),
-            (merc.APPLY_HITROLL, 5),
-        ):
-            af.location, af.modifier = location, modifier
-            ch.affect_add(af)
-        _improve(ch, "cloak", True, 6)
-        ch.send("You cloak your presence.\n")
-        ch.send("Your name is not hidden yet: that part of the cloak does not work here.\n")
-    else:
-        _improve(ch, "cloak", False, 3)
-        ch.send("You fail to cloak yourself.\n")
+    """KBK act_move.c do_cloak 3394-3460: the cloaked one is "cloaked
+    figure" to all, and its own name (the engine's true_name) is its file's
+    (lib/state.py cloak). ``cloak auto`` uncovers without a word (a death)."""
+    api.pack_module("kbk/lib/state.py").do_cloak(ctx.ch, ctx.word())

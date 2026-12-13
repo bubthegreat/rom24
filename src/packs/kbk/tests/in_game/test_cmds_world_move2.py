@@ -223,3 +223,66 @@ def test_cloak_and_uncloak(players, said, monkeypatch):
     run(ch, "cloak")
     assert "You throw your cloak to the side, exposing yourself." in said(ch)
     assert not ch.is_affected("cloak") and ch.max_hit == hit
+
+
+def test_a_cloak_hides_the_name_and_the_file_keeps_it(players, said, monkeypatch):
+    """KBK act_move.c do_cloak 3394-3460: the cloaked one is "cloaked
+    figure", called so by others; its own name (original_name) stays, and
+    is the name of its file (save.c 104, 132)."""
+    from rom24 import api
+
+    ch = ranger(players, "Movecloakn", level=51, cloak=100)
+    other = players("Movewatch")
+    low_rolls(monkeypatch)
+    run(ch, "cloak")
+    assert ch.name == "cloaked figure" and ch.true_name == "Movecloakn"
+    assert api.pack_module("kbk/lib/state.py").original_name(ch) == "Movecloakn"
+    assert ch.packs["kbk"].cloaked == 1
+    assert other.get_char_room("cloaked") is ch and other.get_char_room("movecloakn") is None
+    run(ch, "cloak")
+    assert ch.name == "Movecloakn" and ch.packs["kbk"].cloaked == 0
+    assert other.get_char_room("movecloakn") is ch
+
+
+def test_a_cloaked_one_logs_in_cloaked(players, said, monkeypatch):
+    """KBK save.c 456 writes no affect of the cloak; it writes cloaked
+    (IsCloaked) and the true name. comm.c 2499-2537 cloaks again at the
+    login, without a roll."""
+    from rom24 import handler_pc, hooks
+
+    ch = ranger(players, "Movecloakl", level=51, cloak=100)
+    hit = ch.max_hit
+    low_rolls(monkeypatch)
+    run(ch, "cloak")
+    ch.save()
+    room = ch.in_room
+    ch.extract(True)
+    back = handler_pc.Pc.load("Movecloakl")
+    try:
+        assert back.name == "Movecloakl" and back.packs["kbk"].cloaked == 1
+        room.put(back)
+        back.captured = []
+        monkeypatch.setattr(back, "send", back.captured.append)
+        pin_range(monkeypatch, lambda a, b: b)  # no roll: a failed one would not cloak
+        hooks.logged_in(back)
+        assert "You cloak your presence.\n" in back.captured
+        assert back.name == "cloaked figure" and back.true_name == "Movecloakl"
+        assert back.max_hit == hit + 51 * 5
+        assert len([paf for paf in back.affected if paf.type == "cloak"]) == 6
+    finally:
+        back.extract(True)
+        handler_pc.retire_pfile("Movecloakl")
+
+
+def test_death_throws_the_cloak_aside(players, said, monkeypatch):
+    """KBK fight.c raw_kill_new 3990: do_cloak(victim, "auto")."""
+    from rom24 import api
+
+    ch = ranger(players, "Movecloakd", level=51, cloak=100)
+    killer = players("Movekiller")
+    low_rolls(monkeypatch)
+    run(ch, "cloak")
+    said(ch)
+    api.pack_module("kbk/lib/fight.py").raw_kill(killer, ch)
+    assert ch.name == "Movecloakd" and not ch.is_affected("cloak") and ch.packs["kbk"].cloaked == 0
+    assert "You throw your cloak" not in said(ch)

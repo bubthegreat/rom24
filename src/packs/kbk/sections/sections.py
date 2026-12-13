@@ -32,7 +32,6 @@ class Char(api.Section):
     in Python's style (numAttacks: num_attacks). A character is kept by its
     instance id (0: none), a room by its vnum."""
 
-    original_name: str = ""  # one's own name, whatever ch.name shows ("": ch.name)
     unholy_name: str = ""
     last_fought: int = 0
     last_fight_time: int = 0
@@ -66,6 +65,9 @@ class Char(api.Section):
     set_items_worn: list[int] = [0] * 6  # MAX_SET_TYPES
     dual_wield: int = 0  # the id of the weapon in its second hand (WEAR_DUAL_WIELD), which it carries
     owner: int = 0  # the id of the one who sent this mob (a sequestered demon's caster)
+    # Read from the files of before, never written: one's own name is the
+    # engine's now (Living.true_name).
+    original_name: str = Field("", exclude=True)
 
 
 @api.section("area", "kbk")
@@ -101,6 +103,7 @@ class Object(api.Section):
     held: bool = False  # a living player has had it, so a ghost leaves it alone
     owner_class: str = ""  # a corpse: the class of the one who died (fight.c 3757)
     no_phylactery: bool = False  # a corpse: the ritual of abominations was done on it
+    corpse_of: str = "none"  # a corpse: the name of whom it was (fight.c 3675, 3733); disguise takes it
 
 
 @api.section("player", "kbk")
