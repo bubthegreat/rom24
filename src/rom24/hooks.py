@@ -149,6 +149,12 @@ def corpse_made(dead: Living, corpse: Items) -> None:
 
 
 @_point(None)
+def fight_started(ch: Living, victim: Living) -> None:
+    """``ch`` begins to fight ``victim`` (fight.set_fighting): it is
+    fighting now, and the victim's attack prog comes next."""
+
+
+@_point(None)
 def object_affect_ended(obj: Items, paf: AFFECT_DATA) -> None:
     """An affect has left an object: its time ran out, or something took it
     off. The object's flags are already without it."""
@@ -280,6 +286,80 @@ def round_of_blows(ch: Living, victim: Living, dt: int | str) -> bool:
 
     fight.stock_multi_hit(ch, victim, dt)
     return True
+
+
+@_point(bool)
+def is_safe(ch: Living, victim: Living) -> bool:
+    """May ``ch`` not attack ``victim``? True: it may not, and ``ch`` has
+    been told why. Each caller of fight.is_safe asks this. Stock fight.c
+    is_safe: a pack's refusal ("attack"), then the safe rooms, the shops, the
+    pets and the clans."""
+    from rom24 import fight
+
+    return fight.stock_is_safe(ch, victim)
+
+
+@_point(bool)
+def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
+    """May ``ch``'s spell not hit ``victim``? ``area``: a spell at the whole
+    room. Nobody is told. Each caller of fight.is_safe_spell asks this. Stock
+    fight.c is_safe_spell."""
+    from rom24 import fight
+
+    return fight.stock_is_safe_spell(ch, victim, area)
+
+
+@_point(bool)
+def assist(ch: Living, victim: Living) -> bool:
+    """Those in ``ch``'s room who join its fight against ``victim``, at the
+    end of its round (violence_update). True when done. Stock fight.c
+    check_assist: the group, the autoassist players and the mobs that
+    assist their kind."""
+    from rom24 import fight
+
+    fight.stock_check_assist(ch, victim)
+    return True
+
+
+@_point(bool)
+def check_killer(ch: Living, victim: Living) -> bool:
+    """``ch`` attacks ``victim``: does that make it a killer? True when
+    done. Stock fight.c check_killer: a charmed mob leaves its master, and a
+    player of a clan who attacks one who is no killer or thief is a KILLER."""
+    from rom24 import fight
+
+    fight.stock_check_killer(ch, victim)
+    return True
+
+
+@_point(bool)
+def group_gain(ch: Living, victim: Living) -> bool:
+    """``ch`` killed ``victim``: what each in its group gets (the experience
+    of exp_for_kill) and what their alignment no longer lets them wear.
+    True when done. Stock fight.c group_gain."""
+    from rom24 import fight
+
+    fight.stock_group_gain(ch, victim)
+    return True
+
+
+@_point(bool)
+def make_corpse(ch: Living, killer: Living) -> bool:
+    """The corpse of ``ch``, who dies by ``killer`` (``ch`` itself when
+    nobody killed it), with what it had, in its room; then corpse_made. True
+    when done. Stock fight.c make_corpse."""
+    from rom24 import fight
+
+    fight.stock_make_corpse(ch)
+    return True
+
+
+@_point(tuple)
+def death_cry_part(ch: Living, msg: str, vnum: int) -> tuple[str, int]:
+    """What the room sees of ``ch``'s death, and the vnum of the part of it
+    that falls (0: none), after the roll of fight.death_cry chose ``msg``
+    and ``vnum``. Stock: those."""
+    return (msg, vnum)
 
 
 @_point(bool)
