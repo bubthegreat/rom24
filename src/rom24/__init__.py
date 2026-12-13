@@ -90,7 +90,10 @@ LOGGING_CONFIG = {
         },
     },
     "loggers": {
-        LIBRARY_NAME: {"handlers": ["console", "info", "error"], "level": LOGGING_LEVEL}
+        LIBRARY_NAME: {"handlers": ["console", "info", "error"], "level": LOGGING_LEVEL},
+        # A pack's code files run as rom24_pack.<pack>.<folder>.<file>
+        # (registry._module_name): their loggers log as the library's do.
+        f"{LIBRARY_NAME}_pack": {"handlers": ["console", "info", "error"], "level": LOGGING_LEVEL},
     },
 }
 
