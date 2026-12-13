@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+import logging
+
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import object_creator
 from rom24 import instance
+
+logger = logging.getLogger(__name__)
 
 
 @api.spell(
@@ -27,7 +31,15 @@ def spell_create_rose(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    rose = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_ROSE], 0)
+    template = instance.item_templates.get(merc.OBJ_VNUM_ROSE)
+    if template is None:
+        # Stock's world always has the rose (limbo.are). A pack's world may
+        # not: KBK names 1001 but does not load the area that holds it, and
+        # its create_object(NULL) ends the game.
+        logger.warning("create rose: there is no object %d in this world", merc.OBJ_VNUM_ROSE)
+        ch.send("You try to create a rose, but nothing happens.\n")
+        return
+    rose = object_creator.create_item(template, 0)
     handler_game.act(
         "$n has created a beautiful red rose.", ch, rose, None, merc.TO_ROOM
     )
