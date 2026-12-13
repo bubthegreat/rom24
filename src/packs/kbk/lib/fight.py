@@ -69,9 +69,31 @@ OBJ_VNUM_AVENGER, OBJ_VNUM_DRAGONPLATE = 2906, 4506
 MOB_VNUM_CENTURION = 8102
 # KBK fight.c con_multiplier: constitution to the share of damage it lets through.
 CON_SHARE = {
-    25: 0.955, 24: 0.96, 23: 0.965, 22: 0.97, 21: 0.975, 20: 0.98, 19: 0.985, 18: 0.99, 17: 0.995, 16: 1,
-    15: 1.02, 14: 1.04, 13: 1.06, 12: 1.08, 11: 1.1, 10: 1.12, 9: 1.14, 8: 1.16, 7: 1.18, 6: 1.2, 5: 1.22,
-    4: 1.24, 3: 1.26, 2: 1.35, 1: 1.45,
+    25: 0.955,
+    24: 0.96,
+    23: 0.965,
+    22: 0.97,
+    21: 0.975,
+    20: 0.98,
+    19: 0.985,
+    18: 0.99,
+    17: 0.995,
+    16: 1,
+    15: 1.02,
+    14: 1.04,
+    13: 1.06,
+    12: 1.08,
+    11: 1.1,
+    10: 1.12,
+    9: 1.14,
+    8: 1.16,
+    7: 1.18,
+    6: 1.2,
+    5: 1.22,
+    4: 1.24,
+    3: 1.26,
+    2: 1.35,
+    1: 1.45,
 }
 # What damage dealt by these makes no one pause (dam_message).
 NO_PAUSE = ("poison", "plague", "hunger", "dehydrated")
@@ -205,7 +227,9 @@ def damage_newer(
     quiet = bool(dnoun) and dnoun.endswith("*")  # an attack named so starts no fight
     if victim != ch and ch.in_room == victim.in_room:
         fight.check_killer(ch, victim)
-        if victim.position > merc.POS_STUNNED and not ((ch.is_same_group(victim) or fight.is_safe(ch, victim)) and quiet):
+        if victim.position > merc.POS_STUNNED and not (
+            (ch.is_same_group(victim) or fight.is_safe(ch, victim)) and quiet
+        ):
             if not victim.fighting:
                 fight.set_fighting(victim, ch)
             if victim.timer <= 4:
@@ -315,8 +339,20 @@ def transferred(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: i
     other = state.by_name(state.affect(paf).owner_name)
     if other and other.in_room == ch.in_room and other.is_affected("divine transferree"):
         damage_newer(
-            ch, other, c_div(dam, 2), dt, dam_type, True, HIT_UNBLOCKABLE, HIT_NOADD, HIT_NOMULT,
-            "the divine transferrance", PLURAL, DAM_NOT_POSSESSIVE, None, False,
+            ch,
+            other,
+            c_div(dam, 2),
+            dt,
+            dam_type,
+            True,
+            HIT_UNBLOCKABLE,
+            HIT_NOADD,
+            HIT_NOMULT,
+            "the divine transferrance",
+            PLURAL,
+            DAM_NOT_POSSESSIVE,
+            None,
+            False,
         )
         dam = c_div(dam, 2)
     return dam
@@ -330,7 +366,9 @@ def hurt(ch: Living, victim: Living, dam: int, dam_type: int) -> None:
     if victim.is_affected("mana shield") and victim.mana > dam:
         victim.mana -= dam
     elif victim.is_affected("mana shield"):
-        handler_game.act("Your mana shield cannot withstand the force of $n's attack and shatters!", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "Your mana shield cannot withstand the force of $n's attack and shatters!", ch, None, victim, merc.TO_VICT
+        )
         handler_game.act("The mana shield around $N crumbles under your attack!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("The mana shield around $N crumbles under $n's attack!", ch, None, victim, merc.TO_NOTVICT)
         victim.hit -= dam - victim.mana
@@ -364,9 +402,7 @@ def after(ch: Living, victim: Living, dam: int, dt: int | str, owner: Living | N
     if victim.is_npc() and dam > 0 and victim.wait < merc.PULSE_VIOLENCE // 2:
         master = instance.characters.get(victim.master or 0)
         if (
-            victim.act & ActFlag.WIMPY
-            and game_utils.number_bits(2) == 0
-            and victim.hit < c_div(victim.max_hit, 5)
+            victim.act & ActFlag.WIMPY and game_utils.number_bits(2) == 0 and victim.hit < c_div(victim.max_hit, 5)
         ) or (
             victim.is_affected(AffectFlag.CHARM)
             and master is not None
@@ -375,13 +411,25 @@ def after(ch: Living, victim: Living, dam: int, dt: int | str, owner: Living | N
             and dt not in ("parting blow", "cutoff")
         ):
             victim.do_flee("")
-    if victim.is_pc and 0 < victim.hit <= victim.wimpy and victim.wait < merc.PULSE_VIOLENCE // 2 and dt != "parting blow":
+    if (
+        victim.is_pc
+        and 0 < victim.hit <= victim.wimpy
+        and victim.wait < merc.PULSE_VIOLENCE // 2
+        and dt != "parting blow"
+    ):
         victim.do_flee("")
     return True
 
 
 def damage_calculate(
-    ch: Living, victim: Living, dt: int | str, dam_type: int, show: bool, blockable: bool, addition: int, multiplier: int
+    ch: Living,
+    victim: Living,
+    dt: int | str,
+    dam_type: int,
+    show: bool,
+    blockable: bool,
+    addition: int,
+    multiplier: int,
 ) -> int:
     """KBK fight.c damage_calculate 1934-2136: the damage a blow of ``ch`` at
     ``victim`` would deal, dealing none (a skill shows it, or uses it)."""
@@ -453,7 +501,11 @@ def defended(ch: Living, victim: Living, dt: int | str) -> bool:
     blow, in KBK's order. Each is the function below of that name: KBK's when
     its skill is here, else stock's (parry, shield block, dodge) or none."""
     for check in (
-        check_shield_magnetism, check_spin, check_distance, check_ironhands, check_unarmed_defense,
+        check_shield_magnetism,
+        check_spin,
+        check_distance,
+        check_ironhands,
+        check_unarmed_defense,
     ):
         if check(ch, victim, dt):
             return True
@@ -519,8 +571,34 @@ def check_ward_diminution(victim: Living, ch: Living, dam: int, dam_type: int, d
 
 
 def check_absorb(ch: Living, victim: Living, dt: int | str) -> bool:
-    """KBK magic.c check_absorb 862: none until the spell is ported (without
-    the affect it draws nothing, as KBK)."""
+    """KBK magic.c check_absorb 862-900: the absorb spell's shield takes an
+    offensive spell (not a supplication), and gives its caster's mana to the
+    victim. KBK reads a mob victim's pcdata (a crash): a mob learns nothing."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    if not isinstance(dt, str) or dt not in const.skill_table:
+        return False
+    spell = const.skill_table[dt]
+    if spell.target != merc.TAR_CHAR_OFFENSIVE or not victim.is_affected("absorb"):
+        return False
+    kind = magic.skill_kind(dt)
+    if kind == "commune" or (kind == "both" and magic.class_kind(ch) == "communer"):
+        return False
+    if ch is victim:
+        return False
+    if ch.is_npc():
+        mana = spell.min_mana
+    elif ch.level + 2 == magic.skill_level(ch, dt):
+        mana = 50
+    else:
+        mana = max(spell.min_mana, c_div(100, 2 + ch.level - magic.skill_level(ch, dt)))
+    learned = 0 if victim.is_npc() else cast("Pc", victim).learned.get("absorb", 0)
+    if game_utils.number_percent() < victim.level * 2 + c_div(learned, 2) and game_utils.number_percent() > 40:
+        handler_game.act("The air about $N shimmers as it absorbs $n's spell.", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act("The air about you shimmers as it absorbs $n's spell.", ch, None, victim, merc.TO_VICT)
+        handler_game.act("The air about $N shimmers as it absorbs your spell.", ch, None, victim, merc.TO_CHAR)
+        victim.mana += mana
+        victim.send("You feel mana surge through you!\n")
+        return True
     return False
 
 
@@ -591,12 +669,24 @@ def reveal(ch: Living) -> None:
 # --- the message ----------------------------------------------------------------------------
 
 _WORDS = (
-    (2, "scratch", "scratches"), (4, "graze", "grazes"), (7, "hit", "hits"), (11, "injure", "injures"),
-    (15, "wound", "wounds"), (20, "maul", "mauls"), (25, "decimate", "decimates"), (30, "devastate", "devastates"),
-    (37, "maim", "maims"), (45, "MUTILATE", "MUTILATES"), (55, "EVISCERATE", "EVISCERATES"),
-    (65, "DISMEMBER", "DISMEMBERS"), (85, "MASSACRE", "MASSACRES"), (100, "MANGLE", "MANGLES"),
-    (135, "*** DEMOLISH ***", "*** DEMOLISHES ***"), (160, "*** DEVASTATE ***", "*** DEVASTATES ***"),
-    (250, "=== OBLITERATE ===", "=== OBLITERATES ==="), (330, ">>> ANNIHILATE <<<", ">>> ANNIHILATES <<<"),
+    (2, "scratch", "scratches"),
+    (4, "graze", "grazes"),
+    (7, "hit", "hits"),
+    (11, "injure", "injures"),
+    (15, "wound", "wounds"),
+    (20, "maul", "mauls"),
+    (25, "decimate", "decimates"),
+    (30, "devastate", "devastates"),
+    (37, "maim", "maims"),
+    (45, "MUTILATE", "MUTILATES"),
+    (55, "EVISCERATE", "EVISCERATES"),
+    (65, "DISMEMBER", "DISMEMBERS"),
+    (85, "MASSACRE", "MASSACRES"),
+    (100, "MANGLE", "MANGLES"),
+    (135, "*** DEMOLISH ***", "*** DEMOLISHES ***"),
+    (160, "*** DEVASTATE ***", "*** DEVASTATES ***"),
+    (250, "=== OBLITERATE ===", "=== OBLITERATES ==="),
+    (330, ">>> ANNIHILATE <<<", ">>> ANNIHILATES <<<"),
     (380, "<<< ERADICATE >>>", "<<< ERADICATES >>>"),
 )
 
@@ -608,7 +698,9 @@ def words(dam: int) -> tuple[str, str]:
         return "fail to harm", "fails to harm"
     if dam == 0:
         return "miss", "misses"
-    return next(((vs, vp) for most, vs, vp in _WORDS if dam <= most), ("do UNSPEAKABLE things to", "does UNSPEAKABLE things to"))
+    return next(
+        ((vs, vp) for most, vs, vp in _WORDS if dam <= most), ("do UNSPEAKABLE things to", "does UNSPEAKABLE things to")
+    )
 
 
 def attack_noun(ch: Living, dt: int | str) -> str:
@@ -733,28 +825,36 @@ def one_hit_new(
         return
     wield = ch.get_eq("main_hand")
     if dt == merc.TYPE_UNDEFINED:
-        dt = merc.TYPE_HIT + (cast("int", wield.value[3]) if wield and wield.item_type == merc.ITEM_WEAPON else ch.dam_type)
+        dt = merc.TYPE_HIT + (
+            cast("int", wield.value[3]) if wield and wield.item_type == merc.ITEM_WEAPON else ch.dam_type
+        )
     if ripostes(ch, victim, dt, first_dt, specials):
         return
     if state.mob_vnum(ch) == 3011:
         truestrike = True
     if state.skill(victim, "backfist") != 0 and specials:
         if game_utils.number_percent() < c_div(state.skill(victim, "backfist"), 4) and state.count_hands(victim) < 2:
-            handler_game.act("$n steps in quickly to strike $N with a quick backfist!", victim, None, ch, merc.TO_NOTVICT)
+            handler_game.act(
+                "$n steps in quickly to strike $N with a quick backfist!", victim, None, ch, merc.TO_NOTVICT
+            )
             handler_game.act("You step in quickly to strike $N with a quick backfist!", victim, None, ch, merc.TO_CHAR)
             handler_game.act("$n steps in quickly to strike you with a quick backfist!", victim, None, ch, merc.TO_VICT)
             damage(victim, ch, state.damroll(victim), "backfist", merc.DAM_BASH, True)
             state.improve(victim, "backfist", True, 2)
         elif state.count_hands(victim) < 2:
             state.improve(victim, "backfist", False, 5)
-    if (
-        victim.is_affected("shield of redemption")
-        and victim.get_eq("off_hand")
-        and game_utils.number_percent() > 40
-    ):
+    if victim.is_affected("shield of redemption") and victim.get_eq("off_hand") and game_utils.number_percent() > 40:
         damage_new(
-            victim, ch, game_utils.number_range(20, 30), merc.TYPE_UNDEFINED, merc.DAM_HOLY, True,
-            HIT_UNBLOCKABLE, HIT_NOADD, HIT_NOMULT, "shield of redemption",
+            victim,
+            ch,
+            game_utils.number_range(20, 30),
+            merc.TYPE_UNDEFINED,
+            merc.DAM_HOLY,
+            True,
+            HIT_UNBLOCKABLE,
+            HIT_NOADD,
+            HIT_NOMULT,
+            "shield of redemption",
         )
     dam_type = _attack_type(cast("int", wield.value[3]) if wield else ch.dam_type)
     sn = ch.get_weapon_sn()
@@ -795,9 +895,15 @@ def one_hit_new(
         and not state.cabal_down(ch, "knight", False)
         and specials
     ):
-        handler_game.act("$n unleashes a blow of true accuracy, striking through your defenses!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n unleashes a blow of true accuracy, striking through $N's defenses!", ch, None, victim, merc.TO_NOTVICT)
-        handler_game.act("You unleash a blow of true accuracy, striking through $N's defenses!", ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "$n unleashes a blow of true accuracy, striking through your defenses!", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "$n unleashes a blow of true accuracy, striking through $N's defenses!", ch, None, victim, merc.TO_NOTVICT
+        )
+        handler_game.act(
+            "You unleash a blow of true accuracy, striking through $N's defenses!", ch, None, victim, merc.TO_CHAR
+        )
         dam = times(dam, 1.5)
         result = damage_new(ch, victim, dam, dt, DAM_TRUESTRIKE, True, blockable, addition, multiplier, None)
         state.improve(ch, "truestrike", True, 1)
@@ -827,9 +933,15 @@ def ripostes(ch: Living, victim: Living, dt: int | str, first_dt: int | str, spe
         and dt not in ("flurry", "drum")
         and specials
     ):
-        handler_game.act("$n smoothly redirects $N's attack, unleashing a deadly riposte!", victim, None, ch, merc.TO_NOTVICT)
-        handler_game.act("You smoothly redirect $N's attack, and unleash a deadly riposte!", victim, None, ch, merc.TO_CHAR)
-        handler_game.act("$n smoothly redirects your attack, unleashing a deadly riposte!", victim, None, ch, merc.TO_VICT)
+        handler_game.act(
+            "$n smoothly redirects $N's attack, unleashing a deadly riposte!", victim, None, ch, merc.TO_NOTVICT
+        )
+        handler_game.act(
+            "You smoothly redirect $N's attack, and unleash a deadly riposte!", victim, None, ch, merc.TO_CHAR
+        )
+        handler_game.act(
+            "$n smoothly redirects your attack, unleashing a deadly riposte!", victim, None, ch, merc.TO_VICT
+        )
         one_hit_new(victim, ch, merc.TYPE_UNDEFINED, HIT_NOSPECIALS, HIT_UNBLOCKABLE, HIT_NOADD, HIT_NOMULT, None)
         return True
     return False
@@ -848,9 +960,15 @@ def parried_back(ch: Living, victim: Living, dt: int | str, specials: bool) -> b
     attack = attack_noun(ch, dt)
     if state.cabal_down(victim, "knight", False):
         return True
-    handler_game.act("$n parries $N's %s, and skillfully unleashes an attack of $s own!" % attack, victim, None, ch, merc.TO_NOTVICT)
-    handler_game.act("You parry $N's %s and skillfully unleash an attack of your own!" % attack, victim, None, ch, merc.TO_CHAR)
-    handler_game.act("$n parries your %s and skillfully unleashes an attack of $s own!" % attack, victim, None, ch, merc.TO_VICT)
+    handler_game.act(
+        "$n parries $N's %s, and skillfully unleashes an attack of $s own!" % attack, victim, None, ch, merc.TO_NOTVICT
+    )
+    handler_game.act(
+        "You parry $N's %s and skillfully unleash an attack of your own!" % attack, victim, None, ch, merc.TO_CHAR
+    )
+    handler_game.act(
+        "$n parries your %s and skillfully unleashes an attack of $s own!" % attack, victim, None, ch, merc.TO_VICT
+    )
     one_hit_new(victim, ch, dt, HIT_NOSPECIALS, HIT_UNBLOCKABLE, HIT_NOADD, HIT_NOMULT, attack_noun(victim, dt))
     state.improve(victim, "blademaster", True, 5)
     return True
@@ -960,7 +1078,13 @@ def lucky(ch: Living, victim: Living, wield: Items | None, dam: int, specials: b
                 handler_game.act("$p flares and sears $N!", ch, wield, victim, merc.TO_NOTVICT)
                 dam = times(dam, share)
     rager = state.char(ch).cabal == "rager"
-    if ch.is_pc and rager and not state.cabal_down(ch, "rager", False) and game_utils.number_percent() <= 5 and specials:
+    if (
+        ch.is_pc
+        and rager
+        and not state.cabal_down(ch, "rager", False)
+        and game_utils.number_percent() <= 5
+        and specials
+    ):
         ch.send("You land an especially devastating blow!\n")
         handler_game.act("$n lands an especially devastating blow!", ch, None, None, merc.TO_ROOM)
         dam = times(dam, 3.5)
@@ -988,15 +1112,35 @@ def bulwark(ch: Living, victim: Living, dam: int) -> None:
         return
     handler_game.act("The blade barrier around $N dices your flesh as your strike $M!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("The blade barrier around $N dices into $n's flesh!", ch, None, victim, merc.TO_NOTVICT)
-    handler_game.act("The blade barrier around you dices into $n's flesh as $e strikes you!", ch, None, victim, merc.TO_VICT)
+    handler_game.act(
+        "The blade barrier around you dices into $n's flesh as $e strikes you!", ch, None, victim, merc.TO_VICT
+    )
     damage_newer(
-        victim, ch, c_div(dam, 3 if mastery else 6), merc.TYPE_UNDEFINED, merc.DAM_SLASH, True, HIT_UNBLOCKABLE,
-        HIT_NOADD, HIT_NOMULT, "the dicing blades", SINGULAR, DAM_NOT_POSSESSIVE, None, False,
+        victim,
+        ch,
+        c_div(dam, 3 if mastery else 6),
+        merc.TYPE_UNDEFINED,
+        merc.DAM_SLASH,
+        True,
+        HIT_UNBLOCKABLE,
+        HIT_NOADD,
+        HIT_NOMULT,
+        "the dicing blades",
+        SINGULAR,
+        DAM_NOT_POSSESSIVE,
+        None,
+        False,
     )
     if mastery and game_utils.number_percent() < 10 and not ch.is_affected("dicing wounds"):
-        handler_game.act("The blades dig deep into $n's flesh, unleashing a mist of blood!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("The blades dig deep into $n's flesh, unleashing a mist of blood!", ch, None, victim, merc.TO_NOTVICT)
-        handler_game.act("The blades dig deep into your flesh, unleashing a spray of blood!", ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "The blades dig deep into $n's flesh, unleashing a mist of blood!", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "The blades dig deep into $n's flesh, unleashing a mist of blood!", ch, None, victim, merc.TO_NOTVICT
+        )
+        handler_game.act(
+            "The blades dig deep into your flesh, unleashing a spray of blood!", ch, None, victim, merc.TO_CHAR
+        )
         bleed = handler_game.AFFECT_DATA(type="dicing wounds", duration=3, level=victim.level)
         state.affect(bleed).aftype = merc.TO_AFFECTS  # as KBK: TO_AFFECTS, 0, which is AFT_SPELL
         state.affect(bleed).owner_name = state.original_name(victim)
@@ -1011,12 +1155,19 @@ def weapon_effects(ch: Living, victim: Living, wield: Items, dt: int | str) -> N
     if ch.fighting == victim and wield.weapon_flags & WeaponFlag.POISON:
         poison = state_checks.affect_find(wield.affected, "poison")
         level = poison.level if poison else wield.level
-        if not handler_magic.saves_spell(c_div(level, 2), victim, merc.DAM_POISON) and not victim.is_affected(AffectFlag.POISON):
+        if not handler_magic.saves_spell(c_div(level, 2), victim, merc.DAM_POISON) and not victim.is_affected(
+            AffectFlag.POISON
+        ):
             victim.send("You feel poison coursing through your veins.\n")
             handler_game.act("$n is poisoned by the venom on $p.", victim, wield, None, merc.TO_ROOM)
             af = handler_game.AFFECT_DATA(
-                where=merc.TO_AFFECTS, type="poison", level=c_div(level * 3, 4), duration=c_div(level, 10),
-                location=merc.APPLY_STR, modifier=-6, bitvector=AffectFlag.POISON,
+                where=merc.TO_AFFECTS,
+                type="poison",
+                level=c_div(level * 3, 4),
+                duration=c_div(level, 10),
+                location=merc.APPLY_STR,
+                modifier=-6,
+                bitvector=AffectFlag.POISON,
             )
             state.affect(af).aftype = state.AFT_MALADY
             state.affect(af).owner_name = state.original_name(ch)
@@ -1091,22 +1242,41 @@ def check_critical_strike(ch: Living, victim: Living, dt: int | str) -> None:
     if victim.is_affected("critical strike"):
         return
     if any(wields(ch, kind) for kind in edged):
-        handler_game.act("$n's critical strike tears open an immense gash in your body!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n's critical strike tears open an immense gash in $N's body!", ch, None, victim, merc.TO_NOTVICT)
-        handler_game.act("Your critical strike tears open an immense gash in $N's body!", ch, None, victim, merc.TO_CHAR)
-        level = next((lv for kind, lv in (("sword", 3), ("axe", 4), ("dagger", 2), ("polearm", 5), ("spear", 6)) if wields(ch, kind)), 10)
+        handler_game.act(
+            "$n's critical strike tears open an immense gash in your body!", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "$n's critical strike tears open an immense gash in $N's body!", ch, None, victim, merc.TO_NOTVICT
+        )
+        handler_game.act(
+            "Your critical strike tears open an immense gash in $N's body!", ch, None, victim, merc.TO_CHAR
+        )
+        level = next(
+            (
+                lv
+                for kind, lv in (("sword", 3), ("axe", 4), ("dagger", 2), ("polearm", 5), ("spear", 6))
+                if wields(ch, kind)
+            ),
+            10,
+        )
         bleed = handler_game.AFFECT_DATA(type="critical strike", duration=3, level=level)
         state.affect(bleed).aftype = state.AFT_SKILL
         state.affect(bleed).affect_list_msg = "induces major bleeding"
         state.affect(bleed).owner_name = state.original_name(ch)
         victim.affect_add(bleed)
         return
-    handler_game.act("You feel your bones shatter under the force of $n's critical strike!", ch, None, victim, merc.TO_VICT)
+    handler_game.act(
+        "You feel your bones shatter under the force of $n's critical strike!", ch, None, victim, merc.TO_VICT
+    )
     handler_game.act("$n's critical strike shatters $N's bones!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("Your critical strike shatters $N's bones!", ch, None, victim, merc.TO_CHAR)
-    modifier = next((mod for kind, mod in (("flail", -3), ("mace", -4), ("staff", -3), ("whip", -2)) if wields(ch, kind)), -1)
+    modifier = next(
+        (mod for kind, mod in (("flail", -3), ("mace", -4), ("staff", -3), ("whip", -2)) if wields(ch, kind)), -1
+    )
     for location in (merc.APPLY_STR, merc.APPLY_DEX):
-        shatter = handler_game.AFFECT_DATA(type="critical strike", duration=3, level=1, location=location, modifier=modifier)
+        shatter = handler_game.AFFECT_DATA(
+            type="critical strike", duration=3, level=1, location=location, modifier=modifier
+        )
         state.affect(shatter).aftype = state.AFT_SKILL
         state.affect(shatter).owner_name = state.original_name(ch)
         victim.affect_add(shatter)
@@ -1123,8 +1293,10 @@ def multi_hit(ch: Living, victim: Living, dt: int | str) -> None:
     attacks, each with a blow of the second weapon when it may fight with two,
     and the extra attacks of its num_attacks (20 at most)."""
     state = _state()
-    candual = bool(state.second_weapon(ch)) or state.count_hands(ch) == 0 or (
-        bool(ch.get_eq("main_hand")) and state.count_hands(ch) == 1
+    candual = (
+        bool(state.second_weapon(ch))
+        or state.count_hands(ch) == 0
+        or (bool(ch.get_eq("main_hand")) and state.count_hands(ch) == 1)
     )
     if ch.is_affected("timestop"):
         ch.fighting = None
@@ -1163,13 +1335,28 @@ def multi_hit(ch: Living, victim: Living, dt: int | str) -> None:
     chance = c_div(state.skill(ch, "second attack"), 2) + c_div(hitroll, 5)
     dual_chance = c_div(state.skill(ch, "dual wield"), 2) + c_div(hitroll, 5)
     if ch.is_affected("mantle of maehslin") and game_utils.number_percent() < 20:
-        handler_game.act("The amber aura around $n intenses and their movements become more fluid!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n's amber aura intenses and their movements become more fluid!", ch, None, None, merc.TO_NOTVICT)
+        handler_game.act(
+            "The amber aura around $n intenses and their movements become more fluid!", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "$n's amber aura intenses and their movements become more fluid!", ch, None, None, merc.TO_NOTVICT
+        )
         handler_game.act("Your amber aura intenses and your movements become more fluid!", ch, None, None, merc.TO_CHAR)
         one_hit_new(ch, victim, dt, HIT_NOSPECIALS, HIT_UNBLOCKABLE, HIT_NOADD, HIT_NOMULT, None)
     check_critical_strike(ch, victim, dt)
     if affect_modifier(ch, "darkshout", -1) == DARKSHOUT_MEPHISTOPHELES and game_utils.number_percent() < 40:
-        damage_new(ch, victim, 250, merc.TYPE_UNDEFINED, merc.DAM_FIRE, True, HIT_UNBLOCKABLE, HIT_NOADD, HIT_NOMULT, "infernal wrath")
+        damage_new(
+            ch,
+            victim,
+            250,
+            merc.TYPE_UNDEFINED,
+            merc.DAM_FIRE,
+            True,
+            HIT_UNBLOCKABLE,
+            HIT_NOADD,
+            HIT_NOMULT,
+            "infernal wrath",
+        )
     if ch.is_affected("shield of truth") and ch.get_eq("off_hand"):
         healed(ch)
     if ch.is_affected(AffectFlag.HASTE):
@@ -1218,7 +1405,9 @@ def healed(ch: Living) -> None:
     """KBK fight.c multi_hit 432-447: the shield of truth heals its bearer."""
     roll = game_utils.number_percent()
     if roll <= 65:
-        handler_game.act("The power of your god flows through your body, revitalizing you.", ch, None, None, merc.TO_CHAR)
+        handler_game.act(
+            "The power of your god flows through your body, revitalizing you.", ch, None, None, merc.TO_CHAR
+        )
         handler_game.act("$n looks more at peace as his wounds seem to heal.", ch, None, None, merc.TO_ROOM)
     # KBK casts cure critical with the number of cure serious.
     spell = "cure serious" if roll < 45 else "cure critical" if roll < 57 else "heal" if roll <= 65 else ""
