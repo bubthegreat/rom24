@@ -479,6 +479,11 @@ class TelnetClient(object):
                 # not copied whole here either.
                 chunk = bytes(self._take_front(SEND_SLICE), "cp1252", "replace")
                 sent = self.sock.send(chunk)
+            except (ConnectionResetError, BrokenPipeError) as err:
+                # The player's link dropped: an everyday event, not a fault.
+                logger.info("Connection lost ('%s') from %s", err, self.addrport())
+                self.active = False
+                return
             except socket.error as err:
                 logger.error("SEND error '{}' from {}".format(err, self.addrport()))
                 self.active = False
@@ -537,6 +542,10 @@ class TelnetClient(object):
             raw = self.sock.recv(room)
         except (BlockingIOError, InterruptedError):
             return  # stock 1086-1087: EWOULDBLOCK is no error; nothing yet
+        except (ConnectionResetError, BrokenPipeError) as err:
+            # The player's link dropped: an everyday event, not a fault.
+            logger.info("Connection lost ('%s') from %s", err, self.addrport())
+            raise ConnectionLost()
         except socket.error as err:
             logger.error(
                 "RECIEVE socket error '{}' from {}".format(err, self.addrport())
