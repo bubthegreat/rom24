@@ -28,7 +28,7 @@ from rom24 import (
     state_checks,
     update,
 )
-from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag, WearFlag
+from rom24.flags import ActFlag, AffectFlag, ExitFlag, OffFlag, RoomFlag, WearFlag
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -46,6 +46,7 @@ ROOM_VNUM_NIGHTWALK = 2900  # KBK merc.h 1760
 OBJ_VNUM_THIEF_PLANT_EXPLOSIVE = 218  # KBK merc.h 1310
 OBJ_VNUM_PIT = 3010  # KBK merc.h 1397
 MOB_VNUM_STALKER = 2925  # KBK merc.h 861
+MOB_VNUM_APRAT = 2949  # KBK merc.h 857
 SECT_UNDERWATER = 12  # KBK merc.h 1866
 IMM_FIRE = 1 << 7  # KBK merc.h 1052, (H): KBK tests it among the off_flags
 EMPIRE_BLOOD = 2  # KBK merc.h 761
@@ -1274,10 +1275,31 @@ def _aggression(wch: Living, chargeset: Callable[[Living, Living], bool]) -> Non
 
 
 def track_char(ch: Living, tracking: Living) -> None:
-    """KBK act_move.c track_char 2723-2752: a mob follows the tracks one left
-    (pcdata->track_dir). Port stub: the pack keeps no tracks (sections.py),
-    so the mob finds none here, and stays, as KBK's does where none are."""
-    del ch, tracking
+    """KBK act_move.c track_char 2723-2752: a mob follows the tracks its
+    foe left (pcdata->track_dir, lib/sys_world.py move_char): it checks the
+    ground and walks the way its foe last left this room, when that way
+    stays in its area. Not the aprat, a charmed mob, a static tracker or one
+    that does not track. KBK reads a missing exit or a mob's tracks (it has
+    none) and crashes; here the mob stays."""
+    state = _state()
+    if ch.in_room is None or not ch.is_npc() or state.mob_vnum(ch) == MOB_VNUM_APRAT or tracking.is_npc():
+        return
+    track_dir = state.char(tracking).track_dir.get(ch.in_room.vnum, 0) - 1
+    if ch.is_affected(AffectFlag.CHARM):
+        return
+    if ch.off_flags & state.flag(OffFlag, "static_tracking") or track_dir == -1:
+        return
+    if ch.act & state.flag(ActFlag, "no_track"):
+        return
+    pexit = ch.in_room.exit[track_dir]
+    if pexit is None or not pexit.to_room or pexit.to_room not in instance.rooms:
+        return
+    to_area = instance.rooms[pexit.to_room].in_area
+    if to_area is None:
+        return
+    if to_area is ch.in_room.in_area:
+        handler_game.act("$n checks the ground for tracks.", ch, None, None, merc.TO_ROOM)
+        api.hooks.char_moves(ch, track_dir, True)
 
 
 def track_update() -> None:

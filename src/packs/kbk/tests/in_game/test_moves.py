@@ -234,3 +234,90 @@ def test_an_alarm_tells_its_caster_once(pc, said):
     ch.wait = 0
     run(ch, DIRS[door])
     assert "has entered" not in said(caster)
+
+
+# --- tracks (KBK act_move.c 383-387, 536-537 and track_char 2723-2752) ------------------------
+
+CITYGUARD = 3060
+
+
+@pytest.fixture
+def hunter(pc):
+    """A player who walked one way out of a hall, and a mob in the hall that
+    hunts it (last_fought)."""
+    from helpers import spawn_mob
+
+    made = []
+
+    def make(**flags):
+        ch = pc("Trackprey")
+        start = ch.in_room
+        door, other = ways(start)[0]
+        mob = spawn_mob(CITYGUARD, start)
+        mob.act |= flags.get("act", 0)
+        mob.off_flags |= flags.get("off", 0)
+        kbk(mob).last_fought = ch.instance_id
+        made.append(mob)
+        run(ch, DIRS[door])
+        assert ch.in_room is other
+        return ch, mob, start, door, other
+
+    yield make
+    for mob in made:
+        mob.fighting = None
+        if mob.instance_id in instance.characters:
+            mob.extract(True)
+
+
+def test_a_walk_leaves_tracks(hunter):
+    """A player's walk marks the room it left with the way it went (door + 1),
+    and the room it came to with 0. KBK never saves them."""
+    ch, _mob, start, door, other = hunter()
+    assert kbk(ch).track_dir[start.vnum] == door + 1 and kbk(ch).track_dir[other.vnum] == 0
+    assert "track_dir" not in kbk(ch).model_dump()
+    run(ch, DIRS[merc.rev_dir[door]])
+    assert kbk(ch).track_dir[other.vnum] == merc.rev_dir[door] + 1 and kbk(ch).track_dir[start.vnum] == 0
+
+
+def test_a_mob_follows_the_tracks_and_attacks(hunter, said, monkeypatch):
+    """KBK update.c track_update 1673-1706: the mob checks the ground, walks
+    the way its foe went, and once it sees its foe it yells and attacks."""
+    ch, mob, _start, _door, other = hunter()
+    yells = []
+    monkeypatch.setattr(api.pack_module("kbk/lib/skills_fight_helpers.py"), "myell", lambda who, text: yells.append(text))
+    said(ch)
+    api.pack_module("kbk/lib/sys_update.py").track_update()
+    assert mob.in_room is other and yells == ["Trackprey, now you die!"] and mob.fighting is ch
+    ch.fighting = None
+
+
+@pytest.mark.parametrize(
+    "flags", [{"act": api.ActFlag(1 << 11)}, {"off": api.OffFlag(1 << 22)}, {"charm": True}, {"aprat": True}]
+)
+def test_a_mob_that_does_not_track_stays(hunter, flags, monkeypatch):
+    """KBK act_move.c track_char 2727-2740: no aprat, no charmed mob, no
+    static tracker (OFF static_tracking) and no ACT no_track follows tracks."""
+    ch, mob, start, _door, _other = hunter(**flags)
+    if flags.get("charm"):
+        mob.affected_by |= api.AffectFlag.CHARM
+    if flags.get("aprat"):
+        monkeypatch.setattr(api.pack_module("kbk/lib/state.py"), "mob_vnum", lambda one: 2949)
+    api.pack_module("kbk/lib/sys_update.py").track_char(mob, ch)
+    assert mob.in_room is start
+
+
+def test_a_mob_does_not_follow_tracks_out_of_its_area(hunter):
+    """KBK act_move.c track_char 2742-2749: only to a room of its own area."""
+    ch, mob, _start, _door, _other = hunter()
+    edge, door = next(
+        (room, door)
+        for room in sorted(instance.rooms.values(), key=lambda room: room.vnum)
+        for door in range(6)
+        if room.exit[door] is not None
+        and room.exit[door].to_room in instance.rooms
+        and instance.rooms[room.exit[door].to_room].in_area not in (None, room.in_area)
+    )
+    move_to(mob, edge)
+    kbk(ch).track_dir[edge.vnum] = door + 1
+    api.pack_module("kbk/lib/sys_update.py").track_char(mob, ch)
+    assert mob.in_room is edge

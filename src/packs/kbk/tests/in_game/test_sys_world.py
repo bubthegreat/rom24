@@ -161,6 +161,36 @@ def test_a_newbie_may_not_go_where_one_explores(players, said):
     assert ch.in_room is to
 
 
+def test_a_short_ghost_that_explores_is_a_ghost_no_more(players):
+    """KBK act_move.c 248-249: a short ghost (ch->ghost) that walks into a
+    room for exploration takes its form at once."""
+    ch = players("Swghostexp")
+    kbk(ch).newbie, kbk(ch).ghost_timer = False, 6
+    room, door, to = a_way(lambda room, to: explores(to))
+    move_to(ch, room)
+    hooks.char_moves(ch, door, False)
+    assert ch.in_room is to and kbk(ch).ghost_timer == 0
+
+
+def test_a_short_ghost_passes_the_centurions(walker, said, monkeypatch):
+    """KBK act_move.c 183: the centurions ask no toll of a short ghost."""
+    ch, door, to = walker
+    room = ch.in_room
+    centurion = spawn_mob(CITYGUARD, room)
+    monkeypatch.setattr(api.pack_module("kbk/lib/state.py"), "mob_vnum", lambda one: lib().MOB_VNUM_CENTURION if one is centurion else 0)
+    try:
+        kbk(ch).ghost_timer, kbk(ch).empire_prev = 4, 1
+        said(ch)
+        hooks.char_moves(ch, door, False)
+        assert ch.in_room is to and "Centurion" not in said(ch)
+        move_to(ch, room)
+        kbk(ch).ghost_timer, kbk(ch).empire_prev = 0, 1
+        hooks.char_moves(ch, door, False)
+        assert ch.in_room is room and "An Imperial Centurion blocks the way." in said(ch)
+    finally:
+        centurion.extract(True)
+
+
 def test_who_flies_is_seen_flying(walker, players, said):
     """KBK act_move.c 361 and 400: "$n flies $T." and "$n flies into the
     room."."""

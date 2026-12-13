@@ -7,8 +7,7 @@ section, a mob in its ``Mob`` one. Read them with
 
 Left out, as only C plumbing: the list links (next, next_in_room), the
 buffers (buffer, the text editor's entering_text,
-entered_text and end_fun), track_dir (KBK's 40000 rooms of tracks, which
-its own code never reads back), extracted and valid (the engine's), status
+entered_text and end_fun), extracted and valid (the engine's), status
 (set nowhere), progtypes (the engine's progs), pc_data security and helpid
 (OLC: the engine has none), save_timer (the engine saves its own way) and
 confirm_delete. Left for the port that uses it: pc_data old (a shapeshifted
@@ -134,6 +133,9 @@ class Player(Char):
     styles: int = 0
     history: str = ""  # history_buffer
     temp_history: str = Field("", exclude=True)  # temp_history_buffer: do_history's draft, never saved (KBK save.c)
+    # KBK pcdata->track_dir: by a room's vnum, the way one last left it
+    # (door + 1; 0: none). KBK never saves it (save.c).
+    track_dir: dict[int, int] = Field(default_factory=dict, exclude=True)
     logon_time: str = ""
     sitetrack: str = ""
     host: str = ""
