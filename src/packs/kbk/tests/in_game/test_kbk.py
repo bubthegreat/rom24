@@ -58,7 +58,7 @@ def test_the_world_is_kbks(booted_world):
     assert len(instance.npc_templates) == 1893 and len(instance.item_templates) == 3110
     assert loading.report.failed == {}
     prince = instance.npc_templates[28011]
-    assert prince.packs["kbk"].damage_percent == 20  # its part came with it
+    assert prince.packs["kbk"].dam_mod == 20  # its part came with it (DMOD: the area file's damage_percent)
 
 
 def test_the_report_tells_what_is_not_written_yet(booted_world):

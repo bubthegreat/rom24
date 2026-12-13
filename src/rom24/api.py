@@ -12,6 +12,8 @@ against — engine internals can change behind it.
   the full module.
 - ``ctx.engine`` is an explicit ESCAPE HATCH exposing raw engine modules for
   anything not yet wrapped. It is deliberately UNSTABLE; prefer ``ctx`` methods.
+- ``api.pack_module("kbk/lib/fight.py")``: a pack's shared code, the module of
+  another of its files, as it is now (see pack_module).
 """
 from __future__ import annotations
 

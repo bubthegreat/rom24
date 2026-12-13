@@ -1,9 +1,71 @@
 """What KBK keeps on a thing that stock does not (KBK merc.h *_index_data,
-pc_data). Each field has KBK's default."""
+char_data, pc_data, affect_data). Each field has KBK's default.
+
+Every character has KBK's char_data (``Char``): a player in its ``Player``
+section, a mob in its ``Mob`` one. Read them with
+``api.pack_module("kbk/lib/state.py").char(ch)``.
+
+Left out, as only C plumbing: the list links (next, next_in_room), the
+buffers (buffer, temp_history_buffer, the text editor's entering_text,
+entered_text and end_fun), track_dir (KBK's 40000 rooms of tracks, which
+its own code never reads back), extracted and valid (the engine's), status
+(set nowhere), progtypes (the engine's progs), pc_data security and helpid
+(OLC: the engine has none), save_timer (the engine saves its own way) and
+confirm_delete. Left for the port that uses it: pc_data old (a shapeshifted
+one's true form) and affect_data end_fun (a function). char_data ghost is
+KBK's ghost timer; this pack's ghosts are its own (Player.ghost).
+"""
 
 from __future__ import annotations
 
+from pydantic import AliasChoices, Field
+
 from rom24 import api
+
+
+def _also(name: str, other: str) -> AliasChoices:
+    """The field reads ``other`` too: the area converter's name for it."""
+    return AliasChoices(name, other)
+
+
+class Char(api.Section):
+    """KBK merc.h struct char_data, what stock's lacks. The names are KBK's,
+    in Python's style (numAttacks: num_attacks). A character is kept by its
+    instance id (0: none), a room by its vnum."""
+
+    original_name: str = ""  # one's own name, whatever ch.name shows ("": ch.name)
+    unholy_name: str = ""
+    last_fought: int = 0
+    last_fight_time: int = 0
+    last_fight_name: str = ""
+    dream: int = 0
+    defending: int = 0
+    hunting: int = 0
+    alarm: int = 0
+    temple: int = 3054  # TEMPLE_MIDGAARD
+    cabal: str = ""  # cabal_table's name, lowercase
+    drain_level: int = 0  # levels drained: counted in blows and damage
+    noregen_dam: int = 0  # damage of fire and acid that does not heal by regeneration
+    # The live value, with what affects add, and the player's own (base_*).
+    num_attacks: int = Field(0, validation_alias=_also("num_attacks", "attacks"))  # AMOD
+    base_num_attacks: int = 0
+    enhanced_dam_mod: float = Field(100.0, validation_alias=_also("enhanced_dam_mod", "enhanced_percent"))  # ENHA
+    base_enhanced_dam_mod: float = 100.0
+    regen_rate: int = Field(0, validation_alias=_also("regen_rate", "regen"))  # REGEN
+    base_regen: int = 0
+    dam_mod: int = Field(100, validation_alias=_also("dam_mod", "damage_percent"))  # DMOD: % of damage taken
+    base_dam_mod: int = 100
+    quest_credits: int = 0
+    gold_bank: int = 0
+    exp_total: int = 0
+    specs: list[str] = []  # WSPEC: extended_flags
+    mprog_delay: int = 0
+    pause: int = 0  # rounds since a blow: the adrenaline that keeps one from quitting
+    hometown: int = 0  # hometown_table: 1 Midgaard, 2 New Thalos, 3 Arkham, 4 Naiadia, 5 Asgard
+    eavesdrop: int = 0
+    cloaked: int = 0
+    set_items_worn: list[int] = [0] * 6  # MAX_SET_TYPES
+    dual_wield: int = 0  # the id of the weapon in its second hand (WEAR_DUAL_WIELD), which it carries
 
 
 @api.section("area", "kbk")
@@ -20,14 +82,9 @@ class Room(api.Section):
 
 
 @api.section("mob", "kbk")
-class Mob(api.Section):
-    cabal: str = ""
-    damage_percent: int = 100  # DMOD
-    enhanced_percent: int = 100  # ENHA
-    attacks: int = 0  # AMOD: attacks each round, besides its level's
-    regen: int = 0
-    quest_credits: int = 0
-    specs: list[str] = []  # WSPEC: extended_flags
+class Mob(Char):
+    """A mob's char_data (Char): its index's, then its own."""
+
     ghosts: bool = False  # in its last fight only ghosts were its foes
     progs: dict[str, str] = {}
 
@@ -45,24 +102,67 @@ class Object(api.Section):
 
 
 @api.section("player", "kbk")
-class Player(api.Section):
+class Player(Char):
+    """A player's char_data (Char), and KBK merc.h struct pc_data, what
+    stock's lacks."""
+
+    newbie: bool = True  # KBK sets it when a character is made (comm.c 2541); `newbie off` and extra.c 350 clear it
+    extitle: str = ""
+    imm_death: str = ""
+    smite: str = ""
+    death_timer: int = 0
+    death_status: int = 0
+    ethos: int = 0  # 1000 lawful, 0 neutral, -1000 chaotic
+    oalign: int = 0
+    oethos: int = 0
+    sp: int = 0
+    special: int = 0
+    quest: int = 0
+    induct: int = 0
+    empire: int = 0
+    lich: int = 0
+    killed: list[int] = [0, 0]  # PK_KILLED, MOB_KILLED
+    kills: list[int] = [0, 0, 0, 0]  # PK_KILLS, PK_GOOD, PK_NEUTRAL, PK_EVIL
+    old_room: int = 0
+    starving: int = 0  # condition[COND_STARVING]
+    dehydrated: int = 0  # condition[COND_DEHYDRATED]
+    style: int = 0
+    styles: int = 0
+    history: str = ""  # history_buffer
+    logon_time: str = ""
+    sitetrack: str = ""
+    host: str = ""
+    warrior_specs: list[int] = [0] * 8  # MAX_SPECS: weapon types
+    empire_pay: int = 0
+    empire_prev: int = 0
+    forms: list[int] = [0] * 6  # MAX_FORM
+    shifted: int = -1
+    roll_time: int = 0
+    zombies: list[tuple[str, int, int]] = []  # zombie_name, zombie_level, zombie_health (MAX_ZOMBIE 10)
+    bounty: int = 0
+    bounty_credits: int = 0
+    dedication: int = 0  # DED_TWOHAND 1, DED_SHIELD 2
+    wanteds: int = 0
     death_count: int = 0  # deaths since the last point of constitution lost
     age_mod: int = 0  # years this one lives less than its race may; 0: not rolled yet
     ghost: str = ""  # what it died of, for good: it is a ghost
     ghost_since: int = 0  # how many seconds it had played by then
     ghost_warned: int = 0  # the last warning of its end: so many hours were left
-    # KBK merc.h pc_data and char_data, for its commands (commands/cmds_info*.py).
-    extitle: str = ""  # pc_data extitle: shown after the title in who
-    gold_bank: int = 0  # char_data gold_bank: gold in the bank
-    quest_credits: int = 0  # char_data quest_credits
-    ethos: int = 0  # pc_data ethos: 1000 lawful, 0 neutral, -1000 chaotic
-    induct: int = 0  # pc_data induct: a cabal's rank
-    empire: int = 0  # pc_data empire: rank in the empire
-    killed: list[int] = [0, 0]  # pc_data killed: PK_KILLED, MOB_KILLED
-    kills: list[int] = [0, 0, 0, 0]  # pc_data kills: PK_KILLS, PK_GOOD, PK_NEUTRAL, PK_EVIL
-    bounty: int = 0  # pc_data bounty: gold on its head
-    newbie: bool = True  # pc_data newbie: KBK sets it when a character is made (comm.c 2541); `newbie off` and extra.c 350 clear it
 
     def die_for_good(self, cause: str, played: int) -> None:
         """The next corpse is the last, and a ghost rises from it."""
         self.ghost, self.ghost_since, self.ghost_warned = cause, played, 0
+
+
+@api.section("affect", "kbk")
+class Affect(api.Section):
+    """KBK merc.h struct affect_data, what stock's lacks, with init_affect's
+    defaults (handler.c 1198-1217)."""
+
+    aftype: int = 0  # AFT_SPELL 0, SKILL 1, POWER 2, MALADY 3, COMMUNE 4, INVIS 5
+    name: str = ""  # its own name for `affects`; "": its skill's
+    owner_name: str = ""  # who made it: whom a kill by it counts for
+    affect_list_msg: str = ""  # what `affects` says it does; "": its location and modifier
+    dispel_at_death: bool = True
+    strippable: bool = True
+    wait: int = 0

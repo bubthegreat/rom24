@@ -20,10 +20,14 @@ the pack is. An object comes back carried, not worn.
 
 | Part | From KBK |
 | --- | --- |
-| `areas/` | limbo, midgaard, school, obsidian and skills, with KBK's helps and socials. Made by the converter: do not edit by hand while KBK's `.are` file is the source. |
-| `flags/`, `sections/` | The flags only KBK has, and what KBK keeps on a thing that stock does not (`thing.packs["kbk"]`). |
-| `race_table.json`, `guild_table.json`, `skill_table.json`, `skill_order.json`, `group_table.json`, `kbk_skills.json` | All of KBK's races (49; 23 a player may have), classes (13, with titles and poses), skills (637) and groups (35). Made by `tools/convert_tables.py` from KBK's C: do not edit by hand. A stock spell that KBK has keeps core's code; its levels for each class are in the class's row (`skills`). A spell of KBK with no code here loads with the function "NULL": it is not cast, and the load report names it (`hooks/skills_named.py`). |
+| `areas/` | All of KBK's areas (87), with its helps and socials. Made by the converter: do not edit by hand while KBK's `.are` file is the source. |
+| `lib/` | The pack's shared code (below): `state.py` (KBK's state of a character and an affect, KBK's lookups) and `fight.py` (KBK's damage and blows). |
+| `flags/`, `sections/` | The flags only KBK has, and what KBK keeps on a thing that stock does not (`thing.packs["kbk"]`): every field of KBK's `char_data` and `pc_data` that stock lacks, and of its `affect_data` (aftype, name, owner, message). |
+| `race_table.json`, `guild_table.json`, `skill_table.json`, `skill_order.json`, `group_table.json`, `kbk_skills.json` | All of KBK's races (50 with "null"; 23 a player may have), classes (13, with titles and poses), skills (637) and groups (35). Made by `tools/convert_tables.py` from KBK's C: do not edit by hand. A stock spell that KBK has keeps core's code; its levels for each class are in the class's row (`skills`). A spell of KBK with no code here loads with the function "NULL": it is not cast, and the load report names it (`hooks/skills_named.py`). |
 | `races/races.py` | What a KBK race and class hold that stock's do not (alignment, xpadd, the classes a race may take, ctype); the stat limits; the lich. In creation a race offers only its classes, and the alignment follows KBK (comm.c). |
+| `hooks/combat.py` | All damage is KBK's `damage_newer`, every round KBK's `multi_hit` or `mob_hit` (the engine's decisions `deal_damage` and `round_of_blows`); KBK's affect locations 27-31; regeneration at each round. |
+| `hooks/info.py` | KBK's `score` and `affects`. |
+| `commands/` | KBK's commands: `cmds_info_*` (look, who, talk, settings, bank, healer...) and `cmds_world_*` (objects, movement, skills lists...). |
 | `spells/` | Animate dead and vampiric touch. |
 | `hooks/experience.py` | What a kill gives, and what a level costs: 1500 and the race's and the class's xpadd, 8% more each level. A death takes no experience, and experience has no floor. |
 | `hooks/armor.py` | Armor cuts damage, 1% for each 75 points and toward 100% past 75%; as in KBK's C, only the armor against magic counts. A blow does not miss by a roll; a ring counts once. |
@@ -32,6 +36,61 @@ the pack is. An object comes back carried, not worn.
 | `hooks/limits.py` | Ghostly things, and how many of a limited thing there may be. |
 | `areas/obsidian/progs.py` | The holy sword Infinity. |
 | `hooks/progs_named.py` | Tells the load report which progs KBK names and nobody has written here. |
+
+## Shared code (`lib/`)
+
+Pack files cannot import each other: each is loaded on its own, and a reload
+loads it again. A helper that several files use lives in `lib/`, which
+`pack.json` loads first. A file gets it with `api.pack_module`, in the
+function that uses it, each time:
+
+```python
+from rom24 import api
+
+@api.spell("kbk fireball", ...)
+def spell_kbk_fireball(ctx):
+    fight = api.pack_module("kbk/lib/fight.py")
+    state = api.pack_module("kbk/lib/state.py")
+    dam = ctx.dice(ctx.level, 8)
+    if state.skill(ctx.ch, "elemental affinity") > 75: ...
+    fight.damage(ctx.ch, ctx.target, dam, ctx.sn, api.DAM_FIRE)
+```
+
+Never keep the module in a variable of your file: after a reload it would be
+the old one. A file in `lib/` registers nothing and keeps no state; state
+lives on the world (`thing.packs["kbk"]`).
+
+### What a skill or a spell calls (KBK fight.c)
+
+`dt` is a skill's name ("bash"), a blow (`api.TYPE_HIT` and up) or
+`api.TYPE_UNDEFINED`. Below, `fight` is `lib/fight.py` and `state` is
+`lib/state.py`.
+
+| KBK's C | Here |
+| --- | --- |
+| `damage(ch, victim, dam, dt, dam_type, show)`, `damage_old` | `fight.damage(ch, victim, dam, dt, dam_type, show=True) -> bool` |
+| `damage_new(..., blockable, addition, multiplier, dnoun)` | `fight.damage_new(ch, victim, dam, dt, dam_type, show, blockable, addition, multiplier, dnoun) -> bool` |
+| `damage_newer(..., isPlural, showCharName, dealtByAffect, keep_invisible)` | `fight.damage_newer(ch, victim, dam, dt, dam_type, show, blockable, addition, multiplier, dnoun, plural, show_name, by_affect, keep_invisible) -> bool` |
+| `damage_calculate(ch, victim, dt, dam_type, show, blockable, addition, multiplier)` | `fight.damage_calculate(...) -> int` |
+| `one_hit`, `one_hit_new(..., specials, blockable, addition, multiplier, dnoun)` | `fight.one_hit(ch, victim, dt)`, `fight.one_hit_new(ch, victim, dt, specials, blockable, addition, multiplier, dnoun)` |
+| `multi_hit`, `mob_hit` | `fight.multi_hit(ch, victim, dt)`, `fight.mob_hit(ch, victim, dt)` (the engine's `fight.multi_hit` comes here too) |
+| `dam_message`, `get_attack_noun`, `con_multiplier` | `fight.dam_message(...)`, `fight.attack_noun(ch, dt)`, `fight.con_multiplier(con, dam)` |
+| `HIT_BLOCKABLE` ... `TYPE_TRUESTRIKE`, `DAM_TRUESTRIKE` | `fight.HIT_BLOCKABLE`, `fight.HIT_UNBLOCKABLE`, `fight.HIT_SPECIALS`, `fight.HIT_NOSPECIALS`, `fight.HIT_NOMULT` (1), `fight.HIT_NOADD` (0), `fight.PLURAL`, `fight.SINGULAR`, `fight.DAM_POSSESSIVE`, `fight.DAM_NOT_POSSESSIVE`, `fight.TYPE_TRUESTRIKE`, `fight.DAM_TRUESTRIKE` |
+| `dam *= 1.2` (int and double), `dam *= f` (int and float) | `fight.times(dam, 1.2)`, `fight.times_f(dam, f)`: C's rounding |
+| `ch->dam_mod`, `ch->pcdata->ethos`, ... | `state.char(ch).dam_mod`, `state.char(ch).ethos` (sections.py `Char`, `Player`) |
+| `paf->aftype`, `owner_name`, `affect_list_msg` | `state.affect(paf).aftype` (`state.AFT_MALADY`, ...), `.owner_name`, `.affect_list_msg` |
+| `get_skill`, `check_improve` | `state.skill(ch, name)` (0 for a skill not here yet), `state.improve(ch, name, success, mult)` |
+| `GET_HITROLL`, `GET_DAMROLL`, `IS_GOOD`, `IS_EVIL` | `state.hitroll(ch)`, `state.damroll(ch)`, `state.is_good(ch)`, `state.is_evil(ch)` (KBK's: no strength, alignment past 0) |
+| `get_eq_char(ch, WEAR_DUAL_WIELD)`, `count_hands` | `state.second_weapon(ch)`, `state.count_hands(ch)` |
+| `ch->original_name`, `find_char_by_name` | `state.original_name(ch)`, `state.by_name(name)` |
+
+The defenses that KBK's skills give are `fight.check_parry`, `check_dodge`,
+`check_shield_block` (stock's until KBK's are ported), and `check_spin`,
+`check_distance`, `check_ironhands`, `check_unarmed_defense`,
+`check_shield_magnetism`, `check_questdodge`, `check_restrike`,
+`check_ward_diminution`, `check_absorb` (none yet). The porter of each skill
+writes KBK's body in place of the placeholder. KBK's own arithmetic was
+checked against KBK's C compiled with gcc: 1,185,859 sums, no difference.
 
 ## How to bring the next thing over
 
@@ -70,17 +129,23 @@ a sum is involved.
 
 ## What KBK does that this does not yet do
 
-- The fields of `sections/sections.py` are kept, and most have no effect: a
-  mob's extra attacks, its regeneration and its share of damage, an object's
-  list of who may use it, the cabals (but a ghost keeps out of them).
-- `score` shows armor and the weight one may carry as stock does (a tenth of
-  the limit); KBK shows armor as a share of damage. A coin weighs as in stock.
-- A mob's second weapon (and a brand, and what is strapped on) is only carried.
-- KBK has quest credits and a group's limit of 8 levels.
+- Many fields of `sections/sections.py` are kept and wait for the code that
+  uses them: an object's list of who may use it, the cabals (but a ghost keeps
+  out of them), quests, bounties, the empire, styles, forms. A mob's extra
+  attacks, regeneration and share of damage work.
+- KBK's skills and spells are not all here yet (PORT_STATUS.md); their parts of
+  combat (parry, dodge, the ripostes, the shields) wait for them. Parry, dodge
+  and shield block are stock's for now.
+- An object's affects of KBK's own locations (its `Object.affects`) do not
+  apply when it is worn.
+- A second weapon is carried, and `Char.dual_wield` names it. A mob's second
+  weapon (and a brand, and what is strapped on) is only carried.
+- The engine's death is used for KBK's kills (`fight.slain`): KBK's
+  `raw_kill_new` waits for its port.
 - Creation: KBK's ethos, cabal and hometown steps are not here (the engine has
   no hometowns: KBK's 5 are in `tables.c`), nor are its customization rules;
   stock's steps stay, with stock's 3 more in the class's attribute. The
   converter takes a class's attribute from KBK's human limits (bard and healer
   from their kind). In KBK nobody loses experience by fleeing.
-- Damage goes through stock's `fight.damage`.
+- A coin weighs as in stock. KBK has a group's limit of 8 levels.
 - A flag that only KBK has is stored and shown, and has no effect of its own.
