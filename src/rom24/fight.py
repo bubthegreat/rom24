@@ -92,6 +92,10 @@ def violence_update() -> None:
                 victim = ch.fighting
                 if not victim:
                     continue
+                if ch.is_npc() and ch.wait <= 0:
+                    prog_triggers.fire_fight(cast("Npc", ch), victim)  # Npc: is_npc() above (see Living.is_npc)
+                    if ch.in_room is None:
+                        continue  # its prog took it out of the game
                 #
                 # * Fun for the whole family!
                 # */
@@ -819,8 +823,6 @@ def slain(ch: Living, victim: Living) -> None:
 
     if victim.is_npc():
         handler_game.wiznet(log_buf, None, None, WizFlag.MOBDEATHS, 0, 0)
-        # Fire the victim's death prog before it is removed from the world.
-        prog_triggers.fire_death(cast("Npc", victim), ch, victim.in_room)  # Npc: is_npc() above (see Living.is_npc)
     else:
         handler_game.wiznet(log_buf, None, None, WizFlag.DEATHS, 0, 0)
 
@@ -1167,12 +1169,15 @@ def set_fighting(ch: Living, victim: Living) -> None:
 
 # Stop fights.
 def is_saved(victim: Living, killer: Living) -> bool:
-    """Does something the victim carries (api.on_death), or a pack's rule, stop
-    its death?"""
+    """Does something the victim carries, or the mob's own prog (api.on_death),
+    or a pack's rule, stop its death?"""
     for number in victim.inventory[:]:
         if number in instance.items and prog_triggers.fire_object("death", instance.items[number], victim):
             victim.position = POS_STANDING
             return True
+    if victim.is_npc() and prog_triggers.fire_death(cast("Npc", victim), killer, victim.in_room):  # Npc: is_npc() first (see Living.is_npc)
+        victim.position = POS_STANDING
+        return True
     if hooks.death_stopped(victim, killer):
         victim.position = POS_STANDING
         return True
@@ -1341,9 +1346,12 @@ def death_cry(ch: Living) -> None:
     return
 
 
-def raw_kill(victim: Living) -> None:
+def raw_kill(victim: Living, cry: bool = True) -> None:
+    """The victim dies: its corpse, and its body is taken away. ``cry``: the
+    room hears its death cry (always, in stock)."""
     stop_fighting(victim, True)
-    death_cry(victim)
+    if cry:
+        death_cry(victim)
     make_corpse(victim)
 
     # Stock extract_char takes the victim out of its room itself, after

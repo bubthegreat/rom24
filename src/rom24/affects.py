@@ -210,7 +210,8 @@ class Affects:
         elif hooks.affect_location(self, paf.location, mod):
             pass
         else:
-            logger.error("Affect_modify: unknown location %d." % paf.location)
+            if not hooks.location_kept(self, paf.location, mod):
+                logger.error("Affect_modify: unknown location %d." % paf.location)
             return
         #
         # * Check for weapon wielding.

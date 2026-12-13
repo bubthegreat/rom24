@@ -127,6 +127,8 @@ from rom24.prog_triggers import (  # noqa: E402 as above
     on_get as on_get,
     on_give as on_give,
     on_greet as on_greet,
+    on_invoke as on_invoke,
+    on_pulse as on_pulse,
     on_random as on_random,
     on_remove as on_remove,
     on_sacrifice as on_sacrifice,

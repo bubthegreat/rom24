@@ -935,6 +935,7 @@ pulse_npc = 0
 pulse_violence = 0
 pulse_point = 0
 pulse_music = 0
+pulse_second = 0
 
 
 def update_handler() -> None:
@@ -967,12 +968,22 @@ def pulse_once() -> None:
     global pulse_violence
     global pulse_point
     global pulse_music
+    global pulse_second
 
     pulse_area -= 1
     pulse_npc -= 1
     pulse_violence -= 1
     pulse_point -= 1
     pulse_music -= 1
+    pulse_second -= 1
+
+    # Objects' pulse progs, once a second (none in stock: nothing runs).
+    if pulse_second <= 0:
+        pulse_second = merc.PULSE_PER_SECOND
+        from rom24 import prog_triggers
+
+        with boundary.guard("object_pulse"):
+            prog_triggers.fire_pulses(pulse_point <= 0)
 
     if pulse_area <= 0:
         pulse_area = merc.PULSE_AREA

@@ -130,6 +130,7 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
         if mob is not None and mob is not ch and mob.is_npc():
             prog_triggers.fire_greet(cast("Npc", mob), ch, to_room)  # Npc: is_npc() above (see Living.is_npc)
     ch.do_look("auto")
+    prog_triggers.fire_object_entry(ch, to_room)
     if in_room.instance_id == to_room.instance_id:  # no circular follows */  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
         return
 

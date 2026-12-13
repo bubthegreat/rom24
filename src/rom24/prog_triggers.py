@@ -69,9 +69,14 @@ def on_greet(mob: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
     return _on("greet", mob, override)
 
 
-def on_entry(room: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
-    """Fire when a character enters the room."""
-    return _on("entry", room, override)
+def on_entry(room: int | None = None, override: bool = False, obj: int | None = None) -> Callable[[_ProgF], _ProgF]:
+    """Fire when a character walks into the room, or when one who carries the
+    object walks into a room where a player is."""
+    if obj is not None and room is None:
+        return _on("object entry", obj, override)
+    if room is not None and obj is None:
+        return _on("entry", room, override)
+    raise TypeError("an entry prog needs the vnum of a room or of an object")
 
 
 def on_give(mob: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
@@ -80,8 +85,9 @@ def on_give(mob: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
 
 
 def on_death(mob: int | None = None, override: bool = False, obj: int | None = None) -> Callable[[_ProgF], _ProgF]:
-    """Fire when the mob is killed, or when one who carries the object is about
-    to die. An object's prog that returns True saves the victim."""
+    """Fire when the mob, or one who carries the object, is about to die. A
+    prog that returns True saves the victim (it may also have taken the mob
+    out of the game)."""
     return _on(*_vnum_of("death", mob, obj), override)
 
 
@@ -100,9 +106,23 @@ def on_get(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
     return _on("object get", obj, override)
 
 
-def on_fight(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
-    """Fire in each round of a fight of the one who carries the object."""
-    return _on("object fight", obj, override)
+def on_fight(mob: int | None = None, override: bool = False, obj: int | None = None) -> Callable[[_ProgF], _ProgF]:
+    """Fire in each round of a fight of the one who carries the object, or of
+    the mob when it is not waiting (ctx.victim is its foe)."""
+    return _on(*_vnum_of("fight", mob, obj), override)
+
+
+def on_invoke(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire when a character invokes the object. The engine has no command
+    that does: a pack's command calls fire_object("invoke", ...)."""
+    return _on("object invoke", obj, override)
+
+
+def on_pulse(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire each second for the object while a player is in its area.
+    ctx.actor is who carries it (None: nobody); ctx.arg is "tick" in the
+    second of a tick, else ""."""
+    return _on("object pulse", obj, override)
 
 
 def on_sacrifice(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
@@ -152,8 +172,52 @@ def fire_give(mob: Npc, actor: Living, obj: Items, room: Room | None) -> None:
     _fire("give", mob.vnum, lambda: Ctx(mob=mob, actor=actor, obj=obj, room=room))
 
 
-def fire_death(mob: Npc, killer: Living, room: Room | None) -> None:
-    _fire("death", mob.vnum, lambda: Ctx(mob=mob, actor=killer, room=room))
+def fire_death(mob: Npc, killer: Living, room: Room | None) -> bool:
+    """True: a prog saved the mob."""
+    return _fire("death", mob.vnum, lambda: Ctx(mob=mob, actor=killer, room=room))
+
+
+def fire_fight(mob: Npc, victim: Living) -> None:
+    _fire("fight", mob.vnum, lambda: Ctx(mob=mob, actor=victim, victim=victim, room=mob.in_room))
+
+
+def fire_object_entry(ch: Living, room: Room) -> None:
+    """``ch`` walked into ``room``: the entry progs of what it carries, when a
+    player is there (``ch`` counts)."""
+    from rom24 import instance
+
+    if not any(key == "object entry" for key, _vnum in PROGS.table):
+        return
+    if not any(not person.is_npc() for person in map(instance.characters.get, room.people) if person):
+        return
+    for number in ch.inventory[:]:
+        item = instance.items.get(number)
+        if item is not None:
+            _fire("object entry", item.vnum, lambda item=item: Ctx(actor=ch, room=room, obj=item))
+
+
+def fire_pulses(tick: bool) -> None:
+    """Once a second: the pulse progs of each object in an area where a player
+    is (it lies there, or is carried there, maybe in a container)."""
+    from rom24 import instance
+
+    vnums = {vnum for key, vnum in PROGS.table if key == "object pulse"}
+    if not vnums:
+        return
+    for item in [item for item in instance.items.values() if item.vnum in vnums]:
+        if item.instance_id not in instance.items:
+            continue  # an earlier prog took it out of the game
+        outer = item
+        while outer.in_item is not None:
+            outer = outer.in_item
+        carrier = item.in_living
+        room = outer.in_room or (outer.in_living.in_room if outer.in_living else None)
+        if room is not None and room.in_area is not None and room.in_area.player_chars:
+            _fire(
+                "object pulse",
+                item.vnum,
+                lambda item=item, carrier=carrier, room=room: Ctx(actor=carrier, arg="tick" if tick else "", room=room, obj=item),
+            )
 
 
 def fire_random(mob: Npc) -> None:
