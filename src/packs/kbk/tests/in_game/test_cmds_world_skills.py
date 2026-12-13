@@ -127,6 +127,7 @@ def test_a_power_with_no_code_yet_is_a_stub(players, monkeypatch):
 
 def test_plant_explosive_hides_a_bomb(players, monkeypatch):
     ch, victim = players("Skplanter", guild="thief"), players("Skplanted")
+    victim.packs["kbk"].newbie = False
     ch.learned = {"plant explosive": 100}
     monkeypatch.setattr(fight, "is_safe", lambda ch, victim: False)
     assert run(ch, "plantexplosive skplanted") == "You must specify a timer for the explosive.\n"
@@ -143,8 +144,21 @@ def test_plant_explosive_hides_a_bomb(players, monkeypatch):
     bomb.extract()
 
 
+def test_plant_explosive_spares_a_newbie_and_a_short_ghost(players, monkeypatch):
+    """KBK skills.c 1263: isNewbie(victim) || victim->ghost != 0."""
+    ch, victim = players("Skplantg", guild="thief"), players("Skplantgv")
+    ch.learned = {"plant explosive": 100}
+    monkeypatch.setattr(fight, "is_safe", lambda ch, victim: False)
+    victim.packs["kbk"].newbie, victim.packs["kbk"].ghost_timer = False, 4
+    refused = "You cannot plant explosives on those who cannot defend themselves.\n"
+    assert run(ch, "plantexplosive skplantgv 5") == refused
+    victim.packs["kbk"].ghost_timer, victim.packs["kbk"].newbie = 0, True
+    assert run(ch, "plantexplosive skplantgv 5") == refused and not victim.inventory
+
+
 def test_plant_explosive_can_fail_unseen(players, monkeypatch):
-    ch, _victim = players("Skplantf", guild="thief"), players("Skplantv")
+    ch, victim = players("Skplantf", guild="thief"), players("Skplantv")
+    victim.packs["kbk"].newbie = False
     ch.learned = {"plant explosive": 100}
     monkeypatch.setattr(fight, "is_safe", lambda ch, victim: False)
     pin_range(monkeypatch, lambda a, b: 90)

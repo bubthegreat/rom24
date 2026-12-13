@@ -420,8 +420,7 @@ def do_plant_explosive(ctx: api.CommandCtx) -> None:
     """KBK skills.c 1235-1596: hide a timed explosive among a player's
     things. The explosion itself is KBK update.c obj_update 1459-1505
     (hooks/room_affects.py item_expired), when its timer ends.
-    KBK's newbies and short ghosts (isNewbie, ch->ghost) are not here, so
-    that refusal (1262) never fires."""
+    A newbie or a short ghost (isNewbie, ch->ghost) is refused (1263)."""
     ch = ctx.ch
     if ch.get_skill("plant explosive") <= 0:
         ch.send("You don't know how to plant explosives.\n")
@@ -445,6 +444,10 @@ def do_plant_explosive(ctx: api.CommandCtx) -> None:
         return
     if victim.is_npc():
         ch.send("They are too wary for you to plant an explosive on.\n")
+        return
+    held = api.pack_module("kbk/lib/state.py").char(victim)
+    if held.newbie or held.ghost_timer != 0:
+        ch.send("You cannot plant explosives on those who cannot defend themselves.\n")
         return
     if not arg2:
         ch.send("You must specify a timer for the explosive.\n")

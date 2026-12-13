@@ -48,6 +48,10 @@ def test_a_players_corpse(players, said):
     ch, owner = players("Getloot"), players("Getowner")
     corpse = _corpse_of("Getowner", ch.in_room)
     sword, bag = spawn_item(SWORD, corpse), spawn_item(BAG, corpse)
+    run(ch, "get sword corpse")  # KBK act_obj.c can_loot 88-92: a newbie may not loot another
+    assert "You can't loot other players as a newbie." in said(ch) and sword.environment is corpse
+    assert ch.packs["kbk"].pause == 5  # KBK can_loot 73: each try at a player's corpse adds 5
+    ch.packs["kbk"].newbie = False
     run(ch, "get all corpse")
     assert "Why not try one object at a time?" in said(ch) and ch.inventory == []
     run(ch, "get 1.sword corpse")
@@ -69,6 +73,21 @@ def test_a_maledicted_corpse_poisons(players, said):
     hit = ch.hit
     run(ch, "get sword corpse")
     assert ch.hit < hit and sword.in_living is ch
+    assert "The poisonous corpse" in said(ch)  # KBK act_obj.c 177: damage_newer's noun
+    sword.extract()
+    corpse.extract()
+
+
+def test_a_maledicted_corpse_spares_a_short_ghost(players):
+    """KBK act_obj.c 176: ch->ghost == 0."""
+    ch = players("Getghost")
+    ch.packs["kbk"].newbie, ch.packs["kbk"].ghost_timer = False, 3
+    corpse = _corpse_of("Getghost", ch.in_room)
+    corpse.extra_flags |= MALEDICTED
+    sword = spawn_item(SWORD, corpse)
+    hit = ch.hit
+    run(ch, "get sword corpse")
+    assert ch.hit == hit and sword.in_living is ch
     sword.extract()
     corpse.extract()
 

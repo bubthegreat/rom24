@@ -10,18 +10,15 @@ The engine's money holds silver in value[0] and gold in value[1]
 coin is lost; what KBK says of coins (only gold) they say as KBK does.
 
 Not here yet, each named where KBK has it:
-- KBK's spirits (pcdata->death_status, HAS_DIED) and its short ghosts
-  (ch->ghost): no state for them.
-- A newbie may not loot (can_loot, pcdata->newbie): no newbie state.
+- KBK's spirits (pcdata->death_status, HAS_DIED): no state for them.
 - The drop and give progs of an object, and a mob's bribe prog: the engine
   has no such trigger; drop and give fire "object drop" and "object give",
   which nothing registers yet.
-- damage_newer's own noun ("The poisonous corpse"): stock's damage message
-  is shown until KBK's damage is here.
 """
 
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING, cast
 
 from rom24 import (
@@ -46,6 +43,8 @@ if TYPE_CHECKING:
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 # KBK's flags (flags/flags.py names them; the same name and bit again change nothing).
 MALEDICTED = api.flag(api.ExtraFlag, "maledicted", 1 << 31)
@@ -98,12 +97,27 @@ def _imm_in_room(fmt: str, ch: Living) -> None:
 
 
 def _can_loot(ch: Living, item: Items) -> bool:
-    """KBK act_obj.c 64-85 can_loot: anyone may loot a player's corpse, but a
-    charmed mob. KBK logs the looting and adds to ch->pause, which is not
-    here; a newbie may not (pcdata->newbie, not here either)."""
+    """KBK act_obj.c 64-95 can_loot: a try at a player's corpse is logged
+    and adds 5 to one's pause (the adrenaline). Anyone may loot it but a
+    charmed mob, and a newbie who does not own it."""
+    state = api.pack_module("kbk/lib/state.py")
+    if item.item_type == merc.ITEM_CORPSE_PC and (not ch.is_npc() or ch.is_affected(AffectFlag.CHARM)):
+        master = instance.characters.get(ch.master) if ch.master else None
+        who = (master.name if master is not None else "Unknown mob") if ch.is_npc() else ch.name
+        logger.info("%s looting %s.", who, item.short_descr)
+        state.char(ch).pause += 5
     if item.item_type != merc.ITEM_CORPSE_PC:
         return True
-    return not (ch.is_npc() and ch.is_affected(AffectFlag.CHARM))
+    if ch.is_npc() and ch.is_affected(AffectFlag.CHARM):
+        return False
+    if not item.owner:
+        return True
+    if state.original_name(ch).lower() == item.owner.lower():
+        return True
+    if not ch.is_npc() and state.char(ch).newbie:
+        ch.send("You can't loot other players as a newbie.\n")
+        return False
+    return True
 
 
 def _is_owner(ch: Living, corpse: Items) -> bool:
@@ -168,10 +182,16 @@ def get_obj(ch: Living, item: Items, container: Items | None) -> None:
                 handler_game.act("$N appears to be using $p.", ch, item, gch, merc.TO_CHAR)
                 return
     if container is not None:
-        if container.vnum == merc.OBJ_VNUM_CORPSE_PC and container.extra_flags & MALEDICTED:
-            # KBK's ch->ghost == 0 (no short ghost here) and damage_newer's
-            # noun "The poisonous corpse": stock's damage until KBK's is here.
-            fight.damage(ch, ch, 50, merc.TYPE_UNDEFINED, merc.DAM_POISON, True)
+        if (
+            container.vnum == merc.OBJ_VNUM_CORPSE_PC
+            and container.extra_flags & MALEDICTED
+            and (ch.is_npc() or api.pack_module("kbk/lib/state.py").char(ch).ghost_timer == 0)
+        ):
+            kbk_fight = api.pack_module("kbk/lib/fight.py")
+            kbk_fight.damage_newer(
+                ch, ch, 50, merc.TYPE_UNDEFINED, merc.DAM_POISON, True, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD,
+                kbk_fight.HIT_NOMULT, "The poisonous corpse", kbk_fight.PLURAL, kbk_fight.DAM_NOT_POSSESSIVE, None, False,
+            )
         if (
             container.vnum == merc.OBJ_VNUM_PIT
             and not container.wear_flags & WearFlag.TAKE

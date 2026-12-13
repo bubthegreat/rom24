@@ -113,11 +113,13 @@ def is_newbie(ch: Living) -> bool:
 
 
 def can_pk(ch: Living, victim: Living) -> bool:
-    """KBK handler.c 1089-1108 can_pk. KBK's char_data ghost is this
-    pack's permanent ghost (hooks/ghosts.py)."""
+    """KBK handler.c 1089-1108 can_pk. KBK's char_data ghost is the short
+    ghost (Player.ghost_timer), and this pack's permanent ghost counts too
+    (hooks/ghosts.py)."""
     if ch is victim:
         return True
-    if ch.is_npc() or victim.is_npc() or _kbk(ch).ghost or _kbk(victim).ghost:
+    ghost = api.pack_module("kbk/lib/progs_helpers.py").is_ghost
+    if ch.is_npc() or victim.is_npc() or ghost(ch) or ghost(victim):
         return False
     if ch.level < MIN_LEVEL_TO_PK or victim.level < MIN_LEVEL_TO_PK:
         return False

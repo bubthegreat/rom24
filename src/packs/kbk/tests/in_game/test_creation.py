@@ -259,6 +259,7 @@ def test_a_new_character_enters_at_51(typed):
     assert (ch.max_mana, ch.perm_mana, ch.max_move) == (1150, 1150, 950)
     assert (ch.train, ch.practice, ch.exp, ch.gold) == (30, 150, 550000, 5000)
     assert held.newbie and held.original_name == "Kbkenter" and held.special == 2 and held.shifted == -1
+    assert held.ghost_timer == 24  # KBK comm.c 2539: ch->ghost = 24, a new character's short ghost
     assert ch.title == " the Knight Hero" and ch.inventory == []
     assert ch.act & PlrFlag.AUTOASSIST and ch.act & PlrFlag.AUTOGOLD and ch.comm & CommFlag.TELNET_GA
     assert ch.learned["berserk"] == 100

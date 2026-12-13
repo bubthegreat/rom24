@@ -388,6 +388,8 @@ def test_arena_takes_players_in_and_out(players, monkeypatch):
     assert out.startswith("ARENA> ARENA MODE STARTING UP...\n")
     assert "Game enters arena mode.\nARENA> WELCOME TO THE COLISEUM.\n" in out
     assert fighter.in_room.vnum == 26000 and god.in_room.vnum == 26060 and newbie.in_room is start
+    assert kstate().char(fighter).ghost_timer == 2 and kstate().char(god).ghost_timer == 0  # KBK act_wiz.c 6142
+    kstate().char(fighter).ghost_timer = 0
     assert settings.WIZLOCK
     spawn_item(TROPHY, fighter)
     spawn_item(TROPHY, fighter)
@@ -397,6 +399,7 @@ def test_arena_takes_players_in_and_out(players, monkeypatch):
     assert "ARENA> Wwfighter: 2 kill(s)\n" in out and "ARENA> Wwnewbie: 0 kill(s)\n" in out
     assert "Wwarena:" not in out and out.endswith("Game exits arena mode.\n")
     assert fighter.in_room.vnum == 3014 and newbie.in_room.vnum == 3014 and god.in_room.vnum == 1200
+    assert kstate().char(fighter).ghost_timer == kstate().char(newbie).ghost_timer == 2  # KBK act_wiz.c 6180
     assert not any(instance.items[i].vnum == TROPHY for i in fighter.inventory)
     assert not settings.WIZLOCK
 

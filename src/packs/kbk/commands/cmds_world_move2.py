@@ -156,11 +156,8 @@ def cabal_down(ch: Living, cabal: str = "ancient") -> bool:
 
 
 def can_pk(ch: Living, victim: Living) -> bool:
-    """KBK handler.c 1089, without what is not here yet: KBK's short ghost
-    after a death and its newbie flag."""
-    if ch is victim:
-        return True
-    return not (ch.is_npc() or victim.is_npc() or ch.level < MIN_LEVEL_TO_PK or victim.level < MIN_LEVEL_TO_PK)
+    """KBK handler.c can_pk 1089-1108 (commands/cmds_info_look.py has it)."""
+    return cast("bool", api.pack_module("kbk/commands/cmds_info_look.py").can_pk(ch, victim))
 
 
 # --- the commands -----------------------------------------------------------------------

@@ -441,8 +441,8 @@ def greet_prog_elthian(ctx: Ctx) -> None:
 
 @api.on_speech(28003)
 def speech_prog_elthian(ctx: Ctx) -> None:
-    """KBK mprog.c 467-488. KBK also ends a short ghost here (ch->ghost = 0):
-    the pack has no short ghosts."""
+    """KBK mprog.c 467-488: the platform, which ends a short ghost
+    (ch->ghost = 0)."""
     mob, ch = cast("Npc", ctx.mob), cast("Living", ctx.actor)
     if cast("Room", mob.in_room).vnum != 28008 or ("Yes" not in ctx.arg and "yes" not in ctx.arg) or ch.is_npc():
         return
@@ -453,6 +453,7 @@ def speech_prog_elthian(ctx: Ctx) -> None:
         "A shimmering white platform suddenly appears, and as you step on it, it speeds you away over the fire below you to..",
         ch, None, None, merc.TO_CHAR,
     )
+    api.pack_module("kbk/lib/state.py").char(ch).ghost_timer = 0
     _kbk().move(ch, _kbk().room(28009))
     ch.do_look("auto")
     for bel in _kbk().people(cast("Room", ch.in_room)):

@@ -563,6 +563,7 @@ def test_march(players, said):
 
 def test_lightwalk(players, said, monkeypatch):
     ch, friend = players("Exlight"), players("Exlight2", room_vnum=3001)
+    ch.packs["kbk"].newbie = friend.packs["kbk"].newbie = False  # KBK can_pk: a newbie with nosummon is no target
     ch.learned["lightwalk"] = 100
     low(monkeypatch)
     monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "un_earthfade", lambda ch: None)

@@ -86,9 +86,8 @@ def greet_prog_outer_guardian(ctx: Ctx) -> None:
 
 def attack_prog_outer_guardian(ctx: Ctx) -> None:
     """KBK mprog.c 204-217: a guardian cries out when a player attacks it.
-    KBK's ch->ghost is a ghost's time after a death, which the guardian ends;
-    a ghost here is the pack's for good (hooks/ghosts.py), which no mob ends,
-    so it is told and healed but stays a ghost."""
+    It ends a short ghost (ch->ghost = 0). This pack's permanent ghost
+    (hooks/ghosts.py), which no mob ends, is told and healed but stays one."""
     mob, attacker = cast("Npc", ctx.mob), cast("Living", ctx.actor)
     if attacker.is_npc():
         return
@@ -96,6 +95,7 @@ def attack_prog_outer_guardian(ctx: Ctx) -> None:
     if _kbk().is_ghost(attacker):
         _kbk().command(mob, "say", "Ghosts aren't allowed in here!")
         attacker.hit = int(attacker.max_hit * 0.75)
+        _state().char(attacker).ghost_timer = 0
     _kbk().command(mob, "cb", buf)
 
 

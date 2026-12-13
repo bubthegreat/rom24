@@ -113,7 +113,9 @@ def tell_the_hours(ch: Pc) -> None:
 
 @api.hook(api.hooks.marks)
 def mark(ch: Living) -> str:
-    return "(Ghost) " if _is_ghost(ch) else ""
+    """KBK act_info.c 362: "(Ghost)" for a short ghost (char_data ghost);
+    this pack's permanent ghost shows it too."""
+    return "(Ghost) " if _is_ghost(ch) or (not ch.is_npc() and _held(ch).ghost_timer > 0) else ""
 
 
 # --- what the living and the ghosts may not do to each other ----------------------

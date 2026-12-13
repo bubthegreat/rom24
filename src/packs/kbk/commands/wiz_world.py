@@ -564,8 +564,8 @@ def do_arena(ctx: api.CommandCtx) -> None:
     player but a newbie to the arena, the game wizlocked) or out of it
     (everyone back, each mortal's trophies counted and taken).
 
-    Not here yet: KBK's short ghost timer (ghost = 2) that each mortal gets,
-    and what the arena changes in death (fight.c raw_kill)."""
+    Each mortal moved is a short ghost for 2 ticks (KBK's ghost = 2). What
+    the arena changes in death is lib/sys_fight.py arena_death."""
     ch = ctx.ch
     _arena["on"] = not _arena["on"]
     if _arena["on"]:
@@ -576,6 +576,8 @@ def do_arena(ctx: api.CommandCtx) -> None:
                 continue
             handler_game.act("$n disappears to the Arena.", player, None, None, merc.TO_ROOM)
             _move(player, immortals if player.level > merc.LEVEL_HERO else mortals)
+            if player.level <= merc.LEVEL_HERO:
+                _state().char(player).ghost_timer = 2
             handler_game.act("$n arrives suddenly into the Arena.", player, None, None, merc.TO_ROOM)
             player.do_look("auto")
         ch.send("Game enters arena mode.\n")
@@ -595,6 +597,8 @@ def do_arena(ctx: api.CommandCtx) -> None:
     for player in _playing():
         handler_game.act("$n disappears out of the Arena.", player, None, None, merc.TO_ROOM)
         _move(player, immortals if player.level > merc.LEVEL_HERO else mortals)
+        if player.level <= merc.LEVEL_HERO:
+            _state().char(player).ghost_timer = 2
         handler_game.act("$n arrives suddenly from the Arena.", player, None, None, merc.TO_ROOM)
         trophies = 0
         for item_id in list(player.inventory):
