@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, handler_magic, merc, state_checks
+from rom24 import api, game_utils, handler_game, handler_magic, instance, merc, state_checks
 from rom24.flags import AffectFlag, ImmFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -603,13 +603,50 @@ def spell_bulwark_of_blades(ctx: api.SpellCtx) -> None:
     msg_obj="",
 )
 def spell_resurrect(ctx: api.SpellCtx) -> None:
-    """KBK moremagic.c spell_resurrect 2582-2642. Port stub: it raises one
-    of KBK's short ghosts (ch->ghost, the time just after a death) when its
-    ritual ends (KBK update.c resurrect 2434). Neither the short ghosts nor
-    that end are here yet. It does nothing."""
-    api.pack_module("kbk/lib/spells_magicA_helpers.py").not_yet(
-        ctx.ch, ctx.sn, "KBK's short ghosts and the end of its ritual"
-    )
+    """KBK moremagic.c spell_resurrect 2582-2642: a ritual over a player's
+    corpse, while its owner is still a short ghost (char_data ghost, 2
+    ticks or more left). It lasts an hour; its end (lib/sys_update.py
+    resurrect) raises the ghost. A timer of 60 hours follows the cast."""
+    ch = ctx.ch
+    state = api.pack_module("kbk/lib/state.py")
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    if ch.is_affected("resurrect timer"):
+        ch.send("You are not yet able to resurrect the dead.\n")
+        return
+    corpse = ch.get_item_here(handler_magic.target_name)
+    if corpse is None:
+        ch.send("That corpse is not here.\n")
+        return
+    dead_name = corpse.owner
+    if not dead_name:
+        ch.send("They don't seem to exist.\n")
+        return
+    if corpse.timer < 2:
+        ch.send("That corpse will decay long before the ritual is complete.\n")
+        return
+    for search in list(instance.characters.values()):
+        if search.is_npc() or state.original_name(search).lower() != dead_name.lower():
+            continue
+        if search is ch:
+            ch.send("Resurrect yourself?\n")
+            return
+        ghost = state.char(search).ghost_timer
+        if ghost == 0:
+            ch.send("They have no connection to the afterlife.\n")
+            return
+        if ghost < 2:
+            ch.send("Their connection to the afterlife grows too tenuous.\n")
+            return
+        search.send("You feel a gentle tug at your soul...\n")
+        handler_game.act("You begin a ritual to bring $N back from the dead.", ch, None, search, merc.TO_CHAR)
+        handler_game.act("$n begins a ritual to bring $N back from the dead.", ch, None, search, merc.TO_ROOM)
+        name = state.original_name(search)
+        ch.affect_add(magic.affect("resurrect", ch.level, 1, aftype=state.AFT_COMMUNE, msg="resurrecting %s" % name, owner=name))
+        ch.affect_add(
+            magic.affect("resurrect timer", ch.level, 60, aftype=state.AFT_COMMUNE, msg="prevents usage of resurrect", owner=name)
+        )
+        return
+    ch.send("They don't seem to exist.\n")
 
 
 @api.spell(

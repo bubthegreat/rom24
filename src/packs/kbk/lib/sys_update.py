@@ -1,9 +1,8 @@
 """KBK's update.c: what happens at each tick, pulse and level, where it is
 not stock's. hooks/sys_update.py answers the engine's decisions with these.
 
-KBK's short ghost (char_data ghost, the hours after a death) is not here: it
-belongs to the ghosts' part. Where KBK reads it, it is 0 here, as it is for
-one who has not just died."""
+KBK's short ghost (char_data ghost, the hours after a death) is
+Player.ghost_timer (lib/sys_fight.py ghost_timer); ``_ghost`` reads it."""
 
 from __future__ import annotations
 
@@ -84,6 +83,11 @@ def _state() -> types.ModuleType:
 
 def _fight() -> types.ModuleType:
     return api.pack_module("kbk/lib/fight.py")
+
+
+def _ghost(ch: Living) -> bool:
+    """KBK ch->ghost > 0: a short ghost, the hours after a death (a mob is none)."""
+    return cast("int", api.pack_module("kbk/lib/sys_fight.py").ghost_timer(ch)) > 0
 
 
 def gone(ch: Living) -> bool:
@@ -325,12 +329,80 @@ def healing_sleep_wakeup(ch: Living) -> None:
 
 
 def resurrect(ch: Living, paf: AFFECT_DATA) -> None:
-    """KBK update.c resurrect 2434-2511: the end of the ritual raises one of
-    KBK's short ghosts (ch->ghost). Port stub: the short ghosts are not here,
-    and the spell lays no ritual yet (spells_more_3.py). One who gets here
-    is told so."""
-    del paf
-    ch.send("Your resurrection does not work yet: it needs KBK's short ghosts.\n")
+    """KBK update.c resurrect 2434-2511: the end of the ritual
+    (spells_more_3.py spell_resurrect). The priest must stand, free, by
+    the corpse of the one it named, who is still a short ghost (char_data
+    ghost). That one comes to the priest, alive, with what the corpse held
+    and a quarter of its points; the affects it got since its death go
+    (the strippable ones: KBK strips them all), and the corpse is gone."""
+    state = _state()
+    if ch.position < const.skill_table[cast("str", paf.type)].minimum_position:
+        ch.send("Your resurrection has been interrupted!\n")
+        return
+    if any(ch.is_affected(name) for name in ("power word stun", "timestop", "hold person")):
+        ch.send("You are in no position to complete the resurrection ritual!\n")
+        return
+    owner = state.affect(paf).owner_name
+    room = cast("Room", ch.in_room)
+    corpse = next(
+        (
+            item
+            for item in (instance.items[number] for number in room.items if number in instance.items)
+            if item.vnum == merc.OBJ_VNUM_CORPSE_PC and (item.owner or "").lower() == owner.lower()
+        ),
+        None,
+    )
+    if corpse is None:
+        ch.send("The corpse is no longer here. You cannot resurrect it.\n")
+        return
+    # KBK lookup.c find_char_by_name: a player whose own name is that, exactly.
+    victim = next(
+        (one for one in instance.players.values() if state.original_name(one) == corpse.owner), None
+    )
+    if victim is None:
+        ch.send("They no longer seem to exist.\n")
+        return
+    held = state.char(victim)
+    if held.ghost_timer == 0:
+        ch.send("They are already living, it seems.\n")
+        return
+    if victim.fighting is not None:
+        fight.stop_fighting(victim, True)
+    handler_game.act("The ghost of $n slowly fades away into nothing.", victim, None, None, merc.TO_ROOM)
+    for line in (
+        "You see the world fade around you. You are left standing alone in a black void.",
+        "You feel sudden sharp pains as the void around you grows brighter and more familiar.",
+        "As it blurs into view, you float above a familiar scene... your death. Your body, on the ground, calls longingly for your soul to return.",
+        "Suddenly, you are violently pulled into your lifeless corpse. Pain fills every orifice of your existence as your body and soul are rejoined.",
+    ):
+        handler_game.act(line, victim, None, None, merc.TO_CHAR)
+    handler_game.act(
+        "In a final burst of pain, you open your eyes and gasp deeply for air. You have been resurrected by $N!",
+        victim, None, ch, merc.TO_CHAR,
+    )
+    handler_game.act("You throw your arms to the sky and plead for divine assistance!", ch, None, None, merc.TO_CHAR)
+    handler_game.act("$n throws $s arms to the sky and pleads for divine assistance!", ch, None, None, merc.TO_ROOM)
+    api.pack_module("kbk/lib/progs_helpers.py").command(
+        ch, "yell", "Gods, I beseech you, hear my plea! Return to us the life of %s!" % state.original_name(victim)
+    )
+    handler_game.act("Color returns to the corpse of $n as $e returns to life!", victim, None, None, merc.TO_ROOM)
+    if victim.in_room is not None:
+        victim.in_room.get(victim)
+    room.put(victim)
+    held.ghost_timer = 0
+    for af in victim.affected[:]:
+        if state.affect(af).strippable:
+            victim.affect_remove(af)
+    for number in corpse.inventory[:]:
+        content = instance.items.get(number)
+        if content is not None:
+            corpse.get(content)
+            victim.put(content)
+    victim.hit = victim.max_hit // 4
+    victim.mana = victim.max_mana // 4
+    victim.move = victim.max_move // 4
+    corpse.extract()
+    victim.do_look("auto")
 
 
 # --- the harm an affect does each tick ------------------------------------------------------
@@ -576,6 +648,7 @@ def drowning(ch: Living) -> bool:
         room.sector_type != SECT_UNDERWATER
         or ch.affected_by & state.flag(api.AffectFlag, "waterbreathing")
         or ch.is_immortal()
+        or _ghost(ch)
         or ch.is_npc()
     ):
         return True
@@ -748,6 +821,7 @@ def character_tick(ch: Living) -> str:
         if hours > 2 or held.cabal or held.empire >= EMPIRE_BLOOD:
             held.newbie = False
             ch.send("You are no longer a newbie.\n")
+            held.ghost_timer = 0
     ch.mana = max(ch.mana, -400)
     ch.move = max(ch.move, -400)
     return ""
@@ -836,7 +910,7 @@ def _explodes(obj: Items, holder: Living) -> None:
     state = _state()
     holder.send("%s suddenly ignites and explodes into a million fragments!\n" % obj.short_descr)
     handler_game.act("$n's $p suddenly ignites and explodes into a million fragments!", holder, obj, None, merc.TO_ROOM)
-    if holder.is_pc and state.char(holder).newbie:
+    if holder.is_pc and state.char(holder).newbie or _ghost(holder):
         holder.send("The gods protect you from harm.\n")
         return
     if game_utils.number_percent() <= 20:
@@ -1112,6 +1186,8 @@ def _murders(wch: Living, spare: Callable[[Living, Living], bool], line: str) ->
             break
         vch = instance.characters.get(number)
         if vch is None or vch is wch or not wch.can_see(vch):
+            continue
+        if _ghost(wch) or _ghost(vch):
             continue
         if spare(wch, vch):
             continue
