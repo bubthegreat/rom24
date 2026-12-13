@@ -7,7 +7,6 @@ import socket
 import time
 
 import pytest
-from helpers import make_pc
 
 from rom24 import (
     comm,
@@ -288,21 +287,6 @@ def test_a_login_owns_its_rot(players):
     hooks.logged_in(ch)
     [rot] = [af for af in ch.affected if af.type == "rot"]
     assert (rot.level, rot.duration, rot.modifier, rot.packs["kbk"].owner_name, rot.packs["kbk"].aftype) == (30, 5, -2, "Kbkrotten", 3)
-
-
-def test_the_cabals_guardian_greets_one_of_its_own(players, monkeypatch):
-    """comm.c 3239 announce_login."""
-    ch = players("Kbkcabal")
-    ch.packs["kbk"].cabal = "knight"
-    guardian = make_pc(name="Kbkguard")
-    cabals = registry.module_of("kbk/lib/progs2_helpers.py")
-    monkeypatch.setattr(cabals, "cabal_guardian", lambda name: guardian if name == "knight" else None)
-    said = []
-    progs = registry.module_of("kbk/lib/progs_helpers.py")
-    monkeypatch.setattr(progs, "command", lambda mob, name, text: said.append((mob, name, text)))
-    hooks.logged_in(ch)
-    assert said == [(guardian, "cb", "The Code of Honor gleams as Kbkcabal enters the Castle.")]
-    guardian.extract(True)
 
 
 def test_a_wrong_password_tells_the_immortals(typed, monkeypatch):

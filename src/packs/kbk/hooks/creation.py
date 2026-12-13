@@ -455,8 +455,7 @@ def first_login(ch: Pc) -> bool:
 def logged_in(ch: Pc) -> None:
     """KBK comm.c 2416-2680, what every login does that stock's does not:
     the telnet GA, rot owned by oneself, the class's basics, staves and
-    wands, the race's skills, no cabal's item and (under level 10) no
-    limited one, and the cabal's guardian greets one of its own."""
+    wands, the race's skills, and (under level 10) no limited object."""
     ch.comm |= api.CommFlag.TELNET_GA
     _own_rot(ch)
     ch.group_add("class basics", False)
@@ -478,16 +477,14 @@ def logged_in(ch: Pc) -> None:
             ch.learned[name] = 75
         else:
             ch.learned[name] = 100
-    cabals = api.pack_module("kbk/lib/progs2_helpers.py")
+    # A cabal's item, and the cabal guardian's word: hooks/cabals.py cabal_login.
     for number in list(ch.inventory):
         obj = instance.items.get(number)
         if obj is None:
             continue
         template = instance.item_templates.get(obj.vnum)
-        limited = template is not None and template.packs["kbk"].limit != 0
-        if cabals.is_cabal_item(obj) or (limited and ch.level < 10):
+        if template is not None and template.packs["kbk"].limit != 0 and ch.level < 10:
             obj.extract()
-    _announce_login(ch)
 
 
 def _own_rot(ch: Pc) -> None:
@@ -504,17 +501,3 @@ def _own_rot(ch: Pc) -> None:
         aftype=state.AFT_MALADY, owner=state.original_name(ch),
     )
 
-
-def _announce_login(ch: Pc) -> None:
-    """KBK comm.c 3239 announce_login: the cabal's guardian tells the cabal."""
-    name = _held(ch).cabal
-    tables = _tables()
-    number = tables.lookup(tuple(cabal.name for cabal in tables.CABALS), name) if name else 0
-    if number <= 0 or ch.is_immortal():
-        return
-    guardian = api.pack_module("kbk/lib/progs2_helpers.py").cabal_guardian(name)
-    if guardian is None:
-        return
-    text = tables.CABALS[number].login
-    text = text % api.pack_module("kbk/lib/state.py").original_name(ch) if "%s" in text else text
-    api.pack_module("kbk/lib/progs_helpers.py").command(guardian, "cb", text)
