@@ -33,7 +33,8 @@ _NO_SPELL = {"0", "NULL", "spell_null"}
 
 def _read(path: str) -> str:
     with open(path, encoding="latin-1") as fp:
-        return re.sub(r"/\*.*?\*/", "", fp.read(), flags=re.S)
+        text = re.sub(r"/\*.*?\*/", "", fp.read(), flags=re.S)
+    return re.sub(r"^[ \t]*//[^\n]*", "", text, flags=re.M)  # a row KBK has put out of use
 
 
 def _block(text: str, start: str) -> str:
