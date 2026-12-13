@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from packs.kbk.lib import progs_helpers as kbk
 from rom24 import api, fight, game_utils, handler_game, handler_magic, merc, state_checks
+
+
+def _kbk() -> ModuleType:
+    """KBK's prog helpers (lib/progs_helpers.py), as loaded now."""
+    return api.pack_module("kbk/lib/progs_helpers.py")
+
 
 if TYPE_CHECKING:
     from rom24.handler_game import AFFECT_DATA
@@ -27,7 +33,7 @@ def _who(ctx: Ctx) -> tuple[Living, Items]:
 def invoke_prog_tattoo_detlef(ctx: Ctx) -> None:
     """KBK iprog.c 582-640."""
     ch, obj = _who(ctx)
-    if not kbk.is_worn(obj):
+    if not _kbk().is_worn(obj):
         return
     if ch.is_affected("phat blunt"):
         ch.send("You cannot smoke phat blunt too much!\n")
@@ -48,13 +54,13 @@ def invoke_prog_tattoo_detlef(ctx: Ctx) -> None:
         ("plague", "$n's sores vanish."),
         ("windwall", "$n's is no longer blinded by dust and dirt."),
     ):
-        if kbk.check_dispel(ch.level + 3, ch, sn):
+        if _kbk().check_dispel(ch.level + 3, ch, sn):
             act(text, ch, None, None, merc.TO_ROOM)
     ch.send("Your pulse races fiercely as you burn with raging fury!\n")
     act("$n gets a furious look in $s eyes as $e burns with raging fury!", ch, None, None, merc.TO_ROOM)
     for location in (merc.APPLY_HITROLL, merc.APPLY_DAMROLL):
-        kbk.affect(
-            ch, "phat blunt", aftype=kbk.AFT_SKILL, level=ch.level, duration=ch.level // 4,
+        _kbk().affect(
+            ch, "phat blunt", aftype=_kbk().AFT_SKILL, level=ch.level, duration=ch.level // 4,
             modifier=ch.level // 3, location=location,
         )
 
@@ -64,16 +70,16 @@ def fight_prog_tattoo_kat(ctx: Ctx) -> None:
     """KBK iprog.c 967-1038."""
     ch, obj = _who(ctx)
     victim = ch.fighting
-    if not kbk.is_worn(obj) or victim is None:
+    if not _kbk().is_worn(obj) or victim is None:
         return
     if game_utils.number_percent() > 94:
-        kbk.command(ch, "yell", "Maria!  Ayudame!")
-        kbk.command(ch, "zecho", "You feel a deep chill as %s calls to the dead." % ch.name)
+        _kbk().command(ch, "yell", "Maria!  Ayudame!")
+        _kbk().command(ch, "zecho", "You feel a deep chill as %s calls to the dead." % ch.name)
         act("A pale banshee fades into existence and enters the body of $n.", ch, None, victim, merc.TO_NOTVICT)
         act("A pale banshee fades into existence and enters the body of $n.", ch, None, victim, merc.TO_VICT)
         act("A pale banshee fades into existence and enters your body.", ch, None, victim, merc.TO_CHAR)
         for _coil in range(3):
-            kbk.damage_new(ch, victim, game_utils.number_range(100, 150), merc.DAM_NEGATIVE, "death coil")
+            _kbk().damage_new(ch, victim, game_utils.number_range(100, 150), merc.DAM_NEGATIVE, "death coil")
         act("$n's body seems more frail as the banshee leaves him.", ch, None, victim, merc.TO_NOTVICT)
         act("$n's body seems more frail as the banshee leaves him.", ch, None, victim, merc.TO_VICT)
         act("Your body feels more frail as the banshee leaves you.", ch, None, victim, merc.TO_CHAR)
@@ -82,19 +88,19 @@ def fight_prog_tattoo_kat(ctx: Ctx) -> None:
         act("A wicked grin plays across $n's features as a knife appears in $s hand.", ch, None, None, merc.TO_ROOM)
         act("You feel a sinister force taking you over.", ch, None, None, merc.TO_CHAR)
         dam = game_utils.dice(game_utils.number_range(ch.level, 60), 6)
-        kbk.damage_new(ch, victim, dam, merc.DAM_PIERCE, "savage knifing")
+        _kbk().damage_new(ch, victim, dam, merc.DAM_PIERCE, "savage knifing")
         if not victim.is_affected("plague"):
-            kbk.affect(
+            _kbk().affect(
                 victim, "plague", location=merc.APPLY_STR, duration=ch.level // 4, modifier=-7,
                 bitvector=api.AffectFlag.PLAGUE, owner=ch.name, level=ch.level,
             )
         if not victim.is_affected("poison"):
-            kbk.affect(
+            _kbk().affect(
                 victim, "poison", location=merc.APPLY_STR, duration=ch.level // 4, modifier=-5,
                 bitvector=api.AffectFlag.POISON, owner=ch.name, level=ch.level,
             )
         if not victim.is_affected("haunting"):
-            kbk.affect(
+            _kbk().affect(
                 victim, "haunting", location=merc.APPLY_SAVES, modifier=ch.level // 2, owner=ch.name,
                 duration=ch.level // 4, bitvector=api.AffectFlag.CURSE, level=ch.level,
             )
@@ -105,13 +111,13 @@ def fight_prog_tattoo_kat(ctx: Ctx) -> None:
 def invoke_prog_tattoo_daed(ctx: Ctx) -> None:
     """KBK iprog.c 1590-1612."""
     ch, obj = _who(ctx)
-    if not kbk.is_worn(obj):
+    if not _kbk().is_worn(obj):
         return
     if ch.is_affected(api.AffectFlag.HASTE):
         ch.send("Even Daedelex can't make you any faster!\n")
         return
-    kbk.affect(
-        ch, "haste", aftype=kbk.AFT_POWER, location=merc.APPLY_DEX, duration=5, modifier=15,
+    _kbk().affect(
+        ch, "haste", aftype=_kbk().AFT_POWER, location=merc.APPLY_DEX, duration=5, modifier=15,
         bitvector=api.AffectFlag.HASTE,
     )
     act(
@@ -125,7 +131,7 @@ def invoke_prog_tattoo_daed(ctx: Ctx) -> None:
 def fight_prog_tattoo_daed(ctx: Ctx) -> None:
     """KBK iprog.c 1614-1644."""
     ch, obj = _who(ctx)
-    if not kbk.is_worn(obj):
+    if not _kbk().is_worn(obj):
         return
     victim = ch.fighting
     if victim is None:
@@ -134,14 +140,14 @@ def fight_prog_tattoo_daed(ctx: Ctx) -> None:
         return
     if victim.is_affected(api.AffectFlag.BLIND):
         return
-    kbk.command(ch, "yell", "Daedelex!  Your bitch is in need!")
+    _kbk().command(ch, "yell", "Daedelex!  Your bitch is in need!")
     act("A giant pant zipper appears and quickly opens, revealing a tall dark-elf.", ch, None, None, merc.TO_ALL)
     act("The drow quickly turns and drops his pants, revealing a bleached white ass!", ch, None, None, merc.TO_ALL)
     victim.send("You are blinded!\n")
     act("$N appears to be blinded.", ch, None, victim, merc.TO_CHAR)
     act("$N appears to be blinded.", ch, None, victim, merc.TO_NOTVICT)
-    kbk.affect(
-        victim, "blindness", aftype=kbk.AFT_MALADY, duration=ch.level // 7, modifier=-10,
+    _kbk().affect(
+        victim, "blindness", aftype=_kbk().AFT_MALADY, duration=ch.level // 7, modifier=-10,
         location=merc.APPLY_HITROLL, bitvector=api.AffectFlag.BLIND, owner=ch.name,
     )
 
@@ -160,7 +166,7 @@ def invoke_prog_tattoo_ormthrak(ctx: Ctx) -> None:
     if ch.is_affected("dark embrace"):
         ch.send("You cannot call upon the power of your lord so soon.\n")
         return
-    if not kbk.is_worn(obj):
+    if not _kbk().is_worn(obj):
         ch.send("Nothing happens.\n")
         return
     if ch.fighting is not None:
@@ -180,12 +186,12 @@ def invoke_prog_tattoo_ormthrak(ctx: Ctx) -> None:
         ch.send("You cannot strike them.\n")
         return
     act("You call the power of your lord, Ormthrak, upon $N!", ch, None, victim, merc.TO_CHAR)
-    kbk.command(ch, "whisper", ORMTHRAK_WORDS)
+    _kbk().command(ch, "whisper", ORMTHRAK_WORDS)
     act("Shadowy arms fade into existence and grasp your body, restricting your movement!", ch, None, victim, merc.TO_VICT)
     act("Shadowy arms fade into existence and grasp $N's body, restricting his movement!", ch, None, victim, merc.TO_NOTVICT)
     act("Shadowy arms fade into existence and grasp $N's body, restricting his movement!", ch, None, victim, merc.TO_CHAR)
-    kbk.affect(victim, "shadowstrike", aftype=kbk.AFT_POWER, name="dark embrace", duration=5, level=ch.level)
-    kbk.affect(ch, "dark embrace", aftype=kbk.AFT_POWER, level=ch.level, duration=5)
+    _kbk().affect(victim, "shadowstrike", aftype=_kbk().AFT_POWER, name="dark embrace", duration=5, level=ch.level)
+    _kbk().affect(ch, "dark embrace", aftype=_kbk().AFT_POWER, level=ch.level, duration=5)
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
 
 
@@ -194,15 +200,15 @@ def fight_prog_tattoo_ormthrak(ctx: Ctx) -> None:
     """KBK iprog.c 1772-1784."""
     ch, obj = _who(ctx)
     victim = ch.fighting
-    if victim is not None and game_utils.number_percent() > 86 and kbk.is_worn(obj):
-        kbk.command(ch, "whisper", "Feel your battered body falter under the fiery touch of Lord Ormthrak!")
+    if victim is not None and game_utils.number_percent() > 86 and _kbk().is_worn(obj):
+        _kbk().command(ch, "whisper", "Feel your battered body falter under the fiery touch of Lord Ormthrak!")
         handler_magic.obj_cast_spell("unholy fire", ch.level + 6, ch, victim, obj)
 
 
 def _channel(ch: Living, level: int, damroll: int) -> None:
     """Zornath's power, at its level: KBK's two affects of "omnipotent wrath"."""
-    for aftype, location, modifier in ((kbk.AFT_POWER, merc.APPLY_NONE, 0), (kbk.AFT_INVIS, merc.APPLY_DAMROLL, damroll)):
-        kbk.affect(
+    for aftype, location, modifier in ((_kbk().AFT_POWER, merc.APPLY_NONE, 0), (_kbk().AFT_INVIS, merc.APPLY_DAMROLL, damroll)):
+        _kbk().affect(
             ch, "omnipotent wrath", level=level, duration=1, aftype=aftype, name="omnipotent wrath",
             shown="channeling Zornath's might", location=location, modifier=modifier,
         )
@@ -214,7 +220,7 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
     ch, obj = _who(ctx)
     victim = ch.fighting
     chance = game_utils.number_percent()
-    if not kbk.is_worn(obj) or victim is None:
+    if not _kbk().is_worn(obj) or victim is None:
         return
     if not ch.is_affected("omnipotent wrath"):
         act("$n's body begins shimmering softly as Zornath's power channels through $m.", ch, None, victim, merc.TO_NOTVICT)
@@ -222,12 +228,12 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
         act("Your body begins shimmering softly as Zornath's power channels through it.", ch, None, victim, merc.TO_CHAR)
         _channel(ch, 1, 4)
         return
-    counter = cast("AFFECT_DATA", kbk.find_affect(ch, "omnipotent wrath")).level  # AFFECT_DATA: is_affected above
+    counter = cast("AFFECT_DATA", _kbk().find_affect(ch, "omnipotent wrath")).level  # AFFECT_DATA: is_affected above
     if counter >= 4:
         act("A bolt of energy explodes from within $n towards $N!", ch, None, victim, merc.TO_NOTVICT)
         act("A bolt of energy explodes from within $n towards you!", ch, None, victim, merc.TO_VICT)
         act("A bolt of energy explodes towards $N from within you!", ch, None, victim, merc.TO_CHAR)
-        kbk.damage_new(ch, victim, 60, merc.DAM_SLASH, "crackling bolt", 100 + counter * 15)
+        _kbk().damage_new(ch, victim, 60, merc.DAM_SLASH, "crackling bolt", 100 + counter * 15)
     if counter >= 7:
         act("Zornath's energy heals $n!", ch, None, victim, merc.TO_NOTVICT)
         act("Zornath's energy heals $n!", ch, None, victim, merc.TO_VICT)
@@ -240,15 +246,15 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
         act("$n is lifted into the air, arms towards the sky.", ch, None, victim, merc.TO_NOTVICT)
         act("$n is lifted into the air, arms towards the sky.", ch, None, victim, merc.TO_VICT)
         act("You are lifted into the air, your arms spread towards the sky.", ch, None, victim, merc.TO_CHAR)
-        kbk.command(ch, "yell", "Zornath! Grant me your divine assistance to crush he who would oppose you!")
-        kbk.command(ch, "zecho", "The sky darkens as countless lightning bolts of immense strength begin to plummet to the earth!")
+        _kbk().command(ch, "yell", "Zornath! Grant me your divine assistance to crush he who would oppose you!")
+        _kbk().command(ch, "zecho", "The sky darkens as countless lightning bolts of immense strength begin to plummet to the earth!")
         act("Zornath's lightning bolts obliterate $N completely!", ch, None, victim, merc.TO_NOTVICT)
         act("You feel an immense pain and a charge of electricity, and everything goes black.", ch, None, victim, merc.TO_VICT)
         act("Zornath's lightning bolts obliterate $N completely!", ch, None, victim, merc.TO_CHAR)
         if not victim.is_npc():
-            kbk.kill(ch, victim)
+            _kbk().kill(ch, victim)
         else:
-            kbk.damage_new(ch, victim, game_utils.number_range(100, 150), merc.DAM_SLASH, "wrath of Zornath", 1500)
+            _kbk().damage_new(ch, victim, game_utils.number_range(100, 150), merc.DAM_SLASH, "wrath of Zornath", 1500)
         ch.affect_strip("omnipotent wrath")
         return
     if chance <= 100 - counter * 5:
@@ -271,7 +277,7 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
     act("The energy stored within $n unleashes itself suddenly and rips through $N!", ch, None, victim, merc.TO_NOTVICT)
     act("The energy stored within $n unleashes itself suddenly and rips through you!", ch, None, victim, merc.TO_VICT)
     act("The energy stored within you unleashes itself suddenly and rips through $N!", ch, None, victim, merc.TO_CHAR)
-    kbk.damage_new(ch, victim, 100, merc.DAM_SLASH, "omnipotent wrath", counter * 40)
+    _kbk().damage_new(ch, victim, 100, merc.DAM_SLASH, "omnipotent wrath", counter * 40)
     ch.affect_strip("omnipotent wrath")
 
 
@@ -280,7 +286,7 @@ def fight_prog_tattoo_tracerah(ctx: Ctx) -> None:
     """KBK iprog.c 4025-4060."""
     ch, obj = _who(ctx)
     victim = ch.fighting
-    if not kbk.is_worn(obj) or victim is None:
+    if not _kbk().is_worn(obj) or victim is None:
         return
     if game_utils.number_percent() > 96:
         if victim.is_affected("confuse"):
@@ -288,8 +294,8 @@ def fight_prog_tattoo_tracerah(ctx: Ctx) -> None:
         act("Your heart races and you begin to panic as an intense feeling of delirium overcomes you!", ch, None, victim, merc.TO_VICT)
         act("An expression of panic overcomes $N.", ch, None, victim, merc.TO_NOTVICT)
         act("An expression of panic overcomes $N.", ch, None, victim, merc.TO_CHAR)
-        kbk.affect(
-            victim, "confuse", aftype=kbk.AFT_MALADY, level=ch.level, duration=12, bitvector=kbk.LOOKING_GLASS,
+        _kbk().affect(
+            victim, "confuse", aftype=_kbk().AFT_MALADY, level=ch.level, duration=12, bitvector=_kbk().LOOKING_GLASS,
             name="delirium",
         )
         if not victim.is_affected("deafen"):

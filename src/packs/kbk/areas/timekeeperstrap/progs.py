@@ -3,10 +3,16 @@ hidden switch, and an archway that leads by the hour."""
 
 from __future__ import annotations
 
+from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from packs.kbk.lib import progs_helpers as kbk
 from rom24 import api, handler_game, merc
+
+
+def _kbk() -> ModuleType:
+    """KBK's prog helpers (lib/progs_helpers.py), as loaded now."""
+    return api.pack_module("kbk/lib/progs_helpers.py")
+
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -62,13 +68,13 @@ def rprog_entry_secret_switch(ctx: Ctx) -> None:
         return
     if 31046 not in api.instance.instances_by_room:
         return
-    pexit = kbk.room(31046).exit[merc.DIR_DOWN]
+    pexit = _kbk().room(31046).exit[merc.DIR_DOWN]
     if pexit is None:
         return
     if pexit.exit_info & (CLOSED | LOCKED):
         pexit.exit_info &= ~(CLOSED | LOCKED)
         if 31047 in api.instance.instances_by_room:
-            up = kbk.room(31047).exit[merc.DIR_UP]
+            up = _kbk().room(31047).exit[merc.DIR_UP]
             if up is not None:
                 up.exit_info &= ~(CLOSED | LOCKED)
         ch.send(
@@ -106,5 +112,5 @@ def rprog_entry_threshold_route(ctx: Ctx) -> None:
     dest, era = next(((dest, era) for last, dest, era in ERAS if hour <= last), ERAS[-1][1:])
     if dest not in api.instance.instances_by_room:
         return
-    pexit.to_room_vnum, pexit.to_room = dest, kbk.room(dest).instance_id
+    pexit.to_room_vnum, pexit.to_room = dest, _kbk().room(dest).instance_id
     ch.send("The sundial's shadow settles, and the archway north opens onto %s.\n" % era)

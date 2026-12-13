@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from packs.kbk.lib import progs_helpers as kbk
 from rom24 import api, game_utils, handler_game, handler_magic, merc
+
+
+def _kbk() -> ModuleType:
+    """KBK's prog helpers (lib/progs_helpers.py), as loaded now."""
+    return api.pack_module("kbk/lib/progs_helpers.py")
+
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -25,13 +31,13 @@ def is_cabal_leader(ch: Living) -> bool:
 def fight_prog_golden_weapon(ctx: Ctx) -> None:
     """KBK iprog.c 543-568."""
     ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
-    if kbk.is_worn(obj) and game_utils.number_percent() < 8:
+    if _kbk().is_worn(obj) and game_utils.number_percent() < 8:
         handler_game.act("$n's weapon glows brilliant gold.", ch, obj, None, merc.TO_ROOM)
         handler_game.act("Your body warms as your weapon heals you!", ch, obj, None, merc.TO_CHAR)
         ch.hit = min(ch.hit + 75, ch.max_hit)
         return
     victim = ch.fighting
-    if not ch.is_npc() and is_cabal_leader(ch) and kbk.wields(ch, obj) and game_utils.number_percent() < 4:
+    if not ch.is_npc() and is_cabal_leader(ch) and _kbk().wields(ch, obj) and game_utils.number_percent() < 4:
         handler_game.act("$n's eyes blaze with the divine power granted to $m!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n's eyes blaze with the divine power granted to $m!", ch, None, victim, merc.TO_VICT)
         handler_game.act(

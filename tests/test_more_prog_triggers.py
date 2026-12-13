@@ -125,7 +125,7 @@ def test_a_location_the_engine_does_not_know(ch, monkeypatch, caplog):
         ch.affect_add(paf)
     assert "unknown location 99" in caplog.text
     caplog.clear()
-    monkeypatch.setattr(hooks, "location_kept", lambda ch, location, modifier: location == 99)
+    monkeypatch.setattr(hooks, "affect_location", lambda ch, location, modifier: location == 99)
     with caplog.at_level(logging.ERROR):
         ch.affect_strip("armor")
     assert "unknown location" not in caplog.text

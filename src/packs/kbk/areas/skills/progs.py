@@ -4,10 +4,16 @@ and weapon of the spells that make them."""
 
 from __future__ import annotations
 
+from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from packs.kbk.lib import progs_helpers as kbk
 from rom24 import api, fight, game_utils, handler_game, instance, merc, nanny, state_checks
+
+
+def _kbk() -> ModuleType:
+    """KBK's prog helpers (lib/progs_helpers.py), as loaded now."""
+    return api.pack_module("kbk/lib/progs_helpers.py")
+
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -93,7 +99,7 @@ def remove_prog_quest_reward_warrior_plate(ctx: Ctx) -> None:
 def remove_prog_quest_reward_warrior_gauntlets(ctx: Ctx) -> None:
     """KBK iprog.c 3499-3511."""
     ch, obj = _who(ctx)
-    af = kbk.find_affect(ch, "spiderhands")
+    af = _kbk().find_affect(ch, "spiderhands")
     if af is not None and getattr(af, "name", None) == "weaponmeld":
         act("As you remove $p, your weapon is freed from their clasp.", ch, obj, None, merc.TO_CHAR)
         act("$n's weapon is freed from $p's clasp as $e removes them.", ch, obj, None, merc.TO_ROOM)
@@ -104,13 +110,13 @@ def remove_prog_quest_reward_warrior_gauntlets(ctx: Ctx) -> None:
 def pulse_prog_quest_reward_warrior_plate(ctx: Ctx) -> None:
     """KBK iprog.c 3649-3671: at a tick, it may fill its wearer with zeal."""
     ch, obj = ctx.actor, cast("Items", ctx.obj)
-    if ch is None or ch.is_npc() or not kbk.is_worn(obj) or ctx.arg != "tick":
+    if ch is None or ch.is_npc() or not _kbk().is_worn(obj) or ctx.arg != "tick":
         return
     if not ch.is_affected("valiant wrath") and game_utils.number_percent() < 30:
         act("$p glows a deep red and you are suddenly filled with fervor and zeal!", ch, obj, None, merc.TO_CHAR)
         act("$n's $p glows a deep red.", ch, obj, None, merc.TO_ROOM)
-        kbk.affect(
-            ch, "valiant wrath", aftype=kbk.AFT_POWER, duration=3, location=merc.APPLY_DAMROLL, modifier=10,
+        _kbk().affect(
+            ch, "valiant wrath", aftype=_kbk().AFT_POWER, duration=3, location=merc.APPLY_DAMROLL, modifier=10,
             shown="raises damroll by 10 and modifies your strikes to deal Sound-elemental damage", level=ch.level,
         )
 
@@ -119,13 +125,13 @@ def pulse_prog_quest_reward_warrior_plate(ctx: Ctx) -> None:
 def pulse_prog_quest_reward_warrior_gauntlets(ctx: Ctx) -> None:
     """KBK iprog.c 3673-3693: at a tick, the weapon may meld to the hand."""
     ch, obj = ctx.actor, cast("Items", ctx.obj)
-    if ch is None or ch.is_npc() or not kbk.is_worn(obj) or ctx.arg != "tick":
+    if ch is None or ch.is_npc() or not _kbk().is_worn(obj) or ctx.arg != "tick":
         return
     if not ch.is_affected("spiderhands") and game_utils.number_percent() < 30:
         act("You feel a burning sensation as $p melds with your gauntlets.", ch, obj, None, merc.TO_CHAR)
         act("$n's weapon melds with $s gauntlets!", ch, obj, None, merc.TO_ROOM)
-        kbk.affect(
-            ch, "spiderhands", aftype=kbk.AFT_POWER, name="weaponmeld", duration=game_utils.number_range(1, 2),
+        _kbk().affect(
+            ch, "spiderhands", aftype=_kbk().AFT_POWER, name="weaponmeld", duration=game_utils.number_range(1, 2),
             shown="grants immunity to disarm attempts",
         )
 
@@ -162,7 +168,7 @@ def speech_prog_quest_reward_warrior_weapon(ctx: Ctx) -> None:
     ch, obj = _who(ctx)
     for word, condition, weapon, short, name, description, weight, form in VICTORY:
         call = "ictory to the %s!" % word
-        if ("V" + call not in ctx.arg and "v" + call not in ctx.arg) or not kbk.is_worn(obj) or obj.condition == condition:
+        if ("V" + call not in ctx.arg and "v" + call not in ctx.arg) or not _kbk().is_worn(obj) or obj.condition == condition:
             continue
         act("$p glows and is encompassed in a bright light.", ch, obj, None, merc.TO_CHAR)
         act("$n's $p glows and is encompassed in a bright light.", ch, obj, None, merc.TO_ROOM)
@@ -203,7 +209,7 @@ def phylactery(vnum: int) -> Callable[[Invoke], Invoke]:
             if ch.race.name != "lich":
                 ch.send(ESCAPES)
                 return
-            if not kbk.is_worn(obj):
+            if not _kbk().is_worn(obj):
                 ch.send(HOLD_IT)
                 return
             if power(ch, obj, ctx.arg) is False:
@@ -241,13 +247,13 @@ def invoke_prog_black_sapphire(ch: Living, obj: Items, argument: str) -> None:
     """KBK iprog.c 2052-2101: a curse on all others in the area."""
     _raise(ch, obj)
     for other in _same_area(ch):
-        if other.is_immortal() or kbk.is_ghost(other) or other.is_affected(api.AffectFlag.CURSE):
+        if other.is_immortal() or _kbk().is_ghost(other) or other.is_affected(api.AffectFlag.CURSE):
             continue
         act("You feel your stomach twist suddenly as dark magic washes over you.", other, None, None, merc.TO_CHAR)
         act("You feel unclean.", other, None, None, merc.TO_CHAR)
         act("$n looks uncomfortable.", other, None, None, merc.TO_ROOM)
         for location, modifier in ((merc.APPLY_SAVING_SPELL, int(ch.level / 8.5)), (merc.APPLY_HITROLL, int((ch.level / 8.5) * -1))):
-            kbk.affect(
+            _kbk().affect(
                 other, "curse", level=ch.level, duration=ch.level // 5, bitvector=api.AffectFlag.CURSE,
                 location=location, modifier=modifier,
             )
@@ -258,12 +264,12 @@ def invoke_prog_black_opal(ch: Living, obj: Items, argument: str) -> None:
     """KBK iprog.c 2103-2147: plague on all others in the area."""
     _raise(ch, obj)
     for other in _same_area(ch):
-        if other.is_immortal() or kbk.is_ghost(other) or other.is_affected(api.AffectFlag.PLAGUE):
+        if other.is_immortal() or _kbk().is_ghost(other) or other.is_affected(api.AffectFlag.PLAGUE):
             continue
         act("You feel your stomach twist suddenly as dark magic washes over you.", other, None, None, merc.TO_CHAR)
         act("You scream in agony as plague sores erupt from your skin.", other, None, None, merc.TO_CHAR)
         act("$n screams in agony as plague sores erupt from $s skin.", other, None, None, merc.TO_ROOM)
-        kbk.affect(
+        _kbk().affect(
             other, "plague", level=ch.level - 15, duration=ch.level // 5, bitvector=api.AffectFlag.PLAGUE,
             location=merc.APPLY_STR, modifier=ch.level // 10,
         )
@@ -281,7 +287,7 @@ def invoke_prog_soapstone(ch: Living, obj: Items, argument: str) -> bool | None:
         act("You feel yourself slow down.", ch, None, victim, merc.TO_VICT)
         act("$N is moving more slowly.", ch, None, victim, merc.TO_CHAR)
         act("$N is moving more slowly.", ch, None, victim, merc.TO_NOTVICT)
-        kbk.affect(
+        _kbk().affect(
             victim, "slow", level=ch.level - 15, duration=ch.level // 5, bitvector=api.AffectFlag.SLOW,
             location=merc.APPLY_DEX, modifier=ch.level // 10,
         )
@@ -291,7 +297,7 @@ def invoke_prog_soapstone(ch: Living, obj: Items, argument: str) -> bool | None:
         act("You feel more frail.", ch, None, victim, merc.TO_VICT)
         act("$N seems more frail.", ch, None, victim, merc.TO_CHAR)
         act("$N seems more frail.", ch, None, victim, merc.TO_NOTVICT)
-        kbk.affect(victim, "soften", level=ch.level - 15, duration=ch.level // 5)
+        _kbk().affect(victim, "soften", level=ch.level - 15, duration=ch.level // 5)
     else:
         ch.send("They are already frail.\n")
     return None
@@ -312,7 +318,7 @@ def invoke_prog_bloodstone(ch: Living, obj: Items, argument: str) -> bool | None
         act("You feel your body begin to decompose!", ch, None, victim, merc.TO_VICT)
         act("$N's body begins decomposing before him!", ch, None, victim, merc.TO_CHAR)
         act("$N's body begins decomposing before him!", ch, None, victim, merc.TO_NOTVICT)
-        kbk.affect(victim, "rot", level=ch.level - 15, duration=int(ch.level / 3.5))
+        _kbk().affect(victim, "rot", level=ch.level - 15, duration=int(ch.level / 3.5))
     else:
         ch.send("They are already rotting away.\n")
     _spend(ch, obj)
@@ -337,8 +343,8 @@ def invoke_prog_black_pearl(ch: Living, obj: Items, argument: str) -> None:
     """KBK iprog.c 2254-2284."""
     _raise(ch, obj)
     ch.send("Your heart fills with darkness.\n")
-    kbk.affect(
-        ch, "darkheart", where=merc.TO_IMMUNE, aftype=kbk.AFT_POWER, level=ch.level, duration=ch.level,
+    _kbk().affect(
+        ch, "darkheart", where=merc.TO_IMMUNE, aftype=_kbk().AFT_POWER, level=ch.level, duration=ch.level,
         bitvector=api.ImmFlag.HOLY,
     )
 
@@ -350,8 +356,8 @@ def invoke_prog_diamond(ch: Living, obj: Items, argument: str) -> None:
     ch.send("Your rotting flesh hardens into stone.\n")
     act("$n's rotting flesh hardens into stone.", ch, None, None, merc.TO_ROOM)
     if not ch.is_affected("stone skin"):
-        kbk.affect(
-            ch, "stone skin", aftype=kbk.AFT_POWER, level=ch.level, duration=-1, location=merc.APPLY_AC, modifier=-40
+        _kbk().affect(
+            ch, "stone skin", aftype=_kbk().AFT_POWER, level=ch.level, duration=-1, location=merc.APPLY_AC, modifier=-40
         )
     else:
         ch.send("Your skin is already hardened.\n")
@@ -363,8 +369,8 @@ def invoke_prog_pale_jade(ch: Living, obj: Items, argument: str) -> None:
     _raise(ch, obj)
     ch.send("You feel aligned with darkness.\n")
     if not ch.is_affected(api.AffectFlag.PROTECT_GOOD):
-        kbk.affect(
-            ch, "protection good", aftype=kbk.AFT_POWER, level=ch.level, duration=ch.level,
+        _kbk().affect(
+            ch, "protection good", aftype=_kbk().AFT_POWER, level=ch.level, duration=ch.level,
             location=merc.APPLY_SAVING_SPELL, modifier=-10, bitvector=api.AffectFlag.PROTECT_GOOD,
         )
     else:
@@ -380,8 +386,8 @@ def invoke_prog_fire_opal(ch: Living, obj: Items, argument: str) -> bool | None:
         return False
     ch.send("Your bones and rotting flesh rearrange themselves, granting you increased vitality.\n")
     act("$n grins as $s bones and rotting flesh rearrange themselves in a gruesome manner.", ch, None, None, merc.TO_ROOM)
-    kbk.affect(
-        ch, "transform", aftype=kbk.AFT_POWER, level=ch.level, duration=ch.level, location=merc.APPLY_HIT,
+    _kbk().affect(
+        ch, "transform", aftype=_kbk().AFT_POWER, level=ch.level, duration=ch.level, location=merc.APPLY_HIT,
         modifier=game_utils.number_range(850, 950),
     )
     return None
@@ -421,9 +427,9 @@ def invoke_prog_violet_garnet(ch: Living, obj: Items, argument: str) -> None:
                 continue
             act(to_char, gch, None, None, merc.TO_CHAR)
             act(to_room, gch, None, None, merc.TO_ROOM)
-            kbk.affect(
-                gch, sn, aftype=kbk.AFT_POWER, level=gch.level, duration=gch.level // 3,
-                location=kbk.APPLY_DAM_MOD, modifier=-3,
+            _kbk().affect(
+                gch, sn, aftype=_kbk().AFT_POWER, level=gch.level, duration=gch.level // 3,
+                location=_kbk().APPLY_DAM_MOD, modifier=-3,
             )
 
 
@@ -443,8 +449,8 @@ def invoke_prog_spherical_malachite(ch: Living, obj: Items, argument: str) -> bo
     if _guard(ch, "anti-magic shell", "You are already armored in an anti-magic shell.\n"):
         return False
     ch.send("You feel immune to the effects of magic.\n")
-    kbk.affect(
-        ch, "anti-magic shell", where=merc.TO_IMMUNE, aftype=kbk.AFT_POWER, level=ch.level,
+    _kbk().affect(
+        ch, "anti-magic shell", where=merc.TO_IMMUNE, aftype=_kbk().AFT_POWER, level=ch.level,
         duration=ch.level // 2, bitvector=api.ImmFlag.MAGIC,
     )
     return None
@@ -458,8 +464,8 @@ def invoke_prog_sunstone(ch: Living, obj: Items, argument: str) -> bool | None:
         return False
     ch.send("You build a natural resistance to all that is holy.\n")
     for bit in (api.ImmFlag.HOLY, api.ImmFlag.LIGHT):
-        kbk.affect(
-            ch, "dark essence", where=merc.TO_RESIST, aftype=kbk.AFT_POWER, level=ch.level,
+        _kbk().affect(
+            ch, "dark essence", where=merc.TO_RESIST, aftype=_kbk().AFT_POWER, level=ch.level,
             duration=ch.level // 2, bitvector=bit,
         )
     return None
@@ -478,8 +484,8 @@ def _resist(vnum: int, bit: api.ImmFlag, sn: str, already: str, told: str, durat
             ch.send(already)
             return False
         ch.send(told)
-        kbk.affect(
-            ch, sn, where=merc.TO_RESIST, aftype=kbk.AFT_POWER, level=ch.level, duration=duration(ch.level), bitvector=bit
+        _kbk().affect(
+            ch, sn, where=merc.TO_RESIST, aftype=_kbk().AFT_POWER, level=ch.level, duration=duration(ch.level), bitvector=bit
         )
         return None
 
@@ -517,8 +523,8 @@ def invoke_prog_star_diopside(ch: Living, obj: Items, argument: str) -> None:
         ch.send("You build a natural resistance to positive and negative energy.\n")
     for has, sn, bit in ((holy, "resist positive", api.ImmFlag.HOLY), (negative, "resist negative", api.ImmFlag.NEGATIVE)):
         if not has:
-            kbk.affect(
-                ch, sn, where=merc.TO_RESIST, aftype=kbk.AFT_POWER, level=ch.level, duration=ch.level // 2, bitvector=bit
+            _kbk().affect(
+                ch, sn, where=merc.TO_RESIST, aftype=_kbk().AFT_POWER, level=ch.level, duration=ch.level // 2, bitvector=bit
             )
 
 
@@ -532,7 +538,7 @@ def invoke_prog_rounded_jade(ch: Living, obj: Items, argument: str) -> bool | No
     if not ch.is_affected("wraithform"):
         act("You become briefly insubstantial as you pull yourself into the Prime Negative Plane.", ch, None, None, merc.TO_CHAR)
         act("$n becomes briefly insubstantial as $e pulls $mself into the Prime Negative Plane.", ch, None, None, merc.TO_ROOM)
-        kbk.affect(ch, "wraithform", aftype=kbk.AFT_POWER, level=ch.level, duration=ch.level // 2)
+        _kbk().affect(ch, "wraithform", aftype=_kbk().AFT_POWER, level=ch.level, duration=ch.level // 2)
     else:
         ch.send("You are already in the Prime Negative Plane.\n")
     return None
@@ -546,7 +552,7 @@ def invoke_prog_granite(ch: Living, obj: Items, argument: str) -> bool | None:
         return False
     ch.send("Your bones and rotting flesh harden into pure stone.\n")
     act("$n's bones and rotting flesh harden into pure stone.", ch, None, None, merc.TO_ROOM)
-    kbk.affect(ch, "body of stone", aftype=kbk.AFT_POWER, level=ch.level, duration=ch.level)
+    _kbk().affect(ch, "body of stone", aftype=_kbk().AFT_POWER, level=ch.level, duration=ch.level)
     return None
 
 
@@ -568,8 +574,8 @@ def invoke_prog_milky_quartz(ch: Living, obj: Items, argument: str) -> bool | No
         return False
     act("$p glows in your hand and you find yourself moving silently.", ch, obj, None, merc.TO_CHAR)
     act("$n's $p glows in $s hand.", ch, obj, None, merc.TO_ROOM)
-    kbk.affect(
-        ch, "sneak", aftype=kbk.AFT_POWER, level=ch.level, duration=ch.level * 3, bitvector=api.AffectFlag.SNEAK
+    _kbk().affect(
+        ch, "sneak", aftype=_kbk().AFT_POWER, level=ch.level, duration=ch.level * 3, bitvector=api.AffectFlag.SNEAK
     )
     return None
 
@@ -582,9 +588,9 @@ def invoke_prog_tauroidal_beryl(ch: Living, obj: Items, argument: str) -> bool |
         return False
     ch.send("Your body is infused with the strength of the dead.\n")
     act("$n is infused with the strength of the dead.", ch, None, None, merc.TO_ROOM)
-    for location, modifier in ((kbk.APPLY_ENHANCED_MOD, 4), (merc.APPLY_STR, 5)):
-        kbk.affect(
-            ch, "giant strength", aftype=kbk.AFT_POWER, level=ch.level, location=location, modifier=modifier,
+    for location, modifier in ((_kbk().APPLY_ENHANCED_MOD, 4), (merc.APPLY_STR, 5)):
+        _kbk().affect(
+            ch, "giant strength", aftype=_kbk().AFT_POWER, level=ch.level, location=location, modifier=modifier,
             duration=ch.level * 2,
         )
     return None
@@ -597,7 +603,7 @@ def invoke_prog_something_oily(ch: Living, obj: Items, argument: str) -> None:
     ch.send("Your dark magic surrounds you, blocking out all light.\n")
     act("A swirling black mist consumes $n and when it fades, $e is gone!", ch, None, None, merc.TO_ROOM)
     ch.send("As it fades, you find yourself somewhere else!\n")
-    kbk.move(ch, kbk.random_room(ch))
+    _kbk().move(ch, _kbk().random_room(ch))
     ch.do_look("auto")
     act("A swirling black mist blasts into the room and disappears, leaving $n in its wake.", ch, None, None, merc.TO_ROOM)
 
@@ -610,7 +616,7 @@ def _sight(vnum: int, sn: str, already: str, told: str, bit: int) -> None:
         if _guard(ch, sn, already):
             return False
         ch.send(told)
-        kbk.affect(ch, sn, aftype=kbk.AFT_POWER, level=ch.level, duration=ch.level, bitvector=bit)
+        _kbk().affect(ch, sn, aftype=_kbk().AFT_POWER, level=ch.level, duration=ch.level, bitvector=bit)
         return None
 
     sight.__name__ = "invoke_prog_%d" % vnum
@@ -670,7 +676,7 @@ def invoke_prog_faceted_jasper(ch: Living, obj: Items, argument: str) -> bool | 
     for pet in _servants(ch, lambda pet: bool(pet.act & api.ActFlag.UNDEAD) or pet.vnum in (L_GOLEM, G_GOLEM)):
         fight.stop_fighting(pet, True)
         act("$n disappears suddenly.", pet, None, None, merc.TO_ROOM)
-        kbk.move(pet, cast("Room", ch.in_room))
+        _kbk().move(pet, cast("Room", ch.in_room))
         act("$n arrives suddenly, kneeling before $N.", pet, None, ch, merc.TO_ROOM)
         found = True
     if not found:
@@ -704,7 +710,7 @@ def invoke_prog_rainbow_moonstone(ch: Living, obj: Items, argument: str) -> bool
         text = "With a blinding flash, %s is blown away into particles!" % victim.short_descr
         act(text, ch, None, None, merc.TO_CHAR)
         act(text, ch, None, None, merc.TO_ROOM)
-        kbk.kill(ch, victim, cry=False)
+        _kbk().kill(ch, victim, cry=False)
     else:
         act("%s is unaffected by your dark magic." % victim.short_descr, ch, None, None, merc.TO_CHAR)
         act("%s is unaffected by $n's dark magic." % victim.short_descr, ch, None, None, merc.TO_ROOM)
@@ -728,9 +734,9 @@ def invoke_prog_black_diamond(ch: Living, obj: Items, argument: str) -> None:
     for _step in range(level):
         dam_redux = int(dam_redux + previous * 0.8)
         previous = int(previous * 0.8)
-    kbk.affect(
-        ch, "soul channel", aftype=kbk.AFT_POWER, shown="reduces damage taken by %d%%" % dam_redux, level=level + 1,
-        duration=-1, location=kbk.APPLY_DAM_MOD, modifier=-1 * dam_redux,
+    _kbk().affect(
+        ch, "soul channel", aftype=_kbk().AFT_POWER, shown="reduces damage taken by %d%%" % dam_redux, level=level + 1,
+        duration=-1, location=_kbk().APPLY_DAM_MOD, modifier=-1 * dam_redux,
     )
 
 
@@ -741,13 +747,13 @@ def invoke_prog_black_diamond(ch: Living, obj: Items, argument: str) -> None:
 def fight_prog_animate_armor(ctx: Ctx) -> None:
     """KBK mprog.c 526-571: it rescues its master."""
     ch = cast("Npc", ctx.mob)
-    master = kbk.master(ch)
+    master = _kbk().master(ch)
     if master is None:
         return
     if master.in_room is not ch.in_room:
         return
     if game_utils.number_percent() < 50 and not ch.is_affected(api.AffectFlag.BLIND):
-        for rch in kbk.people(cast("Room", ch.in_room)):
+        for rch in _kbk().people(cast("Room", ch.in_room)):
             if rch.fighting is not None and rch.fighting is master:
                 rescue = game_utils.number_range(0, 4)
                 ch.do_say(
@@ -759,14 +765,14 @@ def fight_prog_animate_armor(ctx: Ctx) -> None:
                         "Fool, your quarrel is with me!",
                     )[rescue]
                 )
-                kbk.command(ch, "rescue", master.name)
+                _kbk().command(ch, "rescue", master.name)
                 return
 
 
 def _wound(ch: Npc, victim: Living, name: str, level: int, duration: int = 4) -> None:
     """KBK's bleeding: a critical strike that its master owns."""
-    owner = kbk.master(ch)
-    kbk.affect(
+    owner = _kbk().master(ch)
+    _kbk().affect(
         victim, "critical strike", name=name, level=level, duration=duration, shown="bleeding uncontrollably",
         owner=owner.name if owner is not None else None,
     )
@@ -774,7 +780,7 @@ def _wound(ch: Npc, victim: Living, name: str, level: int, duration: int = 4) ->
 
 def _crush(victim: Living, modifier: int) -> None:
     for location in (merc.APPLY_STR, merc.APPLY_DEX):
-        kbk.affect(victim, "boneshatter", name="boneshatter", location=location, duration=6, modifier=modifier)
+        _kbk().affect(victim, "boneshatter", name="boneshatter", location=location, duration=6, modifier=modifier)
 
 
 def _three(ch: Npc, victim: Living, to_vict: str, to_notvict: str, to_char: str | None = None) -> None:
@@ -800,7 +806,7 @@ def fight_prog_animate_weapon(ctx: Ctx) -> None:
     dr = ch.damroll  # KBK's GET_DAMROLL (merc.h 3278)
 
     def hit(times: int, dam_type: int, noun: str) -> None:
-        kbk.damage_new(ch, victim, game_utils.dice(dr, times), dam_type, noun)
+        _kbk().damage_new(ch, victim, game_utils.dice(dr, times), dam_type, noun)
 
     spin = ("$n begins spinning wildly and soars into you!", "$n begins spinning wildly and soars into $N!")
     arcing = ("$n cleaves you with a wide arcing slash!", "$n cleaves $N with a wide arcing slash!")
@@ -853,7 +859,7 @@ def fight_prog_animate_weapon(ctx: Ctx) -> None:
         if kind_of == 1:
             if game_utils.number_percent() < 30 and not victim.is_affected("hobble"):
                 _three(ch, victim, "$n plunges into your leg, shredding your muscles!", "$n plunges into $N's leg, shredding $S muscles!")
-                kbk.affect(victim, "hobble", name="hobble", duration=6, location=merc.APPLY_DEX, modifier=-10)
+                _kbk().affect(victim, "hobble", name="hobble", duration=6, location=merc.APPLY_DEX, modifier=-10)
         elif kind_of == 2:
             if game_utils.number_percent() < 30 and not victim.is_affected("critical strike"):
                 _three(ch, victim, "$n plunges into your chest, spraying blood!", "$n plunges into $N's chest, spraying blood!")

@@ -4,10 +4,16 @@ the Wizard and the Obsidian Prince."""
 
 from __future__ import annotations
 
+from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from packs.kbk.lib import progs_helpers as kbk
 from rom24 import api, fight, game_utils, handler_game, handler_magic, instance, merc, state_checks
+
+
+def _kbk() -> ModuleType:
+    """KBK's prog helpers (lib/progs_helpers.py), as loaded now."""
+    return api.pack_module("kbk/lib/progs_helpers.py")
+
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -123,7 +129,7 @@ def fight_prog_sword_infinity(ctx: Ctx) -> None:
     """KBK iprog.c 1418-1462. KBK's wrath and dispel magic answer by name."""
     ch, sword, _room_ = _who(ctx)
     victim = ch.fighting
-    if not kbk.is_worn(sword):
+    if not _kbk().is_worn(sword):
         return
     if ch.is_affected("hold person"):
         ch.send("A disdainful voice in your mind whispers 'Paralyse my wielder? I think not.'\n")
@@ -138,7 +144,7 @@ def fight_prog_sword_infinity(ctx: Ctx) -> None:
             act("The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_NOTVICT)
             act("The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_CHAR)
             act("The holy sword Infinity glows a blinding white as it bites into you!", ch, None, victim, merc.TO_VICT)
-            kbk.spell("wrath", 58, ch, victim)
+            _kbk().spell("wrath", 58, ch, victim)
         if infchance < 10:
             act("The holy sword Infinity glows with a blinding light!", ch, None, victim, merc.TO_ALL)
             act("$n looks healthier as $s righteous wrath is strengthened!", ch, None, None, merc.TO_ROOM)
@@ -149,14 +155,14 @@ def fight_prog_sword_infinity(ctx: Ctx) -> None:
             act(text, ch, None, victim, merc.TO_CHAR)
             act(text, ch, None, victim, merc.TO_NOTVICT)
             act("The holy sword Infinity blazes brightly as it lays you open to righteous vengeance!", ch, None, victim, merc.TO_VICT)
-            kbk.spell("dispel magic", 53, ch, victim)
+            _kbk().spell("dispel magic", 53, ch, victim)
 
 
 @api.on_pulse(INFINITY)
 def pulse_prog_sword_infinity(ctx: Ctx) -> None:
     """KBK iprog.c 1499-1506: its wielder's lag passes sooner."""
     ch, sword = ctx.actor, cast("Items", ctx.obj)
-    if ch is None or ch.is_npc() or not kbk.is_worn(sword):
+    if ch is None or ch.is_npc() or not _kbk().is_worn(sword):
         return
     if ch.wait > merc.PULSE_VIOLENCE and game_utils.number_percent() < 50:
         ch.wait = merc.PULSE_VIOLENCE
@@ -166,9 +172,9 @@ def pulse_prog_sword_infinity(ctx: Ctx) -> None:
 def entry_prog_sword_infinity(ctx: Ctx) -> None:
     """KBK iprog.c 1550-1569: it strikes at evil where its wielder arrives."""
     ch, sword, room = _who(ctx)
-    if not kbk.is_worn(sword):
+    if not _kbk().is_worn(sword):
         return
-    for rch in kbk.people(room):
+    for rch in _kbk().people(room):
         if state_checks.IS_EVIL(rch) and game_utils.number_percent() > 60 and not fight.is_safe(ch, rch):
             act("As you see $N, $p calls out to you to strike a blow against evil!", ch, sword, rch, merc.TO_CHAR)
             act("As $n arrives, $p seems to strike out of its own accord against $N!", ch, sword, rch, merc.TO_NOTVICT)
@@ -197,10 +203,10 @@ def _key(here: int, there: int, text: str) -> api.prog_triggers.ProgFunc:
         room = cast("Room", ch.in_room)
         if room.vnum == here:
             act(text, ch, None, None, merc.TO_ALL)
-            for victim in kbk.people(room):
+            for victim in _kbk().people(room):
                 victim.send("You scramble onto the platform, and are sped rapidly to...\n")
                 act("$n scrambles onto the platform.", victim, None, None, merc.TO_ROOM)
-                kbk.move(victim, kbk.room(there))
+                _kbk().move(victim, _kbk().room(there))
                 victim.do_look("auto")
         key.extract()
 
@@ -224,34 +230,34 @@ def _bearer(ctx: Ctx) -> tuple[Living, Items, Living | None]:
 def fight_prog_sword_baalzebub(ctx: Ctx) -> None:
     """KBK iprog.c 1160-1169."""
     ch, obj, victim = _bearer(ctx)
-    if kbk.is_worn(obj) and game_utils.number_percent() < 16 and victim is not None:
+    if _kbk().is_worn(obj) and game_utils.number_percent() < 16 and victim is not None:
         text = "The unholy sword of Baalzebub pulses with dark energy as it siphons the life from $N!"
         act(text, ch, None, victim, merc.TO_NOTVICT)
         act(text, ch, None, victim, merc.TO_CHAR)
         act("The unholy sword of Baalzebub pulses with dark energy as it siphons the life from you!", ch, None, victim, merc.TO_VICT)
-        kbk.spell("vampiric touch", 56, ch, victim)
+        _kbk().spell("vampiric touch", 56, ch, victim)
 
 
 @api.on_fight(obj=28010)
 def fight_prog_sword_belal(ctx: Ctx) -> None:
     """KBK iprog.c 1171-1181."""
     ch, obj, victim = _bearer(ctx)
-    if kbk.is_worn(obj) and game_utils.number_percent() < 11 and victim is not None:
+    if _kbk().is_worn(obj) and game_utils.number_percent() < 11 and victim is not None:
         act("$n plunges $p deep into your side!", ch, obj, victim, merc.TO_VICT)
         act("$n plunges $p deep into $N's side!", ch, obj, victim, merc.TO_NOTVICT)
         act("You plunge $p deep into $N's side!", ch, obj, victim, merc.TO_CHAR)
-        kbk.damage_new(ch, victim, game_utils.number_range(80, 140), merc.DAM_PIERCE, "jab")
+        _kbk().damage_new(ch, victim, game_utils.number_range(80, 140), merc.DAM_PIERCE, "jab")
 
 
 @api.on_fight(obj=28026)
 def fight_prog_sword_prince(ctx: Ctx) -> None:
     """KBK iprog.c 1183-1193."""
     ch, obj, victim = _bearer(ctx)
-    if kbk.is_worn(obj) and game_utils.number_percent() < 9 and victim is not None:
+    if _kbk().is_worn(obj) and game_utils.number_percent() < 9 and victim is not None:
         act("$p glows with a crimson light and engulfs $N in a blaze of hellfire!", ch, obj, victim, merc.TO_NOTVICT)
         act("$p glows with a crimson light and engulfs $N in a blaze of hellfire!", ch, obj, victim, merc.TO_CHAR)
         act("$p glows with a crimson light and engulfs you in a blaze of hellfire!", ch, obj, victim, merc.TO_VICT)
-        kbk.spell("incinerate", 50, ch, victim)
+        _kbk().spell("incinerate", 50, ch, victim)
 
 
 # KBK's name of each weapon class, as the prince's blade takes its form.
@@ -264,22 +270,22 @@ def speech_prog_sword_prince(ctx: Ctx) -> None:
     ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
     if "My vengeance is inexorable" not in ctx.arg and "my vengeance is inexorable" not in ctx.arg:
         return
-    tval = kbk.weapon_class(obj) + 1
-    if tval > len(kbk.WEAPON_CLASSES) - 1:
+    tval = _kbk().weapon_class(obj) + 1
+    if tval > len(_kbk().WEAPON_CLASSES) - 1:
         tval = 0
     tname = PRINCE_FORMS[tval]
     form = "deadly weapon" if tval == 0 else tname
     act("$n's $p seems to twist and contort into a %s!" % form, ch, obj, None, merc.TO_ROOM)
     act("You feel a surge of power as your $p twists and contorts into a %s!" % form, ch, obj, None, merc.TO_CHAR)
     obj.short_descr = "the flaming %s of the Obsidian Prince" % tname
-    obj.value[0] = kbk.WEAPON_CLASSES[tval]
+    obj.value[0] = _kbk().WEAPON_CLASSES[tval]
 
 
 @api.on_fight(obj=28027)
 def fight_prog_crown_prince(ctx: Ctx) -> None:
     """KBK iprog.c 1195-1238."""
     ch, obj, victim = _bearer(ctx)
-    if not (kbk.is_worn(obj) and game_utils.number_percent() < 80 and victim is not None):
+    if not (_kbk().is_worn(obj) and game_utils.number_percent() < 80 and victim is not None):
         return
     infchance = game_utils.number_percent()
     if infchance > 90:
@@ -287,7 +293,7 @@ def fight_prog_crown_prince(ctx: Ctx) -> None:
         act(text, ch, None, victim, merc.TO_ROOM)
         act(text, ch, None, victim, merc.TO_CHAR)
         if not victim.is_affected("hold person") and not handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER):
-            kbk.affect(victim, "hold person", aftype=kbk.AFT_SPELL, level=ch.level)
+            _kbk().affect(victim, "hold person", aftype=_kbk().AFT_SPELL, level=ch.level)
             victim.send("Your muscles stop responding as the terror of the Abyss strikes you!\n")
             act("$n suddenly stiffens up, $s face the only sign of the terrors $e faces.", victim, None, None, merc.TO_ROOM)
     if 60 < infchance < 90:
@@ -308,7 +314,7 @@ def fight_prog_crown_prince(ctx: Ctx) -> None:
 def speech_prog_crown_prince(ctx: Ctx) -> None:
     """KBK iprog.c 1240-1283: with the prince's blade in hand, a word stuns."""
     ch, obj, victim = _bearer(ctx)
-    if not kbk.is_worn(obj):
+    if not _kbk().is_worn(obj):
         return
     if not any(blade is not None and blade.vnum == 28026 for blade in (ch.slots.main_hand, ch.slots.off_hand)):
         return
@@ -330,8 +336,8 @@ def speech_prog_crown_prince(ctx: Ctx) -> None:
     act("$n's wrath crushes you into submission!", ch, None, victim, merc.TO_VICT)
     fight.stop_fighting(victim, True)
     victim.position = merc.POS_SLEEPING
-    kbk.affect(
-        victim, "stun", level=obj.level, aftype=kbk.AFT_MALADY, duration=2, bitvector=api.AffectFlag.SLEEP
+    _kbk().affect(
+        victim, "stun", level=obj.level, aftype=_kbk().AFT_MALADY, duration=2, bitvector=api.AffectFlag.SLEEP
     )
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
 
@@ -340,7 +346,7 @@ def speech_prog_crown_prince(ctx: Ctx) -> None:
 def fight_prog_gloves_fortitude(ctx: Ctx) -> None:
     """KBK iprog.c 1328-1336."""
     ch, obj, _victim = _bearer(ctx)
-    if kbk.is_worn(obj) and game_utils.number_percent() > 90:
+    if _kbk().is_worn(obj) and game_utils.number_percent() > 90:
         act("$n's $p glows a faint violet.", ch, obj, None, merc.TO_ROOM)
         act("Your $p glows a faint violet, and you feel a surge of mental strength!", ch, obj, None, merc.TO_CHAR)
         ch.mana = min(ch.mana + game_utils.number_range(50, 80), ch.max_mana)
@@ -352,7 +358,7 @@ def fight_prog_crystal_talon(ctx: Ctx) -> None:
     ch, obj, victim = _bearer(ctx)
     if victim is None:
         return
-    if kbk.is_worn(obj) and game_utils.number_percent() > 92 and not victim.is_affected("deafen"):
+    if _kbk().is_worn(obj) and game_utils.number_percent() > 92 and not victim.is_affected("deafen"):
         act("A brutally loud blast of sound rumbles from $p!", ch, obj, None, merc.TO_ALL)
         handler_magic.obj_cast_spell("deafen", 58, ch, victim, obj)
 
@@ -361,10 +367,10 @@ def fight_prog_crystal_talon(ctx: Ctx) -> None:
 def fight_prog_belt_fire_demon(ctx: Ctx) -> None:
     """KBK iprog.c 1350-1372: its hellfire sears the foe's side."""
     ch, obj, victim = _bearer(ctx)
-    if not (kbk.is_worn(obj) and game_utils.number_percent() < 6):
+    if not (_kbk().is_worn(obj) and game_utils.number_percent() < 6):
         return
     act("You hear mocking laughter as an inferno roars out of $p!", ch, obj, None, merc.TO_ALL)
-    for vch in kbk.people(cast("Room", ch.in_room)):
+    for vch in _kbk().people(cast("Room", ch.in_room)):
         if vch.in_room is not ch.in_room:
             continue  # the hellfire killed it already
         if not vch.is_same_group(victim) and vch.fighting is not ch:
@@ -382,7 +388,7 @@ def fight_prog_belt_fire_demon(ctx: Ctx) -> None:
 def fight_prog_bracer_diamond(ctx: Ctx) -> None:
     """KBK iprog.c 1374-1385."""
     ch, obj, victim = _bearer(ctx)
-    if kbk.is_worn(obj) and game_utils.number_percent() > 93:
+    if _kbk().is_worn(obj) and game_utils.number_percent() > 93:
         if cast("Room", ch.in_room).sector_type == merc.SECT_INSIDE:
             return
         if victim is not None:
@@ -395,7 +401,7 @@ def fight_prog_bracer_diamond(ctx: Ctx) -> None:
 def fight_prog_devil_shield(ctx: Ctx) -> None:
     """KBK iprog.c 1387-1416: it may devour the foe, or the foe's weapon."""
     ch, obj, victim = _bearer(ctx)
-    if not kbk.is_worn(obj) or victim is None:
+    if not _kbk().is_worn(obj) or victim is None:
         return
     wield = victim.slots.main_hand
     if wield is None:
@@ -406,11 +412,11 @@ def fight_prog_devil_shield(ctx: Ctx) -> None:
         act("As your weapon nears $p, it shifts into a gaping maw, poised to devour you AND your weapon!", ch, obj, victim, merc.TO_VICT)
         act("The mouth of $p shifts into a gaping maw and DEVOURS $n!", victim, obj, ch, merc.TO_ROOM)
         act("The world goes permanently black as the shield closes its maw around you.", victim, None, None, merc.TO_CHAR)
-        kbk.kill(ch, victim)
+        _kbk().kill(ch, victim)
         return
     if wield.extra_flags & api.ExtraFlag.NO_REMOVE and game_utils.number_percent() < 5 and wield.level < 54:
         return
-    if wield.extra_flags & kbk.NO_DISARM and game_utils.number_percent() < 5 and wield.level < 54:
+    if wield.extra_flags & _kbk().NO_DISARM and game_utils.number_percent() < 5 and wield.level < 54:
         return
     if game_utils.number_percent() < 5 and wield.level < 54:
         act("$p shifts into a gaping maw and devours $T!", ch, obj, wield.short_descr, merc.TO_ALL)
@@ -447,9 +453,9 @@ def speech_prog_elthian(ctx: Ctx) -> None:
         "A shimmering white platform suddenly appears, and as you step on it, it speeds you away over the fire below you to..",
         ch, None, None, merc.TO_CHAR,
     )
-    kbk.move(ch, kbk.room(28009))
+    _kbk().move(ch, _kbk().room(28009))
     ch.do_look("auto")
-    for bel in kbk.people(cast("Room", ch.in_room)):
+    for bel in _kbk().people(cast("Room", ch.in_room)):
         if not bel.is_npc() or cast("Npc", bel).vnum != 28004:
             continue
         act(
@@ -465,7 +471,7 @@ def death_prog_obsidian_prince(ctx: Ctx) -> bool:
     mob = cast("Npc", ctx.mob)
     mob.do_say("I cannot be defeated! I will rise again!")
     room = cast("Room", mob.in_room)
-    rec = next((person for person in kbk.people(room) if not person.is_npc()), None)
+    rec = next((person for person in _kbk().people(room) if not person.is_npc()), None)
     if rec is None:
         return False
     act("A cloud of crimson mist descends over the room, and when it disperses, $n is gone!", mob, None, None, merc.TO_ALL)
@@ -478,9 +484,9 @@ def death_prog_obsidian_prince(ctx: Ctx) -> bool:
             rec.put(obj)
     mob.extract(True)
     act("Behind the Throne, you find a shimmering portal that seems the only way out.", rec, None, None, merc.TO_ALL)
-    for looper in kbk.people(cast("Room", rec.in_room)):
+    for looper in _kbk().people(cast("Room", rec.in_room)):
         act("You step through the shimmering portal to find yourself back on your home plane.", looper, None, None, merc.TO_CHAR)
         act("$n passes through the shimmering portal.", looper, None, None, merc.TO_NOTVICT)
-        kbk.move(looper, kbk.room(3005))
+        _kbk().move(looper, _kbk().room(3005))
         looper.do_look("auto")
     return True

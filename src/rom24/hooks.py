@@ -382,14 +382,6 @@ def death_stopped(victim: Living, killer: Living) -> bool:
 
 
 @_point(bool, "first")
-def location_kept(ch: Living, location: int, modifier: int) -> bool:
-    """An affect on ``ch`` changes a location the engine does not know
-    (merc.APPLY_*). True: a pack knows it, and does what it means itself.
-    Stock: nobody does, and the engine logs it as a bug."""
-    return False
-
-
-@_point(bool, "first")
 def may_reset(template: Items) -> bool:
     """A reset is about to make one for a room or a container."""
     return True

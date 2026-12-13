@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 
 # KBK merc.h AFT_*: what kind of affect it is (KBK shows them apart).
 AFT_SPELL, AFT_SKILL, AFT_POWER, AFT_MALADY, AFT_COMMUNE, AFT_INVIS = range(6)
-# KBK merc.h APPLY_* past stock's: the engine keeps them (hooks/progs_apply.py).
+# KBK merc.h APPLY_* past stock's: hooks/combat.py answers the engine for them (affect_location).
 APPLY_REGENERATION, APPLY_DAM_MOD, APPLY_ATTACK_MOD, APPLY_ENHANCED_MOD, APPLY_SIZE = 27, 28, 29, 30, 31
 HIT_NOMULT = 1  # KBK merc.h: damage_new's multiplier that multiplies nothing
 
