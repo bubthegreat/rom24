@@ -57,8 +57,11 @@ def improve_skill(ch: Pc, sn: str, success: bool, multiplier: int) -> bool:
 
 
 @api.hook(api.hooks.joined_duration)
-def joined_duration(old: AFFECT_DATA, new: AFFECT_DATA) -> int:
-    """KBK handler.c affect_join 1746-1768."""
+def joined_duration(old: AFFECT_DATA, new: AFFECT_DATA, holder: Living | Room) -> int:
+    """KBK handler.c affect_join 1746-1768; a room's join is affect_join_room
+    4169-4189, which adds the two, as stock does."""
+    if getattr(holder, "is_room", False):
+        return new.duration + old.duration
     return cast("int", _lib().joined_duration(old, new))
 
 

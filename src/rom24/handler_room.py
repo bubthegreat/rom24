@@ -15,7 +15,6 @@ from rom24 import hooks
 from rom24 import inventory
 from rom24 import type_bypass
 from rom24 import sections
-from rom24 import hooks
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -251,11 +250,11 @@ class Room(
         if not self.affected:
             logger.error("BUG: Affect_remove_room: no affect.")
             return
-        hooks.room_affect_ended(self, paf)
-        self.affect_modify(paf, False)
         if paf not in self.affected:
             logger.error("BUG: Affect_remove_room: cannot find paf.")
             return
+        hooks.room_affect_ended(self, paf)
+        self.affect_modify(paf, False)
         self.affected.remove(paf)
         if not self.affected and self in affected_rooms:
             affected_rooms.remove(self)
@@ -281,11 +280,12 @@ class Room(
 
     def affect_join(self, paf: handler_game.AFFECT_DATA) -> None:
         """Add the affect; one of its type already here adds to it (the mean
-        of the levels, the sum of durations and modifiers) and goes."""
+        of the levels, the durations as hooks.joined_duration says (stock:
+        their sum), the sum of modifiers) and goes."""
         for paf_old in self.affected:
             if paf_old.type == paf.type:
                 paf.level = game_utils.c_div(paf.level + paf_old.level, 2)
-                paf.duration += paf_old.duration
+                paf.duration = hooks.joined_duration(paf_old, paf, self)
                 paf.modifier += paf_old.modifier
                 self.affect_remove(paf_old)
                 break

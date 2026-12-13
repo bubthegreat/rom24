@@ -356,9 +356,10 @@ def improve_skill(ch: Pc, sn: str, success: bool, multiplier: int) -> bool:
 
 
 @_point(int)
-def joined_duration(old: AFFECT_DATA, new: AFFECT_DATA) -> int:
+def joined_duration(old: AFFECT_DATA, new: AFFECT_DATA, holder: Living | Room) -> int:
     """The duration of ``new`` when it joins ``old``, an affect of the same
-    spell (Living.affect_join). Stock handler.c affect_join: the two add."""
+    spell that ``holder`` has (Living.affect_join, Room.affect_join). Stock
+    handler.c affect_join: the two add."""
     return new.duration + old.duration
 
 
