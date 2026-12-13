@@ -77,10 +77,64 @@ def cabal_shudder(name: str) -> None:
             ch.send("You feel a shudder in your Cabal power!\n")
 
 
+CABAL_ITEMS_FILE = "citems.txt"  # KBK merc.h 3466, in the system folder
+
+
+def _cabal_items_path() -> str:
+    import os
+
+    from rom24 import settings
+
+    return os.path.join(settings.SYSTEM_DIR, CABAL_ITEMS_FILE)
+
+
 def save_cabal_items() -> None:
-    """KBK save_cabal_items writes where each cabal item is (citems.txt), so
-    that a reboot keeps it there. Not here yet: the cabals are not ported."""
-    logger.info("KBK's cabal items are not saved: the cabals are not here yet")
+    """KBK act_obj.c save_cabal_items 4065-4081: for each cabal, each copy
+    of its item in the game (object_list: the newest first), a line of the
+    cabal's number and the vnum of the cabal guardian mob that carries it
+    (0: anywhere else); then -1."""
+    from rom24 import atomic_file
+
+    state = api.pack_module("kbk/lib/state.py")
+    lines = []
+    for number in range(1, len(CABALS)):
+        for obj in reversed(list(instance.items.values())):
+            if obj.vnum != CABAL_ITEMS[number]:
+                continue
+            holder = obj.environment
+            guard = holder is not None and holder.is_living and holder.is_npc() and state.cabal_guard(holder)
+            lines.append("%i %li\n" % (number, cast("Npc", holder).vnum if guard else 0))
+    atomic_file.write_text(_cabal_items_path(), "".join(lines) + "-1")
+
+
+def load_cabal_items() -> None:
+    """KBK db.c load_cabal_items 2094-2120, at the boot: each line makes the
+    cabal's item again. KBK hands it to each mob of the line's vnum in turn
+    (0: each guardian of that cabal), so the last one in char_list (the
+    oldest) keeps it. One that no mob takes KBK leaves nowhere: here it is
+    not kept. A file without its -1 ends where it ends."""
+    import os
+
+    from rom24 import object_creator
+
+    path = _cabal_items_path()
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as fp:
+        numbers = [int(word) for word in fp.read().split() if word.lstrip("-").isdigit()]
+    state = api.pack_module("kbk/lib/state.py")
+    walk = list(reversed(list(instance.characters.values())))  # KBK's char_list: the newest first
+    for inum, vnum in zip(numbers[0::2], numbers[1::2], strict=False):
+        if inum == -1:
+            break
+        if not 0 < inum < len(CABAL_ITEMS) or CABAL_ITEMS[inum] not in instance.item_templates:
+            continue
+        if vnum:
+            takers = [mob for mob in walk if mob.is_npc() and cast("Npc", mob).vnum == vnum]
+        else:
+            takers = [mob for mob in walk if mob.is_npc() and cabal(mob) == CABALS[inum] and state.cabal_guard(mob)]
+        if takers:
+            takers[-1].put(object_creator.create_item(instance.item_templates[CABAL_ITEMS[inum]], 0))
 
 
 def spell_aftype(ch: Living) -> int:

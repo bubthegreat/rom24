@@ -1,10 +1,10 @@
 """KBK's progs that more than one area names (KBK iprog.c, mprog.c): the
 guardians of the cabals and their items, a healing object, a paladin.
 
-The cabals are not here yet. A character's cabal is kept (sections.py
-``cabal``), so the guardians know their own; the cabal channel is KBK's
-``cb``, which tells that it does not work yet, and where the cabal items
-are is not saved (lib/progs2_helpers.py save_cabal_items)."""
+A character's cabal is kept (sections.py ``cabal``), so the guardians know
+their own; they speak on the cabal channel ``cb``. Where the cabal items are
+is saved at each move, and the boot puts them back (lib/progs2_helpers.py
+save_cabal_items, load_cabal_items)."""
 
 from __future__ import annotations
 

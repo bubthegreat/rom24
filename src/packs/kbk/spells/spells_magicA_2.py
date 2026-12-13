@@ -364,8 +364,8 @@ def spell_lifebane(ctx: api.SpellCtx) -> None:
     msg_obj="",
 )
 def spell_call_slaves(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 9703-9758. The outlaws' cabal item is not here yet, so
-    their cabal is never down (lib/state.py cabal_down)."""
+    """KBK magic.c 9703-9758. The outlaws' power may be down (lib/state.py
+    cabal_down)."""
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, level = ctx.ch, ctx.level
