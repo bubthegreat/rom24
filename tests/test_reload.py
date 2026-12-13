@@ -320,3 +320,52 @@ def test_a_name_that_is_no_pack_or_area_logs_no_error(booted_world, caplog):
     assert [r for r in caplog.records if r.levelno >= logging.ERROR or r.exc_info] == []
     assert any("zznothing" in r.getMessage() for r in caplog.records)
     imm.extract(True)
+
+
+def test_a_long_load_report_is_paged_not_overflowed(booted_world, monkeypatch, discord):
+    """'reload' alone shows the load report. KBK's runs past stock's 32000
+    characters of output (comm.OUTPUT_CAP), and sent whole it closed the
+    immortal's link with "Buffer overflow. Closing." (tools/exercise.py on
+    kbk). It goes through the pager, as stock's long lists do."""
+    from rom24 import comm, nanny
+    from rom24.miniboa.telnet import TelnetClient
+
+    class _Sock:
+        def __init__(self):
+            self.sent = []
+
+        def fileno(self):
+            return 91
+
+        def send(self, data):
+            self.sent.append(bytes(data))
+            return len(data)
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    report = "".join("  zzpack: thing %05d has no code yet\n" % i for i in range(2000))
+    monkeypatch.setattr(loading.report, "text", lambda: report)
+    imm = make_pc(name="Reloadlong", level=merc.MAX_LEVEL)
+    imm.lines = merc.PAGELEN  # a new player's (make_pc turns paging off)
+    d = TelnetClient(_Sock(), ("127.0.0.1", 4091))
+    comm.init_descriptor(d)
+    d.send_buffer = ""
+    d.character = imm
+    imm.desc = d
+    imm.send = d.send
+    d.set_connected(nanny.con_playing)
+    try:
+        d.command_list.append("reload")
+        d.cmd_ready = True
+        comm.process_input()
+        d.socket_send()
+        out = b"".join(d.sock.sent).decode("cp1252")
+        assert not getattr(d, "overflowed", False)
+        assert d in merc.descriptor_list
+        assert "thing 00000" in out and "[Hit Return to continue]" in out
+        assert "thing 01999" not in out
+    finally:
+        imm.desc = None
+        imm.extract(True)

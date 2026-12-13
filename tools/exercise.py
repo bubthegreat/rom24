@@ -388,7 +388,7 @@ class Game:
             players.append(p)
         for p in players:
             p.settle(0.2)
-            for line in ("scroll 0", "wizinvis", "holylight", "sset self all 100", "restore self", "save"):
+            for line in ("wizinvis", "holylight", "sset self all 100", "restore self", "save"):
                 p.run(line)
             if not re.search(r"Level\s*:?\s*%d|level %d" % (top, top), p.run("score"), re.I):
                 raise PlayError("%s: %s is not level %d:\n%s" % (self.name, p.label, top, p.reply[-1500:]))
