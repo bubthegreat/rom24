@@ -164,15 +164,13 @@ def damroll(ch: Living) -> int:
     return ch.damroll
 
 
+DUAL_WIELD = "dual_wield"  # the place of KBK's second weapon
+
+
 def second_weapon(ch: Living) -> Items | None:
-    """What ``ch`` wields in its second hand (KBK WEAR_DUAL_WIELD). The
-    engine has no such place: the weapon is carried, and the section keeps
-    its id (Char.dual_wield)."""
-    number = cast("int", char(ch).dual_wield)
-    if not number or number not in ch.inventory or number not in instance.items:
-        return None
-    weapon = instance.items[number]
-    return None if weapon.equipped_to else weapon
+    """What ``ch`` wields in its second hand: KBK's WEAR_DUAL_WIELD, the
+    pack's place "dual_wield" (flags/progs2_wear_slots.py)."""
+    return ch.get_eq(DUAL_WIELD)
 
 
 def count_hands(ch: Living) -> int:

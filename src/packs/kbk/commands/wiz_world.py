@@ -222,8 +222,6 @@ def do_qcrumble(ctx: api.CommandCtx) -> None:
         ch.send("You can't find it.\n")
         return
     handler_game.act("$p quietly crumbles into dust.", ch, obj, None, merc.TO_CHAR)
-    if _state().char(victim).dual_wield == obj.instance_id:
-        _state().char(victim).dual_wield = 0
     obj.extract()
 
 
@@ -244,10 +242,7 @@ def do_global_get(ctx: api.CommandCtx) -> None:
         ch.send("Object not found.\n")
         return
     if obj.environment is not None:
-        holder = obj.environment
-        if holder.is_living and _state().char(holder).dual_wield == obj.instance_id:
-            _state().char(holder).dual_wield = 0
-        holder.get(obj)
+        obj.environment.get(obj)
     for item_id in list(obj.inventory):
         content = instance.items[item_id]
         obj.get(content)

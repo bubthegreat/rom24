@@ -52,13 +52,6 @@ def _affect(sn: str, aftype: int, **fields: object) -> handler_game.AFFECT_DATA:
     return paf
 
 
-def _off_hand(ch: Living, weapon: Items) -> None:
-    """``weapon`` leaves ``ch``'s hands: KBK's second weapon is no longer one."""
-    state = _kbk()[0]
-    if state.char(ch).dual_wield == weapon.instance_id:
-        state.char(ch).dual_wield = 0
-
-
 # --- daggers ----------------------------------------------------------------------------
 
 
@@ -470,7 +463,6 @@ def do_decapitate(ctx: api.CommandCtx) -> None:
             handler_game.act("Your grip on $p loosens and you send it flying!", ch, disarmed, None, merc.TO_CHAR)
             handler_game.act("$n's grip on $p loosens and $m sends it flying!", ch, disarmed, None, merc.TO_ROOM)
             ch.get(disarmed)
-            _off_hand(ch, disarmed)
             if disarmed.extra_flags & ExtraFlag.NO_DROP:
                 ch.put(disarmed)
             else:
@@ -541,7 +533,6 @@ def do_weaponbreak(ctx: api.CommandCtx) -> None:
     handler_game.act("$n's mighty blow shatters $p!", ch, wield, victim, merc.TO_NOTVICT)
     handler_game.act("Your mighty blow shatters $p!", ch, wield, victim, merc.TO_CHAR)
     handler_game.act("$n's mighty blow shatters $p!", ch, wield, victim, merc.TO_VICT)
-    _off_hand(victim, wield)
     wield.extract()
     state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
     state.improve(ch, "weaponbreaker", True, 1)
@@ -1026,5 +1017,5 @@ def _justice(ch: Living, victim: Living, weapon: Items) -> None:
     cast("Room", victim.in_room).put(weapon)  # Room: one who is bashed stands somewhere
     second = state.second_weapon(victim)
     if second is not None:
-        state.char(victim).dual_wield = 0
+        victim.raw_unequip(second)
         victim.raw_equip(second, "main_hand")

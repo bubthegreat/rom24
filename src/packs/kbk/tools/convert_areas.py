@@ -183,8 +183,9 @@ _WEAPONS: Sequence[str] = "sword,mace,dagger,axe,spear,flail,whip,polearm,staff,
 _WHERE = {
     "A": merc.TO_AFFECTS, "I": merc.TO_IMMUNE, "R": merc.TO_RESIST, "V": merc.TO_VULN, "O": merc.TO_OBJECT,
 }
-_DUAL_WIELD = 18  # KBK merc.h WEAR_*: the second weapon, then a brand and what is strapped on
-_LAST_APPLY = merc.APPLY_SPELL_AFFECT  # KBK's later ones are its own
+# KBK merc.h WEAR_*: the second weapon, a brand and what is strapped on are the
+# pack's places (flags/progs2_wear_slots.py); stock's 18 floats.
+_PACK_PLACES = {18: "dual_wield", 19: "brand", 20: "strapped"}
 
 
 def _attack_numbers() -> dict[str, int]:
@@ -471,9 +472,6 @@ def _read_object(read: Reader, vnum: int, materials: dict[str, list[int]]) -> _R
                 raise read.error("object %d: bad where %s on an affect" % (vnum, where))
             location, modifier = read.number(), read.number()
             bits = read.number() if where == "O" else read.flag()
-            if location > _LAST_APPLY:
-                held.setdefault("affects", []).insert(0, [location, modifier])
-                continue
             row["affects"].insert(
                 0, {"location": location, "modifier": modifier, "level": 0, "where": _WHERE[where], "bitvector": bits}
             )
@@ -566,9 +564,8 @@ def _read_resets(read: Reader, resets: list[ResetRow]) -> None:
             arg4 = read.number() if letter in "PM" else 0
             if letter in "GE" and arg2 == 0:
                 arg2 = -1  # no limit, for KBK (db.c 2510)
-            if letter == "E" and arg3 >= _DUAL_WIELD:  # no such place here (18 floats): the mob carries it
-                letter, arg3 = "G", 0
-            resets.append(ResetRow(command=cast("Any", letter), arg1=arg1, arg2=arg2, arg3=arg3, arg4=arg4))
+            slot = _PACK_PLACES.get(arg3, "") if letter == "E" else ""
+            resets.append(ResetRow(command=cast("Any", letter), arg1=arg1, arg2=arg2, arg3=arg3, arg4=arg4, slot=slot))
         read.line()
 
 

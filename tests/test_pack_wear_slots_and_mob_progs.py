@@ -181,3 +181,23 @@ def test_the_new_triggers_key_their_progs(monkeypatch):
         ("object give", SWORD), ("give", CITYGUARD), ("pulse", CITYGUARD), ("object pulse", SWORD),
         ("attack", CITYGUARD), ("move", CITYGUARD),
     }
+
+
+def test_a_reset_puts_a_mobs_thing_on_a_packs_place(tail_pack):
+    """An "E" reset may name a pack's place (area_files.ResetRow.slot); its
+    arg3 then is not read. Stock's resets name none."""
+    from rom24 import area_files, db, world_classes
+
+    assert area_files.dump(area_files.ResetRow(command="E", arg1=SWORD, arg2=-1, arg3=0)) == {
+        "command": "E", "arg1": SWORD, "arg2": -1, "arg3": 0,
+    }
+    mob = spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_TEMPLE))
+    for slot in list(mob.equipped):
+        if mob.equipped[slot]:
+            mob.unequip(slot, silent=True)
+    mob.equipped["tail"] = None  # its template was made before the test's pack; a booted pack's template has it
+    reset = world_classes.Reset(command="E", arg1=SWORD, arg2=-1, arg3=0, slot="tail")
+    db.g_e_reset(reset, True, 1, mob)
+    worn = mob.get_eq("tail")
+    assert worn is not None and worn.vnum == SWORD and mob.get_eq("light") is None
+    mob.extract(True)

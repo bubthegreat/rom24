@@ -28,7 +28,6 @@ from rom24 import (
     state_checks,
 )
 from rom24.flags import AffectFlag, CommFlag, ContainerFlag, ExitFlag, ExtraFlag, PlrFlag, RoomFlag
-from rom24.merc import affect_loc_name
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
@@ -74,6 +73,7 @@ WHERE = {
     "right_wrist": "<worn around wrist> ",
     "main_hand": "<wielded>           ",
     "held": "<held>              ",
+    "dual_wield": "<dual wielded>      ",  # WEAR_DUAL_WIELD 18 (flags/progs2_wear_slots.py)
     "brand": "<branded>           ",  # WEAR_BRAND 19 (flags/progs2_wear_slots.py)
     "strapped": "<strapped on back>  ",  # WEAR_STRAPPED 20
     "float": "<floating nearby>   ",
@@ -85,6 +85,12 @@ SECTORS = (
 )
 
 DIRECTIONS = {"n": 0, "north": 0, "e": 1, "east": 1, "s": 2, "south": 2, "w": 3, "west": 3, "u": 4, "up": 4, "d": 5, "down": 5}
+
+
+def _loc_name(location: int) -> str:
+    """KBK handler.c affect_loc_name 3215-3223: its own names (tables.c
+    apply_locations), those of KBK's own locations too."""
+    return cast("str", api.pack_module("kbk/lib/state.py").APPLY_NAMES.get(location, "(unknown)"))
 
 
 def _kbk(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (sections.py)
@@ -1144,12 +1150,12 @@ def do_lore(ctx: api.CommandCtx) -> None:
     if not item.enchanted:
         for paf in instance.item_templates[item.vnum].affected:
             if paf.location != merc.APPLY_NONE and paf.modifier != 0:
-                ch.send("Affects %s by %d.\n" % (affect_loc_name(paf.location), paf.modifier))
+                ch.send("Affects %s by %d.\n" % (_loc_name(paf.location), paf.modifier))
                 if paf.bitvector:
                     ch.send(handler_game.bit_line(paf, weapon_case=False))
     for paf in item.affected:
         if paf.location != merc.APPLY_NONE and paf.modifier != 0:
-            ch.send("Affects %s by %d" % (affect_loc_name(paf.location), paf.modifier))
+            ch.send("Affects %s by %d" % (_loc_name(paf.location), paf.modifier))
             ch.send(", %d hours.\n" % paf.duration if paf.duration > -1 else ".\n")
             if paf.bitvector:
                 ch.send(handler_game.bit_line(paf, weapon_case=True))

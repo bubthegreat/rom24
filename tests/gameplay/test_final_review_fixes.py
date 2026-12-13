@@ -13,12 +13,11 @@ only; ITEM_TAKE and ITEM_NO_SAC are wear flags).
 import json
 import logging
 import os
-from types import SimpleNamespace
 
 import pytest
 
 from helpers import _room, make_pc, pin_range, run, spawn_item, spawn_mob
-from rom24 import const, db, effects, handler_pc, instance, merc, settings, update
+from rom24 import const, db, effects, handler_pc, instance, merc, settings, update, world_classes
 from rom24.flags import ExtraFlag, FurnitureFlag, WearFlag
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
@@ -231,7 +230,7 @@ def test_disenchant_clears_extra_flags_but_keeps_take_and_no_sac(
 def test_an_e_reset_into_a_worn_slot_logs_a_warning(booted_world, caplog, discord):
     """Two-handed weapon plus shield mobs hit this on every reset (Wave 2)."""
     mob = spawn_mob(3062, _room(3001))
-    reset = SimpleNamespace(command="E", arg1=VEST, arg2=-1, arg3=merc.WEAR_BODY, arg4=0)
+    reset = world_classes.Reset(command="E", arg1=VEST, arg2=-1, arg3=merc.WEAR_BODY, arg4=0)
     try:
         with caplog.at_level(logging.DEBUG, logger="rom24.db"):
             db.g_e_reset(reset, True, 0, mob)

@@ -72,13 +72,6 @@
   ]
  },
  {
-  "packs": {
-   "kbk": {
-    "affects": [
-     [28, -25]
-    ]
-   }
-  },
   "vnum": 1204,
   "name": "sword blade",
   "short_descr": "a wicked serrated blade",
@@ -100,6 +93,11 @@
    {
     "location": 18,
     "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 28,
+    "modifier": -25,
     "level": 60
    }
   ]

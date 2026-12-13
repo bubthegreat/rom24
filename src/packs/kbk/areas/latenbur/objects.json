@@ -231,9 +231,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [31, -2]
-    ],
     "limit": 2
    }
   },
@@ -256,6 +253,11 @@
     "level": 55,
     "where": 4,
     "bitvector": 16
+   },
+   {
+    "location": 31,
+    "modifier": -2,
+    "level": 55
    },
    {
     "location": 4,

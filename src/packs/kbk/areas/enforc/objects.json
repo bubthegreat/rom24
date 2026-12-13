@@ -78,9 +78,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [30, 3]
-    ],
     "limit": 2
    }
   },
@@ -105,6 +102,11 @@
    {
     "location": 18,
     "modifier": 10,
+    "level": 51
+   },
+   {
+    "location": 30,
+    "modifier": 3,
     "level": 51
    }
   ]

@@ -119,9 +119,8 @@ def _too_much(ch: Living, obj: Items) -> str | None:
 
 @api.command("dual", pos=merc.POS_RESTING)
 def do_dual(ctx: api.CommandCtx) -> None:
-    """KBK act_obj.c 1952 do_dual, and the first checks of dual_obj (4660).
-    The engine has no slot for a second weapon, so the wielding itself
-    does not work yet."""
+    """KBK act_obj.c do_dual 1952-1979: dual_obj (lib/remainder_helpers.py)
+    puts the weapon in the second hand."""
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if not arg:
@@ -134,16 +133,7 @@ def do_dual(ctx: api.CommandCtx) -> None:
     if obj is None:
         ch.send("You do not have that item.\n")
         return
-    if not obj.wear_flags & api.WearFlag.WIELD:
-        ch.send("You can't dual wield that.\n")
-        return
-    if (
-        (ch.size < merc.SIZE_LARGE and obj.weapon_flags & api.WeaponFlag.TWO_HANDED)
-        or obj.value[0] in ("staff", "polearm", "spear")
-    ):
-        ch.send("You can't dual wield a two-handed weapon.\n")
-        return
-    ch.send("Dual wielding does not work yet: there is no slot for a second weapon.\n")
+    api.pack_module("kbk/lib/remainder_helpers.py").dual_obj(ch, obj, True)
 
 
 # --- request and demand --------------------------------------------------------------------

@@ -967,9 +967,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [27, 5]
-    ],
     "limit": 3
    }
   },
@@ -994,6 +991,11 @@
    {
     "location": 19,
     "modifier": 6,
+    "level": 53
+   },
+   {
+    "location": 27,
+    "modifier": 5,
     "level": 53
    }
   ]

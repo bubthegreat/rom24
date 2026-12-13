@@ -246,13 +246,15 @@ def test_a_weapon(area):
     assert blade.value == ["sword", 10, 11, 40, 1 | 8 | 32 | 64]  # 40: this pack's "light"
     assert set(flags.Names(flags.ExtraFlag).write(blade.extra_flags)) == {"glow", "hum", "no_drop", "anti_evil", "no_remove"}
     assert flags.Names(flags.WearFlag).write(blade.wear_flags) == ["take", "wield"]
-    # The last in the file is the first in the list, as KBK links them.
+    # The last in the file is the first in the list, as KBK links them. KBK's
+    # own locations (28: % of damage received) are among them: the pack's
+    # affect_location answers for them when the blade is worn.
     assert [(paf.location, paf.modifier, paf.where, paf.level, paf.bitvector) for paf in blade.affects] == [
-        (19, 15, merc.TO_OBJECT, 65, 0), (0, 0, merc.TO_AFFECTS, 65, 1 << 3 | 1 << 5),
+        (28, 5, merc.TO_OBJECT, 65, 0), (19, 15, merc.TO_OBJECT, 65, 0), (0, 0, merc.TO_AFFECTS, 65, 1 << 3 | 1 << 5),
     ]
     assert [ed.keyword for ed in blade.extra_descr] == ["second", "first"]
     assert blade.packs == {"kbk": {
-        "affects": [[28, 5]], "limit": 1, "restrict": ["elf", "newbie"],
+        "limit": 1, "restrict": ["elf", "newbie"],
         "progs": {"sac": "sac_prog_blade", "wear": "wear_prog_blade"},
     }}
     # 0.5 (a sword) * 1.5 (F: two-handed) * 1.15 (gold) * 30 = 25.875
@@ -309,9 +311,10 @@ def test_rooms(area):
 
 
 def test_the_rest(area):
-    assert [tuple(dict(reset).values()) for reset in area.resets] == [
-        ("M", 3, 1, 5, 2), ("E", 1, -1, 16, 0), ("G", 1, 1, 0, 0), ("G", 2, -1, 0, 0), ("O", 4, 0, 5, 0), ("P", 4, 1, 2, 1), ("D", 5, 1, 1, 0),
-        ("R", 6, 4, 0, 0),
+    # KBK's second hand (WEAR_DUAL_WIELD, 18) is the pack's place "dual_wield".
+    assert [tuple(area_files.dump(reset).values()) for reset in area.resets] == [
+        ("M", 3, 1, 5, 2), ("E", 1, -1, 16), ("E", 1, 1, 18, "dual_wield"), ("G", 2, -1, 0), ("O", 4, 0, 5),
+        ("P", 4, 1, 2, 1), ("D", 5, 1, 1), ("R", 6, 4, 0),
     ]
     assert area_files.dump(area.shops[0]) == {
         "keeper": 3, "buy_type": [5, 9, 0, 0, 0], "profit_buy": 150, "profit_sell": 50, "open_hour": 6, "close_hour": 22,

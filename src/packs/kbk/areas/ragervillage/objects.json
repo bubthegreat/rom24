@@ -524,10 +524,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [29, 1],
-     [31, 1]
-    ],
     "limit": 1,
     "restrict": ["rager"]
    }
@@ -546,8 +542,18 @@
   "cost": 0,
   "affects": [
    {
+    "location": 29,
+    "modifier": 1,
+    "level": 60
+   },
+   {
     "location": 19,
     "modifier": 15,
+    "level": 60
+   },
+   {
+    "location": 31,
+    "modifier": 1,
     "level": 60
    }
   ]

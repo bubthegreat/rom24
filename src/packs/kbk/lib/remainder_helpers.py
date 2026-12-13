@@ -1,9 +1,10 @@
-"""KBK act_obj.c's wielding (part remainder): wield_obj and what it calls,
-remove_obj, remove_offhand_obj and hands_full. A plain module: the pack's
-commands/remainder_commands.py reaches it with api.pack_module."""
+"""KBK act_obj.c's wearing and wielding: wear_obj, wield_obj, dual_obj and
+what they call, remove_obj, remove_offhand_obj and hands_full. A plain
+module: the pack's commands reach it with api.pack_module."""
 
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING
 
 from rom24 import api, game_utils, handler_game, hooks, merc
@@ -15,9 +16,12 @@ if TYPE_CHECKING:
     from rom24.handler_item import Items
     from rom24.living import Living
 
-# KBK merc.h WEAR_*: the slots wield_obj frees, by the engine's names. KBK's
-# WEAR_DUAL_WIELD has no slot here (state.second_weapon).
+# KBK merc.h WEAR_*: the places of the hands, by the engine's names, and the
+# pack's for the second weapon (flags/progs2_wear_slots.py).
 WEAR_WIELD, WEAR_LIGHT, WEAR_SHIELD, WEAR_HOLD = "main_hand", "light", "off_hand", "held"
+WEAR_DUAL_WIELD = "dual_wield"
+logger = logging.getLogger(__name__)
+
 # KBK handler.c get_weapon_sn: the classes with a skill of their own.
 WEAPON_SKILLS = ("sword", "dagger", "spear", "mace", "axe", "flail", "whip", "polearm", "staff")
 
@@ -58,24 +62,6 @@ def remove_obj(ch: Living, slot: str, replace: bool) -> bool:
     return True
 
 
-def _remove_second(ch: Living, replace: bool) -> bool:
-    """remove_obj(ch, WEAR_DUAL_WIELD, fReplace): the second weapon, which
-    the pack keeps carried, is let go of."""
-    obj = _state().second_weapon(ch)
-    if obj is None:
-        return True
-    if not replace:
-        return False
-    if obj.extra_flags & ExtraFlag.NO_REMOVE:
-        handler_game.act("You can't remove $p.", ch, obj, None, merc.TO_CHAR)
-        if not ch.is_immortal():
-            return False
-    _state().char(ch).dual_wield = 0
-    handler_game.act("$n stops using $p.", ch, obj, None, merc.TO_ROOM)
-    handler_game.act("You stop using $p.", ch, obj, None, merc.TO_CHAR)
-    return True
-
-
 def remove_offhand_obj(ch: Living, replace: bool) -> bool:
     """KBK act_obj.c remove_offhand_obj 4436-4494: free the second hand of a
     two-handed weapon, a light, a shield, a second weapon or a held thing,
@@ -87,8 +73,8 @@ def remove_offhand_obj(ch: Living, replace: bool) -> bool:
         return remove_obj(ch, WEAR_LIGHT, replace)
     if ch.get_eq(WEAR_SHIELD) is not None:
         return remove_obj(ch, WEAR_SHIELD, replace)
-    if _state().second_weapon(ch) is not None:
-        return _remove_second(ch, replace)
+    if ch.get_eq(WEAR_DUAL_WIELD) is not None:
+        return remove_obj(ch, WEAR_DUAL_WIELD, replace)
     if ch.get_eq(WEAR_HOLD) is not None:
         return remove_obj(ch, WEAR_HOLD, replace)
     return True
@@ -119,7 +105,7 @@ def wield_obj(ch: Living, obj: Items, replace: bool) -> None:
         ch.send("You can't wield that.\n")
         return
     primary = ch.get_eq(WEAR_WIELD)
-    secondary = _state().second_weapon(ch)
+    secondary = ch.get_eq(WEAR_DUAL_WIELD)
     if primary is None and hands_full(ch):
         ch.send("Your hands are full... How did this happen?\n")
         return
@@ -147,6 +133,12 @@ def wield_obj(ch: Living, obj: Items, replace: bool) -> None:
             ch.send("You can't wield those together.\n")
             return
         _wield(ch, obj)
+    _skill_line(ch, obj)
+
+
+def _skill_line(ch: Living, obj: Items) -> None:
+    """KBK act_obj.c 4626-4657 (and dual_obj's): how well one knows the
+    weapon, by its class."""
     kind = obj.value[0]
     skill = ch.get_weapon_skill(kind if kind in WEAPON_SKILLS else -1)
     if skill >= 100:
@@ -164,3 +156,150 @@ def wield_obj(ch: Living, obj: Items, replace: bool) -> None:
     else:
         text = "You don't even know which end is up on $p."
     handler_game.act(text, ch, obj, None, merc.TO_CHAR)
+
+
+def _dual(ch: Living, obj: Items) -> None:
+    handler_game.act("$n dual wields $p.", ch, obj, None, merc.TO_ROOM)
+    handler_game.act("You dual wield $p.", ch, obj, None, merc.TO_CHAR)
+    ch._equip_char(obj, WEAR_DUAL_WIELD)  # KBK equip_char: the engine's (its zap)
+    _skill_line(ch, obj)
+
+
+def dual_obj(ch: Living, obj: Items, replace: bool) -> None:
+    """KBK act_obj.c dual_obj 4660-4870: wield in the second hand. With both
+    hands full, the second hand is freed first (remove_offhand_obj); with a
+    first weapon, the two go together when either weighs under 20 or the
+    first outweighs 3/4 of the second, and one is strong enough for both.
+    KBK weighs the first weapon by its own weight, the second with what it
+    holds (get_obj_weight)."""
+    if not obj.wear_flags & WearFlag.WIELD:
+        ch.send("You can't dual wield that.\n")
+        return
+    primary = ch.get_eq(WEAR_WIELD)
+    if primary is None and hands_full(ch):
+        ch.send("Your hands are full... How did this happen?\n")
+        return
+    if two_handed(ch, obj):
+        ch.send("You can't dual wield a two-handed weapon.\n")
+        return
+    if hands_full(ch) and primary is not None:
+        if not remove_offhand_obj(ch, replace):
+            return
+        if not (primary.weight > game_utils.c_div(obj.weight * 75, 100) or primary.weight < 20 or obj.weight < 20):
+            ch.send("It is too heavy to wield with your primary weapon.\n")
+            return
+        if _too_heavy(ch, obj):
+            return
+        if obj.get_weight() + primary.weight > hooks.wield_weight(ch):
+            ch.send("You aren't strong enough to wield both weapons together.\n")
+            return
+        _dual(ch, obj)
+        return
+    if not remove_offhand_obj(ch, replace):
+        return
+    if _too_heavy(ch, obj):
+        return
+    _dual(ch, obj)
+
+
+def _pair(ch: Living, obj: Items, replace: bool, first: str, second: str, where: tuple[str, str], full: str) -> None:
+    """KBK wear_obj's fingers, neck and wrists: the first free of two places.
+    ``where`` is the words of each (left/right, or the same twice)."""
+    if (
+        ch.get_eq(first) is not None
+        and ch.get_eq(second) is not None
+        and not remove_obj(ch, first, replace)
+        and not remove_obj(ch, second, replace)
+    ):
+        return
+    for slot, word in ((first, where[0]), (second, where[1])):
+        if ch.get_eq(slot) is None:
+            handler_game.act("$n wears $p %s." % word.replace("your", "$s"), ch, obj, None, merc.TO_ROOM)
+            handler_game.act("You wear $p %s." % word, ch, obj, None, merc.TO_CHAR)
+            ch._equip_char(obj, slot)
+            return
+    logger.error("BUG: Wear_obj: no free %s.", full)
+    ch.send({"finger": "You already wear two rings.\n", "neck": "You already wear two neck items.\n"}.get(
+        full, "You already wear two wrist items.\n"
+    ))
+
+
+def _one(ch: Living, obj: Items, replace: bool, slot: str, to_room: str, to_char: str) -> None:
+    if not remove_obj(ch, slot, replace):
+        return
+    if to_room:
+        handler_game.act(to_room, ch, obj, None, merc.TO_ROOM)
+    handler_game.act(to_char, ch, obj, None, merc.TO_CHAR)
+    ch._equip_char(obj, slot)
+
+
+def _off_hand(ch: Living, obj: Items, replace: bool, slot: str, to_room: str, to_char: str) -> None:
+    """KBK wear_obj 1795-1890: what is held, a shield or a light takes the
+    second hand. With both hands full and nothing in that place, only
+    ``wear`` of the one thing frees a hand; then, as always, the second hand
+    is freed (remove_offhand_obj)."""
+    if ch.get_eq(slot) is None and hands_full(ch) and not replace:
+        return
+    if not remove_offhand_obj(ch, replace):
+        return
+    handler_game.act(to_room, ch, obj, None, merc.TO_ROOM)
+    handler_game.act(to_char, ch, obj, None, merc.TO_CHAR)
+    ch._equip_char(obj, slot)
+
+
+# KBK wear_obj: the places of one, in its order, with its words.
+_ONE = (
+    (WearFlag.BODY, "body", "$n wears $p on $s torso.", "You wear $p on your torso."),
+    (WearFlag.HEAD, "head", "$n wears $p on $s head.", "You wear $p on your head."),
+    (WearFlag.LEGS, "legs", "$n wears $p on $s legs.", "You wear $p on your legs."),
+    (WearFlag.FEET, "feet", "$n wears $p on $s feet.", "You wear $p on your feet."),
+    (WearFlag.HANDS, "hands", "$n wears $p on $s hands.", "You wear $p on your hands."),
+    (WearFlag.ARMS, "arms", "$n wears $p on $s arms.", "You wear $p on your arms."),
+    (WearFlag.ABOUT, "about_body", "$n wears $p about $s body.", "You wear $p about your body."),
+    (WearFlag.WAIST, "waist", "$n wears $p about $s waist.", "You wear $p about your waist."),
+)
+
+
+def wear_obj(ch: Living, obj: Items, replace: bool) -> None:
+    """KBK act_obj.c wear_obj 1630-1921: the first place the object fits, in
+    KBK's order. No level gate. The hands (held, shield, light) share KBK's
+    second hand with the second weapon (hands_full). A weapon is wielded,
+    not worn. The pack's refusals of "wear" (ghosts, limits) come first, as
+    in the engine's wear_obj."""
+    if hooks.refused(ch, "wear", obj):
+        return
+    flags = obj.wear_flags
+    if flags & WearFlag.FINGER:
+        _pair(ch, obj, replace, "left_finger", "right_finger", ("on your left finger", "on your right finger"), "finger")
+        return
+    if flags & WearFlag.NECK:
+        _pair(ch, obj, replace, "neck", "collar", ("around your neck", "around your neck"), "neck")
+        return
+    for flag, slot, to_room, to_char in _ONE:
+        if flags & flag:
+            _one(ch, obj, replace, slot, to_room, to_char)
+            return
+    if flags & WearFlag.WRIST:
+        _pair(ch, obj, replace, "left_wrist", "right_wrist", ("around your left wrist", "around your right wrist"), "wrist")
+        return
+    if flags & WearFlag.HOLD:
+        _off_hand(ch, obj, replace, WEAR_HOLD, "$n holds $p in $s hands.", "You hold $p in your hands.")
+        return
+    if flags & WearFlag.SHIELD:
+        _off_hand(ch, obj, replace, WEAR_SHIELD, "$n wears $p as a shield.", "You wear $p as a shield.")
+        return
+    if obj.item_type == merc.ITEM_LIGHT:
+        _off_hand(ch, obj, replace, WEAR_LIGHT, "$n lights $p and holds it.", "You light $p and hold it.")
+        return
+    if flags & WearFlag.WIELD:
+        ch.send("Weapons are wielded, not worn.\n")
+        return
+    state = _state()
+    if flags & state.flag(WearFlag, "brand"):
+        _one(ch, obj, replace, "brand", "", "You wear it.")
+        return
+    if flags & state.flag(WearFlag, "strap"):
+        _one(ch, obj, replace, "strapped", "$n wears $p.", "You wear $p.")
+        return
+    if replace:
+        ch.send("You can't wear or hold that.\n")

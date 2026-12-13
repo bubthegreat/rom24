@@ -139,19 +139,16 @@ def _newbie_thing(ch: Living, vnum: int, wear: bool) -> None:
         item.cost = 0
     ch.put(item)
     if wear:
-        ch.wear_obj(item, False)
+        api.pack_module("kbk/lib/remainder_helpers.py").wear_obj(ch, item, False)
 
 
 @api.command("outfit", pos=merc.POS_RESTING, override=True)
 def do_outfit(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_outfit 916-1057: any level may ask; every empty slot
-    gets KBK's newbie armor (worn as `wear` does), a map and a guide too, and
-    the "outfit" affect keeps one from asking again for 80 hours. Stock
-    gives the school's things to level 5 and under.
-
-    KBK's wear_obj (act_obj.c 1630) has no level gate; the engine's
-    wear_obj, which the pack's `wear` uses too, has stock's. So one under
-    the newbie armor's level (45) is told so and carries it."""
+    gets KBK's newbie armor (worn as `wear` does, by KBK's wear_obj, with
+    no level gate), a map and a guide too, and the "outfit" affect keeps
+    one from asking again for 80 hours. Stock gives the school's things to
+    level 5 and under."""
     ch = ctx.ch
     if ch.is_affected("outfit"):
         ch.send("You cannot yet reequip yourself.\n")

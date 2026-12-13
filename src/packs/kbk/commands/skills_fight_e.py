@@ -448,9 +448,6 @@ def check_paladin_combo(ch: Living, victim: Living) -> None:
 def _knock_away(victim: Living, weapon: Items) -> None:
     """KBK do_swordplay 10727-10735: the victim's weapon falls (or stays with
     it, if it may not leave it), and a mob that may picks it up."""
-    state = api.pack_module("kbk/lib/state.py")
-    if state.char(victim).dual_wield == weapon.instance_id:
-        state.char(victim).dual_wield = 0
     victim.get(weapon)
     if weapon.extra_flags & (ExtraFlag.NO_DROP | ExtraFlag.INVENTORY):
         victim.put(weapon)

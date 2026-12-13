@@ -136,8 +136,6 @@ def do_crescent_kick(ctx: api.CommandCtx) -> None:
             handler_game.act("You strike $N's weapon with your heel and send it flying!", ch, None, victim, merc.TO_CHAR)
             handler_game.act("$N strikes your weapon with $s heel and sends it flying!", ch, None, victim, merc.TO_VICT)
             handler_game.act("$n strikes $N's weapon with $s heel and sends it flying!", ch, None, victim, merc.TO_NOTVICT)
-            if state.char(victim).dual_wield == obj.instance_id:
-                state.char(victim).dual_wield = 0
             victim.get(obj)
             if obj.extra_flags & ExtraFlag.NO_DROP:
                 victim.put(obj)

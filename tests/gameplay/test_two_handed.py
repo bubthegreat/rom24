@@ -21,7 +21,7 @@ from types import SimpleNamespace
 import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
-from rom24 import db, handler_pc, instance, merc, settings
+from rom24 import db, handler_pc, instance, merc, settings, world_classes
 from rom24.flags import WeaponFlag
 
 CLAYMORE = 630  # two-handed; damroll +5, hitroll -2; weight 160
@@ -74,7 +74,7 @@ def _unused_mob_vnum():
 
 
 def _reset(command, arg1, arg2=0, arg3=0, arg4=0):
-    return SimpleNamespace(command=command, arg1=arg1, arg2=arg2, arg3=arg3, arg4=arg4)
+    return world_classes.Reset(command=command, arg1=arg1, arg2=arg2, arg3=arg3, arg4=arg4)
 
 
 def test_e_reset_puts_a_two_hander_and_a_shield_on_a_mob(booted_world, discord, caplog):

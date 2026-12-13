@@ -1265,9 +1265,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [29, 1]
-    ],
     "limit": 2
    }
   },
@@ -1287,6 +1284,11 @@
    {
     "location": 19,
     "modifier": 8,
+    "level": 51
+   },
+   {
+    "location": 29,
+    "modifier": 1,
     "level": 51
    },
    {

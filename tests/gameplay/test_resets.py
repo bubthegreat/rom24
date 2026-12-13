@@ -11,12 +11,12 @@ from types import SimpleNamespace
 import pytest
 
 from helpers import _room, pin_bits, pin_range, spawn_item, spawn_mob
-from rom24 import db, handler_magic, instance, merc, update
+from rom24 import db, handler_magic, instance, merc, update, world_classes
 from rom24.flags import ActFlag, ExitFlag
 
 
 def _reset(command, arg1, arg2=0, arg3=0, arg4=0):
-    return SimpleNamespace(command=command, arg1=arg1, arg2=arg2, arg3=arg3, arg4=arg4)
+    return world_classes.Reset(command=command, arg1=arg1, arg2=arg2, arg3=arg3, arg4=arg4)
 
 
 # --- area_update cadence ------------------------------------------------------

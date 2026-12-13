@@ -3,9 +3,6 @@
 
 What KBK has and this pack does not yet:
 
-- KBK's own ``wear_obj`` and its brand and strap slots: ``wear`` and ``hold``
-  hand the object to the engine's ``wear_obj``. The engine has no brand
-  slot, so the tattoo test of ``remove`` never fires.
 - KBK's affect fields (aftype, affect_list_msg): the affects made here have
   only stock's.
 """
@@ -744,8 +741,8 @@ def do_envenom(ctx: api.CommandCtx) -> None:
 @api.command("wear", pos=merc.POS_RESTING, override=True)
 def do_wear(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_wear 1981-2027 (hold too). A charmed mob wears
-    nothing, and ``wear all`` leaves the weapons. The engine's wear_obj
-    (with its refusal) puts each on."""
+    nothing, and ``wear all`` leaves the weapons. KBK's wear_obj
+    (lib/remainder_helpers.py) puts each on."""
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if not arg:
@@ -754,19 +751,20 @@ def do_wear(ctx: api.CommandCtx) -> None:
     if ch.is_npc() and ch.affected_by & AffectFlag.CHARM:
         ch.send("A mob wearing eq? Ha!\n")
         return
+    wear = api.pack_module("kbk/lib/remainder_helpers.py")
     if arg == "all":
         for item_id in list(ch.items):
             item = instance.items.get(item_id)
             if item is None or item.wear_flags & WearFlag.WIELD:
                 continue  # don't try to wear weapons
             if not item.equipped_to and ch.can_see_item(item):
-                ch.wear_obj(item, False)
+                wear.wear_obj(ch, item, False)
         return
     item = ch.get_item_carry(arg, ch)
     if item is None:
         ch.send("You do not have that item.\n")
         return
-    ch.wear_obj(item, True)
+    wear.wear_obj(ch, item, True)
 
 
 api.register("hold", do_wear, pos=merc.POS_RESTING, override=True)

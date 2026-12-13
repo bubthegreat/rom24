@@ -481,9 +481,10 @@ def test_backstab_needs_a_dagger_and_strikes(players, ch_mob, monkeypatch):
     ch.equip(sword, True, False, False, "main_hand")
     # KBK: a main hand that is no dagger sends one to the second hand.
     assert run(ch, "backstab cityguard") == "You must be wielding a weapon to backstab.\n"
-    kstate().char(ch).dual_wield = spawn_item(CH_SWORD, ch).instance_id
+    second = spawn_item(CH_SWORD, ch)
+    ch.raw_equip(second, "dual_wield")
     assert run(ch, "backstab cityguard") == "You need to be wielding a dagger to backstab.\n"
-    kstate().char(ch).dual_wield = 0
+    ch.raw_unequip(second)
     ch.unequip("main_hand", silent=True)
     dagger = spawn_item(CH_DAGGER, ch)
     ch.equip(dagger, True, False, False, "main_hand")
@@ -1555,7 +1556,7 @@ def m_armed(ch, kind, second=None):
     if second:
         other = spawn_item(M_SWORD, ch)
         other.value[0] = second
-        kstate().char(ch).dual_wield = other.instance_id
+        ch.raw_equip(other, "dual_wield")
     return weapon
 
 

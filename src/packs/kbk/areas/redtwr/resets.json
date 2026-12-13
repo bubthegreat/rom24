@@ -89,10 +89,11 @@
   "arg3": 16
  },
  {
-  "command": "G",
+  "command": "E",
   "arg1": 23208,
   "arg2": -1,
-  "arg3": 0
+  "arg3": 18,
+  "slot": "dual_wield"
  },
  {
   "command": "M",
@@ -108,10 +109,11 @@
   "arg3": 16
  },
  {
-  "command": "G",
+  "command": "E",
   "arg1": 23208,
   "arg2": -1,
-  "arg3": 0
+  "arg3": 18,
+  "slot": "dual_wield"
  },
  {
   "command": "G",
@@ -133,10 +135,11 @@
   "arg3": 16
  },
  {
-  "command": "G",
+  "command": "E",
   "arg1": 23208,
   "arg2": -1,
-  "arg3": 0
+  "arg3": 18,
+  "slot": "dual_wield"
  },
  {
   "command": "M",
@@ -152,10 +155,11 @@
   "arg3": 16
  },
  {
-  "command": "G",
+  "command": "E",
   "arg1": 23208,
   "arg2": -1,
-  "arg3": 0
+  "arg3": 18,
+  "slot": "dual_wield"
  },
  {
   "command": "M",
@@ -253,10 +257,11 @@
   "arg3": 16
  },
  {
-  "command": "G",
+  "command": "E",
   "arg1": 13738,
   "arg2": -1,
-  "arg3": 0
+  "arg3": 18,
+  "slot": "dual_wield"
  },
  {
   "command": "E",

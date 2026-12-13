@@ -196,7 +196,7 @@ def test_the_second_weapon_strikes(players, counted, monkeypatch):
     ch.hitroll = 50
     sword, dagger = spawn_item(SWORD, ch), spawn_item(DAGGER, ch)
     ch.equip(sword, True, False, False)
-    kstate().char(ch).dual_wield = dagger.instance_id
+    ch.raw_equip(dagger, "dual_wield")
     assert kstate().second_weapon(ch) is dagger and kstate().count_hands(ch) == 2
     pin_range(monkeypatch, lambda a, b: a)  # every roll its least: each attack lands
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
@@ -320,3 +320,20 @@ def test_affects_are_kbks(players):
         "Spell: bless               : blesses you for less than an hour.\n"
         "Malady: poison             : modifies strength by -2 for 1 hour.\n"
     )
+
+
+def test_an_objects_kbk_locations_count_when_worn(players, said):
+    """KBK handler.c equip_char 2220-2245 and affect_modify 1344-1357: an
+    object's affects of KBK's own locations (here 28, the share of damage
+    taken, and 29, the number of attacks) count while it is worn."""
+    ch = players("Combatring")
+    spawn_item(244, ch)  # a turquoise ring: -50% damage taken, four attacks more
+    spawn_item(214, ch)  # 'Dusk': one attack more
+    held = kstate().char(ch)
+    dam_mod, attacks = held.dam_mod, held.num_attacks
+    run(ch, "wear ring")
+    run(ch, "wear boots")
+    assert held.dam_mod == dam_mod - 50 and held.num_attacks == attacks + 5
+    run(ch, "remove ring")
+    run(ch, "remove boots")
+    assert held.dam_mod == dam_mod and held.num_attacks == attacks

@@ -171,6 +171,7 @@ class ResetRow(Row):
     arg2: int
     arg3: int
     arg4: int = 0
+    slot: str = ""  # "E": a pack's place to wear it (api.wear_slot), where arg3 has no number for it
 
     @model_validator(mode="after")
     def _check_door(self) -> Self:

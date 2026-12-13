@@ -6015,10 +6015,11 @@
   "arg4": 1
  },
  {
-  "command": "G",
+  "command": "E",
   "arg1": 17070,
   "arg2": -1,
-  "arg3": 0
+  "arg3": 18,
+  "slot": "dual_wield"
  },
  {
   "command": "M",
@@ -6073,10 +6074,11 @@
   "arg4": 1
  },
  {
-  "command": "G",
+  "command": "E",
   "arg1": 17070,
   "arg2": -1,
-  "arg3": 0
+  "arg3": 18,
+  "slot": "dual_wield"
  },
  {
   "command": "M",
@@ -6086,10 +6088,11 @@
   "arg4": 1
  },
  {
-  "command": "G",
+  "command": "E",
   "arg1": 17070,
   "arg2": -1,
-  "arg3": 0
+  "arg3": 18,
+  "slot": "dual_wield"
  },
  {
   "command": "M",

@@ -213,6 +213,7 @@ class Reset:
     arg2: int
     arg3: int
     arg4: int
+    slot: str  # "E": a pack's place by name (area_files.ResetRow); "": arg3's
 
     def __init__(self, **kwargs: object) -> None:
         self.area = ""
@@ -221,6 +222,7 @@ class Reset:
         self.arg2 = 0
         self.arg3 = 0
         self.arg4 = 0
+        self.slot = ""
         [setattr(self, k, v) for k, v in kwargs.items()]
 
     @override

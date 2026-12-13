@@ -527,9 +527,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [28, -10]
-    ],
     "progs": {
      "fight": "fight_prog_tattoo_ormthrak",
      "invoke": "invoke_prog_tattoo_ormthrak"
@@ -560,6 +557,11 @@
     "level": 60
    },
    {
+    "location": 28,
+    "modifier": -10,
+    "level": 60
+   },
+   {
     "location": 0,
     "modifier": -1,
     "level": 60,
@@ -571,9 +573,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [28, 5]
-    ],
     "progs": {
      "fight": "fight_prog_tattoo_zornath"
     }
@@ -615,6 +614,11 @@
    {
     "location": 14,
     "modifier": -50,
+    "level": 60
+   },
+   {
+    "location": 28,
+    "modifier": 5,
     "level": 60
    },
    {

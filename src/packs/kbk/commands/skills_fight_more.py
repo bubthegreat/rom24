@@ -131,8 +131,6 @@ def strip(ch: Living, victim: Living) -> None:
     _act("You strip $N's weapon from $s hands and send it flying!", ch, None, victim, merc.TO_CHAR)
     _act("$n strips $N's weapon from $s hands and sends it flying!", ch, None, victim, merc.TO_NOTVICT)
     catch = game_utils.number_percent()
-    if state.char(victim).dual_wield == obj.instance_id:
-        state.char(victim).dual_wield = 0
     if state.skill(ch, "strip") >= 98 and catch >= 66:
         _act("$n snatches your weapon in midflight!", ch, None, victim, merc.TO_VICT)
         _act("You snatch $N's weapon in midflight!", ch, None, victim, merc.TO_CHAR)
@@ -147,7 +145,7 @@ def strip(ch: Living, victim: Living) -> None:
             handler_item.get_item(victim, obj, None)
     secondary = state.second_weapon(victim)
     if secondary is not None:
-        state.char(victim).dual_wield = 0
+        victim.raw_unequip(secondary)
         victim.equip(secondary, to_loc="main_hand")
 
 

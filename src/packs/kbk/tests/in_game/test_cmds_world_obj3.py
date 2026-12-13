@@ -1,7 +1,7 @@
 """KBK's own object commands (commands/cmds_world_obj3.py)."""
 from helpers import pin_range, run, spawn_item, spawn_mob
 
-from rom24 import instance, merc, object_creator, state_checks
+from rom24 import api, instance, merc, object_creator, state_checks
 
 CITYGUARD, SWORD, HEAD = 3060, 3022, 12
 
@@ -17,13 +17,98 @@ def in_room(room, short):
     return [instance.items[i] for i in room.items if instance.items[i].short_descr == short]
 
 
-def test_dual_finds_the_weapon_and_says_it_does_not_work_yet(players):
+DAGGER, SHIELD, STAFF = 3020, 3097, 3028
+
+
+def test_dual_says_kbks_words(players):
+    """KBK act_obj.c do_dual 1952-1979 and dual_obj 4660-4705."""
     ch = players("Dualone")
     assert run(ch, "dual") == "Dual wield what?\n"
     assert run(ch, "dual sword") == "You do not have that item.\n"
-    sword = spawn_item(SWORD, ch)
-    assert "Dual wielding does not work yet" in run(ch, "dual sword")
-    assert not sword.equipped_to
+    spawn_item(SHIELD, ch)
+    assert run(ch, "dual shield") == "You can't dual wield that.\n"
+    staff = spawn_item(STAFF, ch)
+    assert run(ch, "dual staff") == "You can't dual wield a two-handed weapon.\n"
+    assert not staff.equipped_to
+
+
+def test_dual_wields_a_second_weapon_whose_affects_count(players):
+    """KBK dual_obj 4706-4762: the second weapon goes on beside the first
+    when either weighs under 20, or the first outweighs 3/4 of it; its
+    affects count (equip_char); the skill line follows."""
+    from rom24 import handler_game
+
+    ch = players("Dualtwo")
+    ch.learned.update({"sword": 90, "dagger": 60})
+    sword, dagger = spawn_item(SWORD, ch), spawn_item(DAGGER, ch)
+    sword.weight, dagger.weight = 25, 10
+    ch.equip(sword, to_loc="main_hand")
+    dagger.affected.append(handler_game.AFFECT_DATA(
+        where=merc.TO_OBJECT, type=-1, level=1, duration=-1, location=merc.APPLY_HITROLL, modifier=4,
+    ))
+    dagger.enchanted = True
+    hitroll = ch.hitroll
+    name = dagger.short_descr
+    assert run(ch, "dual dagger") == "You dual wield %s.\nYour skill with %s is adequate.\n" % (name, name)
+    assert ch.get_eq("dual_wield") is dagger and ch.hitroll == hitroll + 4
+    assert api.pack_module("kbk/lib/state.py").second_weapon(ch) is dagger
+    assert "<dual wielded>      " in run(ch, "equipment")
+    assert run(ch, "drop dagger") == "You do not have that item.\n"
+    assert run(ch, "remove dagger") == "You stop using %s.\n" % name
+    assert ch.get_eq("dual_wield") is None and ch.hitroll == hitroll
+
+
+def test_dual_weighs_the_two_weapons(players):
+    """KBK dual_obj 4706-4766: a second weapon of 20 or more that outweighs
+    the first by a third does not go with it, but KBK weighs the two only
+    when the second hand was full, and after it has freed it (its bug,
+    copied); one too heavy for one's strength is refused."""
+    ch = players("Dualheavy")
+    sword, other, shield = spawn_item(SWORD, ch), spawn_item(SWORD, ch), spawn_item(SHIELD, ch)
+    sword.weight, other.weight = 20, 30
+    ch.equip(sword, to_loc="main_hand")
+    ch.equip(shield, to_loc="off_hand")
+    assert run(ch, "dual sword") == "You stop using %s.\nIt is too heavy to wield with your primary weapon.\n" % (
+        shield.short_descr,
+    )
+    assert ch.get_eq("off_hand") is None and ch.get_eq("dual_wield") is None
+    ch.perm_stat[merc.STAT_STR] = 3
+    assert run(ch, "dual sword") == "It is too heavy for you to wield.\n"
+    assert ch.get_eq("dual_wield") is None
+
+
+def test_dual_frees_the_second_hand(players):
+    """KBK dual_obj 4706: with both hands full, the shield goes
+    (remove_offhand_obj); without a first weapon, the second goes on alone
+    (4808)."""
+    ch = players("Dualshield")
+    sword, shield, dagger = spawn_item(SWORD, ch), spawn_item(SHIELD, ch), spawn_item(DAGGER, ch)
+    ch.equip(sword, to_loc="main_hand")
+    ch.equip(shield, to_loc="off_hand")
+    out = run(ch, "dual dagger")
+    assert out.startswith("You stop using %s.\nYou dual wield %s.\n" % (shield.short_descr, dagger.short_descr))
+    assert ch.get_eq("off_hand") is None and ch.get_eq("dual_wield") is dagger
+    alone = players("Dualalone")
+    knife = spawn_item(DAGGER, alone)
+    assert run(alone, "dual dagger").startswith("You dual wield %s.\n" % knife.short_descr)
+    assert alone.get_eq("dual_wield") is knife and alone.get_eq("main_hand") is None
+
+
+def test_a_shield_takes_the_hand_of_the_second_weapon(players):
+    """KBK wear_obj 1827-1856: hands full, a shield frees the second hand
+    (remove_offhand_obj): the second weapon goes."""
+    ch = players("Dualwear")
+    sword, dagger, shield = spawn_item(SWORD, ch), spawn_item(DAGGER, ch), spawn_item(SHIELD, ch)
+    ch.equip(sword, to_loc="main_hand")
+    ch.raw_equip(dagger, "dual_wield")
+    assert run(ch, "wear shield") == "You stop using %s.\nYou wear %s as a shield.\n" % (
+        dagger.short_descr, shield.short_descr,
+    )
+    assert ch.get_eq("dual_wield") is None and ch.get_eq("off_hand") is shield
+    ch.unequip(shield, silent=True)
+    ch.raw_equip(dagger, "dual_wield")
+    assert run(ch, "wear all") == ""  # wear all frees no hand
+    assert ch.get_eq("off_hand") is None
 
 
 def test_request_a_good_mob_gives(players, monkeypatch):
@@ -134,3 +219,13 @@ def test_ranger_staff(players, monkeypatch):
     staff = instance.items[ch.items[0]]
     assert (staff.value[1], staff.value[2], staff.level) == (6, 9, 53)
     assert sorted((af.location, af.modifier) for af in staff.affected) == sorted([(merc.APPLY_HITROLL, 13), (merc.APPLY_DAMROLL, 13)])
+
+
+def test_a_mob_wears_its_second_weapon_from_its_reset(booted_world):
+    """KBK db.c reset_room 'E' with WEAR_DUAL_WIELD (18): the converter
+    names the pack's place, and the reset puts the weapon there. The
+    cityguards of Midgaard's room 3014 dual wield (vnum 3350)."""
+    room = instance.rooms[instance.instances_by_room[3014][0]]
+    guards = [instance.characters[i] for i in room.people if getattr(instance.characters[i], "vnum", 0) == CITYGUARD]
+    assert guards and all(guard.get_eq("dual_wield") is not None for guard in guards)
+    assert {guard.get_eq("dual_wield").vnum for guard in guards} == {3350}

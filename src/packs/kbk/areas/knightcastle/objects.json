@@ -267,9 +267,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [29, 2]
-    ],
     "limit": 1,
     "restrict": ["paladin"],
     "progs": {
@@ -298,6 +295,11 @@
    {
     "location": 18,
     "modifier": 10,
+    "level": 55
+   },
+   {
+    "location": 29,
+    "modifier": 2,
     "level": 55
    }
   ]

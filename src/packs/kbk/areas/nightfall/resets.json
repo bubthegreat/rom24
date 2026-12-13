@@ -2215,10 +2215,11 @@
   "arg3": 5
  },
  {
-  "command": "G",
+  "command": "E",
   "arg1": 14111,
   "arg2": -1,
-  "arg3": 0
+  "arg3": 18,
+  "slot": "dual_wield"
  },
  {
   "command": "M",

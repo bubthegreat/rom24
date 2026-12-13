@@ -70,13 +70,6 @@
   "cost": 0
  },
  {
-  "packs": {
-   "kbk": {
-    "affects": [
-     [27, 10]
-    ]
-   }
-  },
   "vnum": 205,
   "name": "pill holy water",
   "short_descr": "a hollow pill filled with holy water",
@@ -88,7 +81,14 @@
   "value": [150, "remove curse", "remove curse", "remove curse", "remove curse"],
   "level": 55,
   "weight": 7,
-  "cost": 0
+  "cost": 0,
+  "affects": [
+   {
+    "location": 27,
+    "modifier": 10,
+    "level": 55
+   }
+  ]
  },
  {
   "vnum": 206,
@@ -344,9 +344,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [29, 1]
-    ],
     "progs": {
      "wear": "wear_prog_quest_reward_thief_boots",
      "remove": "remove_prog_quest_reward_thief_boots"
@@ -369,6 +366,11 @@
    {
     "location": 20,
     "modifier": -10,
+    "level": 55
+   },
+   {
+    "location": 29,
+    "modifier": 1,
     "level": 55
    },
    {
@@ -401,9 +403,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [29, 1]
-    ],
     "progs": {
      "wear": "wear_prog_quest_reward_thief_robe",
      "remove": "remove_prog_quest_reward_thief_robe",
@@ -424,6 +423,11 @@
   "weight": 4,
   "cost": 0,
   "affects": [
+   {
+    "location": 29,
+    "modifier": 1,
+    "level": 55
+   },
    {
     "location": 2,
     "modifier": 5,
@@ -457,13 +461,6 @@
   ]
  },
  {
-  "packs": {
-   "kbk": {
-    "affects": [
-     [30, 10]
-    ]
-   }
-  },
   "vnum": 216,
   "name": "black skewer shadowfall knife",
   "short_descr": "a pulsing, black skewer named 'Shadowfall'",
@@ -475,7 +472,14 @@
   "value": ["dagger", 8, 8, 49, 128],
   "level": 55,
   "weight": 1,
-  "cost": 0
+  "cost": 0,
+  "affects": [
+   {
+    "location": 30,
+    "modifier": 10,
+    "level": 55
+   }
+  ]
  },
  {
   "packs": {
@@ -553,9 +557,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [29, 5]
-    ],
     "limit": 1
    }
   },
@@ -572,6 +573,11 @@
   "weight": 9,
   "cost": 0,
   "affects": [
+   {
+    "location": 29,
+    "modifier": 5,
+    "level": 56
+   },
    {
     "location": 12,
     "modifier": 1000,
@@ -690,10 +696,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [28, -50],
-     [29, 4]
-    ],
     "limit": 1
    }
   },
@@ -708,7 +710,19 @@
   "value": [0, 0, 0, 0, 0],
   "level": 0,
   "weight": 3,
-  "cost": 0
+  "cost": 0,
+  "affects": [
+   {
+    "location": 28,
+    "modifier": -50,
+    "level": 0
+   },
+   {
+    "location": 29,
+    "modifier": 4,
+    "level": 0
+   }
+  ]
  },
  {
   "vnum": 245,
@@ -739,9 +753,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [28, -5]
-    ],
     "progs": {
      "wear": "wear_prog_quest_reward_healer_ring",
      "remove": "remove_prog_quest_reward_healer_ring"
@@ -782,6 +793,11 @@
     "level": 55
    },
    {
+    "location": 28,
+    "modifier": -5,
+    "level": 55
+   },
+   {
     "location": 3,
     "modifier": 3,
     "level": 55
@@ -796,9 +812,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [28, -2]
-    ],
     "progs": {
      "wear": "wear_prog_quest_reward_healer_sleeves",
      "remove": "remove_prog_quest_reward_healer_sleeves"
@@ -818,6 +831,11 @@
   "weight": 7,
   "cost": 0,
   "affects": [
+   {
+    "location": 28,
+    "modifier": -2,
+    "level": 55
+   },
    {
     "location": 13,
     "modifier": 100,
@@ -843,9 +861,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [28, -3]
-    ],
     "progs": {
      "wear": "wear_prog_quest_reward_healer_bracelet",
      "remove": "remove_prog_quest_reward_healer_bracelet"
@@ -879,16 +894,17 @@
     "location": 20,
     "modifier": -2,
     "level": 55
+   },
+   {
+    "location": 28,
+    "modifier": -3,
+    "level": 55
    }
   ]
  },
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [28, 30],
-     [30, 60]
-    ],
     "progs": {
      "invoke": "invoke_prog_quest_reward_healer_statue"
     }
@@ -916,15 +932,22 @@
     "location": 12,
     "modifier": 100,
     "level": 55
+   },
+   {
+    "location": 28,
+    "modifier": 30,
+    "level": 55
+   },
+   {
+    "location": 30,
+    "modifier": 60,
+    "level": 55
    }
   ]
  },
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [30, 3]
-    ],
     "progs": {
      "wear": "wear_prog_quest_reward_elementalist_belt",
      "remove": "remove_prog_quest_reward_elementalist_belt"
@@ -944,6 +967,11 @@
   "weight": 2,
   "cost": 0,
   "affects": [
+   {
+    "location": 30,
+    "modifier": 3,
+    "level": 55
+   },
    {
     "location": 20,
     "modifier": -7,
@@ -974,10 +1002,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [30, 2],
-     [28, -2]
-    ],
     "progs": {
      "wear": "wear_prog_quest_reward_elementalist_helm",
      "remove": "remove_prog_quest_reward_elementalist_helm"
@@ -998,8 +1022,18 @@
   "cost": 0,
   "affects": [
    {
+    "location": 30,
+    "modifier": 2,
+    "level": 55
+   },
+   {
     "location": 20,
     "modifier": -4,
+    "level": 55
+   },
+   {
+    "location": 28,
+    "modifier": -2,
     "level": 55
    },
    {
@@ -1022,9 +1056,6 @@
  {
   "packs": {
    "kbk": {
-    "affects": [
-     [30, 3]
-    ],
     "progs": {
      "wear": "wear_prog_quest_reward_elementalist_neck",
      "remove": "remove_prog_quest_reward_elementalist_neck"
@@ -1044,6 +1075,11 @@
   "weight": 3,
   "cost": 0,
   "affects": [
+   {
+    "location": 30,
+    "modifier": 3,
+    "level": 55
+   },
    {
     "location": 20,
     "modifier": -4,
@@ -1077,13 +1113,6 @@
   ]
  },
  {
-  "packs": {
-   "kbk": {
-    "affects": [
-     [30, 4]
-    ]
-   }
-  },
   "vnum": 253,
   "name": "pulsing flame cleansing fire",
   "short_descr": "a bright, pulsing flame named 'Cleansing Fire'",
@@ -1097,6 +1126,11 @@
   "weight": 1,
   "cost": 0,
   "affects": [
+   {
+    "location": 30,
+    "modifier": 4,
+    "level": 55
+   },
    {
     "location": 13,
     "modifier": 35,
@@ -1120,13 +1154,6 @@
   ]
  },
  {
-  "packs": {
-   "kbk": {
-    "affects": [
-     [28, -4]
-    ]
-   }
-  },
   "vnum": 254,
   "name": "brilliant golden chestplate virtue",
   "short_descr": "a brilliant golden chestplate named 'Virtue'",
@@ -1140,6 +1167,11 @@
   "weight": 34,
   "cost": 0,
   "affects": [
+   {
+    "location": 28,
+    "modifier": -4,
+    "level": 55
+   },
    {
     "location": 18,
     "modifier": 6,
@@ -1173,13 +1205,6 @@
   ]
  },
  {
-  "packs": {
-   "kbk": {
-    "affects": [
-     [29, 1]
-    ]
-   }
-  },
   "vnum": 255,
   "name": "glimmering plate gauntlets heroism",
   "short_descr": "a pair of glimmering plate gauntlets named 'Heroism'",
@@ -1214,6 +1239,11 @@
     "level": 55
    },
    {
+    "location": 29,
+    "modifier": 1,
+    "level": 55
+   },
+   {
     "location": 20,
     "modifier": -5,
     "level": 55
@@ -1226,13 +1256,6 @@
   ]
  },
  {
-  "packs": {
-   "kbk": {
-    "affects": [
-     [30, 3]
-    ]
-   }
-  },
   "vnum": 256,
   "name": "gleaming silver plate helm divinity",
   "short_descr": "a gleaming silver plate helm named 'Divinity'",
@@ -1272,6 +1295,11 @@
     "level": 55
    },
    {
+    "location": 30,
+    "modifier": 3,
+    "level": 55
+   },
+   {
     "location": 2,
     "modifier": 4,
     "level": 55
@@ -1279,13 +1307,6 @@
   ]
  },
  {
-  "packs": {
-   "kbk": {
-    "affects": [
-     [29, 1]
-    ]
-   }
-  },
   "vnum": 257,
   "name": "titanium shield image god wrath",
   "short_descr": "a titanium shield engraved with the image of a god named 'Wrath'",
@@ -1322,6 +1343,11 @@
    {
     "location": 20,
     "modifier": -6,
+    "level": 55
+   },
+   {
+    "location": 29,
+    "modifier": 1,
     "level": 55
    }
   ]

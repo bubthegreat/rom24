@@ -329,8 +329,6 @@ def disarm(ch: Living, victim: Living) -> None:
     handler_game.act("$n DISARMS you and sends your weapon flying!", ch, None, victim, merc.TO_VICT)
     handler_game.act("You disarm $N!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n disarms $N!", ch, None, victim, merc.TO_NOTVICT)
-    if state.char(victim).dual_wield == obj.instance_id:
-        state.char(victim).dual_wield = 0
     victim.get(obj)
     if obj.extra_flags & (ExtraFlag.NO_DROP | ExtraFlag.INVENTORY):
         victim.put(obj)

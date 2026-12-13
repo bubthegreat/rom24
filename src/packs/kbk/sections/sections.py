@@ -63,11 +63,12 @@ class Char(api.Section):
     eavesdrop: int = 0
     cloaked: int = 0
     set_items_worn: list[int] = [0] * 6  # MAX_SET_TYPES
-    dual_wield: int = 0  # the id of the weapon in its second hand (WEAR_DUAL_WIELD), which it carries
     owner: int = 0  # the id of the one who sent this mob (a sequestered demon's caster)
     # Read from the files of before, never written: one's own name is the
-    # engine's now (Living.true_name).
+    # engine's now (Living.true_name), and the second weapon is worn at the
+    # pack's place "dual_wield" (a file of before keeps it carried).
     original_name: str = Field("", exclude=True)
+    dual_wield: int = Field(0, exclude=True)
 
 
 @api.section("area", "kbk")
@@ -97,7 +98,9 @@ class Object(api.Section):
     restrict: list[str] = []  # who may use it: restrict_flags
     limit: int = 0  # how many may be in the game; 0: any number
     cabal: int = 0
-    affects: list[list[int]] = []  # [location, modifier] of those the engine lacks (APPLY_REGENERATION and up)
+    # Read from the files of before, never written: KBK's own locations
+    # (APPLY_REGENERATION and up) are among the object's affects now.
+    affects: list[list[int]] = Field([], exclude=True)
     progs: dict[str, str] = {}
     ghostly: bool = False  # only a ghost can have it, and it counts toward no limit
     held: bool = False  # a living player has had it, so a ghost leaves it alone

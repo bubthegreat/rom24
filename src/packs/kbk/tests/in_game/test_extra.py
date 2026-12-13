@@ -54,7 +54,7 @@ def weapon(ch, kind, vnum=SWORD, second=False):
     item = spawn_item(vnum, ch)
     item.value[0] = kind
     if second:
-        kstate().char(ch).dual_wield = item.instance_id
+        ch.raw_equip(item, "dual_wield")
     else:
         ch.raw_equip(item, "main_hand")
     return item

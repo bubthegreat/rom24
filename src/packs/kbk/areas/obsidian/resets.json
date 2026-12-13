@@ -89,10 +89,11 @@
   "arg3": 0
  },
  {
-  "command": "G",
+  "command": "E",
   "arg1": 28029,
   "arg2": -1,
-  "arg3": 0
+  "arg3": 18,
+  "slot": "dual_wield"
  },
  {
   "command": "M",

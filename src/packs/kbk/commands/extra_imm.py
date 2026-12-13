@@ -45,10 +45,10 @@ WHERE = (
     ("neck", "<worn around neck>  "), ("collar", "<worn around neck>  "), ("body", "<worn on torso>     "),
     ("head", "<worn on head>      "), ("legs", "<worn on legs>      "), ("feet", "<worn on feet>      "),
     ("hands", "<worn on hands>     "), ("arms", "<worn on arms>      "), ("off_hand", "<worn as shield>    "),
-    ("about", "<worn on body>      "), ("waist", "<worn on waist>     "), ("left_wrist", "<worn around wrist> "),
+    ("about_body", "<worn on body>      "), ("waist", "<worn on waist>     "), ("left_wrist", "<worn around wrist> "),
     ("right_wrist", "<worn around wrist> "), ("main_hand", "<wielded>           "), ("held", "<held>              "),
+    ("dual_wield", "<dual wielded>      "), ("brand", "<branded>           "), ("strapped", "<strapped on back>  "),
 )
-DUAL_WIELDED = "<dual wielded>      "
 EMPIRE_WHO = ("[ANATHEMA] ", "", "", "[BLOODOATH] ", "[CITIZEN] ", "[LEADER] ", "[EMPEROR] ", "")  # tables.c empire_table
 SEXES = ("none", "male", "female", "either")  # tables.c sex_table
 EMPIRE_SLEADER, CABAL_LEADER = 4, 5  # merc.h 763, 768
@@ -162,8 +162,6 @@ def do_crumble(ctx: api.CommandCtx) -> None:
         ch.send("You can't find it.\n")
         return
     victim.get(obj)
-    if _state().char(victim).dual_wield == obj.instance_id:
-        _state().char(victim).dual_wield = 0
     # KBK tells of it after extract_obj, from freed memory: here before.
     handler_game.act("$p crumbles into dust.", victim, obj, None, merc.TO_CHAR)
     handler_game.act("$N: $p crumbles into dust.", ch, obj, victim, merc.TO_CHAR)
@@ -361,11 +359,9 @@ def _is_limited(vnum: int) -> bool:
 
 def _equipment(folder: str, file: player_files.PlayerFile, held: Any) -> str:  # noqa: ANN401 sections.py's Player
     """KBK save.c FingEQ: each worn thing, in KBK's order of places."""
-    vnums = {row.id: row.vnum for row in _objects(folder, [*file.worn.values(), held.dual_wield])}
+    vnums = {row.id: row.vnum for row in _objects(folder, list(file.worn.values()))}
     lines = ["%s%s (%d)\n" % (where, _short(vnums[file.worn[slot]]), vnums[file.worn[slot]])
              for slot, where in WHERE if file.worn.get(slot) in vnums]
-    if held.dual_wield in vnums:
-        lines.append("%s%s (%d)\n" % (DUAL_WIELDED, _short(vnums[held.dual_wield]), vnums[held.dual_wield]))
     return "".join(lines)
 
 

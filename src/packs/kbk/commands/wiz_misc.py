@@ -30,15 +30,17 @@ EMPIRE_EMPEROR = 5  # KBK merc.h 764: pc_data empire
 PK_KILLS = PK_KILLED = 0  # KBK merc.h 2017, 2022
 # KBK act_wiz.c 250-254 pos_table: a position's word, at its number.
 POS_WORDS = ("dead", "mortal", "incap", "stun", "sleep", "rest", "sit", "fight", "stand")
-# KBK act_wiz.c 256-261 eq_table, in KBK's WEAR_* order: the engine's slot of
-# each ("dual_wield" is KBK's second hand, the pack's Char.dual_wield; KBK's
-# trinal_wield, brand and strap have no slot here, so nothing is worn there).
+# KBK act_wiz.c 256-261 eq_table: a word, and the engine's slot of KBK's WEAR_*
+# of the same number (do_smite 375-391 reads the word's number as the place).
+# KBK's bug, copied: after dual_wield (18) the words are one off, so "float"
+# blows away a brand (19), "trinal_wield" what is strapped on (20), and
+# "brand" and "strap" name no place.
 EQ_WORDS = (
     ("light", "light"), ("finger_l", "left_finger"), ("finger_r", "right_finger"), ("neck_1", "neck"),
     ("neck_2", "collar"), ("torso", "body"), ("head", "head"), ("legs", "legs"), ("feet", "feet"),
     ("hands", "hands"), ("arms", "arms"), ("shield", "off_hand"), ("body", "about_body"), ("waist", "waist"),
     ("wrist_l", "left_wrist"), ("wrist_r", "right_wrist"), ("wield", "main_hand"), ("hold", "held"),
-    ("dual_wield", "dual_wield"), ("float", "float"), ("trinal_wield", ""), ("brand", ""), ("strap", ""),
+    ("dual_wield", "dual_wield"), ("float", "brand"), ("trinal_wield", "strapped"), ("brand", ""), ("strap", ""),
 )
 MAX_SMITE_FRACTION = 99  # KBK act_wiz.c 274
 # KBK merc.h 423-442 CON_*: the number multicheck shows for a connection's
@@ -477,8 +479,6 @@ def _worn(victim: Living, slot: str) -> Items | None:
     """KBK get_eq_char(victim, eq) by the engine's slot (EQ_WORDS)."""
     if not slot:
         return None
-    if slot == "dual_wield":
-        return cast("Items | None", _state().second_weapon(victim))
     number = victim.equipped.get(slot)
     return instance.items.get(number) if number else None
 
@@ -536,8 +536,6 @@ def do_smite(ctx: api.CommandCtx) -> None:
             if item is not None:
                 handler_game.act("$n's %s is blown away!" % item.short_descr, victim, None, None, merc.TO_ROOM)
                 victim.send("Your %s is blown away!\n" % item.short_descr)
-                if slot == "dual_wield":
-                    _state().char(victim).dual_wield = 0
                 victim.get(item)
                 cast("Room", victim.in_room).put(item)
             break

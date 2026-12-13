@@ -263,6 +263,18 @@ def test_lore_tells_of_a_weapon(players, monkeypatch):
     gone(sword)
 
 
+def test_lore_names_kbks_own_locations(players, monkeypatch):
+    """KBK handler.c affect_loc_name 3215-3223: KBK's names (tables.c
+    apply_locations), its own locations among them."""
+    ch = players("Lorering")
+    ch.learned["lore"] = 100
+    ring = spawn_item(244, ch)
+    pin_range(monkeypatch, lambda low, high: 1)
+    text = run(ch, "lore ring")
+    assert "Affects % damage received by -50.\nAffects number of attacks by 4.\n" in text
+    gone(ring)
+
+
 def test_lore_names_a_potions_spells(players, monkeypatch):
     ch = players("Potionlorer")
     ch.learned["lore"] = 100

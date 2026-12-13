@@ -1019,14 +1019,12 @@ def do_throwdown(ctx: api.CommandCtx) -> None:
         logger.info("Do_throwdown: %s is trying to throw weapons in null room.", state.original_name(ch))
         return
     count = 0
-    for where in ("light", "off_hand", "dual", "main_hand", "held"):
-        obj = cast("Items | None", state.second_weapon(ch)) if where == "dual" else ch.get_eq(where)
+    for where in ("light", "off_hand", state.DUAL_WIELD, "main_hand", "held"):
+        obj = ch.get_eq(where)
         if obj is None or obj.extra_flags & (ExtraFlag.NO_REMOVE | ExtraFlag.NO_DROP):
             continue
         handler_game.act("You throw $p to the ground.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$n throws $p to the ground.", ch, obj, None, merc.TO_ROOM)
-        if where == "dual":
-            state.char(ch).dual_wield = 0
         ch.get(obj)
         room.put(obj)
         count += 1
