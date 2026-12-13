@@ -106,6 +106,12 @@ def violence_update() -> None:
 
 # for auto assisting */
 def check_assist(ch: Living, victim: Living) -> None:
+    """Who in the room joins ``ch``'s fight against ``victim``; a pack may say its own (hooks.assist)."""
+    hooks.assist(ch, victim)
+
+
+def stock_check_assist(ch: Living, victim: Living) -> None:
+    """Stock fight.c check_assist."""
     for rch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock check_assist (fight.c 102) walks the NULL in_room's people (violence_update, the only caller, skips a fighter in no room)
         rch = instance.characters.get(rch_id)
         if rch is None:  # extracted by an earlier kill in this loop
@@ -829,7 +835,7 @@ def slain(ch: Living, victim: Living) -> None:
     hooks.character_died(victim, ch)
     if victim.in_room is None:
         return  # a handler took it out of the game
-    raw_kill(victim)
+    raw_kill(victim, killer=ch)
     hooks.character_dead(victim, ch)
     # dump the flags */
     if ch != victim and not ch.is_npc() and not ch.is_same_clan(victim):
@@ -874,6 +880,12 @@ def slain(ch: Living, victim: Living) -> None:
 
 
 def is_safe(ch: Living, victim: Living) -> bool:
+    """May ``ch`` not attack ``victim``? A pack may say its own (hooks.is_safe)."""
+    return hooks.is_safe(ch, victim)
+
+
+def stock_is_safe(ch: Living, victim: Living) -> bool:
+    """Stock fight.c is_safe."""
     if victim.in_room is None or ch.in_room is None:
         return True
     if victim != ch and hooks.refused(ch, "attack", victim):
@@ -949,6 +961,12 @@ def is_safe(ch: Living, victim: Living) -> bool:
 
 
 def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
+    """May ``ch``'s spell not hit ``victim``? A pack may say its own (hooks.is_safe_spell)."""
+    return hooks.is_safe_spell(ch, victim, area)
+
+
+def stock_is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
+    """Stock fight.c is_safe_spell."""
     if victim.in_room is None or ch.in_room is None:
         return True
     if victim == ch and area:
@@ -1027,6 +1045,12 @@ def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
 #
 # * See if an attack justifies a KILLER flag.
 def check_killer(ch: Living, victim: Living) -> None:
+    """Does ``ch``'s attack make it a killer? A pack may say its own (hooks.check_killer)."""
+    hooks.check_killer(ch, victim)
+
+
+def stock_check_killer(ch: Living, victim: Living) -> None:
+    """Stock fight.c check_killer."""
     # * Follow charm thread to responsible character.
     #     * Attacking someone's charmed char is hostile!
     while victim.is_affected(AffectFlag.CHARM) and victim.master is not None:
@@ -1166,6 +1190,7 @@ def set_fighting(ch: Living, victim: Living) -> None:
 
     ch.fighting = victim
     ch.position = POS_FIGHTING
+    hooks.fight_started(ch, victim)
     if victim.is_npc():
         prog_triggers.fire_attack(cast("Npc", victim), ch)  # Npc: is_npc() on the line above (see Living.is_npc)
 
@@ -1198,7 +1223,14 @@ def stop_fighting(ch: Living, fBoth: bool) -> None:
 
 #
 # * Make a corpse out of a character.
-def make_corpse(ch: Living) -> None:
+def make_corpse(ch: Living, killer: Living | None = None) -> None:
+    """The corpse of ``ch``, killed by ``killer`` (None: by itself); a pack
+    may make its own (hooks.make_corpse)."""
+    hooks.make_corpse(ch, killer or ch)
+
+
+def stock_make_corpse(ch: Living) -> None:
+    """Stock fight.c make_corpse."""
     if ch.is_npc():
         name = ch.short_descr
         corpse = object_creator.create_item(
@@ -1316,6 +1348,7 @@ def death_cry(ch: Living) -> None:
         if ch.parts & PartFlag.BRAINS:
             msg = "$n's head is shattered, and $s brains splash all over you."
             vnum = OBJ_VNUM_BRAINS
+    msg, vnum = hooks.death_cry_part(ch, msg, vnum)
     handler_game.act(msg, ch, None, None, TO_ROOM)
     if vnum != 0:
         name = ch.short_descr if ch.is_npc() else ch.name
@@ -1349,13 +1382,14 @@ def death_cry(ch: Living) -> None:
     return
 
 
-def raw_kill(victim: Living, cry: bool = True) -> None:
+def raw_kill(victim: Living, cry: bool = True, killer: Living | None = None) -> None:
     """The victim dies: its corpse, and its body is taken away. ``cry``: the
-    room hears its death cry (always, in stock)."""
+    room hears its death cry (always, in stock). ``killer``: who killed it
+    (None: it died by itself), for the corpse."""
     stop_fighting(victim, True)
     if cry:
         death_cry(victim)
-    make_corpse(victim)
+    make_corpse(victim, killer)
 
     # Stock extract_char takes the victim out of its room itself, after
     # nuke_pets and the objects; for a PC it then moves it to the death room.
@@ -1382,6 +1416,12 @@ def raw_kill(victim: Living, cry: bool = True) -> None:
 
 
 def group_gain(ch: Living, victim: Living) -> None:
+    """What ``ch``'s group gets for the kill of ``victim``; a pack may say its own (hooks.group_gain)."""
+    hooks.group_gain(ch, victim)
+
+
+def stock_group_gain(ch: Living, victim: Living) -> None:
+    """Stock fight.c group_gain."""
     # Monsters don't get kill xp's or alignment changes.
     # P-killing doesn't help either.
     # Dying of mortal wounds or poison doesn't give xp to anyone!

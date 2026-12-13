@@ -69,6 +69,7 @@ def test_each_direction_moves(players, door):
 def test_bloody_shackles_hurt_each_step(players, monkeypatch, said):
     """KBK act_move.c 634-637: number_range(25, 50) of bash damage, then the step."""
     ch = players("Mvshackle")
+    ch.packs["kbk"].newbie = False  # KBK is_safe: a newbie is safe from its own harm
     room = room_with(lambda room: open_way(room, merc.DIR_NORTH) and not room.room_flags)
     move_to(ch, room)
     affect(ch, "bloody shackles")

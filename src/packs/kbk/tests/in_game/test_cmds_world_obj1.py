@@ -62,6 +62,7 @@ def test_a_players_corpse(players, said):
 
 def test_a_maledicted_corpse_poisons(players, said):
     ch = players("Getpoison")
+    ch.packs["kbk"].newbie = False  # KBK is_safe: a newbie is safe from its own harm
     corpse = _corpse_of("Getpoison", ch.in_room)
     corpse.extra_flags |= MALEDICTED
     sword = spawn_item(SWORD, corpse)

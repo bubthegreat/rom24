@@ -31,6 +31,7 @@ the pack is. An object comes back carried, not worn.
 | `commands/` | KBK's commands: `cmds_info_*` (look, who, talk, settings, bank, healer...) and `cmds_world_*` (objects, movement, skills lists...). |
 | `spells/` | Animate dead, vampiric touch, evil eye and power word kill. |
 | `commands/skills_fight_*.py`, `hooks/skills_fight_death.py` | KBK's fight skills of fight.c and morefight.c (bash, trip, kick, berserk, rescue, disarm, flee, backstab, lunge, cleave, blitz, swordplay, ...), and KBK's death (raw_kill_new) on the engine's: what may stop it, the followers that go with the dead, the return at recall, quest credits. Their small shared parts are `lib/skills_fight_helpers.py`. |
+| `hooks/sys_fight.py`, `lib/sys_fight.py` | KBK's rules of a fight and a death (fight.c): who may attack whom (is_safe, is_safe_spell), who joins (check_assist), set_fighting, check_killer, group_gain (8 levels from the leader, a mob's quest credits), KBK's corpse and death cry, the arena's death, the short ghost of 8 ticks after a death (`Player.ghost_timer`), the log of player kills (`pktrack`), the unholy bless and the lich's elixir. |
 | `hooks/experience.py` | What a kill gives, and what a level costs: 1500 and the race's and the class's xpadd, 8% more each level. A death takes no experience, and experience has no floor. |
 | `hooks/armor.py` | Armor cuts damage, 1% for each 75 points and toward 100% past 75%; as in KBK's C, only the armor against magic counts. A blow does not miss by a roll; a ring counts once. |
 | `hooks/weight.py` | What one may carry and the heaviest weapon one may wield, by KBK's tables; a weapon grown too heavy goes back among what one carries. |
@@ -141,10 +142,9 @@ a sum is involved.
   apply when it is worn.
 - A second weapon is carried, and `Char.dual_wield` names it. A mob's second
   weapon (and a brand, and what is strapped on) is only carried.
-- KBK's death is the engine's, with KBK's answers (hooks/skills_fight_death.py).
-  Not yet: the arena, bounties, unholy bless, a strapped item, the duel room,
-  the phantom as killer, KBK's own death cry and corpse, and KBK's short ghost
-  timer that is_safe reads.
+- KBK's death is the engine's, with KBK's answers (hooks/skills_fight_death.py,
+  hooks/sys_fight.py). Not yet: bounties, a strapped item, the duel room, and
+  the phantom as the killer that gets quest credits.
 - Creation (`hooks/creation.py`): not yet the cloak of cloak form at a login
   (it renames the character), KBK's 24 hours as a ghost for a new character
   (the short ghost timer), the login and site logs, and KBK's own words to the
@@ -154,5 +154,5 @@ a sum is involved.
   denied access." and closes. The converter takes a class's attribute from
   KBK's human limits (bard and healer from their kind). In KBK nobody loses
   experience by fleeing.
-- A coin weighs as in stock. KBK has a group's limit of 8 levels.
+- A coin weighs as in stock.
 - A flag that only KBK has is stored and shown, and has no effect of its own.
