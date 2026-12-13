@@ -234,10 +234,11 @@ class Items(
             # get_obj_weight(obj) * WEIGHT_MULT(that container) / 100.
             carrier, container = self._carrier_and_container()
             if carrier is not None:
-                carrier.carry_number -= instance_object.get_number()
+                # A carrier comes with its container (_carrier_and_container).
+                if hooks.contents_counted(self):
+                    carrier.carry_number -= instance_object.get_number()
                 carrier.carry_weight -= game_utils.c_div(
-                    # A carrier comes with its container (_carrier_and_container).
-                    instance_object.get_weight() * state_checks.WEIGHT_MULT(cast("Items", container)), 100
+                    instance_object.get_weight() * hooks.contents_weight_percent(cast("Items", container)), 100
                 )
             instance_object.environment = None
             return instance_object
@@ -266,10 +267,11 @@ class Items(
             # container's own counters, which nothing reads.
             carrier, container = self._carrier_and_container()
             if carrier is not None:
-                carrier.carry_number += instance_object.get_number()
+                # A carrier comes with its container (_carrier_and_container).
+                if hooks.contents_counted(self):
+                    carrier.carry_number += instance_object.get_number()
                 carrier.carry_weight += game_utils.c_div(
-                    # A carrier comes with its container (_carrier_and_container).
-                    instance_object.get_weight() * state_checks.WEIGHT_MULT(cast("Items", container)), 100
+                    instance_object.get_weight() * hooks.contents_weight_percent(cast("Items", container)), 100
                 )
             return instance_object
         else:

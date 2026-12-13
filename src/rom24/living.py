@@ -799,9 +799,15 @@ class Living(
 
     # * True if char can see victim.
     def can_see(self, victim: Living) -> bool:
-        # RT changed so that WIZ_INVIS has levels */
+        """Whether this one can see ``victim`` (a character or its id): the
+        hook sees, whose stock answer is stock_can_see."""
         if type(victim) is int:
             victim = instance.characters[victim]
+        return hooks.sees(self, victim)
+
+    def stock_can_see(self, victim: Living) -> bool:
+        """Stock handler.c can_see 2440-2488."""
+        # RT changed so that WIZ_INVIS has levels */
         if self == victim:
             return True
         if self.trust < victim.invis_level:
@@ -846,6 +852,8 @@ class Living(
 
     # * True if char can see obj.
     def can_see_item(self, item: Items | int | None) -> bool:
+        """Whether this one can see ``item`` (an object or its id): the hook
+        sees_object, whose stock answer is stock_can_see_item."""
         if not self.is_npc() and self.act & PlrFlag.HOLYLIGHT:
             return True
         if type(item) == int:
@@ -855,15 +863,23 @@ class Living(
             # same error; no caller passes an id with no live item.
             if item is None:
                 raise AttributeError("can_see_item: no live item for that id")
-        if item.extra_flags & ExtraFlag.VIS_DEATH:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
-            return False
-        if self.is_affected(AffectFlag.BLIND) and item.item_type != merc.ITEM_POTION:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
-            return False
-        if item.item_type == merc.ITEM_LIGHT and item.value[2] != 0:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
+        if item is None:  # no caller passes one; stock reads obj->extra_flags of NULL
+            raise AttributeError("can_see_item: no item")
+        return hooks.sees_object(self, cast("Items", item))  # an id became its object above (ty does not narrow type() ==)
+
+    def stock_can_see_item(self, item: Items) -> bool:
+        """Stock handler.c can_see_obj 2495-2520."""
+        if not self.is_npc() and self.act & PlrFlag.HOLYLIGHT:
             return True
-        if item.extra_flags & ExtraFlag.INVIS and not self.is_affected(AffectFlag.DETECT_INVIS):  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
+        if item.extra_flags & ExtraFlag.VIS_DEATH:
             return False
-        if item.extra_flags & ExtraFlag.GLOW:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
+        if self.is_affected(AffectFlag.BLIND) and item.item_type != merc.ITEM_POTION:
+            return False
+        if item.item_type == merc.ITEM_LIGHT and item.value[2] != 0:
+            return True
+        if item.extra_flags & ExtraFlag.INVIS and not self.is_affected(AffectFlag.DETECT_INVIS):
+            return False
+        if item.extra_flags & ExtraFlag.GLOW:
             return True
         if self.in_room.is_dark() and not self.is_affected(AffectFlag.DARK_VISION):  # ty: ignore[missing-union-attribute] a viewer in no room raises AttributeError here, as before: stock can_see_obj (handler.c 2516) passes the NULL in_room to room_is_dark (handler.c 2356), which dereferences it
             return False
@@ -910,13 +926,7 @@ class Living(
         if not self.in_room:
             logger.warning("Character being extracted is not in a room.")
 
-        from rom24 import handler_ch
-
-        handler_ch.nuke_pets(self)
-        self.pet = None  # just in case
-
-        if fPull:
-            handler_ch.die_follower(self)
+        hooks.followers_at_extract(self, fPull)
         fight.stop_fighting(self, True)
 
         # Stock extract_char: extract each carried object once. A worn item
@@ -934,6 +944,8 @@ class Living(
                     self.name,
                     item_id,
                 )
+                continue
+            if hooks.kept_at_extract(self, item, fPull):
                 continue
             item.extract()
 
@@ -1217,10 +1229,7 @@ class Living(
         wield = self.get_eq("main_hand")
         if not wield or wield.item_type != merc.ITEM_WEAPON:
             return "hand to hand"
-        weapon = const.weapon_table.get(wield.value[0])
-        if weapon is None:
-            return -1
-        return weapon.gsn
+        return hooks.weapon_skill(wield) or -1
 
     def get_weapon_skill(self, sn: str | int) -> int:
         """Stock handler.c get_weapon_skill 481-505. -1 is exotic: 3 *

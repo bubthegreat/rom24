@@ -146,7 +146,8 @@ def stock_move_char(ch: Living, door: int, follow: bool) -> None:
     # Fire entry/greet progs for the room the character just entered.
     from rom24 import prog_triggers
 
-    prog_triggers.fire_entry(to_room, ch)
+    if hooks.walk_runs_entry_progs(ch, to_room):
+        prog_triggers.fire_entry(to_room, ch)
     for mob_id in to_room.people[:]:
         mob = instance.characters.get(mob_id)
         if mob is not None and mob is not ch and mob.is_npc():
