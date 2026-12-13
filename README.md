@@ -19,11 +19,18 @@ Licensing is still in force, please see the docs for licensing information.
 ## Installation and Usage ##
 
 ```
-cd PyRom
-pip install -e .
-rom24
+cd rom24
+uv sync --all-extras
+uv run rom24
 ```
-Normal python install via pip should get things started.
+This starts stock ROM 2.4 on port 1337. `uv` (https://docs.astral.sh/uv/)
+makes the environment and runs the game in it.
+
+## Build your own MUD ##
+
+Your game is a pack: a folder of areas, tables and code on top of stock.
+`tools/new_pack.py` makes one, and [docs/building-a-mud.md](docs/building-a-mud.md)
+shows the whole way, step by step.
 
 The more up-to-date home of the project that this was not forked from is [here](https://bitbucket.org/mudbytes/pyom).
 
@@ -60,6 +67,6 @@ The typing is incredibly loose with lots of Any getting thrown around - as we ad
 
 If you're going to contribute, please use the pre-commit hooks.  It's got some things that will keep consistent formatting, clean up line endings, etc.
 ```
-pip install -r requirements.txt
-pre-commit install
+uv sync --all-extras
+uv run pre-commit install
 ```

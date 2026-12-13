@@ -40,8 +40,19 @@ PYROM_EXTRA_PACKS_DIRS=<folder> PYROM_PACKS=core,mygame uv run rom24
 PYROM_EXTRA_PACKS_DIRS=<folder> PYROM_PACKS=core,mygame uv run pytest <folder>/mygame/tests --no-cov
 ```
 
-Connect with any telnet client to port 1337 (`PYROM_PORT` changes it). The
-first character made becomes the implementor.
+Connect with any telnet client to port 1337 (`PYROM_PORT` changes it).
+
+Give your game folders of its own for its players, its notes and bans, and
+its world's saved state. Without them it uses `src/data`, which the repo
+already fills with a few test players, and which every game shares:
+
+```
+export PYROM_PLAYER_DIR=~/mygame-data/players PYROM_SYSTEM_DIR=~/mygame-data/system PYROM_WORLD_DIR=~/mygame-data/world
+```
+
+The first character made in an empty player folder becomes the implementor:
+the highest level, with every immortal command (`goto`, `sset`, `reload`).
+In `src/data/players` that never happens, because it is not empty.
 
 The log shows a load report at each boot: what each pack loaded, what one
 pack put in the place of another's, what is named and missing, and what failed
@@ -56,11 +67,13 @@ The pack's `README.md` says how to add each kind of thing. In short:
 | To add | Where | A bigger example in KBK (`src/packs/kbk`) |
 | --- | --- | --- |
 | A command | `commands/`, `@api.command` | `hooks/ghosts.py` (`ghost`, and `go` over stock's) |
+| A skill (not a spell) | a row in `skill_table.json`, and a command that uses it | `skill_table.json`, `commands/skills_fight_*.py` |
 | A rule of the whole game | `hooks/`, `@api.hook` (the list: `src/rom24/hooks.py`) | `hooks/experience.py`, `hooks/armor.py`, `hooks/weight.py` |
 | A race | `race_table.json`, `races/`, `@api.race` | `race_table.json`, `races/races.py` |
 | A class | `guild_table.json`, `group_table.json`, `@api.guild` | the necromancer in `guild_table.json` |
 | A spell | `spells/`, `@api.spell` | `spells/` |
 | An area | `areas/<name>/` (fields: `src/rom24/area_files.py`) | `areas/`, and `tools/convert_areas.py` for old `.are` files |
+| A special (what a mob does on its own) | `specials/`, `@api.special`, and `"spec_fun"` in `mobiles.json` | `specials/` |
 | A prog | `areas/<name>/progs.py`, `@api.on_greet` and the rest | `areas/obsidian/progs.py` |
 | Data of your own on a thing | `@api.section` | `sections/` |
 | Flags of your own | `api.flag` | `flags/` |
@@ -68,6 +81,103 @@ The pack's `README.md` says how to add each kind of thing. In short:
 
 Code imports `rom24.api`. That is the stable surface; `ctx.engine` reaches
 the rest of the engine and may change.
+
+Code loads only from the folders that `"code_dirs"` in `pack.json` names. The
+pack starts with `races`, `spells`, `commands` and `hooks`. A new folder, such
+as `specials` or `sections`, needs its name added there.
+
+### Getting into a new area
+
+A pack that adds to stock cannot change stock's rooms, so no stock room has an
+exit to its area. The example glade has an exit out to the temple, but none
+in. Players can still reach a new area in two ways:
+
+- An immortal types `goto <vnum>`.
+- The area's `resets.json` puts a portal in a stock room. A reset may name a
+  room of any area. A portal is an object with `"item_type": "portal"` and the
+  vnum of the room it leads to as its fourth value. Players then type
+  `enter ripple` in the temple (room 3001).
+
+A row to add to the glade's `objects.json`:
+
+```json
+{"vnum": 60010, "name": "ripple portal", "short_descr": "a ripple in the air",
+ "description": "A ripple in the air smells of grass.", "item_type": "portal",
+ "value": [0, 0, 0, 60000, 0], "level": 0, "weight": 0, "cost": 0}
+```
+
+A row to add to its `resets.json`:
+
+```json
+{"command": "O", "arg1": 60010, "arg2": 1, "arg3": 3001}
+```
+
+A pack made with `--world` owns all of its rooms. Give one of the town's
+rooms an exit to your area, as the temple has to the glade.
+
+### A skill, a special, and data of your own
+
+Each example below is a whole file. Put it in a folder that `code_dirs` names.
+
+A skill that is not a spell is a row in the pack's own `skill_table.json`, with
+the fields of a row in `src/packs/core/skill_table.json` and `"spell_fun": null`.
+A class learns it through a group in `group_table.json` or its own `"skills"`.
+A command does what it does:
+
+```python
+from __future__ import annotations
+
+from rom24 import api
+
+
+@api.command("fish", pos=api.POS_STANDING)
+def do_fish(ctx: api.CommandCtx) -> None:
+    if ctx.skill("fishing") <= 0:
+        ctx.send("You do not know how to fish.")
+        return
+    ctx.wait(ctx.skill_beats("fishing"))
+    success = ctx.percent() <= ctx.skill("fishing")
+    ctx.send("You catch a trout!" if success else "Nothing bites.")
+    ctx.improve("fishing", success)
+```
+
+A special is a function of the mob, run every few seconds. It returns True
+when it did something. A mob gets it by name, with `"spec_fun"` in
+`mobiles.json`:
+
+```python
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from rom24 import api, handler_game
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+
+
+@api.special("spec_heron")
+def spec_heron(mob: Npc) -> bool:
+    handler_game.act("$n snaps at a fish.", mob, None, None, api.TO_ROOM)
+    return True
+```
+
+Data of your own on a player (or an area, a room, a mob or an object) is a
+section. Each field needs a default. It is saved with the player, under the
+pack's name:
+
+```python
+from __future__ import annotations
+
+from rom24 import api
+
+
+@api.section("player", "mygame")
+class Fisher(api.Section):
+    fish_caught: int = 0
+
+# then, in a command, for a player:  ctx.ch.packs["mygame"].fish_caught += 1
+```
 
 Keep a test for each thing you add, in `tests/in_game/`. The engine's own test
 run (`uv run pytest`) runs them too, in a process with the pack on, for a pack

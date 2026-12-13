@@ -20,6 +20,11 @@ Keep the pack outside the engine's folder if you like. Then tell the game
 where it is: `PYROM_EXTRA_PACKS_DIRS=<the folder that holds this one>`.
 Several folders are separated by `:` (on Windows, `;`).
 
+Give the game folders of its own with `PYROM_PLAYER_DIR`, `PYROM_SYSTEM_DIR`
+and `PYROM_WORLD_DIR`. The first character made in an empty player folder
+becomes the implementor. The engine's own folder, `src/data/players`, is not
+empty.
+
 ## What is here
 
 | File | The example |
@@ -37,7 +42,9 @@ Several folders are separated by `:` (on Windows, `;`).
 ## How to add
 
 Each code file imports `rom24.api` and registers what it has. A new file in a
-folder that `code_dirs` names loads at the next boot, or at `reload`.
+folder that `code_dirs` names loads at the next boot, or at `reload`. A new
+folder of code needs its name in `code_dirs`. `docs/building-a-mud.md` has a
+short example of a skill, a special and a section.
 
 1. **A command.** Copy `commands/do_hello.py`. `@api.command("name",
    pos=api.POS_RESTING, level=0)` registers it. `ctx.ch` is who typed it,
@@ -64,13 +71,22 @@ folder that `code_dirs` names loads at the next boot, or at `reload`.
    vnums), `rooms.json`, `mobiles.json`, `objects.json`, `resets.json`,
    `shops.json`. `src/rom24/area_files.py` lists every field. Keep its vnums
    apart from those of every other area that is on. KBK: `src/packs/kbk/areas/`.
+   A pack that adds to stock cannot change stock's rooms, so no exit leads in:
+   an immortal types `goto 60000`, or a reset puts a portal in a stock room
+   (`docs/building-a-mud.md`, "Getting into a new area").
 7. **A prog.** In the area's `progs.py`: a function with the decorator of its
    trigger and a vnum, as `@api.on_greet(60000)`. The triggers are in
    `rom24/prog_triggers.py`: greet, speech, give, death, random, entry, and
    for objects wear, remove, get, fight and sacrifice. KBK: `src/packs/kbk/areas/obsidian/progs.py`.
 8. **A pack's own data** on a player, a mob or an object: `@api.section`. KBK:
    `src/packs/kbk/sections/`.
-9. **A whole set in place of stock's:** `"replaces"` in `pack.json`. It may
+9. **A skill** that is not a spell: a row in this pack's `skill_table.json`
+   (the fields of `src/packs/core/skill_table.json`, `"spell_fun": null`), a
+   class or group that gives it, and a command that uses `ctx.skill(name)`.
+10. **A special**, what a mob does on its own: `@api.special("spec_name")` in a
+   code folder, and `"spec_fun": "spec_name"` on the mob in `mobiles.json`.
+   KBK: `src/packs/kbk/specials/`.
+11. **A whole set in place of stock's:** `"replaces"` in `pack.json`. It may
    name `"areas"` (a world of your own), a table (`"race_table"`), or
    `"commands"` and `"skills"` (with `command_order.json` or `skill_order.json`).
 
