@@ -178,3 +178,91 @@ def test_spec_thief_takes_gold_and_no_silver(players, mob, monkeypatch):
     ch.position = merc.POS_SLEEPING
     assert spec("spec_thief")(thief) is True
     assert ch.gold == 1000 - 1000 * 10 // 100 and ch.silver == 1000
+
+
+def test_spec_troll_does_nothing_as_in_kbk(players, mob):
+    """KBK's spec_troll returns FALSE before all else."""
+    ch = players("Spectroll")
+    troll = mob(ch, "spec_troll")
+    fight_each_other(ch, troll)
+    assert spec("spec_troll")(troll) is False
+
+
+# --- the spells and the command of special.c ---------------------------------------------------
+
+
+def test_the_spells_have_code_under_their_rows(booted_world):
+    for name in ("flame scorch", "unholy fire", "acid spit"):
+        assert callable(const.skill_table[name].spell_fun)
+    assert const.skill_table["acid spit"].msg_off == "The acid in your eyes washes out."
+
+
+def test_acid_spit_burns_and_blinds(players, mob, said, monkeypatch):
+    ch = players("Specspit")
+    troll = mob(ch)
+    pin_range(monkeypatch, lambda low, high: high)  # no save (100), 4d5 is 20
+    const.skill_table["acid spit"].spell_fun("acid spit", 50, troll, ch, merc.TARGET_CHAR)
+    out = said(ch)
+    assert "spits out a spray of burning acid!" in out
+    assert "You are blinded by the searing acid!" in out
+    assert ch.is_affected(AffectFlag.BLIND)
+    paf = next(paf for paf in ch.affected if paf.type == "acid spit")
+    assert (paf.duration, paf.location, paf.modifier) == (1, merc.APPLY_HITROLL, -2)
+    assert kstate().affect(paf).aftype == kstate().AFT_MALADY
+
+
+def test_acid_spit_saved_does_no_harm(players, mob, monkeypatch):
+    ch = players("Specspit")
+    troll = mob(ch)
+    pin_range(monkeypatch, lambda low, high: low)  # saved
+    hit = ch.hit
+    const.skill_table["acid spit"].spell_fun("acid spit", 50, troll, ch, merc.TARGET_CHAR)
+    assert ch.hit == hit and not ch.is_affected(AffectFlag.BLIND)
+
+
+def test_flame_scorch_burns_all_but_the_caster_and_shatters_bones(players, mob, said, monkeypatch):
+    ch = players("Specscorch")
+    hydra = mob(ch)
+    pin_range(monkeypatch, lambda low, high: high)  # no save; 12 dice of 12
+    hit = ch.hit
+    const.skill_table["flame scorch"].spell_fun("flame scorch", 50, hydra, None, merc.TARGET_NONE)
+    assert "strafes the room in a crossfire of searing blue-green fire!" in said(ch)
+    assert ch.hit < hit
+    assert hydra.hit == hydra.max_hit
+
+
+def test_unholy_fire_spares_those_of_the_casters_cabal(players, mob, said, monkeypatch):
+    """KBK: vch->cabal == ch->cabal is spared; with no cabals, everyone is."""
+    ch = players("Specunholy")
+    angel = mob(ch)
+    pin_range(monkeypatch, lambda low, high: high)
+    hit = ch.hit
+    const.skill_table["unholy fire"].spell_fun("unholy fire", 60, angel, None, merc.TARGET_CHAR)
+    assert "Black flames erupt from the ground to engulf the room!" in said(ch)
+    assert ch.hit == hit
+    kstate().char(ch).cabal = "rager"
+    const.skill_table["unholy fire"].spell_fun("unholy fire", 60, angel, None, merc.TARGET_CHAR)
+    assert ch.hit < hit
+
+
+def test_ram_needs_the_skill_and_slams(players, mob, said, monkeypatch):
+    ch = players("Specram")
+    target = mob(ch)
+    assert run(ch, "ram") == "Huh?\n"
+    ch.learned["ram"] = 75
+    assert run(ch, "ram") == "You aren't fighting anyone.\n"
+    pin_range(monkeypatch, lambda low, high: 1)  # does not evade; 4 dice of 1
+    out = run(ch, "ram cityguard")
+    assert "You slam your goat head into the cityguard, sending him sprawling!" in out
+    assert "Your ramming" in out and target.hit < target.max_hit
+    assert ch.wait == 2 * merc.PULSE_VIOLENCE and target.wait == 2 * merc.PULSE_VIOLENCE
+
+
+def test_ram_misses_when_evaded(players, mob, monkeypatch):
+    ch = players("Specram")
+    ch.learned["ram"] = 75
+    target = mob(ch)
+    pin_range(monkeypatch, lambda low, high: 100)
+    out = run(ch, "ram cityguard")
+    assert "You bring your goat's head around violently but miss." in out
+    assert target.hit == target.max_hit and target.wait == 0

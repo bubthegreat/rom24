@@ -251,3 +251,14 @@ def spec_thief(ch: Npc) -> bool:
         victim.gold -= gold
         return True
     return False
+
+
+# --- KBK's own, of no other part -----------------------------------------------------------------
+
+
+@api.special("spec_troll")
+def spec_troll(ch: Npc) -> bool:
+    """KBK special.c 1432-1489: KBK's body starts with ``return FALSE``; the
+    trolls of the Dead Forest lick bark and spit acid only below it, where
+    nothing runs."""
+    return False
