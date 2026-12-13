@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import (
     api,
+    boundary,
     const,
     fight,
     game_utils,
@@ -768,8 +769,9 @@ def char_update() -> None:
             continue
         if ch.timer > 30:
             ch_quit = ch
-        if character_tick(ch) == "stop":
-            stopped = True
+        with boundary.guard("kbk char_update", entity=ch, trips=False):
+            stopped = character_tick(ch) == "stop"
+        if stopped:
             break
     if stopped:
         return
@@ -777,10 +779,12 @@ def char_update() -> None:
         ch = instance.characters.get(number)
         if ch is None:
             continue
-        if not ch.is_npc() and ch.desc and ch.desc.fileno % 30 == update.save_number:
-            cast("Pc", ch).save(force=True)
+        with boundary.guard("kbk autosave", entity=ch, trips=False):
+            if not ch.is_npc() and ch.desc and ch.desc.fileno % 30 == update.save_number:
+                cast("Pc", ch).save(force=True)
         if ch is ch_quit:
-            ch.do_quit("")
+            with boundary.guard("kbk autoquit", entity=ch, trips=False):
+                ch.do_quit("")
 
 
 # --- obj_update ------------------------------------------------------------------------------
@@ -999,7 +1003,8 @@ def obj_update() -> None:
     """KBK update.c obj_update 1400-1657: every object, newest first."""
     for obj in reversed(list(instance.items.values())):
         if obj.instance_id in instance.items:
-            object_tick(obj)
+            with boundary.guard("kbk obj_update", entity=obj, trips=False):
+                object_tick(obj)
 
 
 # --- mobile_update ---------------------------------------------------------------------------
@@ -1086,7 +1091,8 @@ def mobile_update() -> None:
     """KBK update.c mobile_update 556-637: every mob, newest first."""
     for ch in reversed(list(instance.characters.values())):
         if ch.instance_id in instance.characters and ch.is_npc() and ch.in_room is not None:
-            mobile_tick(cast("Npc", ch))
+            with boundary.guard("kbk mobile_update", entity=ch, trips=False):
+                mobile_tick(cast("Npc", ch))
 
 
 # --- aggr_update -----------------------------------------------------------------------------
@@ -1134,54 +1140,60 @@ def aggr_update() -> None:
     An aggressive mob's charge may be stopped (check_chargeset)."""
     chargeset = api.pack_module("kbk/lib/extra_helpers.py").check_chargeset
     for wch in reversed(list(instance.characters.values())):
-        if wch.instance_id not in instance.characters or wch.in_room is None:
+        with boundary.guard("kbk aggr_update", entity=wch, trips=False):
+            _aggression(wch, chargeset)
+
+
+def _aggression(wch: Living, chargeset: Callable[[Living, Living], bool]) -> None:
+    """KBK update.c aggr_update 1771-1900, for one character."""
+    if wch.instance_id not in instance.characters or wch.in_room is None:
+        return
+    if wch.is_awake() and wch.is_affected("bloodthirst") and wch.fighting is None:
+        _murders(wch, _bloodthirst_spares, "MORE BLOOD! MORE BLOOD! MOOORE BLOOOOOOD!!!\n")
+    if wch.instance_id not in instance.characters or wch.in_room is None:
+        return
+    if wch.is_awake() and check_darkshout(wch) == DARKSHOUT_BAAL and wch.fighting is None:
+        _murders(wch, _baal_spares, "The unholy will of Baal reaches out and attacks %s!\n")
+    if wch.instance_id not in instance.characters or wch.in_room is None:
+        return
+    area = wch.in_area
+    if wch.is_npc() or wch.level >= merc.LEVEL_IMMORTAL or area is None or area.empty:
+        return
+    room = wch.in_room
+    for number in room.people[:]:
+        ch = instance.characters.get(number)
+        if (
+            ch is None
+            or not ch.is_npc()
+            or not ch.act & ActFlag.AGGRESSIVE
+            or room.room_flags & RoomFlag.SAFE
+            or ch.is_affected(AffectFlag.CALM)
+            or ch.fighting is not None
+            or ch.is_affected(AffectFlag.CHARM)
+            or not ch.is_awake()
+            or (ch.act & ActFlag.WIMPY and wch.is_awake())
+            or not ch.can_see(wch)
+            or game_utils.number_bits(1) == 0
+        ):
             continue
-        if wch.is_awake() and wch.is_affected("bloodthirst") and wch.fighting is None:
-            _murders(wch, _bloodthirst_spares, "MORE BLOOD! MORE BLOOD! MOOORE BLOOOOOOD!!!\n")
-        if wch.instance_id not in instance.characters or wch.in_room is None:
-            continue
-        if wch.is_awake() and check_darkshout(wch) == DARKSHOUT_BAAL and wch.fighting is None:
-            _murders(wch, _baal_spares, "The unholy will of Baal reaches out and attacks %s!\n")
-        if wch.instance_id not in instance.characters or wch.in_room is None:
-            continue
-        area = wch.in_area
-        if wch.is_npc() or wch.level >= merc.LEVEL_IMMORTAL or area is None or area.empty:
-            continue
-        room = wch.in_room
-        for number in room.people[:]:
-            ch = instance.characters.get(number)
+        count, victim = 0, None
+        for vch_id in room.people[:]:
+            vch = instance.characters.get(vch_id)
             if (
-                ch is None
-                or not ch.is_npc()
-                or not ch.act & ActFlag.AGGRESSIVE
-                or room.room_flags & RoomFlag.SAFE
-                or ch.is_affected(AffectFlag.CALM)
-                or ch.fighting is not None
-                or ch.is_affected(AffectFlag.CHARM)
-                or not ch.is_awake()
-                or (ch.act & ActFlag.WIMPY and wch.is_awake())
-                or not ch.can_see(wch)
-                or game_utils.number_bits(1) == 0
+                vch is not None
+                and not vch.is_npc()
+                and vch.level < merc.LEVEL_IMMORTAL
+                and ch.level >= vch.level - 5
+                and (not ch.act & ActFlag.WIMPY or not vch.is_awake())
+                and ch.can_see(vch)
             ):
-                continue
-            count, victim = 0, None
-            for vch_id in room.people[:]:
-                vch = instance.characters.get(vch_id)
-                if (
-                    vch is not None
-                    and not vch.is_npc()
-                    and vch.level < merc.LEVEL_IMMORTAL
-                    and ch.level >= vch.level - 5
-                    and (not ch.act & ActFlag.WIMPY or not vch.is_awake())
-                    and ch.can_see(vch)
-                ):
-                    if game_utils.number_range(0, count) == 0:
-                        victim = vch
-                    count += 1
-            if victim is None:
-                continue
-            chargeset(ch, victim)
-            fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
+                if game_utils.number_range(0, count) == 0:
+                    victim = vch
+                count += 1
+        if victim is None:
+            continue
+        chargeset(ch, victim)
+        fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
 
 
 # --- track_update ----------------------------------------------------------------------------
@@ -1202,27 +1214,33 @@ def track_update() -> None:
     progs = api.pack_module("kbk/lib/progs_helpers.py")
     yell = api.pack_module("kbk/lib/skills_fight_helpers.py").myell
     for tch in reversed(list(instance.characters.values())):
-        if tch.instance_id not in instance.characters or not tch.is_npc() or tch.in_room is None:
-            continue
-        foe = specials.last_fought(tch)
-        if foe is None or foe.in_room is None:
-            continue
-        if tch.fighting is not None or tch.position != merc.POS_STANDING or tch.is_affected("power word stun"):
-            continue
-        track_char(tch, foe)
-        if _state().mob_vnum(tch) == MOB_VNUM_STALKER:
-            if tch.in_room.area != foe.in_room.area:
-                if game_utils.number_percent() < 50:
-                    progs.command(tch, "goto", foe.name)
-                    if tch.in_room is not None:
-                        tch.in_room.get(tch)
-                    foe.in_room.put(tch)
-            else:
-                for _ in range(3):
-                    track_char(tch, foe)
-        if tch.in_room is foe.in_room and tch.can_see(foe):
-            yell(tch, "%s, now you die!" % foe.name)
-            fight.multi_hit(tch, foe, merc.TYPE_UNDEFINED)
+        with boundary.guard("kbk track_update", entity=tch, trips=False):
+            _tracks(tch, specials, progs, yell)
+
+
+def _tracks(tch: Living, specials: types.ModuleType, progs: types.ModuleType, yell: Callable[[Living, str], None]) -> None:
+    """KBK update.c track_update 1673-1706, for one mob."""
+    if tch.instance_id not in instance.characters or not tch.is_npc() or tch.in_room is None:
+        return
+    foe = specials.last_fought(tch)
+    if foe is None or foe.in_room is None:
+        return
+    if tch.fighting is not None or tch.position != merc.POS_STANDING or tch.is_affected("power word stun"):
+        return
+    track_char(tch, foe)
+    if _state().mob_vnum(tch) == MOB_VNUM_STALKER:
+        if tch.in_room.area != foe.in_room.area:
+            if game_utils.number_percent() < 50:
+                progs.command(tch, "goto", foe.name)
+                if tch.in_room is not None:
+                    tch.in_room.get(tch)
+                foe.in_room.put(tch)
+        else:
+            for _ in range(3):
+                track_char(tch, foe)
+    if tch.in_room is foe.in_room and tch.can_see(foe):
+        yell(tch, "%s, now you die!" % foe.name)
+        fight.multi_hit(tch, foe, merc.TYPE_UNDEFINED)
 
 
 # --- weather_update --------------------------------------------------------------------------
