@@ -79,8 +79,9 @@ def can_pk(ch: Living, victim: Living) -> bool:
 
 
 def is_ghost(ch: Living) -> bool:
-    """KBK's ch->ghost > 0: this pack's permanent ghost (hooks/ghosts.py)."""
-    return bool(ch.is_pc and _state().char(ch).ghost)
+    """KBK's ch->ghost > 0: the short ghost after a death (Player.ghost_timer),
+    or this pack's permanent ghost (hooks/ghosts.py)."""
+    return bool(ch.is_pc and (_state().char(ch).ghost or _state().char(ch).ghost_timer > 0))
 
 
 def room_cabal(room: Room) -> str:

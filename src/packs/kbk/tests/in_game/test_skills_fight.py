@@ -220,6 +220,21 @@ def test_a_blow_is_parried_in_damage(pair, said, monkeypatch):
 # --- death ---------------------------------------------------------------------------------
 
 
+def test_a_bards_phantom_kills_for_its_owner(pair, said, monkeypatch):
+    """KBK fight.c raw_kill_new 4046-4048: the phantom's kill is its
+    owner's, and the owner gets the quest credits (4258-4265)."""
+    from helpers import spawn_mob
+
+    ch, victim = pair
+    phantom = spawn_mob(3060, ch.in_room)
+    kstate().char(phantom).owner = ch.instance_id
+    real = kstate().mob_vnum
+    monkeypatch.setattr(kstate(), "mob_vnum", lambda one: 2929 if one is phantom else real(one))
+    kfight().raw_kill(phantom, victim)
+    assert kstate().char(ch).quest_credits == 5 and "quest credits!" in said(ch)
+    phantom.extract(True)
+
+
 def test_a_player_dies_and_rises_at_recall(pair, said, monkeypatch):
     ch, victim = pair
     victim.perm_hit, victim.perm_mana, victim.perm_move = 500, 300, 200

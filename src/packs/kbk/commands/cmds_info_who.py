@@ -40,7 +40,9 @@ def held(ch: Living, field: str, default: object) -> object:
 
 
 def is_ghost(ch: Living) -> bool:
-    return bool(held(ch, "ghost", ""))
+    """KBK ch->ghost > 0: the short ghost (Player.ghost_timer), or this
+    pack's permanent ghost (hooks/ghosts.py)."""
+    return bool(held(ch, "ghost", "")) or cast("int", held(ch, "ghost_timer", 0)) > 0
 
 
 def is_newbie(ch: Living) -> bool:
@@ -49,8 +51,7 @@ def is_newbie(ch: Living) -> bool:
 
 
 def can_pk(ch: Living, victim: Living) -> bool:
-    """KBK handler.c can_pk 1089-1108. KBK's ghost there is this pack's
-    permanent ghost (hooks/ghosts.py)."""
+    """KBK handler.c can_pk 1089-1108 (is_ghost: KBK's ghost)."""
     if ch is victim:
         return True
     if ch.is_npc() or victim.is_npc() or is_ghost(ch) or is_ghost(victim):

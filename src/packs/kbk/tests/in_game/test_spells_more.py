@@ -246,11 +246,107 @@ def test_detect_illusion_lasts_half_on_another(players, said):
     assert "Your eyes gleam" in said(other)
 
 
-@pytest.mark.parametrize("name", ["resurrect"])  # ice slick and create vacume: spells/room_affects_spells.py
-def test_the_stubs_say_they_do_not_work(players, said, name):
-    ch = players("Smstub", guild="elementalist")
-    cast_on(name, ch, None, kind=merc.TARGET_NONE)
-    assert "The %s spell does not work yet" % name in said(ch)
+def _slain(players, guard, name):
+    """A player of ``name`` that a guard kills where it stands: its corpse
+    holds its sword, and it is KBK's short ghost (8 ticks)."""
+    from rom24 import fight
+
+    victim = players(name)
+    victim.packs["kbk"].newbie = False
+    sword = object_creator.create_item(instance.item_templates[3022], 0)
+    victim.put(sword)
+    room = victim.in_room
+    mob = guard(victim)
+    victim.hit = 1
+    fight.damage(mob, victim, 30000, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
+    mob.fighting = None
+    mob.extract(True)
+    corpse = next(instance.items[n] for n in room.items if instance.items[n].vnum == merc.OBJ_VNUM_CORPSE_PC)
+    return victim, corpse, sword
+
+
+def test_resurrect_raises_a_short_ghost_into_its_corpse(players, guard, said):
+    """KBK moremagic.c spell_resurrect 2582-2642 lays the ritual (an hour)
+    and a timer of 60; at its end update.c resurrect 2434-2511 brings the
+    ghost to the priest, in its body, with what the corpse held and a
+    quarter of its points. The corpse is gone."""
+    ch = players("Smraiser", guild="healer")
+    victim, corpse, sword = _slain(players, guard, "Smraised")
+    assert victim.in_room is not ch.in_room and victim.packs["kbk"].ghost_timer == 8
+    victim.affect_add(handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type="armor", duration=10, level=50))
+    said(ch), said(victim)
+    handler_magic.target_name = "corpse"
+    cast_on("resurrect", ch, None, kind=merc.TARGET_NONE)
+    assert "You begin a ritual to bring Smraised back from the dead." in said(ch)
+    assert "You feel a gentle tug at your soul..." in said(victim)
+    (ritual,) = mine(ch, "resurrect")
+    (timer,) = mine(ch, "resurrect timer")
+    assert (ritual.duration, ritual.packs["kbk"].aftype, ritual.packs["kbk"].owner_name) == (1, AFT_COMMUNE, "Smraised")
+    assert (timer.duration, timer.packs["kbk"].affect_list_msg) == (60, "prevents usage of resurrect")
+    sys_update = registry.module_of("kbk/lib/sys_update.py")
+    sys_update._affects_pass(ch)
+    assert victim.packs["kbk"].ghost_timer == 8 and victim.in_room is not ch.in_room
+    sys_update._affects_pass(ch)
+    assert victim.in_room is ch.in_room and victim.packs["kbk"].ghost_timer == 0
+    assert "You have been resurrected by Smraiser!" in said(victim)
+    assert "Return to us the life of Smraised!" in said(ch)
+    assert sword.in_living is victim and corpse.instance_id not in instance.items
+    assert (victim.hit, victim.mana, victim.move) == (victim.max_hit // 4, victim.max_mana // 4, victim.max_move // 4)
+    assert not mine(victim, "armor") and not mine(ch, "resurrect") and mine(ch, "resurrect timer")
+    cast_on("resurrect", ch, None, kind=merc.TARGET_NONE)
+    assert "You are not yet able to resurrect the dead." in said(ch)
+
+
+def test_resurrect_refuses_who_cannot_come_back(players, guard, said):
+    """KBK moremagic.c spell_resurrect 2590-2619: no corpse; one's own; a
+    ghost too near its body; one not a ghost."""
+    ch = players("Smraiser", guild="healer")
+    handler_magic.target_name = "corpse"
+    cast_on("resurrect", ch, None, kind=merc.TARGET_NONE)
+    assert "That corpse is not here." in said(ch)
+    victim, corpse, _ = _slain(players, guard, "Smraised")
+    corpse.in_room.get(corpse)
+    ch.in_room.put(corpse)
+    victim.packs["kbk"].ghost_timer = 1
+    cast_on("resurrect", ch, None, kind=merc.TARGET_NONE)
+    assert "Their connection to the afterlife grows too tenuous." in said(ch)
+    victim.packs["kbk"].ghost_timer = 0
+    cast_on("resurrect", ch, None, kind=merc.TARGET_NONE)
+    assert "They have no connection to the afterlife." in said(ch)
+    corpse.owner = "Smraiser"
+    cast_on("resurrect", ch, None, kind=merc.TARGET_NONE)
+    assert "Resurrect yourself?" in said(ch)
+    corpse.timer = 1
+    cast_on("resurrect", ch, None, kind=merc.TARGET_NONE)
+    assert "That corpse will decay long before the ritual is complete." in said(ch)
+    assert not mine(ch, "resurrect")
+    corpse.extract()
+
+
+def test_a_resurrection_is_broken_off(players, guard, said):
+    """KBK update.c resurrect 2441-2460: the priest who sits, is stunned, or
+    whose corpse is gone does not raise the ghost."""
+    ch = players("Smraiser", guild="healer")
+    victim, corpse, _ = _slain(players, guard, "Smraised")
+    corpse.in_room.get(corpse)
+    ch.in_room.put(corpse)
+    sys_update = registry.module_of("kbk/lib/sys_update.py")
+    handler_magic.target_name = "corpse"
+    for upset, line in (
+        (lambda: setattr(ch, "position", merc.POS_SITTING), "Your resurrection has been interrupted!"),
+        (lambda: ch.affect_add(handler_game.AFFECT_DATA(type="power word stun", duration=5)), "You are in no position"),
+        (lambda: ch.in_room.get(corpse), "The corpse is no longer here. You cannot resurrect it."),
+    ):
+        ch.affect_strip("resurrect timer")
+        cast_on("resurrect", ch, None, kind=merc.TARGET_NONE)
+        upset()
+        said(ch)
+        sys_update._affects_pass(ch)
+        sys_update._affects_pass(ch)
+        assert line in said(ch) and victim.in_room is not ch.in_room
+        ch.position = merc.POS_STANDING
+        ch.affect_strip("power word stun")
+    corpse.extract()
 
 
 def test_hellfire_burns(players, guard, monkeypatch, said):

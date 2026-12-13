@@ -67,8 +67,12 @@ def master(ch: Living) -> Living | None:
 
 
 def is_ghost(ch: Living) -> bool:
-    """KBK ch->ghost > 0 (hooks/ghosts.py keeps it on the player)."""
-    return not ch.is_npc() and bool(cast("Pc", ch).packs["kbk"].ghost)
+    """KBK ch->ghost > 0: the short ghost after a death (Player.ghost_timer),
+    or this pack's permanent ghost (hooks/ghosts.py)."""
+    if ch.is_npc():
+        return False
+    held = cast("Pc", ch).packs["kbk"]
+    return bool(held.ghost) or cast("int", held.ghost_timer) > 0
 
 
 def affect(

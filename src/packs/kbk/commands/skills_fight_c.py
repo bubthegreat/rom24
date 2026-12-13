@@ -466,8 +466,8 @@ def do_track(ctx: api.CommandCtx) -> None:
     elif sector == merc.SECT_FOREST:
         chance += 25
     # KBK reads dir from a player's track_dir only, and a player fails the
-    # !IS_NPC test below: for a mob dir stays 0. The pack keeps no track_dir.
-    direction = 0
+    # !IS_NPC test below: for a mob dir stays 0 (KBK's bug, kept).
+    direction = state.char(victim).track_dir.get(_here(ch).vnum, 0) if victim is not None and victim.is_pc else 0
     if game_utils.number_percent() > chance or victim is None or victim.is_pc or direction == 0:
         handler_game.act("$n peers intently at the ground but doesn't seem to find anything.", ch, None, None, merc.TO_ROOM)
         ch.send("You peer intently at the ground but uncover nothing new.\n")

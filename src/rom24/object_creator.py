@@ -521,13 +521,11 @@ def create_money(gold: int, silver: int) -> Items:
         item.short_descr = item.short_descr % gold
         item.value[1] = gold
         item.cost = gold
-        item.weight = game_utils.c_div(gold, 5)
     elif gold == 0:
         item = create_item(instance.item_templates[merc.OBJ_VNUM_SILVER_SOME], 0)
         item.short_descr = item.short_descr % silver
         item.value[0] = silver
         item.cost = silver
-        item.weight = game_utils.c_div(silver, 20)
     else:
         item = create_item(instance.item_templates[merc.OBJ_VNUM_COINS], 0)
         # Stock handler.c create_money 2290: sprintf(buf, short_descr,
@@ -536,5 +534,5 @@ def create_money(gold: int, silver: int) -> Items:
         item.value[0] = silver
         item.value[1] = gold
         item.cost = 100 * gold + silver
-        item.weight = game_utils.c_div(gold, 5) + game_utils.c_div(silver, 20)
+    item.weight = hooks.money_weight(gold, silver)  # stock: gold / 5 + silver / 20, or a lone coin's own
     return item

@@ -266,7 +266,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
             ch.send("You don't have that.\n")
             return
     fun = cast("SpellFun | None", getattr(const.skill_table.get(spell), "spell_fun", None)) if spell else None
-    if spell and not fun:
+    if spell and not fun:  # every blessing's spell has its code; a guard, as KBK has none
         ch.send("The healer cannot give %s yet: that spell is not here.\n" % spell)
         return
     if friend:

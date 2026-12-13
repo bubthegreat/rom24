@@ -1,28 +1,32 @@
 """KBK's ranger skills (ranger.c): serpent strike, clear brush and
 dragsnare. check_fam (ranger.c 198-285) is in lib/skills_fight_helpers.py.
 
-Clear brush makes a new room in play and marks both rooms with a room
-affect. The engine makes no rooms in play, so it makes all of KBK's checks
-and then tells the player it does not work yet. Dragsnare marks a room with
-a room affect (lib/room_affects_helpers.py) that a walk springs.
+Clear brush makes a new room in play (a room template of its own, made
+live by object_creator.create_room) and marks both rooms with a room
+affect. Dragsnare marks a room with a room affect
+(lib/room_affects_helpers.py) that a walk springs.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, game_utils, handler_game, instance, merc, state_checks
+from rom24 import (
+    api,
+    const,
+    game_utils,
+    handler_game,
+    handler_room,
+    instance,
+    merc,
+    object_creator,
+    state_checks,
+    world_classes,
+)
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
-    from rom24.living import Living
-
-
-def _not_yet(ch: Living, skill: str, needs: str) -> None:
-    """A stub's whole answer: the skill needs a part of KBK that is not here
-    yet, and does nothing."""
-    ch.send("The %s skill does not work yet: it needs %s.\n" % (skill, needs))
 
 
 def _prefix(word: str, argument: str) -> bool:
@@ -106,17 +110,43 @@ api.register("serpentstrike", do_serpent_strike, pos=merc.POS_FIGHTING, show=1)
 # --- clear brush ----------------------------------------------------------------------------
 
 
+ROOM_VNUM_CLEARING = 1299  # KBK ranger.c 41: droom, whose name and description a clearing takes
+
+
+def _clearing(room: Room, door: int) -> Room:
+    """KBK ranger.c 74-111: a new forest room (new_room_index), of ``room``'s
+    area, at ``room``'s vnum + 10000, with room 1299's name and description
+    and no flags. A hidden way leads each way between the two rooms. KBK
+    puts it in no list of rooms, and saves it nowhere: it lasts until the
+    game stops."""
+    droom = instance.room_templates[ROOM_VNUM_CLEARING]
+    template = handler_room.Room(
+        vnum=room.vnum + 10000, area=room.area, name=droom.name, description=droom.description, sector_type=merc.SECT_FOREST
+    )
+    made = object_creator.create_room(template)
+    area = room.in_area
+    made.environment = area.instance_id if area is not None else None  # its area (Room.in_area)
+    hidden = api.pack_module("kbk/lib/state.py").flag(api.ExitFlag, "nonobvious")
+    made.exit[merc.rev_dir[door]] = world_classes.Exit(to_room=room.instance_id, to_room_vnum=room.vnum, exit_info=hidden)
+    room.exit[door] = world_classes.Exit(to_room=made.instance_id, to_room_vnum=made.vnum, exit_info=hidden)
+    return made
+
+
 def do_clearbrush(ctx: api.CommandCtx) -> None:
     """KBK ranger.c do_clearbrush 38-143: in the wild, a way cut through the
-    brush to a new clearing. Its checks are KBK's (no room is marked yet,
-    since none is cleared); then the stub (module's note)."""
+    brush to a new clearing (``_clearing``), where the ranger steps. Both
+    rooms are marked for good ("clear brush", no brush is cleared there
+    again), and the ranger rests a twelfth of its level in hours. KBK's
+    test for up and down comes after the one that takes only n, e, s and
+    w, so it is never reached."""
     fight = api.pack_module("kbk/lib/fight.py")
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     ch = ctx.ch
     argument = ctx.rest
     if ch.is_affected("clear brush"):
         ch.send("You don't have the energy to clear more brush right now.\n")
         return
-    if api.pack_module("kbk/lib/room_affects_helpers.py").is_affected_room(ch.in_room, "clear brush"):
+    if raffects.is_affected_room(ch.in_room, "clear brush"):
         ch.send("The brush here is too thin to clear.\n")
         return
     if not fight.in_wilderness(ch):
@@ -129,10 +159,28 @@ def do_clearbrush(ctx: api.CommandCtx) -> None:
     for word, number in (("e", merc.DIR_EAST), ("n", merc.DIR_NORTH), ("s", merc.DIR_SOUTH), ("w", merc.DIR_WEST)):
         if _prefix(word, argument):
             door = number
-    if cast("Room", ch.in_room).exit[door]:  # Room: one who acts is somewhere
+    room = cast("Room", ch.in_room)  # Room: one who acts is somewhere
+    if room.exit[door]:
         ch.send("That way is already clear!\n")
         return
-    _not_yet(ch, "clear brush", "rooms made in play")
+    made = _clearing(room, door)
+    way = merc.dir_name[door]
+    if door == merc.DIR_SOUTH:  # KBK tells the room first only here
+        handler_game.act("$n rustles the trees to the %s, then disappears." % way, ch, None, None, merc.TO_ROOM)
+        ch.send("You clear the brush away to the %s and step into the clearing.\n" % way)
+    else:
+        ch.send("You clear the brush away to the %s and step into the clearing.\n" % way)
+        handler_game.act("$n rustles the trees to the %s, then disappears." % way, ch, None, None, merc.TO_ROOM)
+    room.get(ch)
+    made.put(ch)
+    ch.do_look("auto")
+    state = api.pack_module("kbk/lib/state.py")
+    af = handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type="clear brush", duration=game_utils.c_div(ch.level, 12))
+    state.affect(af).aftype = state.AFT_SKILL
+    ch.affect_add(af)
+    raf = raffects.new_affect("clear brush", 0, -1)
+    raffects.affect_to_room(room, raf)
+    raffects.affect_to_room(made, raf)
 
 
 api.register("clearbrush", do_clearbrush, pos=merc.POS_STANDING, show=1)

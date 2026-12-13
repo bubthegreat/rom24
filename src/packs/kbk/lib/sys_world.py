@@ -12,10 +12,6 @@ where KBK's C calls it, so the draws come in KBK's order.
 
 What KBK's move_char does that this does not:
 
-- Track marks (pcdata->track_dir) are not kept: nobody here reads them yet
-  (the tracking of update.c is another part's).
-- KBK's short ghost (char_data ghost, cleared by a room that counts for
-  exploration) is not here; the pack's ghosts are permanent (hooks/ghosts.py).
 - A centurion's toll: the empire is not here, so nobody has paid one
   (empire_pay stays 0), and an anathema meets a wall.
 """
@@ -171,6 +167,8 @@ def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR09
     if not ch.is_npc() and is_newbie(ch) and magic_b.is_explore(to_room):
         ch.send("You are too young to go there.\n")
         return
+    if not ch.is_npc() and state.char(ch).ghost_timer > 0 and magic_b.is_explore(to_room):
+        state.char(ch).ghost_timer = 0  # KBK 248-249: a short ghost that explores takes its form
     if not ch.is_npc() and not _pays_the_way(ch, door, in_room, to_room, state, fight_lib):
         return
     if ch.is_affected("forest blending"):
@@ -193,6 +191,7 @@ def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR09
     if to_room.sector_type not in CAMOUFLAGE_SECTORS:
         magic_b.un_camouflage(ch)
     if not ch.is_npc():
+        state.char(ch).track_dir[in_room.vnum] = door + 1  # KBK 383-387: tracking stuff
         state.char(ch).empire_prev = in_room.vnum
     in_room.get(ch)
     to_room.put(ch)
@@ -212,6 +211,8 @@ def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR09
     _followers(ch, in_room, door)
     if snared and _raffects().is_affected_room(to_room, "snare"):
         _raffects().affect_strip_room(to_room, "snare")
+    if not ch.is_npc() and ch.in_room is not None:
+        state.char(ch).track_dir[ch.in_room.vnum] = 0  # KBK 536-537
     murder_entry_trigger(ch)
     piranha_check(ch)
     _alarms(ch)
@@ -295,6 +296,8 @@ def _centurions_block(ch: Living, door: int) -> bool:
     if not count or ch.is_immortal() or is_newbie(ch) or ch.is_npc():
         return False
     held = state.char(ch)
+    if held.ghost_timer > 0:  # KBK 183: no toll of a short ghost
+        return False
     for _centurion in range(count):
         if held.empire == EMPIRE_ANATH:
             handler_game.act("An Imperial Centurion is infuriated and blocks your path!", ch, None, None, merc.TO_CHAR)

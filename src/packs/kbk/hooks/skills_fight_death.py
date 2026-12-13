@@ -3,10 +3,10 @@ engine makes the corpse (fight.raw_kill) and these answer its decisions and
 events around it. The pack's ghosts (hooks/ghosts.py) take the loss of
 constitution; experience is hooks/experience.py's.
 
-What raw_kill_new does that waits for its part: the arena, the bounties
-(pay_bounty), the anti-paladin's unholy bless and its guard, a strapped item
-(WEAR_STRAPPED), honorable combat's duel room, the bard's phantom as the
-killer, and KBK's short ghost timer (ch->ghost), which is_safe reads."""
+The rest of raw_kill_new is in hooks/sys_fight.py and lib/sys_fight.py (the
+arena, the unholy bless, the short ghost) and hooks/cabals_bounty.py (the
+bounties). Not here yet: a strapped item (WEAR_STRAPPED, fight.c 4123-4128)
+and honorable combat's duel room (fight.c 4318-4335)."""
 
 from __future__ import annotations
 
@@ -99,10 +99,7 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     state = api.pack_module("kbk/lib/state.py")
     pc = cast("Pc", victim)
     held = state.char(pc)
-    if killer.is_npc() and killer.is_affected(AffectFlag.CHARM):
-        master = instance.characters.get(killer.master or 0)
-        if master is not None and master.in_room is not None and master.in_room == killer.in_room:
-            killer = master
+    killer = cast("Living", api.pack_module("kbk/lib/sys_fight.py").killer_of(killer))  # a charmie's master, a phantom's owner
     pc.hit = c_div(pc.perm_hit, 2)
     pc.mana = c_div(pc.perm_mana, 2)
     pc.move = c_div(pc.perm_move, 2)

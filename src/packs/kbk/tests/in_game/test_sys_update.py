@@ -283,10 +283,56 @@ def test_quest_credits_do_not_go_below_nothing(lib, players):
     assert kbk(ch).quest_credits == 0
 
 
-def test_a_resurrection_is_a_stub(lib, players, said):
+def test_a_resurrection_with_no_corpse_fails(lib, players, said):
     ch = players("Updresurrect")
     lib.resurrect(ch, affect("resurrect"))
-    assert "does not work yet" in said(ch)
+    assert "The corpse is no longer here. You cannot resurrect it." in said(ch)
+
+
+def test_a_short_ghost_does_not_drown(lib, players, monkeypatch):
+    """KBK update.c 842: ch->ghost == 0 is asked before one drowns."""
+    ch = players("Upddrownghost")
+    kbk(ch).ghost_timer = 5
+    monkeypatch.setattr(ch.in_room, "sector_type", lib.SECT_UNDERWATER)
+    for _ in range(4):
+        lib.drowning(ch)
+    assert not ch.is_affected("drowning")
+
+
+def test_the_end_of_a_newbie_ends_its_short_ghost(lib, players, said):
+    """KBK update.c 1362-1369: the newbie hours end, and ch->ghost is 0."""
+    ch = players("Updnewghost")
+    kbk(ch).newbie, kbk(ch).ghost_timer = True, 6
+    ch.played = 4 * 3600
+    lib.character_tick(ch)
+    assert not kbk(ch).newbie and kbk(ch).ghost_timer == 0
+
+
+def test_a_short_ghost_is_spared_the_explosive(lib, players, said):
+    """KBK update.c 1466: obj->carried_by->ghost == 0, else the gods protect."""
+    ch = players("Updghostboom")
+    kbk(ch).newbie, kbk(ch).ghost_timer = False, 4
+    bomb = spawn_item(lib.OBJ_VNUM_THIEF_PLANT_EXPLOSIVE, ch)
+    bomb.timer = 1
+    ch.hit = 1000
+    lib.object_tick(bomb)
+    assert "The gods protect you from harm." in said(ch) and ch.hit == 1000
+
+
+@pytest.mark.parametrize("ghost", ["killer", "prey"])
+def test_bloodthirst_and_baal_pass_a_short_ghost_by(lib, players, said, monkeypatch, ghost):
+    """KBK update.c 1793 and 1814: (wch->ghost > 0) || (vch->ghost > 0): continue."""
+    ch, victim = players("Updghostblood"), players("Updghostprey")
+    victim.alignment = 1000
+    kbk(ch if ghost == "killer" else victim).ghost_timer = 3
+    ch.affect_add(affect("bloodthirst"))
+    ch.affect_add(affect("darkshout", modifier=lib.DARKSHOUT_BAAL))
+    murders = []
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
+    monkeypatch.setattr(progs, "command", lambda who, name, arg: murders.append((who, name, arg)))
+    lib.aggr_update()
+    killed = [arg for who, _, arg in murders if who is ch]
+    assert "Updghostprey" not in killed and (ghost == "prey" or killed == [])
 
 
 # --- objects ----------------------------------------------------------------------------------

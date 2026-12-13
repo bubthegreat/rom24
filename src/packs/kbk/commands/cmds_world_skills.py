@@ -319,8 +319,9 @@ def _call_target(ch: Living, sn: const.skill_type, target_name: str, arg2: str) 
 
 def do_call(ctx: api.CommandCtx) -> None:
     """KBK skills.c 996-1218: call a power (a skill of ctype CMD_POWER), as
-    cast calls a spell. An immortal may call any. A power whose code is not
-    written here yet is refused (port stub)."""
+    cast calls a spell. An immortal may call any. A row with no code
+    (KBK's NULL spell_fun, such as "icelance wound") is refused: KBK would
+    call through the NULL and crash."""
     ch = ctx.ch
     if ch.is_npc() and not ch.desc:
         return
@@ -345,7 +346,7 @@ def do_call(ctx: api.CommandCtx) -> None:
         ch.send("You can't call that.\n")
         return
     if sn.spell_fun is const.SPELL_FUN_NULL:
-        ch.send("That power does not work here yet.\n")  # port stub: its code is not written (hooks/skills_named.py names it)
+        ch.send("That power does not work here yet.\n")  # KBK: a NULL spell_fun, which crashes
         return
     skill_level = (const.first_guild() if ch.is_npc() else ch.guild).level_of(sn)  # ty: ignore[missing-union-attribute] a Pc has a guild; a mob's class is KBK's 0, the first
     mana = 50 if ch.level + 2 == skill_level else max(sn.min_mana, game_utils.c_div(100, 2 + ch.level - skill_level))
@@ -420,8 +421,7 @@ def do_plant_explosive(ctx: api.CommandCtx) -> None:
     """KBK skills.c 1235-1596: hide a timed explosive among a player's
     things. The explosion itself is KBK update.c obj_update 1459-1505
     (hooks/room_affects.py item_expired), when its timer ends.
-    KBK's newbies and short ghosts (isNewbie, ch->ghost) are not here, so
-    that refusal (1262) never fires."""
+    A newbie or a short ghost (isNewbie, ch->ghost) is refused (1263)."""
     ch = ctx.ch
     if ch.get_skill("plant explosive") <= 0:
         ch.send("You don't know how to plant explosives.\n")
@@ -445,6 +445,10 @@ def do_plant_explosive(ctx: api.CommandCtx) -> None:
         return
     if victim.is_npc():
         ch.send("They are too wary for you to plant an explosive on.\n")
+        return
+    held = api.pack_module("kbk/lib/state.py").char(victim)
+    if held.newbie or held.ghost_timer != 0:
+        ch.send("You cannot plant explosives on those who cannot defend themselves.\n")
         return
     if not arg2:
         ch.send("You must specify a timer for the explosive.\n")
@@ -592,14 +596,70 @@ api.register("gag", do_gag, pos=merc.POS_STANDING)
 # --- specialize -----------------------------------------------------------------------
 
 
+MAX_SPECS = 8  # KBK merc.h 569: the size of pcdata->warrior_specs
+
+
 def do_specialize(ctx: api.CommandCtx) -> None:
-    """KBK skills.c 741-835: a warrior's weapon specializations. Port stub:
-    KBK's count of those one may still take (pcdata->special), the list of
-    those taken (pcdata->warrior_specs), the betrayer flag and the "ws"
-    groups are not here yet."""
-    if ctx.ch.is_npc():
+    """KBK skills.c do_specialize 741-835: a warrior's weapon
+    specializations. With no word, the weapons one is not specialized in
+    (lib/sys_handler.py is_specced); with one, it takes one of its free
+    specializations (pcdata->special) in a weapon of whose skill it knows
+    80%, and learns the weapon's "ws" group. KBK's loop reads one past the
+    8 it keeps (warrior_specs[MAX_SPECS]); here that one is full."""
+    ch = ctx.ch
+    if ch.is_npc():
         return
-    ctx.ch.send("Specialization does not work here yet.\n")
+    state = api.pack_module("kbk/lib/state.py")
+    specs = api.pack_module("kbk/lib/sys_handler.py")
+    held = state.char(ch)
+    if ch.act & state.flag(api.PlrFlag, "betrayer"):
+        ch.send("You don't feel ready to specialize.\n")
+        return
+    if held.special == 0:
+        ch.send("You have no specializations available.\n")
+        return
+    arg = ctx.word()
+    if not arg:
+        ch.send("You can currently specialize in: ")
+        names = [specs.WEAPON_NAMES[weapon] for weapon in range(1, 11) if not specs.is_specced(ch, weapon)]
+        for name in names:
+            ch.send(name + " ")
+        ch.send("\n" if names else "nothing.\n")
+        return
+    # KBK handler.c weapon_num_lookup: the first of weapon_table whose name the word starts.
+    table = ("sword", "mace", "dagger", "axe", "spear", "flail", "whip", "polearm", "staff", "hand to hand")
+    numbers = {name: number for number, name in specs.WEAPON_NAMES.items()}
+    weapon = next((numbers[name] for name in table if name[0] == arg[0].lower() and name.startswith(arg.lower())), -1)
+    if weapon <= 0:
+        ch.send("You can't specialize in that.\n")
+        return
+    pairs = {
+        (specs.WEAPON_STAFF, specs.WEAPON_SPEAR), (specs.WEAPON_SPEAR, specs.WEAPON_STAFF),
+        (specs.WEAPON_WHIP, specs.WEAPON_FLAIL), (specs.WEAPON_FLAIL, specs.WEAPON_WHIP),
+    }
+    sn = handler_magic.skill_lookup(arg)
+    taken = False
+    for i in range(MAX_SPECS + 1):
+        if (state.skill(ch, sn) if sn else 0) < 80:
+            ch.send("You do not feel knowledgable enough in that weapon to specialize in it.\n")
+            return
+        if i == MAX_SPECS:
+            break
+        chosen = held.warrior_specs[i]
+        if not chosen:
+            held.warrior_specs[i] = weapon
+            taken = True
+            break
+        if chosen == weapon or (chosen, weapon) in pairs:
+            ch.send("You are already specialized in that.\n")
+            return
+    if not taken:
+        ch.send("You cannot specialize anymore!\n")
+        return
+    name = specs.WEAPON_NAMES[weapon]
+    cast("Pc", ch).group_add("ws %s" % name, False)
+    ch.send("You are now specialized in %s.\n" % name)
+    held.special -= 1
 
 
 api.register("specialize", do_specialize, pos=merc.POS_DEAD, log=merc.LOG_ALWAYS)

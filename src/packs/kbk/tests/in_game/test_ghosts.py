@@ -411,3 +411,49 @@ def test_the_ghost_command(players, said):
     assert kbk(higher).ghost == "" and "You failed." in said(imm)
 
 
+
+
+# --- KBK's short ghost (char_data ghost) where KBK reads it --------------------------------
+
+
+def test_a_short_ghost_counts_as_kbks_ghost(players, said):
+    """KBK reads ch->ghost > 0 in can_pk (handler.c 1094), in its progs and
+    spells (progs_helpers and spells_magicB_helpers is_ghost) and shows
+    "(Ghost)" (act_info.c 362). The pack's permanent ghost counts too."""
+    from rom24 import api
+
+    ch, other = players("Shortone"), players("Shorttwo")
+    for one in (ch, other):
+        kbk(one).newbie = False
+    look = api.pack_module("kbk/commands/cmds_info_look.py")
+    who = api.pack_module("kbk/commands/cmds_info_who.py")
+    magic_b = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
+    assert look.can_pk(ch, other) and who.can_pk(ch, other) and magic_b.can_pk(ch, other)
+    kbk(other).ghost_timer = 5
+    assert not look.can_pk(ch, other) and not who.can_pk(ch, other) and not magic_b.can_pk(ch, other)
+    assert not api.pack_module("kbk/commands/cmds_world_move2.py").can_pk(ch, other)
+    assert progs.is_ghost(other) and magic_b.is_ghost(other) and not progs.is_ghost(ch)
+    assert "(Ghost) " in hooks.marks(other)
+    said(ch)
+    ch.do_look("auto")
+    assert "(Ghost) " in said(ch)
+
+
+def test_the_outer_guardian_ends_a_short_ghost(players, monkeypatch):
+    """KBK mprog.c 210-215: "Ghosts aren't allowed in here!", 3/4 of its
+    health, and ch->ghost = 0."""
+    from rom24 import api
+
+    ch = players("Shortraid")
+    kbk(ch).ghost_timer = 6
+    mob = spawn_mob(CITYGUARD, ch.in_room)
+    said_lines = []
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
+    monkeypatch.setattr(progs, "command", lambda who, name, arg: said_lines.append((name, arg)))
+    from types import SimpleNamespace
+
+    api.pack_module("kbk/progs/progs2_shared.py").attack_prog_outer_guardian(SimpleNamespace(mob=mob, actor=ch))
+    assert ("say", "Ghosts aren't allowed in here!") in said_lines
+    assert kbk(ch).ghost_timer == 0 and ch.hit == int(ch.max_hit * 0.75)
+    mob.extract(True)

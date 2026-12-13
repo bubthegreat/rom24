@@ -127,6 +127,7 @@ def test_a_power_with_no_code_yet_is_a_stub(players, monkeypatch):
 
 def test_plant_explosive_hides_a_bomb(players, monkeypatch):
     ch, victim = players("Skplanter", guild="thief"), players("Skplanted")
+    victim.packs["kbk"].newbie = False
     ch.learned = {"plant explosive": 100}
     monkeypatch.setattr(fight, "is_safe", lambda ch, victim: False)
     assert run(ch, "plantexplosive skplanted") == "You must specify a timer for the explosive.\n"
@@ -143,8 +144,21 @@ def test_plant_explosive_hides_a_bomb(players, monkeypatch):
     bomb.extract()
 
 
+def test_plant_explosive_spares_a_newbie_and_a_short_ghost(players, monkeypatch):
+    """KBK skills.c 1263: isNewbie(victim) || victim->ghost != 0."""
+    ch, victim = players("Skplantg", guild="thief"), players("Skplantgv")
+    ch.learned = {"plant explosive": 100}
+    monkeypatch.setattr(fight, "is_safe", lambda ch, victim: False)
+    victim.packs["kbk"].newbie, victim.packs["kbk"].ghost_timer = False, 4
+    refused = "You cannot plant explosives on those who cannot defend themselves.\n"
+    assert run(ch, "plantexplosive skplantgv 5") == refused
+    victim.packs["kbk"].ghost_timer, victim.packs["kbk"].newbie = 0, True
+    assert run(ch, "plantexplosive skplantgv 5") == refused and not victim.inventory
+
+
 def test_plant_explosive_can_fail_unseen(players, monkeypatch):
-    ch, _victim = players("Skplantf", guild="thief"), players("Skplantv")
+    ch, victim = players("Skplantf", guild="thief"), players("Skplantv")
+    victim.packs["kbk"].newbie = False
     ch.learned = {"plant explosive": 100}
     monkeypatch.setattr(fight, "is_safe", lambda ch, victim: False)
     pin_range(monkeypatch, lambda a, b: 90)
@@ -226,9 +240,33 @@ def test_a_failed_gag_falls_off(players, monkeypatch):
 # --- specialize -------------------------------------------------------------------------
 
 
-def test_specialize_is_a_stub(players):
-    ch = players("Skspec")
-    assert run(ch, "specialize") == "Specialization does not work here yet.\n"
+def test_specialize_lists_and_takes_a_weapon(players):
+    """KBK skills.c do_specialize 741-835: one's count of specializations
+    (pcdata->special); 80% in the weapon's skill; staff counts as spear and
+    whip as flail; the weapon's "ws" group is learned."""
+    from rom24.flags import PlrFlag
+
+    ch = players("Skspec", guild="warrior", level=30)
+    held = ch.packs["kbk"]
+    assert run(ch, "specialize") == "You have no specializations available.\n"
+    held.special = 2
+    assert run(ch, "specialize") == (
+        "You can currently specialize in: sword dagger spear mace axe flail whip polearm staff hand to hand \n"
+    )
+    assert run(ch, "specialize bow") == "You can't specialize in that.\n"
+    ch.learned["spear"], ch.learned["sword"] = 85, 60
+    assert run(ch, "specialize sword") == "You do not feel knowledgable enough in that weapon to specialize in it.\n"
+    assert run(ch, "specialize spear") == "You are now specialized in spear.\n"
+    assert held.warrior_specs[0] == 3 and held.special == 1
+    assert "ws spear" in ch.group_known and ch.learned.get("impale", 0) > 0
+    ch.learned["staff"] = 90
+    assert run(ch, "specialize staff") == "You are already specialized in that.\n"
+    assert "spear" not in run(ch, "specialize") and "staff" not in run(ch, "specialize")
+    held.warrior_specs = [1, 2, 3, 4, 5, 6, 7, 8]
+    ch.learned["hand to hand"] = 90
+    assert run(ch, "specialize hand") == "You cannot specialize anymore!\n"
+    ch.act |= PlrFlag(1 << 10)  # KBK PLR_BETRAYER (K)
+    assert run(ch, "specialize") == "You don't feel ready to specialize.\n"
 
 
 # --- memory, vlist, tickforce -----------------------------------------------------------

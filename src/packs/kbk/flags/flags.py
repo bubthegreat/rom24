@@ -12,6 +12,9 @@ NO_TRACK = api.flag(api.ActFlag, "no_track", 1 << 11)
 OUTER_GUARDIAN = api.flag(api.ActFlag, "outer_guardian", 1 << 25)
 BANKER = api.flag(api.ActFlag, "banker", 1 << 30)
 
+# plr_flags (merc.h PLR_*)
+BETRAYER = api.flag(api.PlrFlag, "betrayer", 1 << 10)  # PLR_BETRAYER (K): an empire's traitor (morecabal.c)
+
 # affect_flags (merc.h AFF_*). Stock's AFF_SWIM is on one race, the water fowl,
 # and nothing reads it.
 LOOKING_GLASS = api.flag(api.AffectFlag, "looking_glass", 1 << 11)

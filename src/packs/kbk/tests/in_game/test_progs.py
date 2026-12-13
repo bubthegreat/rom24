@@ -288,8 +288,9 @@ def test_elthian_sends_the_brave_on(ch):
     hall.put(ch)
     prog_triggers.fire_greet(elthian, ch, hall)
     assert "Greetings, Kbkprogs." in text(ch)
+    ch.packs["kbk"].ghost_timer = 5
     run(ch, "say yes")
-    assert ch.in_room.vnum == 28009
+    assert ch.in_room.vnum == 28009 and ch.packs["kbk"].ghost_timer == 0  # KBK mprog.c 477: ch->ghost = 0
 
 
 def test_the_obsidian_prince_escapes(ch):

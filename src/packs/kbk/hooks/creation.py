@@ -13,8 +13,8 @@ At every login KBK sees to its skills and to what one may not bring in
 Left out: the log of logins and of sites (login_log, update_sitetrack and
 the multi-character check), the arena, the player database, and the
 cloak of cloak form at a login (comm.c 2499-2537: it renames the
-character, which no part does yet). KBK's char_data ghost (24 hours of
-grace for a new character) waits for KBK's short ghost timer (README).
+character, which no part does yet). A new character is a short ghost for
+24 ticks (KBK's char_data ghost, Player.ghost_timer).
 """
 
 from __future__ import annotations
@@ -430,6 +430,7 @@ def first_login(ch: Pc) -> bool:
     ch.practice = 150
     ch.exp = 550000
     held = _held(ch)
+    held.ghost_timer = 24  # KBK 2539: ch->ghost, a new character's short ghost
     held.shifted = -1
     held.newbie = True
     held.original_name = ch.name

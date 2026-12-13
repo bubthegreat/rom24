@@ -242,6 +242,19 @@ def test_disintegrate_kills_or_hurts(players, said, guard, dealt, monkeypatch):
     assert mob.instance_id not in instance.characters and sword.instance_id not in instance.items
 
 
+def test_disintegrate_is_kbks_death(players, monkeypatch):
+    """KBK magic.c spell_disintegrate ends in raw_kill (fight.c 4362), KBK's
+    death: a player it kills is a short ghost after it (raw_kill_new 4212)."""
+    ch, victim = players("Mbdisinter", guild="elementalist"), players("Mbdisinted")
+    for one in (ch, victim):
+        one.packs["kbk"].newbie = False
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a: False)
+    pin_range(monkeypatch, lambda low, high: high)
+    cast_on("disintegrate", ch, victim)
+    assert victim.packs["kbk"].ghost_timer == 8
+    fight.stop_fighting(ch, True)
+
+
 def test_shock_sphere_deafens(players, said, guard, no_save, dealt, monkeypatch):
     ch = players("Mbshock", guild="elementalist")
     mob = guard(ch)

@@ -62,9 +62,10 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 | `hooks/experience.py` | What a kill gives, and what a level costs: 1500 and the race's and the class's xpadd, 8% more each level. A death takes no experience, and experience has no floor. |
 | `hooks/armor.py` | Armor cuts damage, 1% for each 75 points and toward 100% past 75%; as in KBK's C, only the armor against magic counts. A blow does not miss by a roll; a ring counts once. |
 | `hooks/weight.py` | What one may carry and the heaviest weapon one may wield, by KBK's tables; a weapon grown too heavy goes back among what one carries. |
+| `hooks/liveplay_weight.py` | What coins weigh, as in KBK: a pound for each 300 gold, in a purse, on the ground and in a corpse (the engine's `carried_weight` and `money_weight`). |
 | `hooks/ghosts.py`, `hooks/aging.py` | Each fourth death takes constitution. One who runs out of it, or of years, is a permanent ghost: it hunts and talks, and has no part in what the living do. `go to the light` ends it; after 1000 hours of play it must go. `ghost <name> yes\|no` for immortals. The last deaths are in `permanent_deaths.txt` (the system folder), the files in `dead/` (the players folder). Design: `docs/superpowers/specs/2026-12-12-kbk-ghosts-design.md`. |
 | `hooks/limits.py` | Ghostly things, and how many of a limited thing there may be. |
-| `hooks/sys_world.py`, `lib/sys_world.py` | KBK's rules of the world under the engine's: its move_char (the newbie's bar, hurricanes, snares, alarms, the boneyard, the hydra, the piranhas, the murderers), its group (a charmie of a follower), a charmie that fades with its master, no level gate on wearing, mobs that may tell, the looking glass, the areas for exploration that wait for their players, and its reserved names. `delete` is KBK's (hooks/ghosts.py). |
+| `hooks/sys_world.py`, `lib/sys_world.py` | KBK's rules of the world under the engine's: its move_char (the newbie's bar, hurricanes, snares, alarms, the boneyard, the hydra, the piranhas, the murderers, and the tracks a player leaves, which a hunting mob follows: lib/sys_update.py track_char), its group (a charmie of a follower), a charmie that fades with its master, no level gate on wearing, mobs that may tell, the looking glass, the areas for exploration that wait for their players, and its reserved names. `delete` is KBK's (hooks/ghosts.py). |
 | `areas/obsidian/progs.py` | The holy sword Infinity. |
 | `lib/cabals_helpers.py`, `*/cabals*.py` | KBK's cabals: the tables (tables.c), the one lookup of a cabal (`of`), a cabal's lost power (`cabal_down`), `induct`, the cabal channel `cb`, the powers and spells of morecabal.c, the bounties (bounty.c) and the quest store (queststore.c). A ghost leaves its cabal and has no part in one (`hooks/cabals.py`). |
 | `hooks/progs_named.py` | Tells the load report which progs KBK names and nobody has written here. |
@@ -171,20 +172,24 @@ a sum is involved.
   combat (the ripostes, the shields) wait for them.
 - An object's affects of KBK's own locations (its `Object.affects`) do not
   apply when it is worn.
-- A second weapon is carried, and `Char.dual_wield` names it. A mob's second
-  weapon (and a brand, and what is strapped on) is only carried.
+- A second weapon is carried, and `Char.dual_wield` names it; the fight
+  uses it. `dual` makes its checks and stops there: the engine has no place
+  to wear a second weapon whose affects count, so nothing sets
+  `Char.dual_wield` in play. A mob's second weapon (and a brand, and what is
+  strapped on) is only carried.
+- KBK's cloak form and disguise rename the character (`ch->name`), and keep
+  its own name in `original_name` for its file. The engine keeps one name,
+  the file's, so `cloak` gives the cloak's affects and does not hide the
+  name, and `disguise` makes its checks and stops.
 - KBK's death is the engine's, with KBK's answers (hooks/skills_fight_death.py,
-  hooks/sys_fight.py). Not yet: bounties, a strapped item, the duel room, and
-  the phantom as the killer that gets quest credits.
+  hooks/sys_fight.py, hooks/cabals_bounty.py). Not yet: a strapped item and
+  the duel room.
 - Creation (`hooks/creation.py`): not yet the cloak of cloak form at a login
-  (it renames the character), KBK's 24 hours as a ghost for a new character
-  (the short ghost timer), the login and site logs, and KBK's own words to the
+  (it renames the character), the login and site logs, and KBK's own words to the
   immortals at a login and a reconnect (the engine's stay). Unread notes are
   told at the end of a login, after the room (KBK: before it). A dead
   character's name is refused as illegal (`hooks/ghosts.py`); KBK says "You are
   denied access." and closes. The converter takes a class's attribute from
   KBK's human limits (bard and healer from their kind). In KBK nobody loses
   experience by fleeing.
-- Coins on the ground or in a corpse weigh as in stock; in a purse they weigh
-  as in KBK (`hooks/liveplay_weight.py`).
 - A flag that only KBK has is stored and shown, and has no effect of its own.
