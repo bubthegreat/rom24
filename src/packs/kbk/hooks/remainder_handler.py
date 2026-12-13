@@ -35,6 +35,23 @@ def _is_elementalist(ch: Living) -> bool:
     return ch.is_pc and ch.guild is not None and ch.guild.name == "elementalist"
 
 
+@api.hook(api.hooks.put_on)
+def worn_now(ch: Living, obj: Items, slot: str) -> None:
+    """KBK handler.c equip_char 2210-2272, in its order: the pieces of a set
+    count (commands/cabals_queststore.py check_set_item), then the flags of
+    the affects tell the wearer (lib/remainder_helpers.py equip_lines)."""
+    api.pack_module("kbk/commands/cabals_queststore.py").check_set_item(ch, obj, True)
+    api.pack_module("kbk/lib/remainder_helpers.py").equip_lines(ch, obj)
+
+
+@api.hook(api.hooks.taken_off)
+def worn_no_more(ch: Living, obj: Items, slot: str) -> None:
+    """KBK handler.c unequip_char 2310-2391: the set's count, then the end
+    of each flag (lib/remainder_helpers.py unequip_lines)."""
+    api.pack_module("kbk/commands/cabals_queststore.py").check_set_item(ch, obj, False)
+    api.pack_module("kbk/lib/remainder_helpers.py").unequip_lines(ch, obj)
+
+
 @api.hook(api.hooks.sees)
 def sees(ch: Living, victim: Living) -> bool:
     """KBK handler.c can_see 3102-3167. KBK has no sneaking roll (stock's
@@ -263,3 +280,12 @@ def kept_at_extract(ch: Living, item: Items, pulled: bool) -> bool | None:
     if item.owner and item.owner.lower() == _state().original_name(ch).lower():
         return True
     return None
+
+
+@api.hook(api.hooks.equip_char)
+def reset_equips(ch: Living, obj: Items, slot: str) -> bool:
+    """KBK db.c reset_room 2546-2547: a reset's E is KBK's equip_char
+    (lib/remainder_helpers.py): it zaps by KBK's alignment (past 0), and by
+    the restrictions and the unholy bless."""
+    api.pack_module("kbk/lib/remainder_helpers.py").equip_char(ch, obj, slot)
+    return True

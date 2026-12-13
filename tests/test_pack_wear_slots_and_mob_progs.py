@@ -201,3 +201,50 @@ def test_a_reset_puts_a_mobs_thing_on_a_packs_place(tail_pack):
     worn = mob.get_eq("tail")
     assert worn is not None and worn.vnum == SWORD and mob.get_eq("light") is None
     mob.extract(True)
+
+
+def _anti_good_reset(monkeypatch, mob):
+    from rom24 import db, world_classes
+
+    template = instance.item_templates[SWORD]
+    monkeypatch.setattr(template, "extra_flags", template.extra_flags | flags.ExtraFlag.ANTI_GOOD)
+    for slot in list(mob.equipped):
+        if mob.equipped[slot]:
+            mob.unequip(slot, silent=True)
+    db.g_e_reset(world_classes.Reset(command="E", arg1=SWORD, arg2=-1, arg3=merc.WEAR_WIELD), True, 1, mob)
+
+
+def test_a_resets_zap_is_stocks_alignment(booted_world, monkeypatch):
+    """Stock db.c reset_room calls equip_char: good is 350 and up. A mob of
+    100 wears the anti-good sword; one of 350 is zapped and drops it."""
+    mob = spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_TEMPLE))
+    mob.alignment = 100
+    _anti_good_reset(monkeypatch, mob)
+    assert mob.get_eq("main_hand") is not None
+    mob.alignment = 350
+    _anti_good_reset(monkeypatch, mob)
+    assert mob.get_eq("main_hand") is None
+    mob.extract(True)
+
+
+def test_a_pack_may_equip_a_resets_thing_by_its_rule(booted_world, monkeypatch, tmp_path):
+    """hooks.equip_char: a pack's answer puts the reset's thing on its way."""
+    import sys
+
+    path = tmp_path / "rule.py"
+    path.write_text(
+        "from rom24 import api\nasked = []\n"
+        "@api.hook(api.hooks.equip_char)\n"
+        "def rule(ch, obj, slot):\n"
+        "    asked.append((ch, obj.vnum, slot))\n"
+        "    return True\n"
+    )
+    registry.load(str(path), "a/rule.py")
+    try:
+        mob = spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_TEMPLE))
+        _anti_good_reset(monkeypatch, mob)
+        asked = sys.modules[registry._module_name("a/rule.py")].asked
+        assert asked == [(mob, SWORD, "main_hand")] and mob.get_eq("main_hand") is None
+        mob.extract(True)
+    finally:
+        registry.change([], gone=["a/rule.py"])

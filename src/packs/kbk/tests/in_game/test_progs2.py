@@ -147,7 +147,10 @@ def test_a_tattoo_is_worn_as_a_brand_and_stays(ch, item):
 def test_what_is_strapped_on_counts_its_armor_once(ch, item):
     band = item(15025)
     armor = list(ch.armor)
-    assert run(ch, "wear band") == "You wear a circular band of seamless silver.\n"
+    # KBK handler.c equip_char 2219-2240: the band's index affect of RES_MAGIC tells.
+    assert run(ch, "wear band") == (
+        "You wear a circular band of seamless silver.\nYour body feels resistant to magic.\n"
+    )
     assert band.equipped_to == "strapped" and "<strapped on back>  (Humming) a circular band of seamless silver" in run(ch, "equipment")
     assert ch.armor == [armor[0] - 12, armor[1] - 9, armor[2] - 12, armor[3] - 7]
 

@@ -67,7 +67,7 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 | `hooks/limits.py` | Ghostly things, and how many of a limited thing there may be. |
 | `hooks/sys_world.py`, `lib/sys_world.py` | KBK's rules of the world under the engine's: its move_char (the newbie's bar, hurricanes, snares, alarms, the boneyard, the hydra, the piranhas, the murderers, and the tracks a player leaves, which a hunting mob follows: lib/sys_update.py track_char), its group (a charmie of a follower), a charmie that fades with its master, no level gate on wearing, mobs that may tell, the looking glass, the areas for exploration that wait for their players, and its reserved names. `delete` is KBK's (hooks/ghosts.py). |
 | `areas/obsidian/progs.py` | The holy sword Infinity. |
-| `flags/progs2_wear_slots.py`, `lib/remainder_helpers.py` | KBK's places of the second weapon (`dual_wield`), a brand and what is strapped on; KBK's `wear_obj`, `wield_obj`, `dual_obj` and `equip_char` (act_obj.c, handler.c): the hands share the second hand with the second weapon, whose affects count while it is worn. A mob's reset may put a thing at a pack's place (the converter names it). |
+| `flags/progs2_wear_slots.py`, `lib/remainder_helpers.py` | KBK's places of the second weapon (`dual_wield`), a brand and what is strapped on; KBK's `wear_obj`, `wield_obj`, `dual_obj` and `equip_char` (act_obj.c, handler.c): the hands share the second hand with the second weapon, whose affects count while it is worn. A mob's reset may put a thing at a pack's place (the converter names it), and puts it on by KBK's equip_char (the engine's `equip_char`). The flags of a worn thing's affects tell the wearer, with KBK's names (`equip_lines`, `unequip_lines` on the engine's `put_on` and `taken_off`). |
 | `lib/state.py` (`cloak`, `do_cloak`, `own_name_back`), `commands/cmds_world_skills.py` (`disguise`) | KBK's cloak form and disguise show another name; one's own (the engine's `true_name`, KBK's `original_name`) names the file. The end of either gives it back. |
 | `hooks/sys_handler.py` (`command_refusal`) | What an affect keeps one from typing (interp.c): timestop, the power word's stun, hold person, resurrect, a snare, and forget three times in four. |
 | `lib/cabals_helpers.py`, `*/cabals*.py` | KBK's cabals: the tables (tables.c), the one lookup of a cabal (`of`), a cabal's lost power (`cabal_down`), `induct`, the cabal channel `cb`, the powers and spells of morecabal.c, the bounties (bounty.c) and the quest store (queststore.c) with its sets' bonuses (on the engine's `put_on` and `taken_off`). Where the cabal items are is saved (`citems.txt` in the system folder) and the boot puts them back. A ghost leaves its cabal and has no part in one (`hooks/cabals.py`). |
@@ -181,10 +181,6 @@ a sum is involved.
   (`hooks/ghosts.py`); KBK says "You are denied access." and closes. The
   converter takes a class's attribute from KBK's human limits (bard and
   healer from their kind). In KBK nobody loses experience by fleeing.
-- KBK's equip_char tells "You are now affected by ..." for the flags of a
-  worn thing's affects: not here. A mob's reset puts a thing on by the
-  engine's rule, whose zap reads stock's alignments (350 and up is good);
-  the pack's `wear`, `wield` and `dual` zap by KBK's (past 0).
 - A death throws a cloak aside in the death's first event (character_died),
   after the engine has asked whether it is stopped (KBK: before the
   practice dummy rises). It changes only what an immortal or the arena shows.

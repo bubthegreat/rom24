@@ -181,6 +181,17 @@ def carried(ch: Living, obj: Items) -> None:
     or a reset made it for a mob. Not asked when a player's file loads."""
 
 
+@_point(bool)
+def equip_char(ch: Living, obj: Items, slot: str) -> bool:
+    """A reset puts ``obj``, which ``ch`` carries, on ``ch`` at ``slot``, a
+    free place. True when done. Stock handler.c equip_char: an object
+    against its alignment zaps it and falls to the floor; any other is worn
+    (Living.raw_equip)."""
+    if not ch.zapped_by(obj):
+        ch.raw_equip(obj, slot)
+    return True
+
+
 @_point(None)
 def put_on(ch: Living, obj: Items, slot: str) -> None:
     """``ch`` now wears ``obj`` at ``slot`` (Living.raw_equip), and its armor
