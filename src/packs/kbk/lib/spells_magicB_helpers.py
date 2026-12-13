@@ -6,7 +6,7 @@ that uses it. It registers nothing and keeps no state.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from rom24 import const, game_utils, handler_game, merc, registry, state_checks
 from rom24.flags import AffectFlag
@@ -29,7 +29,7 @@ def spell_aftype(ch: Living) -> int:
     spells."""
     state = _state()
     guild = ch.guild if ch.is_pc else None
-    return state.AFT_COMMUNE if getattr(guild, "ctype", "") == "communer" else state.AFT_SPELL
+    return cast("int", state.AFT_COMMUNE if getattr(guild, "ctype", "") == "communer" else state.AFT_SPELL)
 
 
 def affect(
