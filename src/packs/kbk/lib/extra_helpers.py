@@ -136,7 +136,7 @@ def is_wielded(ch: Living, kind: str, how: int) -> bool:
         return False
     # KBK 83-98: a second weapon of the kind is enough, for WIELD_TWO too,
     # whatever the main hand holds: KBK's own rule.
-    return second is not None and second.value[0] == kind
+    return bool(second is not None and second.value[0] == kind)
 
 
 def un_earthfade(ch: Living) -> None:
