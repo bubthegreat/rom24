@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from rom24 import api, loading, merc, reload
+from rom24 import api, comm, loading, merc, reload
 from rom24.miniboa import terminal
 
 
@@ -9,7 +9,9 @@ def do_reload(ctx: api.CommandCtx) -> None:
     Alone, it shows what is loaded and what failed."""
     name = ctx.word()
     if not name:
-        ctx.send(terminal.as_typed(loading.report.text()))
+        # Paged: a big pack's report runs past the 32000 characters a
+        # link takes at once (comm.OUTPUT_CAP).
+        comm.page_to_char(terminal.as_typed(loading.report.text()) + "\n", ctx.ch)
         return
     try:
         line = reload.reload(name)
