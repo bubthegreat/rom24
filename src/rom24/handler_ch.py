@@ -110,6 +110,11 @@ def move_char(ch: Living, door: int, follow: bool) -> None:
             if not boats and not ch.is_immortal():
                 ch.send("You need a boat to go there.\n")
                 return
+        # A mob's move prog may keep a player in (api.on_move). Stock has none.
+        from rom24 import prog_triggers
+
+        if prog_triggers.move_stopped(ch, in_room, door):  # ty: ignore[invalid-argument-type] the mover's room is a room here, as above
+            return
         move = _sector_loss(in_room.sector_type) + _sector_loss(to_room.sector_type)  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
         move = game_utils.c_div(move, 2)  # i.e. the average */ (movement_loss entries are non-negative)
         # conditional effects */

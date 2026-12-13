@@ -5,15 +5,51 @@ __author__ = "syn"
 import sys
 import collections
 import logging
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
-from rom24 import instance
+from rom24 import instance, merc, registry
 
 if TYPE_CHECKING:
 
     from rom24.handler_item import Items
+
+
+@dataclass(frozen=True)
+class WearSlot:
+    """A place on the body that a pack adds (api.wear_slot). An object with
+    its wear flag goes there when no stock place took it first."""
+
+    flag: int  # the wear flag (api.flag(api.WearFlag, ...)) that opens it
+    where: str  # what `equipment` shows before the object, padded as stock's are
+    to_char: str  # what the wearer is told (act: $p is the object)
+    to_room: str = ""  # what the room is told; "": nothing
+    armor: int = 0  # how many times an armor's value counts there (hooks.armor_times)
+
+
+def _shown(name: str, slot: WearSlot | None) -> None:
+    """`equipment` lists a pack's places after stock's, while the pack is on."""
+    if slot is None:
+        merc.eq_slot_strings.pop(name, None)
+    else:
+        merc.eq_slot_strings[name] = slot.where
+
+
+# A pack's places, by name, in the order its files add them. A character
+# saves what it wears there by that name (player_files worn).
+PLACES: registry.Kind[str, WearSlot] = registry.Kind("wear slot", {}, _shown)
+
+
+def wear_slot(
+    name: str, flag: int, where: str, to_char: str, to_room: str = "", armor: int = 0, *, override: bool = False
+) -> WearSlot:
+    """Add a place to wear things. Stock's places are tried first, then the
+    packs' in the order they were added."""
+    slot = WearSlot(flag, where, to_char, to_room, armor)
+    PLACES.add(name, slot, override)
+    return slot
 
 
 class Equipment:
@@ -72,6 +108,8 @@ class Equipped:
                 ("float", None),
             ]
         )
+        for name in PLACES.table:
+            self._equipped[name] = None
         if equip_dict:
             for k, v in equip_dict.items():
                 self._equipped[k] = v

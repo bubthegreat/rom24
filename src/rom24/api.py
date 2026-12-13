@@ -121,6 +121,7 @@ from rom24.hooks import hook as hook  # noqa: E402 as above
 
 # What a mob or a room does when something happens near it.
 from rom24.prog_triggers import (  # noqa: E402 as above
+    on_attack as on_attack,
     on_death as on_death,
     on_entry as on_entry,
     on_fight as on_fight,
@@ -128,6 +129,7 @@ from rom24.prog_triggers import (  # noqa: E402 as above
     on_give as on_give,
     on_greet as on_greet,
     on_invoke as on_invoke,
+    on_move as on_move,
     on_pulse as on_pulse,
     on_random as on_random,
     on_remove as on_remove,
@@ -135,6 +137,9 @@ from rom24.prog_triggers import (  # noqa: E402 as above
     on_speech as on_speech,
     on_wear as on_wear,
 )
+
+# A pack's place to wear things: api.wear_slot("brand", BRAND, "<branded>  ", "You wear it.").
+from rom24.equipment import wear_slot as wear_slot  # noqa: E402 as above
 
 # A pack's own data on a player, an area, a room, a mob or an object.
 from rom24.sections import Section as Section, section as section  # noqa: E402 as above

@@ -367,6 +367,7 @@ class Items(
             print("BUG: Affect_remove_object: cannot find paf.")
             return
         self.affected.remove(paf)
+        hooks.object_affect_ended(self, paf)
         del paf
         if wearer is not None:
             wearer.affect_check(where, vector)

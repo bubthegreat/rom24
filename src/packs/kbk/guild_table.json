@@ -358,6 +358,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -379,6 +383,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -930,12 +942,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -1090,6 +1122,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -1130,6 +1190,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -1146,7 +1222,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -1526,6 +1618,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -1547,6 +1643,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -2098,12 +2202,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -2258,6 +2382,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -2298,6 +2450,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -2314,7 +2482,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -2694,6 +2878,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -2715,6 +2903,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -3266,12 +3462,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -3426,6 +3642,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -3466,6 +3710,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -3482,7 +3742,23 @@
                 33,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -3863,6 +4139,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -3884,6 +4164,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -4435,12 +4723,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -4595,6 +4903,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -4635,6 +4971,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -4651,7 +5003,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -4962,6 +5330,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -4983,6 +5355,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -5534,12 +5914,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -5694,6 +6094,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -5734,6 +6162,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -5750,7 +6194,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -6063,6 +6523,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -6084,6 +6548,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -6635,12 +7107,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -6795,6 +7287,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -6835,6 +7355,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -6851,7 +7387,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -7161,6 +7713,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -7182,6 +7738,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -7733,12 +8297,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -7893,6 +8477,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -7933,6 +8545,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -7949,7 +8577,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -8259,6 +8903,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -8280,6 +8928,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -8831,12 +9487,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -8991,6 +9667,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -9031,6 +9735,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -9047,7 +9767,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -9358,6 +10094,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -9379,6 +10119,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -9930,12 +10678,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -10090,6 +10858,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -10130,6 +10926,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -10146,7 +10958,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -10457,6 +11285,10 @@
                 60,
                 1
             ],
+            "banshee call": [
+                51,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -10479,6 +11311,14 @@
             ],
             "animate dead": [
                 45,
+                1
+            ],
+            "lesser golem": [
+                20,
+                1
+            ],
+            "greater golem": [
+                33,
                 1
             ],
             "armor": [
@@ -11029,12 +11869,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                15,
+                1
+            ],
+            "preserve": [
+                20,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                45,
+                1
+            ],
+            "mummify": [
+                45,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -11189,6 +12049,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -11229,6 +12117,22 @@
                 53,
                 1
             ],
+            "hex": [
+                47,
+                1
+            ],
+            "dark summons": [
+                49,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -11245,7 +12149,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                45,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -11555,6 +12475,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -11576,6 +12500,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -12127,12 +13059,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -12287,6 +13239,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -12327,6 +13307,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -12343,7 +13339,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                38,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -12653,6 +13665,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -12674,6 +13690,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -13225,12 +14249,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 53,
                 1
             ],
             "restoration": [
                 53,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -13385,6 +14429,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                50,
+                1
+            ],
+            "minion sneak": [
+                50,
+                1
+            ],
+            "minion haste": [
+                50,
+                1
+            ],
+            "minion recall": [
+                50,
+                1
+            ],
+            "minion trans": [
+                50,
+                1
+            ],
             "rejuvenate": [
                 53,
                 1
@@ -13425,6 +14497,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -13441,7 +14529,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],
@@ -13751,6 +14855,10 @@
                 61,
                 1
             ],
+            "banshee call": [
+                61,
+                1
+            ],
             "electric storm": [
                 53,
                 1
@@ -13772,6 +14880,14 @@
                 1
             ],
             "animate dead": [
+                53,
+                1
+            ],
+            "lesser golem": [
+                53,
+                1
+            ],
+            "greater golem": [
                 53,
                 1
             ],
@@ -14323,12 +15439,32 @@
                 53,
                 1
             ],
+            "decay corpse": [
+                53,
+                1
+            ],
+            "preserve": [
+                53,
+                1
+            ],
             "imbue regeneration": [
                 35,
                 1
             ],
             "restoration": [
                 19,
+                1
+            ],
+            "animate skeleton": [
+                53,
+                1
+            ],
+            "mummify": [
+                53,
+                1
+            ],
+            "resistance": [
+                15,
                 1
             ],
             "channel": [
@@ -14483,6 +15619,34 @@
                 40,
                 1
             ],
+            "minion tactics": [
+                50,
+                1
+            ],
+            "minion sanc": [
+                50,
+                1
+            ],
+            "minion flight": [
+                53,
+                1
+            ],
+            "minion sneak": [
+                53,
+                1
+            ],
+            "minion haste": [
+                53,
+                1
+            ],
+            "minion recall": [
+                53,
+                1
+            ],
+            "minion trans": [
+                53,
+                1
+            ],
             "rejuvenate": [
                 40,
                 1
@@ -14523,6 +15687,22 @@
                 53,
                 1
             ],
+            "hex": [
+                53,
+                1
+            ],
+            "dark summons": [
+                53,
+                1
+            ],
+            "chromatic fire": [
+                48,
+                1
+            ],
+            "true sight": [
+                24,
+                1
+            ],
             "ward of diminution": [
                 51,
                 1
@@ -14539,7 +15719,23 @@
                 53,
                 1
             ],
+            "maledict corpse": [
+                53,
+                1
+            ],
+            "charge weapon": [
+                53,
+                1
+            ],
             "hallow cry": [
+                40,
+                1
+            ],
+            "sequester demon": [
+                53,
+                1
+            ],
+            "sigil of pain": [
                 40,
                 1
             ],

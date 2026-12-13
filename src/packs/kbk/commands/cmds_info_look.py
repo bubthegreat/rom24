@@ -54,9 +54,9 @@ MIN_LEVEL_TO_PK = 10  # KBK merc.h 2015
 HIGHEST = 60  # KBK's MAX_LEVEL: `ch->level == 60`
 
 # KBK act_info.c 36-58 where_name, by the engine's places in KBK's order
-# (WEAR_LIGHT 0 to WEAR_HOLD 17). KBK's dual wield, brand and strap have no
-# place in the engine. Stock's "float" is not KBK's: it comes last, with
-# stock's words.
+# (WEAR_LIGHT 0 to WEAR_HOLD 17), then the brand and the strap (19, 20). KBK's
+# dual wield has no place in the engine. Stock's "float" is not KBK's: it
+# comes last, with stock's words.
 WHERE = {
     "light": "<used as light>     ",
     "left_finger": "<worn on finger>    ",
@@ -76,6 +76,8 @@ WHERE = {
     "right_wrist": "<worn around wrist> ",
     "main_hand": "<wielded>           ",
     "held": "<held>              ",
+    "brand": "<branded>           ",  # WEAR_BRAND 19 (flags/progs2_wear_slots.py)
+    "strapped": "<strapped on back>  ",  # WEAR_STRAPPED 20
     "float": "<floating nearby>   ",
 }
 

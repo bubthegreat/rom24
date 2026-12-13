@@ -562,3 +562,15 @@ def test_the_falls_of_esiraen(ch, monkeypatch):
     ch.level = ch.trust = merc.LEVEL_IMMORTAL
     prog_triggers._fire("entry", 27517, lambda: prog_triggers.Ctx(actor=ch, room=room))
     assert died == [ch]
+
+
+def test_a_prog_affect_keeps_kbks_fields_in_its_section(players):
+    """lib/progs_helpers.affect: KBK's fields go where `affects` and the
+    player file read them, the affect's KBK section (sections.py Affect)."""
+    from rom24 import api
+
+    helpers = api.pack_module("kbk/lib/progs_helpers.py")
+    ch = players("Progaffect")
+    af = helpers.affect(ch, "armor", duration=5, aftype=2, name="strange", owner="Someone", shown="glows")
+    held = af.packs["kbk"]
+    assert (held.aftype, held.name, held.owner_name, held.affect_list_msg) == (2, "strange", "Someone", "glows")

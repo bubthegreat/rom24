@@ -87,8 +87,8 @@ def affect(
     shown: str | None = None,
 ) -> handler_game.AFFECT_DATA:
     """KBK init_affect, then affect_to_char. KBK's own fields (aftype, name,
-    owner_name, affect_list_msg) ride on the affect; a player's file does not
-    keep them."""
+    owner_name, affect_list_msg) go in the affect's KBK section, where
+    `affects` and the player file read them."""
     af = handler_game.AFFECT_DATA(
         where=where,
         type=sn,
@@ -97,11 +97,9 @@ def affect(
         location=location,
         modifier=modifier,
         bitvector=bitvector,
-        aftype=aftype,
-        name=name,
-        owner_name=owner,
-        affect_list_msg=shown,
     )
+    held = af.packs["kbk"]
+    held.aftype, held.name, held.owner_name, held.affect_list_msg = aftype, name or "", owner or "", shown or ""
     ch.affect_add(af)
     return af
 

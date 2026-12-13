@@ -13,7 +13,7 @@ def _tool():
 
 
 def test_it_reads_each_table(tmp_path):
-    (tmp_path / "interp.c").write_text('const struct cmd_type cmd_table[] =\n{\n {"north", do_north, 0},\n /* {"x", do_x} */\n {"l", do_look, 0},\n {"say", do_say, 0},\n {"look", do_look, 0},\n {"", 0}\n};\n')
+    (tmp_path / "interp.c").write_text('const struct cmd_type cmd_table[] =\n{\n {"north", do_north, 0},\n /* {"x", do_x} */\n    // {"element", do_element, 0},\n {"l", do_look, 0},\n {"say", do_say, 0},\n {"look", do_look, 0},\n {"", 0}\n};\n')
     (tmp_path / "const.c").write_text(
         'const struct skill_type skill_table[MAX_SKILL] =\n{\n {"reserved", {1}, {1}, 0, 0},\n'
         ' {"armor", {1, 2}, {1, 1}, spell_armor, TAR_CHAR},\n {"kick", {1}, {1}, spell_null, 0},\n'

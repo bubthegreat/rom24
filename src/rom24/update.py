@@ -321,6 +321,11 @@ def npc_update() -> None:
             if npc.position != merc.POS_STANDING:
                 continue
 
+            # A pack's pulse prog of the mob (api.on_pulse(mob=)), while a
+            # player is in its area or it always updates. Stock has none.
+            if npc.in_area.player_chars or npc.act & ActFlag.UPDATE_ALWAYS:  # ty: ignore[missing-union-attribute] a character in a room is in an area, as above
+                prog_triggers.fire_mob_pulse(cast("Npc", npc))  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+
             # Scavenge */
             # Stock update.c 412-414: `ch->in_room->contents != NULL`, so an
             # empty floor draws no number_bits(6).
