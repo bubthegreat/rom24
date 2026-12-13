@@ -10,11 +10,11 @@ the newbie temple, with 5000 gold and no gear, as a newbie (first_login).
 At every login KBK sees to its skills and to what one may not bring in
 (logged_in).
 
-Left out: the log of logins and of sites (login_log, update_sitetrack and
-the multi-character check), the arena, the player database, and the
-cloak of cloak form at a login (comm.c 2499-2537: it renames the
-character, which no part does yet). A new character is a short ghost for
-24 ticks (KBK's char_data ghost, Player.ghost_timer).
+A login is in KBK's log of logins (login_log, a sqlite table in the system
+folder that ``ltrack`` searches), and its site in the player's sitetrack. One
+who was cloaked is cloaked again (comm.c 2499-2537). Left out: the
+multi-character check, the arena and the player database. A new character
+is a short ghost for 24 ticks (KBK's char_data ghost, Player.ghost_timer).
 """
 
 from __future__ import annotations
@@ -252,6 +252,9 @@ def get_new_class(self: TelnetClient) -> None:
     ch.comm |= api.CommFlag.SHOW_AFFECTS
     log_buf = "%s@%s new player." % (ch.name, self.host)
     logger.info(log_buf)
+    tables = _tables()
+    tables.login_log(ch, self, tables.LTYPE_NEW)
+    _held(ch).new_here = True
     handler_game.wiznet("Newbie alert!  $N sighted.", ch, None, api.WizFlag.NEWBIES, 0, 0)
     handler_game.wiznet(log_buf, None, None, api.WizFlag.SITES, 0, ch.trust)
     ch.send("[Hit Return to Continue]\n")
@@ -456,6 +459,7 @@ def logged_in(ch: Pc) -> None:
     """KBK comm.c 2416-2680, what every login does that stock's does not:
     the telnet GA, rot owned by oneself, the class's basics, staves and
     wands, the race's skills, and (under level 10) no limited object."""
+    _logged(ch)
     ch.comm |= api.CommFlag.TELNET_GA
     _own_rot(ch)
     _cloak_again(ch)
@@ -486,6 +490,29 @@ def logged_in(ch: Pc) -> None:
         template = instance.item_templates.get(obj.vnum)
         if template is not None and template.packs["kbk"].limit != 0 and ch.level < 10:
             obj.extract()
+
+
+def _logged(ch: Pc) -> None:
+    """KBK comm.c 1759-1763, at the password of one made before: its site
+    (update_sitetrack) and the log of logins (login_log, LTYPE_IN)."""
+    held = _held(ch)
+    if held.new_here:
+        held.new_here = False
+        return
+    tables = _tables()
+    if ch.desc is not None:
+        tables.update_sitetrack(ch, ch.desc.host)
+    tables.login_log(ch, ch.desc, tables.LTYPE_IN)
+
+
+@api.hook(api.hooks.logged_out)
+def logged_out(ch: Pc) -> None:
+    """KBK act_comm.c do_quit_new 1868-1871: the log of logins has the quit,
+    by hand (LTYPE_OUT) or the game's own (LTYPE_AUTO: idle, a delete)."""
+    held = _held(ch)
+    tables = _tables()
+    tables.login_log(ch, ch.desc, tables.LTYPE_OUT if held.quit_by_hand else tables.LTYPE_AUTO)
+    held.quit_by_hand = False
 
 
 def _cloak_again(ch: Pc) -> None:

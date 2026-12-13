@@ -3,8 +3,8 @@ act_comm.c, healer.c, note.c, comm.c).
 
 Left out, as no part of KBK has them here yet:
 
-- the arena, the adrenaline of a fight (``pause``), login_log, saveCharmed
-  and the save timer (``save_timer``): `save` saves each time.
+- the arena, the adrenaline of a fight (``pause``), saveCharmed and the
+  save timer (``save_timer``): `save` saves each time.
 """
 
 from __future__ import annotations
@@ -151,6 +151,7 @@ def do_quit_new(ctx: api.CommandCtx) -> None:
         if cast("Npc", wch).vnum in (MOB_VNUM_DECOY, MOB_VNUM_SHADOW) and game_utils.is_name(ch.name, wch.name):  # Npc: is_npc() above
             handler_game.act("$n crumbles to dust.", wch, None, None, merc.TO_ROOM)
             wch.extract(True)
+    cast("Pc", ch).packs["kbk"].quit_by_hand = True  # Pc: is_npc() above. The log of logins: LTYPE_OUT
     _leave(cast("Pc", ch))  # Pc: is_npc() above
 
 

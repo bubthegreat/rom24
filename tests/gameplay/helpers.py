@@ -39,6 +39,8 @@ class _Desc:
         # A real descriptor's socket number (stock d->descriptor), which
         # char_update's autosave turn reads (update.c 832).
         self.fileno = 0
+        # Where it connects from (comm.init_descriptor: d->host, its address).
+        self.address = self.host = "127.0.0.1"
 
     def is_connected(self, *args, **kwargs):
         return False

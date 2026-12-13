@@ -7,6 +7,7 @@ import socket
 import time
 
 import pytest
+from helpers import run
 
 from rom24 import (
     comm,
@@ -372,3 +373,91 @@ def test_a_whole_creation_over_telnet(booted_world, monkeypatch):
         server.stop()
         for one in [one for one in instance.players.values() if one.name == "Kbktelnet"]:
             one.extract(True)
+
+
+# --- the log of logins and the sites ----------------------------------------------------------
+
+
+class _Desc:
+    """A connection's two addresses (KBK desc->ip and desc->host)."""
+
+    address, host = "10.0.0.7", "home.example.org"
+    original = snoop_by = None
+
+
+def _traffic(tmp_path):
+    import sqlite3
+
+    with sqlite3.connect(tmp_path / "traffic.sqlite3") as db:
+        return db.execute("SELECT name, ip, hostname, type, vnum FROM traffic").fetchall()
+
+
+def test_a_login_is_logged_and_its_site_tracked(players, monkeypatch, tmp_path):
+    """KBK comm.c 1759-1763: at a login, update_sitetrack (extra.c 726-790)
+    keeps one's last five sites, and login_log (sqlite.c 520-541) writes
+    the name, the addresses, the time, LTYPE_IN (0) and the room."""
+    monkeypatch.setattr(settings, "SYSTEM_DIR", str(tmp_path))
+    ch = players("Kbklogged")
+    ch.desc = _Desc()
+    held = ch.packs["kbk"]
+    held.sitetrack = "One two three four five"
+    hooks.logged_in(ch)
+    assert held.sitetrack == "two three four five home.example.org"
+    assert _traffic(tmp_path) == [("Kbklogged", "10.0.0.7", "home.example.org", 0, ch.in_room.vnum)]
+    held.sitetrack = ""
+    hooks.logged_in(ch)
+    assert held.sitetrack == "home.example.org"
+    ch.desc = None
+
+
+def test_a_new_character_is_logged_once(typed, monkeypatch, tmp_path):
+    """KBK comm.c 2090: a new character is LTYPE_NEW (2), in no room (0);
+    its first login is no LTYPE_IN, and it tracks no site."""
+    monkeypatch.setattr(settings, "SYSTEM_DIR", str(tmp_path))
+    d, more, _told = typed(*_to_ethos("Kbknewlog"), "l", "none", "midgaard")
+    more("")
+    more("")
+    rows = _traffic(tmp_path)
+    assert rows == [("Kbknewlog", d.address, d.host, 2, 0)]
+    assert d.character.packs["kbk"].sitetrack == ""
+
+
+def test_a_quit_is_logged_and_an_automatic_one_too(players, monkeypatch, tmp_path):
+    """KBK act_comm.c 1868-1871: a quit by hand is LTYPE_OUT (1), the game's
+    own (an idle one, a delete) LTYPE_AUTO (3)."""
+    monkeypatch.setattr(settings, "SYSTEM_DIR", str(tmp_path))
+    monkeypatch.setattr(handler_pc.Pc, "save", lambda self, logout=False, force=False: None)
+    ch, other = players("Kbkquitter"), players("Kbkidler")
+    for one in (ch, other):
+        one.desc = _Desc()
+        temple = instance.rooms[instance.instances_by_room[3001][0]]
+        one.in_room.get(one)
+        temple.put(one)
+    monkeypatch.setattr(comm, "close_socket", lambda d: None)
+    ch.do_quit_new("")
+    hooks.logged_out(other)
+    assert sorted(row[3] for row in _traffic(tmp_path)) == [1, 3]
+    assert [row[0] for row in _traffic(tmp_path) if row[3] == 1] == ["Kbkquitter"]
+    other.desc = None
+
+
+def test_ltrack_searches_the_log(players, monkeypatch, tmp_path):
+    """KBK sqlite.c do_ltrack 954-1041."""
+    monkeypatch.setattr(settings, "SYSTEM_DIR", str(tmp_path))
+    god = players("Kbkltrack", level=60)
+    god.trust = 60
+    assert run(god, "ltrack") == (
+        "Syntax: ltrack <name/date/hostname/ip/vnum> [type]\n"
+        "        ltrack % [type]\n"
+        "Type can be: new, in, or out\n"
+        "Use '%' to show all recent login records (limit 100)\n"
+    )
+    assert run(god, "ltrack nobody") == "No matching results were found.\n"
+    ch = players("Kbktracked")
+    ch.desc = _Desc()
+    hooks.logged_in(ch)
+    told = run(god, "ltrack kbktracked")
+    assert told.endswith(" : LOGIN    [[%-5d]] Kbktracked@home.example.org (10.0.0.7)\n" % ch.in_room.vnum)
+    assert run(god, "ltrack % new") == "No matching results were found.\n"
+    assert "LOGIN" in run(god, "ltrack example in")
+    ch.desc = None

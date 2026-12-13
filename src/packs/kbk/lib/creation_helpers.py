@@ -243,3 +243,72 @@ def set_extitle(ch: Pc, title: str) -> None:
 def flag_color() -> api.PlrFlag:
     """KBK PLR_COLOR (flags/cmds_info_flags.py)."""
     return cast("api.PlrFlag", api.pack_module("kbk/lib/state.py").flag(api.PlrFlag, "color"))
+
+
+# --- the log of logins and the sites (KBK sqlite.c, extra.c) -------------------------------------
+
+TRAFFIC = "traffic.sqlite3"  # in the system folder: KBK's sqlite table traffic (data/init_sqlite.sql 49-57)
+LTYPE_IN, LTYPE_OUT, LTYPE_NEW, LTYPE_AUTO = 0, 1, 2, 3  # KBK sqlite.h 45-48
+
+
+def _traffic() -> Any:  # noqa: ANN401 an open sqlite3 connection, closed by its with
+    import contextlib
+    import sqlite3
+
+    db = sqlite3.connect(os.path.join(settings.SYSTEM_DIR, TRAFFIC))
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS traffic (name TEXT NOT NULL DEFAULT '', ip TEXT NOT NULL DEFAULT '', "
+        "hostname TEXT NOT NULL DEFAULT '', time TEXT NOT NULL DEFAULT (datetime('now')), "
+        "type INTEGER NOT NULL DEFAULT 0, vnum INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (name, type, time))"
+    )
+    return contextlib.closing(db)
+
+
+def login_log(ch: Living, d: Any, kind: int) -> None:  # noqa: ANN401 the connection (TelnetClient)
+    """KBK sqlite.c login_log 520-541: a row of the log of logins: one's
+    own name, the connection's addresses, the time, the kind and the room
+    (0: none). One with no connection is not logged. Two rows of one name
+    and kind in one second are one (the table's key; KBK's insert fails)."""
+    if d is None:
+        return
+    room = ch.in_room.vnum if ch.in_room is not None else 0
+    with _traffic() as db:
+        db.execute(
+            "INSERT OR IGNORE INTO traffic VALUES (?, ?, ?, datetime('now'), ?, ?)",
+            (ch.true_name, d.address, d.host, kind, room),
+        )
+        db.commit()
+
+
+def traffic_rows(arg: str, kind: int) -> list[tuple[str, str, str, str, int, int]]:
+    """KBK sqlite.c do_ltrack 997-1006: up to 100 rows, the oldest first,
+    whose name, address, time or room is like ``arg``, or whose host holds
+    it (SQL's LIKE: % is any text); of one kind, or of all (-1)."""
+    query = (
+        "SELECT name, ip, hostname, time, type, vnum FROM traffic WHERE (name LIKE ? OR ip LIKE ? OR hostname LIKE ? "
+        "or time LIKE ? or vnum like ?)"
+    )
+    values: list[object] = [arg, arg, "%" + arg + "%", arg, arg]
+    if kind > -1:
+        query += " AND type=?"
+        values.append(kind)
+    with _traffic() as db:
+        return cast("list[tuple[str, str, str, str, int, int]]", db.execute(query + " ORDER BY time ASC LIMIT 100", values).fetchall())
+
+
+def update_sitetrack(ch: Living, site: str) -> None:
+    """KBK extra.c update_sitetrack 726-790: one's last five sites, the
+    newest last. KBK reads the old ones with one_argument, which makes them
+    small letters."""
+    if ch.is_npc():
+        return
+    held = ch.packs["kbk"]
+    if not held.sitetrack:
+        held.sitetrack = site
+        return
+    sites = [word.lower() for word in held.sitetrack.split()[:5]]
+    if len(sites) < 5:
+        sites.append(site)
+    else:
+        sites = [*sites[1:], site]
+    held.sitetrack = " ".join(sites + [""] * (5 - len(sites)))

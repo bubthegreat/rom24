@@ -919,5 +919,5 @@ def test_charmed_lists_the_saved_pet(players):
 
 def test_ltrack_and_pktrack_say_what_is_kept(players):
     god = players("Olctrack", level=60)
-    assert "has connected." in run(god, "ltrack someone")
+    assert run(god, "ltrack someone nobody") == "No matching results were found.\n"  # the log: test_creation.py
     assert run(god, "pktrack wins someone") == "No results found.\n"  # the log: test_sys_fight.py

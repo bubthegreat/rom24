@@ -143,6 +143,11 @@ class Player(Char):
     # (door + 1; 0: none). KBK never saves it (save.c).
     track_dir: dict[int, int] = Field(default_factory=dict, exclude=True)
     logon_time: str = ""
+    # A character made at this connection: its first login is no login of
+    # the log (KBK logs it as new, comm.c 2090). Never saved.
+    new_here: bool = Field(False, exclude=True)
+    # One quits by hand: the log of logins has it, not as an automatic quit.
+    quit_by_hand: bool = Field(False, exclude=True)
     sitetrack: str = ""
     host: str = ""
     warrior_specs: list[int] = [0] * 8  # MAX_SPECS: weapon types

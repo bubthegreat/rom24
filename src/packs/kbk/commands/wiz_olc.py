@@ -9,8 +9,8 @@ JSON files in src/packs/kbk/areas, made by tools/convert_areas.py from KBK's
   resets (its list of a room's resets), cabalstat and charmed.
 - The editors (edit, aedit, redit, medit, oedit), resets' editing, asave and
   progset say how it is done here.
-- ltrack: KBK's table of logins is not kept; the game's log has a line for
-  each login. pktrack is hooks/sys_fight.py's, on the log of player kills.
+- ltrack searches KBK's log of logins (lib/creation_helpers.py login_log).
+  pktrack is hooks/sys_fight.py's, on the log of player kills.
 """
 
 from __future__ import annotations
@@ -391,11 +391,25 @@ def do_charmed(ctx: api.CommandCtx) -> None:
 
 @api.command("ltrack", pos=merc.POS_DEAD, level=59)
 def do_ltrack(ctx: api.CommandCtx) -> None:
-    """KBK sqlite.c do_ltrack 954-1041: searches KBK's table of logins
-    (traffic). No such table is kept here; the game's log has a line for
-    each login (nanny.py: "<name>@<host> has connected.", "<name>@<host> new
-    player.")."""
-    ctx.ch.send(
-        "No table of logins is kept here. The game's log has a line for each:\n"
-        "'<name>@<host> has connected.' and '<name>@<host> new player.'; search it there.\n"
-    )
+    """KBK sqlite.c do_ltrack 954-1041: searches KBK's log of logins
+    (traffic): by name, address, host, time or room, and of one kind. As in
+    KBK, "out" finds no automatic quit."""
+    ch = ctx.ch
+    arg1, arg2 = ctx.word(), ctx.word()
+    if not arg1:
+        ch.send("Syntax: ltrack <name/date/hostname/ip/vnum> [type]\n")
+        ch.send("        ltrack % [type]\n")
+        ch.send("Type can be: new, in, or out\n")
+        ch.send("Use '%' to show all recent login records (limit 100)\n")
+        return
+    tables = api.pack_module("kbk/lib/creation_helpers.py")
+    kind = {"new": tables.LTYPE_NEW, "in": tables.LTYPE_IN, "out": tables.LTYPE_OUT}.get(arg2.lower(), -1) if arg2 else -1
+    rows = tables.traffic_rows(arg1, kind)
+    if not rows:
+        ch.send("No matching results were found.\n")
+        return
+    words = {tables.LTYPE_NEW: "NEW CHAR", tables.LTYPE_IN: "LOGIN", tables.LTYPE_OUT: "LOG OUT"}
+    _page(ctx, "".join(
+        "%s : %-8s [[%-5d]] %s@%s (%s)\n" % (when, words.get(kind, "AUTOQUIT"), vnum, name, host, ip)
+        for name, ip, host, when, kind, vnum in rows
+    ))
