@@ -225,6 +225,19 @@ class Items(
             container = holder
         return None, None
 
+    def _contents_counted_to(self, container: Items) -> bool:
+        """Whether what this object holds counts for the carrier of
+        ``container``, the outermost container it sits in: get_number asks
+        contents_counted of each container from there down to this one, and
+        stops at the first that says no. Stock: every one says yes."""
+        inner: Items = self
+        while True:
+            if not hooks.contents_counted(inner):
+                return False
+            if inner is container:
+                return True
+            inner = cast("Items", inner.environment)  # below the outermost, each container sits in an object
+
     @override
     def get(self, instance_object: Items) -> Items:
         if instance_object.is_item and instance_object.instance_id in self.inventory:
@@ -235,7 +248,7 @@ class Items(
             carrier, container = self._carrier_and_container()
             if carrier is not None:
                 # A carrier comes with its container (_carrier_and_container).
-                if hooks.contents_counted(self):
+                if self._contents_counted_to(cast("Items", container)):
                     carrier.carry_number -= instance_object.get_number()
                 carrier.carry_weight -= game_utils.c_div(
                     instance_object.get_weight() * hooks.contents_weight_percent(cast("Items", container)), 100
@@ -268,7 +281,7 @@ class Items(
             carrier, container = self._carrier_and_container()
             if carrier is not None:
                 # A carrier comes with its container (_carrier_and_container).
-                if hooks.contents_counted(self):
+                if self._contents_counted_to(cast("Items", container)):
                     carrier.carry_number += instance_object.get_number()
                 carrier.carry_weight += game_utils.c_div(
                     instance_object.get_weight() * hooks.contents_weight_percent(cast("Items", container)), 100

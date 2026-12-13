@@ -68,10 +68,19 @@ LIFECYCLE = {
     "crash_recovered": ("🟠", "recovered from an unclean exit"),
 }
 
-_OUR_DIRS = tuple(
-    os.path.abspath(d) + os.sep
-    for d in (os.path.dirname(__file__), settings.PACKS_DIR, settings.AREAS_DIR)
-)
+def _pack_dirs() -> tuple[str, ...]:
+    """The folders of packs, PACKS_DIR then EXTRA_PACKS_DIRS, each ending in
+    a separator."""
+    return tuple(os.path.abspath(d) + os.sep for d in (settings.PACKS_DIR, *settings.EXTRA_PACKS_DIRS))
+
+
+def _our_dirs() -> tuple[str, ...]:
+    """The folders of our code: the engine's, the packs' and the areas'."""
+    return (
+        os.path.abspath(os.path.dirname(__file__)) + os.sep,
+        *_pack_dirs(),
+        os.path.abspath(settings.AREAS_DIR) + os.sep,
+    )
 
 
 def package_version() -> str:
@@ -94,15 +103,15 @@ def http_post(url: str, payload: dict[str, object]) -> None:
 
 
 def _file_name(filename: str) -> str:
-    """A file as a fingerprint names it: its path under PACKS_DIR, or
-    else its base name. Two packs can ship files with one name (each
-    pack's commands/do_x.py), and a base name would give both one
-    fingerprint, so only the first would be posted (wave-6 Task 3
-    minor)."""
-    packs = os.path.abspath(settings.PACKS_DIR) + os.sep
+    """A file as a fingerprint names it: its path under a folder of packs
+    (PACKS_DIR or one of EXTRA_PACKS_DIRS), or else its base name. Two
+    packs can ship files with one name (each pack's commands/do_x.py), and
+    a base name would give both one fingerprint, so only the first would
+    be posted (wave-6 Task 3 minor)."""
     path = os.path.abspath(filename)
-    if path.startswith(packs):
-        return path[len(packs):]
+    for packs in _pack_dirs():
+        if path.startswith(packs):
+            return path[len(packs):]
     return os.path.basename(filename)
 
 
@@ -116,7 +125,7 @@ def fingerprint(exc: BaseException) -> str:
     if isinstance(exc, SyntaxError) and exc.filename and exc.lineno:
         return "%s@%s:%d" % (type(exc).__name__, _file_name(exc.filename), exc.lineno)
     frames = traceback.extract_tb(exc.__traceback__)
-    ours = [f for f in frames if os.path.abspath(f.filename).startswith(_OUR_DIRS)]
+    ours = [f for f in frames if os.path.abspath(f.filename).startswith(_our_dirs())]
     picked = ours or frames
     if picked:
         frame = picked[-1]

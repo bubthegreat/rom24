@@ -49,14 +49,14 @@ class ReloadError(ValueError):
 
 
 def reload(target: str) -> str:
-    """Give a pack ("core") or an area ("midgaard", "kbk/limbo") its new
+    """Give a pack ("core") or an area ("midgaard", "mypack/limbo") its new
     version. Returns a line of what it has now."""
     try:
         swap = _read(target)
     except (Exception, SystemExit) as exc:  # a file that calls sys.exit() must not end the game
         logger.error("%s is not reloaded; the old version stays.", target, exc_info=True)
         told = str(exc) if isinstance(exc, ValueError) else "%s: %s" % (type(exc).__name__, exc)
-        for folder in (settings.AREAS_DIR, settings.PACKS_DIR):
+        for folder in (settings.AREAS_DIR, settings.PACKS_DIR, *settings.EXTRA_PACKS_DIRS):
             told = told.replace(folder + os.sep, "")
         hooks.reload_failed(target, told)
         raise ReloadError(told) from exc
@@ -92,7 +92,7 @@ def _read(target: str) -> Callable[[], str]:
 
 
 def _area_name(owner: str) -> str:
-    """"areas/midgaard" is midgaard, "kbk/areas/limbo" kbk/limbo."""
+    """"areas/midgaard" is midgaard, "mypack/areas/limbo" mypack/limbo."""
     return owner.removeprefix("areas/").replace("/areas/", "/")
 
 
@@ -284,7 +284,8 @@ def _renewed_sections(classes: dict[tuple[sections.Kind, str], type[sections.Sec
         ("room", [*instance.rooms.values(), *instance.room_templates.values()]),
         ("area", [*instance.areas.values(), *instance.area_templates.values()]),
     ]
-    holders = [thing for _kind, things in kinds[:3] for thing in things]  # players, mobs, objects
+    # Players, mobs, objects, and live rooms (a template room has no affects).
+    holders = [*(thing for _kind, things in kinds[:3] for thing in things), *instance.rooms.values()]
     kinds.append(("affect", [paf for thing in holders for paf in getattr(thing, "affected", [])]))
     renewed: list[tuple[Any, dict[str, Any]]] = []
     for kind, things in kinds:

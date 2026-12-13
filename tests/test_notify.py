@@ -138,7 +138,7 @@ def _frame_fingerprint(exc):
     import traceback
 
     frames = traceback.extract_tb(exc.__traceback__)
-    ours = [f for f in frames if os.path.abspath(f.filename).startswith(notify._OUR_DIRS)]
+    ours = [f for f in frames if os.path.abspath(f.filename).startswith(notify._our_dirs())]
     frame = (ours or frames)[-1]
     return "%s@%s:%d" % (type(exc).__name__, os.path.basename(frame.filename), frame.lineno)
 
