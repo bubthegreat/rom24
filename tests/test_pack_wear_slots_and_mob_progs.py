@@ -163,3 +163,21 @@ def test_an_objects_prog_hears_whom_it_is_given_to(ch, monkeypatch):
     prog_triggers.fire_object("give", sword, ch, victim=mob)
     assert [(ctx.actor, ctx.victim, ctx.obj) for ctx in heard] == [(ch, mob, sword)]
     mob.extract(True)
+
+
+def test_the_new_triggers_key_their_progs(monkeypatch):
+    monkeypatch.setattr(prog_triggers.PROGS, "table", {})
+
+    def prog(ctx):
+        return None
+
+    prog_triggers.on_give(obj=SWORD)(prog)
+    prog_triggers.on_give(CITYGUARD)(prog)
+    prog_triggers.on_pulse(mob=CITYGUARD)(prog)
+    prog_triggers.on_pulse(SWORD)(prog)
+    prog_triggers.on_attack(CITYGUARD)(prog)
+    prog_triggers.on_move(CITYGUARD)(prog)
+    assert set(prog_triggers.PROGS.table) == {
+        ("object give", SWORD), ("give", CITYGUARD), ("pulse", CITYGUARD), ("object pulse", SWORD),
+        ("attack", CITYGUARD), ("move", CITYGUARD),
+    }

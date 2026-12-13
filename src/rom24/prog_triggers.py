@@ -79,9 +79,11 @@ def on_entry(room: int | None = None, override: bool = False, obj: int | None = 
     raise TypeError("an entry prog needs the vnum of a room or of an object")
 
 
-def on_give(mob: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
-    """Fire when a character gives the mob an object."""
-    return _on("give", mob, override)
+def on_give(mob: int | None = None, override: bool = False, obj: int | None = None) -> Callable[[_ProgF], _ProgF]:
+    """Fire when a character gives the mob an object. For an object
+    (``obj=``): when a pack's command fires it as it is given (ctx.victim:
+    to whom); the engine's own give has no such prog."""
+    return _on(*_vnum_of("give", mob, obj), override)
 
 
 def on_death(mob: int | None = None, override: bool = False, obj: int | None = None) -> Callable[[_ProgF], _ProgF]:
