@@ -215,6 +215,7 @@ class Tally:
     objects: int = 0
     skipped: dict[str, str] = field(default_factory=dict)
     huh: dict[str, str] = field(default_factory=dict)
+    unknown: list[str] = field(default_factory=list)  # spells the immortal could not cast at all
 
 
 class DroppedError(Exception):
@@ -424,6 +425,7 @@ class Worker:
         self.victim: ExPlayer | None = None
         self.vname = ""
         self.relogs = 0
+        self.syncs = 0
 
     def do(self, line: str, timeout: float = 40.0) -> str:
         """Run a line; a problem is recorded and the session put right."""
@@ -479,7 +481,29 @@ class Worker:
             self.victim = None
         return self.vname
 
+    def sync(self) -> None:
+        """Line up replies with commands again. A prompt that comes by
+        itself (a fight's round, someone's arrival) makes the next reply
+        start early, and every reply after it is one late. A personal echo
+        of a new word, and the prompt after it, end that."""
+        self.syncs += 1
+        word = "Zqsync%s%d" % (letters(self.index), self.syncs)
+        try:
+            self.p.send("pecho self %s" % word)
+            end = self.p.wait_for(r"personal> %s\n" % word, 60, what="the echo %s" % word).end()
+            deadline = time.monotonic() + 60
+            while not PROMPT_ANY_RE.search(self.p.text, end):
+                if self.p.closed or time.monotonic() > deadline:
+                    raise PlayError("no prompt after the echo %s" % word)
+                self.p.pump(0.05)
+            self.p.settle(0.05)
+        except PlayError as exc:
+            self.game.note("prompt", self.p, "pecho self %s" % word, str(exc))
+            self.relog()
+        self.game.check(self.p, "pecho self %s" % word)
+
     def reset(self, mob: int, obj: int | None) -> None:
+        self.sync()
         for line in ("stand", "goto %d" % self.sandbox, "drop all", "purge", "mload %d" % mob):
             self.do(line)
         if obj is not None:
@@ -540,12 +564,19 @@ class Exercise:
             obj = self.obj_for(name)
             w.reset(self.mob[0], obj[0])
             verb = self.verb[name]
-            lines = ["%s '%s'" % (verb, name), "%s '%s' self" % (verb, name), "%s '%s' %s" % (verb, name, self.mob[1])]
+            # At a mob first, a new one each time: a spell on the room kills it.
+            lines = ["%s '%s' %s" % (verb, name, self.mob[1]), "%s '%s' self" % (verb, name), "%s '%s'" % (verb, name)]
             if target in OBJ_TARGETS or name in OBJ_SPELLS_TOO:
                 lines.append("%s '%s' %s" % (verb, name, obj[1]))
-            for line in lines:
+            for i, line in enumerate(lines):
                 w.do("restore self")
-                w.do(line)
+                if i:
+                    w.do("mload %d" % self.mob[0])
+                w.sync()  # a fight's rounds bring prompts of their own
+                reply = w.do(line)
+                if i == 1 and re.search(r"You don't know any|You can't call that", reply):
+                    with self.game.lock:
+                        self.game.tally.unknown.append(line)
                 with self.game.lock:
                     self.game.tally.casts += 1
 
@@ -553,7 +584,9 @@ class Exercise:
 
     def rooms_job(self, vnums: list[int]) -> Callable[[Worker], None]:
         def job(w: Worker) -> None:
-            for vnum in vnums:
+            for i, vnum in enumerate(vnums):
+                if i % 20 == 0:
+                    w.sync()
                 w.do("goto %d" % vnum)
                 w.do("look")
             w.do("goto %d" % w.sandbox)
@@ -562,7 +595,9 @@ class Exercise:
 
     def mobs_job(self, rows: list[Any]) -> Callable[[Worker], None]:
         def job(w: Worker) -> None:
-            for vnum, word, *_ in rows:
+            for i, (vnum, word, *_) in enumerate(rows):
+                if i % 10 == 0:
+                    w.sync()
                 w.do("goto %d" % w.sandbox)
                 w.do("mload %d" % vnum)
                 if word:
@@ -573,7 +608,9 @@ class Exercise:
 
     def objs_job(self, rows: list[Any]) -> Callable[[Worker], None]:
         def job(w: Worker) -> None:
-            for vnum, word, *_ in rows:
+            for i, (vnum, word, *_) in enumerate(rows):
+                if i % 10 == 0:
+                    w.sync()
                 w.do("goto %d" % w.sandbox)
                 w.do("oload %d" % vnum)
                 if word:
@@ -793,6 +830,8 @@ def report(game: Game) -> str:
     ]
     for name, why in sorted(t.skipped.items()):
         out.append("   skipped %s: %s" % (name, why))
+    for line in t.unknown:
+        out.append("   not cast: %r" % line)
     for name, line in sorted(t.huh.items()):
         out.append("   Huh? from %r" % line)
     seen: set[str] = set()
