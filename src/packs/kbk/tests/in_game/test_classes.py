@@ -1252,16 +1252,69 @@ def as_doors(room):
 AS_DIRS = ("north", "east", "south", "west")
 
 
-def test_clearbrush_checks_then_waits_for_rooms_made_in_play(players, monkeypatch):
+def test_clearbrush_checks_its_way(players, monkeypatch):
     ch = players("Asbrush", guild="ranger", level=51)
     ch.learned = {"clear brush": 100}
     monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_INSIDE)
     assert run(ch, "clearbrush north") == "You must be in the wilderness to clear brush.\n"
     monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_FOREST)
     assert run(ch, "clearbrush up") == "Invalid direction.\n"
-    open_door, closed = as_doors(ch.in_room)
+    open_door, _closed = as_doors(ch.in_room)
     assert run(ch, "clearbrush " + AS_DIRS[open_door]) == "That way is already clear!\n"
-    if closed is not None:
-        assert run(ch, "clearbrush " + AS_DIRS[closed]) == (
-            "The clear brush skill does not work yet: it needs rooms made in play.\n"
+
+
+def test_clearbrush_cuts_a_way_to_a_new_clearing(players, said):
+    """KBK ranger.c do_clearbrush 38-143: a room made in play (vnum + 10000,
+    named and described as room 1299, a forest), with a hidden way each
+    way, and the ranger in it. Both rooms are marked for good, and the
+    ranger rests for a twelfth of its level."""
+    from rom24.flags import ExitFlag
+
+    ch = players("Asbrusher", guild="ranger", level=51)
+    ch.learned = {"clear brush": 100}
+    ch.packs["kbk"].newbie = False
+    room, door = next(
+        (room, door)
+        for room in sorted(instance.rooms.values(), key=lambda room: room.vnum)
+        if room.sector_type == merc.SECT_FOREST and not room.room_flags
+        for door in range(4)
+        if not room.exit[door]
+    )
+    ch.in_room.get(ch)
+    room.put(ch)
+    watcher = players("Asbrushwatch")
+    watcher.in_room.get(watcher)
+    room.put(watcher)
+    said(watcher)
+    try:
+        assert run(ch, "clearbrush " + AS_DIRS[door]).startswith(
+            "You clear the brush away to the %s and step into the clearing.\n" % AS_DIRS[door]
         )
+        assert "Asbrusher rustles the trees to the %s, then disappears." % AS_DIRS[door] in said(watcher)
+        made = ch.in_room
+        assert made is not room and made.instance_id in instance.rooms and made.in_area is room.in_area
+        assert (made.vnum, made.name, made.sector_type, made.room_flags) == (
+            room.vnum + 10000, "A Clearing in the Wilderness", merc.SECT_FOREST, 0,
+        )
+        assert made.description == instance.room_templates[1299].description
+        back = merc.rev_dir[door]
+        assert room.exit[door].to_room == made.instance_id and made.exit[back].to_room == room.instance_id
+        assert room.exit[door].exit_info & ExitFlag(1 << 13) and made.exit[back].exit_info & ExitFlag(1 << 13)
+        assert [paf.duration for paf in ch.affected if paf.type == "clear brush"] == [51 // 12]
+        assert [paf.duration for paf in room.affected + made.affected if paf.type == "clear brush"] == [-1, -1]
+        run(ch, AS_DIRS[back])
+        assert ch.in_room is room
+        run(ch, AS_DIRS[door])
+        assert ch.in_room is made
+        assert run(ch, "clearbrush north") == "You don't have the energy to clear more brush right now.\n"
+        ch.affect_strip("clear brush")
+        assert run(ch, "clearbrush north") == "The brush here is too thin to clear.\n"
+    finally:
+        made = instance.rooms.get(room.exit[door].to_room) if room.exit[door] else None
+        room.exit[door] = None
+        if made is not None:
+            for number in made.people[:]:
+                one = instance.characters[number]
+                made.get(one)
+                room.put(one)
+            made.instance_destructor()
