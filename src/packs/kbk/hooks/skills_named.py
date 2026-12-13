@@ -1,8 +1,10 @@
 """Tell the load report which of KBK's skills and spells have no code here.
 
 A spell of KBK's skill_table.json whose code is not written has the function
-"NULL" (tools/convert_tables.py): it is not cast. A skill counts as written
-when stock's code knows its name, or a command has it."""
+"NULL" (tools/convert_tables.py): it is not cast. A skill with no spell and no
+command is read by name where it works (get_skill, check_improve, an affect);
+tests/in_game/test_tables.py checks that the pack's code names each one, or
+that KBK's own C never reads it either. The boot does not guess at those."""
 
 from __future__ import annotations
 
@@ -10,7 +12,7 @@ import json
 import os
 from typing import cast
 
-from rom24 import api, const, interp
+from rom24 import api, const
 
 _PACK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -27,10 +29,8 @@ def unwritten() -> list[str]:
         skill = const.skill_table.get(name)
         if skill is None or name == "reserved":
             continue
-        if skill.spell_fun is const.SPELL_FUN_NULL:
+        if skill.spell_fun is const.SPELL_FUN_NULL and kbk["function"] != "NULL":
             found.append("spell %r: KBK's %s is not written yet" % (name, kbk["function"]))
-        elif skill.spell_fun is None and not kbk["stock"] and name not in interp.cmd_table:
-            found.append("skill %r: no code uses it yet" % name)
     return found
 
 

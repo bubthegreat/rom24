@@ -5,7 +5,7 @@ import os
 import pytest
 from helpers import run
 
-from rom24 import const, hooks, loading, merc
+from rom24 import const, hooks, interp, loading, merc
 
 KBK_CLASSES = [
     "warrior", "thief", "zealot", "paladin", "anti-paladin", "ranger", "druid", "channeler", "assassin", "necromancer",
@@ -90,7 +90,12 @@ def _kbk_skills():
 def test_a_spell_with_no_code_loads_and_is_told(players, said, monkeypatch):
     # A spell of KBK's that no part has written yet: the first in the table,
     # or, when every one is written, the first that is, made unwritten here.
-    unwritten = [name for name, row in const.skill_table.items() if row.spell_fun is const.SPELL_FUN_NULL and row.slot]
+    kbk = _kbk_skills()
+    unwritten = [
+        name
+        for name, row in const.skill_table.items()
+        if row.spell_fun is const.SPELL_FUN_NULL and row.slot and kbk.get(name, {}).get("function") not in (None, "NULL")
+    ]
     name = unwritten[0] if unwritten else next(n for n, r in const.skill_table.items() if r.slot and n in _kbk_skills())
     if not unwritten:
         monkeypatch.setitem(const.skill_table, name, const.skill_table[name].model_copy(update={"spell_fun": const.SPELL_FUN_NULL}))
@@ -100,7 +105,7 @@ def test_a_spell_with_no_code_loads_and_is_told(players, said, monkeypatch):
     hooks.boot_finished(4000, 5, 1.0)
     told = loading.report.missing["kbk skills"]
     assert "spell %r: KBK's %s is not written yet" % (name, _kbk_skills()[name]["function"]) in told
-    assert "skill 'mutilated left hand': no code uses it yet" in told  # embalm has its command now (cmds_world_obj3.py)
+    assert not any("no code uses it" in line for line in told)
     assert not any("'backstab'" in line or "'fireball'" in line or "'reserved'" in line for line in told)
 
 
@@ -159,3 +164,53 @@ def test_the_lich_and_the_necromancer(booted_world):
     necromancer = const.guild_table["necromancer"]
     assert (necromancer.align, necromancer.xpadd, necromancer.attr_prime) == ("e", 100, merc.STAT_INT)
     assert {"animate dead", "vampiric touch", "chill touch"} <= set(const.group_table["class basics"].spells)
+
+
+# KBK's skills that KBK's own C never reads: no command, no spell, and no
+# gsn_ use outside const.c and db.c (check_block, do_iron_resolve and
+# do_quiet_movement exist but nothing calls them). They are table rows only.
+KBK_NEVER_USED = {
+    "mutilated left hand", "mutilated right hand", "mutilated left arm", "mutilated right arm",
+    "mutilated left leg", "mutilated right leg", "icy wind", "mind sear", "counter",
+    "quiet movement", "iron resolve", "tactics", "strange form", "bite", "block", "deathblow",
+    "unarmed offense", "bear call", "prevent", "dark blessing", "rage of Dioxide",
+    "body of steel", "body of clay", "body of wood", "body of iron", "artic fury",
+    "body reconstruction", "integrate style", "savants armor", "mystic affinity",
+}
+
+
+def _pack_source() -> str:
+    pack = os.path.join(os.path.dirname(__file__), "..", "..")
+    text = []
+    for root, dirs, files in os.walk(pack):
+        dirs[:] = [d for d in dirs if d not in ("tests", "__pycache__")]
+        text.extend(open(os.path.join(root, f), encoding="utf-8").read() for f in files if f.endswith(".py"))
+    return "\n".join(text)
+
+
+def test_every_passive_skill_is_used_by_pack_code():
+    """A KBK skill with no spell, no command and no stock code is read by name
+    in the pack's code (get_skill, check_improve, an affect), unless KBK's own
+    C never reads it either."""
+    source = _pack_source()
+    passive = [
+        name
+        for name, kbk in _kbk_skills().items()
+        if name in const.skill_table
+        and name != "reserved"
+        and const.skill_table[name].spell_fun is None
+        and not kbk["stock"]
+        and name not in interp.cmd_table
+    ]
+    unused = sorted(n for n in passive if '"%s"' % n not in source and "'%s'" % n not in source)
+    assert unused == sorted(KBK_NEVER_USED & set(passive))
+
+
+def test_a_row_whose_kbk_function_is_null_is_not_told():
+    """KBK rows such as 'icelance wound' have no function in KBK's C either
+    (const.c: NULL): they name an affect. The load report does not call them
+    unwritten."""
+    from rom24 import api
+
+    told = api.pack_module("kbk/hooks/skills_named.py").unwritten()
+    assert not any("KBK's NULL" in line for line in told)
