@@ -345,13 +345,18 @@ class Bot:
     def target(self) -> str:
         return self.pick(self.things, "self")
 
-    def foe(self) -> str:
-        """A word of one thing in the room, most often not another bot."""
+    def foes(self) -> list[str]:
+        """The words of one thing in the room (most often not another bot),
+        in a random order: one of them is likely its name."""
         lines = self.room_lines
         if self.rng.random() < 0.9:
             lines = [line for line in lines if not any(other in line for other in self.others)]
-        words = self._words([self.rng.choice(lines)]) if lines else []
-        return self.pick(words, "monster")
+        words = list(dict.fromkeys(self._words([self.rng.choice(lines)]))) if lines else []
+        self.rng.shuffle(words)
+        return words or ["monster"]
+
+    def foe(self) -> str:
+        return self.foes()[0]
 
     def act(self) -> None:
         rng = self.rng
@@ -369,7 +374,9 @@ class Bot:
         elif what == "look":
             self.cmd(rng.choice(["look", "look", "exits", "look " + self.target()]))
         elif what == "kill":
-            self.cmd("%s %s" % (rng.choice(["kill", "kill", "hit"]), self.foe()))
+            for word in self.foes()[:4]:  # till one is a name of it
+                if "They aren't here." not in self.cmd("kill " + word):
+                    break
         elif what == "flee":
             self.cmd("flee")
         elif what == "cast":
