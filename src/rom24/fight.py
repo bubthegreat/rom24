@@ -828,6 +828,7 @@ def slain(ch: Living, victim: Living) -> None:
     if victim.in_room is None:
         return  # a handler took it out of the game
     raw_kill(victim)
+    hooks.character_dead(victim, ch)
     # dump the flags */
     if ch != victim and not ch.is_npc() and not ch.is_same_clan(victim):
         if victim.act & PlrFlag.KILLER:
@@ -1355,7 +1356,8 @@ def raw_kill(victim: Living) -> None:
         return
     victim.extract(False)
     for af in victim.affected[:]:
-        victim.affect_remove(af)
+        if not hooks.kept_at_death(victim, af):
+            victim.affect_remove(af)
     # Stock: victim->affected_by = race_table[victim->race].aff - a straight
     # assignment, not an OR. Any affect bit outside the race's base set must
     # be cleared at death, not kept alongside it.

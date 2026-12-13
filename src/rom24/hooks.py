@@ -35,6 +35,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from rom24.const import Guild, PcRace
+    from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
@@ -132,6 +133,13 @@ def character_died(victim: Living, killer: Living) -> None:
     """A kill, or an immortal's slay. After the killer's experience and the
     victim's loss, before the corpse: the victim is still in its room with all
     that it wears."""
+
+
+@_point(None)
+def character_dead(victim: Living, killer: Living) -> None:
+    """After a death and its corpse. A mob is out of the game; a player is
+    where the engine puts the dead, resting, with only the affects that
+    kept_at_death keeps."""
 
 
 @_point(None)
@@ -378,6 +386,13 @@ def prompt_code(ch: Living, code: str) -> str:
 @_point(bool, "first")
 def death_stopped(victim: Living, killer: Living) -> bool:
     """One is about to die. True: it does not; the handler sees to the rest."""
+    return False
+
+
+@_point(bool, "first")
+def kept_at_death(victim: Living, paf: AFFECT_DATA) -> bool:
+    """A dying player keeps this affect. Stock fight.c raw_kill: it keeps
+    none."""
     return False
 
 
