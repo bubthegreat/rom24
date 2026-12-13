@@ -24,6 +24,7 @@ def knows(skill):
 
 
 def move_to(ch, room):
+    ch.packs["kbk"].newbie = False  # a newbie may not go where one explores (KBK act_move.c 242)
     ch.in_room.get(ch)
     room.put(ch)
 

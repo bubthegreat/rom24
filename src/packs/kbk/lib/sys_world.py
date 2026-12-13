@@ -1,0 +1,691 @@
+"""KBK's internal rules of the world that its commands and its engine share
+(KBK act_move.c move_char and the triggers it fires, act_comm.c
+die_follower and is_same_group, comm.c reverse_txt). hooks/sys_world.py
+hands the engine's decisions to these. Shared code of the pack (README,
+"Shared code"): it registers nothing and keeps no state.
+
+    sys_world = api.pack_module("kbk/lib/sys_world.py")
+    sys_world.move_char(ch, merc.DIR_NORTH, False)
+
+Each roll is game_utils' (number_bits, number_percent, number_range), called
+where KBK's C calls it, so the draws come in KBK's order.
+
+What KBK's move_char does that this does not:
+
+- Track marks (pcdata->track_dir) are not kept: nobody here reads them yet
+  (the tracking of update.c is another part's).
+- KBK's short ghost (char_data ghost, cleared by a room that counts for
+  exploration) is not here; the pack's ghosts are permanent (hooks/ghosts.py).
+- A centurion's toll: the empire is not here, so nobody has paid one
+  (empire_pay stays 0), and an anathema meets a wall.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import TYPE_CHECKING, Any, cast
+
+from rom24 import api, db, fight, game_utils, handler_game, instance, merc, object_creator, prog_triggers, state_checks
+from rom24.flags import ActFlag, AffectFlag, ExitFlag, OffFlag, RoomFlag
+
+logger = logging.getLogger(__name__)
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_room import Room
+    from rom24.living import Living
+
+# KBK merc.h 1854-1867: the sectors past stock's.
+SECT_ROAD = 11
+SECT_UNDERWATER = 12
+SECT_MAX = 13
+# KBK act_move.c 44-46: movement_loss[SECT_MAX], its last two left 0 by C.
+MOVEMENT_LOSS = (1, 2, 2, 3, 4, 6, 4, 1, 6, 10, 6, 0, 0)
+ANGEL = merc.MAX_LEVEL - 7  # KBK merc.h 227
+MOB_VNUM_ENFORCER = 4524  # KBK merc.h 864
+MOB_VNUM_CENTURION = 8102  # KBK merc.h, morecabal.c is_centurion
+MOB_VNUM_HYDRA = 13724  # KBK merc.h 879
+MOB_VNUM_BONES = 13725  # KBK merc.h 880
+MOB_VNUM_PIRANHA = 27501  # KBK act_move.c 3492
+BONE_ROOMS = (13868, 13869, 13871, 13872, 13884, 13873)  # KBK act_move.c 3023
+HYDRA_ROOM = 13874  # KBK act_move.c 3116
+EMPIRE_ANATH, EMPIRE_BLOOD = -1, 2  # KBK merc.h 758, 761
+PROTECTED_CITIES = ("midgaard.are", "newthalos.are", "tarvalon.are", "arkham.are")  # KBK tracerah.c is_protected_city
+CAMOUFLAGE_SECTORS = (merc.SECT_FOREST, merc.SECT_MOUNTAIN, merc.SECT_HILLS, merc.SECT_FIELD, merc.SECT_DESERT)
+OPEN_SECTORS = (merc.SECT_CITY, SECT_ROAD, merc.SECT_INSIDE)  # one may stay hidden moving into these
+
+
+def _state() -> Any:  # noqa: ANN401 the module lib/state.py
+    return api.pack_module("kbk/lib/state.py")
+
+
+def _people(room: Room | None) -> list[Living]:
+    """KBK ``room->people``: the newest arrival first; one taken out of the
+    game by an earlier step is left out."""
+    return [instance.characters[i] for i in list(room.people) if i in instance.characters] if room else []
+
+
+def _room(ch: Living) -> Room:
+    return cast("Room", ch.in_room)  # Room: KBK reads ch->in_room here, as one who moves is somewhere
+
+
+def is_newbie(ch: Living) -> bool:
+    """KBK act_info.c isNewbie 4442-4451."""
+    return not ch.is_npc() and bool(_state().char(ch).newbie)
+
+
+def is_same_cabal(ch: Living, victim: Living) -> bool:
+    """KBK handler.c is_same_cabal 393-399: no cabal (an independent one) is
+    no shared cabal."""
+    state = _state()
+    cabal = cast("str", state.char(ch).cabal)
+    return bool(cabal) and cabal == cast("str", state.char(victim).cabal)
+
+
+def _room_affect(room: Room, name: str) -> dict[str, str | int] | None:
+    """KBK room_affect_find: the newest affect of that name on the room."""
+    helpers = api.pack_module("kbk/lib/classes_helpers.py")
+    return next((raf for raf in helpers.room_affects(room) if raf["name"] == name), None)
+
+
+def _strip_room(room: Room, name: str) -> None:
+    """KBK handler.c affect_strip_room: every affect of that name leaves."""
+    helpers = api.pack_module("kbk/lib/classes_helpers.py")
+    room.packs["kbk"].affects = [raf for raf in helpers.room_affects(room) if raf["name"] != name]
+
+
+def _imm_in_room(fmt: str, ch: Living, arg2: str | None) -> None:
+    """KBK comm.c act_new TO_IMMINROOM 56-57: to each immortal in the room
+    but ``ch`` who sees ``ch``."""
+    for to in _people(ch.in_room):
+        if to is not ch and state_checks.IS_IMMORTAL(to) and to.can_see(ch):
+            handler_game.act(fmt.replace("$T", arg2 or ""), ch, None, to, merc.TO_VICT)
+
+
+# --- the un_ functions of act_move.c that no other part has -------------------------------------
+
+
+def un_forest_blend(ch: Living) -> None:
+    """KBK act_move.c un_forest_blend 3384-3392."""
+    if not ch.is_affected("forest blending"):
+        return
+    handler_game.act("$n steps into the open from the surrounding forest.", ch, None, None, merc.TO_ROOM)
+    handler_game.act("You step into the open from the surrounding forest.", ch, None, None, merc.TO_CHAR)
+    ch.affect_strip("forest blending")
+
+
+def un_blackjack(ch: Living) -> None:
+    """KBK act_move.c un_blackjack 2300-2305. KBK's C never calls it."""
+    if ch.is_affected("blackjack"):
+        ch.affect_strip("blackjack")
+
+
+def un_garrotte(ch: Living) -> None:
+    """KBK act_move.c un_garrotte 2307-2312. KBK's C never calls it."""
+    if ch.is_affected("garrotte"):
+        ch.affect_strip("garrotte")
+
+
+# --- move_char --------------------------------------------------------------------------------
+
+
+def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR0911, PLR0912, PLR0915 KBK's one long function, in its order
+    """KBK act_move.c move_char 61-578."""
+    state = _state()
+    fight_lib = api.pack_module("kbk/lib/fight.py")
+    magic_b = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    if door < 0 or door > 5:
+        logger.error("BUG: Do_move: bad door %d.", door)
+        return
+    if ch.in_room is None:
+        return
+    if ch.is_npc() and state.mob_vnum(ch) == MOB_VNUM_CENTURION:  # morecabal.c is_centurion
+        return
+    if not ch.is_npc():
+        if ch.is_affected("chameleon"):
+            ch.affect_strip("chameleon")
+        if ch.is_affected("confuse") and game_utils.number_percent() > 60:
+            handler_game.act("You feel very confused.", ch, None, None, merc.TO_CHAR)
+            handler_game.act("$n looks confused.", ch, None, None, merc.TO_ROOM)
+            door = game_utils.number_range(0, 5)
+    in_room = _room(ch)
+    pexit = in_room.exit[door]
+    if pexit is None or not pexit.to_room or not ch.can_see_room(pexit.to_room):
+        ch.send("Alas, you cannot go that way.\n")
+        return
+    to_room = instance.rooms[pexit.to_room]
+    if _hurricane(ch, to_room, 2) or _hurricane(ch, in_room, 1):
+        return
+    if ch.is_npc() and state.mob_vnum(ch) == MOB_VNUM_ENFORCER and _area_file(to_room) not in PROTECTED_CITIES:
+        return
+    _water(ch, in_room, to_room)
+    if _randomized(in_room):
+        for _try in range(1000):
+            d0 = game_utils.number_range(0, 5)
+            other = in_room.exit[d0]
+            if other is None or not other.to_room or not ch.can_see_room(other.to_room):
+                continue
+            door, pexit, to_room = d0, other, instance.rooms[other.to_room]
+            break
+    if _centurions_block(ch, door):
+        return
+    if (
+        pexit.exit_info & ExitFlag.CLOSED
+        and (not ch.is_affected(AffectFlag.PASS_DOOR) or pexit.exit_info & ExitFlag.NOPASS)
+        and not state_checks.IS_TRUSTED(ch, ANGEL)
+    ):
+        handler_game.act("You can't go that way.", ch, None, pexit.keyword, merc.TO_CHAR)
+        return
+    master = instance.characters.get(ch.master) if ch.master else None
+    if ch.is_affected(AffectFlag.CHARM) and master is not None and in_room is master.in_room:
+        ch.send("What?  And leave your beloved master?\n")
+        return
+    if not ch.is_room_owner(to_room) and to_room.is_private():
+        ch.send("That room is private right now.\n")
+        return
+    if not ch.is_npc() and is_newbie(ch) and magic_b.is_explore(to_room):
+        ch.send("You are too young to go there.\n")
+        return
+    if not ch.is_npc() and not _pays_the_way(ch, door, in_room, to_room, state, fight_lib):
+        return
+    if ch.is_affected("forest blending"):
+        un_forest_blend(ch)
+    if ch.is_affected("dragsnare"):
+        ch.affect_strip("dragsnare")
+    creeps = ch.is_affected("creep")
+    if ch.is_affected(state.flag(AffectFlag, "camouflage")) and not creeps:
+        magic_b.un_camouflage(ch)
+    magic_b.un_earthfade(ch)
+    if ch.is_affected(AffectFlag.HIDE) and to_room.sector_type not in OPEN_SECTORS and not creeps:
+        magic_b.un_hide(ch)
+    dir_name = merc.dir_name[door]
+    seen = ch.invis_level < merc.LEVEL_HERO and not creeps and not ch.is_affected(AffectFlag.SNEAK) and state.skill(ch, "shadowstep") <= 90
+    if seen:
+        magic_b.un_hide(ch)
+        handler_game.act(_leaving(ch, in_room, to_room), ch, None, dir_name, merc.TO_ROOM)
+    else:
+        _imm_in_room("IMM: $n sneaks $T.", ch, dir_name)
+    if to_room.sector_type not in CAMOUFLAGE_SECTORS:
+        magic_b.un_camouflage(ch)
+    if not ch.is_npc():
+        state.char(ch).empire_prev = in_room.vnum
+    in_room.get(ch)
+    to_room.put(ch)
+    prog_triggers.fire_entry(to_room, ch)  # KBK handler.c char_to_room 2009: the room's entry prog
+    arrives = not ch.is_affected(AffectFlag.SNEAK) and ch.invis_level < merc.LEVEL_HERO and not creeps
+    if arrives and state.skill(ch, "shadowstep") <= 90:
+        handler_game.act(_arriving(ch, in_room, to_room, dir_name), ch, None, dir_name, merc.TO_ROOM)
+    else:
+        _imm_in_room("IMM: $n sneaks in.", ch, None)
+    ch.do_look("auto")
+    snared = _snare(ch, to_room, state)
+    if _dragsnare(ch, in_room, to_room):
+        return
+    _greet(ch, to_room)
+    if in_room is to_room:  # no circular follows
+        return
+    _followers(ch, in_room, door)
+    if snared and _room_affect(to_room, "snare") is not None:
+        _strip_room(to_room, "snare")
+    murder_entry_trigger(ch)
+    piranha_check(ch)
+    _alarms(ch)
+    if not ch.is_npc():
+        move_prog_bones(ch)
+        move_prog_hydra(ch)
+    if ch.is_affected("parting blow"):
+        ch.affect_strip("parting blow")
+    if ch.is_affected("blackjack"):
+        ch.affect_strip("blackjack")
+
+
+def _area_file(room: Room) -> str:
+    return room.in_area.file_name if room.in_area else ""
+
+
+def _randomized(room: Room) -> bool:
+    """KBK IS_ROOM_AFFECTED(room, AFF_ROOM_RANDOMIZER): only the randomizer's
+    affect on a room sets that bit (extra.c 321)."""
+    return _room_affect(room, "randomizer") is not None
+
+
+def _hurricane(ch: Living, room: Room, times: int) -> bool:
+    """KBK act_move.c 107-135: a hurricane in the room one goes to (``times``
+    2) or leaves (1) knocks one down. True: it did."""
+    raf = _room_affect(room, "hurricane")
+    if raf is None or ch.is_immortal():
+        return False
+    fight_lib = api.pack_module("kbk/lib/fight.py")
+    handler_game.act("A billowing wind knocks you down, preventing you from heading that way!", ch, None, None, merc.TO_CHAR)
+    handler_game.act("A billowing wind knocks $n down!", ch, None, None, merc.TO_ROOM)
+    owner = _state().by_name(str(raf["owner_name"]))
+    dam = cast("int", raf["level"]) * times + game_utils.number_range(1, 5)
+    fight_lib.damage_newer(
+        owner or ch, ch, dam, merc.TYPE_UNDEFINED, DAM_WIND, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
+        fight_lib.HIT_NOMULT, "fall", fight_lib.PLURAL, fight_lib.DAM_POSSESSIVE, None, False,
+    )
+    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
+    return True
+
+
+DAM_WIND = 22  # KBK merc.h 983
+
+
+def _water(ch: Living, in_room: Room, to_room: Room) -> None:
+    """KBK act_move.c 140-160: one who dives under water holds its breath
+    (an unseen "drowning"), and gasps when it comes up."""
+    state = _state()
+    if (
+        in_room.sector_type != SECT_UNDERWATER
+        and to_room.sector_type == SECT_UNDERWATER
+        and not ch.is_affected("water breathing")
+        and not ch.is_affected("drowning")
+        and not ch.is_immortal()
+    ):
+        ch.send("You take a deep breath and plunge below the water's surface.\n")
+        handler_game.act("$n takes a deep breath and plunges below the water's surface.", ch, None, None, merc.TO_ROOM)
+        af = handler_game.AFFECT_DATA()
+        af.where, af.type, af.level, af.duration = merc.TO_AFFECTS, "drowning", 1, -1
+        state.affect(af).aftype = state.AFT_INVIS
+        ch.affect_add(af)
+    if (
+        in_room.sector_type == SECT_UNDERWATER
+        and to_room.sector_type != SECT_UNDERWATER
+        and ch.is_affected("drowning")
+        and not ch.is_affected("water breathing")
+    ):
+        ch.send("You gasp for air as you surface.\n")
+        ch.affect_strip("drowning")
+
+
+def _centurions_block(ch: Living, door: int) -> bool:
+    """KBK act_move.c 178-222: each Imperial Centurion in the room asks a
+    player for the toll (morecabal.c pay_howmuch: 20 a level). True: the
+    way is blocked."""
+    state = _state()
+    count = sum(1 for one in _people(ch.in_room) if one.is_npc() and state.mob_vnum(one) == MOB_VNUM_CENTURION)
+    if not count or ch.is_immortal() or is_newbie(ch) or ch.is_npc():
+        return False
+    held = state.char(ch)
+    for _centurion in range(count):
+        if held.empire == EMPIRE_ANATH:
+            handler_game.act("An Imperial Centurion is infuriated and blocks your path!", ch, None, None, merc.TO_CHAR)
+            handler_game.act("An Imperial Centurion is infuriated and blocks $n's path!", ch, None, None, merc.TO_ROOM)
+            return True
+        if held.empire >= EMPIRE_BLOOD or held.empire_pay >= ch.level * 20:
+            handler_game.act("An Imperial Centurion steps aside and allows you to pass.", ch, None, None, merc.TO_CHAR)
+            handler_game.act("An Imperial Centurion steps aside and allows $n to pass.", ch, None, None, merc.TO_ROOM)
+            break
+        if held.empire_prev:
+            way = _room(ch).exit[door]
+            if way is not None and way.to_room and instance.rooms[way.to_room].vnum == held.empire_prev:
+                handler_game.act("You turn away from the Centurion and return the way you came.", ch, None, None, merc.TO_CHAR)
+                handler_game.act("$n turns away from the Centurion and returns the way $e came.", ch, None, None, merc.TO_ROOM)
+                break
+            handler_game.act("An Imperial Centurion blocks the way.", ch, None, None, merc.TO_CHAR)
+            return True
+    held.empire_pay = 0
+    return False
+
+
+def _pays_the_way(ch: Living, door: int, in_room: Room, to_room: Room, state: Any, fight_lib: Any) -> bool:  # noqa: ANN401 the modules lib/state.py and lib/fight.py
+    """KBK act_move.c 252-322: a player's flight, boat, move progs, and the
+    cost in moves and in waiting. False: the player stays."""
+    if in_room.sector_type == merc.SECT_AIR or to_room.sector_type == merc.SECT_AIR:
+        if not ch.is_affected(AffectFlag.FLYING) and not ch.is_immortal():
+            ch.send("You can't fly.\n")
+            return False
+    if (in_room.sector_type == merc.SECT_WATER_NOSWIM or to_room.sector_type == merc.SECT_WATER_NOSWIM) and not (
+        ch.is_affected(AffectFlag.FLYING) or ch.is_affected(state.flag(AffectFlag, "waterbreathing"))
+    ):
+        boat = ch.is_immortal() or any(instance.items[i].item_type == merc.ITEM_BOAT for i in ch.inventory if i in instance.items)
+        if not boat:
+            ch.send("You need a boat to go there.\n")
+            return False
+    if prog_triggers.move_stopped(ch, in_room, door):
+        return False
+    move = MOVEMENT_LOSS[min(SECT_MAX - 1, max(0, in_room.sector_type))] + MOVEMENT_LOSS[min(SECT_MAX - 1, max(0, to_room.sector_type))]
+    pathfinding = state.skill(ch, "pathfinding")
+    if pathfinding > 0 and fight_lib.in_wilderness(ch) and not state.cabal_down(ch, "rager", False):
+        move *= game_utils.c_div(100 - pathfinding, 100)
+        state.improve(ch, "pathfinding", True, 1)
+    move = game_utils.c_div(move, 2)
+    if ch.is_affected(AffectFlag.FLYING) or ch.is_affected(AffectFlag.HASTE):
+        move = int(move * 0.75)
+    if ch.is_affected(AffectFlag.SLOW):
+        move *= 2
+    if ch.is_affected("hobble"):
+        move *= 10
+    if ch.is_affected("bloody shackles"):
+        move *= 8
+    if ch.move < move:
+        ch.send("You are too exhausted.\n")
+        return False
+    wait = 1
+    if pathfinding > 0 and fight_lib.in_wilderness(ch) and not state.cabal_down(ch, "sylvan", False):
+        wait = game_utils.c_div(100 - pathfinding, 100)
+        state.improve(ch, "pathfinding", True, 1)
+    if ch.is_affected("hobble"):
+        wait = 3
+    state_checks.WAIT_STATE(ch, wait)
+    ch.move -= move
+    return True
+
+
+def _leaving(ch: Living, in_room: Room, to_room: Room) -> str:
+    """KBK act_move.c 357-371: how the room sees one go."""
+    if ch.is_affected("door bash"):
+        return "$n goes crashing through the door $T."
+    if ch.is_affected(AffectFlag.FLYING) and _room(ch).sector_type != SECT_UNDERWATER:
+        return "$n flies $T."
+    under_from, under_to = in_room.sector_type == SECT_UNDERWATER, to_room.sector_type == SECT_UNDERWATER
+    if not under_from and under_to:
+        return "$n plunges into the water $Tward."
+    if under_from and not under_to:
+        return "$n disappears $Tward, beyond the water's surface."
+    if under_from and under_to:
+        return "$n swims $T."
+    return "$n leaves $T."
+
+
+def _arriving(ch: Living, in_room: Room, to_room: Room, dir_name: str) -> str:
+    """KBK act_move.c 395-409: how the room sees one come."""
+    if ch.is_affected("door bash"):
+        return "The $T door bursts open and $n comes crashing in!"
+    if ch.is_affected(AffectFlag.FLYING) and _room(ch).sector_type != SECT_UNDERWATER:
+        return "$n flies into the room."
+    under_from, under_to = in_room.sector_type == SECT_UNDERWATER, to_room.sector_type == SECT_UNDERWATER
+    if not under_from and under_to:
+        return "$n plunges into the water from above the surface."
+    if under_from and not under_to:
+        return "$n emerges from below the water's surface."
+    if under_from and under_to:
+        return "$n swims in."
+    return "$n has arrived."
+
+
+def _snare(ch: Living, to_room: Room, state: Any) -> bool:  # noqa: ANN401 the module lib/state.py
+    """KBK act_move.c 418-448: a ranger's snare in the room holds a player
+    who is not of the ranger's group or cabal. True: it caught one."""
+    raf = _room_affect(to_room, "snare")
+    if raf is None or ch.is_npc():
+        return False
+    maker = state.by_name(str(raf["owner_name"]))
+    if (
+        maker is None
+        or maker is ch
+        or fight.is_safe(ch, maker)
+        or ch.is_same_group(maker)
+        or is_same_cabal(ch, maker)
+        or (ch.is_immortal() and not maker.is_immortal())
+    ):
+        return False
+    handler_game.act("A tangled mass of vines descends upon you, entangling you and rendering you immobile!", ch, None, None, merc.TO_CHAR)
+    handler_game.act("A tangled mass of vines descends upon $n, entangling $m and rendering $m immobile!", ch, None, None, merc.TO_ROOM)
+    af = handler_game.AFFECT_DATA()
+    af.where, af.type, af.level, af.duration = merc.TO_AFFECTS, "snare", ch.level, 1
+    af.location, af.modifier, af.bitvector = merc.APPLY_NONE, 0, 0
+    state.affect(af).aftype = state.AFT_SKILL
+    ch.affect_add(af)
+    maker.send("You hear a loud cracking noise as %s stumbles into your snares.\n" % ch.name)
+    return True
+
+
+def _dragsnare(ch: Living, in_room: Room, to_room: Room) -> bool:
+    """KBK act_move.c 450-473: a ranger's drag snare pulls a player who does
+    not fly to the ranger. True: it did, and the move ends there. KBK
+    strips the snare from the room ``ch`` left (``in_room``), as here."""
+    raf = _room_affect(to_room, "dragsnare")
+    if raf is None or ch.is_npc():
+        return False
+    owner = _state().by_name(str(raf["owner_name"]))
+    if owner is None or not owner.is_affected("dragsnare") or ch.is_affected(AffectFlag.FLYING) or owner.in_room is None:
+        return False
+    owner.send("You feel someone step into your snare and give it a sharp pull!\n")
+    ch.send("You feel a pull on your foot and suddenly you're somewhere else!\n")
+    to_room.get(ch)
+    there = cast("Room", owner.in_room)
+    there.put(ch)
+    prog_triggers.fire_entry(there, ch)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    _strip_room(in_room, "dragsnare")
+    owner.affect_strip("dragsnare")
+    handler_game.act("$N is dragged into the room on the end of your rope!", owner, None, ch, merc.TO_CHAR)
+    ch.do_look("auto")
+    return True
+
+
+def _greet(ch: Living, to_room: Room) -> None:
+    """KBK act_move.c 475-500: when a player is in the room (``ch`` counts),
+    each mob's greet prog, then the entry progs of what ``ch`` carries. KBK
+    has no object greet progs (iprog.c)."""
+    here = _people(to_room)
+    if not any(not one.is_npc() for one in here):
+        return
+    for fch in here:
+        if fch.is_npc() and fch.in_room is to_room:
+            prog_triggers.fire_greet(cast("Npc", fch), ch, to_room)  # Npc: is_npc() above
+    prog_triggers.fire_object_entry(ch, to_room)
+
+
+def _followers(ch: Living, in_room: Room, door: int) -> None:
+    """KBK act_move.c 505-531: who follows ``ch`` comes along, unless ``ch``
+    drives a mob before it."""
+    for fch in _people(in_room):
+        if fch.master != ch.instance_id:
+            continue
+        if fch.is_affected(AffectFlag.CHARM) and fch.position < merc.POS_STANDING:
+            fch.do_stand("")
+        if fch.position != merc.POS_STANDING or not fch.can_see_room(_room(ch).instance_id):
+            continue
+        if ch.is_affected("drive"):
+            continue
+        if _room(ch).room_flags & RoomFlag.LAW and fch.is_npc() and fch.act & ActFlag.AGGRESSIVE:
+            handler_game.act("You can't bring $N into the city.", ch, None, fch, merc.TO_CHAR)
+            handler_game.act("You aren't allowed in the city.", fch, None, None, merc.TO_CHAR)
+            continue
+        handler_game.act("You follow $N.", fch, None, ch, merc.TO_CHAR)
+        api.hooks.char_moves(fch, door, True)
+
+
+def _alarms(ch: Living) -> None:
+    """KBK act_move.c 553-565: the alarm a caster laid on this room tells it
+    who came, once. A mob sets none off."""
+    if ch.is_npc():
+        return
+    state, room = _state(), _room(ch)
+    for tch in reversed(list(instance.characters.values())):
+        held = state.char(tch)
+        if held.alarm and held.alarm == room.vnum:
+            tch.send("%s has entered %s.\n" % (state_checks.PERS(ch, tch), room.name))
+            held.alarm = 0
+
+
+# --- what a move sets off ---------------------------------------------------------------------
+
+
+def murder_entry_trigger(ch: Living) -> None:
+    """KBK act_move.c murder_entry_trigger 2755-2786: a mob with the
+    spam_murder flag falls on a player it sees, of no more than 5 levels
+    above its own."""
+    if ch.is_npc():
+        return
+    state = _state()
+    fight_lib = api.pack_module("kbk/lib/fight.py")
+    spam_murder = state.flag(OffFlag, "spam_murder")
+    for rch in _people(ch.in_room):
+        if not rch.is_npc() or not cast("Npc", rch).off_flags & spam_murder or rch.fighting is not None:
+            continue
+        if not rch.can_see(ch) or state.char(rch).last_fought or fight.is_safe(rch, ch):
+            continue
+        if rch.level < ch.level - 5:
+            continue
+        api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(ch, "Help! I'm being attacked by %s!" % rch.short_descr)
+        fight_lib.multi_hit(rch, ch, merc.TYPE_UNDEFINED)
+
+
+def piranha_check(ch: Living) -> None:
+    """KBK act_move.c EsiraenPiranhaCheck 3472-3505: one in ten steps on the
+    Esiraen River (rooms 27500-27515) brings a piranha, while there are no
+    more than 12."""
+    room = ch.in_room
+    if ch.is_npc() or room is None or is_newbie(ch) or ch.invis_level > 51:
+        return
+    area = room.in_area.name if room.in_area else ""
+    if area.lower() != "esiraen river" or game_utils.number_percent() > 10:
+        return
+    if room.vnum > 27515 or room.vnum < 27500:
+        return
+    template = instance.npc_templates.get(MOB_VNUM_PIRANHA)
+    if template is None or db.npc_count(MOB_VNUM_PIRANHA) > 12:
+        return
+    piranha = object_creator.create_mobile(template)
+    room.put(piranha)
+    handler_game.act("A vicious piranha appears out of nowhere and darts towards you!", ch, None, None, merc.TO_CHAR)
+    api.pack_module("kbk/lib/fight.py").multi_hit(piranha, ch, merc.TYPE_UNDEFINED)
+
+
+_BONE_WORDS = (
+    "",  # KBK's case 0 leaves the buffer as it was: nothing sensible is said
+    "Die, thou who invades out rest!",
+    "%s, you shall pay for your desecration of our bones!",
+    "Flesh...flesh for us at last...",
+    "I feel the warmth of life...give me your body so i may live!",
+    "I sense your warm blood...let me feed...",
+)
+
+
+def _one_of_the_group(ch: Living) -> Living:
+    """KBK act_move.c 3054-3060: the first of ``ch``'s group in the room
+    that wins number_bits(2) == 0; else ``ch``."""
+    for vch in _people(ch.in_room):
+        if vch.is_same_group(ch) and game_utils.number_bits(2) == 0:
+            return vch
+    return ch
+
+
+def move_prog_bones(ch: Living) -> None:
+    """KBK act_move.c move_prog_bones 3011-3106: in the boneyard (6 rooms),
+    one step in five raises one to four skeletons."""
+    room = _room(ch)
+    if room.vnum not in BONE_ROOMS or game_utils.number_percent() > 20:
+        return
+    template = instance.npc_templates.get(MOB_VNUM_BONES)
+    if template is None:
+        return
+    fight_lib = api.pack_module("kbk/lib/fight.py")
+    bone1 = object_creator.create_mobile(template)
+    handler_game.act("The bones around you suddenly stir and rise up!", ch, None, None, merc.TO_CHAR)
+    handler_game.act("The bones around you suddenly stir and rise up!", ch, None, None, merc.TO_ROOM)
+    words = _BONE_WORDS[game_utils.number_range(0, 5)]
+    words = words % ch.name if "%s" in words else words
+    targets = [_one_of_the_group(ch) for _vch in range(3)]
+    num = game_utils.number_range(1, 4)
+    room.put(bone1)
+    if words:
+        bone1.do_say(words)
+    fight_lib.multi_hit(bone1, ch, merc.TYPE_UNDEFINED)
+    for n, victim in enumerate(targets, start=2):
+        if num < n:
+            break
+        bone = object_creator.create_mobile(template)
+        room.put(bone)
+        handler_game.act("$n rises up and attacks!", bone, None, None, merc.TO_ROOM)
+        fight_lib.multi_hit(bone, victim, merc.TYPE_UNDEFINED)
+
+
+def move_prog_hydra(ch: Living) -> None:
+    """KBK act_move.c move_prog_hydra 3108-3148: a player in the wrecks
+    (room 13874) wakes the hydra, if none is in the game."""
+    if ch.is_npc() or _room(ch).vnum != HYDRA_ROOM:
+        return
+    if db.npc_count(MOB_VNUM_HYDRA):
+        return
+    template = instance.npc_templates.get(MOB_VNUM_HYDRA)
+    if template is None:
+        return
+    hydra = object_creator.create_mobile(template)
+    _room(ch).put(hydra)
+    handler_game.act("The broken wood of the ships explodes as $n rises up in fury!", hydra, None, None, merc.TO_ROOM)
+    vch = _one_of_the_group(ch)
+    api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(vch, "Help! %s is attacking me!" % state_checks.PERS(hydra, vch))
+    api.pack_module("kbk/lib/fight.py").multi_hit(hydra, vch, merc.TYPE_UNDEFINED)
+
+
+# --- the group --------------------------------------------------------------------------------
+
+
+def is_same_group(ach: Living, bch: Living) -> bool:
+    """KBK act_comm.c is_same_group 2448-2469: a mob that follows one who
+    has a leader counts in that leader's group (a charmie of a grouped
+    player)."""
+    return _head(ach) is _head(bch)
+
+
+def _head(ch: Living) -> Living:
+    if ch.leader is None:
+        return ch
+    leader = instance.characters.get(ch.leader, ch)
+    if ch.is_npc() and leader.leader is not None:
+        return instance.characters.get(leader.leader, leader)
+    return leader
+
+
+def master_gone(fch: Living, master: Living) -> bool | None:
+    """KBK act_comm.c die_follower 2060-2095: a charmed or animated mob of
+    ``master`` fades away. None: stock's rule for any other."""
+    if not (fch.is_npc() and (fch.is_affected("animate dead") or fch.is_affected(AffectFlag.CHARM))):
+        return None
+    if fch.master == master.instance_id:
+        fch.affected_by &= ~AffectFlag.CHARM
+        fch.affect_strip("animate dead")
+        handler_game.act("$n slowly fades away.", fch, None, None, merc.TO_ROOM)
+        fch.extract(True)
+    return True
+
+
+# --- the looking glass ------------------------------------------------------------------------
+
+
+def reverse_txt(text: str) -> str:
+    """KBK comm.c reverse_txt 3638-3680 and reverse_word 3682-3708: each word
+    spelled backward, its capitals kept in place. A word is letters and
+    digits, with a hyphen or an apostrophe between two of them; a colour
+    code ("{x") is no part of one."""
+    out: list[str] = []
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == "{" and i + 1 < n:
+            out.append(text[i : i + 2])
+            i += 2
+            continue
+        if not c.isalnum() or not c.isascii():
+            out.append(c)
+            i += 1
+            continue
+        start = i
+        while i < n and (
+            (text[i].isalnum() and text[i].isascii())
+            or (text[i] in "-'" and i + 1 < n and text[i + 1].isalnum() and text[i + 1].isascii())
+        ):
+            i += 1
+        # KBK swaps a word when the character after it ends it: a word that
+        # ends the text stays as it is.
+        out.append(_reverse_word(text[start:i]) if i < n else text[start:i])
+    return "".join(out)
+
+
+def _reverse_word(word: str) -> str:
+    """KBK comm.c reverse_word: two letters swap places; when one is a
+    capital and the other not, each changes case, so the capitals stay
+    where they were. (KBK's C also shifts a digit paired with a capital by
+    32, to a control character; a digit stays a digit here.)"""
+    chars = list(word)
+    last = len(chars) - 1
+    for i in range(len(chars) // 2):
+        left, right = chars[i], chars[last - i]
+        if left.isupper() != right.isupper():
+            left, right = left.swapcase(), right.swapcase()
+        chars[i], chars[last - i] = right, left
+    return "".join(chars)

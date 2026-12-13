@@ -249,8 +249,8 @@ def test_the_bank(players, said):
         ch.gold = 100
         run(ch, "deposit 90")
         assert said(ch) == "You deposit 90 gold.\nYour new balance is 90 gold.\n" and ch.gold == 10
-        run(ch, "deposit 900")  # the banker tells one so, but the engine's mobs take no tells (stock create_mobile)
-        assert said(ch) == "" and ch.gold == 10
+        run(ch, "deposit 900")  # KBK's mobs may tell (hooks/sys_world.py mobs_talk)
+        assert said(ch) == "The banker tells you 'Sorry, we don't offer loans.'\n" and ch.gold == 10
         run(ch, "withdraw 30")
         assert said(ch) == "You withdraw 30 gold.\nYou are charged a fee of 10 gold.\n"
         assert (ch.gold, kbk(ch).gold_bank) == (30, 60)
