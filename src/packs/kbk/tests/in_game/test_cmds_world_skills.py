@@ -1,6 +1,9 @@
 """KBK's skill commands and db/update commands (commands/cmds_world_skills.py,
 commands/cmds_world_db.py)."""
 
+import json
+import os
+
 import pytest
 from helpers import pin_range, run, spawn_mob
 
@@ -100,11 +103,22 @@ def test_an_immortal_calls_any_spell(players, monkeypatch):
     assert ch.is_affected("armor") and ch.mana < mana
 
 
+def _skill_kinds():
+    """Each KBK skill's ctype (kbk_skills.json, which the converter makes)."""
+    with open(os.path.join(os.path.dirname(__file__), "..", "..", "kbk_skills.json"), encoding="utf-8") as fp:
+        return {name: row["ctype"] for name, row in json.load(fp).items()}
+
+
 def test_a_power_with_no_code_yet_is_a_stub(players):
     ch = players("Skcalls", guild="channeler", level=60)
-    ch.learned = {"globe of darkness": 100}
-    assert const.skill_table["globe of darkness"].spell_fun is const.SPELL_FUN_NULL
-    assert run(ch, "call globe") == "That power does not work here yet.\n"
+    # A power of KBK's that no part has written yet: the first in the table.
+    name = next(
+        name
+        for name, kind in _skill_kinds().items()
+        if kind == "power" and name in const.skill_table and const.skill_table[name].spell_fun is const.SPELL_FUN_NULL
+    )
+    ch.learned = {name: 100}
+    assert run(ch, "call '%s'" % name) == "That power does not work here yet.\n"
 
 
 # --- plant explosive -------------------------------------------------------------------

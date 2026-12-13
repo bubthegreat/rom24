@@ -256,7 +256,7 @@ def test_the_c_reader(tool):
 
 def test_the_code_that_has_spells(tool):
     found = tool.registered_spells()
-    assert (found["fireball"], found["vampiric touch"]) == ("core", "kbk")
+    assert (found["cure light"], found["vampiric touch"], found["fireball"]) == ("core", "kbk", "kbk")  # KBK's fireball differs
     assert {"fireball", "backstab"} <= tool.stock_skills()
 
 

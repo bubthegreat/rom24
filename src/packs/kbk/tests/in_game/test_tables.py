@@ -1,4 +1,7 @@
 """KBK's races, classes, skills and groups in a running game (tools/convert_tables.py)."""
+import json
+import os
+
 import pytest
 from helpers import run
 
@@ -72,22 +75,27 @@ def test_a_skills_level_and_rating_for_a_class(booted_world, skill, guild, level
 
 
 def test_stock_spells_keep_cores_code_and_the_others_are_gone(booted_world):
-    assert const.SPELLS.source("fireball").startswith("core/spells/")
+    assert const.SPELLS.source("cure light").startswith("core/spells/")
+    assert const.SPELLS.source("fireball").startswith("kbk/spells/")  # KBK's own fireball
     assert const.SPELLS.source("animate dead").startswith("kbk/spells/")
     assert "farsight" not in const.skill_table and "nexus" not in const.skill_table  # KBK has no such spell
     assert list(const.skill_table)[:3] == ["reserved", "absorb", "acid blast"]  # KBK's order, for prefixes
 
 
+def _kbk_skills():
+    with open(os.path.join(os.path.dirname(__file__), "..", "..", "kbk_skills.json"), encoding="utf-8") as fp:
+        return json.load(fp)
+
+
 def test_a_spell_with_no_code_loads_and_is_told(players, said):
-    absorb = const.skill_table["absorb"]
-    assert absorb.spell_fun is const.SPELL_FUN_NULL and absorb.slot == 551 and absorb.min_mana == 100
-    assert absorb.msg_off == "The shimmering fields around you fades."
+    # A spell of KBK's that no part has written yet: the first in the table.
+    name = next(name for name, row in const.skill_table.items() if row.spell_fun is const.SPELL_FUN_NULL and row.slot)
     ch = players("Tablecast", guild="channeler", level=40)
-    ch.learned["absorb"] = 100
-    assert "You don't know any spells of that name." in run(ch, "cast absorb")
+    ch.learned[name] = 100
+    assert "You don't know any spells of that name." in run(ch, "cast '%s'" % name)
     hooks.boot_finished(4000, 5, 1.0)
     told = loading.report.missing["kbk skills"]
-    assert "spell 'absorb': KBK's spell_absorb is not written yet" in told
+    assert "spell %r: KBK's %s is not written yet" % (name, _kbk_skills()[name]["function"]) in told
     assert "skill 'mutilated left hand': no code uses it yet" in told  # embalm has its command now (cmds_world_obj3.py)
     assert not any("'backstab'" in line or "'fireball'" in line or "'reserved'" in line for line in told)
 
