@@ -66,8 +66,8 @@ def test_the_report_tells_what_is_not_written_yet(booted_world):
     missing = loading.report.missing
     assert any("'spec_obsidian_prince' (mobs 28011)" in line for line in missing["kbk/areas/obsidian"])
     progs = missing["kbk progs"]
-    assert "object 28025: KBK's fight_prog_sword_infinity is not written yet (fight)" in progs
-    assert "mob 28011: KBK's death_prog_obsidian_prince is not written yet (death)" in progs
+    assert "mob 8101: KBK's greet_prog_outer_guardian is not written yet (greet)" in progs
+    assert not any("28025" in line or "28011" in line for line in progs)
     assert not any("28025" in line and "sac_prog" in line for line in progs)
 
 
@@ -352,4 +352,5 @@ def test_infinity_hears_its_word(ch, infinity):
 def test_infinitys_progs_are_all_there(booted_world):
     assert {trigger for trigger, vnum in prog_triggers.PROGS.table if vnum == INFINITY} == {
         "object wear", "object remove", "object get", "object sacrifice", "object death", "object speech",
+        "object fight", "object pulse", "object entry",
     }
