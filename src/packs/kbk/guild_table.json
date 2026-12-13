@@ -370,6 +370,10 @@
                 20,
                 1
             ],
+            "psionic blast": [
+                20,
+                1
+            ],
             "animate object": [
                 53,
                 1
@@ -970,6 +974,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -1050,6 +1058,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -1098,12 +1110,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -1114,8 +1218,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -1126,16 +1334,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                53,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -1514,6 +1818,10 @@
                 20,
                 1
             ],
+            "psionic blast": [
+                20,
+                1
+            ],
             "animate object": [
                 53,
                 1
@@ -2114,6 +2422,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -2194,6 +2506,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -2242,12 +2558,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -2258,8 +2666,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -2270,16 +2782,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                53,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -2655,6 +3263,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -3258,6 +3870,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -3338,6 +3954,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -3386,12 +4006,104 @@
                 40,
                 1
             ],
+            "rot": [
+                40,
+                1
+            ],
+            "fatigue": [
+                26,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -3402,8 +4114,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -3414,16 +4230,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 33,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                53,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -3800,6 +4712,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -4403,6 +5319,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -4483,6 +5403,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -4531,12 +5455,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -4547,8 +5563,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                47,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                47,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -4559,16 +5679,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                48,
+                1
+            ],
+            "shield of redemption": [
+                48,
+                1
+            ],
+            "shield of justice": [
+                48,
+                1
+            ],
+            "shield of truth": [
+                48,
+                1
+            ],
+            "water breathing": [
+                53,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -4875,6 +6091,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -5478,6 +6698,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -5558,6 +6782,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                40,
+                1
+            ],
             "unholy bless": [
                 40,
                 1
@@ -5606,12 +6834,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -5622,8 +6942,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                45,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -5634,16 +7058,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                53,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -5952,6 +7472,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -6555,6 +8079,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -6635,6 +8163,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -6683,12 +8215,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -6699,8 +8323,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -6711,16 +8439,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                53,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -7026,6 +8850,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -7629,6 +9457,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -7709,6 +9541,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -7757,12 +9593,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -7773,8 +9701,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                35,
                 1
             ],
             "vampiric touch": [
@@ -7785,16 +9817,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                29,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                25,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -8100,6 +10228,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -8703,6 +10835,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -8783,6 +10919,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -8831,12 +10971,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -8847,8 +11079,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                12,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -8859,16 +11195,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                15,
+                1
+            ],
+            "reduce": [
+                15,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                53,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                46,
                 1
             ]
         },
@@ -9175,6 +11607,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -9778,6 +12214,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -9858,6 +12298,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -9906,12 +12350,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -9922,8 +12458,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -9934,16 +12574,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                53,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -10250,6 +12986,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -10853,6 +13593,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -10933,6 +13677,10 @@
                 25,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -10981,12 +13729,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -10997,8 +13837,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -11009,16 +13953,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                53,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -11324,6 +14364,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -11927,6 +14971,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -12007,6 +15055,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -12055,12 +15107,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                30,
+                1
+            ],
+            "shield of wind": [
+                20,
+                1
+            ],
+            "shield of dust": [
+                25,
+                1
+            ],
+            "shield of flames": [
+                30,
+                1
+            ],
+            "shield of frost": [
+                35,
+                1
+            ],
+            "shield of lightning": [
+                40,
+                1
+            ],
+            "shield of bubbles": [
+                45,
+                1
+            ],
+            "hydrolic ram": [
+                45,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                24,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                37,
+                1
+            ],
+            "ice slick": [
+                26,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                40,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                45,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -12071,8 +15215,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                38,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -12083,16 +15331,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                35,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -12398,6 +15742,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -13001,6 +16349,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                53,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -13081,6 +16433,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -13129,12 +16485,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -13145,8 +16593,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                53,
+                1
+            ],
+            "awaken": [
+                53,
+                1
+            ],
+            "resist heat": [
+                53,
+                1
+            ],
+            "resist cold": [
+                53,
+                1
+            ],
+            "resist lightning": [
+                53,
+                1
+            ],
+            "resist mental": [
+                53,
+                1
+            ],
+            "resist acid": [
+                53,
+                1
+            ],
+            "resist negative": [
+                53,
+                1
+            ],
+            "resist paralysis": [
+                53,
+                1
+            ],
+            "resist weapon": [
+                53,
+                1
+            ],
+            "remove paralysis": [
+                53,
+                1
+            ],
+            "group teleport": [
+                53,
+                1
+            ],
+            "cleanse": [
+                53,
+                1
+            ],
+            "strength of faith": [
+                53,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                53,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -13157,16 +16709,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                53,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
@@ -13472,6 +17120,10 @@
                 1
             ],
             "globe of darkness": [
+                20,
+                1
+            ],
+            "psionic blast": [
                 20,
                 1
             ],
@@ -14075,6 +17727,10 @@
                 53,
                 1
             ],
+            "blade barrier": [
+                37,
+                1
+            ],
             "prevent healing": [
                 53,
                 1
@@ -14155,6 +17811,10 @@
                 53,
                 1
             ],
+            "haunting": [
+                53,
+                1
+            ],
             "unholy bless": [
                 53,
                 1
@@ -14203,12 +17863,104 @@
                 40,
                 1
             ],
+            "rot": [
+                53,
+                1
+            ],
+            "fatigue": [
+                53,
+                1
+            ],
             "incinerate": [
                 51,
                 1
             ],
             "beast call": [
                 10,
+                1
+            ],
+            "self immolation": [
+                53,
+                1
+            ],
+            "shield of wind": [
+                53,
+                1
+            ],
+            "shield of dust": [
+                53,
+                1
+            ],
+            "shield of flames": [
+                53,
+                1
+            ],
+            "shield of frost": [
+                53,
+                1
+            ],
+            "shield of lightning": [
+                53,
+                1
+            ],
+            "shield of bubbles": [
+                53,
+                1
+            ],
+            "hydrolic ram": [
+                53,
+                1
+            ],
+            "spontanious combustion": [
+                53,
+                1
+            ],
+            "shockwave": [
+                53,
+                1
+            ],
+            "static charge": [
+                53,
+                1
+            ],
+            "flicker": [
+                53,
+                1
+            ],
+            "smoke": [
+                53,
+                1
+            ],
+            "ice slick": [
+                53,
+                1
+            ],
+            "create vacume": [
+                53,
+                1
+            ],
+            "hellfire": [
+                53,
+                1
+            ],
+            "pyrotechnics": [
+                53,
+                1
+            ],
+            "ball lightning": [
+                53,
+                1
+            ],
+            "nullify sound": [
+                51,
+                1
+            ],
+            "detect illusion": [
+                53,
+                1
+            ],
+            "displacement": [
+                53,
                 1
             ],
             "looking glass": [
@@ -14219,8 +17971,112 @@
                 53,
                 1
             ],
+            "cure deafness": [
+                11,
+                1
+            ],
+            "awaken": [
+                20,
+                1
+            ],
+            "resist heat": [
+                10,
+                1
+            ],
+            "resist cold": [
+                12,
+                1
+            ],
+            "resist lightning": [
+                14,
+                1
+            ],
+            "resist mental": [
+                16,
+                1
+            ],
+            "resist acid": [
+                16,
+                1
+            ],
+            "resist negative": [
+                20,
+                1
+            ],
+            "resist paralysis": [
+                30,
+                1
+            ],
+            "resist weapon": [
+                51,
+                1
+            ],
+            "remove paralysis": [
+                30,
+                1
+            ],
+            "group teleport": [
+                33,
+                1
+            ],
+            "cleanse": [
+                35,
+                1
+            ],
+            "strength of faith": [
+                51,
+                1
+            ],
+            "soften": [
+                53,
+                1
+            ],
+            "duo dimension": [
+                53,
+                1
+            ],
+            "fumble": [
+                53,
+                1
+            ],
+            "knock": [
+                53,
+                1
+            ],
+            "protection": [
+                53,
+                1
+            ],
+            "prismatic spray": [
+                53,
+                1
+            ],
+            "healing sleep": [
+                45,
+                1
+            ],
+            "spire of flames": [
+                53,
+                1
+            ],
+            "worldbind": [
+                53,
+                1
+            ],
+            "icy shards": [
+                53,
+                1
+            ],
+            "righteousness": [
+                53,
+                1
+            ],
             "ward of diminution": [
                 51,
+                1
+            ],
+            "sunray": [
+                53,
                 1
             ],
             "vampiric touch": [
@@ -14231,16 +18087,112 @@
                 53,
                 1
             ],
+            "conjure fire elemental": [
+                53,
+                1
+            ],
             "aura": [
                 53,
+                1
+            ],
+            "enlarge": [
+                53,
+                1
+            ],
+            "reduce": [
+                53,
+                1
+            ],
+            "shield of purity": [
+                53,
+                1
+            ],
+            "shield of redemption": [
+                53,
+                1
+            ],
+            "shield of justice": [
+                53,
+                1
+            ],
+            "shield of truth": [
+                53,
+                1
+            ],
+            "water breathing": [
+                20,
+                1
+            ],
+            "mana disruption": [
+                51,
+                1
+            ],
+            "mana shield": [
+                51,
+                1
+            ],
+            "doublecast": [
+                51,
+                1
+            ],
+            "group gate": [
+                51,
+                1
+            ],
+            "group recall": [
+                51,
+                1
+            ],
+            "group sanctuary": [
+                51,
                 1
             ],
             "hand of vengeance": [
                 30,
                 1
             ],
+            "coalesce resistance": [
+                50,
+                1
+            ],
+            "bulwark of blades": [
+                50,
+                1
+            ],
+            "divine transferrance": [
+                50,
+                1
+            ],
+            "resurrect": [
+                50,
+                1
+            ],
+            "maelstrom": [
+                50,
+                1
+            ],
+            "bastion of elements": [
+                50,
+                1
+            ],
+            "hurricane": [
+                50,
+                1
+            ],
+            "shatter armor": [
+                50,
+                1
+            ],
+            "vorpal bolt": [
+                50,
+                1
+            ],
             "exude health": [
                 51,
+                1
+            ],
+            "ward of magnetism": [
+                53,
                 1
             ]
         },
