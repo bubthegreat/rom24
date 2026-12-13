@@ -275,6 +275,20 @@ def test_a_pack_changes_what_one_carries_and_wields(pack):
     ch.extract(True)
 
 
+def test_the_stock_weight_of_coins_and_a_pack_that_changes_it(pack):
+    """Stock handler.c create_money: one coin weighs what its object does;
+    a pile, gold / 5 and silver / 20."""
+    from rom24 import object_creator
+
+    one = instance.item_templates[merc.OBJ_VNUM_GOLD_ONE].weight
+    assert [object_creator.create_money(*coins).weight for coins in ((1, 0), (50, 0), (0, 70), (12, 45))] == [
+        one, 10, 3, 2 + 2,
+    ]
+    assert hooks.money_weight(50, 0) == 10
+    pack("a/one.py", _answer("money_weight", "gold, silver", "return gold // 300"))
+    assert [object_creator.create_money(*coins).weight for coins in ((1, 0), (900, 0), (0, 70))] == [0, 3, 0]
+
+
 def test_a_pack_says_what_a_too_heavy_weapon_does(pack):
     from helpers import spawn_item
 

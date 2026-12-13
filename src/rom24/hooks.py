@@ -557,6 +557,21 @@ def carried_weight(ch: Living) -> int:
 
 
 @_point(int)
+def money_weight(gold: int, silver: int) -> int:
+    """What a pile of coins weighs when it is made (create_money: a drop, a
+    corpse). Stock handler.c create_money: one coin weighs what its object
+    does; more weigh a fifth of a pound for each gold coin and a twentieth
+    for each silver one."""
+    from rom24 import game_utils, instance, merc
+
+    if (gold, silver) == (1, 0):
+        return instance.item_templates[merc.OBJ_VNUM_GOLD_ONE].weight
+    if (gold, silver) == (0, 1):
+        return instance.item_templates[merc.OBJ_VNUM_SILVER_ONE].weight
+    return game_utils.c_div(gold, 5) + game_utils.c_div(silver, 20)
+
+
+@_point(int)
 def wield_weight(ch: Living) -> int:
     """The heaviest weapon a player may wield. Stock act_obj.c wear_obj."""
     from rom24 import const, merc
