@@ -100,7 +100,7 @@ def remove_prog_quest_reward_warrior_gauntlets(ctx: Ctx) -> None:
     """KBK iprog.c 3499-3511."""
     ch, obj = _who(ctx)
     af = _kbk().find_affect(ch, "spiderhands")
-    if af is not None and getattr(af, "name", None) == "weaponmeld":
+    if af is not None and af.packs["kbk"].name == "weaponmeld":
         act("As you remove $p, your weapon is freed from their clasp.", ch, obj, None, merc.TO_CHAR)
         act("$n's weapon is freed from $p's clasp as $e removes them.", ch, obj, None, merc.TO_ROOM)
         ch.affect_remove(af)
