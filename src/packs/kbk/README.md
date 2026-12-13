@@ -49,7 +49,8 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 | --- | --- |
 | `areas/` | All of KBK's areas (87), with its helps and socials. Made by the converter: do not edit by hand while KBK's `.are` file is the source. |
 | `lib/` | The pack's shared code (below): `state.py` (KBK's state of a character and an affect, KBK's lookups) and `fight.py` (KBK's damage and blows). |
-| `flags/`, `sections/` | The flags only KBK has, and what KBK keeps on a thing that stock does not (`thing.packs["kbk"]`): every field of KBK's `char_data` and `pc_data` that stock lacks, and of its `affect_data` (aftype, name, owner, message). |
+| `flags/`, `sections/` | The flags only KBK has, and what KBK keeps on a thing that stock does not (`thing.packs["kbk"]`): every field of KBK's `char_data` and `pc_data` that stock lacks, and of its `affect_data` (aftype, name, owner, message). A flag or a field that KBK's own code never reads is only kept and shown: the flags attack_evil, attack_good (a mob's) and current (an exit's), and the fields style, styles and forms. |
+| `commands/stock_rows.py` | Core's commands that KBK has as stock does, under KBK's rows of interp.c where those differ (changes, clone, disconnect, newlock, switch, wizlock). Each command, spell and special that PORT_STATUS.md calls "stock" was checked against KBK's C: it does what KBK's does, but for KBK's colour codes, which the port leaves out. |
 | `race_table.json`, `guild_table.json`, `skill_table.json`, `skill_order.json`, `group_table.json`, `kbk_skills.json` | All of KBK's races (50 with "null"; 23 a player may have), classes (13, with titles and poses), skills (637) and groups (35). Made by `tools/convert_tables.py` from KBK's C: do not edit by hand. A stock spell that KBK has keeps core's code; its levels for each class are in the class's row (`skills`). A spell of KBK with no code here loads with the function "NULL": it is not cast, and the load report names it (`hooks/skills_named.py`). |
 | `races/races.py` | What a KBK race and class hold that stock's do not (alignment, xpadd, the classes a race may take, ctype); the stat limits; the lich. In creation a race offers only its classes, and the alignment follows KBK (comm.c). |
 | `hooks/combat.py` | All damage is KBK's `damage_newer`, every round KBK's `multi_hit` or `mob_hit` (the engine's decisions `deal_damage` and `round_of_blows`); KBK's affect locations 27-31 (of a spell, or of a worn thing: the converter keeps them among an object's affects); regeneration at each round. |
@@ -165,12 +166,3 @@ checked against KBK's C compiled with gcc: 1,185,859 sums, no difference.
 
 Write KBK's file and line in the docstring, and compare with KBK's own C where
 a sum is involved.
-
-## What KBK does that this does not yet do
-
-- Some fields of `sections/sections.py` are kept and wait for the code that
-  uses them: styles and forms. A mob's extra attacks, regeneration and share
-  of damage work.
-- KBK's skills and spells are all here (PORT_STATUS.md); check each one that
-  is "stock" against KBK's own.
-- A flag that only KBK has is stored and shown, and has no effect of its own.

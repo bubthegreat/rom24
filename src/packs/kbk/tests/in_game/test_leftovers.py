@@ -282,3 +282,27 @@ def test_a_cloaked_immortal_who_rises_is_uncloaked(players, monkeypatch):
     api.pack_module("kbk/lib/fight.py").raw_kill(killer, imm)
     assert imm.instance_id in instance.characters
     assert not imm.is_affected("cloak") and imm.name == "Kbkcloakimm"
+
+
+# --- core's commands under KBK's rows (interp.c cmd_table) ----------------------------------
+
+
+@pytest.mark.parametrize(
+    "name, pos, level, show",
+    [
+        ("changes", merc.POS_DEAD, 0, 0),
+        ("clone", merc.POS_DEAD, 58, 1),
+        ("disconnect", merc.POS_DEAD, 58, 1),
+        ("newlock", merc.POS_DEAD, 60, 1),
+        ("switch", merc.POS_DEAD, 56, 1),
+        ("wizlock", merc.POS_DEAD, 60, 1),
+    ],
+)
+def test_a_stock_command_has_kbks_row(booted_world, name, pos, level, show):
+    """KBK interp.c cmd_table: core's command answers, at KBK's position,
+    level and showing."""
+    from rom24 import interp
+
+    row = interp.COMMANDS.table[name]
+    assert (row.position, row.level, row.show) == (pos, level, show)
+    assert row.log == (merc.LOG_NORMAL if name == "changes" else merc.LOG_ALWAYS)
