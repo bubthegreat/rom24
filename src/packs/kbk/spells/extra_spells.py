@@ -38,10 +38,11 @@ def _affect(sn: str, aftype: int, **fields: object) -> handler_game.AFFECT_DATA:
     msg_off="You feel your randomness regenerating.",
 )
 def spell_randomizer(ctx: api.SpellCtx) -> None:
-    """KBK extra.c 270-339. A randomized room needs KBK's room affects, which
-    the engine does not have yet: that part tells the caster so, and
-    nothing is spent but the mana."""
+    """KBK extra.c 270-339 (Outlaw's): the room sends each who walks out by
+    a random exit (hooks/room_affects.py move_direction), and costs the
+    caster up to 200 hit points."""
     state = api.pack_module("kbk/lib/state.py")
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     if ch.is_affected(sn):
         ch.send("Your power of randomness has been exhausted for now.\n")
@@ -49,14 +50,26 @@ def spell_randomizer(ctx: api.SpellCtx) -> None:
     if cast("Room", ch.in_room).room_flags & RoomFlag.LAW:  # Room: a caster stands somewhere
         ch.send("This room is far too orderly for your powers to work on it.\n")
         return
-    # KBK 290: is_affected_room(ch->in_room, sn). No room has affects here.
+    if raffects.is_affected_room(ch.in_room, sn):
+        ch.send("This room has already been randomized.\n")
+        return
     if game_utils.number_bits(1) == 0:
         ch.send("Despite your efforts, the universe resisted chaos.\n")
         paf = _affect(sn, state.AFT_SPELL, level=ch.level, duration=game_utils.c_div(level, 10))
         state.affect(paf).affect_list_msg = "prevents usage of randomizer"
         ch.affect_add(paf)
         return
-    ch.send("Rooms cannot be randomized yet: KBK's room affects are not here. The room stays as it is.\n")
+    raffects.affect_to_room(
+        ch.in_room,
+        raffects.new_affect(
+            sn, ch.level, game_utils.c_div(level, 15), aftype=state.AFT_POWER, bitvector=raffects.AFF_ROOM_RANDOMIZER
+        ),
+    )
+    ch.affect_add(_affect(sn, state.AFT_POWER, level=ch.level, duration=game_utils.c_div(level, 5)))
+    ch.send("The room was successfully randomized!\n")
+    ch.send("You feel very drained from the effort.\n")
+    ch.hit -= min(200, game_utils.c_div(ch.hit, 2))
+    handler_game.act("The room starts to randomize exits.", ch, None, None, merc.TO_ROOM)
 
 
 @api.spell(

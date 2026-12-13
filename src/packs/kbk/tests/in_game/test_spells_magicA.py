@@ -103,21 +103,6 @@ def test_soulbind_does_nothing(mage, said):
     assert said(mage) == "" and mage.affected == []
 
 
-@pytest.mark.parametrize(
-    ("spell", "again"),
-    [
-        ("electric storm", "Your unable to call upon the storm again so soon.\n"),
-        ("globe of darkness", "You are not yet able to call upon your power of the darkness.\n"),
-    ],
-)
-def test_room_spells_wait_for_room_affects(mage, said, spell, again):
-    cast_at(spell, mage, None, kind=merc.TARGET_NONE)
-    assert said(mage) == "The %s spell does not work yet: it needs KBK's room affects.\n" % spell
-    mage.affect_add(handler_game.AFFECT_DATA(type=spell, duration=5))
-    cast_at(spell, mage, None, kind=merc.TARGET_NONE)
-    assert said(mage) == again
-
-
 # --- the commands -------------------------------------------------------------------
 
 

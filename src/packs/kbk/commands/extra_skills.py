@@ -225,10 +225,10 @@ def do_lightwalk(ctx: api.CommandCtx) -> None:
 
 @api.command("snare", pos=merc.POS_STANDING)
 def do_snare(ctx: api.CommandCtx) -> None:
-    """KBK extra.c 430-489. A snare is an affect of the room, which the
-    engine does not have yet: after KBK's tests the ranger is told so, and
-    nothing is laid."""
+    """KBK extra.c 430-489: a snare on the room, which holds the next player
+    who walks in (hooks/room_affects.py arrived)."""
     state = _state()
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     ch = ctx.ch
     if state.skill(ch, "snare") < 5:
         ch.send("You lay some sticks down in a threatening snare to anyone under an inch tall.\n")
@@ -236,13 +236,23 @@ def do_snare(ctx: api.CommandCtx) -> None:
     if ch.is_affected("snaretimer"):
         ch.send("You do not feel ready to lay a new snare yet.\n")
         return
-    # KBK 444: is_affected_room(ch->in_room, gsn_snare). No room has affects here.
-    move2 = api.pack_module("kbk/commands/cmds_world_move2.py")
     room = _room(ch)
+    if raffects.is_affected_room(room, "snare"):
+        ch.send("There is already a snare here.\n")
+        return
+    move2 = api.pack_module("kbk/commands/cmds_world_move2.py")
     if (not move2.is_in_wilderness(ch) and not state_checks.IS_IMMORTAL(ch)) or room.vnum == 5700 or room.packs["kbk"].cabal:
         ch.send("You cannot create a snare in this environment.\n")
         return
-    ch.send("Snares cannot be laid yet: KBK's room affects are not here.\n")
+    raffects.affect_to_room(
+        room, raffects.new_affect("snare", ch.level, 24, aftype=state.AFT_SKILL, owner=state.original_name(ch))
+    )
+    paf = _affect("snaretimer", state.AFT_SKILL, level=ch.level, duration=24)
+    state.affect(paf).affect_list_msg = "unable to create a snare"
+    ch.affect_add(paf)
+    ch.send("You lay down vines and plants in a cunningly concealed snare to trap the unwary.\n")
+    handler_game.act("$n lays down vines and plants in a cunningly concealed snare to trap the unwary.\n", ch, None, None, merc.TO_ROOM)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
 
 
 @api.command("assess", pos=merc.POS_STANDING)

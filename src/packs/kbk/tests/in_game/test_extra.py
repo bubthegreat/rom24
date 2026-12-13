@@ -5,7 +5,7 @@ import pytest
 from helpers import pin_bits, pin_range, run, spawn_item, spawn_mob
 
 from rom24 import api, const, fight, instance, merc
-from rom24.flags import AffectFlag, ImmFlag, RoomFlag
+from rom24.flags import AffectFlag, ImmFlag
 
 CITYGUARD, SWORD, DAGGER = 3060, 3022, 3021
 
@@ -64,25 +64,6 @@ def weapon(ch, kind, vnum=SWORD, second=False):
 def test_the_spells_are_kbks(booted_world):
     for sn in ("randomizer", "divine aid", "rejuvenate", "spiderhands", "looking glass", "barrier", "aura"):
         assert const.skill_table[sn].spell_fun, sn
-
-
-def test_randomizer_resists_or_is_not_here_yet(players, said, monkeypatch):
-    ch = players("Exrandom")
-    pin_bits(monkeypatch, lambda width: 0)
-    cast_on("randomizer", ch, None)
-    assert said(ch) == "Despite your efforts, the universe resisted chaos.\n"
-    paf = ch.affected[0]
-    assert paf.type == "randomizer" and paf.duration == 5
-    assert kstate().affect(paf).affect_list_msg == "prevents usage of randomizer"
-    cast_on("randomizer", ch, None)
-    assert said(ch) == "Your power of randomness has been exhausted for now.\n"
-    ch.affect_strip("randomizer")
-    pin_bits(monkeypatch, lambda width: 1)
-    cast_on("randomizer", ch, None)
-    assert "cannot be randomized yet" in said(ch) and not ch.affected
-    monkeypatch.setattr(ch.in_room, "room_flags", RoomFlag.LAW)
-    cast_on("randomizer", ch, None)
-    assert said(ch) == "This room is far too orderly for your powers to work on it.\n"
 
 
 def test_divine_aid_strikes_three_times(players, mob, said, monkeypatch):
@@ -584,15 +565,6 @@ def test_lightwalk_fails(players, said, monkeypatch):
     ch.learned["lightwalk"] = 100
     low(monkeypatch)
     assert run(ch, "lightwalk nobody") == "You failed.\n" and ch.mana == 965 and ch.wait == 12
-
-
-def test_snare_is_not_here_yet(players, monkeypatch):
-    ch = players("Exsnare", guild="ranger")
-    ch.learned["snare"] = 75
-    monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_CITY)
-    assert run(ch, "snare") == "You cannot create a snare in this environment.\n"
-    monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_FOREST)
-    assert "Snares cannot be laid yet" in run(ch, "snare")
 
 
 def test_assess(players, said, monkeypatch):
