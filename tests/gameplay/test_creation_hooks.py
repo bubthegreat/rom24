@@ -107,8 +107,8 @@ def test_a_pack_hears_a_wrong_password(new_login, unhooked, discord):
     heard = []
 
     @hooks.hook(hooks.wrong_password)
-    def wrong(name, host):
-        heard.append((name, host))
+    def wrong(name, d):
+        heard.append((name, d.host))
 
     d = new_login
     for line in _creation("Hookwrong"):

@@ -116,9 +116,9 @@ def password_too_short(password: str) -> bool:
 
 
 @api.hook(api.hooks.wrong_password)
-def wrong_password(name: str, host: str) -> None:
+def wrong_password(name: str, d: TelnetClient) -> None:
     """KBK comm.c 1722-1726."""
-    handler_game.wiznet("BAD PASSWORD ATTEMPT ON PLAYER %s BY SITE %s." % (name, host), None, None, 0, 0, 0)
+    handler_game.wiznet("BAD PASSWORD ATTEMPT ON PLAYER %s BY SITE %s." % (name, d.host), None, None, 0, 0, 0)
 
 
 # --- the race -------------------------------------------------------------------------

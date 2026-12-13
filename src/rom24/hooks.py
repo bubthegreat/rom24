@@ -41,6 +41,7 @@ if TYPE_CHECKING:
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
+    from rom24.miniboa.telnet import TelnetClient
 
 _manager = pluggy.PluginManager("rom24")
 _spec = pluggy.HookspecMarker("rom24")
@@ -124,9 +125,9 @@ def logged_in(ch: Pc) -> None:
 
 
 @_point(None)
-def wrong_password(name: str, host: str) -> None:
-    """A returning character's password was wrong ("Wrong password."). The
-    connection closes right after."""
+def wrong_password(name: str, d: TelnetClient) -> None:
+    """A returning character's password was wrong ("Wrong password."), on the
+    connection ``d``. It closes right after."""
 
 
 @_point(None)

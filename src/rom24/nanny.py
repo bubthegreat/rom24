@@ -652,7 +652,7 @@ def con_get_old_password(self: TelnetClient) -> None:
     if not right:
         # Stock closes the connection on the first wrong password.
         ch_dummy.send("Wrong password.\n")
-        hooks.wrong_password(ch_dummy.name, self.host)
+        hooks.wrong_password(ch_dummy.name, self)
         comm.close_socket(self)
         return
     if passwords.needs_upgrade(ch_dummy.pwd):

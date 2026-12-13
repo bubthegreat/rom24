@@ -309,7 +309,7 @@ def test_a_wrong_password_tells_the_immortals(typed, monkeypatch):
     """comm.c 1722-1726."""
     heard = []
     monkeypatch.setattr(handler_game, "wiznet", lambda text, *rest: heard.append(text))
-    hooks.wrong_password("Kbkwrong", "10.0.0.1")
+    hooks.wrong_password("Kbkwrong", type("Link", (), {"host": "10.0.0.1"})())
     assert heard == ["BAD PASSWORD ATTEMPT ON PLAYER Kbkwrong BY SITE 10.0.0.1."]
 
 
