@@ -152,6 +152,17 @@ def append_file(ch: Living, fp: str, pstr: str) -> None:
 
 
 def is_name(string: str | None, namelist: str | None) -> bool:
+    """Whether `string` names a thing whose names are `namelist`: the hook
+    name_matches, whose stock answer is stock_is_name. An empty string or
+    name list never matches."""
+    if not namelist or not string:
+        return False
+    from rom24 import hooks
+
+    return hooks.name_matches(string, namelist)
+
+
+def stock_is_name(string: str, namelist: str) -> bool:
     """Stock handler.c is_name: True when every word of `string` is a
     prefix of some word in `namelist` (case-insensitive; quoted words count
     as one, as one_argument reads them). Stock also returns True as soon as

@@ -473,6 +473,115 @@ def wield_weight(ch: Living) -> int:
 
 
 @_point(bool)
+def sees(ch: Living, victim: Living) -> bool:
+    """Whether ``ch`` can see ``victim`` (Living.can_see). Asked at every
+    look, act() and name lookup. Stock handler.c can_see."""
+    return ch.stock_can_see(victim)
+
+
+@_point(bool)
+def sees_object(ch: Living, item: Items) -> bool:
+    """Whether ``ch`` can see ``item`` (Living.can_see_item). Stock handler.c
+    can_see_obj."""
+    return ch.stock_can_see_item(item)
+
+
+@_point(bool)
+def name_matches(text: str, namelist: str) -> bool:
+    """Whether ``text`` names a thing whose names are ``namelist``; neither
+    is empty (game_utils.is_name). Stock handler.c is_name: each word of the
+    text starts one of the names, or the whole text starts one."""
+    from rom24 import game_utils
+
+    return game_utils.stock_is_name(text, namelist)
+
+
+@_point(int)
+def mob_trust(mob: Living) -> int:
+    """The trust of a mob that has none of its own (Living.trust). Stock
+    handler.c get_trust: its level, but LEVEL_HERO - 1 for a hero or more."""
+    from rom24 import merc
+
+    return merc.LEVEL_HERO - 1 if mob.level >= merc.LEVEL_HERO else mob.level
+
+
+@_point(str)
+def weapon_skill(weapon: Items) -> str:
+    """The skill that wields ``weapon``; "" for none (exotic, -1). Stock
+    handler.c get_weapon_sn, by the class's row of weapon_table."""
+    from rom24 import const
+
+    row = const.weapon_table.get(weapon.value[0])
+    return row.gsn if row else ""
+
+
+@_point(int)
+def object_count(item: Items) -> int:
+    """How many things ``item`` counts as among what one carries, by itself:
+    not what it holds (contents_counted). Stock handler.c get_obj_number: a
+    container, money, a gem or jewelry 0, anything else 1."""
+    from rom24 import merc
+
+    return 0 if item.item_type in (merc.ITEM_CONTAINER, merc.ITEM_MONEY, merc.ITEM_GEM, merc.ITEM_JEWELRY) else 1
+
+
+@_point(bool)
+def contents_counted(container: Items) -> bool:
+    """Whether what ``container`` holds counts among the things its carrier
+    carries. Stock handler.c get_obj_number and obj_to_obj: it does."""
+    return True
+
+
+@_point(int)
+def contents_weight_percent(container: Items) -> int:
+    """How much of the weight of what ``container`` holds is felt, in percent
+    (get_obj_weight, obj_to_obj). Stock merc.h WEIGHT_MULT: a container's
+    value[4], anything else 100."""
+    from rom24 import state_checks
+
+    return state_checks.WEIGHT_MULT(container)
+
+
+@_point(int)
+def room_light(ch: Living, room: Room, arriving: bool) -> int:
+    """The light of ``room`` (Room.available_light) once ``ch`` has come in
+    (``arriving``), or as it goes. Stock handler.c char_to_room and
+    char_from_room: one more for a worn light that burns; one less as it
+    goes, but not below 0."""
+    light = ch.slots.light
+    if light and light.value[2] != 0:
+        if arriving:
+            return room.available_light + 1
+        if room.available_light > 0:
+            return room.available_light - 1
+    return room.available_light
+
+
+@_point(bool)
+def walk_runs_entry_progs(ch: Living, room: Room) -> bool:
+    """Whether a walk into ``room`` runs its entry progs, after "$n has
+    arrived." (act_move.c move_char). Stock has no progs; the engine runs
+    them there. A pack that runs them at each arrival (entered_room) says
+    no."""
+    return True
+
+
+@_point(bool)
+def followers_at_extract(ch: Living, pulled: bool) -> bool:
+    """``ch`` dies, or leaves the game (``pulled``): see to its pet and those
+    who follow it. Any answer counts. Stock handler.c extract_char 1926-1931:
+    the pet fades away (nuke_pets); pulled, the followers stop following
+    (die_follower)."""
+    from rom24 import handler_ch
+
+    handler_ch.nuke_pets(ch)
+    ch.pet = None  # just in case
+    if pulled:
+        handler_ch.die_follower(ch)
+    return True
+
+
+@_point(bool)
 def may_choose_class(race: PcRace, guild: Guild) -> bool:
     """May a new character of this race take this class? Creation offers only
     those it may. Stock comm.c CON_GET_NEW_CLASS: every race, every class."""
@@ -594,6 +703,14 @@ def death_stopped(victim: Living, killer: Living) -> bool:
 def kept_at_death(victim: Living, paf: AFFECT_DATA) -> bool:
     """A dying player keeps this affect. Stock fight.c raw_kill: it keeps
     none."""
+    return False
+
+
+@_point(bool, "first")
+def kept_at_extract(ch: Living, item: Items, pulled: bool) -> bool:
+    """``ch`` dies, or leaves the game (``pulled``), and still carries
+    ``item``. True: it keeps it. Stock handler.c extract_char: every object
+    goes with it."""
     return False
 
 

@@ -125,12 +125,8 @@ class Room(
             # Only a Living sets is_living.
             if not cast("Living", instance_object).is_npc():
                 self.in_area.add_pc(cast("Living", instance_object))  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
-            if (
-                cast("Living", instance_object).slots.light
-                # The test above found a light.
-                and cast("Items", cast("Living", instance_object).slots.light).value[2] != 0
-            ):
-                self.available_light += 1
+            # Stock: one more for a worn light that burns (hooks.room_light).
+            self.available_light = hooks.room_light(cast("Living", instance_object), self, True)
         # Stock handler.c obj_to_room 1773-1781 never changes room->light:
         # only a worn light does (char_to_room above, equip_char).
         try:
@@ -171,13 +167,8 @@ class Room(
             # Only a Living sets is_living.
             if not cast("Living", instance_object).is_npc():
                 self.in_area.remove_pc(cast("Living", instance_object))  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
-            if (
-                cast("Living", instance_object).slots.light
-                # The test above found a light.
-                and cast("Items", cast("Living", instance_object).slots.light).value[2] != 0
-                and self.available_light > 0
-            ):
-                self.available_light -= 1
+            # Stock: one less for a worn light that burns, not below 0 (hooks.room_light).
+            self.available_light = hooks.room_light(cast("Living", instance_object), self, False)
         elif instance_object.is_item:
             # Stock handler.c obj_from_room 1724-1766 never changes
             # room->light.

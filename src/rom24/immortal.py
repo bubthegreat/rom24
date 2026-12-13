@@ -1,14 +1,14 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
-from rom24 import merc
+from rom24 import hooks, merc
 from rom24.flags import WizFlag
 
 if TYPE_CHECKING:
-    from rom24.living import Descriptor
+    from rom24.living import Descriptor, Living
 
 
 class Immortal:
@@ -49,9 +49,7 @@ class Immortal:
         if target._trust:
             return target._trust
         if target.is_npc():
-            if target.level >= merc.LEVEL_HERO:
-                return merc.LEVEL_HERO - 1
-            return target.level
+            return hooks.mob_trust(cast("Living", target))  # Immortal is a part of Living only
         return target.level
 
     @trust.setter

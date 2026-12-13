@@ -163,18 +163,22 @@ class Environment:
     # * Thanks to Tony Chamberlain for the correct recursive code here.
     # An object's count; Room.put also counts a character this way.
     def get_number(self: Items | Living, _seen: frozenset[int | None] | None = None) -> int:
-        """Stock handler.c get_obj_number 2308-2323: a container, money, a
-        gem or jewelry counts 0, anything else 1, plus each content's own
-        get_obj_number (the port counted every content as 1). `_seen`
-        stops a loop of objects that hold each other."""
+        """Stock handler.c get_obj_number 2308-2323: an object counts as the
+        hook object_count says (stock: a container, money, a gem or jewelry
+        0, anything else 1), plus each content's own get_obj_number while
+        contents_counted (the port counted every content as 1). A character
+        (Room.put) counts 1 and its contents. `_seen` stops a loop of
+        objects that hold each other."""
+        from rom24 import hooks
+
         _seen = (_seen or cast("frozenset[int | None]", frozenset())) | {self.instance_id}
-        noweight = [
-            merc.ITEM_CONTAINER,
-            merc.ITEM_MONEY,
-            merc.ITEM_GEM,
-            merc.ITEM_JEWELRY,
-        ]
-        number = 0 if getattr(self, "item_type", None) in noweight else 1
+        if getattr(self, "is_item", False):
+            item = cast("Items", self)  # only an object sets is_item
+            number = hooks.object_count(item)
+            if not hooks.contents_counted(item):
+                return number
+        else:
+            number = 1
         for content_id in self.items:
             if content_id in _seen:
                 logger.error("BUG: Objects contain each other: %d.", content_id)
@@ -188,7 +192,10 @@ class Environment:
     def get_weight(item: Items | Living, _seen: frozenset[int | None] | None = None) -> int:
         """Stock handler.c get_obj_weight 2328-2338: the object's weight
         plus each content's get_obj_weight * WEIGHT_MULT(this object) /
-        100. The port applied the outer multiplier at every level."""
+        100 (the hook contents_weight_percent). The port applied the outer
+        multiplier at every level."""
+        from rom24 import hooks
+
         _seen = (_seen or cast("frozenset[int | None]", frozenset())) | {item.instance_id}
         weight = item.weight
         for content_id in item.items:
@@ -200,7 +207,7 @@ class Environment:
                 # A character reaches here only from Room.put and Room.get, and
                 # WEIGHT_MULT raises on it (wave-7 backlog, "A room's carry
                 # counts call WEIGHT_MULT on a character").
-                content.get_weight(_seen) * state_checks.WEIGHT_MULT(item),  # ty: ignore[invalid-argument-type] a character here raises AttributeError, as before (backlog)
+                content.get_weight(_seen) * hooks.contents_weight_percent(item),  # ty: ignore[invalid-argument-type] a character here raises AttributeError, as before (backlog)
                 100,
             )
         return weight
