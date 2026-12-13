@@ -800,6 +800,20 @@ def tell_reconnect(ch: Pc, d: TelnetClient) -> bool:
 
 
 @_point(bool)
+def tell_link_lost(ch: Living, d: TelnetClient) -> bool:
+    """A playing character has lost its link on the connection ``d`` (it
+    stays in the game, link-dead; ch.desc is None by now). What its room and
+    the immortals are told, and what else comes of it. True when done. Not
+    asked while the game shuts down. Stock comm.c close_socket: "$n has lost
+    $s link." to its room, and "Net death has claimed $N." to wiznet's
+    links."""
+    from rom24 import comm
+
+    comm.stock_tell_link_lost(ch, d)
+    return True
+
+
+@_point(bool)
 def unread_before_room(ch: Pc) -> bool:
     """Is a player who enters told of its unread notes before it is put in a
     room (and before ``entering``)? Stock comm.c CON_READ_MOTD: no, at the

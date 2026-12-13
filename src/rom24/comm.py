@@ -900,6 +900,12 @@ def stock_tell_reconnect(ch: Pc, d: TelnetClient) -> None:
     handler_game.wiznet("$N groks the fullness of $S link.", ch, None, WizFlag.LINKS, 0, 0)
 
 
+def stock_tell_link_lost(ch: Living, d: TelnetClient) -> None:
+    """Stock comm.c close_socket's words at a lost link (hooks.tell_link_lost)."""
+    handler_game.act("$n has lost $s link.", ch, None, None, merc.TO_ROOM)
+    handler_game.wiznet("Net death has claimed $N.", ch, None, WizFlag.LINKS, 0, 0)
+
+
 def _free_unplaced_character(ch: Living | CharDummy | None) -> None:
     """Stock free_char (recycle.c) for a descriptor's character that never
     reached CON_PLAYING. A nanny.CharDummy (or None) holds nothing to free.
@@ -1054,8 +1060,9 @@ def close_socket(d: TelnetClient) -> None:
                 # a second pet) while the first stayed in the world as a
                 # ghost.
                 #
-                # Stock clears ch->desc after act/wiznet. The port unbinds
-                # first, so a raise in act or wiznet cannot leave ch bound
+                # Stock clears ch->desc after act/wiznet (hooks.tell_link_lost
+                # below). The port unbinds first, so a raise in act or
+                # wiznet cannot leave ch bound
                 # to this dead descriptor (unlisted by the finally below):
                 # check_reconnect would never match ch again, and relogin
                 # would load a duplicate Pc. Nobody can see the difference:
@@ -1070,10 +1077,7 @@ def close_socket(d: TelnetClient) -> None:
                 # is set, same as its `!merc_down` guard.
                 if not done:
                     # Playing, so a Living (a CharDummy lasts only until the password).
-                    handler_game.act("$n has lost $s link.", cast("Living", ch), None, None, merc.TO_ROOM)
-                    handler_game.wiznet(
-                        "Net death has claimed $N.", cast("Living", ch), None, WizFlag.LINKS, 0, 0
-                    )
+                    hooks.tell_link_lost(cast("Living", ch), d)
             else:
                 # Not playing yet (still in nanny): this login never
                 # finished, so free the half-made character (stock

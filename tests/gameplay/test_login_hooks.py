@@ -1,5 +1,5 @@
 """The login's hooks (rom24.hooks): name_denied, tell_login,
-tell_reconnect, unread_before_room and entering. With no pack, a login is
+tell_reconnect, tell_link_lost, unread_before_room and entering. With no pack, a login is
 stock's (comm.c nanny); a pack's answers change only what they say."""
 import pytest
 from test_diff_creation import PASSWORD, _to
@@ -95,6 +95,52 @@ def test_a_pack_has_its_words_at_a_login_and_a_reconnect(new_login, heard, pack,
         _to(d, ["Packwords", PASSWORD])
         assert told == [("login", "Packwords", "127.0.0.1"), ("relink", "Packwords", "127.0.0.1")]
         assert not [text for text, _flag, _level in heard if "groks" in text or "has connected" in text]
+        assert discord.drain() == []
+    finally:
+        _gone(ch)
+
+
+def test_stocks_words_at_a_lost_link(new_login, heard, monkeypatch, discord):
+    """Stock comm.c close_socket 990-994: "$n has lost $s link." to the
+    room, and "Net death has claimed $N." to wiznet's links, at any trust."""
+    acted = []
+    real = handler_game.act
+
+    def spy(text, ch, *rest, **more):
+        acted.append((text, ch))
+        return real(text, ch, *rest, **more)
+
+    monkeypatch.setattr(handler_game, "act", spy)
+    d = new_login
+    _to(d, _creation("Linkloser"))
+    ch = d.character
+    heard.clear()
+    acted.clear()
+    try:
+        comm.close_socket(d)
+        assert ch.desc is None
+        assert acted == [("$n has lost $s link.", ch)]
+        assert heard == [("Net death has claimed $N.", WizFlag.LINKS, 0)]
+        assert discord.drain() == []
+    finally:
+        _gone(ch)
+
+
+def test_a_pack_has_its_words_at_a_lost_link(new_login, heard, pack, discord):
+    told = pack(
+        "@api.hook(api.hooks.tell_link_lost)\n"
+        "def lost(ch, d):\n"
+        "    told.append((ch.name, ch.desc, d.host))\n"
+        "    return True\n"
+    )
+    d = new_login
+    _to(d, _creation("Packlinker"))
+    ch = d.character
+    heard.clear()
+    try:
+        comm.close_socket(d)
+        assert told == [("Packlinker", None, "127.0.0.1")]
+        assert not [text for text, _flag, _level in heard if "Net death" in text]
         assert discord.drain() == []
     finally:
         _gone(ch)
