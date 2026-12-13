@@ -33,6 +33,11 @@ if TYPE_CHECKING:
 
 # Advancement stuff.
 def advance_level(ch: Pc, hide: bool) -> None:
+    """A level gained: a pack may say what it brings (hooks.level_gained)."""
+    hooks.level_gained(ch, hide)
+
+
+def stock_advance_level(ch: Pc, hide: bool) -> None:
     ch.last_level = game_utils.c_div(ch.played + (int)(merc.current_time - ch.logon), 3600)
 
     buf = "the %s" % (
@@ -289,6 +294,11 @@ def gain_condition(ch: Living, iCond: int, value: int) -> None:
 # * This function takes 25% to 35% of ALL Merc cpu time.
 # * -- Furey
 def npc_update() -> None:
+    """Stock's, or a pack's (hooks.update_mobiles)."""
+    hooks.update_mobiles()
+
+
+def stock_npc_update() -> None:
     from rom24 import prog_triggers
 
     # Examine all mobs. */
@@ -379,6 +389,11 @@ def npc_update() -> None:
 #
 # * Update the weather.
 def weather_update() -> None:
+    """Stock's, or a pack's (hooks.update_weather)."""
+    hooks.update_weather()
+
+
+def stock_weather_update() -> None:
     buf = ""
     handler_game.time_info.hour += 1
     if handler_game.time_info.hour == 5:
@@ -491,6 +506,11 @@ def _tells_wear_off(affected: list[AFFECT_DATA], i: int) -> bool:
 #
 # * Update all chars, including mobs.
 def char_update() -> None:
+    """Stock's, or a pack's (hooks.update_characters)."""
+    hooks.update_characters()
+
+
+def stock_char_update() -> None:
     # update save counter */
     global save_number
     save_number += 1
@@ -702,6 +722,11 @@ def char_update() -> None:
 
 
 def item_update() -> None:
+    """Stock's, or a pack's (hooks.update_objects)."""
+    hooks.update_objects()
+
+
+def stock_item_update() -> None:
     # Stock update.c 855-860: object_list, newest first (instance.items
     # reversed). extract_obj takes an object's contents out of object_list
     # with it, so the walk never reaches them: skip anything extracted
@@ -860,6 +885,11 @@ def item_update() -> None:
 # * -- Furey
 # */
 def aggr_update() -> None:
+    """Stock's, or a pack's (hooks.update_aggression)."""
+    hooks.update_aggression()
+
+
+def stock_aggr_update() -> None:
     # A kill below can extract characters (a dead owner's pet), so walk a copy.
     # Stock update.c 1013: char_list, newest first (instance.characters
     # reversed).
@@ -991,7 +1021,7 @@ def pulse_once() -> None:
             prog_triggers.fire_pulses(pulse_point <= 0)
 
     if pulse_area <= 0:
-        pulse_area = merc.PULSE_AREA
+        pulse_area = hooks.pulse_length("area")
         with boundary.guard("area_update"):
             db.area_update()
         with boundary.guard("instance_number_save"):
@@ -1004,17 +1034,17 @@ def pulse_once() -> None:
             music.song_update()
 
     if pulse_npc <= 0:
-        pulse_npc = merc.PULSE_MOBILE
+        pulse_npc = hooks.pulse_length("mobile")
         with boundary.guard("npc_update"):
             npc_update()
         hooks.pulse("mobile")
     if pulse_violence <= 0:
-        pulse_violence = merc.PULSE_VIOLENCE
+        pulse_violence = hooks.pulse_length("violence")
         with boundary.guard("violence_update"):
             fight.violence_update()
         hooks.pulse("violence")
     if pulse_point <= 0:
-        pulse_point = merc.PULSE_TICK
+        pulse_point = hooks.pulse_length("tick")
         with boundary.guard("wiznet_tick"):
             handler_game.wiznet("TICK!", None, None, WizFlag.TICKS, 0, 0)
         with boundary.guard("weather_update"):

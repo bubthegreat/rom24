@@ -359,6 +359,85 @@ def alignment_choices(race: PcRace, guild: Guild) -> dict[str, int]:
     return {"g": 750, "n": 0, "e": -750}
 
 
+@_point(bool)
+def level_gained(ch: Pc, hide: bool) -> bool:
+    """A player has just gone up a level: its title, and what it gains.
+    ``hide``: it is told nothing (an immortal's advance). True when done.
+    Stock update.c advance_level: hit points, mana, moves, practices and a
+    train."""
+    from rom24 import update
+
+    update.stock_advance_level(ch, hide)
+    return True
+
+
+@_point(int)
+def pulse_length(kind: Literal["area", "mobile", "violence", "tick"]) -> int:
+    """How many pulses (merc.PULSE_PER_SECOND each second) from one update of
+    this kind to the next; asked each time one comes. Stock merc.h
+    PULSE_AREA, PULSE_MOBILE, PULSE_VIOLENCE and PULSE_TICK."""
+    from rom24 import merc
+
+    return {
+        "area": merc.PULSE_AREA,
+        "mobile": merc.PULSE_MOBILE,
+        "violence": merc.PULSE_VIOLENCE,
+        "tick": merc.PULSE_TICK,
+    }[kind]
+
+
+@_point(bool)
+def update_weather() -> bool:
+    """At each tick: the hour turns, the sky changes, and those outside hear
+    of it. True when done. Stock update.c weather_update."""
+    from rom24 import update
+
+    update.stock_weather_update()
+    return True
+
+
+@_point(bool)
+def update_characters() -> bool:
+    """At each tick, every character: its gains, its timers, its affects'
+    time and the harm they do, and the autosave. True when done. Stock
+    update.c char_update."""
+    from rom24 import update
+
+    update.stock_char_update()
+    return True
+
+
+@_point(bool)
+def update_objects() -> bool:
+    """At each tick, every object: its affects' time, and its own timer
+    (a corpse decays). True when done. Stock update.c obj_update."""
+    from rom24 import update
+
+    update.stock_item_update()
+    return True
+
+
+@_point(bool)
+def update_mobiles() -> bool:
+    """At each mobile pulse, every mob: its special procedure, a shop's
+    gold, its pulse prog, scavenging and wandering. True when done. Stock
+    update.c mobile_update."""
+    from rom24 import update
+
+    update.stock_npc_update()
+    return True
+
+
+@_point(bool)
+def update_aggression() -> bool:
+    """At each pulse: an aggressive mob attacks a player near it. True when
+    done. Stock update.c aggr_update."""
+    from rom24 import update
+
+    update.stock_aggr_update()
+    return True
+
+
 # --- questions ----------------------------------------------------------------------
 
 # What one may do to another, to an object, or where it may go.
