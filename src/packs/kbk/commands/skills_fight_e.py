@@ -397,7 +397,7 @@ _COMBOS = {
 def check_paladin_combo(ch: Living, victim: Living) -> None:
     """KBK fight.c check_paladin_combo 10407-10606: at 5, 10, ... 30 combo
     points the paladin's sword strikes hard, heals its bearer by a spell
-    (rejuvenate does nothing until its spell is here) and may shatter bones
+    (spells/extra_spells.py has rejuvenate) and may shatter bones
     and soften the victim; past 30 the focus is lost."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     wield = ch.get_eq("main_hand")

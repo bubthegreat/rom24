@@ -421,6 +421,18 @@ def test_jinx_counts_the_skills(players):
     assert out.startswith("Entries found in skill table: ") and "\n0) " in out
 
 
+
+def test_jinx_writes_the_cabals_info(players, monkeypatch, tmp_path):
+    """KBK tracerah.c 1299 and db.c printCabalInfo 5584-5681."""
+    from rom24 import settings
+
+    monkeypatch.setattr(settings, "SYSTEM_DIR", str(tmp_path))
+    ch = players("Trjinxc", level=60)
+    run(ch, "jinx")
+    text = (tmp_path / "cinfo.txt").read_text()
+    assert text.startswith("ancient------------------------\nLong Name: Masters of Intrigue\nRaces Allowed: human ")
+    assert "\nAlign: evil\nEthos: any\nPowers: " in text and text.count("------------------------") == 9
+
 def test_throwdown_drops_what_is_held(players):
     ch = players("Trthrow")
     assert run(ch, "throwdown") == "You have nothing to throw down.\n"

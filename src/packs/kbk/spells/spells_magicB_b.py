@@ -635,8 +635,8 @@ def spell_disintegrate(ctx: api.SpellCtx) -> None:
     msg_obj="",
 )
 def spell_grounding(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_grounding 9197-9219. Its immunity is the work of the
-    code that reads the affect (not here yet)."""
+    """KBK magic.c spell_grounding 9197-9219. Its immunity is KBK's
+    check_immune's (hooks/spells_more_immune.py)."""
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level

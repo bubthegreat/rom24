@@ -484,8 +484,8 @@ def spell_group_teleport(ctx: api.SpellCtx) -> None:
 )
 def spell_duo_dimension(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_duo_dimension 1513-1548: improved invisibility
-    (what it hides one from is KBK's can_see, not here yet). KBK has no
-    spell "dew": that test never holds."""
+    (what it hides one from is KBK's can_see: hooks/remainder_handler.py).
+    KBK has no spell "dew": that test never holds."""
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level

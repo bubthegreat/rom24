@@ -732,8 +732,7 @@ def spell_unholy_affinity(ctx: api.SpellCtx) -> None:
 def spell_hand_of_vengeance(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_hand_of_vengeance 10705-10731: Enforcer's fist, for
     criminals only. KBK tests PLR_CRIMINAL (bb) in act: on a mob that bit is
-    ACT_GAIN; on a player, the criminal flag, which nothing here sets yet
-    (KBK's law is not ported)."""
+    ACT_GAIN; on a player, the criminal flag (the Enforcers' ``wanted``)."""
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level

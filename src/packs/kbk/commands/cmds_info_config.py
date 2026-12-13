@@ -83,8 +83,7 @@ def kbk(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (sections.
 
 
 def cabal_of(ch: Living) -> str:
-    """KBK's ch->cabal, by its name ("": none). Cabals are not here yet: a
-    section that keeps no cabal gives none."""
+    """KBK's ch->cabal, by its name ("": none); a mob's is not asked."""
     return cast("str", getattr(kbk(ch), "cabal", "")) if not ch.is_npc() else ""
 
 

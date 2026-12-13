@@ -84,8 +84,8 @@ class Restriction(NamedTuple):
     ethos: int
 
 
-# KBK tables.c 57-120. Only creation reads the classes and the races (comm.c,
-# not here yet); do_induct reads the alignment and the ethos.
+# KBK tables.c 57-120. do_induct reads the alignment and the ethos, and
+# print_cabal_info all of it.
 RESTRICTIONS = (
     Restriction((0,) * 13, (0,) * 24, 0, 0),
     Restriction((1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1), (0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0), 4, 7),
@@ -412,3 +412,32 @@ def report_cabal_items(ch: Living, argument: str) -> None:
                 speaker.do_say(text[:1].upper() + text[1:])
                 return
 
+
+
+_ALIGN_WORDS = ("none", "good", "neutral", "good/neutral", "evil", "good/evil", "neutral/evil", "any")
+_ETHOS_WORDS = ("none", "lawful", "neutral", "lawful/neutral", "chaotic", "lawful/chaotic", "neutral/chaotic", "any")
+
+
+def print_cabal_info() -> None:
+    """KBK db.c printCabalInfo 5584-5681: each cabal's long name, the races
+    and classes it takes, its alignments and ethos and its powers (the group
+    of its name), in cinfo.txt. KBK writes it in the folder it runs in; here
+    it is in the system folder. A cabal with no group has no powers (KBK
+    reads before its table)."""
+    from rom24 import atomic_file
+
+    tables = api.pack_module("kbk/lib/creation_helpers.py")
+    text = []
+    for number in range(1, len(CABALS)):
+        cabal, restr = CABALS[number], RESTRICTIONS[number]
+        text.append("%s------------------------\n" % cabal.name)
+        text.append("Long Name: %s\n" % cabal.long_name)
+        races = ("null race" if r == 0 else tables.RACES[r] for r, ok in enumerate(restr.races) if ok)
+        text.append("Races Allowed: %s\n" % "".join(race + " " for race in races))
+        text.append("Classes Allowed: %s\n" % "".join(tables.CLASSES[c] + " " for c, ok in enumerate(restr.classes) if ok))
+        text.append("Align: %s\n" % (_ALIGN_WORDS[restr.align] if 0 <= restr.align < 8 else "error"))
+        text.append("Ethos: %s\n" % (_ETHOS_WORDS[restr.ethos] if 0 <= restr.ethos < 8 else "error"))
+        group = const.group_table.get(cabal.name)
+        powers = [spell for spell in group.spells if spell] if group is not None else []
+        text.append("Powers: %s\n\n\n" % "".join(power + " " for power in powers))
+    atomic_file.write_text(os.path.join(settings.SYSTEM_DIR, "cinfo.txt"), "".join(text))

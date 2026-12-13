@@ -9,11 +9,11 @@ The engine's money holds silver in value[0] and gold in value[1]
 (object_creator.create_money). These commands keep the engine's money, so no
 coin is lost; what KBK says of coins (only gold) they say as KBK does.
 
-Not here yet, each named where KBK has it:
-- KBK's spirits (pcdata->death_status, HAS_DIED): no state for them.
-- The drop and give progs of an object, and a mob's bribe prog: the engine
-  has no such trigger; drop and give fire "object drop" and "object give",
-  which nothing registers yet.
+Left out, as never reached in KBK:
+- KBK's spirits (pcdata->death_status == HAS_DIED): KBK sets it nowhere.
+- An object's drop prog and a mob's bribe prog: no area of KBK has one.
+  Drop and give fire the object's "drop" and "give" progs, and the mob's
+  give prog.
 """
 
 from __future__ import annotations

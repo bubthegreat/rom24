@@ -57,9 +57,8 @@ def spell_absorb(ctx: api.SpellCtx) -> None:
 )
 def spell_trace(ctx: api.SpellCtx) -> None:
     """KBK magic.c 7878-7919: a look at a criminal's room, as if one stood
-    there. Only KBK's decoy (a mob) or a player with the criminal flag may be
-    traced; that flag is not here yet (it waits for KBK's law), so for now
-    only a decoy is."""
+    there. Only KBK's decoy (a mob) or a player with the criminal flag (set
+    by the Enforcers' ``wanted``) may be traced."""
     ch = ctx.ch
     name = handler_magic.target_name
     if not name:

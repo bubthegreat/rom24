@@ -218,6 +218,17 @@ def test_envenom_a_dagger(players, monkeypatch):
     assert [(af.location, af.modifier, af.level, af.duration) for af in venom] == [
         (merc.APPLY_HITROLL, 5, 37, 6), (merc.APPLY_DAMROLL, 5, 37, 6), (merc.APPLY_NONE, 0, 37, 6),  # newest first, as KBK's affect_to_obj
     ]
+    assert {af.packs["kbk"].aftype for af in venom} == {1}  # KBK act_obj.c 1150: AFT_SKILL
+
+
+def test_poisoned_food_is_a_spells_poison(players):
+    """KBK act_obj.c do_eat 1565-1576: the poison's aftype is AFT_SPELL."""
+    ch = players("Obj2eatpois")
+    bread = spawn_item(BREAD, ch)
+    bread.value[3] = 1
+    assert "You choke and gag." in run(ch, "eat bread")
+    poison = next(af for af in ch.affected if af.type == "poison")
+    assert poison.packs["kbk"].aftype == 0
 
 
 # --- what one wears ---------------------------------------------------------------------------

@@ -4,11 +4,8 @@ KBK's train (act_move.c 2502) and enter (act_enter.c 53) do what stock's do,
 line for line, so core's answer for them. KBK's get_max_train is in
 races/races.py.
 
-What KBK has and this does not yet:
-- The newbie flag, the hometown and the cabal of a player, and the empire:
-  read from the player's KBK section when a part adds them (``_kbk_field``),
-  with the defaults below until then.
-- KBK's aftype and affect_list_msg of an affect.
+The newbie flag, the hometown, the cabal and the empire of a player are
+its KBK section's (``_kbk_field``).
 """
 
 from __future__ import annotations
@@ -39,12 +36,12 @@ CAMOUFLAGE = api.flag(api.AffectFlag, "camouflage", 1 << 30)  # flags/flags.py, 
 DIR_LETTERS = "neswud"  # dir_name[door][0], KBK act_move.c 36
 
 
-# --- what KBK keeps that no part has yet ---------------------------------------------
+# --- what KBK keeps on a player ------------------------------------------------------------
 
 
 def _kbk_field(ch: Living, name: str, default: int | str | bool) -> int | str | bool:
-    """A field of KBK's pc_data (newbie, hometown, empire, cabal). The pack's
-    sections do not have it yet; until a part adds it, KBK's default answers."""
+    """A field of KBK's pc_data (newbie, hometown, empire, cabal); a mob's is
+    KBK's default."""
     if ch.is_npc():
         return default
     return cast("int | str | bool", getattr(cast("Pc", ch).packs["kbk"], name, default))  # Pc: is_npc() above
@@ -52,8 +49,7 @@ def _kbk_field(ch: Living, name: str, default: int | str | bool) -> int | str | 
 
 def _is_newbie(ch: Living) -> bool:
     """KBK act_info.c isNewbie 4442. KBK sets the flag at creation (comm.c 2541)
-    and clears it later (extra.c 350). Until the field exists, every player
-    counts as one, so recall works as in stock."""
+    and clears it later (extra.c 350)."""
     return not ch.is_npc() and bool(_kbk_field(ch, "newbie", True))
 
 
@@ -679,7 +675,10 @@ def do_sneak(ctx: api.CommandCtx) -> None:
         af.location = merc.APPLY_NONE
         af.modifier = 0
         af.bitvector = AffectFlag.SNEAK
-        ch.affect_add(af)  # KBK's aftype AFT_SKILL and "grants quiet movement" are not here
+        state = api.pack_module("kbk/lib/state.py")
+        state.affect(af).aftype = state.AFT_SKILL
+        state.affect(af).affect_list_msg = "grants quiet movement"
+        ch.affect_add(af)
         ch.send("You begin sneaking.\n")
     else:
         _improve(ch, "sneak", False, 3)

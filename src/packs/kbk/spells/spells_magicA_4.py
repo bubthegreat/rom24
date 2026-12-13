@@ -355,8 +355,8 @@ def spell_cone_of_cold(ctx: api.SpellCtx) -> None:
     msg_obj="",
 )
 def spell_protective_shield(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 6391-6414. Its work against bash is in the bash of KBK
-    (not here yet)."""
+    """KBK magic.c 6391-6414. Bash and the other blows that knock one down
+    read it (commands/skills_fight_b.py and others)."""
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch

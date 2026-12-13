@@ -453,8 +453,8 @@ def spell_firestream(ctx: api.SpellCtx) -> None:
     msg_obj="",
 )
 def spell_fireshield(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 7147-7177. What the shield does to one who strikes is in
-    KBK's fight.c, not here yet."""
+    """KBK magic.c 7147-7177. KBK's fight.c reads the shield only in blitz
+    (commands/skills_fight_e.py)."""
     _shield(ctx, "fireshield", "iceshield")
 
 
@@ -472,8 +472,8 @@ def spell_fireshield(ctx: api.SpellCtx) -> None:
     msg_obj="",
 )
 def spell_iceshield(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 7179-7208. What the shield does to one who strikes is in
-    KBK's fight.c, not here yet."""
+    """KBK magic.c 7179-7208. Nothing in KBK reads the shield but the
+    fireshield's spell, which takes it away."""
     _shield(ctx, "iceshield", "fireshield")
 
 

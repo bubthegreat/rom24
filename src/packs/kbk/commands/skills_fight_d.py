@@ -303,7 +303,7 @@ def do_forage(ctx: api.CommandCtx) -> None:
 
 def do_defend(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_defend 8677-8726: name the player one defends
-    (Char.defending keeps its id). Who reads it waits for its code."""
+    (Char.defending keeps its id). Nothing else in KBK reads it."""
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch

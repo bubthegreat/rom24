@@ -928,11 +928,12 @@ api.register("barkskin", do_barkskin, pos=merc.POS_STANDING, show=1)
 def do_jinx(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_jinx 1284-1301: an immortal's count of the skills and
     list of the groups. KBK's printCabalInfo (db.c 5584) then writes the
-    cabals to cinfo.txt; the cabals are not here yet, so it does not."""
+    cabals to cinfo.txt (lib/cabals_helpers.py print_cabal_info)."""
     ch = ctx.ch
     ch.send("Entries found in skill table: %d\n" % len(const.skill_table))
     for number, name in enumerate(const.group_table):
         ch.send("%d) %s\n" % (number, name))
+    api.pack_module("kbk/lib/cabals_helpers.py").print_cabal_info()
 
 
 api.register("jinx", do_jinx, pos=merc.POS_DEAD, level=60, show=0)

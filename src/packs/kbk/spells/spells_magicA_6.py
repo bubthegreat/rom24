@@ -14,8 +14,8 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 AC_PER_ONE_PERCENT_DECREASE_DAMAGE = -75.0  # KBK merc.h 1244
-# KBK merc.h 982. The engine has no such type: its check_immune finds no flag
-# for it, where KBK's (not ported) reckons it as bash.
+# KBK merc.h 982: a damage type of KBK's own, which KBK's check_immune
+# reckons as bash (hooks/spells_more_immune.py).
 DAM_EARTH = 21
 # KBK magic.c spell_dispel_magic 10562-10703: what it may unravel, in its
 # order. skill_lookup's prefixes are written out: "chill" is chill touch,
