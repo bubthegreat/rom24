@@ -66,6 +66,7 @@ class Char(api.Section):
     cloaked: int = 0
     set_items_worn: list[int] = [0] * 6  # MAX_SET_TYPES
     dual_wield: int = 0  # the id of the weapon in its second hand (WEAR_DUAL_WIELD), which it carries
+    owner: int = 0  # the id of the one who sent this mob (a sequestered demon's caster)
 
 
 @api.section("area", "kbk")
@@ -79,6 +80,9 @@ class Area(api.Section):
 class Room(api.Section):
     cabal: str = ""
     progs: dict[str, str] = {}  # a trigger to the name of KBK's function
+    # KBK room->affected, newest first: each a room_affect_data as a dict (name, aftype, level,
+    # duration, modifier, owner_name, tick_fun, end_fun), lib/classes_helpers.py.
+    affects: list[dict[str, str | int]] = []
 
 
 @api.section("mob", "kbk")
@@ -99,6 +103,8 @@ class Object(api.Section):
     progs: dict[str, str] = {}
     ghostly: bool = False  # only a ghost can have it, and it counts toward no limit
     held: bool = False  # a living player has had it, so a ghost leaves it alone
+    owner_class: str = ""  # a corpse: the class of the one who died (fight.c 3757)
+    no_phylactery: bool = False  # a corpse: the ritual of abominations was done on it
 
 
 @api.section("player", "kbk")
