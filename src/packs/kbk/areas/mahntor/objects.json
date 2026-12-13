@@ -493,7 +493,7 @@
   "packs": {
    "kbk": {
     "limit": 8,
-    "restrict": ["bard"]
+    "restrict": ["paladin"]
    }
   },
   "vnum": 2314,

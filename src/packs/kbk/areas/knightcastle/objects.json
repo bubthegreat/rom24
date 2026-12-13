@@ -53,7 +53,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["arcana"],
+    "restrict": ["knight"],
     "progs": {
      "fight": "fight_prog_golden_weapon"
     }
@@ -122,7 +122,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["arcana"]
+    "restrict": ["knight"]
    }
   },
   "vnum": 4506,
@@ -175,7 +175,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["arcana"]
+    "restrict": ["knight"]
    }
   },
   "vnum": 4507,
@@ -271,7 +271,7 @@
      [29, 2]
     ],
     "limit": 1,
-    "restrict": ["bard"],
+    "restrict": ["paladin"],
     "progs": {
      "fight": "fight_prog_golden_weapon"
     }

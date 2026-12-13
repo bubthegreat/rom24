@@ -420,7 +420,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["drow"]
+    "restrict": ["bard"]
    }
   },
   "vnum": 2959,
@@ -547,7 +547,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["channeler"],
+    "restrict": ["ranger"],
     "progs": {
      "fight": "fight_prog_ranger_staff"
     }
@@ -715,7 +715,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_black_sapphire"
     }
@@ -738,7 +738,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_fire_opal"
     }
@@ -761,7 +761,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_black_opal"
     }
@@ -784,7 +784,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_soapstone"
     }
@@ -807,7 +807,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_bloodstone"
     }
@@ -830,7 +830,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_black_pearl"
     }
@@ -853,7 +853,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_diamond"
     }
@@ -876,7 +876,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_pale_jade"
     }
@@ -899,7 +899,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_violet_garnet"
     }
@@ -922,7 +922,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_spherical_malachite"
     }
@@ -945,7 +945,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_sunstone"
     }
@@ -968,7 +968,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_zircon"
     }
@@ -991,7 +991,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_striped_glass"
     }
@@ -1014,7 +1014,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_basalt"
     }
@@ -1037,7 +1037,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_star_diopside"
     }
@@ -1060,7 +1060,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_rounded_jade"
     }
@@ -1083,7 +1083,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_malachite_disc"
     }
@@ -1106,7 +1106,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_pale_aquamarine"
     }
@@ -1129,7 +1129,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_granite"
     }
@@ -1152,7 +1152,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_amethyst"
     }
@@ -1175,7 +1175,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_milky_quartz"
     }
@@ -1198,7 +1198,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_tauroidal_beryl"
     }
@@ -1221,7 +1221,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_something_oily"
     }
@@ -1244,7 +1244,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_angled_jasper"
     }
@@ -1267,7 +1267,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_jade"
     }
@@ -1290,7 +1290,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_cats_eye"
     }
@@ -1313,7 +1313,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_cats_eye_agate"
     }
@@ -1336,7 +1336,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_faceted_jasper"
     }
@@ -1359,7 +1359,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_rainbow_moonstone"
     }
@@ -1382,7 +1382,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["healer"],
+    "restrict": ["necromancer"],
     "progs": {
      "invoke": "invoke_prog_black_diamond"
     }

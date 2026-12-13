@@ -44,7 +44,7 @@
   "packs": {
    "kbk": {
     "limit": 10,
-    "restrict": ["bit_30"]
+    "restrict": ["sylvan"]
    }
   },
   "vnum": 8903,
@@ -64,7 +64,7 @@
   "packs": {
    "kbk": {
     "limit": 10,
-    "restrict": ["bit_30"]
+    "restrict": ["sylvan"]
    }
   },
   "vnum": 8913,

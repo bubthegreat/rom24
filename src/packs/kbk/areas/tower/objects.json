@@ -1318,7 +1318,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["bounty"]
+    "restrict": ["mage"]
    }
   },
   "vnum": 11438,

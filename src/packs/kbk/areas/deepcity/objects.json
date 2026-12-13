@@ -294,7 +294,7 @@
   "packs": {
    "kbk": {
     "limit": 3,
-    "restrict": ["arcana"]
+    "restrict": ["knight"]
    }
   },
   "vnum": 29912,
@@ -344,7 +344,7 @@
   "packs": {
    "kbk": {
     "limit": 5,
-    "restrict": ["healer"]
+    "restrict": ["necromancer"]
    }
   },
   "vnum": 29914,
@@ -400,7 +400,7 @@
   "packs": {
    "kbk": {
     "limit": 4,
-    "restrict": ["bounty"]
+    "restrict": ["mage"]
    }
   },
   "vnum": 29916,
@@ -427,7 +427,7 @@
   "packs": {
    "kbk": {
     "limit": 5,
-    "restrict": ["bounty"]
+    "restrict": ["mage"]
    }
   },
   "vnum": 29917,
@@ -768,7 +768,7 @@
   "packs": {
    "kbk": {
     "limit": 3,
-    "restrict": ["giant"]
+    "restrict": ["drow"]
    }
   },
   "vnum": 29931,
@@ -807,7 +807,7 @@
   "packs": {
    "kbk": {
     "limit": 4,
-    "restrict": ["giant"]
+    "restrict": ["drow"]
    }
   },
   "vnum": 29933,
@@ -858,7 +858,7 @@
   "packs": {
    "kbk": {
     "limit": 3,
-    "restrict": ["bounty"]
+    "restrict": ["mage"]
    }
   },
   "vnum": 29938,
@@ -911,7 +911,7 @@
   "packs": {
    "kbk": {
     "limit": 5,
-    "restrict": ["bard"]
+    "restrict": ["paladin"]
    }
   },
   "vnum": 29943,

@@ -27,7 +27,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["thief"]
+    "restrict": ["warrior"]
    }
   },
   "vnum": 23261,
@@ -431,7 +431,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["healer"]
+    "restrict": ["necromancer"]
    }
   },
   "vnum": 23277,

@@ -31,7 +31,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["giant", "bounty"]
+    "restrict": ["drow", "mage"]
    }
   },
   "vnum": 1203,
@@ -634,7 +634,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["mage"]
+    "restrict": ["rager"]
    }
   },
   "vnum": 1230,
@@ -690,7 +690,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["mage"]
+    "restrict": ["rager"]
    }
   },
   "vnum": 1233,

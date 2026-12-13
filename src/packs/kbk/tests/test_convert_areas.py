@@ -351,3 +351,8 @@ def test_a_word_kbk_does_not_know_stops_the_area(tool, old, new, told):
     with pytest.raises(tool.KbkError) as caught:
         tool.parse("test", AREA.replace(old, new, 1))
     assert told in str(caught.value) and str(caught.value).startswith("test line ")
+
+
+def test_who_may_use_an_object_is_named_by_its_bit(tool):
+    """merc.h *_ONLY: bit D is BARD_ONLY and N PALADIN_ONLY (tables.c lists them in another order)."""
+    assert tool._bits(tool._RESTRICT, 1 << 3 | 1 << 4 | 1 << 13 | 1 << 25 | 1 << 30) == ["bard", "drow", "paladin", "healer", "sylvan"]

@@ -92,7 +92,7 @@
   "packs": {
    "kbk": {
     "limit": 3,
-    "restrict": ["ranger"]
+    "restrict": ["anti_paladin"]
    }
   },
   "vnum": 23102,
@@ -388,7 +388,7 @@
   "packs": {
    "kbk": {
     "limit": 4,
-    "restrict": ["bard"]
+    "restrict": ["paladin"]
    }
   },
   "vnum": 23108,
@@ -517,7 +517,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["centaur"]
+    "restrict": ["giant"]
    }
   },
   "vnum": 23111,
@@ -559,7 +559,7 @@
   "packs": {
    "kbk": {
     "limit": 4,
-    "restrict": ["bard"]
+    "restrict": ["paladin"]
    }
   },
   "vnum": 23112,
@@ -601,7 +601,7 @@
   "packs": {
    "kbk": {
     "limit": 2,
-    "restrict": ["centaur"]
+    "restrict": ["giant"]
    }
   },
   "vnum": 23113,

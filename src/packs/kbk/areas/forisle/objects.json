@@ -250,7 +250,7 @@
   "packs": {
    "kbk": {
     "limit": 3,
-    "restrict": ["bounty"]
+    "restrict": ["mage"]
    }
   },
   "vnum": 8410,
@@ -583,7 +583,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["human", "elementalist", "arcana"]
+    "restrict": ["human", "assassin", "knight"]
    }
   },
   "vnum": 8423,
@@ -919,7 +919,7 @@
   "packs": {
    "kbk": {
     "limit": 3,
-    "restrict": ["bounty"]
+    "restrict": ["mage"]
    }
   },
   "vnum": 8439,
@@ -1096,7 +1096,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["bounty"]
+    "restrict": ["mage"]
    }
   },
   "vnum": 8443,
@@ -1353,7 +1353,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["bounty"]
+    "restrict": ["mage"]
    }
   },
   "vnum": 8448,

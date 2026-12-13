@@ -150,9 +150,9 @@ _OWN: dict[type[enum.IntFlag], dict[int, str]] = {
     },
     F.WearFlag: {17: "brand", 18: "strap"},
 }
-_RESTRICT: Sequence[str] = (  # merc.h *_ONLY, tables.c restrict_flags
-    "human dwarf elf drow giant centaur troll draconian gnome warrior thief zealot anti_paladin bard ranger channeler "
-    "assassin necromancer elementalist healer rager ancient sylvan mage arcana knight outlaw bounty newbie paladin"
+_RESTRICT: Sequence[str] = (  # merc.h 1556-1588 *_ONLY, by bit (A is bit 0); Q is unused
+    "human dwarf elf bard drow giant centaur troll draconian gnome warrior thief zealot paladin anti_paladin ranger "
+    "bit_16 channeler assassin necromancer elementalist ancient arcana rager knight healer outlaw mage newbie bounty sylvan"
 ).split()
 _SPECS: Sequence[str] = (  # merc.h, tables.c extended_flags
     "cheap_shot parting_blow assassin sword_spec axe_spec hth_spec dagger_spec spear_spec mace_spec whip_spec polearm_spec"

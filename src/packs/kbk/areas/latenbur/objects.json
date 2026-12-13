@@ -108,7 +108,7 @@
   "packs": {
    "kbk": {
     "limit": 4,
-    "restrict": ["mage"]
+    "restrict": ["rager"]
    }
   },
   "vnum": 114,
@@ -722,7 +722,7 @@
   "packs": {
    "kbk": {
     "limit": 5,
-    "restrict": ["channeler"]
+    "restrict": ["ranger"]
    }
   },
   "vnum": 135,
@@ -798,7 +798,7 @@
   "packs": {
    "kbk": {
     "limit": 5,
-    "restrict": ["troll"]
+    "restrict": ["centaur"]
    }
   },
   "vnum": 137,
@@ -957,7 +957,7 @@
   "packs": {
    "kbk": {
     "limit": 5,
-    "restrict": ["zealot"]
+    "restrict": ["thief"]
    }
   },
   "vnum": 145,

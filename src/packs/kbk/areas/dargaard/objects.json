@@ -2674,7 +2674,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["healer"]
+    "restrict": ["necromancer"]
    }
   },
   "vnum": 16183,

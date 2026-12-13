@@ -135,7 +135,7 @@
   "packs": {
    "kbk": {
     "limit": 3,
-    "restrict": ["zealot"]
+    "restrict": ["thief"]
    }
   },
   "vnum": 904,

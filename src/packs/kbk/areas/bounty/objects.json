@@ -46,7 +46,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["paladin"]
+    "restrict": ["bounty"]
    }
   },
   "vnum": 8802,
@@ -65,7 +65,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["paladin"]
+    "restrict": ["bounty"]
    }
   },
   "vnum": 8803,
@@ -84,7 +84,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["paladin"]
+    "restrict": ["bounty"]
    }
   },
   "vnum": 8804,
@@ -129,7 +129,7 @@
  {
   "packs": {
    "kbk": {
-    "restrict": ["paladin"]
+    "restrict": ["bounty"]
    }
   },
   "vnum": 8807,

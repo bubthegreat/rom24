@@ -384,7 +384,7 @@
   "packs": {
    "kbk": {
     "limit": 6,
-    "restrict": ["bounty"],
+    "restrict": ["mage"],
     "progs": {
      "fight": "fight_prog_gloves_fortitude"
     }

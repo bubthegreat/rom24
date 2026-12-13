@@ -433,7 +433,7 @@
   "packs": {
    "kbk": {
     "limit": 5,
-    "restrict": ["thief"]
+    "restrict": ["warrior"]
    }
   },
   "vnum": 10961,

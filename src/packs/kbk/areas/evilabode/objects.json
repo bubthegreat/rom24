@@ -391,7 +391,7 @@
   "packs": {
    "kbk": {
     "limit": 4,
-    "restrict": ["thief"]
+    "restrict": ["warrior"]
    }
   },
   "vnum": 7612,
@@ -830,7 +830,7 @@
   "packs": {
    "kbk": {
     "limit": 2,
-    "restrict": ["anti_paladin"]
+    "restrict": ["zealot"]
    }
   },
   "vnum": 7625,

@@ -682,7 +682,7 @@
   "packs": {
    "kbk": {
     "limit": 2,
-    "restrict": ["centaur"]
+    "restrict": ["giant"]
    }
   },
   "vnum": 13220,

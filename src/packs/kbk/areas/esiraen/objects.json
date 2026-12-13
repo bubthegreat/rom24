@@ -3,7 +3,7 @@
   "packs": {
    "kbk": {
     "limit": 1,
-    "restrict": ["bounty"],
+    "restrict": ["mage"],
     "progs": {
      "wear": "wear_prog_rune_dagger",
      "remove": "remove_prog_rune_dagger"
@@ -46,7 +46,7 @@
   "packs": {
    "kbk": {
     "limit": 2,
-    "restrict": ["thief"]
+    "restrict": ["warrior"]
    }
   },
   "vnum": 27502,
@@ -66,7 +66,7 @@
   "packs": {
    "kbk": {
     "limit": 2,
-    "restrict": ["centaur"]
+    "restrict": ["giant"]
    }
   },
   "vnum": 27503,

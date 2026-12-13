@@ -107,7 +107,7 @@
   "packs": {
    "kbk": {
     "limit": 10,
-    "restrict": ["troll"]
+    "restrict": ["centaur"]
    }
   },
   "vnum": 24304,
