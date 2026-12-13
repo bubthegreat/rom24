@@ -137,7 +137,10 @@ def DAZE_STATE(ch: Living, npulse: int) -> None:
 
 
 def get_carry_weight(ch: Living) -> int:
-    return ch.carry_weight + (game_utils.c_div(ch.silver, 10) + game_utils.c_div(ch.gold * 2, 5))
+    """merc.h get_carry_weight; a pack may weigh coins its own way."""
+    from rom24 import hooks
+
+    return hooks.carried_weight(ch)
 
 
 # Object macros.

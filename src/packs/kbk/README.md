@@ -155,5 +155,6 @@ a sum is involved.
   denied access." and closes. The converter takes a class's attribute from
   KBK's human limits (bard and healer from their kind). In KBK nobody loses
   experience by fleeing.
-- A coin weighs as in stock.
+- Coins on the ground or in a corpse weigh as in stock; in a purse they weigh
+  as in KBK (`hooks/liveplay_weight.py`).
 - A flag that only KBK has is stored and shown, and has no effect of its own.
