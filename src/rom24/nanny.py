@@ -239,7 +239,11 @@ def con_get_name(self: TelnetClient) -> None:
     # stock would refuse it (a mob's keyword, "Rom", "Alan...", a letter
     # outside ASCII). An owner decision: wave-4 backlog item 28. Those
     # rules saw the name title-cased.
-    legal = check_parse_name(name)
+    # hooks.legal_name: stock's check_parse_name, or a pack's rules, which
+    # may give the name back in another case.
+    accepted = hooks.legal_name(name)
+    legal = bool(accepted)
+    name = accepted or name
     if not legal and not _old_port_name_ok(name.title()):
         self.send("Illegal name, try another.\nName: ")
         return
@@ -345,7 +349,7 @@ def con_get_new_password(self: TelnetClient) -> None:
     # Stock comm.c 1751-1753: "\n\r" first. The client echoes nothing
     # while the echo is off, so the next prompt would share the line.
     ch_dummy.send("\n")
-    if len(argument) < 5:
+    if hooks.password_too_short(argument):
         ch_dummy.send("Password must be at least five characters long.\nPassword: ")
         return
     ch_dummy.pwd = passwords.hash_password(argument)
@@ -373,12 +377,17 @@ def con_confirm_new_password(self: TelnetClient) -> None:
     # with this live descriptor as its desc.
     ch = ch_dummy
     cast("TelnetClient", ch.desc).password_mode_off()  # this descriptor: save.legacy_load_char_obj bound it
+    hooks.creation_begins(ch)
+
+
+def ask_race(ch: handler_pc.Pc) -> None:
+    """Stock's first question of creation (hooks.creation_begins)."""
     ch.send("The following races are available:\n  ")
     for race in const.races_to_pick():
         ch.send("%s " % race)
 
     ch.send("\nWhat is your race (help for more information)? ")
-    self.set_connected(con_get_new_race)
+    cast("TelnetClient", ch.desc).set_connected(con_get_new_race)  # this descriptor: save.legacy_load_char_obj bound it
 
 
 def con_get_new_race(self: TelnetClient) -> None:
@@ -643,6 +652,7 @@ def con_get_old_password(self: TelnetClient) -> None:
     if not right:
         # Stock closes the connection on the first wrong password.
         ch_dummy.send("Wrong password.\n")
+        hooks.wrong_password(ch_dummy.name, self.host)
         comm.close_socket(self)
         return
     if passwords.needs_upgrade(ch_dummy.pwd):
@@ -778,7 +788,7 @@ def con_read_motd(self: TelnetClient) -> None:
         ch.send("Please report old password with bug.\n")
         ch.send("Type 'password null <new password>' to fix.\n")
 
-    ch.send("\nWelcome to ROM 2.4.  Please do not feed the mobiles.\n")
+    ch.send(hooks.welcome(ch))
     # Stock builds the pet in load_char_obj (save.c fread_pet 1150:
     # create_mobile puts it on char_list), before the owner joins char_list
     # here: the pet is older than its owner.
@@ -793,32 +803,7 @@ def con_read_motd(self: TelnetClient) -> None:
     # block changes ch.level, so decide which branch runs before it does.
     new_player = ch.level == 0
     if new_player:
-        ch.perm_stat[ch.guild.attr_prime] += 3  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-        ch.position = merc.POS_STANDING
-        ch.level = 1
-        ch.exp = hooks.exp_for_level(ch, 1)
-        ch.hit = ch.max_hit
-        ch.mana = ch.max_mana
-        ch.move = ch.max_move
-        ch.train = 3
-        ch.practice = 5
-        buf = "the %s" % ch.guild.titles[ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-            1 if ch.sex == merc.SEX_FEMALE else 0
-        ]
-        ch.title = buf
-        # ch.prompt = "<%hhp %mm %vmv> "
-        # Stock do_outfit("") takes the weapon the character knows best:
-        # CON_PICK_WEAPON set the picked one to 40.
-        ch.do_outfit("")
-        ch.put(
-            object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_MAP], 0)
-        )
-        school_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
-        school = instance.rooms[school_id]
-        school.put(ch)
-        ch.send("\n")
-        ch.do_help("newbie info")
-        ch.send("\n")
+        hooks.first_login(ch)
 
         # TODO: create a player manifest that we can use/check, instead of needing to walk the dir.
         player_files = os.listdir(settings.PLAYER_DIR)
@@ -872,6 +857,36 @@ def con_read_motd(self: TelnetClient) -> None:
 
     ch.do_unread("")
     hooks.logged_in(ch)
+
+
+def stock_first_login(ch: handler_pc.Pc) -> None:
+    """Stock comm.c CON_READ_MOTD's new character (hooks.first_login)."""
+    ch.perm_stat[ch.guild.attr_prime] += 3  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+    ch.position = merc.POS_STANDING
+    ch.level = 1
+    ch.exp = hooks.exp_for_level(ch, 1)
+    ch.hit = ch.max_hit
+    ch.mana = ch.max_mana
+    ch.move = ch.max_move
+    ch.train = 3
+    ch.practice = 5
+    buf = "the %s" % ch.guild.titles[ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+        1 if ch.sex == merc.SEX_FEMALE else 0
+    ]
+    ch.title = buf
+    # ch.prompt = "<%hhp %mm %vmv> "
+    # Stock do_outfit("") takes the weapon the character knows best:
+    # CON_PICK_WEAPON set the picked one to 40.
+    ch.do_outfit("")
+    ch.put(
+        object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_MAP], 0)
+    )
+    school_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
+    school = instance.rooms[school_id]
+    school.put(ch)
+    ch.send("\n")
+    ch.do_help("newbie info")
+    ch.send("\n")
 
 
 def con_playing(self: TelnetClient) -> None:
