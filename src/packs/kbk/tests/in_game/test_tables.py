@@ -87,9 +87,13 @@ def _kbk_skills():
         return json.load(fp)
 
 
-def test_a_spell_with_no_code_loads_and_is_told(players, said):
-    # A spell of KBK's that no part has written yet: the first in the table.
-    name = next(name for name, row in const.skill_table.items() if row.spell_fun is const.SPELL_FUN_NULL and row.slot)
+def test_a_spell_with_no_code_loads_and_is_told(players, said, monkeypatch):
+    # A spell of KBK's that no part has written yet: the first in the table,
+    # or, when every one is written, the first that is, made unwritten here.
+    unwritten = [name for name, row in const.skill_table.items() if row.spell_fun is const.SPELL_FUN_NULL and row.slot]
+    name = unwritten[0] if unwritten else next(n for n, r in const.skill_table.items() if r.slot and n in _kbk_skills())
+    if not unwritten:
+        monkeypatch.setitem(const.skill_table, name, const.skill_table[name].model_copy(update={"spell_fun": const.SPELL_FUN_NULL}))
     ch = players("Tablecast", guild="channeler", level=40)
     ch.learned[name] = 100
     assert "You don't know any spells of that name." in run(ch, "cast '%s'" % name)

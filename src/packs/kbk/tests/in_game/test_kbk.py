@@ -77,7 +77,7 @@ def test_every_race_of_the_mobs_is_there(booted_world):
 
 def test_the_spells_of_objects_that_are_not_written_yet(booted_world):
     told = [line for lines in loading.report.missing.values() for line in lines if "has spell" in line]
-    assert told and all(re.search(r"has spell '[^']+' \(objects [\d, ]+\)", line) for line in told), told
+    assert all(re.search(r"has spell '[^']+' \(objects [\d, ]+\)", line) for line in told), told
     assert not any("'power word kill'" in line for line in told), told  # written: spells/skills_fight_spells.py
 
 

@@ -109,14 +109,15 @@ def _skill_kinds():
         return {name: row["ctype"] for name, row in json.load(fp).items()}
 
 
-def test_a_power_with_no_code_yet_is_a_stub(players):
+def test_a_power_with_no_code_yet_is_a_stub(players, monkeypatch):
     ch = players("Skcalls", guild="channeler", level=60)
-    # A power of KBK's that no part has written yet: the first in the table.
-    name = next(
-        name
-        for name, kind in _skill_kinds().items()
-        if kind == "power" and name in const.skill_table and const.skill_table[name].spell_fun is const.SPELL_FUN_NULL
-    )
+    # A power of KBK's that no part has written yet: the first in the table,
+    # or, when every one is written, the first power made unwritten here.
+    powers = [name for name, kind in _skill_kinds().items() if kind == "power" and name in const.skill_table]
+    unwritten = [name for name in powers if const.skill_table[name].spell_fun is const.SPELL_FUN_NULL]
+    name = unwritten[0] if unwritten else powers[0]
+    if not unwritten:
+        monkeypatch.setitem(const.skill_table, name, const.skill_table[name].model_copy(update={"spell_fun": const.SPELL_FUN_NULL}))
     ch.learned = {name: 100}
     assert run(ch, "call '%s'" % name) == "That power does not work here yet.\n"
 
