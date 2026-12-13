@@ -6,7 +6,7 @@ section, a mob in its ``Mob`` one. Read them with
 ``api.pack_module("kbk/lib/state.py").char(ch)``.
 
 Left out, as only C plumbing: the list links (next, next_in_room), the
-buffers (buffer, temp_history_buffer, the text editor's entering_text,
+buffers (buffer, the text editor's entering_text,
 entered_text and end_fun), track_dir (KBK's 40000 rooms of tracks, which
 its own code never reads back), extracted and valid (the engine's), status
 (set nowhere), progtypes (the engine's progs), pc_data security and helpid
@@ -129,6 +129,7 @@ class Player(Char):
     style: int = 0
     styles: int = 0
     history: str = ""  # history_buffer
+    temp_history: str = Field("", exclude=True)  # temp_history_buffer: do_history's draft, never saved (KBK save.c)
     logon_time: str = ""
     sitetrack: str = ""
     host: str = ""
