@@ -41,6 +41,7 @@ if TYPE_CHECKING:
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
+    from rom24.miniboa.telnet import TelnetClient
 
 _manager = pluggy.PluginManager("rom24")
 _spec = pluggy.HookspecMarker("rom24")
@@ -121,6 +122,12 @@ def reload_failed(target: str, error: str) -> None:
 @_point(None)
 def logged_in(ch: Pc) -> None:
     """A player has entered the game and stands in a room."""
+
+
+@_point(None)
+def wrong_password(name: str, d: TelnetClient) -> None:
+    """A returning character's password was wrong ("Wrong password."), on the
+    connection ``d``. It closes right after."""
 
 
 @_point(None)
@@ -357,6 +364,57 @@ def alignment_choices(race: PcRace, guild: Guild) -> dict[str, int]:
     told so and not asked; with none, it is not asked and stays as it is.
     Stock comm.c CON_GET_ALIGNMENT: good, neutral or evil, 750, 0 or -750."""
     return {"g": 750, "n": 0, "e": -750}
+
+
+@_point(str)
+def legal_name(name: str) -> str:
+    """The name one gives at the login, as the game takes it, or "" when it is
+    refused ("Illegal name, try another."). Asked of every name, new or old.
+    Stock comm.c check_parse_name: the name as it is, when stock's rules
+    allow it."""
+    from rom24 import nanny
+
+    return name if nanny.check_parse_name(name) else ""
+
+
+@_point(bool)
+def password_too_short(password: str) -> bool:
+    """A new character's password is refused ("Password must be at least five
+    characters long."). Stock comm.c CON_GET_NEW_PASSWORD: under five
+    characters."""
+    return len(password) < 5
+
+
+@_point(bool)
+def creation_begins(ch: Pc) -> bool:
+    """A new character has its password: ask the first question of its
+    creation and set its connection's next state (``ch.desc.set_connected``).
+    True when done. A pack's own steps end as stock's do: the message of the
+    day shown and the connection at nanny.con_read_motd. Stock comm.c
+    CON_CONFIRM_NEW_PASSWORD: the races, then CON_GET_NEW_RACE."""
+    from rom24 import nanny
+
+    nanny.ask_race(ch)
+    return True
+
+
+@_point(str)
+def welcome(ch: Pc) -> str:
+    """What a player reads once past the message of the day, before it
+    enters. Stock comm.c CON_READ_MOTD."""
+    return "\nWelcome to ROM 2.4.  Please do not feed the mobiles.\n"
+
+
+@_point(bool)
+def first_login(ch: Pc) -> bool:
+    """A new character (level 0) enters the game for the first time: make it
+    ready and put it in a room. True when done. Stock comm.c CON_READ_MOTD:
+    level 1 and 3 more in its class's attribute, its gear and map, the school,
+    and the help "newbie info"."""
+    from rom24 import nanny
+
+    nanny.stock_first_login(ch)
+    return True
 
 
 # --- questions ----------------------------------------------------------------------
