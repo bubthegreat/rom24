@@ -66,7 +66,12 @@ NAMES = (
     "Abrix", "Belvon", "Corthy", "Dravik", "Elmund", "Fezzik", "Gorlan", "Hestra", "Ivolo", "Jarnek",
     "Kelvra", "Lomir", "Mezzar", "Norvik", "Olrund", "Pellam", "Quorin", "Ruskin", "Selvar", "Tromik",
 )  # fmt: skip
-QUIT_RE = r"Alas, all good things must come to an end\.|Farewell|You may not quit|No way!|You can't quit|You cannot quit"
+# The answers to "quit": the goodbye (stock act_comm.c do_quit, KBK's), or
+# a refusal of stock's or KBK's.
+QUIT_RE = (
+    r"Alas, all good things must come to an end\.|No way! You are fighting\.|You're not DEAD yet\.|You can't quit"
+    r"|Now why would you want to leave your master\?|You don't feel safe enough to quit here\.|You cannot quit"
+)
 STOPWORDS = {
     "the", "and", "are", "here", "you", "your", "is", "its", "his", "her", "with", "from", "this", "that",
     "standing", "sitting", "resting", "sleeping", "fighting", "lying", "floor", "ground", "some", "has",
@@ -96,9 +101,12 @@ def soak_pack(into: Path, game: str, speed: int) -> None:
 from __future__ import annotations
 
 import logging
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from rom24 import api
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 logger = logging.getLogger(__name__)
 _count = [0]
@@ -114,6 +122,11 @@ def pulse(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
     if kind == "tick":
         _count[0] += 1
         logger.info("soak tick %d", _count[0])
+
+
+@api.hook(api.hooks.character_died)
+def character_died(victim: Living, killer: Living) -> None:
+    logger.info("soak death: %s pc=%s", victim.name, not victim.is_npc())
 '''
     )
 
@@ -129,6 +142,7 @@ class SoakServer(Server):
         self._problems: list[str] = []
         self._pending = 0  # lines of a traceback still to keep
         self.ticks = 0
+        self.deaths = {"pc": 0, "mob": 0}
         super().__init__(name, packs, work, extra_packs_dirs)
 
     def _read_new(self) -> None:
@@ -147,6 +161,8 @@ class SoakServer(Server):
                     continue
                 if " soak tick " in line:
                     self.ticks += 1
+                elif " soak death: " in line:
+                    self.deaths["pc" if line.endswith("pc=True") else "mob"] += 1
                 if LOG_BAD_RE.search(line) and not any(allowed in line for allowed in LOG_ALLOWED):
                     self._problems.append(line)
                     if "Traceback" in line:
@@ -169,7 +185,6 @@ class SoakServer(Server):
 @dataclass
 class Counts:
     actions: int = 0
-    kills: int = 0
     deaths: int = 0
     relogs: int = 0
     huhs: dict[str, int] = field(default_factory=dict)
@@ -191,6 +206,8 @@ class Bot:
         self.p = self._connect()
         self.exits: list[str] = []
         self.things: list[str] = []  # words of the mobs and objects in the room
+        self.room_lines: list[str] = []  # the lines of those, one a thing
+        self.verb = "cast"  # KBK's communers "commune" (KBK magic.c)
         self.carried: list[str] = []
         self.worn: list[str] = []
         self.spells: list[str] = []
@@ -271,8 +288,8 @@ class Bot:
         """Quit (if the game lets one) and log back in."""
         p = self.p
         p.send("quit")
-        match = p.wait_for(QUIT_RE + "|" + PROMPT_RE.pattern, timeout=30, what="the answer to quit")
-        if not re.match(r"Alas|Farewell", match.group(0)):
+        match = p.wait_for(QUIT_RE, timeout=45, what="the answer to quit")
+        if not match.group(0).startswith("Alas"):
             p.settle()
             return
         p.close()
@@ -302,6 +319,7 @@ class Bot:
         after = text[exits.end() :]
         lines = [line for line in after.split("\n") if line.strip() and not PROMPT_RE.search(line)]
         self.things = self._words(lines)
+        self.room_lines = lines
 
     def _learn_list(self, text: str, start: str) -> list[str]:
         found = re.search(start, text)
@@ -318,7 +336,6 @@ class Bot:
             word = line.split()[0]
             self.counts.huhs[word] = self.counts.huhs.get(word, 0) + 1
         self.counts.deaths += len(re.findall(r"You have been KILLED!!", out))
-        self.counts.kills += len(re.findall(r"You receive \d+ experience points?", out))
         if "[Exits" in out:
             self._learn_room(out)
         return out
@@ -329,12 +346,20 @@ class Bot:
     def target(self) -> str:
         return self.pick(self.things, "self")
 
+    def foe(self) -> str:
+        """A word of one thing in the room, most often not another bot."""
+        lines = self.room_lines
+        if self.rng.random() < 0.9:
+            lines = [line for line in lines if not any(other in line for other in self.others)]
+        words = self._words([self.rng.choice(lines)]) if lines else []
+        return self.pick(words, "monster")
+
     def act(self) -> None:
         rng = self.rng
         actions: list[tuple[int, str]] = [
-            (14, "walk"), (6, "look"), (8, "kill"), (3, "flee"), (6, "cast"), (4, "skill"), (3, "get"),
+            (25, "walk"), (6, "look"), (12, "kill"), (3, "flee"), (6, "cast"), (4, "skill"), (3, "get"),
             (3, "wear"), (2, "remove"), (2, "drop"), (1, "put"), (1, "sacrifice"), (2, "buy"), (2, "sell"),
-            (2, "list"), (2, "eat"), (2, "drink"), (2, "rest"), (1, "sleep"), (2, "wake"), (2, "recall"),
+            (2, "list"), (2, "eat"), (2, "drink"), (2, "rest"), (1, "sleep"), (2, "wake"), (1, "recall"),
             (2, "group"), (2, "say"), (2, "tell"), (2, "score"), (3, "inventory"), (2, "equipment"),
             (1, "skills"), (1, "spells"), (1, "save"), (1, "stand"), (1, "relog"),
         ]  # fmt: skip
@@ -345,20 +370,20 @@ class Bot:
         elif what == "look":
             self.cmd(rng.choice(["look", "look", "exits", "look " + self.target()]))
         elif what == "kill":
-            self.cmd("%s %s" % (rng.choice(["kill", "kill", "hit"]), self.pick(self.things, "monster")))
+            self.cmd("%s %s" % (rng.choice(["kill", "kill", "hit"]), self.foe()))
         elif what == "flee":
             self.cmd("flee")
         elif what == "cast":
             if not self.spells:
                 self._learn_spells()
             spell = self.pick(self.spells, "armor")
-            on = rng.choice(["", " self", " " + self.target(), " " + self.pick(self.carried, "self")])
-            self.cmd("cast '%s'%s" % (spell, on))
+            on = rng.choice(["", " self", " " + self.foe(), " " + self.foe(), " " + self.pick(self.carried, "self")])
+            self.cmd("%s '%s'%s" % (self.verb, spell, on))
         elif what == "skill":
             if not self.skills:
                 self._learn_skills()
             skill = self.pick(self.skills, "kick").split()[0].strip("'")
-            self.cmd("%s %s" % (skill, rng.choice(["", self.target()])))
+            self.cmd("%s %s" % (skill, rng.choice(["", self.foe(), self.foe()])))
         elif what == "get":
             self.cmd(rng.choice(["get all", "get " + self.target(), "get all corpse", "get all.coins", "get all " + self.target()]))
         elif what == "wear":
@@ -407,7 +432,11 @@ class Bot:
         self.skills = [name.strip() for name in found if name.split()[0] in self.commands]
 
     def _learn_spells(self) -> None:
-        self.spells = [name.strip() for name in re.findall(r"([a-z][a-z' -]*?)\s+(?:\d+ mana|n/a)", self.cmd("spells"))]
+        out = self.cmd("spells")
+        if "knows no spells" in out:
+            self.verb = "commune"
+            out = self.cmd("supplications")
+        self.spells = [name.strip() for name in re.findall(r"([a-z][a-z' -]*?)\s+(?:\d+ mana|n/a)", out)]
 
     def play(self, until: float) -> None:
         self.create()
@@ -495,13 +524,14 @@ def run_game(game: str, minutes: float, bots: int, seed: int, speed: int, keep: 
     for bot in crew:
         for word, n in bot.counts.huhs.items():
             huhs[word] = huhs.get(word, 0) + n
-    summary = "%s: seed %d, %d bots, %.1f min, %d actions, %d kills, %d deaths, %d relogs, %d ticks" % (
+    summary = "%s: seed %d, %d bots, %.1f min, %d actions, %d mobs killed, %d players killed (%d deaths seen by bots), %d relogs, %d ticks" % (
         game,
         seed,
         len(crew),
         (time.monotonic() - started) / 60,
         actions,
-        sum(bot.counts.kills for bot in crew),
+        server.deaths["mob"] if server is not None else 0,
+        server.deaths["pc"] if server is not None else 0,
         sum(bot.counts.deaths for bot in crew),
         sum(bot.counts.relogs for bot in crew),
         server.ticks if server is not None else 0,
