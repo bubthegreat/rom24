@@ -20,7 +20,6 @@ def _core(path: str, name: str) -> api.CommandFunc:
 
 # KBK interp.c: name, core's file and function, position, level, log, show.
 for _name, _path, _func, _pos, _level, _log, _show in (
-    ("changes", "core/commands/do_note.py", "do_changes", merc.POS_DEAD, 0, merc.LOG_NORMAL, 0),
     ("clone", "core/commands/do_clone.py", "do_clone", merc.POS_DEAD, 58, merc.LOG_ALWAYS, 1),
     ("disconnect", "core/commands/do_disconnect.py", "do_disconnect", merc.POS_DEAD, 58, merc.LOG_ALWAYS, 1),
     ("newlock", "core/commands/do_newlock.py", "do_newlock", merc.POS_DEAD, 60, merc.LOG_ALWAYS, 1),
