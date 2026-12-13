@@ -10,7 +10,7 @@ JSON files in src/packs/kbk/areas, made by tools/convert_areas.py from KBK's
 - The editors (edit, aedit, redit, medit, oedit), resets' editing, asave and
   progset say how it is done here.
 - ltrack: KBK's table of logins is not kept; the game's log has a line for
-  each login. pktrack: no log of player kills is kept yet.
+  each login. pktrack is hooks/sys_fight.py's, on the log of player kills.
 """
 
 from __future__ import annotations
@@ -386,7 +386,7 @@ def do_charmed(ctx: api.CommandCtx) -> None:
     _page(ctx, "%-2d) %-6d - %s\n" % (1, pet.vnum, short))
 
 
-# --- ltrack, pktrack (sqlite.c) -------------------------------------------------------------------
+# --- ltrack (sqlite.c) -------------------------------------------------------------------
 
 
 @api.command("ltrack", pos=merc.POS_DEAD, level=59)
@@ -399,11 +399,3 @@ def do_ltrack(ctx: api.CommandCtx) -> None:
         "No table of logins is kept here. The game's log has a line for each:\n"
         "'<name>@<host> has connected.' and '<name>@<host> new player.'; search it there.\n"
     )
-
-
-@api.command("pktrack", pos=merc.POS_DEAD, level=54)
-def do_pktrack(ctx: api.CommandCtx) -> None:
-    """KBK sqlite.c do_pktrack 452-518: searches KBK's table of player kills
-    (pklogs, written by act_comm.c 2654 at each such death). Not here yet:
-    nothing keeps a log of player kills."""
-    ctx.ch.send("Pktrack does not work yet: no log of player kills is kept here.\n")

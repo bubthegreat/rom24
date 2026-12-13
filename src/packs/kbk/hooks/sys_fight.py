@@ -139,7 +139,7 @@ def each_pulse(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
                 lib.last_fought(ch)
 
 
-@api.command("pktrack", pos=merc.POS_DEAD, level=54, override=True)
+@api.command("pktrack", pos=merc.POS_DEAD, level=54)
 def do_pktrack(ctx: api.CommandCtx) -> None:
     """KBK sqlite.c do_pktrack 452-518: the log of player kills
     (lib/sys_fight.py temp_death_log), by killer, dead, either, date or
