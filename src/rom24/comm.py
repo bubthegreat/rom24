@@ -888,13 +888,16 @@ def check_reconnect(d: TelnetClient, name: str, fConn: bool) -> bool:
                 ch.timer = 0
                 ch.send("Reconnecting. Type replay to see missed tells.\n")
                 handler_game.act("$n has reconnected.", ch, None, None, merc.TO_ROOM)
-                logger.info("%s@%s reconnected.", ch.name, d.host)
-                handler_game.wiznet(
-                    "$N groks the fullness of $S link.", ch, None, WizFlag.LINKS, 0, 0
-                )
+                hooks.tell_reconnect(ch, d)
                 d.set_connected(nanny.con_playing)
             return True
     return False
+
+
+def stock_tell_reconnect(ch: Pc, d: TelnetClient) -> None:
+    """Stock comm.c check_reconnect's log and wiznet (hooks.tell_reconnect)."""
+    logger.info("%s@%s reconnected.", ch.name, d.host)
+    handler_game.wiznet("$N groks the fullness of $S link.", ch, None, WizFlag.LINKS, 0, 0)
 
 
 def _free_unplaced_character(ch: Living | CharDummy | None) -> None:

@@ -138,6 +138,12 @@ def logged_out(ch: Pc) -> None:
 
 
 @_point(None)
+def dying(victim: Living, killer: Living) -> None:
+    """One is about to die, by ``killer`` (itself when nobody killed it):
+    before anything is asked whether its death is stopped (fight.is_saved)."""
+
+
+@_point(None)
 def character_died(victim: Living, killer: Living) -> None:
     """A kill, or an immortal's slay. After the killer's experience and the
     victim's loss, before the corpse: the victim is still in its room with all
@@ -768,6 +774,45 @@ def creation_begins(ch: Pc) -> bool:
     return True
 
 
+@_point(bool)
+def tell_login(ch: Pc, d: TelnetClient) -> bool:
+    """A player made before has given its password on the connection ``d``
+    (and is not link-dead): what the log and the immortals are told. True
+    when done. Stock comm.c CON_GET_OLD_PASSWORD: "<name>@<host> has
+    connected." to the log, and to wiznet's sites for those of its trust."""
+    from rom24 import nanny
+
+    nanny.stock_tell_login(ch, d)
+    return True
+
+
+@_point(bool)
+def tell_reconnect(ch: Pc, d: TelnetClient) -> bool:
+    """A link-dead player has its link back on the connection ``d``; it has
+    been told "Reconnecting." and its room has seen it. What the log and the
+    immortals are told, and what else comes of it. True when done. Stock
+    comm.c check_reconnect: "<name>@<host> reconnected." to the log, and
+    "$N groks the fullness of $S link." to wiznet's links."""
+    from rom24 import comm
+
+    comm.stock_tell_reconnect(ch, d)
+    return True
+
+
+@_point(bool)
+def unread_before_room(ch: Pc) -> bool:
+    """Is a player who enters told of its unread notes before it is put in a
+    room (and before ``entering``)? Stock comm.c CON_READ_MOTD: no, at the
+    end, after it looks and the immortals are told."""
+    return False
+
+
+@_point(None)
+def entering(ch: Pc) -> None:
+    """A player past the message of the day is in the game's list, and in no
+    room yet; a new one (level 0) is not made ready yet (first_login)."""
+
+
 @_point(str)
 def welcome(ch: Pc) -> str:
     """What a player reads once past the message of the day, before it
@@ -1055,6 +1100,14 @@ def special_may_run(mob: Npc) -> bool:
 def may_reset(template: Items) -> bool:
     """A reset is about to make one for a room or a container."""
     return True
+
+
+@_point(bool, "first")
+def name_denied(name: str) -> bool:
+    """A name that passes the rules is typed at the login: may no one play
+    it? Then the connection is told "You are denied access." and closes.
+    Stock: no."""
+    return False
 
 
 @_point(bool, "first")

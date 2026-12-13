@@ -252,6 +252,10 @@ def con_get_name(self: TelnetClient) -> None:
     if not legal and not _old_port_name_ok(name.title()):
         self.send("Illegal name, try another.\nName: ")
         return
+    if hooks.name_denied(name):
+        self.send("You are denied access.\n")
+        comm.close_socket(self)
+        return
 
     stub = handler_pc.Pc.load_stub(name)
     if not stub and (not legal or hooks.name_refused(name)):
@@ -732,9 +736,7 @@ def _password_accepted(self: TelnetClient, ch_dummy: CharDummy | handler_pc.Pc) 
     ch.send = self.send  # ty: ignore[invalid-assignment] the character's output goes straight to its connection (save.legacy_load_char_obj does the same); the two send methods differ only in their parameter's name
     ch.desc = self
     self.character = ch
-    log_buf = "%s@%s has connected." % (ch.name, self.host)  # stock comm.c 1667: d->host
-    logger.info(log_buf)
-    handler_game.wiznet(log_buf, None, None, WizFlag.SITES, 0, ch.trust)
+    hooks.tell_login(ch, self)
     if ch.is_immortal():
         ch.do_help("imotd")
         self.set_connected(con_read_imotd)
@@ -742,6 +744,13 @@ def _password_accepted(self: TelnetClient, ch_dummy: CharDummy | handler_pc.Pc) 
         ch.do_help("motd")
         self.set_connected(con_read_motd)
     return
+
+
+def stock_tell_login(ch: handler_pc.Pc, d: TelnetClient) -> None:
+    """Stock comm.c CON_GET_OLD_PASSWORD's log and wiznet (hooks.tell_login)."""
+    log_buf = "%s@%s has connected." % (ch.name, d.host)  # stock comm.c 1667: d->host
+    logger.info(log_buf)
+    handler_game.wiznet(log_buf, None, None, WizFlag.SITES, 0, ch.trust)
 
 
 # RT code for breaking link */
@@ -803,6 +812,10 @@ def con_read_motd(self: TelnetClient) -> None:
     ch.add_to_char_list()
     ch.reset()
     self.set_connected(con_playing)
+    unread_first = hooks.unread_before_room(ch)
+    if unread_first:
+        ch.do_unread("")
+    hooks.entering(ch)
 
     # Stock places the character with ONE if / else if chain. The level-0
     # block changes ch.level, so decide which branch runs before it does.
@@ -860,7 +873,8 @@ def con_read_motd(self: TelnetClient) -> None:
         cast("Room", ch.in_room).put(pet)  # every branch above put ch in a room
         handler_game.act("$n has entered the game.", pet, None, None, merc.TO_ROOM)
 
-    ch.do_unread("")
+    if not unread_first:
+        ch.do_unread("")
     hooks.logged_in(ch)
 
 

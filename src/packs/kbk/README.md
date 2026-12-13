@@ -54,7 +54,7 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 | `races/races.py` | What a KBK race and class hold that stock's do not (alignment, xpadd, the classes a race may take, ctype); the stat limits; the lich. In creation a race offers only its classes, and the alignment follows KBK (comm.c). |
 | `hooks/combat.py` | All damage is KBK's `damage_newer`, every round KBK's `multi_hit` or `mob_hit` (the engine's decisions `deal_damage` and `round_of_blows`); KBK's affect locations 27-31 (of a spell, or of a worn thing: the converter keeps them among an object's affects); regeneration at each round. |
 | `hooks/info.py` | KBK's `score` and `affects`. |
-| `hooks/creation.py`, `lib/creation_helpers.py` | KBK's creation and login (comm.c nanny): its rules for a name (3 to 12 letters, made small after the first, the "Double newbie alert") and a password (4 letters), then the race, sex, class, stats (the race's most), alignment, ethos, cabal and hometown; no customization and no weapon to pick. A new character is a newbie at level 51 in the newbie temple (3058), with 5000 gold and no gear. Each login gives the class's basics and the race's skills, takes cabal items (and limited ones under level 10), cloaks one who was cloaked, and the cabal's guardian greets one of its own. KBK's log of logins (`traffic.sqlite3` in the system folder, which `ltrack` searches) has each new character, login and quit; a player's last five sites are its `sitetrack`. On the engine's decisions `legal_name`, `password_too_short`, `creation_begins`, `welcome` and `first_login`, and the events `wrong_password`, `logged_in` and `logged_out`. |
+| `hooks/creation.py`, `lib/creation_helpers.py` | KBK's creation and login (comm.c nanny): its rules for a name (3 to 12 letters, made small after the first, the "Double newbie alert") and a password (4 letters), then the race, sex, class, stats (the race's most), alignment, ethos, cabal and hometown; no customization and no weapon to pick. A new character is a newbie at level 51 in the newbie temple (3058), with 5000 gold and no gear. Each login gives the class's basics and the race's skills, takes cabal items (and limited ones under level 10), cloaks one who was cloaked, and the cabal's guardian greets one of its own. KBK's log of logins (`traffic.sqlite3` in the system folder, which `ltrack` searches) has each new character, login and quit; a player's last five sites are its `sitetrack`. On the engine's decisions `legal_name`, `password_too_short`, `creation_begins`, `welcome` and `first_login`, and the events `wrong_password`, `logged_in` and `logged_out`. The log and the immortals hear KBK's words at a login and a reconnect, with its multi-character check (`tell_login`, `tell_reconnect`); one's unread notes and its cloak come before its room (`unread_before_room`, `entering`); a dead one's name is denied access (`name_denied`, `hooks/ghosts.py`). |
 | `commands/` | KBK's commands: `cmds_info_*` (look, who, talk, settings, bank, healer...) and `cmds_world_*` (objects, movement, skills lists...). |
 | `spells/` | Animate dead, vampiric touch, evil eye and power word kill. |
 | `commands/skills_fight_*.py`, `hooks/skills_fight_death.py` | KBK's fight skills of fight.c and morefight.c (bash, trip, kick, berserk, rescue, disarm, flee, backstab, lunge, cleave, blitz, swordplay, ...), and KBK's death (raw_kill_new) on the engine's: what may stop it, the followers that go with the dead, the return at recall, quest credits. Their small shared parts are `lib/skills_fight_helpers.py`. |
@@ -124,7 +124,7 @@ The defenses that KBK's skills give are KBK's: `fight.check_parry`,
 `check_dodge`, `check_shield_block`, `check_spin`, `check_distance`,
 `check_ironhands`, `check_unarmed_defense`, `check_shield_magnetism`,
 `check_questdodge` (the skill "agility"), `check_restrike` and
-`check_ward_diminution`; `check_absorb` waits for its spell. A kill outright is
+`check_ward_diminution` and `check_absorb`. A kill outright is
 the pack's `raw_kill(ch, victim)` (lib/fight.py), in KBK's order: who kills,
 then who dies. It calls the engine's `rom24.fight.raw_kill(victim, *,
 cry=True, killer=None)`, which takes only the victim by position; `cry` and
@@ -173,15 +173,4 @@ a sum is involved.
   of damage work.
 - KBK's skills and spells are all here (PORT_STATUS.md); check each one that
   is "stock" against KBK's own.
-- Creation (`hooks/creation.py`): KBK's own words to the immortals at a login
-  and a reconnect (and its multi-character check) are not here; the engine's
-  stay. Unread notes are told at the end of a login, after the room (KBK:
-  before it); a cloaked one is told "You cloak your presence." after the
-  room too. A dead character's name is refused as illegal
-  (`hooks/ghosts.py`); KBK says "You are denied access." and closes. The
-  converter takes a class's attribute from KBK's human limits (bard and
-  healer from their kind). In KBK nobody loses experience by fleeing.
-- A death throws a cloak aside in the death's first event (character_died),
-  after the engine has asked whether it is stopped (KBK: before the
-  practice dummy rises). It changes only what an immortal or the arena shows.
 - A flag that only KBK has is stored and shown, and has no effect of its own.

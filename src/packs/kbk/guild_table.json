@@ -17383,7 +17383,7 @@
     "bard": {
         "name": "bard",
         "who_name": "Bar",
-        "attr_prime": 3,
+        "attr_prime": -1,
         "weapon": 3721,
         "guild_rooms": [
             8897,
@@ -18937,7 +18937,7 @@
     "healer": {
         "name": "healer",
         "who_name": "Hea",
-        "attr_prime": 2,
+        "attr_prime": -1,
         "weapon": 3700,
         "guild_rooms": [
             3366,

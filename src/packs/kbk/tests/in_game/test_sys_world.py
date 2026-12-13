@@ -387,7 +387,7 @@ def test_delete_after_15_hours_keeps_the_name(players, said):
     run(ch, "delete")
     assert ch.instance_id not in instance.characters and not os.path.exists(folder)
     assert os.path.isdir(os.path.join(settings.PLAYER_DIR, "dead", "Swdelete"))
-    assert hooks.name_refused("swdelete")
+    assert hooks.name_denied("swdelete")
     line = _deaths()[len(before):]
     assert line.startswith("DELETED||[50 Human War]||Swdelete") and "||3||1||1||1||0||0||20||" in line
 
@@ -406,7 +406,7 @@ def test_a_short_life_deletes_freely(players, said):
     run(ch, "delete")
     before = _deaths()
     run(ch, "delete")
-    assert not os.path.exists(folder) and not hooks.name_refused("Swshort")
+    assert not os.path.exists(folder) and not hooks.name_denied("Swshort")
     assert _deaths() == before
 
 
