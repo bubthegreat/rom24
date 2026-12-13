@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import (
     api,
-    fight,
     game_utils,
     handler_ch,
     handler_game,
@@ -617,7 +616,7 @@ def spell_disintegrate(ctx: api.SpellCtx) -> None:
             handler_game.act("$p disintergrates in a flash of light!", ch, obj, None, merc.TO_CHAR)
             obj.extract()
             count += 1
-    fight.raw_kill(victim)  # KBK raw_kill: the engine's death (README: raw_kill_new waits for its port)
+    api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)  # KBK raw_kill: KBK's death, no experience
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
 
 

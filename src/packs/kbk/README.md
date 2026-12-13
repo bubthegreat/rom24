@@ -182,8 +182,8 @@ a sum is involved.
   the file's, so `cloak` gives the cloak's affects and does not hide the
   name, and `disguise` makes its checks and stops.
 - KBK's death is the engine's, with KBK's answers (hooks/skills_fight_death.py,
-  hooks/sys_fight.py). Not yet: bounties, a strapped item, the duel room, and
-  the phantom as the killer that gets quest credits.
+  hooks/sys_fight.py, hooks/cabals_bounty.py). Not yet: a strapped item and
+  the duel room.
 - Creation (`hooks/creation.py`): not yet the cloak of cloak form at a login
   (it renames the character), the login and site logs, and KBK's own words to the
   immortals at a login and a reconnect (the engine's stay). Unread notes are

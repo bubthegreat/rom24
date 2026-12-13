@@ -483,7 +483,7 @@ def do_decapitate(ctx: api.CommandCtx) -> None:
     handler_game.act("You +++ DECAPITATE +++ $N!", ch, None, victim, merc.TO_CHAR)
     victim.affect_add(_affect("decapitate", state.AFT_SKILL, duration=1, level=ch.level))
     handler_game.act("You see the world from a new perspective as your head hits the ground.", victim, None, None, merc.TO_CHAR)
-    fight.raw_kill(victim)  # KBK raw_kill: a death with no experience (raw_kill_new waits for its port)
+    api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)  # KBK raw_kill: KBK's death, no experience
     state.improve(ch, "decapitate", True, 3)
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
 

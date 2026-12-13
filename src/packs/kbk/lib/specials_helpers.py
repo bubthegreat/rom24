@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import api, const, fight, game_utils, handler_game, hooks, instance, merc, special
+from rom24 import api, const, game_utils, handler_game, instance, merc, special
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
@@ -199,13 +199,8 @@ def move_to(ch: Living, room: Room) -> None:
 
 def raw_kill(ch: Living, victim: Living) -> None:
     """KBK fight.c raw_kill(ch, victim): ``victim`` dies by ``ch``, with no
-    experience for it. KBK's raw_kill_new is not ported yet: this is the
-    engine's death, after the death's event (character_died), which the
-    pack's ghosts and limits hear."""
-    hooks.character_died(victim, ch)
-    if victim.in_room is None:
-        return  # a handler took it out of the game
-    fight.raw_kill(victim)
+    experience for it: KBK's death (lib/fight.py raw_kill)."""
+    api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
 
 
 def wait(ch: Living, beats: int) -> None:
