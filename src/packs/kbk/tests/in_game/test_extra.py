@@ -238,7 +238,7 @@ def test_stab(players, mob, blows, said, monkeypatch):
 def test_knife(players, mob, blows, said, monkeypatch):
     ch = players("Exknife", guild="thief")
     ch.learned["knife"] = 100
-    victim = mob(ch)
+    mob(ch)
     assert run(ch, "knife") == "Knife whom?\n"
     assert run(ch, "knife guard") == "You need to be wielding a dagger to knife.\n"
     weapon(ch, "dagger", DAGGER)
@@ -482,7 +482,7 @@ def test_shieldbash_with_the_shield_of_truth(players, mob, blows, said, monkeypa
     ch.learned["shieldbash"] = 100
     ch.damroll, ch.hit = 40, 500
     ch.affect_add(handler_game_affect("shield of truth"))
-    victim = mob(ch)
+    mob(ch)
     shield(ch)
     low(monkeypatch)
     pin_bits(monkeypatch, lambda width: 0)
@@ -520,3 +520,217 @@ def handler_game_affect(sn):
     from rom24 import handler_game
 
     return handler_game.AFFECT_DATA(type=sn, duration=5)
+
+
+# --- stance, march, lightwalk, snare, assess ---------------------------------------------
+
+
+def test_stance_wolf_and_none(players, said):
+    ch = players("Exstance", guild="ranger")
+    assert run(ch, "stance wolf") == "You do not know how to take an effective combat stance.\n"
+    ch.learned["stance"] = 75
+    assert run(ch, "stance") == "Which combat stance do you wish to take?\n"
+    assert run(ch, "stance none") == "You aren't in a combat stance!\n"
+    assert "You drop into the Wolf stance." in run(ch, "stance wolf")
+    assert [(paf.location, paf.modifier, paf.duration) for paf in ch.affected] == [
+        (kstate().APPLY_ENHANCED_MOD, 5, -1), (kstate().APPLY_ATTACK_MOD, 1, -1)
+    ]
+    assert kstate().affect(ch.affected[0]).name == "wolf stance"
+    assert run(ch, "stance hawk") == "You are already in a combat stance!\n"
+    assert run(ch, "stance none") == "You come up from your fighting stance.\n" and not ch.affected
+
+
+def test_stance_is_for_some_races(players):
+    ch = players("Exstance2", guild="ranger")
+    ch.learned["stance"] = 75
+    assert run(ch, "stance rabbit") == "Only elves and wood-elves are capable of adopting the Rabbit stance.\n"
+    assert run(ch, "stance zzz") == "That is not a valid stance.\n"
+    ac = ch.armor[0]
+    run(ch, "stance ent")
+    assert ch.armor[0] == ac - 4500
+
+
+def test_stance_diamondback_leaves_with_its_diamond(players):
+    ch = players("Exstance3", guild="ranger")
+    ch.learned["stance"] = 75
+    run(ch, "stance diamondback")
+    assert {paf.type for paf in ch.affected} == {"stance", "body of diamond"}
+    run(ch, "stance none")
+    assert not ch.affected
+
+
+def test_march(players, said):
+    ch = players("Exmarch")
+    ch.learned["march"] = 75
+    ch.move, ch.hit = 300, 1000
+    run(ch, "march")
+    assert "you summon divine winds to aid you!" in said(ch)
+    assert (ch.move, ch.hit) == (600, 800) and ch.is_affected(AffectFlag.FLYING)
+    assert run(ch, "march") == "You are already marching effectively.\n"
+
+
+def test_lightwalk(players, said, monkeypatch):
+    ch, friend = players("Exlight"), players("Exlight2", room_vnum=3001)
+    ch.learned["lightwalk"] = 100
+    low(monkeypatch)
+    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "un_earthfade", lambda ch: None)
+    monkeypatch.setattr("rom24.handler_magic.saves_spell", lambda *a: False)
+    run(ch, "lightwalk exlight2")
+    assert "appear at your target" in said(ch) and ch.in_room is friend.in_room and ch.mana == 930
+
+
+def test_lightwalk_fails(players, said, monkeypatch):
+    ch = players("Exlight3")
+    ch.learned["lightwalk"] = 100
+    low(monkeypatch)
+    assert run(ch, "lightwalk nobody") == "You failed.\n" and ch.mana == 965 and ch.wait == 12
+
+
+def test_snare_is_not_here_yet(players, monkeypatch):
+    ch = players("Exsnare", guild="ranger")
+    ch.learned["snare"] = 75
+    monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_CITY)
+    assert run(ch, "snare") == "You cannot create a snare in this environment.\n"
+    monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_FOREST)
+    assert "Snares cannot be laid yet" in run(ch, "snare")
+
+
+def test_assess(players, said, monkeypatch):
+    ch, other = players("Exassess", guild="healer"), players("Exassess2")
+    ch.learned["assess"] = 100
+    assert run(ch, "assess") == "Syntax: assess <target>\n"
+    assert run(ch, "assess exassess2").endswith("You are unable to find any signs of affliction.\n")
+    other.affect_add(handler_game_affect("bless"))
+    pin_range(monkeypatch, lambda a, b: a)
+    out = run(ch, "assess exassess2")
+    assert "Exassess2 seems to be affected by bless for about 5 hours.\n" in out
+    assert ch.mana == 1000 - 80
+
+
+# --- newbie, powers, dedicate --------------------------------------------------------------
+
+
+def test_newbie(players):
+    ch = players("Exnewbie")
+    assert run(ch, "newbie") == "To remove newbie protection, type newbie off.\n"
+    assert run(ch, "newbie off") == "You are no longer a protected newbie.\n"
+    assert run(ch, "newbie off") == "You are not a newbie.\n"
+
+
+def test_powers(players):
+    ch = players("Expowers")
+    assert run(ch, "powers") == "You are homeless; you have no powers.\n"
+    kstate().char(ch).cabal = "sylvan"
+    assert run(ch, "powers") == "No powers found.\n"
+    ch.learned["spiderhands"] = 80
+    level = ch.guild.level_of(const.skill_table["spiderhands"])
+    assert "Level %2d: spiderhands         80%%" % level in run(ch, "powers")
+    assert run(ch, "powers x") == "Arguments must be numerical or all.\n"
+
+
+def test_dedicate(players, said):
+    ch = players("Exdedicate")
+    assert run(ch, "dedicate shield") == "You cannot dedicate unless you are a Paladin.\n"
+    ch = players("Exdedicat", guild="paladin")
+    assert run(ch, "dedicate sword") == "That is not a valid dedication.\nValid dedications: two-hand, shield.\n"
+    out = run(ch, "dedicate shield")
+    assert "You have chosen to dedicate your life to the Shield." in out
+    assert kstate().char(ch).dedication == kstate().DED_SHIELD
+    assert ch.learned.get("shield of purity") == 1
+    assert run(ch, "dedicate two-hand") == "You've already dedicated.\n"
+
+
+# --- the immortals' -------------------------------------------------------------------------
+
+
+def test_crumble(players, said):
+    god, ch = players("Excrumble", level=60), players("Excrumble2")
+    sword = weapon(ch, "sword")
+    assert run(god, "crumble excrumble2 eq nothing") == "You can't find it.\n"
+    out = run(god, "crumble excrumble2 eq sword")
+    assert "crumbles into dust." in out and sword.instance_id not in instance.items
+    assert "crumbles into dust." in said(ch) and ch.get_eq("main_hand") is None
+
+
+def test_praclist(players):
+    god, ch = players("Expraclist", level=60), players("Expraclist2")
+    ch.learned = {"gouge": 50, "stab": 60}
+    ch.practice = 7
+    out = run(god, "praclist expraclist2")
+    assert "%-24s %3d%%  " % ("gouge", 50) in out and out.endswith("7 practice sessions left.\n")
+
+
+def test_affrem(players, said):
+    god, ch = players("Exaffrem", level=60), players("Exaffrem2")
+    assert run(god, "affrem exaffrem2 bless") == "Target is not affected by that.\n"
+    ch.affect_add(handler_game_affect("bless"))
+    said(ch)
+    assert run(god, "affrem exaffrem2 bless") == "The bless affect is removed from Exaffrem2.\n"
+    assert not ch.is_affected("bless") and said(ch) == const.skill_table["bless"].msg_off + "\n"
+    assert run(god, "affrem exaffrem2 zzzz") == "No such skill or spell.\n"
+
+
+def test_divine(players, said):
+    god, ch = players("Exdivine", level=60), players("Exdivine2")
+    hitroll = ch.hitroll
+    assert run(god, "divine exdivine2 hitroll 5 10") == "Exdivine2 is blessed with hitroll.\n"
+    assert said(ch) == "You have been blessed by the Immortals.\n" and ch.hitroll == hitroll + 5
+    assert run(god, "divine exdivine2 ac 5 10") == "Exdivine2 is cursed with ac.\n"
+    assert run(god, "divine exdivine2 luck 5 10") == "No affect of that name.\n"
+    assert run(god, "divine exdivine2 hp x 10") == "Value must be numeric.\n"
+
+
+def test_ccb(players, said, monkeypatch):
+    god = players("Exccb", level=60)
+    assert run(god, "ccb nothing hello") == "That's not a valid cabal.\n"
+    assert run(god, "ccb knight") == "Syntax: ccb <cabal> <message>\n"
+    monkeypatch.setattr(helpers(), "timestamp", lambda: " 3:04pm")
+    assert run(god, "ccb kn hello there") == "[KNIGHT] Exccb ( 3:04pm): hello there\n"
+
+
+def test_pload_and_punload(players, said, booted_world):
+    from rom24 import handler_pc
+
+    god = players("Expload", level=60)
+    away = players("Exaway")
+    away.save(force=True)
+    away.extract(True)
+    assert run(god, "pload nobodyhere") == "Load Who? Are you sure? I can't seem to find them.\n"
+    assert run(god, "pload exaway") == "You pull Exaway from the pattern!\n"
+    loaded = god.get_char_world("exaway")
+    assert loaded is not None and loaded.in_room is god.in_room and loaded.desc is None
+    assert run(god, "pload exaway") == "That person is already connected!\n"
+    assert run(god, "punload exaway") == "You release Exaway back to the pattern.\n"
+    assert god.get_char_world("exaway") is None
+    assert handler_pc.Pc.load_stub("Exaway") is not None
+    handler_pc.retire_pfile("Exaway")
+
+
+def test_finger(players, booted_world):
+    from rom24 import handler_pc
+
+    god, ch = players("Exfinger", level=60), players("Exfinger2")
+    kstate().char(ch).sitetrack = "a.example b.example"
+    kstate().char(ch).history = "Was here."
+    sword = weapon(ch, "sword")
+    ch.save(force=True)
+    out = run(god, "finger exfinger2")
+    assert "Name: Exfinger2" in out and "Level: 50, Class: warrior, Race: human, Sex: none" in out
+    assert "Site 1) a.example\nSite 2) b.example\n" in out and "History: Yes" in out
+    assert run(god, "finger exfinger2 history") == "FINGER: Exfinger2's player history:\nWas here."
+    eq = run(god, "finger exfinger2 equipment")
+    assert "<wielded>           %s (%d)\n" % (sword.short_descr, SWORD) in eq
+    assert run(god, "finger nobodyhere") == "No such character.\n"
+    handler_pc.retire_pfile("Exfinger2")
+
+
+def test_otrack(players, booted_world):
+    from rom24 import handler_pc
+
+    god, ch = players("Exotrack", level=60), players("Exotrack2")
+    weapon(ch, "sword")
+    ch.save(force=True)
+    out = run(god, "otrack %d" % SWORD)
+    assert out.startswith("Tracking ") and "is carried by Exotrack2\n" in out
+    assert run(god, "otrack nothingbythisname") == "No objects by that name found to track.\n"
+    handler_pc.retire_pfile("Exotrack2")
