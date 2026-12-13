@@ -36,6 +36,7 @@ the pack is. An object comes back carried, not worn.
 | `hooks/ghosts.py`, `hooks/aging.py` | Each fourth death takes constitution. One who runs out of it, or of years, is a permanent ghost: it hunts and talks, and has no part in what the living do. `go to the light` ends it; after 1000 hours of play it must go. `ghost <name> yes\|no` for immortals. The last deaths are in `permanent_deaths.txt` (the system folder), the files in `dead/` (the players folder). Design: `docs/superpowers/specs/2026-12-12-kbk-ghosts-design.md`. |
 | `hooks/limits.py` | Ghostly things, and how many of a limited thing there may be. |
 | `areas/obsidian/progs.py` | The holy sword Infinity. |
+| `lib/cabals_helpers.py`, `*/cabals*.py` | KBK's cabals: the tables (tables.c), the one lookup of a cabal (`of`), a cabal's lost power (`cabal_down`), `induct`, the cabal channel `cb`, the powers and spells of morecabal.c, the bounties (bounty.c) and the quest store (queststore.c). A ghost leaves its cabal and has no part in one (`hooks/cabals.py`). |
 | `hooks/progs_named.py` | Tells the load report which progs KBK names and nobody has written here. |
 
 ## Shared code (`lib/`)
@@ -131,8 +132,7 @@ a sum is involved.
 ## What KBK does that this does not yet do
 
 - Many fields of `sections/sections.py` are kept and wait for the code that
-  uses them: an object's list of who may use it, the cabals (but a ghost keeps
-  out of them), quests, bounties, the empire, styles, forms. A mob's extra
+  uses them: an object's list of who may use it, styles, forms. A mob's extra
   attacks, regeneration and share of damage work.
 - KBK's skills and spells are not all here yet (PORT_STATUS.md); their parts of
   combat (the ripostes, the shields) wait for them.
