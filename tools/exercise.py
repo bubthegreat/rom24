@@ -758,7 +758,7 @@ def run_game(name: str, args: argparse.Namespace) -> Game:
             end_server(game, boss, "reboot")
             for w in exercise.workers:
                 for p in (w.p, w.victim):
-                    if p is not None:
+                    if p is not None and p.sock.fileno() != -1:
                         p.settle(0.2)
                         p.close()
             (work / "server.log").rename(work / "server-1.log")
