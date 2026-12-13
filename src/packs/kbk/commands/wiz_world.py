@@ -4,8 +4,6 @@ qcrumble, brands, unbrands, vmstat, vostat, otype and gget.
 
 What KBK has and the engine does not, so these commands see nothing of it:
 
-- Affects on rooms (ROOM_AFFECT_DATA). No room has one, so ``raffects``
-  always finds none and ``rastrip`` has nothing to strip.
 - The brand slot (WEAR_BRAND). Nobody wears a brand, so ``brands`` finds
   none to copy and ``unbrands`` none to take away.
 - KBK's short ghost timer (char_data ghost) that ``arena`` sets, and the
@@ -147,21 +145,59 @@ def do_astrip(ctx: api.CommandCtx) -> None:
 
 @api.command("rastrip", pos=merc.POS_DEAD, level=merc.L6)
 def do_rastrip(ctx: api.CommandCtx) -> None:
-    """KBK act_wiz.c do_rastrip 6445-6470: a room's affects all come off.
-    The engine has no affects on rooms, so there is none to strip."""
+    """KBK act_wiz.c do_rastrip 6445-6470: a room's affects all come off
+    (here, or the one ``find_location`` names)."""
     ch = ctx.ch
     location = ch.in_room if not ctx.arg else game_utils.find_location(ch, ctx.arg)
     if location is None:
         ch.send("No such room exists.\n")
         return
+    for paf in location.affected[:]:
+        if paf in location.affected:
+            location.affect_remove(paf)
     handler_game.act("All affects stripped from '$t'.", ch, location.name, None, merc.TO_CHAR)
+
+
+# KBK const.c's word of an aftype in raffects (act_wiz.c 6488-6497).
+AFTYPE_WORDS = {0: "Spell", 1: "Skill", 2: "Power", 4: "Commune"}
+AFT_MALADY = 3
+
+
+def raffects(ch: Living) -> None:
+    """KBK act_wiz.c do_raffects 6472-6520: the room's affects. KBK's line of
+    a malady's affect is what its buffer held before (the last line, or
+    nothing): so here too."""
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    room = cast("Room", ch.in_room)  # Room: one who types a command stands somewhere
+    if not room.affected:
+        ch.send("The room is not affected by anything.\n")
+        return
+    ch.send("The room is affected by:\n")
+    buf = ""
+    for paf in room.affected:
+        owner = raffects.owner(paf)
+        kind = raffects.aftype(paf)
+        if kind != AFT_MALADY:
+            buf = "%s: '%s' " % (AFTYPE_WORDS.get(kind, "Spell"), paf.type)
+        ch.send(buf)
+        where = "flag" if paf.where == merc.TO_ROOM_FLAGS else "const" if paf.where == merc.TO_ROOM_CONST else "aff"
+        buf = "modifies %s by %d for %d hours with %s-bits %s, owner %s, level %d.\n" % (
+            raffects.raffect_loc_name(paf.location),
+            paf.modifier,
+            paf.duration,
+            where,
+            "NULL",
+            api.pack_module("kbk/lib/state.py").original_name(owner) if owner is not None else "none",
+            paf.level,
+        )
+        ch.send(buf)
 
 
 @api.command("raffects", pos=merc.POS_DEAD, level=merc.L6)
 def do_raffects(ctx: api.CommandCtx) -> None:
-    """KBK act_wiz.c do_raffects 6472-6520: the affects of the room. The
-    engine has no affects on rooms, so KBK's answer for none."""
-    ctx.ch.send("The room is not affected by anything.\n")
+    """KBK act_wiz.c do_raffects 6472-6520; `look` shows it too
+    (commands/cmds_info_look.py)."""
+    raffects(ctx.ch)
 
 
 # --- qcrumble, gget ------------------------------------------------------------------------

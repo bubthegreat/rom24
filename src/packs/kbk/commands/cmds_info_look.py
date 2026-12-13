@@ -584,14 +584,14 @@ def _dark_by_globe(ch: Living) -> bool:
 def _room_affect_lines(ch: Living) -> None:
     """KBK act_info.c 1541-1554: what `look` shows of the room's affects:
     their list to an immortal who has holylight or builds the area (KBK's
-    do_raffects, commands/room_affects_cmds.py), the ice, the hurricane, and
+    do_raffects, commands/wiz_world.py), the ice, the hurricane, and
     the blizzard. KBK asks for gsn_blizzard, which is "blizzard room
     affect" (const.c 7777), not the spell's own: that line never shows."""
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     room = _room(ch)
     if ch.is_immortal() and (ch.act & PlrFlag.HOLYLIGHT or _is_builder(ch, room)):
         ch.send("\n")
-        api.pack_module("kbk/commands/room_affects_cmds.py").raffects(ch)
+        api.pack_module("kbk/commands/wiz_world.py").raffects(ch)
     if raffects.room_affected(room, raffects.AFF_ROOM_ICE_SLICK):
         ch.send("\nThe ground here is covered in a sheet of ice.\n")
     if raffects.is_affected_room(room, "hurricane"):

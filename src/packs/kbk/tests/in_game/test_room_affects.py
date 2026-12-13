@@ -1,5 +1,5 @@
 """KBK's affects of rooms: lib/room_affects_helpers.py, hooks/room_affects.py,
-spells/room_affects_spells.py, commands/room_affects_cmds.py and the stubs
+spells/room_affects_spells.py and the stubs
 of other parts that waited for them."""
 
 import pytest
@@ -418,3 +418,44 @@ def test_plant_explosive_bursts(pc, said, monkeypatch):
     hooks.item_expired(bomb)
     assert said(carrier).endswith("The gods protect you from harm.\n")
     bomb.extract()
+
+
+def test_tripwire(pc, said, monkeypatch):
+    """KBK tracerah.c do_trip_wire 945-1052; handler.c char_to_room 1963, char_from_room 1803."""
+    ch, walker = pc("Ratrip", guild="thief"), pc("Ratrwalk")
+    monkeypatch.setitem(ch.guild.skills, "tripwire", (1, 1))
+    ch.learned["tripwire"] = 100
+    room = ch.in_room
+    assert run(ch, "tripwire") == "Set a high tripwire or a low tripwire?\n"
+    pin_range(monkeypatch, lambda a, b: 91)  # past 100 - 10
+    assert run(ch, "tripwire low") == "You attempt to set up a tripwire, but botch the effort.\n"
+    pin_range(monkeypatch, lambda a, b: 90)
+    assert run(ch, "tripwire low") == "You carefully conceal a tripwire low in the room.\n"
+    raf = room.affected[0]
+    assert (raf.type, raf.level, raf.duration, raffects().owner_name(raf)) == ("tripwire", 75, 3, "Ratrip")
+    assert ch.is_affected("tripwire") and ch.is_affected("wire delay")
+    assert run(ch, "tripwire low") == "There is already a tripwire here.\n"
+    way = walk_from(walker, room)
+    run(walker, way)  # of one cabal with its maker (KBK's no cabal is one): no trip
+    assert raffects().is_affected_room(room, "tripwire")
+    move_to(walker, instance.rooms[room.exit[merc.rev_dir[DIRS.index(way)]].to_room])
+    kstate().char(walker).cabal = "outlaw"
+    said(ch)
+    out = run(walker, way)
+    assert "As you walk into the room, you stumble and fall over a concealed tripwire!\n" in out
+    assert "Ratrwalk wanders into your tripwire!\n" in said(ch) and walker.wait == 2 * merc.PULSE_VIOLENCE
+    assert not raffects().is_affected_room(room, "tripwire") and not ch.is_affected("tripwire")
+    ch.affect_strip("wire delay")
+    assert run(ch, "tripwire high") == "You carefully conceal a tripwire high in the room.\n"
+    door, other = ways(room)[0]
+    said(ch)
+    move_to(ch, other)
+    assert said(ch) == "You lost your trip wire.\n" and not room.affected and not ch.is_affected("tripwire")
+
+
+def test_clearbrush_reads_the_room(pc, monkeypatch):
+    """KBK ranger.c do_clearbrush 48: a room cleared once is too thin."""
+    ch = pc("Rabrush")
+    monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_FOREST)
+    raffects().affect_to_room(ch.in_room, raffects().new_affect("clear brush", 0, -1))
+    assert run(ch, "clearbrush north") == "The brush here is too thin to clear.\n"

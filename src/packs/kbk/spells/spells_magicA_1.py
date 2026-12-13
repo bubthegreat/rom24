@@ -130,7 +130,7 @@ def spell_electric_storm(ctx: api.SpellCtx) -> None:
     if raffects.is_affected_room(ch.in_room, sn):
         ch.send("The storm already obeys your will here.\n")
         return
-    if game_utils.number_range(1, 100) > magic.learned(ch, sn):
+    if game_utils.number_percent() > magic.learned(ch, sn):
         ch.send("You call to the storm but it does not heed your summons.\n")
         state_checks.WAIT_STATE(ch, merc.PULSE_TICK // 2)
     ch.affect_add(magic.affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="unable to summon an electrical storm"))

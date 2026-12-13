@@ -80,9 +80,6 @@ class Area(api.Section):
 class Room(api.Section):
     cabal: str = ""
     progs: dict[str, str] = {}  # a trigger to the name of KBK's function
-    # KBK room->affected, newest first: each a room_affect_data as a dict (name, aftype, level,
-    # duration, modifier, owner_name, tick_fun, end_fun), lib/classes_helpers.py.
-    affects: list[dict[str, str | int]] = []
 
 
 @api.section("mob", "kbk")

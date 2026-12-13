@@ -1,11 +1,11 @@
 """KBK's spells that put an affect on a room: ice slick and create vacume
-(moremagic.c), wall of thorns and hallow cry (morecabal.c), blizzard
-(tracerah.c) and hurricane (moremagic.c). Their rows (levels, mana,
+(moremagic.c), wall of thorns and hallow cry (morecabal.c) and hurricane
+(moremagic.c). The blizzard (tracerah.c) is spells/classes_tracerah.py. Their rows (levels, mana,
 messages) are KBK's const.c rows, as tools/convert_tables.py reads them.
 
 What the affects do later: the ice and the thorns stop a walk
-(commands/cmds_world_move1.py), the hurricane too and the blizzard's cold
-strikes (hooks/room_affects.py), hallow cry takes the room's mana rate
+(commands/cmds_world_move1.py), the hurricane too (hooks/room_affects.py),
+hallow cry takes the room's mana rate
 (the engine's Room.affect_modify). The vacume's bit is read nowhere in KBK.
 """
 
@@ -65,7 +65,7 @@ def spell_ice_slick(ctx: api.SpellCtx) -> None:
     if raffects.is_affected_room(ch.in_room, sn):
         ch.send("The ground is already frozen.\n")
         return
-    if game_utils.number_range(1, 100) > _magic().learned(ch, sn):
+    if game_utils.number_percent() > _magic().learned(ch, sn):
         ch.send("You attempt to freeze the ground but fail.\n")
         return
     ch.affect_add(_magic().affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="restricts casting of Ice Slick"))
@@ -101,7 +101,7 @@ def spell_create_vacume(ctx: api.SpellCtx) -> None:
     if raffects.is_affected_room(ch.in_room, sn):
         ch.send("There already is a vacume here.\n")
         return
-    if game_utils.number_range(1, 100) > _magic().learned(ch, sn):
+    if game_utils.number_percent() > _magic().learned(ch, sn):
         ch.send("You attempt to pull all the air out of the room but fail.\n")
         state_checks.WAIT_STATE(ch, merc.PULSE_TICK // 2)
     ch.affect_add(_magic().affect(sn, ch.level, 60, aftype=state.AFT_SPELL))
@@ -143,7 +143,7 @@ def spell_wall_of_thorns(ctx: api.SpellCtx) -> None:
     if raffects.is_affected_room(ch.in_room, sn):
         ch.send("There is already a wall of thorns constructed here.\n")
         return
-    if game_utils.number_range(1, 100) > _magic().learned(ch, sn):
+    if game_utils.number_percent() > _magic().learned(ch, sn):
         ch.send("You attempt to create a wall of thorns but fail.\n")
         return
     ch.affect_add(_magic().affect(sn, ch.level, 48, aftype=state.AFT_POWER, msg="prevents usage of wall of thorns"))
@@ -194,40 +194,6 @@ def spell_hallow_cry(ctx: api.SpellCtx) -> None:
     ch.affect_add(_magic().affect(sn, level, dur + 2, aftype=state.AFT_POWER))
     handler_game.act("You cry out with an ancestral war cry, hallowing the ground you stand upon!", ch, None, None, merc.TO_CHAR)
     handler_game.act("$n cries out with an ancestral war cry, hallowing this ground!", ch, None, None, merc.TO_ROOM)
-
-
-@api.spell(
-    "blizzard",
-    skill_level={},
-    rating={},
-    target=merc.TAR_IGNORE,
-    min_pos=merc.POS_STANDING,
-    slot=1001,
-    min_mana=200,
-    beats=48,
-    noun_damage="",
-    msg_off="",
-    msg_obj="",
-)
-def spell_blizzard(ctx: api.SpellCtx) -> None:
-    """KBK tracerah.c spell_blizzard 2059-2101. Its cold at each area pulse
-    is hooks/room_affects.py blizzard_update."""
-    ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    raffects, state = _raffects(), _state()
-    if not state_checks.IS_OUTSIDE(ch):
-        ch.send("You can't cast this spell outside.\n")
-        return
-    if ch.is_affected(sn):
-        ch.send("You can't cast this spell again so soon.\n")
-        return
-    if raffects.is_affected_room(ch.in_room, sn):
-        ch.send("This room is already affected by a blizzard.\n")
-        return
-    name = state.original_name(ch)
-    ch.affect_add(_magic().affect(sn, level, level // 5, aftype=state.AFT_INVIS, owner=name))
-    raffects.affect_to_room(ch.in_room, raffects.new_affect(sn, level, level // 5, aftype=state.AFT_SPELL, owner=name))
-    ch.send("You intone a word of magic, and with that create a fierce blizzard!\n")
-    handler_game.act("$n intones a word of magic, and with that creates a fierce blizzard!", ch, None, None, merc.TO_ROOM)
 
 
 @api.spell(
