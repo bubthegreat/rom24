@@ -84,8 +84,8 @@ class Affects:
             logger.error("Affect_remove: cannot find paf.")
             return
         self.affected.remove(paf)
-        del paf
         self.affect_check(where, vector)
+        hooks.character_affect_ended(self, paf)
         return
 
     def affect_check(self: Living, where: int, vector: int) -> None:

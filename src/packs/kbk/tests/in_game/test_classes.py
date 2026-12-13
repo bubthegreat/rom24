@@ -366,6 +366,22 @@ def test_dent_destroys_armor(players, tr_mob, monkeypatch):
     tr_stop(ch, guard)
 
 
+def test_dent_leaves_a_brand_alone(players, tr_mob, monkeypatch):
+    """KBK tracerah.c 1764: a brand (WEAR_BRAND) is unaffected, as energy is."""
+    ch = players("Trdentb")
+    tr_teach(monkeypatch, ch, "dent")
+    guard = tr_mob(ch)
+    brand = spawn_item(TR_SHIELD, guard)
+    guard.raw_equip(brand, "brand")
+    tr_fighting(ch, guard)
+    tr_wield(ch, "mace")
+    pin_range(monkeypatch, tr_low)
+    out = run(ch, "dent " + brand.name.split()[0])
+    assert "Your mace makes contact with" in out and "but it seems unaffected." in out
+    assert brand.instance_id in instance.items and guard.get_eq("brand") is brand
+    tr_stop(ch, guard)
+
+
 def test_pummel_with_bare_fists(players, tr_mob, monkeypatch):
     ch = players("Trpummel")
     tr_teach(monkeypatch, ch, "pummel")

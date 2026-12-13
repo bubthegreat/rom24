@@ -169,6 +169,13 @@ def object_affect_ended(obj: Items, paf: AFFECT_DATA) -> None:
 
 
 @_point(None)
+def character_affect_ended(ch: Living, paf: AFFECT_DATA) -> None:
+    """An affect has left a character (Living.affect_remove): its time ran
+    out, a death or a spell took it, or something stripped it. Its changes
+    and flags are already gone."""
+
+
+@_point(None)
 def carried(ch: Living, obj: Items) -> None:
     """``ch`` has an object it did not have: it took, bought or was given it,
     or a reset made it for a mob. Not asked when a player's file loads."""

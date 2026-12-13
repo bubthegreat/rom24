@@ -1165,8 +1165,7 @@ api.register("darkshout", do_darkshout, pos=merc.POS_STANDING, show=1)
 
 def do_dent(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_dent 1736-1795: a mace smashes a piece of the foe's
-    armor (named by the argument). Energy is unharmed; KBK's brand place is
-    not here."""
+    armor (named by the argument). Energy and a brand are unharmed."""
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -1196,7 +1195,7 @@ def do_dent(ctx: api.CommandCtx) -> None:
         if item is None:
             wild()
             return
-        if (item.material or "").lower() == "energy":
+        if (item.material or "").lower() == "energy" or item.equipped_to == "brand":
             handler_game.act("Your mace makes contact with $p, but it seems unaffected.", ch, item, victim, merc.TO_CHAR)
             handler_game.act("$n's mace makes contact with $p, but it seems unaffected.", ch, item, None, merc.TO_ROOM)
             return

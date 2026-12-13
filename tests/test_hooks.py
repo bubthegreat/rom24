@@ -404,3 +404,18 @@ def test_a_pack_hears_what_one_puts_on_and_takes_off(pack):
     ch.raw_unequip(sword)
     assert told == [("on", sword, "main_hand", "main_hand", before), ("off", sword, "main_hand", None, ch.hitroll)]
     ch.extract(True)
+
+
+def test_a_pack_hears_when_an_affect_leaves_a_character(pack):
+    """hooks.character_affect_ended: at Living.affect_remove, after its
+    changes are undone."""
+    from rom24 import handler_game
+
+    ch = make_pc(name="Hookaff", level=10)
+    told = pack("a/one.py", _event("character_affect_ended", "ch, paf", "told.append((paf.type, ch.hitroll, paf in ch.affected))"))
+    before = ch.hitroll
+    paf = handler_game.AFFECT_DATA(type="bless", where=merc.TO_AFFECTS, duration=5, location=merc.APPLY_HITROLL, modifier=3)
+    ch.affect_add(paf)
+    ch.affect_strip("bless")
+    assert told == [("bless", before, False)]
+    ch.extract(True)
