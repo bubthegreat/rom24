@@ -11,6 +11,10 @@ Every player then has ``ch.packs["kbk"]``, a KbkPlayer, and its file holds
 ``"packs": {"kbk": {"cabal": "knight"}}``. While the pack is off its data is
 kept as it was read, and written back unchanged.
 
+An affect (handler_game.AFFECT_DATA) has sections too, of the kind "affect":
+``paf.packs["kbk"]``. They are saved with the affects of a player, a pet and an
+object, and a copy of an affect gets a copy of them.
+
 A pack that renames or drops a field must still read the old files: give the
 class a pydantic ``model_validator(mode="before")`` that fixes the old data.
 """
@@ -29,7 +33,7 @@ if TYPE_CHECKING:
 
     from pydantic_core import ErrorDetails
 
-type Kind = Literal["area", "room", "mob", "object", "player"]
+type Kind = Literal["area", "room", "mob", "object", "player", "affect"]
 
 
 class SectionError(ValueError):

@@ -48,6 +48,7 @@ class Affects:
     def affect_add(self: Living, paf: handler_game.AFFECT_DATA) -> None:
         paf_new = handler_game.AFFECT_DATA()
         paf_new.__dict__ = paf.__dict__.copy()
+        paf_new.packs = copy.deepcopy(paf.packs)  # its own, as stock's struct copy
         # Stock handler.c affect_to_char 1109-1110: the new affect goes at
         # the head of ch->affected (newest first). The port appended.
         self.affected.insert(0, paf_new)
@@ -205,6 +206,8 @@ class Affects:
         elif paf.location == merc.APPLY_SAVING_SPELL:
             self.saving_throw += mod
         elif paf.location == merc.APPLY_SPELL_AFFECT:
+            pass
+        elif hooks.affect_location(self, paf.location, mod):
             pass
         else:
             logger.error("Affect_modify: unknown location %d." % paf.location)

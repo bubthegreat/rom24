@@ -284,6 +284,8 @@ def _renewed_sections(classes: dict[tuple[sections.Kind, str], type[sections.Sec
         ("room", [*instance.rooms.values(), *instance.room_templates.values()]),
         ("area", [*instance.areas.values(), *instance.area_templates.values()]),
     ]
+    holders = [thing for _kind, things in kinds[:3] for thing in things]  # players, mobs, objects
+    kinds.append(("affect", [paf for thing in holders for paf in getattr(thing, "affected", [])]))
     renewed: list[tuple[Any, dict[str, Any]]] = []
     for kind, things in kinds:
         for thing in things:

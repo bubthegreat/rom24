@@ -62,6 +62,7 @@ def affect_rows(affects: Iterable[handler_game.AFFECT_DATA]) -> list[dict[str, o
             "location": paf.location,
             "modifier": paf.modifier,
             "bitvector": int(paf.bitvector),
+            "packs": sections.write(paf.packs),
         }
         for paf in affects
         if saved_affect(paf)
@@ -69,7 +70,9 @@ def affect_rows(affects: Iterable[handler_game.AFFECT_DATA]) -> list[dict[str, o
 
 
 def affects_from(rows: Iterable[player_files.AffectFile]) -> list[handler_game.AFFECT_DATA]:
-    return [handler_game.AFFECT_DATA(**dict(row)) for row in rows]
+    return [
+        handler_game.AFFECT_DATA(**{**dict(row), "packs": sections.read("affect", row.packs)}) for row in rows
+    ]
 
 
 def pfile_keeps(ch: Living, item: Items) -> bool:
@@ -328,6 +331,7 @@ class Items(
         paf_new.location = paf.location
         paf_new.modifier = paf.modifier
         paf_new.bitvector = paf.bitvector
+        paf_new.packs = copy.deepcopy(paf.packs)
         # Stock handler.c affect_to_obj 1126-1127: the new affect goes at
         # the head of obj->affected (newest first). The port appended.
         self.affected.insert(0, paf_new)

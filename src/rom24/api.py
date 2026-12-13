@@ -16,6 +16,7 @@ against — engine internals can change behind it.
 from __future__ import annotations
 
 # typing.cast, not a bare cast: BaseCtx.cast (a spell) is a ctx method.
+import types
 import typing
 from typing import TYPE_CHECKING
 
@@ -33,6 +34,7 @@ from rom24 import (
     handler_ch,
     handler_item,
     prog_triggers,
+    registry,
     special as _special,
 )
 
@@ -135,6 +137,27 @@ from rom24.sections import Section as Section, section as section  # noqa: E402 
 
 # Spell slot helper (api.SLOT(n)).
 SLOT = const.SLOT
+
+
+def pack_module(source: str) -> types.ModuleType:
+    """A pack's shared code: the loaded module of one of its files, named as
+    the load report names it, "kbk/lib/fight.py".
+
+    Pack files cannot import each other: each is loaded on its own, and a
+    reload loads it again. Ask for the module each time you use it, in the
+    function that uses it, and never keep it in a module variable. A reload
+    of the pack then gives every caller the new code at once:
+
+        def spell_kbk_fireball(ctx):
+            fight = api.pack_module("kbk/lib/fight.py")
+            fight.damage(ctx.ch, ctx.target, 30, ctx.sn, api.DAM_FIRE)
+
+    A pack keeps such helpers in a folder that its pack.json names first in
+    ``code_dirs`` ("lib"), so that they are loaded before the files that
+    use them while those load. A helper file registers nothing, and keeps
+    no state of its own (see rom24.registry). LookupError when the file is
+    not loaded."""
+    return registry.module_of(source)
 
 
 class _Engine:

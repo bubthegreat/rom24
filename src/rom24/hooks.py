@@ -233,6 +233,39 @@ def swing_missed(ch: Living, victim: Living, dt: int | str, dam_type: int, skill
     return fight.swing_missed(ch, victim, dt, dam_type, skill)
 
 
+@_point(bool)
+def deal_damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, show: bool) -> bool:
+    """``ch`` deals ``dam`` to ``victim``: by a blow (``dt`` TYPE_HIT and
+    more), a skill or a spell (``dt`` its name), or nothing (TYPE_UNDEFINED).
+    Each caller of fight.damage asks this; the answer is fight.damage's: True
+    when the victim was hurt or died. Stock fight.c damage, all of it: the
+    armor (armor_cut), the defenses, the message, the kill and the flight."""
+    from rom24 import fight
+
+    return fight.stock_damage(ch, victim, dam, dt, dam_type, show)
+
+
+@_point(bool)
+def round_of_blows(ch: Living, victim: Living, dt: int | str) -> bool:
+    """``ch``'s blows at ``victim`` for one round of a fight, or for the
+    attack that starts one (kill, backstab: ``dt``). Each caller of
+    fight.multi_hit asks this. True when done. Stock fight.c multi_hit and
+    mob_hit: one_hit, and the extra attacks."""
+    from rom24 import fight
+
+    fight.stock_multi_hit(ch, victim, dt)
+    return True
+
+
+@_point(bool)
+def affect_location(ch: Living, location: int, modifier: int) -> bool:
+    """An affect changes a location (merc.APPLY_*) that the engine has no case
+    for: apply ``modifier`` to ``ch`` (it is negative when the affect goes).
+    True when done. Stock handler.c affect_modify: none is done; the engine
+    logs the location and stops there."""
+    return False
+
+
 @_point(int)
 def armor_times(slot: str) -> int:
     """How many times an armor's value counts when it is worn at ``slot``.

@@ -44,9 +44,11 @@ class File(Row):
     format: Literal[2]
 
 
-class AffectFile(Row):
-    """One affect of a character or an object (stock "Affc")."""
+class AffectFile(Thing):
+    """One affect of a character or an object (stock "Affc"), with the
+    affect's pack sections."""
 
+    KIND = "affect"
     type: str | int  # a skill's name; 0 is stock's sn 0
     where: int = 0
     level: int = 0

@@ -190,6 +190,12 @@ def check_assist(ch: Living, victim: Living) -> None:
 
 # * Do one group of attacks.
 def multi_hit(ch: Living, victim: Living, dt: int | str) -> None:
+    """One round of ``ch``'s blows; a pack may give its own (hooks.round_of_blows)."""
+    hooks.round_of_blows(ch, victim, dt)
+
+
+def stock_multi_hit(ch: Living, victim: Living, dt: int | str) -> None:
+    """Stock fight.c multi_hit."""
     # Stock fight.c multi_hit (~191-196): `if (ch->desc == NULL) ch->wait
     # = UMAX(0,ch->wait - PULSE_VIOLENCE); if (ch->desc == NULL) ch->daze
     # = UMAX(0,ch->daze - PULSE_VIOLENCE);`. comm.c game_loop's countdown
@@ -608,6 +614,12 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
 
 # * Inflict damage from a hit.
 def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, show: bool) -> bool:
+    """``ch`` hurts ``victim``; a pack may do it its own way (hooks.deal_damage)."""
+    return hooks.deal_damage(ch, victim, dam, dt, dam_type, show)
+
+
+def stock_damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, show: bool) -> bool:
+    """Stock fight.c damage."""
     if victim.position == POS_DEAD:
         return False
     dam = hooks.armor_cut(victim, dam, dam_type)
@@ -700,117 +712,14 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
         victim.hit = 1
     update_pos(victim)
 
-    if victim.position == POS_MORTAL:
-        handler_game.act(
-            "$n is mortally wounded, and will die soon, if not aided.",
-            victim,
-            None,
-            None,
-            TO_ROOM,
-        )
-        victim.send("You are mortally wounded, and will die soon, if not aided.\n\r")
-    elif victim.position == POS_INCAP:
-        handler_game.act(
-            "$n is incapacitated and will slowly die, if not aided.",
-            victim,
-            None,
-            None,
-            TO_ROOM,
-        )
-        victim.send("You are incapacitated and will slowly die, if not aided.\n\r")
-    elif victim.position == POS_STUNNED:
-        handler_game.act(
-            "$n is stunned, but will probably recover.", victim, None, None, TO_ROOM
-        )
-        victim.send("You are stunned, but will probably recover.\n\r")
-    elif victim.position == POS_DEAD:
-        handler_game.act("$n is DEAD!!", victim, None, None, TO_ROOM)  # stock fight.c 843 passes 0, 0 (NULL)
-        victim.send("You have been KILLED!!\n\r\n\r")
-    else:
-        if dam > game_utils.c_div(victim.max_hit, 4):
-            victim.send("That really did HURT!\n")
-        if victim.hit < game_utils.c_div(victim.max_hit, 4):
-            victim.send("You sure are BLEEDING!\n")
+    tell_wounds(victim, dam)
     # Sleep spells and extremely wounded folks.
     if not state_checks.IS_AWAKE(victim):
         stop_fighting(victim, False)
 
     # Payoff for killing things.
     if victim.position == POS_DEAD:
-        group_gain(ch, victim)
-        if is_saved(victim, ch):
-            return True
-
-        if not victim.is_npc():
-            logger.warning(
-                "%s killed by %s at %d",
-                victim.name,
-                ch.short_descr if ch.is_npc() else ch.name,
-                ch.in_room.vnum,  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 873) reads the NULL in_room's vnum
-            )
-            change = hooks.exp_change_at_death(cast("Pc", victim))  # Pc: not is_npc() above (see Living.is_npc)
-            if change:
-                update.gain_exp(victim, change)
-
-        # Stock fight.c 886-889: the names go into wiznet's act format as
-        # typed.
-        log_buf = "%s got toasted by %s at %s [[room %d]]" % (
-            terminal.as_typed(victim.short_descr if victim.is_npc() else victim.name),
-            terminal.as_typed(ch.short_descr if ch.is_npc() else ch.name),
-            ch.in_room.name,  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 889) reads the NULL in_room's name
-            ch.in_room.vnum,  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 889) reads the NULL in_room's vnum
-        )
-
-        if victim.is_npc():
-            handler_game.wiznet(log_buf, None, None, WizFlag.MOBDEATHS, 0, 0)
-            # Fire the victim's death prog before it is removed from the world.
-            prog_triggers.fire_death(cast("Npc", victim), ch, victim.in_room)  # Npc: is_npc() above (see Living.is_npc)
-        else:
-            handler_game.wiznet(log_buf, None, None, WizFlag.DEATHS, 0, 0)
-
-        hooks.character_died(victim, ch)
-        if victim.in_room is None:
-            return True  # a handler took it out of the game
-        raw_kill(victim)
-        # dump the flags */
-        if ch != victim and not ch.is_npc() and not ch.is_same_clan(victim):
-            if victim.act & PlrFlag.KILLER:
-                victim.act &= ~PlrFlag.KILLER
-            else:
-                victim.act &= ~PlrFlag.THIEF
-                # RT new auto commands */
-        # Stock fight.c 908-909: `!IS_NPC(ch) && (corpse = get_obj_list(ch,
-        # "corpse", ch->in_room->contents))`, the NPC test first. A mob that
-        # killed itself (char_update's poison, plague or bleeding: ch ==
-        # victim) has left the world, so it has no room to look in.
-        corpse = None if ch.is_npc() else ch.get_item_list("corpse", ch.in_room.items)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 909) reads the NULL in_room's contents
-
-        if (
-            not ch.is_npc()
-            and corpse
-            and corpse.item_type == ITEM_CORPSE_NPC
-            and ch.can_see_item(corpse.instance_id)
-        ):
-            if (
-                ch.act & PlrFlag.AUTOLOOT and corpse and corpse.inventory
-            ):  # exists and not empty */
-                ch.do_get("all corpse")
-
-            if (
-                ch.act & PlrFlag.AUTOGOLD
-                and corpse
-                and corpse.inventory
-                and not ch.act & PlrFlag.AUTOLOOT
-            ):
-                coins = ch.get_item_list("gcash", corpse.inventory)
-                if coins:
-                    ch.do_get("all.gcash corpse")
-
-            if ch.act & PlrFlag.AUTOSAC:
-                if ch.act & PlrFlag.AUTOLOOT and corpse and corpse.inventory:
-                    return True  # leave if corpse has treasure */
-                else:
-                    ch.do_sacrifice("corpse")
+        slain(ch, victim)
         return True
 
     if victim == ch:
@@ -843,6 +752,122 @@ def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, s
     ):
         victim.do_flee("")
     return True
+
+
+def tell_wounds(victim: Living, dam: int) -> None:
+    """Stock fight.c damage 835-857: how a hurt victim stands, to it and its room."""
+    if victim.position == POS_MORTAL:
+        handler_game.act(
+            "$n is mortally wounded, and will die soon, if not aided.",
+            victim,
+            None,
+            None,
+            TO_ROOM,
+        )
+        victim.send("You are mortally wounded, and will die soon, if not aided.\n\r")
+    elif victim.position == POS_INCAP:
+        handler_game.act(
+            "$n is incapacitated and will slowly die, if not aided.",
+            victim,
+            None,
+            None,
+            TO_ROOM,
+        )
+        victim.send("You are incapacitated and will slowly die, if not aided.\n\r")
+    elif victim.position == POS_STUNNED:
+        handler_game.act(
+            "$n is stunned, but will probably recover.", victim, None, None, TO_ROOM
+        )
+        victim.send("You are stunned, but will probably recover.\n\r")
+    elif victim.position == POS_DEAD:
+        handler_game.act("$n is DEAD!!", victim, None, None, TO_ROOM)  # stock fight.c 843 passes 0, 0 (NULL)
+        victim.send("You have been KILLED!!\n\r\n\r")
+    else:
+        if dam > game_utils.c_div(victim.max_hit, 4):
+            victim.send("That really did HURT!\n")
+        if victim.hit < game_utils.c_div(victim.max_hit, 4):
+            victim.send("You sure are BLEEDING!\n")
+
+
+def slain(ch: Living, victim: Living) -> None:
+    """Stock fight.c damage 868-924, the payoff for killing things: ``victim``
+    is dead by ``ch``'s deed. The experience, the death and its events, the
+    corpse, and the killer's autoloot, autogold and autosac."""
+    group_gain(ch, victim)
+    if is_saved(victim, ch):
+        return
+
+    if not victim.is_npc():
+        logger.warning(
+            "%s killed by %s at %d",
+            victim.name,
+            ch.short_descr if ch.is_npc() else ch.name,
+            ch.in_room.vnum,  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 873) reads the NULL in_room's vnum
+        )
+        change = hooks.exp_change_at_death(cast("Pc", victim))  # Pc: not is_npc() above (see Living.is_npc)
+        if change:
+            update.gain_exp(victim, change)
+
+    # Stock fight.c 886-889: the names go into wiznet's act format as
+    # typed.
+    log_buf = "%s got toasted by %s at %s [[room %d]]" % (
+        terminal.as_typed(victim.short_descr if victim.is_npc() else victim.name),
+        terminal.as_typed(ch.short_descr if ch.is_npc() else ch.name),
+        ch.in_room.name,  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 889) reads the NULL in_room's name
+        ch.in_room.vnum,  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 889) reads the NULL in_room's vnum
+    )
+
+    if victim.is_npc():
+        handler_game.wiznet(log_buf, None, None, WizFlag.MOBDEATHS, 0, 0)
+        # Fire the victim's death prog before it is removed from the world.
+        prog_triggers.fire_death(cast("Npc", victim), ch, victim.in_room)  # Npc: is_npc() above (see Living.is_npc)
+    else:
+        handler_game.wiznet(log_buf, None, None, WizFlag.DEATHS, 0, 0)
+
+    hooks.character_died(victim, ch)
+    if victim.in_room is None:
+        return  # a handler took it out of the game
+    raw_kill(victim)
+    # dump the flags */
+    if ch != victim and not ch.is_npc() and not ch.is_same_clan(victim):
+        if victim.act & PlrFlag.KILLER:
+            victim.act &= ~PlrFlag.KILLER
+        else:
+            victim.act &= ~PlrFlag.THIEF
+            # RT new auto commands */
+    # Stock fight.c 908-909: `!IS_NPC(ch) && (corpse = get_obj_list(ch,
+    # "corpse", ch->in_room->contents))`, the NPC test first. A mob that
+    # killed itself (char_update's poison, plague or bleeding: ch ==
+    # victim) has left the world, so it has no room to look in.
+    corpse = None if ch.is_npc() else ch.get_item_list("corpse", ch.in_room.items)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 909) reads the NULL in_room's contents
+
+    if (
+        not ch.is_npc()
+        and corpse
+        and corpse.item_type == ITEM_CORPSE_NPC
+        and ch.can_see_item(corpse.instance_id)
+    ):
+        if (
+            ch.act & PlrFlag.AUTOLOOT and corpse and corpse.inventory
+        ):  # exists and not empty */
+            ch.do_get("all corpse")
+
+        if (
+            ch.act & PlrFlag.AUTOGOLD
+            and corpse
+            and corpse.inventory
+            and not ch.act & PlrFlag.AUTOLOOT
+        ):
+            coins = ch.get_item_list("gcash", corpse.inventory)
+            if coins:
+                ch.do_get("all.gcash corpse")
+
+        if ch.act & PlrFlag.AUTOSAC:
+            if ch.act & PlrFlag.AUTOLOOT and corpse and corpse.inventory:
+                return  # leave if corpse has treasure */
+            else:
+                ch.do_sacrifice("corpse")
+    return
 
 
 def is_safe(ch: Living, victim: Living) -> bool:

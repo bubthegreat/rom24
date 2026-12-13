@@ -6,7 +6,7 @@ import copy
 import enum
 import logging
 import re
-from typing import TYPE_CHECKING, cast, override
+from typing import TYPE_CHECKING, Any, cast, override
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +18,7 @@ from rom24 import flags
 from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import sections
 from rom24.miniboa import terminal
 from rom24.flags import WizFlag
 
@@ -68,6 +69,10 @@ class AFFECT_DATA:
     location: int
     modifier: int
     bitvector: int
+    # Each pack's own data on the affect (rom24.sections, kind "affect"):
+    # what a pack's affects carry and stock's do not. A copy of the affect
+    # gets a copy of it, and the files of players, pets and objects keep it.
+    packs: dict[str, Any]
 
     def __init__(self, **kwargs: object) -> None:
         AFFECT_DATA.load_count += 1
@@ -79,6 +84,7 @@ class AFFECT_DATA:
         self.location = 0
         self.modifier = 0
         self.bitvector = 0
+        self.packs = sections.read("affect", {})
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 

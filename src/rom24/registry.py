@@ -187,6 +187,15 @@ def _module_name(source: str) -> str:
     return "rom24_pack." + source.removesuffix(".py").replace("/", ".")
 
 
+def module_of(source: str) -> types.ModuleType:
+    """The module of a loaded file ("kbk/lib/fight.py"), as it is now: after
+    a reload, the new one. LookupError when no such file is loaded."""
+    found = sys.modules.get(_module_name(source))
+    if found is None:
+        raise LookupError("no file %r is loaded (is its pack on, and its folder in code_dirs?)" % source)
+    return found
+
+
 def _put_back(modules: dict[str, types.ModuleType | None]) -> None:
     for name, module in modules.items():
         if module is None:
