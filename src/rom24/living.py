@@ -1128,6 +1128,12 @@ class Living(
         return False
 
     def get_skill(self, sn: str | int) -> int:
+        """One's skill at ``sn`` (-1: by level alone), 0 to 100. A pack may
+        answer (hooks.skill_of); stock's is stock_get_skill."""
+        return hooks.skill_of(self, sn)
+
+    def stock_get_skill(self, sn: str | int) -> int:
+        """Stock handler.c get_skill 380-452."""
         if sn == -1:  # shorthand for level based skills */
             skill = game_utils.c_div(self.level * 5, 2)
         elif sn not in const.skill_table:

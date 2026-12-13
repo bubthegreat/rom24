@@ -14,6 +14,7 @@ from rom24 import game_utils
 from rom24 import inventory
 from rom24 import type_bypass
 from rom24 import sections
+from rom24 import hooks
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -224,6 +225,12 @@ class Room(
 
     # * True if room is private.
     def is_private(room_instance) -> bool:
+        """Whether nobody more may come in. A pack may answer
+        (hooks.room_private); stock's is stock_is_private."""
+        return hooks.room_private(room_instance)
+
+    def stock_is_private(room_instance) -> bool:
+        """Stock handler.c room_is_private 2370-2396."""
         if room_instance.owner:
             return True
         count = len(room_instance.people)

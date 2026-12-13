@@ -10,6 +10,8 @@ from rom24.flags import ActFlag, AffectFlag, ImmFlag, WeaponFlag
 
 CITYGUARD, SWORD, DAGGER, SHIELD = 3060, 3022, 3021, 3097
 
+SPECCED = [1, 2, 3, 4, 5, 6, 8, 10]  # KBK merc.h WEAPON_*: all, staff as spear and whip as flail
+
 
 def kfight():
     return api.pack_module("kbk/lib/fight.py")
@@ -38,7 +40,10 @@ def pair(players):
 
 
 def teach(monkeypatch, ch, name, percent=100):
-    """``ch`` has learned the skill, and its class may use it from level 1."""
+    """``ch`` has learned the skill, and its class may use it from level 1;
+    one is specialized in every weapon (KBK get_skill)."""
+    if ch.is_pc:
+        ch.packs["kbk"].warrior_specs = SPECCED
     monkeypatch.setitem(ch.guild.skills, name, (1, 1))
     ch.learned[name] = percent
 
@@ -1581,6 +1586,7 @@ def m_pair(players):
 def test_pincer_needs_two_axes(m_pair):
     ch, victim = m_pair()
     ch.learned["pincer"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     m_armed(ch, "axe")
     assert run(ch, "pincer guard") == "You must be dual wielding axes to do that.\n"
 
@@ -1588,6 +1594,7 @@ def test_pincer_needs_two_axes(m_pair):
 def test_pincer_hacks_and_stuns(m_pair, monkeypatch):
     ch, victim = m_pair()
     ch.learned["pincer"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     m_armed(ch, "axe", second="axe")
     m_percents(monkeypatch)
     out = run(ch, "pincer guard")
@@ -1602,6 +1609,7 @@ def test_pincer_hacks_and_stuns(m_pair, monkeypatch):
 def test_strip_sends_the_weapon_flying(m_pair, monkeypatch):
     ch, victim = m_pair()
     ch.learned["strip"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     m_armed(ch, "whip")
     sword = m_armed(victim, "sword")
     m_percents(monkeypatch, 1, 1)  # it lands; no catch
@@ -1615,6 +1623,7 @@ def test_strip_sends_the_weapon_flying(m_pair, monkeypatch):
 def test_strip_moves_the_second_weapon_to_the_main_hand(m_pair, monkeypatch):
     ch, victim = m_pair()
     ch.learned["strip"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     m_armed(ch, "flail")
     m_armed(victim, "sword", second="dagger")
     second = kstate().second_weapon(victim)
@@ -1627,6 +1636,7 @@ def test_strip_moves_the_second_weapon_to_the_main_hand(m_pair, monkeypatch):
 def test_strip_needs_a_whip_or_flail(m_pair):
     ch, victim = m_pair()
     ch.learned["strip"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     assert run(ch, "strip guard") == "You must be wielding a whip or flail to do that.\n"
 
 
@@ -1636,6 +1646,7 @@ def test_strip_needs_a_whip_or_flail(m_pair):
 def test_choke_knocks_out(m_pair, monkeypatch):
     ch, victim = m_pair()
     ch.learned["choke"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     m_armed(ch, "whip")
     m_percents(monkeypatch)
     out = run(ch, "choke guard")

@@ -246,6 +246,8 @@ def obj_cast_spell(sn: str, level: int, ch: Living, victim: Living | None, obj: 
         or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL
     ):
         return
+    if hooks.refused(ch, "invoke", ch.in_room):
+        return
     skill = const.skill_table[sn]
     from rom24 import magic
 
