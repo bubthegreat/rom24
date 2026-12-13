@@ -51,6 +51,17 @@ class Player(api.Section):
     ghost: str = ""  # what it died of, for good: it is a ghost
     ghost_since: int = 0  # how many seconds it had played by then
     ghost_warned: int = 0  # the last warning of its end: so many hours were left
+    # KBK merc.h pc_data and char_data, for its commands (commands/cmds_info*.py).
+    extitle: str = ""  # pc_data extitle: shown after the title in who
+    gold_bank: int = 0  # char_data gold_bank: gold in the bank
+    quest_credits: int = 0  # char_data quest_credits
+    ethos: int = 0  # pc_data ethos: 1000 lawful, 0 neutral, -1000 chaotic
+    induct: int = 0  # pc_data induct: a cabal's rank
+    empire: int = 0  # pc_data empire: rank in the empire
+    killed: list[int] = [0, 0]  # pc_data killed: PK_KILLED, MOB_KILLED
+    kills: list[int] = [0, 0, 0, 0]  # pc_data kills: PK_KILLS, PK_GOOD, PK_NEUTRAL, PK_EVIL
+    bounty: int = 0  # pc_data bounty: gold on its head
+    newbie: bool = False  # pc_data newbie
 
     def die_for_good(self, cause: str, played: int) -> None:
         """The next corpse is the last, and a ghost rises from it."""
