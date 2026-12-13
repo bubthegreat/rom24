@@ -251,7 +251,7 @@ TRAFFIC = "traffic.sqlite3"  # in the system folder: KBK's sqlite table traffic 
 LTYPE_IN, LTYPE_OUT, LTYPE_NEW, LTYPE_AUTO = 0, 1, 2, 3  # KBK sqlite.h 45-48
 
 
-def _traffic() -> Any:  # noqa: ANN401 an open sqlite3 connection, closed by its with
+def traffic_db() -> Any:  # noqa: ANN401 an open sqlite3 connection, closed by its with
     import contextlib
     import sqlite3
 
@@ -272,7 +272,7 @@ def login_log(ch: Living, d: Any, kind: int) -> None:  # noqa: ANN401 the connec
     if d is None:
         return
     room = ch.in_room.vnum if ch.in_room is not None else 0
-    with _traffic() as db:
+    with traffic_db() as db:
         db.execute(
             "INSERT OR IGNORE INTO traffic VALUES (?, ?, ?, datetime('now'), ?, ?)",
             (ch.true_name, d.address, d.host, kind, room),
@@ -292,7 +292,7 @@ def traffic_rows(arg: str, kind: int) -> list[tuple[str, str, str, str, int, int
     if kind > -1:
         query += " AND type=?"
         values.append(kind)
-    with _traffic() as db:
+    with traffic_db() as db:
         return cast("list[tuple[str, str, str, str, int, int]]", db.execute(query + " ORDER BY time ASC LIMIT 100", values).fetchall())
 
 

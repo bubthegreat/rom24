@@ -309,6 +309,9 @@ def test_memory_is_for_level_60(players):
     assert run(players("Skmemlow", level=55), "memory") == "Huh?\n"
     out = run(players("Skmem", level=60), "memory")
     assert "Areas   %5d\n" % len(instance.areas) in out and "Shops" in out
+    # KBK db.c 3903-3909: its database (sqlite, which KBK still calls MySQL), and the prince's timer.
+    timer = api.pack_module("kbk/specials/specials_fighters.py").TIMER["obsidian prince"]
+    assert out.endswith("MySQL Connection Active: YES\nObsidian Prince Timer  : %d\n" % timer)
 
 
 def test_vlist_lists_the_areas_by_vnum(players):

@@ -10,12 +10,19 @@ from rom24.flags import WizFlag
 
 
 def do_memory(ctx: api.CommandCtx) -> None:
-    """KBK db.c 3866-3911, at KBK's level 60. KBK's last two lines, its
-    sqlite connection (3901-3905) and the obsidian prince's timer (3907),
-    are not here: the engine keeps no such connection, and the prince's
-    special is not ported."""
+    """KBK db.c 3866-3911, at KBK's level 60: the engine's counts, then
+    whether KBK's database opens (the log of logins, sqlite; KBK still calls
+    it MySQL) and the obsidian prince's timer (specials_fighters.py)."""
     for line in mem_report.memory_lines():
         ctx.ch.send(line + "\n")
+    try:
+        with api.pack_module("kbk/lib/creation_helpers.py").traffic_db():
+            opened = True
+    except Exception:  # noqa: BLE001 KBK's test: no connection, whatever the cause
+        opened = False
+    ctx.ch.send("MySQL Connection Active: %s\n" % ("YES" if opened else "NO"))
+    timer = api.pack_module("kbk/specials/specials_fighters.py").TIMER["obsidian prince"]
+    ctx.ch.send("Obsidian Prince Timer  : %d\n" % timer)
 
 
 api.register("memory", do_memory, pos=merc.POS_DEAD, level=60, override=True)

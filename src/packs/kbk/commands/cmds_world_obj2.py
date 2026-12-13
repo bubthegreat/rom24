@@ -370,7 +370,7 @@ def is_restricted(ch: Living, obj: Items) -> bool:
     object's ``restrict`` list (sections.py); newbie only is off in KBK."""
     if ch.is_npc() and not ch.affected_by & AffectFlag.CHARM:
         return False
-    if obj.owner not in ("", "none") and obj.owner.lower() != ch.name.lower():
+    if obj.owner not in ("", "none") and obj.owner.lower() != ch.true_name.lower():
         return True
     held = cast("list[str]", obj.packs["kbk"].restrict)
     race = ch.race.name

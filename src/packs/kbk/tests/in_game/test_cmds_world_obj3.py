@@ -229,3 +229,42 @@ def test_a_mob_wears_its_second_weapon_from_its_reset(booted_world):
     guards = [instance.characters[i] for i in room.people if getattr(instance.characters[i], "vnum", 0) == CITYGUARD]
     assert guards and all(guard.get_eq("dual_wield") is not None for guard in guards)
     assert {guard.get_eq("dual_wield").vnum for guard in guards} == {3350}
+
+
+def test_kbks_equip_char_zaps_by_kbks_alignment_and_restriction(players):
+    """KBK handler.c equip_char 2170-2177: anti-evil zaps one of alignment
+    -1 (KBK's IS_EVIL: under 0; stock's is under -349), and a restricted
+    thing (is_restricted, here another's own) zaps too; the thing falls."""
+    from rom24.flags import ExtraFlag
+
+    ch = players("Dualzap")
+    ch.alignment = -1
+    sword = spawn_item(SWORD, ch)
+    sword.extra_flags |= ExtraFlag.ANTI_EVIL
+    name = sword.short_descr
+    # KBK's wield_obj tells of one's skill with it after the zap too.
+    assert run(ch, "wield sword") == (
+        "You wield %s.\nYou are zapped by %s and drop it.\nYou don't even know which end is up on %s.\n" % (name, name, name)
+    )
+    assert sword.in_room is ch.in_room
+    ring = spawn_item(244, ch)
+    ring.owner = "Someoneelse"
+    ch.alignment = 0
+    assert "You are zapped by %s and drop it.\n" % ring.short_descr in run(ch, "wear ring")
+    assert ring.in_room is ch.in_room
+
+
+def test_another_ones_unholy_bless_sears_the_hand(players):
+    """KBK handler.c equip_char 2188-2203: an unholy-blessed weapon of
+    another's sears the hand that takes it, and falls."""
+    from rom24 import handler_game
+
+    ch = players("Dualsear")
+    sword = spawn_item(SWORD, ch)
+    bless = handler_game.AFFECT_DATA(where=merc.TO_OBJECT, type="unholy bless", level=50, duration=-1)
+    bless.packs["kbk"].owner_name = "Someoneelse"
+    sword.affect_add(bless)
+    told = run(ch, "wield sword")
+    assert "Your hand is seared by the unholy energy surrounding %s, and you drop it!\n" % sword.short_descr in told
+    assert sword.in_room is ch.in_room
+    bless.packs["kbk"].owner_name = "Dualsear"

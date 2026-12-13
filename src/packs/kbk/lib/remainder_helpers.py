@@ -80,6 +80,50 @@ def remove_offhand_obj(ch: Living, replace: bool) -> bool:
     return True
 
 
+def equip_char(ch: Living, obj: Items, slot: str) -> None:
+    """KBK handler.c equip_char 2154-2283: a full place is a bug; an object
+    against one's alignment (KBK's IS_GOOD, IS_EVIL: past 0) or restricted
+    from one (is_restricted) zaps, and one blessed by another's unholy bless
+    sears: either falls to the floor. Else it is worn (the engine's
+    raw_equip: its armor, the set's count, its affects, its wear prog).
+    Left out: KBK's lines "You are now affected by ..." for the flags of its
+    affects."""
+    if ch.get_eq(slot) is not None:
+        logger.error("BUG: Equip_char: already equipped (%s).", slot)
+        return
+    state = _state()
+    flags = obj.extra_flags
+    restricted = api.pack_module("kbk/commands/cmds_world_obj2.py").is_restricted(ch, obj)
+    if (
+        (flags & ExtraFlag.ANTI_EVIL and state.is_evil(ch))
+        or (flags & ExtraFlag.ANTI_GOOD and state.is_good(ch))
+        or (flags & ExtraFlag.ANTI_NEUTRAL and not state.is_good(ch) and not state.is_evil(ch))
+        or restricted
+    ):
+        handler_game.act("You are zapped by $p and drop it.", ch, obj, None, merc.TO_CHAR)
+        handler_game.act("$n is zapped by $p and drops it.", ch, obj, None, merc.TO_ROOM)
+        _drop(ch, obj)
+        return
+    bless = next((paf for paf in obj.affected if paf.type == "unholy bless"), None)
+    if bless is not None and state.affect(bless).owner_name.lower() != state.original_name(ch).lower():
+        handler_game.act(
+            "Your hand is seared by the unholy energy surrounding $p, and you drop it!", ch, obj, None, merc.TO_CHAR
+        )
+        handler_game.act(
+            "$n's hand is seared by the unholy energy surrounding $p, and $e drops it!", ch, obj, None, merc.TO_ROOM
+        )
+        _drop(ch, obj)
+        return
+    ch.raw_equip(obj, slot)
+
+
+def _drop(ch: Living, obj: Items) -> None:
+    """obj_from_char, obj_to_room(obj, ch->in_room)."""
+    ch.get(obj)
+    if ch.in_room is not None:
+        ch.in_room.put(obj)
+
+
 def _too_heavy(ch: Living, obj: Items) -> bool:
     """KBK act_obj.c 4535 and on: get_obj_weight against the strength's limit
     (hooks/weight.py), for a mob too."""
@@ -92,7 +136,7 @@ def _too_heavy(ch: Living, obj: Items) -> bool:
 def _wield(ch: Living, obj: Items) -> None:
     handler_game.act("$n wields $p.", ch, obj, None, merc.TO_ROOM)
     handler_game.act("You wield $p.", ch, obj, None, merc.TO_CHAR)
-    ch._equip_char(obj, WEAR_WIELD)  # KBK equip_char: the engine's (its zap)
+    equip_char(ch, obj, WEAR_WIELD)
 
 
 def wield_obj(ch: Living, obj: Items, replace: bool) -> None:
@@ -161,7 +205,7 @@ def _skill_line(ch: Living, obj: Items) -> None:
 def _dual(ch: Living, obj: Items) -> None:
     handler_game.act("$n dual wields $p.", ch, obj, None, merc.TO_ROOM)
     handler_game.act("You dual wield $p.", ch, obj, None, merc.TO_CHAR)
-    ch._equip_char(obj, WEAR_DUAL_WIELD)  # KBK equip_char: the engine's (its zap)
+    equip_char(ch, obj, WEAR_DUAL_WIELD)
     _skill_line(ch, obj)
 
 
@@ -216,7 +260,7 @@ def _pair(ch: Living, obj: Items, replace: bool, first: str, second: str, where:
         if ch.get_eq(slot) is None:
             handler_game.act("$n wears $p %s." % word.replace("your", "$s"), ch, obj, None, merc.TO_ROOM)
             handler_game.act("You wear $p %s." % word, ch, obj, None, merc.TO_CHAR)
-            ch._equip_char(obj, slot)
+            equip_char(ch, obj, slot)
             return
     logger.error("BUG: Wear_obj: no free %s.", full)
     ch.send({"finger": "You already wear two rings.\n", "neck": "You already wear two neck items.\n"}.get(
@@ -230,7 +274,7 @@ def _one(ch: Living, obj: Items, replace: bool, slot: str, to_room: str, to_char
     if to_room:
         handler_game.act(to_room, ch, obj, None, merc.TO_ROOM)
     handler_game.act(to_char, ch, obj, None, merc.TO_CHAR)
-    ch._equip_char(obj, slot)
+    equip_char(ch, obj, slot)
 
 
 def _off_hand(ch: Living, obj: Items, replace: bool, slot: str, to_room: str, to_char: str) -> None:
@@ -244,7 +288,7 @@ def _off_hand(ch: Living, obj: Items, replace: bool, slot: str, to_room: str, to
         return
     handler_game.act(to_room, ch, obj, None, merc.TO_ROOM)
     handler_game.act(to_char, ch, obj, None, merc.TO_CHAR)
-    ch._equip_char(obj, slot)
+    equip_char(ch, obj, slot)
 
 
 # KBK wear_obj: the places of one, in its order, with its words.
