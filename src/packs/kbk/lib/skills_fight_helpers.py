@@ -13,6 +13,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api, const, game_utils, handler_game, handler_item, merc, nanny, state_checks
+from rom24 import fight as rom_fight
 from rom24.flags import AffectFlag, CommFlag, ExtraFlag, OffFlag
 
 if TYPE_CHECKING:
@@ -391,3 +392,70 @@ def victim_of(ch: Living, arg: str) -> Living | None:
 def pc(ch: Living) -> Pc:
     """``ch`` as a player (the caller has tested ch.is_pc)."""
     return cast("Pc", ch)
+
+
+def check_fam(ch: Living, attack: str) -> bool:
+    """KBK ranger.c check_fam 198-285, which only fight.c check_dodge calls:
+    a ranger in the wild uses the land as it dodges. As KBK, it acts when
+    the roll is above the chance. True: the dodge's own message is not
+    shown."""
+    fight = _fight()
+    state = _state()
+    victim = ch.fighting
+    if victim is None:
+        return False
+    chance = state.skill(ch, "wilderness familiarity")
+    if chance == 0:
+        return False
+    chance = c_div(chance, game_utils.number_range(5, 10))
+    if game_utils.number_percent() <= chance:
+        return False
+    state.improve(ch, "wilderness familiarity", True, 5)
+    choice = game_utils.number_range(1, 5)
+    if choice == 1:
+        if game_utils.number_percent() > 50 and not victim.is_affected(AffectFlag.BLIND):
+            handler_game.act(
+                "You dive to the ground, avoiding $N's %s, grab a handful of dirt and fling it in $S eyes!" % attack,
+                ch, None, victim, merc.TO_CHAR,
+            )
+            handler_game.act(
+                "$n dives to the ground, avoiding your %s, and sends a handful of dirt at your eyes!" % attack,
+                ch, None, victim, merc.TO_VICT,
+            )
+            handler_game.act("$N is blinded by the dirt in $S eyes!", ch, None, victim, merc.TO_NOTVICT)
+            victim.send("You can't see a thing!\n")
+            fight.damage_new(
+                ch, victim, game_utils.number_range(2, 10), merc.TYPE_UNDEFINED, merc.DAM_NONE, True,
+                fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "thrown dirt",
+            )
+            blind = handler_game.AFFECT_DATA(
+                where=merc.TO_AFFECTS, type="blindness", location=merc.APPLY_HITROLL, modifier=-4, duration=0,
+                bitvector=AffectFlag.BLIND,
+            )
+            state.affect(blind).aftype = state.AFT_SKILL
+            state.affect(blind).owner_name = state.original_name(ch)
+            victim.affect_add(blind)
+        return True
+    if choice == 2:
+        handler_game.act("You use the trees to your advantage and avoid $N's %s." % attack, ch, None, victim, merc.TO_CHAR)
+        handler_game.act("$n uses the trees to avoid your %s." % attack, ch, None, victim, merc.TO_VICT)
+        return True
+    if choice == 3 and game_utils.number_percent() > 60:
+        handler_game.act("You dodge $N's %s and disappear into the trees momentarily." % attack, ch, None, victim, merc.TO_CHAR)
+        handler_game.act("$n dodges your %s and disappears into the trees." % attack, ch, None, victim, merc.TO_VICT)
+        rom_fight.stop_fighting(ch, True)
+        fight._do(ch, "camouflage")
+        if not victim.can_see(ch):
+            weapon = ch.get_eq("main_hand")
+            damroll = state.damroll(ch)
+            fight.damage_new(
+                ch, victim, game_utils.number_range(2 * damroll, 3 * damroll), merc.TYPE_UNDEFINED,
+                cast("int", weapon.value[3]) if weapon else merc.DAM_BASH,  # as KBK: the attack's number as a damage type
+                True, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "ambush",
+            )
+        else:
+            handler_game.act("You attempt to ambush $N but $E spots you before you can strike!", ch, None, victim, merc.TO_CHAR)
+            handler_game.act("$n attempts to ambush you but you spot $m before $e can strike!", ch, None, victim, merc.TO_VICT)
+            rom_fight.set_fighting(ch, victim)
+        return True
+    return False
