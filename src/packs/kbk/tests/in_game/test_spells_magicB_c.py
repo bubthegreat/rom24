@@ -3,7 +3,7 @@
 import pytest
 from helpers import _room, pin_range, spawn_item, spawn_mob
 
-from rom24 import const, fight, handler_game, handler_magic, instance, merc
+from rom24 import const, handler_game, handler_magic, instance, merc
 from rom24.flags import ActFlag, AffectFlag, ExtraFlag, WeaponFlag
 
 CITYGUARD = 3060

@@ -14,7 +14,6 @@ from rom24 import (
     handler_magic,
     instance,
     merc,
-    nanny,
     object_creator,
     state_checks,
 )
@@ -36,46 +35,6 @@ def _learned(ch: Living, sn: str) -> int:
     return cast("Pc", ch).learned.get(sn, 0) if ch.is_pc else 0
 
 
-def _myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: a yell for help, heard in the area.
-    Garble changes it once for the yeller and again for each listener but an
-    enforcer, who hears it "in panic"."""
-    state = api.pack_module("kbk/lib/state.py")
-    comm = api.pack_module("kbk/commands/cmds_info_comm.py")
-    if ch.invis_level >= merc.LEVEL_HERO:
-        return
-    if ch.comm & api.CommFlag.NOSHOUT:
-        ch.send("You can't yell.\n")
-        return
-    if not argument:
-        ch.send("Yell what?\n")
-        return
-    if ch.is_affected("tigerclaw"):
-        ch.send("Your throat constricts too painfully.\n")
-        return
-    if ch.is_affected("gag"):
-        ch.send("You find difficultly talking.\n")
-        return
-    argument = cast("str", comm.garble(ch, argument))  # str: cmds_info_comm.garble
-    if ch.is_affected("deafen"):
-        argument = cast("str", comm.upstring(argument))  # str: cmds_info_comm.upstring
-    handler_game.act("You yell '$t'", ch, argument, None, merc.TO_CHAR)
-    area = cast("Room", ch.in_room).area
-    for d in merc.descriptor_list:
-        other = cast("Living | None", d.character)
-        if (
-            d.is_connected(nanny.con_playing)
-            and other is not None
-            and other is not ch
-            and other.in_room is not None
-            and other.in_room.area == area
-            and not other.comm & api.CommFlag.QUIET
-        ):
-            if state.char(other).cabal != "enforcer":
-                argument = cast("str", comm.garble(ch, argument))  # str: cmds_info_comm.garble
-                handler_game.act("$n yells '$t'", ch, argument, other, merc.TO_VICT)
-            else:
-                handler_game.act("$n yells in panic '$t'", ch, argument, other, merc.TO_VICT)
 
 
 @api.spell(
@@ -205,7 +164,7 @@ def spell_familiar(ctx: api.SpellCtx) -> None:
         chance = _learned(ch, ctx.sn) * 9 // 10
         if game_utils.number_percent() > chance:
             handler_game.act("$n says, 'I do not follow such weak willed mortals!'", familiar, None, None, merc.TO_ROOM)
-            _myell(ch, "Help! I'm being attacked by %s!" % familiar.short_descr)
+            api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(ch, "Help! I'm being attacked by %s!" % familiar.short_descr)
             kbk_fight.multi_hit(familiar, ch, merc.TYPE_UNDEFINED)
             return
     handler_ch.add_follower(familiar, ch)

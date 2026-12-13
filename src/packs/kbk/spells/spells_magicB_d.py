@@ -18,10 +18,9 @@ from rom24 import (
     hooks,
     instance,
     merc,
-    nanny,
     state_checks,
 )
-from rom24.flags import ActFlag, AffectFlag, CommFlag, ExtraFlag, ImmFlag, PlrFlag, RoomFlag
+from rom24.flags import ActFlag, AffectFlag, ExtraFlag, ImmFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -33,76 +32,9 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
 
-ROOM_VNUM_TEMPLE = 3001  # KBK merc.h 1763
-HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)  # KBK tables.c hometown_table 136-146: each town's recall
 DAM_REDUX_SANC, DAM_REDUX_BLACK_SANC = 50, 65  # KBK magic.h 425-426
 
 
-def _room_cabal(room: Room) -> str:
-    """KBK room->cabal: the cabal a room belongs to ("": none)."""
-    return cast("str", room.packs["kbk"].cabal)
-
-
-def _explore(room: Room) -> bool:
-    """KBK merc.h IS_EXPLORE 3245: the room's area counts for exploration."""
-    area = room.in_area
-    return bool(area is not None and area.packs["kbk"].explore)
-
-
-def _is_ghost(ch: Living) -> bool:
-    """KBK's ch->ghost > 0: this pack's permanent ghost (hooks/ghosts.py)."""
-    return bool(ch.is_pc and api.pack_module("kbk/lib/state.py").char(ch).ghost)
-
-
-def _garble(ch: Living, text: str) -> str:
-    """KBK act_comm.c garble 799-823: one under garble says random letters
-    (a copy of commands/cmds_world_skills.py's)."""
-    if not ch.is_affected("garble"):
-        return text
-    out = []
-    for letter in text:
-        if "A" <= letter <= "Z":
-            out.append(chr(game_utils.number_range(65, 90)))
-        elif "a" <= letter <= "z":
-            out.append(chr(game_utils.number_range(97, 122)))
-        else:
-            out.append(letter)
-    return "".join(out)
-
-
-def _myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: the yell of a victim, made by the
-    game (a copy of commands/cmds_world_skills.py's). Nobody is in a cabal
-    here yet, so all hear the plain yell."""
-    if ch.invis_level >= merc.LEVEL_HERO:
-        return
-    if ch.comm & CommFlag.NOSHOUT:
-        ch.send("You can't yell.\n")
-        return
-    if not argument:
-        ch.send("Yell what?\n")
-        return
-    if ch.is_affected("tigerclaw"):
-        ch.send("Your throat constricts too painfully.\n")
-        return
-    if ch.is_affected("gag"):
-        ch.send("You find difficultly talking.\n")
-        return
-    argument = _garble(ch, argument)
-    if ch.is_affected("deafen"):
-        argument = argument.upper()
-    handler_game.act("You yell '$t'", ch, argument, None, merc.TO_CHAR)
-    for d in merc.descriptor_list:
-        other = cast("Living", d.character)  # Living: the con_playing test first (a playing descriptor holds its character)
-        if (
-            d.is_connected(nanny.con_playing)
-            and other is not ch
-            and other.in_room is not None
-            and other.in_room.area == cast("Room", ch.in_room).area  # Room: the yeller is somewhere
-            and not other.comm & CommFlag.QUIET
-        ):
-            argument = _garble(ch, argument)
-            handler_game.act("$n yells '$t'", ch, argument, other, merc.TO_VICT)
 
 
 def _random_room(ch: Living) -> Room:
@@ -511,17 +443,17 @@ def spell_slow(ctx: api.SpellCtx) -> None:
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
-    if not helpers.trusts(ch, victim) and _is_ghost(ch):
+    if not helpers.trusts(ch, victim) and api.pack_module("kbk/lib/spells_magicB_helpers.py").is_ghost(ch):
         ch.send("You cannot cast that aggressively as a ghost!")
         return
-    if not helpers.trusts(ch, victim) and _is_ghost(victim):
+    if not helpers.trusts(ch, victim) and api.pack_module("kbk/lib/spells_magicB_helpers.py").is_ghost(victim):
         ch.send("You cannot cast that aggressively at a ghost!")
         return
     if ch.fighting is not None:
         victim = ch.fighting
     # KBK: victim != ch && (victim != ch->fighting || !trusts(ch, victim)); trusts is false for another.
     if victim is not ch:
-        _myell(victim, "Die, %s, you sorcerous dog!" % ch.name)
+        api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(victim, "Die, %s, you sorcerous dog!" % ch.name)
         kbk_fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
     if victim.is_affected(ctx.sn) or victim.is_affected(AffectFlag.SLOW):
         if victim is ch:
@@ -624,8 +556,8 @@ def spell_summon(ctx: api.SpellCtx) -> None:
         or victim.level >= level + 5
         or (not victim.is_npc() and victim.level >= merc.LEVEL_IMMORTAL)
         or victim.fighting is not None
-        or _explore(here)
-        or _explore(there)
+        or api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(here)
+        or api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(there)
         or (victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON)
         or (victim.is_npc() and cast("Npc", victim).pShop is not None)  # Npc: is_npc() on the line
         or (victim.is_npc() and cast("Npc", victim).spec_fun is not None)  # Npc: as above
@@ -674,7 +606,7 @@ def spell_teleport(ctx: api.SpellCtx) -> None:
         return
     while True:
         destination = _random_room(victim)
-        if not destination.room_flags & RoomFlag.NO_RECALL and not _explore(destination) and not _room_cabal(destination):
+        if not destination.room_flags & RoomFlag.NO_RECALL and not api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(destination) and not api.pack_module("kbk/lib/spells_magicB_helpers.py").room_cabal(destination):
             break
     if victim is not ch:
         victim.send("You have been teleported!\n")
@@ -715,9 +647,9 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
         )
         return
     hometown = cast("int", state.char(victim).hometown)
-    location = _room_of(HOMETOWN_RECALL[hometown]) if 0 <= hometown < len(HOMETOWN_RECALL) else None
+    location = _room_of(api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL[hometown]) if 0 <= hometown < len(api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL) else None
     if location is None:
-        location = _room_of(ROOM_VNUM_TEMPLE)
+        location = _room_of(api.pack_module("kbk/lib/spells_magicB_helpers.py").ROOM_VNUM_TEMPLE)
         if location is None:
             victim.send("You are completely lost.\n")
             return
@@ -730,7 +662,7 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
     ):
         victim.send("Spell failed.\n")
         return
-    if _room_cabal(room) and _room_cabal(room) != state.char(victim).cabal:
+    if api.pack_module("kbk/lib/spells_magicB_helpers.py").room_cabal(room) and api.pack_module("kbk/lib/spells_magicB_helpers.py").room_cabal(room) != state.char(victim).cabal:
         victim.send("Spell failed.\n")
         return
     if victim.fighting is not None:

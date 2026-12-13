@@ -154,6 +154,12 @@ def test_a_pet_is_its_masters(players, said):
 def test_room_spells_reach_only_ones_own_kind(players, said):
     ghost, living, friend = players("Ghosta", ghost=True), players("Ghostb"), players("Ghostc", ghost=True)
     living.hit = friend.hit = ghost.hit = 500
+    # KBK's mass healing heals one's group (magic.c 4300), and a group is of one kind.
+    run(friend, "follow ghosta")
+    run(ghost, "group ghostc")
+    run(living, "follow ghosta")
+    run(ghost, "group ghostb")
+    assert friend.is_same_group(ghost) and not living.is_same_group(ghost)
     const.skill_table["mass healing"].spell_fun("mass healing", 50, ghost, None, merc.TARGET_NONE)
     assert living.hit == 500 and friend.hit > 500 and ghost.hit > 500
     ghost.hit = 500

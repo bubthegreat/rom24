@@ -38,15 +38,8 @@ ROOM_ORB_OF_MAGIC = 5805  # where the Seneschal keeps the Orb of Magic (spell_sc
 WARD_TIMER = "ward timer"
 
 
-def _myell(victim: Living, text: str) -> None:
-    """KBK act_comm.c do_myell: the yell the game makes a victim give."""
-    api.pack_module("kbk/commands/cmds_world_skills.py")._myell(victim, text)
 
 
-def _is_explore(room: Room | None) -> bool:
-    """KBK merc.h IS_EXPLORE: the room's area counts for exploration."""
-    area = instance.area_templates.get(room.area) if room is not None else None
-    return bool(area is not None and area.packs["kbk"].explore)
 
 
 def _look_from(ch: Living, room: Room) -> None:
@@ -265,7 +258,7 @@ def spell_eyes_of_intrigue(ctx: api.SpellCtx) -> None:
     if victim is None:
         ch.send("Your spy network reveals no such player.\n")
         return
-    if (victim.level > ch.level + 7 and handler_magic.saves_spell(level, victim, merc.DAM_NONE)) or _is_explore(victim.in_room):
+    if (victim.level > ch.level + 7 and handler_magic.saves_spell(level, victim, merc.DAM_NONE)) or api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(victim.in_room):
         ch.send("Your spy network cannot find that player.\n")
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 5)
         return
@@ -432,7 +425,7 @@ def spell_scrying(ctx: api.SpellCtx) -> None:
     if cast("Room", ch.in_room).vnum != ROOM_ORB_OF_MAGIC:  # Room: a caster stands somewhere
         ch.send("You must be with the Seneschal and the Orb of Magic to peer into it!\n")
         return
-    if (victim.level > ch.level + 7 and handler_magic.saves_spell(ctx.level, victim, merc.DAM_NONE)) or _is_explore(
+    if (victim.level > ch.level + 7 and handler_magic.saves_spell(ctx.level, victim, merc.DAM_NONE)) or api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(
         victim.in_room
     ):
         ch.send("You peer intently into the Orb of Magic, but cannot see who you search for.\n")
@@ -484,7 +477,7 @@ def spell_nova(ctx: api.SpellCtx) -> None:
         if _same_cabal(ch, vch):
             continue
         if not vch.is_npc() and (ch.fighting is None or vch.fighting is None):
-            _myell(vch, "Die, %s, you sorcerous dog!" % state_checks.PERS(ch, vch))
+            api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(vch, "Die, %s, you sorcerous dog!" % state_checks.PERS(ch, vch))
         dam = dambase + game_utils.number_percent()
         dam = int(dam + game_utils.number_percent() * 1.3)
         if handler_magic.saves_spell(level + 1, vch, merc.DAM_FIRE):
@@ -554,7 +547,7 @@ def spell_incinerate(ctx: api.SpellCtx) -> None:
     if victim is ch or victim is None:
         return
     if not victim.is_npc():
-        _myell(victim, "Help! I'm being incinerated!")
+        api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(victim, "Help! I'm being incinerated!")
     handler_game.act("Chanting incantations, you step up to $N and trace an arcane rune in the air.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("Chanting incantations, $n steps up to $N and traces an arcane rune in the air.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("Chanting incantations, $n steps up to you and traces an arcane rune in the air.", ch, None, victim, merc.TO_VICT)
@@ -646,7 +639,7 @@ def spell_beast_call(ctx: api.SpellCtx) -> None:
     handler_game.act("You call out to nature and $N responds.", ch, None, mob, merc.TO_CHAR)
     handler_game.act("$N responds to $n's call!", ch, None, mob, merc.TO_ROOM)
     if not victim.is_npc():
-        _myell(victim, "%s is calling the beasts of the wilds on me!" % ch.name)
+        api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(victim, "%s is calling the beasts of the wilds on me!" % ch.name)
     kbk_fight.multi_hit(mob, victim, merc.TYPE_UNDEFINED)
     ch.affect_add(
         helpers.affect("beast call", ch.level, 12, aftype=state.AFT_POWER, msg="prevents usage of beast call")

@@ -8,15 +8,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import const, game_utils, handler_game, merc, registry, state_checks
-from rom24.flags import AffectFlag
+from rom24 import const, game_utils, handler_game, merc, nanny, registry, state_checks
+from rom24.flags import AffectFlag, CommFlag
 
 if TYPE_CHECKING:
     import types
 
+    from rom24.handler_room import Room
     from rom24.living import Living
 
 MIN_LEVEL_TO_PK = 10  # KBK merc.h 2015
+ROOM_VNUM_TEMPLE = 3001  # KBK merc.h 1763
+# KBK tables.c 136-146 hometown_table: each hometown's recall room (Char.hometown is the index).
+HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)
 
 
 def _state() -> types.ModuleType:
@@ -66,7 +70,7 @@ def can_pk(ch: Living, victim: Living) -> bool:
     """KBK handler.c can_pk 1089-1108."""
     if ch is victim:
         return True
-    if ch.is_npc() or victim.is_npc() or _ghost(ch) or _ghost(victim):
+    if ch.is_npc() or victim.is_npc() or is_ghost(ch) or is_ghost(victim):
         return False
     if ch.level < MIN_LEVEL_TO_PK or victim.level < MIN_LEVEL_TO_PK:
         return False
@@ -74,9 +78,62 @@ def can_pk(ch: Living, victim: Living) -> bool:
     return not state.char(victim).newbie and not state.char(ch).newbie
 
 
-def _ghost(ch: Living) -> bool:
-    """KBK's ch->ghost: this pack's permanent ghost (hooks/ghosts.py)."""
+def is_ghost(ch: Living) -> bool:
+    """KBK's ch->ghost > 0: this pack's permanent ghost (hooks/ghosts.py)."""
     return bool(ch.is_pc and _state().char(ch).ghost)
+
+
+def room_cabal(room: Room) -> str:
+    """KBK room->cabal: the cabal a room belongs to ("": none)."""
+    return cast("str", room.packs["kbk"].cabal)
+
+
+def is_explore(room: Room | None) -> bool:
+    """KBK merc.h IS_EXPLORE 3245: the room's area counts for exploration."""
+    area = room.in_area if room is not None else None
+    return bool(area is not None and area.packs["kbk"].explore)
+
+
+def myell(ch: Living, argument: str) -> None:
+    """KBK act_comm.c do_myell 1358-1413: a yell the game makes a victim
+    give, heard in its area. Garble changes it once for the yeller and again
+    for each listener but an enforcer, who hears it "in panic"."""
+    comm = registry.module_of("kbk/commands/cmds_info_comm.py")
+    state = _state()
+    if ch.invis_level >= merc.LEVEL_HERO:
+        return
+    if ch.comm & CommFlag.NOSHOUT:
+        ch.send("You can't yell.\n")
+        return
+    if not argument:
+        ch.send("Yell what?\n")
+        return
+    if ch.is_affected("tigerclaw"):
+        ch.send("Your throat constricts too painfully.\n")
+        return
+    if ch.is_affected("gag"):
+        ch.send("You find difficultly talking.\n")
+        return
+    argument = cast("str", comm.garble(ch, argument))
+    if ch.is_affected("deafen"):
+        argument = cast("str", comm.upstring(argument))
+    handler_game.act("You yell '$t'", ch, argument, None, merc.TO_CHAR)
+    area = cast("Room", ch.in_room).area  # Room: the yeller is somewhere
+    for d in merc.descriptor_list:
+        other = cast("Living | None", d.character)
+        if (
+            d.is_connected(nanny.con_playing)
+            and other is not None
+            and other is not ch
+            and other.in_room is not None
+            and other.in_room.area == area
+            and not other.comm & CommFlag.QUIET
+        ):
+            if state.char(other).cabal != "enforcer":
+                argument = cast("str", comm.garble(ch, argument))
+                handler_game.act("$n yells '$t'", ch, argument, other, merc.TO_VICT)
+            else:
+                handler_game.act("$n yells in panic '$t'", ch, argument, other, merc.TO_VICT)
 
 
 def trusts(ch: Living, victim: Living) -> bool:

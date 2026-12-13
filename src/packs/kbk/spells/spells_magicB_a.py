@@ -30,9 +30,6 @@ FEARLESS = (3800, 8800, 5700, 9902, 4501, 5800, 4524)  # ANCIENT, BOUNTY, RAGER,
 MOB_VNUM_DECOY = 2916  # KBK merc.h 851
 OBJ_VNUM_PROTECTORATE = 2912  # KBK merc.h 1299
 OBJ_VNUM_BADGE = 2913  # KBK merc.h 1300
-ROOM_VNUM_TEMPLE = 3001  # KBK merc.h 1763
-# KBK tables.c 136-146 hometown_table: each hometown's recall room.
-HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)
 
 
 def _victim(ctx: api.SpellCtx) -> Living:
@@ -45,9 +42,6 @@ def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)
 
 
-def _room_cabal(room: Room) -> str:
-    """KBK room->cabal: "" for none."""
-    return cast("str", room.packs["kbk"].cabal)
 
 
 def _dice_f(level: int, factor: float, size: int) -> int:
@@ -484,11 +478,11 @@ def spell_safety(ctx: api.SpellCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     town = cast("int", state.char(ch).hometown)
-    recall = HOMETOWN_RECALL[town] if 0 <= town < len(HOMETOWN_RECALL) else 0
-    destination = ctx.room_at(recall) or ctx.room_at(ROOM_VNUM_TEMPLE)
+    recall = api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL[town] if 0 <= town < len(api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL) else 0
+    destination = ctx.room_at(recall) or ctx.room_at(api.pack_module("kbk/lib/spells_magicB_helpers.py").ROOM_VNUM_TEMPLE)
     room = _room(ch)
     present = [instance.characters[number] for number in room.people]
-    cabal = _room_cabal(room)
+    cabal = api.pack_module("kbk/lib/spells_magicB_helpers.py").room_cabal(room)
     for gch in present:
         if gch.is_npc() or not ch.is_same_group(gch):
             continue
@@ -664,7 +658,7 @@ def spell_alarm(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     room = _room(ch)
     held = state.char(ch)
-    cabal = _room_cabal(room)
+    cabal = api.pack_module("kbk/lib/spells_magicB_helpers.py").room_cabal(room)
     if cabal and cabal != held.cabal:
         ch.send("You can't place alarms in an enemy Cabal.\n")
         return
