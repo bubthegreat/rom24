@@ -305,3 +305,18 @@ def test_the_command(pack, discord):
     mortal = make_pc(name="Reloadmort", level=50)
     assert run(mortal, "reload zzpack") == "Huh?\n"
     mortal.extract(True)
+
+
+def test_a_name_that_is_no_pack_or_area_logs_no_error(booted_world, caplog):
+    """'reload <typo>' is a refusal told to the immortal, not a fault of the
+    game: it writes no ERROR and no traceback in the log (tools/exercise.py
+    ran 'reload 5'). A pack file that fails to load still logs its error."""
+    import logging
+
+    imm = make_pc(name="Reloadtypo", level=merc.MAX_LEVEL)
+    with caplog.at_level(logging.DEBUG, logger="rom24.reload"):
+        told = run(imm, "reload zznothing")
+    assert "no pack that is on and no area has the name 'zznothing'" in told
+    assert [r for r in caplog.records if r.levelno >= logging.ERROR or r.exc_info] == []
+    assert any("zznothing" in r.getMessage() for r in caplog.records)
+    imm.extract(True)

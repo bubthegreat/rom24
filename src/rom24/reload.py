@@ -48,11 +48,20 @@ class ReloadError(ValueError):
     """Why nothing was changed."""
 
 
+class UnknownTargetError(ReloadError):
+    """The name is no pack that is on and no area, or more than one area:
+    the immortal is told so, and the log gets no error."""
+
+
 def reload(target: str) -> str:
     """Give a pack ("core") or an area ("midgaard", "mypack/limbo") its new
     version. Returns a line of what it has now."""
     try:
         swap = _read(target)
+    except UnknownTargetError as exc:
+        logger.info("%s is not reloaded: %s", target, exc)
+        hooks.reload_failed(target, str(exc))
+        raise
     except (Exception, SystemExit) as exc:  # a file that calls sys.exit() must not end the game
         logger.error("%s is not reloaded; the old version stays.", target, exc_info=True)
         told = str(exc) if isinstance(exc, ValueError) else "%s: %s" % (type(exc).__name__, exc)
@@ -83,9 +92,9 @@ def _read(target: str) -> Callable[[], str]:
     # The folder's name alone will do, when only one pack has it.
     found = found or [(folder, owner) for folder, owner in areas if owner.split("/")[-1] == target]
     if len(found) > 1:
-        raise ReloadError("which one: %s?" % ", ".join(_area_name(owner) for _folder, owner in found))
+        raise UnknownTargetError("which one: %s?" % ", ".join(_area_name(owner) for _folder, owner in found))
     if not found:
-        raise ReloadError(
+        raise UnknownTargetError(
             "no pack that is on and no area has the name %r; the packs are: %s" % (target, ", ".join(names))
         )
     return _area(*found[0])
