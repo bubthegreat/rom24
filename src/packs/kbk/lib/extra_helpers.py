@@ -42,12 +42,8 @@ def prefix(word: str, whole: str) -> bool:
 
 
 def cabal_lookup(name: str) -> str:
-    """KBK lookup.c cabal_lookup 97-108: the first cabal whose name ``name``
-    starts; "" (KBK's 0) for none. KBK's row 0 has the empty name, which
-    no first letter matches."""
-    if not name:
-        return ""
-    return next((cabal for cabal in CABAL_WHO if prefix(name, cabal)), "")
+    """KBK lookup.c cabal_lookup 97-108 (lib/cabals_helpers.py)."""
+    return cast("str", api.pack_module("kbk/lib/cabals_helpers.py").lookup(name))
 
 
 def timestamp() -> str:

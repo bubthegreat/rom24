@@ -137,7 +137,7 @@ def _check_ice_slick(ch: Living) -> bool:
 def _check_wall_thorns(ch: Living) -> bool:
     """KBK act_move.c check_wall_thorns 609. KBK also lets the cabal Sylvan and
     its own short ghosts through (ch->ghost); neither is here."""
-    if ch.is_immortal() or _kbk_field(ch, "cabal", "") == "sylvan":
+    if ch.is_immortal() or api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "sylvan":
         return False
     if not _room_affected(ch.in_room, "wall of thorns"):
         return False
@@ -740,16 +740,50 @@ api.register("visible", do_visible, pos=merc.POS_SLEEPING, show=1, override=True
 # --- recall ------------------------------------------------------------------------------
 
 
+def _rager_recall(ch: Living) -> None:
+    """KBK act_move.c do_recall 2408-2453: a Rager's prayer to its Immortal."""
+    state = api.pack_module("kbk/lib/state.py")
+    if state.cabal_down(ch, "rager", True):
+        return
+    if ch.is_affected("recall"):
+        ch.send("You have already been granted recall by your Immortal recently.\n")
+        return
+    if ch.fighting is not None or ch.position == merc.POS_FIGHTING:
+        ch.send("You are a Rager..you don't ask to be taken from battles!\n")
+        return
+    ch.send("You pray to the Immortal of Ragers and recall!\n")
+    if cast("Room", ch.in_room).room_flags & RoomFlag.NO_RECALL or ch.is_affected(AffectFlag.CURSE):
+        ch.send("The gods have forsaken you.\n")
+        return
+    handler_game.act("$n calls to $s Immortal leader and vanishes!", ch, None, None, merc.TO_ROOM)
+    hometown = cast("int", _kbk_field(ch, "hometown", HOMETOWN_MIDGAARD))
+    rooms = instance.instances_by_room.get(HOMETOWN_RECALL[hometown] if 0 <= hometown < len(HOMETOWN_RECALL) else 0)
+    if not rooms:
+        ch.send("Your temple has been destroyed...pray to the Gods for help!\n")
+        return
+    cast("Room", ch.in_room).get(ch)
+    instance.rooms[rooms[0]].put(ch)
+    ch.do_look("auto")
+    af = api.pack_module("kbk/lib/spells_magicA_helpers.py").affect(
+        "recall", ch.level, 24, aftype=state.AFT_POWER, msg="unable to call upon your immortal to recall"
+    )
+    ch.affect_add(af)
+
+
 def do_recall(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_recall 2389. Only a newbie recalls, to its hometown's
-    temple. KBK's Ragers (2405-2447) pray to their Immortal instead; no
-    cabal is here yet. Fleeing a fight this way costs no experience."""
+    temple. A Rager past level 10 prays to its Immortal instead (2408-2453),
+    once a day and never from a fight. Fleeing a fight this way costs no
+    experience."""
     ch = ctx.ch
     if ch.is_npc() and not ch.act & ActFlag.PET:
         ch.send("Only players can recall.\n")
         return
-    if not _is_newbie(ch) and _kbk_field(ch, "cabal", "") != "rager":
+    if not _is_newbie(ch) and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) != "rager":
         ch.send("Those who are not a NEWBIE cannot recall.\n")
+        return
+    if ch.level > 10 and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "rager":
+        _rager_recall(ch)
         return
     handler_game.act("$n prays for transportation!", ch, None, None, merc.TO_ROOM)
     hometown = cast("int", _kbk_field(ch, "hometown", HOMETOWN_MIDGAARD))

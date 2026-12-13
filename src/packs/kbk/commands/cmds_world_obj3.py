@@ -13,7 +13,6 @@ from rom24 import (
     handler_game,
     instance,
     merc,
-    nanny,
     object_creator,
     prog_triggers,
     state_checks,
@@ -92,38 +91,10 @@ def _affect(ch: Living, name: str, duration: int) -> None:
 
 
 def _myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c 1358 do_myell: a yell for help, heard in the area.
-    KBK garbles it for one under the spell garble, which is not here yet;
-    the cabal enforcer's "yells in panic" waits for the cabals."""
-    if ch.invis_level >= merc.LEVEL_HERO:
-        return
-    if ch.comm & api.CommFlag.NOSHOUT:
-        ch.send("You can't yell.\n")
-        return
-    if not argument:
-        ch.send("Yell what?\n")
-        return
-    if state_checks.is_affected(ch, "tigerclaw"):
-        ch.send("Your throat constricts too painfully.\n")
-        return
-    if state_checks.is_affected(ch, "gag"):
-        ch.send("You find difficultly talking.\n")
-        return
-    if state_checks.is_affected(ch, "deafen"):
-        argument = argument.upper()
-    handler_game.act("You yell '$t'", ch, argument, None, merc.TO_CHAR)
-    area = cast("Room", ch.in_room).area
-    for d in merc.descriptor_list:
-        other = cast("Living | None", d.character)
-        if (
-            d.is_connected(nanny.con_playing)
-            and other is not None
-            and other is not ch
-            and other.in_room is not None
-            and other.in_room.area == area
-            and not other.comm & api.CommFlag.QUIET
-        ):
-            handler_game.act("$n yells '$t'", ch, argument, other, merc.TO_VICT)
+    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
+    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
+    one port of it)."""
+    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, argument)
 
 
 def _hands_over(ch: Living, victim: Living, obj: Items) -> None:

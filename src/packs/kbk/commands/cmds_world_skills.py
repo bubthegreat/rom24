@@ -20,11 +20,10 @@ from rom24 import (
     handler_magic,
     instance,
     merc,
-    nanny,
     object_creator,
     state_checks,
 )
-from rom24.flags import ActFlag, AffectFlag, CommFlag
+from rom24.flags import ActFlag, AffectFlag
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
@@ -54,54 +53,11 @@ def _int_mana(ch: Living, mana: int) -> int:
     return game_utils.c_div(times[0] * mana, times[1]) if times else mana
 
 
-def _garble(ch: Living, text: str) -> str:
-    """KBK act_comm.c 799-823: one under garble says random letters."""
-    if not ch.is_affected("garble"):
-        return text
-    out = []
-    for letter in text:
-        if "A" <= letter <= "Z":
-            out.append(chr(game_utils.number_range(65, 90)))
-        elif "a" <= letter <= "z":
-            out.append(chr(game_utils.number_range(97, 122)))
-        else:
-            out.append(letter)
-    return "".join(out)
-
-
 def _myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: the yell of a victim, made by the
-    game. KBK's enforcers hear "yells in panic" (1404-1407); nobody is in a
-    cabal here yet, so all hear the plain yell."""
-    if ch.invis_level >= merc.LEVEL_HERO:
-        return
-    if ch.comm & CommFlag.NOSHOUT:
-        ch.send("You can't yell.\n")
-        return
-    if not argument:
-        ch.send("Yell what?\n")
-        return
-    if ch.is_affected("tigerclaw"):
-        ch.send("Your throat constricts too painfully.\n")
-        return
-    if ch.is_affected("gag"):
-        ch.send("You find difficultly talking.\n")
-        return
-    argument = _garble(ch, argument)
-    if ch.is_affected("deafen"):
-        argument = argument.upper()
-    handler_game.act("You yell '$t'", ch, argument, None, merc.TO_CHAR)
-    for d in merc.descriptor_list:
-        other = cast("Living", d.character)  # Living: the con_playing test first (a playing descriptor holds its character)
-        if (
-            d.is_connected(nanny.con_playing)
-            and other is not ch
-            and other.in_room is not None
-            and other.in_room.area == cast("Room", ch.in_room).area  # Room: the yeller is where it was hurt
-            and not other.comm & CommFlag.QUIET
-        ):
-            argument = _garble(ch, argument)
-            handler_game.act("$n yells '$t'", ch, argument, other, merc.TO_VICT)
+    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
+    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
+    one port of it)."""
+    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, argument)
 
 
 # --- groups, skills, spells, gain -----------------------------------------------------

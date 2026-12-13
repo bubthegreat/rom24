@@ -12,7 +12,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, fight, game_utils, handler_ch, handler_game, handler_magic, instance, merc, object_creator, state_checks
+from rom24 import (
+    api,
+    const,
+    fight,
+    game_utils,
+    handler_ch,
+    handler_game,
+    handler_magic,
+    instance,
+    merc,
+    object_creator,
+    state_checks,
+)
 from rom24.flags import AffectFlag, ExitFlag, ImmFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -137,10 +149,10 @@ def find_door(ch: Living, arg: str) -> int:
     return door
 
 
-def cabal_down(ch: Living) -> bool:
-    """KBK act_obj.c 3276. STUB: there are no cabals here yet. KBK answers
-    FALSE for one whose cabal's item is nowhere, as for one in no cabal."""
-    return False
+def cabal_down(ch: Living, cabal: str = "ancient") -> bool:
+    """KBK act_obj.c cabal_down 3276: cabal_down_new with its word
+    (lib/cabals_helpers.py)."""
+    return cast("bool", api.pack_module("kbk/lib/state.py").cabal_down(ch, cabal, True))
 
 
 def can_pk(ch: Living, victim: Living) -> bool:
@@ -270,7 +282,7 @@ def do_animal_call(ctx: api.CommandCtx) -> None:
     ch.mana -= 50
     animal.affected_by |= AffectFlag.CHARM
     animal.leader = animal.master = ch.instance_id
-    # KBK 3283 gives the animal ch's cabal: there are no cabals here yet.
+    api.pack_module("kbk/lib/cabals_helpers.py").set_cabal(animal, api.pack_module("kbk/lib/cabals_helpers.py").of(ch))  # KBK 3318
     _affect(ch, "animal call", 12)
 
 
@@ -435,7 +447,8 @@ def _may_gate_to(ch: Living, victim: Living | None, level: int) -> bool:
     room = victim.in_room
     if room.room_flags & (ROOM_NO_GATE | RoomFlag.PRIVATE):
         return False
-    if room.packs["kbk"].cabal:  # KBK: a cabal's room other than ch's; nobody has a cabal yet
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    if cabals.of(room) and cabals.of(room) != cabals.of(ch):  # a cabal's room other than ch's
         return False
     if room.room_flags & RoomFlag.SOLITARY or _room(ch).room_flags & RoomFlag.NO_RECALL or victim.level >= level + 4:
         return False

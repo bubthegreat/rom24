@@ -223,10 +223,10 @@ def test_builder_channel(players, said):
     assert said(ch) == said(other) == "[[BUILDER]] Buildone: new area\n"
 
 
-def test_the_cabal_channel_is_not_here_yet_and_allcabals_switches(players, said):
+def test_the_cabal_channel_needs_a_cabal_and_allcabals_switches(players, said):
     ch, god = players("Cabalist"), players("Cabalgod", level=55)
     run(ch, "cb hello")
-    assert "does not work" in said(ch)
+    assert said(ch) == "You aren't in a cabal.\n"  # test_cabals.py has the channel itself
     run(god, "allcabals")
     assert said(god) == "You will now hear all Cabal channels.\n" and god.comm & flags.lookup(CommFlag, "all_cabals")
     run(god, "allcabals")

@@ -23,9 +23,8 @@ GOLDEN_WEAPONS = (9, 4503, 4512)
 
 
 def is_cabal_leader(ch: Living) -> bool:
-    """KBK's ch->pcdata->induct == CABAL_LEADER. The cabals are not here yet,
-    so nobody leads one."""
-    return False
+    """KBK's ch->pcdata->induct == CABAL_LEADER (lib/cabals_helpers.py)."""
+    return cast("bool", api.pack_module("kbk/lib/cabals_helpers.py").is_leader(ch))
 
 
 def fight_prog_golden_weapon(ctx: Ctx) -> None:

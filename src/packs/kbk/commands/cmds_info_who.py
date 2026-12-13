@@ -1,7 +1,7 @@
 """Who is playing, in KBK (act_info.c do_who, do_whois, do_ratings).
 
-Left out until cabals and the empire are here: a cabal's name and an
-empire's rank in a line, `who <cabal>`, and the empire's filters
+Left out until the empire is here: an empire's rank in a line, and the
+empire's filters
 (anathema, bloodoath, citizen, leader); a disguised one's own name
 (original_name) is its name. KBK's PLR_CRIMINAL ("(WANTED) ", `who
 wanted`) has the bit of the engine's own omni flag here, so nobody is
@@ -61,7 +61,8 @@ def can_pk(ch: Living, victim: Living) -> bool:
 
 
 def cabal(ch: Living) -> str:
-    return cast("str", held(ch, "cabal", ""))
+    """KBK ch->cabal (lib/cabals_helpers.py)."""
+    return cast("str", api.pack_module("kbk/lib/cabals_helpers.py").of(ch))
 
 
 def own_name(ch: Living) -> str:
@@ -122,6 +123,7 @@ def line(ch: Living, wch: Living, full: bool, who: bool) -> str:
         "[[C]] " if who and cloaked(wch) else "",
         "(Incog) " if wch.incog_level >= merc.LEVEL_HERO else "",
         "(Wizi) " if wch.invis_level >= merc.LEVEL_HERO else "",
+        api.pack_module("kbk/lib/cabals_helpers.py").row(cabal(wch)).who_name,
         "[[AFK]] " if wch.comm & CommFlag.AFK else "",
     ]
     if full:
@@ -155,6 +157,7 @@ def do_who(ctx: api.CommandCtx) -> None:
     immortal_only = pk_only = newbie_only = builder_only = criminal_only = False
     races: set[str] = set()
     guilds: set[str] = set()
+    cabals: set[str] = set()
     un_duo(ch)
     while True:
         argument, arg = game_utils.read_word(argument)
@@ -191,8 +194,14 @@ def do_who(ctx: api.CommandCtx) -> None:
             if race and race.name in const.pc_race_table:
                 races.add(race.name)
                 continue
-            ch.send("That's not a valid race or cabal.\n")  # no cabal is here yet
-            return
+            found = api.pack_module("kbk/lib/cabals_helpers.py").lookup(arg)
+            if not found:
+                ch.send("That's not a valid race or cabal.\n")
+                return
+            if found != cabal(ch) and not ch.is_immortal():
+                ch.send("You're not a member of that cabal.\n")
+                return
+            cabals.add(found)
 
     matches = 0
     prowl = False
@@ -210,6 +219,7 @@ def do_who(ctx: api.CommandCtx) -> None:
             or criminal_only
             or (builder_only and not wch.comm & BUILDER)
             or (newbie_only and not is_newbie(wch))
+            or (cabals and cabal(wch) not in cabals)
         ):
             continue
         matches += 1

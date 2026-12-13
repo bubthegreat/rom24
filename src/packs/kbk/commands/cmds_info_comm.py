@@ -10,7 +10,7 @@ reads the rest.
 
 Left out, as no part of KBK has them here yet:
 
-- the cabals: the cabal channel (``cb``), an Ancient's view of a cloaked
+- the cabals: an Ancient's view of a cloaked
   speaker (``victim->cabal == CABAL_ANCIENT`` in do_say), and do_say's
   report_cabal_items and check_bloodoath;
 - disguises (``original_name``): a character's own name is its name here,
@@ -634,15 +634,66 @@ def do_builder(ctx: api.CommandCtx) -> None:
 
 @api.command("cb", pos=merc.POS_SLEEPING)
 def do_cb(ctx: api.CommandCtx) -> None:
-    """KBK act_comm.c 524-603, the cabal channel. Not here yet: no part has
-    ported KBK's cabals."""
-    ctx.ch.send("The cabals are not here yet, so the cabal channel does not work.\n")
+    """KBK act_comm.c 524-603, the cabal channel (lib/cabals_helpers.py). A
+    member hears it, those with all_cabals, and one who eavesdrops on the
+    speaker's cabal (KBK keeps the cabal's number in ``eavesdrop``). A
+    ghost has no part in cabals."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    ch, argument = ctx.ch, ctx.arg
+    cabal = cabals.of(ch)
+    if not cabal or cabals.row(cabal).independent:
+        ch.send("You aren't in a cabal.\n")
+        return
+    if cabals.is_ghost(ch):
+        ch.send(cabals.GHOST_REFUSAL + "\n")
+        return
+    nocabal = state.flag(CommFlag, "nocabal")
+    if not argument:
+        if ch.comm & nocabal:
+            ch.send("Cabal channel is now ON\n")
+            ch.comm &= ~nocabal
+        else:
+            ch.send("Cabal channel is now OFF\n")
+            ch.comm |= nocabal
+        return
+    if stopped(ch, SILENCE, TIGERCLAW, GAG):
+        return
+    # The engine gives every mob NOCHANNELS (stock db.c create_mobile); KBK's
+    # create_mobile does not, and its cabal guardians speak here.
+    if ch.comm & CommFlag.NOCHANNELS and not ch.is_npc():
+        ch.send("The gods have revoked your channel priviliges.\n")
+        return
+    argument = garble(ch, argument)
+    if state_checks.is_affected(ch, "deafen"):
+        argument = upstring(argument)
+    ch.comm &= ~nocabal
+    who = cabals.row(cabal).who_name
+    speaker = cast("Npc", ch).short_descr if ch.is_npc() else own_name(ch)
+    said = terminal.as_typed(argument)
+    if not state_checks.IS_IMMORTAL(ch):
+        ch.send("%s%s: %s\n" % (who, speaker, said))
+    else:
+        ch.send("%s%s (%s): %s\n" % (who, speaker, timestamp(), said))
+    for other in playing():
+        if other is ch:
+            continue
+        hears = cabals.same(ch, other) and not other.comm & nocabal
+        hears = hears or bool(other.comm & ALL_CABALS)
+        eavesdrop = state.char(other).eavesdrop
+        hears = hears or (eavesdrop != 0 and eavesdrop == cabals.number(cabal))
+        if not hears:
+            continue
+        name = own_name(ch) if not ch.is_npc() and other.can_see(ch) else terminal.as_typed(state_checks.PERS(ch, other))
+        if not state_checks.IS_IMMORTAL(other):
+            other.send("%s%s: %s\n" % (who, name, said))
+        else:
+            other.send("%s%s (%s): %s\n" % (who, name, timestamp(), said))
 
 
 @api.command("allcabals", pos=merc.POS_DEAD, level=53)
 def do_global(ctx: api.CommandCtx) -> None:
-    """KBK act_comm.c 605-618 (do_global). The switch is kept; it has no
-    effect until the cabal channel is here."""
+    """KBK act_comm.c 605-618 (do_global): hear every cabal's channel."""
     ch = ctx.ch
     if ch.comm & ALL_CABALS:
         ch.send("You will no longer hear all Cabal channels.\n")
@@ -654,8 +705,7 @@ def do_global(ctx: api.CommandCtx) -> None:
 
 @api.command("channels", pos=merc.POS_DEAD, override=True)
 def do_channels(ctx: api.CommandCtx) -> None:
-    """KBK act_comm.c 103-181. KBK's PAGELEN is 0: any scroll is told. The
-    cabal channel's line is left out (no cabals here yet)."""
+    """KBK act_comm.c 103-181. KBK's PAGELEN is 0: any scroll is told."""
     ch = ctx.ch
 
     def row(name: str, on: bool) -> None:
@@ -668,6 +718,8 @@ def do_channels(ctx: api.CommandCtx) -> None:
     if state_checks.IS_IMMORTAL(ch):
         row("god channel", not ch.comm & CommFlag.NOWIZ)
     row("tells", not ch.comm & CommFlag.DEAF)
+    if api.pack_module("kbk/lib/cabals_helpers.py").of(ch):
+        row("cabal channel", not ch.comm & api.pack_module("kbk/lib/state.py").flag(CommFlag, "nocabal"))
     row("global talk", not ch.comm & NOGLOBAL)
     row("quiet mode", bool(ch.comm & CommFlag.QUIET))
     if ch.comm & CommFlag.SNOOP_PROOF:
@@ -709,8 +761,7 @@ def do_gtell(ctx: api.CommandCtx) -> None:
 @api.command("group", pos=merc.POS_SLEEPING, override=True)
 def do_group(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 2203-2304: the list shows shares of hit points, mana and
-    moves. Good and evil do not group. The rager's rule is left out (no
-    cabals here yet)."""
+    moves. Good and evil do not group, nor a Rager and a caster."""
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if not arg:
@@ -761,6 +812,12 @@ def do_group(ctx: api.CommandCtx) -> None:
         return
     if state_checks.IS_EVIL(victim) and state_checks.IS_GOOD(ch):
         ch.send("That person is too evil to group with you.\n")
+        return
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    if (cabals.of(ch) == "rager" and getattr(victim.guild, "ctype", None) == "caster") or (
+        cabals.of(victim) == "rager" and getattr(ch.guild, "ctype", None) == "caster"
+    ):
+        ch.send("Ragers and mages are incompatible as groupmates.\n")
         return
     victim.leader = ch.instance_id
     handler_game.act("$N joins $n's group.", ch, None, victim, merc.TO_NOTVICT, merc.POS_RESTING)
