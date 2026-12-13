@@ -12,10 +12,22 @@ terminal.as_typed does the same when colour codes are on.
 
 from __future__ import annotations
 
-import os
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, comm, fight, game_utils, handler_game, hooks, instance, merc, nanny, settings, special, state_checks, world_classes
+from rom24 import (
+    api,
+    comm,
+    fight,
+    game_utils,
+    handler_game,
+    hooks,
+    instance,
+    merc,
+    nanny,
+    special,
+    state_checks,
+    world_classes,
+)
 from rom24.flags import ActFlag, AffectFlag, ExtraFlag, WizFlag, lookup
 from rom24.miniboa import terminal
 
@@ -39,25 +51,10 @@ WIZNET_TABLE = (
     ("mobdeaths", 54), ("resets", 54), ("sites", 60), ("load", 60), ("restore", 57), ("snoops", 60),
     ("switches", 59), ("secure", 60), ("looting", 55), ("debug", 60), ("mysql", 60), ("percent", 52),
 )
-GOD_LOG = "glog.txt"  # KBK merc.h 3467 GOD_LOG_FILE, in the system folder
 
 
 def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
-
-
-def _log_naughty(ch: Living, argument: str, logtype: int) -> None:
-    """KBK act_wiz.c log_naughty 6213-6227: a line in the gods' log for each
-    load (1), set (2) and string (3). KBK's file is /kbk/sys/glog.txt; here
-    glog.txt in the system folder. KBK crashes when it cannot open it; here
-    nothing is written."""
-    what = {1: "LOAD: %s is loading %s.\n", 2: "SET: %s is setting %s.\n", 3: "STRING: %s is stringing %s.\n"}
-    try:
-        with open(os.path.join(settings.SYSTEM_DIR, GOD_LOG), "a", encoding="utf-8") as fp:
-            if logtype in what:
-                fp.write(what[logtype] % (ch.name, argument))
-    except OSError:
-        pass
 
 
 def _wizflag(name: str) -> WizFlag:
@@ -421,7 +418,7 @@ def do_string(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 4974-5135. KBK: each use goes to the gods' log; a
     player's name may be strung too; an object's owner is a field."""
     ch = ctx.ch
-    _log_naughty(ch, ctx.arg, 3)
+    api.pack_module("kbk/lib/wiz_helpers.py").log_naughty(ch, ctx.arg, 3)
     argument = game_utils.smash_tilde(ctx.arg)
     argument, kind = game_utils.read_word(argument)
     argument, arg1 = game_utils.read_word(argument)

@@ -9,7 +9,6 @@ KBK's colour conversion, which the engine does when it sends).
 
 from __future__ import annotations
 
-import os
 from typing import TYPE_CHECKING, cast
 
 from rom24 import (
@@ -51,19 +50,6 @@ def _run(ch: Living, name: str, argument: str) -> None:
     """KBK ``do_<name>(ch, argument)``: the command of that name as the game
     has it now (KBK's where ported)."""
     api.pack_module("kbk/lib/progs_helpers.py").command(ch, name, argument)
-
-
-GOD_LOG = "glog.txt"  # KBK merc.h 3467 GOD_LOG_FILE, in the system folder
-
-
-def log_naughty(ch: Living, argument: str, logtype: int) -> None:
-    """KBK act_wiz.c log_naughty 6213-6227: a line in the gods' log of what
-    an immortal loads (1), sets (2) or strings (3)."""
-    line = {1: "LOAD: %s is loading %s.\n", 2: "SET: %s is setting %s.\n", 3: "STRING: %s is stringing %s.\n"}
-    if logtype not in line:
-        return
-    with open(os.path.join(settings.SYSTEM_DIR, GOD_LOG), "a", encoding="utf-8") as fp:
-        fp.write(line[logtype] % (ch.name, argument))
 
 
 # --- sockets ---------------------------------------------------------------------------------
@@ -571,7 +557,7 @@ def do_set(ctx: api.CommandCtx) -> None:
     the gods' log gets each use (log_naughty), and the syntax says
     "mob/char". The fields are the set commands' (mset, sset, oset, rset)."""
     ch = ctx.ch
-    log_naughty(ch, ctx.arg, 2)
+    api.pack_module("kbk/lib/wiz_helpers.py").log_naughty(ch, ctx.arg, 2)
     arg = ctx.word()
     argument = ctx.arg.lstrip()
     if not arg:
@@ -613,7 +599,7 @@ def do_load(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_load 3533-3560 (interp.c 470: level 58, stock's L4):
     stock's, and the gods' log gets each use (log_naughty)."""
     ch = ctx.ch
-    log_naughty(ch, ctx.arg, 1)
+    api.pack_module("kbk/lib/wiz_helpers.py").log_naughty(ch, ctx.arg, 1)
     arg = ctx.word()
     argument = ctx.arg.lstrip()
     if not arg:

@@ -6,18 +6,23 @@ it.
 
     wiz = api.pack_module("kbk/lib/wiz_helpers.py")
     wiz.add_history(None, victim, "AUTO: Made cabal leader by Zeus.")
+    wiz.log_naughty(ch, argument, wiz.LOG_SET)
 """
 
 from __future__ import annotations
 
+import os
 import time
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, merc
+from rom24 import api, merc, settings
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
     from rom24.living import Living
+
+GOD_LOG = "glog.txt"  # KBK merc.h 3467 GOD_LOG_FILE, in the system folder
+LOG_LOAD, LOG_SET, LOG_STRING = 1, 2, 3  # log_naughty's logtype
 
 
 def ctime(moment: int | float | None = None) -> str:
@@ -47,3 +52,18 @@ def add_history(ch: Living | None, victim: Living, text: str) -> None:
         hours_played(victim),
         text,
     )
+
+
+def log_naughty(ch: Living, argument: str, logtype: int) -> None:
+    """KBK act_wiz.c log_naughty 6213-6227: a line in the gods' log for each
+    load (1), set (2) and string (3). KBK's file is /kbk/sys/glog.txt; here
+    glog.txt in the system folder. KBK crashes when it cannot open it; here
+    nothing is written."""
+    what = {LOG_LOAD: "LOAD: %s is loading %s.\n", LOG_SET: "SET: %s is setting %s.\n", LOG_STRING: "STRING: %s is stringing %s.\n"}
+    if logtype not in what:
+        return
+    try:
+        with open(os.path.join(settings.SYSTEM_DIR, GOD_LOG), "a", encoding="utf-8") as fp:
+            fp.write(what[logtype] % (ch.name, argument))
+    except OSError:
+        pass
