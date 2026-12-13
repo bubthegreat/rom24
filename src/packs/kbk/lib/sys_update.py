@@ -360,9 +360,8 @@ def _act(text: str, ch: Living, to: int) -> None:
 
 def plague(ch: Living) -> bool:
     """KBK update.c 1043-1102. False: KBK returns from char_update here (no
-    room, no plague, or a plague of level 1), and the tick goes no further
-    for anyone: no later character, no autosave. That is KBK's; stock goes
-    on to the next one."""
+    room, no plague, or a plague of level 1). KBK's tick then goes no further
+    for anyone; here only this one's tick ends (char_update)."""
     fight_lib = _fight()
     if ch.race.name == "lich":
         _act("You ignore the plague completely.", ch, merc.TO_CHAR)
@@ -762,7 +761,10 @@ def char_update() -> None:
     if update.save_number > 29:
         update.save_number = 0
     ch_quit = None
-    stopped = False
+    # KBK returns from char_update at a "stop" (a plague of level 1, or one
+    # with no room: update.c 1081-1085), so no later character has its tick
+    # and nobody is saved. Ruling 2026-12-13: that ends this one's tick only,
+    # as stock's loop does; a plague must not stop the autosave of all.
     for number in list(reversed(instance.characters.keys())):
         ch = instance.characters.get(number)
         if ch is None:
@@ -770,11 +772,7 @@ def char_update() -> None:
         if ch.timer > 30:
             ch_quit = ch
         with boundary.guard("kbk char_update", entity=ch, trips=False):
-            stopped = character_tick(ch) == "stop"
-        if stopped:
-            break
-    if stopped:
-        return
+            character_tick(ch)
     for number in list(reversed(instance.characters.keys())):
         ch = instance.characters.get(number)
         if ch is None:

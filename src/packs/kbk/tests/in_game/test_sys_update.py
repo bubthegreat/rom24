@@ -79,6 +79,7 @@ def test_mana_and_move_gain_are_kbks(lib, players, monkeypatch):
 
 def test_the_nightwalkers_plane_burns(lib, players, monkeypatch):
     ch = players("Updnight")
+    ch.packs["kbk"].newbie = False  # a newbie is safe from the harm it does itself (hooks/sys_fight.py is_safe)
     ch.hit = 500
     monkeypatch.setattr(ch.in_room, "vnum", lib.ROOM_VNUM_NIGHTWALK)
     assert lib.hit_gain(ch) == 0
@@ -152,20 +153,24 @@ def test_rot_takes_constitution_and_at_last_the_life(lib, players, said, monkeyp
 
 def test_dying_bleeds_five(lib, players, monkeypatch):
     ch = players("Updmortal")
+    ch.packs["kbk"].newbie = False  # a newbie is safe from the harm it does itself (hooks/sys_fight.py is_safe)
     ch.hit, ch.position = -8, merc.POS_MORTAL
     room = ch.in_room
     lib.tick_harms(ch)
     assert ch.in_room is not room  # 5, past -10: dead, and gone to the temple
 
 
-def test_a_plague_of_level_one_ends_the_tick_for_all(lib, players, said, monkeypatch):
-    """KBK update.c 1081-1085 returns from char_update, not to the next one."""
+def test_a_plague_of_level_one_ends_that_ones_tick_only(lib, players, said, monkeypatch):
+    """KBK update.c 1081-1085 returns from char_update, and so skips every
+    later character and the autosave: a ruling (2026-12-13) keeps that as
+    the end of this one's tick only, as stock's loop would."""
     later, first = players("Updlater"), players("Updfirst")  # newest first: Updfirst goes first
     first.affect_add(affect("plague", level=1, bitvector=AffectFlag.PLAGUE))
-    later.hit = 1
+    ticked = []
+    monkeypatch.setattr(lib, "character_tick", lambda ch, real=lib.character_tick: ticked.append(ch.name) or real(ch))
     lib.char_update()
     assert "You writhe in agony from the plague." in said(first)
-    assert later.hit == 1  # never reached
+    assert ticked[:2] == ["Updfirst", "Updlater"]  # the later one has its tick
 
 
 def test_plague_spreads_and_hurts(lib, players, said, monkeypatch):
