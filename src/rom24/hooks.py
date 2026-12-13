@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from rom24.const import Guild, PcRace
     from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
@@ -394,6 +395,14 @@ def kept_at_death(victim: Living, paf: AFFECT_DATA) -> bool:
     """A dying player keeps this affect. Stock fight.c raw_kill: it keeps
     none."""
     return False
+
+
+@_point(bool, "first")
+def special_may_run(mob: Npc) -> bool:
+    """A mob's special procedure is about to run, at its turn in
+    mobile_update. False: it does not run at this turn. Stock update.c 393:
+    it always runs."""
+    return True
 
 
 @_point(bool, "first")

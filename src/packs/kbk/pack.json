@@ -4,6 +4,5 @@
     "_comment": "KBK (Tartarus 1.0), being ported. It replaces stock's areas, races, classes, skills and groups (tools/convert_tables.py), and layers over stock for everything else until a kind is complete.",
     "depends": ["core"],
     "replaces": ["areas", "race_table", "guild_table", "skill_table", "group_table", "skills"],
-    "replaces": ["areas", "race_table", "guild_table", "skill_table", "group_table", "skills"],
-    "code_dirs": ["lib", "flags", "sections", "races", "guilds", "spells", "commands", "progs", "hooks"]
+    "code_dirs": ["lib", "flags", "sections", "races", "guilds", "spells", "commands", "progs", "specials", "hooks"]
 }

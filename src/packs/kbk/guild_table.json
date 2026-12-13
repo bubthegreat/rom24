@@ -350,6 +350,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -591,6 +595,14 @@
                 1
             ],
             "faerie fog": [
+                53,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
                 53,
                 1
             ],
@@ -1482,6 +1494,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -1723,6 +1739,14 @@
                 1
             ],
             "faerie fog": [
+                53,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
                 53,
                 1
             ],
@@ -2614,6 +2638,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -2856,6 +2884,14 @@
             ],
             "faerie fog": [
                 14,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
+                53,
                 1
             ],
             "fireball": [
@@ -3747,6 +3783,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -3988,6 +4028,14 @@
                 1
             ],
             "faerie fog": [
+                53,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
                 53,
                 1
             ],
@@ -4810,6 +4858,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -5051,6 +5103,14 @@
                 1
             ],
             "faerie fog": [
+                53,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
                 53,
                 1
             ],
@@ -5875,6 +5935,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -6116,6 +6180,14 @@
                 1
             ],
             "faerie fog": [
+                53,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
                 53,
                 1
             ],
@@ -6937,6 +7009,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -7179,6 +7255,14 @@
             ],
             "faerie fog": [
                 19,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
+                53,
                 1
             ],
             "fireball": [
@@ -7999,6 +8083,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -8241,6 +8329,14 @@
             ],
             "faerie fog": [
                 13,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
+                53,
                 1
             ],
             "fireball": [
@@ -9062,6 +9158,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -9303,6 +9403,14 @@
                 1
             ],
             "faerie fog": [
+                53,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
                 53,
                 1
             ],
@@ -10125,6 +10233,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 60,
                 1
@@ -10367,6 +10479,14 @@
             ],
             "faerie fog": [
                 17,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
+                53,
                 1
             ],
             "fireball": [
@@ -11187,6 +11307,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -11429,6 +11553,14 @@
             ],
             "faerie fog": [
                 17,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
+                53,
                 1
             ],
             "fireball": [
@@ -12249,6 +12381,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -12490,6 +12626,14 @@
                 1
             ],
             "faerie fog": [
+                53,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
                 53,
                 1
             ],
@@ -13311,6 +13455,10 @@
                 25,
                 1
             ],
+            "flame scorch": [
+                53,
+                0
+            ],
             "soulbind": [
                 61,
                 1
@@ -13553,6 +13701,14 @@
             ],
             "faerie fog": [
                 18,
+                1
+            ],
+            "unholy fire": [
+                53,
+                1
+            ],
+            "acid spit": [
+                53,
                 1
             ],
             "fireball": [
