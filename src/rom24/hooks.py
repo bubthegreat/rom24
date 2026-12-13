@@ -332,6 +332,16 @@ def marks(ch: Living) -> str:
     return ""
 
 
+@_point(str)
+def prompt_code(ch: Living, code: str) -> str:
+    """The text for one "%" code of a player's prompt (``code`` is the
+    letter after it; "" for a "%" at the end). Stock comm.c bust_a_prompt's
+    switch."""
+    from rom24 import comm
+
+    return comm.prompt_code(ch, code)
+
+
 @_point(bool, "first")
 def death_stopped(victim: Living, killer: Living) -> bool:
     """One is about to die. True: it does not; the handler sees to the rest."""

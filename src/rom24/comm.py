@@ -1220,7 +1220,7 @@ def _prompt_exits(ch: Living) -> str:
     return doors or "none"
 
 
-def _prompt_code(ch: Living, code: str) -> str:
+def prompt_code(ch: Living, code: str) -> str:
     """The text for one "%" code (stock bust_a_prompt's switch)."""
     if code == "e":
         return _prompt_exits(ch)
@@ -1301,7 +1301,7 @@ def bust_a_prompt(ch: Living) -> None:
             i += 1
             continue
         code = pstr[i + 1] if i + 1 < len(pstr) else ""
-        out.append(_prompt_code(ch, code))
+        out.append(hooks.prompt_code(ch, code))
         i += 2
     ch.send("".join(out))
     if prefix:
