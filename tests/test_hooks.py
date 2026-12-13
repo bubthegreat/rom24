@@ -3,7 +3,7 @@ import pytest
 
 from helpers import _room, corpse_in_room, make_pc, run, spawn_mob
 
-from rom24 import fight, game_utils, hooks, instance, merc, registry, stock_rng, update
+from rom24 import fight, game_utils, hooks, instance, merc, registry, state_checks, stock_rng, update
 
 CITYGUARD, SWORD = 3060, 3022
 HEAD = "from rom24 import api\ntold = []\n"
@@ -210,6 +210,8 @@ def test_the_stock_rules_of_armor_weight_and_levels(booted_world):
     assert hooks.carry_weight(ch) == const.str_app[strength].carry * 10 + 10 * 25
     assert hooks.carry_count(ch) == merc.MAX_WEAR + 2 * dex + 10
     assert hooks.wield_weight(ch) == const.str_app[strength].wield * 10
+    ch.silver, ch.gold = 25, 13  # merc.h get_carry_weight: silver / 10 + gold * 2 / 5
+    assert hooks.carried_weight(ch) == state_checks.get_carry_weight(ch) == ch.carry_weight + 2 + 5
     ch.extract(True)
 
 
@@ -264,6 +266,8 @@ def test_a_pack_changes_what_one_carries_and_wields(pack):
     )
     ch = make_pc(name="Hookcarry", level=10)
     assert (ch.can_carry_w(), ch.can_carry_n()) == (7, 3)
+    pack("a/three.py", _answer("carried_weight", "ch", "return 99"))
+    assert state_checks.get_carry_weight(ch) == 99
     spawn_item(SWORD, ch)
     assert "too heavy for you to wield" in run(ch, "wield sword")
     ch.level = merc.LEVEL_IMMORTAL

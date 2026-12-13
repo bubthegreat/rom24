@@ -547,6 +547,16 @@ def carry_weight(ch: Living) -> int:
 
 
 @_point(int)
+def carried_weight(ch: Living) -> int:
+    """How much ``ch`` carries now, with its coins. Stock merc.h
+    get_carry_weight: what it carries, a tenth of a pound for each silver
+    coin and two fifths for each gold one."""
+    from rom24 import game_utils
+
+    return ch.carry_weight + game_utils.c_div(ch.silver, 10) + game_utils.c_div(ch.gold * 2, 5)
+
+
+@_point(int)
 def wield_weight(ch: Living) -> int:
     """The heaviest weapon a player may wield. Stock act_obj.c wear_obj."""
     from rom24 import const, merc
