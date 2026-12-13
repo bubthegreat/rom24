@@ -17,7 +17,7 @@ FILES = {
     "spells_more_1.py": (
         "self immolation", "shield of bubbles", "shield of flames", "shield of frost", "shield of lightning",
         "shield of wind", "shield of dust", "hydrolic ram", "spontanious combustion", "shockwave", "static charge",
-        "flicker", "smoke", "nullify sound", "displacement", "detect illusion", "ice slick", "create vacume",
+        "flicker", "smoke", "nullify sound", "displacement", "detect illusion",
         "hellfire", "pyrotechnics", "ball lightning", "fatigue", "rot", "psionic blast", "haunting",
     ),
     "spells_more_2.py": (
@@ -30,7 +30,7 @@ FILES = {
         "shield of purity", "shield of redemption", "shield of justice", "shield of truth", "water breathing",
         "mana disruption", "mana shield", "doublecast", "group sanctuary", "group recall", "group gate",
         "coalesce resistance", "bulwark of blades", "resurrect", "divine transferrance", "bastion of elements",
-        "maelstrom", "shatter armor", "hurricane", "vorpal bolt", "ward of magnetism",
+        "maelstrom", "shatter armor", "vorpal bolt", "ward of magnetism",
     ),
     "spells_more_commune.py": ("healing sleep", "righteousness", "blade barrier"),
 }
@@ -246,7 +246,7 @@ def test_detect_illusion_lasts_half_on_another(players, said):
     assert "Your eyes gleam" in said(other)
 
 
-@pytest.mark.parametrize("name", ["ice slick", "create vacume", "resurrect"])
+@pytest.mark.parametrize("name", ["resurrect"])  # ice slick and create vacume: spells/room_affects_spells.py
 def test_the_stubs_say_they_do_not_work(players, said, name):
     ch = players("Smstub", guild="elementalist")
     cast_on(name, ch, None, kind=merc.TARGET_NONE)

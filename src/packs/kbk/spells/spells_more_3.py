@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api, game_utils, handler_game, handler_magic, merc, state_checks
-from rom24.flags import AffectFlag, ExitFlag, ImmFlag, PlrFlag, RoomFlag
+from rom24.flags import AffectFlag, ImmFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -817,82 +817,6 @@ def spell_shatter_armor(ctx: api.SpellCtx) -> None:
         kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "the shattered armor fragments", kbk_fight.SINGULAR,
         kbk_fight.DAM_NOT_POSSESSIVE, None, False,
     )
-
-
-def _blown_out(ch: Living, rch: Living) -> None:
-    """KBK moremagic.c spell_hurricane 2923-3005: the winds push ``rch``
-    through an open exit of the caster's room, drawn at random, until it
-    leaves. KBK counts no try (throw_attempts stays 0), so it never throws
-    one to the ground, and it would draw for ever while ``rch`` cannot move
-    (asleep, held). This stops after HURRICANE_TRIES draws and leaves it be.
-    As in KBK, a draw follows the move that succeeds."""
-    here = _room(ch)
-    tries = 0
-    exits = game_utils.number_range(0, 5)
-    while tries < HURRICANE_TRIES:
-        tries += 1
-        ex = here.exit[exits]
-        if ex is not None and not ex.exit_info & ExitFlag.CLOSED:
-            was_in = rch.in_room
-            run = getattr(rch, "do_" + DIRECTIONS[exits])
-            run("")
-            if rch.in_room is not was_in:
-                handler_game.act("$N is violently blown out of the room by the billowing winds!", ch, None, rch, merc.TO_ROOM)
-                handler_game.act("$N is violently blown out of the room by the billowing winds!", ch, None, rch, merc.TO_CHAR)
-                handler_game.act("You are violently blown out of the room by the billowing winds!", rch, None, None, merc.TO_CHAR)
-                game_utils.number_range(0, 5)
-                return
-        exits = game_utils.number_range(0, 5)
-
-
-@api.spell(
-    "hurricane",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_OFFENSIVE,
-    min_pos=merc.POS_FIGHTING,
-    slot=0,
-    min_mana=500,
-    beats=24,
-    noun_damage="",
-    msg_off="You feel able to summon another hurricane.",
-    msg_obj="",
-)
-def spell_hurricane(ctx: api.SpellCtx) -> None:
-    """KBK moremagic.c spell_hurricane 2877-3021: wind at a player, and every
-    other mortal player here is blown out of the room. KBK then lays the
-    hurricane on the room for 3 hours (it slows who moves in or out,
-    act_move.c 107-135); the engine has no affects on rooms yet, so that
-    part is not here, and no room counts as having one already."""
-    kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    ch, victim = ctx.ch, _victim(ctx)
-    if victim.is_npc():
-        ch.send("Their movements are too erratic for you to summon a hurricane around.\n")
-        return
-    if ch is victim:
-        ch.send("Something tells you that would be a bad idea.\n")
-        return
-    if ch.is_affected("hurricane"):
-        ch.send("You aren't ready to summon another hurricane.\n")
-        return
-    here = _room(ch)
-    if not any(ex is not None and not ex.exit_info & ExitFlag.CLOSED for ex in here.exit):
-        ch.send("You have no room to form a hurricane here.\n")
-        return
-    handler_game.act("Focusing intently on the wind, $n conjures a powerful hurricane!", ch, None, None, merc.TO_ROOM)
-    handler_game.act("Focusing intently on the wind, you conjure a powerful hurricane!", ch, None, None, merc.TO_CHAR)
-    kbk_fight.damage_newer(
-        ch, victim, ch.level * game_utils.number_range(2, 3), merc.TYPE_UNDEFINED, DAM_WIND, True,
-        kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "hurricane", kbk_fight.PLURAL,
-        kbk_fight.DAM_POSSESSIVE, None, False,
-    )
-    for rch in magic.people(here):
-        if not magic.still_here(rch, here):
-            continue
-        if rch.is_npc() or rch is ch or rch is victim or rch.is_immortal():
-            continue
-        _blown_out(ch, rch)
 
 
 # KBK moremagic.c 3040-3060, the place a vorpal bolt burns (number_range(0, 3)).

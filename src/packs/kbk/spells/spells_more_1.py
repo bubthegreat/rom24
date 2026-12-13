@@ -577,46 +577,6 @@ def spell_detect_illusion(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "ice slick",
-    skill_level={},
-    rating={},
-    target=merc.TAR_IGNORE,
-    min_pos=merc.POS_STANDING,
-    slot=235,
-    min_mana=150,
-    beats=48,
-    noun_damage="fall",
-    msg_off="You feel ready to create another ice slick.",
-    msg_obj="",
-)
-def spell_ice_slick(ctx: api.SpellCtx) -> None:
-    """KBK moremagic.c spell_ice_slick 575-621. Port stub: the spell lays
-    an affect on the room (AFF_ROOM_ICE_SLICK), and the engine has no
-    affects on rooms yet. It does nothing."""
-    api.pack_module("kbk/lib/spells_magicA_helpers.py").not_yet(ctx.ch, ctx.sn, "KBK's room affects")
-
-
-@api.spell(
-    "create vacume",
-    skill_level={},
-    rating={},
-    target=merc.TAR_IGNORE,
-    min_pos=merc.POS_STANDING,
-    slot=236,
-    min_mana=300,
-    beats=120,
-    noun_damage="asphyxiation",
-    msg_off="You can create another vacume now.",
-    msg_obj="",
-)
-def spell_create_vacume(ctx: api.SpellCtx) -> None:
-    """KBK moremagic.c spell_create_vacume 623-669. Port stub: the spell
-    lays an affect on the room (AFF_ROOM_VACUME), and the engine has no
-    affects on rooms yet. It does nothing."""
-    api.pack_module("kbk/lib/spells_magicA_helpers.py").not_yet(ctx.ch, ctx.sn, "KBK's room affects")
-
-
-@api.spell(
     "hellfire",
     skill_level={},
     rating={},

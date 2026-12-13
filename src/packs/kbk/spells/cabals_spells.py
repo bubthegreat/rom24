@@ -4,8 +4,8 @@ stock spell.
 A ghost (hooks/ghosts.py) has no part in the cabals: it is told so, and its
 power does nothing (``_ghost``).
 
-Two are stubs past their first checks: wall of thorns and hallow cry each
-put an affect on a room, and the engine has no affects on rooms yet.
+Wall of thorns and hallow cry put affects on rooms: they are in
+spells/room_affects_spells.py.
 """
 
 from __future__ import annotations
@@ -525,38 +525,6 @@ def spell_scourge(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "wall of thorns",
-    skill_level={},
-    rating={},
-    target=merc.TAR_IGNORE,
-    min_pos=merc.POS_STANDING,
-    slot=600,
-    min_mana=150,
-    beats=48,
-    noun_damage="A wall of thorns's thorns",
-    msg_off="You feel ready to create another wall of thorns.",
-    msg_obj="",
-)
-def spell_wall_of_thorns(ctx: api.SpellCtx) -> None:
-    """KBK morecabal.c spell_wall_of_thorns 2498-2552 (sylvan's). STUB past
-    its first checks: the wall is an affect on the room
-    (AFF_ROOM_WALL_THORNS), and the engine has no affects on rooms."""
-    state = api.pack_module("kbk/lib/state.py")
-    ch, sn = ctx.ch, ctx.sn
-    if _ghost(ch):
-        return
-    if state.cabal_down(ch, "sylvan", True) and not ch.is_immortal():
-        return
-    if ch.is_affected(sn):
-        ch.send("It's too soon to make another wall of thorns.\n")
-        return
-    if not api.pack_module("kbk/commands/cmds_world_move2.py").is_in_wilderness(ch):
-        ch.send("There isn't enough foliage here to call a wall of thorns.\n")
-        return
-    _not_yet(ch, sn)
-
-
-@api.spell(
     "eavesdrop",
     skill_level={},
     rating={},
@@ -594,33 +562,6 @@ def spell_eavesdrop(ctx: api.SpellCtx) -> None:
         return
     held.eavesdrop = helpers.number(cabal)
     ch.send("You open your spy network with the %s cabal.\n" % helpers.name(held.eavesdrop))
-
-
-@api.spell(
-    "hallow cry",
-    skill_level={},
-    rating={},
-    target=merc.TAR_IGNORE,
-    min_pos=merc.POS_STANDING,
-    slot=0,
-    min_mana=250,
-    beats=24,
-    noun_damage="",
-    msg_off="You are ready to cry out again.",
-    msg_obj="",
-)
-def spell_hallow_cry(ctx: api.SpellCtx) -> None:
-    """KBK morecabal.c spell_hallow_cry 2666-2709 (rager's). STUB past its
-    first checks: the hallowed ground is an affect on the room
-    (APPLY_ROOM_MANA), and the engine has no affects on rooms."""
-    state = api.pack_module("kbk/lib/state.py")
-    ch, sn = ctx.ch, ctx.sn
-    if _ghost(ch) or state.cabal_down(ch, "rager", True):
-        return
-    if ch.is_affected(sn):
-        ch.send("You aren't ready to call upon this sacred power again.\n")
-        return
-    _not_yet(ch, sn)
 
 
 @api.spell(

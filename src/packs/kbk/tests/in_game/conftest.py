@@ -79,3 +79,15 @@ def new_player(booted_world, monkeypatch):
     for d in made:
         if d.character is not None and d.character.instance_id in instance.characters:
             d.character.extract(True)
+
+
+@pytest.fixture(autouse=True)
+def no_room_affects_left():
+    """A room affect a test lays (snare, ice slick, globe of darkness...)
+    stays on the shared world; take each away after the test."""
+    yield
+    from rom24 import handler_room
+
+    for room in handler_room.affected_rooms[:]:
+        for paf in room.affected[:]:
+            room.affect_remove(paf)

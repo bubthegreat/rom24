@@ -8,8 +8,8 @@ from rom24.flags import AffectFlag, ImmFlag, PlrFlag, RoomFlag, WeaponFlag
 
 CITYGUARD = 3060
 SPELLS = (
-    "guard call", "bloodthirst", "scourge", "divine aura", "darkforge", "stalker", "pandemonium", "wall of thorns",
-    "shield of the onyx vanguard", "mantle of maehslin", "dragonweapon", "eavesdrop", "hallow cry", "vigilance",
+    "guard call", "bloodthirst", "scourge", "divine aura", "darkforge", "stalker", "pandemonium",
+    "shield of the onyx vanguard", "mantle of maehslin", "dragonweapon", "eavesdrop", "vigilance",
     "shield of order",
 )
 
@@ -208,16 +208,6 @@ def test_scourge(players, said, no_save, monkeypatch):
     gone(mob)
 
 
-def test_wall_of_thorns_waits_for_room_affects(players, said):
-    ch = member(players, "Cbthorns", "sylvan")
-    cast_on("wall of thorns", ch)
-    assert said(ch) == "There isn't enough foliage here to call a wall of thorns.\n"
-    wilds = api.pack_module("kbk/commands/cmds_world_move2.py").WILDERNESS
-    room_where(lambda room: room.sector_type in wilds).put(ch)
-    cast_on("wall of thorns", ch)
-    assert said(ch) == "The wall of thorns spell does not work yet: it needs KBK's room affects.\n"
-
-
 def test_eavesdrop(players, said):
     ch = member(players, "Cbears", "ancient")
     cast_on("eavesdrop", ch, arg="knight")
@@ -230,12 +220,6 @@ def test_eavesdrop(players, said):
     assert said(ch) == "You are not currently eavesdropping on any cabal.\n"
     cast_on("eavesdrop", ch, arg="nobody")
     assert said(ch) == "Syntax: call eavesdrop <cabal>\n"
-
-
-def test_hallow_cry_waits_for_room_affects(players, said):
-    ch = member(players, "Cbcry", "rager")
-    cast_on("hallow cry", ch)
-    assert said(ch) == "The hallow cry spell does not work yet: it needs KBK's room affects.\n"
 
 
 def test_guard_call(players, said):
