@@ -23,6 +23,11 @@ def _kbk() -> ModuleType:
     return api.pack_module("kbk/lib/progs_helpers.py")
 
 
+def _affect(ch: Living, sn: str, **fields: object) -> None:
+    """KBK init_affect and affect_to_char (lib/progs2_helpers.py affect)."""
+    api.pack_module("kbk/lib/progs2_helpers.py").affect(ch, sn, **fields)
+
+
 def _cabals() -> ModuleType:
     return api.pack_module("kbk/lib/progs2_helpers.py")
 
@@ -87,7 +92,7 @@ def wear_prog_stone_skin(ctx: Ctx) -> None:
     if ch.is_affected("stone skin"):
         ch.send("Your skin is already as hard as a rock.\n")
         return
-    _kbk().affect(
+    _affect(
         ch, "stone skin", aftype=_cabals().spell_aftype(ch), level=-1, duration=-1,
         shown="reduces damage taken by 20%",
     )

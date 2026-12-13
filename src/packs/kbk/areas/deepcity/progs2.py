@@ -21,6 +21,11 @@ def _kbk() -> ModuleType:
     return api.pack_module("kbk/lib/progs_helpers.py")
 
 
+def _affect(ch: Living, sn: str, **fields: object) -> None:
+    """KBK init_affect and affect_to_char (lib/progs2_helpers.py affect)."""
+    api.pack_module("kbk/lib/progs2_helpers.py").affect(ch, sn, **fields)
+
+
 def _rager(ch: Living) -> bool:
     return bool(api.pack_module("kbk/lib/progs2_helpers.py").cabal(ch) == "rager")
 
@@ -44,7 +49,7 @@ def wear_prog_cloak_displacement(ctx: Ctx) -> None:
         return
     act("Your bodily form begins to flicker.", ch, None, None, merc.TO_CHAR)
     act("$n's bodily form begins to flicker.", ch, None, None, merc.TO_ROOM)
-    _kbk().affect(ch, "displacement", duration=-1, level=ch.level, name="displacement")
+    _affect(ch, "displacement", duration=-1, level=ch.level, name="displacement")
 
 
 @api.on_remove(DISPLACEMENT)

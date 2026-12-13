@@ -20,6 +20,11 @@ def _kbk() -> ModuleType:
     return api.pack_module("kbk/lib/progs_helpers.py")
 
 
+def _affect(ch: Living, sn: str, **fields: object) -> None:
+    """KBK init_affect and affect_to_char (lib/progs2_helpers.py affect)."""
+    api.pack_module("kbk/lib/progs2_helpers.py").affect(ch, sn, **fields)
+
+
 @api.on_invoke(STATUE)
 def invoke_prog_deathwalk_statue(ctx: Ctx) -> None:
     """KBK iprog.c 825-864: `invoke statue protection` gives sanctuary; a
@@ -28,7 +33,7 @@ def invoke_prog_deathwalk_statue(ctx: Ctx) -> None:
     if not _kbk().is_worn(obj) or ctx.arg.lower() != "protection" or ch.is_affected(api.AffectFlag.SANCTUARY):
         ch.send("Nothing happens.\n")
         return
-    _kbk().affect(
+    _affect(
         ch, "sanctuary", aftype=_kbk().AFT_COMMUNE, level=51, duration=8, bitvector=api.AffectFlag.SANCTUARY,
         shown="reduces damage taken by %d%%" % DAM_REDUX_SANC,
     )

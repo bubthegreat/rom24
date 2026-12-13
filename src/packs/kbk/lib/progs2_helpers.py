@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, instance
+from rom24 import api, const, handler_game, instance, merc
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -98,3 +98,28 @@ def learn(ch: Living, name: str, value: int) -> None:
     if ch.is_npc() or name not in const.skill_table:
         return
     cast("Pc", ch).learned[name] = value
+
+
+def affect(
+    ch: Living,
+    sn: str,
+    *,
+    level: int = 0,
+    duration: int = 0,
+    location: int = merc.APPLY_NONE,
+    modifier: int = 0,
+    bitvector: int = 0,
+    aftype: int = 0,
+    name: str = "",
+    shown: str = "",
+) -> None:
+    """KBK init_affect, the fields set, then affect_to_char. KBK's own fields
+    go in the affect's KBK section (sections.py Affect), where `affects`
+    reads them and a player's file keeps them."""
+    af = handler_game.AFFECT_DATA(
+        where=merc.TO_AFFECTS, type=sn, level=level, duration=duration, location=location, modifier=modifier,
+        bitvector=bitvector,
+    )
+    held = af.packs["kbk"]
+    held.aftype, held.name, held.affect_list_msg = aftype, name, shown
+    ch.affect_add(af)

@@ -48,6 +48,11 @@ def _kbk() -> ModuleType:
     return api.pack_module("kbk/lib/progs_helpers.py")
 
 
+def _affect(ch: Living, sn: str, **fields: object) -> None:
+    """KBK init_affect and affect_to_char (lib/progs2_helpers.py affect)."""
+    api.pack_module("kbk/lib/progs2_helpers.py").affect(ch, sn, **fields)
+
+
 def _learn(ch: Living, name: str, value: int) -> None:
     api.pack_module("kbk/lib/progs2_helpers.py").learn(ch, name, value)
 
@@ -89,7 +94,7 @@ def invoke_prog_quest_reward_channeler_ankh(ctx: Ctx) -> None:
     if ch.is_affected("displacement"):
         ch.send("You are already masking your location.\n")
         return
-    _kbk().affect(
+    _affect(
         ch, "displacement", aftype=_kbk().AFT_POWER, duration=10, level=55,
         shown="grants a chance to completely avoid attacks",
     )
@@ -113,7 +118,7 @@ def pulse_prog_quest_reward_thief_robe(ctx: Ctx) -> None:
     if ch.is_affected(api.AffectFlag.HIDE) and not ch.is_affected("shadowfeed") and game_utils.number_percent() < 20:
         act("$p feeds upon the darkness of the shadows, strengthening you.", ch, obj, None, merc.TO_CHAR)
         for location, modifier in ((merc.APPLY_DAMROLL, 5), (merc.APPLY_HITROLL, 35)):
-            _kbk().affect(ch, "shadowfeed", aftype=_kbk().AFT_POWER, duration=3, location=location, modifier=modifier)
+            _affect(ch, "shadowfeed", aftype=_kbk().AFT_POWER, duration=3, location=location, modifier=modifier)
         if game_utils.number_percent() < 50 and ch.hit < ch.max_hit:
             ch.send("You feel healed as the shadows wash over you.\n")
             ch.hit += (ch.max_hit - ch.hit) // 4
@@ -136,7 +141,7 @@ def invoke_prog_quest_reward_healer_statue(ctx: Ctx) -> None:
     _kbk().move(ch, _kbk().room(ROOM_VNUM_STATUE_SACRIFICE))
     act("Your sacrifice delivers you into the sanctum of the gods, but has taken its toll.", ch, None, None, merc.TO_CHAR)
     act("$n arrives and collapses in shock.", ch, None, None, merc.TO_ROOM)
-    _kbk().affect(
+    _affect(
         ch, "sacrifice", aftype=_kbk().AFT_POWER, duration=60, shown="unable to invoke the power of Sacrifice",
     )
     ch.hit, ch.mana, ch.move = -2, -100, -100
@@ -198,7 +203,7 @@ def invoke_prog_charm_ivory_knowledge(ctx: Ctx) -> None:
 def invoke_prog_charm_earthen_vitality(ctx: Ctx) -> None:
     """KBK iprog.c 4123-4142: 15% more hit points until death."""
     ch, obj = _who(ctx)
-    _kbk().affect(
+    _affect(
         ch, "vitality", aftype=_kbk().AFT_SKILL, location=merc.APPLY_HIT, duration=-1,
         modifier=int(ch.max_hit * 0.15), level=ch.level,
     )
@@ -211,7 +216,7 @@ def invoke_prog_charm_earthen_vitality(ctx: Ctx) -> None:
 def invoke_prog_charm_dragonbone_strength(ctx: Ctx) -> None:
     """KBK iprog.c 4144-4164: dragon might until death."""
     ch, obj = _who(ctx)
-    _kbk().affect(
+    _affect(
         ch, "dragon might", aftype=_kbk().AFT_SKILL, duration=-1, level=ch.level, shown="grants invariable strength",
     )
     ch.send("The might of the dragon-kind strengthens your arms.\n")
@@ -271,7 +276,7 @@ def fight_prog_sequestered(ctx: Ctx) -> None:
         _kbk().spell("vampiric touch", 70, mob, ch, merc.TARGET_CHAR)
     elif mob.vnum == DEVIL:
         if not ch.is_affected("hold person") and not handler_magic.saves_spell(60, ch, merc.DAM_OTHER):
-            _kbk().affect(ch, "hold person", aftype=_kbk().AFT_MALADY, duration=0, level=ch.level)
+            _affect(ch, "hold person", aftype=_kbk().AFT_MALADY, duration=0, level=ch.level)
             ch.send("Your muscles stop responding as the terror of the Abyss strikes you!\n")
             act("$n suddenly stiffens up, $s face the only sign of the terrors $e faces.", ch, None, None, merc.TO_ROOM)
 

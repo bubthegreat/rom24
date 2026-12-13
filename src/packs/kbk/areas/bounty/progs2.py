@@ -52,7 +52,7 @@ def fight_prog_warrior_mercenary(ctx: Ctx) -> None:
         helpers = api.pack_module("kbk/lib/progs_helpers.py")
         for location in (merc.APPLY_STR, merc.APPLY_DEX):
             if ch.is_affected("boneshatter"):
-                helpers.affect(
+                api.pack_module("kbk/lib/progs2_helpers.py").affect(
                     ch, "boneshatter", aftype=helpers.AFT_MALADY, location=location, modifier=-8, level=mob.level,
                     duration=5,
                 )
