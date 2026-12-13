@@ -1,0 +1,61 @@
+"""KBK's db.c and update.c commands for immortals: memory, vlist and
+tickforce. KBK's areas (db.c 3833) and dump (db.c 3914) differ from stock's
+only in C: send_to_char_bw, which shows no colour (the engine shows none),
+and wider integer types. They print the same, so core's answer them."""
+
+from __future__ import annotations
+
+from rom24 import api, comm, game_utils, handler_game, hooks, instance, mem_report, merc, update
+from rom24.flags import WizFlag
+
+
+def do_memory(ctx: api.CommandCtx) -> None:
+    """KBK db.c 3866-3911, at KBK's level 60. KBK's last two lines, its
+    sqlite connection (3901-3905) and the obsidian prince's timer (3907),
+    are not here: the engine keeps no such connection, and the prince's
+    special is not ported."""
+    for line in mem_report.memory_lines():
+        ctx.ch.send(line + "\n")
+
+
+api.register("memory", do_memory, pos=merc.POS_DEAD, level=60, override=True)
+
+
+def do_vlist(ctx: api.CommandCtx) -> None:
+    """KBK db.c 4583-4626: each area by its lowest vnum, with its number
+    (its place in the load order, KBK's pArea->vnum), name, vnums and file.
+    As in KBK, an area whose lowest vnum is 0 is never listed."""
+    ch = ctx.ch
+    ch.send("[%3s] [%-27s] (%-5s-%5s) [%-10s]\n" % ("Num", "Area Name", "lvnum", "uvnum", "Filename"))
+    areas = list(instance.areas.values())
+    output = game_utils.Buffer()
+    x, y = 65536, 0
+    for _i in range(len(areas)):  # area_first->vnum to area_last->vnum
+        for area in areas:
+            if y < area.min_vnum < x:
+                x = area.min_vnum
+        y, x = x, 65536
+        for number, area in enumerate(areas):
+            if y == area.min_vnum:
+                output.add(
+                    "[%3d] %-29.29s (%-5d-%5d) %-12.12s\n" % (number, area.name, area.min_vnum, area.max_vnum, area.file_name)
+                )
+    comm.page_to_char(output.string, ch)
+
+
+api.register("vlist", do_vlist, pos=merc.POS_DEAD, level=merc.L7)
+
+
+def do_forcetick(ctx: api.CommandCtx) -> None:
+    """KBK update.c 2184-2193: a tick now. KBK's age_update is the pack's
+    tick listener (hooks/aging.py), so the tick's listeners run where KBK
+    ages. KBK's room_update (room affects) is not here: the engine has no
+    room affects yet."""
+    handler_game.wiznet("TICK!", None, None, WizFlag.TICKS, 0, 0)
+    update.weather_update()
+    update.char_update()
+    update.item_update()  # KBK's obj_update
+    hooks.pulse("tick")
+
+
+api.register("tickforce", do_forcetick, pos=merc.POS_DEAD, level=merc.ML, log=merc.LOG_ALWAYS)
