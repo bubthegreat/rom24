@@ -226,9 +226,33 @@ def test_a_failed_gag_falls_off(players, monkeypatch):
 # --- specialize -------------------------------------------------------------------------
 
 
-def test_specialize_is_a_stub(players):
-    ch = players("Skspec")
-    assert run(ch, "specialize") == "Specialization does not work here yet.\n"
+def test_specialize_lists_and_takes_a_weapon(players):
+    """KBK skills.c do_specialize 741-835: one's count of specializations
+    (pcdata->special); 80% in the weapon's skill; staff counts as spear and
+    whip as flail; the weapon's "ws" group is learned."""
+    from rom24.flags import PlrFlag
+
+    ch = players("Skspec", guild="warrior", level=30)
+    held = ch.packs["kbk"]
+    assert run(ch, "specialize") == "You have no specializations available.\n"
+    held.special = 2
+    assert run(ch, "specialize") == (
+        "You can currently specialize in: sword dagger spear mace axe flail whip polearm staff hand to hand \n"
+    )
+    assert run(ch, "specialize bow") == "You can't specialize in that.\n"
+    ch.learned["spear"], ch.learned["sword"] = 85, 60
+    assert run(ch, "specialize sword") == "You do not feel knowledgable enough in that weapon to specialize in it.\n"
+    assert run(ch, "specialize spear") == "You are now specialized in spear.\n"
+    assert held.warrior_specs[0] == 3 and held.special == 1
+    assert "ws spear" in ch.group_known and ch.learned.get("impale", 0) > 0
+    ch.learned["staff"] = 90
+    assert run(ch, "specialize staff") == "You are already specialized in that.\n"
+    assert "spear" not in run(ch, "specialize") and "staff" not in run(ch, "specialize")
+    held.warrior_specs = [1, 2, 3, 4, 5, 6, 7, 8]
+    ch.learned["hand to hand"] = 90
+    assert run(ch, "specialize hand") == "You cannot specialize anymore!\n"
+    ch.act |= PlrFlag(1 << 10)  # KBK PLR_BETRAYER (K)
+    assert run(ch, "specialize") == "You don't feel ready to specialize.\n"
 
 
 # --- memory, vlist, tickforce -----------------------------------------------------------
