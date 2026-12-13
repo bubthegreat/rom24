@@ -99,7 +99,7 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     state = api.pack_module("kbk/lib/state.py")
     pc = cast("Pc", victim)
     held = state.char(pc)
-    killer = api.pack_module("kbk/lib/sys_fight.py").killer_of(killer)  # a charmie's master, a phantom's owner
+    killer = cast("Living", api.pack_module("kbk/lib/sys_fight.py").killer_of(killer))  # a charmie's master, a phantom's owner
     pc.hit = c_div(pc.perm_hit, 2)
     pc.mana = c_div(pc.perm_mana, 2)
     pc.move = c_div(pc.perm_move, 2)
