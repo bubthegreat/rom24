@@ -36,11 +36,14 @@ def test_armor_cuts_damage_as_kbks_c(booted_world, ac):
     assert [armor.cut(dam, ac) for dam in (1, 7, 100, 999, 3000)] == cuts
 
 
-def test_armor_by_the_kind_of_damage(players):
+def test_every_kind_of_damage_meets_the_armor_against_magic(players):
+    """KBK fight.c 1446-1461 switches on dt, the attack, not on the kind of
+    damage: a blow's dt is 1000 and more, so only the armor against magic
+    counts."""
     ch = players("Rulearmor")
     ch.armor = [-750, -75, 0, -9000]  # pierce, bash, slash, exotic
     ch.stat = lambda stat: 10  # dex 10 adds no armor
-    assert [hooks.armor_cut(ch, 100, kind) for kind in (merc.DAM_PIERCE, merc.DAM_BASH, merc.DAM_SLASH, merc.DAM_FIRE)] == [90, 99, 100, 15]
+    assert [hooks.armor_cut(ch, 100, kind) for kind in (merc.DAM_PIERCE, merc.DAM_BASH, merc.DAM_SLASH, merc.DAM_FIRE)] == [15] * 4
 
 
 def test_a_blow_lands_without_a_roll(players):

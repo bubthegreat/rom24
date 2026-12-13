@@ -11,7 +11,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 PER_PERCENT = -75.0  # KBK merc.h AC_PER_ONE_PERCENT_DECREASE_DAMAGE
-_ARMOR_OF = {merc.DAM_PIERCE: merc.AC_PIERCE, merc.DAM_BASH: merc.AC_BASH, merc.DAM_SLASH: merc.AC_SLASH}
 
 
 def _f(x: float) -> float:
@@ -35,9 +34,11 @@ def cut(dam: int, ac: int) -> int:
 
 @api.hook(api.hooks.armor_cut)
 def armor_cut(victim: Living, dam: int, dam_type: int) -> int:
-    """KBK fight.c damage 1446-1463: the armor against this kind of damage;
-    any kind but pierce, bash and slash meets the armor against magic."""
-    return cut(dam, state_checks.GET_AC(victim, _ARMOR_OF.get(dam_type, merc.AC_EXOTIC)))
+    """KBK fight.c damage_newer 1446-1463. Its switch is on dt, the attack,
+    and only skills 1 to 3 would match DAM_PIERCE, DAM_BASH and DAM_SLASH: a
+    blow's dt is TYPE_HIT and more, and here a skill's is its name. So every
+    hit and spell meets the armor against magic."""
+    return cut(dam, state_checks.GET_AC(victim, merc.AC_EXOTIC))
 
 
 @api.hook(api.hooks.swing_missed)
