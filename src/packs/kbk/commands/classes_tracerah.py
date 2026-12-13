@@ -27,7 +27,6 @@ from rom24 import (
 from rom24.flags import AffectFlag, ExtraFlag, ImmFlag, OffFlag, PlrFlag
 
 if TYPE_CHECKING:
-    from rom24.handler_item import Items
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room

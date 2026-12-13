@@ -102,8 +102,9 @@ def save_cabal_items() -> None:
             if obj.vnum != CABAL_ITEMS[number]:
                 continue
             holder = obj.environment
-            guard = holder is not None and holder.is_living and holder.is_npc() and state.cabal_guard(holder)
-            lines.append("%i %li\n" % (number, cast("Npc", holder).vnum if guard else 0))
+            mob = cast("Npc", holder) if holder is not None and holder.is_living else None  # Npc: tested below
+            guard = mob is not None and mob.is_npc() and state.cabal_guard(mob)
+            lines.append("%i %li\n" % (number, mob.vnum if mob is not None and guard else 0))
     atomic_file.write_text(_cabal_items_path(), "".join(lines) + "-1")
 
 

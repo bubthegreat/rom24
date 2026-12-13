@@ -1,6 +1,7 @@
 """The player files (rom24.player_files): each is one checked row."""
 import json
 import os
+from typing import Any, cast
 
 import pytest
 
@@ -370,15 +371,17 @@ def test_one_seen_by_another_name_saves_under_its_own(booted_world):
     ch.save()
     assert os.path.isfile(os.path.join(handler_pc.pfile_dir("Truename"), "player.json"))
     assert not os.path.exists(handler_pc.pfile_dir("cloaked figure"))
-    assert handler_pc.Pc.load_stub("Truename").name == "Truename"
-    instance.players[ch.instance_id] = ch
+    stub = handler_pc.Pc.load_stub("Truename")
+    assert stub is not None and stub.name == "Truename"
+    number = cast("int", ch.instance_id)
+    instance.players[number] = ch
     try:
         dummy = nanny.CharDummy()
         dummy.name = "truename"
         d = type("D", (), {"character": dummy, "send": lambda self, text: None})()
-        assert comm.check_reconnect(d, "truename", False)
+        assert comm.check_reconnect(cast("Any", d), "truename", False)
     finally:
-        instance.players.pop(ch.instance_id, None)
+        instance.players.pop(number, None)
     back = handler_pc.Pc.load("Truename")
-    assert back.name == back.true_name == "Truename"
+    assert back is not None and back.name == back.true_name == "Truename"
     handler_pc.retire_pfile("Truename")

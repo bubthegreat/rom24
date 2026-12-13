@@ -302,7 +302,7 @@ def update_sitetrack(ch: Living, site: str) -> None:
     small letters."""
     if ch.is_npc():
         return
-    held = ch.packs["kbk"]
+    held = cast("Pc", ch).packs["kbk"]  # Pc: is_npc() above
     if not held.sitetrack:
         held.sitetrack = site
         return

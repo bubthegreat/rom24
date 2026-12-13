@@ -500,9 +500,10 @@ def _logged(ch: Pc) -> None:
         held.new_here = False
         return
     tables = _tables()
-    if ch.desc is not None:
-        tables.update_sitetrack(ch, ch.desc.host)
-    tables.login_log(ch, ch.desc, tables.LTYPE_IN)
+    d = cast("TelnetClient | None", ch.desc)  # a player's desc is the TelnetClient it plays on
+    if d is not None:
+        tables.update_sitetrack(ch, d.host)
+    tables.login_log(ch, d, tables.LTYPE_IN)
 
 
 @api.hook(api.hooks.logged_out)
