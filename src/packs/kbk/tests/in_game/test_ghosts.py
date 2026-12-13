@@ -120,7 +120,7 @@ PASSES = "Your hand passes through the ghost.\n"
 
 
 @pytest.mark.parametrize(
-    "command", ["kill %s", "follow %s", "give sword %s", "give 5 silver %s", "cast 'cure light' %s", "cast 'magic missile' %s", "backstab %s", "steal sword %s"]
+    "command", ["kill %s", "follow %s", "give sword %s", "give 5 gold %s", "cast 'cure light' %s", "cast 'magic missile' %s", "backstab %s", "steal sword %s"]
 )
 @pytest.mark.parametrize("ghost_first", [True, False])
 def test_the_living_and_the_ghosts_are_apart(players, said, command, ghost_first):
@@ -128,13 +128,13 @@ def test_the_living_and_the_ghosts_are_apart(players, said, command, ghost_first
     ch.clan = other.clan = next(clan for clan in __import__("rom24").tables.clan_table.values() if clan.name and not clan.independent)
     ch.guild = other.guild = const.guild_table["zealot" if "cure" in command else "channeler" if "cast" in command else "thief"]
     ch.learned = dict.fromkeys(const.skill_table, 100)
-    sword, ch.silver = spawn_item(SWORD, ch), 5
+    sword, ch.gold = spawn_item(SWORD, ch), 5  # KBK's give has only gold (act_obj.c do_give)
     theirs = spawn_item(SWORD, other)
     other.hit = 500
     said(ch)
     run(ch, command % "ghostb")
     assert (AFFAIRS if ghost_first else PASSES) in said(ch)
-    assert other.hit == 500 and ch.fighting is None and ch.master is None and ch.silver == 5
+    assert other.hit == 500 and ch.fighting is None and ch.master is None and ch.gold == 5
     assert sword.in_living is ch and theirs.in_living is other
 
 
@@ -259,7 +259,7 @@ def test_coins_stay_with_the_ghost(players, said):
     assert ghost.gold == 50 and "stick to your fingers" in said(ghost)
     guard.act |= ActFlag.CHANGER
     run(ghost, "give 5 gold cityguard")
-    assert ghost.gold == 45 and ghost.silver > 0  # it changes money
+    assert ghost.gold == 45  # a changer takes it; KBK's give changes no money (act_obj.c do_give)
     guard.extract(True)
 
 
