@@ -757,7 +757,7 @@
  {
   "keyword": "GREETING",
   "level": 0,
-  "text": ".\n"
+  "text": "             Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n             Tom Madsen, Michael Seifert, and Sebastian Hammer\n             Based on MERC 2.1 code by Hatchet, Furey, and Kahn.\n             ROM 2.4 copyright (c) 1993-1998 Russ Taylor.\n             Tartarus 1.0 code by Daniel Graham.\n\n             Revived from the dead by Bub.\n\nBy what name do you wish to be known? "
  },
  {
   "keyword": "COMMANDMENTS 'GOD RULES' GODS",

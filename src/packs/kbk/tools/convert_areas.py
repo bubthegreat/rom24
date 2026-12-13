@@ -641,6 +641,25 @@ def area_names(folder: str) -> list[str]:
         return [line.strip().removesuffix(".are") for line in fp if line.strip().endswith(".are")]
 
 
+def login_screen(folder: str) -> str | None:
+    """KBK's login screen, sys/login.txt beside the area folder, as KBK's
+    boot makes it (db.c 1096-1113): each line of the file, and the last line
+    break chopped off. None when there is no such file."""
+    path = os.path.join(os.path.dirname(os.path.abspath(folder)), "sys", "login.txt")
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding="latin-1") as fp:
+        return fp.read().removesuffix("\n")
+
+
+def with_login_screen(helps: list[HelpRow], screen: str | None) -> list[HelpRow]:
+    """KBK db.c 1113: the login screen takes the place of the help GREETING
+    (whose own text is "."), which is what a new connection sees."""
+    if screen is None:
+        return helps
+    return [row.model_copy(update={"text": screen}) if row.keyword.lower() == "greeting" else row for row in helps]
+
+
 def read_file(folder: str, name: str, index: int, materials: dict[str, list[int]]) -> Area:
     with open(os.path.join(folder, name + ".are"), encoding="latin-1", newline="") as fp:
         return parse(name, fp.read(), index, materials)
@@ -715,6 +734,7 @@ def main(argv: list[str] | None = None) -> int:
         elif found.area:
             save(found, os.path.join(args.new, name))
     if not args.check:
+        helps = with_login_screen(helps, login_screen(args.source))
         for file, rows in (("helps", helps), ("socials", socials)):
             if rows:
                 os.makedirs(os.path.join(args.new, "_global"), exist_ok=True)

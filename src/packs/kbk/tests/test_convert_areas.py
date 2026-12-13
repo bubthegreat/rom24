@@ -356,3 +356,17 @@ def test_a_word_kbk_does_not_know_stops_the_area(tool, old, new, told):
 def test_who_may_use_an_object_is_named_by_its_bit(tool):
     """merc.h *_ONLY: bit D is BARD_ONLY and N PALADIN_ONLY (tables.c lists them in another order)."""
     assert tool._bits(tool._RESTRICT, 1 << 3 | 1 << 4 | 1 << 13 | 1 << 25 | 1 << 30) == ["bard", "drow", "paladin", "healer", "sylvan"]
+
+
+def test_the_login_screen_takes_the_place_of_the_greeting(tool, tmp_path):
+    """KBK db.c 1096-1113: sys/login.txt beside the area folder is what a new
+    connection sees, not the help GREETING (".")."""
+    (tmp_path / "area").mkdir()
+    (tmp_path / "sys").mkdir()
+    (tmp_path / "sys" / "login.txt").write_text("  Hello.\n\nBy what name do you wish to be known? \n")
+    screen = tool.login_screen(str(tmp_path / "area"))
+    assert screen == "  Hello.\n\nBy what name do you wish to be known? "
+    helps = [area_files.HelpRow(keyword="GREETING", level=0, text=".\n"), area_files.HelpRow(keyword="X", level=0, text="x")]
+    assert [row.text for row in tool.with_login_screen(helps, screen)] == [screen, "x"]
+    (tmp_path / "bare" / "area").mkdir(parents=True)
+    assert tool.with_login_screen(helps, tool.login_screen(str(tmp_path / "bare" / "area"))) == helps
