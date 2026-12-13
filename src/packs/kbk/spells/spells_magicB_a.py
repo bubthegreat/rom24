@@ -653,7 +653,8 @@ def spell_decoy(ctx: api.SpellCtx) -> None:
 )
 def spell_alarm(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_alarm 7752-7787: one alarm at a time, kept by its
-    room's vnum (Char.alarm). What sets it off is the movement code's."""
+    room's vnum (Char.alarm). A player who walks in sets it off
+    (hooks/room_affects.py moved)."""
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     room = _room(ch)

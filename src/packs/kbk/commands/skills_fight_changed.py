@@ -53,9 +53,10 @@ def _malady(name: str, level: int, duration: int, location: int, modifier: int, 
 
 
 def _room_affected(room: Room | None, name: str) -> bool:
-    """KBK IS_ROOM_AFFECTED: the engine has no affects on rooms yet, so no
-    room has a wall of thorns (KBK merc.h 1226)."""
-    return False
+    """KBK IS_ROOM_AFFECTED(room, AFF_ROOM_WALL_THORNS) (merc.h 1226, 3292)."""
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    bits = {"wall of thorns": raffects.AFF_ROOM_WALL_THORNS}
+    return bool(raffects.room_affected(room, bits[name]))
 
 
 def check_cutoff(ch: Living, victim: Living) -> bool:
@@ -831,8 +832,7 @@ def do_flee(ctx: api.CommandCtx) -> None:
     one (aristaeia, shadowstrike, shackles, entwine, binds), a polearm that
     cuts off the way, a parting blow, a way of one's choosing (with the
     escape skill), a closed door is no bar to one who passes doors, and no
-    experience is lost. A wall of thorns needs affects on rooms, which the
-    engine has not: it never holds one here."""
+    experience is lost."""
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -842,8 +842,9 @@ def do_flee(ctx: api.CommandCtx) -> None:
             ch.position = merc.POS_STANDING
         ch.send("You aren't fighting anyone.\n")
         return
-    # KBK: if IS_ROOM_AFFECTED(wall of thorns) and check_wall_thorns(ch): return.
-    if _room_affected(ch.in_room, "wall of thorns"):
+    if _room_affected(ch.in_room, "wall of thorns") and api.pack_module(
+        "kbk/commands/cmds_world_move1.py"
+    ).check_wall_thorns(ch):
         return
     if ch.is_affected("aristaeia"):
         ch.send("You are too filled with righteous wrath to flee!\n")

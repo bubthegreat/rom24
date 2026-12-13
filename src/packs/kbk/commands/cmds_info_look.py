@@ -8,8 +8,6 @@ copies of them, and every command here uses those. KBK's colour codes are
 left out, as the area converter leaves them out.
 
 Not here yet, because nothing in the pack has it:
-- a room's affects (globe of darkness, hurricane, blizzard, ice slick): the
-  engine's rooms have none, so their lines never show.
 - cabals: the cloaked figure's name shows to an immortal only (KBK: and to
   the Ancient), and `eye` does not ask whether the Ancient is down.
 - OLC's security: one is a builder of an area by its builders list only.
@@ -438,12 +436,18 @@ def show_char_2(victim: Living, ch: Living) -> None:
 
 
 def show_chars(room: Room, ch: Living) -> None:
-    """KBK act_info.c 678-729 show_char_to_char. A globe of darkness is a
-    room's affect, which the engine has not: it never darkens a room."""
+    """KBK act_info.c 678-729 show_char_to_char. In a globe of darkness one
+    sees only the eyes of those who see in the dark (KBK reads the infrared
+    of the one seen)."""
+    cant_see = _dark_by_globe(ch)
     for rch in _people(room):
         if rch is ch or ch.trust < rch.invis_level:
             continue
-        if ch.can_see(rch):
+        if cant_see and rch.is_affected(AffectFlag.INFRARED):
+            ch.send("You see glowing red eyes watching YOU!\n")
+        elif cant_see:
+            continue
+        elif ch.can_see(rch):
             show_char_0(rch, ch)
         elif _room(ch).is_dark() and rch.is_affected(AffectFlag.INFRARED):
             ch.send("You see glowing red eyes watching YOU!\n")
@@ -508,6 +512,7 @@ def _look_room(ch: Living, arg1: str) -> None:
     ch.send("\n")
     if not arg1 or (not ch.is_npc() and not ch.comm & CommFlag.BRIEF):
         ch.send("  " + room.description)
+    _room_affect_lines(ch)
     if not ch.is_npc() and ch.act & PlrFlag.AUTOEXIT:
         ch.send("\n")
         ch.do_exits("auto")
@@ -555,10 +560,42 @@ def _look_extra(ch: Living, arg3: str, number: int) -> int | None:
 
 
 def _dark_by_globe(ch: Living) -> bool:
-    """KBK act_info.c 1489-1508: a globe of darkness hides the room from
-    all but the dark-elves and the well lit. A globe is a room's affect,
-    which the engine has not, so it never does."""
-    return False
+    """KBK act_info.c 685-702 and 1488-1508: a globe of darkness hides the
+    room from a player who is no dark-elf, unless what one wears gives a
+    light of 8 (a glowing thing 1, a light 3)."""
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    if ch.is_npc() or ch.race.name == "dark-elf" or not raffects.is_affected_room(ch.in_room, "globe of darkness"):
+        return False
+    worn = [instance.items[i] for i in ch.equipped.values() if i is not None and i in instance.items]
+    second = api.pack_module("kbk/lib/state.py").second_weapon(ch)
+    if second is not None and second not in worn:
+        worn.append(second)  # KBK's WEAR_DUAL_WIELD is one of its MAX_WEAR
+    light = 0
+    for obj in worn:
+        if obj.extra_flags & ExtraFlag.GLOW:
+            light += 1
+        if obj.item_type == merc.ITEM_LIGHT:
+            light += 3
+    return light < 8
+
+
+def _room_affect_lines(ch: Living) -> None:
+    """KBK act_info.c 1541-1554: what `look` shows of the room's affects:
+    their list to an immortal who has holylight or builds the area (KBK's
+    do_raffects, commands/room_affects_cmds.py), the ice, the hurricane, and
+    the blizzard. KBK asks for gsn_blizzard, which is "blizzard room
+    affect" (const.c 7777), not the spell's own: that line never shows."""
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    room = _room(ch)
+    if ch.is_immortal() and (ch.act & PlrFlag.HOLYLIGHT or _is_builder(ch, room)):
+        ch.send("\n")
+        api.pack_module("kbk/commands/room_affects_cmds.py").raffects(ch)
+    if raffects.room_affected(room, raffects.AFF_ROOM_ICE_SLICK):
+        ch.send("\nThe ground here is covered in a sheet of ice.\n")
+    if raffects.is_affected_room(room, "hurricane"):
+        ch.send("\nThe billowing winds of a hurricane rage in this room.\n")
+    if raffects.is_affected_room(room, "blizzard room affect"):
+        ch.send("Biting winds blow furiously from a mighty blizzard here!\n")
 
 
 @api.command("look", pos=merc.POS_RESTING, override=True)
