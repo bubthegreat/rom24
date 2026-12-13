@@ -64,7 +64,7 @@ def test_the_world_is_kbks(booted_world):
 def test_the_report_tells_what_is_not_written_yet(booted_world):
     hooks.boot_finished(4000, 5, 1.0)
     missing = loading.report.missing
-    assert any("'spec_obsidian_prince' (mobs 28011)" in line for line in missing["kbk/areas/obsidian"])
+    assert not any("spec_" in line for lines in missing.values() for line in lines)  # all of KBK's specials are written
     progs = missing["kbk progs"]
     assert "object 28025: KBK's fight_prog_sword_infinity is not written yet (fight)" in progs
     assert "mob 28011: KBK's death_prog_obsidian_prince is not written yet (death)" in progs
