@@ -507,7 +507,9 @@ def do_weaponbreak(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("You aren't fighting anyone.\n")
         return
-    wield = victim.get_eq("main_hand") or state.second_weapon(victim)
+    wield = victim.get_eq("main_hand")
+    if wield is None:
+        wield = state.second_weapon(victim)
     if wield is None:
         ch.send("But they aren't using a weapon.\n")
         return
