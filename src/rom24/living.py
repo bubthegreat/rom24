@@ -245,7 +245,14 @@ class Fight:
             value = None
         self._fighting = value  # None or instance_id  # ty: ignore[invalid-assignment] value is an id or None here: a character is truthy, and became its id above
 
-    def check_immune(self, dam_type: int) -> int:
+    def check_immune(self: Living, dam_type: int) -> int:
+        """How this character takes damage of ``dam_type``: merc.IS_IMMUNE,
+        IS_RESISTANT, IS_VULNERABLE or IS_NORMAL (-1 for DAM_NONE). A pack
+        may answer (hooks.immunity); stock's is stock_check_immune."""
+        return hooks.immunity(self, dam_type)
+
+    def stock_check_immune(self, dam_type: int) -> int:
+        """Stock handler.c check_immune: by the flags."""
         immune = -1
         defence = merc.IS_NORMAL
 

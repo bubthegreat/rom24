@@ -233,6 +233,16 @@ def weapon_too_heavy(ch: Living, weapon: Items) -> bool:
 
 
 @_point(int)
+def immunity(ch: Living, dam_type: int) -> int:
+    """How ``ch`` takes damage of ``dam_type`` (merc.DAM_*, or a pack's
+    own): merc.IS_IMMUNE, IS_RESISTANT, IS_VULNERABLE or IS_NORMAL; -1
+    for DAM_NONE. Each damage and each saving throw asks it
+    (Living.check_immune). Stock handler.c check_immune: by the
+    character's imm, res and vuln flags."""
+    return ch.stock_check_immune(dam_type)
+
+
+@_point(int)
 def armor_cut(victim: Living, dam: int, dam_type: int) -> int:
     """The damage left of a blow or a spell after ``victim``'s armor, at the
     top of fight.damage. Stock: armor takes none (it is in swing_missed)."""
