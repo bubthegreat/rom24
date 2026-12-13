@@ -986,7 +986,8 @@ def do_throwdown(ctx: api.CommandCtx) -> None:
         ch.send("You have nothing to throw down.\n")
 
 
-api.register("throwdown", do_throwdown, pos=merc.POS_FIGHTING, show=1)
+# Registered by hooks/classes_hooks.py, which loads after commands/skills_fight_c.py: in KBK
+# interp.c "throw" (290) comes before "throwdown" (362), and a prefix finds the first.
 
 
 # --- darkshout -------------------------------------------------------------------------------
