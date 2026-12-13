@@ -343,56 +343,8 @@ def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
             ch.do_backstab("")
 
 
-# * Hit one guy once.
-# */
-def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
-    sn = -1
-    # just in case */
-    if victim.instance_id == ch.instance_id or ch is None or victim is None:
-        return
-    # * Can't beat a dead char!
-    # * Guard against weird room-leavings.
-    if victim.position == POS_DEAD or ch.in_room != victim.in_room:
-        return
-
-        # * Figure out the type of damage message.
-    wield = ch.get_eq("main_hand")
-    if dt == TYPE_UNDEFINED:
-        dt = TYPE_HIT
-        if wield and wield.item_type == ITEM_WEAPON:
-            dt += cast("int", wield.value[3])  # a weapon's value[3] is its attack type, a number
-        else:
-            dt += ch.dam_type
-
-    # A wielded object's value[3] is its attack type, a number, for every
-    # main_hand object in the areas (262 weapons and one light). But an
-    # immortal can make any object wieldable (`oset <obj> wear <bits>`), and
-    # a wielded potion, pill or scroll holds spell names in value[1..3].
-    # The reads below then raise, as before (the round's boundary guard
-    # reports it); stock reads the sn numbers there.
-    if type(dt) is int:
-        if dt < TYPE_HIT:
-            if wield:
-                dam_type = const.attack_table[wield.value[3]].damage  # ty: ignore[invalid-argument-type] value[3] is a number but on a wielded spell item (`oset <obj> wear`, see above), where a name raises KeyError, as before
-            else:
-                dam_type = const.attack_table[ch.dam_type].damage
-        else:
-            dam_type = const.attack_table[dt - TYPE_HIT].damage
-    else:
-        # A skill-name dt (e.g. "backstab") is stock's dt < TYPE_HIT:
-        # attack_table[wield->value[3]] or, unarmed, attack_table[ch->dam_type].
-        if wield:
-            dam_type = const.attack_table[wield.value[3]].damage  # ty: ignore[invalid-argument-type] value[3] is a number but on a wielded spell item (`oset <obj> wear`, see above), where a name raises KeyError, as before
-        else:
-            dam_type = const.attack_table[ch.dam_type].damage
-
-    if dam_type == -1:
-        dam_type = DAM_BASH
-
-    # get the weapon skill */
-    sn = ch.get_weapon_sn()
-    skill = 20 + ch.get_weapon_skill(sn)
-
+def swing_missed(ch: Living, victim: Living, dt: int | str, dam_type: int, skill: int) -> bool:
+    """Stock fight.c one_hit: thac0 against armor, and the roll."""
     # * Calculate to-hit-armor-guild-0 versus armor.
     if ch.is_npc():
         thac0_00 = 20
@@ -455,8 +407,60 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
     # `while ( ( diceroll = number_bits( 5 ) ) >= 20 ) ;`
     while (diceroll := game_utils.number_bits(5)) >= 20:
         pass
-    if diceroll == 0 or (diceroll != 19 and diceroll < thac0 - victim_ac):
-        # Miss. */
+    return diceroll == 0 or (diceroll != 19 and diceroll < thac0 - victim_ac)
+
+
+# * Hit one guy once.
+# */
+def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
+    sn = -1
+    # just in case */
+    if victim.instance_id == ch.instance_id or ch is None or victim is None:
+        return
+    # * Can't beat a dead char!
+    # * Guard against weird room-leavings.
+    if victim.position == POS_DEAD or ch.in_room != victim.in_room:
+        return
+
+        # * Figure out the type of damage message.
+    wield = ch.get_eq("main_hand")
+    if dt == TYPE_UNDEFINED:
+        dt = TYPE_HIT
+        if wield and wield.item_type == ITEM_WEAPON:
+            dt += cast("int", wield.value[3])  # a weapon's value[3] is its attack type, a number
+        else:
+            dt += ch.dam_type
+
+    # A wielded object's value[3] is its attack type, a number, for every
+    # main_hand object in the areas (262 weapons and one light). But an
+    # immortal can make any object wieldable (`oset <obj> wear <bits>`), and
+    # a wielded potion, pill or scroll holds spell names in value[1..3].
+    # The reads below then raise, as before (the round's boundary guard
+    # reports it); stock reads the sn numbers there.
+    if type(dt) is int:
+        if dt < TYPE_HIT:
+            if wield:
+                dam_type = const.attack_table[wield.value[3]].damage  # ty: ignore[invalid-argument-type] value[3] is a number but on a wielded spell item (`oset <obj> wear`, see above), where a name raises KeyError, as before
+            else:
+                dam_type = const.attack_table[ch.dam_type].damage
+        else:
+            dam_type = const.attack_table[dt - TYPE_HIT].damage
+    else:
+        # A skill-name dt (e.g. "backstab") is stock's dt < TYPE_HIT:
+        # attack_table[wield->value[3]] or, unarmed, attack_table[ch->dam_type].
+        if wield:
+            dam_type = const.attack_table[wield.value[3]].damage  # ty: ignore[invalid-argument-type] value[3] is a number but on a wielded spell item (`oset <obj> wear`, see above), where a name raises KeyError, as before
+        else:
+            dam_type = const.attack_table[ch.dam_type].damage
+
+    if dam_type == -1:
+        dam_type = DAM_BASH
+
+    # get the weapon skill */
+    sn = ch.get_weapon_sn()
+    skill = 20 + ch.get_weapon_skill(sn)
+
+    if hooks.swing_missed(ch, victim, dt, dam_type, skill):
         damage(ch, victim, 0, dt, dam_type, True)
         return
         # Hit.
@@ -606,6 +610,7 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
 def damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: int, show: bool) -> bool:
     if victim.position == POS_DEAD:
         return False
+    dam = hooks.armor_cut(victim, dam, dam_type)
 
     # Stop up any residual loopholes.
     if dam > 1200 and type(dt) == int and dt >= TYPE_HIT:

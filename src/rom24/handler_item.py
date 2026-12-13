@@ -293,29 +293,11 @@ class Items(
     def apply_ac(self, ac_position: int) -> int:
         if self.item_type != merc.ITEM_ARMOR:
             return 0
-        # Stock handler.c apply_ac: an explicit multiplier per wear
-        # location; anything else (light, fingers, wield, float, and
-        # unequipped) returns 0, not 1.
-        multi = {
-            "body": 3,
-            "head": 2,
-            "legs": 2,
-            "about_body": 2,
-            "feet": 1,
-            "hands": 1,
-            "arms": 1,
-            "off_hand": 1,  # stock WEAR_SHIELD
-            "neck": 1,  # stock WEAR_NECK_1
-            "collar": 1,  # stock WEAR_NECK_2
-            "waist": 1,
-            "left_wrist": 1,
-            "right_wrist": 1,
-            "held": 1,  # stock WEAR_HOLD
-        }
         # An armor's value[0..3] are its AC numbers: only a weapon's class, a
         # spell or a liquid is a name (_WEAPON_CLASSES, _SPELL_VALUES,
         # _LIQUID_TYPES).
-        return multi.get(self.equipped_to, 0) * cast(int, self.value[ac_position])
+        slot = self.equipped_to
+        return hooks.armor_times(slot) * cast(int, self.value[ac_position]) if slot else 0
 
     # enchanted stuff for eq */
     def affect_enchant(self) -> None:

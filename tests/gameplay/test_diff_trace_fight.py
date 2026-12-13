@@ -59,7 +59,7 @@ def test_one_hit_rolls_its_d20_as_number_bits_5_until_below_20(room, trace, monk
     finally:
         pc.fighting = mob.fighting = None
         pc.extract(True)
-    rolls = [line for line in own(trace, "one_hit") if line[0] == "bits" and line[1] == "5"]
+    rolls = [line for line in own(trace, "swing_missed") if line[0] == "bits" and line[1] == "5"]
     assert len(rolls) >= 12
     assert not [line for line in own(trace, "one_hit") if line[:3] == ["range", "0", "19"]]
     assert all(line[4] == "1" for line in rolls), "one draw per line"
@@ -116,7 +116,7 @@ def test_one_hit_unarmed_draws_number_range_even_when_its_bounds_cross(room, tra
     no draw, and the trace still has its line, "range 4 0 4 0". The port
     skipped the call (fight_events step 772)."""
     monkeypatch.setattr(fight, "damage", lambda *args, **kwargs: True)
-    pin_bits_by_caller(monkeypatch, {"one_hit": 19})
+    pin_bits_by_caller(monkeypatch, {"swing_missed": 19})
     pc = make_pc(name="Fister", room_vnum=ROOM, level=1)
     pc.learned["hand to hand"] = 75
     mob = spawn_mob(MOB_VNUM, room, level=1)

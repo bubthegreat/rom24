@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 from rom24 import const
+from rom24 import hooks
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import instance
@@ -216,7 +217,7 @@ class Affects:
             not self.is_npc()
             and wield
             and wield.get_weight()
-            > (const.str_app[self.stat(merc.STAT_STR)].wield * 10)
+            > hooks.wield_weight(self)
         ):
             global depth
             if depth == 0:

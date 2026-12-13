@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, cast
 logger = logging.getLogger(__name__)
 
 from rom24 import merc
+from rom24 import hooks
 from rom24 import game_utils
 from rom24 import update
 from rom24 import interp
@@ -53,7 +54,7 @@ def do_advance(ctx: api.CommandCtx) -> None:
         victim.send("**** OOOOHHHHHHHHHH  NNNNOOOO ****\n")
         temp_prac = victim.practice
         victim.level = 1
-        victim.exp = victim.exp_per_level(victim.points)
+        victim.exp = hooks.exp_for_level(victim, 1)
         victim.max_hit = 10
         victim.max_mana = 100
         victim.max_move = 100
@@ -70,7 +71,7 @@ def do_advance(ctx: api.CommandCtx) -> None:
         victim.level += 1
         update.advance_level(victim, True)
     victim.send("You are now level %d.\n" % victim.level)
-    victim.exp = victim.exp_per_level(victim.points) * max(1, victim.level)
+    victim.exp = hooks.exp_for_level(victim, max(1, victim.level))
     victim.trust = 0
     # Stock save_char_obj(victim) (2708) always writes, as Pc.save does.
     victim.save(force=True)

@@ -1332,7 +1332,7 @@ class Living(
                 return False
         if not (self.is_npc() or loc != "main_hand"):
             # Also an unconditional send_to_char in stock.
-            if item.get_weight() > (const.str_app[self.stat(merc.STAT_STR)].wield * 10):
+            if item.get_weight() > hooks.wield_weight(self):
                 self.send("It is too heavy for you to wield.\n")
                 return False
             # Stock wear_obj: a PC below SIZE_LARGE can't wield a two-handed
@@ -1481,7 +1481,7 @@ class Living(
                 self.send("Your hands are tied up with your weapon!\n")
                 return
         elif slot == "main_hand" and not self.is_npc():
-            if item.get_weight() > const.str_app[self.stat(merc.STAT_STR)].wield * 10:
+            if item.get_weight() > hooks.wield_weight(self):
                 self.send("It is too heavy for you to wield.\n")
                 return
             if (

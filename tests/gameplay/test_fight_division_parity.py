@@ -46,13 +46,13 @@ def test_one_hit_ac_division_truncates_toward_zero(monkeypatch, booted_world):
     monkeypatch.setattr(state_checks, "GET_AC", lambda ch, ptype: -5)
     monkeypatch.setattr(state_checks, "GET_DAMROLL", lambda ch: 0)
 
-    # the diceroll: one_hit's number_bits(5) (fight.c 499); every other caller draws for real
-    seen = pin_bits_by_caller(monkeypatch, {"one_hit": 14})
+    # the diceroll: swing_missed's number_bits(5) (fight.c 499); every other caller draws for real
+    seen = pin_bits_by_caller(monkeypatch, {"swing_missed": 14})
 
     try:
         fight.one_hit(attacker, victim, merc.TYPE_UNDEFINED)
 
-        assert ("one_hit", 5) in seen, "one_hit drew its number_bits(5) diceroll"
+        assert ("swing_missed", 5) in seen, "swing_missed drew its number_bits(5) diceroll"
         assert victim.hit < 1000, (
             "diceroll=14 should be a HIT once GET_AC's division truncates "
             "toward zero (victim_ac=0); the old floor division "

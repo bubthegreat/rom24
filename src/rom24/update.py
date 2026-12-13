@@ -95,10 +95,8 @@ def gain_exp(ch: Living, gain: int) -> None:
     if ch.is_npc() or ch.level >= merc.LEVEL_HERO:
         return
 
-    ch.exp = max(ch.exp_per_level(cast("Pc", ch).points), ch.exp + gain)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
-    while ch.level < merc.LEVEL_HERO and ch.exp >= ch.exp_per_level(cast("Pc", ch).points) * (  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
-        ch.level + 1
-    ):
+    ch.exp = max(hooks.exp_for_level(cast("Pc", ch), 1), ch.exp + gain)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+    while ch.level < merc.LEVEL_HERO and ch.exp >= hooks.exp_for_level(cast("Pc", ch), ch.level + 1):
         ch.send("You raise a level!!  ")
         ch.level += 1
         # Stock update.c 132: log_string, which the port's log is.

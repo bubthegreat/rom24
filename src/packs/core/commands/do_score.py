@@ -90,7 +90,7 @@ def do_score(ctx: api.CommandCtx) -> None:
     if not ch.is_npc() and ch.level < merc.LEVEL_HERO:
         ch.send(
             "You need %d exp to level.\n"
-            % ((ch.level + 1) * ch.exp_per_level(cast("Pc", ch).points) - ch.exp)  # Pc: not is_npc() above (see Living.is_npc)
+            % (hooks.exp_for_level(cast("Pc", ch), ch.level + 1) - ch.exp)  # Pc: not is_npc() above (see Living.is_npc)
         )
     ch.send("Wimpy set to %d hit points.\n" % ch.wimpy)
     if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_DRUNK] > 10:  # Pc: is_npc() on the line (see Living.is_npc)

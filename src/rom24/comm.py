@@ -23,6 +23,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 from rom24 import ban
+from rom24 import hooks
 from rom24 import db
 from rom24 import game_utils
 from rom24 import handler_game
@@ -1240,7 +1241,7 @@ def _prompt_code(ch: Living, code: str) -> str:
         if ch.is_npc():
             return "0"
         # Not an NPC, so a Pc (see Living.is_npc).
-        return "%d" % ((ch.level + 1) * ch.exp_per_level(cast("Pc", ch).points) - ch.exp)
+        return "%d" % (hooks.exp_for_level(cast("Pc", ch), ch.level + 1) - ch.exp)
     if code == "g":
         return "%d" % ch.gold
     if code == "s":

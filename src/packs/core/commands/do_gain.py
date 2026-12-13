@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, cast
 logger = logging.getLogger(__name__)
 
 from rom24 import merc
+from rom24 import hooks
 from rom24 import interp
 from rom24 import api
 from rom24 import skills
@@ -121,7 +122,7 @@ def do_gain(ctx: api.CommandCtx) -> None:
         )
         ch.train -= 2
         ch.points -= 1
-        ch.exp = ch.exp_per_level(ch.points) * ch.level
+        ch.exp = hooks.exp_for_level(ch, ch.level)
         return
     # else add a group/skill. Stock finds both by prefix, and takes a group
     # only when `gn > 0`: group 0, "rom basics", is never gained.

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, cast
 logger = logging.getLogger(__name__)
 
 from rom24 import merc
+from rom24 import hooks
 from rom24 import interp
 from rom24 import api
 
@@ -25,7 +26,7 @@ def do_worth(ctx: api.CommandCtx) -> None:
             ch.gold,
             ch.silver,
             ch.exp,
-            (ch.level + 1) * ch.exp_per_level(cast("Pc", ch).points) - ch.exp,  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+            hooks.exp_for_level(cast("Pc", ch), ch.level + 1) - ch.exp,  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         )
     )
 

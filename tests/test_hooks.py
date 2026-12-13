@@ -5,7 +5,7 @@ from helpers import _room, corpse_in_room, make_pc, run, spawn_mob
 
 from rom24 import fight, game_utils, hooks, instance, merc, registry, stock_rng, update
 
-CITYGUARD = 3060
+CITYGUARD, SWORD = 3060, 3022
 HEAD = "from rom24 import api\ntold = []\n"
 
 
@@ -186,3 +186,86 @@ def test_each_pulse(pack, monkeypatch):
     assert told == ["area", "mobile", "violence", "tick"]
     update.pulse_once()
     assert len(told) == 4
+
+
+# --- armor, misses, carry limits and level costs -----------------------------------
+
+
+def _answer(name, parameters, body):
+    return "@api.hook(api.hooks.%s)\ndef answer(%s):\n    %s\n" % (name, parameters, body)
+
+
+def test_the_stock_rules_of_armor_weight_and_levels(booted_world):
+    from types import SimpleNamespace
+
+    from rom24 import const, handler_item
+
+    ch = make_pc(name="Hookarmor", level=10)
+    assert hooks.exp_for_level(ch, 5) == ch.exp_per_level(ch.points) * 5
+    assert hooks.armor_cut(ch, 40, merc.DAM_SLASH) == 40
+    assert [hooks.armor_times(slot) for slot in ("body", "head", "feet", "left_finger", "main_hand")] == [3, 2, 1, 0, 0]
+    armor = SimpleNamespace(item_type=merc.ITEM_ARMOR, equipped_to="body", value=[4, 5, 6, 7])
+    assert handler_item.Items.apply_ac(armor, 1) == 15  # ty: ignore[invalid-argument-type]
+    strength, dex = ch.stat(merc.STAT_STR), ch.stat(merc.STAT_DEX)
+    assert hooks.carry_weight(ch) == const.str_app[strength].carry * 10 + 10 * 25
+    assert hooks.carry_count(ch) == merc.MAX_WEAR + 2 * dex + 10
+    assert hooks.wield_weight(ch) == const.str_app[strength].wield * 10
+    ch.extract(True)
+
+
+def test_a_pack_changes_what_armor_takes_and_whether_a_blow_lands(pack):
+    pack("a/one.py", _answer("armor_cut", "victim, dam, dam_type", "return dam // 2"))
+    ch = make_pc(name="Hookcut", level=50)
+    mob = spawn_mob(CITYGUARD, ch.in_room)
+    mob.hit = mob.max_hit = 5000
+    fight.damage(ch, mob, 40, fight.TYPE_HIT, merc.DAM_SLASH, False)
+    assert mob.hit == 5000 - 20  # stock's own cut takes 40 to 37 after the pack's
+    pack("a/two.py", _answer("swing_missed", "ch, victim, dt, dam_type, skill", "return True"))
+    for _ in range(20):
+        fight.one_hit(ch, mob, fight.TYPE_UNDEFINED)
+    assert mob.hit == 5000 - 20
+    ch.extract(True)
+    mob.extract(True)
+
+
+def test_a_pack_changes_the_armor_of_a_slot(pack):
+    from types import SimpleNamespace
+
+    from rom24 import handler_item
+
+    pack("a/one.py", _answer("armor_times", "slot", "return 5 if slot == 'left_finger' else None"))
+    ring = SimpleNamespace(item_type=merc.ITEM_ARMOR, equipped_to="left_finger", value=[4, 5, 6, 7])
+    assert handler_item.Items.apply_ac(ring, 2) == 30  # ty: ignore[invalid-argument-type]
+    ring.equipped_to = "body"
+    assert handler_item.Items.apply_ac(ring, 2) == 18  # ty: ignore[invalid-argument-type]
+
+
+def test_a_pack_changes_what_a_level_costs(pack):
+    pack("a/one.py", _answer("exp_for_level", "ch, level", "return 100 * level"))
+    ch = make_pc(name="Hooklevel", level=10)
+    ch.exp = 1050
+    assert "1050 experience (50 exp to level)" in run(ch, "worth")
+    update.gain_exp(ch, 100)
+    assert (ch.level, ch.exp) == (11, 1150)
+    ch.exp = 1150
+    update.gain_exp(ch, -5000)
+    assert ch.exp == 100  # no lower than level 1's
+    ch.extract(True)
+
+
+def test_a_pack_changes_what_one_carries_and_wields(pack):
+    from helpers import spawn_item
+
+    pack(
+        "a/one.py",
+        _answer("carry_weight", "ch", "return 7")
+        + _answer("carry_count", "ch", "return 3")
+        + _answer("wield_weight", "ch", "return 0"),
+    )
+    ch = make_pc(name="Hookcarry", level=10)
+    assert (ch.can_carry_w(), ch.can_carry_n()) == (7, 3)
+    spawn_item(SWORD, ch)
+    assert "too heavy for you to wield" in run(ch, "wield sword")
+    ch.level = merc.LEVEL_IMMORTAL
+    assert (ch.can_carry_w(), ch.can_carry_n()) == (10000000, 1000)
+    ch.extract(True)

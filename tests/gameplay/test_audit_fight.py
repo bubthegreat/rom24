@@ -299,7 +299,7 @@ def test_check_killer_sets_plr_killer_once(monkeypatch, discord, booted_world):
     # its low end, the percent rolls (second and third attack, dodge) too.
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
     monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
-    pin_bits_by_caller(monkeypatch, {"one_hit": 0})  # the d20 (fight.c 499) is 0: a miss
+    pin_bits_by_caller(monkeypatch, {"swing_missed": 0})  # the d20 (fight.c 499) is 0: a miss
     banner = "*** You are now a KILLER!! ***"
     try:
         out = run(attacker, "kill Auditkillee")

@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 
-from rom24 import const
+from rom24 import hooks
 from rom24 import merc
 from rom24 import instance
 from rom24.flags import ActFlag
@@ -43,7 +43,7 @@ class Inventory:
             return 1000
         if self.is_npc() and self.act & ActFlag.PET:
             return 0
-        return merc.MAX_WEAR + 2 * self.stat(merc.STAT_DEX) + self.level
+        return hooks.carry_count(self)
 
     # * Retrieve a character's carry capacity.
     def can_carry_w(self: Living) -> int:
@@ -51,4 +51,4 @@ class Inventory:
             return 10000000
         if self.is_npc() and self.act & ActFlag.PET:
             return 0
-        return const.str_app[self.stat(merc.STAT_STR)].carry * 10 + self.level * 25
+        return hooks.carry_weight(self)

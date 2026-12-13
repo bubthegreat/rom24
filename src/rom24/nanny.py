@@ -766,7 +766,7 @@ def con_read_motd(self: TelnetClient) -> None:
         ch.perm_stat[ch.guild.attr_prime] += 3  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         ch.position = merc.POS_STANDING
         ch.level = 1
-        ch.exp = ch.exp_per_level(ch.points)
+        ch.exp = hooks.exp_for_level(ch, 1)
         ch.hit = ch.max_hit
         ch.mana = ch.max_mana
         ch.move = ch.max_move
@@ -796,7 +796,7 @@ def con_read_motd(self: TelnetClient) -> None:
             for iLevel in range(ch.level, merc.MAX_LEVEL):
                 ch.level += 1
                 update.advance_level(ch, True)
-            ch.exp = ch.exp_per_level(ch.points) * max(1, ch.level)
+            ch.exp = hooks.exp_for_level(ch, max(1, ch.level))
             ch.trust = 0
             ch.save()
             ch.send(

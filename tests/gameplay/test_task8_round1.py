@@ -219,13 +219,13 @@ def test_one_hit_poisoned_weapon_without_a_poison_affect_does_not_crash(
     fight.set_fighting(victim, ch)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
 
-    # diceroll 19 always hits (one_hit's number_bits(5), fight.c 499); every other caller draws for real
-    seen = pin_bits_by_caller(monkeypatch, {"one_hit": 19})
+    # diceroll 19 always hits (swing_missed's number_bits(5), fight.c 499); every other caller draws for real
+    seen = pin_bits_by_caller(monkeypatch, {"swing_missed": 19})
 
     try:
         fight.one_hit(ch, victim, merc.TYPE_UNDEFINED)
 
-        assert ("one_hit", 5) in seen, "one_hit drew its number_bits(5) diceroll"
+        assert ("swing_missed", 5) in seen, "swing_missed drew its number_bits(5) diceroll"
         poison_affect = next(
             (a for a in victim.affected if a.type == "poison"), None
         )

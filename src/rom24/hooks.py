@@ -174,7 +174,7 @@ def exp_change_at_death(victim: Pc) -> int:
     874-884: two thirds of the way back to the level's start, and 50 up."""
     from rom24 import game_utils
 
-    start = victim.exp_per_level(victim.points) * victim.level
+    start = exp_for_level(victim, victim.level)
     return game_utils.c_div(2 * (start - victim.exp), 3) + 50 if victim.exp > start else 0
 
 
@@ -186,6 +186,78 @@ def age_of(ch: Living) -> int:
 
     played, logon = getattr(ch, "played", 0), getattr(ch, "logon", merc.current_time)
     return 17 + game_utils.c_div(played + merc.current_time - logon, 72000)
+
+
+@_point(int)
+def exp_for_level(ch: Pc, level: int) -> int:
+    """The experience at which a player reaches ``level``. Stock update.c
+    gain_exp: a level's worth, by the creation points, times the level."""
+    return ch.exp_per_level(ch.points) * level
+
+
+@_point(int)
+def armor_cut(victim: Living, dam: int, dam_type: int) -> int:
+    """The damage left of a blow or a spell after ``victim``'s armor, at the
+    top of fight.damage. Stock: armor takes none (it is in swing_missed)."""
+    return dam
+
+
+@_point(bool)
+def swing_missed(ch: Living, victim: Living, dt: int | str, dam_type: int, skill: int) -> bool:
+    """Whether one blow of fight.one_hit misses. ``skill`` is 20 and the
+    weapon skill. Stock: thac0 against armor, and the roll."""
+    from rom24 import fight
+
+    return fight.swing_missed(ch, victim, dt, dam_type, skill)
+
+
+@_point(int)
+def armor_times(slot: str) -> int:
+    """How many times an armor's value counts when it is worn at ``slot``.
+    Stock handler.c apply_ac; anything else (light, fingers, wield, float)
+    counts none."""
+    return {
+        "body": 3,
+        "head": 2,
+        "legs": 2,
+        "about_body": 2,
+        "feet": 1,
+        "hands": 1,
+        "arms": 1,
+        "off_hand": 1,  # stock WEAR_SHIELD
+        "neck": 1,  # stock WEAR_NECK_1
+        "collar": 1,  # stock WEAR_NECK_2
+        "waist": 1,
+        "left_wrist": 1,
+        "right_wrist": 1,
+        "held": 1,  # stock WEAR_HOLD
+    }.get(slot, 0)
+
+
+@_point(int)
+def carry_count(ch: Living) -> int:
+    """How many things one may carry. Stock handler.c can_carry_n; an
+    immortal's and a pet's limits are the engine's."""
+    from rom24 import merc
+
+    return merc.MAX_WEAR + 2 * ch.stat(merc.STAT_DEX) + ch.level
+
+
+@_point(int)
+def carry_weight(ch: Living) -> int:
+    """How much weight one may carry. Stock handler.c can_carry_w; an
+    immortal's and a pet's limits are the engine's."""
+    from rom24 import const, merc
+
+    return const.str_app[ch.stat(merc.STAT_STR)].carry * 10 + ch.level * 25
+
+
+@_point(int)
+def wield_weight(ch: Living) -> int:
+    """The heaviest weapon a player may wield. Stock act_obj.c wear_obj."""
+    from rom24 import const, merc
+
+    return const.str_app[ch.stat(merc.STAT_STR)].wield * 10
 
 
 # --- questions ----------------------------------------------------------------------
