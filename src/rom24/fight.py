@@ -1201,7 +1201,9 @@ def set_fighting(ch: Living, victim: Living) -> None:
 # Stop fights.
 def is_saved(victim: Living, killer: Living) -> bool:
     """Does something the victim carries, or the mob's own prog (api.on_death),
-    or a pack's rule, stop its death?"""
+    or a pack's rule, stop its death? Its pack's handlers hear it is dying
+    first (hooks.dying)."""
+    hooks.dying(victim, killer)
     for number in victim.inventory[:]:
         if number in instance.items and prog_triggers.fire_object("death", instance.items[number], victim):
             victim.position = POS_STANDING

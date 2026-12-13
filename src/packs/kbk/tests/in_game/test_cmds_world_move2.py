@@ -264,7 +264,7 @@ def test_a_cloaked_one_logs_in_cloaked(players, said, monkeypatch):
         back.captured = []
         monkeypatch.setattr(back, "send", back.captured.append)
         pin_range(monkeypatch, lambda a, b: b)  # no roll: a failed one would not cloak
-        hooks.logged_in(back)
+        hooks.entering(back)  # comm.c 2499-2537: before the room (hooks/creation.py)
         assert "You cloak your presence.\n" in back.captured
         assert back.name == "cloaked figure" and back.true_name == "Movecloakl"
         assert back.max_hit == hit + 51 * 5

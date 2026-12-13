@@ -326,7 +326,7 @@ def test_go_to_the_light(players, said):
     run(ghost, "go to the light now")
     assert ghost.instance_id not in instance.characters and not os.path.exists(folder)
     assert os.path.isfile(os.path.join(settings.PLAYER_DIR, "dead", "Ghosta", "player.json"))
-    assert hooks.name_refused("ghosta") and not hooks.name_refused("Ghostb")
+    assert hooks.name_denied("ghosta") and not hooks.name_denied("Ghostb")
     with open(os.path.join(settings.SYSTEM_DIR, "permanent_deaths.txt")) as fp:
         line = fp.read()
     assert line.startswith("CON-DIE||[50 Human War]||Ghosta") and "||400||" in line
@@ -337,7 +337,7 @@ def test_a_short_life_leaves_its_name_free(players):
     ghost.played = 4 * HOUR
     folder = _saved(ghost)
     run(ghost, "go to the light now")
-    assert not os.path.exists(folder) and not hooks.name_refused("Ghosta")
+    assert not os.path.exists(folder) and not hooks.name_denied("Ghosta")
     assert not os.path.exists(os.path.join(settings.SYSTEM_DIR, "permanent_deaths.txt"))
 
 

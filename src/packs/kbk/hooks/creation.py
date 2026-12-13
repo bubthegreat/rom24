@@ -10,10 +10,14 @@ the newbie temple, with 5000 gold and no gear, as a newbie (first_login).
 At every login KBK sees to its skills and to what one may not bring in
 (logged_in).
 
+The log and the immortals hear KBK's words at a login and a reconnect
+(tell_login, tell_reconnect), with its multi-character check. One's unread
+notes and its cloak come before its room (unread_before_room, entering).
+
 A login is in KBK's log of logins (login_log, a sqlite table in the system
 folder that ``ltrack`` searches), and its site in the player's sitetrack. One
 who was cloaked is cloaked again (comm.c 2499-2537). Left out: the
-multi-character check, the arena and the player database. A new character
+arena and the player database. A new character
 is a short ghost for 24 ticks (KBK's char_data ghost, Player.ghost_timer).
 """
 
@@ -33,6 +37,7 @@ from rom24 import (
     instance,
     merc,
     nanny,
+    state_checks,
 )
 
 if TYPE_CHECKING:
@@ -250,9 +255,9 @@ def get_new_class(self: TelnetClient) -> None:
         if guild.weapon == vnum and skill in const.skill_table:
             ch.learned[skill] = 40
     ch.comm |= api.CommFlag.SHOW_AFFECTS
-    log_buf = "%s@%s new player." % (ch.name, self.host)
-    logger.info(log_buf)
     tables = _tables()
+    log_buf = "%s@%s new player.%s" % (ch.name, self.host, tables.multi_char(self))
+    logger.info(log_buf)
     tables.login_log(ch, self, tables.LTYPE_NEW)
     _held(ch).new_here = True
     handler_game.wiznet("Newbie alert!  $N sighted.", ch, None, api.WizFlag.NEWBIES, 0, 0)
@@ -406,6 +411,45 @@ def default_choice(self: TelnetClient) -> None:
 # --- the login ------------------------------------------------------------------------------------
 
 
+@api.hook(api.hooks.tell_login)
+def tell_login(ch: Pc, d: TelnetClient) -> bool:
+    """KBK comm.c 1749-1765: the time, the room one comes back to, and
+    whether another of its site plays (auto_check_multi)."""
+    tables = _tables()
+    room = ch.in_room.vnum if ch.in_room is not None else 0  # the saved room; KBK's has one, at least Limbo
+    log_buf = "(%s) %s@%s has connected. Room: %d %s" % (
+        tables.timestamp(), ch.true_name, d.host, room, tables.multi_char(d),
+    )
+    logger.info(log_buf)
+    handler_game.wiznet(log_buf, None, None, api.WizFlag.SITES, 0, ch.trust)
+    return True
+
+
+@api.hook(api.hooks.tell_reconnect)
+def tell_reconnect(ch: Pc, d: TelnetClient) -> bool:
+    """KBK comm.c check_reconnect 2779-2786: the log, the immortals of its
+    trust, and four rounds of wait. (KBK then frees its static log_buf,
+    which C may not do: left out.)"""
+    tables = _tables()
+    logger.info("(%s) %s@%s reconnected.", tables.timestamp(), ch.name, d.host)
+    handler_game.wiznet("(%s) $N recovers from link death." % tables.timestamp(), ch, None, api.WizFlag.LINKS, 0, ch.trust)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
+    return True
+
+
+@api.hook(api.hooks.unread_before_room)
+def unread_before_room(ch: Pc) -> bool:
+    """KBK comm.c 2466: do_unread comes before one is put in a room."""
+    return True
+
+
+@api.hook(api.hooks.entering)
+def entering(ch: Pc) -> None:
+    """KBK comm.c 2470-2537, after do_unread and before the room: one who was
+    cloaked is cloaked again."""
+    _cloak_again(ch)
+
+
 @api.hook(api.hooks.welcome)
 def welcome(ch: Pc) -> str:
     """KBK comm.c 2425."""
@@ -462,7 +506,6 @@ def logged_in(ch: Pc) -> None:
     _logged(ch)
     ch.comm |= api.CommFlag.TELNET_GA
     _own_rot(ch)
-    _cloak_again(ch)
     ch.group_add("class basics", False)
     if cast("const.Guild", ch.guild).name != "warrior":
         for skill in ("staves", "wands"):

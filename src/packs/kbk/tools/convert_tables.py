@@ -41,7 +41,6 @@ if __name__ == "__main__":
 from convert_areas import _flags  # noqa: E402 the same mapping of KBK's flag bits as the areas
 
 from rom24 import flags as F  # noqa: E402, N812
-from rom24 import merc  # noqa: E402
 
 # --- C -----------------------------------------------------------------------------
 
@@ -323,13 +322,14 @@ _CLASS_KINDS = "CASTER COMMUNER SING FIGHTER"
 _SKILL_KINDS = "NONE SPELL COMMUNE POWER BOTH"
 # The engine's class needs a prime attribute; KBK has none. KBK's one use of a
 # class's own attribute is a human's limit in it (handler.c get_curr_stat
-# 1011-1019): it is taken from there. Bard and healer, which it leaves out,
-# get the attribute of their kind (ctype): a singer's is dexterity.
+# 1011-1019, get_max_train 1045-1055): it is taken from there. Bard and
+# healer, which it leaves out, get none (-1, no attribute): a human of those
+# classes stays at 20 in all.
+_NO_PRIME = -1
 _PRIME = {
     "warrior": 0, "paladin": 0, "anti-paladin": 0, "ranger": 0, "thief": 3, "druid": 3, "assassin": 3, "zealot": 2,
     "channeler": 1, "necromancer": 1, "elementalist": 1,
 }
-_KIND_PRIME = {"caster": merc.STAT_INT, "communer": merc.STAT_WIS, "sing": merc.STAT_DEX, "fighter": merc.STAT_STR}
 _RACE_FLAGS: list[tuple[str, type[F.ActFlag] | type[F.AffectFlag] | type[F.OffFlag] | type[F.ImmFlag] | type[F.FormFlag] | type[F.PartFlag]]] = [
     ("act", F.ActFlag), ("aff", F.AffectFlag), ("off", F.OffFlag), ("imm", F.ImmFlag), ("res", F.ImmFlag),
     ("vuln", F.ImmFlag), ("form", F.FormFlag), ("parts", F.PartFlag),
@@ -416,7 +416,7 @@ def guilds(kbk: Kbk, skills_of_code: dict[str, list[list[int]]]) -> dict[str, Ro
         table[name] = {
             "name": name,
             "who_name": _str(who),
-            "attr_prime": _PRIME.get(name, _KIND_PRIME[kind]),
+            "attr_prime": _PRIME.get(name, _NO_PRIME),
             "weapon": _int(weapon),
             "guild_rooms": [_int(room) for room in _list(rooms) if room],
             "skill_adept": _int(adept),

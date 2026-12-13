@@ -85,9 +85,8 @@ def equip_char(ch: Living, obj: Items, slot: str) -> None:
     against one's alignment (KBK's IS_GOOD, IS_EVIL: past 0) or restricted
     from one (is_restricted) zaps, and one blessed by another's unholy bless
     sears: either falls to the floor. Else it is worn (the engine's
-    raw_equip: its armor, the set's count, its affects, its wear prog).
-    Left out: KBK's lines "You are now affected by ..." for the flags of its
-    affects."""
+    raw_equip: its armor, the set's count, its affects and their lines
+    (equip_lines), its wear prog)."""
     if ch.get_eq(slot) is not None:
         logger.error("BUG: Equip_char: already equipped (%s).", slot)
         return
@@ -115,6 +114,118 @@ def equip_char(ch: Living, obj: Items, slot: str) -> None:
         _drop(ch, obj)
         return
     ch.raw_equip(obj, slot)
+
+
+# KBK handler.c affect_bit_name 3228-3290 and imm_bit_name 3562-3610: the
+# names, in KBK's order. KBK's bits are the engine's (flags/flags.py).
+_AFFECT_NAMES = (
+    (1 << 0, "blind"), (1 << 1, "invisible"), (1 << 2, "detect_evil"), (1 << 6, "detect_good"),
+    (1 << 3, "detect_invis"), (1 << 4, "detect_magic"), (1 << 5, "detect_hidden"), (1 << 7, "sanctuary"),
+    (1 << 8, "faerie_fire"), (1 << 9, "infrared"), (1 << 10, "curse"), (1 << 12, "poison"),
+    (1 << 13, "prot_evil"), (1 << 14, "prot_good"), (1 << 17, "sleep"), (1 << 15, "sneak"), (1 << 16, "hide"),
+    (1 << 18, "charm"), (1 << 19, "flying"), (1 << 20, "pass_door"), (1 << 26, "berserk"), (1 << 22, "calm"),
+    (1 << 21, "haste"), (1 << 29, "slow"), (1 << 23, "plague"), (1 << 25, "dark_vision"), (1 << 30, "camouflage"),
+)
+_IMM_NAMES = (
+    (1 << 0, "summon"), (1 << 1, "charm"), (1 << 2, "magic"), (1 << 3, "weapon"), (1 << 4, "blunt"),
+    (1 << 5, "piercing"), (1 << 6, "slashing"), (1 << 7, "fire"), (1 << 8, "cold"), (1 << 9, "lightning"),
+    (1 << 10, "acid"), (1 << 11, "poison"), (1 << 12, "negative"), (1 << 13, "holy"), (1 << 14, "energy"),
+    (1 << 15, "mental"), (1 << 16, "disease"), (1 << 17, "drowning"), (1 << 18, "light"), (1 << 25, "iron"),
+    (1 << 23, "wood"), (1 << 24, "silver"),
+)
+# KBK handler.c equip_char 2226-2239 and unequip_char 2338-2351: by where.
+_ON = {
+    merc.TO_AFFECTS: "You are now affected by %s.\n",
+    merc.TO_IMMUNE: "Your body builds an immunity to %s.\n",
+    merc.TO_RESIST: "Your body feels resistant to %s.\n",
+    merc.TO_VULN: "Your body feels vulnerable to %s.\n",
+}
+_OFF = {
+    merc.TO_AFFECTS: "You are no longer affected by %s.\n",
+    merc.TO_IMMUNE: "Your immunity to %s seems to fade away.\n",
+    merc.TO_RESIST: "You feel less resistant to %s.\n",
+    merc.TO_VULN: "Your body is no longer so vulnerable to %s.\n",
+}
+
+
+def _names(table: tuple[tuple[int, str], ...], vector: int) -> str:
+    return " ".join(name for bit, name in table if vector & bit) or "none"
+
+
+def affect_bit_name(vector: int) -> str:
+    """KBK handler.c affect_bit_name 3228-3290."""
+    return _names(_AFFECT_NAMES, vector)
+
+
+def imm_bit_name(vector: int) -> str:
+    """KBK handler.c imm_bit_name 3562-3610."""
+    return _names(_IMM_NAMES, vector)
+
+
+class _Lines:
+    """KBK's ``buf`` of equip_char and unequip_char: an affect of another
+    ``where`` (an object's or a weapon's) writes nothing to it, and the line
+    before is told again. The first time, C's buf holds nothing set (made
+    safe: nothing is told)."""
+
+    def __init__(self, ch: Living, words: dict[int, str]) -> None:
+        self.ch, self.words, self.buf = ch, words, ""
+
+    def tell(self, paf: handler_game.AFFECT_DATA) -> None:
+        if paf.where in self.words:
+            name = affect_bit_name if paf.where == merc.TO_AFFECTS else imm_bit_name
+            self.buf = self.words[paf.where] % name(paf.bitvector)
+        if self.buf:
+            self.ch.send(self.buf)
+
+
+def equip_lines(ch: Living, obj: Items) -> None:
+    """KBK handler.c equip_char 2219-2272: the flag of each affect the
+    object gives tells the wearer: every one of its index (while it is not
+    enchanted), and of its own those that change a location by something."""
+    from rom24.living import index_affects
+
+    lines = _Lines(ch, _ON)
+    for paf in index_affects(obj):
+        if paf.bitvector:
+            lines.tell(paf)
+    for paf in obj.affected:
+        if paf.location != merc.APPLY_NONE and paf.modifier != 0 and paf.bitvector:
+            lines.tell(paf)
+
+
+def unequip_lines(ch: Living, obj: Items) -> None:
+    """KBK handler.c unequip_char 2320-2391, before the affects go: each
+    flag of the index tells its end. Of the object's own, only one of a
+    spell (APPLY_SPELL_AFFECT) tells, from inside KBK's loop over the
+    wearer's affects: once for each it passes, up to the one it takes off
+    (KBK's bug, kept)."""
+    from rom24.living import index_affects
+
+    lines = _Lines(ch, _OFF)
+    worn = list(ch.affected)  # what the loops of KBK see, as they take affects off
+
+    def matches(lpaf: handler_game.AFFECT_DATA, paf: handler_game.AFFECT_DATA) -> bool:
+        return lpaf.type == paf.type and lpaf.level == paf.level and lpaf.location == merc.APPLY_SPELL_AFFECT
+
+    for paf in index_affects(obj):
+        if paf.location == merc.APPLY_SPELL_AFFECT:
+            found = next((lpaf for lpaf in worn if matches(lpaf, paf)), None)
+            if found is not None:
+                worn.remove(found)
+        if paf.bitvector:
+            lines.tell(paf)
+    for paf in obj.affected:
+        if paf.location != merc.APPLY_SPELL_AFFECT:
+            continue
+        for lpaf in worn[:]:
+            found = matches(lpaf, paf)
+            if found:
+                worn.remove(lpaf)
+            if paf.modifier != 0 and paf.bitvector:
+                lines.tell(paf)
+            if found:
+                break
 
 
 def _drop(ch: Living, obj: Items) -> None:

@@ -43,7 +43,6 @@ logger = logging.getLogger(__name__)
 # KBK merc.h; the same names and bits as flags/cmds_info_flags.py.
 EVALUATION = api.flag(api.PlrFlag, "evaluation", 1 << 9)
 NO_TRANSFER = api.flag(api.PlrFlag, "no_transfer", 1 << 19)
-HEROIMM = api.flag(api.PlrFlag, "heroimm", 1 << 12)
 
 MOB_VNUM_SHADOW, MOB_VNUM_DECOY = 2914, 2916  # KBK merc.h 849, 851
 QUIT_TAKES = 1231  # KBK act_comm.c 1876: this object never leaves with a player
@@ -326,40 +325,19 @@ def _visible(ch: Living) -> None:
 # --- notes ---------------------------------------------------------------------------------
 
 
-def _note_is_to(ch: Living, note: notes.Note) -> bool:
-    """KBK note.c is_note_to 128-149: by is_name, with heroimm and no clan
-    (the cabal's name is left out: no cabals here yet)."""
-    return (
-        ch.name.lower() == note.sender.lower()
-        or game_utils.is_name("all", note.to_list)
-        or (state_checks.IS_IMMORTAL(ch) and game_utils.is_name("immortal", note.to_list))
-        or (bool(ch.act & HEROIMM) and game_utils.is_name("heroimm", note.to_list))
-        or game_utils.is_name(ch.name, note.to_list)
-    )
-
-
-def _unread(ch: Living, kind: str) -> int:
-    """KBK note.c count_spool and hide_note 48-67, 171-209."""
-    last = cast("int", getattr(ch, notes._LAST_READ_ATTR[kind]))
-    return sum(
-        1
-        for note in notes.boards[kind]
-        if note.date_stamp > last and ch.name.lower() != note.sender.lower() and _note_is_to(ch, note)
-    )
-
-
 @api.command("unread", pos=merc.POS_SLEEPING, override=True)
 def do_unread(ctx: api.CommandCtx) -> None:
-    """KBK note.c 69-94: notes, then changes."""
+    """KBK note.c 69-94: notes, then changes (lib/notes_helpers.py count_spool)."""
     ch = ctx.ch
     if ch.is_npc():
         return
+    helpers = api.pack_module("kbk/lib/notes_helpers.py")
     found = False
-    count = _unread(ch, notes.NOTE_NOTE)
+    count = helpers.count_spool(ch, notes.NOTE_NOTE)
     if count > 0:
         found = True
         ch.send("\nYou have %d new note%s waiting.\n" % (count, "s" if count > 1 else ""))
-    count = _unread(ch, notes.NOTE_CHANGES)
+    count = helpers.count_spool(ch, notes.NOTE_CHANGES)
     if count > 0:
         found = True
         ch.send("\nThere %s %d change%s waiting to be read.\n" % ("are" if count > 1 else "is", count, "s" if count > 1 else ""))

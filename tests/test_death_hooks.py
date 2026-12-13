@@ -64,3 +64,20 @@ def test_a_pack_keeps_an_affect_and_hears_of_the_death(pack, dying):
     assert [paf.type for paf in ch.affected] == ["bless"]
     assert told == [(ch, mob, True)]
     assert corpse_in_room(room) is not None
+
+
+def test_a_pack_hears_one_is_dying_before_its_death_may_be_stopped(pack, dying):
+    """hooks.dying comes first in fight.is_saved, before death_stopped."""
+    ch, mob = dying
+    told = pack(
+        "@api.hook(api.hooks.dying)\n"
+        "def dying(victim, killer):\n"
+        "    told.append(('dying', victim, killer))\n"
+        "@api.hook(api.hooks.death_stopped)\n"
+        "def stopped(victim, killer):\n"
+        "    told.append(('stopped', victim, killer))\n"
+        "    return True\n"
+    )
+    fight.damage(mob, ch, 30000, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
+    assert told == [("dying", ch, mob), ("stopped", ch, mob)]
+    assert ch.instance_id in instance.characters and corpse_in_room(ch.in_room) is None

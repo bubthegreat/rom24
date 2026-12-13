@@ -5,8 +5,8 @@ quest_reward_* function.
 
 KBK's colour codes are left out, as the converter does. KBK's equip_char
 and unequip_char count the pieces of each set that one wears, and its
-check_set_item_* give and take the set's bonuses (here on the engine's
-put_on and taken_off). Quests are not a cabal: a ghost may redeem its
+check_set_item_* give and take the set's bonuses (check_set_item, which
+hooks/remainder_handler.py calls on the engine's put_on and taken_off). Quests are not a cabal: a ghost may redeem its
 credits.
 """
 
@@ -639,15 +639,3 @@ def check_set_item(ch: Living, obj: Items, increase: bool) -> None:
     worn[number] += 1 if increase else -1
     _held(ch).set_items_worn = worn
     _set_steps(ch, (_SET_ON if increase else _SET_OFF)[number].get(worn[number], ()))
-
-
-@api.hook(api.hooks.put_on)
-def set_piece_on(ch: Living, obj: Items, slot: str) -> None:
-    """KBK handler.c equip_char 2210-2218."""
-    check_set_item(ch, obj, True)
-
-
-@api.hook(api.hooks.taken_off)
-def set_piece_off(ch: Living, obj: Items, slot: str) -> None:
-    """KBK handler.c unequip_char 2310-2318."""
-    check_set_item(ch, obj, False)

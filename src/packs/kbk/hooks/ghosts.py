@@ -331,10 +331,11 @@ def do_delete(ctx: api.CommandCtx) -> None:
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
 
 
-@api.hook(api.hooks.name_refused)
+@api.hook(api.hooks.name_denied)
 def name_of_the_dead(name: str) -> Literal[True] | None:
-    """None, not False, for a free name: the first answer that is not None
-    counts, and hooks/sys_world.py refuses names too."""
+    """KBK comm.c 1633-1640: a name whose file is among the dead is denied
+    access. None, not False, for a free name: the first answer that is not
+    None counts."""
     return True if os.path.isdir(os.path.join(settings.PLAYER_DIR, "dead", name.capitalize())) else None
 
 

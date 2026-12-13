@@ -49,12 +49,14 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 | --- | --- |
 | `areas/` | All of KBK's areas (87), with its helps and socials. Made by the converter: do not edit by hand while KBK's `.are` file is the source. |
 | `lib/` | The pack's shared code (below): `state.py` (KBK's state of a character and an affect, KBK's lookups) and `fight.py` (KBK's damage and blows). |
-| `flags/`, `sections/` | The flags only KBK has, and what KBK keeps on a thing that stock does not (`thing.packs["kbk"]`): every field of KBK's `char_data` and `pc_data` that stock lacks, and of its `affect_data` (aftype, name, owner, message). |
+| `flags/`, `sections/` | The flags only KBK has, and what KBK keeps on a thing that stock does not (`thing.packs["kbk"]`): every field of KBK's `char_data` and `pc_data` that stock lacks, and of its `affect_data` (aftype, name, owner, message). A flag or a field that KBK's own code never reads is only kept and shown: the flags attack_evil, attack_good (a mob's) and current (an exit's), and the fields style, styles and forms. |
+| `commands/notes.py`, `lib/notes_helpers.py`, `hooks/notes.py` | KBK's note, idea, news and changes (note.c parse_note), with its rules of who reads what, `unread`'s count, and its 30-day prune at boot. Notes stay on the engine's boards; what KBK's sqlite does to a note is copied (a quote doubled; a note with a double quote, or a second one of the same key, is lost). |
+| `commands/stock_rows.py` | Core's commands that KBK has as stock does, under KBK's rows of interp.c where those differ (clone, disconnect, newlock, switch, wizlock). Each command, spell and special that PORT_STATUS.md calls "stock" was checked against KBK's C: it does what KBK's does, but for KBK's colour codes, which the port leaves out. |
 | `race_table.json`, `guild_table.json`, `skill_table.json`, `skill_order.json`, `group_table.json`, `kbk_skills.json` | All of KBK's races (50 with "null"; 23 a player may have), classes (13, with titles and poses), skills (637) and groups (35). Made by `tools/convert_tables.py` from KBK's C: do not edit by hand. A stock spell that KBK has keeps core's code; its levels for each class are in the class's row (`skills`). A spell of KBK with no code here loads with the function "NULL": it is not cast, and the load report names it (`hooks/skills_named.py`). |
 | `races/races.py` | What a KBK race and class hold that stock's do not (alignment, xpadd, the classes a race may take, ctype); the stat limits; the lich. In creation a race offers only its classes, and the alignment follows KBK (comm.c). |
 | `hooks/combat.py` | All damage is KBK's `damage_newer`, every round KBK's `multi_hit` or `mob_hit` (the engine's decisions `deal_damage` and `round_of_blows`); KBK's affect locations 27-31 (of a spell, or of a worn thing: the converter keeps them among an object's affects); regeneration at each round. |
 | `hooks/info.py` | KBK's `score` and `affects`. |
-| `hooks/creation.py`, `lib/creation_helpers.py` | KBK's creation and login (comm.c nanny): its rules for a name (3 to 12 letters, made small after the first, the "Double newbie alert") and a password (4 letters), then the race, sex, class, stats (the race's most), alignment, ethos, cabal and hometown; no customization and no weapon to pick. A new character is a newbie at level 51 in the newbie temple (3058), with 5000 gold and no gear. Each login gives the class's basics and the race's skills, takes cabal items (and limited ones under level 10), cloaks one who was cloaked, and the cabal's guardian greets one of its own. KBK's log of logins (`traffic.sqlite3` in the system folder, which `ltrack` searches) has each new character, login and quit; a player's last five sites are its `sitetrack`. On the engine's decisions `legal_name`, `password_too_short`, `creation_begins`, `welcome` and `first_login`, and the events `wrong_password`, `logged_in` and `logged_out`. |
+| `hooks/creation.py`, `lib/creation_helpers.py` | KBK's creation and login (comm.c nanny): its rules for a name (3 to 12 letters, made small after the first, the "Double newbie alert") and a password (4 letters), then the race, sex, class, stats (the race's most), alignment, ethos, cabal and hometown; no customization and no weapon to pick. A new character is a newbie at level 51 in the newbie temple (3058), with 5000 gold and no gear. Each login gives the class's basics and the race's skills, takes cabal items (and limited ones under level 10), cloaks one who was cloaked, and the cabal's guardian greets one of its own. KBK's log of logins (`traffic.sqlite3` in the system folder, which `ltrack` searches) has each new character, login and quit; a player's last five sites are its `sitetrack`. On the engine's decisions `legal_name`, `password_too_short`, `creation_begins`, `welcome` and `first_login`, and the events `wrong_password`, `logged_in` and `logged_out`. The log and the immortals hear KBK's words at a login and a reconnect, with its multi-character check (`tell_login`, `tell_reconnect`); one's unread notes and its cloak come before its room (`unread_before_room`, `entering`); a dead one's name is denied access (`name_denied`, `hooks/ghosts.py`). |
 | `commands/` | KBK's commands: `cmds_info_*` (look, who, talk, settings, bank, healer...) and `cmds_world_*` (objects, movement, skills lists...). |
 | `spells/` | Animate dead, vampiric touch, evil eye and power word kill. |
 | `commands/skills_fight_*.py`, `hooks/skills_fight_death.py` | KBK's fight skills of fight.c and morefight.c (bash, trip, kick, berserk, rescue, disarm, flee, backstab, lunge, cleave, blitz, swordplay, ...), and KBK's death (raw_kill_new) on the engine's: what may stop it, the followers that go with the dead, the return at recall, quest credits. Their small shared parts are `lib/skills_fight_helpers.py`. |
@@ -67,7 +69,7 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 | `hooks/limits.py` | Ghostly things, and how many of a limited thing there may be. |
 | `hooks/sys_world.py`, `lib/sys_world.py` | KBK's rules of the world under the engine's: its move_char (the newbie's bar, hurricanes, snares, alarms, the boneyard, the hydra, the piranhas, the murderers, and the tracks a player leaves, which a hunting mob follows: lib/sys_update.py track_char), its group (a charmie of a follower), a charmie that fades with its master, no level gate on wearing, mobs that may tell, the looking glass, the areas for exploration that wait for their players, and its reserved names. `delete` is KBK's (hooks/ghosts.py). |
 | `areas/obsidian/progs.py` | The holy sword Infinity. |
-| `flags/progs2_wear_slots.py`, `lib/remainder_helpers.py` | KBK's places of the second weapon (`dual_wield`), a brand and what is strapped on; KBK's `wear_obj`, `wield_obj`, `dual_obj` and `equip_char` (act_obj.c, handler.c): the hands share the second hand with the second weapon, whose affects count while it is worn. A mob's reset may put a thing at a pack's place (the converter names it). |
+| `flags/progs2_wear_slots.py`, `lib/remainder_helpers.py` | KBK's places of the second weapon (`dual_wield`), a brand and what is strapped on; KBK's `wear_obj`, `wield_obj`, `dual_obj` and `equip_char` (act_obj.c, handler.c): the hands share the second hand with the second weapon, whose affects count while it is worn. A mob's reset may put a thing at a pack's place (the converter names it), and puts it on by KBK's equip_char (the engine's `equip_char`). The flags of a worn thing's affects tell the wearer, with KBK's names (`equip_lines`, `unequip_lines` on the engine's `put_on` and `taken_off`). |
 | `lib/state.py` (`cloak`, `do_cloak`, `own_name_back`), `commands/cmds_world_skills.py` (`disguise`) | KBK's cloak form and disguise show another name; one's own (the engine's `true_name`, KBK's `original_name`) names the file. The end of either gives it back. |
 | `hooks/sys_handler.py` (`command_refusal`) | What an affect keeps one from typing (interp.c): timestop, the power word's stun, hold person, resurrect, a snare, and forget three times in four. |
 | `lib/cabals_helpers.py`, `*/cabals*.py` | KBK's cabals: the tables (tables.c), the one lookup of a cabal (`of`), a cabal's lost power (`cabal_down`), `induct`, the cabal channel `cb`, the powers and spells of morecabal.c, the bounties (bounty.c) and the quest store (queststore.c) with its sets' bonuses (on the engine's `put_on` and `taken_off`). Where the cabal items are is saved (`citems.txt` in the system folder) and the boot puts them back. A ghost leaves its cabal and has no part in one (`hooks/cabals.py`). |
@@ -124,7 +126,7 @@ The defenses that KBK's skills give are KBK's: `fight.check_parry`,
 `check_dodge`, `check_shield_block`, `check_spin`, `check_distance`,
 `check_ironhands`, `check_unarmed_defense`, `check_shield_magnetism`,
 `check_questdodge` (the skill "agility"), `check_restrike` and
-`check_ward_diminution`; `check_absorb` waits for its spell. A kill outright is
+`check_ward_diminution` and `check_absorb`. A kill outright is
 the pack's `raw_kill(ch, victim)` (lib/fight.py), in KBK's order: who kills,
 then who dies. It calls the engine's `rom24.fight.raw_kill(victim, *,
 cry=True, killer=None)`, which takes only the victim by position; `cry` and
@@ -165,27 +167,3 @@ checked against KBK's C compiled with gcc: 1,185,859 sums, no difference.
 
 Write KBK's file and line in the docstring, and compare with KBK's own C where
 a sum is involved.
-
-## What KBK does that this does not yet do
-
-- Some fields of `sections/sections.py` are kept and wait for the code that
-  uses them: styles and forms. A mob's extra attacks, regeneration and share
-  of damage work.
-- KBK's skills and spells are all here (PORT_STATUS.md); check each one that
-  is "stock" against KBK's own.
-- Creation (`hooks/creation.py`): KBK's own words to the immortals at a login
-  and a reconnect (and its multi-character check) are not here; the engine's
-  stay. Unread notes are told at the end of a login, after the room (KBK:
-  before it); a cloaked one is told "You cloak your presence." after the
-  room too. A dead character's name is refused as illegal
-  (`hooks/ghosts.py`); KBK says "You are denied access." and closes. The
-  converter takes a class's attribute from KBK's human limits (bard and
-  healer from their kind). In KBK nobody loses experience by fleeing.
-- KBK's equip_char tells "You are now affected by ..." for the flags of a
-  worn thing's affects: not here. A mob's reset puts a thing on by the
-  engine's rule, whose zap reads stock's alignments (350 and up is good);
-  the pack's `wear`, `wield` and `dual` zap by KBK's (past 0).
-- A death throws a cloak aside in the death's first event (character_died),
-  after the engine has asked whether it is stopped (KBK: before the
-  practice dummy rises). It changes only what an immortal or the arena shows.
-- A flag that only KBK has is stored and shown, and has no effect of its own.

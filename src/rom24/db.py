@@ -515,13 +515,14 @@ def g_e_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[b
         # Stock equip_char(mob, obj, pReset->arg3): the reset's wear
         # location, with no wear-flag check, never over a worn item, and
         # none of wear_obj's checks (a mob may wield a two-hander and wear
-        # a shield). Its only refusal is the anti-alignment zap.
+        # a shield). Its only refusal is the anti-alignment zap
+        # (hooks.equip_char: a pack may have its own rule).
         slot = pReset.slot or merc.wear_num_to_str.get(pReset.arg3)  # a pack's place by name
         if slot not in npc.equipped or npc.equipped[slot]:
             # Stock logs a bug() here. It stays a warning in the port.
             logger.warning("Equip_char: already equipped (%d).", pReset.arg3)
-        elif not npc.zapped_by(item):
-            npc.raw_equip(item, slot)
+        else:
+            hooks.equip_char(npc, item, slot)
     item = None
     last = True
     return last, level, npc

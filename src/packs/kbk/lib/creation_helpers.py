@@ -312,3 +312,19 @@ def update_sitetrack(ch: Living, site: str) -> None:
     else:
         sites = [*sites[1:], site]
     held.sitetrack = " ".join(sites + [""] * (5 - len(sites)))
+
+
+def timestamp() -> str:
+    """KBK act_wiz.c timestamp 8118-8123: strftime's "%l:%M%P" of the
+    game's time, as " 3:05pm"."""
+    now = time.localtime(merc.current_time)
+    return "%2d:%02d%s" % (now.tm_hour % 12 or 12, now.tm_min, "am" if now.tm_hour < 12 else "pm")
+
+
+def multi_char(d: Any) -> str:  # noqa: ANN401 the connection (TelnetClient)
+    """KBK extra.c auto_check_multi 491-503, as comm.c 1755 and 2088 show
+    it: another connection of the same site that has a character."""
+    for other in merc.descriptor_list:
+        if other is not d and other.character is not None and other.host.lower() == d.host.lower():
+            return " (MULTI-CHAR?)"
+    return ""
