@@ -11,7 +11,8 @@ At every login KBK sees to its skills and to what one may not bring in
 (logged_in).
 
 The log and the immortals hear KBK's words at a login and a reconnect
-(tell_login, tell_reconnect), with its multi-character check. One's unread
+(tell_login, tell_reconnect), with its multi-character check. A lost link
+saves the player and tells only the immortals (tell_link_lost). One's unread
 notes and its cloak come before its room (unread_before_room, entering).
 
 A login is in KBK's log of logins (login_log, a sqlite table in the system
@@ -44,6 +45,7 @@ if TYPE_CHECKING:
     import types
 
     from rom24.handler_pc import Pc
+    from rom24.living import Living
     from rom24.miniboa.telnet import TelnetClient
 
 logger = logging.getLogger(__name__)
@@ -434,6 +436,28 @@ def tell_reconnect(ch: Pc, d: TelnetClient) -> bool:
     logger.info("(%s) %s@%s reconnected.", tables.timestamp(), ch.name, d.host)
     handler_game.wiznet("(%s) $N recovers from link death." % tables.timestamp(), ch, None, api.WizFlag.LINKS, 0, ch.trust)
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
+    ch.comm |= api.CommFlag.TELNET_GA  # 2788-2789
+    return True
+
+
+@api.hook(api.hooks.tell_link_lost)
+def tell_link_lost(ch: Living, d: TelnetClient) -> bool:
+    """KBK comm.c close_socket 796-810: no word to the room; the player is
+    saved, and the immortals of its trust are told when it last fought
+    another player (fight.c violence_update 249, extra.c
+    update_pc_last_fight). KBK runs these while ch->desc is still the
+    connection: its get_trust looks through a switched body to the
+    immortal (d.original), and save_char_obj saves no mob. A player under
+    age death is not saved (save.c save_char_obj 97-98; the line it
+    would tell goes to the closing connection)."""
+    held = api.pack_module("kbk/lib/state.py").char(ch)
+    seconds = int(merc.current_time - held.last_fight_time) if held.last_fight_time else -1
+    text = "(%s) $N has lost $S link: (Last fought %s %d seconds ago)." % (
+        _tables().timestamp(), held.last_fight_name or "nobody", seconds,
+    )
+    if ch.is_pc and not state_checks.is_affected(ch, "age death"):
+        cast("Pc", ch).save()
+    handler_game.wiznet(text, ch, None, api.WizFlag.LINKS, 0, (d.original or ch).trust)
     return True
 
 

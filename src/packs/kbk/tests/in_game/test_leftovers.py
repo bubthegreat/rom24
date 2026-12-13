@@ -1,7 +1,8 @@
 """The last leftovers of the port: KBK's lines for the flags of a worn
 thing (handler.c equip_char, unequip_char), a reset's zap by KBK's rule,
-KBK's words to the immortals at a login and a reconnect, and the order of a
-login (comm.c nanny)."""
+KBK's words to the immortals at a login, a reconnect and a lost link, the
+count of a limited thing across a reconnect and a wrong password, and the
+order of a login (comm.c nanny, close_socket, check_reconnect)."""
 
 import re
 
@@ -220,6 +221,171 @@ def test_a_reconnect_tells_the_immortals_kbks_words(made, new_player, heard):
     assert re.fullmatch(TIME + r" \$N recovers from link death\.", text), text
     assert (who, skip, level) == (ch, 0, ch.trust)
     assert ch.wait == merc.PULSE_VIOLENCE * 4
+
+
+@pytest.fixture
+def acted(monkeypatch):
+    """The text of each act."""
+    told = []
+    real = handler_game.act
+
+    def spy(text, *rest, **more):
+        told.append(text)
+        return real(text, *rest, **more)
+
+    monkeypatch.setattr(handler_game, "act", spy)
+    return told
+
+
+def _links(heard):
+    return [line for line in heard if line[2] == api.WizFlag.LINKS]
+
+
+def test_a_lost_link_tells_only_the_immortals(made, heard, acted):
+    """KBK comm.c close_socket 796-810: "(time) $N has lost $S link: (Last
+    fought nobody -1 seconds ago)." for those of its trust; its room is told
+    nothing (stock's "$n has lost $s link." is gone)."""
+    d, _type = made("Kbklinkgone")
+    ch = d.character
+    heard.clear()
+    acted.clear()
+    comm.close_socket(d)
+    assert ch.desc is None and ch.instance_id in instance.characters
+    assert not [text for text in acted if "link" in text]
+    links = _links(heard)
+    assert len(links) == 1
+    text, who, _flag, skip, level = links[0]
+    assert re.fullmatch(TIME + r" \$N has lost \$S link: \(Last fought nobody -1 seconds ago\)\.", text), text
+    assert (who, skip, level) == (ch, 0, ch.trust)
+
+
+def test_a_lost_link_names_the_last_fight(made, heard, monkeypatch):
+    """KBK fight.c violence_update 249 (extra.c update_pc_last_fight): two
+    players who fight remember each other; close_socket 803-806 tells the
+    name and the seconds since."""
+    d, _type = made("Kbklinkfoe")
+    foe_d, _type = made("Kbkthefoe")
+    ch, foe = d.character, foe_d.character
+    monkeypatch.setattr(merc, "current_time", 1_700_000_000)
+    ch.fighting = foe
+    try:
+        api.pack_module("kbk/lib/sys_fight.py").last_fought(ch)
+    finally:
+        ch.fighting = None
+    assert foe.packs["kbk"].last_fight_name == "Kbklinkfoe"
+    merc.current_time += 30
+    heard.clear()
+    comm.close_socket(d)
+    text = _links(heard)[0][0]
+    assert text.endswith(" $N has lost $S link: (Last fought Kbkthefoe 30 seconds ago)."), text
+
+
+def test_a_lost_link_saves(made):
+    """KBK comm.c close_socket 807: save_char_obj."""
+    import json
+    import os
+
+    d, _type = made("Kbklinksave")
+    ch = d.character
+    ch.save()
+    ch.gold = 4242
+    comm.close_socket(d)
+    with open(os.path.join(handler_pc.pfile_dir("Kbklinksave"), "player.json"), encoding="utf-8") as fp:
+        assert json.load(fp)["gold"] == 4242
+
+
+def test_a_lost_link_saves_no_one_under_age_death(made, heard, monkeypatch):
+    """KBK save.c save_char_obj 97-98: one under age death is not saved; the
+    immortals are still told."""
+    d, _type = made("Kbklinkaged")
+    ch = d.character
+    ch.affected.append(_paf(merc.TO_AFFECTS, 0))
+    ch.affected[-1].type = "age death"
+    saved = []
+    monkeypatch.setattr(handler_pc.Pc, "save", lambda self, *a, **k: saved.append(self))
+    heard.clear()
+    comm.close_socket(d)
+    assert saved == [] and len(_links(heard)) == 1
+    ch.affected.pop()
+
+
+def test_no_lost_link_words_nor_save_while_the_game_goes_down(made, heard, monkeypatch):
+    """KBK comm.c close_socket 801: not while merc_down."""
+    d, _type = made("Kbklinkdown")
+    saved = []
+    monkeypatch.setattr(handler_pc.Pc, "save", lambda self, *a, **k: saved.append(self))
+    monkeypatch.setattr(comm, "done", True)
+    heard.clear()
+    comm.close_socket(d)
+    assert _links(heard) == [] and saved == []
+
+
+def _copies():
+    return api.pack_module("kbk/hooks/limits.py").real_copies
+
+
+@pytest.fixture
+def limited(monkeypatch):
+    """The sword, limited to 5 for one test: how many there are."""
+    monkeypatch.setattr(instance.item_templates[SWORD].packs["kbk"], "limit", 5)
+    return lambda: _copies()(SWORD)
+
+
+def test_a_reconnect_keeps_the_count_of_a_limited_thing(made, new_player, limited):
+    """KBK comm.c check_reconnect 2775-2777 adds one to limcount for each
+    thing carried, as free_char took one off for each of the copy it loaded.
+    The port loads no copy at a reconnect (nanny reads the file only after
+    the password, and only when no one link-dead has the name) and counts
+    the things themselves (hooks/limits.py real_copies): the count stays."""
+    d, _type = made("Kbklimrelink")
+    ch = d.character
+    start = limited()
+    spawn_item(SWORD, ch)
+    ch.save()
+    assert limited() == start + 1
+    comm.close_socket(d)
+    assert limited() == start + 1
+    d, _type, told = _login(new_player, "Kbklimrelink")
+    assert d.character is ch and "Reconnecting." in told
+    assert limited() == start + 1
+
+
+def test_a_wrong_password_keeps_the_count_of_a_limited_thing(made, new_player, limited):
+    """KBK comm.c 1727-1732 adds one to limcount for each thing the loaded
+    character carries, as close_socket frees it. The port loads nothing
+    before the password: the count stays, for one link-dead and for one
+    away."""
+    d, _type = made("Kbklimwrong")
+    ch = d.character
+    start = limited()
+    spawn_item(SWORD, ch)
+    comm.close_socket(d)
+    assert limited() == start + 1
+    other, type_in = new_player()
+    type_in("Kbklimwrong")
+    assert "Wrong password." in type_in("not it")
+    assert other not in merc.descriptor_list and ch.desc is None
+    assert limited() == start + 1
+    from rom24 import hooks
+
+    hooks.logged_out(ch)
+    ch.save()
+    ch.extract(True)
+    assert limited() == start + 1
+    other, type_in = new_player()
+    type_in("Kbklimwrong")
+    assert "Wrong password." in type_in("not it")
+    assert limited() == start + 1
+
+
+def test_a_reconnect_turns_the_telnet_go_ahead_on(made, new_player):
+    """KBK comm.c check_reconnect 2788-2789: SET_BIT(ch->comm, COMM_TELNET_GA)."""
+    d, _type = made("Kbklinkga")
+    ch = d.character
+    ch.comm &= ~api.CommFlag.TELNET_GA
+    comm.close_socket(d)
+    d, _type, _told = _login(new_player, "Kbklinkga")
+    assert d.character is ch and ch.comm & api.CommFlag.TELNET_GA
 
 
 def test_a_login_is_told_its_notes_and_its_cloak_before_the_room(made, new_player, monkeypatch):
