@@ -171,6 +171,7 @@ def test_scan_shows_each_room_and_who_is_there(players):
 
 def test_where_marks_who_may_be_fought(players, monkeypatch):
     ch, other = players("Wherer"), players("Wheree")
+    kbk(ch).newbie = kbk(other).newbie = False  # a new character is one (sections.py)
     monkeypatch.setattr(merc, "descriptor_list", [ch.desc, other.desc])
     for d in (ch.desc, other.desc):
         d.is_connected = lambda state: True

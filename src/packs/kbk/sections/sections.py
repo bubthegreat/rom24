@@ -61,7 +61,7 @@ class Player(api.Section):
     killed: list[int] = [0, 0]  # pc_data killed: PK_KILLED, MOB_KILLED
     kills: list[int] = [0, 0, 0, 0]  # pc_data kills: PK_KILLS, PK_GOOD, PK_NEUTRAL, PK_EVIL
     bounty: int = 0  # pc_data bounty: gold on its head
-    newbie: bool = False  # pc_data newbie
+    newbie: bool = True  # pc_data newbie: KBK sets it when a character is made (comm.c 2541); `newbie off` and extra.c 350 clear it
 
     def die_for_good(self, cause: str, played: int) -> None:
         """The next corpse is the last, and a ghost rises from it."""

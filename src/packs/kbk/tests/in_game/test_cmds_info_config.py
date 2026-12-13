@@ -201,7 +201,7 @@ def test_ability(players, said):
 
 def test_who_shows_pk_newbies_and_ghosts(players, said, online):
     ch, other, ghost = players("Whoone", level=20), players("Whotwo", level=20), players("Whoghost", level=20, ghost=True)
-    kbk(other).newbie = True
+    kbk(ch).newbie = kbk(ghost).newbie = False  # a new character is one (sections.py): these are not
     kbk(other).extitle = " the new"
     kbk(ch).bounty = 500
     online(ch, other, ghost)
@@ -220,6 +220,7 @@ def test_who_shows_pk_newbies_and_ghosts(players, said, online):
 
 def test_whois_and_ratings(players, said, online):
     ch, other = players("Whoisone", level=20), players("Whoistwo", level=20)
+    kbk(ch).newbie = kbk(other).newbie = False
     kbk(other).kills[0], kbk(other).quest_credits = 4, 12
     online(ch, other)
     run(ch, "whois")
