@@ -176,22 +176,10 @@ def weapon_class(obj: Items) -> int:
 
 
 def saves_dispel(dis_level: int, spell_level: int, duration: int) -> bool:
-    """KBK magic.c 304-314: a permanent affect always holds (no draw)."""
-    save = 68 + (spell_level - dis_level) * 5
-    if duration == -1:
-        return True
-    save = max(20, min(save, 80))
-    return game_utils.number_percent() < save
+    """KBK magic.c saves_dispel 304-314: lib/sys_handler.py's, the one copy."""
+    return cast("bool", api.pack_module("kbk/lib/sys_handler.py").saves_dispel(dis_level, spell_level, duration))
 
 
 def check_dispel(dis_level: int, victim: Living, sn: str) -> bool:
-    """KBK magic.c 10479-10503: each affect of the kind tries to hold; the
-    first that fails goes, with all of its kind."""
-    for af in victim.affected[:]:
-        if af.type == sn and not saves_dispel(dis_level, af.level, af.duration):
-            victim.affect_strip(sn)
-            msg_off = const.skill_table[sn].msg_off if sn in const.skill_table else ""
-            if msg_off:
-                victim.send(msg_off + "\n")
-            return True
-    return False
+    """KBK magic.c check_dispel 10479-10503: lib/sys_handler.py's, the one copy."""
+    return cast("bool", api.pack_module("kbk/lib/sys_handler.py").check_dispel(dis_level, victim, sn))

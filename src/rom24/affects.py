@@ -46,6 +46,8 @@ class Affects:
         return self.affected_by & aff
 
     def affect_add(self: Living, paf: handler_game.AFFECT_DATA) -> None:
+        if hooks.affect_refused(self, paf):
+            return
         paf_new = handler_game.AFFECT_DATA()
         paf_new.__dict__ = paf.__dict__.copy()
         paf_new.packs = copy.deepcopy(paf.packs)  # its own, as stock's struct copy
@@ -60,7 +62,7 @@ class Affects:
         for paf_old in self.affected:
             if paf_old.type == paf.type:
                 paf.level = game_utils.c_div(paf.level + paf_old.level, 2)
-                paf.duration += paf_old.duration
+                paf.duration = hooks.joined_duration(paf_old, paf)
                 paf.modifier += paf_old.modifier
                 self.affect_remove(paf_old)
                 break

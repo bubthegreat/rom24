@@ -20,6 +20,8 @@ from rom24 import (
 )
 from rom24.flags import ActFlag, AffectFlag, ExtraFlag, ImmFlag, OffFlag, RoomFlag
 
+SPECCED = [1, 2, 3, 4, 5, 6, 8, 10]  # KBK merc.h WEAPON_*: all, staff as spear and whip as flail
+
 # ==================== tracerah ====================
 
 
@@ -35,7 +37,9 @@ def tr_state():
 
 
 def tr_teach(monkeypatch, ch, *names):
-    """``ch`` has learned each skill at 100%, and may use it from level 1."""
+    """``ch`` has learned each skill at 100%, and may use it from level 1,
+    specialized in every weapon (KBK get_skill)."""
+    ch.packs["kbk"].warrior_specs = SPECCED
     for name in names:
         monkeypatch.setitem(ch.guild.skills, name, (1, 1))
         ch.learned[name] = 100

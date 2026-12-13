@@ -99,6 +99,13 @@ def say_spell(ch: Living, spell: const.skill_type) -> None:
 
 
 def saves_spell(level: int, victim: Living, dam_type: int) -> bool:
+    """Whether ``victim`` resists a spell of ``level`` and ``dam_type``. A
+    pack may answer (hooks.saving_throw); stock's is stock_saves_spell."""
+    return hooks.saving_throw(level, victim, dam_type)
+
+
+def stock_saves_spell(level: int, victim: Living, dam_type: int) -> bool:
+    """Stock magic.c saves_spell 216-235."""
     save = 50 + (victim.level - level) * 5 - victim.saving_throw * 2
     if victim.is_affected(AffectFlag.BERSERK):
         save += game_utils.c_div(victim.level, 2)
@@ -124,6 +131,14 @@ def saves_spell(level: int, victim: Living, dam_type: int) -> bool:
 
 
 def saves_dispel(dis_level: int, spell_level: int, duration: int) -> bool:
+    """Whether an affect of ``spell_level`` and ``duration`` holds against a
+    dispel of ``dis_level``. A pack may answer (hooks.dispel_save); stock's
+    is stock_saves_dispel."""
+    return hooks.dispel_save(dis_level, spell_level, duration)
+
+
+def stock_saves_dispel(dis_level: int, spell_level: int, duration: int) -> bool:
+    """Stock magic.c saves_dispel 239-250."""
     if duration == -1:
         spell_level += 5
         # very hard to dispel permanent effects */
@@ -134,6 +149,14 @@ def saves_dispel(dis_level: int, spell_level: int, duration: int) -> bool:
 
 
 def check_dispel(dis_level: int, victim: Living, sn: str) -> bool:
+    """Try to dispel ``victim``'s affects of ``sn`` at ``dis_level``; True
+    when they went. A pack may answer (hooks.dispel); stock's is
+    stock_check_dispel."""
+    return hooks.dispel(dis_level, victim, sn)
+
+
+def stock_check_dispel(dis_level: int, victim: Living, sn: str) -> bool:
+    """Stock magic.c check_dispel 254-280: an affect that holds loses a level."""
     from rom24.const import skill_table
 
     if state_checks.is_affected(victim, sn):
@@ -222,6 +245,8 @@ def obj_cast_spell(sn: str, level: int, ch: Living, victim: Living | None, obj: 
         or sn not in const.skill_table
         or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL
     ):
+        return
+    if hooks.refused(ch, "invoke", ch.in_room):
         return
     skill = const.skill_table[sn]
     from rom24 import magic

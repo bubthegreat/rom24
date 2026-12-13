@@ -1007,9 +1007,15 @@ class Pc(living.Living):
     # shows all groups, or the sub-members of a group */
     # checks for skill improvement */
     def check_improve(self, sn: str | const.skill_type, success: bool, multiplier: int) -> None:
+        """One may learn from a use of ``sn``. A pack may answer
+        (hooks.improve_skill); stock's is stock_check_improve."""
+        hooks.improve_skill(self, sn if isinstance(sn, str) else sn.name, success, multiplier)
+
+    def stock_check_improve(self, sn: str, success: bool, multiplier: int) -> None:
+        """Stock skills.c check_improve 923-980."""
         if self.is_npc():
             return
-        skill = const.skill_table[sn] if isinstance(sn, str) else sn
+        skill = const.skill_table[sn]
         guild = cast("const.Guild", self.guild)  # a Pc has one once creation chose it (nanny CON_GET_NEW_CLASS)
 
         if (

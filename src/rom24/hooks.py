@@ -300,6 +300,77 @@ def immunity(ch: Living, dam_type: int) -> int:
     return ch.stock_check_immune(dam_type)
 
 
+@_point(bool)
+def saving_throw(level: int, victim: Living, dam_type: int) -> bool:
+    """Whether ``victim`` resists a spell, or another magic, of ``level`` and
+    ``dam_type``. Each saving throw asks it (handler_magic.saves_spell).
+    Stock magic.c saves_spell."""
+    from rom24 import handler_magic
+
+    return handler_magic.stock_saves_spell(level, victim, dam_type)
+
+
+@_point(bool)
+def dispel_save(dis_level: int, spell_level: int, duration: int) -> bool:
+    """Whether an affect of ``spell_level`` and ``duration`` (-1: permanent)
+    holds against a dispel of ``dis_level`` (handler_magic.saves_dispel).
+    Stock magic.c saves_dispel."""
+    from rom24 import handler_magic
+
+    return handler_magic.stock_saves_dispel(dis_level, spell_level, duration)
+
+
+@_point(bool)
+def dispel(dis_level: int, victim: Living, sn: str) -> bool:
+    """Try to end ``victim``'s affects of the spell ``sn`` by a dispel of
+    ``dis_level`` (handler_magic.check_dispel); True when they went. Stock
+    magic.c check_dispel: each affect of it that holds loses a level."""
+    from rom24 import handler_magic
+
+    return handler_magic.stock_check_dispel(dis_level, victim, sn)
+
+
+@_point(int)
+def skill_of(ch: Living, sn: str | int) -> int:
+    """``ch``'s skill at ``sn`` (-1: by level alone), 0 to 100. Each
+    Living.get_skill asks it. Stock handler.c get_skill: a player's learned
+    share past the class's level, a mob's by its level and flags; less when
+    dazed or drunk."""
+    return ch.stock_get_skill(sn)
+
+
+@_point(bool)
+def improve_skill(ch: Pc, sn: str, success: bool, multiplier: int) -> bool:
+    """A player used ``sn`` and may learn from it (Pc.check_improve). True
+    when done. Stock skills.c check_improve: by intelligence, the skill's
+    rating and the level, and experience for each gain."""
+    ch.stock_check_improve(sn, success, multiplier)
+    return True
+
+
+@_point(int)
+def joined_duration(old: AFFECT_DATA, new: AFFECT_DATA) -> int:
+    """The duration of ``new`` when it joins ``old``, an affect of the same
+    spell (Living.affect_join). Stock handler.c affect_join: the two add."""
+    return new.duration + old.duration
+
+
+@_point(bool, "first")
+def affect_refused(ch: Living, paf: AFFECT_DATA) -> bool:
+    """An affect is about to be put on ``ch`` (Living.affect_add). True: it
+    is not; the handler tells whom it will. Stock handler.c affect_to_char:
+    every affect takes."""
+    return False
+
+
+@_point(bool)
+def room_private(room: Room) -> bool:
+    """Whether a room takes nobody more (Room.is_private). Stock handler.c
+    room_is_private: an owner, private with two, solitary with one, or the
+    implementors' alone."""
+    return room.stock_is_private()
+
+
 @_point(int)
 def armor_cut(victim: Living, dam: int, dam_type: int) -> int:
     """The damage left of a blow or a spell after ``victim``'s armor, at the
@@ -473,7 +544,7 @@ def first_login(ch: Pc) -> bool:
 # What one may do to another, to an object, or where it may go.
 type Deed = Literal[
     "attack", "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "wear", "sacrifice",
-    "sell", "buy", "buy many", "use", "steal", "enter",
+    "sell", "buy", "buy many", "use", "steal", "enter", "invoke",
 ]
 
 
@@ -484,7 +555,8 @@ def refusal(ch: Living, deed: Deed, target: Living | Items | Room | None) -> str
     at another; "take" of an object in a room or a container, also by a spell
     at one; "use" to drink of, fill from or go through what lies in the room;
     "buy" of what the keeper shows; "steal" by a thief among the mobs, at its
-    victim; "enter" wherever the engine asks if one can see a room."""
+    victim; "enter" wherever the engine asks if one can see a room; "invoke" of the room
+    where a spell from an object or a prog is cast (obj_cast_spell)."""
     return ""
 
 

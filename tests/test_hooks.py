@@ -306,3 +306,64 @@ def test_the_stock_floor_and_drop(booted_world):
     assert hooks.weapon_too_heavy(ch, sword) is True
     assert sword.in_room is ch.in_room
     ch.extract(True)
+
+
+def test_a_pack_says_who_saves_and_what_a_dispel_does(pack, monkeypatch):
+    from helpers import pin_range
+
+    from rom24 import handler_game, handler_magic
+
+    ch = make_pc(name="Hooksave", level=10)
+    ch.affect_add(handler_game.AFFECT_DATA(type="armor", level=20, duration=5, location=merc.APPLY_AC, modifier=-20))
+    # Stock: 50 + (10 - 10) * 5 = 50, a warrior keeps it; a roll of 49 saves.
+    pin_range(monkeypatch, lambda a, b: 49)
+    assert handler_magic.saves_spell(10, ch, merc.DAM_FIRE) is True
+    # Stock dispel: 50 + (20 - 10) * 5 = 100, kept at 95; the armor holds and loses a level.
+    assert handler_magic.check_dispel(10, ch, "armor") is False
+    assert [af.level for af in ch.affected] == [19]
+    told = pack("a/one.py", _answer("saving_throw", "level, victim, dam_type", "told.append(level); return False")
+                + _answer("dispel_save", "dis_level, spell_level, duration", "told.append(spell_level); return True"))
+    assert handler_magic.saves_spell(10, ch, merc.DAM_FIRE) is False
+    assert handler_magic.saves_dispel(10, 20, 5) is True
+    # Stock's check_dispel asks the pack's dispel_save.
+    assert handler_magic.check_dispel(10, ch, "armor") is False and told == [10, 20, 19]
+    pack("a/two.py", _answer("dispel", "dis_level, victim, sn", "victim.affect_strip(sn); return True"))
+    assert handler_magic.check_dispel(10, ch, "armor") is True and ch.affected == []
+    ch.extract(True)
+
+
+def test_a_pack_says_a_skill_learning_affects_and_private_rooms(pack):
+    from rom24 import handler_game, handler_magic
+    from rom24.flags import RoomFlag
+
+    ch = make_pc(name="Hookskill", level=10)
+    ch.learned["kick"] = 40
+    assert ch.get_skill("kick") == ch.stock_get_skill("kick") == 40
+    room = ch.in_room
+    was = room.room_flags
+    room.room_flags |= RoomFlag.SOLITARY
+    assert room.is_private() is True  # stock: one is here
+    told = pack("a/one.py", _answer("skill_of", "ch, sn", "return 77")
+                + _answer("improve_skill", "ch, sn, success, multiplier", "told.append((sn, success)); return True")
+                + _answer("joined_duration", "old, new", "return old.duration")
+                + _answer("room_private", "room", "return False")
+                + "@api.hook(api.hooks.affect_refused)\ndef no_blessing(ch, paf):\n    return paf.type == 'bless'\n"
+                + "@api.hook(api.hooks.refusal)\ndef no_invoking(ch, deed, target):\n"
+                + "    return 'Not here.' if deed == 'invoke' else None\n")
+    try:
+        assert ch.get_skill("kick") == 77
+        ch.check_improve("kick", True, 1)
+        assert told == [("kick", True)] and ch.learned["kick"] == 40
+        ch.affect_add(handler_game.AFFECT_DATA(type="bless", level=10, duration=5))
+        assert ch.affected == []
+        ch.affect_join(handler_game.AFFECT_DATA(type="armor", level=10, duration=5))
+        ch.affect_join(handler_game.AFFECT_DATA(type="armor", level=10, duration=9))
+        assert [af.duration for af in ch.affected] == [5]
+        assert room.is_private() is False
+        ch.affect_strip("armor")
+        ch.captured.clear()
+        handler_magic.obj_cast_spell("armor", 10, ch, ch, None)
+        assert ch.affected == [] and "Not here.\n" in ch.captured
+    finally:
+        room.room_flags = was
+        ch.extract(True)

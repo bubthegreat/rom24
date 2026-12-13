@@ -9,6 +9,8 @@ from rom24.flags import AffectFlag, ImmFlag
 
 CITYGUARD, SWORD, DAGGER = 3060, 3022, 3021
 
+SPECCED = [1, 2, 3, 4, 5, 6, 8, 10]  # KBK merc.h WEAPON_*: all, staff as spear and whip as flail
+
 
 def kstate():
     return api.pack_module("kbk/lib/state.py")
@@ -179,6 +181,7 @@ def high(monkeypatch):
 def test_gouge_blinds(players, mob, blows, said, monkeypatch):
     ch = players("Exgouge")
     ch.learned["gouge"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     victim = mob(ch)
     assert run(ch, "gouge") == "But you aren't fighting anyone!\n"
     fighting(ch, victim)
@@ -195,6 +198,7 @@ def test_gouge_blinds(players, mob, blows, said, monkeypatch):
 def test_gouge_misses(players, mob, blows, monkeypatch):
     ch = players("Exgouge2")
     ch.learned["gouge"] = 1
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     victim = mob(ch)
     fighting(ch, victim)
     weapon(ch, "dagger", DAGGER)
@@ -206,6 +210,7 @@ def test_gouge_misses(players, mob, blows, monkeypatch):
 def test_stab(players, mob, blows, said, monkeypatch):
     ch = players("Exstab")
     ch.learned["stab"] = 75
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     victim = mob(ch)
     fighting(ch, victim)
     weapon(ch, "dagger", DAGGER)
@@ -246,7 +251,9 @@ def test_knife_is_stopped_by_a_set_polearm(players, said, blows, unsafe, monkeyp
     ch = players("Exknife2", guild="thief")
     guard = players("Exknifeguard")
     ch.learned["knife"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     guard.learned["charge set"] = 100
+    guard.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     weapon(ch, "dagger", DAGGER)
     weapon(guard, "polearm")
     low(monkeypatch)
@@ -301,6 +308,7 @@ def test_preparation(players, mob, said, monkeypatch):
 def test_flurry(players, mob, blows, said, monkeypatch):
     ch = players("Exflurry")
     ch.learned["flurry"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     victim = mob(ch)
     fighting(ch, victim)
     weapon(ch, "sword")
@@ -319,6 +327,7 @@ def test_flurry(players, mob, blows, said, monkeypatch):
 def test_drum(players, mob, blows, said, monkeypatch):
     ch = players("Exdrum")
     ch.learned["drum"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     victim = mob(ch)
     fighting(ch, victim)
     weapon(ch, "mace")
@@ -368,6 +377,7 @@ def test_decapitate_needs_a_clean_neck(players, mob):
 def test_weaponbreaker_shatters(players, mob, blows, said, monkeypatch):
     ch = players("Exbreak")
     ch.learned["weaponbreaker"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     victim = mob(ch, level=10)
     fighting(ch, victim)
     weapon(ch, "axe")
@@ -383,6 +393,7 @@ def test_weaponbreaker_shatters(players, mob, blows, said, monkeypatch):
 def test_boneshatter(players, mob, blows, said, monkeypatch):
     ch = players("Exbone")
     ch.learned["boneshatter"] = 100
+    ch.packs["kbk"].warrior_specs = SPECCED  # KBK get_skill: a weapon's skills need its specialization
     victim = mob(ch)
     fighting(ch, victim)
     weapon(ch, "sword")

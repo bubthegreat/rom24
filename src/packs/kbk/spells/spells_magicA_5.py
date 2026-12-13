@@ -2,8 +2,8 @@
 stock's spells, from acid blast to curse. Each takes the place of core's
 (override=True) because KBK's C differs from stock's.
 
-KBK's saves_spell is not ported yet: these spells use stock's
-(handler_magic.saves_spell), as the rest of the pack does."""
+Their saving throws are KBK's: handler_magic.saves_spell asks the decision
+saving_throw, which hooks/sys_handler.py answers."""
 
 from __future__ import annotations
 
