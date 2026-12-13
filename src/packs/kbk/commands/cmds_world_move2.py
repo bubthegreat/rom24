@@ -504,16 +504,43 @@ def do_camp(ctx: api.CommandCtx) -> None:
 
 @api.command("hometown", pos=merc.POS_RESTING, log=merc.LOG_ALWAYS)
 def do_hometown(ctx: api.CommandCtx) -> None:
-    """KBK act_move.c 2936. STUB past the room: the engine has no hometowns
-    (KBK's are in tables.c hometown_table, each with an alignment and an
-    ethos, and a player keeps one)."""
+    """KBK act_move.c do_hometown 2936-3011: in the room of hometowns, the
+    list of those one may live in, or a move to one for 50 gold a level
+    squared (KBK deduct_cost: gold only). A word that names no town is KBK's
+    hometown_lookup 0, where none may live; so KBK's last line ("That city
+    doesn't exist...") is never reached."""
     ch = ctx.ch
     if ch.is_npc():
         return
     if _room(ch).vnum != ROOM_VNUM_HOMETOWNS:
         ch.send("You can't do that here.\n")
         return
-    ch.send("Hometowns do not work here yet.\n")
+    tables = api.pack_module("kbk/lib/creation_helpers.py")
+    held = api.pack_module("kbk/lib/state.py").char(ch)
+    arg = ctx.word()
+    cost = 50 * (ch.level * ch.level)
+    if not arg:
+        ch.send("Available hometowns to you are: \n")
+        for number, town in enumerate(tables.HOMETOWNS):
+            if tables.can_live_in(ch, number):
+                if held.hometown == number:
+                    ch.send("%-18s (Current hometown)\n" % town.name)
+                else:
+                    ch.send("%-18s %d gold.\n" % (town.name, cost))
+        return
+    if ch.gold < cost:
+        ch.send("You don't have enough money.\n")
+        return
+    hometown = max(0, tables.lookup(tuple(town.name for town in tables.HOMETOWNS), arg))
+    if hometown == held.hometown:
+        ch.send("That is your current hometown already.\n")
+        return
+    if not tables.can_live_in(ch, hometown):
+        ch.send("You cannot live there.\n")
+        return
+    ch.send("Your hometown is now %s.\n" % tables.HOMETOWNS[hometown].name)
+    ch.gold -= min(ch.gold, cost)  # KBK handler.c deduct_cost 2929: gold only
+    held.hometown = hometown
 
 
 @api.command("cloak", pos=merc.POS_STANDING, show=0)

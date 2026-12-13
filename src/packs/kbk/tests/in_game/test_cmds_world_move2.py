@@ -178,8 +178,39 @@ def test_hometown_is_only_in_its_room(players, said):
     assert said(ch) == "You can't do that here.\n"
     ch.in_room.get(ch)
     _room(3008).put(ch)
+    ch.alignment, ch.gold = 0, 0
+    ch.packs["kbk"].hometown = 1
     run(ch, "hometown")
-    assert said(ch) == "Hometowns do not work here yet.\n"
+    cost = 50 * ch.level * ch.level
+    assert said(ch) == (
+        "Available hometowns to you are: \n"
+        "Midgaard           (Current hometown)\n"
+        "New Thalos         %d gold.\n"
+        "Naiadia            %d gold.\n" % (cost, cost)
+    )
+
+
+def test_hometown_moves_one_for_gold(players, said):
+    """KBK act_move.c do_hometown 2936-3011: 50 gold a level squared; a town
+    one's alignment and ethos allow; the word may be the start of its name."""
+    ch = ranger(players, "Movehomer")
+    ch.in_room.get(ch)
+    _room(3008).put(ch)
+    ch.alignment, ch.gold = 0, 0
+    ch.packs["kbk"].hometown = 1
+    cost = 50 * ch.level * ch.level
+    run(ch, "hometown new")
+    assert said(ch) == "You don't have enough money.\n"
+    ch.gold = cost + 7
+    run(ch, "hometown mid")
+    assert said(ch) == "That is your current hometown already.\n"
+    run(ch, "hometown arkham")
+    assert said(ch) == "You cannot live there.\n"
+    run(ch, "hometown nowhere")
+    assert said(ch) == "You cannot live there.\n"  # KBK hometown_lookup gives 0, where none may live
+    run(ch, "hometown new")
+    assert said(ch) == "Your hometown is now New Thalos.\n"
+    assert ch.packs["kbk"].hometown == 2 and ch.gold == 7
 
 
 def test_cloak_and_uncloak(players, said, monkeypatch):
