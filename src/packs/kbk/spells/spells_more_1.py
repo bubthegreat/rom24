@@ -46,7 +46,7 @@ def _room(ch: Living) -> Room:
 )
 def spell_self_immolation(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_self_immolation 36-60. The caster burns (the
-    burn of each tick is KBK update.c 1329-1340, not here yet); a blow at
+    burn of each tick is KBK update.c 1329-1340, lib/sys_update.py); a blow at
     the caster sears the striker (lib/fight.py). KBK never sets the
     affect's level: it is 0."""
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -495,9 +495,8 @@ def spell_smoke(ctx: api.SpellCtx) -> None:
     msg_obj="",
 )
 def spell_nullify_sound(ctx: api.SpellCtx) -> None:
-    """KBK moremagic.c spell_nullify_sound 478-511. What the silence keeps
-    one from (KBK's speech and casting) is not here yet: the affect only
-    lasts its 3 hours."""
+    """KBK moremagic.c spell_nullify_sound 478-511. KBK reads the affect
+    nowhere (gsn_nullify_sound is never used): it only lasts its 3 hours."""
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
@@ -561,8 +560,8 @@ def spell_displacement(ctx: api.SpellCtx) -> None:
 )
 def spell_detect_illusion(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_detect_illusion 545-573. As in KBK, it asks
-    whether the caster (not the target) has it already. What it reveals is
-    not here yet: the affect only lasts."""
+    whether the caster (not the target) has it already. KBK reads the
+    affect nowhere (gsn_detect_illusion is never used): it only lasts."""
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
@@ -591,8 +590,8 @@ def spell_detect_illusion(ctx: api.SpellCtx) -> None:
 )
 def spell_hellfire(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_hellfire 671-706: a great burn, and burns that
-    last 4 hours (their damage each tick is KBK update.c 1341-1352, not here
-    yet)."""
+    last 4 hours (their damage each tick is KBK update.c 1341-1352,
+    lib/sys_update.py)."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -780,7 +779,7 @@ def spell_fatigue(ctx: api.SpellCtx) -> None:
 def spell_rot(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_rot 972-1005: the body decomposes, a point of
     constitution at first (the rest of the rot each tick is KBK update.c
-    1287-1316, not here yet)."""
+    1287-1316, lib/sys_update.py)."""
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
@@ -865,7 +864,7 @@ def spell_psi_blast(ctx: api.SpellCtx) -> None:
 def spell_haunting(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_haunting 1864-1908: a mental blow, and haunting
     thoughts that weaken one's saves for 10 hours (their pain each tick is
-    KBK update.c 1125-1136, not here yet)."""
+    KBK update.c 1125-1136, lib/sys_update.py)."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")

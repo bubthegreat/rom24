@@ -73,10 +73,6 @@ def _run(ch: Living, name: str, argument: str) -> None:
     api.pack_module("kbk/lib/progs_helpers.py").command(ch, name, argument)
 
 
-def _not_yet(ch: Living, sn: str) -> None:
-    api.pack_module("kbk/lib/spells_magicA_helpers.py").not_yet(ch, sn, "KBK's room affects")
-
-
 def _attack_lookup(word: str) -> int:
     """KBK lookup.c attack_lookup: the first attack whose name ``word`` starts
     (with the same first letter); 0 for none."""

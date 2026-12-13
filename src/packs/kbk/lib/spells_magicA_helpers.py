@@ -251,12 +251,6 @@ def yell_at(ch: Living, victim: Living) -> None:
         myell(victim, buf)
 
 
-def not_yet(ch: Living, sn: str, needs: str) -> None:
-    """A stub's whole answer: the spell needs a part of KBK that is not here
-    yet (``needs``: "KBK's room affects"), and does nothing."""
-    ch.send("The %s spell does not work yet: it needs %s.\n" % (sn, needs))
-
-
 def people(room: Room | None) -> list[Living]:
     """The characters in a room, as a list one may change the room under
     (C's ``vch_next``)."""

@@ -169,8 +169,8 @@ def do_commune(ctx: api.CommandCtx) -> None:
     """KBK commune.c do_commune 183-513: call a supplication, as cast calls a
     spell: no words are spoken, the room sees the priest pray, and the
     level is one's own and a twentieth of one's hitroll. An immortal may
-    commune a spell or a power too. A supplication whose code is not here
-    yet is refused (port stub). Before the mana is taken, the engine's
+    commune a spell or a power too. A row with no code (KBK's NULL
+    spell_fun) is refused: KBK would call through the NULL and crash. Before the mana is taken, the engine's
     refusals ("cast") are asked, as KBK's cast does here."""
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
@@ -202,7 +202,7 @@ def do_commune(ctx: api.CommandCtx) -> None:
         ch.send("You can't commune that.\n")
         return
     if sn.spell_fun is const.SPELL_FUN_NULL:
-        ch.send("That prayer does not work here yet.\n")  # port stub: its code is not written (hooks/skills_named.py names it)
+        ch.send("That prayer does not work here yet.\n")  # KBK: a NULL spell_fun, which crashes
         return
     mana = _mana(ch, sn)
     found = _target(ch, sn, arg2)

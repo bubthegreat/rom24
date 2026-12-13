@@ -319,8 +319,9 @@ def _call_target(ch: Living, sn: const.skill_type, target_name: str, arg2: str) 
 
 def do_call(ctx: api.CommandCtx) -> None:
     """KBK skills.c 996-1218: call a power (a skill of ctype CMD_POWER), as
-    cast calls a spell. An immortal may call any. A power whose code is not
-    written here yet is refused (port stub)."""
+    cast calls a spell. An immortal may call any. A row with no code
+    (KBK's NULL spell_fun, such as "icelance wound") is refused: KBK would
+    call through the NULL and crash."""
     ch = ctx.ch
     if ch.is_npc() and not ch.desc:
         return
@@ -345,7 +346,7 @@ def do_call(ctx: api.CommandCtx) -> None:
         ch.send("You can't call that.\n")
         return
     if sn.spell_fun is const.SPELL_FUN_NULL:
-        ch.send("That power does not work here yet.\n")  # port stub: its code is not written (hooks/skills_named.py names it)
+        ch.send("That power does not work here yet.\n")  # KBK: a NULL spell_fun, which crashes
         return
     skill_level = (const.first_guild() if ch.is_npc() else ch.guild).level_of(sn)  # ty: ignore[missing-union-attribute] a Pc has a guild; a mob's class is KBK's 0, the first
     mana = 50 if ch.level + 2 == skill_level else max(sn.min_mana, game_utils.c_div(100, 2 + ch.level - skill_level))

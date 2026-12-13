@@ -665,8 +665,7 @@ def spell_resurrect(ctx: api.SpellCtx) -> None:
 def spell_divine_transferrance(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_divine_transferrance 2644-2692: a bond by which
     the caster takes half of what the other is dealt. The share itself is
-    KBK fight.c damage_newer 1716-1731, not here yet: the bond's affects
-    are laid and last."""
+    KBK fight.c damage_newer 1716-1731 (lib/fight.py transferred)."""
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
@@ -879,7 +878,7 @@ def spell_vorpal_bolt(ctx: api.SpellCtx) -> None:
     burn where it passed, if there is none there yet: the arms lose one's
     hitroll and a third of one's strength, the legs the hitroll and a
     third of one's dexterity, the head a third of one's mana; the chest
-    burns (each tick, KBK update.c 1208-1218, not here yet)."""
+    burns (each tick, KBK update.c 1208-1218, lib/sys_update.py)."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
