@@ -12,9 +12,9 @@ is added when a pack needs it.
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
-from rom24 import registry
+from rom24 import merc, registry
 from rom24.prog_context import Ctx
 
 if TYPE_CHECKING:
@@ -118,11 +118,24 @@ def on_invoke(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
     return _on("object invoke", obj, override)
 
 
-def on_pulse(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+def on_pulse(obj: int | None = None, override: bool = False, mob: int | None = None) -> Callable[[_ProgF], _ProgF]:
     """Fire each second for the object while a player is in its area.
     ctx.actor is who carries it (None: nobody); ctx.arg is "tick" in the
-    second of a tick, else ""."""
-    return _on("object pulse", obj, override)
+    second of a tick, else "". For a mob (``mob=``): at each mob update,
+    when it stands and a player is in its area (or it always updates)."""
+    return _on(*_vnum_of("pulse", mob, obj), override)
+
+
+def on_attack(mob: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire when someone starts to fight the mob (ctx.actor)."""
+    return _on("attack", mob, override)
+
+
+def on_move(mob: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire when a player tries to leave the mob's room by an exit (ctx.arg
+    is the direction, "north"). A prog that returns True keeps the player
+    there; the prog tells why."""
+    return _on("move", mob, override)
 
 
 def on_sacrifice(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
@@ -147,10 +160,16 @@ def _fire(trigger: str, vnum: int, ctx: Callable[[], Ctx], said: str = "") -> bo
     return stopped
 
 
-def fire_object(trigger: str, obj: Items, actor: Living, arg: str | None = None) -> bool:
-    """Run an object's progs of one trigger ("wear", "sacrifice", ...)."""
+def fire_object(
+    trigger: str, obj: Items, actor: Living, arg: str | None = None, victim: Living | None = None
+) -> bool:
+    """Run an object's progs of one trigger ("wear", "sacrifice", ...).
+    ``victim``: the other one, where there is one (whom it is given to)."""
     return _fire(
-        "object " + trigger, obj.vnum, lambda: Ctx(actor=actor, arg=arg, room=actor.in_room, obj=obj), (arg or "").lower()
+        "object " + trigger,
+        obj.vnum,
+        lambda: Ctx(actor=actor, victim=victim, arg=arg, room=actor.in_room, obj=obj),
+        (arg or "").lower(),
     )
 
 
@@ -179,6 +198,33 @@ def fire_death(mob: Npc, killer: Living, room: Room | None) -> bool:
 
 def fire_fight(mob: Npc, victim: Living) -> None:
     _fire("fight", mob.vnum, lambda: Ctx(mob=mob, actor=victim, victim=victim, room=mob.in_room))
+
+
+def fire_attack(mob: Npc, attacker: Living) -> None:
+    _fire("attack", mob.vnum, lambda: Ctx(mob=mob, actor=attacker, victim=attacker, room=mob.in_room))
+
+
+def move_stopped(ch: Living, room: Room, door: int) -> bool:
+    """``ch`` tries to leave ``room`` by ``door``: True when the move prog of
+    a mob there (in the room's order) keeps it in."""
+    from rom24 import instance
+
+    if not any(key == "move" for key, _vnum in PROGS.table):
+        return False
+    for number in room.people[:]:
+        found = instance.characters.get(number)
+        if found is None or found is ch or not found.is_npc():
+            continue
+        mob = cast("Npc", found)  # Npc: is_npc() above (see Living.is_npc)
+        if ("move", mob.vnum) in PROGS.table and _fire(
+            "move", mob.vnum, lambda mob=mob: Ctx(mob=mob, actor=ch, arg=merc.dir_name[door], room=room)
+        ):
+            return True
+    return False
+
+
+def fire_mob_pulse(mob: Npc) -> None:
+    _fire("pulse", mob.vnum, lambda: Ctx(mob=mob, room=mob.in_room))
 
 
 def fire_object_entry(ch: Living, room: Room) -> None:

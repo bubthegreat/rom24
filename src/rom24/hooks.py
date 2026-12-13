@@ -270,7 +270,10 @@ def affect_location(ch: Living, location: int, modifier: int) -> bool:
 def armor_times(slot: str) -> int:
     """How many times an armor's value counts when it is worn at ``slot``.
     Stock handler.c apply_ac; anything else (light, fingers, wield, float)
-    counts none."""
+    counts none. A pack's place (api.wear_slot) says its own."""
+    from rom24 import equipment
+
+    place = equipment.PLACES.table.get(slot)
     return {
         "body": 3,
         "head": 2,
@@ -286,7 +289,7 @@ def armor_times(slot: str) -> int:
         "left_wrist": 1,
         "right_wrist": 1,
         "held": 1,  # stock WEAR_HOLD
-    }.get(slot, 0)
+    }.get(slot, place.armor if place else 0)
 
 
 @_point(int)
