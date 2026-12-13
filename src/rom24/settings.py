@@ -46,6 +46,9 @@ BASE_DIR = os.path.join(USER_DIR, "rom24")
 DATA_DIR = os.path.join(SOURCE_DIR, "data")
 PACKS_DIR = os.environ.get("PYROM_PACKS_DIR", os.path.join(SOURCE_DIR, "packs"))
 logger.info("PACKS_DIR: %s", PACKS_DIR)
+# More folders of packs, apart from PACKS_DIR: a game kept in a folder of its
+# own (tools/new_pack.py --into). Separated by os.pathsep; none by default.
+EXTRA_PACKS_DIRS = [d for d in os.environ.get("PYROM_EXTRA_PACKS_DIRS", "").split(os.pathsep) if d]
 # The packs that are on, by name; what they depend on comes with them. With
 # "core" alone the game is stock ROM 2.4b6.
 PACKS = [name.strip() for name in (os.environ.get("PYROM_PACKS") or "core").split(",") if name.strip()]

@@ -1,0 +1,97 @@
+[
+    {
+        "vnum": 3009,
+        "name": "potpie pot pie",
+        "short_descr": "a big pot pie",
+        "description": "A big pot pie has been left here.",
+        "material": "food",
+        "item_type": "food",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            20,
+            40,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 20,
+        "cost": 22
+    },
+    {
+        "vnum": 3010,
+        "name": "pit",
+        "short_descr": "the donation pit",
+        "description": "A pit for sacrifices is in front of the altar.",
+        "item_type": "container",
+        "extra_flags": [
+            "no_purge"
+        ],
+        "value": [
+            10000,
+            0,
+            0,
+            1000,
+            100
+        ],
+        "level": 0,
+        "weight": 0,
+        "cost": 0,
+        "extra_descr": [
+            {
+                "keyword": "pit",
+                "description": "This is where you put money and items to help Doz expand this shrine and\nconvert more people to the belief of Mota, lord of the gods.\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3011,
+        "name": "bread",
+        "short_descr": "a bread",
+        "description": "A loaf of bread is here. It doesn't look too stale.",
+        "material": "food",
+        "item_type": "food",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            18,
+            12,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 10,
+        "cost": 9
+    },
+    {
+        "vnum": 3162,
+        "name": "map town",
+        "short_descr": "a map of the town",
+        "description": "A map of the town lies here.",
+        "material": "paper",
+        "item_type": "map",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            1,
+            0,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 10,
+        "cost": 500,
+        "extra_descr": [
+            {
+                "keyword": "map town",
+                "description": "          [Altar]          [Pool]\n             |                |\n          [Temple]--------[Glade]\n             |\n          [Square]---[Bakery]\n\nThe school is up the steps from the temple, and its practice room is north\nof its entrance.\n"
+            }
+        ]
+    }
+]

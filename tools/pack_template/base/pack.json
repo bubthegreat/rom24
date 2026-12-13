@@ -1,0 +1,7 @@
+{
+    "name": "__PACK__",
+    "version": "0.1.0",
+    "_comment": "Made by tools/new_pack.py. It adds to stock (core): turn it on with PYROM_PACKS=core,__PACK__. README.md tells how to grow it.",
+    "depends": ["core"],
+    "code_dirs": ["races", "spells", "commands", "hooks"]
+}

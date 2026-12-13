@@ -1,0 +1,13 @@
+"""An example command: `hello` greets the one who types it, and the room sees
+a wave. A command file imports only rom24.api (and what it needs to type)."""
+
+from __future__ import annotations
+
+from rom24 import api
+
+
+@api.command("hello", pos=api.POS_RESTING)
+def do_hello(ctx: api.CommandCtx) -> None:
+    who = ctx.rest.strip() or "everyone"
+    ctx.send("Hello, %s! This is the __PACK__ pack." % who)
+    ctx.to_room("$n waves hello.")

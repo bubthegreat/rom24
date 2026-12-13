@@ -1,8 +1,9 @@
 """Content packs: which there are, which are on, and loading their code.
 
-A pack is a directory under ``settings.PACKS_DIR`` with a ``pack.json``
-manifest. It holds game tables (races, classes, skills, ...), code that
-registers commands, spells and the rest (rom24.registry), and areas.
+A pack is a directory under ``settings.PACKS_DIR`` (or under a folder of
+``settings.EXTRA_PACKS_DIRS``) with a ``pack.json`` manifest. It holds game
+tables (races, classes, skills, ...), code that registers commands, spells and
+the rest (rom24.registry), and areas.
 """
 from __future__ import annotations
 
@@ -50,9 +51,16 @@ class Pack(BaseModel):
         return settings.AREAS_DIR if self.name == "core" else os.path.join(self.path, "areas")
 
 
+def roots() -> list[str]:
+    """The folders that hold packs: PACKS_DIR, then EXTRA_PACKS_DIRS."""
+    return [settings.PACKS_DIR, *settings.EXTRA_PACKS_DIRS]
+
+
 def discover_packs(packs_root: str | None = None) -> list[Pack]:
-    """Every pack of a folder whose manifest is right."""
-    packs_root = packs_root or settings.PACKS_DIR
+    """Every pack of a folder whose manifest is right; with none named, of
+    every folder of ``roots()``."""
+    if packs_root is None:
+        return [pack for root in roots() for pack in discover_packs(root)]
     found: list[Pack] = []
     if not os.path.isdir(packs_root):
         logger.warning("Packs root does not exist: %s", packs_root)
@@ -104,7 +112,7 @@ def active() -> list[Pack]:
     for name in settings.PACKS:
         if name not in found:
             raise ValueError(
-                "PYROM_PACKS names the pack %r, and %s has none (or its pack.json is wrong)" % (name, settings.PACKS_DIR)
+                "PYROM_PACKS names the pack %r, and %s has none (or its pack.json is wrong)" % (name, " or ".join(roots()))
             )
     files = {"areas": "areas", **ORDER_FILES, **{tok.name: tok.name + settings.DATA_EXTN for tok in tables}}
     for pack in chosen.values():

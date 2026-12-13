@@ -1,0 +1,107 @@
+[
+    {
+        "vnum": 3001,
+        "name": "The Temple",
+        "description": "You are in the temple hall. A huge altar stands to the north, the temple\nsquare is to the south, and an arch of vines leads east to a quiet glade.\nSteps lead UP to the school, where new adventurers begin.\n",
+        "sector_type": 0,
+        "room_flags": [
+            "no_mob",
+            "indoors",
+            "law"
+        ],
+        "extra_descr": [],
+        "exits": {
+            "north": {
+                "to": 3054,
+                "description": "At the northern end of the temple hall is a huge altar.\n"
+            },
+            "south": {
+                "to": 3005,
+                "description": "You see the temple square.\n"
+            },
+            "east": {
+                "to": 60000,
+                "description": "Through an arch of vines you see a quiet glade.\n"
+            },
+            "up": {
+                "to": 3700,
+                "description": "You see the entrance to the school.\n"
+            }
+        }
+    },
+    {
+        "vnum": 3054,
+        "name": "By the Temple Altar",
+        "description": "You are by the temple altar. A pit for donations stands beside it.\n",
+        "sector_type": 0,
+        "room_flags": [
+            "indoors",
+            "safe",
+            "law"
+        ],
+        "heal_rate": 110,
+        "mana_rate": 110,
+        "extra_descr": [
+            {
+                "keyword": "altar",
+                "description": "Even though the altar is more than ten feet long it appears to be made from a\nsingle block of white virgin marble.\n"
+            },
+            {
+                "keyword": "statue Mota king god",
+                "description": "The statue represents the Great God Mota, holding a staff.  He has long, grey\nhair and beard and a kindly look on his face.  His staff is topped by a painted\ncube, the 6 faces of which represent the 6 aspects of his power.\n"
+            }
+        ],
+        "exits": {
+            "south": {
+                "to": 3001,
+                "description": "You see the temple hall.\n"
+            }
+        }
+    },
+    {
+        "vnum": 3005,
+        "name": "The Temple Square",
+        "description": "You are on the temple square. The temple is to the north, and a bakery is\nto the east.\n",
+        "sector_type": 1,
+        "room_flags": [
+            "law"
+        ],
+        "extra_descr": [],
+        "exits": {
+            "north": {
+                "to": 3001,
+                "description": "You see the temple.\n"
+            },
+            "east": {
+                "to": 3009,
+                "description": "You smell fresh bread.\n"
+            }
+        }
+    },
+    {
+        "vnum": 3009,
+        "name": "The Bakery",
+        "description": "You are standing inside the small bakery.  A sweet scent of Danish and\nfine bread fills the room.  The bread and Danish are arranged in fine order\non the shelves, and seem to be of the finest quality.\nA small sign is on the counter.\n",
+        "sector_type": 0,
+        "room_flags": [
+            "indoors",
+            "law"
+        ],
+        "extra_descr": [
+            {
+                "keyword": "danish pastry",
+                "description": "You see that this is truly delicious pastry.  Must be made by a Dane from\nDenmark (which surely is not the capital of Sweden!).  Former ruler of\nScandinavia, England, Northern Germany, Northern France, Russia, Greenland,\nIceland, Estonia etc. etc.\n   The sight of those large, wholesome chokoladeboller makes your mouth water\nand your soul sing.\n\n"
+            },
+            {
+                "keyword": "sign",
+                "description": "Free instructions provided by the store:\n\n   Buy  - Will buy you some bread or pastry.\n   List - The baker will kindly tell you the price and sort of the bread in\n          his bakery.\n"
+            }
+        ],
+        "exits": {
+            "west": {
+                "to": 3005,
+                "description": "You see the temple square.\n"
+            }
+        }
+    }
+]

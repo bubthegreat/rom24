@@ -1,0 +1,30 @@
+{
+    "druid basics": {
+        "name": "druid basics",
+        "rating": {
+            "druid": 0
+        },
+        "spells": [
+            "mace",
+            "glimmer",
+            "cure light"
+        ]
+    },
+    "druid default": {
+        "name": "druid default",
+        "rating": {
+            "druid": 40
+        },
+        "spells": [
+            "dagger",
+            "dodge",
+            "meditation",
+            "fast healing",
+            "armor",
+            "faerie fire",
+            "create spring",
+            "refresh",
+            "cure serious"
+        ]
+    }
+}

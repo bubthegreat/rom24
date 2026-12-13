@@ -1,0 +1,19 @@
+[
+    {
+        "vnum": 1200,
+        "name": "The Chat Room",
+        "description": "You are lounging in a quiet cosy parlour, warmed by a gentle magical fire\nwhich twinkles happily in a warm fireplace.  This is one of the many rooms\nwhere the heroes and gods come to socialize.  It is by far one of the most\ncomfortable! \n",
+        "sector_type": 0,
+        "room_flags": [
+            "indoors",
+            "private",
+            "heroes_only"
+        ],
+        "exits": {
+            "down": {
+                "to": 3001,
+                "description": "The temple is below.\n"
+            }
+        }
+    }
+]

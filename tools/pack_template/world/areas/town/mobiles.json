@@ -1,0 +1,144 @@
+[
+    {
+        "vnum": 3001,
+        "name": "baker",
+        "short_descr": "the baker",
+        "long_descr": "The baker looks at you calmly, wiping flour from his face with one hand.\n",
+        "description": "A fat, nice looking baker. But you can see that he has many scars on his\nbody.\n",
+        "race": "human",
+        "sex": 1,
+        "level": 23,
+        "alignment": 900,
+        "act": [
+            "npc",
+            "sentinel",
+            "nopurge"
+        ],
+        "off_flags": [
+            "bash",
+            "berserk",
+            "dodge"
+        ],
+        "imm_flags": [
+            "summon",
+            "charm",
+            "magic",
+            "weapon"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "hit_dice": [
+            1,
+            1,
+            999
+        ],
+        "mana_dice": [
+            1,
+            1,
+            99
+        ],
+        "dam_dice": [
+            1,
+            8,
+            20
+        ],
+        "dam_type": 13,
+        "armor": [
+            -150,
+            -150,
+            -150,
+            -150
+        ],
+        "start_pos": 8,
+        "default_pos": 8,
+        "wealth": 500,
+        "size": 2
+    },
+    {
+        "vnum": 3090,
+        "name": "kitten cat pet",
+        "short_descr": "the kitten",
+        "long_descr": "A small loyal kitten is here.\n",
+        "description": "The kitten looks like a cute, little, fierce fighter.\n",
+        "race": "cat",
+        "sex": 3,
+        "level": 1,
+        "alignment": 400,
+        "act": [
+            "npc",
+            "sentinel",
+            "noalign"
+        ],
+        "affected_by": [
+            "dark_vision"
+        ],
+        "off_flags": [
+            "dodge",
+            "fast"
+        ],
+        "res_flags": [
+            "magic"
+        ],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "claws",
+            "fangs"
+        ],
+        "hitroll": 2,
+        "hit_dice": [
+            2,
+            6,
+            11
+        ],
+        "mana_dice": [
+            1,
+            1,
+            99
+        ],
+        "dam_dice": [
+            1,
+            4,
+            0
+        ],
+        "dam_type": 22,
+        "armor": [
+            80,
+            80,
+            80,
+            100
+        ],
+        "start_pos": 8,
+        "default_pos": 8,
+        "size": 0
+    }
+]

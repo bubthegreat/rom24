@@ -1,0 +1,172 @@
+[
+    {
+        "vnum": 3718,
+        "name": "adept cleric",
+        "short_descr": "the adept of Furey",
+        "long_descr": "An adept of Furey is here, training young students.\n",
+        "description": "He is big and bad.  Don't mess with him.\n",
+        "race": "human",
+        "sex": 1,
+        "level": 30,
+        "alignment": 1000,
+        "act": [
+            "npc",
+            "sentinel",
+            "scavenger",
+            "train",
+            "cleric",
+            "warrior",
+            "nopurge"
+        ],
+        "affected_by": [
+            "detect_evil",
+            "sanctuary"
+        ],
+        "off_flags": [
+            "area_attack",
+            "bash",
+            "disarm",
+            "dodge",
+            "fast",
+            "kick",
+            "parry",
+            "trip"
+        ],
+        "imm_flags": [
+            "summon",
+            "charm",
+            "magic",
+            "weapon"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "hitroll": 10,
+        "hit_dice": [
+            1,
+            1,
+            999
+        ],
+        "mana_dice": [
+            1,
+            1,
+            999
+        ],
+        "dam_dice": [
+            2,
+            4,
+            30
+        ],
+        "dam_type": 13,
+        "armor": [
+            -150,
+            -150,
+            -150,
+            -150
+        ],
+        "start_pos": 8,
+        "default_pos": 8,
+        "size": 2
+    },
+    {
+        "vnum": 3719,
+        "name": "priest cleric",
+        "short_descr": "the priest of Circe",
+        "long_descr": "The priest of Circe is ready to help you practice.\n",
+        "description": "He is big and bad.  Don't mess with him.\n",
+        "race": "human",
+        "sex": 1,
+        "level": 30,
+        "alignment": 1000,
+        "act": [
+            "npc",
+            "sentinel",
+            "scavenger",
+            "practice",
+            "cleric",
+            "warrior",
+            "nopurge"
+        ],
+        "affected_by": [
+            "detect_evil",
+            "sanctuary"
+        ],
+        "off_flags": [
+            "area_attack",
+            "bash",
+            "disarm",
+            "dodge",
+            "fast",
+            "kick",
+            "parry",
+            "trip"
+        ],
+        "imm_flags": [
+            "summon",
+            "charm",
+            "magic",
+            "weapon"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "hitroll": 10,
+        "hit_dice": [
+            1,
+            1,
+            999
+        ],
+        "mana_dice": [
+            1,
+            1,
+            999
+        ],
+        "dam_dice": [
+            2,
+            4,
+            30
+        ],
+        "dam_type": 13,
+        "armor": [
+            -150,
+            -150,
+            -150,
+            -150
+        ],
+        "start_pos": 8,
+        "default_pos": 8,
+        "size": 2
+    }
+]

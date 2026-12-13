@@ -1,0 +1,60 @@
+{
+    "sprite": {
+        "name": "sprite",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [
+            "charm"
+        ],
+        "vuln": [
+            "iron"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye",
+            "wings"
+        ],
+        "who_name": "Sprit",
+        "points": 5,
+        "class_mult": {
+            "mage": 100,
+            "cleric": 100,
+            "thief": 100,
+            "warrior": 120,
+            "druid": 100
+        },
+        "skills": [],
+        "stats": [
+            11,
+            15,
+            14,
+            16,
+            11
+        ],
+        "max_stats": [
+            15,
+            20,
+            19,
+            21,
+            15
+        ],
+        "size": 1
+    }
+}

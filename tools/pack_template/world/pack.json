@@ -1,0 +1,8 @@
+{
+    "name": "__PACK__",
+    "version": "0.1.0",
+    "_comment": "Made by tools/new_pack.py --world. It takes the place of stock's areas with a barebones world (areas/), and adds to stock's rules and tables (core). Turn it on with PYROM_PACKS=core,__PACK__. README.md tells how to grow it.",
+    "depends": ["core"],
+    "replaces": ["areas"],
+    "code_dirs": ["races", "spells", "commands", "hooks"]
+}

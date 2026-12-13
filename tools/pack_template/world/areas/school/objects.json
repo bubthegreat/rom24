@@ -1,0 +1,416 @@
+[
+    {
+        "vnum": 3700,
+        "name": "mace sub merc",
+        "short_descr": "a sub issue mace",
+        "description": "You see a sub issue mace here.",
+        "material": "bronze",
+        "item_type": "weapon",
+        "extra_flags": [
+            "melt_drop"
+        ],
+        "wear_flags": [
+            "take",
+            "wield"
+        ],
+        "value": [
+            "mace",
+            1,
+            6,
+            7,
+            0
+        ],
+        "level": 1,
+        "weight": 60,
+        "cost": 250,
+        "affects": [
+            {
+                "location": 18,
+                "modifier": 1,
+                "level": 1
+            }
+        ],
+        "extra_descr": [
+            {
+                "keyword": "mace",
+                "description": "You see a mace of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3701,
+        "name": "dagger sub merc",
+        "short_descr": "a sub issue dagger",
+        "description": "You see a sub issue dagger here.",
+        "material": "bronze",
+        "item_type": "weapon",
+        "extra_flags": [
+            "melt_drop"
+        ],
+        "wear_flags": [
+            "take",
+            "wield"
+        ],
+        "value": [
+            "dagger",
+            1,
+            4,
+            11,
+            0
+        ],
+        "level": 0,
+        "weight": 10,
+        "cost": 210,
+        "affects": [
+            {
+                "location": 18,
+                "modifier": 1,
+                "level": 0
+            }
+        ],
+        "extra_descr": [
+            {
+                "keyword": "dagger",
+                "description": "You see a dagger of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3702,
+        "name": "sword sub merc",
+        "short_descr": "a sub issue sword",
+        "description": "You see a sub issue sword here.",
+        "material": "bronze",
+        "item_type": "weapon",
+        "extra_flags": [
+            "melt_drop"
+        ],
+        "wear_flags": [
+            "take",
+            "wield"
+        ],
+        "value": [
+            "sword",
+            1,
+            6,
+            3,
+            0
+        ],
+        "level": 1,
+        "weight": 30,
+        "cost": 360,
+        "affects": [
+            {
+                "location": 18,
+                "modifier": 1,
+                "level": 1
+            }
+        ],
+        "extra_descr": [
+            {
+                "keyword": "sword",
+                "description": "You see a sword of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3703,
+        "name": "vest sub merc",
+        "short_descr": "a sub issue vest",
+        "description": "You see a sub issue vest here.",
+        "material": "leather",
+        "item_type": "armor",
+        "extra_flags": [
+            "melt_drop"
+        ],
+        "wear_flags": [
+            "take",
+            "body"
+        ],
+        "value": [
+            1,
+            1,
+            1,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 50,
+        "cost": 144,
+        "extra_descr": [
+            {
+                "keyword": "vest",
+                "description": "You see a vest of great but cheap craftsmanship.  Stamped on the side is:\nMerc Industries\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3704,
+        "name": "shield sub merc",
+        "short_descr": "a sub issue shield",
+        "description": "You see a sub issue shield here.",
+        "material": "wood",
+        "item_type": "armor",
+        "extra_flags": [
+            "melt_drop"
+        ],
+        "wear_flags": [
+            "take",
+            "shield"
+        ],
+        "value": [
+            1,
+            1,
+            1,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 30,
+        "cost": 108,
+        "extra_descr": [
+            {
+                "keyword": "shield",
+                "description": "You see a shield of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3716,
+        "name": "banner war merc",
+        "short_descr": "a war banner",
+        "description": "A war banner is on the floor here.",
+        "material": "cloth",
+        "item_type": "light",
+        "extra_flags": [
+            "glow",
+            "magic"
+        ],
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            0,
+            0,
+            200,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 20,
+        "cost": 380,
+        "affects": [
+            {
+                "location": 20,
+                "modifier": -1,
+                "level": 0
+            },
+            {
+                "location": 17,
+                "modifier": -1,
+                "level": 0
+            }
+        ],
+        "extra_descr": [
+            {
+                "keyword": "banner",
+                "description": "This is the official Merc war banner to see you through the darkest realm!\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3718,
+        "name": "staff sub merc",
+        "short_descr": "a sub issue staff",
+        "description": "You see a sub issue staff here.",
+        "material": "wood",
+        "item_type": "weapon",
+        "extra_flags": [
+            "melt_drop"
+        ],
+        "wear_flags": [
+            "take",
+            "wield"
+        ],
+        "value": [
+            "staff",
+            1,
+            5,
+            7,
+            32
+        ],
+        "level": 1,
+        "weight": 40,
+        "cost": 290,
+        "affects": [
+            {
+                "location": 19,
+                "modifier": 1,
+                "level": 1
+            },
+            {
+                "location": 18,
+                "modifier": 2,
+                "level": 1
+            }
+        ],
+        "extra_descr": [
+            {
+                "keyword": "staff",
+                "description": "You see a staff of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3719,
+        "name": "axe sub merc",
+        "short_descr": "a sub issue axe",
+        "description": "You see a sub issue axe here.",
+        "material": "bronze",
+        "item_type": "weapon",
+        "extra_flags": [
+            "melt_drop"
+        ],
+        "wear_flags": [
+            "take",
+            "wield"
+        ],
+        "value": [
+            "axe",
+            1,
+            6,
+            25,
+            0
+        ],
+        "level": 1,
+        "weight": 50,
+        "cost": 350,
+        "affects": [
+            {
+                "location": 18,
+                "modifier": 1,
+                "level": 1
+            }
+        ],
+        "extra_descr": [
+            {
+                "keyword": "axe",
+                "description": "You see an axe of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3720,
+        "name": "flail sub merc",
+        "short_descr": "a sub issue flail",
+        "description": "You see a sub issue flail here.",
+        "material": "bronze",
+        "item_type": "weapon",
+        "extra_flags": [
+            "melt_drop"
+        ],
+        "wear_flags": [
+            "take",
+            "wield"
+        ],
+        "value": [
+            "flail",
+            1,
+            5,
+            8,
+            0
+        ],
+        "level": 1,
+        "weight": 50,
+        "cost": 310,
+        "affects": [
+            {
+                "location": 19,
+                "modifier": 1,
+                "level": 1
+            }
+        ],
+        "extra_descr": [
+            {
+                "keyword": "flail",
+                "description": "You see a flail of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3721,
+        "name": "whip sub merc",
+        "short_descr": "a sub issue whip",
+        "description": "You see a sub issue whip here.",
+        "material": "leather",
+        "item_type": "weapon",
+        "extra_flags": [
+            "melt_drop"
+        ],
+        "wear_flags": [
+            "take",
+            "wield"
+        ],
+        "value": [
+            "whip",
+            2,
+            2,
+            4,
+            0
+        ],
+        "level": 1,
+        "weight": 20,
+        "cost": 330,
+        "affects": [
+            {
+                "location": 18,
+                "modifier": 2,
+                "level": 1
+            }
+        ],
+        "extra_descr": [
+            {
+                "keyword": "whip",
+                "description": "You see a whip of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+            }
+        ]
+    },
+    {
+        "vnum": 3722,
+        "name": "glaive sub merc",
+        "short_descr": "a sub issue glaive",
+        "description": "You see a sub issue glaive here.",
+        "material": "wood",
+        "item_type": "weapon",
+        "extra_flags": [
+            "melt_drop"
+        ],
+        "wear_flags": [
+            "take",
+            "wield"
+        ],
+        "value": [
+            "polearm",
+            1,
+            7,
+            3,
+            32
+        ],
+        "level": 1,
+        "weight": 80,
+        "cost": 183,
+        "affects": [
+            {
+                "location": 19,
+                "modifier": 1,
+                "level": 1
+            }
+        ],
+        "extra_descr": [
+            {
+                "keyword": "glaive",
+                "description": "You see a glaive of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n"
+            }
+        ]
+    }
+]
