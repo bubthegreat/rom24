@@ -1,0 +1,40 @@
+"""The progs of KBK's later areas (KBK iprog.c, mprog.c), and KBK's brand and
+strap places to wear things, in a running game."""
+import pytest
+from helpers import _room, pin_range, run, spawn_item, spawn_mob
+
+from rom24 import api, const, fight, handler_game, instance, loading, merc, prog_triggers, update
+from rom24.flags import AffectFlag
+
+CITYGUARD = 3060
+NAMES = """
+remove_prog_crystal_tiara wear_prog_crystal_tiara remove_prog_ring_wizardry wear_prog_ring_wizardry
+remove_prog_gauntlets_striking wear_prog_gauntlets_striking fight_prog_gauntlets_striking fight_prog_etched_pendant
+give_prog_cabal_item fight_prog_cure_critical fight_prog_arcana_sword fight_prog_hair_bracelet fight_prog_blood_bracelet
+fight_prog_shredded_wings invoke_prog_deathwalk_statue fight_prog_seraphim_axe fight_prog_orb_dominion
+fight_prog_clock_tattoo fight_prog_earthsplitter fight_prog_dispel_shield speech_prog_jade_orb wear_prog_stone_skin
+remove_prog_stone_skin wear_prog_quest_reward_channeler_helm wear_prog_quest_reward_channeler_robe
+wear_prog_quest_reward_channeler_neck remove_prog_quest_reward_channeler_helm remove_prog_quest_reward_channeler_robe
+remove_prog_quest_reward_channeler_neck invoke_prog_quest_reward_channeler_ankh wear_prog_quest_reward_thief_belt
+remove_prog_quest_reward_thief_belt wear_prog_quest_reward_thief_boots remove_prog_quest_reward_thief_boots
+wear_prog_quest_reward_thief_robe pulse_prog_quest_reward_thief_robe remove_prog_quest_reward_thief_robe
+wear_prog_quest_reward_healer_ring remove_prog_quest_reward_healer_ring wear_prog_quest_reward_healer_bracelet
+remove_prog_quest_reward_healer_bracelet wear_prog_quest_reward_healer_sleeves remove_prog_quest_reward_healer_sleeves
+invoke_prog_quest_reward_healer_statue wear_prog_quest_reward_elementalist_neck remove_prog_quest_reward_elementalist_neck
+wear_prog_quest_reward_elementalist_belt remove_prog_quest_reward_elementalist_belt
+wear_prog_quest_reward_elementalist_helm remove_prog_quest_reward_elementalist_helm wear_prog_rune_dagger
+remove_prog_rune_dagger fight_prog_cloak_embrace remove_prog_cloak_displacement wear_prog_cloak_displacement
+invoke_prog_charm_ivory_knowledge invoke_prog_charm_earthen_vitality invoke_prog_charm_dragonbone_strength
+greet_prog_outer_guardian greet_prog_inner_guardian death_prog_inner_guardian death_prog_outer_guardian
+attack_prog_outer_guardian move_prog_outer_guardian greet_prog_centurion greet_prog_battlefield_soldier
+greet_prog_battlefield_paladin greet_prog_battlefield_troll greet_prog_battlefield_goblin fight_prog_warrior_mercenary
+fight_prog_thief_mercenary fight_prog_assassin_mercenary pulse_prog_sequestered fight_prog_sequestered
+speech_prog_enforcer speech_prog_toller give_prog_toller give_prog_midian_end
+""".split()
+
+
+def test_every_prog_of_the_later_areas_is_written(booted_world):
+    assert len(NAMES) == 78
+    named = api.pack_module("kbk/hooks/progs_named.py")
+    assert [line for line in named.unwritten() if line.split("KBK's ")[1].split()[0] in NAMES] == []
+    assert loading.report.failed == {}
