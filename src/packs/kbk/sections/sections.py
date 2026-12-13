@@ -61,7 +61,7 @@ class Char(api.Section):
     specs: list[str] = []  # WSPEC: extended_flags
     mprog_delay: int = 0
     pause: int = 0  # rounds since a blow: the adrenaline that keeps one from quitting
-    hometown: int = 0  # hometown_table: 1 Midgaard, 2 New Thalos, 3 Arkham, 4 Naiadia, 5 Asgard
+    hometown: int = 1  # hometown_table: 1 Midgaard, 2 New Thalos, 3 Arkham, 4 Naiadia, 5 Asgard; KBK asks at creation (not ported yet), so Midgaard
     eavesdrop: int = 0
     cloaked: int = 0
     set_items_worn: list[int] = [0] * 6  # MAX_SET_TYPES
