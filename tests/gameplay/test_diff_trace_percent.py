@@ -95,8 +95,8 @@ def test_can_see_rolls_number_percent_against_a_sneaker(room, trace):
         looker.extract(True)
         sneaker.extract(True)
     # Stock's rule is Living.stock_can_see, the answer of the hook sees.
-    assert own(trace, "stock_can_see") == [own(trace, "stock_can_see")[0]]
-    assert own(trace, "stock_can_see")[0][:3] == ["percent", "-", "-"]
+    assert len(own(trace, "can_see")) == 1  # the trace names stock_can_see by its C name
+    assert own(trace, "can_see")[0][:3] == ["percent", "-", "-"]
 
 
 def test_saves_spell_rolls_number_percent(room, trace):
