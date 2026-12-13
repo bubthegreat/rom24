@@ -1,8 +1,12 @@
 """KBK's affects of rooms at work (lib/room_affects_helpers.py has KBK's
 functions): when they count down, the blizzard's cold (its tick_fun, in
-spells/classes_tracerah.py), the owner's going, the tripwire, what a room's
-affect does to one who walks (KBK act_move.c move_char), the alarm, and the
-explosive that a thief plants (KBK update.c obj_update).
+spells/classes_tracerah.py), the owner's going, the tripwire (KBK handler.c
+char_to_room and char_from_room, so any arrival trips it), and the explosive
+that a thief plants (KBK update.c obj_update).
+
+What a room's affect does to one who walks (hurricane, randomizer, snare,
+drag snare, alarm) is in KBK's walk, lib/sys_world.py move_char, at the
+places KBK act_move.c move_char has it.
 
 KBK's own messages when a room's affect ends: none. KBK's room_update shows
 nothing, and affect_to_room clears the only end_fun (blizzard_end,
@@ -14,7 +18,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Literal, cast
 
-from rom24 import api, fight, game_utils, handler_game, instance, merc, state_checks
+from rom24 import api, game_utils, handler_game, merc, state_checks
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
@@ -25,11 +29,7 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
 
-DAM_WIND = 22  # KBK merc.h 983: a damage type the engine lacks
 OBJ_VNUM_THIEF_PLANT_EXPLOSIVE = 218  # KBK merc.h 1310
-# Who sprang a snare in the walk now going on (KBK move_char's local
-# snaretripped): the walker's id to the room. moved() takes it out.
-_snared: dict[int, int] = {}
 
 
 def _raffects() -> types.ModuleType:
@@ -145,138 +145,6 @@ def entered_room(ch: Living, room: Room) -> None:
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         owner.affect_strip("tripwire")
         raffects.affect_strip_room(room, "tripwire")
-
-
-# --- a walk (KBK act_move.c move_char) -----------------------------------------------------------
-
-
-def _hurricane(ch: Living, room: Room, times: int) -> bool:
-    """KBK act_move.c 107-135: a hurricane in the room one heads to (level
-    times 2) or stands in (level times 1) knocks one down, unless an immortal."""
-    raffects = _raffects()
-    if ch.is_immortal() or not raffects.is_affected_room(room, "hurricane"):
-        return False
-    hurr = cast("AFFECT_DATA", raffects.room_affect_find(room, "hurricane"))  # AFFECT_DATA: is_affected_room above
-    handler_game.act("A billowing wind knocks you down, preventing you from heading that way!", ch, None, None, merc.TO_CHAR)
-    handler_game.act("A billowing wind knocks $n down!", ch, None, None, merc.TO_ROOM)
-    hurr_owner = raffects.owner(hurr)
-    kbk_fight = _kbk_fight()
-    kbk_fight.damage_newer(
-        hurr_owner if hurr_owner is not None else ch, ch, hurr.level * times + game_utils.number_range(1, 5),
-        merc.TYPE_UNDEFINED, DAM_WIND, True, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT,
-        "fall", kbk_fight.PLURAL, kbk_fight.DAM_POSSESSIVE, None, False,
-    )
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
-    return True
-
-
-@api.hook(api.hooks.move_direction)
-def move_direction(ch: Living, door: int, to_room: Room) -> int:
-    """KBK act_move.c move_char 107-174: a hurricane where one goes or where
-    one stands stops the walk; a randomized room sends one by a random exit
-    that one can see (KBK's 1000 tries)."""
-    in_room = cast("Room", ch.in_room)  # Room: one who walks stands somewhere
-    if _hurricane(ch, to_room, 2) or _hurricane(ch, in_room, 1):
-        return -1
-    if _raffects().room_affected(in_room, _raffects().AFF_ROOM_RANDOMIZER):
-        for _ in range(1000):
-            d0 = game_utils.number_range(0, 5)
-            pexit = in_room.exit[d0]
-            if pexit is None or not pexit.to_room or not ch.can_see_room(pexit.to_room):
-                continue
-            return d0
-    return door
-
-
-def _springs_snare(ch: Living, to_room: Room) -> None:
-    """KBK act_move.c 421-447: a snare holds a player who is not of its
-    maker's group or cabal and whom its maker may harm. KBK's snare affect
-    has where TO_CHAR (3, TO_RESIST) and no bits, which does nothing: it is
-    TO_AFFECTS here."""
-    raffects = _raffects()
-    snareaffect = raffects.room_affect_find(to_room, "snare")
-    snaremaker = raffects.owner(snareaffect) if snareaffect is not None else None
-    if (
-        snaremaker is None
-        or snaremaker is ch
-        or fight.is_safe(ch, snaremaker)
-        or ch.is_same_group(snaremaker)
-        or api.pack_module("kbk/lib/specials_helpers.py").same_cabal(ch, snaremaker)
-        or (ch.is_immortal() and not snaremaker.is_immortal())
-    ):
-        return
-    handler_game.act(
-        "A tangled mass of vines descends upon you, entangling you and rendering you immobile!", ch, None, None, merc.TO_CHAR
-    )
-    handler_game.act(
-        "A tangled mass of vines descends upon $n, entangling $m and rendering $m immobile!", ch, None, None, merc.TO_ROOM
-    )
-    snareaf = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="snare", level=ch.level, duration=1, location=merc.APPLY_NONE, modifier=0, bitvector=0
-    )
-    _state().affect(snareaf).aftype = _state().AFT_SKILL
-    ch.affect_add(snareaf)
-    _snared[cast("int", ch.instance_id)] = cast("int", to_room.instance_id)
-    snaremaker.send("You hear a loud cracking noise as %s stumbles into your snares.\n" % ch.name)
-
-
-def _dragged(ch: Living, from_room: Room, to_room: Room) -> bool:
-    """KBK act_move.c 449-469: a drag snare pulls one who does not fly to
-    its maker, while the maker waits for it. KBK takes the room's snare from
-    the room one came from (in_room), so the one in to_room stays, of no use
-    now that its maker's is gone. A maker not in the game (KBK's C would
-    crash) pulls nobody."""
-    raffects = _raffects()
-    dragaf = raffects.room_affect_find(to_room, "drag snare")
-    owner = raffects.owner(dragaf) if dragaf is not None else None
-    if owner is None or not owner.is_affected("drag snare") or ch.is_affected(AffectFlag.FLYING):
-        return False
-    owner.send("You feel someone step into your snare and give it a sharp pull!\n")
-    ch.send("You feel a pull on your foot and suddenly you're somewhere else!\n")
-    to_room.get(ch)
-    cast("Room", owner.in_room).put(ch)  # Room: one in the game stands somewhere
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
-    raffects.affect_strip_room(from_room, "drag snare")
-    owner.affect_strip("drag snare")
-    handler_game.act("$N is dragged into the room on the end of your rope!", owner, None, ch, merc.TO_CHAR)
-    ch.do_look("auto")
-    return True
-
-
-@api.hook(api.hooks.arrived)
-def arrived(ch: Living, from_room: Room, to_room: Room) -> bool | None:
-    """KBK act_move.c move_char: one who walks lets go of one's own drag
-    snare (311-312, before leaving); then, after the look (419-470), a snare
-    may hold a player, and a drag snare may pull one away (the walk ends)."""
-    raffects = _raffects()
-    _snared.pop(cast("int", ch.instance_id), None)
-    if ch.is_affected("drag snare"):
-        ch.affect_strip("drag snare")
-    if raffects.is_affected_room(to_room, "snare") and not ch.is_npc():
-        _springs_snare(ch, to_room)
-    if raffects.is_affected_room(to_room, "drag snare") and not ch.is_npc():
-        return _dragged(ch, from_room, to_room) or None
-    return None
-
-
-@api.hook(api.hooks.moved)
-def moved(ch: Living, from_room: Room, to_room: Room) -> None:
-    """KBK act_move.c move_char 530-564: once the followers came, a sprung
-    snare is gone from the room; then each alarm in the room one walked
-    into tells its maker, once. A mob sets off no alarm."""
-    raffects = _raffects()
-    if _snared.pop(cast("int", ch.instance_id), None) == to_room.instance_id and raffects.is_affected_room(to_room, "snare"):
-        raffects.affect_strip_room(to_room, "snare")
-    if ch.is_npc() or ch.in_room is None:
-        return
-    here = ch.in_room
-    state = _state()
-    for tch in list(instance.characters.values()):
-        held = state.char(tch)
-        if not held.alarm or held.alarm != here.vnum:
-            continue
-        tch.send("%s has entered %s.\n" % (state_checks.PERS(ch, tch), here.name))
-        held.alarm = 0
 
 
 # --- the explosive (KBK update.c obj_update 1459-1506) -----------------------------------------

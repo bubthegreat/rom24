@@ -74,24 +74,9 @@ def is_newbie(ch: Living) -> bool:
     return not ch.is_npc() and bool(_state().char(ch).newbie)
 
 
-def is_same_cabal(ch: Living, victim: Living) -> bool:
-    """KBK handler.c is_same_cabal 393-399: no cabal (an independent one) is
-    no shared cabal."""
-    state = _state()
-    cabal = cast("str", state.char(ch).cabal)
-    return bool(cabal) and cabal == cast("str", state.char(victim).cabal)
-
-
-def _room_affect(room: Room, name: str) -> dict[str, str | int] | None:
-    """KBK room_affect_find: the newest affect of that name on the room."""
-    helpers = api.pack_module("kbk/lib/classes_helpers.py")
-    return next((raf for raf in helpers.room_affects(room) if raf["name"] == name), None)
-
-
-def _strip_room(room: Room, name: str) -> None:
-    """KBK handler.c affect_strip_room: every affect of that name leaves."""
-    helpers = api.pack_module("kbk/lib/classes_helpers.py")
-    room.packs["kbk"].affects = [raf for raf in helpers.room_affects(room) if raf["name"] != name]
+def _raffects() -> Any:  # noqa: ANN401 the module lib/room_affects_helpers.py
+    """The engine's room affects, as KBK reads them (lib/room_affects_helpers.py)."""
+    return api.pack_module("kbk/lib/room_affects_helpers.py")
 
 
 def _imm_in_room(fmt: str, ch: Living, arg2: str | None) -> None:
@@ -190,8 +175,8 @@ def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR09
         return
     if ch.is_affected("forest blending"):
         un_forest_blend(ch)
-    if ch.is_affected("dragsnare"):
-        ch.affect_strip("dragsnare")
+    if ch.is_affected("drag snare"):  # KBK const.c 9514: gsn_dragsnare is "drag snare"
+        ch.affect_strip("drag snare")
     creeps = ch.is_affected("creep")
     if ch.is_affected(state.flag(AffectFlag, "camouflage")) and not creeps:
         magic_b.un_camouflage(ch)
@@ -225,8 +210,8 @@ def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR09
     if in_room is to_room:  # no circular follows
         return
     _followers(ch, in_room, door)
-    if snared and _room_affect(to_room, "snare") is not None:
-        _strip_room(to_room, "snare")
+    if snared and _raffects().is_affected_room(to_room, "snare"):
+        _raffects().affect_strip_room(to_room, "snare")
     murder_entry_trigger(ch)
     piranha_check(ch)
     _alarms(ch)
@@ -244,24 +229,27 @@ def _area_file(room: Room) -> str:
 
 
 def _randomized(room: Room) -> bool:
-    """KBK IS_ROOM_AFFECTED(room, AFF_ROOM_RANDOMIZER): only the randomizer's
-    affect on a room sets that bit (extra.c 321)."""
-    return _room_affect(room, "randomizer") is not None
+    """KBK IS_ROOM_AFFECTED(room, AFF_ROOM_RANDOMIZER) (act_move.c 162): the
+    randomizer's affect sets that bit (extra.c 321)."""
+    raffects = _raffects()
+    return bool(raffects.room_affected(room, raffects.AFF_ROOM_RANDOMIZER))
 
 
 def _hurricane(ch: Living, room: Room, times: int) -> bool:
     """KBK act_move.c 107-135: a hurricane in the room one goes to (``times``
-    2) or leaves (1) knocks one down. True: it did."""
-    raf = _room_affect(room, "hurricane")
-    if raf is None or ch.is_immortal():
+    2) or leaves (1) knocks one down. True: it did. The blow is its maker's
+    (find_char_by_name, a player), else one's own."""
+    raffects = _raffects()
+    if not raffects.is_affected_room(room, "hurricane") or ch.is_immortal():
         return False
+    raf = raffects.room_affect_find(room, "hurricane")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     handler_game.act("A billowing wind knocks you down, preventing you from heading that way!", ch, None, None, merc.TO_CHAR)
     handler_game.act("A billowing wind knocks $n down!", ch, None, None, merc.TO_ROOM)
-    owner = _state().by_name(str(raf["owner_name"]))
-    dam = cast("int", raf["level"]) * times + game_utils.number_range(1, 5)
+    owner = raffects.owner(raf)
+    dam = raf.level * times + game_utils.number_range(1, 5)
     fight_lib.damage_newer(
-        owner or ch, ch, dam, merc.TYPE_UNDEFINED, DAM_WIND, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
+        owner if owner is not None else ch, ch, dam, merc.TYPE_UNDEFINED, DAM_WIND, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
         fight_lib.HIT_NOMULT, "fall", fight_lib.PLURAL, fight_lib.DAM_POSSESSIVE, None, False,
     )
     state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
@@ -407,16 +395,16 @@ def _arriving(ch: Living, in_room: Room, to_room: Room, dir_name: str) -> str:
 def _snare(ch: Living, to_room: Room, state: Any) -> bool:  # noqa: ANN401 the module lib/state.py
     """KBK act_move.c 418-448: a ranger's snare in the room holds a player
     who is not of the ranger's group or cabal. True: it caught one."""
-    raf = _room_affect(to_room, "snare")
-    if raf is None or ch.is_npc():
+    raffects = _raffects()
+    if not raffects.is_affected_room(to_room, "snare") or ch.is_npc():
         return False
-    maker = state.by_name(str(raf["owner_name"]))
+    maker = raffects.owner(raffects.room_affect_find(to_room, "snare"))
     if (
         maker is None
         or maker is ch
         or fight.is_safe(ch, maker)
         or ch.is_same_group(maker)
-        or is_same_cabal(ch, maker)
+        or api.pack_module("kbk/lib/cabals_helpers.py").same(ch, maker)
         or (ch.is_immortal() and not maker.is_immortal())
     ):
         return False
@@ -435,11 +423,12 @@ def _dragsnare(ch: Living, in_room: Room, to_room: Room) -> bool:
     """KBK act_move.c 450-473: a ranger's drag snare pulls a player who does
     not fly to the ranger. True: it did, and the move ends there. KBK
     strips the snare from the room ``ch`` left (``in_room``), as here."""
-    raf = _room_affect(to_room, "dragsnare")
-    if raf is None or ch.is_npc():
+    raffects = _raffects()
+    if not raffects.is_affected_room(to_room, "drag snare") or ch.is_npc():
         return False
-    owner = _state().by_name(str(raf["owner_name"]))
-    if owner is None or not owner.is_affected("dragsnare") or ch.is_affected(AffectFlag.FLYING) or owner.in_room is None:
+    owner = raffects.owner(raffects.room_affect_find(to_room, "drag snare"))
+    # KBK's C reads a maker not in the game (NULL) and would crash: nobody is pulled.
+    if owner is None or not owner.is_affected("drag snare") or ch.is_affected(AffectFlag.FLYING) or owner.in_room is None:
         return False
     owner.send("You feel someone step into your snare and give it a sharp pull!\n")
     ch.send("You feel a pull on your foot and suddenly you're somewhere else!\n")
@@ -448,8 +437,8 @@ def _dragsnare(ch: Living, in_room: Room, to_room: Room) -> bool:
     there.put(ch)
     prog_triggers.fire_entry(there, ch)
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
-    _strip_room(in_room, "dragsnare")
-    owner.affect_strip("dragsnare")
+    raffects.affect_strip_room(in_room, "drag snare")
+    owner.affect_strip("drag snare")
     handler_game.act("$N is dragged into the room on the end of your rope!", owner, None, ch, merc.TO_CHAR)
     ch.do_look("auto")
     return True

@@ -39,7 +39,7 @@ def _affect(sn: str, aftype: int, **fields: object) -> handler_game.AFFECT_DATA:
 )
 def spell_randomizer(ctx: api.SpellCtx) -> None:
     """KBK extra.c 270-339 (Outlaw's): the room sends each who walks out by
-    a random exit (hooks/room_affects.py move_direction), and costs the
+    a random exit (lib/sys_world.py move_char), and costs the
     caster up to 200 hit points."""
     state = api.pack_module("kbk/lib/state.py")
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
