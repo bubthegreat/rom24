@@ -402,6 +402,7 @@ def test_undead_drain_does_nothing(mage, mobs_led, said):
 def test_team_spirit(mage, players, said, monkeypatch):
     other = players("Magethree")
     other.mana = 0
+    mage.packs["kbk"].newbie = False  # KBK is_safe: a newbie is safe from its own harm
     cast_at("team spirit", mage, other)
     assert said(mage) == "You can only team up with Cabal Arcana members.\n"
     other.packs["kbk"].cabal = "arcana"
@@ -1235,6 +1236,7 @@ def test_dispel_evil(mage, guard, said, no_saves, monkeypatch):
 def test_dispel_good_turns_on_a_good_caster(mage, guard, said, no_saves, monkeypatch):
     pin_range(monkeypatch, lambda low, high: low)
     mage.alignment, guard.alignment = 300, -300
+    mage.packs["kbk"].newbie = False  # KBK is_safe: a newbie is safe from its own harm
     hit = mage.hit
     cast_at("dispel good", mage, guard)
     assert mage.hit < hit and guard.hit == 30000

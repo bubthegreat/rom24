@@ -271,9 +271,10 @@ def test_pyrotechnics_spare_the_group(players, guard, monkeypatch, said):
     mob = guard(ch)
     seen = blows(monkeypatch)
     pin_range(monkeypatch, lambda low, high: high)
-    saves(monkeypatch, False)
+    saves(monkeypatch, *[False] * len(ch.in_room.people))
     cast_on("pyrotechnics", ch, None, kind=merc.TARGET_NONE)
-    assert seen == [(mob, 150 + 100 + 130, "pyrotechnics", merc.DAM_FIRE)]
+    # KBK's is_safe spares no shopkeeper (sys_fight.py): the room's smith is struck too.
+    assert [blow for blow in seen if blow[0] is mob] == [(mob, 150 + 100 + 130, "pyrotechnics", merc.DAM_FIRE)]
     assert ch.wait == 2 * merc.PULSE_VIOLENCE
 
 

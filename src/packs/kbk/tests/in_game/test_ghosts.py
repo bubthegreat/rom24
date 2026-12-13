@@ -41,6 +41,7 @@ def test_the_last_constitution_makes_a_ghost(players, said, monkeypatch):
     corpse.extract()
     ch.put(sword)
     ch.gold = 7
+    kbk(ch).ghost_timer = 0  # the short ghost of the last death is over
     fight.damage(guard, ch, 30000, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
     text = said(ch)
     assert kbk(ch).ghost == "CON-DIE" and ch.perm_stat[merc.STAT_CON] == 2
@@ -215,6 +216,7 @@ def test_a_thief_finds_nothing_on_a_ghost(players):
 
 def test_a_new_ghosts_pet_goes(players):
     ch = players("Ghosta")
+    kbk(ch).newbie = False  # KBK is_safe: a newbie is safe from its own harm
     pet = spawn_mob(ZOMBIE, ch.in_room)
     pet.master, pet.leader, ch.pet = ch.instance_id, ch.instance_id, pet.instance_id
     pet.affected_by |= AffectFlag.CHARM

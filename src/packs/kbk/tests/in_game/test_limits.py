@@ -9,6 +9,13 @@ CITYGUARD, SWORD, BAG, ZOMBIE = 3060, 3022, 3032, 2901
 SHOP, CAP = 3035, 3067
 
 
+def coins_in(corpse):
+    """The gold of the coins in a corpse."""
+    return sum(
+        instance.items[number].value[1] for number in corpse.inventory if instance.items[number].item_type == merc.ITEM_MONEY
+    )
+
+
 def kbk(thing):
     return thing.packs["kbk"]
 
@@ -138,8 +145,9 @@ def test_the_kill_of_the_living(players, said):
     handler_magic.target_name = "corpse"
     const.skill_table["animate dead"].spell_fun("animate dead", 50, ghost, None, merc.TARGET_NONE)
     assert corpse.instance_id in instance.items and sword.in_item is corpse
+    coins = coins_in(corpse)  # KBK's for the guard's level; its own 10 are gone (sys_fight.py make_corpse)
     run(living, "get all corpse")
-    assert sword.in_living is living and living.gold == 10
+    assert sword.in_living is living and living.gold == coins > 0
     corpse.extract()
 
 
@@ -150,11 +158,12 @@ def test_the_kill_of_a_ghost(players, said):
     guard.gold, guard.silver = 10, 3
     kill(ghost, guard)
     corpse = corpse_in_room(ghost.in_room)
+    coins = coins_in(corpse)  # its own 10 and 3, and KBK's for its level (sys_fight.py make_corpse): all ghostly
     for command in ("get sword corpse", "get coins corpse", "get all corpse", "sacrifice corpse"):
         run(living, command)
-    assert living.inventory == [] and (living.gold, living.silver) == (0, 0) and len(corpse.inventory) == 2
+    assert living.inventory == [] and (living.gold, living.silver) == (0, 0) and len(corpse.inventory) == 3
     run(ghost, "get all corpse")
-    assert sword.in_living is ghost and (ghost.gold, ghost.silver) == (10, 3)
+    assert sword.in_living is ghost and (ghost.gold, ghost.silver) == (coins, 3) and coins > 10
     run(ghost, "sacrifice corpse")
     assert corpse.instance_id not in instance.items
 

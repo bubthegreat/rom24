@@ -270,6 +270,7 @@ def test_a_death_takes_constitution_and_no_experience(ch):
     guard = spawn_mob(CITYGUARD, ch.in_room)
     ch.exp = 900000
     for death in range(1, 5):
+        ch.packs["kbk"].ghost_timer = 0  # the short ghost of the last death is over
         ch.hit = 10
         ch.position = merc.POS_STANDING
         fight.damage(guard, ch, 30000, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
@@ -311,6 +312,7 @@ def test_infinity_rejects_the_impure(ch, infinity):
     ch.in_room.put(infinity)
     ch.alignment = 0
     ch.hit = ch.max_hit = 20000
+    ch.packs["kbk"].newbie = False  # KBK is_safe: a newbie is safe from its own harm
     run(ch, "get infinity")
     said = text(ch)
     assert "Sensing your impurity, a holy sword named 'Infinity' rejects you!" in said and "heavenly wrath" in said
@@ -321,6 +323,7 @@ def test_infinity_is_not_sacrificed(ch, infinity):
     ch.get(infinity)
     ch.in_room.put(infinity)
     ch.hit = ch.max_hit = 20000
+    ch.packs["kbk"].newbie = False  # KBK is_safe: a newbie is safe from its own harm
     run(ch, "sacrifice infinity")
     assert "YOU DARE?!?!?!" in text(ch)
     assert ch.hit < 20000 and infinity.in_room is ch.in_room

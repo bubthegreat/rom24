@@ -464,6 +464,7 @@ def test_the_animated_armor_rescues_its_master(ch, foe, monkeypatch):
 def test_the_animated_weapon_strikes_as_its_kind(ch, foe, monkeypatch):
     weapon = spawn_mob(2918, ch.in_room)
     weapon.material, weapon.damroll = "axe", 10
+    weapon.master, weapon.affected_by = ch.instance_id, weapon.affected_by | AffectFlag.CHARM  # KBK is_safe: mobs fight mobs only so
     weapon.fighting, weapon.position = foe, merc.POS_FIGHTING
     rolls(monkeypatch, 75, default=5)
     prog_triggers.fire_fight(weapon, foe)
