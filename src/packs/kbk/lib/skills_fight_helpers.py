@@ -12,9 +12,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, game_utils, handler_game, handler_item, merc, nanny, state_checks
+from rom24 import api, const, game_utils, handler_game, handler_item, merc, state_checks
 from rom24 import fight as rom_fight
-from rom24.flags import AffectFlag, CommFlag, ExtraFlag, OffFlag
+from rom24.flags import AffectFlag, ExtraFlag, OffFlag
 
 if TYPE_CHECKING:
     import types
@@ -103,38 +103,10 @@ def garble(ch: Living, text: str) -> str:
 
 
 def myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: the yell of a victim, made by the
-    game. KBK's enforcers hear "yells in panic"; nobody is in a cabal here
-    yet, so all hear the plain yell."""
-    if ch.invis_level >= merc.LEVEL_HERO:
-        return
-    if ch.comm & CommFlag.NOSHOUT:
-        ch.send("You can't yell.\n")
-        return
-    if not argument:
-        ch.send("Yell what?\n")
-        return
-    if ch.is_affected("tigerclaw"):
-        ch.send("Your throat constricts too painfully.\n")
-        return
-    if ch.is_affected("gag"):
-        ch.send("You find difficultly talking.\n")
-        return
-    argument = garble(ch, argument)
-    if ch.is_affected("deafen"):
-        argument = argument.upper()
-    handler_game.act("You yell '$t'", ch, argument, None, merc.TO_CHAR)
-    for d in merc.descriptor_list:
-        other = cast("Living", d.character)  # Living: the con_playing test first (a playing descriptor holds its character)
-        if (
-            d.is_connected(nanny.con_playing)
-            and other is not ch
-            and other.in_room is not None
-            and other.in_room.area == cast("Room", ch.in_room).area  # Room: the yeller is somewhere
-            and not other.comm & CommFlag.QUIET
-        ):
-            argument = garble(ch, argument)
-            handler_game.act("$n yells '$t'", ch, argument, other, merc.TO_VICT)
+    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
+    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
+    one port of it)."""
+    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, argument)
 
 
 def is_wielded(ch: Living, weapon: str, kind: int) -> bool:

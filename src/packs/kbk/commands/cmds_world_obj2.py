@@ -3,9 +3,6 @@
 
 What KBK has and this pack does not yet:
 
-- Cabals. Nobody is in one here (``_cabal_of``), so a Rager's refusal of
-  staves, wands, potions and scrolls never fires, and an object only a cabal
-  may use is closed to all.
 - KBK's own ``wear_obj`` and its brand and strap slots: ``wear`` and ``hold``
   hand the object to the engine's ``wear_obj``. The engine has no brand
   slot, so the tattoo test of ``remove`` never fires.
@@ -63,9 +60,8 @@ def _improve(ch: Living, name: str, success: bool, mult: int) -> None:
 
 
 def _cabal_of(ch: Living) -> str:
-    """STUB: KBK's ch->cabal. The cabals are not here yet, so nobody is in
-    one."""
-    return ""
+    """KBK's ch->cabal (lib/cabals_helpers.py)."""
+    return cast("str", api.pack_module("kbk/lib/cabals_helpers.py").of(ch))
 
 
 def _rager_refuses(ch: Living, what: str) -> bool:

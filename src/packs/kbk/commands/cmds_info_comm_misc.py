@@ -3,9 +3,6 @@ act_comm.c, healer.c, note.c, comm.c).
 
 Left out, as no part of KBK has them here yet:
 
-- the cabals: quitting with a cabal's item, the cabal's notice of a logout,
-  a healer's lower prices for its own cabal (no player is in a cabal here,
-  so a cabal's healer turns every player away, as KBK's does an intruder);
 - the arena, the adrenaline of a fight (``pause``), login_log, saveCharmed
   and the save timer (``save_timer``): `save` saves each time.
 """
@@ -16,7 +13,21 @@ import logging
 import os
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, comm, const, game_utils, handler_ch, handler_game, handler_pc, hooks, instance, merc, nanny, notes, state_checks
+from rom24 import (
+    api,
+    comm,
+    const,
+    game_utils,
+    handler_ch,
+    handler_game,
+    handler_pc,
+    hooks,
+    instance,
+    merc,
+    nanny,
+    notes,
+    state_checks,
+)
 from rom24.flags import AffectFlag, RoomFlag, WizFlag
 
 if TYPE_CHECKING:
@@ -108,9 +119,14 @@ def do_quit_new(ctx: api.CommandCtx) -> None:
     if not room.room_flags & RoomFlag.LAW and not cabal and not state_checks.IS_IMMORTAL(ch):
         ch.send("You don't feel safe enough to quit here.\n")
         return
-    if cabal and not state_checks.IS_IMMORTAL(ch):
-        ch.send("You can't quit out in an enemy Cabal!\n")  # no player is in a cabal here
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    if cabal and not state_checks.IS_IMMORTAL(ch) and cabal != cabals.of(ch):
+        ch.send("You can't quit out in an enemy Cabal!\n")
         return
+    if any(cabals.is_cabal_item(item) for item in (instance.items[number] for number in ch.inventory)):
+        handler_game.act("You cannot quit with cabal items in your inventory!", ch, None, None, merc.TO_CHAR)
+        return
+    cabals.announce(ch, True)
     ch.send("Alas, all good things must come to an end.\n")
     handler_game.act("$n has left the realm.", ch, None, None, merc.TO_ROOM)
     carried = [instance.items[number] for number in ch.inventory]
@@ -204,8 +220,25 @@ def do_heal(ctx: api.CommandCtx) -> None:
         ch.send("The healer must be awake to heal you.\n")
         return
     argument, arg = game_utils.read_word(ctx.arg)
-    if _cabal(cast("Npc", mob)):  # Npc: a healer is a mob (is_npc() above)
-        mob.do_say("I do not heal intruders in my cabal!")  # no player is in a cabal here
+    own = _cabal(cast("Npc", mob))  # Npc: a healer is a mob (is_npc() above)
+    friend = bool(own) and own == api.pack_module("kbk/lib/cabals_helpers.py").of(ch)
+    if own and not friend:
+        mob.do_say("I do not heal intruders in my cabal!")
+        return
+    if not arg and friend:
+        mob.do_say("Hail, friend. I offer you the following supplications to aid you in the cause: ")
+        ch.send("  Light       :  Cure light wounds      25  gold\n")
+        ch.send("  Serious     :  Cure serious wounds    75  gold\n")
+        ch.send("  Critic      :  Cure critical wounds   125 gold\n")
+        ch.send("  Heal        :  Healing spell          250 gold\n")
+        ch.send("  Blind       :  Cure blindness         125 gold\n")
+        ch.send("  Disease     :  Cure disease           275 gold\n")
+        ch.send("  Poison      :  Cure poison            200 gold\n")
+        ch.send("  Uncurse     :  Remove curse           200 gold\n")
+        ch.send("  Restoration :  Restoration            350 gold\n")
+        ch.send("  Refresh     :  Restore movement       100 gold\n")
+        ch.send("  Mana        :  Restore mana           200 gold\n")
+        ch.send(" Type heal <type> to be healed.\n")
         return
     if not arg:
         mob.do_say("I offer you the following supplications: ")
@@ -236,6 +269,8 @@ def do_heal(ctx: api.CommandCtx) -> None:
     if spell and not fun:
         ch.send("The healer cannot give %s yet: that spell is not here.\n" % spell)
         return
+    if friend:
+        cost = game_utils.c_div(cost, 2)
     if mob.vnum == NEWBIE_HEALER:  # ty: ignore[missing-attribute] a healer is a mob (is_npc() above), and a mob has its vnum
         cost = game_utils.c_div(cost, 4)
     if cost > ch.gold:

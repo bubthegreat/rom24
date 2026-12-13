@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import const, game_utils, handler_game, merc, nanny, registry, state_checks
+from rom24 import api, const, game_utils, handler_game, merc, nanny, registry, state_checks
 from rom24.flags import AffectFlag, CommFlag
 
 if TYPE_CHECKING:
@@ -85,7 +85,7 @@ def is_ghost(ch: Living) -> bool:
 
 def room_cabal(room: Room) -> str:
     """KBK room->cabal: the cabal a room belongs to ("": none)."""
-    return cast("str", room.packs["kbk"].cabal)
+    return cast("str", api.pack_module("kbk/lib/cabals_helpers.py").of(room))
 
 
 def is_explore(room: Room | None) -> bool:

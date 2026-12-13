@@ -10,8 +10,6 @@ left out, as the area converter leaves them out.
 Not here yet, because nothing in the pack has it:
 - a room's affects (globe of darkness, hurricane, blizzard, ice slick): the
   engine's rooms have none, so their lines never show.
-- cabals: the cloaked figure's name shows to an immortal only (KBK: and to
-  the Ancient), and `eye` does not ask whether the Ancient is down.
 - OLC's security: one is a builder of an area by its builders list only.
 """
 
@@ -279,7 +277,7 @@ def show_char_0(victim: Living, ch: Living) -> None:
     if victim.is_affected("snare"):
         buf += "(Ensnared) "
     cloaked = victim.is_affected("cloak form")
-    if not victim.is_npc() and cloaked and ch.level > merc.LEVEL_HERO:
+    if not victim.is_npc() and cloaked and (ch.level > merc.LEVEL_HERO or api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "ancient"):
         buf += "[[%s]] " % true_name(victim)
     if victim.is_npc():
         ch.send(buf + terminal.as_typed(victim.long_descr))
@@ -1125,13 +1123,15 @@ def do_lore(ctx: api.CommandCtx) -> None:
 @api.command("eye", pos=merc.POS_STANDING)
 def do_eye(ctx: api.CommandCtx) -> None:
     """KBK act_info.c 4143-4197 do_eye_of_the_predator: to see the
-    invisible and the hidden, for a level in four. KBK first asks whether
-    the Ancient's cabal is down; cabals are not here."""
+    invisible and the hidden, for a level in four, while the Ancient's
+    cabal has its power."""
     ch = ctx.ch
     sn = "eye of the predator"
     guild = ch.guild
     if ch.get_skill(sn) == 0 or guild is None or ch.level < guild.level_of(const.skill_table[sn]):
         ch.send("Huh?\n")
+        return
+    if api.pack_module("kbk/lib/state.py").cabal_down(ch, "ancient", True):
         return
     if ch.is_affected(sn):
         ch.send("You already watch things through predatory eyes.\n")

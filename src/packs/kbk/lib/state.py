@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import const, flags, instance, merc
+from rom24 import api, const, flags, instance, merc
 
 if TYPE_CHECKING:
     import enum
@@ -156,5 +156,5 @@ def cabal_outer_guard(ch: Living) -> bool:
 
 def cabal_down(ch: Living, cabal: str, show: bool) -> bool:
     """KBK act_obj.c cabal_down_new: whether ``ch``'s cabal has lost its
-    power. The cabal items are not here yet, so no cabal ever has."""
-    return False
+    power (lib/cabals_helpers.py)."""
+    return cast("bool", api.pack_module("kbk/lib/cabals_helpers.py").cabal_down(ch, cabal, show))

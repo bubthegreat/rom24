@@ -12,8 +12,6 @@ coin is lost; what KBK says of coins (only gold) they say as KBK does.
 Not here yet, each named where KBK has it:
 - KBK's spirits (pcdata->death_status, HAS_DIED) and its short ghosts
   (ch->ghost): no state for them.
-- Cabal items (isCabalItem, cabal_table): there is no cabal table.
-  ``_is_cabal_item`` answers False until there is one.
 - A newbie may not loot (can_loot, pcdata->newbie): no newbie state.
 - The drop and give progs of an object, and a mob's bribe prog: the engine
   has no such trigger; drop and give fire "object drop" and "object give",
@@ -35,13 +33,12 @@ from rom24 import (
     hooks,
     instance,
     merc,
-    nanny,
     object_creator,
     prog_triggers,
     shop_utils,
     state_checks,
 )
-from rom24.flags import AffectFlag, CommFlag, ContainerFlag, ExtraFlag, PlrFlag, WearFlag, WizFlag
+from rom24.flags import AffectFlag, ContainerFlag, ExtraFlag, PlrFlag, WearFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -69,9 +66,9 @@ def _sneaking(ch: Living) -> bool:
 
 
 def _is_cabal_item(item: Items) -> bool:
-    """KBK act_info.c 4433 isCabalItem: the item of a cabal in cabal_table.
-    Stub: no cabal table is here yet, so nothing is a cabal item."""
-    return False
+    """KBK act_info.c 4433 isCabalItem: the item of a cabal in cabal_table
+    (lib/cabals_helpers.py)."""
+    return cast("bool", api.pack_module("kbk/lib/cabals_helpers.py").is_cabal_item(item))
 
 
 def _held(item: Items) -> object:
@@ -129,37 +126,10 @@ def _improve(ch: Living, name: str, success: bool, mult: int) -> None:
 
 
 def _myell(ch: Living, text: str) -> None:
-    """KBK act_comm.c 1358 do_myell: a yell that is not typed. KBK's garble
-    (the garble spell) and the enforcers' "yells in panic" wait for those
-    parts."""
-    if ch.invis_level >= merc.LEVEL_HERO:
-        return
-    if ch.comm & CommFlag.NOSHOUT:
-        ch.send("You can't yell.\n")
-        return
-    if not text:
-        ch.send("Yell what?\n")
-        return
-    if ch.is_affected("tigerclaw"):
-        ch.send("Your throat constricts too painfully.\n")
-        return
-    if ch.is_affected("gag"):
-        ch.send("You find difficultly talking.\n")
-        return
-    if ch.is_affected("deafen"):
-        text = text.upper()
-    handler_game.act("You yell '$t'", ch, text, None, merc.TO_CHAR)
-    area = cast("Room", ch.in_room).area
-    for d in merc.descriptor_list:
-        other = cast("Living", d.character)  # Living: a playing descriptor holds its character
-        if (
-            d.is_connected(nanny.con_playing)
-            and other is not ch
-            and other.in_room is not None
-            and other.in_room.area == area
-            and not other.comm & CommFlag.QUIET
-        ):
-            handler_game.act("$n yells '$t'", ch, text, other, merc.TO_VICT)
+    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
+    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
+    one port of it)."""
+    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, text)
 
 
 # --- get and take ------------------------------------------------------------------------
