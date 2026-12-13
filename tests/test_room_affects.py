@@ -185,3 +185,12 @@ def test_an_object_whose_timer_ends(pack, walker, monkeypatch):
         update.item_update()
     assert told == [item.short_descr] and item.instance_id not in instance.global_instances
     instance.items.pop(item.instance_id, None)
+
+
+def test_a_pack_hears_who_enters_and_leaves_a_room(pack, walker):
+    start = walker.in_room
+    door, there = a_way(start)
+    told = pack("a/one.py", "@api.hook(api.hooks.entered_room)\ndef came(ch, room):\n    told.append(('in', room.vnum))\n"
+                "@api.hook(api.hooks.leaving_room)\ndef went(ch, room):\n    told.append(('out', room.vnum, ch.instance_id in room.people))\n")
+    run(walker, DIRS[door])
+    assert told == [("out", start.vnum, True), ("in", there.vnum)]

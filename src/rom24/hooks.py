@@ -190,6 +190,18 @@ def room_affect_ended(room: Room, paf: AFFECT_DATA) -> None:
 
 
 @_point(None)
+def entered_room(ch: Living, room: Room) -> None:
+    """``ch`` has been put in ``room``: by a walk, a recall, a spell, a
+    login, a reset (stock handler.c char_to_room)."""
+
+
+@_point(None)
+def leaving_room(ch: Living, room: Room) -> None:
+    """``ch`` is about to be taken out of ``room``, and is still in it
+    (stock handler.c char_from_room)."""
+
+
+@_point(None)
 def moved(ch: Living, from_room: Room, to_room: Room) -> None:
     """A walk is over: ``ch`` came into ``to_room`` by an exit, and those who
     follow it came after it. Not when the exit leads back into the room."""

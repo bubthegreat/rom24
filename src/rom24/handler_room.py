@@ -143,6 +143,8 @@ class Room(
         # in_room unset, and the "shivers" act() crashed on it.
         if instance_object.is_living and cast("Living", instance_object).is_affected(AffectFlag.PLAGUE):
             self.spread_plague(cast("Living", instance_object))
+        if instance_object.is_living:
+            hooks.entered_room(cast("Living", instance_object), self)
         return instance_object
 
     if TYPE_CHECKING:
@@ -154,6 +156,8 @@ class Room(
 
     @override
     def get(self, instance_object: Items | Living) -> Items | Living:
+        if instance_object.is_living and instance_object.instance_id in self.inventory:
+            hooks.leaving_room(cast("Living", instance_object), self)
         if instance_object.instance_id in self.inventory:
             self.inventory.remove(instance_object.instance_id)
             instance_object._room_vnum = None
