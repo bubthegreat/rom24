@@ -5,7 +5,7 @@ hooks/cabals_bounty.py)."""
 import os
 
 import pytest
-from helpers import pin_range, run, spawn_mob
+from helpers import pin_range, run, spawn_item, spawn_mob
 
 from rom24 import api, const, handler_magic, instance, merc, settings
 from rom24.flags import AffectFlag, ImmFlag
@@ -302,3 +302,58 @@ def test_redeeminfo(players, said):
     assert "Grant the March skill." in out
     run(ch, "redeeminfo nothing")
     assert "That is not a valid redeemable reward." in said(ch)
+
+
+# --- the quest sets ---------------------------------------------------------------------------
+
+
+def bare(piece):
+    """A piece with no affects of its own (enchanted: not its index's), and
+    no progs: only the set's bonuses count."""
+    piece.enchanted, piece.affected = True, []
+    piece.packs["kbk"].progs = {}
+    return piece
+
+
+def test_the_warrior_set_gives_more_as_more_is_worn(players):
+    """KBK handler.c equip_char 2210-2218 and unequip_char 2310-2318 count
+    the pieces of a set worn; queststore.c check_set_item_warrior 1302-1342
+    gives at 2, 3 and 4 pieces, and takes it back piece by piece."""
+    ch = players("Setwarrior", guild="warrior")
+    pieces = [bare(spawn_item(vnum, ch)) for vnum in (2966, 2967, 2968, 2999)]
+    held = ch.packs["kbk"]
+    hit, attacks = ch.max_hit, held.num_attacks
+    ch.raw_equip(pieces[0], "feet")
+    assert held.set_items_worn[1] == 1 and ch.max_hit == hit
+    ch.captured.clear()
+    ch.raw_equip(pieces[1], "hands")
+    assert "You feel healthier.\n" in ch.captured and ch.max_hit == hit + 200
+    ch.raw_equip(pieces[2], "body")
+    assert "You feel a rush of insight into Critical Strike!\n" in ch.captured and ch.learned["critical strike"] == 100
+    ch.raw_equip(pieces[3], "main_hand")
+    assert "Your arms increase in speed.\n" in ch.captured and held.num_attacks == attacks + 1
+    assert held.set_items_worn[1] == 4
+    ch.captured.clear()
+    ch.raw_unequip(pieces[3])
+    assert "Your arms slow down.\n" in ch.captured and held.num_attacks == attacks
+    ch.raw_unequip(pieces[2])
+    assert "You lose your ability to Critical Strike!\n" in ch.captured and ch.learned["critical strike"] == -2
+    ch.raw_unequip(pieces[1])
+    assert "You feel more vulnerable.\n" in ch.captured and ch.max_hit == hit
+    ch.raw_unequip(pieces[0])
+    assert held.set_items_worn[1] == 0
+
+
+def test_a_mob_wears_a_set_without_learning(booted_world):
+    """KBK writes a mob's pcdata, which it has not (a crash): here a mob
+    counts its pieces and gains the health, but learns nothing."""
+    mob = spawn_mob(3060, instance.rooms[instance.instances_by_room[3001][0]])
+    for slot in list(mob.equipped):
+        if mob.equipped[slot]:
+            mob.unequip(slot, silent=True)
+    hit = mob.max_hit
+    pieces = [bare(spawn_item(vnum, mob)) for vnum in (2966, 2967, 2968)]
+    for piece, slot in zip(pieces, ("feet", "hands", "body"), strict=True):
+        mob.raw_equip(piece, slot)
+    assert mob.packs["kbk"].set_items_worn[1] == 3 and mob.max_hit == hit + 200
+    mob.extract(True)

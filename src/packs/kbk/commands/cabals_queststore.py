@@ -3,10 +3,11 @@ credits buy gear, boosts and pills (``redeem``, ``redeeminfo``), with KBK's
 tables.c quest_reward_table and set_type_table, and each reward's
 quest_reward_* function.
 
-KBK's colour codes are left out, as the converter does. The sets' bonuses
-(check_set_item_*) are what the set items' wear and remove progs call
-(iprog.c, another part's): they are not here. Quests are not a cabal: a
-ghost may redeem its credits.
+KBK's colour codes are left out, as the converter does. KBK's equip_char
+and unequip_char count the pieces of each set that one wears, and its
+check_set_item_* give and take the set's bonuses (here on the engine's
+put_on and taken_off). Quests are not a cabal: a ghost may redeem its
+credits.
 """
 
 from __future__ import annotations
@@ -518,3 +519,135 @@ def do_redeeminfo(ctx: api.CommandCtx) -> None:
     if not found:
         ch.send("That is not a valid redeemable reward.\n")
 
+
+
+# --- the sets' bonuses ----------------------------------------------------------------------
+
+# KBK queststore.c check_set_item_* 1302-1540: for each set, what the n-th
+# piece put on gives, and what is taken when one of n+1 comes off. A step is
+# ("hit" | "mana", amount), ("attacks", 1), ("learn", skill) or ("say", text).
+_SET_ON: dict[int, dict[int, tuple[tuple[str, object], ...]]] = {
+    1: {
+        2: (("hit", 200), ("say", "You feel healthier.")),
+        3: (("learn", "critical strike"), ("say", "You feel a rush of insight into Critical Strike!")),
+        4: (("attacks", 1), ("say", "Your arms increase in speed.")),
+    },
+    2: {
+        2: (("learn", "mana shield"), ("say", "You feel a rush of insight into Mana Shield!")),
+        3: (("say", "You feel more mentally stable and healthier."), ("mana", 200), ("hit", 100)),
+        4: (("say", "You feel a rush of insight into Doublecast!"), ("learn", "doublecast")),
+    },
+    3: {
+        2: (("hit", 150), ("say", "You feel a rush of vigor through your veins.")),
+        3: (("say", "You feel a rush of insight into Improved Blackjack!"), ("learn", "improved blackjack")),
+        4: (("say", "You feel a rush of insight into Disguise!"), ("learn", "disguise")),
+    },
+    4: {
+        2: (
+            ("say", "Your god grants you divine favor. An iron resolve grips you as your mind grows stronger."),
+            ("mana", 450),
+            ("say", "You feel a rush of insight into Coalesce Resistance!"),
+            ("learn", "coalesce resistance"),
+        ),
+        3: (
+            ("say", "You feel a rush of insight into Group Recall!"), ("learn", "group recall"),
+            ("say", "You feel a rush of insight into Group Sanctuary!"), ("learn", "group sanctuary"),
+            ("say", "You feel a rush of insight into Group Gate!"), ("learn", "group gate"),
+            ("say", "You feel a rush of insight into Bulwark of Blades!"), ("learn", "bulwark of blades"),
+        ),
+        4: (("say", "You feel a rush of insight into Blade Mastery!"), ("learn", "blade mastery")),
+    },
+    5: {
+        2: (("hit", 150), ("mana", 300), ("say", "You feel empowered by the elements.")),
+        3: (
+            ("say", "You feel a rush of insight into Bastion of Elements!"), ("learn", "bastion of elements"),
+            ("say", "You feel a rush of insight into Vorpal Bolt!"), ("learn", "vorpal bolt"),
+        ),
+        4: (("say", "You feel a rush of insight into Maelstrom!"), ("learn", "maelstrom")),
+    },
+}
+_SET_OFF: dict[int, dict[int, tuple[tuple[str, object], ...]]] = {
+    1: {
+        3: (("attacks", -1), ("say", "Your arms slow down.")),
+        2: (("unlearn", "critical strike"), ("say", "You lose your ability to Critical Strike!")),
+        1: (("hit", -200), ("say", "You feel more vulnerable.")),
+    },
+    2: {
+        3: (("unlearn", "doublecast"), ("say", "You lose your Doublecast ability!")),
+        2: (("say", "Your mental and physical fortitude leaves you."), ("mana", -200), ("hit", -100)),
+        1: (("unlearn", "mana shield"), ("say", "You lose your Mana Shield ability!")),
+    },
+    3: {
+        3: (("unlearn", "disguise"), ("say", "You lose your Disguise ability!")),
+        2: (("unlearn", "improved blackjack"), ("say", "You lose your Improved Blackjack ability!")),
+        1: (("hit", -150), ("say", "The vigor coursing through your veins fades away.")),
+    },
+    4: {
+        3: (("unlearn", "blade mastery"), ("say", "You lose your Blade Mastery ability!")),
+        2: (
+            ("unlearn", "bulwark of blades"), ("say", "You lose your Bulwark of Blades ability!"),
+            ("unlearn", "group recall"), ("say", "You lose your Group Recall ability!"),
+            ("unlearn", "group gate"), ("say", "You lose your Group Gate ability!"),
+            ("unlearn", "group sanctuary"), ("say", "You lose your Group Sanctuary ability!"),
+        ),
+        1: (
+            ("say", "Your god's holy favor fades away."), ("mana", -450),
+            ("say", "You lose your Coalesce Resistance ability!"), ("unlearn", "coalesce resistance"),
+        ),
+    },
+    5: {
+        3: (("unlearn", "maelstrom"), ("say", "You lose your Maelstrom ability!")),
+        2: (
+            ("unlearn", "bastion of elements"), ("say", "You lose your Bastion of Elements ability!"),
+            ("unlearn", "vorpal bolt"), ("say", "You lose your Vorpal Bolt ability!"),
+        ),
+        1: (("hit", -150), ("mana", -300), ("say", "The vigor coursing through your veins fades away.")),
+    },
+}
+
+
+def _set_of(obj: Items) -> int:
+    """KBK quest_reward_table: the set a piece belongs to (0: none)."""
+    return next((reward.set for reward in QUEST_REWARDS if reward.vnum and reward.vnum == obj.vnum), 0)
+
+
+def _set_steps(ch: Living, steps: tuple[tuple[str, object], ...]) -> None:
+    learn = api.pack_module("kbk/lib/progs2_helpers.py").learn
+    for kind, what in steps:
+        if kind == "say":
+            _to_char(ch, cast("str", what))
+        elif kind == "hit":
+            ch.max_hit += cast("int", what)
+        elif kind == "mana":
+            ch.max_mana += cast("int", what)
+        elif kind == "attacks":
+            _held(ch).num_attacks += cast("int", what)
+        else:  # KBK sets learned to 100, or to -2 to take it
+            learn(ch, cast("str", what), 100 if kind == "learn" else -2)
+
+
+def check_set_item(ch: Living, obj: Items, increase: bool) -> None:
+    """KBK handler.c equip_char 2210-2218 and unequip_char 2310-2318: a
+    piece of a set is put on or taken off; the count of that set's pieces
+    worn changes, and check_set_item_* (queststore.c 1302-1540) gives or
+    takes by the new count. A mob counts too, and learns nothing (KBK writes
+    its pcdata, which it has not)."""
+    number = _set_of(obj)
+    if not number:
+        return
+    worn = list(_held(ch).set_items_worn)
+    worn[number] += 1 if increase else -1
+    _held(ch).set_items_worn = worn
+    _set_steps(ch, (_SET_ON if increase else _SET_OFF)[number].get(worn[number], ()))
+
+
+@api.hook(api.hooks.put_on)
+def set_piece_on(ch: Living, obj: Items, slot: str) -> None:
+    """KBK handler.c equip_char 2210-2218."""
+    check_set_item(ch, obj, True)
+
+
+@api.hook(api.hooks.taken_off)
+def set_piece_off(ch: Living, obj: Items, slot: str) -> None:
+    """KBK handler.c unequip_char 2310-2318."""
+    check_set_item(ch, obj, False)
