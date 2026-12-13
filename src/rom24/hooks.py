@@ -41,6 +41,7 @@ if TYPE_CHECKING:
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
+    from rom24.world_classes import Area
 
 _manager = pluggy.PluginManager("rom24")
 _spec = pluggy.HookspecMarker("rom24")
@@ -357,6 +358,99 @@ def alignment_choices(race: PcRace, guild: Guild) -> dict[str, int]:
     told so and not asked; with none, it is not asked and stays as it is.
     Stock comm.c CON_GET_ALIGNMENT: good, neutral or evil, 750, 0 or -750."""
     return {"g": 750, "n": 0, "e": -750}
+
+
+@_point(bool)
+def may_wear(ch: Living, item: Items) -> bool:
+    """May ``ch`` put on, wield or hold ``item``? When not, the handler tells
+    ``ch`` and the room why. Asked first by Living.wear_obj. Stock
+    act_obj.c wear_obj 1379-1386: the item's level must not be above
+    one's own."""
+    from rom24 import handler_game, merc
+
+    if ch.level < item.level:
+        ch.send("You must be level %d to use this object.\n" % item.level)
+        handler_game.act("$n tries to use $p, but is too inexperienced.", ch, item, None, merc.TO_ROOM)
+        return False
+    return True
+
+
+@_point(int)
+def mob_comm(npc: Npc) -> int:
+    """The comm flags (flags.CommFlag) a mob of a new-format template starts
+    with. Stock db.c create_mobile 1562: no channels, no shouts, no tells."""
+    from rom24.flags import CommFlag
+
+    return int(CommFlag.NOCHANNELS | CommFlag.NOSHOUT | CommFlag.NOTELL)
+
+
+@_point(bool)
+def same_group(ach: Living, bch: Living) -> bool:
+    """Whether two characters are in one group (Living.is_same_group; it
+    has already turned away None). Stock act_comm.c is_same_group: each
+    stands for its leader. A leader that is no longer in the game counts
+    as none."""
+    from rom24 import instance
+
+    if ach.leader is not None:
+        ach = instance.characters.get(ach.leader, ach)
+    if bch.leader is not None:
+        bch = instance.characters.get(bch.leader, bch)
+    return ach == bch
+
+
+@_point(bool)
+def master_gone(fch: Living, master: Living) -> bool:
+    """``master`` leaves the game or dies (handler_ch.die_follower), and
+    ``fch`` is another character: see to ``fch``. True when done. Stock
+    act_comm.c die_follower's loop: one who follows ``master`` stops, and
+    one it leads leads itself."""
+    from rom24 import handler_ch
+
+    if fch.master == master.instance_id:
+        handler_ch.stop_follower(fch)
+    if fch.leader == master.instance_id:
+        fch.leader = fch.instance_id
+    return True
+
+
+@_point(bool)
+def char_moves(ch: Living, door: int, follow: bool) -> bool:
+    """``ch`` goes through the exit ``door`` (``follow``: after its
+    master). Each caller of handler_ch.move_char asks this. True when
+    done. Stock act_move.c move_char, all of it: the tests, the cost, the
+    messages, the progs and the followers."""
+    from rom24 import handler_ch
+
+    handler_ch.stock_move_char(ch, door, follow)
+    return True
+
+
+@_point(bool)
+def area_due(area: Area) -> bool:
+    """Whether an area of age 3 or more resets at this area pulse. Stock
+    db.c area_update 1659-1660: one that had players resets once none is
+    left, or at 15; any at 31."""
+    return (not area.empty and (area.player_count == 0 or area.age >= 15)) or area.age >= 31
+
+
+@_point(bool)
+def quick_reset(area: Area) -> bool:
+    """Whether an area that has just reset does so again soon (its age
+    goes to 13, not the 0 to 3 drawn). Stock db.c area_update 1666-1668:
+    the mud school's."""
+    from rom24 import instance, merc
+
+    school = instance.rooms.get(instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0])
+    return school is not None and school.in_area is area
+
+
+@_point(str)
+def text_out(ch: Living, text: str) -> str:
+    """The text that goes to the player of ``ch``, as comm.write_to_buffer
+    is about to queue it (colour codes not yet converted). Stock
+    comm.c write_to_buffer: the text as it is."""
+    return text
 
 
 # --- questions ----------------------------------------------------------------------

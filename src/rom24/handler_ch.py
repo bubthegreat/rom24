@@ -43,6 +43,13 @@ def _sector_loss(sector: int) -> int:
 
 
 def move_char(ch: Living, door: int, follow: bool) -> None:
+    """``ch`` goes through the exit ``door``: hooks.char_moves, whose stock
+    answer is stock_move_char."""
+    hooks.char_moves(ch, door, follow)
+
+
+def stock_move_char(ch: Living, door: int, follow: bool) -> None:
+    """Stock act_move.c move_char."""
     if door < 0 or door > 5:
         logger.error("BUG: Do_move: bad door %d." % door)
         return
@@ -210,10 +217,8 @@ def die_follower(ch: Living) -> None:
     # Stock act_comm.c die_follower walks char_list, newest first (new
     # characters go to its head); instance.characters is oldest first.
     for fch in reversed(list(instance.characters.values())):
-        if fch.master == ch.instance_id:
-            stop_follower(fch)
-        if fch.leader == ch.instance_id:
-            fch.leader = fch.instance_id
+        if fch.instance_id in instance.characters:  # an earlier answer may have taken one out
+            hooks.master_gone(fch, ch)  # stock: stop following, lead oneself
     return
 
 

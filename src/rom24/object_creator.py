@@ -17,6 +17,7 @@ from rom24 import merc
 from rom24 import handler_npc
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import hooks
 from rom24.flags import ActFlag, AffectFlag, CommFlag, ExtraFlag, OffFlag, WearFlag
 
 if TYPE_CHECKING:
@@ -83,7 +84,7 @@ def create_mobile(npc_template: Npc) -> Npc:
         # npc.group = npc_template.group
         # Stock db.c 1562 assigns comm. The template's comm is Living's
         # default (COMM_PROMPT | COMM_COMBINE), which a stock index has not.
-        npc.comm = CommFlag(CommFlag.NOCHANNELS | CommFlag.NOSHOUT | CommFlag.NOTELL)
+        npc.comm = CommFlag(hooks.mob_comm(npc))
         # npc.alignment = npc_template.alignment
         # npc.level = npc_template.level
         # npc.hitroll = npc_template.hitroll
