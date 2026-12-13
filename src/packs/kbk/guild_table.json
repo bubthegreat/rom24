@@ -334,7 +334,43 @@
             ]
         ],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -360,6 +396,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -399,6 +439,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -451,6 +519,10 @@
                 1
             ],
             "curse": [
+                53,
+                1
+            ],
+            "dark wrath": [
                 53,
                 1
             ],
@@ -562,6 +634,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -580,6 +660,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -611,6 +695,10 @@
                 1
             ],
             "poison": [
+                53,
+                1
+            ],
+            "power word stun": [
                 53,
                 1
             ],
@@ -670,8 +758,24 @@
                 53,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -679,6 +783,90 @@
                 1
             ],
             "word of recall": [
+                53,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                53,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
                 53,
                 1
             ],
@@ -1046,7 +1234,43 @@
             ]
         ],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -1072,6 +1296,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -1111,6 +1339,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -1163,6 +1419,10 @@
                 1
             ],
             "curse": [
+                53,
+                1
+            ],
+            "dark wrath": [
                 53,
                 1
             ],
@@ -1274,6 +1534,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -1292,6 +1560,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -1323,6 +1595,10 @@
                 1
             ],
             "poison": [
+                53,
+                1
+            ],
+            "power word stun": [
                 53,
                 1
             ],
@@ -1382,8 +1658,24 @@
                 53,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -1391,6 +1683,90 @@
                 1
             ],
             "word of recall": [
+                53,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                53,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
                 53,
                 1
             ],
@@ -1758,7 +2134,43 @@
             ]
         ],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -1784,6 +2196,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -1823,6 +2239,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -1876,6 +2320,10 @@
             ],
             "curse": [
                 20,
+                1
+            ],
+            "dark wrath": [
+                53,
                 1
             ],
             "demonfire": [
@@ -1986,6 +2434,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 35,
                 1
@@ -2004,6 +2460,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -2036,6 +2496,10 @@
             ],
             "poison": [
                 10,
+                1
+            ],
+            "power word stun": [
+                53,
                 1
             ],
             "protection evil": [
@@ -2094,8 +2558,24 @@
                 13,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -2104,6 +2584,90 @@
             ],
             "word of recall": [
                 28,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                16,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                45,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
+                53,
                 1
             ],
             "acid breath": [
@@ -2471,7 +3035,43 @@
             ]
         ],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -2497,6 +3097,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -2537,6 +3141,34 @@
             ],
             "colour spray": [
                 53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
+                21,
                 1
             ],
             "continual light": [
@@ -2588,6 +3220,10 @@
                 1
             ],
             "curse": [
+                53,
+                1
+            ],
+            "dark wrath": [
                 53,
                 1
             ],
@@ -2699,6 +3335,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                41,
+                1
+            ],
             "holy word": [
                 40,
                 1
@@ -2717,6 +3361,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -2748,6 +3396,10 @@
                 1
             ],
             "poison": [
+                53,
+                1
+            ],
+            "power word stun": [
                 53,
                 1
             ],
@@ -2807,8 +3459,24 @@
                 53,
                 1
             ],
+            "turn undead": [
+                21,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -2817,6 +3485,90 @@
             ],
             "word of recall": [
                 31,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                53,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                38,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
+                53,
                 1
             ],
             "acid breath": [
@@ -3114,7 +3866,43 @@
         ],
         "poses": [],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -3140,6 +3928,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -3179,6 +3971,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -3232,6 +4052,10 @@
             ],
             "curse": [
                 17,
+                1
+            ],
+            "dark wrath": [
+                53,
                 1
             ],
             "demonfire": [
@@ -3342,6 +4166,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                28,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -3360,6 +4192,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -3392,6 +4228,10 @@
             ],
             "poison": [
                 27,
+                1
+            ],
+            "power word stun": [
+                53,
                 1
             ],
             "protection evil": [
@@ -3450,8 +4290,24 @@
                 14,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -3459,6 +4315,90 @@
                 1
             ],
             "word of recall": [
+                53,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                53,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
                 53,
                 1
             ],
@@ -3759,7 +4699,43 @@
         ],
         "poses": [],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -3785,6 +4761,10 @@
             ],
             "call lightning": [
                 22,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -3824,6 +4804,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -3876,6 +4884,10 @@
                 1
             ],
             "curse": [
+                53,
+                1
+            ],
+            "dark wrath": [
                 53,
                 1
             ],
@@ -3987,6 +4999,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -4005,6 +5025,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -4036,6 +5060,10 @@
                 1
             ],
             "poison": [
+                53,
+                1
+            ],
+            "power word stun": [
                 53,
                 1
             ],
@@ -4095,8 +5123,24 @@
                 53,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -4104,6 +5148,90 @@
                 1
             ],
             "word of recall": [
+                53,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                53,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
                 53,
                 1
             ],
@@ -4401,7 +5529,43 @@
         ],
         "poses": [],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -4427,6 +5591,10 @@
             ],
             "call lightning": [
                 18,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -4466,6 +5634,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -4518,6 +5714,10 @@
                 1
             ],
             "curse": [
+                53,
+                1
+            ],
+            "dark wrath": [
                 53,
                 1
             ],
@@ -4629,6 +5829,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -4647,6 +5855,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -4678,6 +5890,10 @@
                 1
             ],
             "poison": [
+                53,
+                1
+            ],
+            "power word stun": [
                 53,
                 1
             ],
@@ -4737,8 +5953,24 @@
                 53,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -4747,6 +5979,90 @@
             ],
             "word of recall": [
                 34,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                53,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
+                53,
                 1
             ],
             "acid breath": [
@@ -5043,7 +6359,43 @@
         ],
         "poses": [],
         "skills": {
+            "absorb": [
+                33,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                35,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -5069,6 +6421,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -5109,6 +6465,34 @@
             ],
             "colour spray": [
                 16,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                45,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
+                53,
                 1
             ],
             "continual light": [
@@ -5160,6 +6544,10 @@
                 1
             ],
             "curse": [
+                53,
+                1
+            ],
+            "dark wrath": [
                 53,
                 1
             ],
@@ -5271,6 +6659,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -5289,6 +6685,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -5320,6 +6720,10 @@
                 1
             ],
             "poison": [
+                53,
+                1
+            ],
+            "power word stun": [
                 53,
                 1
             ],
@@ -5379,8 +6783,24 @@
                 14,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -5389,6 +6809,90 @@
             ],
             "word of recall": [
                 28,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                1
+            ],
+            "drain": [
+                15,
+                1
+            ],
+            "disenchant armor": [
+                16,
+                1
+            ],
+            "disenchant weapon": [
+                21,
+                1
+            ],
+            "cone of cold": [
+                32,
+                1
+            ],
+            "protective shield": [
+                16,
+                1
+            ],
+            "timestop": [
+                40,
+                1
+            ],
+            "timestop spell": [
+                53,
+                1
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
+                53,
                 1
             ],
             "acid breath": [
@@ -5686,7 +7190,43 @@
         ],
         "poses": [],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -5712,6 +7252,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -5751,6 +7295,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -5803,6 +7375,10 @@
                 1
             ],
             "curse": [
+                53,
+                1
+            ],
+            "dark wrath": [
                 53,
                 1
             ],
@@ -5914,6 +7490,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -5932,6 +7516,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -5963,6 +7551,10 @@
                 1
             ],
             "poison": [
+                53,
+                1
+            ],
+            "power word stun": [
                 53,
                 1
             ],
@@ -6022,8 +7614,24 @@
                 53,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -6031,6 +7639,90 @@
                 1
             ],
             "word of recall": [
+                53,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                53,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                1
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
                 53,
                 1
             ],
@@ -6329,7 +8021,43 @@
         ],
         "poses": [],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                51,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                60,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -6355,6 +8083,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -6394,6 +8126,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -6447,6 +8207,10 @@
             ],
             "curse": [
                 16,
+                1
+            ],
+            "dark wrath": [
+                53,
                 1
             ],
             "demonfire": [
@@ -6557,6 +8321,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -6575,6 +8347,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -6607,6 +8383,10 @@
             ],
             "poison": [
                 17,
+                1
+            ],
+            "power word stun": [
+                53,
                 1
             ],
             "protection evil": [
@@ -6665,8 +8445,24 @@
                 15,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -6675,6 +8471,90 @@
             ],
             "word of recall": [
                 33,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                53,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
+                53,
                 1
             ],
             "acid breath": [
@@ -6971,7 +8851,43 @@
         ],
         "poses": [],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -6997,6 +8913,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -7036,6 +8956,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -7088,6 +9036,10 @@
                 1
             ],
             "curse": [
+                53,
+                1
+            ],
+            "dark wrath": [
                 53,
                 1
             ],
@@ -7199,6 +9151,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -7217,6 +9177,10 @@
             ],
             "know alignment": [
                 53,
+                1
+            ],
+            "brew": [
+                12,
                 1
             ],
             "lightning bolt": [
@@ -7248,6 +9212,10 @@
                 1
             ],
             "poison": [
+                53,
+                1
+            ],
+            "power word stun": [
                 53,
                 1
             ],
@@ -7307,8 +9275,24 @@
                 16,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -7317,6 +9301,90 @@
             ],
             "word of recall": [
                 30,
+                1
+            ],
+            "summon fire elemental": [
+                40,
+                1
+            ],
+            "summon earth elemental": [
+                40,
+                1
+            ],
+            "summon air elemental": [
+                40,
+                1
+            ],
+            "summon water elemental": [
+                40,
+                1
+            ],
+            "tsunami": [
+                53,
+                1
+            ],
+            "earthmaw": [
+                36,
+                1
+            ],
+            "windwall": [
+                22,
+                1
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                18,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
+                53,
                 1
             ],
             "acid breath": [
@@ -7613,7 +9681,43 @@
         ],
         "poses": [],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -7639,6 +9743,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -7678,6 +9786,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -7730,6 +9866,10 @@
                 1
             ],
             "curse": [
+                53,
+                1
+            ],
+            "dark wrath": [
                 53,
                 1
             ],
@@ -7841,6 +9981,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -7858,6 +10006,10 @@
                 1
             ],
             "know alignment": [
+                53,
+                1
+            ],
+            "brew": [
                 53,
                 1
             ],
@@ -7890,6 +10042,10 @@
                 1
             ],
             "poison": [
+                53,
+                1
+            ],
+            "power word stun": [
                 53,
                 1
             ],
@@ -7949,8 +10105,24 @@
                 53,
                 1
             ],
+            "turn undead": [
+                53,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -7958,6 +10130,90 @@
                 1
             ],
             "word of recall": [
+                53,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                53,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                53,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
                 53,
                 1
             ],
@@ -8255,7 +10511,43 @@
         ],
         "poses": [],
         "skills": {
+            "absorb": [
+                53,
+                1
+            ],
             "acid blast": [
+                53,
+                1
+            ],
+            "acid needles": [
+                53,
+                1
+            ],
+            "trace": [
+                25,
+                1
+            ],
+            "soulbind": [
+                61,
+                1
+            ],
+            "electric storm": [
+                53,
+                1
+            ],
+            "deathspell": [
+                53,
+                1
+            ],
+            "globe of darkness": [
+                20,
+                1
+            ],
+            "animate object": [
+                53,
+                1
+            ],
+            "lifebane": [
                 53,
                 1
             ],
@@ -8281,6 +10573,10 @@
             ],
             "call lightning": [
                 53,
+                1
+            ],
+            "call slaves": [
+                36,
                 1
             ],
             "calm": [
@@ -8320,6 +10616,34 @@
                 1
             ],
             "colour spray": [
+                53,
+                1
+            ],
+            "firestream": [
+                53,
+                1
+            ],
+            "fireshield": [
+                53,
+                1
+            ],
+            "iceshield": [
+                53,
+                1
+            ],
+            "concatenate": [
+                53,
+                1
+            ],
+            "heavenly wrath": [
+                61,
+                0
+            ],
+            "heavenly fire": [
+                61,
+                0
+            ],
+            "wrath": [
                 53,
                 1
             ],
@@ -8373,6 +10697,10 @@
             ],
             "curse": [
                 14,
+                1
+            ],
+            "dark wrath": [
+                53,
                 1
             ],
             "demonfire": [
@@ -8483,6 +10811,14 @@
                 53,
                 1
             ],
+            "curse weapon": [
+                53,
+                1
+            ],
+            "bless weapon": [
+                53,
+                1
+            ],
             "holy word": [
                 53,
                 1
@@ -8500,6 +10836,10 @@
                 1
             ],
             "know alignment": [
+                53,
+                1
+            ],
+            "brew": [
                 53,
                 1
             ],
@@ -8532,6 +10872,10 @@
                 1
             ],
             "poison": [
+                53,
+                1
+            ],
+            "power word stun": [
                 53,
                 1
             ],
@@ -8591,8 +10935,24 @@
                 19,
                 1
             ],
+            "turn undead": [
+                28,
+                1
+            ],
+            "undead drain": [
+                53,
+                1
+            ],
             "ventriloquate": [
                 53,
+                1
+            ],
+            "team spirit": [
+                10,
+                1
+            ],
+            "venueport": [
+                29,
                 1
             ],
             "weaken": [
@@ -8601,6 +10961,90 @@
             ],
             "word of recall": [
                 27,
+                1
+            ],
+            "summon fire elemental": [
+                53,
+                0
+            ],
+            "summon earth elemental": [
+                53,
+                0
+            ],
+            "summon air elemental": [
+                53,
+                0
+            ],
+            "summon water elemental": [
+                53,
+                0
+            ],
+            "tsunami": [
+                53,
+                0
+            ],
+            "earthmaw": [
+                53,
+                0
+            ],
+            "windwall": [
+                53,
+                0
+            ],
+            "drain": [
+                53,
+                0
+            ],
+            "disenchant armor": [
+                53,
+                0
+            ],
+            "disenchant weapon": [
+                53,
+                0
+            ],
+            "cone of cold": [
+                53,
+                0
+            ],
+            "protective shield": [
+                13,
+                1
+            ],
+            "timestop": [
+                53,
+                0
+            ],
+            "timestop spell": [
+                53,
+                0
+            ],
+            "consecrate": [
+                35,
+                1
+            ],
+            "wither": [
+                53,
+                1
+            ],
+            "shadowstrike": [
+                53,
+                0
+            ],
+            "shadowself": [
+                53,
+                1
+            ],
+            "nightwalk": [
+                53,
+                1
+            ],
+            "lightshield": [
+                30,
+                1
+            ],
+            "wrath of purity": [
+                53,
                 1
             ],
             "acid breath": [
