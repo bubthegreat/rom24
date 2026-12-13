@@ -1,0 +1,2119 @@
+[
+ {
+  "vnum": 1800,
+  "name": "City Hall",
+  "description": "The mayor and the council hold their meetings here.  Right now though,\nthere is only a secretary here since the council does not meet today.  To\nthe south you can get on Common Road and to the west is Harbor Way and the\nheadquarters of the city guards.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "law"],
+  "exits": {
+   "south": {
+    "to": 1883,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 1801,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1801,
+  "name": "Harbor Road",
+  "description": "This road leads from Southharbor up to the White Tower walls.  Everyone\nwho is going from Southharbor to the White Tower uses this road.  To the\neast is City Hall where the mayor of Tar Valon holds council.  To the south\nlies the Common Square where the people of Tar Valon voice their complaints.\nTo the west lies the headquarters of the guards and to the north is the road\naround the walls of the White Tower.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1802
+   },
+   "east": {
+    "to": 1800,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 1818
+   },
+   "west": {
+    "to": 1879,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1802,
+  "name": "Wall Road",
+  "description": "You are on the road around the wall surrounding the White Tower.  As you\ngaze up at the White Tower you are amazed by its height and icy smooth\npaleness.  The wall road continues to the east and west.  The White Tower is\ndirectly to you north but the wall is unbroken here.  Harbor Road runs south\nto Southharbor.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1803
+   },
+   "south": {
+    "to": 1801
+   },
+   "west": {
+    "to": 1817
+   }
+  }
+ },
+ {
+  "vnum": 1803,
+  "name": "Wall Road",
+  "description": "You are on the road around the wall surrounding the White Tower.  As you\ngaze up at the White Tower you are amazed by its pale height and radiating\npower.  The wall road continues to the east and west.  The White Tower is\ndirectly to the north, but the wall is unbroken here.  South of here is the\nbackside of City Hall.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1804
+   },
+   "west": {
+    "to": 1802
+   }
+  }
+ },
+ {
+  "vnum": 1804,
+  "name": "Southeast Corner of White Tower Wall",
+  "description": "You are at the southeast corner of the road around the wall surrounding\nthe White Tower.  As you gaze up at the White Tower, you are amazed by its\npale height and the power of the Aes Sedai who dwell within it.  To the\nnorth and west the road continues around the tower.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1805
+   },
+   "west": {
+    "to": 1803
+   }
+  }
+ },
+ {
+  "vnum": 1805,
+  "name": "Wall Road",
+  "description": "You are on the road around the wall surrounding the White Tower.  As you\ngaze up at the White Tower you are awed by its pale height and power.  The\nwall road continues to the north and south.  The White Tower is directly to\nthe west but the wall is unbroken here and to the east are the backs of some\nhouses.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1806
+   },
+   "south": {
+    "to": 1804
+   }
+  }
+ },
+ {
+  "vnum": 1806,
+  "name": "Wall Road",
+  "description": "You are on the road around the wall surrounding the White Tower.  As you\ngaze up at the White Tower you are amazed by its pale height and beauty. \nThe wall road continues to the north and south.  East of here is the Tower\nSquare and one of the bridges leading out of the city and to the west the\nwall of the White Tower runs unbroken.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1807
+   },
+   "east": {
+    "to": 1902
+   },
+   "south": {
+    "to": 1805
+   }
+  }
+ },
+ {
+  "vnum": 1807,
+  "name": "Wall Road",
+  "description": "You are on the road around the wall surrounding the White Tower.  As you\ngaze up at the White Tower you think greedily about the treasures hidden\nwithin.  The wall road continues to the north and south.  The White Tower is\ndirectly to the west but the wall is unbroken here.  East of here you see\nthe backs of some houses.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1808
+   },
+   "south": {
+    "to": 1806
+   }
+  }
+ },
+ {
+  "vnum": 1808,
+  "name": "Northeast Corner of White Tower Wall",
+  "description": "You are at the northeast corner of the road around the wall surrounding\nthe White Tower.  As you gaze up at the White Tower, you are amazed by its\npale height and majestic grandeur.  To the north lies the Bridge Road, to\nthe west and south the Wall Road leads around the White Tower, and to the\neast are what appear to be the backs of some houses.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1915
+   },
+   "south": {
+    "to": 1807
+   },
+   "west": {
+    "to": 1809
+   }
+  }
+ },
+ {
+  "vnum": 1809,
+  "name": "Wall Road",
+  "description": "You are on the road around the wall surrounding the White Tower.  As you\ngaze up at the White Tower you are amazed by its pale height.  The wall road\ncontinues to the east and west.  To the north is the back wall of a tavern\nand to the south is the unbroken wall around the White Tower.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1808
+   },
+   "west": {
+    "to": 1810
+   }
+  }
+ },
+ {
+  "vnum": 1810,
+  "name": "Wall Road",
+  "description": "You are on the road around the wall surrounding the White Tower.  As you\ngaze up at the White Tower you at its height and pale sleekness.  The wall\nroad continues to the east and west.  The White Tower is directly to your\nsouth, but the wall is unbroken here.  To the north, Sailor Way leads to\nNorthharbor.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1855
+   },
+   "east": {
+    "to": 1809
+   },
+   "west": {
+    "to": 1811
+   }
+  }
+ },
+ {
+  "vnum": 1811,
+  "name": "Wall Road",
+  "description": "You are on the road around the wall surrounding the White Tower.  As you\ngaze up at the White Tower you are amazed by the height of it.  To the north\nis a small door, probably leading to the kitchens of an inn.  The wall road\ncontinuesto the east and west.  The White Tower is directly to your south\nbut the wall is unbroken here.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1860,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 1810
+   },
+   "west": {
+    "to": 1812
+   }
+  }
+ },
+ {
+  "vnum": 1812,
+  "name": "Northwest Corner of White Tower Wall",
+  "description": "You are at the northwest corner of the road around the wall surrounding\nthe White Tower.  As you gaze up at the White Tower, you are amazed at the\nsheer height of it and the pale sleekness of the stonework.  To the north is\nBridge Road, to the south the Wall Road leads to the gates of the White\nTower and to the east the road continues around the tower.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1853
+   },
+   "east": {
+    "to": 1811
+   },
+   "south": {
+    "to": 1813
+   }
+  }
+ },
+ {
+  "vnum": 1813,
+  "name": "Wall Road",
+  "description": "You are on the road around the wall surrounding the White Tower.  As you\ngaze up at the White Tower you are amazed at its pale height and majestic\ngrandeur.  The wall road continues to the north and south.  The White Tower\nis directly to the east, but the wall is unbroken here.  To the south lies\nthe main entrance to the White Tower and to the west are the backs of some\nshops.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1812
+   },
+   "south": {
+    "to": 1814
+   }
+  }
+ },
+ {
+  "vnum": 1814,
+  "name": "Gate of the White Tower",
+  "description": "This is the main entrance to the grounds of the White Tower.  You gaze up\nin awe at the height of the White Tower.  It's pale surface stretches up as\nhigh as you can see.  Petitioners come through here on their way to see the\nAmyrlin.  To the north and south a road follows the walls of the White\nTower.  To the west you can get back to the market square.  There is a small\nsign on the wall.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1813
+   },
+   "south": {
+    "to": 1815
+   },
+   "west": {
+    "to": 1842
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "The White Tower is under construction by Rhax.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1815,
+  "name": "Wall Road",
+  "description": "You are on the road around the wall surrounding the White Tower.  As you\ngaze up at the White Tower you are amazed at the height of the tower and\nawed by the power of the women who reside within.  The wall road runs to the\nnorth and south.  The White Tower is directly to your east but the wall is\nunbroken here.  West of here are the backs of some shops.  To the north of\nhere is the main entrance to the White Tower.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1814
+   },
+   "south": {
+    "to": 1816
+   }
+  }
+ },
+ {
+  "vnum": 1816,
+  "name": "Southwest Corner of White Tower Wall",
+  "description": "You are at the southwest corner of the road around the wall surrounding\nthe White Tower.  As you gaze up at the White Tower, you are amazed by its\nheight and the pale stonework of the Ogiers.  To the north the Wall Road\nleads to the gates of the White Tower and to the east the road continues\naround the tower.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1815
+   },
+   "east": {
+    "to": 1817
+   }
+  }
+ },
+ {
+  "vnum": 1817,
+  "name": "Kitchens Entrance",
+  "description": "You stand on Wall Road at the servant's entrance to the White Tower.  It\nis a small gate known as Tarlomen's Gate but nonetheless guarded closely. \nTo the east the wall road continues and to the west is the southwest corner\nof the White Tower.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1802
+   },
+   "west": {
+    "to": 1816
+   }
+  }
+ },
+ {
+  "vnum": 1818,
+  "name": "Common Square",
+  "description": "This large square has several benches around it for people to sit on and\na pretty fountain in the middle.  This is where the people of Tar Valon come\nto voice their opinions on city matters.  Harbor Road runs north and south\nof here and Common Road runs east and west.  ** You can go down to get to\nmud school (below level 5) \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1801
+   },
+   "east": {
+    "to": 1883
+   },
+   "south": {
+    "to": 1819
+   },
+   "west": {
+    "to": 1880
+   },
+   "down": {
+    "to": 3757
+   }
+  }
+ },
+ {
+  "vnum": 1819,
+  "name": "Harbor Road",
+  "description": "This road leads from Southharbor up to the White Tower walls.  Everyone\nwho is going from Southharbor to the White Tower uses this road.  To the\neast is a seamstress's shop and to the west is where a carpenter works.  To\nthe north lies Common Square and to the south, Harbor Road runs to\nSouthharbor.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1818
+   },
+   "east": {
+    "to": 1918,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 1820
+   },
+   "west": {
+    "to": 1917,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1820,
+  "name": "Harbor Road",
+  "description": "This road leads from Southharbor up to the White Tower walls.  Everyone\nwho is going from Southharbor to the White Tower uses this road.  To the\neast is a trader's shop, to the west is a wine shop and Harbor Road runs to\nthe north and south.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1819
+   },
+   "east": {
+    "to": 1920,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 1821
+   },
+   "west": {
+    "to": 1919,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1821,
+  "name": "On the Docks",
+  "description": "You are standing here on the docks of Southharbor gazing in awe at the\nnumber of ships here.  The workers are scurrying about under their captains'\nshouts.  To the east and west you see more docks stretching out about the\ngreat Ogier-made harbor.  To the north you see the beginning of Harbor Road\nand beyond that the White Tower rising above the city in the middle of the\nisland.  To the south are the clear blue waters of the River Erinin as they\nflow down to the sea.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1820
+   },
+   "west": {
+    "to": 1822
+   }
+  }
+ },
+ {
+  "vnum": 1822,
+  "name": "On the Docks",
+  "description": "You are standing here on the docks of Southharbor gazing in awe at the\nnumber of ships here.  The workers are scurrying about under their captains'\nshouts.  To the east and west you see more docks stretching out about the\ngreat Ogier-made harbor.  To the south are the clear blue waters of the\nRiver Erinin as they flows down to the sea.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1821
+   },
+   "west": {
+    "to": 1823
+   }
+  }
+ },
+ {
+  "vnum": 1823,
+  "name": "On the Docks",
+  "description": "You are standing here on the docks of Southharbor gazing in awe at the\nnumber of ships here.  The workers are scurrying about under their captains'\nshouts.  To the east and west you see more docks stretching out about the\ngreat Ogier-made harbor.  To the south are the clear blue waters of the\nRiver Erinin as they flow down to the sea.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1822
+   },
+   "west": {
+    "to": 1824
+   }
+  }
+ },
+ {
+  "vnum": 1824,
+  "name": "On the Docks",
+  "description": "You are standing here on the docks of Southharbor gazing in awe at the\nnumber of ships here.  The workers are scurrying about under their captains'\nshouts.  To the west you see more docks stretching out about the great\nOgier-made harbor.  To the north you see the beginning of Merchant Way and\nbeyond that the White Tower rising above the city in the middle of the\nisland.  To the south are the clear blue waters of the River Erinin as they\nflow down to the sea.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1825
+   },
+   "east": {
+    "to": 1823
+   },
+   "west": {
+    "to": 1924,
+    "description": "You see a large square to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 1825,
+  "name": "Merchant Way",
+  "description": "You are travelling along Merchant Way.  The number of people here is\nover- whelming.  To the east you see a tavern with a large sign and to the\nwest is an inn with a small sign.  To the north you can see Merchant Way and\nto the south lies the square.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1828
+   },
+   "east": {
+    "to": 1827
+   },
+   "south": {
+    "to": 1824
+   },
+   "west": {
+    "to": 1826
+   }
+  }
+ },
+ {
+  "vnum": 1826,
+  "name": "The Leaping Trout",
+  "description": "This small inn has few customers.  The tavern across the way seems to\nhave all the business.  The walls are covered with paintings of different\nfish and you can smell a good fish stew being cooked over the fireplace. \nYou can get back to Merchant Way to the east.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1825
+   }
+  }
+ },
+ {
+  "vnum": 1827,
+  "name": "The Tairen Fishmonger",
+  "description": "This tavern seems to have drawn quite a crowd.  It seems a very plain\nplace, you can't imagine what's drawing them all here.....  Until you taste\nthe ale.  This place has the best ale in Tar Valon and the sailors know it. \nYou can get back to Merchant Way to the west or to the small quiet inn\nacross the way.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1825
+   }
+  }
+ },
+ {
+  "vnum": 1828,
+  "name": "Merchant Way",
+  "description": "You are travelling along Merchant Way.  The number of people here is\nover- whelming.  To the east you see a tavern with a small sign and to the\nwest is an inn with a large sign.  To the south you can see Merchant Way and\nto the north lies the square.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1831
+   },
+   "east": {
+    "to": 1830
+   },
+   "south": {
+    "to": 1825
+   },
+   "west": {
+    "to": 1829
+   }
+  }
+ },
+ {
+  "vnum": 1829,
+  "name": "The Woman of Tanchico",
+  "description": "This brightly lit inn has two fireplaces with fires going.  The walls are\ncovered with warm wood paneling and you can pull up a chair to one of the\nfire.  The customers are all quietly listening to the gleeman on a tabletop\nor else playing stones.  You can get back to Merchant Way to the east.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1828
+   }
+  }
+ },
+ {
+  "vnum": 1830,
+  "name": "The Tremalking Splice",
+  "description": "This tavern is filled with tabac smoke and men trying to drink as much as\nthey can.  There is a small dice game going on in the corner though and a\nmusician in the other corner.  You can leave to the Common Road to the north\nor to Merchant Way to the west.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "north": {
+    "to": 1881,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 1828
+   }
+  }
+ },
+ {
+  "vnum": 1831,
+  "name": "Midean's Square",
+  "description": "This square takes the bulk of the entering foot traffic.  The\ncobblestones have been worn smooth.  A large fountain fills the center of\nthe square.  To the north and south runs Merchant Way and to the east runs\nCommon Road.  To the west is a bridge leading out of the city.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1832
+   },
+   "east": {
+    "to": 1881
+   },
+   "south": {
+    "to": 1828
+   },
+   "west": {
+    "to": 1882
+   }
+  }
+ },
+ {
+  "vnum": 1832,
+  "name": "Merchant Way",
+  "description": "You are travelling along Merchant Way.  The number of people here is\nover- whelming.  To the east you see an inn with a small sign and to the\nwest is an inn with a large sign.  To the north you can see Merchant Way and\nto the south lies the square.  \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1836
+   },
+   "east": {
+    "to": 1834
+   },
+   "south": {
+    "to": 1831
+   },
+   "west": {
+    "to": 1833
+   }
+  }
+ },
+ {
+  "vnum": 1833,
+  "name": "The Common Man's Inn",
+  "description": "This inn obviously serves the travelers coming in from the southwest bridge.\nThe inn specializes in comfortable beds, good food, cold ale and mulled wine.\nThe common room is empty except for the innkeeper and a maid who rushes over\nto help you.To the east is Merchant Way and another inn across the road.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1832
+   }
+  }
+ },
+ {
+  "vnum": 1834,
+  "name": "The Andoran Guard",
+  "description": "This inn is filled with suspicious looking people.However there is one room\nleft upstairs.Maybe you should go up there before you get thrown through\none of the few remaining unbroken windows.To the west you can escape to\nMerchant Way or the nice inn across the road.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1832
+   },
+   "up": {
+    "to": 1835,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1835,
+  "name": "Upstairs Room",
+  "description": "This room has bars on the windows and a hard narrow cot in the corner.As\nyou look out the window you wish you were at that nice inn across the way.\nYou think you hear footsteps on the stairs....you can't get out!\nIt's just the innkeeper....you were lucky this time.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "down": {
+    "to": 1834,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1836,
+  "name": "Merchant Way",
+  "description": "You are travelling along Merchant Way.The number of people here is over-\nwhelming.To the east you see an armory and to the west is a weaponsmith.To\nthe north you can see Merchant Way and the Market Square and to the south is\nMerchant Way and the square.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1839
+   },
+   "east": {
+    "to": 1838,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 1832
+   },
+   "west": {
+    "to": 1837,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1837,
+  "name": "Smithy",
+  "description": "This large room has a forge in the back and several different anvils for\nwork on different types of metal.The noise from the smith hammering a sword\nis hurting your ears.Weapons for sale are hanging on the walls.To the\neast you can get back on Merchant Way or go to the armory across the street.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1836,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1838,
+  "name": "Armory",
+  "description": "This room is filled with wooden figures wearing suits of armor.The armorer\ngets armor from several different countries as well as making his own.There \nis a magnificent copy of the commander of Tar Valon's armor here, his proudest\nachievement.To the west lies Merchant Way and a weaponsmith works across\nthe street.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1836,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1839,
+  "name": "Merchant Way",
+  "description": "You are travelling along Merchant Way.The number of people here is over-\nwhelming.To the east you see a farmer's market and to the west is a bakery.\nTo the north lies Market Square and to the south Merchant Way continues.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1842
+   },
+   "east": {
+    "to": 1841,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 1836
+   },
+   "west": {
+    "to": 1840,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1840,
+  "name": "Bakery",
+  "description": "This store is filled with the aroma of bread and pies baking.You could stay\nin here forever with these wonderful smells.The shelves are lined with\nfresh loaves of bread and the counter top is covered with pies and pastries.\nMerchant Way is back to the east and there is a farmer's market across the\nway to buy vegetables to go with this bread.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1839,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1841,
+  "name": "Farmer's Market",
+  "description": "The farmers in this area have gotten together to rent this store so they can\nsell their produce directly to the citizens of Tar Valon.Today they are\nselling carrots and cabbage.Merchant Way is to the west and a bakery is\nacross the way.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1839,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1842,
+  "name": "Market Square",
+  "description": "This market is buzzing with activity.Merchants come through here and so\ndo petitioners for the White Tower.This square is made all from cobblestone\n....trees couldn't survive this many people, horses and wagons.To the north\nand south runs Merchant Way.To the west you see a bridge leading out of Tar\nValon and to the east are the gates of the White Tower.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1844
+   },
+   "east": {
+    "to": 1814
+   },
+   "south": {
+    "to": 1839
+   },
+   "west": {
+    "to": 1843
+   }
+  }
+ },
+ {
+  "vnum": 1843,
+  "name": "Bridge Gate",
+  "description": "You are at the gates to Tar Valon.To the west you see a bridge leading to\na path out of the city and to the east is the Market Square.These gates\nare only closed during a time of war.From here you can see the White Tower\nrising from the center of the island.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1842
+   },
+   "west": {
+    "to": 1922
+   }
+  }
+ },
+ {
+  "vnum": 1844,
+  "name": "Merchant Way",
+  "description": "You are travelling along Merchant Way.The number of people here is over-\nwhelming.To the east you see a general store and to the west is a meat\nmarket.To the north you can see Merchant Way and Tarlomen's Square and to\nthe south lies Market Square.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1847
+   },
+   "east": {
+    "to": 1846,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 1842
+   },
+   "west": {
+    "to": 1845,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1845,
+  "name": "Meat Market",
+  "description": "This store has several freshly slaughtered carcasses hanging behind the\ncounter.This butcher also offers some cooked items for those in a real\nhurry.To the east is Merchant Way and you can see another store across the\nway.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1844,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1846,
+  "name": "General Store",
+  "description": "This store is filled with useful items like bags, wheels, boxes, nails and\nanything else you could want that is not particularly valuable.To the\nwest you can see Merchant Way and a meat market across the way.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1844,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1847,
+  "name": "Merchant Way",
+  "description": "You are travelling along Merchant Way.The number of people here is over-\nwhelming.To the east you see a clockmaker's shop and to the west is a\njeweller's store.To the north you can see Tarlomen's Square and to the\nsouth Merchant Way continues to the Market Square.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1850
+   },
+   "east": {
+    "to": 1849,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 1844
+   },
+   "west": {
+    "to": 1848,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1848,
+  "name": "Jeweller's Store",
+  "description": "This store has many fine pieces of jewellery on display but of course the\nfiner pieces are locked away.To the east is Merchant Way and you can \nsee a clockmaker across the way. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1847,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1849,
+  "name": "Clockmaker's Shop",
+  "description": "This shop is filled with all sorts and shapes of clocks.There is a huge\ngrandfather clock in the corner and the clockmaker is working on a tiny\nbird-shaped clock.The noise from all the ticking is beginning to get to\nyou.To the west you can escape back to the normal bustle of Merchant Way.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1847,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1850,
+  "name": "Tarlomen's Square",
+  "description": "You stand in one of the many squares dotting this city.A small fountain is\nin the center of this square surrounded by a few trees.This square is\nbustling with people from Merchant Way to the south.To the north you can\nsee a sign hanging over a tavern, to the west is a gate leading out of the\ncity and to the east is Bridge Road which leads into the heart of Tar Valon.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1852
+   },
+   "east": {
+    "to": 1853
+   },
+   "south": {
+    "to": 1847
+   },
+   "west": {
+    "to": 1851
+   }
+  }
+ },
+ {
+  "vnum": 1851,
+  "name": "Bridge Gate",
+  "description": "You are at the gates to Tar Valon.To the west you see a bridge leading to\na path and to the east is Tarlomen's Square.These gates are only closed\nduring a time of war.From here you can see the White Tower rising from the\ncenter of the island.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1850
+   },
+   "west": {
+    "to": 1923
+   }
+  }
+ },
+ {
+  "vnum": 1852,
+  "name": "The Illianer Maid",
+  "description": "This tavern has several people passed out on the floor.The rest are\nlistening to the musician in the corner.Several paintings adorn the walls.\nYou can get back to Tarlomen's Square and Merchant Way to the south.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "south": {
+    "to": 1850
+   }
+  }
+ },
+ {
+  "vnum": 1853,
+  "name": "Bridge Road",
+  "description": "This is a small stretch of road leading from Tarlomen's Square to the west\nto the Wall Road surrounding the White Tower to the south.To the north you\nsee an opulent inn with a sign waving in the breeze.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1854
+   },
+   "south": {
+    "to": 1812
+   },
+   "west": {
+    "to": 1850
+   }
+  }
+ },
+ {
+  "vnum": 1854,
+  "name": "The White Swan",
+  "description": "This inn is beautifully decorated.They aspire to only the richest of\ncustomers.Figurines of swans are everywhere and there are many landscape\npaintings with prominent swans swimming in lakes.To the south is the ugly\nbridge road.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "south": {
+    "to": 1853
+   }
+  }
+ },
+ {
+  "vnum": 1855,
+  "name": "Sailor Way",
+  "description": "This road is no doubt named for the people who use it the most.Everywhere\nyou look you see sailors, some singing, some passed out.To the north you\nsee the Great Square and beyond that Northharbor.To the south is a road\nsurrounding the White Tower.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1856
+   },
+   "south": {
+    "to": 1810
+   }
+  }
+ },
+ {
+  "vnum": 1856,
+  "name": "The Great Square",
+  "description": "This square makes up most of the length of the Great Road.The 'Great' Road\nspans the islands' narrowest point and as such is not so great.However\nthere are some fine inns and taverns in this area.In the center of the\nsquare is a large fountain with some nice trees for drunks to sleep under.\nTo the north you see Sailor Way and the Ogier-made Northharbor.To the\nsouth you see more of Sailor Way and the White Tower rising in the center of\nthe island.To the east and west runs the Great Road with several inns and\ntaverns.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1866
+   },
+   "east": {
+    "to": 1862
+   },
+   "south": {
+    "to": 1855
+   },
+   "west": {
+    "to": 1857
+   }
+  }
+ },
+ {
+  "vnum": 1857,
+  "name": "The Great Road",
+  "description": "This road certainly does not live up to its name as it is barely a half mile\nlong as it stretches across this narrow neck of the island.There are many\nsailors and dock workers walking around this part of town.To the east is\nthe Great Square, to the north is a rundown inn with a red sign, to the west\nis a tavern with a blue sign and to the south is a nice inn with a white \nsign.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1861
+   },
+   "east": {
+    "to": 1856
+   },
+   "south": {
+    "to": 1859
+   },
+   "west": {
+    "to": 1858
+   }
+  }
+ },
+ {
+  "vnum": 1858,
+  "name": "The Mayene Mistress",
+  "description": "This tavern has quite a few people in it, all there to listen to a gleeman\nwho is telling a tale of the Great Hunt for the Horn.One of the serving\ngirls brings you a mug of ale and you sit down to listen.To your east\nis the Great Road and the Great Square.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1857
+   }
+  }
+ },
+ {
+  "vnum": 1859,
+  "name": "The Good Rest",
+  "description": "This is a rather large tidy inn.You can see the kitchen in the back of the\ninn.To the north is the Great Road and another inn across the way.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "north": {
+    "to": 1857
+   },
+   "south": {
+    "to": 1860,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1860,
+  "name": "The Inn's Kitchen",
+  "description": "This kitchen is filled with the smell of fresh baked bread and roasting\nmeats.The cook sits you down for a hearty meal.This whole place is too\ngood to be true.To the north is the main room of the inn and to the south\nis a locked door.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "north": {
+    "to": 1859,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 1811,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1861,
+  "name": "The Rising Sun",
+  "description": "This inn is so rundown that you wonder at its name.The paint is peeling\noff the walls and the maids all look tired and dirty.The only customers\nlook very disreputable....maybe you should look for another inn to stay at.\nTo the south is the Great Road and a very nice looking inn across the way.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "south": {
+    "to": 1857
+   }
+  }
+ },
+ {
+  "vnum": 1862,
+  "name": "The Great Road",
+  "description": "This road certainly does not live up to its name as it is barely a half mile\nlong as it stretches across this narrow neck of the island.There are many\nsailors and dock workers walking around this part of town.To the west is\nthe Great Square, to the north is a tavern with a red sign, to the east is\nan inn with a white sign and to the south is a tavern with a brown sign and\nsome very loud music coming out of it.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1865
+   },
+   "east": {
+    "to": 1863
+   },
+   "south": {
+    "to": 1864
+   },
+   "west": {
+    "to": 1856
+   }
+  }
+ },
+ {
+  "vnum": 1863,
+  "name": "The Good Wind",
+  "description": "This inn has many sailors for patrons and a few captains, no doubt hoping to\nget some good luck for their journey from the name of the inn.There is a\ngleeman in the corner juggling some colored balls since he can't compete with\nthe noise coming out of the tavern next door.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1862
+   }
+  }
+ },
+ {
+  "vnum": 1864,
+  "name": "The Musician's Itch",
+  "description": "This tavern is crowded with sailors and a large number of musicians.The\nserving girls are hard put to keep up with all the requests for drinks.\nThere are a few of the obligatory dice games but not many with so little\nroom to spare.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "north": {
+    "to": 1862
+   }
+  }
+ },
+ {
+  "vnum": 1865,
+  "name": "The Whistling Dragon",
+  "description": "This tavern only has a few quiet groups of men dicing, mostly sailors.Even\nthe tavern owner is in a dicing game.The serving girls are taking\nadvantage of their employer's distraction and are gossiping in the corner.\nTo the south is the Great Road and another tavern across the way from which\nis issuing some very loud music. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "south": {
+    "to": 1862
+   }
+  }
+ },
+ {
+  "vnum": 1866,
+  "name": "Sailor Way",
+  "description": "This road is no doubt named for the people who use it the most.Everywhere\nyou look you see sailors, some singing, some passed out.To the north you\nsee the great Ogier-made basin on Northharbor and the clear blue Erinin.To\nthe east and west you will see two taverns one with a blue sign and the\nother's sign is red.To the south you see the Great Square and the tall\nWhite Tower rising above the city in the middle of the island.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1869
+   },
+   "east": {
+    "to": 1868
+   },
+   "south": {
+    "to": 1856
+   },
+   "west": {
+    "to": 1867
+   }
+  }
+ },
+ {
+  "vnum": 1867,
+  "name": "The Fiery Wake",
+  "description": "This tavern is overflowing with sailors.There are absolutely no empty\nchairs or benches.One of the walls is blackened, perhaps the reason for the\nname of the place.Maybe the tavern across the way is less crowded...\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1866
+   }
+  }
+ },
+ {
+  "vnum": 1868,
+  "name": "The Whispering Mountain",
+  "description": "This tavern is overflowing with sailors.There are absolutely no empty\nchairs or benches.Maybe the tavern across the way will be less crowded...\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1866
+   }
+  }
+ },
+ {
+  "vnum": 1869,
+  "name": "On the Docks",
+  "description": "You are standing here on the docks of Northharbor gazing in awe at the number\nof ships here.The workers are scurrying about under their captains' shouts.\nTo the east and west you see more docks stretching out about the great\nOgier-made harbor.To the south you see the beginning of Sailor Way and\nbeyond that the White Tower rising above the city in the middle of the \nisland. To the north is a large bridge over the clear blue waters of the River\nErinin. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 8113
+   },
+   "east": {
+    "to": 1874
+   },
+   "south": {
+    "to": 1866
+   },
+   "west": {
+    "to": 1870
+   }
+  }
+ },
+ {
+  "vnum": 1870,
+  "name": "On the Docks",
+  "description": "You are standing here on the docks of Northharbor gazing in awe at the number\nof ships here.The workers are scurrying about under their captains' shouts.\nTo the west and east you see more docks stretching out about the great\nOgier-made harbor.To the south you see a warehouse brimming with good.To\nthe north are the clear blue waters of the River Erinin.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1869
+   },
+   "south": {
+    "to": 1873
+   },
+   "west": {
+    "to": 1871
+   }
+  }
+ },
+ {
+  "vnum": 1871,
+  "name": "On the Docks",
+  "description": "You are standing here on the docks of Northharbor gazing in awe at the number\nof ships here.The workers are scurrying about under their captains' shouts.\nTo the east you see more docks stretching out about the great Ogier-made\nharbor.To the south you see a warehouse brimming with goods.To the north\nare the clear blue waters of the River Erinin.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 8116,
+    "key": 0
+   },
+   "east": {
+    "to": 1870
+   },
+   "south": {
+    "to": 1872
+   }
+  }
+ },
+ {
+  "vnum": 1872,
+  "name": "Inside a Warehouse",
+  "description": "This warehouse is filled with goods, most of which appear to be locked down\nsecurely except for the most recent shipment of Two Rivers tabac.To the\nnorth you can see the docks and beyond them the waters of the Erinin.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "north": {
+    "to": 1871
+   }
+  }
+ },
+ {
+  "vnum": 1873,
+  "name": "Inside a Warehouse",
+  "description": "This warehouse is filled with goods, most of which appear to be locked down\nsecurely except for the most recent shipment of grain from Tear.To the north\nyou can see the docks and beyond them the waters of the Erinin.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "north": {
+    "to": 1870
+   }
+  }
+ },
+ {
+  "vnum": 1874,
+  "name": "On the Docks",
+  "description": "You are standing here on the docks of Northharbor gazing in awe at the number\nof ships here.The workers are scurrying about under their captains' shouts.\nTo the west and east you see more docks stretching out about the great\nOgier-made harbor.Farther to the east you see the dockmaster's office.To\nthe south you see a warehouse brimming with goods.To the north are the \nclear blue waters of the River Erinin.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1875
+   },
+   "south": {
+    "to": 1878
+   },
+   "west": {
+    "to": 1869
+   }
+  }
+ },
+ {
+  "vnum": 1875,
+  "name": "On the Docks",
+  "description": "You are standing here on the docks of Northharbor gazing in awe at the number\nof ships here.The workers are scurrying about under their captains' shouts.\nTo the west you see more docks stretching out about the great Ogier-made\nharbor.To the south you see a warehouse brimming with goods.To the north\nare the clear blue waters of the River Erinin.To the east you hear shouts\ncoming from the dockmaster's office.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1876,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 1877
+   },
+   "west": {
+    "to": 1874
+   }
+  }
+ },
+ {
+  "vnum": 1876,
+  "name": "The Dockmaster's Office",
+  "description": "This is a tiny room, barely big enough for the desk which fills it and the\ntwo men engaged in a shouting match.One looks like a captain of a ship so\nthe other must be the dockmaster.There are some shipping lists posted on\none wall and behind the desk hangs a painting of a Domani woman.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1875,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1877,
+  "name": "Inside a Warehouse",
+  "description": "This warehouse is filled with goods, most of which appear to be locked down\nsecurely except for the most recent shipment of furs from Saldaea.  To the\nnorth you can see the docks and beyond them the waters of the Erinin.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "north": {
+    "to": 1875
+   }
+  }
+ },
+ {
+  "vnum": 1878,
+  "name": "Inside a Warehouse",
+  "description": "This warehouse is filled with goods, most of which appear to be locked down\nsecurely except for the most recent shipment of olive oil from Mayene.To the\nnorth you can see the docks and beyond them the waters of the Erinin.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "north": {
+    "to": 1874
+   }
+  }
+ },
+ {
+  "vnum": 1879,
+  "name": "Headquarters of the Guards",
+  "description": "Here all the guards come to pick up their shift assignments and where their\nbeats are.To the east is Harbor Road and to the south is another door to\nCommon Road.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1801,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 1880,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1880,
+  "name": "Common Road",
+  "description": "This road passes between the southeast and southwest bridges.This road is\nmainly used by the citizens of Tar Valon when they go to the common square\nfor the mayor to hear their problems.To the north lies the headquarters of\nthe city guards, to the south is the side of a shop, to the east is Common\nSquare and to the west Common Road continues to Midean's Square.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1879,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 1818
+   },
+   "west": {
+    "to": 1881
+   }
+  }
+ },
+ {
+  "vnum": 1881,
+  "name": "Common Road",
+  "description": "This road passes between the southeast and southwest bridges.This road is\nmainly used by the citizens of Tar Valon when they go to the common square\nfor the mayor to hear their problems.To the west lies Midean's Square, to\nthe north is the side of an inn, to the south is the entrance to a tavern and\nCommon Road continues to the east.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1880
+   },
+   "south": {
+    "to": 1830,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 1831
+   }
+  }
+ },
+ {
+  "vnum": 1882,
+  "name": "Bridge Gate",
+  "description": "You are at the gates to Tar Valon.To the west you see a bridge leading to\na large plain and to the east is the square.These gates are only closed\nduring a time of war.From here you can see the White Tower rising from the\ncenter of the island.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1831
+   },
+   "west": {
+    "to": 1921
+   }
+  }
+ },
+ {
+  "vnum": 1883,
+  "name": "Common Road",
+  "description": "This road passes between the southeast and southwest bridges.This road is\nmainly used by the citizens of Tar Valon when they go to the common square\nfor the mayor to hear their problems.To the west lies Common Square, to\nthe north is city hall, to the south is the side of a shop and to the east,\nOgier Road leads to Ogier Square.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1800,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 1884
+   },
+   "west": {
+    "to": 1818
+   }
+  }
+ },
+ {
+  "vnum": 1884,
+  "name": "Ogier Road",
+  "description": "This road runs past the Ogier grove where the great trees grow so that the\nOgier won't be as homesick while the work on the White Tower.  The grove is\nsurrounded by a wall of sorts made from spiralling arches each large enough\nfor a few people to pass through.  You can see the great trees towering above\neverything else.  To the east is the Ogier square, to the south the Ogier\nRoad continues and to the west lies the Common Road.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1893
+   },
+   "south": {
+    "to": 1885
+   },
+   "west": {
+    "to": 1883
+   }
+  }
+ },
+ {
+  "vnum": 1885,
+  "name": "Ogier Road",
+  "description": "This road runs past the Ogier grove where the great trees grow so that the\nOgier won't be as homesick while the work on the White Tower.  The grove is\nsurrounded by a wall of sorts made from spiralling arches each large enough\nfor a few people to pass through.  You can see the great trees towering above\neverything else.  To the east you can enter the grove and to the south and\nnorth runs the Ogier Road.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1884
+   },
+   "east": {
+    "to": 1892
+   },
+   "south": {
+    "to": 1886
+   }
+  }
+ },
+ {
+  "vnum": 1886,
+  "name": "Ogier Road",
+  "description": "This road runs past the Ogier grove where the great trees grow so that the\nOgier won't be as homesick while the work on the White Tower.  The grove is\nsurrounded by a wall of sorts made from spiralling arches each large enough\nfor a few people to pass through.  You can see the great trees towering above\neverything else.  To the north the Ogier Road continues,  and to the east \nlies the Ogier grove. ",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1885
+   },
+   "east": {
+    "to": 1887
+   }
+  }
+ },
+ {
+  "vnum": 1887,
+  "name": "Ogier Grove",
+  "description": "This grove is the ideal of nature.  Every plant seems to be in exactly the\nright place and exactly the right color.  The grass under your feet is neither\nmanicured nor haphazard.  About you are towering oaks and elm trees.  You can\nget back to civilization to the Ogier road to the west and the grove lies to\nthe north and east.  \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 1892
+   },
+   "east": {
+    "to": 1888
+   },
+   "west": {
+    "to": 1886
+   }
+  }
+ },
+ {
+  "vnum": 1888,
+  "name": "Ogier Grove",
+  "description": "This grove is the ideal of nature.  Every plant seems to be in exactly the\nright place and exactly the right color.  The grass under your feet is neither\nmanicured nor haphazard.  This is a small meadow in the midst of the Great\nTrees which are more than 100 paces high.  This seems like a great place to\nrelax.  The grove continues to the north, east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 1891
+   },
+   "east": {
+    "to": 1889
+   },
+   "west": {
+    "to": 1887
+   }
+  }
+ },
+ {
+  "vnum": 1889,
+  "name": "Ogier Grove",
+  "description": "This grove is the ideal of nature.  Every plant seems to be in exactly the\nright place and exactly the right color.  The grass under your feet is neither\nmanicured nor haphazard.  You are close to the river now, and you can see the\nsteep cliffs leading down the Erinin.  You can only go to the north or west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 1890
+   },
+   "west": {
+    "to": 1888
+   }
+  }
+ },
+ {
+  "vnum": 1890,
+  "name": "Ogier Grove",
+  "description": "This grove is the ideal of nature.  Every plant seems to be in exactly the\nright place and exactly the right color.  The grass under your feet is neither\nmanicured nor haphazard.  You are very deep in the grove now and all you can\nhear are the sounds of a few small animals.  To the north you see a tall\nfence with spikes on the top enclosing part of the grove.  The grove\ncontinues to the south and west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "south": {
+    "to": 1889
+   },
+   "west": {
+    "to": 1891
+   }
+  }
+ },
+ {
+  "vnum": 1891,
+  "name": "Ogier Grove",
+  "description": "This grove is the ideal of nature.  Every plant seems to be in exactly the\nright place and exactly the right color.  The grass under your feet is neither\nmanicured nor haphazard.  You are standing amidst the Great Trees which stand\nmore than 100 paces tall.  You can no longer hear any of the city's sounds\nand seem miles from the nearest town.  The grove stretches out to the east,\nsouth and west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 1890
+   },
+   "south": {
+    "to": 1888
+   },
+   "west": {
+    "to": 1892
+   }
+  }
+ },
+ {
+  "vnum": 1892,
+  "name": "Ogier Grove",
+  "description": "This grove is the ideal of nature.  Every plant seems to be in exactly the\nright place and exactly the right color.  The grass under your feet is neither\nmanicured nor haphazard.  About you are towering oaks and elm trees and above\nthem tower the Great Trees farther into the grove.  The grove continues to\nthe east and south or you can get back to civilization to the Ogier square to\nthe north or the Ogier road to the west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 1893
+   },
+   "east": {
+    "to": 1891
+   },
+   "south": {
+    "to": 1887
+   },
+   "west": {
+    "to": 1885
+   }
+  }
+ },
+ {
+  "vnum": 1893,
+  "name": "Ogier Square",
+  "description": "This square lies north of the Ogier grove where the great trees grow so that\nthe Ogier won't be as homesick while they work on the White Tower.  The grove\nis surrounded by a wall of sorts made from spiralling arches each large\nenough for a few people to pass through.  You can see the great trees\ntowering above everything else.  You may enter the grove to the south.  To\nthe east lies a bridge passing out of the city.  To the north runs Tower Road\nand to the west lies Ogier Road and Common Road.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1895
+   },
+   "east": {
+    "to": 1894
+   },
+   "south": {
+    "to": 1892
+   },
+   "west": {
+    "to": 1884
+   }
+  }
+ },
+ {
+  "vnum": 1894,
+  "name": "Bridge Gate",
+  "description": "You are at the gates to Tar Valon.  To the east you see a bridge leading to\na forest and to the west is Ogier Square.  These gates are only closed during\na time of war.  From here you can see the White Tower rising from the center\nof the island and the great trees of the Ogier Grove to the southwest.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1926
+   },
+   "west": {
+    "to": 1893
+   }
+  }
+ },
+ {
+  "vnum": 1895,
+  "name": "Tower Road",
+  "description": "You are in a residential part of town.  All around you are houses of varying\nsizes, but they are all beautifully constructed thanks to the Ogier.  To the\neast, a large house has been coverted into the Warrior's guild.  A similar\nhouse is to the west, but this one with holy symbols over the door.\nTo the north, Tower road continues.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1896
+   },
+   "south": {
+    "to": 1893
+   }
+  }
+ },
+ {
+  "vnum": 1896,
+  "name": "Tower Road",
+  "description": "You are in a residential part of town.  All around you are houses of varying\nsizes, but they are all beautifully constructed thanks to the Ogier.  To the\neast and west are houses, to the north the road leads to a large square\nlocally known as Tower Square and to the south the Tower Road continues to\nthe Ogier Square.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1899
+   },
+   "east": {
+    "to": 1897,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 1895
+   },
+   "west": {
+    "to": 1898,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1897,
+  "name": "In a House",
+  "description": "This house obviously belongs to the carpenter in town.  Lovingly crafted\nchairs and tables adorn the room.  He has also made several frames for\nmirrors and paintings which hang about the room but the rest of the decor is\nrather plain.  To the west lies the Tower Road and another house across the\nway.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 1896,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1898,
+  "name": "In a House",
+  "description": "You are standing in the house of a merchant.  This merchant is not very rich\nas seen by the absence of gold or silver in his house.  He does have a good\neye for color though and this room is very pleasing to the eye.  It would be\nnice to relax in here but the merchant might come home.  You can get back\nonto the tower road to the east.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1896,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1899,
+  "name": "Tower Road",
+  "description": "You are in a residential part of town.  All around you are houses of varying\nsizes, but they are all beautifully constructed thanks to the Ogier.  To the\neast and west are houses, to the north the road opens up into a large square\nlocally known as Tower Square and to the south the Tower Road continues.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1902
+   },
+   "east": {
+    "to": 1900,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 1896
+   },
+   "west": {
+    "to": 1901,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1900,
+  "name": "In a House",
+  "description": "This humble abode is decorated with dark colors making it seem very gloomy\ninside.  You can't wait to get back out onto the street.  Tower Road lies to\nthe west and a much nicer looking home is across the way.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 1899,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1901,
+  "name": "In a House",
+  "description": "You are in a very small but beautiful home.  The owner has decorated the\nhouse to make it seem larger.  All the colors in here are pastels, a strong\ndifference from most of the other houses in the city.  Maybe it is part of\nthe Great Game, trying to confuse people and put them off guard.  You will\nnever know since the owner is nowhere to be seen.  Tower Road is to the east\nand another house is across the way.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1899,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1902,
+  "name": "Tower Square",
+  "description": "This is a quiet square with few people moving about.  Most people are on the\nother side of the island in the market area.  To the north and south runs\nTower Road with beautiful houses lining the way.  To the east is the eastern\nbridge leading out of the city and to the west is the wall road and the walls\nof the White Tower.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1905
+   },
+   "east": {
+    "to": 1903
+   },
+   "south": {
+    "to": 1899
+   },
+   "west": {
+    "to": 1806
+   }
+  }
+ },
+ {
+  "vnum": 1903,
+  "name": "Bridge Gate",
+  "description": "You are at the gates to Tar Valon.  To the east you see a bridge leading to\nnothing and to the west is Tower Square.  These gates are only closed during\na time of war.  From here you can see the White Tower rising from the center\nof the island.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1904
+   },
+   "west": {
+    "to": 1902
+   }
+  }
+ },
+ {
+  "vnum": 1904,
+  "name": "On the Eastern Bridge",
+  "description": "You are on a high arching bridge leading into the city of Tar Valon.  From\nhere you can see the White Tower rising above the city in the center of the\nisland.  The bridge is made from stone but the carving is as intricate as\nlace.  To the west you see a bronze gate and to the east is nothing.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 1903
+   }
+  }
+ },
+ {
+  "vnum": 1905,
+  "name": "Tower Road",
+  "description": "You are in a residential part of town.  All around you are houses of varying\nsizes, but they are all beautifully constructed thanks to the Ogier.  To the\neast and west are houses, to the south the road opens up into a large square\nlocally known as Tower Square and to the north the Tower Road continues.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1908
+   },
+   "east": {
+    "to": 1906,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 1902
+   },
+   "west": {
+    "to": 1907,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1906,
+  "name": "In a House",
+  "description": "This mansion is even bigger than the one across the street.  The two owners,\nprobably merchants, seem to be having a building war.  This merchant seems\nto collect paintings.  His painting of a woman from Mayene shows his taste\nin women.  The furnishings of this house are done all in blue and silver.\nHe also seems to have a fancy for finely carved chairs since he has so many\nhere.  You can get back to Tower Road to the west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 1905,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1907,
+  "name": "In a House",
+  "description": "You are standing in a magnificent mansion just off of Tower Square.  This\nhome must belong to a very wealthy merchant.  There is gold leaf everywhere\nand several locked display cabinets containing fine jewellery and pieces in\ncuendillar that the merchant collects.  Too bad you can't get into them.  The\ndoors to all the other rooms are also securely locked.  To the east you see\nTower Road and another mansion across the way.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1905,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1908,
+  "name": "Tower Road",
+  "description": "You are in a residential part of town.  All around you are houses of varying\nsizes, but they are all beautifully constructed thanks to the Ogier.  To the\neast and west are houses, to the north is the square and to the south the\nTower Road continues.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1911
+   },
+   "east": {
+    "to": 1909,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 1905
+   },
+   "west": {
+    "to": 1910,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1909,
+  "name": "In a House",
+  "description": "This is a very nice house, maybe the mayor lives here.  On the walls are some\nred and gold drapes.  A blue carpet covers the floor, and there are chairs\nand tables to sit at.  None of it is really worth taking though.  To the west\nyou can get back on Tower Road.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 1908,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1910,
+  "name": "In a House",
+  "description": "You are standing in a small house.  The furnishings are all plain and simple.\nThe owner must not be very rich.  You see Tower Road back to the east.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1908,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 1911,
+  "name": "Rogosh's Square",
+  "description": "This square has a large statue in the center commemorating Rogosh Eagle-Eye.\nTo the north is a tavern with a sign hanging out front.  To the east lies a\nbridge out of the city.  To the south runs Tower Road and the residential\npart of the city.  To the west the Bridge Road runs to the White Tower at the\ncenter of the city.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1912
+   },
+   "east": {
+    "to": 1913
+   },
+   "south": {
+    "to": 1908
+   },
+   "west": {
+    "to": 1915
+   }
+  }
+ },
+ {
+  "vnum": 1912,
+  "name": "The Charging Bull",
+  "description": "This tavern is filled with farmers from outside the city, here to enjoy the\ngood drink and the city life.  Aren't they pathetic?  You can get to Rogosh's\nSquare and the Tower Road to the south.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "south": {
+    "to": 1911
+   }
+  }
+ },
+ {
+  "vnum": 1913,
+  "name": "Bridge Gate",
+  "description": "You are at the gates to Tar Valon.  To the east you see a bridge leading to\na great plain and to the west is Rogosh's Square.  These gates are only\nclosed during a time of war.  From here you can see the White Tower rising\nfrom the center of the island.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1914
+   },
+   "west": {
+    "to": 1911
+   }
+  }
+ },
+ {
+  "vnum": 1914,
+  "name": "On the Northeast Bridge",
+  "description": "You are on a high arching bridge leading into the city of Tar Valon.  From\nhere you can see the White Tower rising above the city in the center of the\nisland.  The bridge is made from stone but the carving is as intricate as\nlace.  To the west you see a bronze gate.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 28703,
+    "key": 0
+   },
+   "west": {
+    "to": 1913
+   }
+  }
+ },
+ {
+  "vnum": 1915,
+  "name": "Bridge Road",
+  "description": "This is a small stretch of road leading from Rogosh's Square to the east\nto the Wall Road surrounding the White Tower to the south.  To the north you\nsee a small inn with a sign waving in the breeze.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1916
+   },
+   "east": {
+    "to": 1911
+   },
+   "south": {
+    "to": 1808
+   }
+  }
+ },
+ {
+  "vnum": 1916,
+  "name": "The Golden Lion",
+  "description": "This inn has a fiery golden decor.  The common room has a gleeman reciting a\ntale in the Common Chant.  This has drawn many people in to listen so good\nluck finding a room here tonight.  To the south lies the Bridge Road.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "south": {
+    "to": 1915
+   }
+  }
+ },
+ {
+  "vnum": 1917,
+  "name": "Woodworking Shop",
+  "description": "This shop is filled with half-finished chairs and tables.  The smell of glue\nfills the air and the sound of hammering and sawing hurts your ears.  You can\nget custom furniture for your home made here.  The carpenter also makes\nsmall carved wooden figurines for display cases.  You can get back to Harbor\nRoad to the east. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1819,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1918,
+  "name": "Garment Shop",
+  "description": "This shop is filled with bolts of fabric that you can pick to have a dress\nmade from.  The seamstress has a few dresses being made right now.  She also\nmakes coats, shirts, cloaks and any other clothing you might need.  To the\nwest lies Harbor Road.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1819,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1919,
+  "name": "Wine Shop",
+  "description": "This is a large room with several tables segregated by screens for tasting\nwine and conducting business.  On the walls are racks full of wine bottles.\nThe proprietress also carries some harder liquors if you would prefer them.\nYou can get back on Harbor Road to the east and there is a trader's shop\nacross the way.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "east": {
+    "to": 1820,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1920,
+  "name": "Trader's Shop",
+  "description": "This store is filled with strange and unusual items from all over the world.\nYou can get ivory, silk, exotic spices, cuendillar and other objects depending\non how good a sale the trader has made today.  You can get back to Harbor Road\nto the west and to the wineshop across the way. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "west": {
+    "to": 1820,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 1921,
+  "name": "On the Southwest Bridge",
+  "description": "You are on a high arching bridge leading into the city of Tar Valon.  From\nhere you can see the White Tower rising above the city in the center of the\nisland.  The bridge is made from stone but the carving is as intricate as\nlace.  To the east you see a bronze gate and to the west is a large plains.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1882
+   },
+   "west": {
+    "to": 302,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1922,
+  "name": "On the Western Bridge",
+  "description": "You are on a high arching bridge leading into the city of Tar Valon.  From\nhere you can see the White Tower rising above the city in the center of the\nisland.  The bridge is made from stone but the carving is as intricate as\nlace.  To the east you see a bronze gate and to the west is path leading out\nof the city.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1843
+   },
+   "west": {
+    "to": 321,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1923,
+  "name": "On the Northwest Bridge",
+  "description": "You are on a high arching bridge leading into the city of Tar Valon.  From\nhere you can see the White Tower rising above the city in the center of the\nisland.  The bridge is made from stone but the carving is as intricate as\nlace.  To the east you see a bronze gate and to the west is a path leading\nto Ofcol.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1851
+   },
+   "west": {
+    "to": 312,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1924,
+  "name": "Large Square",
+  "description": "You are at a large square connecting to the juction at the east.  To \nthe north you see a large building with many guards at the enterance.\nA sign on the building is painted as the sybol of Justice.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1824,
+    "description": "The junction of Docs and merchant road is to the east.\n"
+   }
+  }
+ },
+ {
+  "vnum": 1925,
+  "name": "Ogier Glade",
+  "description": "Tucked away in a corner of the Ogier Grove, the Ranger's Guild comes here to\nrelax among the beauty of nature.\n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_mob", "law", "no_summon", "no_consecrate"]
+ },
+ {
+  "vnum": 1926,
+  "name": "On the Southeast Bridge",
+  "description": "You are on a high arching bridge leading into the city of Tar Valon.  From\nhere you can see the White Tower rising above the city in the center of the\nisland.  The bridge is made from stone but the carving is as intricate as\nlace.  To the west you see a bronze gate and to the east is a path to \nTar Valon. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 1927
+   },
+   "west": {
+    "to": 1894
+   }
+  }
+ },
+ {
+  "vnum": 1927,
+  "name": "The Path to Tar Valon",
+  "description": "You can now see the broad river surrounding the island city of Tar Valon.\nOne of the great bridges into the city is to the west.  To the south the path\nwanders away between the trees.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 1928
+   },
+   "west": {
+    "to": 1926
+   }
+  }
+ },
+ {
+  "vnum": 1928,
+  "name": "The Path to Tar Valon",
+  "description": "You are on a well beaten path leading to Tar Valon.  You can see the high\ntowers of the city from here as they tower above the trees.  The path leads\nto a bridge to the north and runs south to other roads.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1927
+   },
+   "south": {
+    "to": 1929
+   }
+  }
+ },
+ {
+  "vnum": 1929,
+  "name": "A beaten path",
+  "description": "You are on a beaten path which extends north toward a city you can see\nthrough the tree tops.  To the east is another road through the trees.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 1928
+   },
+   "east": {
+    "to": 3501
+   }
+  }
+ }
+]

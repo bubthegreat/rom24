@@ -1,0 +1,1014 @@
+[
+ {
+  "vnum": 28500,
+  "name": "hook key",
+  "short_descr": "key hook",
+  "description": "A key hook.",
+  "material": "iron",
+  "item_type": "container",
+  "wear_flags": ["wield"],
+  "value": [400, 0, 0, 100, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "hook key",
+    "description": "You see a key hook here on the wall.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 28501,
+  "name": "key ring",
+  "short_descr": "A key ring",
+  "description": "A few keys on a ring are here.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 28502,
+  "name": "brass pocket watch",
+  "short_descr": "A brass pocket watch.",
+  "description": "A brass pocket watch lies here, ticking slowly.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_remove"],
+  "wear_flags": ["take", "wrist"],
+  "value": [66, 52, 66, 33, 0],
+  "level": 60,
+  "weight": 15,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 536870912
+   },
+   {
+    "location": 24,
+    "modifier": 10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 28503,
+  "name": "desk wooden",
+  "short_descr": "a wooden desk",
+  "description": "A polished wood desk sits here in the middle of the room.",
+  "material": "wood",
+  "item_type": "container",
+  "value": [500, 5, 0, 100, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 28504,
+  "name": "golden key",
+  "short_descr": "a golden key",
+  "description": "A golden key rests here.",
+  "material": "gold",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 28505,
+  "name": "corpse corpses",
+  "short_descr": "a pile of corpses",
+  "description": "A ghastly pile of flesh is here.",
+  "material": "flesh",
+  "item_type": "container",
+  "wear_flags": ["wield"],
+  "value": [1000, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 28506,
+  "name": "silver leggings",
+  "short_descr": "some silver plated leggings",
+  "description": "A pile of silver plates lie here on the floor.",
+  "material": "silver",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 28,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 28507,
+  "name": "silver gorget",
+  "short_descr": "a silver gorget",
+  "description": "A circular piece of silver is resting here.",
+  "material": "silver",
+  "item_type": "armor",
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "item_type": "instrument"
+   }
+  },
+  "vnum": 28508,
+  "name": "violin",
+  "short_descr": "violin",
+  "description": "Someone's violin is lying here.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 28509,
+  "name": "feather duster",
+  "short_descr": "a feather duster",
+  "description": "A soft feather duster is lying here.",
+  "material": "plastic",
+  "item_type": "wand",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [60, 30, 30, "word of recall", 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 28510,
+  "name": "captain's leggings",
+  "short_descr": "the captain's leggings",
+  "description": "A pile of fine cloth is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "legs"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 0
+   },
+   {
+    "location": 24,
+    "modifier": -7,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 28511,
+  "name": "helm protection",
+  "short_descr": "the helm of protection",
+  "description": "A comfortable helm is sitting here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "anti_good", "no_locate", "melt_drop"],
+  "wear_flags": ["take", "head"],
+  "value": [34, 45, 34, 64, 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 51,
+    "where": 3,
+    "bitvector": 10240
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 28512,
+  "name": "jagged longsword",
+  "short_descr": "a jagged longsword",
+  "description": "A jagged piece of metal is sitting here.",
+  "material": "metal",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 6, 21, 8],
+  "level": 30,
+  "weight": 15,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 30
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 28513,
+  "name": "hat feathered",
+  "short_descr": "a feathered hat",
+  "description": "A small hat with several feathers on it lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 0
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 0,
+    "where": 0,
+    "bitvector": 524288
+   },
+   {
+    "location": 5,
+    "modifier": -1,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 28514,
+  "name": "night robe",
+  "short_descr": "a night robe",
+  "description": "A robe used for sleeping is piled on the floor.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "body"],
+  "value": [49, 64, 49, 91, 0],
+  "level": 52,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 52,
+    "where": 0,
+    "bitvector": 131072
+   },
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "robe",
+    "description": "Just looking at this robe makes you tired."
+   }
+  ]
+ },
+ {
+  "vnum": 28515,
+  "name": "beef slab",
+  "short_descr": "a slab of beef",
+  "description": "A slab of raw beef is resting here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [10, 1, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 28516,
+  "name": "lamb chops",
+  "short_descr": "some lamb chops",
+  "description": "A few lamb chops are piled here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [10, 3, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 28517,
+  "name": "potion teal",
+  "short_descr": "a teal potion",
+  "description": "A teal potion is frothing here.",
+  "material": "liquid",
+  "item_type": "potion",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take"],
+  "value": [65, "cure poison", "cure disease", "cure blindness", "heal"],
+  "level": 0,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "vnum": 28518,
+  "name": "potion black",
+  "short_descr": "a black potion",
+  "description": "A black potion is bubbling here.",
+  "material": "liquid",
+  "item_type": "potion",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take"],
+  "value": [65, "plague", "acid blast", "curse", "blindness"],
+  "level": 0,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 28519,
+  "name": "sharp dagger heart seeker",
+  "short_descr": "a sharp dagger named \"Heart-Seeker\"",
+  "description": "A sharp dagger is here dripping with poison.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "anti_good", "no_locate", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 7, 2, 128],
+  "level": 60,
+  "weight": 6,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 67108864
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 28520,
+  "name": "golden girth",
+  "short_descr": "a golden girth",
+  "description": "A girth forged of the finest gold is lying here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "waist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -100,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 28521,
+  "name": "bracer",
+  "short_descr": "the bracer of Diplomacy",
+  "description": "A fine bracer lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "no_locate"],
+  "wear_flags": ["take", "wrist"],
+  "value": [26, 34, 26, 48, 0],
+  "level": 51,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 51,
+    "where": 2,
+    "bitvector": 32770
+   },
+   {
+    "location": 3,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 28522,
+  "name": "rod lion-headed",
+  "short_descr": "a Lion-Headed rod",
+  "description": "A rod with a lion's head fashioned on the head rests here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 10, 5, 27, 4],
+  "level": 51,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 51,
+    "where": 0,
+    "bitvector": 16
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 18
+   }
+  },
+  "vnum": 28523,
+  "name": "shriveled head chain",
+  "short_descr": "a shriveled head strung from a chain",
+  "description": "A shriveled head is herestrung from a small chain.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "no_drop", "anti_good", "anti_neutral", "no_remove", "no_locate", "melt_drop"],
+  "wear_flags": ["take", "neck"],
+  "value": [24, 36, 20, 16, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 51
+   },
+   {
+    "location": 4,
+    "modifier": -1,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 28524,
+  "name": "orb pestilence",
+  "short_descr": "the orb of Pestilence",
+  "description": "A deathly looking orb floats here.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "invis", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 10, 6, 46, 6],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -4,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 28525,
+  "name": "ice-cold ice cold halberd",
+  "short_descr": "an ice-cold halberd",
+  "description": "A halberd covered in frost is lying here in the floor.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 9, 6, 39, 32],
+  "level": 51,
+  "weight": 39,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 51,
+    "where": 3,
+    "bitvector": 256
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 28526,
+  "name": "juggling balls",
+  "short_descr": "some juggling balls",
+  "description": "Some multi-colered balls are resting here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 2,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 40
+   },
+   {
+    "location": 14,
+    "modifier": 100,
+    "level": 40
+   },
+   {
+    "location": 2,
+    "modifier": 6,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 28527,
+  "name": "magician's hat",
+  "short_descr": "a pointy magician's hat",
+  "description": "A pointy hat covered in stars and moons is lying here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "head"],
+  "value": [21, 27, 21, 39, 0],
+  "level": 40,
+  "weight": 7,
+  "cost": 11000,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 200,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": -2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 28528,
+  "name": "ring royal signet ramadahn",
+  "short_descr": "a Ramadahn signet ring",
+  "description": "A royal ring of a great king lies here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "anti_neutral", "no_locate"],
+  "wear_flags": ["take", "finger"],
+  "value": [46, 35, 50, 29, 0],
+  "level": 54,
+  "weight": 5,
+  "cost": 5400,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 54
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 54
+   },
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 54
+   },
+   {
+    "location": 3,
+    "modifier": -3,
+    "level": 54
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 28529,
+  "name": "gloves royal",
+  "short_descr": "gloves of royalty",
+  "description": "Some golden gloves encrusted with emeralds are sitting here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "anti_neutral"],
+  "wear_flags": ["take", "hands"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 20,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 0
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 28530,
+  "name": "medallion royal guard",
+  "short_descr": "a medallion of the Royal Guard",
+  "description": "A shiny medallion is lying here.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_evil", "no_remove", "melt_drop"],
+  "wear_flags": ["take", "neck"],
+  "value": [48, 36, 48, 30, 0],
+  "level": 51,
+  "weight": 13,
+  "cost": 1200,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 51
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 50
+   }
+  },
+  "vnum": 28531,
+  "name": "royal gown",
+  "short_descr": "a royal gown",
+  "description": "A silver gown is piled here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take", "about"],
+  "value": [26, 35, 26, 49, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 5,
+    "modifier": 4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 28532,
+  "name": "mace innocence",
+  "short_descr": "a mace named \"Innocence\"",
+  "description": "A small mace covered in runes is lying here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 10, 6, 8, 72],
+  "level": 0,
+  "weight": 24,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 0
+   },
+   {
+    "location": 1,
+    "modifier": -3,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 12,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 28533,
+  "name": "black diamond crown",
+  "short_descr": "a black diamond-encrusted crown",
+  "description": "An ornate, black diamond-encrusted crown is here.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "anti_good", "no_remove"],
+  "wear_flags": ["take", "head"],
+  "value": [66, 52, 66, 33, 0],
+  "level": 52,
+  "weight": 25,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 200,
+    "level": 52
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": -10,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "fight": "fight_prog_orb_dominion"
+    }
+   }
+  },
+  "vnum": 28534,
+  "name": "orb dominion",
+  "short_descr": "the orb of dominion",
+  "description": "A shiny glass orb is here, pulsating with power.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "invis", "magic", "anti_good", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 8, 8, 43, 48],
+  "level": 60,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 14,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 60
+   }
+  ]
+ }
+]

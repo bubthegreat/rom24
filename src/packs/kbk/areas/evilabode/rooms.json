@@ -1,0 +1,1495 @@
+[
+ {
+  "vnum": 7600,
+  "name": "Standing on a beach",
+  "description": "The gentle tides wash upon this pristine beach of golden sand leaving a foamy residue.\nJagged mountain peaks rise into the sky on either side of the beach only allowing a \nsmall pass towards the north. While the surroundings are quite beautiful, the air feels\nas though it carries something sinister on each breeze.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 7601,
+    "description": "The beach rises into small foothills towards the north.\n"
+   },
+   "south": {
+    "to": 716,
+    "description": "The violent sea lies to the south.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 7601,
+  "name": "Rising foothills",
+  "description": "A steady incline rises from the beach to these hills. A sparse vegetation sprinkles the \nground clammoring for a foothold in the rocky soil. Several large boulders have fallen\nfrom the bluffs creating a twisting passage of loose rubble which gives under each \nfootfall. From this distance a great door of onyx can be seen reflecting the few \nshafts of light that creep their way into the pass. Whatever lies north, someone has\ntaken great care in keeping it away from prying eyes.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 7602,
+    "description": "A stout door of onyx can be seen from this vantage point.\n",
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 7600,
+    "description": "The peace of the beach is towards the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 7602,
+  "name": "Standing before an onyx door",
+  "description": "A massive gate of solid onyx rises from the floor of the pass, a silent guardian of what\nlies beyond it. Crimson runes flicker upon the doors black surface, casting a strange\nred light upon the cruel face of the hulking beast of a man that guards the entrance.\nWhat could be behind a door so well guarded can only be imagined, but to continue on\ncould only mean risking life and limb to untold horrors.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 7603,
+    "description": "The menacing onyx door stands in the way to the north.\n",
+    "key": 7600,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 7601,
+    "description": "Boulder-strewn foothills top off to the south.\n",
+    "flags": ["isdoor"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "writings",
+    "description": "You see markings all over the walls scrawled in blood and feces.  You can\nmake out only parts of words and phrases.  You can make out a phrase saying\n\"Only Death and Dismemberment Lie Beyond.  Some other words you make out\nbarely speaks of the Lord and paying Homage to meet him.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 7603,
+  "name": "Within the Mountain",
+  "description": "Stepping into this dark room, the unmistakable slam of the mighty onyx door sends a\ndeafening echo into the pitch blackness. The fragrant breeze of the sea is no more,\nreplaced now by a stale air upon which rides the reek of decay. It seems the only\noption is to now continue on into the waiting arms of the unknown.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob", "indoors"],
+  "exits": {
+   "north": {
+    "to": 7604,
+    "description": "Through the door to the north, the sounds of shuffling feet can be heard.\n",
+    "flags": ["isdoor", "closed", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 7604,
+  "name": "Corridor Crossing",
+  "description": "An agonizing silence covers this room and any noise made, whether it be the creaking\nof armor or the faintest whisper seems to thunder throughout the entire hall. The dim\nglow of color creep in from the three hallways that trail off from here. Towards the \nwest a faint reddish glow, to the north a pale blue light, and towards the east an \nunsettling darkness clouds the way. The halls in either direction seem to stretch on\nforever, all coated in the eerie colors that exude from the walls.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7632
+   },
+   "east": {
+    "to": 7605
+   },
+   "south": {
+    "to": 7603,
+    "flags": ["isdoor", "closed", "nopass"]
+   },
+   "west": {
+    "to": 7631
+   }
+  }
+ },
+ {
+  "vnum": 7605,
+  "name": "Black Corridor to the East",
+  "description": "The corridor runs along to the east.  The walls are black and smooth to\nthe touch they seem to absorb all light that touches it.  The corridor\ncontinues to the east and back to the west.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7606
+   },
+   "west": {
+    "to": 7604
+   }
+  }
+ },
+ {
+  "vnum": 7606,
+  "name": "Black Corridor to the East",
+  "description": "The corridor runs along to the east. The walls are black and smooth to the \ntouch they seem to absorb all light that touches it. The corridor \ncontinues to the east and back to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7607
+   },
+   "west": {
+    "to": 7605
+   }
+  }
+ },
+ {
+  "vnum": 7607,
+  "name": "Black Corridor to the East",
+  "description": "The corridor runs along to the east. The walls are black and smooth to the \ntouch and absorb all light that shines upon it. The corridor continues to \nthe east and back to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7608
+   },
+   "west": {
+    "to": 7606
+   }
+  }
+ },
+ {
+  "vnum": 7608,
+  "name": "Turn in the Black Corridor",
+  "description": "The corridor comes to an end, the walls are so black they absorb the light \nand you almost run into the end of the corridor. The corridor goes back to \nthe West or continues to the North\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7609
+   },
+   "west": {
+    "to": 7607
+   }
+  }
+ },
+ {
+  "vnum": 7609,
+  "name": "Two doors in the Black Corridor",
+  "description": "Two doors are barely visible set into each side of the hall, they are smooth to the\ntouch and resemble obsidian. Upon each door is a strange flowing script that reads on\nthe eastern door, \"Keeper of the Keys\", and upon the western door, \"Keeper of Souls\".\nThe hallway continues towards the south and north past these strange doors.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7612
+   },
+   "east": {
+    "to": 7610,
+    "flags": ["isdoor", "closed", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 7608
+   },
+   "west": {
+    "to": 7611,
+    "key": 7602,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7610,
+  "name": "A darkened chamber",
+  "description": "To call this chamber spartan would be an exaggeration. Cold, gray walls of stone house\na lone figure standing within a diamond of white chalk upon the ground. Whether it is\nheld here by some unforseen force or not, he defends this room or perhaps what he holds\nwith every stinking breath within his hulking frame. Whatever could make a man guard\nsuch a stark room is unheard of, but it must hold some power within these halls.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 7609,
+    "flags": ["isdoor", "closed", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7611,
+  "name": "The Throne of Souls",
+  "description": "The overwhelming stench of death and festering decay erupts from this chamber. Shattered\nbones and crushed armors litter the crimson stained floor. Corpses hang limply from\nthick chains attached to the high ceiling, their gaunt faces twisted into silent screams\nof agony and despair. A massive throne of dark crystal rests amidst the carnage, swirling\nand howling with the inner torment of the souls of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7609,
+    "key": 7602,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7612,
+  "name": "Black Corridor",
+  "description": "The corridor moves to the North and South. The walls are black and smooth \nto the touch absorbing all light cast upon them.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7613
+   },
+   "south": {
+    "to": 7609
+   }
+  }
+ },
+ {
+  "vnum": 7613,
+  "name": "Two doors in the Black Corridor",
+  "description": "Two doors in the walls are barely visable and made of something that \nabsorbs light like the walls.  You can continue north in the corridor or South.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7616
+   },
+   "east": {
+    "to": 7614,
+    "key": 7602,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 7612
+   },
+   "west": {
+    "to": 7615,
+    "key": 7602,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7614,
+  "name": "Shrine of the Ages",
+  "description": "A persistant ticking resounds upon the stone walls coming from the multitude of ancient\ntimepieces that hang from every possible hook on the walls and ceiling. Crude sundials\nsit in tiny windows slowly tracking time as a series of crude pendulums swing endlessly\nupon wooden bases in the corners of the room. Apparently some monument to the passage\nof time this room's most prominent feature is a simple pedestal holding an elaborate\nselection of multicolored gems, all of which a thin man hovers over them, watching\nintently trying to unravel the mysteries that are within time and the gems.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 7613,
+    "key": 7602,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7615,
+  "name": "Room of the Acolytes",
+  "description": "Several candles of black wax burn steadily upon an altar of blackened stone casting\nstrange shadows upon the walls. Bookshelves line this room, all containing tattered\ntomes and parchment which could crumble at any moment from their age. Jagged symbols\nof faith have been hacked into every flat surface that can be seen. Within a circle of\nchalk stands a robed man, chanting softly and casting blood about the room from an\nadorned goblet. The door away from this unholy ritual is to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7613,
+    "key": 7602,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7616,
+  "name": "Turn in the Black Corridor",
+  "description": "The Black corridor turns. You can go to the west or to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 7613
+   },
+   "west": {
+    "to": 7617
+   }
+  }
+ },
+ {
+  "vnum": 7617,
+  "name": "Black Corridor",
+  "description": "The walls are black and smooth to the touch they seem to absorb all light \nthat touches it. The corridor continues to the east and to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7616
+   },
+   "west": {
+    "to": 7618
+   }
+  }
+ },
+ {
+  "vnum": 7618,
+  "name": "Black Corridor",
+  "description": "The walls are black and smooth to the touch they seem to absorb all light \nthat touches it. The corridor continues to the east and to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7617
+   },
+   "west": {
+    "to": 7619
+   }
+  }
+ },
+ {
+  "vnum": 7619,
+  "name": "Black Corridor",
+  "description": "The walls are black and smooth to the touch they seem to absorb all light \nthat touches it. The corridor continues to the east and to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7618
+   },
+   "west": {
+    "to": 7620
+   }
+  }
+ },
+ {
+  "vnum": 7620,
+  "name": "Crossing of the Corridors",
+  "description": "The corridors come to a cross in this room, each one of the colors give \nway to the grey in the room. To the south is the red the east is the black and \nto the west is blue. To the north the grey continues.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 7639
+   },
+   "east": {
+    "to": 7619
+   },
+   "south": {
+    "to": 7636
+   },
+   "west": {
+    "to": 7621
+   }
+  }
+ },
+ {
+  "vnum": 7621,
+  "name": "Blood Corridor",
+  "description": "The walls are blood red and looks as though painted with blood itself. The \ncorridor continues to the east and to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7620
+   },
+   "west": {
+    "to": 7622
+   }
+  }
+ },
+ {
+  "vnum": 7622,
+  "name": "Blood Corridor",
+  "description": "The walls are blood red and looks as though painted with blood itself. The \ncorridor continues to the east and to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7621
+   },
+   "west": {
+    "to": 7623
+   }
+  }
+ },
+ {
+  "vnum": 7623,
+  "name": "Blood Corridor",
+  "description": "The walls are blood red and looks as though painted with blood itself. The \ncorridor continues to the east and to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7622
+   },
+   "west": {
+    "to": 7624
+   }
+  }
+ },
+ {
+  "vnum": 7624,
+  "name": "Turn In The Blood Corridor",
+  "description": "The corridor comes to an end and the walls seem as if they writh and drip \nthe blood upon the ground. The corridor goes  to the south or to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7623
+   },
+   "south": {
+    "to": 7625
+   }
+  }
+ },
+ {
+  "vnum": 7625,
+  "name": "Blood Corridor",
+  "description": "The walls are blood red and looks as though painted with blood itself. The \ncorridor continues to the south and to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7624
+   },
+   "south": {
+    "to": 7626
+   }
+  }
+ },
+ {
+  "vnum": 7626,
+  "name": "Blood Corridor",
+  "description": "The walls are blood red and looks as though painted with blood itself. The \ncorridor continues to the south and to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7625
+   },
+   "south": {
+    "to": 7627
+   }
+  }
+ },
+ {
+  "vnum": 7627,
+  "name": "Blood Corridor",
+  "description": "The walls are blood red and looks as though painted with blood itself. The \ncorridor continues to the south and to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7626
+   },
+   "south": {
+    "to": 7628
+   }
+  }
+ },
+ {
+  "vnum": 7628,
+  "name": "Turn In The Blood Corridor",
+  "description": "The corridor comes to an end and the walls seem as if they writh and drip \nthe blood upon the ground. The corridor goes to the north or to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7627
+   },
+   "east": {
+    "to": 7629
+   }
+  }
+ },
+ {
+  "vnum": 7629,
+  "name": "Blood Corridor",
+  "description": "The walls are blood red and looks as though painted with blood itself. The \ncorridor continues to the east and to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7630
+   },
+   "west": {
+    "to": 7628
+   }
+  }
+ },
+ {
+  "vnum": 7630,
+  "name": "Blood Corridor",
+  "description": "The walls are blood red and looks as though painted with blood itself. The \ncorridor continues to the east and to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7631
+   },
+   "west": {
+    "to": 7629
+   }
+  }
+ },
+ {
+  "vnum": 7631,
+  "name": "Blood Corridor",
+  "description": "The walls are blood red and looks as though painted with blood itself. The \ncorridor continues to the east and to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7604
+   },
+   "west": {
+    "to": 7630
+   }
+  }
+ },
+ {
+  "vnum": 7632,
+  "name": "Blue Corridor",
+  "description": "The eerie blue glow of the walls illuminate two doors on each side of this hallway, each\nmade of a strange metallic material. While otherwise flawless, the door to the west has\na simple symbol of a book upon it, as the east door bears a mark resembling a key. Further\nto the north and south the hallway sprawls on, into the odd blue darkness.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7635
+   },
+   "east": {
+    "to": 7634,
+    "flags": ["isdoor", "closed", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 7604
+   },
+   "west": {
+    "to": 7633,
+    "key": 7606,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7633,
+  "name": "Blue walled library",
+  "description": "The same eerie blue coating lines every wall in this library, casting blue shades upon\neverything within. Rows of books sit neatly upright along shelves that run the bottom\nportion of the walls. Everything has its place among the shelves it seems and it would \ntake one a lifetime to read every word here. One bookcase in particular seems to be the\nfavorite of the lone custodian that constantly dusts it over and over again.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7632,
+    "key": 7606,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7634,
+  "name": "Ringkeeper's Room",
+  "description": "Smooth stone walls form a seamless sea of deep blue that surrounds the entire room in\na strange darkness. It feels more like walking through the night sky than the tiny cell\nit is. A ghostly image of a pale blue being towers silently towards the back of the eerie\nroom, and the air seems to crackle with an unseen electricity of a coming storm.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 7632,
+    "flags": ["isdoor", "closed", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7635,
+  "name": "Blue Corridor",
+  "description": "The Corridor is a blue so deep and vibrant not even the oceans could give \nit justice. The corridor continues to the south and to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7636
+   },
+   "south": {
+    "to": 7632
+   }
+  }
+ },
+ {
+  "vnum": 7636,
+  "name": "Blue Corridor",
+  "description": "The strange blue of the corridor washes over this section of the corridor almost giving\nit a calming effect on rattled nerves. If it wasn't for the mournful groans that resonate\nfrom behind a battered wooden door to the east, and the screams of pleasure and pain\ncoming from behind the shining golden door to the west, this place would make quite the\nquiet retreat from this bizarre blue toned labyrinth. Corridors stretch to the north and south\nif you do not wish to unleash whatever horrors might lay in wait behind the doors.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7620
+   },
+   "east": {
+    "to": 7638,
+    "key": 7617,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 7635
+   },
+   "west": {
+    "to": 7637,
+    "key": 7606,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7637,
+  "name": "Master's Room",
+  "description": "Satin and rare silk coat everything in this overly lavish refuge, the dreams come true of\nthe pig of a man that sits atop a mountain of luxury. Everything within this den of desire\nhas been crafted for the comfort of one man. From the half-eaten bowls of fruit to the\nempty bottles of mead and the scantily clad women that run about, everything this man \nneeds is at hand or brought to him by the freshly bruised slaves.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7636,
+    "key": 7606,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7638,
+  "name": "Slaves Room",
+  "description": "This stark chamber is where yesterdays favorite girl ends up. There are a few that are\ncrawling along the ground, perhaps once beautiful, they are now nothing more than hollow\nhusks of humanity. They are fed poorly, just enough to keep them alive should the master\ndesire them again, it is that slight glimmer of hope that shines in some of the girls'\neyes. To be once again desired by an obese monster so they can escape this hell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 7636,
+    "key": 7617,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7639,
+  "name": "Grey Room",
+  "description": "The room looks of a dull grey, it seems as though there once was color \nupon the walls but it has been stripped somehow.. You look up and you can see \nthe green of the grass outside, it shimmers and flickers for a moment. You can \nnot see anything down and a voice booms within your head \" Last chance to\ngetting out, there is no going back once you go down.\" You can go south ,\nor down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_mob", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 7620
+   },
+   "down": {
+    "to": 7640
+   }
+  }
+ },
+ {
+  "vnum": 7640,
+  "name": "Dismal room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 7641
+   }
+  }
+ },
+ {
+  "vnum": 7641,
+  "name": "Dismal room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7640
+   },
+   "west": {
+    "to": 7642
+   }
+  }
+ },
+ {
+  "vnum": 7642,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7641
+   },
+   "west": {
+    "to": 7643
+   }
+  }
+ },
+ {
+  "vnum": 7643,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east, west or north. All seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7644,
+    "flags": ["isdoor", "closed", "nopass"]
+   },
+   "east": {
+    "to": 7642
+   },
+   "west": {
+    "to": 7646
+   }
+  }
+ },
+ {
+  "vnum": 7644,
+  "name": "Guard Room",
+  "description": "Standing in the room are guards weeping uncontrolably. You can tell that \nthey have been here a long time.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "south": {
+    "to": 7643,
+    "flags": ["isdoor", "closed", "nopass"]
+   },
+   "west": {
+    "to": 7645,
+    "key": 7623,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 7645,
+  "name": "Prisoner's Room",
+  "description": "The room is dank and dismal it looks clean, a bit too clean...\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7644,
+    "key": 7623,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 7646,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "east": {
+    "to": 7643
+   },
+   "west": {
+    "to": 7647
+   }
+  }
+ },
+ {
+  "vnum": 7647,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7646
+   },
+   "west": {
+    "to": 7648
+   }
+  }
+ },
+ {
+  "vnum": 7648,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "safe", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7647
+   },
+   "west": {
+    "to": 7649
+   }
+  }
+ },
+ {
+  "vnum": 7649,
+  "name": "Dismal Corner",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and north both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7650
+   },
+   "east": {
+    "to": 7648
+   }
+  }
+ },
+ {
+  "vnum": 7650,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east, north and south all seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7652
+   },
+   "east": {
+    "to": 7651,
+    "key": 7623,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 7649
+   }
+  }
+ },
+ {
+  "vnum": 7651,
+  "name": "Demon room",
+  "description": "The walls seem to breath and move with the demon that fades slowly into \nview through the protal on the wall.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 7650,
+    "key": 7623,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 7652,
+  "name": "Dismal room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the north and south both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7653
+   },
+   "south": {
+    "to": 7650
+   }
+  }
+ },
+ {
+  "vnum": 7653,
+  "name": "Dismal room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east, north and south all seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7655
+   },
+   "east": {
+    "to": 7654
+   },
+   "south": {
+    "to": 7652
+   }
+  }
+ },
+ {
+  "vnum": 7654,
+  "name": "Demon Room",
+  "description": "The walls shimmer and flash as the protal at the end of the room bursts to \nlife as you enter.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 7653,
+    "key": 7623
+   }
+  }
+ },
+ {
+  "vnum": 7655,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the north and south both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7656
+   },
+   "south": {
+    "to": 7653
+   }
+  }
+ },
+ {
+  "vnum": 7656,
+  "name": "Dismal Corner",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and south both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "east": {
+    "to": 7657
+   },
+   "south": {
+    "to": 7655
+   }
+  }
+ },
+ {
+  "vnum": 7657,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7658
+   },
+   "west": {
+    "to": 7656
+   }
+  }
+ },
+ {
+  "vnum": 7658,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7659
+   },
+   "west": {
+    "to": 7657
+   }
+  }
+ },
+ {
+  "vnum": 7659,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "safe", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7660
+   },
+   "west": {
+    "to": 7658
+   }
+  }
+ },
+ {
+  "vnum": 7660,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7661
+   },
+   "west": {
+    "to": 7659
+   }
+  }
+ },
+ {
+  "vnum": 7661,
+  "name": "Dismal Room",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the east and west both seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7662
+   },
+   "west": {
+    "to": 7660
+   }
+  }
+ },
+ {
+  "vnum": 7662,
+  "name": "Dismal Intersection",
+  "description": "You feel burdened by some unseen force here. You can barely keep you legs \nunder you as you take a few steps to get used to the weakness. You can go \nto the north, east and west all seem as utterly hopeless to continue down.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7663,
+    "key": 0
+   },
+   "west": {
+    "to": 7661
+   }
+  }
+ },
+ {
+  "vnum": 7663,
+  "name": "Down to the Death Walk",
+  "description": "As you enter the room your uneasyness gets worse, your stomach begins to\nheave and sway and your eyes get blurry.  You can go down to death.  \n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_mob", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "down": {
+    "to": 7664
+   }
+  }
+ },
+ {
+  "vnum": 7664,
+  "name": "Death Walk",
+  "description": "This is your walk of death, there is no life beyond this, there is no love \nno hope, only your death.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "up": {
+    "to": 7663
+   },
+   "down": {
+    "to": 7665
+   }
+  }
+ },
+ {
+  "vnum": 7665,
+  "name": "Death Walk",
+  "description": "This is your walk of death, there is no life beyond this, there is no love \nno hope, only your death.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "up": {
+    "to": 7664
+   },
+   "down": {
+    "to": 7666
+   }
+  }
+ },
+ {
+  "vnum": 7666,
+  "name": "Death Walk",
+  "description": "This is your walk of death, there is no life beyond this, there is no love \nno hope, only your death.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "up": {
+    "to": 7665
+   },
+   "down": {
+    "to": 7667
+   }
+  }
+ },
+ {
+  "vnum": 7667,
+  "name": "Death Walk",
+  "description": "This is your walk of death, there is no life beyond this, there is no love \nno hope, only your death.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "up": {
+    "to": 7666
+   },
+   "down": {
+    "to": 7668
+   }
+  }
+ },
+ {
+  "vnum": 7668,
+  "name": "Death walk",
+  "description": "This is your walk of death, there is no life beyond this, there is no love \nno hope, only your death. The walk comes to an end with a giant dragon \nstanding infront of a door.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7669,
+    "key": 7660,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "up": {
+    "to": 7667
+   }
+  }
+ },
+ {
+  "vnum": 7669,
+  "name": "Beyond the Dragon Door",
+  "description": "Takeing a few deep breaths you seem to feel better than before the door. \nYou gain you footing and the nausea has gone away..  Hopefully the worst is\nover, you hope.  You can continue to the east.  \n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_mob", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7670
+   }
+  }
+ },
+ {
+  "vnum": 7670,
+  "name": "Walk of Tranquility",
+  "description": "The room is blessed and seems to have a light of it's own, it fills you \nwith serentiy and peace. You know that your journey has been for naught if but \nyou can bask in the light here. The path continues to the east and west\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7671
+   },
+   "west": {
+    "to": 7669
+   }
+  }
+ },
+ {
+  "vnum": 7671,
+  "name": "Turn In The Walk Of Tranqulity",
+  "description": "The room is blessed and seems to have a light of it's own, it fills you \nwith serentiy and peace. You know that your journey has been for naught if but \nyou can bask in the light here. The path continues to the north and west.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7672
+   },
+   "west": {
+    "to": 7670
+   }
+  }
+ },
+ {
+  "vnum": 7672,
+  "name": "Walk Of Tranquility",
+  "description": "The room is blessed and seems to have a light of it's own, it fills you \nwith serentiy and peace. You know that your journey has been for naught if but \nyou can bask in the light here. The path continues to the north and south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 7673
+   },
+   "south": {
+    "to": 7671
+   }
+  }
+ },
+ {
+  "vnum": 7673,
+  "name": "Turn In the Walk Of Tranquility",
+  "description": "The room is blessed and seems to have a light of it's own, it fills you \nwith serentiy and peace. You know that your journey has been for naught if but \nyou can bask in the light here. The path continues to the west and south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 7672
+   },
+   "west": {
+    "to": 7674
+   }
+  }
+ },
+ {
+  "vnum": 7674,
+  "name": "Turn In the Walk Of Tranquilty",
+  "description": "The room is blessed and seems to have a light of it's own, it fills you \nwith serentiy and peace. You know that your journey has been for naught if but \nyou can bask in the light here. The path continues to the north and east.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7675
+   },
+   "east": {
+    "to": 7673
+   }
+  }
+ },
+ {
+  "vnum": 7675,
+  "name": "Walk Of Tranquility",
+  "description": "The room is blessed and seems to have a light of it's own, it fills you \nwith serentiy and peace. You know that your journey has been for naught if but \nyou can bask in the light here. The path continues to the north and south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "safe", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7676
+   },
+   "south": {
+    "to": 7674
+   }
+  }
+ },
+ {
+  "vnum": 7676,
+  "name": "Tranquil Room",
+  "description": "In this room you feel more at peace than you ever have. The room seems to \nbe basked in an aura comming from the doors on the west and east. You can \ncontinue to the north , east , west and south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7679
+   },
+   "east": {
+    "to": 7678,
+    "key": 7661,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 7675
+   },
+   "west": {
+    "to": 7677,
+    "key": 7661,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7677,
+  "name": "Golden Room",
+  "description": "In this room the light is golden and fresh. You realize this is not just a \nroom, but a prison. It is the prison for Hope. You can go back out to the \neast.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7676,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7678,
+  "name": "Silver Room",
+  "description": "In this room the silver fills you with a sense of peace more other than \nyou have ever felt before. It is so lovely and beautifull in the room you \ncould lay down and sleep forever. You can go back out to the west.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 7676,
+    "key": 7661,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7679,
+  "name": "Blessed Walkway",
+  "description": "The room is blessed and seems to have a light of it's own, it fills you \nwith serentiy and peace. You know that your journey has been for naught if but \nyou can bask in the light here. The path continues to the north and south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "safe", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7680
+   },
+   "south": {
+    "to": 7676
+   }
+  }
+ },
+ {
+  "vnum": 7680,
+  "name": "Turn In The Blessed Walkway",
+  "description": "The room is blessed and seems to have a light of it's own, it fills you \nwith serentiy and peace. You know that your journey has been for naught if but \nyou can bask in the light here. The path continues to the west and south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "safe", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 7679
+   },
+   "west": {
+    "to": 7681
+   }
+  }
+ },
+ {
+  "vnum": 7681,
+  "name": "Turn In the Blessed Walkway",
+  "description": "The room is blessed and seems to have a light of it's own, it fills you \nwith serentiy and peace. You know that your journey has been for naught if but \nyou can bask in the light here. The path continues to the north and east.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "safe", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7682
+   },
+   "east": {
+    "to": 7680
+   }
+  }
+ },
+ {
+  "vnum": 7682,
+  "name": "End Of The Blessed Walkway.",
+  "description": "Standing in this room the peace and hopefull feeling you had diminishes. \nThe fear and vomitus rise again in you chest. The Door before you stands thick \nand well insulated. No light plays before it nor does any come from within \nit's hinges. A lone guard stands before the doorway above.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 7681
+   },
+   "up": {
+    "to": 7684,
+    "key": 7634,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7684,
+  "name": "Top Of The Stairs",
+  "description": "At the top of the stairs the darkness overwhelms you. A great fog covers \nthe Door to the room to the South.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_mob", "indoors"],
+  "exits": {
+   "south": {
+    "to": 7688,
+    "key": 7634,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7685,
+  "name": "Fog",
+  "description": "This room Make you queezy, you can not tell up from down or left from \nright.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_mob", "indoors", "no_recall", "nowhere"],
+  "exits": {
+   "east": {
+    "to": 7686,
+    "key": 0
+   },
+   "west": {
+    "to": 7688,
+    "key": 0,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7686,
+  "name": "Other Side of the Fog",
+  "description": "Fog passes by your face as you step near the exit to the west. You can \ncontinue into the blackness to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7689
+   },
+   "west": {
+    "to": 7685,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 7687,
+  "name": "ThankGiving Turkey's Room",
+  "description": "As you look in this room ThanksGiving turkeys run around with their heads \nchopped off.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7688,
+    "key": 0,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7688,
+  "name": "Easter Bunny's Secret Lair",
+  "description": "This room is filled with large colourfull eggs, candy lines shelves from \none wall to another. There are some large vats bubbling in the corner of the \nroom, as a large bunny stirs.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 7684,
+    "key": 7634,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "east": {
+    "to": 7685,
+    "key": 7627,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "west": {
+    "to": 7687,
+    "key": 7627,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7689,
+  "name": "Hallway to the End",
+  "description": "The halway streches east and you stomach turns you know you are near the \nsource of all this darkness. You can go west to the fog.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 7690
+   },
+   "west": {
+    "to": 7686
+   }
+  }
+ },
+ {
+  "vnum": 7690,
+  "name": "Turn in Hallway to the End",
+  "description": "The Hallway Curves towards the south from the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 7691
+   },
+   "west": {
+    "to": 7689
+   }
+  }
+ },
+ {
+  "vnum": 7691,
+  "name": "A Pitch-Black Corridor",
+  "description": "The corridor stretches south and you stomach turns you know you are near\nthe source of all this darkness.  You can go north and the feeling lifts a\nlittle bit.  The corridor seemingly stretches south perpetually.  Continuing\nin that direction causing your stomach to turn and lurch, and you feel\nwithin you that the source of the darkness here is near.  The corridor also\nextends to the north, where you feel slightly more at ease.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7690
+   },
+   "south": {
+    "to": 7692
+   }
+  }
+ },
+ {
+  "vnum": 7692,
+  "name": "Door Before the End",
+  "description": "The door is large and pitted , something has beaten against this door many \na times and has been burned and etched with magics and weapons. Behind it \nyou know lies the root of all this death and evil.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7691
+   },
+   "south": {
+    "to": 7693,
+    "key": 7634,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7693,
+  "name": "A Darkened Ritual Chamber",
+  "description": "The torches on either side of the northern entrance to this dark room do\nno justice to the profound darkness inside.  You can see almost nothing,\nleaving you no option but to precariously stumble about in the darkness. \nTowards the center of the room, a large pentagram glows softly in the\nground.  As your eyes adjust to the weak rays of light within this intense\ndarkness, you see the visage of a man in dark armor chanting softly to his\ngod.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 7692,
+    "key": 7634,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "down": {
+    "to": 7694,
+    "key": 7662,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 7694,
+  "name": "A Pillar of Blessed Light",
+  "description": "In this room, a ray of light has torn through the unending darkness,\nrevealing the natural world once more.  This ray of light has formed a\nglowing beacon of hope for travelers who hope to escape from this dark\nrealm.  Around you and the pillar of light, the darkness looms ominously,\nwaiting patiently to devour those who enter.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "up": {
+    "to": 7693,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ }
+]

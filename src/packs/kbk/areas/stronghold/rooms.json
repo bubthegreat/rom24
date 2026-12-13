@@ -1,0 +1,4774 @@
+[
+ {
+  "vnum": 4200,
+  "name": "Before a vast ravine",
+  "description": "Before you lies a deep ravine spanned by a wooden bridge ahead. The\nmassive canopy of trees above you destroys any posibility of sunlight\nbreaking through. The forest life about you sings with vibrance, and\nthe smell of moist ground fills the air. The only way through the\ndense woods is to the north or south.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 4201,
+    "description": "A massive ravine opens up in this directions. You can see a small wooden \nbridge leading to the other side.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 22500,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "The forest thickens in this direction. The mass of trees only allows you\nto see several feet off the trail.\n"
+   },
+   {
+    "keyword": "UP U",
+    "description": "A massive canopy covers the sky above your head. Tiny specks of light\nstrugle to make thier way through the foliage.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The damp earth is a rich black color with scattered leaves upon it.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The forest thickens in this direction. The mass of trees only allows you\nto see several feet off the trail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4201,
+  "name": "Upon a wooden bridge",
+  "description": "An old wooden bridge traverses the deep ravine here. Old tree trunks\nhave been notched and carved to construct this old looking structure. A\nrushing river lies many feet below you, continuing its endless persuit to\nshape the land. The forest thickens off to the south, and a large hill\nrises up in the forest to the north.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 4202,
+    "key": 0
+   },
+   "south": {
+    "to": 4200,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "A massive ravine cuts through the forest in this direction. You can see\na small creek running at the bottom.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "A massive ravine cuts through the forest in this direction. You can see\na small creek running at the bottom.\n"
+   },
+   {
+    "keyword": "UP U",
+    "description": "You can see the sky overhead here because of the space the ravine has \ncreated.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large planks of wood a placed closely together forming a bridge across the \nravine.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4202,
+  "name": "Before the gates of the Elven Stronghold",
+  "description": "A large green hill covered in trees rises up before you. Small windows\ncarved out of the earth can barely be seen at the top of the hill, and\nseveral smoke stacks poke through the hillside. A massive gate forged from\na strange metal is set directly into the base of the hill, and a golden\nplaque catches your attention to the left of the gate.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 4203,
+    "description": "Massive vines twist and turn forming a massive gate to the north.\n",
+    "key": 4203,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "south": {
+    "to": 4201,
+    "description": "A wooden bridge makes its way across the ravine in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "A massive wall of grey stone rises up here.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "A massive wall of grey stone rises up here. You notice a series of small \nbumps upon the stone.\n"
+   },
+   {
+    "keyword": "UP U",
+    "description": "A massive green hill rises rises high above your head.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Brown packed dirt covers the ground beneath you.\n"
+   },
+   {
+    "keyword": "bumps",
+    "description": "As you look more closely at the bumps you notice they are actually small\nstars embossed on the face of the stone.\n"
+   },
+   {
+    "keyword": "plaque",
+    "description": "Only those who can reach the stars will pass through these gates.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4203,
+  "name": "The Entrance Hall",
+  "description": "You are beneath a spectacular dome painted with dozens of intricate\nconstellations. Tall pillars guilded with gold and silver twist and turn\nlike the roots of a tree to the base of the dome. Strange runes carved from\nwood sit atop the massive pillars. Intricate archways lead in every\ndirection from this room.\n",
+  "sector_type": 0,
+  "room_flags": ["bit_8"],
+  "exits": {
+   "north": {
+    "to": 4206,
+    "description": "A massive archway leads into a spectacular room.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4205,
+    "description": "A large archway leads into a small room.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4202,
+    "key": 4200,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "west": {
+    "to": 4204,
+    "description": "A large archway leads into a small room.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A massive dome open covered in constellations rises above your head.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4204,
+  "name": "A Guard Room",
+  "description": "A rather small room surrounds you. There is no furniture, only several\nweapons hang from the wall. Marble covers the entire floor seamlessly,\ngiving it a simple but elegant feel.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4203,
+    "description": "A archway leads back out into the main hall.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The wall here is made of a dull grey stone.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "The wall here is made of a dull grey stone.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The wall here is made of a dull grey stone.\n"
+   },
+   {
+    "keyword": "UP U",
+    "description": "The ceiling here is made of a dull grey stone.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4205,
+  "name": "A Guard Room",
+  "description": "A rather small room surrounds you. There is no furniture, only several\nweapons hang from the wall. Marble covers the entire floor seamlessly,\ngiving it a simple but elegant feel.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 4203,
+    "description": "An archway leads back out into the main hall.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The wall here is made of a dull grey stone.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The wall here is made of a dull grey stone.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "The wall here is made of a dull grey stone.\n"
+   },
+   {
+    "keyword": "UP U",
+    "description": "The ceiling here is made of a dull grey stone.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4206,
+  "name": "A Large Apex",
+  "description": "This room is even more spectacular than the room to the south. A double\nleveled dome rises high above you. On the first level of the dome a\npainting of a massive library can be seen, and the upper dome is adorned\nwith portraits of unknown elves that seem to look down upon you. Pillars\nsculpted to resemble tree branches reach high above you supporting the\ndomes. Circular doorways are positioned in the four cardinal directions of\nthe room.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4245,
+    "description": "A circlular doorway is set against the wall here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4207,
+    "description": "A circlular doorway is set against the wall here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4203,
+    "description": "A circlular doorway is set against the wall here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4233,
+    "description": "A circlular doorway is set against the wall here.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A massive double leveled dome rises up overhead. It is covered with \npaintings of unknown elves and a massive library.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4207,
+  "name": "A Hallway Outside of the Grand Hall",
+  "description": "This wide hallway is lined with brass lanterns that causes the shadows to\ndance about merrily. Wreaths and bouquets of wildflowers decorate the wall\ninbetween the lanterns. The smells of food and incense wafts down the hall.\nThe smells and light look a bit brighter down the hallway to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4208,
+    "description": "A doorway leads into a grand hall.\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 4206,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "Beautiful wildflowers are placed inbetween the lanterns on the the wall \nhere.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "Beautiful wildflowers are placed inbetween the lanterns on the the wall \nhere.\n"
+   },
+   {
+    "keyword": "UP U",
+    "description": "A beautiful white marble covers the ceiling here.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4208,
+  "name": "The Grand Hall",
+  "description": "You are in the massive hall known best for its merrymaking. Huge wooden\ntables line the main floor of this room. Near the very center you can see\nan area cleared out for dancing, and a small place where musicians play.\nWaiters and servants can be seen bringing trays of food and glasses of fine\nwine back and forth to the guests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4209,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4212,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4210,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4207,
+    "description": "A doorway leads out to the hallway.\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4209,
+  "name": "The Grand Hall",
+  "description": "You are in the massive hall known best for its merrymaking. Huge wooden\ntables line the main floor of this room. Near the very center you can see\nan area cleared out for dancing, and a small place where musicians play.\nWaiters and servants can be seen bringing trays of food and glasses of fine\nwine back and forth to the guests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4220,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4213,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4208,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "The wall here is made of a beautifull dark wood covered in wildflowers and \nlanterns.\n"
+   },
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4210,
+  "name": "The Grand Hall",
+  "description": "You are in the massive hall known best for its merrymaking. Huge wooden\ntables line the main floor of this room. Near the very center you can see\nan area cleared out for dancing, and a small place where musicicians play.\nWaiters and servants can be seen bringing trays of food and glasses of fine\nwine back and forth to the guests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4208,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4211,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4232,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "The wall here is made of a beautifull dark wood covered in wildflowers and \nlanterns.\n"
+   },
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4211,
+  "name": "The Grand Hall",
+  "description": "You are in the massive hall known best for its merrymaking. Huge wooden\ntables line the main floor of this room. Near the very center you can see\nan area cleared out for dancing, and a small place where musicicians play.\nWaiters and servants can be seen bringing trays of food and glasses of fine\nwine back and forth to the guests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4212,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4216,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4231,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4210,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4212,
+  "name": "The Center of the Grand Hall",
+  "description": "All about you song and dance flow in harmony. The floors shine brightly\nfrom the many feet that have danced across it. Encircling this dancing area\nthe musicians play merrily. Above your head the ceiling is a bit taller and\nyou can see that a host of fireflys has made it thier home. Thier tiny\nlights twinkle and give the ceiling the appearance of a beautiful night \nsky.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4213,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4215,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4211,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4208,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4213,
+  "name": "The Grand Hall",
+  "description": "You are in the massive hall known best for its merrymaking. Huge wooden\ntables line the main floor of this room. Near the very center you can see\nan area cleared out for dancing, and a small place where musicians play.\nWaiters and servants can be seen bringing trays of food and glasses of fine\nwine back and forth to the guests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4221,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4214,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4212,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4209,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4214,
+  "name": "The Grand Hall",
+  "description": "You are in the massive hall known best for its merrymaking. Huge wooden\ntables line the main floor of this room. Near the very center you can see\nan area cleared out for dancing, and a small place where musicicians play.\nWaiters and servants can be seen bringing trays of food and glasses of fine\nwine back and forth to the guests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4222,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4219,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4215,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4213,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4215,
+  "name": "The Center of the Grand Hall",
+  "description": "All about you song and dance flow in harmony. The floors shine brightly\nfrom the many feet that have danced across it. Encircling this dancing area\nthe musicians play merrily. Above your head the ceiling is a bit taller and\nyou can see that a host of fireflys has made it thier home. Thier tiny\nlights twinkle and give the ceiling the appearance of a beautiful night \nsky.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4214,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4218,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4216,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4212,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4216,
+  "name": "The Grand Hall",
+  "description": "You are in the massive hall known best for its merrymaking. Huge wooden\ntables line the main floor of this room. Near the very center you can see\nan area cleared out for dancing, and a small place where musicicians play.\nWaiters and servants can be seen bringing trays of food and glasses of fine\nwine back and forth to the guests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4215,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4217,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4230,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4211,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4217,
+  "name": "The Grand Hall",
+  "description": "You are in the massive hall known best for its merrymaking. Huge wooden\ntables line the main floor of this room. Near the very center you can see\nan area cleared out for dancing, and a small place where musicicians play.\nWaiters and servants can be seen bringing trays of food and glasses of fine\nwine back and forth to the guests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4218,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4227,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4229,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4216,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4218,
+  "name": "The Grand Hall",
+  "description": "You are in the massive hall known best for its merrymaking. Huge wooden\ntables line the main floor of this room. Near the very center you can see\nan area cleared out for dancing, and a small place where musicicians play.\nWaiters and servants can be seen bringing trays of food and glasses of fine\nwine back and forth to the guests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4219,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4219,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4217,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4215,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4219,
+  "name": "The Grand Hall",
+  "description": "You are in the massive hall known best for its merrymaking. Huge wooden\ntables line the main floor of this room. Near the very center you can see\nan area cleared out for dancing, and a small place where musicicians play.\nWaiters and servants can be seen bringing trays of food and glasses of fine\nwine back and forth to the guests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4223,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4225,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4218,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4214,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "UP U",
+    "description": "A tall wooden ceiling hung with flowers and herbs is above you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Smooth marble covers the floor beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4220,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the \nElven Lord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4221,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4209,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearing their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4221,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4222,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4213,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4221,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4222,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4223,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4214,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4221,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearing their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4223,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4224,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4219,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4222,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearing their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4224,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 4225,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4223,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearing their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4225,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4224,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4226,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4219,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearing their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4226,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4225,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4227,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4218,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearing their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4227,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 4228,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4217,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearings their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4228,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4227,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4229,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "Table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearing their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4229,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the \nElven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4217,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4228,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4230,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions with their mouths open.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4230,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4216,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4229,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4231,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearing their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4231,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4211,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4230,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4232,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearing their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4232,
+  "name": "The Upper Gallery",
+  "description": "This entire gallery is set several feet above the rest of the hall,\ngiving it a spectacular view. All of the dancing and feasting can be seen\nin clear view from here. A continuous oak table lines the entire upper\ngallery. These seats are reserved for the distinguished guests of the Elven\nLord.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4210,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4231,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "This massive table is covered with delicacies of every kind. Silver\ngoblets filled with the finest red wine wait to be tasted. The tables legs\nare carvings of fierce lions bearing their teeth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4233,
+  "name": "An Ornate Hallway",
+  "description": "This hallway is extremely extravagant. The walls and floors have been\npolished and buffed to a bright shine, and intricate designs have been\ncarved across them. The floor is covered in a beautiful rug, and chairs and\ntall golden lampstands line the halls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4234,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4206,
+    "description": "A massive domed room lies in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4234,
+  "name": "An Ornate Hallway",
+  "description": "This hallway is extremely extravagant. The walls and floors have been\npolished and buffed to a bright shine, and intricate designs have been\ncarved across them. The floor is covered in a beautiful rug, and chairs and\ntall golden lampstands line the halls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4237,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4236,
+    "description": "A small room lies in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4233,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4235,
+    "description": "A small room lies in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4235,
+  "name": "A Guest Room",
+  "description": "A large bed dominates this room. Large silk sheets hang down above the\nbed and a mass of pillows lies at the head. One large lamp stands in the\ncorner next to a ornate wooden dresser and mirror. A fine rug covers the\nfloor and the ceiling is stenciled with wildflowers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4234,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4236,
+  "name": "A Guest Room",
+  "description": "A large bed dominates this room. Large silk sheets hang down above the\nbed and a mass of pillows lies at the head. One large lamp stands in the\ncorner next to a ornate wooden dresser and mirror. A fine rug covers the\nfloor and the ceiling is stenciled with wildflowers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 4234,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4237,
+  "name": "An Ornate Hallway",
+  "description": "This hallway is extremely extravagant. The walls and floors have been\npolished and buffed to a bright shine, and intricate designs have been\ncarved across them. The floor is covered in a beautiful rug, and chairs and\ntall golden lampstands line the halls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4240,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4239,
+    "description": "A small room lies in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4234,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4238,
+    "description": "A small room lies in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4238,
+  "name": "A Guest Room",
+  "description": "A large bed dominates this room. Large silk sheets hang down above the\nbed and a mass of pillows lies at the head. One large lamp stands in the\ncorner next to a ornate wooden dresser and mirror. A fine rug covers the\nfloor and the ceiling is stenciled with wildflowers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4237,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4239,
+  "name": "A Guest Room",
+  "description": "A large bed dominates this room. Large silk sheets hang down above the\nbed and a mass of pillows lies at the head. One large lamp stands in the\ncorner next to a ornate wooden dresser and mirror. A fine rug covers the\nfloor and the ceiling is stenciled with wildflowers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 4237,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4240,
+  "name": "An Ornate Hallway",
+  "description": "This hallway is extremely extravegant. The walls and floors have been\npolished and buffed to a bright shine, and intricate designs have been\ncarved across them. The floor is covered in a beautiful rug, and chairs and\ntall golden lampstands line the halls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4243,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4242,
+    "description": "A small room lies in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4237,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4241,
+    "description": "A small room lies in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4241,
+  "name": "A Guest Room",
+  "description": "A large bed dominates this room. Large silk sheets hang down above the\nbed and a mass of pillows lies at the head. One large lamp stands in the\ncorner next to a ornate wooden dresser and mirror. A fine rug covers the\nfloor and the ceiling is stenciled with wildflowers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4240,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4242,
+  "name": "A Guest Room",
+  "description": "A large bed dominates this room. Large silk sheets hang down above the\nbed and a mass of pillows lies at the head. One large lamp stands in the\ncorner next to a ornate wooden dresser and mirror. A fine rug covers the\nfloor and the ceiling is stenciled with wildflowers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 4240,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4243,
+  "name": "An Ornate Hallway",
+  "description": "This hallway is extremely extravegant. The walls and floors have been\npolished and buffed to a bright shine, and intricate designs have been\ncarved across them. The floor is covered in a beautiful rug, and chairs and\ntall golden lampstands line the halls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4244,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4240,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4244,
+  "name": "An Arched Hallway",
+  "description": "This floor of this hallway is a beautiful black and white marble. The\ntorches that line either side of the hall send the light dancing across the\nmarble. The ceiling in ths room is arched and is supported by old looking\nbeams of wood that form an elaborate design because of their formation.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4249,
+    "description": "A beautiful marble covers the wall here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4250,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4247,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4243,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4245,
+  "name": "An Arched Hallway",
+  "description": "This floor of this hallway is a beautiful black and white marble. The\ntorches that line either side of the hall send the light dancing across the\nmarble. The ceiling in ths room is arched and is supported by old looking\nbeams of wood that form an elaborate design because of their formation.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4246,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4206,
+    "description": "A massive domed room lies in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4246,
+  "name": "An Arched Hallway",
+  "description": "This floor of this hallway is a beautiful black and white marble. The\ntorches that line either side of the hall send the light dancing across the\nmarble. The ceiling in ths room is arched and is supported by old looking\nbeams of wood that form an elaborate design because of their formation.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4247,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4248,
+    "description": "A spiral staircase can be seen in the next room.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4245,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4247,
+  "name": "An Arched Hallway",
+  "description": "This floor of this hallway is a beautiful black and white marble. The\ntorches that line either side of the hall send the light dancing across the\nmarble. The ceiling in ths room is arched and is supported by old looking\nbeams of wood that form an elaborate design because of their formation.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4244,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4246,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4248,
+  "name": "The Bottom of a Spiral Staircase",
+  "description": "This small alcove contains a large spiral staircase comprised of slabs of\ngrey stone. The stairway spirals high above your head leading to the\nfloors above. Occasional torches are positioned on the way up the stairs,\ngiving off a small amount of light.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 4246,
+    "key": 0
+   },
+   "up": {
+    "to": 4253,
+    "description": "A massive spiral staircase rises overhead.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4249,
+  "name": "Entrance to Gwenidill",
+  "description": "The only source of light in this barren room is a single candle that\nburns in the center. The light from the candle causes shadows to dance\nacross the room. You notice a large rune inscribed on the floor near the \ncandle.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors"],
+  "exits": {
+   "south": {
+    "to": 4244,
+    "key": 0
+   },
+   "down": {
+    "to": 4304,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "writing",
+    "description": "As you look more closely at the writing you notice the phrase \"HAKRI\nGWENIDILL MAFRE FINAE\" is repeated around the entire rune.\n"
+   },
+   {
+    "keyword": "rune",
+    "description": "A massive rune has been inscribeD4on the floor here. Around the rune \nsomething has been written in a forgotten language.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4250,
+  "name": "Hall of the Elven Lords",
+  "description": "This is the old hall leading to the chambers of the Elven Lord. Various\nsymbols and runes line the hallway here, to declare the glory of the elven\nrace. A long rug woven with gold lines the hall here, along with different\nportraits of the latest Elven Lords.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4251,
+    "key": 0
+   },
+   "west": {
+    "to": 4244,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4251,
+  "name": "Before the Chambers of the Elven Lord",
+  "description": "A large door of gold stands here embossed with a large dragon. Vines\ngrow all about the walls near the door and beautiful flowers are in full\nbloom among the vines.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4252,
+    "description": "A large golden door embossed with a massive dragon is set in the wall \nhere.\n",
+    "key": 4201,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "west": {
+    "to": 4250,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4252,
+  "name": "The Bed Chambers of the Elven Lord",
+  "description": "A spectacular and spacious room surrounds you. A breathtaking bed lies\nin the rear of the room. The bed posts have been carved to look like the\ntrunks of a tree which lead to branches that mingle above the bed. A\nmassive chest sits at the foot of the bed, and a beautiful dresser sits\nagainst the wall. Upon the ceiling there is a wonderous scene depicting an\nancient temple. Upon the floor an elaborate symbol is carved into the \nstone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 4251,
+    "description": "A doorway leads back out to the hallway.\n",
+    "key": 4201,
+    "flags": ["isdoor", "pickproof"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "writing",
+    "description": "The key to past lies in the present. Only when the five stars have been\nunited will the way be seen. When the five stars of the Chiliad are\ntogether then will the key be revealed.\n"
+   },
+   {
+    "keyword": "symbol",
+    "description": "The symbol here is in the form of a five pointed star. At the tip of\neach star there is a slight indentation as if somthing was meant to be\nplaced there. As you look closer at the star itself, you notice there is\nsome writing in the center.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4253,
+  "name": "On a Spiral Staircase",
+  "description": "This staircase is comprised of large slabs of grey stone. Occasional\ntorches are positioned on the wall and give off a small ammount of light.\nThe smell of dirt and the moisture in the air give the stairwell an earthy\nfeeling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 4254,
+    "description": "The hallway starts in this direction.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 4280,
+    "description": "The staircase continues up to the next level.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 4248,
+    "description": "The staircase spirals down beneath you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4254,
+  "name": "A Wide Hallway",
+  "description": "The floor in this hall is made of packed dirt, but it is nearly rock from\nthe ammount of traffic this hallway recieves. The walls are made of\nfieldstone and there are torches hanging from the ceiling. The smells of\nfire and metal pervade the area, there is also a fair ammount of heat\ncomming from the walls to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4253,
+    "description": "A staircase lies in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4255,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4255,
+  "name": "A Split in the Hallway",
+  "description": "The floor in this hall is made of packed dirt, but it is nearly rock from\nthe ammount of traffic this hallway recieves. The walls are made of\nfieldstone and there are torches hanging from the ceiling. The smells of\nfire and metal pervade the area, there is also a fair ammount of heat\ncomming from the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4254,
+    "key": 0
+   },
+   "east": {
+    "to": 4256,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4263,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4256,
+  "name": "A Wide Hallway",
+  "description": "The floor in this hall is made of packed dirt, but it is nearly rock from\nthe ammount of traffic this hallway recieves. The walls are made of\nfieldstone and there are torches hanging from the ceiling. The smells of\nfire and metal pervade the area, there is also a fair ammount of heat\ncomming from the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4257,
+    "description": "A massive forge can be seen in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4255,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4257,
+  "name": "The Elven Forge",
+  "description": "The heat in this room is incredible, dozens of fiery forges are positioned\nthroughout this room. Large ventilation shafts are over each forge leading,\nto the outside. Countless racks of weapons and armor line the walls. Piles\nof ignots of every type of metal are near each forge. The light in this\nroom is provided completely by the hot embers in the forge, which send an\norange glow throughout the room.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4258,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4261,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4259,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4256,
+    "description": "A hallway can be seen in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4258,
+  "name": "The Elven Forge",
+  "description": "The heat in this room is incredible, dozens of fiery forges are positioned\nthroughout this room. Large ventilation shafts are over each forge leading,\nto the outside. Countless racks of weapons and armor line the walls. Piles\nof ignots of every type of metal are near each forge. The light in this\nroom is provided completely by the hot embers in the forge, which send an\norange glow throughout the room.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4262,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4257,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4259,
+  "name": "The Elven Forge",
+  "description": "The heat in this room is incredible, dozens of fiery forges are positioned\nthroughout this room. Large ventilation shafts are over each forge leading,\nto the outside. Countless racks of weapons and armor line the walls. Piles\nof ignots of every type of metal are near each forge. The light in this\nroom is provided completely by the hot embers in the forge, which send an\norange glow throughout the room.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4257,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4260,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4260,
+  "name": "The Elven Forge",
+  "description": "The heat in this room is incredible, dozens of fiery forges are positioned\nthroughout this room. Large ventilation shafts are over each forge leading,\nto the outside. Countless racks of weapons and armor line the walls. Piles\nof ignots of every type of metal are near each forge. The light in this\nroom is provided completely by the hot embers in the forge, which send an\norange glow throughout the room.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4261,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4259,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4261,
+  "name": "The Elven Forge",
+  "description": "The heat in this room is incredible, dozens of fiery forges are positioned\nthroughout this room. Large ventilation shafts are over each forge leading,\nto the outside. Countless racks of weapons and armor line the walls. Piles\nof ignots of every type of metal are near each forge. The light in this\nroom is provided completely by the hot embers in the forge, which send an\norange glow throughout the room.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4262,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4260,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4257,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4262,
+  "name": "The Elven Forge",
+  "description": "The heat in this room is incredible, dozens of fiery forges are positioned\nthroughout this room. Large ventilation shafts are over each forge leading,\nto the outside. Countless racks of weapons and armor line the walls. Piles\nof ignots of every type of metal are near each forge. The light in this\nroom is provided completely by the hot embers in the forge, which send an\norange glow throughout the room.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 4261,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4258,
+    "description": "The forge continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4263,
+  "name": "A Wide Hallway",
+  "description": "The floor in this hall is made of packed dirt, but it is nearly rock from\nthe ammount of traffic this hallway recieves. The walls are made of\nfieldstone and there are torches hanging from the ceiling. The smells of\nfire and metal pervade the area, there is also a fair ammount of heat\ncomming from the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4255,
+    "description": "The hall continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4264,
+    "description": "Barracks can be seen in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4264,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds are\nlined in rows with a single chest at the foot of each bed. The smell of\nsweat and war is strong here, from the many soldier who call this their\nhome.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4266,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4263,
+    "description": "A hallway can be seen in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4265,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4270,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4265,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable Looking beds\nare lined in rows with a single chest at the foot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. Rough hewn walls lies to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4264,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4271,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4266,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds\nare lined in rows with a single chest at the foot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. A rough hewn wall lies to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4267,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4264,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4269,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4267,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds\nare lined in rows with a single chest at the foot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. Rough hewn walls lie to the north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 4266,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4268,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4268,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds\nare lined in rows with a single chest at the foot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. A rough hewn wall lies to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4267,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4269,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4275,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4269,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds are\nlined in rows with a single chest at the foot of each bed. The smell of\nsweat and war is strong here, from the many soldier who call this their\nhome.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4268,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4266,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4270,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4274,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4270,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds are\nlined in rows with a single chest at the foot of each bed. The smell of\nsweat and war is strong here, from the many soldier who call this their\nhome.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4269,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4264,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4271,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4273,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4271,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds\nare lined in rows with a single chest at the foot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. A rough hewn wall lies to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4270,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4265,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4272,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4272,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds\nare lined in rows with a single chest at the foot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. A rough hewn wall lies to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4273,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4271,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4279,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4273,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds are\nlined in rows with a single chest at the foot of each bed. The smell of\nsweat and war is strong here, from the many soldier who call this their\nhome.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4274,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4270,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4272,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4278,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4274,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds are\nlined in rows with a single chest at the foot of each bed. The smell of\nsweat and war is strong here, from the many soldier who call this their\nhome.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4275,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4269,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4273,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4277,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4275,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds\nare lined in rows with a single chest at the foot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. A rough hewn wall lies to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4268,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4274,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4276,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4276,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds\nare lined in rows with a single chest at the foot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. Rough hewn walls lie to the west and to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 4275,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4277,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4277,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds\nare lined in rows with a single chest at the fot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. A rough hewn wall lies to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4276,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4274,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4278,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4278,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds\nare lined in rows with a single chest at the fot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. A rough hewn wall lies to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4277,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4273,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4279,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4279,
+  "name": "The Guard Barracks",
+  "description": "This massive room is filled only with beds. Uncomfortable looking beds\nare lined in rows with a single chest at the fot of each bed. The smell\nof sweat and war is strong here, from the many soldier who call this their\nhome. Rough hewn walls lies to the west anD2.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4278,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4272,
+    "description": "The barracks continue in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4280,
+  "name": "The Top of a Spiral Staircase",
+  "description": "This staircase is comprised of large slabs of grey stone. Occasional\ntorches are positioned on the wall that give off a small ammount of light.\nThe smell of dirt and the moisture in the air give the stairwell an earthy\nfeeling. Below you, you can see the staircase winding down to the floors\nbelow.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 4281,
+    "description": "The leads in this direction.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 4253,
+    "description": "The stairs spiral down beneath you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4281,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the hallway for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4280,
+    "description": "A staircase can be seen in this directoin.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4284,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4286,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4282,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4282,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the hallway for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4300,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4281,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4288,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4283,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4283,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the hallway for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4302,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4282,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4290,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4284,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the halls for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4298,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4285,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4292,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4281,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4285,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the halls for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4296,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4294,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4284,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4286,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. \nBaskets\nfull of arrows are set here and there about the hallway for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4281,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4287,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4287,
+  "name": "An Archer's Post",
+  "description": "This small area is where the archers take their post. A small window of\nsorts has been dug through the soil and much of the forest before the\nstronghold can be seen. Sunlight pours in through the window and the smells\nof the forest waft in though the opening.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4286,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4288,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the hallway for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4282,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4289,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4289,
+  "name": "An Archer's Post",
+  "description": "This small area is where the archers take their post. A small window of\nsorts has been dug through the soil and much of the forest before the\nstronghold can be seen. Sunlight pours in through the window and the smells\nof the forest waft in though the opening.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4288,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4290,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the hallway for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4283,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4291,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4291,
+  "name": "An Archer's Post",
+  "description": "This small area is where the archers take their post. A small window of\nsorts has been dug through the soil and much of the forest before the\nstronghold can be seen. Sunlight pours in through the window and the smells\nof the forest waft in though the opening.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4290,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4292,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the halls for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4284,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4293,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4293,
+  "name": "An Archer's Post",
+  "description": "This small area is where the archers take their post. A small window of\nsorts has been dug through the soil and much of the forest before the\nstronghold can be seen. Sunlight pours in through the window and the smells\nof the forest waft in though the opening.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4292,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4294,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the halls for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4285,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4295,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4295,
+  "name": "An Archer's Post",
+  "description": "This small area is where the archers take their post. A small window of\nsorts has been dug through the soil and much of the forest before the\nstronghold can be seen. Sunlight pours in through the window and the \nsmells\nof the forest waft in though the opening.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4294,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4296,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the halls for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4297,
+    "key": 0
+   },
+   "south": {
+    "to": 4285,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4297,
+  "name": "An Archer's Post",
+  "description": "This small area is where the archers take their post. A small window of\nsorts has been dug through the soil and much of the forest before the\nstronghold can be seen. Sunlight pours in through the window and the smells\nof the forest waft in though the opening.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 4296,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4298,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the halls for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4299,
+    "key": 0
+   },
+   "south": {
+    "to": 4284,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4299,
+  "name": "An Archer's Post",
+  "description": "This small area is where the archers take their post. A small window of\nsorts has been dug through the soil and much of the forest before the\nstronghold can be seen. Sunlight pours in through the window and the smells\nof the forest waft in though the opening.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 4298,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4300,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. Baskets\nfull of arrows are set here and there about the hallway for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4301,
+    "key": 0
+   },
+   "south": {
+    "to": 4282,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4301,
+  "name": "An Archer's Post",
+  "description": "This small area is where the archers take their post. A small window of\nsorts has been dug through the soil and much of the forest before the\nstronghold can be seen. Sunlight pours in through the window and the smells\nof the forest waft in though the opening.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 4300,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4302,
+  "name": "A Small Hallway",
+  "description": "A fresh breeze flows through the hallway. Light can be seen at the end\nof the hallway. The walls and floors of the hall are all dirt. The roots\nof different trees and plants can be seen running through the dirt. \nBaskets\nfull of arrows are set here and there about the hallway for use by the\narchers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4303,
+    "key": 0
+   },
+   "south": {
+    "to": 4283,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4303,
+  "name": "An Archer's Post",
+  "description": "This small area is where the archers take their post. A small window of\nsorts has been dug through the soil and much of the forest before the\nstronghold can be seen. Sunlight pours in through the window and the smells\nof the forest waft in though the opening.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 4302,
+    "description": "The hallway continues in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4304,
+  "name": "Entrance to the Ancient Halls of Gwenidill",
+  "description": "A strange glow seems to emanate from the walls here, giving light to the\nhalls. The air is heavy with age, and the absolute silence of these halls\nis devastating. An inch of dust covers the floor, and the eyes of a\nthousand years seems to bare down on you. A identical rune to the one in\nthe upper room is inscribed on the floor, although it seems to be\ninverted.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4305,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 4249,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 4305,
+  "name": "A Hallway through Gwenidill",
+  "description": "The walls here are made of some form of smooth metal. A strange glow\nseems to emanate from the walls themselves, giving light to the halls. The\nair is heavy with age, and the absolute silence is devastating. An inch of\ndust covers the floor, and the eyes of a thousand years seems to bear\ndown upon you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4304,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4306,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4306,
+  "name": "Hall of the Elven Chiliad",
+  "description": "This massive rectangular room contains six life like statues of elven\nwarriors and mages in full armor or garb. The ceiling has a slight dome to\nit and golden runes are written across the entire space. Five arched\ndoorways lead out from this room, each doorway containing at least one\nsymbol engraved next to it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4305,
+    "key": 0
+   },
+   "east": {
+    "to": 4307,
+    "key": 0
+   },
+   "south": {
+    "to": 4310,
+    "key": 0
+   },
+   "west": {
+    "to": 4308,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "statue",
+    "description": "Looking a bit closer you notice the statues hand is clenched, as if it\nhad been once holding a weapon.\n"
+   },
+   {
+    "keyword": "arch",
+    "description": "The symbol of the Elven Chiliad has been carved into the archway here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4307,
+  "name": "Hall of the Elven Chiliad",
+  "description": "This massive rectangular room contains six life like statues of elven\nwarriors and mages in full armor or garb. The ceiling has a slight dome to\nit and golden runes are written across the entire space. Five arched\ndoorways lead out from this room, each doorway containing at least one\nsymbol engraved next to it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4311,
+    "key": 0
+   },
+   "west": {
+    "to": 4306,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "statue",
+    "description": "Looking a bit closer you notice the statues hand is clenched, as if it\nhad been once holding a weapon.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4308,
+  "name": "Hall of the Elven Chiliad",
+  "description": "This massive rectangular room contains six life like statues of elven\nwarriors and mages in full armor or garb. The ceiling has a slight dome to\nit and golden runes are written across the entire space. Five arched\ndoorways lead out from this room, each doorway containing at least one\nsymbol engraved next to it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4306,
+    "key": 0
+   },
+   "south": {
+    "to": 4309,
+    "key": 0
+   },
+   "west": {
+    "to": 4312,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "statue",
+    "description": "Looking a bit closer you notice the statues hand is clenched, as if it\nhad been once holding a weapon.\n"
+   },
+   {
+    "keyword": "arch",
+    "description": "A beautiful symbol depicting a crecent moon is carved into the archway\nhere.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4309,
+  "name": "Hall of the Elven Chiliad",
+  "description": "This massive rectangular room contains six life like statues of elven\nwarriors and mages in full armor or garb. The ceiling has a slight dome to\nit and golden runes are written across the entire space. Five arched\ndoorways lead out from this room, each doorway containing at least one\nsymbol engraved next to it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 4308,
+    "description": "A thick haze prevents you from seeing to far ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4310,
+    "description": "A thick haze prevents you from seeing to far ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4384,
+    "description": "A thick haze prevents you from seeing to far ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "statue",
+    "description": "Looking a bit closer you notice the statues hand is clenched, as if it\nhad been once holding a weapon.\n"
+   },
+   {
+    "keyword": "arch",
+    "description": "A symbol of three interlocking rings is carved into the archway here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4310,
+  "name": "Hall of the Elven Chiliad",
+  "description": "This massive rectangular room contains six life like statues of elven\nwarriors and mages in full armor or garb. The ceiling has a slight dome to\nit and golden runes are written across the entire space. Five arched\ndoorways lead out from this room, each doorway containing at least one\nsymbol engraved next to it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4306,
+    "description": "A thick haze prevents you from seeing to far ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4311,
+    "description": "A thick haze prevents you from seeing to far ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4320,
+    "description": "A thick haze prevents you from seeing to far ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4309,
+    "description": "A thick haze prevents you from seeing to far ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "symbol",
+    "description": "A small coin has been etched near the doorway to the south.\n"
+   },
+   {
+    "keyword": "statue",
+    "description": "Looking a bit closer you notice the statues hand is clenched, as if it\nhad been once holding a weapon.\n"
+   },
+   {
+    "keyword": "arch",
+    "description": "A symbol depicting a golden coin has been chisled into the archway.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4311,
+  "name": "Hall of the Elven Chiliad",
+  "description": "This massive rectangular room contains six life like statues of elven\nwarriors and mages in full armor or garb. The ceiling has a slight dome to\nit and golden runes are written across the entire space. Five arched\ndoorways lead out from this room, each doorway containing at least one\nsymbol engraved next to it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4307,
+    "description": "A thick haze prevents you from seeing to far ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4333,
+    "description": "A thick haze prevents you from seeing to far ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4310,
+    "description": "A thick haze prevents you from seeing to far ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "statue",
+    "description": "Looking a bit closer you notice the statues hand is clenched, as if it\nhad been once holding a weapon.\n"
+   },
+   {
+    "keyword": "arch",
+    "description": "A tome, crown, and a night sky have been carved into the archway overhead.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4312,
+  "name": "A Hallway through Gwenidill",
+  "description": "The walls here are made of some form of smooth metal. A strange glow\nseems to emanate from the walls themselves, giving light to the halls. The\nair is heavy with age, and the absolute silence of these halls is\ndevastating. An inch of dust covers the floor , and the eyes of a thousand\nyears seems to bear down on you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4308,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4313,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4313,
+  "name": "A Hallway through Gwenidill",
+  "description": "The walls here are made of some form of smooth metal. A strange glow\nseems to emanate from the walls themselves, giving light to the halls. The\nair is heavy with age, and the absolute silence of these halls is\ndevastating. An inch of dust covers the floor , and the eyes of a thousand\nyears seems to bear down on you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4314,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4312,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4314,
+  "name": "Before a Strange Doorway",
+  "description": "You are before a small doorway made of a strange wood. There is quite a\nbit of static electricity in near this doorway, and a cool breeze flows from\nunderneath the doorway.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4313,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4315,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 4257,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 4315,
+  "name": "A Large Laboratory",
+  "description": "Every sort of bottle, and instruments of exotic make lie all about in\nthis room. Tables stacked with jars of strange powders and shavings of\nmetal stand against the back wall. A large counter runs nearly the entire\nwalls space. Diagrams and notes are scribbled on pieces of parchment and\nattached to the walls. The floors are made of a smooth non-descript stone,\nand scorch marks can be seen here and there. The smell of sulfur still\nhangs about in the air as if it was used only moments ago.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4318,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4314,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 4316,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4316,
+  "name": "A Large Laboratory",
+  "description": "Every sort of bottle, and instruments of exotic make lie all about in\nthis room. Tables stacked with jars of strange powders and shavings of\nmetal stand against the back wall. A large counter runs nearly the entire\nwalls space. Diagrams and notes are scribbled on pieces of parchment and\nattached to the walls. The floors are made of a smooth non-descript stone,\nand scorch marks can be seen here and there. The smell of sulfur still\nhangs about in the air as if it was used only moments ago.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4317,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4315,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4317,
+  "name": "A Large Laboratory",
+  "description": "Every sort of bottle, and instruments of exotic make lie all about in\nthis room. Tables stacked with jars of strange powders and shavings of\nmetal stand against the back wall. A large counter runs nearly the entire\nwalls space. Diagrams and notes are scribbled on pieces of parchment and\nattached to the walls. The floors are made of a smooth non-descript stone,\nand scorch marks can be seen here and there. The smell of sulfur still\nhangs about in the air as if it was used only moments ago.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4318,
+    "key": 0
+   },
+   "south": {
+    "to": 4316,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4319,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4318,
+  "name": "A Large Laboratory",
+  "description": "Every sort of bottle, and instruments of exotic make lie all about in\nthis room. Tables stacked with jars of strange powders and shavings of\nmetal stand against the back wall. A large counter runs nearly the entire\nwalls space. Diagrams and notes are scribbled on pieces of parchment and\nattached to the walls. The floors are made of a smooth non-descript stone,\nand scorch marks can be seen here and there. The smell of sulfur still\nhangs about in the air as if it was used only moments ago.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4315,
+    "key": 0
+   },
+   "west": {
+    "to": 4317,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4319,
+  "name": "A Hidden Alcove",
+  "description": "This small alcove contains only one desk with several journals upon it.\nA candle covered in dust is melted to the desk, and random reagents are\nscattered on the floor. A scorched shelf dominates the wall to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 4317,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4320,
+  "name": "A Hallway through Gwenidill",
+  "description": "The walls here are made of some form of smooth metal. A strange glow\nseems to emanate from the walls themselves, giving light to the halls. The\nair is heavy with age, and the absolute silence of these halls is\ndevastating. An inch of dust covers the floor , and the eyes of a thousand\nyears seems to bear down on you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4310,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4321,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4321,
+  "name": "Before a Scorched Gate",
+  "description": "A massive blackened gate stands in the south wall here. Scorch marks\nline all the edges of the gates, and the floor is burnt as well. The gate\nitself is inscribed with symbols of warning, and a large crown is embossed\nupon the center.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4320,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4322,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 4255,
+    "flags": ["isdoor", "pickproof"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "symbol",
+    "description": "You notice a line of writing underneath the embossed crown it reads 'To pass \nthrough these gates unwelcome is to welcome almost certain death. '\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4322,
+  "name": "The Elven Coffers",
+  "description": "Several torches are lit on the walls of this massive coffer. Incredible\namounts of gold and riches of every kind are piled high from corner to\ncorner of this room. The ceiling is covered in deadly metal spikes that\nhang down menacingly. The light from the torches dances upon the treasure,\nmaking it look like the remnants of a shattered sun.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4321,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4330,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4326,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4324,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4324,
+  "name": "The Elven Coffers",
+  "description": "Several torches are lit on the walls of this massive coffer. Incredible\namounts of gold and riches of every kind are piled high from corner to\ncorner of this room. The ceiling is covered in deadly metal spikes that\nhang down menacingly. The light from the torches dances upon the treasure,\nmaking it look like the remnants of a shattered sun.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4322,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4325,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4325,
+  "name": "The Elven Coffers",
+  "description": "Several torches are lit on the walls of this massive coffer. Incredible\namounts of gold and riches of every kind are piled high from corner to\ncorner of this room. The ceiling is covered in deadly metal spikes that\nhang down menacingly. The light from the torches dances upon the treasure,\nmaking it look like the remnants of a shattered sun.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4324,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4326,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4326,
+  "name": "The Elven Coffers",
+  "description": "Several torches are lit on the walls of this massive coffer. Incredible\namounts of gold and riches of every kind are piled high from corner to\ncorner of this room. The ceiling is covered in deadly metal spikes that\nhang down menacingly. The light from the torches dances upon the treasure,\nmaking it look like the remnants of a shattered sun.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4322,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4327,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4325,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4327,
+  "name": "The Elven Coffers",
+  "description": "Several torches are lit on the walls of this massive coffer. Incredible\namounts of gold and riches of every kind are piled high from corner to\ncorner of this room. The ceiling is covered in deadly metal spikes that\nhang down menacingly. The light from the torches dances upon the treasure,\nmaking it look like the remnants of a shattered sun.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4330,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4328,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4326,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4328,
+  "name": "The Elven Coffers",
+  "description": "Several torches are lit on the walls of this massive coffer. Incredible\namounts of gold and riches of every kind are piled high from corner to\ncorner of this room. The ceiling is covered in deadly metal spikes that\nhang down menacingly. The light from the torches dances upon the treasure,\nmaking it look like the remnants of a shattered sun.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 4331,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4329,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4327,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4329,
+  "name": "The Elven Coffers",
+  "description": "Several torches are lit on the walls of this massive coffer. Incredible\namounts of gold and riches of every kind are piled high from corner to\ncorner of this room. The ceiling is covered in deadly metal spikes that\nhang down menacingly. The light from the torches dances upon the treasure,\nmaking it look like the remnants of a shattered sun.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4332,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4328,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4330,
+  "name": "The Elven Coffers",
+  "description": "Several torches are lit on the walls of this massive coffer. Incredible\namounts of gold and riches of every kind are piled high from corner to\ncorner of this room. The ceiling is covered in deadly metal spikes that\nhang down menacingly. The light from the torches dances upon the treasure,\nmaking it look like the remnants of a shattered sun.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4331,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4327,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4322,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4331,
+  "name": "The Elven Coffers",
+  "description": "Several torches are lit on the walls of this massive coffer. Incredible\namounts of gold and riches of every kind are piled high from corner to\ncorner of this room. The ceiling is covered in deadly metal spikes that\nhang down menacingly. The light from the torches dances upon the treasure,\nmaking it look like the remnants of a shattered sun.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4332,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4328,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4330,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4332,
+  "name": "The Elven Coffers",
+  "description": "Several torches are lit on the walls of this massive coffer. Incredible\namounts of gold and riches of every kind are piled high from corner to\ncorner of this room. The ceiling is covered in deadly metal spikes that\nhang down menacingly. The light from the torches dances upon the treasure,\nmaking it look like the remnants of a shattered sun.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4329,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4331,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4333,
+  "name": "A Hallway through Gwenidill",
+  "description": "The walls here are made of some form of smooth metal. A strange glow\nseems to emanate from the walls themselves, giving light to the halls. The\nair is heavy with age, and the absolute silence of these halls is\ndevastating. An inch of dust covers the floor , and the eyes of a thousand\nyears seems to bear down on you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 4334,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4311,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4334,
+  "name": "A Large Rotunda",
+  "description": "This circular room lies under a large dome. The ceiling of the dome is\ncovered in stars that glow with an inner light. The walls are made of an\nobsidian that seems to suck up the light around it. Arched doorways lead\noff in all directions each baring a different symbol above it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4335,
+    "description": "A thick haze prevents seeing the way ahead of you.\nLooking up at the archway you notice two concentric circles etched into \nthe \nkeystone.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4364,
+    "description": "A thick haze prevents seeing the way ahead of you.\nLooking up at the archway you notice a star etched into the keystone.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4375,
+    "description": "A thick haze prevents seeing the way ahead of you.\nLooking up at the archway you notice a crown etched into the keystone.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4333,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4335,
+  "name": "Before a Set of Ornate Doors",
+  "description": "A large set of oaken doors stand fifteen feet high in the northern\nwalls. Vines and trees have been carved ornately into the face of the\ndoors. Two lanterns containing candles perch on either side of the door\nframe, and a strange rune is cut into the stone beneath your feet.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4336,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 4252,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "south": {
+    "to": 4334,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "rune",
+    "description": "A strange rune made of two concentric circles is etched into the floor \nhere.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4336,
+  "name": "The Ancient Gallery",
+  "description": "You are on the upper level of a two story room. All along the walls here\nportraits of the Lords of this stronghold hang with candles on either side.\nA smooth wood railing runs the edge of the balcony and you can see a massive\nlibrary on the floor below you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4347,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4335,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 4337,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4337,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4336,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4338,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "portrait",
+    "description": "A stout elven man in green robes stands with his harm resting on the hilt\nof a magnificent scimitar.\n\nA brass plate on the frame of the painting says:\n\"Lord Hrenifen the Lover of Nature\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4338,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4339,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4337,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "portrait",
+    "description": "A jolly looking elf is posed leaning against an old oak tree.\n\nA brass plate on the frame of the painting says:\n\"Lord Fyndin the Laugher\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4339,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you. A spiral\nstairway comes up through the floor here, leading down to the library.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4340,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4338,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 4363,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "portrait",
+    "description": "A slender elf standing in the midst of the forest with a small finch upon\nhis finger.\n\nA brass plate on the frame of the painting says:\n\"Lord Jinladron the Bird Friend\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4340,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4341,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4339,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "portrait",
+    "description": "A rather portly elf is portrayed sitting at the head of a table amongst a\nmassive feast.\n\nA brass plate on the frame of the painting says:\n\"Lord Krynmir the Generous\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4341,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4342,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4340,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4342,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4343,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4341,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4343,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4344,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4342,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4344,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4345,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4343,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4345,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you. A spiral\nstaircase rises up through the floor here, leading down to the library.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4344,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4346,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 4348,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4346,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4345,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4347,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4347,
+  "name": "The Ancient Gallery",
+  "description": "A large walkway leads around the edge of this balcony. All along the\nwalls elegant portraits of the past Elven Lords hang with candles on either\nside of the frame. A smooth wood railing runs the edge of the balcony and\nyou can see a massive library opening up on the floor below you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4346,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4336,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4348,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection. A large spiral staircase leads up to the gallery here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4349,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4350,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4352,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 4345,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4349,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4348,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4353,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4350,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4348,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4351,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4351,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4352,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4350,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4356,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4352,
+  "name": "The Center of the Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4353,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4348,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4351,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4355,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "torn",
+    "description": "Description: Gareesh, the mass of of white stars forming a magnificent \nlion.\n"
+   },
+   {
+    "keyword": "journal",
+    "description": "As you open the journal you notice the pages seem to be blank. You see a\ntorn piece of paper sticking out from between the pages.\n"
+   },
+   {
+    "keyword": "table",
+    "description": "An immense oak table with intricate carvings rests here peacefully. You\nnotice a small journal sitting upon the edge of the table.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4353,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4349,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4352,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4354,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4354,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4353,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4355,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4359,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4355,
+  "name": "The Center of the Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4354,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4352,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4356,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4358,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4356,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4355,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4351,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4357,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4357,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4358,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4356,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4361,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4358,
+  "name": "The Center of the Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4359,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4355,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4357,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4363,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4359,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4354,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4358,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4362,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4361,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4363,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4357,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "virinahn",
+    "description": "The god of the night sky, often depicted using simply the crecent moon.\nIt is said he has also gone by the name \"Wyntran\".\n"
+   },
+   {
+    "keyword": "hjinikin",
+    "description": "Lord of the frozen wastes, who would often take the form of a weary\ntraveller.\n"
+   },
+   {
+    "keyword": "jyritonomy",
+    "description": "Often depicted as a dragon clutching a scroll, to represent his strength\nand diplomatic nature.\n"
+   },
+   {
+    "keyword": "grinith",
+    "description": "Depicted as a three headed hydra to represent the aid he lent thrice upon\nthe battlefield of Baratook.\n"
+   },
+   {
+    "keyword": "faewry",
+    "description": "The sable god of fire, patron of Gwenidill during it's conception.\n"
+   },
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\nThe Pantheon of Gwenidill\n"
+   },
+   {
+    "keyword": "pantheon",
+    "description": "An account of the known traits of the gods of the Chilliadian Pantheon:\n\n  It had occured to me not only that there was no record of\nthe known gods, but also no great wealth of knowlege about them. \nTherefore,\nI have decided to write this small discourse on the known traits of the \npantheon.\n\nCONTENTS:\n\n1.FAEWRY\n2.GRINITH\n3.JYRITONOMY\n4.HJINIKIN\n5.VIRINAHN\n\nThese traits have been compiled and scribed by,\n\n'Vynith Fawentod' the eternally bound.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4362,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4359,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4363,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "gwenid",
+    "description": "Description: The five brightest stars in the night sky.\n"
+   },
+   {
+    "keyword": "pricipis",
+    "description": "Description: The largest constellation known, Pricipis is a massive\nformation of red stars forming a stallion.\n"
+   },
+   {
+    "keyword": "jivinah",
+    "description": "Description: A tight formation of stars forming a great horn.\n"
+   },
+   {
+    "keyword": "leoniq",
+    "description": "Description: A cluster of white stars which have been named 'Leoniq' or \n'White Fist'.\n"
+   },
+   {
+    "keyword": "haroe",
+    "description": "Description: Eight young yellow stars forming a five pointed crown.\n"
+   },
+   {
+    "keyword": "epslin",
+    "description": "Description: A mass of ten white stars forming a charging bull.\n"
+   },
+   {
+    "keyword": "documentation",
+    "description": "The collective works of the observers of the night sky.\n\nWithin this book lies the detailed descriptions of constellations and \nthere \ngiven names.\n\nCONTENTS:\n\n1.EPSLIN\n2.HAROE\n3.LEONIQ\n4.JIVINAH\n5.PRICIPIS\n6.GWENID\n\nThe page has been torn off after the six entry.....\n"
+   },
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n\nDocumentation of the Night Sky\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4363,
+  "name": "A Massive Library",
+  "description": "Bookshelves rise high up towards the balcony, filled with rows and rows\nof books, journals, and the recordings of history. Wooden ladders lean up\nagainst the shelves so that the higher shelves can be reached. Tall\nlampstands are placed here and there throughout the room, next to tables and\nbenches. The floor is made of a beautiful black granite, smoothed to\nperfection. A spiral staircase leads up to the gallery here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4362,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4358,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4361,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 4339,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bookshelf",
+    "description": "Looking upon the bookshelf you notice the titles:\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4364,
+  "name": "A Hallway through Gwenidill",
+  "description": "The walls here are made of some form of smooth metal. A strange glow\nseems to emanate from the walls themselves, giving light to the halls. The\nair is heavy with age, and the absolute silence of these halls is\ndevastating. An inch of dust covers the floor , and the eyes of a thousand\nyears seems to bear down on you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4365,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4334,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4365,
+  "name": "Before a Door Embossed with Stars",
+  "description": "A smaller door occupies the eastern wall here. Single stars are\nembossed on this door that seems to be made of alabaster. Two strange \ntorches burn with a dim blue light on either side of the door frame.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4366,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 4253,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "west": {
+    "to": 4364,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4366,
+  "name": "Inside the Observatory",
+  "description": "A massive dome rises at least one hundred feet above your head. In the\ncenter of this room a large contraption rises up to the very top of the\ndome. Maps of constellations and even single stars line the entire outer\nwall of this room, and small candles sit unlit on stands around the \nwalkway of the observatory.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4367,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4374,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4368,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4365,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 4367,
+  "name": "Inside the Observatory",
+  "description": "A massive dome rises at least one hundred feet above your head. In the \ncenter of this room a large contraption rises up to the very top of the \ndome. Maps and constellations and even single stars line the enitre outer \nwall of this room, and small candles sit unlit on stands around the walkway \nof the observatory.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4373,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4366,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4368,
+  "name": "Inside the Observatory",
+  "description": "A massive dome rises at least one hundred feet above your head. In the\ncenter of this room a large contraption rises up to the very top of the\ndome. Maps and constellations and even single stars line the enitre outer\nwall of this room, and small candles sit unlit on stands around the \nwalkway of the observatory.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4366,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4369,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4369,
+  "name": "Inside the Observatory",
+  "description": "A massive dome rises at least one hundred feet above your head. In the\ncenter of this room a large contraption rises up to the very top of the\ndome. Maps and constellations and even single stars line the enitre outer\nwall of this room, and small candles sit unlit on stands around the walkway\nof the observatory.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4374,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4370,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4368,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4370,
+  "name": "Inside the Observatory",
+  "description": "A massive dome rises at least one hundred feet above your head. In the\ncenter of this room a large contraption rises up to the very top of the\ndome. Maps and constellations and even single stars line the enitre outer\nwall of this room, and small candles sit unlit on stands around the walkway\nof the observatory.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4371,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4369,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4371,
+  "name": "Inside the Observatory",
+  "description": "A massive dome rises at least one hundred feet above your head. In the\ncenter of this room a large contraption rises up to the very top of the\ndome. Maps and constellations and even single stars line the enitre outer\nwall of this room, and small candles sit unlit on stands around the walkway\nof the observatory.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4372,
+    "key": 0
+   },
+   "south": {
+    "to": 4370,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4374,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4372,
+  "name": "Inside the Observatory",
+  "description": "A massive dome rises at least one hundred feet above your head. In the\ncenter of this room a large contraption rises up to the very top of the\ndome. Maps and constellations and even single stars line the enitre outer\nwall of this room, and small candles sit unlit on stands around the walkway\nof the observatory.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4371,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4373,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4373,
+  "name": "Inside the Observatory",
+  "description": "A massive dome rises at least one hundred feet above your head. In the\ncenter of this room a large contraption rises up to the very top of the\ndome. Maps and constellations and even single stars line the enitre outer\nwall of this room, and small candles sit unlit on stands around the walkway\nof the observatory.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4372,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4374,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4367,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4374,
+  "name": "Under a Massive Telescope",
+  "description": "A massive contraption of brass rises mightily over your head. Gear,\nwheels, and pullies command your attention at every glance. A beautiful\nsilver chair embossed with stars sits facing the telescope.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4373,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4371,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4369,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4366,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "chair",
+    "description": "This beautiful silver chair seems to beckon for you to sit.\n"
+   },
+   {
+    "keyword": "telescope",
+    "description": "An extremely large telescope made of brass is before you. Wheels, and\ngears unmoved for centuries lie in waiting. This contraption holds a\nstrange beauty which begs to be used.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4375,
+  "name": "A Hallway through Gwenidill",
+  "description": "The walls here are made of some form of smooth metal. A strange glow\nseems to emanate from the walls themselves, giving light to the halls. The\nair is heavy with age, and the absolute silence of these halls is\ndevastating. An inch of dust covers the floor , and the eyes of a thousand\nyears seems to bear down on you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4334,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4376,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4376,
+  "name": "Before a Door Depicting a Large Constellation",
+  "description": "Two large doors of guilded gold dominate the eastern wall. A large\nconstellation in the shape of a lion is embossed on the doors face. A\ncrystal chandelier hangs down from the ceiling, and strange candles within\nit burn with a golden light. Two tapestries depicting grand feasts hang\nupon the southern and western walls.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4375,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4377,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 4254,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 4377,
+  "name": "Throne Room of the First Elven Lord",
+  "description": "A spectacular hall spreads out before you. Large tapestries and curtains\nare draped from the walls next to beautiful paintings and sculptures. The\nceiling is high and painted with elaborate designs. In each corner of the\nceiling the bust of a lions head faces down towards you in silent vigil.\nThe floors are white marble and covered with beautiful rugs.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4380,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4378,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4376,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 4378,
+  "name": "Throne Room of the First Elven Lord",
+  "description": "A spectacular hall spreads out before you. Large tapestries and curtains\nare draped from the walls next to beautiful paintings and sculptures. The\nceiling is high and painted with elaborate designs. In each corner of the\nceiling the bust of a lions head faces down towards you in silent vigil.\nThe floors are white marble and covered with beautiful rugs.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4377,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4379,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4379,
+  "name": "Throne Room of the First Elven Lord",
+  "description": "A spectacular hall spreads out before you. Large tapestries and curtains\nare draped from the walls next to beautiful paintings and sculptures. The\nceiling is high and painted with elaborate designs. In each corner of the\nceiling the bust of a lions head faces down towards you in silent vigil.\nThe floors are white marble and covered with beautiful rugs.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 4380,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4382,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4383,
+    "description": "A beautiful mithril throne commands your attention upon the southern wall.\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 4378,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4380,
+  "name": "Throne Room of the First Elven Lord",
+  "description": "A spectacular hall spreads out before you. Large tapestries and curtains\nare draped from the walls next to beautiful paintings and sculptures. The\nceiling is high and painted with elaborate designs. In each corner of the\nceiling the bust of a lions head faces down towards you in silent vigil.\nThe floors are white marble and covered with beautiful rugs.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4381,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4379,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4377,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4381,
+  "name": "Throne Room of the First Elven Lord",
+  "description": "A spectacular hall spreads out before you. Large tapestries and curtains\nare draped from the walls next to beautiful paintings and sculptures. The\nceiling is high and painted with elaborate designs. In each corner of the\nceiling the bust of a lions head faces down towards you in silent vigil.\nThe floors are white marble and covered with beautiful rugs.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4382,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4380,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4382,
+  "name": "Throne Room of the First Elven Lord",
+  "description": "A spectacular hall spreads out before you. Large tapestries and curtains\nare draped from the walls next to beautiful paintings and sculptures. The\nceiling is high and painted with elaborate designs. In each corner of the\nceiling the bust of a lions head faces down towards you in silent vigil.\nThe floors are white marble and covered with beautiful rugs.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4381,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4379,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4383,
+  "name": "Behind the Throne",
+  "description": "You have stumbled into the secret room behind the massive throne.\nLifeless stone walls suround you completely. The only thing that catches\nyour eye is a carving of a lion upon the back wall.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 4379,
+    "description": "You see the back of the throne.\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "carving",
+    "description": "A beautiful lion in full stride has been etched into the wall here. The\nlion's mouth is open and there is a small crevice that looks as if\nsomthing could be placed in the mouth.\n"
+   },
+   {
+    "keyword": "lion",
+    "description": "A beautiful lion in full stride has been etched into the wall here. The\nlion's mouth is open and there is a small crevice that looks as if\nsomthing could be placed in the mouth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4384,
+  "name": "A Hallway through Gwenidill",
+  "description": "The walls here are made of some form of smooth metal. A strange glow\nseems to emanate from the walls themselves, giving light to the halls. The\nair is heavy with age, and the absolute silence of these halls is\ndevastating. An inch of dust covers the floor , and the eyes of a thousand\nyears seems to bear down on you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4309,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4385,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4385,
+  "name": "Before a Door Carved with Ancient Runes",
+  "description": "A large door covered in the runes of ancient dieties commands attention\nat the southern wall. All along the walls near the doors small prayers are\nwritten to remind others. The floor here is a black marble mixed with veins\nof gold running throughout. Large golden stands are positioned at either end\nof the doorway.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4384,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4386,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 4256,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 4386,
+  "name": "The Pantheon of Gwenidill",
+  "description": "Huge ceilings rise above your head. Massive arches made of stone cross\nback and forth across the roof, and large murals cover the spaces between.\nDepictions of gods and their works have been painted to pay tribute to\nthem. The entire pantheon is devoid of furniture. In the southern end of\nthe pantheon a giant altar to the gods is erected. It contains portraits\nof the gods, or what they are known for and their names. Torches burn\neternally upon the walls here in the Pantheon.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4385,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4387,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4391,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4388,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4387,
+  "name": "The Pantheon of Gwenidill",
+  "description": "Huge ceilings rise above your head. Massive arches made of stone cross\nback and forth across the roof, and large murals cover the spaces between.\nDepictions of gods and their works have been painted to pay tribute to\nthem. The entire pantheon is devoid of furniture. In the southern end of\nthe pantheon a giant altar to the gods is erected. It contains portraits\nof the gods, or what they are known for and their names. Torches burn\neternally upon the walls here in the Pantheon.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 4386,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4388,
+  "name": "The Pantheon of Gwenidill",
+  "description": "Huge ceilings rise above your head. Massive arches made of stone cross\nback and forth across the roof, and large murals cover the spaces between.\nDepictions of gods and their works have been painted to pay tribute to\nthem. The entire pantheon is devoid of furniture. In the southern end of\nthe pantheon a giant altar to the gods is erected. It contains portraits\nof the gods, or what they are known for and their names. Torches burn\neternally upon the walls here in the Pantheon.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4386,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 4390,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4389,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4389,
+  "name": "The Pantheon of Gwenidill",
+  "description": "Huge ceilings rise above your head. Massive arches made of stone cross\nback and forth across the roof, and large murals cover the spaces between.\nDepictions of gods and their works have been painted to pay tribute to\nthem. The entire pantheon is devoid of furniture. In the southern end of\nthe pantheon a giant altar to the gods is erected. It contains portraits\nof the gods, or what they are known for and their names. Torches burn\neternally upon the walls here in the Pantheon.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4388,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4390,
+  "name": "The Pantheon of Gwenidill",
+  "description": "Huge ceilings rise above your head. Massive arches made of stone cross\nback and forth across the roof, and large murals cover the spaces between.\nDepictions of gods and their works have been painted to pay tribute to\nthem. The entire pantheon is devoid of furniture. In the southern end of\nthe pantheon a giant altar to the gods is erected. It contains portraits\nof the gods, or what they are known for and their names. Torches burn\neternally upon the walls here in the Pantheon.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4388,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4391,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "altar",
+    "description": "A beautiful altar made of guilded gold rests before you. Small portaits\ndepicting the gods of old hang from the walls of the altar.\n"
+   },
+   {
+    "keyword": "portraits",
+    "description": "Looking closer at the portraits you notice the names of the gods etched\nunderneath.\nFAEWRY\nGRINITH\nJYRITONIMY\nHJINIKIN\nVIRINAHN\n"
+   },
+   {
+    "keyword": "faewry",
+    "description": "A portrait of an elf like figure engulfed in flames hangs upon the wall\nof the altar.\n"
+   },
+   {
+    "keyword": "grinith",
+    "description": "A portrait of three headed hydra rising up out of the water hangs upon\nthe wall of the altar.\n"
+   },
+   {
+    "keyword": "jyritonimy",
+    "description": "A portrait of a dragon like figure holding a scroll in his right claw\nhangs upon the wall of the altar here.\n"
+   },
+   {
+    "keyword": "hjinikin",
+    "description": "A portrait of a strange figure shrowded by driving snow hangs upon the\nwall of the altar here.\n"
+   },
+   {
+    "keyword": "virinahn",
+    "description": "A portrait of a crecent moon hangs upon the wall of the altar here. The\nportrait itself seems to be hanging a bit crooked.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4391,
+  "name": "The Pantheon of Gwenidill",
+  "description": "Huge ceilings rise above your head. Massive arches made of stone cross\nback and forth across the roof, and large murals cover the spaces between.\nDepictions of gods and their works have been painted to pay tribute to\nthem. The entire pantheon is devoid of furniture. In the southern end of\nthe pantheon a giant altar to the gods is erected. It contains portraits\nof the gods, or what they are known for and their names. Torches burn\neternally upon the walls here in the Pantheon.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4386,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4390,
+    "description": "A thick haze prevents seeing the way ahead of you.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4392,
+  "name": "The Inner Sanctum of Virinahn",
+  "description": "An infinate plane stretches out in all directions. The ground as far as\nthe eye can see is sand as white as snow. The sky is black and formless\nwith only a single star in the sky above. A constant breeze blows across\nthe plane, but without sound, leaving the impression of an infinite void.\n",
+  "sector_type": 9,
+  "room_flags": ["dark", "no_mob", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 1107,
+    "key": 0
+   },
+   "west": {
+    "to": 13818,
+    "key": 0
+   },
+   "up": {
+    "to": 11521,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4393,
+  "name": "Dummy Room",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["no_mob"]
+ }
+]

@@ -1,0 +1,2179 @@
+[
+ {
+  "vnum": 20400,
+  "name": "key respite",
+  "short_descr": "a Key of Respite",
+  "description": "A Key of Respite rests on the ground.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 9,
+  "cost": 20000
+ },
+ {
+  "vnum": 20401,
+  "name": "helm helmet coral",
+  "short_descr": "an openfaced coral helm",
+  "description": "A helm of glistening white coral sits here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "head"],
+  "value": [14, 25, 16, 17, 0],
+  "level": 30,
+  "weight": 21,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 30
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 20402,
+  "name": "pearl bracer",
+  "short_descr": "a pearl bracer",
+  "description": "A bracer made from a single pearl is here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wrist"],
+  "value": [2, 4, 3, 3, 0],
+  "level": 15,
+  "weight": 10,
+  "cost": 790,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 15
+   }
+  ]
+ },
+ {
+  "vnum": 20403,
+  "name": "shield oyster",
+  "short_descr": "an oyster shell shield",
+  "description": "The top half of a large oyster has been fashioned into a shield.",
+  "material": "food",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "shield"],
+  "value": [3, 3, 3, 3, 0],
+  "level": 14,
+  "weight": 18,
+  "cost": 2575,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 14
+   }
+  ]
+ },
+ {
+  "vnum": 20404,
+  "name": "gauntlets ivory",
+  "short_descr": "a pair of ivory gauntlets",
+  "description": "Thick gloves fashioned from the tusks of walruses lay here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "hands"],
+  "value": [3, 5, 3, 3, 0],
+  "level": 15,
+  "weight": 16,
+  "cost": 415,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 15
+   },
+   {
+    "location": 20,
+    "modifier": -3,
+    "level": 15
+   }
+  ]
+ },
+ {
+  "vnum": 20405,
+  "name": "breast breastplate armor plate chain chainmail scale serpent",
+  "short_descr": "a sea serpent scale chainmail breastplate",
+  "description": "A cuirass fashioned from the scales of a sea serpent hangs here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "body"],
+  "value": [6, 10, 5, 4, 0],
+  "level": 20,
+  "weight": 21,
+  "cost": 18000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 14,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 20406,
+  "name": "steamed lobster",
+  "short_descr": "steamed lobster",
+  "description": "A steamed lobster is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 45, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 32
+ },
+ {
+  "vnum": 20407,
+  "name": "king crab legs",
+  "short_descr": "king crab legs",
+  "description": "A platter of king crab legs is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 38, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 23
+ },
+ {
+  "vnum": 20408,
+  "name": "popcorn shrimp",
+  "short_descr": "popcorn shrimp",
+  "description": "A bowl of popcorn shrimp is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 26, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 12
+ },
+ {
+  "vnum": 20409,
+  "name": "raw oysters",
+  "short_descr": "raw oysters",
+  "description": "A dozen raw oysters is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 32, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 18
+ },
+ {
+  "vnum": 20410,
+  "name": "silver scimitar",
+  "short_descr": "a silver scimitar",
+  "description": "A silver scimitar lays forgotten on the ground.",
+  "material": "silver",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 9, 1, 0],
+  "level": 10,
+  "weight": 16,
+  "cost": 490,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 20411,
+  "name": "silver shield",
+  "short_descr": "a silver shield",
+  "description": "A silver shield lays on the ground, half covered in dirt.",
+  "material": "silver",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [5, 4, 5, 3, 0],
+  "level": 10,
+  "weight": 39,
+  "cost": 710,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 20412,
+  "name": "suit silver chainmail",
+  "short_descr": "a suit of silver chainmail",
+  "description": "A suit of silver chainmail lays haphazardly on the ground.",
+  "material": "silver",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [3, 2, 3, 2, 0],
+  "level": 10,
+  "weight": 33,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 10
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 20413,
+  "name": "golden scimitar bejewelled hilt",
+  "short_descr": "a golden scimitar with a bejewelled hilt",
+  "description": "A golden scimitar with a bejewelled hilt glitters brightly on the ground.",
+  "material": "gold",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 6, 1, 0],
+  "level": 30,
+  "weight": 17,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 20414,
+  "name": "golden shield naiadian crest",
+  "short_descr": "a golden shield bearing the Naiadian crest",
+  "description": "A golden shield bearing the Naiadian crest lays on the ground.",
+  "material": "gold",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [54, 41, 58, 34, 0],
+  "level": 30,
+  "weight": 41,
+  "cost": 6000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 20415,
+  "name": "suit golden chainmail naiadian crest",
+  "short_descr": "a suit of golden chainmail bearing the Naiadian crest",
+  "description": "A suit of golden chainmail bearing the Naiadian crest lays in a shiny heap.",
+  "material": "gold",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [31, 24, 34, 20, 0],
+  "level": 30,
+  "weight": 34,
+  "cost": 7000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 20416,
+  "name": "gardening shears",
+  "short_descr": "a pair of gardening shears",
+  "description": "A pair of gardening shears lays unattended in the dirt.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 3, 8, 27, 0],
+  "level": 20,
+  "weight": 19,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 20417,
+  "name": "janitor's broom",
+  "short_descr": "a janitor's broom",
+  "description": "A janitor's broom waits to be used.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 3, 2, 13, 0],
+  "level": 1,
+  "weight": 12,
+  "cost": 250
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 20418,
+  "name": "mayor's raille's ring",
+  "short_descr": "the mayor's ring",
+  "description": "Raille's ring is laying in the dirt.",
+  "material": "metal",
+  "item_type": "armor",
+  "wear_flags": ["take", "finger"],
+  "value": [6, 4, 6, 3, 0],
+  "level": 20,
+  "weight": 4,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 20
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 20419,
+  "name": "ceremonial scimitar",
+  "short_descr": "a platinum scimitar encrusted with emeralds",
+  "description": "A beautifully crafted scimitar of ceremonies rests in the dirt.",
+  "material": "metal",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 6, 1, 12],
+  "level": 40,
+  "weight": 18,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 20420,
+  "name": "ceremonial helm",
+  "short_descr": "a platinum helm encrusted with emeralds",
+  "description": "A ceremonial helm bearing the Naiadian crest lays forgotten in the dirt.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [39, 31, 39, 19, 0],
+  "level": 40,
+  "weight": 25,
+  "cost": 12000,
+  "condition": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 40
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 20421,
+  "name": "cookie chocolate chip",
+  "short_descr": "a large, chocolate chip cookie",
+  "description": "A large, chocolate chip cookie is still hot from the oven.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 100, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 10
+ },
+ {
+  "vnum": 20422,
+  "name": "shovel",
+  "short_descr": "a shorvel",
+  "description": "A large shovel is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 20, 20, 12, 1],
+  "level": 60,
+  "weight": 19,
+  "cost": 0
+ },
+ {
+  "vnum": 20423,
+  "name": "plaque honor",
+  "short_descr": "a Plaque of Honor",
+  "description": "A beautifully engraved plaque has been carved into the tree, honoring Drachnor.",
+  "material": "wood",
+  "item_type": "treasure",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "speechless",
+    "description": "Let it be known to one and all that on the Day of the Bull, 29th \nMonth\nof Battle, Drachnor Durkan made Zane Morin Tedronai speechless.  Xara\nWhitestaff and Dargon Westmyer bore witness to this amazing event.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20424,
+  "name": "white robe",
+  "short_descr": "a flowing white robe",
+  "description": "A flowing white robe shimmers with the light of goodness.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "bless", "anti_evil", "anti_neutral", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [91, 101, 91, 142, 0],
+  "level": 60,
+  "weight": 18,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 25,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 25,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 20425,
+  "name": "pit",
+  "short_descr": "the naiadian donation pit",
+  "description": "The Naiadian pit of donations is set in the center of the Square.",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["glow", "no_locate"],
+  "value": [500, 0, 0, 500, 100],
+  "level": 50,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 20426,
+  "name": "Vol's Shadow Sword Deathbringer",
+  "short_descr": "'Deathbringer'",
+  "description": "Vol's Shadow Sword, Deathbringer is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "magic", "no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 6, 3, 1],
+  "level": 40,
+  "weight": 17,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 20427,
+  "name": "desk",
+  "short_descr": "a large, teakwood desk",
+  "description": "A large, teakwood desk sits in the center of the room.",
+  "material": "plant",
+  "item_type": "furniture",
+  "value": [1, 200, 9, 100, 100],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 20428,
+  "name": "mayor's desk",
+  "short_descr": "the Mayor's desk",
+  "description": "Papers and legal document are carefully stacked on the Mayor's desk \n.",
+  "material": "wood",
+  "item_type": "container",
+  "value": [100, 5, 0, 100, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 20429,
+  "name": "a reflecting pool",
+  "short_descr": "a reflecting pool",
+  "description": "A tranquil reflecting pool.",
+  "material": "unknown",
+  "item_type": "portal",
+  "value": [1000000, 0, 0, 9345, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pool",
+    "description": "This shallow looking pool sits tranquil in the midst of the gardens.  Its\nundisturbed waters reflect better than any mirror yet invented.  \nOddly\nenough, you cannot see the bottom of the pool.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20433,
+  "name": "table benches",
+  "short_descr": "a long, wooden table",
+  "description": "A wooden table with a bench on each side is badly scarred from over use.",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [6, 2500, 72, 100, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 20434,
+  "name": "marker monument stone",
+  "short_descr": "a stone marker",
+  "description": "A beautiful monument stands here listing the ships lost at sea.",
+  "material": "stone",
+  "item_type": "treasure",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 20440,
+  "name": "couch",
+  "short_descr": "a small, plush couch",
+  "description": "A small, plush couch rests against the east wall.",
+  "material": "cloth",
+  "item_type": "furniture",
+  "value": [3, 500, 144, 100, 100],
+  "level": 0,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "vnum": 20447,
+  "name": "barrels",
+  "short_descr": "barrels",
+  "description": "Large barrels filled with weapons are scattered around the store.",
+  "material": "wood",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 20453,
+  "name": "wrought iron bench",
+  "short_descr": "a wrought iron bench",
+  "description": "A wrought iron bench characterizes life under the sea.",
+  "material": "iron",
+  "item_type": "furniture",
+  "value": [5, 1000, 144, 100, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 20463,
+  "name": "magnolia tree",
+  "short_descr": "a magnolia tree",
+  "description": "A magnolia tree tickles your senses with its delicate fragrance.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20464,
+  "name": "healing scroll",
+  "short_descr": "a healing scroll",
+  "description": "A healing scroll is here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["magic", "rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [30, "cure serious", "", "", ""],
+  "level": 20,
+  "weight": 3,
+  "cost": 4200
+ },
+ {
+  "vnum": 20469,
+  "name": "vegetarian pizza",
+  "short_descr": "vegetarian pizza",
+  "description": "A vegetarian pizza is here.",
+  "material": "food",
+  "item_type": "food",
+  "extra_flags": ["inventory"],
+  "wear_flags": ["take", "hold"],
+  "value": [25, 45, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 125
+ },
+ {
+  "vnum": 20472,
+  "name": "pit",
+  "short_descr": "a pit",
+  "description": "A substantial sized pit awaits your generosity.",
+  "material": "stone",
+  "item_type": "container",
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 20473,
+  "name": "breastplate plate omniscience",
+  "short_descr": "the Breastplate of Omniscience",
+  "description": "The Breastplate of Omniscience shimmers with power.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 18,
+  "cost": 0
+ },
+ {
+  "vnum": 20474,
+  "name": "ring intuition",
+  "short_descr": "the Ring of Intuition",
+  "description": "The Ring of Intuition dazzles the eye.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "burn_proof"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 0,
+  "cost": 0
+ },
+ {
+  "vnum": 20475,
+  "name": "crown cognizance",
+  "short_descr": "the Crown of Cognizance",
+  "description": "The Crown of Cognizance has been carefully set here.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 25,
+  "cost": 0
+ },
+ {
+  "vnum": 20476,
+  "name": "slippers wisdom",
+  "short_descr": "the Slippers of Wisdom",
+  "description": "The Slippers of Wisdom are lying here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 12,
+  "cost": 0
+ },
+ {
+  "vnum": 20477,
+  "name": "bracelet insight",
+  "short_descr": "the Bracelet of Insight",
+  "description": "The Bracelet of Insight glitters brightly.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "burn_proof"],
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0
+ },
+ {
+  "vnum": 20478,
+  "name": "dagger learned",
+  "short_descr": "the Dagger of the Learned",
+  "description": "The Dagger of the Learned is ready to impart some wisdom.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 0, 0, 33, 64],
+  "level": 0,
+  "weight": 1,
+  "cost": 0
+ },
+ {
+  "vnum": 20479,
+  "name": "ancient tome",
+  "short_descr": "\"Bonds of Malevolence\"",
+  "description": "Volume II of an ancient tome, \"Bonds of Malevolence\" is laying here",
+  "material": "paper",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "bonds",
+    "description": "In the Age of Malice while the Lord of Hate's strength increased, another\nforce, more powerful took root and began to grow.  Through the eyes of \na\nchild the mind of a man saw the misery of the world.  Growing and maturing\nin that cheerless time he was impressed into the dark order of knights that\nconquered every inch of land they could see.  He fought valiantly for the\nknighthood but refused to impose the suffering and torture on those he cut\ndown as his brothers were wont to do.  Believing in letting death give them\nsafety from the harshness of the world so they may be at final peace.  As\nthe people continued to suffer at the hands of Hate, through his knights and\ndemons, the young mans empathy for the fallen increased.  Believing death to\nbe a release, a blessed gift, to be reserved for those in pain and suffering\nor as a reward for a long life, he revolted at the slaughter of the young\nand innocent.  Love, through his gifts to the people, drew this man \nin\ngiving him the courage and hope to stand against the evil that swept \nthe\nland.  Facing Hate in single combat he forced the God to his knees.  As he\ndrew to take the final killing blow he stopped.  Feeling the \nomnipotent\nbeing was unworthy of such a precious boon the young mortal imprisoned him\nin his dark home below the earth.  The man mortally wounded in his \ntrial\nexpired shortly after.  Love in his gratitude gave him immortal life giving\nhim reign over the powers that he used with such care.  Hate sat in \nthe\ndepths of oblivion simmering and fuming at his defeat.  Constantly fighting\nhis bonds he manages to escape from time to time to wreak havoc on \nthe\nmortal land and the immortals that seek to imprison him.  Always \nseeking\nrevenge on the last face he sees before being forced to return to the abyss.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 20480,
+  "name": "ancient tome",
+  "short_descr": "\"To Suffer Loss\"",
+  "description": "Volume III of an ancient tome, \"To Suffer Loss\" is laying here.",
+  "material": "paper",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "suffer",
+    "description": "Peace befell the mortal world after the imprisonment of Hate.  Love\nwatched his children grow prosperous turning to him less and less as they\nbecame self sufficiant.  There came a time when they resolved \ndisputes\nwithout turning to thier father.  Love was both pleased and saddened \nby\nthier independence.  In his devotion decided to leave the men and elves to\nthier own devices, so that they may make thier own futures and use his gifts\nby thier own choosing.  Bidding farewell to his father and his children he\nfell into an eternal sleep and returned to the void that created him.  Chaos\nwas saddened by the departure of his golden child.  Wandering the lands his\ntears salted the earth, and were carried on the winds to the seas, giving\nthem life.  The elemental powers pitied the Lord and tried thier mightiest\nto ease his burden.  A young sylph, fragile and beautiful, made from \nthe\ndelicate summer breezes, consoled Chaos reminding him of the gifts that Love\nleft behind.  The lands and the seas and all they contain, all to please his\neye and his heart, reminding him that his son was still there in his\nchildren Chaos, his spirits raised thought deeply on the words of the maid. \nSlowly in his mind a shadow emerged a swirl of light and dark.  Allowing the\nshadow to take form Chaos brought forth Knowledge making him the imbodiment\nof both of his eldest sons, enlightened by the powers of the dark and the\nlight.  Knowledge above all things sought to learn, dismissing involvement\nin the mortal world other than to silently observe.  He found solace in his\nbooks and scrolls and was constantly in search of new thoughts and ideas. \nThe god took a single human to chronicle the events of the mortal world and\nthen locked himself away leavin his aide on his own, confidant in his\nabilities.  Disappointed by the lack of interest in his brothers creations\nChaos turned from his son leaving him to his solitary pursuits.  And so ends\nthe Age of Malice when the worlds dreams begin to awaken.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20481,
+  "name": "ancient tome",
+  "short_descr": "\"Pitfalls of Knowledge\"",
+  "description": "Volume IV of an ancient tome, \"Pitfalls of Knowledge\" is laying \nhere.",
+  "material": "paper",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pitfalls",
+    "description": "The Age of Dreams floated into existance on the winds of a summer breeze.\nThe Keeper of Knowledge looked over the lands of his brother finding little\nthat interested him.  Turning to his books and spending long hours in deep\nthought the time passed by him quickly.  Slowly the stories and legends of\nthe lands fell upon his ears.  The jumble of words and voices distracted and\nannoyed him for he noticed himself listening in hope of gaining the smallest\nbit of new information.  Finding himself drawn to the mortal world once too\noften to hang on a story told in the small pubs littering the landscape. \nWhile on one of his excursions he observed a young man frantically\nscribbling in a corner of the bar while an elderly gentleman told stories to\nthe children.  Intrigued he peered over the youngsters shoulder and \nwas\namazed to see him writing down the mans words as soon as he spoke.  Struck\nby an idea he took the youth to his temple hidden just below the surface of\nthe earth.  Knowledge gave him a magical pen and a blank tome.  In exchange\nthe stripling was to write down all he heard, the bargin struck the \ngod\nagain turned from the world to silently horde the information After \nmany\nyears the young man began to realize that fewer and fewer stories and\nlegends were being told and the people were no longer learning new things. \nWorried, the disciple turned to his mentor who simply brushed him off as he\nplaced the latest manuscript in the huge vault occupying his temple \nand\nreturned to his studies.  Realizing that the Lord was taking the \npeoples\nwill to create and discover for his own selfish needs the adept opened the\nvault determined to return learning to the world.  Throwing open the door he\nwas blinded by the power that lied within a churning mixture of the light\nand dark.  As the power escaped it hit the boy swirled around him and found\nsafety in his heart.  Knowledge stripped of his possesions fell into \nhis\ngreed and was consumed by it.  Emerging changed and devoured by his desires\nthe immortal settled on aquiring, hording, and protecting all he could. \n>From the smallest trinket to the souls of men.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20482,
+  "name": "wedding band",
+  "short_descr": "a beautifully engraved wedding band",
+  "description": "A beautifully engraved wedding band sparkles with the love it stands for.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "burn_proof"],
+  "wear_flags": ["take", "finger"],
+  "value": [6, 4, 6, 3, 0],
+  "level": 20,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 20
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 20
+   },
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 20483,
+  "name": "baby",
+  "short_descr": "a tiny baby wrapped in silken blankets",
+  "description": "A tiny baby wrapped in silken blankets is sleeping peacefully.",
+  "material": "flesh",
+  "item_type": "treasure",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 20491,
+  "name": "tanks cages",
+  "short_descr": "an assortment of tanks and cages",
+  "description": "An assortment of tanks and cages line the walls.",
+  "material": "unknown",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 20492,
+  "name": "racks",
+  "short_descr": "racks, filled with skins",
+  "description": "Numerouss racks, filled with skins, have been artfully laid out around the store.",
+  "material": "unknown",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 20493,
+  "name": "table chairs",
+  "short_descr": "a table and chairs",
+  "description": "A wrought iron table surrounded by hand worked chairs sits near the window.",
+  "material": "unknown",
+  "item_type": "furniture",
+  "value": [4, 10000, 72, 100, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 20497,
+  "name": "california rolls",
+  "short_descr": "california rolls with flying fish eggs",
+  "description": "A plate of california rolls with flying fish eggs is here.",
+  "material": "food",
+  "item_type": "food",
+  "extra_flags": ["inventory"],
+  "wear_flags": ["take", "hold"],
+  "value": [25, 35, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 15
+ },
+ {
+  "vnum": 20498,
+  "name": "bar",
+  "short_descr": "a hand carved, teakwood bar",
+  "description": "A teakwood bar stretches from one end of the saloon to the other.",
+  "material": "plant",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 20499,
+  "name": "glass cases",
+  "short_descr": "glass cases",
+  "description": "Several glass cases are eyecatchingly placed throughout the store.",
+  "material": "glass",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 20532,
+  "name": "fountain",
+  "short_descr": "an exquisitely sculpted fountain",
+  "description": "An exquisitely sculpted fountain graces the center of the gardens.",
+  "material": "unknown",
+  "item_type": "fountain",
+  "value": [1000000, 1000000, "water", 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 20537,
+  "name": "tiny pool",
+  "short_descr": "a tiny pool",
+  "description": "A tiny pool gurgles softly in the quiet of the glade.",
+  "material": "liquid",
+  "item_type": "fountain",
+  "value": [1000000, 1000000, "water", 0, 0],
+  "level": 0,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "vnum": 20538,
+  "name": "blue stream",
+  "short_descr": "a clear, blue stream",
+  "description": "A clear, blue stream winds its way through the woods.",
+  "material": "liquid",
+  "item_type": "fountain",
+  "value": [1000000, 1000000, "water", 0, 0],
+  "level": 0,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "vnum": 20539,
+  "name": "wooden bench",
+  "short_descr": "a beautifully carved, wooden bench",
+  "description": "A beautifully carved, wooden bench sits nestled amidst the \nwildflowers.",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [2, 300, 144, 100, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 20540,
+  "name": "giant sunflower",
+  "short_descr": "a giant sunflower",
+  "description": "A giant sunflower brightens the room.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20541,
+  "name": "water lily",
+  "short_descr": "a virginal white water lily",
+  "description": "A virginal white water lily is just starting to blossom.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20542,
+  "name": "tiger lily",
+  "short_descr": "an orange and black tiger lily",
+  "description": "An orange and black tiger lily dances in the breeze.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20543,
+  "name": "blood red rose",
+  "short_descr": "a blood red rose",
+  "description": "A blood red rose tries to catch your eye.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20544,
+  "name": "pure white rose",
+  "short_descr": "a pure white rose",
+  "description": "A pure white rose sparkles with dew.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20545,
+  "name": "salmon rose",
+  "short_descr": "a salmon colored rose",
+  "description": "A salmon colored rose vies for your attention.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20546,
+  "name": "canary yellow rose",
+  "short_descr": "a canary yellow rose",
+  "description": "A canary yellow rose reaches toward the sun.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20547,
+  "name": "magenta orchid",
+  "short_descr": "a magenta colored orchid",
+  "description": "A magenta colored orchid catches your eye.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20548,
+  "name": "indigo orchid",
+  "short_descr": "an indigo orchid",
+  "description": "An indigo orchid dances in the breeze.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20549,
+  "name": "coral orchid",
+  "short_descr": "a coral colored orchid",
+  "description": "A coral colored orchid glistens with moisture.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "extra_flags": ["inventory"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 20550,
+  "name": "sushi deluxe",
+  "short_descr": "sushi",
+  "description": "A plate of sushi is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 40, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 25
+ },
+ {
+  "vnum": 20551,
+  "name": "sashimi deluxe",
+  "short_descr": "sashimi",
+  "description": "A plate of sashimi is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 45, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 30
+ },
+ {
+  "vnum": 20552,
+  "name": "sticky rice",
+  "short_descr": "sticky rice",
+  "description": "A bowl of sticky rice is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 30, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 10
+ },
+ {
+  "vnum": 20553,
+  "name": "miso soup",
+  "short_descr": "miso soup",
+  "description": "A bowl of miso soup is here.",
+  "material": "liquid",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 25, 0, 0, 0],
+  "level": 0,
+  "weight": 2,
+  "cost": 5
+ },
+ {
+  "vnum": 20554,
+  "name": "sharkskin jacket",
+  "short_descr": "a sharkskin jacket",
+  "description": "A sharkskin jacket is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "about"],
+  "value": [8, 13, 7, 5, 0],
+  "level": 27,
+  "weight": 16,
+  "cost": 125,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 27
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 27
+   }
+  ]
+ },
+ {
+  "vnum": 20555,
+  "name": "sharkskin trousers",
+  "short_descr": "a pair of sharkskin trousers",
+  "description": "A pair of sharkskin trousers is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "legs"],
+  "value": [6, 10, 5, 4, 0],
+  "level": 25,
+  "weight": 17,
+  "cost": 115,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 20556,
+  "name": "electric eelskin belt",
+  "short_descr": "an electric eelskin belt",
+  "description": "An electric eelskin belt is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "waist"],
+  "value": [4, 6, 3, 2, 0],
+  "level": 21,
+  "weight": 8,
+  "cost": 80,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 21
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 20557,
+  "name": "whaleskin boots",
+  "short_descr": "a pair of whaleskin boots",
+  "description": "A pair of whaleskin boots is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "feet"],
+  "value": [5, 8, 4, 3, 0],
+  "level": 23,
+  "weight": 14,
+  "cost": 95,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 30,
+    "level": 23
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 23
+   }
+  ]
+ },
+ {
+  "vnum": 20558,
+  "name": "sea green diamon engagement ring",
+  "short_descr": "a sea green diamond engagement ring",
+  "description": "A sea green diamond engagement ring sparkles brilliantly.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "finger"],
+  "value": [18, 14, 18, 9, 0],
+  "level": 35,
+  "weight": 4,
+  "cost": 17650,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 20559,
+  "name": "gold bracelet sea serpent",
+  "short_descr": "a gold bracelet carved into a sea serpent",
+  "description": "A gold bracelet carved into a sea serpent is here.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wrist"],
+  "value": [11, 9, 11, 5, 0],
+  "level": 25,
+  "weight": 15,
+  "cost": 6125,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 25
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 20560,
+  "name": "gold medallion emeralds",
+  "short_descr": "a gold medallion studded with emeralds",
+  "description": "A gold medallion studded with emeralds is here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "neck"],
+  "value": [7, 5, 8, 4, 0],
+  "level": 20,
+  "weight": 13,
+  "cost": 7877,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 17,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 20561,
+  "name": "tiara black pearls",
+  "short_descr": "a tiara inset with black pearls",
+  "description": "A tiara inset with black pearls is here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "head"],
+  "value": [12, 9, 13, 7, 0],
+  "level": 22,
+  "weight": 27,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 22
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 22
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 20562,
+  "name": "wand fireballs",
+  "short_descr": "a wand of fireballs",
+  "description": "A wand of fireballs is here.",
+  "material": "wood",
+  "item_type": "wand",
+  "extra_flags": ["magic", "rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [30, 9, 9, "fireball", 0],
+  "level": 25,
+  "weight": 6,
+  "cost": 4200
+ },
+ {
+  "vnum": 20563,
+  "name": "potion return",
+  "short_descr": "a potion of return",
+  "description": "A potion of return is here.",
+  "material": "leather",
+  "item_type": "potion",
+  "extra_flags": ["magic", "rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [1, "word of recall", "", "", ""],
+  "level": 11,
+  "weight": 5,
+  "cost": 3900
+ },
+ {
+  "vnum": 20564,
+  "name": "staff protection",
+  "short_descr": "a staff of protection",
+  "description": "A staff of shield is here.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["magic", "rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, 3, 3, "shield", 0],
+  "level": 25,
+  "weight": 6,
+  "cost": 4000
+ },
+ {
+  "vnum": 20565,
+  "name": "wet scroll",
+  "short_descr": "a wet scroll",
+  "description": "A wet, damp scroll is here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["magic", "rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [11, "create spring", "", "", ""],
+  "level": 0,
+  "weight": 3,
+  "cost": 300
+ },
+ {
+  "vnum": 20566,
+  "name": "seaweed salad",
+  "short_descr": "seaweed salad",
+  "description": "A seaweed salad is here.",
+  "material": "plant",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 35, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 15
+ },
+ {
+  "vnum": 20567,
+  "name": "spinach quiche",
+  "short_descr": "spinach quiche",
+  "description": "A spinach quiche is here.",
+  "material": "plant",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 40, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 20
+ },
+ {
+  "vnum": 20568,
+  "name": "fruit cup",
+  "short_descr": "fruit cup",
+  "description": "A fruit cup is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 30, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 10
+ },
+ {
+  "vnum": 20569,
+  "name": "teddy seashells",
+  "short_descr": "a teddy made of seashells",
+  "description": "A teddy made of seashells leaves little to the imagination.",
+  "material": "ceramic",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "body"],
+  "value": [15, 15, 15, 7, 0],
+  "level": 30,
+  "weight": 21,
+  "cost": 150,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 20570,
+  "name": "rowboat",
+  "short_descr": "a rowboat",
+  "description": "A rowboat is here.",
+  "material": "wood",
+  "item_type": "boat",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 25,
+  "cost": 100
+ },
+ {
+  "vnum": 20571,
+  "name": "raft",
+  "short_descr": "a raft",
+  "description": "A raft is here.",
+  "material": "wood",
+  "item_type": "boat",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 25,
+  "cost": 50
+ },
+ {
+  "vnum": 20572,
+  "name": "skiff",
+  "short_descr": "a skiff",
+  "description": "A skiff is here.",
+  "material": "wood",
+  "item_type": "boat",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 25,
+  "cost": 200
+ },
+ {
+  "vnum": 20573,
+  "name": "canoe",
+  "short_descr": "a canoe",
+  "description": "A canoe is here.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 6,
+  "cost": 150
+ },
+ {
+  "vnum": 20574,
+  "name": "canteen",
+  "short_descr": "a canteen",
+  "description": "A canteen is here.",
+  "material": "metal",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [180, 180, "water", 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 25
+ },
+ {
+  "vnum": 20575,
+  "name": "duffel bag",
+  "short_descr": "a duffel bag",
+  "description": "A duffel bag is here.",
+  "material": "cloth",
+  "item_type": "container",
+  "wear_flags": ["take", "about"],
+  "value": [200, 1, 0, 100, 100],
+  "level": 0,
+  "weight": 7,
+  "cost": 45
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 20576,
+  "name": "sleeping bag",
+  "short_descr": "a sleeping bag",
+  "description": "A sleeping bag is here.",
+  "material": "cloth",
+  "item_type": "furniture",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [1, 300, 1168, 150, 150],
+  "level": 40,
+  "weight": 2,
+  "cost": 200
+ },
+ {
+  "vnum": 20577,
+  "name": "lantern",
+  "short_descr": "a lantern",
+  "description": "A lantern is here.",
+  "material": "metal",
+  "item_type": "light",
+  "wear_flags": ["take"],
+  "value": [0, 0, 5000, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 50
+ },
+ {
+  "vnum": 20578,
+  "name": "sunflower seeds",
+  "short_descr": "sunflower seeds",
+  "description": "Some sunflower seeds are here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 25, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 10
+ },
+ {
+  "vnum": 20579,
+  "name": "mug mead",
+  "short_descr": "a mug",
+  "description": "An ice cold glass of mead is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [40, 40, "mead", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 10
+ },
+ {
+  "vnum": 20580,
+  "name": "bottle green rum",
+  "short_descr": "a green bottle",
+  "description": "A green bottle filled with rum is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [24, 24, "rum", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 25
+ },
+ {
+  "vnum": 20581,
+  "name": "decanter crystal sherry",
+  "short_descr": "a crystal decanter",
+  "description": "A crystal decanter filled with sherry is here.",
+  "material": "gem",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [60, 60, "sherry", 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 30
+ },
+ {
+  "vnum": 20582,
+  "name": "keg dark ale",
+  "short_descr": "a keg",
+  "description": "A wooden keg filled with dark ale is here.",
+  "material": "wood",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [288, 288, "dark ale", 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 55
+ },
+ {
+  "vnum": 20583,
+  "name": "elegant carafe rose wine",
+  "short_descr": "an elegant carafe",
+  "description": "An elegant carafe filled with rose wine is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [60, 60, "rose wine", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 27
+ },
+ {
+  "vnum": 20584,
+  "name": "sextant gold",
+  "short_descr": "a solid gold sextant",
+  "description": "A solid gold sextant is here.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 10,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 20585,
+  "name": "compass stones",
+  "short_descr": "a compass inlaid with precious stones",
+  "description": "A compass inlaid with precious stones is here.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 10,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 20586,
+  "name": "gold doubloon",
+  "short_descr": "a gold doubloon",
+  "description": "A gold doubloon is here.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 10,
+  "cost": 250,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 20587,
+  "name": "trident",
+  "short_descr": "a trident",
+  "description": "A three-pronged spear rests lightly against the wall.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 6, 6, 11, 0],
+  "level": 40,
+  "weight": 19,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 20588,
+  "name": "hook",
+  "short_descr": "a hook",
+  "description": "A cargo hook is stuck in the wall here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 5, 4, 3, 0],
+  "level": 10,
+  "weight": 18,
+  "cost": 4250,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 20589,
+  "name": "knife",
+  "short_descr": "a diving knife",
+  "description": "The weapon of the pearl divers, this knife is very sharp.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 6, 11, 0],
+  "level": 27,
+  "weight": 6,
+  "cost": 19000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 27
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 27
+   }
+  ]
+ },
+ {
+  "vnum": 20590,
+  "name": "cutlass sword",
+  "short_descr": "a cutlass",
+  "description": "A thick-bladed, slightly curved sword rests here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 7, 25, 0],
+  "level": 25,
+  "weight": 15,
+  "cost": 11790,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 20591,
+  "name": "marlinspike club spike",
+  "short_descr": "a marlinspike",
+  "description": "The short club of a longshoreman lays here on the ground.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 6, 7, 0],
+  "level": 20,
+  "weight": 21,
+  "cost": 7625,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 20592,
+  "name": "wedding gown",
+  "short_descr": "a silken wedding gown",
+  "description": "An enchanted wedding gown is carefully folded here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "body"],
+  "value": [10, 13, 10, 19, 1],
+  "level": 24,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 25
+   }
+  },
+  "vnum": 20593,
+  "name": "leggings seashell",
+  "short_descr": "a pair of leggings made from seashells",
+  "description": "Seashells are in a row on the ground resembling leggings.",
+  "material": "ceramic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "legs"],
+  "value": [4, 4, 4, 2, 0],
+  "level": 21,
+  "weight": 17,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 21
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 20594,
+  "name": "crown scaled serpent",
+  "short_descr": "a Crown of serpent scales",
+  "description": "A crown made from scales of strange creature rests on the ground.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "head"],
+  "value": [7, 10, 5, 4, 9],
+  "level": 24,
+  "weight": 16,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 24
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 24
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 20595,
+  "name": "ring sea serpent",
+  "short_descr": "a ring of entwinted sea serpent",
+  "description": "A ring carved from the scales of sea serpent lies here, humming \nsoftly.",
+  "material": "flesh",
+  "item_type": "armor",
+  "wear_flags": ["take", "finger"],
+  "value": [4, 7, 4, 3, 6],
+  "level": 25,
+  "weight": 3,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 25
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 25
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 20596,
+  "name": "bracelet stone",
+  "short_descr": "a bracelet carved from stone",
+  "description": "A bracelet of stone rests here, humms dimly.",
+  "material": "stone",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [23, 13, 20, 10, 5],
+  "level": 33,
+  "weight": 16,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 33
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 20597,
+  "name": "gown ocean-blue blue",
+  "short_descr": "an ocean-blue gown",
+  "description": "A gown of mesmerising ocean-blue lies here.",
+  "material": "energy",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [63, 70, 63, 98, 7],
+  "level": 50,
+  "weight": 18,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 20598,
+  "name": "sign",
+  "short_descr": "a sign",
+  "description": "A large post with a sign is resting on the beach.",
+  "material": "paper",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "The sign reads:\n\nTo board the boat to Palanthas and the mainland, type 'board' and wait for\nthe boat to take you to Palanthas.\n\nIf you are a visitor to the island of Naiadia, enjoy your stay.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 20599,
+  "name": "sign bank",
+  "short_descr": "a sign on the wall",
+  "description": "A sign has been posted to the wall.",
+  "material": "paper",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "sign bank",
+    "description": "The sign reads:\nWelcome to the Naiadian Royal bank. You may:\n\nBalance: Check you current bank balance.\nWithdraw: Withdraw money from your account.\nDeposit: Deposit money into your account.\n"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1439 @@
+[
+ {
+  "vnum": 4200,
+  "name": "stronghold key large black",
+  "short_descr": "a large black key",
+  "description": "A large black key rests here",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 8,
+  "cost": 20000
+ },
+ {
+  "vnum": 4201,
+  "name": "small alabaster key",
+  "short_descr": "a small alabaster key",
+  "description": "A small alabaster key lies here",
+  "material": "unknown",
+  "item_type": "key",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4202,
+  "name": "mithril chain mail lion",
+  "short_descr": "a chainmail shirt emblazoned with a lion",
+  "description": "A chainmail shirt emblozoned with a lion",
+  "material": "mithril",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 35],
+  "level": 0,
+  "weight": 33,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 0
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 4203,
+  "name": "sleeves mithril chain",
+  "short_descr": "some chainmail mithril sleeves",
+  "description": "A pair of chainmail mithril sleeves",
+  "material": "mithril",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [0, 0, 0, 0, 35],
+  "level": 0,
+  "weight": 26,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 4204,
+  "name": "helm mithril sturdy",
+  "short_descr": "a sturdy mithril helm",
+  "description": "A sturdy mithril helm",
+  "material": "mithril",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 35],
+  "level": 0,
+  "weight": 26,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 4205,
+  "name": "chainmail boots mithril",
+  "short_descr": "a pair of mithril boots",
+  "description": "A pair of chainmail mithril boots",
+  "material": "mithril",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 35],
+  "level": 0,
+  "weight": 23,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 0
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 4206,
+  "name": "mithril leggings chainmail",
+  "short_descr": "a pair of chainmail mithril leggings",
+  "description": "A fine pair of mithril leggings are here in a pile",
+  "material": "mithril",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [0, 0, 0, 0, 35],
+  "level": 0,
+  "weight": 28,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 4207,
+  "name": "light pair mithril gloves",
+  "short_descr": "a pair of light mithril gloves",
+  "description": "A light looking pair of mithril gloves lie here.",
+  "material": "mithril",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [0, 0, 0, 0, 35],
+  "level": 0,
+  "weight": 19,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 4208,
+  "name": "light mithril scimitar",
+  "short_descr": "a light mithril scimitar",
+  "description": "A light mithril scimitar lies on the ground here.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 9, 3, 0],
+  "level": 35,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4209,
+  "name": "large adamantite battleaxe",
+  "short_descr": "a massive battleaxe named \"Drejan\"",
+  "description": "A massive battleaxe covered in frost lies on the ground here.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "anti_good", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 7, 30, 0],
+  "level": 45,
+  "weight": 25,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 4210,
+  "name": "hide mountain lion",
+  "short_descr": "the hide of the mountain lion",
+  "description": "The hide of the mountain lion is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["hum", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 45],
+  "level": 0,
+  "weight": 21,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 0
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 4211,
+  "name": "razor sharp stiletto",
+  "short_descr": "a razor-sharp stiletto",
+  "description": "A long and slender blade glistens on the ground.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 6, 3, 0],
+  "level": 45,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 4212,
+  "name": "hood silent cadence black",
+  "short_descr": "the Hood of the Silent Cadence",
+  "description": "A pile of dark cloth lies here.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "no_locate"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 45],
+  "level": 0,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 4,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 4213,
+  "name": "carapace",
+  "short_descr": "the Carapace of the Planes",
+  "description": "A massive ethereal carapace floats here.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "lock", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 45],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 4214,
+  "name": "heavy maul",
+  "short_descr": "a heavy maul of iron called \"Zek'ven'dever\"",
+  "description": "A huge maul of iron glows softly here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 7, 7, 8, 0],
+  "level": 45,
+  "weight": 23,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 4215,
+  "name": "circlet snowflakes",
+  "short_descr": "a sparkling circlet of snowflakes",
+  "description": "A beautiful circle of snowfloaks sparkles upon the ground.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "head"],
+  "value": [37, 37, 37, 74, 45],
+  "level": 51,
+  "weight": 4,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": 15,
+    "level": 51
+   },
+   {
+    "location": 3,
+    "modifier": 4,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 4216,
+  "name": "vine living",
+  "short_descr": "a living vine called \"Lorug D'dro\"",
+  "description": "A living vine lies in here in a heap.",
+  "material": "plant",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 7, 6, 41, 3],
+  "level": 45,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 45
+   },
+   {
+    "location": 24,
+    "modifier": 5,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 4217,
+  "name": "scimitar flaming",
+  "short_descr": "an ornate scimitar engulfed in flames",
+  "description": "A beautiful scimitar lies here engulfed in flames.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 7, 29, 0],
+  "level": 45,
+  "weight": 16,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3,
+    "restrict": ["elf"]
+   }
+  },
+  "vnum": 4218,
+  "name": "medallion elven",
+  "short_descr": "the Golden Medallion of Elves",
+  "description": "A breathtaking medallion of gold lies on the ground.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["hum", "anti_evil", "anti_neutral", "no_locate"],
+  "wear_flags": ["take", "neck"],
+  "value": [58, 44, 62, 37, 45],
+  "level": 55,
+  "weight": 13,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 45,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 4219,
+  "name": "girdle massive celestial strength",
+  "short_descr": "the Massive Girdle of Celestial Strength",
+  "description": "A massive girdle covered in strange markings lies on the ground here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["hum", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "waist"],
+  "value": [0, 0, 0, 0, 45],
+  "level": 0,
+  "weight": 7,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   },
+   {
+    "location": 1,
+    "modifier": 6,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 4220,
+  "name": "ornate ivory halberd",
+  "short_descr": "an ornate halberd made from the purest ivory",
+  "description": "A beautiful halberd made from ivory lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 7, 7, 40, 32],
+  "level": 45,
+  "weight": 32,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4221,
+  "name": "band mithril spirit",
+  "short_descr": "a band of pure mithril",
+  "description": "An ancient ring of mithril gleams faintly here.",
+  "material": "mithril",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "finger"],
+  "value": [52, 38, 52, 32, 51],
+  "level": 55,
+  "weight": 4,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 4222,
+  "name": "living oak staff",
+  "short_descr": "a long staff of living oak",
+  "description": "A beautiful staff of oak spins slowly above the ground here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 7, 6, 27, 0],
+  "level": 51,
+  "weight": 13,
+  "cost": 10000
+ },
+ {
+  "vnum": 4223,
+  "name": "silver chair",
+  "short_descr": "a beautiful silver chair embossed with stars",
+  "description": "A beautiful silver chair embossed with stars sits here.",
+  "material": "silver",
+  "item_type": "furniture",
+  "value": [1, 10000, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4224,
+  "name": "statue dark thief",
+  "short_descr": "a statue of an elven thief",
+  "description": "A statue of a slender, hooded elf stands here.",
+  "material": "stone",
+  "item_type": "furniture",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4225,
+  "name": "statue elf warrior",
+  "short_descr": "a statue of an elven warrior",
+  "description": "A statue of an elven warrior in full armor stands here.",
+  "material": "stone",
+  "item_type": "furniture",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4226,
+  "name": "statue shaman elf",
+  "short_descr": "a statue of an elven shaman",
+  "description": "A statue of an elf in religious garb stands with hands raised.",
+  "material": "stone",
+  "item_type": "furniture",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4227,
+  "name": "statue mage elf",
+  "short_descr": "a statue of an elven mage",
+  "description": "A statue of an elf in long flowing robes stands here.",
+  "material": "stone",
+  "item_type": "furniture",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4228,
+  "name": "statue elf ranger",
+  "short_descr": "a statue of an elven ranger",
+  "description": "A statue of an elf wearing a quiver across his back stands here.",
+  "material": "stone",
+  "item_type": "furniture",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4229,
+  "name": "statue elf monk",
+  "short_descr": "a statue of an elven monk",
+  "description": "A statue of an elf with a scroll in one hand stands here.",
+  "material": "stone",
+  "item_type": "furniture",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4230,
+  "name": "hammer blacksmith",
+  "short_descr": "a sturdy forge hammer",
+  "description": "A sturdy hammer lies here on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 9, 8, 0],
+  "level": 30,
+  "weight": 24,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 9,
+    "modifier": 3,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 4231,
+  "name": "hole star stars",
+  "short_descr": "the star",
+  "description": "",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["vis_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [100, 0, 0, 1000, 3],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4232,
+  "name": "cloak deep green",
+  "short_descr": "a deep green cloak",
+  "description": "A deep green pile of cloth lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 35],
+  "level": 0,
+  "weight": 7,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 4233,
+  "name": "mouth",
+  "short_descr": "the mouth of the lion",
+  "description": "",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["vis_death"],
+  "wear_flags": ["hold"],
+  "value": [1000, 0, 0, 1000, 2],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4234,
+  "name": "wand lion ",
+  "short_descr": "a lion-headed wand",
+  "description": "A small wand with the head of a lion lies here.",
+  "material": "wood",
+  "item_type": "wand",
+  "extra_flags": ["hum", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, 5, 5, "", 0],
+  "level": 40,
+  "weight": 6,
+  "cost": 5000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 4235,
+  "name": "leggings crystalline pair",
+  "short_descr": "a pair of crystalline leggings",
+  "description": "A pair of leggings sparkle on the ground here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["hum", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "legs"],
+  "value": [0, 0, 0, 0, 45],
+  "level": 0,
+  "weight": 17,
+  "cost": 13000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 4236,
+  "name": "sword pitted iron rapier",
+  "short_descr": "a pitted rapier named 'Ui Dham'",
+  "description": "A pitted iron rapier lies on the ground here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 7, 31, 136],
+  "level": 45,
+  "weight": 16,
+  "cost": 4500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 4237,
+  "name": "beautiful green gemstone",
+  "short_descr": "a beautiful green gemstone",
+  "description": "A beautiful green stone sparkles on the ground here.",
+  "material": "gem",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 51],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4238,
+  "name": "beautiful blue gemstone",
+  "short_descr": "a beautiful blue gemstone",
+  "description": "A beautiful blue gemstone hums softly here.",
+  "material": "gem",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 51],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4239,
+  "name": "beautiful white gemstone",
+  "short_descr": "a beautiful white gemstone",
+  "description": "A beautiful white gemstone sparkles upon the ground here.",
+  "material": "gem",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 51],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4240,
+  "name": "jet black gemstone",
+  "short_descr": "a jet black gemstone",
+  "description": "A jet black gemstone sits upon the ground here.",
+  "material": "gem",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 51],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4241,
+  "name": "beautiful red gemstone",
+  "short_descr": "a beautiful red gemstone",
+  "description": "A beautiful red gemstone hums here softly.",
+  "material": "gem",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 51],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4242,
+  "name": "mirky glass orb",
+  "short_descr": "a mirky glass orb",
+  "description": "A strange murky orb of glass hums upon the ground here.",
+  "material": "glass",
+  "item_type": "staff",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, 5, 5, "word of recall", 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 20000
+ },
+ {
+  "vnum": 4243,
+  "name": "shelf scorched",
+  "short_descr": "the scorched shelf",
+  "description": "",
+  "material": "wood",
+  "item_type": "container",
+  "wear_flags": ["hold"],
+  "value": [10000, 0, 0, 10000, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4244,
+  "name": "potion seething red",
+  "short_descr": "a seething red potion",
+  "description": "A red potion sits here, seething violently.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take", "hold"],
+  "value": [51, "heal", "heal", "heal", "heal"],
+  "level": 51,
+  "weight": 7,
+  "cost": 10000
+ },
+ {
+  "vnum": 4245,
+  "name": "parchment",
+  "short_descr": "a shelf behind the parchment",
+  "description": "",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["magic"],
+  "wear_flags": ["hold"],
+  "value": [10000, 0, 0, 10000, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4246,
+  "name": "wand smooth mithril",
+  "short_descr": "a smooth mithril wand",
+  "description": "A beautiful wand of mithril shimmers upon the ground here.",
+  "material": "mithril",
+  "item_type": "wand",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, 3, 3, "earthmaw", 0],
+  "level": 45,
+  "weight": 9,
+  "cost": 5780
+ },
+ {
+  "vnum": 4247,
+  "name": "clump dried herbs herb",
+  "short_descr": "a small clump of dried herbs",
+  "description": "A clump of dried herbs rests on the ground here.",
+  "material": "plant",
+  "item_type": "pill",
+  "wear_flags": ["take", "hold"],
+  "value": [51, "remove curse", "cure poison", "cure disease", "cure blindness"],
+  "level": 30,
+  "weight": 4,
+  "cost": 20000
+ },
+ {
+  "vnum": 4248,
+  "name": "stone floor",
+  "short_descr": "under a piece of the stone floor",
+  "description": "",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["magic"],
+  "wear_flags": ["hold"],
+  "value": [10000, 0, 0, 10000, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4250,
+  "name": "table oak long",
+  "short_descr": "the immense oak table",
+  "description": "An immense oak table with intricate carvings rests here peacefully.",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [10, 10000, 72, 0, 0],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4251,
+  "name": "virinahn portrait",
+  "short_descr": "the portrait of Virinahn",
+  "description": "",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4252,
+  "name": "small key ornate",
+  "short_descr": "a small ornate key",
+  "description": "A small ornate key lies here.",
+  "material": "mithril",
+  "item_type": "key",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key",
+    "description": "Looking closer at the key, you notice two concentric circles etched upon\nthe head.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4253,
+  "name": "small ornate key",
+  "short_descr": "a small ornate key",
+  "description": "A small ornate key rests here.",
+  "material": "mithril",
+  "item_type": "key",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key",
+    "description": "A single star has been etched into the head of the key.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4254,
+  "name": "small ornate key",
+  "short_descr": "a small ornate key",
+  "description": "A small ornate key lies here.",
+  "material": "mithril",
+  "item_type": "key",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key",
+    "description": "A crown has been etched into the head of this key.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4255,
+  "name": "small ornate key",
+  "short_descr": "a small ornate key",
+  "description": "A small ornate key lies on the ground here.",
+  "material": "mithril",
+  "item_type": "key",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key",
+    "description": "A gold coin has been etched into the head of the key.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4256,
+  "name": "key small ornate",
+  "short_descr": "a small ornate key",
+  "description": "A small ornate key rests here.",
+  "material": "mithril",
+  "item_type": "key",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key",
+    "description": "An open hand has been etched into the head of the key.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4257,
+  "name": "key small ornate",
+  "short_descr": "a small ornate key",
+  "description": "A small ornate key lies here.",
+  "material": "mithril",
+  "item_type": "key",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key",
+    "description": "A three pronged root has been etched into the head of the key.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 4258,
+  "name": "ancient tarnished mirror",
+  "short_descr": "an ancient tarnished mirror",
+  "description": "A curious mirror lies here, humming softly.",
+  "material": "glass",
+  "item_type": "treasure",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 4259,
+  "name": "chest intricate carved",
+  "short_descr": "an intricately carved chest",
+  "description": "An intricately carved chest rests here peacefully.",
+  "material": "wood",
+  "item_type": "container",
+  "wear_flags": ["hold"],
+  "value": [10000, 1, 0, 10000, 100],
+  "level": 51,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4260,
+  "name": "gold pile treasure golden",
+  "short_descr": "a pile of golden treasure",
+  "description": "A shimmering pile of golden treasure is piled on the ground here.",
+  "material": "gold",
+  "item_type": "money",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take"],
+  "value": [200, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 4261,
+  "name": "skeleton ",
+  "short_descr": "a pile of bleach-white bones",
+  "description": "A pile of bleach-white bones is all that remains of an ancient elven \ntraveller.",
+  "material": "bone",
+  "item_type": "container",
+  "wear_flags": ["take"],
+  "value": [10000, 0, 0, 10000, 100],
+  "level": 1,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 4262,
+  "name": "sceptre ancient stars",
+  "short_descr": "the Ancient Sceptre of the Stars",
+  "description": "A beautiful golden sceptre glimmers upon the ground here.",
+  "material": "gold",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "bless", "anti_evil", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 8, 40, 0],
+  "level": 51,
+  "weight": 20,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 63,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sceptre",
+    "description": "You see a beautiful golden sceptre with with intricate carvings running\nit's length. A spectacular crystal in the rough shape of a star is \nfastened\nto the top, reflecting the light beautifully.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4263,
+  "name": "large feather",
+  "short_descr": "a large feather",
+  "description": "A beautiful feather floats in the breeze here.",
+  "material": "flesh",
+  "item_type": "treasure",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 51],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4264,
+  "name": "throne magnificent mithril",
+  "short_descr": "a magnificent mithril throne",
+  "description": "A magnificent throne of polished mithril rests proudly next to the southern wall.",
+  "material": "mithril",
+  "item_type": "furniture",
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4265,
+  "name": "forest green robe simple",
+  "short_descr": "a simple forest green robe",
+  "description": "A simple robe lies on the ground here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 30,
+  "cost": 0
+ },
+ {
+  "vnum": 4266,
+  "name": "vine living",
+  "short_descr": "a living vine",
+  "description": "A living vine lies here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "wear_flags": ["take", "waist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 12,
+  "cost": 0
+ },
+ {
+  "vnum": 4267,
+  "name": "mouth crevice",
+  "short_descr": "the mouth of the lion",
+  "description": "",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["magic"],
+  "value": [10000, 0, 0, 10000, 100],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 4268,
+  "name": "crystal crown chiliad",
+  "short_descr": "a crystal crown encrusted with diamonds",
+  "description": "A dazzling crown of crystal rests on the ground here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 51],
+  "level": 0,
+  "weight": 16,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   }
+  ]
+ }
+]

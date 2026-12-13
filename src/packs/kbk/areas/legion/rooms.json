@@ -1,0 +1,4857 @@
+[
+ {
+  "vnum": 29500,
+  "name": "Inside the blasted gates",
+  "description": "You are in the ruins of what was once either a small town or large\nfortress. Around you thick black smoke rises up from burnt buildings and\nbodies lie scattered beneath the rocks. The street way you are on\ncontinues north through the ruins, or you can go south back towards the\nmuddy grounds of the swamp island.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29501,
+    "key": 0
+   },
+   "south": {
+    "to": 29871,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29501,
+  "name": "On a burnt and blasted street",
+  "description": "This street of the Legion fortress is covered in rubble from the recent\nattack by magic and physical might. The Arkham army has dealt a serious\nblow to the powers of Legion here, but something is not quite right. Far\nnorth at the end of the rubbled streets you can make out a large black\ntower that somehow seems almost unaffected by the battle that has reduced\nthe rest of the region to ruins.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29502,
+    "key": 0
+   },
+   "south": {
+    "to": 29500,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29502,
+  "name": "On a devestated street",
+  "description": "The street here is totally destroyed. Buildings on either side have been\nreduced to mere rubble and the ground itself appears to have cracked open\nby some kind of tremendous force. Arkham's forces could not have created\nsuch destruction and you now notice that most of the bodies in the rubble\nwear the armor of Arkham guards. The street continues north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29505,
+    "key": 0
+   },
+   "south": {
+    "to": 29501,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29505,
+  "name": "On a ruined street",
+  "description": "The street is blocked by rubble and debri from the previous battles. The\nside streets leading from this one are all collapsed and filled with\nimpassable ruins. It is almost impossible to believe that Arkham's forces\ncould have caused such destruction, and even stranger is the fact that\nalmost all the corpses are of Arkham forces. To the north a large black\ntower stands tall above the ruins, unmarked by the battles and ominously\nquiet.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29700,
+    "key": 0
+   },
+   "south": {
+    "to": 29502,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29520,
+  "name": "A dark cavern with a pentegram etched into the floor",
+  "description": "You are in a small cave somewhere under the ground of Arkham's swamps.\nFrom somewhere nearby a chill wind blows around you. The only visible exit\nis to the south where the cave leads out into a narrow passage.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29524,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29521,
+  "name": "A dark cavern with a pentegram etched into the floor",
+  "description": "You are in a small cave somewhere under the ground of Arkham's swamps.\nFrom somewhere nearby a chill wind blows around you. The only visible exit\nis to the south where the cave leads out into a narrow passage.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29526,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29522,
+  "name": "A dark cavern with a pentegram etched into the floor",
+  "description": "You are in a small cave somewhere under the ground of Arkham's swamps.\nFrom somewhere nearby a chill wind blows around you. The only visible exit\nis to the north where the cave leads out into a narrow passage.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29524,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29523,
+  "name": "A dark cavern with a pentegram etched into the floor",
+  "description": "You are in a small cave somewhere under the ground of Arkham's swamps. On\nthe floor is a large pentegram that has been etched deep into the rock.\nFrom somewhere nearby a chill wind blows around you. The only visible exit\nis to the north where the cave leads out into a narrow passage.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29526,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29524,
+  "name": "In a narrow damp passage",
+  "description": "You are in a roughly hewn passage somewhere deep beneath the Arkham\nswamps. The air here is stagnant and void of life. You can feel a chill\nwind blowing softly from somewhere to the east, while north and south of\nhere you can see the passage ending at identical caves.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29520,
+    "key": 0
+   },
+   "east": {
+    "to": 29525,
+    "key": 0
+   },
+   "south": {
+    "to": 29522,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29525,
+  "name": "At a junction in the damp passage",
+  "description": "The damp passageway comes to a t-junction here. To the north all appears\nblack and a cold, chilling wind blows down it. To the east and west the\npassage continues and looks identical in both directions.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29527,
+    "key": 0
+   },
+   "east": {
+    "to": 29526,
+    "key": 0
+   },
+   "west": {
+    "to": 29524,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29526,
+  "name": "In a narrow damp passage",
+  "description": "You are in a roughly hewn passage somewhere deep beneath the Arkham\nswamps. The air here is stagnant and void of life. You can feel a chill\nwind blowing softly from somewhere to the west, while north and south of\nhere you can see the passage ending at identical caves.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29521,
+    "key": 0
+   },
+   "south": {
+    "to": 29523,
+    "key": 0
+   },
+   "west": {
+    "to": 29525,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29527,
+  "name": "In a dark damp tunnel sloping down",
+  "description": "The tunnel slopes down sharply here into a black cavern from which thick\nwisps of mist can be seen swirling around in. To the south the tunnel\nheads into a t-junction.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29525,
+    "key": 0
+   },
+   "down": {
+    "to": 29529,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29528,
+  "name": "In a mist filled cavern",
+  "description": "This cavern is filled with a mist that lies heavily upon the cold rock\nfloor. All around you a chilling cold breeze circulates and brushes the\nmist like a huge cobweb, revealing dark shapes within it. The cavern\ncontinues north, east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29531,
+    "key": 0
+   },
+   "east": {
+    "to": 29529,
+    "key": 0
+   },
+   "west": {
+    "to": 29530,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29529,
+  "name": "Under a mist filled hole",
+  "description": "You are standing in a deep, thick mist that swirls around you in a cold\nand chilling embrace. As it moves you see dark shapes of what look like\nlifeless zombie-like figures. The hole goes up from here or you can walk\nnorth, east and west into the misty cavern.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29532,
+    "key": 0
+   },
+   "east": {
+    "to": 29530,
+    "key": 0
+   },
+   "west": {
+    "to": 29528,
+    "key": 0
+   },
+   "up": {
+    "to": 29527,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29530,
+  "name": "In a mist filled cavern",
+  "description": "This cavern is filled with a mist that lies heavily upon the cold rock\nfloor. All around you a chilling cold breeze circulates and brushes the\nmist like a huge cobweb, revealing dark shapes within it. The cavern\ncontinues north, east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29533,
+    "key": 0
+   },
+   "east": {
+    "to": 29528,
+    "key": 0
+   },
+   "west": {
+    "to": 29529,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29531,
+  "name": "In a mist filled cavern",
+  "description": "This cavern is filled with a mist that lies heavily upon the cold rock\nfloor. All around you a chilling cold breeze circulates and brushes the\nmist like a huge cobweb, revealing dark shapes within it. The cavern\ncontinues all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29534,
+    "key": 0
+   },
+   "east": {
+    "to": 29532,
+    "key": 0
+   },
+   "south": {
+    "to": 29528,
+    "key": 0
+   },
+   "west": {
+    "to": 29533,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29532,
+  "name": "In a mist filled cavern",
+  "description": "This cavern is filled with a mist that lies heavily upon the cold rock\nfloor. All around you a chilling cold breeze circulates and brushes the\nmist like a huge cobweb, revealing dark shapes within it. The cavern\ncontinues all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29535,
+    "key": 0
+   },
+   "east": {
+    "to": 29533,
+    "key": 0
+   },
+   "south": {
+    "to": 29529,
+    "key": 0
+   },
+   "west": {
+    "to": 29531,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29533,
+  "name": "In a mist filled cavern",
+  "description": "This cavern is filled with a mist that lies heavily upon the cold rock\nfloor. All around you a chilling cold breeze circulates and brushes the\nmist like a huge cobweb, revealing dark shapes within it. The cavern\ncontinues all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29536,
+    "key": 0
+   },
+   "east": {
+    "to": 29531,
+    "key": 0
+   },
+   "south": {
+    "to": 29530,
+    "key": 0
+   },
+   "west": {
+    "to": 29532,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29534,
+  "name": "In a mist filled cavern",
+  "description": "This cavern is filled with a mist that lies heavily upon the cold rock\nfloor. All around you a chilling cold breeze circulates and brushes the\nmist like a huge cobweb, revealing dark shapes within it. The cavern\ncontinues all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29537,
+    "key": 0
+   },
+   "east": {
+    "to": 29535,
+    "key": 0
+   },
+   "south": {
+    "to": 29531,
+    "key": 0
+   },
+   "west": {
+    "to": 29536,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29535,
+  "name": "Above a gaping hole in the ground",
+  "description": "Here near the middle of the cavern is a huge hole going down into the\nground. The cold wind that blows through this underground part of Arkham's\nLegion is coming out of this hole in strong gusts. Thick wisps of the\nchilling mist rise out of the hole with the wind and circulate into the\nrest of the cave.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29538,
+    "key": 0
+   },
+   "east": {
+    "to": 29536,
+    "key": 0
+   },
+   "south": {
+    "to": 29532,
+    "key": 0
+   },
+   "west": {
+    "to": 29534,
+    "key": 0
+   },
+   "down": {
+    "to": 29542,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29536,
+  "name": "In a mist filled cavern",
+  "description": "This cavern is filled with a mist that lies heavily upon the cold rock\nfloor. All around you a chilling cold breeze circulates and brushes the\nmist like a huge cobweb, revealing dark shapes within it. The cavern\ncontinues all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29539,
+    "key": 0
+   },
+   "east": {
+    "to": 29534,
+    "key": 0
+   },
+   "south": {
+    "to": 29533,
+    "key": 0
+   },
+   "west": {
+    "to": 29535,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29537,
+  "name": "In a mist filled cavern",
+  "description": "This cavern is filled with a mist that lies heavily upon the cold rock\nfloor. All around you a chilling cold breeze circulates and brushes the\nmist like a huge cobweb, revealing dark shapes within it. The cavern\ncontinues east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29538,
+    "key": 0
+   },
+   "south": {
+    "to": 29534,
+    "key": 0
+   },
+   "west": {
+    "to": 29539,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29538,
+  "name": "In a mist filled cavern",
+  "description": "This cavern is filled with a mist that lies heavily upon the cold rock\nfloor. All around you a chilling cold breeze circulates and brushes the\nmist like a huge cobweb, revealing dark shapes within it. The cavern\ncontinues east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29539,
+    "key": 0
+   },
+   "south": {
+    "to": 29535,
+    "key": 0
+   },
+   "west": {
+    "to": 29537,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29539,
+  "name": "In a mist filled cavern",
+  "description": "This cavern is filled with a mist that lies heavily upon the cold rock\nfloor. All around you a chilling cold breeze circulates and brushes the\nmist like a huge cobweb, revealing dark shapes within it. The cavern\ncontinues east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29537,
+    "key": 0
+   },
+   "south": {
+    "to": 29536,
+    "key": 0
+   },
+   "west": {
+    "to": 29538,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29542,
+  "name": "In a mist filled hole",
+  "description": "You are in a deep hole filled with a cold mist and chilling wind. Above\nyou the thick vapours rise out of the hole and into a dark cavern, while\nto the south you can make out the hole leading to a small ledge.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29543,
+    "key": 0
+   },
+   "up": {
+    "to": 29535,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29543,
+  "name": "On a ledge overlooking a deep inverted cross",
+  "description": "You stand on a ledge filled with a cold, almost evil, mist. Cold air\nblows up past you from down below where you can see the rock has been cut\nout to form the shape of a deep inverted cross. You can go back north on\nthe ledge or climb down into the rocky hole that makes up the inverted\ncross.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29542,
+    "key": 0
+   },
+   "down": {
+    "to": 29544,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29544,
+  "name": "In a deeply cut inverted cross",
+  "description": "You stand at the base of what looks like an inverted cross dug deep into\nthe rocks. A thick mist rises up all around you and obscures your view.\nYou can climb up out of the pit or go south along the length of the\n'cross'.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29545,
+    "key": 0
+   },
+   "up": {
+    "to": 29543,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29545,
+  "name": "In a deeply cut inverted cross",
+  "description": "You are in what seems to be an inverted cross cut into the very rocks. A\ncold thick mist swirls all around you and something cold and evil can be\nfelt all around. You can go north or south along the trench that makes up\nthe 'cross'.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29544,
+    "key": 0
+   },
+   "south": {
+    "to": 29546,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29546,
+  "name": "At the hilt of a deeply cut inverted cross",
+  "description": "The rocky trench branches of in all directions here. From the south a\ncold blast of chilling air can be felt, while east and west thick mist\nbillows out.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29545,
+    "key": 0
+   },
+   "east": {
+    "to": 29548,
+    "key": 0
+   },
+   "south": {
+    "to": 29549,
+    "key": 0
+   },
+   "west": {
+    "to": 29547,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29547,
+  "name": "In the left arm of the deep cut inverted cross",
+  "description": "You are in a dead-end of the trench. Thick cold mist is rising up all\naround you from a small hole in the ground, but there is no possible way\nyou could fit into the tiny opening. The only way out is back east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29546,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "small hole",
+    "description": "The hole is less than a few centimetres wide and, when you look into it, you\ncan see nothing through the thick mist coming out of it. You do, however, hear\nwhat sounds like faint demonic laughter echoing from deep, deep within...\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29548,
+  "name": "In the right arm of the deep cut inverted cross",
+  "description": "You are in a dead-end of the trench. Thick cold mist is rising up all\naround you from a small hole in the ground, but there is no possible way\nyou could fit into the tiny opening. The only way out is back west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29546,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "small hole",
+    "description": "The hole is less than a few centimetres wide and, when you look into it, you\ncan see nothing through the thick mist coming out of it. You do, however, hear\nwhat sounds like faint demonic laughter echoing from deep, deep within...\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29549,
+  "name": "At the head of a deeply cut inverted cross",
+  "description": "You are at a dead-end in the inverted cross shaped trench. A freezing\nwind is coming from a small hole in the ground but there is no way you\ncould ever fit into it. The only visible exit is back north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29546,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "small hole",
+    "description": "The hole is less than a few centimetres wide and, when you look into it, you\ncan see nothing through the thick mist coming out of it. You do, however, hear\nwhat sounds like faint demonic laughter echoing from deep, deep within...\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29550,
+  "name": "In a windy stairwell",
+  "description": "You are on a winding stairwell going up and down through the tower. A\nstrong gust of wind blows all around you as air rushes down the tower\ncorridor that lead east and west from here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29551,
+    "key": 0
+   },
+   "west": {
+    "to": 29554,
+    "key": 0
+   },
+   "up": {
+    "to": 29570,
+    "key": 0
+   },
+   "down": {
+    "to": 29766,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29551,
+  "name": "In a wind scoured corridor",
+  "description": "You are in a corridor leading east and west through the upper level of\nthis tower. A burning acidic wind blows past you from the east. The\ncorridor walls are etched with burn marks and show signs of corrosion.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29552,
+    "key": 0
+   },
+   "west": {
+    "to": 29550,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29552,
+  "name": "In a wind scoured corridor",
+  "description": "You are in a corridor leading east and west through the upper level of\nthis tower. A burning acidic wind blows past you from the east. The\ncorridor walls are etched with burn marks and show signs of corrosion. To\nthe east you can see a set of stairs leading up to where the wind is\nblowing in from.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29553,
+    "key": 0
+   },
+   "west": {
+    "to": 29551,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29553,
+  "name": "Under a large set of stairs",
+  "description": "You are under some stairs heading up to an open platform on the eastern\nside of the Legion tower. A strong gust of biting, acidic wind rips down\nfrom above and rushes past you through the corridor. You can go up onto\nthe platform or back west down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29552,
+    "key": 0
+   },
+   "up": {
+    "to": 29558,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29554,
+  "name": "In a warm wind scoured corridor",
+  "description": "The corridor here in the tower's higher levels is very warm. A strong\nsmell of smoke and burnt flesh blows past you from the west on a warm gust\nof air. To the east you can see a large winding stairwell.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29550,
+    "key": 0
+   },
+   "west": {
+    "to": 29555,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29555,
+  "name": "In a hot scoured corridor",
+  "description": "You are in a corridor leading east and west through the upper level of\nthis tower. A hot, smokey wind blows past you from the west. The walls of\nthe corridor are burnt and covered in soot. To the west you can see a set\nof stairs leading up to where the wind is blowing in from.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29554,
+    "key": 0
+   },
+   "west": {
+    "to": 29556,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29556,
+  "name": "Beneath a stairwell",
+  "description": "You are under some stairs heading up to an open platform on the western\nside of the Legion tower. A strong gust of hot, smoke laden wind rips down\nfrom above and rushes past you through the corridor. You can go up onto\nthe platform or back west down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29555,
+    "key": 0
+   },
+   "up": {
+    "to": 29557,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29557,
+  "name": "On a blackened rocky platform",
+  "description": "You stand upon a huge open platform covered in black soot. A strong wind\nfrom Arkham's swamps blows all around you and, this high up, it would be\ndeadly to fall off the edge. A pair of massive depressions have been dug\ninto the edge of the platform where a creature could mire it's claws for\nbalance. The only exit is back down the stairs.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "down": {
+    "to": 29556,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29558,
+  "name": "On a windy rock platform",
+  "description": "You are on a huge open platform carved from rock. Small pools of black\nacid sizzle softly on the ground and etch deep markings into the floor. A\nstrong gust of cold air pushes you around as the wind high over the Arkham\nswamps rushes by. The only exit is back down the stairs.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "down": {
+    "to": 29553,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29570,
+  "name": "In a dark stairwell",
+  "description": "You are at the top of some dark winding stairs. Below you the the stairs\ngo down into unpenetrable darkness, while to the south you can just make\nout the black walls of another corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29571,
+    "key": 0
+   },
+   "down": {
+    "to": 29550,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29571,
+  "name": "In a dark corridor",
+  "description": "The walls around you are narrow and threateningly narrow. A soft sound of\nmaniacal laughter echoes around you, only to fade into the cold air.\nThere is a door to the south, or you can follow the corridor east and\nwest. To the north lies a dark stairwell leading down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29570,
+    "key": 0
+   },
+   "east": {
+    "to": 29572,
+    "key": 0
+   },
+   "south": {
+    "to": 29579,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 29578,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29572,
+  "name": "In a dark corridor",
+  "description": "You are in a dark narrow corridor where the sounds of faint, cackling\nlaughter can be heard. There is a door in the eastern wall, and the\ncorridor continues north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29573,
+    "key": 0
+   },
+   "east": {
+    "to": 29580,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 29571,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29573,
+  "name": "In a dark corridor",
+  "description": "You are in a dark narrow corridor where the sounds of faint, cackling\nlaughter can be heard. There is a door in the eastern wall, and the\ncorridor continues north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29574,
+    "key": 0
+   },
+   "east": {
+    "to": 29581,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 29572,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29574,
+  "name": "In a dark corridor",
+  "description": "You are in a dark narrow corridor where the sounds of faint, cackling\nlaughter can be heard. There is a door in the eastern wall, and the\ncorridor continues south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29582,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 29573,
+    "key": 0
+   },
+   "west": {
+    "to": 29575,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29575,
+  "name": "Beneath a windy stairwell",
+  "description": "You are in a dark narrow corridor where the sounds of faint, cackling\nlaughter can be heard. The corridor continues east and west, and there is\na dark narrow stairwell going up onto a windy walkway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29574,
+    "key": 0
+   },
+   "west": {
+    "to": 29576,
+    "key": 0
+   },
+   "up": {
+    "to": 29770,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29576,
+  "name": "In a dark corridor",
+  "description": "You are in a dark narrow corridor where the sounds of faint, cackling\nlaughter can be heard. There is a door in the western wall, and the\ncorridor continues east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29575,
+    "key": 0
+   },
+   "south": {
+    "to": 29577,
+    "key": 0
+   },
+   "west": {
+    "to": 29583,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29577,
+  "name": "In a dark corridor",
+  "description": "You are in a dark narrow corridor where the sounds of faint, cackling\nlaughter can be heard. There is a door in the western wall, and the\ncorridor continues north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29576,
+    "key": 0
+   },
+   "south": {
+    "to": 29578,
+    "key": 0
+   },
+   "west": {
+    "to": 29584,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29578,
+  "name": "In a dark corridor",
+  "description": "You are in a dark narrow corridor where the sounds of faint, cackling\nlaughter can be heard. There is a door in the western wall, and the\ncorridor continues north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29577,
+    "key": 0
+   },
+   "east": {
+    "to": 29571,
+    "key": 0
+   },
+   "west": {
+    "to": 29585,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29579,
+  "name": "The prison keeper's Room",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29571,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29580,
+  "name": "In a small darkened cell",
+  "description": "This prison cell is small and immersed in darkness. A faint evil laughter\nechoes from the very walls themselves as if placed there by powerful\nmagic to drive the prisoners insane. The only exit is a door in the west\nwall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29572,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29581,
+  "name": "In a small darkened cell",
+  "description": "This prison cell is small and immersed in darkness. A faint evil laughter\nechoes from the very walls themselves as if placed there by powerful\nmagic to drive the prisoners insane. The only exit is a door in the west\nwall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29573,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29582,
+  "name": "In a small darkened cell",
+  "description": "This prison cell is small and immersed in darkness. A faint evil laughter\nechoes from the very walls themselves as if placed there by powerful\nmagic to drive the prisoners insane. The only exit is a door in the west\nwall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29574,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29583,
+  "name": "In a small darkened cell",
+  "description": "This prison cell is small and immersed in darkness. A faint evil laughter\nechoes from the very walls themselves as if placed there by powerful\nmagic to drive the prisoners insane. The only exit is a door in the east\nwall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29576,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29584,
+  "name": "In a small darkened cell",
+  "description": "This prison cell is small and immersed in darkness. A faint evil laughter\nechoes from the very walls themselves as if placed there by powerful magic\nto drive the prisoners insane. The only exit is a door in the east wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29577,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29585,
+  "name": "In a small darkened cell",
+  "description": "This prison cell is small and immersed in darkness. A faint evil laughter\nechoes from the very walls themselves as if placed there by powerful\nmagic to drive the prisoners insane. The only exit is a door in the east\nwall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29578,
+    "keyword": "door",
+    "key": 29792,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29599,
+  "name": "Death",
+  "description": "This room is DEATH!\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "gods_only", "cabal", "no_gate", "no_summon"]
+ },
+ {
+  "vnum": 29700,
+  "name": "Entrance to a darkened tower",
+  "description": "You are in a dark and foreboding tower. The corridor heads north into it\nor south out into the ruins. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29701,
+    "key": 0
+   },
+   "south": {
+    "to": 29505,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29701,
+  "name": "Within the darkened tower",
+  "description": "You are in the entrance hall to the large tower that rises out of the Arkham\nswamps. From outside the noxious smell of deadly marsh vapours wafts in on\na chilling breeze. Somewhere nearby you hear the cries of infernal suffering.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29702,
+    "key": 0
+   },
+   "south": {
+    "to": 29700,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29702,
+  "name": "Within the darkened tower",
+  "description": "You are in the entrance hall to the large tower that rises out of the Arkham\nswamps. From outside the noxious smell of deadly marsh vapours wafts in on\na chilling breeze. Somewhere nearby you hear the cries of infernal suffering.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29703,
+    "key": 0
+   },
+   "south": {
+    "to": 29701,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29703,
+  "name": "The foyer of the darkened tower",
+  "description": "You are at the entrance foyer to the ominously dark tower. To the north you\ncan make out a stairwell leading up, and east and west the corridor leads\ntowards some doorways. South of here you can smell the noxious swamp vapours\nthat blow in on the cold arkham air.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29710,
+    "key": 0
+   },
+   "east": {
+    "to": 29705,
+    "key": 0
+   },
+   "south": {
+    "to": 29702,
+    "key": 0
+   },
+   "west": {
+    "to": 29704,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29704,
+  "name": "Before some rune covered doors",
+  "description": "Here in the corridor's end are a pair of huge black doors covered in arcane\nrunes of warding and protection. The corridor heads back east and the two\ndoors lie set into the north and south walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29706,
+    "keyword": "huge black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 29703,
+    "key": 0
+   },
+   "south": {
+    "to": 29708,
+    "keyword": "huge black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29705,
+  "name": "Before some rune covered doors",
+  "description": "Here in the corridor's end are a pair of huge black doors covered in arcane\nrunes of warding and protection. The corridor heads back west and the two\ndoors lie set into the north and south walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29707,
+    "keyword": "huge black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 29709,
+    "keyword": "huge black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 29703,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29706,
+  "name": "A room inscribed with a huge pentegram",
+  "description": "You are within a black marble room with nothing but a massive pentegram etched\npermenantly into the floor. There is a huge black door in the south wall that\nleads back out.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29704,
+    "keyword": "huge black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29707,
+  "name": "A room inscribed with a huge pentegram",
+  "description": "You are within a black marble room with nothing but a massive pentegram etched\npermenantly into the floor. There is a huge black door in the south wall that\nleads back out.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29705,
+    "keyword": "huge black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29708,
+  "name": "A room inscribed with a huge pentegram",
+  "description": "You are within a black marble room with nothing but a massive pentegram etched\npermenantly into the floor. There is a huge black door in the north wall that\nleads back out.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29704,
+    "keyword": "huge black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29709,
+  "name": "A room inscribed with a huge pentegram",
+  "description": "You are within a black marble room with nothing but a massive pentegram etched\npermenantly into the floor. There is a huge black door in the north wall that\nleads back out.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29705,
+    "keyword": "huge black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29710,
+  "name": "Below a winding black stairwell",
+  "description": "You stand beneath a spiraling stairwell leading up into darkness where the\nsounds of infernal pain and suffering can be heard. To the south is the foyer\nof the tower, from which the swamp vapours of Arkham's marshlands can be\nsmelled.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29703,
+    "key": 0
+   },
+   "up": {
+    "to": 29711,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29711,
+  "name": "At the top of a winding black stairwell",
+  "description": "You are at the top of a spiraling stairwell leading up from the ground floor\nof the down. Around you the walls are pitch-black and there is no light of\nany kind. The wails of suffering creatures echo around you in a maddening\ncrescendo. The corridor heads south towards some doors, or you can go back\ndown the stairs.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29712,
+    "key": 0
+   },
+   "down": {
+    "to": 29710,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29712,
+  "name": "In a pitch-black corridor",
+  "description": "The corridor here is totally dark with no light provided at all. It is almost\nas if those who live here no longer require the normal means to see things.\nIn the east and west walls are large grey doors marked with symbols of dark\nmagic. The corridor itself continues north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29711,
+    "key": 0
+   },
+   "east": {
+    "to": 29716,
+    "keyword": "grey door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 29713,
+    "key": 0
+   },
+   "west": {
+    "to": 29721,
+    "keyword": "grey door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29713,
+  "name": "In a pitch-black corridor",
+  "description": "The corridor here is totally dark with no light provided at all. It is almost\nas if those who live here no longer require the normal means to see things.\nThe corridor leads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29712,
+    "key": 0
+   },
+   "south": {
+    "to": 29714,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29714,
+  "name": "In a pitch-black corridor",
+  "description": "The corridor here is totally dark with no light provided at all. It is almost\nas if those who live here no longer require the normal means to see things.\nIn the east wall if a door inscribed with an eclipsed moon, and in the west\nwall is a door painted with a blood-soaked pentegram. The corridor itself\ncontinues north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29713,
+    "key": 0
+   },
+   "east": {
+    "to": 29728,
+    "keyword": "grey door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 29715,
+    "key": 0
+   },
+   "west": {
+    "to": 29725,
+    "keyword": "grey door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29715,
+  "name": "Before a huge ebony grate",
+  "description": "You are at the end of the corridor where a large grate of ebony steel blocks\nthe way. Beyond the grate you can see a spiraling stairwell leading up into\ndarkness. The corridor you are in heads back north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29714,
+    "key": 0
+   },
+   "south": {
+    "to": 29732,
+    "keyword": "ebony grate",
+    "key": 29700,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29716,
+  "name": "The apprentice necromancer room",
+  "description": "This room reeks of blood and decayed flesh. The hacked body parts of countless\nvictims lie scattered about the room, discarded by whoever was using them. A\ncouple of long tables with restraints lie in the corners of the room, both\ndrenched in fresh blood and guts. The room leads off east and south, or you\ncan leave it through the west door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29717,
+    "key": 0
+   },
+   "south": {
+    "to": 29718,
+    "key": 0
+   },
+   "west": {
+    "to": 29712,
+    "keyword": "grey door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29717,
+  "name": "The apprentice necromancer room",
+  "description": "This room reeks of blood and decayed flesh. The hacked body parts of countless\nvictims lie scattered about the room, discarded by whoever was using them. A\ncouple of long tables with restraints lie in the corners of the room, both\ndrenched in fresh blood and guts. The room continues to the south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29719,
+    "key": 0
+   },
+   "west": {
+    "to": 29716,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29718,
+  "name": "The apprentice necromancer room",
+  "description": "This room reeks of blood and decayed flesh. The hacked body parts of countless\nvictims lie scattered about the room, discarded by whoever was using them. A\ncouple of long tables with restraints lie in the corners of the room, both\ndrenched in fresh blood and guts. The room continues to the north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29716,
+    "key": 0
+   },
+   "east": {
+    "to": 29719,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29719,
+  "name": "A bloody corner of the apprentice necromancer room",
+  "description": "This room reeks of blood and decayed flesh. The hacked body parts of countless\nvictims lie scattered about the room, discarded by whoever was using them. A\ncouple of long tables with restraints lie in the corners of the room, both\ndrenched in fresh blood and guts. The room continues to the north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29717,
+    "key": 0
+   },
+   "west": {
+    "to": 29718,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29720,
+  "name": "In a room covered in symbols of warding",
+  "description": "You are within a large open room covered in burnt arcane runes protecting\nagainst creatures from the outer planes. On the walls, floors and ceiling are\nhundreds of runes of all sizes, ranging from tiny arrangements of dots to a\nmassive hexagram for summoning and slaying practice demons. The room heads\neast and south from here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29721,
+    "key": 0
+   },
+   "south": {
+    "to": 29722,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29721,
+  "name": "In a room covered in symbols of warding",
+  "description": "You are within a large open room covered in burnt arcane runes protecting\nagainst creatures from the outer planes. On the walls, floors and ceiling are\nhundreds of runes of all sizes, ranging from tiny arrangements of dots to a\nmassive hexagram for summoning and slaying practice demons. The room heads\nsouth and west from here, and there is a grey door in the eastern wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29712,
+    "keyword": "grey door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 29723,
+    "key": 0
+   },
+   "west": {
+    "to": 29720,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29722,
+  "name": "In a room covered in symbols of warding",
+  "description": "You are within a large open room covered in burnt arcane runes protecting\nagainst creatures from the outer planes. On the walls, floors and ceiling are\nhundreds of runes of all sizes, ranging from tiny arrangements of dots to a\nmassive hexagram for summoning and slaying practice demons. The room heads\nnorth and east from here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29720,
+    "key": 0
+   },
+   "east": {
+    "to": 29723,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29723,
+  "name": "In a room covered in symbols of warding",
+  "description": "You are within a large open room covered in burnt arcane runes protecting\nagainst creatures from the outer planes. On the walls, floors and ceiling are\nhundreds of runes of all sizes, ranging from tiny arrangements of dots to a\nmassive hexagram for summoning and slaying practice demons. The room heads\nnorth and west from here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29721,
+    "key": 0
+   },
+   "west": {
+    "to": 29722,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29724,
+  "name": "A pitch-black room",
+  "description": "It's pitch-black in here...you can't see a thing!\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29725,
+    "key": 0
+   },
+   "south": {
+    "to": 29726,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29725,
+  "name": "A pitch-black room",
+  "description": "It's pitch-black in here...you can't see a thing!\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29714,
+    "keyword": "grey door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 29727,
+    "key": 0
+   },
+   "west": {
+    "to": 29724,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29726,
+  "name": "A pitch-black room",
+  "description": "It's pitch-black in here...you can't see a thing!\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29724,
+    "key": 0
+   },
+   "east": {
+    "to": 29727,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29727,
+  "name": "A pitch-black room",
+  "description": "It's pitch-black in here...you can't see a thing!\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29725,
+    "key": 0
+   },
+   "west": {
+    "to": 29726,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29728,
+  "name": "In a torture room",
+  "description": "This room is basically just one huge torture chamber. Dozens of nasty devices\nfor inflicting pain and death are lined up around the room, and all show\nsigns of frequent use. Severed body parts of now unrecognisable creatures are\nhanging by bloody shreds amongst the devices, making it looks like this is\nsome kind of practice place for the evil beings who live here. To the west is\na large grey door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29729,
+    "key": 0
+   },
+   "south": {
+    "to": 29730,
+    "key": 0
+   },
+   "west": {
+    "to": 29714,
+    "keyword": "grey door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29729,
+  "name": "In a torture room",
+  "description": "This room is basically just one huge torture chamber. Dozens of nasty devices\nfor inflicting pain and death are lined up around the room, and all show\nsigns of frequent use. Severed body parts of now unrecognisable creatures are\nhanging by bloody shreds amongst the devices, making it looks like this is\nsome kind of practice place for the evil beings who live here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29731,
+    "key": 0
+   },
+   "west": {
+    "to": 29728,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29730,
+  "name": "In a torture room",
+  "description": "This room is basically just one huge torture chamber. Dozens of nasty devices\nfor inflicting pain and death are lined up around the room, and all show\nsigns of frequent use. Severed body parts of now unrecognisable creatures are\nhanging by bloody shreds amongst the devices, making it looks like this is\nsome kind of practice place for the evil beings who live here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29728,
+    "key": 0
+   },
+   "east": {
+    "to": 29731,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29731,
+  "name": "In a torture room",
+  "description": "This room is basically just one huge torture chamber. Dozens of nasty devices\nfor inflicting pain and death are lined up around the room, and all show\nsigns of frequent use. Severed body parts of now unrecognisable creatures are\nhanging by bloody shreds amongst the devices, making it looks like this is\nsome kind of practice place for the evil beings who live here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29729,
+    "key": 0
+   },
+   "west": {
+    "to": 29730,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29732,
+  "name": "At the base of a dark winding stairwell",
+  "description": "You are at the bottom of a spiraling stairwell leading upwards into the dark\nconfines of the tower. A huge ebony steel grate blocks the way north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29715,
+    "keyword": "ebony grate",
+    "key": 29700,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "up": {
+    "to": 29899,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29733,
+  "name": "In a blood-soaked guard room",
+  "description": "You have entered a large room soaked in blood and guts. Various body parts of\nvictims being dragged to the higher levels for ritual sacrifice have been\nsevered and left to rot here. Guard bunks line the walls of this room so the\nlegion grunts can lie amongst the gore and become accostomed to it. To the\neast is a large ebony grate blocking a stairwell leading downwards, while\nthe guard quarters head off north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29736,
+    "key": 0
+   },
+   "east": {
+    "to": 29899,
+    "keyword": "ebony grate",
+    "key": 29700,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 29734,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29734,
+  "name": "In a blood-soaked guard room",
+  "description": "You have entered a large room soaked in blood and guts. Various body parts of\nvictims being dragged to the higher levels for ritual sacrifice have been\nsevered and left to rot here. Guard bunks line the walls of this room so the\nlegion grunts can lie amongst the gore and become accostomed to it. The guard\nquarters head off north, east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29737,
+    "key": 0
+   },
+   "east": {
+    "to": 29733,
+    "key": 0
+   },
+   "west": {
+    "to": 29735,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29735,
+  "name": "In a blood-soaked guard room",
+  "description": "You have entered a large room soaked in blood and guts. Various body parts of\nvictims being dragged to the higher levels for ritual sacrifice have been\nsevered and left to rot here. Guard bunks line the walls of this room so the\nlegion grunts can lie amongst the gore and become accostomed to it. The guard\nquarters head off north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29738,
+    "key": 0
+   },
+   "east": {
+    "to": 29734,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29736,
+  "name": "In a blood-soaked guard room",
+  "description": "You have entered a large room soaked in blood and guts. Various body parts of\nvictims being dragged to the higher levels for ritual sacrifice have been\nsevered and left to rot here. Guard bunks line the walls of this room so the\nlegion grunts can lie amongst the gore and become accostomed to it. The guard\nquarters head off south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29733,
+    "key": 0
+   },
+   "west": {
+    "to": 29737,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29737,
+  "name": "In a blood-soaked guard room",
+  "description": "You have entered a large room soaked in blood and guts. Various body parts of\nvictims being dragged to the higher levels for ritual sacrifice have been\nsevered and left to rot here. Guard bunks line the walls of this room so the\nlegion grunts can lie amongst the gore and become accostomed to it. The guard\nquarters continue east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29736,
+    "key": 0
+   },
+   "south": {
+    "to": 29734,
+    "key": 0
+   },
+   "west": {
+    "to": 29738,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29738,
+  "name": "In a blood-soaked guard room",
+  "description": "You have entered a large room soaked in blood and guts. Various body parts of\nvictims being dragged to the higher levels for ritual sacrifice have been\nsevered and left to rot here. Guard bunks line the walls of this room so the\nlegion grunts can lie amongst the gore and become accostomed to it. The guard\nquarters head off south and east. There is a large black door with the symbol\nof an eclipsed moon in the north wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29739,
+    "keyword": "eclipsed moon door",
+    "key": 29701,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 29737,
+    "key": 0
+   },
+   "south": {
+    "to": 29735,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29739,
+  "name": "A room of blackest night",
+  "description": "This room is darkened to a blackness purer than the blackest of unholy nights.\nFrom somewhere nearby you can hear the sounds of someone's heavy, rasping\nbreath.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29742,
+    "key": 0
+   },
+   "east": {
+    "to": 29740,
+    "key": 0
+   },
+   "south": {
+    "to": 29738,
+    "keyword": "eclipsed moon door",
+    "key": 29701,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29740,
+  "name": "A room of blackest night",
+  "description": "This room is darkened to a blackness purer than the blackest of unholy nights.\nFrom somewhere nearby you can hear the sounds of someone's heavy, rasping\nbreath.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29743,
+    "key": 0
+   },
+   "east": {
+    "to": 29741,
+    "key": 0
+   },
+   "west": {
+    "to": 29739,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29741,
+  "name": "A room of blackest night",
+  "description": "This room is darkened to a blackness purer than the blackest of unholy nights.\nFrom somewhere nearby you can hear the sounds of someone's heavy, rasping\nbreath.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29744,
+    "key": 0
+   },
+   "west": {
+    "to": 29740,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29742,
+  "name": "A room of blackest night",
+  "description": "This room is darkened to a blackness purer than the blackest of unholy nights.\nFrom somewhere nearby you can hear the sounds of someone's heavy, rasping\nbreath.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29745,
+    "key": 0
+   },
+   "east": {
+    "to": 29743,
+    "key": 0
+   },
+   "south": {
+    "to": 29739,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29743,
+  "name": "A room of blackest night",
+  "description": "This room is darkened to a blackness purer than the blackest of unholy nights.\nFrom somewhere nearby you can hear the sounds of someone's heavy, rasping\nbreath.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29746,
+    "key": 0
+   },
+   "east": {
+    "to": 29744,
+    "key": 0
+   },
+   "south": {
+    "to": 29740,
+    "key": 0
+   },
+   "west": {
+    "to": 29742,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29744,
+  "name": "A room of blackest night",
+  "description": "This room is darkened to a blackness purer than the blackest of unholy nights.\nFrom somewhere nearby you can hear the sounds of someone's heavy, rasping\nbreath.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29747,
+    "key": 0
+   },
+   "south": {
+    "to": 29741,
+    "key": 0
+   },
+   "west": {
+    "to": 29743,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29745,
+  "name": "A room of blackest night",
+  "description": "This room is darkened to a blackness purer than the blackest of unholy nights.\nFrom somewhere nearby you can hear the sounds of someone's heavy, rasping\nbreath. To the north is a grey door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29748,
+    "keyword": "grey door",
+    "key": 29702,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 29746,
+    "key": 0
+   },
+   "south": {
+    "to": 29742,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29746,
+  "name": "A room of blackest night",
+  "description": "This room is darkened to a blackness purer than the blackest of unholy nights.\nFrom somewhere nearby you can hear the sounds of someone's heavy, rasping\nbreath.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29747,
+    "key": 0
+   },
+   "south": {
+    "to": 29743,
+    "key": 0
+   },
+   "west": {
+    "to": 29745,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29747,
+  "name": "A room of blackest night",
+  "description": "This room is darkened to a blackness purer than the blackest of unholy nights.\nFrom somewhere nearby you can hear the sounds of someone's heavy, rasping\nbreath.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29744,
+    "key": 0
+   },
+   "west": {
+    "to": 29746,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29748,
+  "name": "In a pitch-black corridor",
+  "description": "This corridor is pitch-black, with nothing but the warmth of fresh blood\non the ground and floors to indicate where the darkness ends and the stone\nwalls begin. In the south wall is the faint outline of a grey door spattered\nin rust coloured blood. The corridor heads east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29749,
+    "key": 0
+   },
+   "south": {
+    "to": 29745,
+    "keyword": "grey door",
+    "key": 29702,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29749,
+  "name": "In a pitch-black corridor",
+  "description": "This corridor is pitch-black, with nothing but the warmth of fresh blood\non the ground and floors to indicate where the darkness ends and the stone\nwalls begin. The corridor continues east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29750,
+    "key": 0
+   },
+   "west": {
+    "to": 29748,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29750,
+  "name": "In a pitch-black corridor",
+  "description": "This corridor is pitch-black, with nothing but the warmth of fresh blood\non the ground and floors to indicate where the darkness ends and the stone\nwalls begin. To the east you can see the corridor ending at at large door\noutlined in a blood red glow.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29751,
+    "key": 0
+   },
+   "west": {
+    "to": 29749,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29751,
+  "name": "Before a door bathed in a blood red glow",
+  "description": "You stand in front of a huge door made of some black obsidian rock. A dull\nglow of blood red colour seeps out from behind it in a ghastly light. From\nbeyond you can hear the sounds of heavy rasping and scraping.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29752,
+    "keyword": "obsidian blood door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 29750,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29752,
+  "name": "NW corner of the undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's\nLegion. A horrible glow of blood red bathes everything and through it you\ncan see some of the corpses twitching and spasming on the ground with some\nkind of dark half-life. A large obsidian door is in the western wall, and\nthe undead roaming grounds continue east and south.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 29753,
+    "key": 0
+   },
+   "south": {
+    "to": 29755,
+    "key": 0
+   },
+   "west": {
+    "to": 29751,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29753,
+  "name": "Northern undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's Legion.\nA horrible glow of blood red bathes everything and through it you can see\nsome of the corpses twitching and spasming on the ground with some kind of\ndark half-life. The undead roaming grounds continue east, south and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 29754,
+    "key": 0
+   },
+   "south": {
+    "to": 29756,
+    "key": 0
+   },
+   "west": {
+    "to": 29752,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29754,
+  "name": "NE corner of the undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's Legion.\nA horrible glow of blood red bathes everything and through it you can see\nsome of the corpses twitching and spasming on the ground with some kind of\ndark half-life. The undead roaming grounds continue south and west, and\nthere is a blood soaked door in the eastern wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 29767,
+    "keyword": "blood door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 29757,
+    "key": 0
+   },
+   "west": {
+    "to": 29753,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29755,
+  "name": "Western undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's Legion.\nA horrible glow of blood red bathes everything and through it you can see\nsome of the corpses twitching and spasming on the ground with some kind of\ndark half-life. The undead roaming grounds continue north, east and south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 29752,
+    "key": 0
+   },
+   "east": {
+    "to": 29756,
+    "key": 0
+   },
+   "south": {
+    "to": 29758,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29756,
+  "name": "Central undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's Legion.\nA horrible glow of blood red bathes everything and through it you can see\nsome of the corpses twitching and spasming on the ground with some kind of\ndark half-life. The undead roaming grounds spread out all around you.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 29753,
+    "key": 0
+   },
+   "east": {
+    "to": 29757,
+    "key": 0
+   },
+   "south": {
+    "to": 29759,
+    "key": 0
+   },
+   "west": {
+    "to": 29755,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29757,
+  "name": "Eastern undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's Legion.\nA horrible glow of blood red bathes everything and through it you can see\nsome of the corpses twitching and spasming on the ground with some kind of\ndark half-life. The undead roaming grounds continue north, south and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 29754,
+    "key": 0
+   },
+   "south": {
+    "to": 29760,
+    "key": 0
+   },
+   "west": {
+    "to": 29756,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29758,
+  "name": "Western undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's Legion.\nA horrible glow of blood red bathes everything and through it you can see\nsome of the corpses twitching and spasming on the ground with some kind of\ndark half-life. The undead roaming grounds continue north, east and south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 29755,
+    "key": 0
+   },
+   "east": {
+    "to": 29759,
+    "key": 0
+   },
+   "south": {
+    "to": 29761,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29759,
+  "name": "Central undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's Legion.\nA horrible glow of blood red bathes everything and through it you can see\nsome of the corpses twitching and spasming on the ground with some kind of\ndark half-life. The undead roaming grounds spread out all around you.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 29756,
+    "key": 0
+   },
+   "east": {
+    "to": 29760,
+    "key": 0
+   },
+   "south": {
+    "to": 29762,
+    "key": 0
+   },
+   "west": {
+    "to": 29758,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29760,
+  "name": "Eastern undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's Legion.\nA horrible glow of blood red bathes everything and through it you can see\nsome of the corpses twitching and spasming on the ground with some kind of\ndark half-life. The undead roaming grounds continue north, south and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 29757,
+    "key": 0
+   },
+   "south": {
+    "to": 29763,
+    "key": 0
+   },
+   "west": {
+    "to": 29759,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29761,
+  "name": "SW corner of the undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's Legion.\nA horrible glow of blood red bathes everything and through it you can see\nsome of the corpses twitching and spasming on the ground with some kind of\ndark half-life. The undead roaming grounds continue north and east, and you\ncan see a blood soaked door in the western wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 29758,
+    "key": 0
+   },
+   "east": {
+    "to": 29762,
+    "key": 0
+   },
+   "west": {
+    "to": 29769,
+    "keyword": "blood door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29762,
+  "name": "Southern end of the undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's Legion.\nA horrible glow of blood red bathes everything and through it you can see\nsome of the corpses twitching and spasming on the ground with some kind of\ndark half-life. The undead roaming grounds continue north, east and west.\nTo the south there is a large obsidian door with a fire-etched pentegram of\nwarding upon it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 29759,
+    "key": 0
+   },
+   "east": {
+    "to": 29763,
+    "key": 0
+   },
+   "south": {
+    "to": 29764,
+    "keyword": "obsidan pentegram door",
+    "key": 29704,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 29761,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29763,
+  "name": "SE corner of the undead roaming grounds",
+  "description": "You are within the raising grounds for the necromancers of Arkham's\nLegion. A horrible glow of blood red bathes everything and through it you\ncan see some of the corpses twitching and spasming on the ground with some\nkind of dark half-life. The undead roaming grounds continue north and\nwest, and you can see a blood soaked door in the eastern wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 29760,
+    "key": 0
+   },
+   "east": {
+    "to": 29768,
+    "keyword": "blood door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 29762,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29764,
+  "name": "At the end of a narrow corridor",
+  "description": "You are standing before a large obsidian door with nothing but darkness\nto keep you comfort. From the north, beyond the door, the sounds of flesh\nbeing torn and pulped can be heard. The corridor itself heads westwards\ninto the darkness.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29762,
+    "keyword": "obsidian door",
+    "key": 29704,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 29765,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29765,
+  "name": "In a narrow corridor",
+  "description": "The corridor is smelly and reeks of decayed flesh and excrement. The foul\nstench seems to be wafting in from the east, while west of here you can\njust make out a stairwell in the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29764,
+    "key": 0
+   },
+   "west": {
+    "to": 29766,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29766,
+  "name": "Beneath the bone stairwell",
+  "description": "You are at the base of a large stairwell that appears to be made from the\nspine of some massive beast. Above you the chilling air of Arkham blows\ndown upon you and a dark grey sky can be seen. To the east a foul stench\nof death comes wafting in from the darkness.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29765,
+    "key": 0
+   },
+   "up": {
+    "to": 29550,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29767,
+  "name": "The skeleton raising room",
+  "description": "This rooms contains the remains of countless skeletons, mostly crushed\nand charred beyond use. Horrible skulls grin up at you in silent mockery\nand a smell of rotted flesh lingers in the air from the magic used to\nstrip the bodies of their mortal flesh. A door lies in the west wall,\nleading back into the undead roaming grounds.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29754,
+    "keyword": "blood door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29768,
+  "name": "A corpse filled room",
+  "description": "This rooms is litterly carpeted with the bodies of countless victims. No\nmatter where you step blood and flesh pulp beneath your feet. There is a\ndoor leading back west into the roaming grounds where the final product of\nthe necromancers are left to roam.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29763,
+    "keyword": "blood door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29769,
+  "name": "In a room filled with knee-deep blood",
+  "description": "This room is pretty much a large indoor pool of sticky deep blood. The\nbodies on the floor are partially raised to drain their blood out and the\ndried out corpses are then prepared for full mummification by Legion's\nmore able mages. A blood soaked door heads back east into roaming grounds\nwhere most of the necromantic end-products are left to wander.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29761,
+    "keyword": "blood door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29770,
+  "name": "On a windy walkway",
+  "description": "You stand upon a long, wide walkway at the top of the tower. Strong gusts\nof chilling wind blow against you and the sounds of dark arcane chanting\necho faintly on the winds. There is a huge spine of some beast in the\nground here, allowing you to climb back down into the tower. The walkway\ncontinues east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29771,
+    "key": 0
+   },
+   "west": {
+    "to": 29773,
+    "key": 0
+   },
+   "down": {
+    "to": 29575,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29771,
+  "name": "On a windy walkway",
+  "description": "You stand upon a long, wide walkway at the top of the tower. Strong gusts\nof chilling wind blow against you and the sounds of dark arcane chanting\necho faintly on the winds. The walkway continues east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29772,
+    "key": 0
+   },
+   "west": {
+    "to": 29770,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29772,
+  "name": "Before a pair of black turrets",
+  "description": "You are on a windy walkway at the top of the tower. Before you, in the\nnorth and south walls of the walkway, are a pair of huge obsidian doors\nleading to some wide black turrets that rise up above the roof of the\ntower. The sounds of arcane chanting can be heard from inside the turrets.\nThe walkway continues back west from here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29800,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 29803,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 29771,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29773,
+  "name": "On a windy walkway",
+  "description": "You stand upon a long, wide walkway at the top of the tower. Strong gusts\nof chilling wind blow against you and the sounds of dark arcane chanting\necho faintly on the winds. The walkway continues east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29770,
+    "key": 0
+   },
+   "west": {
+    "to": 29774,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29774,
+  "name": "Before a pair of black turrets",
+  "description": "You are on a windy walkway at the top of the tower. Before you, in the\nnorth and south walls of the walkway, are a pair of huge obsidian doors\nleading to some wide black turrets that rise up above the roof of the\ntower. Sounds of arcane chanting can be heard from inside. The walkway\ncontinues back east from here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29782,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 29773,
+    "key": 0
+   },
+   "south": {
+    "to": 29785,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29775,
+  "name": "Bottom of a ebony stairwell",
+  "description": "You are in a room filled with some kind of soul tearing darkness. A cold\nand deathly chill seeps through you every second you stand here, and\nthere seems to be some kind of dark magic slowly building up from all\naround. A black stairwell is here, rising up into the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29776,
+    "key": 0
+   },
+   "south": {
+    "to": 29778,
+    "key": 0
+   },
+   "up": {
+    "to": 29811,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29776,
+  "name": "A room of Hungry Shadows",
+  "description": "You are in a room filled with some kind of soul tearing darkness. A cold\nand deathly chill seeps through you every second you stand here, and\nthere seems to be some kind of dark magic slowly building up from all\naround. The turret room continues east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29777,
+    "key": 0
+   },
+   "south": {
+    "to": 29779,
+    "key": 0
+   },
+   "west": {
+    "to": 29775,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29777,
+  "name": "A room of Hungry Shadows",
+  "description": "You are in a room filled with some kind of soul tearing darkness. A cold\nand deathly chill seeps through you every second you stand here, and\nthere seems to be some kind of dark magic slowly building up from all\naround. The turret room continues south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29780,
+    "key": 0
+   },
+   "west": {
+    "to": 29776,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29778,
+  "name": "A room of Hungry Shadows",
+  "description": "You are in a room filled with some kind of soul tearing darkness. A cold\nand deathly chill seeps through you every second you stand here, and\nthere seems to be some kind of dark magic slowly building up from all\naround. The turret room continues north, east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29775,
+    "key": 0
+   },
+   "east": {
+    "to": 29779,
+    "key": 0
+   },
+   "south": {
+    "to": 29781,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29779,
+  "name": "A room of Hungry Shadows",
+  "description": "You are in a room filled with some kind of soul tearing darkness. A cold\nand deathly chill seeps through you every second you stand here, and\nthere seems to be some kind of dark magic slowly building up from all\naround. The turret room continues all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29776,
+    "key": 0
+   },
+   "east": {
+    "to": 29780,
+    "key": 0
+   },
+   "south": {
+    "to": 29782,
+    "key": 0
+   },
+   "west": {
+    "to": 29778,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29780,
+  "name": "A room of Hungry Shadows",
+  "description": "You are in a room filled with some kind of soul tearing darkness. A cold\nand deathly chill seeps through you every second you stand here, and\nthere seems to be some kind of dark magic slowly building up from all\naround. The turret room continues north, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29777,
+    "key": 0
+   },
+   "south": {
+    "to": 29783,
+    "key": 0
+   },
+   "west": {
+    "to": 29779,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29781,
+  "name": "A room of Hungry Shadows",
+  "description": "You are in a room filled with some kind of soul tearing darkness. A cold\nand deathly chill seeps through you every second you stand here, and\nthere seems to be some kind of dark magic slowly building up from all\naround. The turret room continues north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29778,
+    "key": 0
+   },
+   "east": {
+    "to": 29782,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29782,
+  "name": "Entrance to the Nightwalker's domain",
+  "description": "You are in a room filled with some kind of soul tearing darkness. A cold\nand deathly chill seeps through you every second you stand here, and there\nseems to be some kind of dark magic slowly building up from all around. From\nthe darkness the faint whispery shapes of deadly creatures flicker in and\nout of existence, as if not truly here but trying to materialise. A large\nobsidian door lies in the south wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29779,
+    "key": 0
+   },
+   "east": {
+    "to": 29783,
+    "key": 0
+   },
+   "south": {
+    "to": 29774,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 29781,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29783,
+  "name": "A room of Hungry Shadows",
+  "description": "You are in a room filled with some kind of soul tearing darkness. A cold\nand deathly chill seeps through you every second you stand here, and there\nseems to be some kind of dark magic slowly building up from all around. The\nturret room continues north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29780,
+    "key": 0
+   },
+   "west": {
+    "to": 29782,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29784,
+  "name": "The anti-paladin's abattoir",
+  "description": "This looks like a butchers shop, only the corpses being hacked up are of elven,\nhuman and dwarven origin. Many look like children and there's quite a few that\nyou are certain must be from the same families. It looks like a slaughter of\nArkham's people, as well as those of other Theran cities, has been going on\nrecently. The turret room heads east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29785,
+    "key": 0
+   },
+   "south": {
+    "to": 29787,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29785,
+  "name": "The anti-paladin's abattoir",
+  "description": "This looks like a butchers shop, only the corpses being hacked up are of elven,\nhuman and dwarven origin. Many look like children and there's quite a few that\nyou are certain must be from the same families. It looks like a slaughter of\nArkham's people, as well as those of other Theran cities, has been going on\nrecently. The turret continues east, south and west, while to the north is a\ndoor leading back out onto the open walkway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29774,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 29786,
+    "key": 0
+   },
+   "south": {
+    "to": 29788,
+    "key": 0
+   },
+   "west": {
+    "to": 29784,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29786,
+  "name": "The anti-paladin's abattoir",
+  "description": "This looks like a butchers shop, only the corpses being hacked up are of elven,\nhuman and dwarven origin. Many look like children and there's quite a few that\nyou are certain must be from the same families. It looks like a slaughter of\nArkham's people, as well as those of other Theran cities, has been going on\nrecently. The turret continues south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29789,
+    "key": 0
+   },
+   "west": {
+    "to": 29785,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29787,
+  "name": "The anti-paladin's abattoir",
+  "description": "This looks like a butchers shop, only the corpses being hacked up are of elven,\nhuman and dwarven origin. Many look like children and there's quite a few that\nyou are certain must be from the same families. It looks like a slaughter of\nArkham's people, as well as those of other Theran cities, has been going on\nrecently. The turret continues north, east and south from here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29784,
+    "key": 0
+   },
+   "east": {
+    "to": 29788,
+    "key": 0
+   },
+   "south": {
+    "to": 29790,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29788,
+  "name": "The anti-paladin's abattoir",
+  "description": "This looks like a butchers shop, only the corpses being hacked up are of elven,\nhuman and dwarven origin. Many look like children and there's quite a few that\nyou are certain must be from the same families. It looks like a slaughter of\nArkham's people, as well as those of other Theran cities, has been going on\nrecently. The turret continues all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29785,
+    "key": 0
+   },
+   "east": {
+    "to": 29789,
+    "key": 0
+   },
+   "south": {
+    "to": 29791,
+    "key": 0
+   },
+   "west": {
+    "to": 29787,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29789,
+  "name": "The anti-paladin's abattoir",
+  "description": "This looks like a butchers shop, only the corpses being hacked up are of elven,\nhuman and dwarven origin. Many look like children and there's quite a few that\nyou are certain must be from the same families. It looks like a slaughter of\nArkham's people, as well as those of other Theran cities, has been going on\nrecently. The turrent continues to the north, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29786,
+    "key": 0
+   },
+   "south": {
+    "to": 29792,
+    "key": 0
+   },
+   "west": {
+    "to": 29788,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29790,
+  "name": "Bottom of a pile of corpses",
+  "description": "Here in this room of slaughter there is an extra large pile of corpses built\nup to provide a mangled messy stairway up onto the turret's roof. The bloody\nturret room continues north and east from here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29787,
+    "key": 0
+   },
+   "east": {
+    "to": 29791,
+    "key": 0
+   },
+   "up": {
+    "to": 29835,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29791,
+  "name": "The anti-paladin's abattoir",
+  "description": "This looks like a butchers shop, only the corpses being hacked up are of elven,\nhuman and dwarven origin. Many look like children and there's quite a few that\nyou are certain must be from the same families. It looks like a slaughter of\nArkham's people, as well as those of other Theran cities, has been going on\nrecently. You can go north, east and west from here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29788,
+    "key": 0
+   },
+   "east": {
+    "to": 29792,
+    "key": 0
+   },
+   "west": {
+    "to": 29790,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29792,
+  "name": "The anti-paladin's abattoir",
+  "description": "This looks like a butchers shop, only the corpses being hacked up are of elven,\nhuman and dwarven origin. Many look like children and there's quite a few that\nyou are certain must be from the same families. It looks like a slaughter of\nArkham's people, as well as those of other Theran cities, has been going on\nrecently. The turret continues north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29789,
+    "key": 0
+   },
+   "west": {
+    "to": 29791,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29793,
+  "name": "The turret of Blood Summons",
+  "description": "This turret is one huge room with a myriad of sacrifical runes etched into\nthe floor. Small shallow grooves have been carved into the rocky floor and\nblood flows through them, mixing and converging at points that describe a\nsingle huge pentegram. The room continues east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29794,
+    "key": 0
+   },
+   "south": {
+    "to": 29796,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29794,
+  "name": "The turret of Blood Summons",
+  "description": "This turret is one huge room with a myriad of sacrifical runes etched into\nthe floor. Small shallow grooves have been carved into the rocky floor and\nblood flows through them, mixing and converging at points that describe a\nsingle huge pentegram. The room continues east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29795,
+    "key": 0
+   },
+   "south": {
+    "to": 29797,
+    "key": 0
+   },
+   "west": {
+    "to": 29793,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29795,
+  "name": "Beneath a small stairwell",
+  "description": "This turret is one huge room with a myriad of sacrifical runes etched into\nthe floor. Small shallow grooves have been carved into the rocky floor and\nblood flows through them, mixing and converging at points that describe a\nsingle huge pentegram. The room continues south and west. In the northwest\ncorner you can see a set of stairs leading up onto the top of the turret.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29798,
+    "key": 0
+   },
+   "west": {
+    "to": 29794,
+    "key": 0
+   },
+   "up": {
+    "to": 29822,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29796,
+  "name": "The turret of Blood Summons",
+  "description": "This turret is one huge room with a myriad of sacrifical runes etched into\nthe floor. Small shallow grooves have been carved into the rocky floor and\nblood flows through them, mixing and converging at points that describe a\nsingle huge pentegram. The room continues north, east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29793,
+    "key": 0
+   },
+   "east": {
+    "to": 29797,
+    "key": 0
+   },
+   "south": {
+    "to": 29799,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29797,
+  "name": "The turret of Blood Summons",
+  "description": "This turret is one huge room with a myriad of sacrifical runes etched into\nthe floor. Small shallow grooves have been carved into the rocky floor and\nblood flows through them, mixing and converging at points that describe a\nsingle huge pentegram. The room continues all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29794,
+    "key": 0
+   },
+   "east": {
+    "to": 29798,
+    "key": 0
+   },
+   "south": {
+    "to": 29800,
+    "key": 0
+   },
+   "west": {
+    "to": 29796,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29798,
+  "name": "The turret of Blood Summons",
+  "description": "This turret is one huge room with a myriad of sacrifical runes etched into\nthe floor. Small shallow grooves have been carved into the rocky floor and\nblood flows through them, mixing and converging at points that describe a\nsingle huge pentegram. The room continues north, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29795,
+    "key": 0
+   },
+   "south": {
+    "to": 29801,
+    "key": 0
+   },
+   "west": {
+    "to": 29797,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29799,
+  "name": "The turret of Blood Summons",
+  "description": "This turret is one huge room with a myriad of sacrifical runes etched into\nthe floor. Small shallow grooves have been carved into the rocky floor and\nblood flows through them, mixing and converging at points that describe a\nsingle huge pentegram. The room continues north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29796,
+    "key": 0
+   },
+   "east": {
+    "to": 29800,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29800,
+  "name": "The turret of Blood Summons",
+  "description": "This turret is one huge room with a myriad of sacrifical runes etched into\nthe floor. Small shallow grooves have been carved into the rocky floor and\nblood flows through them, mixing and converging at points that describe a\nsingle huge pentegram. The deathly room continues north, east and west. To\nthe south is a large obsidian door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29797,
+    "key": 0
+   },
+   "east": {
+    "to": 29801,
+    "key": 0
+   },
+   "south": {
+    "to": 29772,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 29799,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29801,
+  "name": "The turret of Blood Summons",
+  "description": "This turret is one huge room with a myriad of sacrifical runes etched into\nthe floor. Small shallow grooves have been carved into the rocky floor and\nblood flows through them, mixing and converging at points that describe a\nsingle huge pentegram. The room continues north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29798,
+    "key": 0
+   },
+   "west": {
+    "to": 29800,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29802,
+  "name": "The room of unspeakable Creators",
+  "description": "This room is filled with a soft necromantic chanting that seems to come from\nthe air itself. All around you there are corpses lying on the ground in some\nkind of twisted arrangement. The room continues east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29803,
+    "key": 0
+   },
+   "south": {
+    "to": 29805,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29803,
+  "name": "The room of unspeakable Creators",
+  "description": "This room is filled with a soft necromantic chanting that seems to come from\nthe air itself. All around you there are corpses lying on the ground in some\nkind of twisted arrangement. The room continues east and south. To the north\nis a large obsidian door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29772,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 29804,
+    "key": 0
+   },
+   "south": {
+    "to": 29806,
+    "key": 0
+   },
+   "west": {
+    "to": 29802,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29804,
+  "name": "The room of unspeakable Creators",
+  "description": "This room is filled with a soft necromantic chanting that seems to come from\nthe air itself. All around you there are corpses lying on the ground in some\nkind of twisted arrangement. The room continues south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29807,
+    "key": 0
+   },
+   "west": {
+    "to": 29803,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29805,
+  "name": "The room of unspeakable Creators",
+  "description": "This room is filled with a soft necromantic chanting that seems to come from\nthe air itself. All around you there are corpses lying on the ground in some\nkind of twisted arrangement. The room continues north, east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29802,
+    "key": 0
+   },
+   "east": {
+    "to": 29806,
+    "key": 0
+   },
+   "south": {
+    "to": 29808,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29806,
+  "name": "The room of unspeakable Creators",
+  "description": "This room is filled with a soft necromantic chanting that seems to come from\nthe air itself. All around you there are corpses lying on the ground in some\nkind of twisted arrangement. The room continues all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29803,
+    "key": 0
+   },
+   "east": {
+    "to": 29807,
+    "key": 0
+   },
+   "south": {
+    "to": 29809,
+    "key": 0
+   },
+   "west": {
+    "to": 29805,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29807,
+  "name": "The room of unspeakable Creators",
+  "description": "This room is filled with a soft necromantic chanting that seems to come from\nthe air itself. All around you there are corpses lying on the ground in some\nkind of twisted arrangement. The room continues north, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29804,
+    "key": 0
+   },
+   "south": {
+    "to": 29810,
+    "key": 0
+   },
+   "west": {
+    "to": 29806,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29808,
+  "name": "The room of unspeakable Creators",
+  "description": "This room is filled with a soft necromantic chanting that seems to come from\nthe air itself. All around you there are corpses lying on the ground in some\nkind of twisted arrangement. The room continues north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29805,
+    "key": 0
+   },
+   "east": {
+    "to": 29809,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29809,
+  "name": "The room of unspeakable Creators",
+  "description": "This room is filled with a soft necromantic chanting that seems to come from\nthe air itself. All around you there are corpses lying on the ground in some\nkind of twisted arrangement. The room continues north, east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29806,
+    "key": 0
+   },
+   "east": {
+    "to": 29810,
+    "key": 0
+   },
+   "west": {
+    "to": 29808,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29810,
+  "name": "Beneath a blood stained stairwell",
+  "description": "You are standing in the corner of a large turret filled with mangled corpses.\nA soft necromantic chanting seems to come from the air itself and every now\nand then one of the corpses twitches as something unholy briefly touches it\nbefore moving on. The room continues north and west, while the stairs lead\nupwards onto the top of the turret.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29807,
+    "key": 0
+   },
+   "west": {
+    "to": 29809,
+    "key": 0
+   },
+   "up": {
+    "to": 29846,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29811,
+  "name": "On the roof of a black turret",
+  "description": "The air here is chillingly cold and a powerful wind blasts at you from the\ndark grey skies. Looking over the edge of the walls you can see tiny figures\nmoving way down below at the base of the tower, preparing their assault. The\nroof continues east and south, and there is an ebony stairwell going down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29812,
+    "key": 0
+   },
+   "south": {
+    "to": 29814,
+    "key": 0
+   },
+   "down": {
+    "to": 29775,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29812,
+  "name": "On the roof of a black turret",
+  "description": "The air here is chillingly cold and a powerful wind blasts at you from the\ndark grey skies. To the south the wind is being pulled inwards toward a huge\nvortex of horrible darkness. The roof continues east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29813,
+    "key": 0
+   },
+   "south": {
+    "to": 29815,
+    "key": 0
+   },
+   "west": {
+    "to": 29811,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29813,
+  "name": "On the roof of a black turret",
+  "description": "The air here is chillingly cold and a powerful wind blasts at you from the\ndark grey skies. Looking over the edge of the tower you can just make out the\nsmall figures of arkham's warriors as they prepare their assault on legion's\ntower. The roof continues south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29816,
+    "key": 0
+   },
+   "west": {
+    "to": 29812,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29814,
+  "name": "On the roof of a black turret",
+  "description": "The air here is chillingly cold and a powerful wind blasts at you from the\ndark grey skies. To the east the wind is being drawn into a huge vortex of\npitch-black matter. The roof continues north, south and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29811,
+    "key": 0
+   },
+   "east": {
+    "to": 29815,
+    "key": 0
+   },
+   "south": {
+    "to": 29817,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29815,
+  "name": "Before a vortex of purest night",
+  "description": "Here at the centre of the black turret is a huge vortex reaching up into the\nsky. Air is being drawn into it with a howling sound, and nothing seems to\nescape once it is touched. The roof continues all around you, and the vortex\nitself draws upwards into whatever abyss it comes from...\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29812,
+    "key": 0
+   },
+   "east": {
+    "to": 29816,
+    "key": 0
+   },
+   "south": {
+    "to": 29818,
+    "key": 0
+   },
+   "west": {
+    "to": 29814,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29816,
+  "name": "On the roof of a black turret",
+  "description": "The air here is chillingly cold and a powerful wind blasts at you from the\ndark grey skies. West of here the air is being sucked inwards toward a huge\nblack vortex of nothingness. The roof continues north, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29813,
+    "key": 0
+   },
+   "south": {
+    "to": 29819,
+    "key": 0
+   },
+   "west": {
+    "to": 29815,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29817,
+  "name": "On the roof of a black turret",
+  "description": "The air here is chillingly cold and a powerful wind blasts at you from the\ndark grey skies. Looking over the edge of the walls you can see tiny figures\nmoving way down below at the base of the tower, preparing their assault. The\nroof continues north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29814,
+    "key": 0
+   },
+   "east": {
+    "to": 29818,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29818,
+  "name": "On the roof of a black turret",
+  "description": "The air here is chillingly cold and a powerful wind blasts at you from the\ndark grey skies. To the north there is a huge black vortex drawing in the air\nfrom all around it. The roof continues north, east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29815,
+    "key": 0
+   },
+   "east": {
+    "to": 29819,
+    "key": 0
+   },
+   "west": {
+    "to": 29817,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29819,
+  "name": "On the roof of a black turret",
+  "description": "The air here is chillingly cold and a powerful wind blasts at you from the\ndark grey skies. Looking over the edge of the walls you can see tiny figures\nmoving way down below at the base of the tower, preparing their assault. The\nroof continues north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29816,
+    "key": 0
+   },
+   "west": {
+    "to": 29818,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29820,
+  "name": "On a pentegram inscribed roof",
+  "description": "You are on the very top of one of the tower's turrets. From here the wind\nblows with gale force strength, threatening to blast you over the edge and\ndown to the ground far far below. The stone surface is smooth and perfectly\nclean except for a single, massive pentegram drawn across it in thick dried\nblood. The roof continues east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29821,
+    "key": 0
+   },
+   "south": {
+    "to": 29823,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29821,
+  "name": "On a pentegram inscribed roof",
+  "description": "You are on the very top of one of the tower's turrets. From here the wind\nblows with gale force strength, threatening to blast you over the edge and\ndown to the ground far far below. The stone surface is smooth and perfectly\nclean except for a single, massive pentegram drawn across it in thick dried\nblood. The roof continues east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29822,
+    "key": 0
+   },
+   "south": {
+    "to": 29824,
+    "key": 0
+   },
+   "west": {
+    "to": 29820,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29822,
+  "name": "On a pentegram inscribed roof",
+  "description": "You are on the very top of one of the tower's turrets. From here the wind\nblows with gale force strength, threatening to blast you over the edge and\ndown to the ground far far below. The stone surface is smooth and perfectly\nclean except for a single, massive pentegram drawn across it in thick dried\nblood. The roof continues south and west, and there is a stairwell down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29825,
+    "key": 0
+   },
+   "west": {
+    "to": 29821,
+    "key": 0
+   },
+   "down": {
+    "to": 29795,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29823,
+  "name": "On a pentegram inscribed roof",
+  "description": "You are on the very top of one of the tower's turrets. From here the wind\nblows with gale force strength, threatening to blast you over the edge and\ndown to the ground far far below. The stone surface is smooth and perfectly\nclean except for a single, massive pentegram drawn across it in thick dried\nblood. The roof continues north, east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29820,
+    "key": 0
+   },
+   "east": {
+    "to": 29824,
+    "key": 0
+   },
+   "south": {
+    "to": 29826,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29824,
+  "name": "In the centre of a massive pentegram",
+  "description": "You are on the very top of one of the tower's turrets. Here in the middle of\nthe tower the bloody pentegram crosses and converges into a large open space.\nWithin the central part of the rune are dozens of smaller inscriptions of\nwarding and protection. The roof continues all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29821,
+    "key": 0
+   },
+   "east": {
+    "to": 29825,
+    "key": 0
+   },
+   "south": {
+    "to": 29827,
+    "key": 0
+   },
+   "west": {
+    "to": 29823,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29825,
+  "name": "On a pentegram inscribed roof",
+  "description": "You are on the very top of one of the tower's turrets. From here the wind\nblows with gale force strength, threatening to blast you over the edge and\ndown to the ground far far below. The stone surface is smooth and perfectly\nclean except for a single, massive pentegram drawn across it in thick dried\nblood. The roof continues north, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29822,
+    "key": 0
+   },
+   "south": {
+    "to": 29828,
+    "key": 0
+   },
+   "west": {
+    "to": 29824,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29826,
+  "name": "On a pentegram inscribed roof",
+  "description": "You are on the very top of one of the tower's turrets. From here the wind\nblows with gale force strength, threatening to blast you over the edge and\ndown to the ground far far below. The stone surface is smooth and perfectly\nclean except for a single, massive pentegram drawn across it in thick dried\nblood. The roof continues north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29823,
+    "key": 0
+   },
+   "east": {
+    "to": 29827,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29827,
+  "name": "On a pentegram inscribed roof",
+  "description": "You are on the very top of one of the tower's turrets. From here the wind\nblows with gale force strength, threatening to blast you over the edge and\ndown to the ground far far below. The stone surface is smooth and perfectly\nclean except for a single, massive pentegram drawn across it in thick dried\nblood. The roof continues north, east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29824,
+    "key": 0
+   },
+   "east": {
+    "to": 29828,
+    "key": 0
+   },
+   "west": {
+    "to": 29826,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29828,
+  "name": "On a pentegram inscribed roof",
+  "description": "You are on the very top of one of the tower's turrets. From here the wind\nblows with gale force strength, threatening to blast you over the edge and\ndown to the ground far far below. The stone surface is smooth and perfectly\nclean except for a single, massive pentegram drawn across it in thick dried\nblood. The roof continues north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29825,
+    "key": 0
+   },
+   "west": {
+    "to": 29827,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29829,
+  "name": "On the roof of a black turret",
+  "description": "You are high up on the very roof of one of the tower's four turrets. The wind\nblasts at you with fierce intensity, threatening to blow you over the edge\nand down to the ground far, far below. The roof continues east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29830,
+    "key": 0
+   },
+   "south": {
+    "to": 29832,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29830,
+  "name": "On the roof of a black turret",
+  "description": "You are high up on the very roof of one of the tower's four turrets. The wind\nblasts at you with fierce intensity, threatening to blow you over the edge\nand down to the ground far, far below. The roof continues east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29831,
+    "key": 0
+   },
+   "south": {
+    "to": 29833,
+    "key": 0
+   },
+   "west": {
+    "to": 29829,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29831,
+  "name": "On the roof of a black turret",
+  "description": "You are high up on the very roof of one of the tower's four turrets. The wind\nblasts at you with fierce intensity, threatening to blow you over the edge\nand down to the ground far, far below. The roof continues south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29834,
+    "key": 0
+   },
+   "west": {
+    "to": 29830,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29832,
+  "name": "On the roof of a black turret",
+  "description": "You are high up on the very roof of one of the tower's four turrets. The wind\nblasts at you with fierce intensity, threatening to blow you over the edge\nand down to the ground far, far below. The roof continues north. east and\nsouth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29829,
+    "key": 0
+   },
+   "east": {
+    "to": 29833,
+    "key": 0
+   },
+   "south": {
+    "to": 29835,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29833,
+  "name": "Centre of a black turret's roof",
+  "description": "You are high up on the very roof of one of the tower's four turrets. A huge\nset of titanium chains are melted into the stone floor and would easily be\nable to contain even the most powerful of beings. The roof continues all\naround you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29830,
+    "key": 0
+   },
+   "east": {
+    "to": 29834,
+    "key": 0
+   },
+   "south": {
+    "to": 29836,
+    "key": 0
+   },
+   "west": {
+    "to": 29832,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29834,
+  "name": "On the roof of a black turret",
+  "description": "You are high up on the very roof of one of the tower's four turrets. The wind\nblasts at you with fierce intensity, threatening to blow you over the edge\nand down to the ground far, far below. The roof continues north, south and\nwest.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29831,
+    "key": 0
+   },
+   "south": {
+    "to": 29837,
+    "key": 0
+   },
+   "west": {
+    "to": 29833,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29835,
+  "name": "On the roof of a black turret",
+  "description": "You are high up on the very roof of one of the tower's four turrets. The wind\nblasts at you with fierce intensity, threatening to blow you over the edge\nand down to the ground far, far below. The roof continues north and east, and\nthere is a hole in the roof leading down onto a pile of corpses within the\nturret.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29832,
+    "key": 0
+   },
+   "east": {
+    "to": 29836,
+    "key": 0
+   },
+   "down": {
+    "to": 29790,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29836,
+  "name": "On the roof of a black turret",
+  "description": "You are high up on the very roof of one of the tower's four turrets. The wind\nblasts at you with fierce intensity, threatening to blow you over the edge\nand down to the ground far, far below. The roof continues north, east and\nwest.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29833,
+    "key": 0
+   },
+   "east": {
+    "to": 29837,
+    "key": 0
+   },
+   "west": {
+    "to": 29835,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29837,
+  "name": "On the roof of a black turret",
+  "description": "You are high up on the very roof of one of the tower's four turrets. The wind\nblasts at you with fierce intensity, threatening to blow you over the edge\nand down to the ground far, far below. The roof continues north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29834,
+    "key": 0
+   },
+   "west": {
+    "to": 29836,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29838,
+  "name": "On the blood soaked roof of a black turret",
+  "description": "This turret's roof is covered in a thick layer of sticky, cold blood. The\nhowling winds over arkham's swamp blasts at you mercilessly and you find it\nhard to balance on the slick surface. Far below you the tiny figures of\narkham's soldiers can be seen preparing their assault on the Legion. The\nturret roof continues east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29839,
+    "key": 0
+   },
+   "south": {
+    "to": 29841,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29839,
+  "name": "On the blood soaked roof of a black turret",
+  "description": "This turret's roof is covered in a thick layer of sticky, cold blood. The\nhowling winds over arkham's swamp blasts at you mercilessly and you find it\nhard to balance on the slick surface. The turret roof continues east, south\nand west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29840,
+    "key": 0
+   },
+   "south": {
+    "to": 29842,
+    "key": 0
+   },
+   "west": {
+    "to": 29838,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29840,
+  "name": "On the blood soaked roof of a black turret",
+  "description": "This turret's roof is covered in a thick layer of sticky, cold blood. The\nhowling winds over arkham's swamp blasts at you mercilessly and you find it\nhard to balance on the slick surface. Far below you the tiny figures of\narkham's soldiers can be seen preparing their assault on the Legion. The\nturret roof continues south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29843,
+    "key": 0
+   },
+   "west": {
+    "to": 29839,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29841,
+  "name": "On the blood soaked roof of a black turret",
+  "description": "This turret's roof is covered in a thick layer of sticky, cold blood. The\nhowling winds over arkham's swamp blasts at you mercilessly and you find it\nhard to balance on the slick surface. The turret roof continues north, east\nand south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29838,
+    "key": 0
+   },
+   "east": {
+    "to": 29842,
+    "key": 0
+   },
+   "south": {
+    "to": 29844,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29842,
+  "name": "Centre of a blood soaked roof",
+  "description": "This turret's roof is covered in a thick layer of sticky, cold blood. The\nhowling winds over arkham's swamp blasts at you mercilessly and you find it\nhard to balance on the slick surface. The turret roof continues all around.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29839,
+    "key": 0
+   },
+   "east": {
+    "to": 29843,
+    "key": 0
+   },
+   "south": {
+    "to": 29845,
+    "key": 0
+   },
+   "west": {
+    "to": 29841,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29843,
+  "name": "On the blood soaked roof of a black turret",
+  "description": "This turret's roof is covered in a thick layer of sticky, cold blood. The\nhowling winds over arkham's swamp blasts at you mercilessly and you find it\nhard to balance on the slick surface. Far below you the tiny figures of\narkham's soldiers can be seen preparing their assault on the Legion. The\nturret roof continues north, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29840,
+    "key": 0
+   },
+   "south": {
+    "to": 29846,
+    "key": 0
+   },
+   "west": {
+    "to": 29842,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29844,
+  "name": "On the blood soaked roof of a black turret",
+  "description": "This turret's roof is covered in a thick layer of sticky, cold blood. The\nhowling winds over arkham's swamp blasts at you mercilessly and you find it\nhard to balance on the slick surface. Far below you the tiny figures of\narkham's soldiers can be seen preparing their assault on the Legion. The\nturret roof continues north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29841,
+    "key": 0
+   },
+   "east": {
+    "to": 29845,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29845,
+  "name": "On the blood soaked roof of a black turret",
+  "description": "This turret's roof is covered in a thick layer of sticky, cold blood. The\nhowling winds over arkham's swamp blasts at you mercilessly and you find it\nhard to balance on the slick surface. Far below you the tiny figures of\narkham's soldiers can be seen preparing their assault on the Legion. The\nturret roof continues north, east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29842,
+    "key": 0
+   },
+   "east": {
+    "to": 29846,
+    "key": 0
+   },
+   "west": {
+    "to": 29844,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29846,
+  "name": "On the blood soaked roof of a black turret",
+  "description": "This turret's roof is covered in a thick layer of sticky, cold blood. The\nhowling winds over arkham's swamp blasts at you mercilessly and you find it\nhard to balance on the slick surface. Far below you the tiny figures of\narkham's soldiers can be seen preparing their assault on the Legion. The\nturret roof continues north and west. There is a blood stained stairwell also\nleading back down into the turret.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29843,
+    "key": 0
+   },
+   "west": {
+    "to": 29845,
+    "key": 0
+   },
+   "down": {
+    "to": 29810,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29850,
+  "name": "On a wooden walkway over the swamp",
+  "description": "You are on a narrow and treacherous walkway that barely rises above the swamp\nmuck all around you. Dirty thick waters lap at your feet as you walk along it\nand the stench of foul odours cling to everything in sight. Something plops in\nthe muddy bogs and somewhere else a loud squelch can be heard from another\nlocal beast. The walkway continues east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29851,
+    "key": 0
+   },
+   "west": {
+    "to": 29450,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29851,
+  "name": "On a wooden walkway over the swamp",
+  "description": "The walkway here rises over the swamp just enough to prevent the murky waters\nfrom lapping at your feet. All around you strange sounds of swamp life can be\nheard and the foul odours threaten to choke you. The walkway continues east\nand west.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29852,
+    "key": 0
+   },
+   "west": {
+    "to": 29850,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29852,
+  "name": "On a wooden walkway over the swamp",
+  "description": "The walkway here rises over the swamp just enough to prevent the murky waters\nfrom lapping at your feet. All around you strange sounds of swamp life can be\nheard and the foul odours threaten to choke you. The walkway continues east\nand west.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29853,
+    "key": 0
+   },
+   "west": {
+    "to": 29851,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29853,
+  "name": "At a bend on the wooden walkway",
+  "description": "You are at a bend on the wooden plank walkway that leads over the watery part\nof the swamp. To the north you can make out an island within the swamp and a\nlarge, dark structure looming over it all further inland. The sounds of loud\nvoices and people in some kind of working frenzy can be heard. The walkway\nleads west, or north to where it ends at the edge of the island.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29856,
+    "key": 0
+   },
+   "west": {
+    "to": 29852,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29854,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. To the west you can see a\nsmall wooden tower rising over the island. The island continues north and\neast.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29862,
+    "key": 0
+   },
+   "east": {
+    "to": 29855,
+    "key": 0
+   },
+   "west": {
+    "to": 29884,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29855,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. The island continues north,\neast and west.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29863,
+    "key": 0
+   },
+   "east": {
+    "to": 29856,
+    "key": 0
+   },
+   "west": {
+    "to": 29854,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29856,
+  "name": "At the edge of a wooden walkway",
+  "description": "You are on the very end of a small wooden walkway. The wood balances upon the\nedge of the small swamp island and extends southwards to where the walkway\nheads. Further north on the island you can make out a large dark structure of\nsome kind that looms ominously over the island. East and west the island\ncontinues.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29864,
+    "key": 0
+   },
+   "east": {
+    "to": 29857,
+    "key": 0
+   },
+   "south": {
+    "to": 29853,
+    "key": 0
+   },
+   "west": {
+    "to": 29855,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29857,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. The island continues north,\neast and west.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29865,
+    "key": 0
+   },
+   "east": {
+    "to": 29858,
+    "key": 0
+   },
+   "west": {
+    "to": 29856,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29858,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. The island continues all\naround you.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29866,
+    "key": 0
+   },
+   "east": {
+    "to": 29859,
+    "key": 0
+   },
+   "south": {
+    "to": 29860,
+    "key": 0
+   },
+   "west": {
+    "to": 29857,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29859,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. The island continues north,\nsouth and west. To the east is a small wooden tower built in a small corner\nof the island.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29867,
+    "key": 0
+   },
+   "east": {
+    "to": 29881,
+    "key": 0
+   },
+   "south": {
+    "to": 29861,
+    "key": 0
+   },
+   "west": {
+    "to": 29858,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29860,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. The island continues north\nand east.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29858,
+    "key": 0
+   },
+   "east": {
+    "to": 29861,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29861,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. The island continues north,\neast and west.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29859,
+    "key": 0
+   },
+   "east": {
+    "to": 29888,
+    "key": 0
+   },
+   "west": {
+    "to": 29860,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29862,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. You can see the blackened\nwalls of some fortress all around you. The island continues north, east and\nsouth.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29868,
+    "key": 0
+   },
+   "east": {
+    "to": 29863,
+    "key": 0
+   },
+   "south": {
+    "to": 29854,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29863,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. To the north is what looks\nlike a fortress or small island town with blackened walls surrounding it. The\nisland continues all around you.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29868,
+    "key": 0
+   },
+   "east": {
+    "to": 29864,
+    "key": 0
+   },
+   "south": {
+    "to": 29855,
+    "key": 0
+   },
+   "west": {
+    "to": 29862,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29864,
+  "name": "Beneath a wooden battlement",
+  "description": "You are standing beneath what appears to be a rougly built battlement. The\nstructure rises up on strong wooden supports and faces the black walls to the\nnorth. The muddy grounds extend all around you.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29870,
+    "key": 0
+   },
+   "east": {
+    "to": 29865,
+    "key": 0
+   },
+   "south": {
+    "to": 29856,
+    "key": 0
+   },
+   "west": {
+    "to": 29863,
+    "key": 0
+   },
+   "up": {
+    "to": 29891,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29865,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. To the north you can see a\nlarge structure of blackened material and a gateway leading into it. The island\ncontinues all around you.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29871,
+    "key": 0
+   },
+   "east": {
+    "to": 29866,
+    "key": 0
+   },
+   "south": {
+    "to": 29857,
+    "key": 0
+   },
+   "west": {
+    "to": 29864,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29866,
+  "name": "Beneath a wooden battlement",
+  "description": "You are standing beneath what appears to be a rougly built battlement. The\nstructure rises up on strong wooden supports and faces the black walls to the\nnorth. The muddy grounds extend all around you.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29872,
+    "key": 0
+   },
+   "east": {
+    "to": 29867,
+    "key": 0
+   },
+   "south": {
+    "to": 29858,
+    "key": 0
+   },
+   "west": {
+    "to": 29865,
+    "key": 0
+   },
+   "up": {
+    "to": 29893,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29867,
+  "name": "On a muddy island battlefield",
+  "description": "You are on a small island in the middle of Arkham's swamps. Around you there\nare wooden barricades being erected for some oncoming seige upon the dark\nstructure to the north of the island. All around you the sounds of men yelling\nand rushing about in a working frenzy can be heard. The island heads south and\nwest, while to the east there seems to be a wide cleared path.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29882,
+    "key": 0
+   },
+   "south": {
+    "to": 29859,
+    "key": 0
+   },
+   "west": {
+    "to": 29866,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29868,
+  "name": "Outside a blackened wall",
+  "description": "You are standing beneath a tall wall of blackened, charred rock. It looks as if\nsome kind of fortress or small town was here but it appears mostly ruined and\ngutted now from recent battle. The walls continues east and west or you can go\nsouth into the muddy grounds of the swamp island.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29869,
+    "key": 0
+   },
+   "south": {
+    "to": 29862,
+    "key": 0
+   },
+   "west": {
+    "to": 29874,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29869,
+  "name": "Outside a blackened wall",
+  "description": "You are standing beneath a tall wall of blackened, charred rock. It looks as if\nsome kind of fortress or small town was here but it appears mostly ruined and\ngutted now from recent battle. The walls continues east and west or you can go\nsouth into the muddy grounds of the swamp island.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29870,
+    "key": 0
+   },
+   "south": {
+    "to": 29863,
+    "key": 0
+   },
+   "west": {
+    "to": 29868,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29870,
+  "name": "Outside a blackened wall",
+  "description": "You are standing beneath a tall wall of blackened, charred rock. It looks as if\nsome kind of fortress or small town was here but it appears mostly ruined and\ngutted now from recent battle. To the east you can see a large, blasted gate\nleading into the walls. The wall also continues west and the the muddy grounds\nof the swamp island lie south.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29871,
+    "key": 0
+   },
+   "south": {
+    "to": 29864,
+    "key": 0
+   },
+   "west": {
+    "to": 29869,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29871,
+  "name": "Before some blasted black gates",
+  "description": "You are at the entrance to what appeared to be a large fortress of town of\nsome kind. Now the gates of obsidian are blasted wide open by some powerful\nmagic and smoke rises lazily above the burning rubble. The blackened walls\nhead east and west around the ruins, while to the north a stone pathway heads\ninto the ruins and towards a towering structure at it's centre. South of here\nlie the swampy grounds of the Arkham swamps.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29500,
+    "key": 0
+   },
+   "east": {
+    "to": 29872,
+    "key": 0
+   },
+   "south": {
+    "to": 29865,
+    "key": 0
+   },
+   "west": {
+    "to": 29870,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29872,
+  "name": "Outside a blackened wall",
+  "description": "You are standing beneath a tall wall of blackened, charred rock. It looks as if\nsome kind of fortress or small town was here but it appears mostly ruined and\ngutted now from recent battle. To the west you can see a large, blasted gate\nleading into the walls. The wall also continues east and the the muddy grounds\nof the swamp island lie south.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29873,
+    "key": 0
+   },
+   "south": {
+    "to": 29866,
+    "key": 0
+   },
+   "west": {
+    "to": 29871,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29873,
+  "name": "Corner of the ruined walls",
+  "description": "You have reached the eastern end of the burnt and charred walls. The wall\nleads north from here or you can go back west along it.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29878,
+    "key": 0
+   },
+   "west": {
+    "to": 29872,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29874,
+  "name": "Corner of the ruined walls",
+  "description": "The blackened walls end here at the edge of the swamp island. They continue to\nthe north but there is no room to walk around them anymore. A large, crudely\ndug tunnel heads down here. The wall leads back east.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29868,
+    "key": 0
+   },
+   "down": {
+    "to": 29875,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29875,
+  "name": "In a muddy trench",
+  "description": "You are standing almost knee deep in swamp muck and water. The foul stench of\nthe Arkham swamps is even worse down here in the confined trench. Around you\nthere are small bits of flesh and blood floating in the waters, signs of\nthe battles that have recently been fought. The trench continues north or you\ncan go back up.\n",
+  "sector_type": 6,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29876,
+    "key": 0
+   },
+   "up": {
+    "to": 29874,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29876,
+  "name": "In a muddy trench",
+  "description": "You are standing almost knee deep in swamp muck and water. The foul stench of\nthe Arkham swamps is even worse down here in the confined trench. Around you\nthere are small bits of flesh and blood floating in the waters, signs of\nthe battles that have recently been fought. You can continue wading through\nthe trench to the north or south.\n",
+  "sector_type": 6,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29877,
+    "key": 0
+   },
+   "south": {
+    "to": 29875,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29877,
+  "name": "At the end of a muddy trench",
+  "description": "You are standing almost knee deep in swamp muck and water. The foul stench of\nthe Arkham swamps is even worse down here in the confined trench. Around you\nthere are small bits of flesh and blood floating in the waters, signs of\nthe battles that have recently been fought. The trench ends here and the only\nway back is south.\n",
+  "sector_type": 6,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29876,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29878,
+  "name": "Above a deep muddy trench",
+  "description": "You have reached a pile of unpassable rubble that has fallen away from part of\nthe ruined wall. To the east the Arkham swamps are blocking any movement, and\nthe only ways you can go are back south or down into a deep muddy trench that\nhas been dug here beside the ruined wall.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29873,
+    "key": 0
+   },
+   "down": {
+    "to": 29879,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29879,
+  "name": "In a deep muddy trench",
+  "description": "You are standing knee deep in swamp muck and water. The foul stench of the\nArkham swamps is even worse down here in the confined trench. Around you\nthere are small bits of flesh and blood floating in the waters, signs of\nthe battles that have recently been fought. You can continue wading through\nthe trench to the north, or head back up.\n",
+  "sector_type": 6,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29880,
+    "key": 0
+   },
+   "up": {
+    "to": 29878,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29880,
+  "name": "At the end of a muddy trench",
+  "description": "You are standing almost knee deep in swamp muck and water. The foul stench of\nthe Arkham swamps is even worse down here in the confined trench. Around you\nthere are small bits of flesh and blood floating in the waters, signs of\nthe battles that have recently been fought. The trench ends here and the only\nway back is south.\n",
+  "sector_type": 6,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29879,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29881,
+  "name": "Beneath a wooden watch-tower",
+  "description": "You are standing ankle deep in swamp muck and under the protective shelter of\na small wooden tower. The swamp island continues west or you can go up onto\nthe tower platform.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29859,
+    "key": 0
+   },
+   "up": {
+    "to": 29886,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29882,
+  "name": "On a cleared part of the swamp island",
+  "description": "You are on a large cleared part of the island. It seems that the ground here\nhas been somehow dried up and hardened, almost as if torched with some hot\nflames. The clearing extends to the north where, in fact, the smell of smoke\nand ash is wafting in. The island itself heads back west onto the muddy ground.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29883,
+    "key": 0
+   },
+   "west": {
+    "to": 29867,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29883,
+  "name": "In a dried out clearing",
+  "description": "",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29882,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29884,
+  "name": "Beneath a wooden watch-tower",
+  "description": "You are standing ankle deep in swamp muck and under the protective shelter of\na small wooden tower. The swamp island continues east or you can go up onto\nthe tower platform.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29854,
+    "key": 0
+   },
+   "up": {
+    "to": 29885,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29885,
+  "name": "On a small wooden watch-tower",
+  "description": "You are on a small and badly built tower. The wind blows across you bringing\nthe stench of the swamp and even from this height there is nothing but the\ncold dark swamplands to see. A ladder leads back down out of the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "down": {
+    "to": 29884,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29886,
+  "name": "On a small wooden watch-tower",
+  "description": "You are on a small and badly built tower. The wind blows across you bringing\nthe stench of the swamp and even from this height there is nothing but the\ncold dark swamplands to see. A ladder leads back down out of the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "down": {
+    "to": 29881,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29888,
+  "name": "In a muddy clearing",
+  "description": "The ground here is wet and slippery with the swamp mud, but someone hsa\nmade a small clearing to allow ease of movement. \n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29861,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29891,
+  "name": "On a wooden battlement",
+  "description": "You are upon the makeshift battlement being used as an observation post during\nthe battles. Black wisps of smoke rise up from where the recent fireballs\nhave burnt the tower but newer materials have been brought in and hastily\nadded to replace the old. The wooden planks lead east on the catwalk or you\ncan go down the ladder to the muddy grounds below.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29892,
+    "key": 0
+   },
+   "down": {
+    "to": 29864,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29892,
+  "name": "On a wooden battlement",
+  "description": "Here in the centre of the wooden observation post you can see the blasted\ngates of the Legion walls to the north. From here you can see that most of\nthe buildings in the town or fortress that lie ahead are now rubble but there\nis a large black tower that has somehow survived the battles almost unscathed.\nYou can go east or west along the wooden catwalk.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29893,
+    "key": 0
+   },
+   "west": {
+    "to": 29891,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29893,
+  "name": "On a wooden battlement",
+  "description": "You are upon the makeshift battlement being used as an observation post during\nthe battles. Black wisps of smoke rise up from where the recent fireballs\nhave burnt the tower but newer materials have been brought in and hastily\nadded to replace the old. The wooden planks lead west on the catwalk or you\ncan go down the ladder to the muddy grounds below.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29892,
+    "key": 0
+   },
+   "down": {
+    "to": 29866,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29899,
+  "name": "On a dark landing",
+  "description": "You are on a landing of dark wood covered in unholy symbols. A winding\nstairwell leads down and there is an ebony grate in the west wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29733,
+    "keyword": "ebony grate",
+    "key": 29700,
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 29732,
+    "key": 0
+   }
+  }
+ }
+]

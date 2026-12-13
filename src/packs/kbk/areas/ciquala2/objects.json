@@ -1,0 +1,468 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13400,
+  "name": "ciquala's sword",
+  "short_descr": "Ciquala's sword",
+  "description": "A large, black sword lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "no_drop", "anti_good", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 11, 1, 4],
+  "level": 51,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13401,
+  "name": "ciquala's robe",
+  "short_descr": "Ciquala's robe",
+  "description": "A heavy pile of black cloth lies in the dust.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["magic", "no_drop", "anti_good", "no_remove"],
+  "wear_flags": ["take", "about"],
+  "value": [37, 64, 40, 42, 0],
+  "level": 51,
+  "weight": 14,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -30,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13402,
+  "name": "Ciquala's staff",
+  "short_descr": "ciquala's staff",
+  "description": "A black staff lies on the ground.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["magic", "no_drop", "anti_good", "no_remove"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, 20, 20, "cure critical", 0],
+  "level": 45,
+  "weight": 6,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": -1,
+    "level": 45
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 13403,
+  "name": "crate",
+  "short_descr": "crate",
+  "description": "A crate stands here.",
+  "material": "iron",
+  "item_type": "furniture",
+  "wear_flags": ["take"],
+  "value": [2, 2000, 24576, 100, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13404,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "A key lies on the ground.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13405,
+  "name": "key",
+  "short_descr": "a iron key",
+  "description": "A iron key lies on the ground.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13406,
+  "name": "key large",
+  "short_descr": "a large key",
+  "description": "A large key lies on the ground.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13407,
+  "name": "blue potion",
+  "short_descr": "a blue potion",
+  "description": "A blue bottle of liquid lies here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["no_drop"],
+  "wear_flags": ["take"],
+  "value": [38, "acid blast", "change sex", "", "detect invis"],
+  "level": 20,
+  "weight": 7,
+  "cost": 3200
+ },
+ {
+  "vnum": 13408,
+  "name": "emerald vial",
+  "short_descr": "an emerald vial",
+  "description": "An emerald vial lies here",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [42, "heal", "heal", "blindness", "change sex"],
+  "level": 20,
+  "weight": 7,
+  "cost": 3350
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 13409,
+  "name": "purple potion",
+  "short_descr": "purple potion",
+  "description": "A purple potion lies forgotten on the ground.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["invis", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [25, "stone skin", "teleport", "blindness", ""],
+  "level": 20,
+  "weight": 7,
+  "cost": 5600
+ },
+ {
+  "vnum": 13410,
+  "name": "testube clear",
+  "short_descr": "a clear testube",
+  "description": "A clear testube contains an unknown liquid.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["no_drop"],
+  "wear_flags": ["take"],
+  "value": [38, "burning hands", "colour spray", "protection evil", "giant strength"],
+  "level": 20,
+  "weight": 7,
+  "cost": 3300
+ },
+ {
+  "vnum": 13411,
+  "name": "vial green",
+  "short_descr": "a green vial",
+  "description": "A green vial sits on  a shelf.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [28, "create spring", "energy drain", "poison", "armor"],
+  "level": 20,
+  "weight": 7,
+  "cost": 2300
+ },
+ {
+  "vnum": 13412,
+  "name": "gold liquid vial",
+  "short_descr": "a vial with gold liquid",
+  "description": "A vial with a gold colored liquid sits on the floor.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [30, "weaken", "poison", "curse", "teleport"],
+  "level": 20,
+  "weight": 7,
+  "cost": 4300
+ },
+ {
+  "vnum": 13413,
+  "name": "milky liquid vial",
+  "short_descr": "a vial with milky liquid",
+  "description": "A vial with milky liquid sits on the shelf.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [30, "heal", "pass door", "armor", "teleport"],
+  "level": 20,
+  "weight": 7,
+  "cost": 4400
+ },
+ {
+  "vnum": 13414,
+  "name": "black potion",
+  "short_descr": "a black potion",
+  "description": "A black potion is waiting to be picked up.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [30, "shield", "infravision", "cause critical", "protection good"],
+  "level": 20,
+  "weight": 7,
+  "cost": 4900
+ },
+ {
+  "vnum": 13415,
+  "name": "beaker yellow",
+  "short_descr": "a beaker with yellow liquid",
+  "description": "A beaker filled with yellow bubbling liquid sits on the counter.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [30, "harm", "poison", "weaken", "sleep"],
+  "level": 20,
+  "weight": 7,
+  "cost": 3400
+ },
+ {
+  "vnum": 13416,
+  "name": "iron maiden",
+  "short_descr": "an iron maiden",
+  "description": "An iron maiden sits here, looking rather unused.  Why not try it on?",
+  "material": "iron",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [33, 26, 36, 18, 0],
+  "level": 33,
+  "weight": 33,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 33
+   },
+   {
+    "location": 1,
+    "modifier": -5,
+    "level": 33
+   },
+   {
+    "location": 5,
+    "modifier": -5,
+    "level": 33
+   },
+   {
+    "location": 13,
+    "modifier": -400,
+    "level": 33
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13417,
+  "name": "torturer's whip",
+  "short_descr": "the torturer's whip",
+  "description": "An enormous whip lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "invis", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 7, 9, 25, 4],
+  "level": 40,
+  "weight": 13,
+  "cost": 14700,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": -6,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 13418,
+  "name": "treasure coins gold",
+  "short_descr": "a humongous pile of gold",
+  "description": "A humongous pile of gold is waiting to be picked up.",
+  "material": "gold",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [2000, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 13419,
+  "name": "gems pile",
+  "short_descr": "a pile of gems",
+  "description": "A pile of gems lies on the ground.",
+  "material": "iron",
+  "item_type": "money",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take"],
+  "value": [3000, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13420,
+  "name": "crate",
+  "short_descr": "crate",
+  "description": "A crate stands here.",
+  "material": "iron",
+  "item_type": "furniture",
+  "wear_flags": ["take"],
+  "value": [2, 2000, 24576, 100, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13421,
+  "name": "crate",
+  "short_descr": "crate",
+  "description": "A crate stands here.",
+  "material": "iron",
+  "item_type": "furniture",
+  "wear_flags": ["take"],
+  "value": [2, 2000, 24576, 100, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13422,
+  "name": "crate",
+  "short_descr": "crate",
+  "description": "A crate stands here.",
+  "material": "iron",
+  "item_type": "furniture",
+  "wear_flags": ["take"],
+  "value": [2, 2000, 24576, 100, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13423,
+  "name": "crate",
+  "short_descr": "crate",
+  "description": "A crate stands here.",
+  "material": "iron",
+  "item_type": "furniture",
+  "wear_flags": ["take"],
+  "value": [2, 2000, 24576, 100, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13424,
+  "name": "fizzing bottle",
+  "short_descr": "a fizzing bottle",
+  "description": "A bottle of fizzing liquid lies here.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [28, "word of recall", "sleep", "poison", ""],
+  "level": 20,
+  "weight": 7,
+  "cost": 1000
+ },
+ {
+  "vnum": 13425,
+  "name": "grey potion",
+  "short_descr": "a grey potion",
+  "description": "A grey potion sits on the counter.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [30, "energy drain", "energy drain", "create food", "create spring"],
+  "level": 20,
+  "weight": 7,
+  "cost": 1000
+ }
+]

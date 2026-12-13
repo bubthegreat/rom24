@@ -20,7 +20,7 @@ SET_RACES = {"changeling", "lich", "angel", "vuuhu", "ruugrah", "malefisti"}  # 
 def test_kbks_races_and_classes_and_no_others(booted_world):
     assert list(const.pc_race_table) == KBK_PC_RACES
     assert list(const.races_to_pick()) == [name for name in KBK_PC_RACES if name not in SET_RACES]
-    assert len(const.race_table) == 49 and "giant" not in const.race_table and "bat" in const.race_table
+    assert len(const.race_table) == 50 and "null" in const.race_table and "giant" not in const.race_table and "bat" in const.race_table
     assert list(const.guild_table) == KBK_CLASSES and const.first_guild().name == "warrior"
     assert "mage basics" not in const.group_table and len(const.group_table) == 35
 

@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Bounty Cabal",
+ "credits": "{CABAL} Zornath Bounty Hunter's Guild",
+ "file_name": "bounty.are",
+ "index": 68,
+ "min_vnum": 8800,
+ "max_vnum": 8899
+}

@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "New Ofcol",
+ "credits": "{ 5 35} Hatchet New Ofcol",
+ "file_name": "ofcol2.are",
+ "index": 4,
+ "min_vnum": 600,
+ "max_vnum": 699
+}

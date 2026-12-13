@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Crusader Battlefield",
+ "credits": "{DEATH} Dioxide Battlefield",
+ "file_name": "battlefield.are",
+ "index": 61,
+ "min_vnum": 23100,
+ "max_vnum": 23199
+}

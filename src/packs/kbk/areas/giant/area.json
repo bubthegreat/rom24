@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Castle of Giants",
+ "credits": "{20 50} Barsak  Castle of Giants",
+ "file_name": "giant.are",
+ "index": 41,
+ "min_vnum": 13000,
+ "max_vnum": 13099
+}

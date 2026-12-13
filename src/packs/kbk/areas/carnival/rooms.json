@@ -1,0 +1,1592 @@
+[
+ {
+  "vnum": 24400,
+  "name": "On the banks of a misty river",
+  "description": "Mist swirls gently around you and rises up from the river to the south in\nthick trendils. The sounds of frogs and river birds echo faintly all\naround you, and greyed light filters down through the overhead tree\ncanopy. The river bank heads east and the actual river flows south of\nhere.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24401,
+    "key": 0
+   },
+   "south": {
+    "to": 9775,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24401,
+  "name": "On the banks of a misty river",
+  "description": "Mist swirls gently around you and rises up from the river to the south in\nthick trendils. The sounds of frogs and river birds echo faintly all\naround you, and greyed light filters down through the overhead tree\ncanopy. The river bank heads east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24402,
+    "key": 0
+   },
+   "west": {
+    "to": 24400,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24402,
+  "name": "On the banks of a misty river",
+  "description": "Mist swirls gently around you and rises up from the river to the south in\nthick trendils. The sounds of frogs and river birds echo faintly all\naround you, and greyed light filters down through the overhead tree\ncanopy. The river bank heads west, while the actual river lies to the\nsouth. North of here you can hear the sounds of bells and mutted voices.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24403,
+    "key": 0
+   },
+   "west": {
+    "to": 24401,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24403,
+  "name": "On a muddy path",
+  "description": "Thick mist covers the muddy pathway here. The path seems clear and there\nis little vegetation growing on or around it, yet there are also no signs\nof recent passage by other people. To the south the sounds of a river can\nbe heard, while north of here there seems to be a large clearing with\ntents and stalls.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24405,
+    "key": 0
+   },
+   "south": {
+    "to": 24402,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24404,
+  "name": "SW corner of the Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and clings\nto your hair. Decayed old bits of festive decoration and food lie \nscattered around, but there is little else to indicate any real life in\nthis carnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24407,
+    "key": 0
+   },
+   "east": {
+    "to": 24405,
+    "key": 0
+   },
+   "west": {
+    "to": 24416,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24405,
+  "name": "Southern clearing of the Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and clings\nto your hair. Decayed old bits of festive decoration and food lie \nscattered around, but there is little else to indicate any real life in\nthis carnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24408,
+    "key": 0
+   },
+   "east": {
+    "to": 24406,
+    "key": 0
+   },
+   "south": {
+    "to": 24403,
+    "key": 0
+   },
+   "west": {
+    "to": 24404,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24406,
+  "name": "SE corner of the Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and clings\nto your hair. Decayed old bits of festive decoration and food lie \nscattered around, but there is little else to indicate any real life in\nthis carnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24409,
+    "key": 0
+   },
+   "east": {
+    "to": 24423,
+    "key": 0
+   },
+   "west": {
+    "to": 24405,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24407,
+  "name": "Western side of the Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and\nclings to your hair. Decayed old bits of festive decoration and food lie\nscattered around, but there is little else to indicate any real life in this\ncarnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24410,
+    "key": 0
+   },
+   "east": {
+    "to": 24408,
+    "key": 0
+   },
+   "south": {
+    "to": 24404,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24408,
+  "name": "Central main Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and\nclings to your hair. Decayed old bits of festive decoration and food lie\nscattered around, but there is little else to indicate any real life in this\ncarnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24411,
+    "key": 0
+   },
+   "east": {
+    "to": 24409,
+    "key": 0
+   },
+   "south": {
+    "to": 24405,
+    "key": 0
+   },
+   "west": {
+    "to": 24407,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24409,
+  "name": "Eastern side of the Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and\nclings to your hair. Decayed old bits of festive decoration and food lie\nscattered around, but there is little else to indicate any real life in this\ncarnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24412,
+    "key": 0
+   },
+   "south": {
+    "to": 24406,
+    "key": 0
+   },
+   "west": {
+    "to": 24408,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24410,
+  "name": "Western side of the Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and\nclings to your hair. Decayed old bits of festive decoration and food lie\nscattered around, but there is little else to indicate any real life in this\ncarnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24413,
+    "key": 0
+   },
+   "east": {
+    "to": 24411,
+    "key": 0
+   },
+   "south": {
+    "to": 24407,
+    "key": 0
+   },
+   "west": {
+    "to": 24420,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24411,
+  "name": "Beneath a Billowing Calliope",
+  "description": "You stand beneath a huge canopy housing a strange contraption of metal\nand wood. It looks like some kind of merry-go-round, but instead of wooden\nhorses to ride it has torn and desicated bodies piled up on poles, with bone\ncarved seats set on their backs.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24414,
+    "key": 0
+   },
+   "east": {
+    "to": 24412,
+    "key": 0
+   },
+   "south": {
+    "to": 24408,
+    "key": 0
+   },
+   "west": {
+    "to": 24410,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24412,
+  "name": "Eastern Side of the Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and\nclings to your hair. Decayed old bits of festive decoration and food lie\nscattered around, but there is little else to indicate any real life in this\ncarnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24415,
+    "key": 0
+   },
+   "east": {
+    "to": 24421,
+    "key": 0
+   },
+   "south": {
+    "to": 24409,
+    "key": 0
+   },
+   "west": {
+    "to": 24411,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24413,
+  "name": "NW corner of the Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and\nclings to your hair. Decayed old bits of festive decoration and food lie\nscattered around, but there is little else to indicate any real life in this\ncarnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24414,
+    "key": 0
+   },
+   "south": {
+    "to": 24410,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24414,
+  "name": "Northern clearing of the Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and\nclings to your hair. Decayed old bits of festive decoration and food lie\nscattered around, but there is little else to indicate any real life in this\ncarnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24433,
+    "key": 0
+   },
+   "east": {
+    "to": 24415,
+    "key": 0
+   },
+   "south": {
+    "to": 24411,
+    "key": 0
+   },
+   "west": {
+    "to": 24413,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24415,
+  "name": "NE corner of the Carnival",
+  "description": "Mist hangs low over the ground and wet dew soaks your clothes and\nclings to your hair. Decayed old bits of festive decoration and food lie\nscattered around, but there is little else to indicate any real life in this\ncarnival.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24412,
+    "key": 0
+   },
+   "west": {
+    "to": 24414,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24416,
+  "name": "Amidst the Stalls",
+  "description": "The mist in this place sends cold chills through you as it slowly\nrises around you. There is almost no noise to be heard, certainly not what\nyou would expect from a normal carnival. Yet strangely enough there are stalls\nand tents erected, and motion can be seen within them.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24404,
+    "key": 0
+   },
+   "south": {
+    "to": 24424,
+    "key": 0
+   },
+   "west": {
+    "to": 24417,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24417,
+  "name": "Amidst the Stalls",
+  "description": "The mist in this place sends cold chills through you as it slowly\nrises around you. There is almost no noise to be heard, certainly not what\nyou would expect from a normal carnival. Yet strangely enough there are stalls\nand tents erected, and motion can be seen within them.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24418,
+    "key": 0
+   },
+   "east": {
+    "to": 24416,
+    "key": 0
+   },
+   "west": {
+    "to": 24425,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24418,
+  "name": "Amidst the Stalls",
+  "description": "The mist in this place sends cold chills through you as it slowly\nrises around you. There is almost no noise to be heard, certainly not what\nyou would expect from a normal carnival. Yet strangely enough there are stalls\nand tents erected, and motion can be seen within them.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24419,
+    "key": 0
+   },
+   "east": {
+    "to": 24429,
+    "key": 0
+   },
+   "south": {
+    "to": 24417,
+    "key": 0
+   },
+   "west": {
+    "to": 24426,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24419,
+  "name": "Amidst the Stalls",
+  "description": "The mist in this place sends cold chills through you as it slowly\nrises around you. There is almost no noise to be heard, certainly not what\nyou would expect from a normal carnival. Yet strangely enough there are stalls\nand tents erected, and motion can be seen within them.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24420,
+    "key": 0
+   },
+   "south": {
+    "to": 24418,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24420,
+  "name": "Amidst the Stalls",
+  "description": "The mist in this place sends cold chills through you as it slowly\nrises around you. There is almost no noise to be heard, certainly not what\nyou would expect from a normal carnival. Yet strangely enough there are stalls\nand tents erected, and motion can be seen within them.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24428,
+    "key": 0
+   },
+   "east": {
+    "to": 24410,
+    "key": 0
+   },
+   "west": {
+    "to": 24419,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24421,
+  "name": "Amidst the Stalls",
+  "description": "The mist in this place sends cold chills through you as it slowly\nrises around you. There is almost no noise to be heard, certainly not what\nyou would expect from a normal carnival. Yet strangely enough there are stalls\nand tents erected, and motion can be seen within them.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24432,
+    "key": 0
+   },
+   "south": {
+    "to": 24422,
+    "key": 0
+   },
+   "west": {
+    "to": 24412,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24422,
+  "name": "Amidst the Stalls",
+  "description": "The mist in this place sends cold chills through you as it slowly\nrises around you. There is almost no noise to be heard, certainly not what\nyou would expect from a normal carnival. Yet strangely enough there are stalls\nand tents erected, and motion can be seen within them.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24421,
+    "key": 0
+   },
+   "east": {
+    "to": 24431,
+    "key": 0
+   },
+   "south": {
+    "to": 24423,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24423,
+  "name": "Amidst the Stalls",
+  "description": "The mist in this place sends cold chills through you as it slowly\nrises around you. There is almost no noise to be heard, certainly not what\nyou would expect from a normal carnival. Yet strangely enough there are stalls\nand tents erected, and motion can be seen within them.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24422,
+    "key": 0
+   },
+   "south": {
+    "to": 24430,
+    "key": 0
+   },
+   "west": {
+    "to": 24406,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24424,
+  "name": "The Swordmaster's Tent",
+  "description": "Old posters proclaiming 'The Greatest Swordsman in the World' and\nother such things line the walls of this tent. On the ground several hacked\noff body parts have been left to rot, and a number of rusted swords are still\nembedded in some of them.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24416,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24425,
+  "name": "In a Clearing of Nails",
+  "description": "This entire clearing has been embedded with nails. From tiny pin-like\nnails to huge dagger sized ones, they protrude sickeningly from the ground.\nThe impaled and torn remains of some unfortunate soul still hangs loosely upon\nsome of these, but the rest seem rusty and out of use.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24417,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24426,
+  "name": "The Gypsy's Stall",
+  "description": "A single rotted table is all that seems to be in this room. Mist seeps\nin from the side of the stall, and a strange stench fills the air.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24418,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24427,
+  "name": "Inside the Cage of Freaks",
+  "description": "Excrement and disgusting food stuffs litter the cage. All around you\nthe signs of degredation and death can be smelled and felt.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24428,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 24428,
+  "name": "The Freak House",
+  "description": "Signs on the walls show rough drawings of horrible creatures and\nadvertise them with lines like, 'See the Terrible Three headed Tiger!\".\nThere is a disgusting smell coming from the cage west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24420,
+    "key": 0
+   },
+   "west": {
+    "to": 24427,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 24429,
+  "name": "In a Star covered Tent",
+  "description": "A single decayed table sits in this room, with pieces of shattered\nglass upon it. The glass appears to be the fragmentary remains of a crystal\nball, and thick green mist seems to be seeping out of it. Nothing else but\nthe exit west is of much interest in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 24418,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24430,
+  "name": "In a Blood-stained Stall",
+  "description": "Blood and guts are spattered all over the stall walls, and drenched\ninto the ground. A sign reads: 'Amazing Blood Brothers! See them drink the\nblood from an entire human being in one minute!'.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24423,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24431,
+  "name": "The Tent of Ill-fortune",
+  "description": "This tent has holes and rips all through it. Mist seeps into it from\noutside, and the floor is barely visible through it all. A small table with\nsome burnt cards and dried tea leaves is in the middle of the room.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 24422,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24432,
+  "name": "A Gold-lined Tent",
+  "description": "This tent is covered in what appears to be gold dust, and the floor\niteself looks as if made of gold. Yet there is something strangely wrong about\nit all..almost as if it is some kind of trick.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 24421,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24433,
+  "name": "A cleared pathway",
+  "description": "You stand on a pathway that has been cleared though the woods north\nof the carnival area. North of here you can see a huge tent of some kind\nnestled within the woodlands.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24434,
+    "key": 0
+   },
+   "south": {
+    "to": 24414,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24434,
+  "name": "Before the Grand Tent",
+  "description": "In front of you a huge grey tent has been erected. Mist wraps around it\nalmost like a second skin, and from within you can hear strange sounds of pain\nand anguish. A pathway has been cleared around the tent, and another path leads\nsouth away from here.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24458,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 24435,
+    "key": 0
+   },
+   "south": {
+    "to": 24433,
+    "key": 0
+   },
+   "west": {
+    "to": 24451,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24435,
+  "name": "Southern end of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath heads east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24436,
+    "key": 0
+   },
+   "west": {
+    "to": 24434,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24436,
+  "name": "A corner of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath contines north and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24437,
+    "key": 0
+   },
+   "west": {
+    "to": 24435,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24437,
+  "name": "Eastern side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues north and south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24438,
+    "key": 0
+   },
+   "south": {
+    "to": 24436,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24438,
+  "name": "Eastern side of the Grand Tend",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues north and south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24439,
+    "key": 0
+   },
+   "south": {
+    "to": 24437,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24439,
+  "name": "Eastern side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues north and south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24440,
+    "key": 0
+   },
+   "south": {
+    "to": 24438,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24440,
+  "name": "Eastern side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues north and south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24441,
+    "key": 0
+   },
+   "south": {
+    "to": 24439,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24441,
+  "name": "A Corner of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues south and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24440,
+    "key": 0
+   },
+   "west": {
+    "to": 24442,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24442,
+  "name": "Northern side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24441,
+    "key": 0
+   },
+   "west": {
+    "to": 24443,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24443,
+  "name": "Northern side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues east and west, while to the north a patch of burnt woodland can\nbe seen.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24479,
+    "key": 0
+   },
+   "east": {
+    "to": 24442,
+    "key": 0
+   },
+   "west": {
+    "to": 24444,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24444,
+  "name": "Northern side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24443,
+    "key": 0
+   },
+   "west": {
+    "to": 24445,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24445,
+  "name": "A Corner of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues east and south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24444,
+    "key": 0
+   },
+   "south": {
+    "to": 24446,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24446,
+  "name": "Western side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues north and south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24445,
+    "key": 0
+   },
+   "south": {
+    "to": 24447,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24447,
+  "name": "Western side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. To the\nwest a path through the woods has been cleared.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24446,
+    "key": 0
+   },
+   "south": {
+    "to": 24448,
+    "key": 0
+   },
+   "west": {
+    "to": 24452,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24448,
+  "name": "Western side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues north and south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24447,
+    "key": 0
+   },
+   "south": {
+    "to": 24449,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24449,
+  "name": "Western side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues north and south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24448,
+    "key": 0
+   },
+   "south": {
+    "to": 24450,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24450,
+  "name": "A Corner of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues north and east.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24449,
+    "key": 0
+   },
+   "east": {
+    "to": 24451,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24451,
+  "name": "Southern side of the Grand Tent",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring. The\npath continues east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24434,
+    "key": 0
+   },
+   "west": {
+    "to": 24450,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24452,
+  "name": "A path through the mist",
+  "description": "You stand outside a huge, mist enshrouded tent. Strange sounds of pain\nand anguish can be heard from within, but nothing seems to be stirring.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24447,
+    "key": 0
+   },
+   "west": {
+    "to": 24453,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24453,
+  "name": "A path through the mist",
+  "description": "The path through the woods is cold and unnerving. There are no normal\nwildlife sounds, and the surrounding foliage looks almost evil. To the east\nthe path heads towards a huge tent, while west it gets darker.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24452,
+    "key": 0
+   },
+   "south": {
+    "to": 24454,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24454,
+  "name": "A path through the mist",
+  "description": "The path here is very cold and mist rises up past your legs. A soft\nrasping sound echoes faintly around you, but it seems to come and go without\nany purpose or direction.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24453,
+    "key": 0
+   },
+   "west": {
+    "to": 24455,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24455,
+  "name": "A path through the mist",
+  "description": "The path is enshrouded in mist and only a faint cold light filters in\nfrom the thick tree canopy overhead. A feeling of dread evil is being exuded\nby the very trees themselves.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24454,
+    "key": 0
+   },
+   "west": {
+    "to": 24456,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24456,
+  "name": "Beneath a Strange Hut",
+  "description": "Here within the darkened woods you have come upon a strange hut on\nchicken legs. The hut itself looks normal, but rests upon a pair of huge\nlegs. From above you the sounds of hissing and bubbling can be heard within\nthe hut.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24455,
+    "key": 0
+   },
+   "up": {
+    "to": 24457,
+    "keyword": "hut door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 24457,
+  "name": "Inside Baba-Yaga's Hut",
+  "description": "The inside of this hut is enormous. Far larger than it could possibly\nbe from it's outside dimensions. Powerful magic fills the room, and you see\nboiling, bubbling potions scattered around the room.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "down": {
+    "to": 24456,
+    "keyword": "hut door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 24458,
+  "name": "Entrance to the Grand Tent",
+  "description": "You stand at the entrance to a massive tent. It looks like a normal\ncircus tent, but there is something sinster about it all. Mist seeps through\nthe bottom of it and covers the ground, making it hard to see what you are\nwalking into. To the east and west are spectator stands\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24464,
+    "key": 0
+   },
+   "south": {
+    "to": 24434,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 24459,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24459,
+  "name": "In the Stands of the Grand Tent",
+  "description": "You are amongst some spectator stands in a huge circus tent. Some old\nbones rest upon the seats, but nobody else is here. Through the mist filling\nthe region you can make out vague figures moving in the centre ring of\nthe tent. Sounds of pain and anguish can be heard faintly echoing through\nthe air.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24460,
+    "key": 0
+   },
+   "east": {
+    "to": 24458,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24460,
+  "name": "In the Stands of the Grand Tent",
+  "description": "You are amongst some spectator stands in a huge circus tent. Some old\nbones rest upon the seats, but nobody else is here. Through the mist filling\nthe region you can make out vague figures moving in the centre ring of\nthe tent. Sounds of pain and anguish can be heard faintly echoing through\nthe air.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24461,
+    "key": 0
+   },
+   "south": {
+    "to": 24459,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24461,
+  "name": "In the Stands of the Grand Tent",
+  "description": "You are amongst some spectator stands in a huge circus tent. Some old\nbones rest upon the seats, but nobody else is here. Through the mist filling\nthe region you can make out vague figures moving in the centre ring of\nthe tent. Sounds of pain and anguish can be heard faintly echoing through\nthe air.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24462,
+    "key": 0
+   },
+   "south": {
+    "to": 24460,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24462,
+  "name": "In the Stands of the Grand Tent",
+  "description": "You are amongst some spectator stands in a huge circus tent. Some old\nbones rest upon the seats, but nobody else is here. Through the mist filling\nthe region you can make out vague figures moving in the centre ring of\nthe tent. Sounds of pain and anguish can be heard faintly echoing through\nthe air.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24463,
+    "key": 0
+   },
+   "south": {
+    "to": 24461,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24463,
+  "name": "Above the Main Ring",
+  "description": "At the end of the main spectator stands there is a ladder leading down\ninto the main circus ring. The mist within is so thick and high that nothing\ncan be seen, but vague figures can be seen moving around. A sense of\nsomething evil comes from below...\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 24462,
+    "key": 0
+   },
+   "down": {
+    "to": 24471,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24464,
+  "name": "In the Stands of the Grand Tent",
+  "description": "You are amongst some spectator stands in a huge circus tent. Some old\nbones rest upon the seats, but nobody else is here. Through the mist filling\nthe region you can make out vague figures moving in the centre ring of\nthe tent. Sounds of pain and anguish can be heard faintly echoing through\nthe air.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24465,
+    "key": 0
+   },
+   "west": {
+    "to": 24458,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24465,
+  "name": "In the Stands of the Grand Tent",
+  "description": "You are amongst some spectator stands in a huge circus tent. Some old\nbones rest upon the seats, but nobody else is here. Through the mist filling\nthe region you can make out vague figures moving in the centre ring of\nthe tent. Sounds of pain and anguish can be heard faintly echoing through\nthe air.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24466,
+    "key": 0
+   },
+   "south": {
+    "to": 24464,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24466,
+  "name": "In the Stands of the Grand Tent",
+  "description": "You are amongst some spectator stands in a huge circus tent. Some old\nbones rest upon the seats, but nobody else is here. Through the mist filling\nthe region you can make out vague figures moving in the centre ring of\nthe tent. Sounds of pain and anguish can be heard faintly echoing through\nthe air.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24465,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24467,
+  "name": "Lost in the Misty Ring",
+  "description": "The mist within the main circus ring is head high and so thick it could\nalmost be a forest fire's smoke. Except that it is chillingly cold and soaking\ninto your body with a strange deathly touch. Around you shapes can be seen\nmoving, but it is hard to see exactly what they are, or what they are doing.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24473,
+    "key": 0
+   },
+   "east": {
+    "to": 24468,
+    "key": 0
+   },
+   "south": {
+    "to": 24470,
+    "key": 0
+   },
+   "west": {
+    "to": 24469,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24468,
+  "name": "Lost in the Misty Ring",
+  "description": "The mist within the main circus ring is head high and so thick it could\nalmost be a forest fire's smoke. Except that it is chillingly cold and soaking\ninto your body with a strange deathly touch. Around you shapes can be seen\nmoving, but it is hard to see exactly what they are, or what they are doing.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24477,
+    "key": 0
+   },
+   "east": {
+    "to": 24469,
+    "key": 0
+   },
+   "south": {
+    "to": 24471,
+    "key": 0
+   },
+   "west": {
+    "to": 24467,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24469,
+  "name": "Lost in the Misty Ring",
+  "description": "The mist within the main circus ring is head high and so thick it could\nalmost be a forest fire's smoke. Except that it is chillingly cold and soaking\ninto your body with a strange deathly touch. Around you shapes can be seen\nmoving, but it is hard to see exactly what they are, or what they are doing.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24475,
+    "key": 0
+   },
+   "east": {
+    "to": 24467,
+    "key": 0
+   },
+   "south": {
+    "to": 24472,
+    "key": 0
+   },
+   "west": {
+    "to": 24468,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24470,
+  "name": "Lost in the Misty Ring",
+  "description": "The mist within the main circus ring is head high and so thick it could\nalmost be a forest fire's smoke. Except that it is chillingly cold and soaking\ninto your body with a strange deathly touch. Around you shapes can be seen\nmoving, but it is hard to see exactly what they are, or what they are doing.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24467,
+    "key": 0
+   },
+   "east": {
+    "to": 24471,
+    "key": 0
+   },
+   "south": {
+    "to": 24473,
+    "key": 0
+   },
+   "west": {
+    "to": 24472,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24471,
+  "name": "Lost in the Misty Ring",
+  "description": "The mist within the main circus ring is head high and so thick it could\nalmost be a forest fire's smoke. Except that it is chillingly cold and soaking\ninto your body with a strange deathly touch. Around you shapes can be seen\nmoving, but it is hard to see exactly what they are, or what they are doing.\nA ladder ascends out of the mist from here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24468,
+    "key": 0
+   },
+   "east": {
+    "to": 24472,
+    "key": 0
+   },
+   "south": {
+    "to": 24474,
+    "key": 0
+   },
+   "west": {
+    "to": 24470,
+    "key": 0
+   },
+   "up": {
+    "to": 24463,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24472,
+  "name": "Lost in the Misty Ring",
+  "description": "The mist within the main circus ring is head high and so thick it could\nalmost be a forest fire's smoke. Except that it is chillingly cold and soaking\ninto your body with a strange deathly touch. Around you shapes can be seen\nmoving, but it is hard to see exactly what they are, or what they are doing.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24469,
+    "key": 0
+   },
+   "east": {
+    "to": 24476,
+    "key": 0
+   },
+   "south": {
+    "to": 24475,
+    "key": 0
+   },
+   "west": {
+    "to": 24471,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24473,
+  "name": "Lost in the Misty Ring",
+  "description": "The mist within the main circus ring is head high and so thick it could\nalmost be a forest fire's smoke. Except that it is chillingly cold and soaking\ninto your body with a strange deathly touch. Around you shapes can be seen\nmoving, but it is hard to see exactly what they are, or what they are doing.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24470,
+    "key": 0
+   },
+   "east": {
+    "to": 24474,
+    "key": 0
+   },
+   "south": {
+    "to": 24467,
+    "key": 0
+   },
+   "west": {
+    "to": 24478,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24474,
+  "name": "Lost in the Misty Ring",
+  "description": "The mist within the main circus ring is head high and so thick it could\nalmost be a forest fire's smoke. Except that it is chillingly cold and soaking\ninto your body with a strange deathly touch. Around you shapes can be seen\nmoving, but it is hard to see exactly what they are, or what they are doing.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24471,
+    "key": 0
+   },
+   "east": {
+    "to": 24475,
+    "key": 0
+   },
+   "south": {
+    "to": 24468,
+    "key": 0
+   },
+   "west": {
+    "to": 24473,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24475,
+  "name": "Lost in the Misty Ring",
+  "description": "The mist within the main circus ring is head high and so thick it could\nalmost be a forest fire's smoke. Except that it is chillingly cold and soaking\ninto your body with a strange deathly touch. Around you shapes can be seen\nmoving, but it is hard to see exactly what they are, or what they are doing.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24472,
+    "key": 0
+   },
+   "east": {
+    "to": 24473,
+    "key": 0
+   },
+   "south": {
+    "to": 24469,
+    "key": 0
+   },
+   "west": {
+    "to": 24474,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24476,
+  "name": "Before the Turning Wheel",
+  "description": "You have come across a huge wheel that is slowly rotating in the mists.\nStrapped to the wooden devices are the bodies of several young women, all in\nvarious stages of decomposition. Deep cuts linger on all of their bodies, and\nseveral small knives still protrude from a couple. All around you the mist\nswirls and hides other such horrors.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24469,
+    "key": 0
+   },
+   "east": {
+    "to": 24470,
+    "key": 0
+   },
+   "south": {
+    "to": 24475,
+    "key": 0
+   },
+   "west": {
+    "to": 24472,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24477,
+  "name": "In the Clown Corner",
+  "description": "The mist here receedes a little to show a clear floor space with a\nlot of rubbish lying around. Very little else is here though, and it doesn't\nappear to be of any real interest.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24474,
+    "key": 0
+   },
+   "east": {
+    "to": 24469,
+    "key": 0
+   },
+   "south": {
+    "to": 24468,
+    "key": 0
+   },
+   "west": {
+    "to": 24467,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24478,
+  "name": "In the Burning Pentegram",
+  "description": "The mists here seems to swirl around the centre of the room where a\nlarge pentegram has been drawn out in dried, congealed blood. Candles line the\nunholy shape and give it a strange hazy look amidst the chill mist.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24470,
+    "key": 0
+   },
+   "east": {
+    "to": 24473,
+    "key": 0
+   },
+   "south": {
+    "to": 24467,
+    "key": 0
+   },
+   "west": {
+    "to": 24475,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24479,
+  "name": "A Blackened path",
+  "description": "There seems little of interest here but blackened and burnt trees. For\nsome reason this part of the area seems even darker than the rest. To the south\nyou can make out a huge carnival tent.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24480,
+    "key": 0
+   },
+   "south": {
+    "to": 24443,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24480,
+  "name": "On a burnt path",
+  "description": "The path here is burned badly and bits of cooked flesh have been left\nhanging from bushes. The smell of death and decay hangs heavily in the air.\nSomething truly dark has been using this passage for something. To the east\nyou can make out smoke rising from what appears to be the very ground itself.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24481,
+    "key": 0
+   },
+   "south": {
+    "to": 24479,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24481,
+  "name": "On a burnt path",
+  "description": "The path here becomes even more badly scorched, and the few trees that\nstand here have been reduced to blackened piles of charcoal. To the east you\ncan make out a huge pit from which thick roiling smoke pours forth.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24482,
+    "key": 0
+   },
+   "west": {
+    "to": 24480,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24482,
+  "name": "Above a Black Pit",
+  "description": "You stand above a huge gaping pit in the woodlands. All around it the\nforest is burnt and dead, suffocated by the thick choking smoke that is spewing\nforth. The smoke is so thick you can only make out faint orange flames within\nthe pit, and right now it appears impossible to enter.\n",
+  "sector_type": 2,
+  "exits": {
+   "west": {
+    "to": 24481,
+    "key": 0
+   }
+  }
+ }
+]

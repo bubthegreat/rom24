@@ -1,0 +1,3436 @@
+[
+ {
+  "vnum": 13700,
+  "name": "In the ruins of the south gate",
+  "description": "You stand before a pile of rubble marking the entrance to what looked to once\nbe a fabulous elven city. Remains of what was once great still linger even\nhere in the rocks and creeping undergrowth. The shattered archway leading\ninto the city bears the markings of elvish highlords of longpast. To the\neast and west you can make out rock strewn paths around the city\nbattlements. South of here heads into the dark forests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13736,
+    "key": 0
+   },
+   "east": {
+    "to": 13701,
+    "key": 0
+   },
+   "south": {
+    "to": 22523,
+    "key": 0
+   },
+   "west": {
+    "to": 13723,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13701,
+  "name": "In the ruins of the southern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13702,
+    "key": 0
+   },
+   "west": {
+    "to": 13700,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13702,
+  "name": "In the ruins of the southern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13703,
+    "key": 0
+   },
+   "west": {
+    "to": 13701,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13703,
+  "name": "In the ruins of the southern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13704,
+    "key": 0
+   },
+   "west": {
+    "to": 13702,
+    "key": 0
+   },
+   "up": {
+    "to": 13735,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13704,
+  "name": "In the ruins of the eastern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13705,
+    "key": 0
+   },
+   "south": {
+    "to": 13703,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13705,
+  "name": "In the ruins of the eastern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling. To the east\nthere is a gap in the broekn walls, leading out to the surrroudning\nforests. ",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13706,
+    "key": 0
+   },
+   "east": {
+    "to": 22519,
+    "key": 0
+   },
+   "south": {
+    "to": 13704,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13706,
+  "name": "In the ruins of the eastern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13707,
+    "key": 0
+   },
+   "south": {
+    "to": 13705,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13707,
+  "name": "In the ruins of the eastern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13708,
+    "key": 0
+   },
+   "south": {
+    "to": 13706,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13708,
+  "name": "In the ruins of the eastern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13709,
+    "key": 0
+   },
+   "south": {
+    "to": 13707,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13709,
+  "name": "In the northeastern corner wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13708,
+    "key": 0
+   },
+   "west": {
+    "to": 13710,
+    "key": 0
+   },
+   "up": {
+    "to": 13730,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13710,
+  "name": "In the ruins of the northern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13709,
+    "key": 0
+   },
+   "west": {
+    "to": 13711,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13711,
+  "name": "In the ruins of the northern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13710,
+    "key": 0
+   },
+   "west": {
+    "to": 13712,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13712,
+  "name": "In the ruins of the northern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling. To the north is\na break in the shattered walls, leading out to the surrounding forests.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22524,
+    "key": 0
+   },
+   "east": {
+    "to": 13711,
+    "key": 0
+   },
+   "west": {
+    "to": 13713,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13713,
+  "name": "In the ruins of the northern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13712,
+    "key": 0
+   },
+   "west": {
+    "to": 13714,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13714,
+  "name": "In the ruins of the northern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13713,
+    "key": 0
+   },
+   "west": {
+    "to": 13715,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13715,
+  "name": "In the northwest corner wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13714,
+    "key": 0
+   },
+   "south": {
+    "to": 13716,
+    "key": 0
+   },
+   "up": {
+    "to": 13724,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13716,
+  "name": "In the ruins of the western wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13715,
+    "key": 0
+   },
+   "south": {
+    "to": 13717,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13717,
+  "name": "In the ruins of the western wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling. There is a\nslight chip in the easter wall here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13716,
+    "key": 0
+   },
+   "east": {
+    "to": 13875,
+    "keyword": "secret wall",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13718,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13718,
+  "name": "In the ruins of the western wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13717,
+    "key": 0
+   },
+   "south": {
+    "to": 13719,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13719,
+  "name": "In the ruins of the western wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13718,
+    "key": 0
+   },
+   "south": {
+    "to": 13720,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13720,
+  "name": "In the ruins of the western wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13719,
+    "key": 0
+   },
+   "south": {
+    "to": 13721,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13721,
+  "name": "In the southwest corner",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13720,
+    "key": 0
+   },
+   "east": {
+    "to": 13722,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13722,
+  "name": "In the ruins of the southern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13723,
+    "key": 0
+   },
+   "west": {
+    "to": 13721,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13723,
+  "name": "In the ruins of the southern wall",
+  "description": "You are standing amidst the ruins of the great city. Large rocks have\nfallen carelessly along the pathway and their absence from the walls is\nplain from the large holes in it. A strong smell of decay is evident, and\nthe wind that whistles softly down the rocks is chilling.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13700,
+    "key": 0
+   },
+   "west": {
+    "to": 13722,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13724,
+  "name": "On the remains of the battlement walls",
+  "description": "You are standing up on the rubbled remains of the city walls. The walls are\nbroken and rubbled, and the walkway around them is dangerous. Cold wind blows\nover you and a dark shadow from the surrounding forest seems to cover\neverything. The walkway heads east or back down to the ruined path of the\ncity's old walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13725,
+    "key": 0
+   },
+   "down": {
+    "to": 13715,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13725,
+  "name": "On the remains of the battlement walls",
+  "description": "You are standing up on the rubbled remains of the city walls. The walls are\nbroken and rubbled, and the walkway around them is dangerous. Cold wind blows\nover you and a dark shadow from the surrounding forest seems to cover\neverything. The walkway heads east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13726,
+    "key": 0
+   },
+   "west": {
+    "to": 13724,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13726,
+  "name": "On the remains of the battlement walls",
+  "description": "You are standing up on the rubbled remains of the city walls. The walls are\nbroken and rubbled, and the walkway around them is dangerous. Cold wind blows\nover you and a dark shadow from the surrounding forest seems to cover\neverything. The walkway heads east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13727,
+    "key": 0
+   },
+   "west": {
+    "to": 13725,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13727,
+  "name": "On the remains of the battlement walls",
+  "description": "You are standing up on the rubbled remains of the city walls. The walls are\nbroken and rubbled, and the walkway around them is dangerous. Cold wind blows\nover you and a dark shadow from the surrounding forest seems to cover\neverything. The walkway heads east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13728,
+    "key": 0
+   },
+   "west": {
+    "to": 13726,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13728,
+  "name": "On the remains of the battlement walls",
+  "description": "You are standing up on the rubbled remains of the city walls. The walls are\nbroken and rubbled, and the walkway around them is dangerous. Cold wind blows\nover you and a dark shadow from the surrounding forest seems to cover\neverything. The walkway heads east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13729,
+    "key": 0
+   },
+   "west": {
+    "to": 13727,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13729,
+  "name": "On the remains of the battlement walls",
+  "description": "You are standing up on the rubbled remains of the city walls. The walls are\nbroken and rubbled, and the walkway around them is dangerous. Cold wind blows\nover you and a dark shadow from the surrounding forest seems to cover\neverything. The walkway heads east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13730,
+    "key": 0
+   },
+   "west": {
+    "to": 13728,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13730,
+  "name": "On the remains of the battlement walls",
+  "description": "You are standing up on the rubbled remains of the city walls. The walls are\nbroken and rubbled, and the walkway around them is dangerous. Cold wind blows\nover you and a dark shadow from the surrounding forest seems to cover\neverything. The walkway heads south and west, or you can go down to the\nrubble of the walkway around the city walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13731,
+    "key": 0
+   },
+   "west": {
+    "to": 13729,
+    "key": 0
+   },
+   "down": {
+    "to": 13709,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13731,
+  "name": "On the remains of the battlement walls",
+  "description": "You are standing up on the rubbled remains of the city walls. The walls are\nbroken and rubbled, and the walkway around them is dangerous. Cold wind blows\nover you and a dark shadow from the surrounding forest seems to cover\neverything. The walkway heads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13730,
+    "key": 0
+   },
+   "south": {
+    "to": 13732,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13732,
+  "name": "On the remains of the battlement walls",
+  "description": "The battlements here have totally collapsed. To the south the magnificent\nstone walls have caved in to make an impassable pile of rubble seperating\nthis northern end of the wall from the southern. You can only head back\nnorth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13731,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13733,
+  "name": "On the remains of the battlement walls",
+  "description": "The battlements here have totally collapsed. To the north the magnificent\nstone walls have caved in to make an impassable pile of rubble seperating\nthis southern end of the wall from the northern. You can only head back\nsouth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13734,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13734,
+  "name": "On the remains of the battlement walls",
+  "description": "You are standing up on the rubbled remains of the city walls. The walls are\nbroken and rubbled, and the walkway around them is dangerous. Cold wind blows\nover you and a dark shadow from the surrounding forest seems to cover\neverything. The walkway heads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13733,
+    "key": 0
+   },
+   "south": {
+    "to": 13735,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13735,
+  "name": "On the remains of the battlement walls",
+  "description": "You are standing up on the rubbled remains of the city walls. The walls are\nbroken and rubbled, and the walkway around them is dangerous. Cold wind blows\nover you and a dark shadow from the surrounding forest seems to cover\neverything. The walkway heads north or you can go down to the rubbled ruins\nof the city walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13734,
+    "key": 0
+   },
+   "down": {
+    "to": 13703,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13736,
+  "name": "In the ruins of the southern courtyard",
+  "description": "The courtyard here is shattered and ruined after the devestation of some ages\npast and long forgotten conflict. Rubble has fallen freely across the once\nbeautiful marble courts, and the stone fountain is dry and crumbling. To the\nnorth lies the ruins of Myth Drannor. A large collapsed archway heads south\nout of the city and toward the surrounding forest.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13739,
+    "key": 0
+   },
+   "south": {
+    "to": 13700,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13737,
+  "name": "In the corner of the stone ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. The ground here is level\nand reasonably flat, indicating that it was probably a market or common\narea.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13742,
+    "key": 0
+   },
+   "east": {
+    "to": 13738,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13738,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13743,
+    "key": 0
+   },
+   "east": {
+    "to": 13739,
+    "key": 0
+   },
+   "west": {
+    "to": 13737,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13739,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13744,
+    "key": 0
+   },
+   "east": {
+    "to": 13740,
+    "key": 0
+   },
+   "south": {
+    "to": 13736,
+    "key": 0
+   },
+   "west": {
+    "to": 13738,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13740,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13745,
+    "key": 0
+   },
+   "east": {
+    "to": 13741,
+    "key": 0
+   },
+   "west": {
+    "to": 13739,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13741,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13746,
+    "key": 0
+   },
+   "west": {
+    "to": 13740,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13742,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13747,
+    "key": 0
+   },
+   "east": {
+    "to": 13743,
+    "key": 0
+   },
+   "south": {
+    "to": 13737,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13743,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13748,
+    "key": 0
+   },
+   "east": {
+    "to": 13744,
+    "key": 0
+   },
+   "south": {
+    "to": 13738,
+    "key": 0
+   },
+   "west": {
+    "to": 13742,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13744,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13745,
+    "key": 0
+   },
+   "south": {
+    "to": 13739,
+    "key": 0
+   },
+   "west": {
+    "to": 13743,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13745,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13749,
+    "key": 0
+   },
+   "east": {
+    "to": 13746,
+    "key": 0
+   },
+   "south": {
+    "to": 13740,
+    "key": 0
+   },
+   "west": {
+    "to": 13744,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13746,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13750,
+    "key": 0
+   },
+   "east": {
+    "to": 13770,
+    "key": 0
+   },
+   "south": {
+    "to": 13741,
+    "key": 0
+   },
+   "west": {
+    "to": 13745,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13747,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13751,
+    "key": 0
+   },
+   "east": {
+    "to": 13748,
+    "key": 0
+   },
+   "south": {
+    "to": 13742,
+    "key": 0
+   },
+   "west": {
+    "to": 13761,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13748,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13752,
+    "key": 0
+   },
+   "south": {
+    "to": 13743,
+    "key": 0
+   },
+   "west": {
+    "to": 13747,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13749,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13754,
+    "key": 0
+   },
+   "east": {
+    "to": 13750,
+    "key": 0
+   },
+   "south": {
+    "to": 13745,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13750,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13755,
+    "key": 0
+   },
+   "south": {
+    "to": 13746,
+    "key": 0
+   },
+   "west": {
+    "to": 13749,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13751,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13756,
+    "key": 0
+   },
+   "east": {
+    "to": 13752,
+    "key": 0
+   },
+   "south": {
+    "to": 13747,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13752,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13757,
+    "key": 0
+   },
+   "east": {
+    "to": 13753,
+    "key": 0
+   },
+   "south": {
+    "to": 13748,
+    "key": 0
+   },
+   "west": {
+    "to": 13751,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13753,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13758,
+    "key": 0
+   },
+   "east": {
+    "to": 13754,
+    "key": 0
+   },
+   "west": {
+    "to": 13752,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13754,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13759,
+    "key": 0
+   },
+   "east": {
+    "to": 13755,
+    "key": 0
+   },
+   "south": {
+    "to": 13749,
+    "key": 0
+   },
+   "west": {
+    "to": 13753,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13755,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13760,
+    "key": 0
+   },
+   "south": {
+    "to": 13750,
+    "key": 0
+   },
+   "west": {
+    "to": 13754,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13756,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13757,
+    "key": 0
+   },
+   "south": {
+    "to": 13751,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13757,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13758,
+    "key": 0
+   },
+   "south": {
+    "to": 13752,
+    "key": 0
+   },
+   "west": {
+    "to": 13756,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13758,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13779,
+    "key": 0
+   },
+   "east": {
+    "to": 13759,
+    "key": 0
+   },
+   "south": {
+    "to": 13753,
+    "key": 0
+   },
+   "west": {
+    "to": 13757,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13759,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13760,
+    "key": 0
+   },
+   "south": {
+    "to": 13754,
+    "key": 0
+   },
+   "west": {
+    "to": 13758,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13760,
+  "name": "Swampy grounds amidst the ruins",
+  "description": "You are within the rubbled remains of an ancient city. Plants and weeds have\ngrown across everything, and much of the time it almost seems as if the\nforest is trying to bury the city into the past. There is a lot of wet, damp\npuddles of mud in the ground here, almost like a swamp was starting to form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13811,
+    "key": 0
+   },
+   "south": {
+    "to": 13755,
+    "key": 0
+   },
+   "west": {
+    "to": 13759,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13761,
+  "name": "Under a broken archway",
+  "description": "Above you is a majestic but shattered stone archway. Intricately carved signs\nhave been cut into it, and fine gems still lie embedded on it's surface. If\never there was an indication of an abandoned city this is it, gems left here\nuntouched by even common looters and scavangers that usually haunt ruins. To\nthe east the ruins open out into a large open space filled with swampish weeds\nand wet muddy gorund. In the distant north you can make out the ruins of some\ntowers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13762,
+    "key": 0
+   },
+   "east": {
+    "to": 13747,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13762,
+  "name": "Walking through the rubbled ruins",
+  "description": "You are amidst the ruins of the ancient elven city. All around you the stones\nhave been crushed and scattered, left to erode with time. The greatness that\nwas once here is long since gone and only the fine delicate stonework gives\nany indication of what once was. The ruins wind north towards some towers, or\nsouth to what appears to be a large broken archway.`\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13763,
+    "key": 0
+   },
+   "south": {
+    "to": 13761,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13763,
+  "name": "Walking through the rubbled ruins",
+  "description": "You are amidst the ruins of the ancient elven city. All around you the stones\nhave been crushed and scattered, left to erode with time. The greatness that\nwas once here is long since gone and only the fine delicate stonework gives\nany indication of what once was. The ruins wind west and north towards some\ntowers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13762,
+    "key": 0
+   },
+   "west": {
+    "to": 13764,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13764,
+  "name": "Walking through the rubbled ruins",
+  "description": "You are amidst the ruins of the ancient elven city. All around you the stones\nhave been crushed and scattered, left to erode with time. The greatness that\nwas once here is long since gone and only the fine delicate stonework gives\nany indication of what once was. The ruins wind north towards a junction.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13765,
+    "key": 0
+   },
+   "east": {
+    "to": 13763,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13765,
+  "name": "Between the Towers of Passing",
+  "description": "You are standing in a large open space that appears almost as if maintained\nand kept clear. The rubble and overgrown forest flora seems to have avoided\nthis region, and the destruction is more subdued here. Three towers lead off\nfrom the square here: a green tinted one to the north, blue tinted to the\neast and a blood red one to the west. The rubbled ruins lead southwards\naway from here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13767,
+    "key": 0
+   },
+   "east": {
+    "to": 13766,
+    "key": 0
+   },
+   "south": {
+    "to": 13764,
+    "key": 0
+   },
+   "west": {
+    "to": 13768,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13766,
+  "name": "Before a tower of Blue tinged stone",
+  "description": "You are standing at the entrance to a small but conspicuous tower. Unlike\nthe rest of the ancient city this tower appears to be in almost perfect\ncondition. The wind here seems stilled and unnaturally quiet, not even the\nsound of your own footsteps seems to reach your ears. A large stone door\ntinged with some strange blue colour blocks the way east into the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 23230,
+    "keyword": "blue door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13765,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13767,
+  "name": "Before a tower of Green tinged stone",
+  "description": "You are standing at the entrance to a small but conspicuous tower. Unlike\nthe rest of the ancient city this tower appears to be in almost perfect\ncondition. The wind here seems stilled and unnaturally quiet, not even the\nsound of your own footsteps seems to reach your ears. A large door made from\nsome green coloured stone is blocking the way north into the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 23260,
+    "keyword": "green door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13765,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13768,
+  "name": "Before a tower of Red tinged stone",
+  "description": "You are standing at the entrance to a small but conspicuous tower. Unlike\nthe rest of the ancient city this tower appears to be in almost perfect\ncondition. The wind here seems stilled and unnaturally quiet, not even the\nsound of your own footsteps seems to reach your ears. A large stone door\ntinged with some strange red colour blocks the way west into the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13765,
+    "key": 0
+   },
+   "west": {
+    "to": 23200,
+    "keyword": "red door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13770,
+  "name": "On a swampy part of the ruins",
+  "description": "The ruins here are overgrown with dark wet swamp growth. Thick wisps of foul\nmarsh gas rise up and hang in the air, almost burying the ruins beneath them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13771,
+    "key": 0
+   },
+   "east": {
+    "to": 13773,
+    "key": 0
+   },
+   "west": {
+    "to": 13746,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13771,
+  "name": "On a swampy part of the ruins",
+  "description": "The ruins here are overgrown with dark wet swamp growth. Thick wisps of foul\nmarsh gas rise up and hang in the air, almost burying the ruins beneath them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13772,
+    "key": 0
+   },
+   "south": {
+    "to": 13770,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13772,
+  "name": "On a swampy part of the ruins",
+  "description": "The ruins here are overgrown with dark wet swamp growth. Thick wisps of foul\nmarsh gas rise up and hang in the air, almost burying the ruins beneath them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13773,
+    "key": 0
+   },
+   "west": {
+    "to": 13771,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13773,
+  "name": "On a swampy part of the ruins",
+  "description": "The ruins here are overgrown with dark wet swamp growth. Thick wisps of foul\nmarsh gas rise up and hang in the air, almost burying the ruins beneath them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13772,
+    "key": 0
+   },
+   "east": {
+    "to": 13775,
+    "key": 0
+   },
+   "south": {
+    "to": 13774,
+    "key": 0
+   },
+   "west": {
+    "to": 13770,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13774,
+  "name": "On a swampy part of the ruins",
+  "description": "The ruins here are overgrown with dark wet swamp growth. Thick wisps of foul\nmarsh gas rise up and hang in the air, almost burying the ruins beneath them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13773,
+    "key": 0
+   },
+   "east": {
+    "to": 13776,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13775,
+  "name": "On a swampy part of the ruins",
+  "description": "The ruins here are overgrown with dark wet swamp growth. Thick wisps of foul\nmarsh gas rise up and hang in the air, almost burying the ruins beneath them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13776,
+    "key": 0
+   },
+   "west": {
+    "to": 13773,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13776,
+  "name": "On a swampy part of the ruins",
+  "description": "The ruins here are overgrown with dark wet swamp growth. Thick wisps of foul\nmarsh gas rise up and hang in the air, almost burying the ruins beneath them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13775,
+    "key": 0
+   },
+   "east": {
+    "to": 13777,
+    "key": 0
+   },
+   "west": {
+    "to": 13774,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13777,
+  "name": "On a swampy part of the ruins",
+  "description": "The ruins here are overgrown with dark wet swamp growth. Thick wisps of foul\nmarsh gas rise up and hang in the air, almost burying the ruins beneath them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13778,
+    "key": 0
+   },
+   "west": {
+    "to": 13776,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13778,
+  "name": "On a swampy part of the ruins",
+  "description": "The ruins here are overgrown with dark wet swamp growth. Thick wisps of foul\nmarsh gas rise up and hang in the air, almost burying the ruins beneath them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13812,
+    "key": 0
+   },
+   "west": {
+    "to": 13777,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13779,
+  "name": "On a crumbling bridge over a black river",
+  "description": "You stand on a wide but decayed stone bridge. Large portions of the span have\ncollapsed into the stagnant black waters beneath it, leaving huge holes that\nthreaten to swallow any who venture too close. To the south the ruins seem\nto have become swamped with water and covered in marsh-like flora. North of\nhere there is a pile of rubbled ruins, most of which is impassable, but a\nsmall section can be seen cleared away to allow some exploration.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13781,
+    "key": 0
+   },
+   "south": {
+    "to": 13758,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13780,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13784,
+    "key": 0
+   },
+   "east": {
+    "to": 13781,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13781,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13785,
+    "key": 0
+   },
+   "east": {
+    "to": 13782,
+    "key": 0
+   },
+   "south": {
+    "to": 13779,
+    "key": 0
+   },
+   "west": {
+    "to": 13780,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13782,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13786,
+    "key": 0
+   },
+   "east": {
+    "to": 13783,
+    "key": 0
+   },
+   "west": {
+    "to": 13781,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13783,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13787,
+    "key": 0
+   },
+   "west": {
+    "to": 13782,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13784,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13792,
+    "key": 0
+   },
+   "east": {
+    "to": 13785,
+    "key": 0
+   },
+   "south": {
+    "to": 13780,
+    "key": 0
+   },
+   "west": {
+    "to": 13792,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13785,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13789,
+    "key": 0
+   },
+   "east": {
+    "to": 13786,
+    "key": 0
+   },
+   "south": {
+    "to": 13781,
+    "key": 0
+   },
+   "west": {
+    "to": 13784,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13786,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13790,
+    "key": 0
+   },
+   "east": {
+    "to": 13787,
+    "key": 0
+   },
+   "south": {
+    "to": 13782,
+    "key": 0
+   },
+   "west": {
+    "to": 13785,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13787,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13800,
+    "key": 0
+   },
+   "south": {
+    "to": 13783,
+    "key": 0
+   },
+   "west": {
+    "to": 13786,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13788,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13789,
+    "key": 0
+   },
+   "south": {
+    "to": 13784,
+    "key": 0
+   },
+   "west": {
+    "to": 13791,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13789,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here. The ruins lead north, east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13850
+   },
+   "east": {
+    "to": 13790,
+    "key": 0
+   },
+   "south": {
+    "to": 13785,
+    "key": 0
+   },
+   "west": {
+    "to": 13788,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13790,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13786,
+    "key": 0
+   },
+   "west": {
+    "to": 13789,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13791,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13788,
+    "key": 0
+   },
+   "south": {
+    "to": 13792,
+    "key": 0
+   },
+   "west": {
+    "to": 13793,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13792,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13791,
+    "key": 0
+   },
+   "east": {
+    "to": 13784,
+    "key": 0
+   },
+   "west": {
+    "to": 13870,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13793,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13791,
+    "key": 0
+   },
+   "west": {
+    "to": 13794,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13794,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13793,
+    "key": 0
+   },
+   "south": {
+    "to": 13795,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13795,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13794,
+    "key": 0
+   },
+   "east": {
+    "to": 13870,
+    "key": 0
+   },
+   "south": {
+    "to": 13796,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13796,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13795,
+    "key": 0
+   },
+   "east": {
+    "to": 13797,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13797,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13870,
+    "key": 0
+   },
+   "west": {
+    "to": 13796,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13798,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13799,
+    "key": 0
+   },
+   "south": {
+    "to": 13800,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13799,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13801,
+    "key": 0
+   },
+   "west": {
+    "to": 13798,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13800,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13798,
+    "key": 0
+   },
+   "east": {
+    "to": 13801,
+    "key": 0
+   },
+   "south": {
+    "to": 13802,
+    "key": 0
+   },
+   "west": {
+    "to": 13787,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13801,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13799,
+    "key": 0
+   },
+   "south": {
+    "to": 13803,
+    "key": 0
+   },
+   "west": {
+    "to": 13800,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13802,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13800,
+    "key": 0
+   },
+   "east": {
+    "to": 13803,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13803,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13801,
+    "key": 0
+   },
+   "east": {
+    "to": 13804,
+    "key": 0
+   },
+   "south": {
+    "to": 13805,
+    "key": 0
+   },
+   "west": {
+    "to": 13802,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13804,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13807,
+    "key": 0
+   },
+   "east": {
+    "to": 13809,
+    "key": 0
+   },
+   "south": {
+    "to": 13806,
+    "key": 0
+   },
+   "west": {
+    "to": 13803,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13805,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13803,
+    "key": 0
+   },
+   "east": {
+    "to": 13806,
+    "key": 0
+   },
+   "west": {
+    "to": 13810,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13806,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13804,
+    "key": 0
+   },
+   "west": {
+    "to": 13805,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13807,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here. To the north you can see a large building that\nappears to have been restored by someone.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13901,
+    "key": 0
+   },
+   "east": {
+    "to": 13808,
+    "key": 0
+   },
+   "south": {
+    "to": 13804,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13808,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13809,
+    "key": 0
+   },
+   "west": {
+    "to": 13807,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13809,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13808,
+    "key": 0
+   },
+   "west": {
+    "to": 13804,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13810,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13805,
+    "key": 0
+   },
+   "west": {
+    "to": 13811,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13811,
+  "name": "In the ruins of an ancient city",
+  "description": "You are standing in the remains of a very old ruined city. The rubble here\nis blasted and crushed beyond the power of anything you have ever seen before.\nAround you thick bushes and trees have grown from between the cracks in the\nstone ground, although nowhere near as much as would be expected from the time\nthat the city has been here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13810,
+    "key": 0
+   },
+   "south": {
+    "to": 13760,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13812,
+  "name": "Before a bloody signpost",
+  "description": "Here in the middle of the marshy ruins there is a large wooden sign covered in\ndried blood and adorned with blackened and cracked skulls. The ruins to the\nnorth of this sign seem ominous and less disturbed than to the west, and you\nnotice that almost all the tracks lead out from the north, rather than into it.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13813,
+    "key": 0
+   },
+   "west": {
+    "to": 13778,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13813,
+  "name": "At a junction in the swampy ruins",
+  "description": "The wet marshlands that have grown here in the ruined elven city are almost\ncompletely taking over the land. There is very little sign in this part of the\ncity of what once was, and the way through is blocked by the dense swamp muck\nand deep holes of water. There is a wide, cleared path leading east, and a\ndarker path heading west. To the south the swamps seem to recede a little.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13814
+   },
+   "south": {
+    "to": 13812
+   },
+   "west": {
+    "to": 13819
+   }
+  }
+ },
+ {
+  "vnum": 13814,
+  "name": "Walking through the swamp drowned ruins",
+  "description": "The ground here is like a normal swamp...wet, muddy and stinking. There is\nalmost no signs of the ancient city that once held power in this region, and\nit's almost as if it never had been here. This swampy region is the most\nblatantly obliterated part of the entire elven city.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13815
+   },
+   "west": {
+    "to": 13813
+   }
+  }
+ },
+ {
+  "vnum": 13815,
+  "name": "Walking through the swamp drowned ruins",
+  "description": "The ground here is like a normal swamp...wet, muddy and stinking. There is\nalmost no signs of the ancient city that once held power in this region, and\nit's almost as if it never had been here. This swampy region is the most\nblatantly obliterated part of the entire elven city. The path heads north\nand west, and to the east you can smell the faint smell of salty air.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13816
+   },
+   "east": {
+    "to": 13890
+   },
+   "west": {
+    "to": 13814
+   }
+  }
+ },
+ {
+  "vnum": 13816,
+  "name": "Walking through the swamp drowned ruins",
+  "description": "The ground here is like a normal swamp...wet, muddy and stinking. There is\nalmost no signs of the ancient city that once held power in this region, and\nit's almost as if it never had been here. This swampy region is the most\nblatantly obliterated part of the entire elven city.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13817
+   },
+   "south": {
+    "to": 13815
+   }
+  }
+ },
+ {
+  "vnum": 13817,
+  "name": "Walking through the swamp drowned ruins",
+  "description": "The ground here is like a normal swamp...wet, muddy and stinking. There is\nalmost no signs of the ancient city that once held power in this region, and\nit's almost as if it never had been here. This swampy region is the most\nblatantly obliterated part of the entire elven city. To the east you can make\nout what looks like a raised clearing of rock above the swampy waters.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13818
+   },
+   "south": {
+    "to": 13816
+   }
+  }
+ },
+ {
+  "vnum": 13818,
+  "name": "The residence of an Ancient Green dragon",
+  "description": "You stand upon a wide upraised part of the swamp. Large claw marks have been\nscratched into the rocky surface of the rock and the burning smell of chlorine\nfills the air.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 13817
+   }
+  }
+ },
+ {
+  "vnum": 13819,
+  "name": "In a quiet swampy part of the ruins",
+  "description": "The ruins here are almost buried by the swamp that has grown over it. Unlike\nmost of the ancient elven city this part seems to have been almost obliterated\nby the destruction, leaving barely the smallest signs of what once was. There\nis an unnerving stillness in this region.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13820
+   },
+   "east": {
+    "to": 13813
+   }
+  }
+ },
+ {
+  "vnum": 13820,
+  "name": "In a quiet swampy part of the ruins",
+  "description": "The ruins here are almost buried by the swamp that has grown over it. Unlike\nmost of the ancient elven city this part seems to have been almost obliterated\nby the destruction, leaving barely the smallest signs of what once was. There\nis an unnerving stillness in this region.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13819
+   },
+   "west": {
+    "to": 13821
+   }
+  }
+ },
+ {
+  "vnum": 13821,
+  "name": "In a quiet swampy part of the ruins",
+  "description": "The ruins here are almost buried by the swamp that has grown over it. Unlike\nmost of the ancient elven city this part seems to have been almost obliterated\nby the destruction, leaving barely the smallest signs of what once was. There\nis an unnerving stillness in this region.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13822
+   },
+   "east": {
+    "to": 13820
+   }
+  }
+ },
+ {
+  "vnum": 13822,
+  "name": "In a quiet swampy part of the ruins",
+  "description": "The ruins here are almost buried by the swamp that has grown over it. Unlike\nmost of the ancient elven city this part seems to have been almost obliterated\nby the destruction, leaving barely the smallest signs of what once was. There\nis an unnerving stillness in this region. To the northeast you can see what\nlooks like a black tower standing within the swampy ruins.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13823
+   },
+   "south": {
+    "to": 13821
+   }
+  }
+ },
+ {
+  "vnum": 13823,
+  "name": "In a quiet swampy part of the ruins",
+  "description": "The ruins here are almost buried by the swamp that has grown over it. Unlike\nmost of the ancient elven city this part seems to have been almost obliterated\nby the destruction, leaving barely the smallest signs of what once was. There\nis an unnerving stillness in this region. To the east you can see what looks\nlike a black tower standing within the swampy ruins.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13824
+   },
+   "south": {
+    "to": 13822
+   }
+  }
+ },
+ {
+  "vnum": 13824,
+  "name": "Before the Black tinged tower in the swampy ruins",
+  "description": "You find yourself at the end of the swamp paths and before a large tower black\ntinged stone. The surface of the strange building appears smooth and strong,\nand it looks new even though the swamp growth has covered almost halfway up\nit's height. There is a black door leading north into the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13825,
+    "keyword": "black door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13823
+   }
+  }
+ },
+ {
+  "vnum": 13825,
+  "name": "In a black hallway",
+  "description": "You are in a hallway surrounded by black stone and silence. Nothing seems to\nstir, not even the air from the marshes outside. Their is something cold and\nevil in the air here. The hallway heads east and west, and there is a black\ndoor in the south wall leading outside.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 13826
+   },
+   "south": {
+    "to": 13824,
+    "keyword": "black door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13832
+   }
+  }
+ },
+ {
+  "vnum": 13826,
+  "name": "In a black hallway",
+  "description": "You are in a hallway surrounded by black stone and silence. Nothing seems to\nstir, not even the air from the marshes outside. Their is something cold and\nevil in the air here. The hallway heads north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 13827
+   },
+   "west": {
+    "to": 13825
+   }
+  }
+ },
+ {
+  "vnum": 13827,
+  "name": "In a black hallway",
+  "description": "You are in a hallway surrounded by black stone and silence. Nothing seems to\nstir, not even the air from the marshes outside. Their is something cold and\nevil in the air here. The hallway heads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 13828
+   },
+   "south": {
+    "to": 13826
+   }
+  }
+ },
+ {
+  "vnum": 13828,
+  "name": "In a black hallway",
+  "description": "You are in a hallway surrounded by black stone and silence. Nothing seems to\nstir, not even the air from the marshes outside. Their is something cold and\nevil in the air here. The hallway heads south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 13827
+   },
+   "west": {
+    "to": 13829
+   }
+  }
+ },
+ {
+  "vnum": 13829,
+  "name": "Before a huge black door",
+  "description": "You are in a hallway surrounded by black stone and silence. To the south you\ncan almost feel a prescence of pure evil through a massive green door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 13828
+   },
+   "south": {
+    "to": 13833,
+    "keyword": "green door",
+    "key": 23260,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "west": {
+    "to": 13830
+   }
+  }
+ },
+ {
+  "vnum": 13830,
+  "name": "In a black hallway",
+  "description": "You are in a hallway surrounded by black stone and silence. Nothing seems to\nstir, not even the air from the marshes outside. Their is something cold and\nevil in the air here. The hallway heads south and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 13829
+   },
+   "south": {
+    "to": 13831
+   }
+  }
+ },
+ {
+  "vnum": 13831,
+  "name": "In a black hallway",
+  "description": "You are in a hallway surrounded by black stone and silence. Nothing seems to\nstir, not even the air from the marshes outside. Their is something cold and\nevil in the air here. The hallway heads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 13830
+   },
+   "south": {
+    "to": 13832
+   }
+  }
+ },
+ {
+  "vnum": 13832,
+  "name": "In a black hallway",
+  "description": "You are in a hallway surrounded by black stone and silence. Nothing seems to\nstir, not even the air from the marshes outside. Their is something cold and\nevil in the air here. The hallway heads north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 13831
+   },
+   "east": {
+    "to": 13825
+   }
+  }
+ },
+ {
+  "vnum": 13833,
+  "name": "A cold dark room",
+  "description": "You have entered a room of the coldest winter. The air from your breath\nfreezes upon your lips and your body almost goes into shock from the cold.\nThere is nothing but ice and darkness in here. A massive green door lies in\nthe northern wall and a stairwell heads up into the cold night.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 13829,
+    "keyword": "green door",
+    "key": 23260,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "up": {
+    "to": 13834
+   }
+  }
+ },
+ {
+  "vnum": 13834,
+  "name": "In a chilling dark hallway",
+  "description": "The hallway here is not only dark but freezing cold. Ice hangs from the roof\nand staligmites of frozen blood protrude from the floor. The hallway heads off\nsouth, or you can take a staircase leading down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 13835
+   },
+   "down": {
+    "to": 13833
+   }
+  }
+ },
+ {
+  "vnum": 13835,
+  "name": "Before a door of frozen blood",
+  "description": "You are standing in a freezing room where even the walls themselves seem to\nbe shivering. To the south there is a door of what looks like frozen blood.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 13834
+   },
+   "south": {
+    "to": 13836,
+    "keyword": "blood red door",
+    "key": 23200,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 13836,
+  "name": "In a pitch black room",
+  "description": "It's totally dark in here, your own light can't even penetrate more than two\nfeet into the night. The air freezes on your breath, and even more chilling is\nthe sound of something horribly powerful breathing and sending tremors through\nthe tower. There is a bloody frozen door in the north wall and a staircase\nleading up.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 13835,
+    "keyword": "blood red door",
+    "key": 23200,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "up": {
+    "to": 13837
+   }
+  }
+ },
+ {
+  "vnum": 13837,
+  "name": "In a patch black hallway",
+  "description": "It's totally dark here and you only know it is a hallway by the shape of the\nwalls around you. Somewhere nearby a deep rumbling sends tremors through the\nfloor and a heart stopping breathing sound can be heard. There is a staircase\nleading down, or you can go north along the hallway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 13838
+   },
+   "down": {
+    "to": 13836
+   }
+  }
+ },
+ {
+  "vnum": 13838,
+  "name": "Before a dark blue door",
+  "description": "You are in a totally dark hallway and the only thing you can see is the faint\nglow of a blue door in the north wall. As you approach it a physical feeling\nof pure hate and malice seems to come washing through it at you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 13839,
+    "keyword": "blue door",
+    "key": 23230,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 13837
+   }
+  }
+ },
+ {
+  "vnum": 13839,
+  "name": "In a bare black room",
+  "description": "This room is totally bare, like a monastic refuge. The atmosphere, however, is\nchilling and almost overpowering in it's hate and evil. You can hear what is\nunmistakably the breathing of some massive and powerful creature nearby. To\nthe south is a huge dark blue door, and a staircase heads up.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 13838,
+    "keyword": "blue door",
+    "key": 23230,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "up": {
+    "to": 13841
+   }
+  }
+ },
+ {
+  "vnum": 13841,
+  "name": "Before a massive door of blackened heartstone",
+  "description": "You are standing in a room of pure black rock. A prescence of immense power\ncan be physically felt from here, almost like it was existing beyond the normal\nsense of real. In the north wall there is a door of indestructable heartstone\nthat has somehow been charred and blackend.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 13842,
+    "keyword": "black heartstone door",
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 13839
+   }
+  }
+ },
+ {
+  "vnum": 13842,
+  "name": "In the room of Binding Light",
+  "description": "This room is totally different to those before it. In here there is light that\nseems almost blinding and the atmosphere is one of subdued violence. Somehow\nsomething of divine power has created a room to nullify the darkest powers that\nreside in this ruined city, but not powerful enough to destroy it. The only\nway out is through the blackened heartstone door in the south wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 13841,
+    "keyword": "black heartstone door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13843,
+  "name": "On a dock in a bloody harbour",
+  "description": "You are on a collapsed and ruined dock made of rusted steel and decayed wood.\nTo the south you can see one of the harbours of Myth Drannor, filled with a\nshallow blood red water that laps continuosly upon the ruined harbour. The\nsalty smell of blood fills the air, and there is something powerful and\ndisturbing about the way the region seems locked in time. It is as if the\nbloodshed of the elves were only yesterday and not centuries ago. There is a\nruined boathouse to the north, or you can walk east across the docks. West of\nhere lie the marshlands of the Drannor ruins.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13848,
+    "key": 0
+   },
+   "east": {
+    "to": 13844,
+    "key": 0
+   },
+   "west": {
+    "to": 13894,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13844,
+  "name": "On a dock in a bloody harbour",
+  "description": "You are on a collapsed and ruined dock made of rusted steel and decayed wood.\nTo the south you can see one of the harbours of Myth Drannor, filled with a\nshallow blood red water that laps continuosly upon the ruined harbour. The\nsalty smell of blood fills the air, and there is something powerful and\ndisturbing about the way the region seems locked in time. It is as if the\nbloodshed of the elves were only yesterday and not centuries ago. You can walk\neast and west across the docks, or head south into the shallow blood red\nwaters of the harbour.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13845,
+    "key": 0
+   },
+   "south": {
+    "to": 13891,
+    "key": 0
+   },
+   "west": {
+    "to": 13843,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13845,
+  "name": "On a dock in a bloody harbour",
+  "description": "You are on a collapsed and ruined dock made of rusted steel and decayed wood.\nTo the south you can see one of the harbours of Myth Drannor, filled with a\nshallow blood red water that laps continuosly upon the ruined harbour. The\nsalty smell of blood fills the air, and there is something powerful and\ndisturbing about the way the region seems locked in time. It is as if the\nbloodshed of the elves were only yesterday and not centuries ago. You can walk\neast and west across the docks, or head south into the shallow blood red\nwaters of the harbour.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13846,
+    "key": 0
+   },
+   "south": {
+    "to": 13892,
+    "key": 0
+   },
+   "west": {
+    "to": 13844,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13846,
+  "name": "On a dock in a bloody harbour",
+  "description": "You are on a collapsed and ruined dock made of rusted steel and decayed wood.\nTo the south you can see one of the harbours of Myth Drannor, filled with a\nshallow blood red water that laps continuosly upon the ruined harbour. The\nsalty smell of blood fills the air, and there is something powerful and\ndisturbing about the way the region seems locked in time. It is as if the\nbloodshed of the elves were only yesterday and not centuries ago. You can walk\neast and west across the docks, or head south into the shallow blood red\nwaters of the harbour. There is a ruined old boat house to the north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13849,
+    "key": 0
+   },
+   "east": {
+    "to": 13847,
+    "key": 0
+   },
+   "south": {
+    "to": 13853,
+    "key": 0
+   },
+   "west": {
+    "to": 13845,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13847,
+  "name": "End of a dock in a bloody harbour",
+  "description": "You are on a collapsed and ruined dock made of rusted steel and decayed wood.\nTo the south you can see one of the harbours of Myth Drannor, filled with a\nshallow blood red water that laps continuosly upon the ruined harbour. The\nsalty smell of blood fills the air, and there is something powerful and\ndisturbing about the way the region seems locked in time. It is as if the\nbloodshed of the elves were only yesterday and not centuries ago. There is an\nold boat house to the north, or the docks head west towards the harbour.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13893,
+    "key": 0
+   },
+   "west": {
+    "to": 13846,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13848,
+  "name": "In a destroyed boat house",
+  "description": "This old wooden shack on the harbour is totally demolished. The wood and\nscraps left over from the city's destruction lie cluttered amidst the wet,\nbloody waters seeping in from the harbour. The only exit is back to the\nsouth to the ruined docks of the Drannor harbour.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13843,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13849,
+  "name": "Within a blood soaked boat house",
+  "description": "This destroyed boat house is still covered in wet, warm blood. It is\nalmost as if the annihilation of the elven people in the city had only\njust occurred in the last few hours, rather than centuries ago. The scent\nof warm salty blood still hangs in the air, and the waters outside lap up\ninto the shack carrying more bloody red waters. The only exit is back to\nthe south onto the ruined docks of the harbour.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13846,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13850,
+  "name": "In the northern ruins of the city",
+  "description": "The ruins here seem to have been cleared somewhat and it is possible to just\nmake your way through the rubble and into the northern part of the ruins. All\naround you the air seems unnaturally still an atmosphere of contained evil\nhangs all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13851
+   },
+   "south": {
+    "to": 13789,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13851,
+  "name": "In the northern ruins of the city",
+  "description": "You are standing in the rubbled remains of the ancient elven city. Very little\nhas been left to observe and it's hard to see the old grandeur that once was.\nYou can just make your way a little more north through the cleared rubble or\nhead south to the main ruins.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13852
+   },
+   "south": {
+    "to": 13850
+   }
+  }
+ },
+ {
+  "vnum": 13852,
+  "name": "In the northern ruins of the city",
+  "description": "You are standing at the most northern part of the ruins that seems accessable.\nFrom here the rubble and ruin is impassable in all but the south, and even\nthere it is only passable because someone has recently cleared a narrow path.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13851
+   },
+   "down": {
+    "to": 18114,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13853,
+  "name": "Wading through the bloody waters of the harbour",
+  "description": "You are standing knee deep in the red tinted waters of the ancient\nharbour. Your steps are made harder by the sucking and clinging mud\nbeneath the murky water, and the air is warm with the smell of blood.\nThere are no fish to be seen and there is a total lack of animal prescence\nwhere normally water would attract much attention. Something very\ndisturbing has happened here, and the power of it still lingers in the\nregion. The harbour heads south and west, or you can go north onto the\nruined docks.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13846,
+    "key": 0
+   },
+   "south": {
+    "to": 13856,
+    "key": 0
+   },
+   "west": {
+    "to": 13892,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13854,
+  "name": "Wading through the bloody waters of the harbour",
+  "description": "You are standing knee deep in the red tinted waters of the ancient\nharbour. Your steps are made harder by the sucking and clinging mud\nbeneath the murky water, and the air is warm with the smell of blood.\nThere are no fish to be seen and there is a total lack of animal prescence\nwhere normally water would attract much attention. Something very\ndisturbing has happened here, and the power of it still lingers in the\nregion. The harbour waters go north, east and south. You can make out the\ndocks off to the north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13891,
+    "key": 0
+   },
+   "east": {
+    "to": 13855,
+    "key": 0
+   },
+   "south": {
+    "to": 13857,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13855,
+  "name": "Wading through the bloody waters of the harbour",
+  "description": "You are standing knee deep in the red tinted waters of the ancient\nharbour. Your steps are made harder by the sucking and clinging mud\nbeneath the murky water, and the air is warm with the smell of blood.\nThere are no fish to be seen and there is a total lack of animal prescence\nwhere normally water would attract much attention. Something very\ndisturbing has happened here, and the power of it still lingers in the\nregion. The harbour waters head off in all directions around you. In the\ndistance to the north you can make out some docks.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13892,
+    "key": 0
+   },
+   "east": {
+    "to": 13856,
+    "key": 0
+   },
+   "south": {
+    "to": 13858,
+    "key": 0
+   },
+   "west": {
+    "to": 13854,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13856,
+  "name": "Wading through the bloody waters of the harbour",
+  "description": "You are standing knee deep in the red tinted waters of the ancient\nharbour. Your steps are made harder by the sucking and clinging mud\nbeneath the murky water, and the air is warm with the smell of blood.\nThere are no fish to be seen and there is a total lack of animal prescence\nwhere normally water would attract much attention. Something very\ndisturbing has happened here, and the power of it still lingers in the\nregion. The harbour waters head off to the north, south and west. You can\njust make out the docks in the distance to the north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13853,
+    "key": 0
+   },
+   "south": {
+    "to": 13859,
+    "key": 0
+   },
+   "west": {
+    "to": 13855,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13857,
+  "name": "Wading through the bloody waters of the harbour",
+  "description": "You are standing knee deep in the red tinted waters of the ancient\nharbour. Your steps are made harder by the sucking and clinging mud\nbeneath the murky water, and the air is warm with the smell of blood.\nThere are no fish to be seen and there is a total lack of animal prescence\nwhere normally water would attract much attention. Something very\ndisturbing has happened here, and the power of it still lingers in the\nregion. The harbour waters head off to the north and east.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13854,
+    "key": 0
+   },
+   "east": {
+    "to": 13858,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13858,
+  "name": "Before a bloody river outlet in the harbour",
+  "description": "You are standing knee deep in the red tinted waters of the ancient\nharbour. Your steps are made harder by the sucking and clinging mud\nbeneath the murky water, and the air is warm with the smell of blood.\nThere are no fish to be seen and there is a total lack of animal prescence\nwhere normally water would attract much attention. Something very\ndisturbing has happened here, and the power of it still lingers in the\nregion. The harbour waters head off to the north, east and west. To the\nsouth the harbour narrows into a small channel of blood filled water.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13855,
+    "key": 0
+   },
+   "east": {
+    "to": 13859,
+    "key": 0
+   },
+   "south": {
+    "to": 13860,
+    "key": 0
+   },
+   "west": {
+    "to": 13857,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13859,
+  "name": "Wading through the bloody waters of the harbour",
+  "description": "You are standing knee deep in the red tinted waters of the ancient\nharbour. Your steps are made harder by the sucking and clinging mud\nbeneath the murky water, and the air is warm with the smell of blood.\nThere are no fish to be seen and there is a total lack of animal prescence\nwhere normally water would attract much attention. Something very \ndisturbing has happened here, and the power of it still lingers in the\nregion. The harbour waters head off to the north and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13856,
+    "key": 0
+   },
+   "west": {
+    "to": 13858,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13860,
+  "name": "Wading through the bloody river outlet",
+  "description": "You stand knee deep in the murky blood red waters of a small river\nflowing out of the harbour to the north. There is no sign of the normal\nanimal activity you expect from a river in fertile forest land, and\nsomething dark and disturbing is in the air. The river continues to flow\nsouth, or you can head north into the shallow harbour waters of one of\nDrannor's ancient ports.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13858,
+    "key": 0
+   },
+   "south": {
+    "to": 13861,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13861,
+  "name": "Wading through the bloody river outlet",
+  "description": "You stand knee deep in the murky blood red waters of a small river\nflowing out of the harbour to the north. There is no sign of the normal\nanimal activity you expect from a river in fertile forest land, and\nsomething dark and disturbing is in the air. The river continues to flow\neast or you can wade back north through it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13860,
+    "key": 0
+   },
+   "east": {
+    "to": 13862,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13862,
+  "name": "Wading through the bloody river outlet",
+  "description": "You stand knee deep in the murky blood red waters of a small river\nflowing out of the harbour to the north. There is no sign of the normal\nanimal activity you expect from a river in fertile forest land, and\nsomething dark and disturbing is in the air. The river continues to flow\neast or you can wade back west through it.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13863,
+    "key": 0
+   },
+   "west": {
+    "to": 13861,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13863,
+  "name": "Wading through the bloody river outlet",
+  "description": "You stand knee deep in the murky blood red waters of a small river\nflowing out of the harbour to the west and north. There is no sign of the\nnormal animal activity you expect from a river in fertile forest land, and\nsomething dark and disturbing is in the air. The river continues to flow\neast or you can wade back west through it.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13864,
+    "key": 0
+   },
+   "west": {
+    "to": 13862,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13864,
+  "name": "A bend in the bloody river outlet",
+  "description": "You stand knee deep in the murky blood red waters of a small river\nflowing out of the harbours to the west and north. There is no sign of the\nnormal animal activity you expect from a river in fertile forest land, and\nsomething dark and disturbing is in the air. The river continues to flow\nsouth or you can wade back west through it.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13865,
+    "key": 0
+   },
+   "west": {
+    "to": 13863,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13865,
+  "name": "In a bone and blood filled river outlet",
+  "description": "The blood red river is mixed with floating bones of elven origin. All\naround you bones of all sizes, from babies to adults, bob up and down in\nthe murky river. None show signs of corrosiion or decay as you would\nexpect after centuries in the water, and some even appear to almost have\nflesh still hanging off them. It is as if the region were preserved as it\nwas on the day that the massacres occured. The river heads east where you\ncan make out a large embankment of bones sitting high upon the river, or\nback north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13864,
+    "key": 0
+   },
+   "east": {
+    "to": 13866,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13866,
+  "name": "At the edge of a bone embankment",
+  "description": "You have reached the edge of a huge, isle-like embankment made of bones\nfrom long dead elves. The bloody waters of the river flow around and\nthrough the gaps in the bone isle, and it is almost as if the massacre\nwere yesterday rather than centuries ago. Something further off in the\nbone structure stirs, sending a tremor through them. The river heads back\nwest, or you can go east onto the bone isle.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13867,
+    "key": 0
+   },
+   "west": {
+    "to": 13865,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13867,
+  "name": "On an isle of elven bones",
+  "description": "You stand on an isle consisting almost purely of bones from long dead\nelves. There must be thousands of bodies piled up here, all left to rot\nand decay in the bloody waters. Yet somehow they seem recent, like they\nwere slain only recently rather than centuries ago. Something very dark\nand disturbing sends a chill through you as you gaze over the piles of\nbones. To the north and east you can see the ruins of many ships that were\ndestroyed as the elves tried to flee the massacre. West of here the isle\nheads out to the river.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13884,
+    "key": 0
+   },
+   "east": {
+    "to": 13868,
+    "key": 0
+   },
+   "west": {
+    "to": 13866,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13868,
+  "name": "On an isle of elven bones",
+  "description": "You stand on an isle consisting almost purely of bones from long dead\nelves. There must be thousands of bodies piled up here, all left to rot\nand decay in the bloody waters. Yet somehow they seem recent, like they\nwere slain only recently rather than centuries ago. For a moment it seems\nthe isle shifts beneath you as if the bones were still alive...a chill\nthrough you as you gaze over the isle of bones. To the north you can see\nthe ruins of many ships that were destroyed as the elves tried to flee the\nmassacre.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13871,
+    "key": 0
+   },
+   "east": {
+    "to": 13869,
+    "key": 0
+   },
+   "west": {
+    "to": 13867,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13869,
+  "name": "On an isle of elven bones",
+  "description": "You stand on an isle consisting almost purely of bones from long dead\nelves. There must be thousands of bodies piled up here, all left to rot\nand decay in the bloody waters. Yet somehow they seem recent, like they\nwere slain only recently rather than centuries ago. For a moment it seems\nthe isle shifts beneath you as if the bones were still alive...a chill\nthrough you as you gaze over the isle of bones. To the north  and west you\ncan see the ruins of many ships that were destroyed as the elves tried to\nflee the massacre. East of here there is a huge mountain of bones blocking\nthe river flow.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13872,
+    "key": 0
+   },
+   "east": {
+    "to": 13873,
+    "key": 0
+   },
+   "west": {
+    "to": 13868,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13870,
+  "name": "At the entrance to a restored building",
+  "description": "Here amongst the ruins of Myth Drannor a single building seems to have been\nrestored from the destruction. The stone building shows the signs of massive\ndamage that everything else shows, but it has been restored to an almost decent\nlevel by someone or something. As you walk by the building your feet slip in\nsome thick, sticky fluid that gives off a terribly stench. A doorway leads\nnorth into the building or you can go east, south or west around the rubble of\nthe city.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17700,
+    "key": 0
+   },
+   "east": {
+    "to": 13792,
+    "key": 0
+   },
+   "south": {
+    "to": 13797,
+    "key": 0
+   },
+   "west": {
+    "to": 13795,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13871,
+  "name": "On an isle of elven bones",
+  "description": "You stand on an isle consisting almost purely of bones from long dead\nelves. There must be thousands of bodies piled up here, all left to rot\nand decay in the bloody waters. Yet somehow they seem recent, like they\nwere slain only recently rather than centuries ago. For a moment it seems\nthe isle shifts beneath you as if the bones were still alive...a chill\nthrough you as you gaze over the isle of bones. To the north you can see\nthe ruins of many ships that were destroyed as the elves tried to flee the\nmassacre.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13874,
+    "key": 0
+   },
+   "east": {
+    "to": 13872,
+    "key": 0
+   },
+   "south": {
+    "to": 13868,
+    "key": 0
+   },
+   "west": {
+    "to": 13884,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13872,
+  "name": "On an isle of elven bones",
+  "description": "You stand on an isle consisting almost purely of bones from long dead\nelves. There must be thousands of bodies piled up here, all left to rot\nand decay in the bloody waters. Yet somehow they seem recent, like they\nwere slain only recently rather than centuries ago. For a moment it seems\nthe isle shifts beneath you as if the bones were still alive...a chill\nthrough you as you gaze over the isle of bones. To the west and north you\ncan see the ruins of many ships that were destroyed as the elves tried to\nflee the massacre.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13869,
+    "key": 0
+   },
+   "west": {
+    "to": 13871,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13873,
+  "name": "Before a dam built from elven bones",
+  "description": "You are at the edge of the isle of bones where a huge pile has been\nerected to totally seal of the river. There must be thousands of dead\nelves left here to dam up the river, preventing the waters from flowing\nout of the harbours of Myth Drannor, and keeping it forever in a state of\nbloody waters. The bones around you seem to shift slightly, and it's like\nbeing in an earthquake of bones. The isle heads back to the west, and\nthere is no way through the solid blockade to the east.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13869,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13874,
+  "name": "Standing at the edge of a huge graveyard of ships",
+  "description": "Here at the northern edge of the bone isle you can see the extent of the\nmassacre that must have occured centuries ago. Scores of large ships and\nboats have been totally demolished and left to rot in the bloody, bone\nfilled waters. Burnt and blasted hulls litter the entire region, and\nskeletons of elves hang lifelessly from the helms and bridges of them.\nThere is no doubt that the forces that blocked and slayed the elves as\nthey tried to flee were powerful beyond anything seen in recent times. The\nsmashed boat graveyard is too hazardous to explore, and you can only head\nback south onto the isle of elf bones.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13871,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13875,
+  "name": "In the ruins of the city walls",
+  "description": "The walls here is hollowed out for defence, but the dried skeletons that\nlie scattered across the floor show that it did little good. The air is\ndusty and dry, stale with ages of being kept locked up. There is slight\nbreak in the west wall here, or you can head south along the inside of the\nwall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13876,
+    "key": 0
+   },
+   "west": {
+    "to": 13717,
+    "keyword": "secret rock",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13876,
+  "name": "In the ruins of the city walls",
+  "description": "The crumbling walls here are just as bad as outside, and the air is stale\nand stinks of death. You can head south or north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13875,
+    "key": 0
+   },
+   "south": {
+    "to": 13877,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13877,
+  "name": "Above a hole in the city walls",
+  "description": "Here in the crumbling walls of the city you can see a small hole that has\nbeen excavated in the ground. The work is poor and hasty, and there is no\nsigns of life down below. The wall passage heads back north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13876,
+    "key": 0
+   },
+   "down": {
+    "to": 13878,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13878,
+  "name": "In a small excavated hole beneath the walls",
+  "description": "You are in a small hole that seems to have been dug out in a hurry. The\nground is littered with long dead elven skeletons, and there is nothing of\ninterest that hasn't already long been decayed. A hole leads back up, or\nyou can go north to what appears to be a door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13879,
+    "key": 0
+   },
+   "up": {
+    "to": 13877,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13879,
+  "name": "Outside a door in the crumbling walls",
+  "description": "You are standing in the dark tunnel beneath the city walls. For some\nreason the tunnel here hasn't collapsed like most of the ruins, and there\nis a large oak door in the east wall which is in extremely good condition.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13881,
+    "keyword": "oak door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13878,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "oak door",
+    "description": "The door seems to feel warm, almost like it were alive. There is, however,\nnothing that really seems special about it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13881,
+  "name": "Inside a small room beneath the crumbling walls",
+  "description": "You are in a tiny, bare room that is in almost perfect condition. Unlike\nthe rest of the ruins this room has no signs of decay or ruin, and it is\nalmost as if it had been built yesterday. There is, however, nothing of\ninterest in it but the large oak door in the west wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 13879,
+    "keyword": "oak door",
+    "flags": ["isdoor", "closed"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "oak door",
+    "description": "The door seems to feel warm, almost like it were alive. There is, however,\nnothing that really seems special about it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13884,
+  "name": "On an isle of elven bones",
+  "description": "You stand on an isle consisting almost purely of bones from long dead\nelves. There must be thousands of bodies piled up here, all left to rot\nand decay in the bloody waters. Yet somehow they seem recent, like they\nwere slain only recently rather than centuries ago. For a moment it seems\nthe isle shifts beneath you as if the bones were still alive...a chill\nthrough you as you gaze over the isle of bones. To the east and north you\ncan see the ruins of many ships that were destroyed as the elves tried to\nflee the massacre.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13871,
+    "key": 0
+   },
+   "south": {
+    "to": 13867,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13890,
+  "name": "On a wet, marshland path in the ruins",
+  "description": "You are on a path through the marshlands that have overgrown the ancient\nruins. There is a faint smell of salty sea water coming from the east,\nand to the west the path heads back to a T-junction in the swamps.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13894,
+    "key": 0
+   },
+   "west": {
+    "to": 13815,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13891,
+  "name": "Wading through the bloody waters of the harbour",
+  "description": "You are standing knee deep in the red tinted waters of the ancient\nharbour. Your steps are made harder by the sucking and clinging mud\nbeneath the murky water, and the air is warm with the smell of blood.\nThere are no fish to be seen and there is a total lack of animal prescence\nwhere normally water would attract much attention. Something very\ndisturbing has happened here, and the power of it still lingers in the\nregion. The harbour heads east and south, or you can go north onto the\nruined docks.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13844,
+    "key": 0
+   },
+   "east": {
+    "to": 13892,
+    "key": 0
+   },
+   "south": {
+    "to": 13854,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13892,
+  "name": "Wading through the bloody waters of the harbour",
+  "description": "You are standing knee deep in the red tinted waters of the ancient\nharbour. Your steps are made harder by the sucking and clinging mud\nbeneath the murky water, and the air is warm with the smell of blood.\nThere are no fish to be seen and there is a total lack of animal prescence\nwhere normally water would attract much attention. Something very\ndisturbing has happened here, and the power of it still lingers in the\nregion. The harbour heads east, south and west, or you can go north onto\nthe ruined docks.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13845,
+    "key": 0
+   },
+   "east": {
+    "to": 13853,
+    "key": 0
+   },
+   "south": {
+    "to": 13855,
+    "key": 0
+   },
+   "west": {
+    "to": 13891,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13893,
+  "name": "In a burnt out harbour-master's room",
+  "description": "You are in the ruined remains of what was once the harbour master's room\nfor this port of Myth Drannor's boats. There is nothing here now but the\nsmell of blood and a feeling of disturbed peace. It is as if time has\nstopped here, capturing the feel and blood of the ancient fall of the\ncity, rather than being just another dried out hole that you would expect.\nYou can head south onto the docks.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13847,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13894,
+  "name": "At the edge of the swampland ruins",
+  "description": "You are at the eastern edge of the ruins amongst the overgrown swamps. To\nthe east you can make out what looks like the ruins of one of the city's\nancient harbours. Unlike the rest of the swampy ruins the harbour to the\neast seems to be relatively free of swamp and forest growth, and there is\nthe strong smell of salt water, or blood, in the air...\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13843,
+    "key": 0
+   },
+   "west": {
+    "to": 13890,
+    "key": 0
+   }
+  }
+ }
+]

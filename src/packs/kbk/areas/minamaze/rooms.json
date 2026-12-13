@@ -1,0 +1,2358 @@
+[
+ {
+  "vnum": 17900,
+  "name": "A Four-Way Junction",
+  "description": "You stand at a four-way intersection.  Scanning about, you see that\nevery direction appears to be exactly the same as all the other\ndirections.  The wide paths are cast in perpetual shadow as thorn\nbushes tower above, as far as the eye can see.  The razor-sharp\nthorns are coated in a deadly venom and you can see that to touch\nthem even slightly would be fatal, making passage through them\nvirtually impossible.  A large sign catches your attention!\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17910,
+    "key": 0
+   },
+   "east": {
+    "to": 17901,
+    "key": 0
+   },
+   "west": {
+    "to": 17909,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "*****************************************************\n**********************BEWARE*************************\n*****************************************************\n\n    Do not proceed unless you are brave of heart!\nIf you are, then venture forth and seek your destiny!\n          If you are not, proceed south!\n\n"
+   }
+  ]
+ },
+ {
+  "vnum": 17901,
+  "name": "A Four-Way Junction",
+  "description": "You stare about you in dismay, you feel like you are standing in\nthe exact place you just left.  Everything looks exactly the same.\nWondering how this could be, you scan about hoping to see something\nthat distinguishes itself from everything else.  Nothing pops out\nat you and you begin to wonder if you will ever find the exit or,\na more likely possibility, be lost in here forever.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17911,
+    "key": 0
+   },
+   "east": {
+    "to": 17902,
+    "key": 0
+   },
+   "south": {
+    "to": 17991,
+    "key": 0
+   },
+   "west": {
+    "to": 17900,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17902,
+  "name": "A Four-Way Junction",
+  "description": "Standing perfectly centered in the middle of the interesction is a tall\nbarrel, finely crafted in washed oak.  Upon closer inspection you notice\nthat it is full of crisp, cool rainwater.  A silver dipper is hooked to\nthe rim for any who wish to take a drink.  You wonder what divine hand\nreached down and put this generous reprieve in such an unfriendly place.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17912,
+    "key": 0
+   },
+   "east": {
+    "to": 17903,
+    "key": 0
+   },
+   "south": {
+    "to": 17992,
+    "key": 0
+   },
+   "west": {
+    "to": 17901,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17903,
+  "name": "A Four-Way Junction",
+  "description": "All about, the sounds of laugther and talk can be heard.  This is\nquite surprising as the thorn bushes are extremely dense and\nshould be blocking the surrounding sounds.  You look about to see\nwhere the sounds are coming from and see an occasional scuff\nmark marring the lawn covered path.  Aside from these few marks,\nthe grass is perfectly tended by someone who obviously takes great\npride in his work.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17913,
+    "key": 0
+   },
+   "east": {
+    "to": 17904,
+    "key": 0
+   },
+   "south": {
+    "to": 17993,
+    "key": 0
+   },
+   "west": {
+    "to": 17902,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17904,
+  "name": "A Four-Way Junction",
+  "description": "You are taken by surprise when you notice and exquisitely sculpted\nflower nestled amonst the poisonous thorns.  The petals range in\ncolors from the deepest purples to the palest yellows.  You wonder\nhow such a flower could grow in such a deadly place.  Then you\ntake a second look at it.  Maybe, at long last, you have found\nsomething to help you figure out where you are.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17914,
+    "key": 0
+   },
+   "east": {
+    "to": 17905,
+    "key": 0
+   },
+   "south": {
+    "to": 17994,
+    "key": 0
+   },
+   "west": {
+    "to": 17903,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17905,
+  "name": "A Four-Way Junction",
+  "description": "You begin to feel dizzy as you look about.  Nothing changes.\nEverything looks the same.  You begin to wonder if you are going\ncrazy.  You consider asking for directions, but no one looks very\nfriendly.  Everyone is too busy doing other things to give you\nthe time of day, let alone tell you how to leave seemingly exitless\nmaze.  You wonder which direction you should go next, of if you\nshould even bother to continue on.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17915,
+    "key": 0
+   },
+   "east": {
+    "to": 17906,
+    "key": 0
+   },
+   "south": {
+    "to": 17995,
+    "key": 0
+   },
+   "west": {
+    "to": 17904,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17906,
+  "name": "A Four-Way Junction",
+  "description": "Clustered in a tight circle near the edge of the thorn bushes,\nsimilar to a faerie ring, grows a patch of brilliantly colored\nblue mushrooms.  Dotted in lighter colored blue spots, they\nlook very tempting.  You consider tasting one, but wonder if\nthey too, like the thorns they grow near, are poisonous,\nespecially as they seem so out of place in this perfectly\nmanicured labyrinth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17916,
+    "key": 0
+   },
+   "east": {
+    "to": 17907,
+    "key": 0
+   },
+   "south": {
+    "to": 17996,
+    "key": 0
+   },
+   "west": {
+    "to": 17905,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17907,
+  "name": "A Four-Way Junction",
+  "description": "An unnatural green light shines down over the hedges, casting\ngrotesque shadows along the pathway.  You look about trying\nto see where it is coming from, but like everything else in\nthis maze, you can't find anything.  You glance more closely\nat the shadows and notice that the thorns create the appearance\nof rows of razor-sharp teeth readying to tear your flesh to\npieces.  Although you know this is an illusion, you hurry\nonward.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17917,
+    "key": 0
+   },
+   "east": {
+    "to": 17908,
+    "key": 0
+   },
+   "south": {
+    "to": 17997,
+    "key": 0
+   },
+   "west": {
+    "to": 17906,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17908,
+  "name": "A Four-Way Junction",
+  "description": "Completely enshrouding the carpeted pathways, a dark, swirling\nmist hovers just above the ground here.  You step carefully into\nit and shudder as it engulfs your lower body.  It wraps around\nyou, caressing your body with its darkness.  You can't quite be\nsure, but it almost feels alive.  You hurry through it, not quite\ncaring which direction you go, just anywhere away from it, even\nif that means becoming more lost.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17918,
+    "key": 0
+   },
+   "east": {
+    "to": 17909,
+    "key": 0
+   },
+   "south": {
+    "to": 17998,
+    "key": 0
+   },
+   "west": {
+    "to": 17907,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17909,
+  "name": "A Four-Way Junction",
+  "description": "Lost and without hope of finding your way out, you stand in the\nmiddle of the intersection trying to figure out which way you\nshould go next.  You face north, east, south, then west,\nscratching your head in utter bewilderment.  You step toward the\nnorth, then change your mind and start heading south.  You stop\nagain and mutter irritably to yourself.  Which way to go?\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17919,
+    "key": 0
+   },
+   "east": {
+    "to": 17900,
+    "key": 0
+   },
+   "south": {
+    "to": 17999,
+    "key": 0
+   },
+   "west": {
+    "to": 17908,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17910,
+  "name": "A Four-Way Junction",
+  "description": "Clustered in a tight circle near the edge of the thorn bushes,\nsimilar to a faerie ring, grows a patch of brilliantly colored\nblue mushrooms.  Dotted in lighter colored blue spots, they\nlook very tempting.  You consider tasting one, but wonder if\nthey too, like the thorns they grow near, are poisonous,\nespecially as they seem so out of place in this perfectly\nmanicured labyrinth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17920,
+    "key": 0
+   },
+   "east": {
+    "to": 17911,
+    "key": 0
+   },
+   "south": {
+    "to": 17900,
+    "key": 0
+   },
+   "west": {
+    "to": 17919,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17911,
+  "name": "A Four-Way Junction",
+  "description": "An unnatural green light shines down over the hedges, casting\ngrotesque shadows along the pathway.  You look about trying\nto see where it is coming from, but like everything else in\nthis maze, you can't find anything.  You glance more closely\nat the shadows and notice that the thorns create the appearance\nof rows of razor-sharp teeth readying to tear your flesh to\npieces.  Although you know this is an illusion, you hurry\nonward.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17921,
+    "key": 0
+   },
+   "east": {
+    "to": 17912,
+    "key": 0
+   },
+   "south": {
+    "to": 17901,
+    "key": 0
+   },
+   "west": {
+    "to": 17910,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17912,
+  "name": "A Four-Way Junction",
+  "description": "Completely enshrouding the carpeted pathways, a dark, swirling\nmist hovers just above the ground here.  You step carefully into\nit and shudder as it engulfs your lower body.  It wraps around\nyou, caressing your body with its darkness.  You can't quite be\nsure, but it almost feels alive.  You hurry through it, not quite\ncaring which direction you go, just anywhere away from it, even\nif that means becoming more lost.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17922,
+    "key": 0
+   },
+   "east": {
+    "to": 17913,
+    "key": 0
+   },
+   "south": {
+    "to": 17902,
+    "key": 0
+   },
+   "west": {
+    "to": 17911,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17913,
+  "name": "A Four-Way Junction",
+  "description": "Lost and without hope of finding your way out, you stand in the\nmiddle of the intersection trying to figure out which way you\nshould go next.  You face north, east, south, then west,\nscratching your head in utter bewilderment.  You step toward the\nnorth, then change your mind and start heading south.  You stop\nagain and mutter irritably to yourself.  Which way to go?\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17923,
+    "key": 0
+   },
+   "east": {
+    "to": 17914,
+    "key": 0
+   },
+   "south": {
+    "to": 17903,
+    "key": 0
+   },
+   "west": {
+    "to": 17912,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17914,
+  "name": "A Four-Way Junction",
+  "description": "You stand at a four-way intersection.  Scanning about, you see that\nevery direction appears to be exactly the same as all the other\ndirections.  The wide paths are cast in perpetual shadow as thorn\nbushes tower above, as far as the eye can see.  The razor-sharp\nthorns are coated in a deadly venom and you can see that to touch\nthem even slightly would be fatal, making passage through them\nvirtually impossible.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17924,
+    "key": 0
+   },
+   "east": {
+    "to": 17915,
+    "key": 0
+   },
+   "south": {
+    "to": 17904,
+    "key": 0
+   },
+   "west": {
+    "to": 17913,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17915,
+  "name": "A Four-Way Junction",
+  "description": "You stare about you in dismay, you feel like you are standing in\nthe exact place you just left.  Everything looks exactly the same.\nWondering how this could be, you scan about hoping to see something\nthat distinguishes itself from everything else.  Nothing pops out\nat you and you begin to wonder if you will ever find the exit or,\na more likely possibility, be lost in here forever.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17925,
+    "key": 0
+   },
+   "east": {
+    "to": 17916,
+    "key": 0
+   },
+   "south": {
+    "to": 17905,
+    "key": 0
+   },
+   "west": {
+    "to": 17914,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17916,
+  "name": "A Four-Way Junction",
+  "description": "Standing perfectly centered in the middle of the interesction is a tall\nbarrel, finely crafted in washed oak.  Upon closer inspection you notice\nthat it is full of crisp, cool rainwater.  A silver dipper is hooked to\nthe rim for any who wish to take a drink.  You wonder what divine hand\nreached down and put this generous reprieve in such an unfriendly place.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17926,
+    "key": 0
+   },
+   "east": {
+    "to": 17917,
+    "key": 0
+   },
+   "south": {
+    "to": 17906,
+    "key": 0
+   },
+   "west": {
+    "to": 17915,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17917,
+  "name": "A Four-Way Junction",
+  "description": "All about, the sounds of laugther and talk can be heard.  This is\nquite surprising as the thorn bushes are extremely dense and\nshould be blocking the surrounding sounds.  You look about to see\nwhere the sounds are coming from and see an occasional scuff\nmark marring the lawn covered path.  Aside from these few marks,\nthe grass is perfectly tended by someone who obviously takes great\npride in his work.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17927,
+    "key": 0
+   },
+   "east": {
+    "to": 17918,
+    "key": 0
+   },
+   "south": {
+    "to": 17907,
+    "key": 0
+   },
+   "west": {
+    "to": 17916,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17918,
+  "name": "A Four-Way Junction",
+  "description": "You are taken by surprise when you notice and exquisitely sculpted\nflower nestled amonst the poisonous thorns.  The petals range in\ncolors from the deepest purples to the palest yellows.  You wonder\nhow such a flower could grow in such a deadly place.  Then you\ntake a second look at it.  Maybe, at long last, you have found\nsomething to help you figure out where you are.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17928,
+    "key": 0
+   },
+   "east": {
+    "to": 17919,
+    "key": 0
+   },
+   "south": {
+    "to": 17908,
+    "key": 0
+   },
+   "west": {
+    "to": 17917,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17919,
+  "name": "A Four-Way Junction",
+  "description": "You begin to feel dizzy as you look about.  Nothing changes.\nEverything looks the same.  You begin to wonder if you are going\ncrazy.  You consider asking for directions, but no one looks very\nfriendly.  Everyone is too busy doing other things to give you\nthe time of day, let alone tell you how to leave seemingly exitless\nmaze.  You wonder which direction you should go next, of if you\nshould even bother to continue on.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17929,
+    "key": 0
+   },
+   "east": {
+    "to": 17910,
+    "key": 0
+   },
+   "south": {
+    "to": 17909,
+    "key": 0
+   },
+   "west": {
+    "to": 17918,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17920,
+  "name": "A Four-Way Junction",
+  "description": "Standing perfectly centered in the middle of the interesction is a tall\nbarrel, finely crafted in washed oak.  Upon closer inspection you notice\nthat it is full of crisp, cool rainwater.  A silver dipper is hooked to\nthe rim for any who wish to take a drink.  You wonder what divine hand\nreached down and put this generous reprieve in such an unfriendly place.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17930,
+    "key": 0
+   },
+   "east": {
+    "to": 17921,
+    "key": 0
+   },
+   "south": {
+    "to": 17910,
+    "key": 0
+   },
+   "west": {
+    "to": 17929,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17921,
+  "name": "A Four-Way Junction",
+  "description": "All about, the sounds of laugther and talk can be heard.  This is\nquite surprising as the thorn bushes are extremely dense and\nshould be blocking the surrounding sounds.  You look about to see\nwhere the sounds are coming from and see an occasional scuff\nmark marring the lawn covered path.  Aside from these few marks,\nthe grass is perfectly tended by someone who obviously takes great\npride in his work.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17931,
+    "key": 0
+   },
+   "east": {
+    "to": 17922,
+    "key": 0
+   },
+   "south": {
+    "to": 17911,
+    "key": 0
+   },
+   "west": {
+    "to": 17920,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17922,
+  "name": "A Four-Way Junction",
+  "description": "You are taken by surprise when you notice and exquisitely sculpted\nflower nestled amonst the poisonous thorns.  The petals range in\ncolors from the deepest purples to the palest yellows.  You wonder\nhow such a flower could grow in such a deadly place.  Then you\ntake a second look at it.  Maybe, at long last, you have found\nsomething to help you figure out where you are.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17932,
+    "key": 0
+   },
+   "east": {
+    "to": 17923,
+    "key": 0
+   },
+   "south": {
+    "to": 17912,
+    "key": 0
+   },
+   "west": {
+    "to": 17921,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17923,
+  "name": "Dead End",
+  "description": "You have reached a dead end.  There is nowhere to go but east.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 17924,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17924,
+  "name": "A Four-Way Junction",
+  "description": "Clustered in a tight circle near the edge of the thorn bushes,\nsimilar to a faerie ring, grows a patch of brilliantly colored\nblue mushrooms.  Dotted in lighter colored blue spots, they\nlook very tempting.  You consider tasting one, but wonder if\nthey too, like the thorns they grow near, are poisonous,\nespecially as they seem so out of place in this perfectly\nmanicured labyrinth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17934,
+    "key": 0
+   },
+   "east": {
+    "to": 17925,
+    "key": 0
+   },
+   "south": {
+    "to": 17914,
+    "key": 0
+   },
+   "west": {
+    "to": 17923,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17925,
+  "name": "A Four-Way Junction",
+  "description": "An unnatural green light shines down over the hedges, casting\ngrotesque shadows along the pathway.  You look about trying\nto see where it is coming from, but like everything else in\nthis maze, you can't find anything.  You glance more closely\nat the shadows and notice that the thorns create the appearance\nof rows of razor-sharp teeth readying to tear your flesh to\npieces.  Although you know this is an illusion, you hurry\nonward.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17935,
+    "key": 0
+   },
+   "east": {
+    "to": 17926,
+    "key": 0
+   },
+   "south": {
+    "to": 17915,
+    "key": 0
+   },
+   "west": {
+    "to": 17924,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17926,
+  "name": "A Four-Way Junction",
+  "description": "Completely enshrouding the carpeted pathways, a dark, swirling\nmist hovers just above the ground here.  You step carefully into\nit and shudder as it engulfs your lower body.  It wraps around\nyou, caressing your body with its darkness.  You can't quite be\nsure, but it almost feels alive.  You hurry through it, not quite\ncaring which direction you go, just anywhere away from it, even\nif that means becoming more lost.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17936,
+    "key": 0
+   },
+   "east": {
+    "to": 17927,
+    "key": 0
+   },
+   "south": {
+    "to": 17916,
+    "key": 0
+   },
+   "west": {
+    "to": 17925,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17927,
+  "name": "A Four-Way Junction",
+  "description": "Lost and without hope of finding your way out, you stand in the\nmiddle of the intersection trying to figure out which way you\nshould go next.  You face north, east, south, then west,\nscratching your head in utter bewilderment.  You step toward the\nnorth, then change your mind and start heading south.  You stop\nagain and mutter irritably to yourself.  Which way to go?\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17937,
+    "key": 0
+   },
+   "east": {
+    "to": 17928,
+    "key": 0
+   },
+   "south": {
+    "to": 17917,
+    "key": 0
+   },
+   "west": {
+    "to": 17926,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17928,
+  "name": "A Four-Way Junction",
+  "description": "You stand at a four-way intersection.  Scanning about, you see that\nevery direction appears to be exactly the same as all the other\ndirections.  The wide paths are cast in perpetual shadow as thorn\nbushes tower above, as far as the eye can see.  The razor-sharp\nthorns are coated in a deadly venom and you can see that to touch\nthem even slightly would be fatal, making passage through them\nvirtually impossible.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17938,
+    "key": 0
+   },
+   "east": {
+    "to": 17929,
+    "key": 0
+   },
+   "south": {
+    "to": 17918,
+    "key": 0
+   },
+   "west": {
+    "to": 17927,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17929,
+  "name": "A Four-Way Junction",
+  "description": "You stare about you in dismay, you feel like you are standing in\nthe exact place you just left.  Everything looks exactly the same.\nWondering how this could be, you scan about hoping to see something\nthat distinguishes itself from everything else.  Nothing pops out\nat you and you begin to wonder if you will ever find the exit or,\na more likely possibility, be lost in here forever.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17939,
+    "key": 0
+   },
+   "east": {
+    "to": 17920,
+    "key": 0
+   },
+   "south": {
+    "to": 17919,
+    "key": 0
+   },
+   "west": {
+    "to": 17928,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17930,
+  "name": "A Four-Way Junction",
+  "description": "Completely enshrouding the carpeted pathways, a dark, swirling\nmist hovers just above the ground here.  You step carefully into\nit and shudder as it engulfs your lower body.  It wraps around\nyou, caressing your body with its darkness.  You can't quite be\nsure, but it almost feels alive.  You hurry through it, not quite\ncaring which direction you go, just anywhere away from it, even\nif that means becoming more lost.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17940,
+    "key": 0
+   },
+   "east": {
+    "to": 17931,
+    "key": 0
+   },
+   "south": {
+    "to": 17920,
+    "key": 0
+   },
+   "west": {
+    "to": 17939,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17931,
+  "name": "A Four-Way Junction",
+  "description": "Lost and without hope of finding your way out, you stand in the\nmiddle of the intersection trying to figure out which way you\nshould go next.  You face north, east, south, then west,\nscratching your head in utter bewilderment.  You step toward the\nnorth, then change your mind and start heading south.  You stop\nagain and mutter irritably to yourself.  Which way to go?\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17941,
+    "key": 0
+   },
+   "east": {
+    "to": 17932,
+    "key": 0
+   },
+   "south": {
+    "to": 17921,
+    "key": 0
+   },
+   "west": {
+    "to": 17930,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17932,
+  "name": "A Four-Way Junction",
+  "description": "You stand at a four-way intersection.  Scanning about, you see that\nevery direction appears to be exactly the same as all the other\ndirections.  The wide paths are cast in perpetual shadow as thorn\nbushes tower above, as far as the eye can see.  The razor-sharp\nthorns are coated in a deadly venom and you can see that to touch\nthem even slightly would be fatal, making passage through them\nvirtually impossible.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17942,
+    "key": 0
+   },
+   "east": {
+    "to": 17933,
+    "key": 0
+   },
+   "south": {
+    "to": 17922,
+    "key": 0
+   },
+   "west": {
+    "to": 17931,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17933,
+  "name": "A Four-Way Junction",
+  "description": "You stare about you in dismay, you feel like you are standing in\nthe exact place you just left.  Everything looks exactly the same.\nWondering how this could be, you scan about hoping to see something\nthat distinguishes itself from everything else.  Nothing pops out\nat you and you begin to wonder if you will ever find the exit or,\na more likely possibility, be lost in here forever.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17943,
+    "key": 0
+   },
+   "east": {
+    "to": 17934,
+    "key": 0
+   },
+   "south": {
+    "to": 17923,
+    "key": 0
+   },
+   "west": {
+    "to": 17932,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17934,
+  "name": "A Four-Way Junction",
+  "description": "Standing perfectly centered in the middle of the interesction is a tall\nbarrel, finely crafted in washed oak.  Upon closer inspection you notice\nthat it is full of crisp, cool rainwater.  A silver dipper is hooked to\nthe rim for any who wish to take a drink.  You wonder what divine hand\nreached down and put this generous reprieve in such an unfriendly place.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17944,
+    "key": 0
+   },
+   "east": {
+    "to": 17935,
+    "key": 0
+   },
+   "south": {
+    "to": 17924,
+    "key": 0
+   },
+   "west": {
+    "to": 17933,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17935,
+  "name": "A Four-Way Junction",
+  "description": "All about, the sounds of laugther and talk can be heard.  This is\nquite surprising as the thorn bushes are extremely dense and\nshould be blocking the surrounding sounds.  You look about to see\nwhere the sounds are coming from and see an occasional scuff\nmark marring the lawn covered path.  Aside from these few marks,\nthe grass is perfectly tended by someone who obviously takes great\npride in his work.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17945,
+    "key": 0
+   },
+   "east": {
+    "to": 17936,
+    "key": 0
+   },
+   "south": {
+    "to": 17925,
+    "key": 0
+   },
+   "west": {
+    "to": 17934,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17936,
+  "name": "A Four-Way Junction",
+  "description": "You are taken by surprise when you notice and exquisitely sculpted\nflower nestled amonst the poisonous thorns.  The petals range in\ncolors from the deepest purples to the palest yellows.  You wonder\nhow such a flower could grow in such a deadly place.  Then you\ntake a second look at it.  Maybe, at long last, you have found\nsomething to help you figure out where you are.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17946,
+    "key": 0
+   },
+   "east": {
+    "to": 17937,
+    "key": 0
+   },
+   "south": {
+    "to": 17926,
+    "key": 0
+   },
+   "west": {
+    "to": 17935,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17937,
+  "name": "A Four-Way Junction",
+  "description": "You begin to feel dizzy as you look about.  Nothing changes.\nEverything looks the same.  You begin to wonder if you are going\ncrazy.  You consider asking for directions, but no one looks very\nfriendly.  Everyone is too busy doing other things to give you\nthe time of day, let alone tell you how to leave seemingly exitless\nmaze.  You wonder which direction you should go next, of if you\nshould even bother to continue on.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17947,
+    "key": 0
+   },
+   "east": {
+    "to": 17938,
+    "key": 0
+   },
+   "south": {
+    "to": 17927,
+    "key": 0
+   },
+   "west": {
+    "to": 17936,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17938,
+  "name": "A Four-Way Junction",
+  "description": "Clustered in a tight circle near the edge of the thorn bushes,\nsimilar to a faerie ring, grows a patch of brilliantly colored\nblue mushrooms.  Dotted in lighter colored blue spots, they\nlook very tempting.  You consider tasting one, but wonder if\nthey too, like the thorns they grow near, are poisonous,\nespecially as they seem so out of place in this perfectly\nmanicured labyrinth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17948,
+    "key": 0
+   },
+   "east": {
+    "to": 17939,
+    "key": 0
+   },
+   "south": {
+    "to": 17928,
+    "key": 0
+   },
+   "west": {
+    "to": 17937,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17939,
+  "name": "A Four-Way Junction",
+  "description": "An unnatural green light shines down over the hedges, casting\ngrotesque shadows along the pathway.  You look about trying\nto see where it is coming from, but like everything else in\nthis maze, you can't find anything.  You glance more closely\nat the shadows and notice that the thorns create the appearance\nof rows of razor-sharp teeth readying to tear your flesh to\npieces.  Although you know this is an illusion, you hurry\nonward.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17949,
+    "key": 0
+   },
+   "east": {
+    "to": 17930,
+    "key": 0
+   },
+   "south": {
+    "to": 17929,
+    "key": 0
+   },
+   "west": {
+    "to": 17938,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17940,
+  "name": "A Four-Way Junction",
+  "description": "You are taken by surprise when you notice and exquisitely sculpted\nflower nestled amonst the poisonous thorns.  The petals range in\ncolors from the deepest purples to the palest yellows.  You wonder\nhow such a flower could grow in such a deadly place.  Then you\ntake a second look at it.  Maybe, at long last, you have found\nsomething to help you figure out where you are.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17950,
+    "key": 0
+   },
+   "east": {
+    "to": 17941,
+    "key": 0
+   },
+   "south": {
+    "to": 17930,
+    "key": 0
+   },
+   "west": {
+    "to": 17949,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17941,
+  "name": "A Four-Way Junction",
+  "description": "You begin to feel dizzy as you look about.  Nothing changes.\nEverything looks the same.  You begin to wonder if you are going\ncrazy.  You consider asking for directions, but no one looks very\nfriendly.  Everyone is too busy doing other things to give you\nthe time of day, let alone tell you how to leave seemingly exitless\nmaze.  You wonder which direction you should go next, of if you\nshould even bother to continue on.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17951,
+    "key": 0
+   },
+   "east": {
+    "to": 17942,
+    "key": 0
+   },
+   "south": {
+    "to": 17931,
+    "key": 0
+   },
+   "west": {
+    "to": 17940,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17942,
+  "name": "A Four-Way Junction",
+  "description": "Clustered in a tight circle near the edge of the thorn bushes,\nsimilar to a faerie ring, grows a patch of brilliantly colored\nblue mushrooms.  Dotted in lighter colored blue spots, they\nlook very tempting.  You consider tasting one, but wonder if\nthey too, like the thorns they grow near, are poisonous,\nespecially as they seem so out of place in this perfectly\nmanicured labyrinth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17952,
+    "key": 0
+   },
+   "east": {
+    "to": 17943,
+    "key": 0
+   },
+   "south": {
+    "to": 17932,
+    "key": 0
+   },
+   "west": {
+    "to": 17941,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17943,
+  "name": "A Four-Way Junction",
+  "description": "An unnatural green light shines down over the hedges, casting\ngrotesque shadows along the pathway.  You look about trying\nto see where it is coming from, but like everything else in\nthis maze, you can't find anything.  You glance more closely\nat the shadows and notice that the thorns create the appearance\nof rows of razor-sharp teeth readying to tear your flesh to\npieces.  Although you know this is an illusion, you hurry\nonward.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17953,
+    "key": 0
+   },
+   "east": {
+    "to": 17944,
+    "key": 0
+   },
+   "south": {
+    "to": 17933,
+    "key": 0
+   },
+   "west": {
+    "to": 17942,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17944,
+  "name": "A Four-Way Junction",
+  "description": "Completely enshrouding the carpeted pathways, a dark, swirling\nmist hovers just above the ground here.  You step carefully into\nit and shudder as it engulfs your lower body.  It wraps around\nyou, caressing your body with its darkness.  You can't quite be\nsure, but it almost feels alive.  You hurry through it, not quite\ncaring which direction you go, just anywhere away from it, even\nif that means becoming more lost.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17954,
+    "key": 0
+   },
+   "east": {
+    "to": 17945,
+    "key": 0
+   },
+   "south": {
+    "to": 17934,
+    "key": 0
+   },
+   "west": {
+    "to": 17943,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17945,
+  "name": "A Four-Way Junction",
+  "description": "Lost and without hope of finding your way out, you stand in the\nmiddle of the intersection trying to figure out which way you\nshould go next.  You face north, east, south, then west,\nscratching your head in utter bewilderment.  You step toward the\nnorth, then change your mind and start heading south.  You stop\nagain and mutter irritably to yourself.  Which way to go?\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17955,
+    "key": 0
+   },
+   "east": {
+    "to": 17946,
+    "key": 0
+   },
+   "south": {
+    "to": 17935,
+    "key": 0
+   },
+   "west": {
+    "to": 17944,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17946,
+  "name": "A Four-Way Junction",
+  "description": "You stand at a four-way intersection.  Scanning about, you see that\nevery direction appears to be exactly the same as all the other\ndirections.  The wide paths are cast in perpetual shadow as thorn\nbushes tower above, as far as the eye can see.  The razor-sharp\nthorns are coated in a deadly venom and you can see that to touch\nthem even slightly would be fatal, making passage through them\nvirtually impossible.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17956,
+    "key": 0
+   },
+   "east": {
+    "to": 17947,
+    "key": 0
+   },
+   "south": {
+    "to": 17936,
+    "key": 0
+   },
+   "west": {
+    "to": 17945,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17947,
+  "name": "A Four-Way Junction",
+  "description": "You stare about you in dismay, you feel like you are standing in\nthe exact place you just left.  Everything looks exactly the same.\nWondering how this could be, you scan about hoping to see something\nthat distinguishes itself from everything else.  Nothing pops out\nat you and you begin to wonder if you will ever find the exit or,\na more likely possibility, be lost in here forever.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17957,
+    "key": 0
+   },
+   "east": {
+    "to": 17948,
+    "key": 0
+   },
+   "south": {
+    "to": 17937,
+    "key": 0
+   },
+   "west": {
+    "to": 17946,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17948,
+  "name": "A Four-Way Junction",
+  "description": "Standing perfectly centered in the middle of the interesction is a tall\nbarrel, finely crafted in washed oak.  Upon closer inspection you notice\nthat it is full of crisp, cool rainwater.  A silver dipper is hooked to\nthe rim for any who wish to take a drink.  You wonder what divine hand\nreached down and put this generous reprieve in such an unfriendly place.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17958,
+    "key": 0
+   },
+   "east": {
+    "to": 17949,
+    "key": 0
+   },
+   "south": {
+    "to": 17938,
+    "key": 0
+   },
+   "west": {
+    "to": 17947,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17949,
+  "name": "A Four-Way Junction",
+  "description": "All about, the sounds of laugther and talk can be heard.  This is\nquite surprising as the thorn bushes are extremely dense and\nshould be blocking the surrounding sounds.  You look about to see\nwhere the sounds are coming from and see an occasional scuff\nmark marring the lawn covered path.  Aside from these few marks,\nthe grass is perfectly tended by someone who obviously takes great\npride in his work.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17959,
+    "key": 0
+   },
+   "east": {
+    "to": 17940,
+    "key": 0
+   },
+   "south": {
+    "to": 17939,
+    "key": 0
+   },
+   "west": {
+    "to": 17948,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17950,
+  "name": "A Four-Way Junction",
+  "description": "You stand at a four-way intersection.  Scanning about, you see that\nevery direction appears to be exactly the same as all the other\ndirections.  The wide paths are cast in perpetual shadow as thorn\nbushes tower above, as far as the eye can see.  The razor-sharp\nthorns are coated in a deadly venom and you can see that to touch\nthem even slightly would be fatal, making passage through them\nvirtually impossible.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17960,
+    "key": 0
+   },
+   "east": {
+    "to": 17951,
+    "key": 0
+   },
+   "south": {
+    "to": 17940,
+    "key": 0
+   },
+   "west": {
+    "to": 17959,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17951,
+  "name": "A Four-Way Junction",
+  "description": "You stare about you in dismay, you feel like you are standing in\nthe exact place you just left.  Everything looks exactly the same.\nWondering how this could be, you scan about hoping to see something\nthat distinguishes itself from everything else.  Nothing pops out\nat you and you begin to wonder if you will ever find the exit or,\na more likely possibility, be lost in here forever.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17961,
+    "key": 0
+   },
+   "east": {
+    "to": 17952,
+    "key": 0
+   },
+   "south": {
+    "to": 17941,
+    "key": 0
+   },
+   "west": {
+    "to": 17950,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17952,
+  "name": "A Four-Way Junction",
+  "description": "Standing perfectly centered in the middle of the interesction is a tall\nbarrel, finely crafted in washed oak.  Upon closer inspection you notice\nthat it is full of crisp, cool rainwater.  A silver dipper is hooked to\nthe rim for any who wish to take a drink.  You wonder what divine hand\nreached down and put this generous reprieve in such an unfriendly place.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17962,
+    "key": 0
+   },
+   "east": {
+    "to": 17953,
+    "key": 0
+   },
+   "south": {
+    "to": 17942,
+    "key": 0
+   },
+   "west": {
+    "to": 17951,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17953,
+  "name": "A Four-Way Junction",
+  "description": "All about, the sounds of laugther and talk can be heard.  This is\nquite surprising as the thorn bushes are extremely dense and\nshould be blocking the surrounding sounds.  You look about to see\nwhere the sounds are coming from and see an occasional scuff\nmark marring the lawn covered path.  Aside from these few marks,\nthe grass is perfectly tended by someone who obviously takes great\npride in his work.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17963,
+    "key": 0
+   },
+   "east": {
+    "to": 17954,
+    "key": 0
+   },
+   "south": {
+    "to": 17943,
+    "key": 0
+   },
+   "west": {
+    "to": 17952,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17954,
+  "name": "A Four-Way Junction",
+  "description": "You are taken by surprise when you notice and exquisitely sculpted\nflower nestled amonst the poisonous thorns.  The petals range in\ncolors from the deepest purples to the palest yellows.  You wonder\nhow such a flower could grow in such a deadly place.  Then you\ntake a second look at it.  Maybe, at long last, you have found\nsomething to help you figure out where you are.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17964,
+    "key": 0
+   },
+   "east": {
+    "to": 17955,
+    "key": 0
+   },
+   "south": {
+    "to": 17944,
+    "key": 0
+   },
+   "west": {
+    "to": 17953,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17955,
+  "name": "A Four-Way Junction",
+  "description": "You begin to feel dizzy as you look about.  Nothing changes.\nEverything looks the same.  You begin to wonder if you are going\ncrazy.  You consider asking for directions, but no one looks very\nfriendly.  Everyone is too busy doing other things to give you\nthe time of day, let alone tell you how to leave seemingly exitless\nmaze.  You wonder which direction you should go next, of if you\nshould even bother to continue on.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17965,
+    "key": 0
+   },
+   "east": {
+    "to": 17956,
+    "key": 0
+   },
+   "south": {
+    "to": 17945,
+    "key": 0
+   },
+   "west": {
+    "to": 17954,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17956,
+  "name": "A Four-Way Junction",
+  "description": "Clustered in a tight circle near the edge of the thorn bushes,\nsimilar to a faerie ring, grows a patch of brilliantly colored\nblue mushrooms.  Dotted in lighter colored blue spots, they\nlook very tempting.  You consider tasting one, but wonder if\nthey too, like the thorns they grow near, are poisonous,\nespecially as they seem so out of place in this perfectly\nmanicured labyrinth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17966,
+    "key": 0
+   },
+   "east": {
+    "to": 17957,
+    "key": 0
+   },
+   "south": {
+    "to": 17946,
+    "key": 0
+   },
+   "west": {
+    "to": 17955,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17957,
+  "name": "A Four-Way Junction",
+  "description": "An unnatural green light shines down over the hedges, casting\ngrotesque shadows along the pathway.  You look about trying\nto see where it is coming from, but like everything else in\nthis maze, you can't find anything.  You glance more closely\nat the shadows and notice that the thorns create the appearance\nof rows of razor-sharp teeth readying to tear your flesh to\npieces.  Although you know this is an illusion, you hurry\nonward.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17967,
+    "key": 0
+   },
+   "east": {
+    "to": 17958,
+    "key": 0
+   },
+   "south": {
+    "to": 17947,
+    "key": 0
+   },
+   "west": {
+    "to": 17956,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17958,
+  "name": "Dead End",
+  "description": "You have reached a dead end.  There is nowhere to go but south.\n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 17948,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17959,
+  "name": "A Four-Way Junction",
+  "description": "Lost and without hope of finding your way out, you stand in the\nmiddle of the intersection trying to figure out which way you\nshould go next.  You face north, east, south, then west,\nscratching your head in utter bewilderment.  You step toward the\nnorth, then change your mind and start heading south.  You stop\nagain and mutter irritably to yourself.  Which way to go?\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17969,
+    "key": 0
+   },
+   "east": {
+    "to": 17950,
+    "key": 0
+   },
+   "south": {
+    "to": 17949,
+    "key": 0
+   },
+   "west": {
+    "to": 17958,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17960,
+  "name": "A Four-Way Junction",
+  "description": "Clustered in a tight circle near the edge of the thorn bushes,\nsimilar to a faerie ring, grows a patch of brilliantly colored\nblue mushrooms.  Dotted in lighter colored blue spots, they\nlook very tempting.  You consider tasting one, but wonder if\nthey too, like the thorns they grow near, are poisonous,\nespecially as they seem so out of place in this perfectly\nmanicured labyrinth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17970,
+    "key": 0
+   },
+   "east": {
+    "to": 17961,
+    "key": 0
+   },
+   "south": {
+    "to": 17950,
+    "key": 0
+   },
+   "west": {
+    "to": 17969,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17961,
+  "name": "A Four-Way Junction",
+  "description": "An unnatural green light shines down over the hedges, casting\ngrotesque shadows along the pathway.  You look about trying\nto see where it is coming from, but like everything else in\nthis maze, you can't find anything.  You glance more closely\nat the shadows and notice that the thorns create the appearance\nof rows of razor-sharp teeth readying to tear your flesh to\npieces.  Although you know this is an illusion, you hurry\nonward.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17971,
+    "key": 0
+   },
+   "east": {
+    "to": 17962,
+    "key": 0
+   },
+   "south": {
+    "to": 17951,
+    "key": 0
+   },
+   "west": {
+    "to": 17960,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17962,
+  "name": "A Four-Way Junction",
+  "description": "Completely enshrouding the carpeted pathways, a dark, swirling\nmist hovers just above the ground here.  You step carefully into\nit and shudder as it engulfs your lower body.  It wraps around\nyou, caressing your body with its darkness.  You can't quite be\nsure, but it almost feels alive.  You hurry through it, not quite\ncaring which direction you go, just anywhere away from it, even\nif that means becoming more lost.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17972,
+    "key": 0
+   },
+   "east": {
+    "to": 17963,
+    "key": 0
+   },
+   "south": {
+    "to": 17952,
+    "key": 0
+   },
+   "west": {
+    "to": 17961,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17963,
+  "name": "A Four-Way Junction",
+  "description": "Lost and without hope of finding your way out, you stand in the\nmiddle of the intersection trying to figure out which way you\nshould go next.  You face north, east, south, then west,\nscratching your head in utter bewilderment.  You step toward the\nnorth, then change your mind and start heading south.  You stop\nagain and mutter irritably to yourself.  Which way to go?\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17973,
+    "key": 0
+   },
+   "east": {
+    "to": 17964,
+    "key": 0
+   },
+   "south": {
+    "to": 17953,
+    "key": 0
+   },
+   "west": {
+    "to": 17962,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17964,
+  "name": "A Four-Way Junction",
+  "description": "You stand at a four-way intersection.  Scanning about, you see that\nevery direction appears to be exactly the same as all the other\ndirections.  The wide paths are cast in perpetual shadow as thorn\nbushes tower above, as far as the eye can see.  The razor-sharp\nthorns are coated in a deadly venom and you can see that to touch\nthem even slightly would be fatal, making passage through them\nvirtually impossible.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17974,
+    "key": 0
+   },
+   "east": {
+    "to": 17965,
+    "key": 0
+   },
+   "south": {
+    "to": 17954,
+    "key": 0
+   },
+   "west": {
+    "to": 17963,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17965,
+  "name": "A Four-Way Junction",
+  "description": "You stare about you in dismay, you feel like you are standing in\nthe exact place you just left.  Everything looks exactly the same.\nWondering how this could be, you scan about hoping to see something\nthat distinguishes itself from everything else.  Nothing pops out\nat you and you begin to wonder if you will ever find the exit or,\na more likely possibility, be lost in here forever.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17975,
+    "key": 0
+   },
+   "east": {
+    "to": 17966,
+    "key": 0
+   },
+   "south": {
+    "to": 17955,
+    "key": 0
+   },
+   "west": {
+    "to": 17964,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17966,
+  "name": "A Four-Way Junction",
+  "description": "Standing perfectly centered in the middle of the interesction is a tall\nbarrel, finely crafted in washed oak.  Upon closer inspection you notice\nthat it is full of crisp, cool rainwater.  A silver dipper is hooked to\nthe rim for any who wish to take a drink.  You wonder what divine hand\nreached down and put this generous reprieve in such an unfriendly place.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17976,
+    "key": 0
+   },
+   "east": {
+    "to": 17967,
+    "key": 0
+   },
+   "south": {
+    "to": 17956,
+    "key": 0
+   },
+   "west": {
+    "to": 17965,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17967,
+  "name": "A Four-Way Junction",
+  "description": "All about, the sounds of laugther and talk can be heard.  This is\nquite surprising as the thorn bushes are extremely dense and\nshould be blocking the surrounding sounds.  You look about to see\nwhere the sounds are coming from and see an occasional scuff\nmark marring the lawn covered path.  Aside from these few marks,\nthe grass is perfectly tended by someone who obviously takes great\npride in his work.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17977,
+    "key": 0
+   },
+   "east": {
+    "to": 17968,
+    "key": 0
+   },
+   "south": {
+    "to": 17957,
+    "key": 0
+   },
+   "west": {
+    "to": 17966,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17968,
+  "name": "A Four-Way Junction",
+  "description": "You are taken by surprise when you notice and exquisitely sculpted\nflower nestled amonst the poisonous thorns.  The petals range in\ncolors from the deepest purples to the palest yellows.  You wonder\nhow such a flower could grow in such a deadly place.  Then you\ntake a second look at it.  Maybe, at long last, you have found\nsomething to help you figure out where you are.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17978,
+    "key": 0
+   },
+   "east": {
+    "to": 17969,
+    "key": 0
+   },
+   "south": {
+    "to": 17958,
+    "key": 0
+   },
+   "west": {
+    "to": 17967,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17969,
+  "name": "A Four-Way Junction",
+  "description": "You begin to feel dizzy as you look about.  Nothing changes.\nEverything looks the same.  You begin to wonder if you are going\ncrazy.  You consider asking for directions, but no one looks very\nfriendly.  Everyone is too busy doing other things to give you\nthe time of day, let alone tell you how to leave seemingly exitless\nmaze.  You wonder which direction you should go next, of if you\nshould even bother to continue on.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17979,
+    "key": 0
+   },
+   "east": {
+    "to": 17960,
+    "key": 0
+   },
+   "south": {
+    "to": 17959,
+    "key": 0
+   },
+   "west": {
+    "to": 17968,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17970,
+  "name": "Dead End",
+  "description": "You have reached a dead end.  There is nowhere to go but north.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17980,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17971,
+  "name": "A Four-Way Junction",
+  "description": "All about, the sounds of laugther and talk can be heard.  This is\nquite surprising as the thorn bushes are extremely dense and\nshould be blocking the surrounding sounds.  You look about to see\nwhere the sounds are coming from and see an occasional scuff\nmark marring the lawn covered path.  Aside from these few marks,\nthe grass is perfectly tended by someone who obviously takes great\npride in his work.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17981,
+    "key": 0
+   },
+   "east": {
+    "to": 17972,
+    "key": 0
+   },
+   "south": {
+    "to": 17961,
+    "key": 0
+   },
+   "west": {
+    "to": 17970,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17972,
+  "name": "A Four-Way Junction",
+  "description": "You are taken by surprise when you notice and exquisitely sculpted\nflower nestled amonst the poisonous thorns.  The petals range in\ncolors from the deepest purples to the palest yellows.  You wonder\nhow such a flower could grow in such a deadly place.  Then you\ntake a second look at it.  Maybe, at long last, you have found\nsomething to help you figure out where you are.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17982,
+    "key": 0
+   },
+   "east": {
+    "to": 17973,
+    "key": 0
+   },
+   "south": {
+    "to": 17962,
+    "key": 0
+   },
+   "west": {
+    "to": 17971,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17973,
+  "name": "A Four-Way Junction",
+  "description": "You begin to feel dizzy as you look about.  Nothing changes.\nEverything looks the same.  You begin to wonder if you are going\ncrazy.  You consider asking for directions, but no one looks very\nfriendly.  Everyone is too busy doing other things to give you\nthe time of day, let alone tell you how to leave seemingly exitless\nmaze.  You wonder which direction you should go next, of if you\nshould even bother to continue on.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17983,
+    "key": 0
+   },
+   "east": {
+    "to": 17974,
+    "key": 0
+   },
+   "south": {
+    "to": 17963,
+    "key": 0
+   },
+   "west": {
+    "to": 17972,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17974,
+  "name": "A Four-Way Junction",
+  "description": "Clustered in a tight circle near the edge of the thorn bushes,\nsimilar to a faerie ring, grows a patch of brilliantly colored\nblue mushrooms.  Dotted in lighter colored blue spots, they\nlook very tempting.  You consider tasting one, but wonder if\nthey too, like the thorns they grow near, are poisonous,\nespecially as they seem so out of place in this perfectly\nmanicured labyrinth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17984,
+    "key": 0
+   },
+   "east": {
+    "to": 17975,
+    "key": 0
+   },
+   "south": {
+    "to": 17964,
+    "key": 0
+   },
+   "west": {
+    "to": 17973,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17975,
+  "name": "A Four-Way Junction",
+  "description": "An unnatural green light shines down over the hedges, casting\ngrotesque shadows along the pathway.  You look about trying\nto see where it is coming from, but like everything else in\nthis maze, you can't find anything.  You glance more closely\nat the shadows and notice that the thorns create the appearance\nof rows of razor-sharp teeth readying to tear your flesh to\npieces.  Although you know this is an illusion, you hurry\nonward.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17985,
+    "key": 0
+   },
+   "east": {
+    "to": 17976,
+    "key": 0
+   },
+   "south": {
+    "to": 17965,
+    "key": 0
+   },
+   "west": {
+    "to": 17974,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17976,
+  "name": "A Four-Way Junction",
+  "description": "Completely enshrouding the carpeted pathways, a dark, swirling\nmist hovers just above the ground here.  You step carefully into\nit and shudder as it engulfs your lower body.  It wraps around\nyou, caressing your body with its darkness.  You can't quite be\nsure, but it almost feels alive.  You hurry through it, not quite\ncaring which direction you go, just anywhere away from it, even\nif that means becoming more lost.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17986,
+    "key": 0
+   },
+   "east": {
+    "to": 17977,
+    "key": 0
+   },
+   "south": {
+    "to": 17966,
+    "key": 0
+   },
+   "west": {
+    "to": 17975,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17977,
+  "name": "A Four-Way Junction",
+  "description": "Lost and without hope of finding your way out, you stand in the\nmiddle of the intersection trying to figure out which way you\nshould go next.  You face north, east, south, then west,\nscratching your head in utter bewilderment.  You step toward the\nnorth, then change your mind and start heading south.  You stop\nagain and mutter irritably to yourself.  Which way to go?\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17987,
+    "key": 0
+   },
+   "east": {
+    "to": 17978,
+    "key": 0
+   },
+   "south": {
+    "to": 17967,
+    "key": 0
+   },
+   "west": {
+    "to": 17976,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17978,
+  "name": "A Four-Way Junction",
+  "description": "You stand at a four-way intersection.  Scanning about, you see that\nevery direction appears to be exactly the same as all the other\ndirections.  The wide paths are cast in perpetual shadow as thorn\nbushes tower above, as far as the eye can see.  The razor-sharp\nthorns are coated in a deadly venom and you can see that to touch\nthem even slightly would be fatal, making passage through them\nvirtually impossible.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17988,
+    "key": 0
+   },
+   "east": {
+    "to": 17979,
+    "key": 0
+   },
+   "south": {
+    "to": 17968,
+    "key": 0
+   },
+   "west": {
+    "to": 17977,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17979,
+  "name": "A Four-Way Junction",
+  "description": "You stare about you in dismay, you feel like you are standing in\nthe exact place you just left.  Everything looks exactly the same.\nWondering how this could be, you scan about hoping to see something\nthat distinguishes itself from everything else.  Nothing pops out\nat you and you begin to wonder if you will ever find the exit or,\na more likely possibility, be lost in here forever.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17989,
+    "key": 0
+   },
+   "east": {
+    "to": 17970,
+    "key": 0
+   },
+   "south": {
+    "to": 17969,
+    "key": 0
+   },
+   "west": {
+    "to": 17978,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17980,
+  "name": "A Four-Way Junction",
+  "description": "Completely enshrouding the carpeted pathways, a dark, swirling\nmist hovers just above the ground here.  You step carefully into\nit and shudder as it engulfs your lower body.  It wraps around\nyou, caressing your body with its darkness.  You can't quite be\nsure, but it almost feels alive.  You hurry through it, not quite\ncaring which direction you go, just anywhere away from it, even\nif that means becoming more lost.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17990,
+    "key": 0
+   },
+   "east": {
+    "to": 17981,
+    "key": 0
+   },
+   "south": {
+    "to": 17970,
+    "key": 0
+   },
+   "west": {
+    "to": 17989,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17981,
+  "name": "A Four-Way Junction",
+  "description": "Lost and without hope of finding your way out, you stand in the\nmiddle of the intersection trying to figure out which way you\nshould go next.  You face north, east, south, then west,\nscratching your head in utter bewilderment.  You step toward the\nnorth, then change your mind and start heading south.  You stop\nagain and mutter irritably to yourself.  Which way to go?\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17991,
+    "key": 0
+   },
+   "east": {
+    "to": 17982,
+    "key": 0
+   },
+   "south": {
+    "to": 17971,
+    "key": 0
+   },
+   "west": {
+    "to": 17980,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17982,
+  "name": "A Four-Way Junction",
+  "description": "You stand at a four-way intersection.  Scanning about, you see that\nevery direction appears to be exactly the same as all the other\ndirections.  The wide paths are cast in perpetual shadow as thorn\nbushes tower above, as far as the eye can see.  The razor-sharp\nthorns are coated in a deadly venom and you can see that to touch\nthem even slightly would be fatal, making passage through them\nvirtually impossible.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17992,
+    "key": 0
+   },
+   "east": {
+    "to": 17983,
+    "key": 0
+   },
+   "south": {
+    "to": 17972,
+    "key": 0
+   },
+   "west": {
+    "to": 17981,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17983,
+  "name": "A Four-Way Junction",
+  "description": "You stare about you in dismay, you feel like you are standing in\nthe exact place you just left.  Everything looks exactly the same.\nWondering how this could be, you scan about hoping to see something\nthat distinguishes itself from everything else.  Nothing pops out\nat you and you begin to wonder if you will ever find the exit or,\na more likely possibility, be lost in here forever.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17993,
+    "key": 0
+   },
+   "east": {
+    "to": 17984,
+    "key": 0
+   },
+   "south": {
+    "to": 17973,
+    "key": 0
+   },
+   "west": {
+    "to": 17982,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17984,
+  "name": "A Four-Way Junction",
+  "description": "Standing perfectly centered in the middle of the interesction is a tall\nbarrel, finely crafted in washed oak.  Upon closer inspection you notice\nthat it is full of crisp, cool rainwater.  A silver dipper is hooked to\nthe rim for any who wish to take a drink.  You wonder what divine hand\nreached down and put this generous reprieve in such an unfriendly place.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17994,
+    "key": 0
+   },
+   "east": {
+    "to": 17985,
+    "key": 0
+   },
+   "south": {
+    "to": 17974,
+    "key": 0
+   },
+   "west": {
+    "to": 17983,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17985,
+  "name": "A Four-Way Junction",
+  "description": "All about, the sounds of laugther and talk can be heard.  This is\nquite surprising as the thorn bushes are extremely dense and\nshould be blocking the surrounding sounds.  You look about to see\nwhere the sounds are coming from and see an occasional scuff\nmark marring the lawn covered path.  Aside from these few marks,\nthe grass is perfectly tended by someone who obviously takes great\npride in his work.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17995,
+    "key": 0
+   },
+   "east": {
+    "to": 17986,
+    "key": 0
+   },
+   "south": {
+    "to": 17975,
+    "key": 0
+   },
+   "west": {
+    "to": 17984,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17986,
+  "name": "A Four-Way Junction",
+  "description": "You are taken by surprise when you notice and exquisitely sculpted\nflower nestled amonst the poisonous thorns.  The petals range in\ncolors from the deepest purples to the palest yellows.  You wonder\nhow such a flower could grow in such a deadly place.  Then you\ntake a second look at it.  Maybe, at long last, you have found\nsomething to help you figure out where you are.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17996,
+    "key": 0
+   },
+   "east": {
+    "to": 17987,
+    "key": 0
+   },
+   "south": {
+    "to": 17976,
+    "key": 0
+   },
+   "west": {
+    "to": 17985,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17987,
+  "name": "A Four-Way Junction",
+  "description": "You begin to feel dizzy as you look about.  Nothing changes.\nEverything looks the same.  You begin to wonder if you are going\ncrazy.  You consider asking for directions, but no one looks very\nfriendly.  Everyone is too busy doing other things to give you\nthe time of day, let alone tell you how to leave seemingly exitless\nmaze.  You wonder which direction you should go next, of if you\nshould even bother to continue on.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17997,
+    "key": 0
+   },
+   "east": {
+    "to": 17988,
+    "key": 0
+   },
+   "south": {
+    "to": 17977,
+    "key": 0
+   },
+   "west": {
+    "to": 17986,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17988,
+  "name": "A Four-Way Junction",
+  "description": "Clustered in a tight circle near the edge of the thorn bushes,\nsimilar to a faerie ring, grows a patch of brilliantly colored\nblue mushrooms.  Dotted in lighter colored blue spots, they\nlook very tempting.  You consider tasting one, but wonder if\nthey too, like the thorns they grow near, are poisonous,\nespecially as they seem so out of place in this perfectly\nmanicured labyrinth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17998,
+    "key": 0
+   },
+   "east": {
+    "to": 17989,
+    "key": 0
+   },
+   "south": {
+    "to": 17978,
+    "key": 0
+   },
+   "west": {
+    "to": 17987,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17989,
+  "name": "A Four-Way Junction",
+  "description": "An unnatural green light shines down over the hedges, casting\ngrotesque shadows along the pathway.  You look about trying\nto see where it is coming from, but like everything else in\nthis maze, you can't find anything.  You glance more closely\nat the shadows and notice that the thorns create the appearance\nof rows of razor-sharp teeth readying to tear your flesh to\npieces.  Although you know this is an illusion, you hurry\nonward.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17999,
+    "key": 0
+   },
+   "east": {
+    "to": 17980,
+    "key": 0
+   },
+   "south": {
+    "to": 17979,
+    "key": 0
+   },
+   "west": {
+    "to": 17988,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17990,
+  "name": "The Cell",
+  "description": "The Commander's favorite place, this cell is used for any foolish\nenough to cross his path.  Completely austure, not even a chair\ngraces the room.  The walls, floor and ceiling are painted the\ndullest of greys, and the doors, facing south, east and west have\nno latch of any kind.  Although they stand open when not in use,\nfor any who wish to pass through, they work on a spring, timing\nmechanism when the Commander has locked someone in.  If he had to\nlet them out himself, they would find themselves rotting in there\npermanently.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 17980,
+    "key": 17915,
+    "flags": ["isdoor", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 17991,
+  "name": "A Four-Way Junction",
+  "description": "You begin to feel dizzy as you look about.  Nothing changes.\nEverything looks the same.  You begin to wonder if you are going\ncrazy.  You consider asking for directions, but no one looks very\nfriendly.  Everyone is too busy doing other things to give you\nthe time of day, let alone tell you how to leave seemingly exitless\nmaze.  You wonder which direction you should go next, of if you\nshould even bother to continue on.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17901,
+    "key": 0
+   },
+   "east": {
+    "to": 17992,
+    "key": 0
+   },
+   "south": {
+    "to": 17981,
+    "key": 0
+   },
+   "west": {
+    "to": 17990,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17992,
+  "name": "A Four-Way Junction",
+  "description": "Clustered in a tight circle near the edge of the thorn bushes,\nsimilar to a faerie ring, grows a patch of brilliantly colored\nblue mushrooms.  Dotted in lighter colored blue spots, they\nlook very tempting.  You consider tasting one, but wonder if\nthey too, like the thorns they grow near, are poisonous,\nespecially as they seem so out of place in this perfectly\nmanicured labyrinth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17902,
+    "key": 0
+   },
+   "east": {
+    "to": 17993,
+    "key": 0
+   },
+   "south": {
+    "to": 17982,
+    "key": 0
+   },
+   "west": {
+    "to": 17991,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17993,
+  "name": "A Four-Way Junction",
+  "description": "An unnatural green light shines down over the hedges, casting\ngrotesque shadows along the pathway.  You look about trying\nto see where it is coming from, but like everything else in\nthis maze, you can't find anything.  You glance more closely\nat the shadows and notice that the thorns create the appearance\nof rows of razor-sharp teeth readying to tear your flesh to\npieces.  Although you know this is an illusion, you hurry\nonward.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17903,
+    "key": 0
+   },
+   "east": {
+    "to": 17994,
+    "key": 0
+   },
+   "south": {
+    "to": 17983,
+    "key": 0
+   },
+   "west": {
+    "to": 17992,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17994,
+  "name": "A Four-Way Junction",
+  "description": "Completely enshrouding the carpeted pathways, a dark, swirling\nmist hovers just above the ground here.  You step carefully into\nit and shudder as it engulfs your lower body.  It wraps around\nyou, caressing your body with its darkness.  You can't quite be\nsure, but it almost feels alive.  You hurry through it, not quite\ncaring which direction you go, just anywhere away from it, even\nif that means becoming more lost.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17904,
+    "key": 0
+   },
+   "east": {
+    "to": 17995,
+    "key": 0
+   },
+   "south": {
+    "to": 17984,
+    "key": 0
+   },
+   "west": {
+    "to": 17993,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17995,
+  "name": "A Four-Way Junction",
+  "description": "Lost and without hope of finding your way out, you stand in the\nmiddle of the intersection trying to figure out which way you\nshould go next.  You face north, east, south, then west,\nscratching your head in utter bewilderment.  You step toward the\nnorth, then change your mind and start heading south.  You stop\nagain and mutter irritably to yourself.  Which way to go?\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17905,
+    "key": 0
+   },
+   "east": {
+    "to": 17996,
+    "key": 0
+   },
+   "south": {
+    "to": 17985,
+    "key": 0
+   },
+   "west": {
+    "to": 17994,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17996,
+  "name": "A Four-Way Junction",
+  "description": "You stand at a four-way intersection.  Scanning about, you see that\nevery direction appears to be exactly the same as all the other\ndirections.  The wide paths are cast in perpetual shadow as thorn\nbushes tower above, as far as the eye can see.  The razor-sharp\nthorns are coated in a deadly venom and you can see that to touch\nthem even slightly would be fatal, making passage through them\nvirtually impossible.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17906,
+    "key": 0
+   },
+   "east": {
+    "to": 17997,
+    "key": 0
+   },
+   "south": {
+    "to": 17986,
+    "key": 0
+   },
+   "west": {
+    "to": 17995,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17997,
+  "name": "A Four-Way Junction",
+  "description": "You stare about you in dismay, you feel like you are standing in\nthe exact place you just left.  Everything looks exactly the same.\nWondering how this could be, you scan about hoping to see something\nthat distinguishes itself from everything else.  Nothing pops out\nat you and you begin to wonder if you will ever find the exit or,\na more likely possibility, be lost in here forever.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17907,
+    "key": 0
+   },
+   "east": {
+    "to": 17998,
+    "key": 0
+   },
+   "south": {
+    "to": 17987,
+    "key": 0
+   },
+   "west": {
+    "to": 17996,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17998,
+  "name": "A Four-Way Junction",
+  "description": "Standing perfectly centered in the middle of the interesction is a tall\nbarrel, finely crafted in washed oak.  Upon closer inspection you notice\nthat it is full of crisp, cool rainwater.  A silver dipper is hooked to\nthe rim for any who wish to take a drink.  You wonder what divine hand\nreached down and put this generous reprieve in such an unfriendly place.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17908,
+    "key": 0
+   },
+   "east": {
+    "to": 17999,
+    "key": 0
+   },
+   "south": {
+    "to": 17988,
+    "key": 0
+   },
+   "west": {
+    "to": 17997,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17999,
+  "name": "A Four-Way Junction",
+  "description": "All about, the sounds of laugther and talk can be heard.  This is\nquite surprising as the thorn bushes are extremely dense and\nshould be blocking the surrounding sounds.  You look about to see\nwhere the sounds are coming from and see an occasional scuff\nmark marring the lawn covered path.  Aside from these few marks,\nthe grass is perfectly tended by someone who obviously takes great\npride in his work.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17909,
+    "key": 0
+   },
+   "east": {
+    "to": 17999,
+    "key": 0
+   },
+   "south": {
+    "to": 17989,
+    "key": 0
+   },
+   "west": {
+    "to": 17998,
+    "key": 0
+   }
+  }
+ }
+]

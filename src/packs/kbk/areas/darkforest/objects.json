@@ -1,0 +1,266 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 11000,
+  "name": "bear's claw",
+  "short_descr": "A Large bear's Claw",
+  "description": "A large bear's Claw is laying here",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "anti_good", "anti_evil", "no_remove", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 10, 6, 5, 3556769800],
+  "level": 56,
+  "weight": 19,
+  "cost": 5,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 56
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 56
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 56
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 11001,
+  "name": "bears hide",
+  "short_descr": "A bear's hide",
+  "description": "A large furry hide of a brown bear",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "anti_good", "anti_evil", "no_remove", "vis_death", "no_locate", "burn_proof", "no_uncurse", "no_disarm"],
+  "wear_flags": ["take", "about"],
+  "value": [38, 57, 32, 25, 0],
+  "level": 56,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 56
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 56
+   },
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 56
+   },
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 56
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 56,
+    "where": 4,
+    "bitvector": 128
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 56,
+    "where": 3,
+    "bitvector": 4
+   }
+  ]
+ },
+ {
+  "vnum": 11002,
+  "name": "wolf wolf's hide",
+  "short_descr": "a Wolf's hide",
+  "description": "A large pelt from a wolf lies here",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "anti_good", "anti_evil", "vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 100,
+    "level": 0
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 0,
+    "where": 0,
+    "bitvector": 32852
+   },
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 11003,
+  "name": "bat's wings",
+  "short_descr": "a bat's wings",
+  "description": "a pair of bat's wings lay's here twitching",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "anti_good", "anti_evil", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 0,
+    "where": 0,
+    "bitvector": 524288
+   },
+   {
+    "location": 24,
+    "modifier": -6,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 11004,
+  "name": "large bear's front claws",
+  "short_descr": "A large bear's front claws",
+  "description": "a large bear's front claws lay here",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "anti_good", "anti_evil", "vis_death", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "hands"],
+  "value": [44, 70, 56, 33, 0],
+  "level": 56,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 56
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 56
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 11005,
+  "name": "large bear's rear claws",
+  "short_descr": "a large bear's rear claws",
+  "description": "A large bear's rear claws are laying here",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "anti_good", "anti_evil", "vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "feet", "wield"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 0
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 0
+   }
+  ]
+ }
+]

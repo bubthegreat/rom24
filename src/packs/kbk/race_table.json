@@ -2359,5 +2359,16 @@
         "vuln": [],
         "form": [],
         "parts": []
+    },
+    "null": {
+        "name": "null",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [],
+        "parts": []
     }
 }

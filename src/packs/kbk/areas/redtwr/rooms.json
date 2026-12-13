@@ -1,0 +1,378 @@
+[
+ {
+  "vnum": 23200,
+  "name": "Entrance to the Red Tower",
+  "description": "You are standing at the bottom of a wide stone stairwell. The walls around you\nare bathed in a bloody red colour that looks like freshly splashed blood, yet\nwhich could not possibly be such after so long a time. A chilling rapsing sound\ncan be heard from above, along with the familiar noises of chinking armor and\nrattling weapons. A door of red tinged stone lies in the east wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13768,
+    "keyword": "red door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 23201,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23201,
+  "name": "In a blood red room",
+  "description": "You stand in the middle of a huge room coated in what looks like sticky red\nblood. However, no bodies or signs of battle are evident and the red does not\ndrip off the walls. A cold, almost freezing, chill hangs in the air and the\nsound of metal on metal can be heard from elsewhere in the tower. You can make\nout stairs to the north, east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 23202,
+    "key": 0
+   },
+   "east": {
+    "to": 23203,
+    "key": 0
+   },
+   "south": {
+    "to": 23204,
+    "key": 0
+   },
+   "west": {
+    "to": 23205,
+    "key": 0
+   },
+   "down": {
+    "to": 23200,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23202,
+  "name": "Beneath a bloody stairwell",
+  "description": "The stairs here are coated in what appears to be thick, recently shed blood. A\nfaint trail of steam rises from the red and wafts up into the chilling air. The\nstairs lead up to where the sounds of armor clinking can be heard.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 23201,
+    "key": 0
+   },
+   "up": {
+    "to": 23211,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23203,
+  "name": "Beneath a bloody stairwell",
+  "description": "The stairs here are coated in what appears to be thick, recently shed blood. A\nfaint trail of steam rises from the red and wafts up into the chilling air. The\nstairs lead up to where the sounds of armor clinking can be heard.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 23201,
+    "key": 0
+   },
+   "up": {
+    "to": 23216,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23204,
+  "name": "Beneath a bloody stairwell",
+  "description": "The stairs here are coated in what appears to be thick, recently shed blood. A\nfaint trail of steam rises from the red and wafts up into the chilling air. To\nthe south is a large blood red door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 23201,
+    "key": 0
+   },
+   "south": {
+    "to": 23221,
+    "keyword": "blood red door",
+    "key": 23201,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 23205,
+  "name": "Beneath a bloody stairwell",
+  "description": "The stairs here are coated in what appears to be thick, recently shed blood. A\nfaint trail of steam rises from the red and wafts up into the chilling air. The\nstairs lead up to where the sounds of armor clinking can be heard.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 23201,
+    "key": 0
+   },
+   "up": {
+    "to": 23206,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23206,
+  "name": "Upon an blood soaked tower battlement",
+  "description": "You have walked into a rounded battlement of the tower drenched in wet blood.\nThe red colour washes away all signs of the stone beneath it and it is almost\nimpossible to believe that so much blood could be shed in one place. Despite\nall the blood there is no sign of bodies and it appears to be just coating\neverything but not drying. There are small parapets on the battlements to the\nnorth, east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 23207,
+    "key": 0
+   },
+   "east": {
+    "to": 23208,
+    "key": 0
+   },
+   "south": {
+    "to": 23209,
+    "key": 0
+   },
+   "west": {
+    "to": 23210,
+    "key": 0
+   },
+   "down": {
+    "to": 23205,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23207,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 23206,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23208,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 23206,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23209,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 23206,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23210,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 23206,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23211,
+  "name": "Upon an blood soaked tower battlement",
+  "description": "You have walked into a rounded battlement of the tower drenched in wet blood.\nThe red colour washes away all signs of the stone beneath it and it is almost\nimpossible to believe that so much blood could be shed in one place. Despite\nall the blood there is no sign of bodies and it appears to be just coating\neverything but not drying. There are small parapets on the battlements to the\nnorth, east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 23212,
+    "key": 0
+   },
+   "east": {
+    "to": 23213,
+    "key": 0
+   },
+   "south": {
+    "to": 23214,
+    "key": 0
+   },
+   "west": {
+    "to": 23215,
+    "key": 0
+   },
+   "down": {
+    "to": 23202,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23212,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 23211,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23213,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 23211,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23214,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 23211,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23215,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 23211,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23216,
+  "name": "Upon an blood soaked tower battlement",
+  "description": "You have walked into a rounded battlement of the tower drenched in wet blood.\nThe red colour washes away all signs of the stone beneath it and it is almost\nimpossible to believe that so much blood could be shed in one place. Despite\nall the blood there is no sign of bodies and it appears to be just coating\neverything but not drying. There are small parapets on the battlements to the\nnorth, east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 23217,
+    "key": 0
+   },
+   "east": {
+    "to": 23218,
+    "key": 0
+   },
+   "south": {
+    "to": 23219,
+    "key": 0
+   },
+   "west": {
+    "to": 23220,
+    "key": 0
+   },
+   "down": {
+    "to": 23203,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23217,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 23216,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23218,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 23216,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23219,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 23216,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23220,
+  "name": "On a reddened parapet",
+  "description": "You are nestled within a blood soaked parapet overlooking the ruins of the\nancient elven city. From here the warriors could provide easy defence with bow\nand arrows, while still being protected from retaliation by the walls around\nthem. Somehow the blood that soaks the stones just seems to lie there as if\nbleed from the stone itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 23216,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23221,
+  "name": "In a room of dark red stone",
+  "description": "This room is unlike any other in this tower. The blood that coats the walls\nand floors of the other rooms is absent from here, and the chill that permeates\nthe air is even colder. Only dark red stones make this any different from a\nnormal castle room. To the north is a large red door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 23204,
+    "keyword": "blood red door",
+    "key": 23201,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ }
+]

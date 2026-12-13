@@ -1,0 +1,2114 @@
+[
+ {
+  "vnum": 20601,
+  "name": "Stetson helm",
+  "short_descr": "an ancient Ranger Lord's Stetson",
+  "description": "A large brown hat is trying to camoflage itself on the floor.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["glow", "invis", "magic"],
+  "wear_flags": ["take", "head"],
+  "value": [41, 30, 48, 25, 0],
+  "level": 50,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "stetson helm",
+    "description": "The ancient Ranger Lord's Stetson is a wide-brimmed affair with a living\noak leaf tacked to its front. It seems several sizes too large for you. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20602,
+  "name": "VainGlory Morning-Star Morningstar",
+  "short_descr": "a Morning-Star named \"VainGlory\"",
+  "description": "A large and ancient morning-star glows brightly on the floor.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 12, 3, 8, 0],
+  "level": 38,
+  "weight": 23,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 38
+   },
+   {
+    "location": 4,
+    "modifier": -5,
+    "level": 38
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 38
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 38
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "vainglory Morning-Star Morningstar",
+    "description": "Along the oaken haft of this holy weapon is engraved a faded psalm: \"\n.... Wilt thou hide thyself forever? Shall thy wrath burn like fire?\" \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 20603,
+  "name": "Relic ikon",
+  "short_descr": "a Graven Ikon of Saint Sebastian",
+  "description": "Small and scarred, the wooden image of a Saint is resting here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 38,
+  "weight": 2,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 38,
+    "where": 0,
+    "bitvector": 268435456
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 38,
+    "where": 0,
+    "bitvector": 536870912
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 38
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 38
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 38
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "Relic ikon",
+    "description": "Staring at the beatific face of this martyr Saint, you feel a sense of\npeace come over you. Although only a foot high, this sacred relic radiates\nan overwhelming aura of purity and holiness. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20604,
+  "name": "Rose black flower",
+  "short_descr": "a single black Rose",
+  "description": "A black long stemmed rose with single thorn lies here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 15,
+  "extra_descr": [
+   {
+    "keyword": "rose black flower",
+    "description": "A vicious yet riveting black rose is here with a heady and sensious\nfragrance that assualts, yet compels your senses. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20605,
+  "name": "lily flower",
+  "short_descr": "a Lily of the Valley",
+  "description": "A white lily is here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 17,
+  "extra_descr": [
+   {
+    "keyword": "lily flower",
+    "description": "A spray of white bell-light flowers peeps shyly out at you from the\ndelicate leaves which frame it. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20606,
+  "name": "daisys basket flower",
+  "short_descr": "a basket of daisys",
+  "description": "There is a basket of daisys here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 18,
+  "extra_descr": [
+   {
+    "keyword": "daisys basket flower",
+    "description": "A simple rattaned basket holds an explosion of cheerful white daisys. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20607,
+  "name": "Irises flower",
+  "short_descr": "English Irises",
+  "description": "Many long stalks of bright blue flowers lie here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 18,
+  "extra_descr": [
+   {
+    "keyword": "irises flower",
+    "description": "These freshly gathered irises still bear traces of morning dew, and their\nbright blue flowers and sword-like leaves greet you cordially. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20608,
+  "name": "Nosegay rosebuds flower",
+  "short_descr": "a nosegay of rosebuds",
+  "description": "There is a bunch of pink, unopened roses here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 19,
+  "extra_descr": [
+   {
+    "keyword": "nosegay rose buds flower",
+    "description": "A lovingly tied bouquet of pink roses in early bloom is here, held\ntogether with a red velvet bow. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20609,
+  "name": "Violets box flower",
+  "short_descr": "a box of downy violets",
+  "description": "A sprig of purple violets lies sleepily in a box here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 18,
+  "extra_descr": [
+   {
+    "keyword": "violets box flower",
+    "description": "A strange wooden box here holds several stemless purple violets. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20610,
+  "name": "Poppy poppies vase flower",
+  "short_descr": "a vase of snow poppies",
+  "description": "A make shift vase which holds a number of delicate, white flowers is here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 19,
+  "extra_descr": [
+   {
+    "keyword": "poppy poppies vase flower",
+    "description": "A vase fashioned from part of a tree trunk holds several sprays of small,\nscented, white, cup-like flowers here. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20611,
+  "name": "Sunflower bouquet flower",
+  "short_descr": "a sunflower bouquet",
+  "description": "A huge bouquet of bright orange and yellow flowers is here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 20,
+  "extra_descr": [
+   {
+    "keyword": "Sunflower bouquet flower",
+    "description": "Your heart instantly lifts at the bursts of vivid colour from the fiery\nred-orange centres of the flowers. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20612,
+  "name": "dress",
+  "short_descr": "a lavender floral dress",
+  "description": "A floral dress lies here, waiting to look pretty on somebody.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [7, 9, 7, 13, 0],
+  "level": 20,
+  "weight": 9,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 6,
+    "modifier": 1,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dress",
+    "description": "It's a flouncy and frilly thing, the color of crushed lavender. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20613,
+  "name": "sonnet",
+  "short_descr": "a badly-written love sonnet",
+  "description": "A badly-written love sonnet lies here unrequited, full of emotion.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 8,
+  "weight": 2,
+  "cost": 50,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": -1,
+    "level": 8
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sonnet",
+    "description": "It's one of the Bard's... \"O me! What eyes hath Love put in my head,\nWhich have no correspondence with true sight; Or, if they have, where is my\njudgement fled, That censures falsely what they see aright? If that be fair\nwhereon my false eyes dote, What means the world to say it is not so? If it\nbe not, then love doth well denote Love's eye is not so true as all men's:\nno. How can it? O! How can Love's eye be true, That is so vex'd with\nwatching and with tears? No marvel then, though I mistake my view; The sun\nitself sees not till heaven clears. O cunning love! With tears thou keep'st\nme blind, Lest eyes well-seeing thy foul faults should find.\" You feel like\nthrowing it away. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20614,
+  "name": "four-leaf clover",
+  "short_descr": "a Four-Leaf Clover",
+  "description": "A Four-Leaf Clover.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 50,
+  "extra_descr": [
+   {
+    "keyword": "four-leaf clover",
+    "description": "Some like to think this rather ordinary-looking leaf a symbol of innocent\nlove. Bah. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20615,
+  "name": "Sword",
+  "short_descr": "a Crusader's Sword",
+  "description": "There is a shiny steel sword with a decorated hilt here.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 10, 4, 3, 8],
+  "level": 35,
+  "weight": 16,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sword",
+    "description": "The sword you hold in your hands once belonged to a templar knight of\ngreat renown and virtue as can be seen from the intricate carvings on the\nhilt of the blade. The crown, dove and cross signify great deeds of virtue\ndone in honour of King, God and Church. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20616,
+  "name": "Cross",
+  "short_descr": "a wooden cross",
+  "description": "A small wooden cross lies here.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "neck"],
+  "value": [15, 11, 17, 9, 0],
+  "level": 35,
+  "weight": 8,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cross",
+    "description": "This small and nicely carved wooden cross has a long chain of black\nleather string attached to it so that it may be worn around the neck. Carved\nprobably by one of the monks of old, you wonder whether you should wear it.\nIs it a worthless trinket, or a symbol of great importance ? \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20617,
+  "name": "surcoat",
+  "short_descr": "a white surcoat",
+  "description": "A white surcoat with an emblazoned red cross lies here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "about"],
+  "value": [17, 30, 18, 20, 0],
+  "level": 35,
+  "weight": 14,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "surcoat",
+    "description": "This is a white surcoat with a red cross in the front and back of it.\nWorn by the crusader knights of the barbarian lands, it has seen better\ndays. However, the tough and fine material it was made of has allowed it to\nstand the rigors of battle and travel. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20618,
+  "name": "shirt mailed",
+  "short_descr": "a battle-worn mailed shirt",
+  "description": "A shirt of tough steel mail is lying here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "body"],
+  "value": [43, 29, 43, 27, 0],
+  "level": 36,
+  "weight": 34,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 36
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shirt mailed",
+    "description": "This shirt of steel mail is the standard armour of the Crusader Knights.\nMade for practical protection rather than fanfare or tourneys, it looks\nbattered in a few places and has lost it's original luster. It can still be\nused though, and is much lighter than full plate mail. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20619,
+  "name": "steel leggings",
+  "short_descr": "a pair of light steel leggings",
+  "description": "A pair of firm looking steel leg armour lies on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "legs"],
+  "value": [26, 17, 26, 16, 0],
+  "level": 35,
+  "weight": 29,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "steel leggings",
+    "description": "This is a sturdy though battered pair of leggings worn by the Crusader\nKnights. The closely meshed steel make it somewhat less protective than full\nsteel plates, but is more comfortable and awards the wearer with greater\nmovement and dexterity. Although it's been through much use, it's obvious\nthat great care has been taken to keep it clean, shiny and whole. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20620,
+  "name": "sollerets boots",
+  "short_descr": "a pair of steel sollerets",
+  "description": "A pair of strong steel boots rests here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "feet"],
+  "value": [26, 17, 26, 16, 0],
+  "level": 35,
+  "weight": 24,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 40,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sollerets boots",
+    "description": "Made for maximum protection with minimum weight, the soft fur inner\nlining of the boots make it both comfortable and safe. The soles have been\nfitted with rubber and leather, reducing the clanking when walking. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20621,
+  "name": "altar",
+  "short_descr": "Altar of Sacrifice",
+  "description": "",
+  "material": "copper",
+  "item_type": "container",
+  "value": [5, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 9,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "altar",
+    "description": "The dim torchlight of the clearing casts twisted shadows on the Altar of\nSacrifice. It almost seems as if dwarfed shades are dancing across its\nsurface. Runnels of dried blood stain the altar to its centre, which has\nbeen staved in with the imprint of a monstrous cloven hoof. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20622,
+  "name": "heart",
+  "short_descr": "the heart of a nymph",
+  "description": "The heart of a nymph pumps horribly on the floor.",
+  "material": "flesh",
+  "item_type": "pill",
+  "extra_flags": ["glow", "hum", "magic"],
+  "wear_flags": ["take"],
+  "value": [30, "heal", "", "", ""],
+  "level": 30,
+  "weight": 6,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "heart",
+    "description": "It is a gruesome thing, torn from the body of a living nymph. Evil- magic\nhas kept it pulsing, and it continues to bleed painfully. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20623,
+  "name": "chest",
+  "short_descr": "a wooden chest",
+  "description": "There is a sturdy wooden chest at the foot of the bed. ",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["magic"],
+  "value": [8, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 1000
+ },
+ {
+  "vnum": 20624,
+  "name": "herbal potion",
+  "short_descr": "a herbal potion",
+  "description": "A potion marked \"Ranger Aid\".",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take"],
+  "value": [28, "heal", "heal", "cure disease", ""],
+  "level": 10,
+  "weight": 7,
+  "cost": 900,
+  "extra_descr": [
+   {
+    "keyword": "herbal potion",
+    "description": "The potion is marked \"Ranger Aid\" and seems to have been brewed from a\ncolorful variety of forest herbs. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 20625,
+  "name": "mushroom",
+  "short_descr": "a blue-capped mushroom",
+  "description": "A small blue-capped mushroom lies uprooted, resting on its side.",
+  "material": "plant",
+  "item_type": "pill",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take"],
+  "value": [45, "protection evil", "protection good", "shield", "sleep"],
+  "level": 51,
+  "weight": 4,
+  "cost": 100,
+  "extra_descr": [
+   {
+    "keyword": "mushroom",
+    "description": "A small blue-capped mushroom lies uprooted, resting on its side. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20626,
+  "name": "Yew bow",
+  "short_descr": "a yew bow",
+  "description": "An elegant yew bow lies here amongst the rocks.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 5, 9, 27, 0],
+  "level": 43,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 43
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 43
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 43
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "yew bow",
+    "description": "It is a long and supple weapon worked from yew by elven craft and magic.\nIt is surrounded by an aura of goodness. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20627,
+  "name": "sandstone altar",
+  "short_descr": "an ancient sandstone altar",
+  "description": "An ancient sandstone altar sits here, weathering all time.",
+  "material": "stone",
+  "item_type": "treasure",
+  "extra_flags": ["bless"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 9,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "sandstone altar",
+    "description": "An ancient sandstone altar sits here, weathering all time. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20628,
+  "name": "bole",
+  "short_descr": "a bole",
+  "description": "",
+  "material": "wood",
+  "item_type": "container",
+  "value": [2, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "bole",
+    "description": "You see miniature furniture inside the bole of this tree. This could very\nwell be the home of a fairy, or a house-proud squirrel. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 20629,
+  "name": "nut nuts cache",
+  "short_descr": "a cache of nuts",
+  "description": "A cache of nuts lies here.",
+  "material": "food",
+  "item_type": "pill",
+  "wear_flags": ["take"],
+  "value": [10, "armor", "", "", ""],
+  "level": 10,
+  "weight": 4,
+  "cost": 100,
+  "extra_descr": [
+   {
+    "keyword": "nuts",
+    "description": "These delicious-looking nuts must be from a squirrel's winter larder. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20630,
+  "name": "Herman Melville book",
+  "short_descr": "Herman Melville's \"Moby Dick\"",
+  "description": "Herman Melville's \"Moby Dick\" lies here.",
+  "material": "cloth",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 2,
+  "cost": 50,
+  "extra_descr": [
+   {
+    "keyword": "Herman Melville book",
+    "description": "A classic tale of man against fish. Flipping through it, you notice that\nthe word \"eskimo\" has been circled repeatedly in red. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20631,
+  "name": "shield melancholic",
+  "short_descr": "the Knight Melancholic's shield",
+  "description": "A green and silver shield bears a bleeding heart device.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "anti_evil"],
+  "wear_flags": ["take", "shield"],
+  "value": [70, 47, 70, 44, 0],
+  "level": 35,
+  "weight": 41,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -10,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shield melancholic",
+    "description": "This is a Knight Melancholic's shield, and it bears the crest of the\nOrder, that of a bleeding heart skewered by a sword and crossed with roses.\nYou feel at once angry with and tired of life just looking at the device. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20632,
+  "name": "sword swiftbird",
+  "short_descr": "a sword called \"Swiftbird\"",
+  "description": "A sword called \"Swiftbird\" sings a melancholic lament.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 11, 3, 31, 16],
+  "level": 35,
+  "weight": 17,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -10,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sword swiftbird",
+    "description": "This sword has been beautifully crafted, meant to bring woe measure for\nmeasure to the enemies of its wielder. Engraved along the blade of the\nweapon is the device of the Order of the Knights Melancholic and the words,\n\"Honor, Love, Pain, Death and Poetry\". \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20633,
+  "name": "marmalade Orb",
+  "short_descr": "a marmalade orb",
+  "description": "A striped marmalade orb floats in the air near you.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["invis", "magic", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 10, 4, 28, 64],
+  "level": 43,
+  "weight": 10,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 43
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 43
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "orb marmalade",
+    "description": "The orb is fist-sized and pulsates with an otherworldly energy. As you\nexamine it closer, it spits a burst of magic into the air. It emits a low\nhum that sounds almost like the purring of a cat. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20634,
+  "name": "TianCanShenGong Manual",
+  "short_descr": "the TianCanShenGong manual",
+  "description": "An ancient transcript with oriental scriblings radiates brightly here.",
+  "material": "cloth",
+  "item_type": "treasure",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 2,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": -15,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "Tiancanshengong manual",
+    "description": "Browsing through the manual, you notice the following oriental words that\nglows right out of the page : Bu Pa Tian Cang Di Jui Zi Pa Cheng Jing Yong\nYou \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20635,
+  "name": "bible",
+  "short_descr": "the Bible",
+  "description": "A small black bible lies here.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 6,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": -15,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 20
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bible",
+    "description": "This small black bible looks well thumbed and has a weathered binding.\nOne of the bibles used by chapel-goers of the past, it seems to have\nsurvived time, dust and wind. A small name seems to have been written neatly\non the top right hand corner of the first page, you can just make out\n'Sebastian' on it. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20636,
+  "name": "map",
+  "short_descr": "Smokey's Map",
+  "description": "A paw-written dirty-old map lies on the floor.",
+  "material": "wood",
+  "item_type": "treasure",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 6,
+  "cost": 3000,
+  "extra_descr": [
+   {
+    "keyword": "map",
+    "description": "*-* O oooo The Map of Emerald Forest ( ) as pawed by \\ | Smokey, Ranger\nBear extrordinaire ( ) N /--- =-\\ | --/==========\\ \\ /^\\ \\--- < > /------\\\\\nmiden'ir | \\ CLOVER / _/ \\ -|- /-----\\ \\\\ / | \\ | / \\ \\- /--| / \\\\ / The \\ /\n/ \\ / / / / \\\\ -/ Witch --------|-----------|---\\ \\\\ // - | \\ /=====> \\ -\nWoods | | \\--------< MY | \\\\\\\\\\\\\\\\ | | | \\ HOME| /\\\\-|-\\\\--|\\ | \\====> | | \\\n| | The DEAD // | E M E R A L D | /// | | MOORS / | F O R E S T \\ /- ---\n-\\\\---/ | /---\\\\ | // The \\\\\\ \\-----/ \\ \\ Bonanza \\ \\\\--===\\\\\\\\\\\\\\ \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20637,
+  "name": "marcel proust mace book",
+  "short_descr": "Marcel Proust's \"A la Recherche du Temps Perdu\"",
+  "description": "Marcel Proust's \"A la Recherche du Temps Perdu\" lies here.",
+  "material": "gold",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 10, 2, 35, 0],
+  "level": 15,
+  "weight": 24,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 15
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 15
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 15
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "marcel proust mace book",
+    "description": "All 7 related books of this literary masterpiece have been bound in one\nweighty collection. It looks extremely valuable. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20638,
+  "name": "dagger stick sword-stick",
+  "short_descr": "a sword-stick",
+  "description": "A sword-stick lies on the grass here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 8, 2, 11, 0],
+  "level": 5,
+  "weight": 6,
+  "cost": 100,
+  "extra_descr": [
+   {
+    "keyword": "stick dagger sword-stick",
+    "description": "The sword-stick seems to have been cunningly fashioned from the branch of\na tree. It is about 2 feet long and has edges as sharp as that of any steel\nsword. Its pommel has been carved into the likeness of a demon elf with a\nmysterious expression on her face. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20639,
+  "name": "bookcase cabinet",
+  "short_descr": "book cabinet",
+  "description": "An ornate mahogany book cabinet sits in the corner of the room.",
+  "material": "wood",
+  "item_type": "container",
+  "value": [50, 0, 257, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "bookcase cabinet",
+    "description": "Peering inside, you see that the book cabinet has been furnished with a\ncomplete set of the Bard's plays, lots of Tolkien and C. S. Lewis, a set of\nEdgar Allan Poe's short stories, and other famed works of literature, like\n\"Faust\", \"To The Lighthouse\", \"Les Fleurs du mal\", Tama Janowitz's \"The Male\nCross-Dresser's Support Group\", and an autographed collection of Steve Nicks\nlyrics. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20640,
+  "name": "bow ashen longbow",
+  "short_descr": "an ashen longbow",
+  "description": "A skillfully crafted longbow with a quiver of arrows lie here.",
+  "material": "gold",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 9, 3, 27, 0],
+  "level": 28,
+  "weight": 20,
+  "cost": 4700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 28
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 28
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bow ashen Longbow",
+    "description": "This longbow is six feet tall and made from the sturdy, supple wood of\nthe valley ash. Clearly, it has been crafted by skillful hands. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20641,
+  "name": "hell-spear spear",
+  "short_descr": "a Hell-Spear",
+  "description": "A Hell-Spear wreathed in black flames.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "magic", "no_drop", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 9, 3, 11, 1],
+  "level": 25,
+  "weight": 21,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 25
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "hellspear spear",
+    "description": "Five and half feet of night-black iron, the Hell-Spears were forged in\nthe Devil's infernal smithies for his huntsmen to claim the souls of the\ndamned. Serpentine tendrils of smoke curl down along its shaft. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20642,
+  "name": "tulips bunch flower",
+  "short_descr": "a bunch of tulips",
+  "description": "There is a bunch of yellow tulips here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 20,
+  "extra_descr": [
+   {
+    "keyword": "tulips bunch flower",
+    "description": "A few choice stalks of yellow tulips are here, wrapped carefully in brown\npaper. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20643,
+  "name": "gourd",
+  "short_descr": "a brown leather gourd",
+  "description": "A hollowed husk of a fruit lies here.",
+  "material": "leather",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [140, 140, "water", 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 200,
+  "extra_descr": [
+   {
+    "keyword": "gourd",
+    "description": "A hollowed husk of a fruit lies here. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20644,
+  "name": "wafers wafer",
+  "short_descr": "an elven wafer",
+  "description": "A creamy thin piece of biscuit lies here tempting you.",
+  "material": "glass",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 7,
+  "cost": 2,
+  "extra_descr": [
+   {
+    "keyword": "wafer wafers",
+    "description": "Can you resist me? \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20645,
+  "name": "sack",
+  "short_descr": "a Big Ol'Pack Sack",
+  "description": "A brownish leather-like sack rests here.",
+  "material": "leather",
+  "item_type": "container",
+  "wear_flags": ["take", "about"],
+  "value": [350, 0, 0, 500, 0],
+  "level": 1,
+  "weight": 14,
+  "cost": 500,
+  "extra_descr": [
+   {
+    "keyword": "sack",
+    "description": "A brownish leather-like sack rests here. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20646,
+  "name": "Brinjal gourd",
+  "short_descr": "a purplish brinjal gourd",
+  "description": "Some purplish husk of a fruit lies here.",
+  "material": "leather",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [10, 10, "water", 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 10,
+  "extra_descr": [
+   {
+    "keyword": "brinjal gourd",
+    "description": "Some purplish husk of a fruit lies here. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20647,
+  "name": "Omelette surprise plate",
+  "short_descr": "an Omelette Surprise",
+  "description": "A plate of beaten eggs, deliciously fried rests here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 5,
+  "extra_descr": [
+   {
+    "keyword": "omelette surprise plate",
+    "description": "An Omelette Surprise! ! ! \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20648,
+  "name": "milkshake vanilla",
+  "short_descr": "a vanilla milkshake",
+  "description": "A creamy-white glass of milkshake lies untouched here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 2
+ },
+ {
+  "vnum": 20649,
+  "name": "pancakes plate",
+  "short_descr": "a plate of pancakes",
+  "description": "A plate of golden pancakes, smothered in maple syrup tempts you.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 7,
+  "extra_descr": [
+   {
+    "keyword": "pancakes plate",
+    "description": "A stack of pancakes winks at you seductively. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20650,
+  "name": "dish pate saucer",
+  "short_descr": "goose-liver pate",
+  "description": "A brown glob in a wide saucer lies here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 3,
+  "extra_descr": [
+   {
+    "keyword": "dish pate saucer",
+    "description": "Farmer Griff's slaughtered Goose, Duffie's liver! \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20651,
+  "name": "duck",
+  "short_descr": "Griff's Roast Duck",
+  "description": "A whole roast duck is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 8,
+  "extra_descr": [
+   {
+    "keyword": "duck",
+    "description": "Farmer Griff's Speciality -- A golden roasted duck with a savory aroma,\nfresh from the oven. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20652,
+  "name": "stew bowl",
+  "short_descr": "a herbal pig's brain stew",
+  "description": "A mystical bowl with strange engravings lies here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 3,
+  "extra_descr": [
+   {
+    "keyword": "stew bowl",
+    "description": "This mystical brew blends 21 herbs from the depths of Emerald Forest,\ncarefully broiled with a pig's brain. A fragrant aroma of sea cucumber adds\na delicate flavour to this savory dish. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20653,
+  "name": "bun",
+  "short_descr": "a Char Siew Bun",
+  "description": "A white doughed dumpling with a little red dot is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 2,
+  "extra_descr": [
+   {
+    "keyword": "bun",
+    "description": "Still warm from the oven rack, this fist-sized white bun is wrapped with\nroast pork. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20654,
+  "name": "book",
+  "short_descr": "Farmer Griff's Culinary Secrets",
+  "description": "An oil-soiled book is here.",
+  "material": "cloth",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 2,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "book",
+    "description": "As you glance through this precious book of farmer Griff's, your eyes are\nirresitably drawn to this page... Coeur de licorne This special dish, when\nconsumed on the Day of Thunder, 3rd Month of Nature in Heaven's Grotto,\nreleases the power of immortality to its consumer. A) half a pound heart of\nUnicorn b) 3 ounces of blue-capped mushroom pounded into fine dust. C) a\nteasepoon of sun-flower pollen d) 2 clover sprigs e) a heart of a Nymph f) a\nwhisker of a marmalade cat g) a cup of spring water Instructions overleaf. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20655,
+  "name": "apron",
+  "short_descr": "an apron",
+  "description": "A blue, embroided apron lies folded on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 50,
+  "extra_descr": [
+   {
+    "keyword": "apron",
+    "description": "A fanciful \"G\" is nicely embroided in the apron's centre. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20656,
+  "name": "cushion cushions",
+  "short_descr": "a snowy-white cushion",
+  "description": "",
+  "material": "cloth",
+  "item_type": "container",
+  "value": [2, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 2,
+  "cost": 1000
+ },
+ {
+  "vnum": 20657,
+  "name": "key iron",
+  "short_descr": "a rusty iron key",
+  "description": "A key lies here tarnished in rust.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 10,
+  "extra_descr": [
+   {
+    "keyword": "key iron",
+    "description": "It is covered with rust. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20658,
+  "name": "skin cloak",
+  "short_descr": "the skin of an elven princess",
+  "description": "A wide cloak made from the skin of an elven princess.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "neck"],
+  "value": [19, 22, 19, 31, 0],
+  "level": 38,
+  "weight": 7,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 6,
+    "modifier": -1,
+    "level": 38
+   },
+   {
+    "location": 9,
+    "modifier": 20,
+    "level": 38
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 38
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 38
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 38
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "skin cloak",
+    "description": "An elven princess of a past age gave up her skin to the witches of the\nLochhearn to save her people, and they made this awful artifact from her\nsacrifice. The coven at Struith is now destroyed, but this example of their\nevil and blasphemy has been saved by the Last Sisters. It retains a flawless\nand immortal beauty that is horrible to behold. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20659,
+  "name": "candle",
+  "short_descr": "a blood candle",
+  "description": "A blood candle paints the room red.",
+  "material": "liquid",
+  "item_type": "light",
+  "extra_flags": ["glow", "magic", "anti_good"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 20,
+  "weight": 2,
+  "cost": 5500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "candle",
+    "description": "The blood candle burns so that only you can see its light. It is made by\nwitches from the blood and fat of dead women and can be extinguished only by\ndousing its dark flame with milk. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20660,
+  "name": "ring scarab beetle",
+  "short_descr": "a gold scarab ring",
+  "description": "A petrified beetle dipped in gold has been dead a long time.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "magic", "no_drop", "anti_good"],
+  "wear_flags": ["take", "finger"],
+  "value": [23, 17, 24, 14, 0],
+  "level": 38,
+  "weight": 5,
+  "cost": 15000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 38
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 38
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ring scarab beetle",
+    "description": "A large ugly beetle has been dipped in liquid gold. Its legs curl in the\nmanner of death and you imagine you could slip the thing over your finger if\nyou wanted to. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20661,
+  "name": "wig",
+  "short_descr": "a green serpent-tressed wig",
+  "description": "A green serpent-tressed wig slithers about on the ground.",
+  "material": "plant",
+  "item_type": "armor",
+  "extra_flags": ["dark", "magic", "anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [17, 17, 17, 17, 0],
+  "level": 38,
+  "weight": 12,
+  "cost": 15500,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 38
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 38
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 38
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 38
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "wig",
+    "description": "Your vision swims even as you look at the wig, a mass of small green\nserpents sewn into what looks like human skin. The serpents suddenly stop\nwrithing and you find yourself staring at a dirty wig dyed with crushed moss\nand leaves. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20662,
+  "name": "circlet",
+  "short_descr": "the dead star circlet",
+  "description": "A blackened circlet with a stone of dull white fire.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [35, 61, 38, 41, 0],
+  "level": 50,
+  "weight": 14,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "circlet",
+    "description": "In a thick band of cracked black leather has been set a stone which glows\ndully from within a circle of crystal. It radiates an aura of evil, and\nmerely being in its presence fills you with a sense of dread and fear. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20663,
+  "name": "gown samite",
+  "short_descr": "a beautiful gown of white samite",
+  "description": "A white samite gown lies here like a symbol of beauty and purity.",
+  "material": "bronze",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "body"],
+  "value": [81, 63, 81, 49, 0],
+  "level": 50,
+  "weight": 34,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "gown samite",
+    "description": "The gown of white samite flows long and smoothly to the ground. It is\ntrimmed with ermine and has been embroidered with silken runes. You hesitate\nat the thought of sullying it with your hands and wonder at the blood that\nmay have been shed by those seeking to possess it or the one clothed in it. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20664,
+  "name": "whip tail manticore",
+  "short_descr": "the whipping tail of a manticore",
+  "description": "A chitinous chain of black plates with a whipping end.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 8, 6, 4, 0],
+  "level": 50,
+  "weight": 13,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "whip tail manticore",
+    "description": "This exotic instrument of death is the massive tail of a manticore. The\nsevered end has been cauterized and bound with magic to a greaved haft of\nblack iron. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 20665,
+  "name": "dagger Yog-Sothoth",
+  "short_descr": "the dagger of Yog-Sothoth",
+  "description": "A blue steel dagger with a blackened hilt lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 9, 6, 11, 0],
+  "level": 50,
+  "weight": 6,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dagger Yog-Sothoth",
+    "description": "The name of the god Yog-Sothoth has been runed upon the blade of this\ndagger. Its steel mirrors your reflection in waves that decay and rot your\nimage. An ancient fear claws at your soul as you look upon it. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20666,
+  "name": "root three-eyed",
+  "short_descr": "a three-eyed root",
+  "description": "A three-eyed root stares right at you!",
+  "material": "plant",
+  "item_type": "pill",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [30, "poison", "curse", "weaken", ""],
+  "level": 5,
+  "weight": 4,
+  "cost": 100,
+  "extra_descr": [
+   {
+    "keyword": "root",
+    "description": "These roots grow in the deepest marshes, feeding off the remains of dead\nanimals and men. Its body is a dirty mauve and bears three red eyes which\nseem to be staring at you. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20667,
+  "name": "root",
+  "short_descr": "a three-eyed root",
+  "description": "A three-eyed root stares right at you!",
+  "material": "plant",
+  "item_type": "pill",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [30, "poison", "curse", "weaken", ""],
+  "level": 5,
+  "weight": 4,
+  "cost": 100,
+  "extra_descr": [
+   {
+    "keyword": "root",
+    "description": "These roots grow in the deepest marshes, feeding off the remains of dead\nanimals and men. Its body is a dirty mauve and bears three red eyes which\nseem to be staring at you. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20668,
+  "name": "Hell-blade blade",
+  "short_descr": "a Hell-Blade",
+  "description": "A Hell-Blade wreathed in black flames.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "magic", "no_drop", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 3, 3, 1],
+  "level": 25,
+  "weight": 16,
+  "cost": 4700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 25
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "hellblade blade",
+    "description": "Names of damned souls like so many pits and scratches have been burned\ninto the blade of this evil sword. Black flames run along its blade near\nyour hand and serpentine tendrils of smoke twist around your fingers. A name\nglows for a moment and it seems to be your own. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20669,
+  "name": "Word",
+  "short_descr": "a word",
+  "description": "A word lies here on the floor.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["no_drop", "no_remove"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 5,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "word",
+    "description": "It is written in a foreign tongue. You can't understand it. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20670,
+  "name": "carnations carnation flower",
+  "short_descr": "a dozen pink carnations",
+  "description": "Several long-stemmed carnations are here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 10,
+  "extra_descr": [
+   {
+    "keyword": "carnations carnation flower",
+    "description": "These white carnations, flushed with pink tinges, give off a strong sweet\nfragrance. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20671,
+  "name": "casket dandelion dandelions flower",
+  "short_descr": "a casket of Fairy Dandelions",
+  "description": "A handful of wispy white flowers floats wispfully in the air in front of you.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 20,
+  "extra_descr": [
+   {
+    "keyword": "casket dandelion dandelions flower",
+    "description": "These tiny, feathery white balls are said to contain the souls of\nyoungling faeries, who assume form at certain hours of the night as they\ndance gaily in homage to Flora. They lie here now, fluffly and quiet, in\ntheir wooden casket. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20672,
+  "name": "carrion flower",
+  "short_descr": "a Carrion Flower",
+  "description": "A grotesque scaley plant sits here on the floor, covered in a fog of flies.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 250,
+  "extra_descr": [
+   {
+    "keyword": "carrion flower",
+    "description": "A sick stench blindsides you and leaves you momentarily senseless. As you\nwave numbly at the dense mass of flies that surround it, you see a bulbous\nspiney star-shapped plant with yellow markings. Amidst the smell its\nemanates, which conjures up images of rank damp rotting bodies, it looks as\nthough - could it be - the Carrion Flower grins evily at you, revelling the\ncountless lifes it has already claimed. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20673,
+  "name": "tub crocuses",
+  "short_descr": "a tub of bright yellow crocuses",
+  "description": "A stubby stone tub here holds several bright yellow flower bulbs.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 25,
+  "extra_descr": [
+   {
+    "keyword": "tub crocuses",
+    "description": "A queer cracked stone with beautiful cravings on the side holds serveral\nyellow and orange cup-like bloom. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20674,
+  "name": "cactus",
+  "short_descr": "a cactus",
+  "description": "A solitary spiked cactus is here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 5,
+  "extra_descr": [
+   {
+    "keyword": "cactus",
+    "description": "This desert shrub seems somewhat out of place but its proud, throny spine\nand tiny white blossoms make it the ideal house warming gift. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20675,
+  "name": "band gold flawless",
+  "short_descr": "a simple band of gold",
+  "description": "A golden ring shines in the sun here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "finger"],
+  "value": [5, 3, 5, 3, 0],
+  "level": 18,
+  "weight": 5,
+  "cost": 1500,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 18
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 18
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 18
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "lancelot signet ring",
+    "description": "This ring looks like a thing from another and much older age. Its band of\nwhite-gold is very tarnished and dull. You can just make out upon the\nsignet's face the faded impression of a white stallion's proud head. Around\nits perimeter has been engraved in Latin the chivalric motto of the Knights\nof the Table Round and the name of Lancelot, the fallen Knight of Avalon. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20676,
+  "name": "rift",
+  "short_descr": "a rift is open in the ground.",
+  "description": "",
+  "material": "stone",
+  "item_type": "container",
+  "value": [100, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 9,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "rift",
+    "description": "A belching of fire erupts from here, fueled by the dark magic of the witch sisters, though\nalong a ledge, you spy a shining golden circle easily within your reach.\n"
+   },
+   {
+    "keyword": "pool",
+    "description": "The scrying pool lies still and murky. The witches seem to have tossed\nbones, old jewellery and odd trinkets in here where they now lie decaying or\ncorroded. You notice something glimmer faintly at the bottom of the pool. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20677,
+  "name": "staff",
+  "short_descr": "the Grand Pooh-Ba's Staff",
+  "description": "The Grand Pooh-Ba's staff is covered with twirlers and confetti.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [25, 25, 25, "", 0],
+  "level": 5,
+  "weight": 6,
+  "cost": 100,
+  "extra_descr": [
+   {
+    "keyword": "staff",
+    "description": "This is the Grand Pooh-Ba's ceremonial staff. In his officiation over the\nBrownie-Pixie Bonanzas, this hoary willow staff is used both to conjure up\nsimple fare and beverage, and to thump over- enthusiastic party-goers over\nthe head. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20678,
+  "name": "pool water",
+  "short_descr": "a rock pool",
+  "description": "A rock pool with crystal clear water has formed.",
+  "material": "liquid",
+  "item_type": "fountain",
+  "value": [0, 0, "water", 0, 0],
+  "level": 0,
+  "weight": 2,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "rock pool",
+    "description": "A rock pool with crystal clear water has formed. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20679,
+  "name": "knapsack sack",
+  "short_descr": "a ranger's knapsack",
+  "description": "A knapsack made from the finest leather rests here.",
+  "material": "leather",
+  "item_type": "container",
+  "wear_flags": ["take", "about"],
+  "value": [650, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 14,
+  "cost": 90,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -4,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "knapsack sack",
+    "description": "A knapsack made from the finest leather rests here. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20680,
+  "name": "well water",
+  "short_descr": "an old well",
+  "description": "An old cracked well stands rooted in the center of the village square.",
+  "material": "stone",
+  "item_type": "fountain",
+  "value": [0, 0, "water", 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "well water",
+    "description": "An old cracked well stands rooted in the center of the village square. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20681,
+  "name": "bone bracelet",
+  "short_descr": "a bone bracelet",
+  "description": "A bracelet strung from pieces of bones lies uninvitingly here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["dark", "magic", "anti_good", "vis_death"],
+  "wear_flags": ["take", "wrist"],
+  "value": [19, 30, 24, 14, 0],
+  "level": 40,
+  "weight": 13,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": -5,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bone bracelet",
+    "description": "This ornamental chain was strung from blackened knuckle bones of an elf.\nIt is surrounded with an aura of death. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20683,
+  "name": "elven kind boots",
+  "short_descr": "a boots of elven kind",
+  "description": "A pair of boots of elven kind is here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "feet"],
+  "value": [15, 26, 16, 17, 0],
+  "level": 35,
+  "weight": 12,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 35,
+    "where": 0,
+    "bitvector": 32768
+   }
+  ]
+ }
+]

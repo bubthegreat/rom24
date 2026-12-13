@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Evil's Abode",
+ "credits": "{45 51} Adiehi  Evil's Abode",
+ "file_name": "evilabode.are",
+ "index": 13,
+ "min_vnum": 7600,
+ "max_vnum": 7694
+}

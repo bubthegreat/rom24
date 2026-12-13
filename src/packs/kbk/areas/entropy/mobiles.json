@@ -1,0 +1,130 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0,
+    "cabal": "outlaw"
+   }
+  },
+  "vnum": 9900,
+  "name": "healer adept crazed",
+  "short_descr": "The glassy eyed healer",
+  "long_descr": "A man dressed in simple robes barks orders out to thin air.\n",
+  "description": "A simple man that looks more at home behind a plow on a farm than healing yells at the\nnearby walls. His sparkling blue eyes are open wide in a fanatic lust which cannot be\nexplained. It is said he came here to aid the outlaws with the best intentions, but too\nlong in their midst has driven the man to madness. Accusing you of stealing his best sow\nhe waves his arms in a crazed blur of motion, attempting to heal your wounds.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 60,
+  "alignment": 1000,
+  "act": ["npc", "sentinel", "cleric", "nopurge", "healer", "banker"],
+  "off_flags": ["dodge", "fast", "kick", "parry"],
+  "imm_flags": ["summon", "charm", "magic", "weapon"],
+  "res_flags": ["weapon"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hit_dice": [1, 1, 1999],
+  "mana_dice": [1, 1, 999],
+  "dam_dice": [2, 4, 30],
+  "dam_type": 20,
+  "armor": [-150, -150, -150, -150],
+  "start_pos": 8,
+  "default_pos": 8,
+  "wealth": 1000,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0,
+    "cabal": "outlaw",
+    "progs": {
+     "greet": "greet_prog_outer_guardian",
+     "death": "death_prog_outer_guardian",
+     "attack": "attack_prog_outer_guardian",
+     "move": "move_prog_outer_guardian"
+    }
+   }
+  },
+  "vnum": 9901,
+  "name": "A massive cube of gelatinous ooze",
+  "short_descr": "a cube of twisting ooze",
+  "long_descr": "A massive cube of a gelatin like substance writhes here.\n",
+  "description": "A jiggling cube of clear ooze trembles upon the floor of this chamber. Battered armors\nand broken swords can be seen within the depths of its interior. A festering slime\nfollows this slow moving blob as it coats all it comes across in a thick, clear gel. \nA gurgling sounds emanates from this monstrosity as it trundles about, guarding the\nwealth and power of the outlaws within.\n",
+  "race": "unique",
+  "sex": 1,
+  "level": 60,
+  "act": ["npc", "sentinel", "stay_area", "outdoors", "changer", "no_track", "outer_guardian", "banker"],
+  "affected_by": ["protect_evil", "protect_good", "haste", "regeneration"],
+  "off_flags": ["disarm", "dodge", "fade", "crush"],
+  "imm_flags": ["summon", "charm", "lightning"],
+  "res_flags": ["magic", "weapon", "poison", "disease"],
+  "vuln_flags": ["fire"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 70,
+  "hit_dice": [1, 1, 6000],
+  "mana_dice": [1, 200, 4900],
+  "dam_dice": [5, 15, 40],
+  "dam_type": 35,
+  "armor": [-900, -900, -900, -900],
+  "start_pos": 8,
+  "default_pos": 8,
+  "wealth": 5000,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 1,
+    "quest_credits": 0,
+    "cabal": "outlaw",
+    "progs": {
+     "greet": "greet_prog_inner_guardian",
+     "death": "death_prog_inner_guardian"
+    }
+   }
+  },
+  "vnum": 9902,
+  "name": "blink dog outer",
+  "short_descr": "the blink dog of the inn",
+  "long_descr": "The twisting form of a dog darts in and out of sight here.\n",
+  "description": "An unusual canine with thick, muddy fur gnashes violently with massive jaws. Surrounded\nby a barely visible haze, this beast blinks in and out of your sight with its razor\nsharp fangs snapping at the air. Tangling with this bloodthirsty creature is not for the\nfaint of heart for it is more than able to be the watchdog of this shattered inn.\n",
+  "race": "unique",
+  "sex": 0,
+  "level": 60,
+  "act": ["npc", "sentinel", "stay_area", "changer", "inner_guardian", "no_track"],
+  "affected_by": ["detect_invis", "sanctuary", "flying", "haste", "dark_vision"],
+  "off_flags": ["dodge", "fade", "fast", "parry"],
+  "imm_flags": ["summon", "charm", "poison", "disease"],
+  "res_flags": ["weapon", "bash", "mental"],
+  "vuln_flags": ["lightning", "drowning"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 40,
+  "hit_dice": [1, 1, 6500],
+  "mana_dice": [1, 1, 4999],
+  "dam_dice": [1, 1, 50],
+  "dam_type": 50,
+  "armor": [-400, -400, -400, -400],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 1,
+  "material": "none",
+  "spec_fun": "spec_outlaw"
+ }
+]

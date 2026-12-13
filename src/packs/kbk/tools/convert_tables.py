@@ -370,7 +370,7 @@ def races(kbk: Kbk) -> dict[str, Row]:
     table: dict[str, Row] = {}
     for row in kbk.races:
         name = _str(row[0])
-        if name == "null":  # race 0, which no one is
+        if name == "null":  # race 0: a mob of KBK's areas may have it; put last, below
             continue
         out: Row = {"name": name}
         for (field, family), value in zip(_RACE_FLAGS, row[2:], strict=True):
@@ -397,6 +397,9 @@ def races(kbk: Kbk) -> dict[str, Row]:
         table[name] = out
     if pc:
         raise CError("pc_race_table has races that race_table has not: %s" % ", ".join(pc))
+    # KBK's race 0, "null", with no flags (a mob of The Wild Woods has it).
+    # Last, so that no lookup by a word's start finds it before a real race.
+    table["null"] = {"name": "null", **{field: F.Names(family).write(_flags(family, 0)) for field, family in _RACE_FLAGS}}
     return table
 
 
@@ -543,7 +546,7 @@ def count_source(folder: str) -> dict[str, int]:
 
     const_c, titles_c = _read(folder, "const.c"), _read(folder, "titles.c")
     return {
-        "races": len(re.findall(r"\{\s*\"[^\"]+\",\s*(TRUE|FALSE)", body(const_c, "race_table"))) - 1,  # not "null"
+        "races": len(re.findall(r"\{\s*\"[^\"]+\",\s*(TRUE|FALSE)", body(const_c, "race_table"))),
         "pc races": len(re.findall(r"\{\s*\"[^\"]+\",\s*\"[^\"]*\",\s*ALIGN_", body(const_c, "pc_race_table"))),  # "null race" has 0, no ALIGN_
         "classes": len(re.findall(r"\{\s*//\s*\d+", const_c[const_c.find("class_table[MAX_CLASS]") :].split("\n};")[0])),
         "titles": len(re.findall(r"\{\s*\"[^\"]*\",\s*\"[^\"]*\",?\s*\}", body(titles_c, "title_table"))),

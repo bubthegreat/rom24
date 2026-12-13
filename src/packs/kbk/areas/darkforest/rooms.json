@@ -1,0 +1,458 @@
+[
+ {
+  "vnum": 11000,
+  "name": "A trail leading to a dense mass of trees",
+  "description": "You are standing on a dusty path leading to a dense forest filled with\ntrees. You can see that the trees are so dense that it is likely dark among\nmany of them. You can hear the howls of wolves and other forest creatures as\nyou grow closer. Leaves crackle under your feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 16100,
+    "key": 0
+   },
+   "south": {
+    "to": 11001
+   }
+  }
+ },
+ {
+  "vnum": 11001,
+  "name": "A trail leading to a dense mass of trees",
+  "description": "You are standing on a dusty path leading to a dense forest filled with\ntrees. You can see that the trees are so dense that it is likely dark among\nmany of them. You can hear the howls of wolves and other forest creatures as\nyou grow closer. Leaves crackle under your feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11000
+   },
+   "south": {
+    "to": 11002
+   }
+  }
+ },
+ {
+  "vnum": 11002,
+  "name": "A trail leading to a dense mass of trees",
+  "description": "You are standing on a dusty path leading to a dense forest filled with\ntrees. You can see that the trees are so dense that it is likely dark among\nmany of them. You can hear the howls of wolves and other forest creatures as\nyou grow closer. Leaves crackle under your feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11001
+   },
+   "east": {
+    "to": 11003
+   }
+  }
+ },
+ {
+  "vnum": 11003,
+  "name": "A trail leading to a dense mass of trees",
+  "description": "You are standing on a dusty path leading to a dense forest filled with\ntrees. You can see that the trees are so dense that it is likely dark among\nmany of them. You can hear the howls of wolves and other forest creatures as\nyou grow \n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 11004
+   },
+   "west": {
+    "to": 11002
+   }
+  }
+ },
+ {
+  "vnum": 11004,
+  "name": "A trail leading to a dense mass of trees",
+  "description": "You are standing on a dusty path leading to a dense forest filled with\ntrees. You can see that the trees are so dense that it is likely dark among\nmany of them. You can hear the howls of wolves and other forest creatures as\nyou grow \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11003
+   },
+   "west": {
+    "to": 11005
+   }
+  }
+ },
+ {
+  "vnum": 11005,
+  "name": "A trail leading to a dense mass of trees",
+  "description": "You are standing on a dusty path leading to a dense forest filled with\ntrees. You can see that the trees are so dense that it is likely dark among\nmany of them. You can hear the howls of wolves and other forest creatures as\nyou grow \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 11004
+   },
+   "south": {
+    "to": 11006
+   }
+  }
+ },
+ {
+  "vnum": 11006,
+  "name": "A trail leading to a dense mass of trees",
+  "description": "You are standing on a dusty path leading to a dense forest filled with\ntrees. You can see that the trees are so dense that it is likely dark among\nmany of them. You can hear the howls of wolves and other forest creatures as\nyou grow \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11005
+   },
+   "east": {
+    "to": 11007
+   }
+  }
+ },
+ {
+  "vnum": 11007,
+  "name": "Pushing your way into the forest",
+  "description": "You push your way through a dense wall of vines and into a dense forest.\nYou are surrounded by trees in all directions. They are so dense you can\nhardly tell from which direction you came. \n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 11008
+   },
+   "west": {
+    "to": 11006
+   }
+  }
+ },
+ {
+  "vnum": 11008,
+  "name": "In a dark forest.",
+  "description": "You are walking through a forest so dense no light shows through the\ncanope of trees overhead, you hear the howling of wolves and the snarling of\nmountain lions off in the distance, leaves and tiny insects crunch under\nyour feet as you walk. Mice scurry around on the ground all around you. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11007
+   },
+   "south": {
+    "to": 11009
+   }
+  }
+ },
+ {
+  "vnum": 11009,
+  "name": "In a dark forest.",
+  "description": "You are walking through a forest so dense no light shows through the\ncanope of trees overhead, you hear the howling of wolves and the snarling of\nmountain lions off in the distance, leaves and tiny insects crunch under\nyour feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11008
+   },
+   "south": {
+    "to": 11013
+   },
+   "west": {
+    "to": 11010
+   }
+  }
+ },
+ {
+  "vnum": 11010,
+  "name": "A trail leading to a small spring",
+  "description": "Rays of light shine through the trees lightening the forest up a bit as\nyou hear a trickle of water off to the west indicating there might me a\nsmall spring nearby. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 11009
+   },
+   "west": {
+    "to": 11011
+   }
+  }
+ },
+ {
+  "vnum": 11011,
+  "name": "A trail leading to a small spring",
+  "description": "Rays of light shine through the trees lightening the forest up a bit as\nyou hear a trickle of water off to the west indicating there might me a\nsmall spring nearby. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 11010
+   },
+   "west": {
+    "to": 11012
+   }
+  }
+ },
+ {
+  "vnum": 11012,
+  "name": "A small artesian spring",
+  "description": "You are standing next to a small artesian spring. Water bubbles up from\nthe ground and creates a small pool of sweet cool water, just the thing to\nrefresh you on a hot day. \n",
+  "sector_type": 3,
+  "heal_rate": 150,
+  "mana_rate": 150,
+  "exits": {
+   "east": {
+    "to": 11011
+   }
+  }
+ },
+ {
+  "vnum": 11013,
+  "name": "In a dark forest",
+  "description": "You are walking through a forest so dense no light shows through the\ncanope of trees overhead, you hear the howling of wolves and the snarling of\nmountain lions off in the distance, leaves and tiny insects crunch under\nyour feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11009
+   },
+   "east": {
+    "to": 11014
+   },
+   "south": {
+    "to": 11021
+   }
+  }
+ },
+ {
+  "vnum": 11014,
+  "name": "In a dark forest",
+  "description": "You are walking through a forest so dense no light shows through the\ncanope of trees overhead, you hear the howling of wolves and the snarling of\nmountain lions off in the distance, leaves and tiny insects crunch under\nyour feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 11015
+   },
+   "west": {
+    "to": 11013
+   }
+  }
+ },
+ {
+  "vnum": 11015,
+  "name": "At the entrance to a Cave.",
+  "description": "Before you you see a large outcropping of rocks, with a small opening in\nthe middle, coming fromt eh cave you hear the growling of a bear. Are you\nsure you want to go in there? \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 11014
+   },
+   "down": {
+    "to": 11016
+   }
+  }
+ },
+ {
+  "vnum": 11016,
+  "name": "In a dark cave",
+  "description": "You are standing inside a cold dark cave. You feel hard packed dirt\nbeneath you feet and as you look around you see bones littering the floor\nabout the cave, dare you go any further? \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 11017
+   },
+   "up": {
+    "to": 11015
+   }
+  }
+ },
+ {
+  "vnum": 11017,
+  "name": "A passage in the cave",
+  "description": "You are standing in a dark passage within the cave. You feel a crunching\nbeneath your feet ,as you look down you see bones line the floor beneath\nyour feet The passageway twists and turns as you walk through it. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 11016
+   },
+   "west": {
+    "to": 11018
+   }
+  }
+ },
+ {
+  "vnum": 11018,
+  "name": "A passage in the cave",
+  "description": "You are standing in a dark passage within the cave. You feel a crunching\nbeneath your feet ,as you look down you see bones line the floor beneath\nyour feet The passageway twists and turns as you walk through it. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 11017
+   },
+   "down": {
+    "to": 11019
+   }
+  }
+ },
+ {
+  "vnum": 11019,
+  "name": "A passage in the cave",
+  "description": "You are standing in a dark passage within the cave. You feel a crunching\nbeneath your feet ,as you look down you see bones line the floor beneath\nyour feet The passageway twists and turns as you walk through it. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 11020
+   },
+   "up": {
+    "to": 11018
+   }
+  }
+ },
+ {
+  "vnum": 11020,
+  "name": "Inside the bear's den",
+  "description": "You are standing in a large open room withing the dark cave, a huge bear,\nlarger than any you have seen before is lying on a pile of bones in the\ncorner growling at you, you feel a sudden urge to leave this place. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 11019
+   }
+  }
+ },
+ {
+  "vnum": 11021,
+  "name": "In a dark forest",
+  "description": "You are walking through a forest so dense no light shows through the\ncanope of trees overhead, you hear the howling of wolves and the snarling of\nmountain lions off in the distance, leaves and tiny insects crunch under\nyour feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11013
+   },
+   "west": {
+    "to": 11022
+   }
+  }
+ },
+ {
+  "vnum": 11022,
+  "name": "In a dark forest",
+  "description": "You are walking through a forest so dense no light shows through the\ncanope of trees overhead, you hear the howling of wolves and the snarling of\nmountain lions off in the distance, leaves and tiny insects crunch under\nyour feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 11021
+   },
+   "south": {
+    "to": 11023
+   }
+  }
+ },
+ {
+  "vnum": 11023,
+  "name": "In a dark forest",
+  "description": "You are walking through a forest so dense no light shows through the\ncanope of trees overhead, you hear the howling of wolves and the snarling of\nmountain lions off in the distance, leaves and tiny insects crunch under\nyour feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11022
+   },
+   "west": {
+    "to": 11024
+   }
+  }
+ },
+ {
+  "vnum": 11024,
+  "name": "In a dark forest",
+  "description": "You are walking through a forest so dense no light shows through the\ncanope of trees overhead, you hear the howling of wolves and the snarling of\nmountain lions off in the distance, leaves and tiny insects crunch under\nyour feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 11023
+   },
+   "south": {
+    "to": 11025
+   }
+  }
+ },
+ {
+  "vnum": 11025,
+  "name": "In a dark forest",
+  "description": "You are walking through a forest so dense no light shows through the\ncanope of trees overhead, you hear the howling of wolves and the snarling of\nmountain lions off in the distance, leaves and tiny insects crunch under\nyour feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11024
+   },
+   "east": {
+    "to": 11026
+   }
+  }
+ },
+ {
+  "vnum": 11026,
+  "name": "In a dark forest",
+  "description": "You are walking through a forest so dense no light shows through the\ncanope of trees overhead, you hear the howling of wolves and the snarling of\nmountain lions off in the distance, leaves and tiny insects crunch under\nyour feet as you walk. \n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 11027
+   },
+   "west": {
+    "to": 11025
+   }
+  }
+ },
+ {
+  "vnum": 11027,
+  "name": "A trail heading out of the dark forest",
+  "description": "You push through a thicket of bushes onto a trail leading south out of\nthe dark forest. You can finally see the sky again. You feel a solid layer\nof earth beneath your feet as you head south. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11026
+   },
+   "south": {
+    "to": 11028
+   }
+  }
+ },
+ {
+  "vnum": 11028,
+  "name": "A trail heading out of the dark forest",
+  "description": "You are walking on a trail leading away from a dense mass of trees. You\nkick up a faint cloud of dust as you walk along the trail. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 11027
+   },
+   "south": {
+    "to": 11029
+   }
+  }
+ },
+ {
+  "vnum": 11029,
+  "name": "A trail heading out of the dark forest",
+  "description": "You are walking on a trail leading away from a dense mass of trees. You\nkick up a faint cloud of dust as you walk along the trail. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 11028
+   },
+   "south": {
+    "to": 11030
+   }
+  }
+ },
+ {
+  "vnum": 11030,
+  "name": "Nearing an intersection",
+  "description": "You are nearing an intersection leading to a main road. You hear the\nclickety clack of wagons and mules walking upon the road, perhaps heading\noff to market to seel thier wares. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 11029
+   },
+   "east": {
+    "to": 17600,
+    "key": 0
+   },
+   "south": {
+    "to": 11031,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11031,
+  "name": "Mountain",
+  "description": "You are climbing a large mountain which towers over Ofcol. The path\ncontinues up the mountain, but part of it is gone. There is no way to\ncontinue by land.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 11030
+   },
+   "south": {
+    "to": 324
+   }
+  }
+ }
+]

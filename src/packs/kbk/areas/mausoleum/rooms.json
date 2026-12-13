@@ -1,0 +1,855 @@
+[
+ {
+  "vnum": 4600,
+  "name": "Outside of the mausoleum",
+  "description": "The skies seem eternally dark and cloudy here, and the stench of\ndeath is almost overpowering as you stand north of the huge grey stone\nbuilding. There are numerous heavy footprints in the dirt leading into\nand out of this accursed place, along with many deep grooves as if\nsomething heavy has been dragged inside.\nYou hear a faint howling from within, and sense an occassional rustling\nin the graveyard surrounding you. Suddenly, it dawns on you that\nentering here may be a very bad idea...\nA sign is posted, urging caution.\n",
+  "sector_type": 0,
+  "room_flags": ["nowhere"],
+  "exits": {
+   "south": {
+    "to": 4602,
+    "keyword": "door",
+    "key": 4600
+   },
+   "up": {
+    "to": 717,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "This area is for high level characters only... 25 to 50+, and most\neverything is aggressive, so keep in large groups of high levels.\nOnce you go in, there may be no coming back alive... you have been\nwarned.\n- Written by Khargqwzxdds\n- Idea by Khargqwzxdds, Ulric, and Harrap Jan-1995\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4601,
+  "name": "A grisly scene, NW corner of Mausoleum.",
+  "description": "Half-decayed corpses have been dragged here and half-eaten by something\nwith a ravenous appetite. Maybe it would be a good idea to find the way\nback outside now...\nA door leads back out to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4605,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4602,
+  "name": "Foyer of the mausoleum.",
+  "description": "You are in the entrance hall of the accursed mausoleum. Rats and roaches\nscuttle about here, feeding on decaying flesh. You hear the door shut\nbehind you and realize that you have indeed made a mistake.\n To the north is the entryway back to the graveyard, to the south is\nthe main area of the mausoleum.\n Corpses litter the ground, obviously being dragged here for some vile\npurpose. You have an urge to leave this place now.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4600,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 4606,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4603,
+  "name": "A grisly scene, NE corner of Mausoleum.",
+  "description": "Half-decayed corpses have been dragged here and half-eaten by something\nwith a ravenous appetite. Maybe it would be a good idea to find the way\nback outside now...\nA door to the south leaves this carnage.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4607,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4604,
+  "name": "A small room.",
+  "description": "This room is being used as a temporary storehouse for the corpses, until\nthey can be dragged into the room to the south for some obviously\nhorrible process to create the zombies you see roaming around here.\nTo the south is a black wooden doorway, and to the east you may go back\nout to the main mausoleum area.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4605,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 4610,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 4605,
+  "name": "Northwest main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThere are doors to the north and west, and the mausoleum extends to the\neast and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 4601,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 4606,
+    "key": 0
+   },
+   "south": {
+    "to": 4611,
+    "key": 0
+   },
+   "west": {
+    "to": 4604,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4606,
+  "name": "Northern main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThere is a door to the north, and the mausoleum extends to the west, east,\nand south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 4602,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 4607,
+    "key": 0
+   },
+   "south": {
+    "to": 4612,
+    "key": 0
+   },
+   "west": {
+    "to": 4605,
+    "key": 0
+   },
+   "down": {
+    "to": 4638,
+    "key": 0,
+    "flags": ["isdoor", "nonobvious"]
+   }
+  }
+ },
+ {
+  "vnum": 4607,
+  "name": "Northeastern main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThere is a door to the north and east, and the mausoleum extends to the\nwest and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4603,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 4608,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 4613,
+    "key": 0
+   },
+   "west": {
+    "to": 4606,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4608,
+  "name": "A small room.",
+  "description": "This room is being used as a temporary storehouse for the corpses, until\nthey can be dragged into the room to the south for some obviously\nhorrible process to create the zombies you see roaming around here.\nTo the south is a black wooden doorway, and to the west you may go back\nout to the main mausoleum area.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "south": {
+    "to": 4614,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 4607,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4609,
+  "name": "The Kharzandra's coffin room",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4610,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4610,
+  "name": "The workroom of Kharzandra.",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4604,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 4609,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4611,
+  "name": "Western main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThere is a wall to the west, and the mausoleum extends to the north, east,\nand south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4605,
+    "key": 0
+   },
+   "east": {
+    "to": 4612,
+    "key": 0
+   },
+   "south": {
+    "to": 4617,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4612,
+  "name": "Central main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThe mausoleum extends to the west, east, north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4606,
+    "key": 0
+   },
+   "east": {
+    "to": 4613,
+    "key": 0
+   },
+   "south": {
+    "to": 4618,
+    "key": 0
+   },
+   "west": {
+    "to": 4611,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4613,
+  "name": "Eastern main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThere is a wall to the east, and the mausoleum extends to the north, west,\nand south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4607,
+    "key": 0
+   },
+   "south": {
+    "to": 4619,
+    "key": 0
+   },
+   "west": {
+    "to": 4612,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4614,
+  "name": "The workroom of Shadar Lunn",
+  "description": "The room is very orderly and neat, except for a pile of gore and body\nparts against the far wall.  Weapons are displayed neatly in cases, and a\nsuit of armor lies ready to be donned at a moment's notice.  The occupant is\nobviously a very organized, however twisted, individual.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4608,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 4634,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4615,
+  "name": "The dark priest's coffin room.",
+  "description": "This room has several black candles burning, and a small shrine to the\ngod of Chaotic Evil, Loki. There is not much more worth noticing, besides\nthe rancid odor coming from the opened crypts nearby.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4616,
+    "keyword": "hidden",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4616,
+  "name": "The dark priest's workroom.",
+  "description": "There is obviously an unholy resident that works in this room, judging by\nthe evil and accursed relics strewn about.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "east": {
+    "to": 4617,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 4615,
+    "keyword": "hidden",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4617,
+  "name": "Western check point.",
+  "description": "A pile of bodies lies by the doorway here, while burdened zombies dump\nmore corpses slowly in with the rest. To the west appears to be some\nsort of important room in the building.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4611,
+    "key": 0
+   },
+   "east": {
+    "to": 4618,
+    "key": 0
+   },
+   "south": {
+    "to": 4622,
+    "key": 0
+   },
+   "west": {
+    "to": 4616,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 4618,
+  "name": "Central main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThe mausoleum extends to the west, east, north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4612,
+    "key": 0
+   },
+   "east": {
+    "to": 4619,
+    "key": 0
+   },
+   "south": {
+    "to": 4623,
+    "key": 0
+   },
+   "west": {
+    "to": 4617,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4619,
+  "name": "Eastern check point.",
+  "description": "A pile of bodies lies by the doorway here, while burdened zombies dump\nmore corpses slowly in with the rest. To the east appears to be some\nsort of important room in the building.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4613,
+    "key": 0
+   },
+   "east": {
+    "to": 4620,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 4624,
+    "key": 0
+   },
+   "west": {
+    "to": 4618,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4620,
+  "name": "A vacant workroom.",
+  "description": "This crypt area is seemingly undisturbed by the undead pillagers roaming\naround outside. Maybe this would be a good place to rest.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 4619,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 4621,
+  "name": "The Rakshaka's workspace.",
+  "description": "This room has several jungle-type plants in pots against the far wall,\ngiving it a bit of scenery, despite the unspeakable things that have taken\nplace to the dead bodies which lie piled up in the corner.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 4626,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 4636,
+    "keyword": "hidden",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4622,
+  "name": "Western main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThere is a wall to the west, and the mausoleum extends to the north, east,\nand south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4617,
+    "key": 0
+   },
+   "east": {
+    "to": 4623,
+    "key": 0
+   },
+   "south": {
+    "to": 4627,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4623,
+  "name": "Central main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThe mausoleum extends to the west, east, north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4618,
+    "key": 0
+   },
+   "east": {
+    "to": 4624,
+    "key": 0
+   },
+   "south": {
+    "to": 4628,
+    "key": 0
+   },
+   "west": {
+    "to": 4622,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4624,
+  "name": "Eastern main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThere is a wall to the east, and the mausoleum extends to the north, west,\nand south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4619,
+    "key": 0
+   },
+   "south": {
+    "to": 4629,
+    "key": 0
+   },
+   "west": {
+    "to": 4623,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4625,
+  "name": "Roaming ground for the Demon.",
+  "description": "A small demon has taken up residence in this room, and is hard at work in\nraising a small force of undead troops to please it's master.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4637,
+    "keyword": "hidden",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 4630,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 4626,
+  "name": "A small room.",
+  "description": "This room is being used as a temporary storehouse for the corpses, until\nthey can be dragged into the room to the north for some obviously\nhorrible process to create the zombies you see roaming around here.\nTo the north is a black wooden doorway, and to the east you may go back\nout to the main mausoleum area.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4621,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 4627,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4627,
+  "name": "Southwest main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThere are doors to the south and west, and the mausoleum extends to the\neast and north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4622,
+    "key": 0
+   },
+   "east": {
+    "to": 4628,
+    "key": 0
+   },
+   "south": {
+    "to": 4631,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 4626,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4628,
+  "name": "Central main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThe mausoleum extends to the west, east, north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4623,
+    "key": 0
+   },
+   "east": {
+    "to": 4629,
+    "key": 0
+   },
+   "south": {
+    "to": 4632,
+    "key": 0
+   },
+   "west": {
+    "to": 4627,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4629,
+  "name": "Southeast main area of the Mausoleum.",
+  "description": "Zombies wander aimlessly around here. Most are oblivious to you, and go\nabout their business of hauling corpses from one area to another, but\na few of the unoccupied ones seem to have taken an interest in your life.\nThere are doors to the south and east, and the mausoleum extends to the\nwest and north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4624,
+    "key": 0
+   },
+   "east": {
+    "to": 4630,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 4633,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 4628,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4630,
+  "name": "A small room.",
+  "description": "This room is being used as a temporary storehouse for the corpses, until\nthey can be dragged into the room to them to them to theobviously\nhorrible process to create the zombies you see roaming around here.\nTo the north is a black wooden doorway, and to the west you may go back\nout to the main mausoleum area.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4625,
+    "keyword": "door",
+    "key": 4600,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 4629,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4631,
+  "name": "A grisly scene, SW corner of Mausoleum.",
+  "description": "Half-decayed corpses have been dragged here and half-eaten by something\nwith a ravenous appetite. Maybe it would be a good idea to find the way\nback outside now...\nA door leads back out to the nouth.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4627,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4632,
+  "name": "A hole in the southern wall.",
+  "description": "A large hole has been smashed into the south end of the Mausoleum's wall,\nto allow something easier access in and out asiehe complex. To the south,\na large crater is vaguely visible through the patches of fog and smoke.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4628,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4633,
+  "name": "A grisly scene, SE corner of Mausoleum.",
+  "description": "Half-decayed corpses have been dragged here and half-eaten by something\nwith a ravenous appetite. Maybe it would be a good idea to find the way\nback outside now...\nA door leads back out to the nouth.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 4629,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4634,
+  "name": "Shadar Lunn's coffin room",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "west": {
+    "to": 4614,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4635,
+  "name": "Lost in the graveyard fog.",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 4632,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4636,
+  "name": "A Rakshaka's lair.",
+  "description": "The Rakshaka that has taken up residence in this crypt leaves little\nby way of personal belongings around. A few polished skulls, a couple of\nsilver chains, and perhaps a coin or two from a country you have never\nheard of.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 4621,
+    "keyword": "hidden",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4637,
+  "name": "A burnt room.",
+  "description": "The walls of this crypt chamber have been covered in ash and cinder,\nleading you to believe there has been a large fire recently. In the\nfar corner of the room, 3 huddled, burnt corpses lie resting.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 4625,
+    "keyword": "hidden",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4638,
+  "name": "A solemn chamber",
+  "description": "Despite it's age, the stonework that makes up this chamber is in\nfantastic condition, as if it was built yesterday.  The mortar joints are\nsmooth and flawless that bind the pale grey stones together that form the\nwalls of this hidden sanctuary.  Dripping candles ooze wax down these\nimmaculate walls endlessly but near the ground, not a puddle of dried wax\ncan be seen.  It is if the candles squeeze out waxy tears that evaporate\nwithin this hushed place of rememberance, fading away before your eyes as\nthe next drip begins.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 4639,
+    "key": 0
+   },
+   "up": {
+    "to": 4606,
+    "key": 0,
+    "flags": ["isdoor", "nonobvious"]
+   }
+  }
+ },
+ {
+  "vnum": 4639,
+  "name": "Chamber of mourning",
+  "description": "Flickering flames of dripping candles bring into view ancient portraits\nof a beautiful woman that line every inch of the cold, stone walls.  The\nfeeling of being in a tomb leaves you and you feel as if you have stepped\ninto an art gallery devoted to this pristine idol within the paintings.  How\nthese masterpieces have survived this long within the confines of this musty\nplace of rest surely must be to magic or even a divine hand.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 4638,
+    "key": 0
+   },
+   "down": {
+    "to": 4640,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4640,
+  "name": "Tomb of Tears",
+  "description": "A circular room of the same grey stone seems to envelop the only thing of note in this \nchamber. A shimmering ivory statue stands out from the darkness in the middle of the room\ncarved with loving care upon each hammer and chisel strike to form the awe-inspiring beauty\nof the same woman within the portraits above. A vibrant, youth trapped within time, the\nstatue seems to flicker with life within the stone shell that is now it's prison.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_gate", "no_summon"],
+  "exits": {
+   "up": {
+    "to": 4639,
+    "key": 0
+   },
+   "down": {
+    "to": 4641,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 4641,
+  "name": "The Forgotten Tomb",
+  "description": "For a tomb below the surface of the earth, the air carries on it the\nvibrant scent of freshly bloomed flowers on a spring day.  The sensation of\nthe warming rays of the sun and the sweet smell quickly fades as wall\nsconces burning a dark blue flame bring into view a coffin of granite.  The\nlid slightly cracked shows the visage of a corpse of a once striking beauty,\nfallen before her time.  Decay and the rotworms have been denied their prize\nso far, as the corpse looks fresh, as if only fallen today.  Responsible for\nthis, is a skeletal hand that waves over her resting form, ivory teeth\nchattering in a forgotten tongue to preserve her as she was known to all\nthat loved her..  And still cherish her.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate", "no_summon"],
+  "exits": {
+   "up": {
+    "to": 4640,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ }
+]

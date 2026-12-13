@@ -1,0 +1,3506 @@
+[
+ {
+  "vnum": 701,
+  "name": "The End of the Wharf",
+  "description": "This is the northernmost point of the wharf, where it buts up against the\nstone wall of a warehouse. A door to another warehouse lies to the east,\nand the wharf is packed with ships to the west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 874,
+    "key": 0
+   },
+   "east": {
+    "to": 751,
+    "description": "You see the door to a warehouse.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 702,
+    "description": "You see the rest of the wharf.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 702,
+  "name": "The Wharf",
+  "description": "The wharf is a very busy place, with sailors, passengers, and dock workers\ncompeting for space in this crowded place. The dock continues to the north\nand south. A warehouse lies to the east.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 701,
+    "description": "You see the end of the wharf.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 752,
+    "description": "You see a warehouse.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 703,
+    "description": "You see a wharf.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 703,
+  "name": "The Wharf",
+  "description": "This long strip of sturdy wooden planking bravely faces the tormented\nDragon Sea. Sailors bustle about on their duties and the smell of the salty\nsea fills you to the very core. The rest of the\ntown is to the east.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 702,
+    "description": "You see the wharf.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 706,
+    "description": "You see Main Street.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 704,
+    "description": "You see the wharf.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 726,
+    "description": "You see the Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 704,
+  "name": "The Wharf",
+  "description": "This stretch of wooden planks is lined with ships from all over Thera.\nSpice ships from New Thalos, weapons from Tar Valon, pipeweed bread from \nthe Shire, and other treats from every port of call arrive here in the \ngloomy city of Arkham.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 703,
+    "description": "You see the wharf.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 705,
+    "description": "You see the end of the wharf.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 720,
+    "description": "You see the tempestuous Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 705,
+  "name": "The End of the Wharf",
+  "description": "This is the southernmost point of the wharf. Ships are constantly arriving\nand departing to all parts of the world. Some of the new arrivals are\nfoolish enough to step into the Wharfside Bar. The rest of the wharf lies\nnorth, and the Dragon Sea is to the west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 704,
+    "description": "You see the wharf.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 754,
+    "description": "You see a bar.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 750,
+    "description": "You see the Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 706,
+  "name": "Main Street",
+  "description": "This grim street is full of people arriving and departing from Arkham. The\nwharf lies to the west and Main Street continues to the east. A chartmaker's\nshop is to the south.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 707,
+    "description": "You see Main Street.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 753,
+    "description": "You see a chartmaker's shop.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 703,
+    "description": "You see the wharf.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 707,
+  "name": "Main Street",
+  "description": "This foggy lane leads east and west. The grim inhabitants of Arkham pace one\nend of it to the other on various errands and matters of business. Eldritch\nLane winds its crooked way to the north and a cramped alley lies dead south.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 721,
+    "description": "You see Eldritch Lane.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 708,
+    "description": "You see Main street.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 718,
+    "description": "You see an alley.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 706,
+    "description": "You see Main street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 708,
+  "name": "Main Street",
+  "description": "This street seems to be a bit lively. This part of town is a warrior's dream,\nwith a mercenary employment office to the north and a weaponsmith to the\nsouth.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 760,
+    "description": "You see the Mercenary Employment office.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 709,
+    "description": "You see Main Street.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 835,
+    "description": "You see the weaponsmith.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 707,
+    "description": "You see Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 709,
+  "name": "Main Street",
+  "description": "You casually stroll down the main thoroughfare of Arkham, which is filled\nwith shops of all kinds and homes with steep roofs and broad porches. A\ncobbler's lies to the north and a large house sits silent to the south.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 762,
+    "description": "The cobbler's.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 710,
+    "description": "Main Street.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 764,
+    "description": "You see a house.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 708,
+    "description": "Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 710,
+  "name": "Main Street",
+  "description": "Before you stands a titantic cathedral of smooth, solid grey stone. Its\ngothic peaks tower over all other structures in the city. Stained glass\nwindows depicting the deeds of the Elder Gods shine brilliantly in the sun.\nThe doorway lies to the south.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 711,
+    "description": "You see an intersection.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 765,
+    "description": "You see the Cathedral.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 709,
+    "description": "Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 711,
+  "name": "Town Square",
+  "description": "This is the intersection between Main Street and Dragon's Road. Pale citizens\nmill about a large statue of a warrior standing victoriously over a slain\ndragon. Main Street leads east and west and Dragon's Road runs north and\nsouth. A large cathedral stands to the southeast.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 729,
+    "description": "Dragon's Road\n",
+    "key": 0
+   },
+   "east": {
+    "to": 712,
+    "description": "Main Street\n",
+    "key": 0
+   },
+   "south": {
+    "to": 728,
+    "description": "Dragon's Road\n",
+    "key": 0
+   },
+   "west": {
+    "to": 710,
+    "description": "Main Street\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 712,
+  "name": "Main Street",
+  "description": "You stand south of the city hall building, who's entrance lies on\nDragon's Road. Main Street continues east and west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 713,
+    "description": "Main Street.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 711,
+    "description": "Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 713,
+  "name": "Main Street",
+  "description": "Several colorful and busy shops lie on this part of Main street.\nTo the north is Candi's Confections, and a sign points south to\nthe Potter's Guild Shop.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 769,
+    "description": "Candi's Confections.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 714,
+    "description": "Main Street.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 800,
+    "description": "Potter's Shop.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 712,
+    "description": "Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 714,
+  "name": "Main Street",
+  "description": "The lanterns of the Bullhorn Inn shine from the north here as travellers\narrive from all parts of the realm, seeking a haven from the nightmarish\nweather. To the south runs a smooth brick wall, and Main Street continues\nto the east and west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 770,
+    "description": "Bullhorn Inn.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 715,
+    "description": "Main Street.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 713,
+    "description": "Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 715,
+  "name": "Main Street",
+  "description": "Main Street abruptly ends here at the base of a wall. It the mortar joining\nthe bricks seems fresh, as if something were being walled out. It leads to\nthe west, and Ipswich Row runs to the north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "law"],
+  "exits": {
+   "north": {
+    "to": 746,
+    "description": "Ipswich Row.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 29400,
+    "keyword": "gate",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 744,
+    "description": "Ipswich Row.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 714,
+    "description": "Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 716,
+  "name": "Dragon Sea",
+  "description": "The winds have turned into a full gale which batters your tiny craft. Giant\nwaves drench you and the prospect of drowning becomes more and more realistic.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 7600,
+    "key": 0
+   },
+   "east": {
+    "to": 737,
+    "description": "You see a stormy, dangerous Dragon Sea.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 730,
+    "description": "You see the Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 717,
+  "name": "Library",
+  "description": "This is the university's library. You nose is filled with the smell of\nancient parchment. Tall, long shelves of ancient, arcane\nmanuscripts are surrounded by sturdy oak reading desks. The door to\nthe rest of the university is west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 773,
+    "description": "Miskatonic University.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 4600,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 718,
+  "name": "Alley",
+  "description": "Rats run into their holes and cats hiss at you from atop piles of\ngarbage as you meander through rubble and the soot-filled air. To\nthe south the alley is a dead end.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 707,
+    "description": "You see Main Street.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 719,
+    "description": "You see a dead end.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 719,
+  "name": "Dead End",
+  "description": "The alley dead ends here. You notice that the smell of the trash has\ngotten intolerable. You also notice that the rats aren't quite as\nscared...\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 718,
+    "description": "You see an alley.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 720,
+  "name": "Harbor",
+  "description": "This is a small harbor. Arkham's wharves stand to the east.\nThe Dragon Sea lies colds and grey to the west.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 726,
+    "description": "Harbor\n",
+    "key": 0
+   },
+   "east": {
+    "to": 704,
+    "description": "You see a wharf.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 750,
+    "description": "Harbor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 734,
+    "description": "Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 721,
+  "name": "Eldritch Lane",
+  "description": "The loose cobblestones lead you into the darkest corners of this\nvery dark city. The houses here are more crowded and ancient, and\nall is covered with a thick veneer of grime and dust. This road\ncontinues to the north, and Main Street is directly to the south.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 722,
+    "description": "You see Eldritch Way.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 707,
+    "description": "You see Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 722,
+  "name": "Eldritch Lane",
+  "description": "The grime and grease of this place seem to be permane\nntly embedded\nin your skin as you traverse the crowded avenues. The foul odor\nof rotting garbage floats down from the north. To the east is\nPatch's Tavern, and a sign on a dusty storefront reads \"Antiques Etc.\"\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 723,
+    "description": "Eldritch Lane.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 758,
+    "description": "Patch's Tavern.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 721,
+    "description": "Eldritch Lane.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 755,
+    "description": "Antiques Etc.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 723,
+  "name": "Eldritch Lane",
+  "description": "The old high-gabled houses seem to become more and more crowded as\nthe street gets more narrow. Dark men tudge down the avenue, pained\nexpressions in their eyes signal that all is not well here.\nA large mansion stands to the west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 724,
+    "description": "Eldritch lane.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 722,
+    "description": "Eldritch Lane.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 756,
+    "description": "A decrepit mansion stands here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 724,
+  "name": "Eldritch Lane",
+  "description": "You dare not stray from the streets, lest you find yourself\nconsumed by the hordes of rats that must surely be lurking in\nthe alleys. Old crones duck back behind tattered curtains as\nyou meet their gaze. Eldritch lane continues east and west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 757,
+    "description": "An old tenament house stands here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 725,
+    "description": "You see Eldritch Lane.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 723,
+    "description": "You see Eldritch Lane.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 725,
+  "name": "Eldritch Lane",
+  "description": "This slim grimey avenue runs right past the Arkham Asylum for\nthe Criminally Insane, which lies to the north. People hobble\npast fervently avoiding looking at the creatures staring back\nat them from the barred windows. No wonder this part of the\nstreet is empty.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 832,
+    "description": "You see Arkham Asylum.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 731,
+    "description": "You see Dragon Road.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 724,
+    "description": "You see Eldritch Lane.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 726,
+  "name": "Harbor",
+  "description": "This is a small harbor, dotted with small fishing craft and large\ntrading vessels. Arkham's wharves stand to the east.\nThe Dragon Sea lies colds and grey to the west.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 703,
+    "description": "You see a wharf.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 720,
+    "description": "Harbor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 737,
+    "description": "Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 727,
+  "name": "Dragon Road",
+  "description": "This road ends at a giant iron gate, which seems rusty from disuse.\nDragon road leads to the north and to the east Corrine Way stretches\npast some houses. An awful stench comes from behind the gates.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 728,
+    "description": "You see Dragon Road.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 741,
+    "description": "You see Corrine Way and a large number of homes.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1500,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 728,
+  "name": "Dragon Road",
+  "description": "You stand to the east of a massive cathedral of grey stone with large\nspires and beautiful stained glass windows. To the north is an intersection\nand Dragon Road continues south.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 711,
+    "description": "You see an intersection.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 727,
+    "description": "Dragon Road.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 765,
+    "description": "Cathedral.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 729,
+  "name": "Dragon Road",
+  "description": "You walk down a densely cobbled street sandwiched between\ntwo brick walls. To the east is the impressive City Hall\nbuilding and to the east stand the stables.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 731,
+    "description": "You see Dragon Road.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 768,
+    "description": "You see City Hall.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 711,
+    "description": "You see an intersection of two busy streets.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 763,
+    "description": "You see the stables.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 730,
+  "name": "Dragon Sea",
+  "description": "The winds have turned into a full gale which batters your tiny craft. Giant\nwaves drench you and the prospect of drowning becomes more and more realistic.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 716,
+    "description": "You see the Dragon Sea, cast in the throes of a storm.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 734,
+    "description": "You see a stormy, dangerous Dragon Sea.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 736,
+    "description": "You see the Dragon Sea.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 739,
+    "description": "Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 731,
+  "name": "Dragon Road",
+  "description": "This is the juncture between Dragon's Road, Eldritch Lane to the west,\nand Arcanus Avenue to the east which is reflected in the variety of\npeople milling about here.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 732,
+    "description": "You see Dragon's Road.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 749,
+    "description": "You see Arcanus Avenue.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 729,
+    "description": "You see Dragon's Road.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 725,
+    "description": "You see Eldritch Way.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 732,
+  "name": "Dragon Road",
+  "description": "The number of people are starting to diminish as the road leads\nout of town. To your sides are the giant iron city gates, which are\nopen. You see a large, untamed forest to the north.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 733,
+    "description": "You see Dragon's Road.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 731,
+    "description": "You see Dragon's Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 733,
+  "name": "Dragon Road",
+  "description": "The trees are moderately thick here, though the stench of Arkham wafts\nfaintly from the south. To the north the forest grows thicker, and to\nthe east a castle is under construction.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 836,
+    "description": "You see a road through the\nforest.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 732,
+    "description": "You see the city of Arkham.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 745,
+    "description": "You see a castle being built.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 734,
+  "name": "Dragon Sea",
+  "description": "The Sea seems more violent in this part of the Dragon Sea. Through\nthe tempestuous waves you can make out the grey stone towers and\ngothic cathedrals of the city of Arkham to the east.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 737,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 720,
+    "description": "The Harbor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 735,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 730,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 735,
+  "name": "Dragon Sea",
+  "description": "The Sea seems more violent in this part of the Dragon Sea. Through\nthe tempestuous waves you can make out the grey stone towers and\ngothic cathedrals of the city of Arkham to the east.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 734,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 750,
+    "description": "The Harbor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 736,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 736,
+  "name": "Dragon Sea",
+  "description": "The winds have turned into a full gale which batters your tiny craft. Giant\nwaves drench you and the prospect of drowning becomes more and more realistic.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 730,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 735,
+    "description": "You see a stormy, dangerous Dragon Sea.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 738,
+    "description": "Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 737,
+  "name": "Dragon Sea",
+  "description": "The Sea seems more violent in this part of the Dragon Sea. Through\nthe tempestuous waves you can make out the grey stone towers and\ngothic cathedrals of the city of Arkham to the east.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 738,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 726,
+    "description": "The Harbor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 734,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 738,
+  "name": "Dragon Sea",
+  "description": "There is a certain unrest to the sea here. The waves seem choppier, the\nclouds darker. A foul wind blows from the east as you hear a clap of\nthunder coming from that direction.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 739,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 736,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 8400,
+    "key": 0
+   },
+   "west": {
+    "to": 9796,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 739,
+  "name": "Dragon Sea",
+  "description": "The sea seems calm enough, but something is amiss. The winds blow a little\nharder, and the waves slap your craft with a loud clap. You see a dark storm\nto the east. To the west, you can make out the towers of New Thalos.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 740,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 730,
+    "description": "The Harbor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 9789,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 740,
+  "name": "Dragon Sea",
+  "description": "The winds blow swiftly from the east, buckling you\nr boat a little. Though it\nis still a little calm, a dark storm is brewing east of here, in the\ndirection of Arkham. The waters seem navigable to the west.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 716,
+    "description": "You see a wharf.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 739,
+    "description": "Harbor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 9797,
+    "description": "The Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 741,
+  "name": "Corrine Way",
+  "description": "You are on the road in the middle of a pleasant if somewhat plain residential\narea. Two houses stand out from the rest to the north and south, and\nCorrine Way continues east and west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 775,
+    "description": "You see a house.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 742,
+    "description": "You see Corrine Way.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 778,
+    "description": "You see a house.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 727,
+    "description": "You see Dragon's Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 742,
+  "name": "Corrine Way",
+  "description": "You are on the road in the middle of a pleasant if somewhat plain residential\narea. Two houses stand out from the rest to the north and south, and\nCorrine Way continues east and west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 776,
+    "description": "You see a house.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 743,
+    "description": "You see Ipswich Row.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 779,
+    "description": "You see a house.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 741,
+    "description": "You see Corrine Way.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 743,
+  "name": "Ipswich Row",
+  "description": "You stand at the southern end of Ipswich Row, in a small area full of quiet\nhomes and tidy flower gardens. You see a number of houses to the west along\nCorrine Way, and Ipswich Row continues north.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 744,
+    "description": "You see Ipswich Row.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 742,
+    "description": "You see Corrine Way.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 744,
+  "name": "Ipswich Row",
+  "description": "This long, narrow, straight road is moderately full of people, who are on\ntheir way to work or on other errands. Few are out here to enjoy Arkham's\ndismal weather. An intersection lies to the north and Ipswich Row continues\nto the south.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 715,
+    "description": "You see Main Street.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 743,
+    "description": "You see Ipswich Way.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 745,
+  "name": "Castle Grounds",
+  "description": "You walk through the construction site for a castle, barely dodging out of\nthe way of a running errand boy and ducking just in time to avoid getting\nswatted by a swinging plank. Dragon's Road lies east of here.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 733,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 746,
+  "name": "Ipswich Row",
+  "description": "This long, narrow, straight road is moderately full of people, who are on\ntheir way to work or on other errands. Few are out here to enjoy Arkham's\ndismal weather. Ipswich row continues to the north and the main street lies to the south.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 747,
+    "description": "You see Ipswich Way.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 715,
+    "description": "You see Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 747,
+  "name": "Ipswich Row",
+  "description": "You stand at the northern end of Ipswich Row, in a small area full of large\nhomes and arcane shops. You see Miskatonic University to the west along\nArcanus Avenue, and Ipswich Row continues south.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 746,
+    "description": "You see Ipswich Row.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 748,
+    "description": "You see Arcanus Avenue.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 748,
+  "name": "Arcanus Avenue",
+  "description": "You walk along a broad avenue full of rich merchants, mages, professors, and\nthe occasional student dashing off to classes at Miskatonic University which\nlies to the north. The old but well-kept store to the south is called the\nMagic Moon.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 773,
+    "description": "You see Miskatonic University.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 747,
+    "description": "You see Ipswich Row.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 771,
+    "description": "You see the Magic Moon.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 749,
+    "description": "You see Arcanus Avenue.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 749,
+  "name": "Arcanus Avenue",
+  "description": "Along this road one can find anything magical or beautiful, but they'll also\nfind a hefty price tag to accompany it. To the south stands a large, elegant\nmansion, full of rich treasures. An alchemist's shop lies to the north\non this road, which continues east. Dragon's Road lies to the west.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 772,
+    "description": "You see an apothecary.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 748,
+    "description": "You see Arcanus Avenue.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 767,
+    "description": "You see a mansion with a well-kept lawn.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 731,
+    "description": "You see Dragon's Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 750,
+  "name": "Harbor",
+  "description": "This is a small harbor. Arkham's wharves stand to the east.\nThe Dragon Sea lies colds and grey to the west.\n",
+  "sector_type": 7,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 720,
+    "description": "Harbor\n",
+    "key": 0
+   },
+   "east": {
+    "to": 705,
+    "description": "You see a wharf.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 735,
+    "description": "Dragon Sea.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 751,
+  "name": "Warehouse",
+  "description": "Other than the rat scurrying past your feet, the warehouse looks abandoned.\nYou see a door to the west that leads you out of here.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 701,
+    "description": "You see the wharf.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 752,
+  "name": "Warehouse",
+  "description": "Boxes and crates fill almost all of the space from floor to ceiling. You hear\nthe occasional rat scratching behind a wall or from inside a crate. A door\nleads west out of here.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 702,
+    "description": "You see the wharf.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 753,
+  "name": "Chartmakers",
+  "description": "Large maps and\ncharts are plastered all over the walls or lie strewn about or\nrolled up into canisters. A large map of the entire world is framed on the\nsouthern wall. The exit is north.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 706,
+    "description": "You see Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 754,
+  "name": "Wharfside Bar",
+  "description": "This rowdy, crowded dive is popular with the sailors. The dank smells of\ntobacco and cheap beer assail your nose, while the cretins that inhabit\nthis bar look you over. If you aren't careful, you could wake up on the\nnext ship out of here. The exit is west.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 705,
+    "description": "You see the wharf.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 755,
+  "name": "Antiques Etc.",
+  "description": "This dusty store is filled with varied and strange items, scattered\nor casually tossed into piles. The proprietor seems just as disheveled\nas his merchandise. The door out of here is east.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 722,
+    "description": "You see Eldritch Lane.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 756,
+  "name": "Abandoned Mansion",
+  "description": "Many fallen timbers lay amid broken furniture and musty tapestries in\nthis once-fine home. Though most of the wood here is worm-eaten and\nrotting, a pair of useable stone stairs lead up into the darkness. A door\noutside lies east.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 723,
+    "description": "You see Eldritch Lane.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 780,
+    "description": "You see a Laboratory.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 757,
+  "name": "Tenament House",
+  "description": "You are inside a filthy apartment building. Roaches scurry past you feet,\nchased by a greasy fat lady with a broom. Most of the doors look well-locked\nhere and the exit is south.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 724,
+    "description": "You see Eldritch Lane.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 758,
+  "name": "Patch's Tavern",
+  "description": "This filthy excuse for a watering hole is full of dark, grinning, evil\nlooking men and women. You notice a few people casually walking in and\nout of a door to the east. Rough wooden tables are surrounded by all\nmanner of strange people, some of whom are absorbed in their card games\nor their drinking, others are planning thier next great criminal\nenterprise. An exit is to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 759,
+    "description": "You see a Black Market.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 722,
+    "description": "You see Eldritch Lane.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 759,
+  "name": "Black Market",
+  "description": "A number of people who look suspiciously like rogues stand about, haggling\nwith a wiry man with wild hair. The shelves are filled with a vast assortm\nent\nof valuables. A small door leads out of here to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 758,
+    "description": "You see the tavern.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 760,
+  "name": "Mercenary's Guild",
+  "description": "This hall is bustling with men and women busily bouting, exercising, or\npolishing their weapons. A large desk occupied by a thin, balding man with\nglasses has lists of mercenaries that are currenty offering their services.\n",
+  "sector_type": 0,
+  "room_flags": ["pet_shop", "law"],
+  "exits": {
+   "south": {
+    "to": 708,
+    "description": "You see Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 761,
+  "name": "Mercenary's Quarters",
+  "description": "Large bunks line the walls of this damp chamber.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "pet_shop", "law"]
+ },
+ {
+  "vnum": 762,
+  "name": "Cobbler's",
+  "description": "The smell of leather is thick in this shop. Shoes in various stages of\ncompletion litter the tables and walls, while large strips of leather hang\ndown from the ceiling. The exit is south.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 709,
+    "description": "Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 763,
+  "name": "Stables",
+  "description": "These stinky stalls are inhabited by horses from many lands, who's masters\nare visiting Arkham. While they cannot yet sell horses here, they do offer\nto let you sleep in the hay if you cannot find a place to stay in town. A\nlarge exit leads east.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 729,
+    "description": "Dragon's Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 764,
+  "name": "Large House",
+  "description": "This house is well kept and clean. Weapons and momentos of war are mounted\non the walls or rest on shelves. This must be the home of a successful\nmercenary. If he were home, you'd probably be dead now. A door leading out\nlies north.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 709,
+    "description": "You see Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 765,
+  "name": "Cathedral of the Elder Gods",
+  "description": "This high-ceilinged gothic cathedral is cavernous. Murals and stained\nglass windows depict the deeds of the Elder Gods in times past. This\ncathedral also houses a monestary, which lies west. A chapel is to the\nsouth, and a stone stairway rises up to a loft.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 710,
+    "description": "You see Main Street.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 781,
+    "description": "You see a chapel.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 787,
+    "description": "You see a hallway.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 796,
+    "description": "You see a hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 766,
+  "name": "Room",
+  "description": "This is a small but comfortable room. A pitcher rests by a chamberpot next\nto the cozy looking bed. A fireplace blazes on the north wall. You feel safe\nhere, and a door leads back south when you're ready to face the world again.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 770,
+    "description": "You see the inn.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 767,
+  "name": "House",
+  "description": "You are inside a stately home full of guilded furnishings and thick plush\ncarpeting. Ancient vases and fine textiles make this feel more like a\nmuseum than a real home. An oaken door leads back outside to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 749,
+    "description": "You see Arcanus Avenue.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 768,
+  "name": "City Hall",
+  "description": "This fine stone building stands firm and strong. Inside, rooms lead to\ndifferent departments of the city government. You notice a large amount of\nguards coming and going on unknown missions. Double doors lead west.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 729,
+    "description": "You see Dragon's Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 769,
+  "name": "Candi's Confections",
+  "description": "The sweet warmth of baking cookies fills the room. Cookies and candy of\nevery kind are made here, and you cannot help but feel a little tempted.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 713,
+    "description": "You see Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 770,
+  "name": "Bullhorn Inn",
+  "description": "Two bullhorns mounted on a plaque are the namesake of this quiet, decent\ninn. Round tables for dining and the innkeeper's bar fill this part of\nthe inn. A small room is available to the north, and the exit back to town\nis to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 766,
+    "description": "You see a small, cozy room.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 714,
+    "description": "You see Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 771,
+  "name": "Magic Moon",
+  "description": "You see magic items of all sorts in this shop. Prized magic wands sit under\nglass and amulets and charms lie ready to be purchased.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 748,
+    "description": "You see Arcanus Avenue.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 772,
+  "name": "Alchemist",
+  "description": "Potions in bottles, cures in glass vials, all manner of magic liquids are\nsold in this tiny shop. Several cauldrons are boiling in back and seem\nto attract all of the proprietor's attention. The exit is south.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 749,
+    "description": "You see Arcanus Avenue.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 773,
+  "name": "Miskatonic University",
+  "description": "This university specializes in the arcane and mysterious. Grey-robed\nprofessors walk solemnly past while students sit around and study ancient\ntexts. A lecture hall is to the north, the library is east, and Arcanus\nAvenue lies to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 799,
+    "description": "You see a lecture hall.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 717,
+    "description": "You see a library.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 748,
+    "description": "You see Arcanus Avenue.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 774,
+  "name": "Dead End",
+  "description": "This is a dead end in the corridor. On the east\n wall some runes have been\ncarved into the black stone.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "west": {
+    "to": 777,
+    "description": "You see a intersection.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "runes rune wall",
+    "description": "Three together to the outer planes. One leads to the giant,\nOne leads to the goat with a thousand young,\nAnd the last leads to the home of the Elder Ones.\nThree keys in three patriarch's hands,\nBut beware! Choosing wrongly will lead to your demise.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 775,
+  "name": "House",
+  "description": "You are in an old, small, but nice house. There is little else of note\nabout it.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 741,
+    "description": "You see Corrine Way.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 776,
+  "name": "House",
+  "description": "You are in an old, small, but nice house. There is little else of note\nabout it.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 742,
+    "description": "You see Corrine Way.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 777,
+  "name": "Intersection",
+  "description": "This is the intersection of four corridors. The walls are constructed of\nrough, large black blocks. A stairway made of the same material as the\nwalls leads up to a horizontal door.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 801,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 774,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 805,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 808,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 781,
+    "description": "You see an altar, from the bottom.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 778,
+  "name": "House",
+  "description": "You are in an old, small, but nice house. There is little else of note\nabout it.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 741,
+    "description": "You see Corrine Way.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 779,
+  "name": "House",
+  "description": "You are in an old, small, but nice house. There is little else of note\nabout it.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 742,
+    "description": "You see Corrine Way.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 780,
+  "name": "Laboratory",
+  "description": "You are in a large laboratory full of bottled body parts and crude wires\nand glass bulbs. Atop a long wooden table human body assembled from the\nbodies of a number of different people. A stairway down is the only exit.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "down": {
+    "to": 756,
+    "description": "You see a decrepit hall.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 781,
+  "name": "Chapel",
+  "description": "This chapel is where most of the worship ceremonies are carried out.\nRows of pews lie on either side of a red-carpeted walkway which leads\nup to an altar of solid silver. A corridor leads north to the rest\nof the cathedral A silver reliquary is behind a silver gate to the\nsouth.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 765,
+    "description": "You see the main cathedral chamber.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 794,
+    "description": "You see the reliquary.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 777,
+    "description": "You see a stairway made of black stone.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "altar silver",
+    "description": "You examine the altar and notice that it is cracked open a bit. Moving\nthe lid aside, you see nothing inside bu\nt a handle, like the kind used\nfor a door. It seems to lead downward.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 782,
+  "name": "Cell",
+  "description": "By the kind of clothes that lie neatly folded here, you guess that this\ncell belongs to a nun. Bet she wouldn't appreciate you snooping through\nher stuff.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 787,
+    "description": "You see a hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 783,
+  "name": "Cell",
+  "description": "By the kind of clothes that lie neatly folded here, you guess that this\ncell belongs to a nun. Bet she wouldn't appreciate you snooping through\nher stuff.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 786,
+    "description": "You see a hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 784,
+  "name": "Cell",
+  "description": "By the kind of clothes that lie neatly folded here, you guess that this\ncell belongs to a monk. Bet he wouldn't appreciate you snooping through\nhis stuff.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 786,
+    "description": "You see a hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 785,
+  "name": "Cell",
+  "description": "By the kind of clothes that lie neatly folded here, you guess that this\ncell belongs to a monk. Bet he wouldn't appreciate you snooping through\nhis stuff.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 787,
+    "description": "You see a hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 786,
+  "name": "Hallway",
+  "description": "This hall of silvery grey stone is flanked by sturdy, rough oak doors.\nAnother door marked \"Dining Hall\" leads west, and the hallway continues\neast.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 784,
+    "description": "You see a monk's cell\n",
+    "key": 0
+   },
+   "east": {
+    "to": 787,
+    "description": "You see a hallway\n",
+    "key": 0
+   },
+   "south": {
+    "to": 783,
+    "description": "You see a nun's cell.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 789,
+    "description": "You see the dining hall.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 787,
+  "name": "Hallway",
+  "description": "This hall of silvery grey stone is flanked by sturdy, rough oak doors.\nAn open door leads east to the cathedral proper, and the hallway continues\nwest.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 785,
+    "description": "You see a monk's cell.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 765,
+    "description": "You see the main cathedral chamber.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 782,
+    "description": "You see a nun's cell.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 786,
+    "description": "You see the hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 788,
+  "name": "Sepulchure",
+  "description": "This room is bare save for a clear glass coffin in a silver frame,\ninside of which is the mummified remains of a saint in rich garb. A\ncorridor leads east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 814,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 789,
+  "name": "Dining Hall",
+  "description": "Two long oak tables lie parallel to each other, surrounded by crude oak\nchairs. Along the west\n wall is a finer table, with three silver chairs\nalong its west side. A door leads east to a hallway, and corridor north\nleads to the kitchen.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 790,
+    "description": "You see the kitchen.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 786,
+    "description": "You see a hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 790,
+  "name": "Kitchen",
+  "description": "A large oven dominates the north wall. Cupboards surround the two flanking\nwalls, and are filled with numerous meats, breads, and cheeses. The only\nexit is south back to the dining hall.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 789,
+    "description": "You see the dining hall.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 791,
+  "name": "Abbot's Chamber",
+  "description": "This simple yet tastefully decorated chamber is the abbot's living and\nworking quarters. A large mahogany desk, cluttered with papers, sits in\nthe middle of the room.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 795,
+    "description": "You see a hallway.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 792,
+  "name": "Priest's Chamber",
+  "description": "This lavish chamber belongs to the high priest, who assists in the\nceremonies to the Elder Gods. It seems messy and decorated in a bizzare\nmanner. Large red drapes hang down from the walls and strange tomes\nscribed in blood fill the room. A door leads east to a hallway.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 795,
+    "description": "You see a hallway.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 793,
+  "name": "Priestess' Chamber",
+  "description": "This chamber is decorated almost completely in silver. Silver curtains,\nsilver candlesticks, and a small silver desk shine in the sunlight. You\nhear whispers in the halls that she has gone to slay the vampire that\nhas been plaguing the city. A door leads west to the hallway.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 795,
+    "description": "You see a hallway.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 794,
+  "name": "Reliquary",
+  "description": "A silver gate protects a number of religious artifacts. You see a\nnumber of holy books, chalices, and talismans. A silver gate leads\nnorth to the chapel.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 781,
+    "description": "You see the chapel.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 795,
+  "name": "Hallway",
+  "description": "You stand in a hall of silvery grey stone. Three pine doors inlaid with\nsilver stand to the north, east, and west. The hall leads south.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 791,
+    "description": "You see the abbot's chamber.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 793,
+    "description": "You see the priestess' chamber.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 796,
+    "description": "You see a landing.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 792,
+    "description": "You see the priest's chamber.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 796,
+  "name": "Landing",
+  "description": "You stand above the cathedral floor, which you can see over the wooden\nrails to the west. A hallw\nay leads north and south, and stairs lead down.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 795,
+    "description": "You see a hallway and several doors.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 797,
+    "description": "You see a hallway and some stairs.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 765,
+    "description": "You see the cathedral.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 797,
+  "name": "Bell Tower",
+  "description": "You hear birds chirping above you and you look up and see a titanic silver\nbell. Rickety wooden stairs lead up and a landing stands to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 796,
+    "description": "You see a landing.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 798,
+    "description": "You see a large silver bell.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 798,
+  "name": "Bell Tower",
+  "description": "You are at the top of the bell tower, next to a silver bell as tall as\ntwo tall men, from which hands a thick rope. You can see far from here,\nand you can make out New Thalos in the distance across the Dragon\nSea. Rickety stairs lead back to the second floor.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "down": {
+    "to": 797,
+    "description": "You see the base of the bell tower.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 799,
+  "name": "Lecture Hall",
+  "description": "Numerous rows of desks rise steeply from a lecturers podium. The ceiling\nis curved in a strange manner to help broadcast the lecturers voice to the\nupper levels of the hall. A set of double doors lead south.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 773,
+    "description": "You see the main part of the campus.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 800,
+  "name": "Potter's Guild Store",
+  "description": "This is where some of the finest potters in Arkham sell their masterpieces.\nThe shelves are lined with pots, cups, urns, and other utensils. A door out\nis north.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 713,
+    "description": "You see Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 801,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 802,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 777,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 802,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here. The corridor seems to turn a corner here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "south": {
+    "to": 801,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 803,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 803,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 802,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 804,
+    "description": "You see a tomb of some sort.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 804,
+  "name": "Sepulchure",
+  "description": "This room is bare save for a clear glass coffin in a silver frame,\ninside of which is the mummifie\nd remains of a saint in rich garb. A\ncorridor leads east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 803,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 805,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 777,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 806,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 806,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here. The corridor seems to turn a corner here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 805,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 807,
+    "description": "You see a dead end.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 807,
+  "name": "Dead End",
+  "description": "The black-flagged corridor comes to an end here. You can turn back and\ngo east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 806,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 808,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 777,
+    "description": "You see a corridor and some stairs.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 809,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 809,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 808,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 810,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 810,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 809,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 811,
+    "description": "You see an intersection.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 811,
+  "name": "Burial Chamber",
+  "description": "The walls in this room are lined with racks of well-polished skulls,\nwhich once belonged to monks and nuns from the monastery above. Passages\nlead in all directions.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 812,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 810,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 815,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 824,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 812,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 813,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 811,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 813,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 814,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 812,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 814,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks\n. It is\nfrighteningly dark in here. The corridor seems to turn a corner here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "south": {
+    "to": 813,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 788,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 815,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 811,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 816,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 816,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here. The corridor seems to turn a corner here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 815,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 817,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 817,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 816,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 818,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 818,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here. The corridor seems to turn a corner here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 817,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 819,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 819,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here. The corridor runs north and south, and\nbranches off to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 818,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 820,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 822,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 820,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here. The corridor seems to turn a corner here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 819,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 821,
+    "description": "You see a dead end.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 821,
+  "name": "Dead End",
+  "description": "The black-flagged corridor comes to an end here. You can turn back and\ngo west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "west": {
+    "to": 820,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 822,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 819,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 823,
+    "description": "You see a burial chamber.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 823,
+  "name": "Sepulchure",
+  "description": "This room is bare save for a clear glass coffin in a silver frame,\ninside of which is the mummified remains of a saint in rich garb. A\ncorridor leads east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 822,
+    "description": "You\n see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 824,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 811,
+    "description": "You see an intersection.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 825,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 825,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 824,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 826,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 826,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "east": {
+    "to": 825,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 827,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 827,
+  "name": "Corridor",
+  "description": "This corridor is composed of large black crudely cut blocks. It is\nfrighteningly dark in here. The corridor seems to turn a corner here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "law"],
+  "exits": {
+   "north": {
+    "to": 828,
+    "description": "You see a chamber with three doors.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 826,
+    "description": "You see a corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 828,
+  "name": "Portal Chamber",
+  "description": "Three solid silver doors glow faintly in the darkness here. The north door\nis engraved with a large silver star. The west door's markings have been\nchiseled out, and the east door bears the engraving of a monstrous\noctopoid creature.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 831,
+    "description": "You see a silver door.\n",
+    "key": 726,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "east": {
+    "to": 830,
+    "description": "You see a silver door.\n",
+    "key": 725,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "south": {
+    "to": 827,
+    "description": "You see a corridor.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 829,
+    "description": "You see a silver door.\n",
+    "key": 724,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 829,
+  "name": "Ritual Hall",
+  "description": "Dark red tapestries hang over the walls. A large obsidian altar stands at\nthe back of the room, atop which is a large green book. Hollow chants echo\nthough the walls, and above this chamber a small portal has begun to form.\nA door lies east.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 828,
+    "description": "You see a room with a number of doors.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "portal",
+    "description": "The portal begins to dematerialize since the ceremony was disturbed.\n"
+   },
+   {
+    "keyword": "book green",
+    "description": "This is a copy of the infamous Necronomicon.\n"
+   },
+   {
+    "keyword": "altar",
+    "description": "The altar is carved from a smooth block of obsidian.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 830,
+  "name": "Cthulhu's Lair",
+  "description": "The ancient evil beast Cthulhu has been imprisoned in this completely black\nroom. A large circle of stones surround the great creature, keeping it\nimprisoned for all time...until they are disturbed, that is. A door\nleads we\nst.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 828,
+    "description": "You see a hall with many doors.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "stone stones",
+    "description": "These greenish grey stones are embedded with the silver star of the Elder\nGods.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 831,
+  "name": "Elder God's Chamber",
+  "description": "This silver-walled room is full of unusual objects and numerous scrolls.\nThis is where the Elder Gods reside when they visit this plane, and they\ndo not like to be disturbed. A door leads south.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 828,
+    "description": "You see a hall with numerous doors.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 832,
+  "name": "Arkham Asylum",
+  "description": "The rough brown walls of this hall lead to different cell blocks,\neach containing a large assortment of disturbed, deranged, and dangerous\nindividuals. However, one can imagine that the guards here are more\nderanged than the inmates.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 834,
+    "description": "You see a cell.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 833,
+    "description": "You see a cell.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 725,
+    "description": "You see Eldritch Lane.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 833,
+  "name": "Cell",
+  "description": "A little light streams through the barred windows in this cramped room.\nRusty chains clamped to the wall wait to hold the more violent\nprisoners. A barred door leads out of this filthy chamber.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 832,
+    "description": "You see the entrance to the asylum.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 834,
+  "name": "Cell",
+  "description": "A little light streams through the barred windows in this cramped room.\nRusty chains clamped to the wall wait to hold the more violent\nprisoners. A barred door leads out of this filthy chamber.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 832,
+    "description": "You see the entrance to the asylum.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 835,
+  "name": "Blacksmith",
+  "description": "The owner of this fine shop is busily making some of the finest weapons in\nthe land. This shop supplies the Arkham Guard with its special armor and\nweapons, but it also deals with the general public.  The door out of here\nis north.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 708,
+    "description": "Main Street.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 836,
+  "name": "Forest Road",
+  "description": "Trees spring up around this hard-packed dirt trail, and their overhanging\nbranches shade you from the worst of the sun's rays. North and south of\nyou is more forest.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 837,
+    "description": "Forest Road.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 733,
+    "description": "Forest Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 837,
+  "name": "Forest Road",
+  "description": "The road continues as a dirt trail, but the trees are a little less dense,\nand warm sunlight bleeds through the branches. The road continues north\nand sou\nth, and to the west you can make out a field of warm yellow corn.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 847,
+    "description": "Forest Road.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 836,
+    "description": "Forest Road.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 838,
+    "description": "You see a large field of corn.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 838,
+  "name": "A Corn Field",
+  "description": "You stand before a large field of ripe corn. However, no farm hands are\nthere to pick this year's crop, no able hands to shuck the tender corn.\nBut there are rats. And the rats are his.\n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 837,
+    "description": "You see a road wending through a dense forest.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 840,
+    "description": "You see corn fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 839,
+  "name": "A Corn Field",
+  "description": "Forest borders the south and west sides of the field here. Tall green corn\nstalks shoot up into the sky above your head. Despite the large rodent\nand crow population, you are alone.\n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 842,
+    "description": "You see corn fields.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 840,
+    "description": "You see corn fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 840,
+  "name": "A Corn Field",
+  "description": "The corn is tall and brilliant green, though the rodents have taken their\ntoll on the crop. You can see a dense forest to the south, and the field\ncontinues to the north, east, and west.\n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 843,
+    "description": "You see corn fields.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 838,
+    "description": "You see corn fields.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 839,
+    "description": "You see corn fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 841,
+  "name": "A Corn Field",
+  "description": "The corn springs forth from the ground in neat, even rows. Rats and other\nrodents scurry past your feet, but do not dampen the sweet smells of\nripening corn. the field is bordered to the north and east by trees, and\ncontinues to the south and west.\n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 843,
+    "description": "You see corn fields.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 844,
+    "description": "You see corn fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 842,
+  "name": "A Corn Field",
+  "description": "The corn is tall and brilliant green, though the rodents have taken their\ntoll on the crop. You can see a dense forest to the west, and the field\ncontinues to the north, east, and south.\n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 844,
+    "description": "You see corn fields.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 843,
+    "description": "You see corn fields.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 839,
+    "description": "You see corn fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 843,
+  "name": "A Corn Field",
+  "description": "The rows of corn are thick here, and you struggle to push your way through\nthe dense green leaves and unyielding stalks. You see nothing but corn\nin all directions except east, where a large forest stands.\n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 841,
+    "description": "You see corn fields.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 840,
+    "description": "You\n see corn fields.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 842,
+    "description": "You see corn fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 844,
+  "name": "A Corn Field",
+  "description": "Forest borders the west side of the field here. Tall green corn stalks\nshoot up into the sky above your head. Despite the large rodent and\ncrow population, you are alone...or so it seems. You see a small wooden\ndwelling to the north.\n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 845,
+    "description": "You see the front yard of a farmhouse.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 841,
+    "description": "You see corn fields.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 842,
+    "description": "You see corn fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 845,
+  "name": "Front Yard",
+  "description": "You are standing in front of a dilapidated peasant's home. The yard itself\nis overgrown with weeds, and if it were not for the smell of cooked food\ncoming from the house to the north, you would think the place was\nabandoned. The fields lie back to the south.\n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 846,
+    "description": "You see inside of the farmhouse.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 844,
+    "description": "You see corn fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 846,
+  "name": "Farm House",
+  "description": "The air here is rich with the smells of warm food and cool cider. The\nfuniture is ancient, some of it is broken beyond repair, but this place\nfeels like a comfortable home nonetheless. The door leads back south\nto the corn fields.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 845,
+    "description": "You see the front yard.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 847,
+  "name": "Forest Road",
+  "description": "The trees hang low over the road, and are quite dense. However, you can\nbarely make out a farmhouse and a cornfield to the southwest, and this\nroad continues north and south.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 848,
+    "description": "You see a long road stretching through the forest.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 837,
+    "description": "You see a road winding through the forest.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 848,
+  "name": "Forest Road",
+  "description": "Trees spring up around this hard-packed dirt trail, and their overhanging\nbranches shade you from the worst of the sun's rays. North and south of\nyou is more forest.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 849,
+    "description": "Forest Road.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 847,
+    "description": "Forest Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 849,
+  "name": "Forest Road",
+  "description": "Bird songs and the fleeting rustle of bushes greet you as the trees seem\nto close in on you more and more. The road can hardly be called a road-\nit is a bare thin strip of dirt mosty overgrown with grass. The road\ncontinues north and south, and a tiny trail leads east.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 858,
+    "description": "Forest Road.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 850
+   },
+   "south": {
+    "to": 848,
+    "description": "Forest Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 850,
+  "name": "A Trail",
+  "description": "Trees spring up around this hard-packed dirt trail, and though it is tiny\nit seems to have been traveled recently. North and south of you is more\nforest, with its narrow trail the only sign of human life.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 851,
+    "description": "A tiny trail leads through the forest.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 849,
+    "description": "Forest Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 851,
+  "name": "A Trail",
+  "description": "You find yourself deep in the middle of a very deep and dark forest. The\nonly indication of a human presence seems to be an ancient tower to the\neast, but by the looks of it, it must have been abandoned long ago.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 852,
+    "description": "You see an abandoned tower.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 850,
+    "description": "You see a trail in the forest.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 852,
+  "name": "The Tower",
+  "description": "You stand before a the crumbling remains of a stone tower. A number of\nthe stones are missing, and all the rest of it is covered in ivy. However,\nyou see a faint light though one of the windows near the top of the\ntower. The trail continues to the west and south, and a battered wooden\ndoor guards the tower to the north.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 871,
+    "description": "You see a door.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 853,
+    "description": "You see a trail.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 851,
+    "description": "You see a trail.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 853,
+  "name": "A Trail",
+  "description": "The trail curves around here, heading north and east. To the north you see\na crumbling tower, while to the east there is only more forest.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 852,
+    "description": "You see a tower.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 854,
+    "description": "You see a trail.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 854,
+  "name": "A Trail",
+  "description": "The hard dirt lies straight and smooth under your feet. However, to the\neast the forest seems to have taken over the trail. Here it is still calm\nand the birds overhead sing sweet songs of joy.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 855,
+    "description": "You see a wildly overgrown trail.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 853,
+    "description": "You see a trail.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 855,
+  "name": "A Trail",
+  "description": "The trail here is wildly overgrown with all sorts of vegetation. It seems\nto have done so unnaturally, however. Maybe this is someone's polite way\nof telling you to keep out... The trail leads west and south.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 856,
+    "description": "You see a clearing in the woods.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 854,
+    "description": "You see a trail.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 856,
+  "name": "A Clearing",
+  "description": "A large grassy circle lies here at the end of the trail. Standing in the\nclea\nring is a circle of large stones about the hight of a man about fifty\nfeet in diameter. A large slab lies flat at the center of the circle. A\nthin trail leads north through a thick span of woods.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 855,
+    "description": "You see a trail north.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 857,
+    "description": "You pull back the stone and see a dark cavern.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 857,
+  "name": "The Wyrm's Lair",
+  "description": "This cavern is foul and dank with the smell of centuries-old excement.\nRoots hang down from the ceiling and earthworms and large beetles crawl\nthrough the bare soil. A hole up above is the only escape from this\ndark, hellish chamber.\n",
+  "sector_type": 4,
+  "room_flags": ["law"],
+  "exits": {
+   "up": {
+    "to": 856,
+    "description": "You see a clearing surrounding a circle of stones.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 858,
+  "name": "Forest Road",
+  "description": "The forest is incredibly dark, and even in midday only bare specks of light\nmay shine through. At night, the trees seem almost animated, stark against\nthe pale moon light. The scent of death flows thick from the north.\n",
+  "sector_type": 3,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 859,
+    "description": "You see a ruined village.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 849,
+    "description": "You see the Forest Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 859,
+  "name": "A Ruined Village",
+  "description": "The forest falls back a little, revealing abandoned buildings and streets\nlittered with rotting corpses. Peeking in some of the homes, you can see\nthat a great many of them have been plundered. To the north lies the rest\nof the village, and south of here is the road back to Arkham.\n",
+  "sector_type": 4,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 860,
+    "description": "You see the rest of the village.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 858,
+    "description": "You see the Forest Road.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 860,
+  "name": "Main Street",
+  "description": "A fierce wind sweeps through the barren streets, which are congested with\nthe dead and dying. Houses sit silent, with their curtains drawn, while\nthe rats take the best of the baker's wares. You do notice two buildings\nthat seem distict from the rest, which lie to the west and east.\n",
+  "sector_type": 4,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 863,
+    "description": "You see the main street of the plague-ridden city.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 862,
+    "description": "You see a building.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 859,
+    "description": "You see a long road.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 861,
+    "description": "You see a building.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 861,
+  "name": "Baker's",
+  "description": "The large stone ovens rest as cold as the flesh of the dead in this very\ndead village. What the rats haven't taken of the bread is slowly mouldering\nin the muggy heat. A wooden doo\nr leads back outside to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 860,
+    "description": "You see the main street.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 862,
+  "name": "A House",
+  "description": "The stench of death clings to this dark house. The little light that peeks\nthrough the dark curtains falls on some crude furniture and rotting bodies.\nA small door leads west back onto the street.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 860,
+    "description": "You see the main street.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 863,
+  "name": "Main Street",
+  "description": "Except for the rats and the flies, this once busy part of the village is\nnow deserted. The bodies that lie about here have one distinguishing\nfeature-their throats are swollen and purple. You have to wonder what\npower created such a devastating plague. Two buildings lie to the east\nand west.\n",
+  "sector_type": 4,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 866,
+    "description": "You see the outskirts of the village.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 865,
+    "description": "You see a general store.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 860,
+    "description": "You see the main street.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 864,
+    "description": "You see a wooden house.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 864,
+  "name": "A Small House",
+  "description": "The stench of death clings to this dark house. The little light that peeks\nthrough the dark curtains falls on some crude furniture and rotting bodies.\nA small door leads west back onto the street.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 863,
+    "description": "You see the main street.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 865,
+  "name": "Abandoned General Store",
+  "description": "Although much of the stuff has been looted, a great deal of it remains on\nthe shelves, as if the storekeeper had to leave suddenly. You do find that\nthis place is pleasantly free of the death stench from outside, which is\nto the west.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 863,
+    "description": "You see the main street.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 866,
+  "name": "The Outskirts of the Village",
+  "description": "The number of houses along the road seem to be diminishing, along with the\nnumber of the dead. A sign at the end of town has been painted over with\nthe words \"All Dead Here\". You can continue north or south.\n",
+  "sector_type": 4,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 867,
+    "description": "You see a long road lined with crosses.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 863,
+    "description": "You see a village.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 867,
+  "name": "A Long Road",
+  "description": "You are stuck by the sheer magnitude of people who are crucified alongside\nthe road here. Though it is not apparent why this has happened to them, it\nis obvious that some dark and evil force is at work in the land, dark as\nthe malevolent black clouds that swirl and c\nonvulse overhead.\n",
+  "sector_type": 4,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 868,
+    "description": "A crossroads.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 866,
+    "description": "A Village.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 868,
+  "name": "The Crossroads",
+  "description": "You stand at the intersection of two major roads. To the north and east they\ncontinue into rolling plains. To the south you see a dark road, and west is\na sheer cliff, atop which is a black fortress. You seem to remember from\nsomewhere that crossroads are strange things, full of black magic and\nevil.\n",
+  "sector_type": 4,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 869,
+    "description": "You see a road.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 870,
+    "description": "You see a road.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 867,
+    "description": "You see a dark road.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 873,
+    "description": "You see a fortress in the distance.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 869,
+  "name": "A Road",
+  "description": "This road winds through valleys and calm, grassy plains. It seems to lead\nto the dark forest to the north.  You can return to civilization on the\nroad south.\n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 868,
+    "description": "You see a crossroads.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 870,
+  "name": "A Road",
+  "description": "This road winds through valleys and calm, grassy plains. To the east\nyou see an enormous gate cut from living rock. You can return to\ncivilization on the road west.\n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 868,
+    "description": "You see a crossroads.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 871,
+  "name": "The Tower",
+  "description": "Crumbling brickwork surrounds you as you stand in the base of the tower. It\nseems that nature has been given run of the place, as mice scamper amid\nweeds and ivy. A delapidated wooden staircase leads upstairs, and a door\nleads south back outside.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 852,
+    "description": "You see a clearing in the woods.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 872,
+    "description": "You see a wizard's chamber.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 872,
+  "name": "Laboratory",
+  "description": "This laboratory is a wizards dream. It contains all manner of glassware,\nanimal parts, rare herbs, and ancient tomes. A large table is covered with\nan extensive pipework of tubes, bowls, and spheres. An ancient, creaky\nstairway leads back to the base of the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "down": {
+    "to": 871,
+    "description": "You see the tower base.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 873,
+  "name": "The Dark Road",
+  "description": "Trees hang down low overhead.  Stillness.  Oppression.  The sheer\nthickness of this darkness about you is stiffling.  You can allow it to\nstrangle you...  Or you can embrace it, wallow in it.  You feel that, if\nthat path i s one you choose, you will be quite welcome in the black, smokey\ncastle which lies to the west.  \n",
+  "sector_type": 4,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 868,
+    "description": "You see a crossroads.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 3800,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 874,
+  "name": "The Boat Shop",
+  "description": "A large, rickity warehouse has been constructed on the north edge of the\nwharf.  All around are large iron racks, each holding up fine wooden boats. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "safe", "law"],
+  "exits": {
+   "south": {
+    "to": 701,
+    "key": 0
+   }
+  }
+ }
+]

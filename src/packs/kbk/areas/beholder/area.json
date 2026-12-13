@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Beholder Corps",
+ "credits": "{30 51} Ceran   Beholder Corps",
+ "file_name": "beholder.are",
+ "index": 34,
+ "min_vnum": 17700,
+ "max_vnum": 17789
+}

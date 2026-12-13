@@ -1,0 +1,97 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["bounty"],
+    "progs": {
+     "wear": "wear_prog_rune_dagger",
+     "remove": "remove_prog_rune_dagger"
+    }
+   }
+  },
+  "vnum": 27500,
+  "name": "rune covered rune-covered dagger",
+  "short_descr": "a rune-covered dagger",
+  "description": "A small golden dagger lies here with dark markings on it.",
+  "material": "stone",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "bless", "anti_evil", "anti_neutral", "vis_death", "no_disarm", "bit_54"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 7, 45, 0],
+  "level": 53,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 27501,
+  "name": "bone talisman",
+  "short_descr": "a bone talisman",
+  "description": "A tiny, dull looking object is here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["hum", "no_remove", "no_locate"],
+  "wear_flags": ["take", "neck"],
+  "value": [27, 42, 33, 20, 0],
+  "level": 47,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2,
+    "restrict": ["thief"]
+   }
+  },
+  "vnum": 27502,
+  "name": "massive blackwood shillelagh",
+  "short_descr": "a massive blackwood shillelagh",
+  "description": "A massive shillelagh made of blackwood is here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 7, 7, 8, 0],
+  "level": 51,
+  "weight": 14,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2,
+    "restrict": ["centaur"]
+   }
+  },
+  "vnum": 27503,
+  "name": "battlaxe wave maker",
+  "short_descr": "a mithril battle-axe named 'Wave Maker'",
+  "description": "A heavy looking mithril battleaxe is here.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["anti_evil", "anti_neutral", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 15, 4, 48, 2],
+  "level": 51,
+  "weight": 23,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 12,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ }
+]

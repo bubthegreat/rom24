@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 1,
+   "explore": true
+  }
+ },
+ "name": "Valhalla",
+ "credits": "{51 60} ROM     Immortal Zone",
+ "file_name": "immort.are",
+ "index": 3,
+ "min_vnum": 1200,
+ "max_vnum": 1299
+}

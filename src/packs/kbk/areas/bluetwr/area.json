@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Blue Tower",
+ "credits": "{35 51} Ceran   Blue Tinged tower",
+ "file_name": "bluetwr.are",
+ "index": 37,
+ "min_vnum": 23230,
+ "max_vnum": 23259
+}

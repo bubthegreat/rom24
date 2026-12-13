@@ -1,0 +1,127 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 50,
+    "attacks": 6,
+    "quest_credits": 0,
+    "progs": {
+     "fight": "fight_prog_sequestered",
+     "pulse": "pulse_prog_sequestered"
+    }
+   }
+  },
+  "vnum": 200,
+  "name": "revenant",
+  "short_descr": "an unholy looking revenant",
+  "long_descr": "A phantasmal, demonic dog-like creature claws uncontrollably.\n",
+  "description": "",
+  "race": "unique",
+  "sex": 0,
+  "level": 51,
+  "alignment": -1000,
+  "act": ["npc", "undead", "nopurge", "update_always", "no_track"],
+  "affected_by": ["detect_invis", "detect_hidden", "flying", "pass_door", "dark_vision"],
+  "off_flags": ["dodge", "fade"],
+  "imm_flags": ["summon", "charm", "poison", "negative", "energy", "mental", "disease", "sleep"],
+  "vuln_flags": ["fire", "acid", "holy"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 51,
+  "hit_dice": [106, 18, 516],
+  "mana_dice": [51, 11, 95],
+  "dam_dice": [18, 2, 41],
+  "dam_type": 5,
+  "armor": [-270, -270, -270, -170],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 25,
+    "attacks": 0,
+    "quest_credits": 0,
+    "progs": {
+     "fight": "fight_prog_sequestered",
+     "pulse": "pulse_prog_sequestered"
+    }
+   }
+  },
+  "vnum": 201,
+  "name": "shadowy apparition",
+  "short_descr": "a shadowy apparition",
+  "long_descr": "A shadowy apparition flickers with black energy.\n",
+  "description": "",
+  "race": "unique",
+  "sex": 0,
+  "level": 55,
+  "alignment": -1000,
+  "act": ["npc", "update_always"],
+  "affected_by": ["detect_invis", "detect_hidden", "infrared", "flying", "pass_door"],
+  "off_flags": ["dodge", "fade"],
+  "imm_flags": ["summon", "charm", "poison"],
+  "res_flags": ["weapon", "bash", "mental"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 55,
+  "hit_dice": [114, 19, 1000],
+  "mana_dice": [55, 11, 95],
+  "dam_dice": [5, 5, 35],
+  "dam_type": 46,
+  "armor": [-300, -300, -300, -190],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 150,
+    "regen": 0,
+    "damage_percent": 50,
+    "attacks": 2,
+    "quest_credits": 0,
+    "progs": {
+     "fight": "fight_prog_sequestered",
+     "pulse": "pulse_prog_sequestered"
+    }
+   }
+  },
+  "vnum": 202,
+  "name": "masked devil",
+  "short_descr": "a masked devil",
+  "long_descr": "A masked devil searches restlessly for its prey.\n",
+  "description": "",
+  "race": "lich",
+  "sex": 0,
+  "level": 70,
+  "act": ["npc", "undead", "update_always"],
+  "affected_by": ["detect_invis", "detect_hidden", "flying", "pass_door", "dark_vision", "waterbreathing"],
+  "off_flags": ["dodge", "parry"],
+  "imm_flags": ["summon", "charm", "poison", "negative", "energy", "mental", "disease", "sleep"],
+  "vuln_flags": ["fire", "acid", "holy"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 70,
+  "hit_dice": [145, 24, 1415],
+  "mana_dice": [70, 11, 95],
+  "dam_dice": [24, 2, 54],
+  "dam_type": 49,
+  "armor": [-410, -410, -410, -260],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ }
+]

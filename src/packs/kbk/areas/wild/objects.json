@@ -1,0 +1,945 @@
+[
+ {
+  "vnum": 26200,
+  "name": "sliver amber key",
+  "short_descr": "an amber-silver key",
+  "description": "A long transparent piece of brownish-gold stone lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["glow", "invis", "vis_death", "no_locate", "no_disarm"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 4,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 26201,
+  "name": "rod",
+  "short_descr": "a rod of teeth",
+  "description": "A rod, embedded with various kinds of teeth, is here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 12, 10, 4],
+  "level": 44,
+  "weight": 14,
+  "cost": 1552,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 44
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 44
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 44
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 26202,
+  "name": "club wood",
+  "short_descr": "a gnarled club",
+  "description": "A thick twisted piece of wood lies here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 8, 5, 27, 0],
+  "level": 22,
+  "weight": 14,
+  "cost": 12
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 26203,
+  "name": "dagger split",
+  "short_descr": "a split dagger",
+  "description": "A thin dagger with a hollow blood groove the length of the blade lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 9, 4, 2, 8],
+  "level": 35,
+  "weight": 6,
+  "cost": 1321,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 26204,
+  "name": "mask horned black",
+  "short_descr": "a black mask tipped with two jagged horns",
+  "description": "An evil looking mask rests here cloaked in shadows beckoning you.",
+  "material": "gem",
+  "item_type": "trash",
+  "extra_flags": ["glow", "hum", "evil", "magic", "anti_good", "no_remove", "no_locate", "melt_drop", "no_disarm"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 51,
+    "where": 4,
+    "bitvector": 4096
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 51,
+    "where": 3,
+    "bitvector": 8192
+   },
+   {
+    "location": 13,
+    "modifier": 55,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 12
+   }
+  },
+  "vnum": 26205,
+  "name": "mace mist",
+  "short_descr": "the spinning mace of mist",
+  "description": "A mace floats here in a uneasy aura of mist.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "no_remove", "no_uncurse"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 7, 7, 12, 0],
+  "level": 51,
+  "weight": 4,
+  "cost": 11543,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 0,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 33,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 26206,
+  "name": "sword pain",
+  "short_descr": "the Sword of Pain",
+  "description": "A deep green blade is here shoved into the ground.",
+  "material": "liquid",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "magic", "anti_good", "anti_neutral", "no_remove", "rot_death", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 5, 31, 1207959552],
+  "level": 51,
+  "weight": 4,
+  "cost": 52,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 26207,
+  "name": "steel chain",
+  "short_descr": "a thick steel chain",
+  "description": "A thick hoop of steel chain lies here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "bless", "anti_evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [20, 13, 20, 12, 0],
+  "level": 33,
+  "weight": 13,
+  "cost": 122,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 33
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 33
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 33
+   },
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 33
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 12
+   }
+  },
+  "vnum": 26208,
+  "name": "longsword ice",
+  "short_descr": "a thin longsword made of jagged ice",
+  "description": "A blade that glows with a ghostly white radiance rests here.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "bless", "anti_evil", "anti_neutral", "no_remove", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 14, 3, 3, 0],
+  "level": 53,
+  "weight": 3,
+  "cost": 2334,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 22,
+    "level": 53
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 53
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 53
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 53,
+    "where": 3,
+    "bitvector": 256
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 26209,
+  "name": "cloak spiked",
+  "short_descr": "a cloak covered in tiny spikes",
+  "description": "A large pile of spiked leather rests in the floor.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["dark"],
+  "wear_flags": ["take", "about"],
+  "value": [24, 41, 25, 27, 0],
+  "level": 41,
+  "weight": 14,
+  "cost": 211,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 41
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 41
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 26210,
+  "name": "ivory chain",
+  "short_descr": "a beautiful chain carved from ivory",
+  "description": "A delicate string of ivory hoops lie coiled here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "bless", "anti_evil", "anti_neutral", "no_remove", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "neck"],
+  "value": [33, 58, 37, 39, 0],
+  "level": 52,
+  "weight": 10,
+  "cost": 11222,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "vnum": 26211,
+  "name": "fountain",
+  "short_descr": "cracked fountain",
+  "description": "A bone dry fountain wastes away here.",
+  "material": "stone",
+  "item_type": "fountain",
+  "value": [0, 0, "water", 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 26212,
+  "name": "sword steel",
+  "short_descr": "a plain steel sword",
+  "description": "A well used steel sword rests here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 7, 3, 0],
+  "level": 22,
+  "weight": 17,
+  "cost": 22,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 22
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 26213,
+  "name": "scale shadow mail scalemail",
+  "short_descr": "some shadow scalemail",
+  "description": "A pile of shadow scales are here repelling light.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "magic", "no_drop", "anti_good", "anti_neutral", "no_remove", "rot_death", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "body"],
+  "value": [53, 53, 53, 106, 0],
+  "level": 52,
+  "weight": 6,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 55,
+    "level": 52
+   },
+   {
+    "location": 2,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 17,
+    "modifier": -12,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 26214,
+  "name": "ivory wolf shield",
+  "short_descr": "a shield of a wolf within an ivory moon ",
+  "description": "An ivory disc engraved with a wolf rests here gleaming into the sky.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "bless", "anti_evil", "anti_neutral", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "shield"],
+  "value": [103, 181, 116, 123, 0],
+  "level": 52,
+  "weight": 32,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 52,
+    "where": 0,
+    "bitvector": 8192
+   },
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 26215,
+  "name": "spider",
+  "short_descr": "a violet spider",
+  "description": "An odd looking violet spider is here staring at you.",
+  "material": "ceramic",
+  "item_type": "gem",
+  "extra_flags": ["glow", "hum", "evil", "magic", "anti_good", "rot_death", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 48,
+  "weight": 6,
+  "cost": 6112,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 21,
+    "level": 48
+   },
+   {
+    "location": 13,
+    "modifier": 21,
+    "level": 48
+   },
+   {
+    "location": 17,
+    "modifier": -16,
+    "level": 48
+   },
+   {
+    "location": 20,
+    "modifier": -12,
+    "level": 48
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 26216,
+  "name": "thorn boots",
+  "short_descr": "a pair of thorn-covered boots",
+  "description": "A large pile of leather and thorns rest here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "anti_evil"],
+  "wear_flags": ["take", "feet"],
+  "value": [21, 36, 22, 24, 0],
+  "level": 41,
+  "weight": 12,
+  "cost": 122,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 41
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 41
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 41
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 41
+   },
+   {
+    "location": 17,
+    "modifier": -9,
+    "level": 41
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 26217,
+  "name": "blade",
+  "short_descr": "a hovering blade named 'Elf Slayer'",
+  "description": "A thick iron blade with a figurine of an elf as the hilt lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 8, 21, 0],
+  "level": 46,
+  "weight": 16,
+  "cost": 5512,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 9,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 26218,
+  "name": "axe dragonheart",
+  "short_descr": "a singed axe named 'Dragonheart'",
+  "description": "A small axe covered in runes is cleaved into a rock here.",
+  "material": "bronze",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_drop", "anti_evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 7, 29, 0],
+  "level": 45,
+  "weight": 24,
+  "cost": 1224,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 45,
+    "where": 3,
+    "bitvector": 128
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 26219,
+  "name": "helm damned",
+  "short_descr": "The helm of the Damned",
+  "description": "An ancient helm created from scraps of flesh and bone sits here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "no_drop", "no_remove", "no_locate", "no_uncurse", "no_disarm"],
+  "wear_flags": ["take", "head"],
+  "value": [37, 59, 47, 28, 0],
+  "level": 48,
+  "weight": 21,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 48,
+    "where": 4,
+    "bitvector": 12
+   },
+   {
+    "location": 1,
+    "modifier": -3,
+    "level": 48
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 48
+   },
+   {
+    "location": 3,
+    "modifier": -3,
+    "level": 48
+   },
+   {
+    "location": 4,
+    "modifier": -3,
+    "level": 48
+   },
+   {
+    "location": 5,
+    "modifier": -3,
+    "level": 48
+   },
+   {
+    "location": 18,
+    "modifier": -10,
+    "level": 48
+   },
+   {
+    "location": 19,
+    "modifier": -10,
+    "level": 48
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 48,
+    "where": 0,
+    "bitvector": 536872192
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 25
+   }
+  },
+  "vnum": 26220,
+  "name": "claws umber hulk",
+  "short_descr": "the claws of the Umber Hulk",
+  "description": "A huge pair of black claws rest here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [22, 35, 28, 17, 0],
+  "level": 40,
+  "weight": 16,
+  "cost": 31,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 26221,
+  "name": "dagger vengeance",
+  "short_descr": "the dagger of Vengeance",
+  "description": "A double-edged dagger is here floating in a pool of blood.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "magic", "anti_good", "no_remove", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 20, 2, 14, 136],
+  "level": 52,
+  "weight": 6,
+  "cost": 2123,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 26222,
+  "name": "staff bound",
+  "short_descr": "a leather bound staff",
+  "description": "A long wooden staff lies here wrapped with strips of leather.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "no_remove", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 8, 5, 8, 32],
+  "level": 42,
+  "weight": 20,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 42
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 42
+   },
+   {
+    "location": 19,
+    "modifier": 9,
+    "level": 42
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 26223,
+  "name": "bracer ruby",
+  "short_descr": "a ruby-encrusted bracer",
+  "description": "A wide bracer riddled with rubies lies here.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "no_locate"],
+  "wear_flags": ["take", "wrist"],
+  "value": [39, 29, 39, 24, 0],
+  "level": 46,
+  "weight": 16,
+  "cost": 5666,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 46
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 46
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 26224,
+  "name": "orb twilight",
+  "short_descr": "the orb of Twilight Lords",
+  "description": "A dark blue orb twists and folds within itself here.",
+  "material": "energy",
+  "item_type": "boat",
+  "extra_flags": ["glow", "hum", "invis", "magic", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hold", "no_sac"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 52,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 26225,
+  "name": "sleeves",
+  "short_descr": "a pair of shimmering sleeves",
+  "description": "A soft pair of sleeves rest here distorting your reflection.",
+  "material": "plant",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_evil", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "arms"],
+  "value": [33, 33, 33, 33, 0],
+  "level": 52,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 52
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 52
+   },
+   {
+    "location": 20,
+    "modifier": -15,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "vnum": 26226,
+  "name": "blanket fog",
+  "short_descr": "a blanket of fog",
+  "description": "Some fog has settled at your feet.",
+  "material": "magic",
+  "item_type": "container",
+  "extra_flags": ["glow", "invis", "magic", "anti_evil", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [200, 5, 0, 3000, 0],
+  "level": 52,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 52,
+    "where": 3,
+    "bitvector": 16
+   },
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 52
+   }
+  ]
+ }
+]

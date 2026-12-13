@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Castle of Trials",
+ "credits": "{ 5 35} Lichen  Castle of Trials",
+ "file_name": "cot.are",
+ "index": 54,
+ "min_vnum": 18200,
+ "max_vnum": 18400
+}

@@ -1,0 +1,1439 @@
+[
+ {
+  "vnum": 12300,
+  "name": "Beginning of the Long Sands",
+  "description": "Massive cactus', sparsley covered in bright pink flowers, stand \nsentinel over the Long Sands. Their thorns, as long and thick as \na human fingers, cast eerie shadows across the pure white expanse,\nwhich stretches for miles as far as the eyes can see. A few \ntumbleweeds skitter about, bringing a little bit of movement to \nan otherwise unmoving backdrop.\n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12301
+   },
+   "south": {
+    "to": 3530,
+    "description": "You see the sands of sorrow."
+   }
+  }
+ },
+ {
+  "vnum": 12301,
+  "name": "The Long Sands",
+  "description": "Pure white sands stretch out as far as the eyes can see, glittering\nblindingly in both sunlight and moonlight.  Barely discernable, an\noccasional lizard or snake can be seen hiding in the shade of the many\ncactus standing lookout over the desert.  A few large, pink flowers, in\nvarious states of bloom, against the green backdrop of the cactus', are the\nonly color to be seen.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12304
+   },
+   "east": {
+    "to": 12302
+   },
+   "south": {
+    "to": 12300
+   }
+  }
+ },
+ {
+  "vnum": 12302,
+  "name": "The Long Sands",
+  "description": "Glittering brightly in any light, the desert stretches out in every\ndirection like a brilliant diamond.  Deep, intricate patterns are cut into\nthe powdery foundation, shifting each time a wind storm blows through.  In\nseveral places, the sands are piled high against large, green cactus', which\nstand in brilliant contrast to the milky landscape.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12305
+   },
+   "west": {
+    "to": 12301
+   }
+  }
+ },
+ {
+  "vnum": 12303,
+  "name": "The Long Sands",
+  "description": "Massive cactus', sparsley covered in bright pink flowers, stand sentinel\nover the Long Sands.  Their thorns, as long and thick as human fingers, cast\neerie shadows across the pure white expanse, which stretches for miles in\nevery direction.  A few tumbleweeds skitter about, bringing a little bit of\nmovement to an otherwise unmoving backdrop.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12306
+   },
+   "east": {
+    "to": 12304
+   }
+  }
+ },
+ {
+  "vnum": 12304,
+  "name": "The Long Sands",
+  "description": "Pure white sands stretch out as far as the eyes can see, glittering\nblindingly in both sunlight and moonlight.  Barely discernable, an\noccasional lizard or snake can be seen hiding in the shade of the many\ncactus standing lookout over the desert.  A few large, pink flowers, in\nvarious states of bloom, against the green backdrop of the cactus', are the\nonly color to be seen.  \n",
+  "sector_type": 10,
+  "exits": {
+   "south": {
+    "to": 12301
+   },
+   "west": {
+    "to": 12303
+   }
+  }
+ },
+ {
+  "vnum": 12305,
+  "name": "The Long Sands",
+  "description": "Glittering brightly in any light, the desert stretches out in every\ndirection like a brilliant diamond.  Deep, intricate patterns are cut into\nthe powdery foundation, shifting each time a wind storm blows through.  In\nseveral places, the sands are piled high against large, green cactus', which\nstand in brilliant contrast to the milky landscape.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12307
+   },
+   "south": {
+    "to": 12302
+   }
+  }
+ },
+ {
+  "vnum": 12306,
+  "name": "The Long Sands",
+  "description": "Massive cactus', sparsley covered in bright pink flowers, stand sentinel\nover the Long Sands.  Their thorns, as long and thick as human fingers, cast\neerie shadows across the pure white expanse, which stretches for miles in\nevery direction.  A few tumbleweeds skitter about, bringing a little bit of\nmovement to an otherwise unmoving backdrop.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12309
+   },
+   "east": {
+    "to": 12307
+   },
+   "south": {
+    "to": 12303
+   }
+  }
+ },
+ {
+  "vnum": 12307,
+  "name": "The Long Sands",
+  "description": "Pure white sands stretch out as far as the eyes can see, glittering\nblindingly in both sunlight and moonlight.  Barely discernable, an\noccasional lizard or snake can be seen hiding in the shade of the many\ncactus standing lookout over the desert.  A few large, pink flowers, in\nvarious states of bloom, against the green backdrop of the cactus', are the\nonly color to be seen.  \n",
+  "sector_type": 10,
+  "exits": {
+   "south": {
+    "to": 12305
+   },
+   "west": {
+    "to": 12306
+   }
+  }
+ },
+ {
+  "vnum": 12308,
+  "name": "The Long Sands",
+  "description": "Glittering brightly in any light, the desert stretches out in every\ndirection like a brilliant diamond.  Deep, intricate patterns are cut into\nthe powdery foundation, shifting each time a wind storm blows through.  In\nseveral places, the sands are piled high against large, green cactus', which\nstand in brilliant contrast to the milky landscape.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12311
+   },
+   "east": {
+    "to": 12309
+   }
+  }
+ },
+ {
+  "vnum": 12309,
+  "name": "The Long Sands",
+  "description": "Massive cactus', sparsley covered in bright pink flowers, stand sentinel\nover the Long Sands.  Their thorns, as long and thick as human fingers, cast\neerie shadows across the pure white expanse, which stretches for miles in\nevery direction.  A few tumbleweeds skitter about, bringing a little bit of\nmovement to an otherwise unmoving backdrop.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12310
+   },
+   "south": {
+    "to": 12306
+   },
+   "west": {
+    "to": 12308
+   }
+  }
+ },
+ {
+  "vnum": 12310,
+  "name": "The Long Sands",
+  "description": "Pure white sands stretch out as far as the eyes can see, glittering\nblindingly in both sunlight and moonlight.  Barely discernable, an\noccasional lizard or snake can be seen hiding in the shade of the many\ncactus standing lookout over the desert.  A few large, pink flowers, in\nvarious states of bloom, against the green backdrop of the cactus', are the\nonly color to be seen.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12312
+   },
+   "west": {
+    "to": 12309
+   }
+  }
+ },
+ {
+  "vnum": 12311,
+  "name": "The Long Sands",
+  "description": "Glittering brightly in any light, the desert stretches out in every\ndirection like a brilliant diamond.  Deep, intricate patterns are cut into\nthe powdery foundation, shifting each time a wind storm blows through.  In\nseveral places, the sands are piled high against large, green cactus', which\nstand in brilliant contrast to the milky landscape.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12314
+   },
+   "south": {
+    "to": 12308
+   }
+  }
+ },
+ {
+  "vnum": 12312,
+  "name": "The Long Sands",
+  "description": "Massive cactus', sparsley covered in bright pink flowers, stand sentinel\nover the Long Sands.  Their thorns, as long and thick as human fingers, cast\neerie shadows across the pure white expanse, which stretches for miles in\nevery direction.  A few tumbleweeds skitter about, bringing a little bit of\nmovement to an otherwise unmoving backdrop.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12313
+   },
+   "south": {
+    "to": 12310
+   }
+  }
+ },
+ {
+  "vnum": 12313,
+  "name": "The Long Sands",
+  "description": "Pure white sands stretch out as far as the eyes can see, glittering\nblindingly in both sunlight and moonlight.  Barely discernable, an\noccasional lizard or snake can be seen hiding in the shade of the many\ncactus standing lookout over the desert.  A few large, pink flowers, in\nvarious states of bloom, against the green backdrop of the cactus', are the\nonly color to be seen.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12315
+   },
+   "west": {
+    "to": 12312
+   }
+  }
+ },
+ {
+  "vnum": 12314,
+  "name": "The Long Sands",
+  "description": "Glittering brightly in any light, the desert stretches out in every\ndirection like a brilliant diamond.  Deep, intricate patterns are cut into\nthe powdery foundation, shifting each time a wind storm blows through.  In\nseveral places, the sands are piled high against large, green cactus', which\nstand in brilliant contrast to the milky landscape.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12316
+   },
+   "east": {
+    "to": 12315
+   },
+   "south": {
+    "to": 12311
+   }
+  }
+ },
+ {
+  "vnum": 12315,
+  "name": "The Long Sands",
+  "description": "Massive cactus', sparsley covered in bright pink flowers, stand sentinel\nover the Long Sands.  Their thorns, as long and thick as human fingers, cast\neerie shadows across the pure white expanse, which stretches for miles in\nevery direction.  A few tumbleweeds skitter about, bringing a little bit of\nmovement to an otherwise unmoving backdrop.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12317
+   },
+   "south": {
+    "to": 12313
+   },
+   "west": {
+    "to": 12314
+   }
+  }
+ },
+ {
+  "vnum": 12316,
+  "name": "The Long Sands",
+  "description": "Pure white sands stretch out as far as the eyes can see, glittering\nblindingly in both sunlight and moonlight.  Barely discernable, an\noccasional lizard or snake can be seen hiding in the shade of the many\ncactus standing lookout over the desert.  A few large, pink flowers, in\nvarious states of bloom, against the green backdrop of the cactus', are the\nonly color to be seen.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12319
+   },
+   "south": {
+    "to": 12314
+   }
+  }
+ },
+ {
+  "vnum": 12317,
+  "name": "The Long Sands",
+  "description": "Glittering brightly in any light, the desert stretches out in every\ndirection like a brilliant diamond.  Deep, intricate patterns are cut into\nthe powdery foundation, shifting each time a wind storm blows through.  In\nseveral places, the sands are piled high against large, green cactus', which\nstand in brilliant contrast to the milky landscape.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12318
+   },
+   "south": {
+    "to": 12315
+   }
+  }
+ },
+ {
+  "vnum": 12318,
+  "name": "The Long Sands",
+  "description": "Massive cactus', sparsley covered in bright pink flowers, stand sentinel\nover the Long Sands.  Their thorns, as long and thick as human fingers, cast\neerie shadows across the pure white expanse, which stretches for miles in\nevery direction.  A few tumbleweeds skitter about, bringing a little bit of\nmovement to an otherwise unmoving backdrop.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12320
+   },
+   "west": {
+    "to": 12317
+   }
+  }
+ },
+ {
+  "vnum": 12319,
+  "name": "The Long Sands",
+  "description": "Pure white sands stretch out as far as the eyes can see, glittering\nblindingly in both sunlight and moonlight.  Barely discernable, an\noccasional lizard or snake can be seen hiding in the shade of the many\ncactus standing lookout over the desert.  A few large, pink flowers, in\nvarious states of bloom, against the green backdrop of the cactus', are the\nonly color to be seen.  \n",
+  "sector_type": 10,
+  "exits": {
+   "south": {
+    "to": 12316
+   }
+  }
+ },
+ {
+  "vnum": 12320,
+  "name": "Entrance to Rivenrock Canyon",
+  "description": "Twin spires, carved long ago from the river that used to flow through the\nLong Sands, stand sentry before the entrance to Rivenrock Canyon.  Reaching\nall the way to the clouds, rings of color, from dull to bright, trace their\nway up to the pinnacles of these awe inspiring monuments of a long gone\nwaters.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12321
+   },
+   "south": {
+    "to": 12318
+   }
+  }
+ },
+ {
+  "vnum": 12321,
+  "name": "A Narrow Passageway",
+  "description": "No more than one horse and rider wide at its broadest point, this tiny\npassageway feels like it is closing in on you.  With a shiver of\ntrepidition, you hope the occupants of the canyon are friendly, as escape\nwill be very difficult.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12322
+   },
+   "south": {
+    "to": 12320
+   }
+  }
+ },
+ {
+  "vnum": 12322,
+  "name": "A Narrow Passageway",
+  "description": "No more than one horse and rider wide at its broadest point, this tiny\npassageway feels like it is closing in on you.  With a shiver of\ntrepidition, you hope the occupants of the canyon are friendly, as escape\nwill be very difficult.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12324
+   },
+   "south": {
+    "to": 12321
+   }
+  }
+ },
+ {
+  "vnum": 12323,
+  "name": "Rivenrock Canyon",
+  "description": "If not for the sheer size of the canyon, you would easily feel\noverwhelmed and a bit dizzy by the walls towering above you, closing you in\non all sides but for a mere passageway, barely one horse wide, leading out\nto the Long Sands.  The walls themselves are dotted with substantial sized\ncaves, only accessible by way of the tiny pathways crisscrossing the walls\nat convulted angles.  Whoever carved them out long ago should have planned\nit more carefully.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12328
+   },
+   "east": {
+    "to": 12324
+   }
+  }
+ },
+ {
+  "vnum": 12324,
+  "name": "Rivenrock Canyon",
+  "description": "Massive stone walls loom above you on all sides, making you feel a bit\ndizzy.  Small rocks crumble down the sides from gaping caverns dotting the\ncliff's face.  Small pathways can be seen crisscrossing the walls, sometimes\ncurving back upon themselves.  A tiny passageway is the only means of escape\nfrom the canyon, and looking at the size of the caverns, you begins to\nwonder if leaving while you still can wouldn't be a bad idea.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12325
+   },
+   "south": {
+    "to": 12322
+   },
+   "west": {
+    "to": 12323
+   }
+  }
+ },
+ {
+  "vnum": 12325,
+  "name": "Rivenrock Canyon",
+  "description": "Small rocks litter the ground, eroded away from the cliff walls towering\nhigh above the canyon, crunching softly beneath your feet.  You glance\naround and see dozens of pathways, barely discernable to the eye,\ncrisscrossing the cliffs.  The pathways, obviously man-made, lead to the\ncaverns that abound throughout the canyon.  Although they appear small from\nthis great distance, they are obviously massive in size to easily accomadate\ntheir over large inhabitants.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12329
+   },
+   "east": {
+    "to": 12326
+   },
+   "west": {
+    "to": 12324
+   }
+  }
+ },
+ {
+  "vnum": 12326,
+  "name": "Rivenrock Canyon",
+  "description": "If not for the sheer size of the canyon, you would easily feel\noverwhelmed and a bit dizzy by the walls towering above you, closing you in\non all sides but for a mere passageway, barely one horse wide, leading out\nto the Long Sands.  The walls themselves are dotted with substantial sized\ncaves, only accessible by way of the tiny pathways crisscrossing the walls\nat convulted angles.  Whoever carved them out long ago should have planned\nit more carefully.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12330
+   },
+   "west": {
+    "to": 12325
+   }
+  }
+ },
+ {
+  "vnum": 12327,
+  "name": "Rivenrock Canyon",
+  "description": "Massive stone walls loom above you on all sides, making you feel a bit\ndizzy.  Small rocks crumble down the sides from gaping caverns dotting the\ncliff's face.  Small pathways can be seen crisscrossing the walls, sometimes\ncurving back upon themselves.  A tiny passageway is the only means of escape\nfrom the canyon, and looking at the size of the caverns, you begins to\nwonder if leaving while you still can wouldn't be a bad idea.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12328
+   },
+   "up": {
+    "to": 12334
+   }
+  }
+ },
+ {
+  "vnum": 12328,
+  "name": "Rivenrock Canyon",
+  "description": "Small rocks litter the ground, eroded away from the cliff walls towering\nhigh above the canyon, crunching softly beneath your feet.  You glance\naround and see dozens of pathways, barely discernable to the eye,\ncrisscrossing the cliffs.  The pathways, obviously man-made, lead to the\ncaverns that abound throughout the canyon.  Although they appear small from\nthis great distance, they are obviously massive in size to easily accomadate\ntheir over large inhabitants.  \n",
+  "sector_type": 10,
+  "exits": {
+   "south": {
+    "to": 12323
+   },
+   "west": {
+    "to": 12327
+   }
+  }
+ },
+ {
+  "vnum": 12329,
+  "name": "Rivenrock Canyon",
+  "description": "If not for the sheer size of the canyon, you would easily feel\noverwhelmed and a bit dizzy by the walls towering above you, closing you in\non all sides but for a mere passageway, barely one horse wide, leading out\nto the Long Sands.  The walls themselves are dotted with substantial sized\ncaves, only accessible by way of the tiny pathways crisscrossing the walls\nat convulted angles.  Whoever carved them out long ago should have planned\nit more carefully.  \n",
+  "sector_type": 10,
+  "exits": {
+   "south": {
+    "to": 12325
+   },
+   "up": {
+    "to": 12336
+   }
+  }
+ },
+ {
+  "vnum": 12330,
+  "name": "Rivenrock Canyon",
+  "description": "Massive stone walls loom above you on all sides, making you feel a bit\ndizzy.  Small rocks crumble down the sides from gaping caverns dotting the\ncliff's face.  Small pathways can be seen crisscrossing the walls, sometimes\ncurving back upon themselves.  A tiny passageway is the only means of escape\nfrom the canyon, and looking at the size of the caverns, you begins to\nwonder if leaving while you still can wouldn't be a bad idea.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12331
+   },
+   "south": {
+    "to": 12326
+   }
+  }
+ },
+ {
+  "vnum": 12331,
+  "name": "Rivenrock Canyon",
+  "description": "Small rocks litter the ground, eroded away from the cliff walls towering\nhigh above the canyon, crunching softly beneath your feet.  You glance\naround and see dozens of pathways, barely discernable to the eye,\ncrisscrossing the cliffs.  The pathways, obviously man-made, lead to the\ncaverns that abound throughout the canyon.  Although they appear small from\nthis great distance, they are obviously massive in size to easily accomadate\ntheir over large inhabitants.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12330
+   },
+   "up": {
+    "to": 12337
+   }
+  }
+ },
+ {
+  "vnum": 12332,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12333
+   },
+   "up": {
+    "to": 12340
+   }
+  }
+ },
+ {
+  "vnum": 12333,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12334
+   },
+   "west": {
+    "to": 12332
+   }
+  }
+ },
+ {
+  "vnum": 12334,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12333
+   },
+   "down": {
+    "to": 12327
+   }
+  }
+ },
+ {
+  "vnum": 12335,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12336
+   },
+   "up": {
+    "to": 12344
+   }
+  }
+ },
+ {
+  "vnum": 12336,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12335
+   },
+   "down": {
+    "to": 12329
+   }
+  }
+ },
+ {
+  "vnum": 12337,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12338
+   },
+   "down": {
+    "to": 12331
+   }
+  }
+ },
+ {
+  "vnum": 12338,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12339
+   },
+   "west": {
+    "to": 12337
+   },
+   "up": {
+    "to": 12348
+   }
+  }
+ },
+ {
+  "vnum": 12339,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12349
+   },
+   "west": {
+    "to": 12338
+   }
+  }
+ },
+ {
+  "vnum": 12340,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12341
+   },
+   "down": {
+    "to": 12332
+   }
+  }
+ },
+ {
+  "vnum": 12341,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12350
+   },
+   "east": {
+    "to": 12342
+   },
+   "west": {
+    "to": 12340
+   }
+  }
+ },
+ {
+  "vnum": 12342,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12343
+   },
+   "west": {
+    "to": 12341
+   }
+  }
+ },
+ {
+  "vnum": 12343,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12342
+   },
+   "up": {
+    "to": 12352
+   }
+  }
+ },
+ {
+  "vnum": 12344,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12345
+   },
+   "up": {
+    "to": 12353
+   },
+   "down": {
+    "to": 12335
+   }
+  }
+ },
+ {
+  "vnum": 12345,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12346
+   },
+   "west": {
+    "to": 12344
+   }
+  }
+ },
+ {
+  "vnum": 12346,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12355
+   },
+   "west": {
+    "to": 12345
+   }
+  }
+ },
+ {
+  "vnum": 12347,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12348
+   },
+   "up": {
+    "to": 12356
+   }
+  }
+ },
+ {
+  "vnum": 12348,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12347
+   },
+   "down": {
+    "to": 12338
+   }
+  }
+ },
+ {
+  "vnum": 12349,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12358
+   },
+   "south": {
+    "to": 12339
+   }
+  }
+ },
+ {
+  "vnum": 12350,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12359
+   },
+   "south": {
+    "to": 12341
+   }
+  }
+ },
+ {
+  "vnum": 12351,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12352
+   },
+   "up": {
+    "to": 12360
+   }
+  }
+ },
+ {
+  "vnum": 12352,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12351
+   },
+   "down": {
+    "to": 12343
+   }
+  }
+ },
+ {
+  "vnum": 12353,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12354
+   },
+   "down": {
+    "to": 12344
+   }
+  }
+ },
+ {
+  "vnum": 12354,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12353
+   },
+   "up": {
+    "to": 12363
+   }
+  }
+ },
+ {
+  "vnum": 12355,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12364
+   },
+   "south": {
+    "to": 12346
+   }
+  }
+ },
+ {
+  "vnum": 12356,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12357
+   },
+   "down": {
+    "to": 12347
+   }
+  }
+ },
+ {
+  "vnum": 12357,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12356
+   },
+   "up": {
+    "to": 12365
+   }
+  }
+ },
+ {
+  "vnum": 12358,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12349
+   }
+  }
+ },
+ {
+  "vnum": 12359,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12350
+   }
+  }
+ },
+ {
+  "vnum": 12360,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12361
+   },
+   "down": {
+    "to": 12351
+   }
+  }
+ },
+ {
+  "vnum": 12361,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12368
+   },
+   "east": {
+    "to": 12362
+   },
+   "west": {
+    "to": 12360
+   }
+  }
+ },
+ {
+  "vnum": 12362,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12369
+   },
+   "west": {
+    "to": 12361
+   }
+  }
+ },
+ {
+  "vnum": 12363,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "up": {
+    "to": 12370
+   },
+   "down": {
+    "to": 12354
+   }
+  }
+ },
+ {
+  "vnum": 12364,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12355
+   }
+  }
+ },
+ {
+  "vnum": 12365,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12366
+   },
+   "down": {
+    "to": 12357
+   }
+  }
+ },
+ {
+  "vnum": 12366,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12373
+   },
+   "east": {
+    "to": 12367
+   },
+   "west": {
+    "to": 12365
+   }
+  }
+ },
+ {
+  "vnum": 12367,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12374
+   },
+   "west": {
+    "to": 12366
+   }
+  }
+ },
+ {
+  "vnum": 12368,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12375
+   },
+   "south": {
+    "to": 12361
+   }
+  }
+ },
+ {
+  "vnum": 12369,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12376
+   },
+   "south": {
+    "to": 12362
+   }
+  }
+ },
+ {
+  "vnum": 12370,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12371
+   },
+   "down": {
+    "to": 12363
+   }
+  }
+ },
+ {
+  "vnum": 12371,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12377
+   },
+   "east": {
+    "to": 12372
+   },
+   "west": {
+    "to": 12370
+   }
+  }
+ },
+ {
+  "vnum": 12372,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12371
+   },
+   "up": {
+    "to": 12378
+   }
+  }
+ },
+ {
+  "vnum": 12373,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12380
+   },
+   "south": {
+    "to": 12366
+   }
+  }
+ },
+ {
+  "vnum": 12374,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12381
+   },
+   "south": {
+    "to": 12367
+   }
+  }
+ },
+ {
+  "vnum": 12375,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12368
+   }
+  }
+ },
+ {
+  "vnum": 12376,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12369
+   }
+  }
+ },
+ {
+  "vnum": 12377,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12382
+   },
+   "south": {
+    "to": 12371
+   }
+  }
+ },
+ {
+  "vnum": 12378,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12379
+   },
+   "down": {
+    "to": 12372
+   }
+  }
+ },
+ {
+  "vnum": 12379,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12378
+   },
+   "up": {
+    "to": 12383
+   }
+  }
+ },
+ {
+  "vnum": 12380,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12373
+   }
+  }
+ },
+ {
+  "vnum": 12381,
+  "name": "End of A Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12374
+   }
+  }
+ },
+ {
+  "vnum": 12382,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12377
+   }
+  }
+ },
+ {
+  "vnum": 12383,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12384
+   },
+   "down": {
+    "to": 12379
+   }
+  }
+ },
+ {
+  "vnum": 12384,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12387
+   },
+   "east": {
+    "to": 12385
+   },
+   "west": {
+    "to": 12383
+   }
+  }
+ },
+ {
+  "vnum": 12385,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12388
+   },
+   "east": {
+    "to": 12386
+   },
+   "west": {
+    "to": 12384
+   }
+  }
+ },
+ {
+  "vnum": 12386,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12385
+   },
+   "up": {
+    "to": 12389
+   }
+  }
+ },
+ {
+  "vnum": 12387,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12391
+   },
+   "south": {
+    "to": 12384
+   }
+  }
+ },
+ {
+  "vnum": 12388,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12392
+   },
+   "south": {
+    "to": 12385
+   }
+  }
+ },
+ {
+  "vnum": 12389,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12390
+   },
+   "down": {
+    "to": 12386
+   }
+  }
+ },
+ {
+  "vnum": 12390,
+  "name": "A Precarious Path",
+  "description": "Loose stones shift precariously beneath your feet, causing you to\nstruggle to retain your balance.  At times, the ledge is so narrow you find\nyourself crawling on your hands and knees just to avoid falling down the\nsheer, cliff wall to the rock strewn desert below.  \n",
+  "sector_type": 10,
+  "exits": {
+   "west": {
+    "to": 12389
+   },
+   "up": {
+    "to": 12394
+   }
+  }
+ },
+ {
+  "vnum": 12391,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12387
+   }
+  }
+ },
+ {
+  "vnum": 12392,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12388
+   }
+  }
+ },
+ {
+  "vnum": 12393,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12396
+   },
+   "east": {
+    "to": 12394
+   }
+  }
+ },
+ {
+  "vnum": 12394,
+  "name": "A Precarious Path",
+  "description": "Debris from the eroding canyon makes traversing the narrow pathways\nzig-zagging the cliff walls difficult at the best of times and almost\nimpossible where the paths have nearly crumbled away.  Slipping and sliding\nas you make your way around, you desperately look for handholds to help you\nretain your balance.  \n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 12395
+   },
+   "west": {
+    "to": 12393
+   },
+   "down": {
+    "to": 12390
+   }
+  }
+ },
+ {
+  "vnum": 12395,
+  "name": "Entrance to a Large Cavern",
+  "description": "Built up and torn down again over and over by hatchling dragon fire, the\ncavernous space is large enough to comfortably hold a female dragon ready to\nlay her eggs.  Large boulders, blackened from the fires, are strewn across\nthe pathway, partially blocking the entrance to the cave, which reverbrates\nwith each little sound.  With a sense of trepedition, you wonder if the\noccupants are currently in residence.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 12397
+   },
+   "west": {
+    "to": 12394
+   }
+  }
+ },
+ {
+  "vnum": 12396,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12398
+   },
+   "south": {
+    "to": 12393
+   }
+  }
+ },
+ {
+  "vnum": 12397,
+  "name": "A Large Cavern",
+  "description": "Sculpted by a river long past, the cave was made larger by the claws of\nthe dragons who used it to nest, easily accomodating a she-dragon and her\nmate.  Debris from the carvings lay all about, used to build up the wall\nthat incubates the eggs, then broken down again when the hatchlings make\ntheir way to daylight.  A shimmering silt covers the ground.  \n",
+  "sector_type": 10,
+  "exits": {
+   "north": {
+    "to": 12399
+   },
+   "south": {
+    "to": 12395
+   }
+  }
+ },
+ {
+  "vnum": 12398,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12396
+   }
+  }
+ },
+ {
+  "vnum": 12399,
+  "name": "End of a Large Cavern",
+  "description": "Egg shell shards litter the ground, shimmering like the silt covered\nground.  Upon closer inspection, you realize that the shells and silt are\nsolid gold created from hatchling fire as they dry their wings or try to\nmake a meal of one another before the outer wall is broken down.  \n",
+  "sector_type": 10,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 12397
+   }
+  }
+ }
+]

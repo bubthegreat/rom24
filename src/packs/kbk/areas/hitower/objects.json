@@ -1,0 +1,1697 @@
+[
+ {
+  "vnum": 1301,
+  "name": "oven black",
+  "short_descr": "an oven",
+  "description": "A huge black oven is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["glow"],
+  "value": [1000, 5, 0, 1000, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1302,
+  "name": "locker",
+  "short_descr": "a meat locker",
+  "description": "An enormous meat locker is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "value": [1000, 5, 0, 1000, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "locker",
+    "description": "You just had the horrid thought that a cadaver might be in there.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1304,
+  "name": "pizza slice",
+  "short_descr": "a slice of pizza",
+  "description": "A slice of pizza is here looking very tasty.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [15, 15, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 10,
+  "extra_descr": [
+   {
+    "keyword": "pizza slice",
+    "description": "Ahh!  Round Table pizza!  How appropriate.  Any root beer?\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1305,
+  "name": "chunk meat",
+  "short_descr": "a large chunk of meat",
+  "description": "A large chunk of meat is here.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [24, 24, 0, 1, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 24
+ },
+ {
+  "vnum": 1306,
+  "name": "sandwich",
+  "short_descr": "a finger sandwich",
+  "description": "A finger sandwich is here.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [20, 20, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 18,
+  "extra_descr": [
+   {
+    "keyword": "sandwich finger",
+    "description": "It would look quite tasty if someone had first removed the fingernails!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1307,
+  "name": "broom straw",
+  "short_descr": "a straw broom",
+  "description": "A straw broom is here leaning against the wall.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "broom straw",
+    "description": "A magical flying broomstick?  Nah!  Not here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1308,
+  "name": "machine coffee",
+  "short_descr": "a coffee machine",
+  "description": "A coffee machine is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["hum"],
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1309,
+  "name": "cabinet",
+  "short_descr": "a cabinet",
+  "description": "A cabinet is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "value": [5000, 5, 0, 5000, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1310,
+  "name": "bar silver",
+  "short_descr": "a bar of silver",
+  "description": "A bar of silver has been left here.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 100
+ },
+ {
+  "vnum": 1311,
+  "name": "bar gold",
+  "short_descr": "a bar of gold",
+  "description": "A bar of gold has been left here.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 5000
+ },
+ {
+  "vnum": 1312,
+  "name": "bar mithril",
+  "short_descr": "a bar of mithril",
+  "description": "A bar of mithril has been left here.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 5000
+ },
+ {
+  "vnum": 1313,
+  "name": "bar adamantite",
+  "short_descr": "a bar of adamantite",
+  "description": "A bar of adamantite has been left here.",
+  "material": "mineral",
+  "item_type": "treasure",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 5000
+ },
+ {
+  "vnum": 1314,
+  "name": "hammer mithril",
+  "short_descr": "a mithril hammer",
+  "description": "A mithril hammer has been left here",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 6, 7, 0],
+  "level": 12,
+  "weight": 18,
+  "cost": 1410,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 12
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 12
+   }
+  ]
+ },
+ {
+  "vnum": 1315,
+  "name": "chest",
+  "short_descr": "a chest",
+  "description": "A chest is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["glow"],
+  "value": [5000, 15, 1316, 100, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1316,
+  "name": "key",
+  "short_descr": "a small key",
+  "description": "A small key has been left here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [1315, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1317,
+  "name": "long sword",
+  "short_descr": "a long sword",
+  "description": "A long sword has been left here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 1, 2, 3, 0],
+  "level": 6,
+  "weight": 13,
+  "cost": 720,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 6
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 6
+   }
+  ]
+ },
+ {
+  "vnum": 1318,
+  "name": "dagger silver",
+  "short_descr": "a silver dagger",
+  "description": "A finely crafted dagger made of silver is on the ground here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 3, 3, 11, 0],
+  "level": 10,
+  "weight": 5,
+  "cost": 970,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 10
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 1319,
+  "name": "scimitar",
+  "short_descr": "a curved scimitar",
+  "description": "A curved scimitar is here in a jewel-covered sheath.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 7, 3, 0],
+  "level": 13,
+  "weight": 13,
+  "cost": 990,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 3,
+    "level": 13
+   }
+  ]
+ },
+ {
+  "vnum": 1320,
+  "name": "staff wooden",
+  "short_descr": "a wooden staff",
+  "description": "A wooden staff is against the wall here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 1, 4, 8, 0],
+  "level": 0,
+  "weight": 17,
+  "cost": 42
+ },
+ {
+  "vnum": 1321,
+  "name": "cabinet silver",
+  "short_descr": "a silver chased cabinet",
+  "description": "A large cabinet with a silver finish is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "value": [5000, 15, 1325, 100, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1322,
+  "name": "cabinet silver",
+  "short_descr": "a silver chased cabinet",
+  "description": "A large cabinet with a silver finish is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "value": [5000, 15, 1325, 100, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1323,
+  "name": "key old",
+  "short_descr": "an old key",
+  "description": "An old key is here",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1324,
+  "name": "silvery key",
+  "short_descr": "a silvery key",
+  "description": "A silvery key has been left here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [1321, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1325,
+  "name": "silvery key",
+  "short_descr": "a silvery key",
+  "description": "A silvery key has been left here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [1322, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1326,
+  "name": "staff red white",
+  "short_descr": "a red and white staff",
+  "description": "A red and white staff is leaning against the wall here",
+  "material": "mineral",
+  "item_type": "staff",
+  "wear_flags": ["take", "hold"],
+  "value": [20, 3, 3, "heal", 0],
+  "level": 15,
+  "weight": 8,
+  "cost": 5600
+ },
+ {
+  "vnum": 1327,
+  "name": "staff burnt",
+  "short_descr": "a burnt staff",
+  "description": "A burnt staff is leaning against the wall here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "wear_flags": ["take", "hold"],
+  "value": [20, 4, 4, "blindness", 0],
+  "level": 6,
+  "weight": 8,
+  "cost": 1720
+ },
+ {
+  "vnum": 1328,
+  "name": "rod black",
+  "short_descr": "a black rod",
+  "description": "A black rod has been left here.",
+  "material": "mineral",
+  "item_type": "wand",
+  "wear_flags": ["take", "hold"],
+  "value": [20, 3, 3, "dispel evil", 0],
+  "level": 11,
+  "weight": 8,
+  "cost": 2200
+ },
+ {
+  "vnum": 1329,
+  "name": "wand wooden",
+  "short_descr": "a wooden stick",
+  "description": "A wooden stick is here",
+  "material": "mineral",
+  "item_type": "wand",
+  "wear_flags": ["take", "hold"],
+  "value": [20, 10, 10, "bless", 0],
+  "level": 7,
+  "weight": 8,
+  "cost": 1640
+ },
+ {
+  "vnum": 1330,
+  "name": "wand metal",
+  "short_descr": "a metal wand",
+  "description": "A metal wand is here.",
+  "material": "mineral",
+  "item_type": "wand",
+  "wear_flags": ["take", "hold"],
+  "value": [20, 20, 4, "energy drain", 0],
+  "level": 14,
+  "weight": 8,
+  "cost": 3200
+ },
+ {
+  "vnum": 1331,
+  "name": "cauldron black",
+  "short_descr": "a black cauldron",
+  "description": "A large black cauldron is here bubbling.",
+  "material": "mineral",
+  "item_type": "container",
+  "value": [1000, 0, 0, 1000, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1332,
+  "name": "wings",
+  "short_descr": "a small pair of bat wings",
+  "description": "A small pair of bat wings is here.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1333,
+  "name": "eye eyeball",
+  "short_descr": "an eyeball",
+  "description": "An eyeball has been left here",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1334,
+  "name": "book tome",
+  "short_descr": "the book of magic",
+  "description": "An enormous book is lying open here",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["glow"],
+  "value": [500, 0, 0, 500, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1335,
+  "name": "spectacles glasses",
+  "short_descr": "a pair of spectacles",
+  "description": "A pair of wire-rimmed spectacles has been left here.",
+  "material": "mineral",
+  "item_type": "clothing",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 7,
+  "weight": 21,
+  "cost": 1140,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 7
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 1336,
+  "name": "altar",
+  "short_descr": "a golden altar",
+  "description": "",
+  "material": "mineral",
+  "item_type": "container",
+  "value": [1000, 5, 0, 100, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1337,
+  "name": "medallion heart",
+  "short_descr": "a heart shaped medallion",
+  "description": "A heart shaped medallion is here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic", "bless"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 13,
+  "weight": 10,
+  "cost": 2200,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 13
+   },
+   {
+    "location": 5,
+    "modifier": -1,
+    "level": 13
+   }
+  ]
+ },
+ {
+  "vnum": 1338,
+  "name": "chest",
+  "short_descr": "a large chest",
+  "description": "A large chest is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["glow", "magic"],
+  "value": [2000, 15, 1339, 200, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1339,
+  "name": "key intricate",
+  "short_descr": "an intricately carved key",
+  "description": "An intricately carved key has been left here.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [1338, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 150,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 1340,
+  "name": "a pile of coins",
+  "short_descr": "a pile of coins",
+  "description": "A pile of coins is here.",
+  "material": "mineral",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [237, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1341,
+  "name": "cloak brown",
+  "short_descr": "a brown cloak",
+  "description": "A travel worn cloak has carelessly been left here.",
+  "material": "mineral",
+  "item_type": "clothing",
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 10,
+  "cost": 4300,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 35
+   },
+   {
+    "location": 20,
+    "modifier": -3,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 1342,
+  "name": "chameleon poncho",
+  "short_descr": "a chameleon poncho",
+  "description": "Some multicolored cloth is on the ground here",
+  "material": "mineral",
+  "item_type": "clothing",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 17,
+  "weight": 21,
+  "cost": 3600,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 17
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 1343,
+  "name": "boots worn",
+  "short_descr": "a pair of old boots",
+  "description": "A pair of old boots is here, they look very comfortable.",
+  "material": "mineral",
+  "item_type": "clothing",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 18,
+  "cost": 270,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 15,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 1344,
+  "name": "ring seashell",
+  "short_descr": "a seashell ring",
+  "description": "A small seashell has been left here.",
+  "material": "mineral",
+  "item_type": "boat",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 16,
+  "cost": 1000
+ },
+ {
+  "vnum": 1345,
+  "name": "backpack leather",
+  "short_descr": "a leather backpack",
+  "description": "A leather backpack is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "about", "hold"],
+  "value": [750, 0, 0, 50, 50],
+  "level": 0,
+  "weight": 21,
+  "cost": 1000
+ },
+ {
+  "vnum": 1351,
+  "name": "cup brew herbal",
+  "short_descr": "a herbal brew",
+  "description": "A herbal brew is here.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [6, 6, "tea", 1, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 12
+ },
+ {
+  "vnum": 1352,
+  "name": "waybread",
+  "short_descr": "a waybread",
+  "description": "A loaf of waybread has been left here.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [25, 32, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 50
+ },
+ {
+  "vnum": 1355,
+  "name": "cleaver",
+  "short_descr": "a meat cleaver",
+  "description": "A meat cleaver is sticking in the wall here.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 3, 5, 21, 8],
+  "level": 17,
+  "weight": 6,
+  "cost": 840
+ },
+ {
+  "vnum": 1356,
+  "name": "shackles chain",
+  "short_descr": "some chain shackles",
+  "description": "Some chain shackles have been discarded here",
+  "material": "mineral",
+  "item_type": "trash",
+  "extra_flags": ["magic", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": -100,
+    "level": 0
+   },
+   {
+    "location": 14,
+    "modifier": -82,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 1357,
+  "name": "dagger silvery",
+  "short_descr": "a silvery dagger",
+  "description": "A long dagger that seems to be made of silver is here.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 3, 5, 11, 0],
+  "level": 15,
+  "weight": 6,
+  "cost": 910,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 15
+   }
+  ]
+ },
+ {
+  "vnum": 1359,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is here.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "wear_flags": ["take"],
+  "value": [21, "blindness", "curse", "sleep", ""],
+  "level": 11,
+  "weight": 8,
+  "cost": 1570
+ },
+ {
+  "vnum": 1360,
+  "name": "scroll bound",
+  "short_descr": "a bound scroll",
+  "description": "A bound scroll is here blowing in the breeze.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [16, "armor", "teleport", "protection evil", ""],
+  "level": 24,
+  "weight": 8,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -6,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 1361,
+  "name": "tube",
+  "short_descr": "a long cylindrical tube",
+  "description": "A long cylindrical tube is rolling around here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take"],
+  "value": [100, 5, -1, 2, 90],
+  "level": 0,
+  "weight": 8,
+  "cost": 50
+ },
+ {
+  "vnum": 1362,
+  "name": "scroll old",
+  "short_descr": "an old scroll",
+  "description": "An old scroll has been left here.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "wear_flags": ["take"],
+  "value": [10, "create food", "", "", ""],
+  "level": 0,
+  "weight": 8,
+  "cost": 400
+ },
+ {
+  "vnum": 1363,
+  "name": "scroll blue",
+  "short_descr": "a scroll written on blue paper",
+  "description": "A blue scroll has been left here.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [35, "enchant weapon", "", "", ""],
+  "level": 8,
+  "weight": 8,
+  "cost": 1530
+ },
+ {
+  "vnum": 1364,
+  "name": "pouch leather",
+  "short_descr": "a leather pouch",
+  "description": "A leather pouch is on the ground here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [150, 0, 0, 5, 20],
+  "level": 0,
+  "weight": 8,
+  "cost": 100
+ },
+ {
+  "vnum": 1365,
+  "name": "spoon silver",
+  "short_descr": "a silver stirring spoon",
+  "description": "A silver stirring spoon has been left here.",
+  "material": "mineral",
+  "item_type": "furniture",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 150,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 1366,
+  "name": "potion blue",
+  "short_descr": "a blue potion",
+  "description": "A blue potion is here.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [24, "harm", "harm", "harm", ""],
+  "level": 11,
+  "weight": 8,
+  "cost": 2100
+ },
+ {
+  "vnum": 1367,
+  "name": "potion red",
+  "short_descr": "a bright red potion",
+  "description": "A bright red potion is here.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [15, "cure critical", "", "", ""],
+  "level": 5,
+  "weight": 8,
+  "cost": 390
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 13
+   }
+  },
+  "vnum": 1368,
+  "name": "azure potion",
+  "short_descr": "an azure colored potion",
+  "description": "An azure colored potion is here. ",
+  "material": "liquid",
+  "item_type": "potion",
+  "extra_flags": ["invis", "magic", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [45, "dispel magic", "dispel magic", "iceball", "iceball"],
+  "level": 60,
+  "weight": 2,
+  "cost": 470
+ },
+ {
+  "vnum": 1369,
+  "name": "potion effervescent",
+  "short_descr": "an effervescent potion",
+  "description": "An effervescent potion is bubbling away here",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [16, "detect evil", "detect invis", "detect magic", ""],
+  "level": 0,
+  "weight": 8,
+  "cost": 260,
+  "extra_descr": [
+   {
+    "keyword": "potion effervescent",
+    "description": "Ahh!  Schwepes Sparkling Soda a refreshing drink.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1370,
+  "name": "white milky potion",
+  "short_descr": "a milky white potion",
+  "description": "A milky white potion is here.",
+  "material": "mineral",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [14, "word of recall", "", "", ""],
+  "level": 17,
+  "weight": 8,
+  "cost": 1350
+ },
+ {
+  "vnum": 1371,
+  "name": "staff black",
+  "short_descr": "a black staff",
+  "description": "A black staff is leaning against the wall here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [18, 2, 2, "teleport", 0],
+  "level": 9,
+  "weight": 8,
+  "cost": 2600
+ },
+ {
+  "packs": {
+   "kbk": {
+    "item_type": "instrument"
+   }
+  },
+  "vnum": 1372,
+  "name": "flute golden",
+  "short_descr": "a golden flute",
+  "description": "A golden flute has been left here.",
+  "material": "mineral",
+  "item_type": "trash",
+  "extra_flags": ["invis", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 8,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": -6,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 1373,
+  "name": "figurine",
+  "short_descr": "a small figurine",
+  "description": "A small figurine in the shape of a humanoid is standing here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [21, 15, 15, "cure serious", 0],
+  "level": 8,
+  "weight": 8,
+  "cost": 3400
+ },
+ {
+  "vnum": 1374,
+  "name": "belt holster",
+  "short_descr": "a holstered belt",
+  "description": "A holstered belt is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "wear_flags": ["take", "waist"],
+  "value": [20, 0, 0, 4, 100],
+  "level": 0,
+  "weight": 10,
+  "cost": 100
+ },
+ {
+  "vnum": 1375,
+  "name": "wand",
+  "short_descr": "a blackened wand",
+  "description": "A blackened wand is here.",
+  "material": "mineral",
+  "item_type": "wand",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [17, 5, 1, "fireball", 0],
+  "level": 14,
+  "weight": 8,
+  "cost": 3800
+ },
+ {
+  "vnum": 1376,
+  "name": "chisel runed",
+  "short_descr": "a runed chisel",
+  "description": "A runed chisel is here.",
+  "material": "gem",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 3, 6, 11, 0],
+  "level": 20,
+  "weight": 4,
+  "cost": 2100,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1377,
+  "name": "pouch belt beltpouch",
+  "short_descr": "a beltpouch",
+  "description": "A beltpouch is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "wear_flags": ["take", "waist"],
+  "value": [25, 0, 0, 5, 100],
+  "level": 0,
+  "weight": 10,
+  "cost": 50
+ },
+ {
+  "vnum": 1378,
+  "name": "dust",
+  "short_descr": "some sparkling dust",
+  "description": "Some sparkling dust is in a pile here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "wear_flags": ["take", "hold"],
+  "value": [20, 1, 1, "sleep", 0],
+  "level": 5,
+  "weight": 8,
+  "cost": 1930
+ },
+ {
+  "vnum": 1379,
+  "name": "cowl dark",
+  "short_descr": "a dark cowl",
+  "description": "A dark cowl is here.",
+  "material": "mineral",
+  "item_type": "clothing",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 26,
+  "weight": 10,
+  "cost": 2900,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -6,
+    "level": 26
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 26
+   }
+  ]
+ },
+ {
+  "vnum": 1380,
+  "name": "wand ashen",
+  "short_descr": "an ashen wand",
+  "description": "An ashen wand is here",
+  "material": "mineral",
+  "item_type": "wand",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, 4, 4, "cause critical", 0],
+  "level": 9,
+  "weight": 8,
+  "cost": 1860
+ },
+ {
+  "vnum": 1381,
+  "name": "club",
+  "short_descr": "a huge spiked club",
+  "description": "A huge spiked club has been left here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 3, 5, 8, 0],
+  "level": 15,
+  "weight": 18,
+  "cost": 750
+ },
+ {
+  "vnum": 1382,
+  "name": "robe grey",
+  "short_descr": "a grey robe",
+  "description": "A pile of grey cloth has been left here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["magic", "anti_good", "anti_evil", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [50, 0, 0, 10, 75],
+  "level": 26,
+  "weight": 21,
+  "cost": 2900,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -6,
+    "level": 26
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 26
+   }
+  ]
+ },
+ {
+  "vnum": 1383,
+  "name": "cloak grey",
+  "short_descr": "a long grey cloak",
+  "description": "A pile of grey cloth has been left here.",
+  "material": "mineral",
+  "item_type": "clothing",
+  "extra_flags": ["magic", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 29,
+  "weight": 10,
+  "cost": 3300,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -7,
+    "level": 29
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 29
+   }
+  ]
+ },
+ {
+  "vnum": 1384,
+  "name": "bracelet silver",
+  "short_descr": "a glinting silver bracelet",
+  "description": "A glinting hoop of silvery metal is here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 13,
+  "cost": 1440,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1385,
+  "name": "staff",
+  "short_descr": "an iron shod staff",
+  "description": "A grey piece of wood shod in iron has been left here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 3, 9, 7, 32],
+  "level": 27,
+  "weight": 26,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 27
+   }
+  ]
+ },
+ {
+  "vnum": 1386,
+  "name": "minor ward cube clear",
+  "short_descr": "a ward minor",
+  "description": "A small clear cube is sitting here.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 8,
+  "cost": 1440,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1387,
+  "name": "robe black",
+  "short_descr": "a black robe",
+  "description": "A pile of black cloth is on the ground here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["magic", "anti_good", "anti_neutral", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [50, 0, 0, 10, 75],
+  "level": 22,
+  "weight": 21,
+  "cost": 2400,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 22
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 1388,
+  "name": "bracelet onyx",
+  "short_descr": "an onyx bracelet",
+  "description": "A hoop of black onyx is here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 13,
+  "cost": 1150,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1389,
+  "name": "cloak black dark",
+  "short_descr": "a dark black cloak",
+  "description": "A pile of black cloth is on the ground here.",
+  "material": "mineral",
+  "item_type": "clothing",
+  "extra_flags": ["magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 29,
+  "weight": 10,
+  "cost": 3300,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -7,
+    "level": 29
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 29
+   }
+  ]
+ },
+ {
+  "vnum": 1390,
+  "name": "shard black obsidian",
+  "short_descr": "a sharp shard of obsidian",
+  "description": "A piece of black glass is here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 4, 6, 1, 0],
+  "level": 29,
+  "weight": 5,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 29
+   }
+  ]
+ },
+ {
+  "vnum": 1391,
+  "name": "robe white",
+  "short_descr": "a white robe",
+  "description": "A pile of white cloth is on the ground here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [50, 0, 0, 10, 75],
+  "level": 22,
+  "weight": 21,
+  "cost": 2400,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 22
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 1392,
+  "name": "bracelet white gold",
+  "short_descr": "a white gold bracelet",
+  "description": "A hoop of silvery metal is here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 13,
+  "cost": 1150,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1393,
+  "name": "cloak white",
+  "short_descr": "a white cloak",
+  "description": "A pile of white cloth is on the ground here.",
+  "material": "mineral",
+  "item_type": "clothing",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 29,
+  "weight": 10,
+  "cost": 3300,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -7,
+    "level": 29
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 29
+   }
+  ]
+ },
+ {
+  "vnum": 1394,
+  "name": "ivory dagger",
+  "short_descr": "an ivory hilted dagger",
+  "description": "An ivory hilted dagger has been left here",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "bless", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 3, 8, 11, 0],
+  "level": 27,
+  "weight": 5,
+  "cost": 2100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 27
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 27
+   }
+  ]
+ },
+ {
+  "vnum": 1395,
+  "name": "collar spiked",
+  "short_descr": "a spiked collar",
+  "description": "A small spiked collar is here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [4, 8, 5, 5, 0],
+  "level": 20,
+  "weight": 10,
+  "cost": 1970,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1396,
+  "name": "cloak shimmering",
+  "short_descr": "a shimmering cloak of many colors",
+  "description": "A multi-colored pile of cloth is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["glow", "magic", "burn_proof"],
+  "wear_flags": ["take", "neck"],
+  "value": [100, 0, 0, 10, 25],
+  "level": 50,
+  "weight": 10,
+  "cost": 10800,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -12,
+    "level": 50
+   },
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 1397,
+  "name": "emerald ring",
+  "short_descr": "a small emerald ring",
+  "description": "A small ring with a green gemstone is here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 4,
+  "cost": 580,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1398,
+  "name": "bracelet emerald",
+  "short_descr": "an emerald bracelet",
+  "description": "A beautifully crafted hoop of emerald is here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 13,
+  "cost": 2200,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 20
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1399,
+  "name": "ward major clear crystal",
+  "short_descr": "a ward major",
+  "description": "A large clear crystal cube is here.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 8,
+  "cost": 5100,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 40
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 1400,
+  "name": "ebony kris",
+  "short_descr": "the ebony kris",
+  "description": "A wavy bladed knife made of ebony is here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 6, 6, 11, 0],
+  "level": 46,
+  "weight": 5,
+  "cost": 10700,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 46
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "vnum": 1401,
+  "name": "green scale shirt",
+  "short_descr": "a tight fitting green dragon scale shirt",
+  "description": "Some green dragon scales which have been sewn together are here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "body"],
+  "value": [30, 54, 34, 36, 0],
+  "level": 37,
+  "weight": 27,
+  "cost": 17800,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 37
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 37
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "green scale shirt",
+    "description": "Green dragon scale shirt was made from a poor unfortunate green dragon.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1402,
+  "name": "fridge refrigerator",
+  "short_descr": "a fridge",
+  "description": "A small refrigerator.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["hum"],
+  "value": [500, 5, 0, 100, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1403,
+  "name": "bottle vodka",
+  "short_descr": "a bottle of Absolut vodka",
+  "description": "A bottle of Absolut vodka is here to drink.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 25, "vodka", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 100
+ },
+ {
+  "vnum": 1404,
+  "name": "juice bottle",
+  "short_descr": "a bottle of cranberry juice",
+  "description": "A bottle of cranberry juice is here.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 25, "cranberry juice", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 100
+ }
+]

@@ -1,0 +1,10 @@
+[
+ {
+  "keeper": 8802,
+  "buy_type": [10, 0, 0, 0, 0],
+  "profit_buy": 100,
+  "profit_sell": 15,
+  "open_hour": 0,
+  "close_hour": 23
+ }
+]

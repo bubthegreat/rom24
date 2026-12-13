@@ -1,0 +1,3260 @@
+[
+ {
+  "vnum": 26100,
+  "name": "Before the Gates of Midgaard",
+  "description": "The massive Western Arch of Midgaard towers before you, a monument to mortal\ningenuity and testament to the wealth of glorious Midgaard.  Reaching well over\nforty feet towards the skies, the arch supports massive blocks of granite\nthat reach even higher.  Beyond the equally massive wooden gates to the\neast, stretches a broad thoroughfare that runs through the heart of Midgaard\nThe clamor of restless activity emanates from the east, rolling out across\nthe worn cobblestone roads of the city.  To the west, a dirt path leads out\ninto the downs beyond.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 3040,
+    "description": "The walls of Midgaard tower to the east, and an archway offers entrance to \nthe city.\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 26101,
+    "description": "The cobblestone path continues, sparsely lined with trees.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "A barrivaded guard tower looms to the north.\n"
+   },
+   {
+    "keyword": "UP U",
+    "description": "The western gate of Midgaard towers over you.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The cobblestones beneath you are well-worn, but not cracked or uneven.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26101,
+  "name": "On the Edge of the Downs",
+  "description": "The sparse row of trees which surrounded Midgaard comes to an end here.  To\nthe west, rolling green hills of grass continue on till the edge of sight.\nBack down the road to the east you notice the massive walls of Midgaard looming\nover the treetops.  Scrubby foliage lies to either side of the path here,\nbut ends abruptly at the edge of the downs.  The cobblestone path which\nleads from Midgaard spreads out to the west, and then dissipates into a \ngrassy path.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26102,
+    "description": "The scrubby foliage surrounding the walls of the Midgaard continues in \nthis direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26100,
+    "description": "The cobblestone path leads on to the massive gates of Midgaard.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26103,
+    "description": "The scrubby foliage surrounding the walls of the Midgaard continues in \nthis direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26106,
+    "description": "A dirt path begins in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "DOWN D",
+    "description": "The cobblestones beneath you are well-worn, but not cracked or uneven.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26102,
+  "name": "Upon the Grassy Hills of the Downs",
+  "description": "The emerald expanse of grassy, rolling hills surround you.  The long green\ngrass waves and dances, moved by the invisible wind.  Wisps of fog lie in\nthe low spots, writhing and flowing with the slightest change in the breeze.\nThe twin peaks of Mount Cim rise up in the north, and a vast forest can be\nseen off to the southwest.\n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 26101,
+    "description": "A cobblestone road can be seen in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26104,
+    "description": "A dirt path can be seen up ahead.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "Green rolling fields continue in this direction.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "Green rolling fields continue in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A thick blanket of lush green grass covers the ground.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26103,
+  "name": "Upon the Grassy Hills of the Downs",
+  "description": "The emerald expanse of grassy, rolling hills surround you.  The long green\ngrass waves and dances, moved by the invisible wind.  Wisps of fog lie in\nthe low spots, writhing and flowing with the slightest change in the breeze.\nThe twin peaks of Mount Cim rise up in the north, and a vast forest can be\nseen off to the southwest.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26101,
+    "description": "A cobblestone street begins up ahead.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26111,
+    "description": "Green rolling fields continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26105,
+    "description": "A dirt path can be seen up ahead.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "Green rolling fields continue in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A thick blanket of lush green grass covers the ground.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26104,
+  "name": "A Dirt Path through the Downs",
+  "description": "An expanse of grassy, rolling hills completely surrounds this small dirt\npath.  Wisps of fog hide in the low spots between the hills, writhing and\nflowing to the change in breeze.  The soft emerald peaks of the downs\ncontinue endlessly to the edge of the horizon.  The long grass waves and\ndances, revealing the invisible wind.  The dusty path you stand on snakes\nthrough the downs like a vein, leading far off into the distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26107,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26102,
+    "description": "Lush green hills rise up in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26106,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "Lush green hills rise up in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26105,
+  "name": "A Dirt Path Through the Downs",
+  "description": "An expanse of grassy, rolling hills completely surrounds this small dirt\npath.  Wisps of fog hide in the low spots between the hills, writhing and\nflowing to the change in breeze.  The soft emerald peaks of the downs\ncontinue endlessly to the edge of the horizon.  The long grass waves and\ndances, revealing the invisible wind.  The dusty path you stand on snakes\nthrough the downs like a vein, leading far off into the distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26106,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26103,
+    "description": "Green rolling fields continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26112,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26110,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26106,
+  "name": "A Dirt Path Through the Downs",
+  "description": "An expanse of grassy, rolling hills completely surrounds this small dirt\npath.  Wisps of fog hide in the low spots between the hills, writhing and\nflowing to the change in breeze.  The soft emerald peaks of the downs\ncontinue endlessly to the edge of the horizon.  The long grass waves and\ndances revealing the invisible wind.  The dusty path you stand on snakes\nthrough the downs like a vein, leading far off into the distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26104,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26101,
+    "description": "A cobblestone street begins up ahead.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26105,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26109,
+    "description": "Lush green hills rise up in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26107,
+  "name": "A Dirt Path through the Downs",
+  "description": "An expanse of grassy, rolling hills completely surrounds this small dirt\npath.  Wisps of fog hide in the low spots between the hills, writhing and\nflowing to the change in breeze.  The soft emerald peaks of the downs\ncontinue endlessly to the edge of the horizon.  The long grass waves and\ndances, revealing the invisible wind.  The dusty path you stand on snakes\nthrough the downs like a vein, leading far off into the distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26108,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26104,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 13500,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "Lush green hills rise up in this direction.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "Lush green hills rise up in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26108,
+  "name": "A Dirt Path through the Downs",
+  "description": "An expanse of grassy, rolling hills completely surrounds this small dirt\npath.  Wisps of fog hide in the low spots between the hills, writhing and\nflowing to the change in breeze.  The soft emerald peaks of the downs\ncontinue endlessly to the edge of the horizon.  The long grass waves and\ndances, revealing the invisible wind.  The dusty path you stand on snakes\nthrough the downs like a vein, leading far off into the distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 111,
+    "key": 0
+   },
+   "west": {
+    "to": 26107,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "Lush green hills rise up in this direction.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "Lush green hills rise up in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26109,
+  "name": "Upon the Grassy Hills of the Downs",
+  "description": "The emerald expanse of grassy, rolling hills surround you.  The long green\ngrass waves and dances, moved by the invisible wind.  Wisps of fog lie in\nthe low spots, writhing and flowing with the slightest change in the breeze.\nThe twin peaks of Mount Cim rise up in the north, and a vast forest can be\nseen off to the southwest.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26106,
+    "description": "A dirt path can be seen up ahead.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26110,
+    "description": "A dirt path can be seen up ahead.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The green rolling hills continue in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The green rolling hills continue in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A thick blanket of lush green grass covers the ground.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26110,
+  "name": "A Dirt Path Through the Downs",
+  "description": "An expanse of grassy, rolling hills completely surrounds this small dirt\npath.  Wisps of fog hide in the low spots between the hills, writhing and\nflowing to the change in breeze.  The soft emerald peaks of the downs\ncontinue endlessly to the edge of the horizon.  The long grass waves and\ndances, revealing the invisible wind.  The dusty path you stand on snakes\nthrough the downs like a vein, leading far off into the distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26109,
+    "description": "Lush green hills rise up in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26105,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26176,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "Lush green hills rise up in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26111,
+  "name": "Upon the Grassy Hills of the Downs",
+  "description": "The emerald expanse of grassy, rolling hills surround you.  The long green\ngrass waves and dances, moved by the invisible wind.  Wisps of fog lie in\nthe low spots, writhing and flowing with the slightest change in the breeze.\nThe twin peaks of Mount Cim rise up in the north, and a vast forest can be\nseen off to the southwest.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26103,
+    "description": "Green rolling hills continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26116,
+    "description": "Green rolling hills continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26112,
+    "description": "A small path can be seen in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "Green rolling hills continue in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A thick blanket of lush green grass covers the ground.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26112,
+  "name": "A Winding Trail Through the Downs",
+  "description": "An expanse of grassy, rolling hills completely surrounds this small dirt\npath.  Wisps of fog hide in the low spots between the hills, writhing and\nflowing to the change in breeze.  The soft emerald peaks of the downs\ncontinue endlessly to the edge of the horizon.  The long grass waves and\ndances, revealing the invisible wind.  The dusty path you stand on snakes\nthrough the downs like a vein, leading far off into the distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26105,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26111,
+    "description": "Green rolling fields continue in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26115,
+    "description": "Green rolling fields continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26113,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26113,
+  "name": "A Winding Trail Through the Downs",
+  "description": "An expanse of grassy, rolling hills completely surrounds this small dirt\npath.  Wisps of fog hide in the low spots between the hills, writhing and\nflowing to the change in breeze.  The soft emerald peaks of the downs\ncontinue endlessly to the edge of the horizon.  The long grass waves and\ndances, revealing the invisible wind.  The dusty path you stand on snakes\nthrough the downs like a vein, leading far off into the distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26112,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26114,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "Green rolling fields continue in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The ground seems disapear a little ways in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26114,
+  "name": "Nearing a Stone Bridge",
+  "description": "The lush, green hills plunge steeply down to the rushing waters of the\nSywilm.  The grass covered ground rises up once more on the other side of\nthe river after plummeting at least one hundred feet down to the frothing\nwaters.  A massive bridge of stone traverses the river allowing passage\nacross the gap.  The rolling hills of the downs continue off to the east,\nand you notice a dense forest looming on the other side of the river.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26113,
+    "description": "The dirt path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26115,
+    "description": "Green rolling fields continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26117,
+    "description": "A massive stone bridge crosses the ravine up ahead.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "Green rolling fields continue in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks make up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26115,
+  "name": "Upon the Grassy Hills of the Downs",
+  "description": "The emerald expanse of grassy, rolling hills surround you.  The long green\ngrass waves and dances, moved by the invisible wind.  Wisps of fog lie in\nthe low spots, writhing and flowing with the slightest change in the breeze.\nThe twin peaks of Mount Cim rise up in the north, and a vast forest can be\nseen off to the southwest.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26112,
+    "description": "A dirt path can be seen up ahead.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26116,
+    "description": "Green rolling hills continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26114,
+    "description": "Green rolling hills continue in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "Green rolling hills continue in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A thick blanket of lush green grass covers the ground.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26116,
+  "name": "Upon the Grassy Hills of the Downs",
+  "description": "The emerald expanse of grassy, rolling hills surround you.  The long green\ngrass waves and dances, moved by the invisible wind.  Wisps of fog lie in\nthe low spots, writhing and flowing with the slightest change in the breeze.\nThe twin peaks of Mount Cim rise up in the north, and a vast forest can be\nseen off to the southwest.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26111,
+    "description": "Green rolling hills continue in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26115,
+    "description": "Green rolling hills continue in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "Green rolling hills continue in this direction.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "Green rolling hills continue in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A thick blanket of lush green grass covers the ground.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26117,
+  "name": "A Stone Bridge Crossing",
+  "description": "This bridge is composed of thousands of fieldstones fastened together by\na dark grey mortar.  A breathtaking view of the great Sywilm can be seen\nfrom either side of the bridge.  To the north the great peaks of Mount Cim\npierce the sky.  Off to the south the river snakes its way down into the\nlowland marshes.  Trails begin on either side of the bridge where it meets\nthe edges of the ravine.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26177,
+    "description": "A stone railing runs along the edge of the bridge, providing a small \nammount of safety.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26114,
+    "description": "The path leads off into the downs.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26188,
+    "description": "A stone railing runs along the edge of the bridge, providing a small \nammount of safety.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26118,
+    "description": "The path leads out into the dense woods.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "DOWN D",
+    "description": "The bridge beneath you is composed of an uncalculable ammount of \nfieldstones.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26118,
+  "name": "Nearing a Stone Bridge",
+  "description": "The lush, green hills plunge steeply down to the rushing waters of the\nSywilm.  The grass covered ground rises up once more on the other side of\nthe river after plummeting at least one hundred feet down to the frothing\nwaters.  A massive bridge of stone traverses the river allowing passage\nacross the gap.  The dense forest continues to the west, and you can see the\nrolling hills of the downs beginning on the other side of the river.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26117,
+    "description": "A massive stone bridge crosses the ravine up ahead.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26119,
+    "description": "The dirt path leads up to the edge of the woodlands.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The bordering woods end at the steep decent down to the river.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The bordering woods end at the steep decent down to the river.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks make up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26119,
+  "name": "On the Edge of the Woodlands",
+  "description": "Tall oaks and maple stand as silent sentinels watching over the growth of\nthe underwood.  The perpetual rustle of leaves and the smells of damp soil\nwaft through the air.  Massive brown trunks knotted and weathered stand side\nby side off to the west.  The green grass begins to taper as the tree tops\nsteal the light.  The majestic peaks of Mount Cim loom far to the north.  A\nlarge stone bridge leading up to the edge of the downs can be seen to the\neast.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26118,
+    "description": "A small path leads off in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26120,
+    "description": "A small path leads off in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The majestic peaks of Mount Cim loom in the distance.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "A thick line of trees continues to border the grass in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks make up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26120,
+  "name": "A Stoney Clearing Within the Woodlands",
+  "description": "The trees part overhead giving way to the open air above.  Huge smooth\nstones are strewn randomly throughout the clearing.  A mass of green leafy\nvines creep along the ground, wrapping themselves about the bases of the\nstones as if to hold them in place.  All around the clearing tall trees\nstand, solemnly keeping watch over the stoney clearing.  The smell of\nstanding water wafts in from the south, in the direction of the lowlands.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26119,
+    "description": "A small path leads off in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26121,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26123,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26122,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "DOWN D",
+    "description": "Green leafy vines creep among the large stones beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26121,
+  "name": "A Stoney Clearing Within the Woodlands",
+  "description": "The trees part overhead giving way to the open air above.  Huge smooth\nstones are strewn randomly throughout the clearing.  A mass of green leafy\nvines creep along the ground, wrapping themselves about the bases of the\nstones as if to hold them in place.  All around the clearing tall trees\nstand, solemnly keeping watch over the stoney clearing.  The smell of\nstanding water wafts in from the south, in the direction of the lowlands.\n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 26124,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26120,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The forest thickens in this direction.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The forest thickens in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Green leafy vines creep among the large stones beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26122,
+  "name": "A Stoney Clearing Within the Woodlands",
+  "description": "The trees part overhead giving way to the open air above.  Huge smooth\nstones are strewn randomly throughout the clearing.  A mass of green leafy\nvines creep along the ground, wrapping themselves about the bases of the\nstones as if to hold them in place.  All around the clearing tall trees\nstand, solemnly keeping watch over the stoney clearing.  The smell of\nstanding water wafts in from the south, in the direction of the lowlands.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26120,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26125,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The forest thickens in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The forest thickens in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Green leafy vines creep among the large stones beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26123,
+  "name": "A Stoney Clearing Within the Woodlands",
+  "description": "The trees part overhead giving way to the open air above.  Huge smooth\nstones are strewn randomly throughout the clearing.  A mass of green leafy\nvines creep along the ground, wrapping themselves about the bases of the\nstones as if to hold them in place.  All around the clearing tall trees\nstand, solemnly keeping watch over the stoney clearing.  The smell of\nstanding water wafts in from the south, in the direction of the lowlands.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26120,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26124,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26125,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The forest thickens in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Green leafy vines creep among the large stones beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26124,
+  "name": "A Stoney Clearing Within the Woodlands",
+  "description": "The trees part overhead giving way to the open air above.  Huge smooth\nstones are strewn randomly throughout the clearing.  A mass of green leafy\nvines creep along the ground, wrapping themselves about the bases of the\nstones as if to hold them in place.  All around the clearing tall trees\nstand, solemnly keeping watch over the stoney clearing.  The smell of\nstanding water wafts in from the south, in the direction of the lowlands.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26121,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26126,
+    "description": "A small path leads off in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26123,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The forest thickens in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Green leafy vines creep among the large stones beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26125,
+  "name": "A Stoney Clearing Within the Woodlands",
+  "description": "The trees part overhead giving way to the open air above.  Huge smooth\nstones are strewn randomly throughout the clearing.  A mass of green leafy\nvines creep along the ground, wrapping themselves about the bases of the\nstones as if to hold them in place.  All around the clearing tall trees\nstand, solemnly keeping watch over the stoney clearing.  The smell of\nstanding water wafts in from the south, in the direction of the lowlands.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26122,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26123,
+    "description": "The stoney clearing continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26129,
+    "description": "A small path leads off in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The forest thickens in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Green leafy vines creep among the large stones beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26126,
+  "name": "A Muddy Path Through the Waterlogged Timber",
+  "description": "Thick, black muck covers the watery ground.  Tall grey trees rise high\nabove you, firmly planted within the mire.  Small tufts of grass sit loosly\non the edge of the muddy path.  Waterlogged timber lies half sunken in the\nmuck, slowly being decomposed by moss and small delicate plants.  Small\nholes have been made in the sides' of trees as a home for the many birds\nthroughout the woodlands.  Off to the north a small clearing can be seen,\nand to the south the ground becomes even soggier.\n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 26127,
+    "description": "The muddy path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26124,
+    "description": "The muddy path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The waterlogged timber continues in this direction.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The waterlogged timber continues in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Thick, black mud makes up this soggy path.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26127,
+  "name": "A Muddy Path Through the Waterlogged Timber",
+  "description": "Thick, black muck covers the watery ground.  Tall grey trees rise high\nabove you, firmly planted within the mire.  Small tufts of grass sit loosly\non the edge of the muddy path.  Waterlogged timber lies half sunken in the\nmuck, slowly being decomposed by moss and small delicate plants.  Small\nholes have been made in the sides' of trees as a home for the many birds\nthroughout the woodlands.  Off to the north a small clearing can be seen,\nand to the south the ground becomes even soggier.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26126,
+    "description": "The muddy path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26128,
+    "description": "The muddy path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The waterlogged timber continues in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The waterlogged timber continues in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Thick, black mud makes up this soggy path.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26128,
+  "name": "A Muddy Path Through the Waterlogged Timber",
+  "description": "Thick, black muck covers the watery ground.  Tall grey trees rise high\nabove you, firmly planted within the mire.  Small tufts of grass sit loosly\non the edge of the muddy path.  Waterlogged timber lies half sunken in the\nmuck, slowly being decomposed by moss and small delicate plants.  Small\nholes have been made in the sides' of trees as a home for the many birds\nthroughout the woodlands.  Off to the north a small clearing can be seen,\nand to the south a putrid waterway can be seen.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 8900,
+    "description": "You can see a crumbling stone facade to the north.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26127,
+    "description": "The muddy path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The waterlogged timber continues in this direction.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The waterlogged timber continues in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Thick, black mud makes up this soggy path.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26129,
+  "name": "A Mossy Trail Through the Thick Underwood",
+  "description": "A host of green-gray moss grows upon the trunks and bases of the trees.\nTall oak and maple rise high above you forming a sort of primal cathedral.\nThe perpetual rustle of leaves, and the smells of damp soil waft through the\nair.  The massive brown trunks, knotted and weathered stand thick, leading\ndown to the deep burrowing roots.  The path itself is composed of an inch of\nfallen leaves, and large masses of moss lining the edges.  Occasionally\nsmall shafts of sunlight fight their way through the thick canopy overhead,\nto dance across the forest floor.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26130,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26125,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A inch of fallen leaves blankets the forest floor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26130,
+  "name": "A Mossy Trail through the Thick Underwood",
+  "description": "A host of green-gray moss grows upon the trunks and bases of the trees.\nTall oak and maple rise high above you forming a sort of primal cathedral.\nThe perpetual rustle of leaves, and the smells of damp soil waft through the\nair.  The massive brown trunks, knotted and weathered stand thick, leading\ndown to the deep burrowing roots.  The path itself is composed of an inch of\nfallen leaves, and large masses of moss lining the edges.  Occasionally\nsmall shafts of sunlight fight their way through the thick canopy overhead,\nto dance across the forest floor.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 18200,
+    "key": 0
+   },
+   "south": {
+    "to": 26129,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26131,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A inch of fallen leaves blankets the forest floor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26131,
+  "name": "A Mossy Trail Through the Thick Underwood",
+  "description": "A host of green-gray moss grows upon the trunks and bases of the trees.\nTall oak and maple rise high above you forming a sort of primal cathedral.\nThe perpetual rustle of leaves, and the smells of damp soil waft through the\nair.  The massive brown trunks, knotted and weathered stand thick, leading\ndown to the deep burrowing roots.  The path itself is composed of an inch of\nfallen leaves, and large masses of moss lining the edges.  Occasionally\nsmall shafts of sunlight fight their way through the thick canopy overhead,\nto dance across the forest floor.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26130,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26132,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A inch of fallen leaves blankets the forest floor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26132,
+  "name": "A Mossy Trail Through the Thick Underwood",
+  "description": "A host of green-gray moss grows upon the trunks and bases of the trees.\nTall oak and maple rise high above you forming a sort of primal cathedral.\nThe perpetual rustle of leaves, and the smells of damp soil waft through the\nair.  The massive brown trunks, knotted and weathered stand thick, leading\ndown to the deep burrowing roots.  The path itself is composed of an inch of\nfallen leaves, and large masses of moss lining the edges.  Occasionally\nsmall shafts of sunlight fight their way through the thick canopy overhead,\nto dance across the forest floor.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26131,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26133,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A inch of fallen leaves blankets the forest floor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26133,
+  "name": "A Mossy Trail Through the Thick Underwood",
+  "description": "A host of green-gray moss grows upon the trunks and bases of the trees.\nTall oak and maple rise high above you forming a sort of primal cathedral.\nThe perpetual rustle of leaves, and the smells of damp soil waft through the\nair.  The massive brown trunks, knotted and weathered stand thick, leading\ndown to the deep burrowing roots.  The path itself is composed of an inch of\nfallen leaves, and large masses of moss lining the edges.  Occasionally\nsmall shafts of sunlight fight their way through the thick canopy overhead,\nto dance across the forest floor.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26132,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26136,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26134,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A inch of fallen leaves blankets the forest floor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26134,
+  "name": "A Mossy Trail Through the Thick Underwood",
+  "description": "A host of green-gray moss grows upon the trunks and bases of the trees.\nTall oak and maple rise high above you forming a sort of primal cathedral.\nThe perpetual rustle of leaves, and the smells of damp soil waft through the\nair.  The massive brown trunks, knotted and weathered stand thick, leading\ndown to the deep burrowing roots.  The path itself is composed of an inch of\nfallen leaves, and large masses of moss lining the edges.  Occasionally\nsmall shafts of sunlight fight their way through the thick canopy overhead,\nto dance across the forest floor.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26135,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26133,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A inch of fallen leaves blankets the forest floor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26135,
+  "name": "On the Fringe of a Shadowy Grove",
+  "description": "The wood seems to have grown a bit darker here.  A thin mist which seems\nto come from the north, creeps along the forest floor.  A host of green-gray\nmoss grows upon the trunks and bases of the trees.  Tall oak and maple rise\nhigh above you forming a sort of primal cathedral.  The perpetual rustle of\nleaves, and the smells of damp soil waft through the air.  The massive brown\ntrunks, knotted and weathered stand thick, leading down to the deep\nburrowing roots.  The ground beneath you is composed of an inch of fallen\nleaves.  To the north a strange shadowy grove opens up.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1300,
+    "description": "A shadowy grove looms up ahead.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26134,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A inch of fallen leaves blankets the forest floor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26136,
+  "name": "A Mossy Trail Through the Thick Underwood",
+  "description": "A host of green-gray moss grows upon the trunks and bases of the trees.\nTall oak and maple rise high above you forming a sort of primal cathedral.\nThe perpetual rustle of leaves, and the smells of damp soil waft through the\nair.  The massive brown trunks, knotted and weathered stand thick, leading\ndown to the deep burrowing roots.  The path itself is composed of an inch of\nfallen leaves, and large masses of moss lining the edges.  Occasionally\nsmall shafts of sunlight fight their way through the thick canopy overhead,\nto dance across the forest floor.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26133,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26137,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A inch of fallen leaves blankets the forest floor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26137,
+  "name": "On the Edge of the Woodlands",
+  "description": "Tall oaks and maple stand as silent sentinels watching over the growth of\nthe underwood.  The perpetual rustle of leaves and the smells of damp soil\nwaft through the air.  Massive brown trunks knotted and weathered stand side\nby side off to the west.  The green grass begins to taper as the tree tops\nsteal the light.  The majestic peaks of Mount Cim loom far to the north.  A\ndeep gusty vale can be seen off to the west.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26136,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26138,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The forest grows thicker in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of small rocks and brown dirt cover the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26138,
+  "name": "A Grassy Path Through a Deep Vale",
+  "description": "This small path of trampled grass winds on through the gusty vale.  Lush\ngreen grass tumbles down the slopes of the vale edge.  Weeping willows hang\ntheir heads and sway gently in the breeze.  Tiny natural springs bubble up\nfrom the ground, babbling softly as they run down through the rich grass\ntowards the lowlands to the south.  The majestic peaks of Mount Cim rise up\non the northern horizon, and a thick wood looms off to the east.  To the\neast the path leads up to the edge of the woodlands.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26139,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26137,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26140,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26141,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "DOWN D",
+    "description": "The grass beneath you seems trampled by frequent use.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26139,
+  "name": "Within a Deep Vale",
+  "description": "Lush green grass tumbles down the slopes of the vale edge.  Weeping\nwillows hang their heads and sway gently in the breeze.  Tiny natural\nsprings bubble up from the ground, babbling softly as they run down through\nthe rich grass towards the lowlands to the south.  The majestic peaks of\nMount Cim rise up on the northern horizon, and a thick wood looms off to the\neast.\n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 26138,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26142,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Lush, green grass covers the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26140,
+  "name": "Within a Deep Vale",
+  "description": "Lush green grass tumbles down the slopes of the vale edge.  Weeping\nwillows hang their heads and sway gently in the breeze.  Tiny natural\nsprings bubble up from the ground, babbling softly as they run down through\nthe rich grass towards the lowlands to the south.  The majestic peaks of\nMount Cim rise up on the northern horizon, and a thick wood looms off to the\neast.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26138,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26143,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Lush, green grass covers the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26141,
+  "name": "A Grassy Path Through a Deep Vale",
+  "description": "This small path of trampled grass winds on through the gusty vale.  Lush\ngreen grass tumbles down the slopes of the vale edge.  Weeping willows hang\ntheir heads and sway gently in the breeze.  Tiny natural springs bubble up\nfrom the ground, babbling softly as they run down through the rich grass\ntowards the lowlands to the south.  The majestic peaks of Mount Cim rise up\non the northern horizon, and a thick wood looms off to the east.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26142,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26138,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26143,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26144,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "DOWN D",
+    "description": "The grass beneath you seems trampled by frequent use.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26142,
+  "name": "Within a Deep Vale",
+  "description": "Lush green grass tumbles down the slopes of the vale edge.  Weeping\nwillows hang their heads and sway gently in the breeze.  Tiny natural\nsprings bubble up from the ground, babbling softly as they run down through\nthe rich grass towards the lowlands to the south.  The majestic peaks of\nMount Cim rise up on the northern horizon, and a thick wood looms off to \nthe east.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26139,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26141,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26145,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Lush, green grass covers the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26143,
+  "name": "Within a Deep Vale",
+  "description": "Lush green grass tumbles down the slopes of the vale edge.  Weeping\nwillows hang their heads and sway gently in the breeze.  Tiny natural\nsprings bubble up from the ground, babbling softly as they run down through\nthe rich grass towards the lowlands to the south.  The majestic peaks of\nMount Cim rise up on the northern horizon, and a thick wood looms off to the\neast.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26141,
+    "key": 0
+   },
+   "east": {
+    "to": 26140,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26146,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Lush, green grass covers the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26144,
+  "name": "A Grassy Path Through a Deep Vale",
+  "description": "This small path of trampled grass winds on through the gusty vale.  Lush\ngreen grass tumbles down the slopes of the vale edge.  Weeping willows hang\ntheir heads and sway gently in the breeze.  Tiny natural springs bubble up\nfrom the ground, babbling softly as they run down through the rich grass\ntowards the lowlands to the south.  The majestic peaks of Mount Cim rise up\non the northern horizon, and a thick wood looms off to the east.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26145,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26141,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26146,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26147,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "DOWN D",
+    "description": "The grass beneath you seems trampled by frequent use.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26145,
+  "name": "A Grassy Path Through a Deep Vale",
+  "description": "Lush green grass tumbles down the slopes of the vale edge.  Weeping\nwillows hang their heads and sway gently in the breeze.  Tiny natural\nsprings bubble up from the ground, babbling softly as they run down through\nthe rich grass towards the lowlands to the south.  The majestic peaks of\nMount Cim rise up on the northern horizon, and a thick wood looms off to the\neast.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26142,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26144,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26149,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The grass beneath you seems trampled by frequent use.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26146,
+  "name": "Within a Deep Vale",
+  "description": "Lush green grass tumbles down the slopes of the vale edge.  Weeping\nwillows hang their heads and sway gently in the breeze.  Tiny natural\nsprings bubble up from the ground, babbling softly as they run down through\nthe rich grass towards the lowlands to the south.  The majestic peaks of\nMount Cim rise up on the northern horizon, and a thick wood looms off to the\neast.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26144,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26143,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26148,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Lush, green grass covers the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26147,
+  "name": "Within a Deep Vale",
+  "description": "Lush green grass tumbles down the slopes of the vale edge.  Weeping\nwillows hang their heads and sway gently in the breeze.  Tiny natural\nsprings bubble up from the ground, babbling softly as they run down through\nthe rich grass towards the lowlands to the south.  The majestic peaks of\nMount Cim rise up on the northern horizon, and a thick wood looms off to \nthe east.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26149,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26144,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26148,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Lush, green grass covers the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26148,
+  "name": "Within a Deep Vale",
+  "description": "Lush green grass tumbles down the slopes of the vale edge.  Weeping\nwillows hang their heads and sway gently in the breeze.  Tiny natural\nsprings bubble up from the ground, babbling softly as they run down through\nthe rich grass towards the lowlands to the south.  The majestic peaks of\nMount Cim rise up on the northern horizon, and a thick wood looms off to the\neast.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26147,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26146,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Lush, green grass covers the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26149,
+  "name": "A Grassy Path Through a Deep Vale",
+  "description": "This small path of trampled grass winds on through the gusty vale.  Lush\ngreen grass tumbles down the slopes of the vale edge.  Weeping willows hang\ntheir heads and sway gently in the breeze.  Tiny natural springs bubble up\nfrom the ground, babbling softly as they run down through the rich grass\ntowards the lowlands to the south.  The majestic peaks of Mount Cim rise up\non the northern horizon, and a thick wood looms off to the east.  To the\nnorth the path leads uphill towards a rough path.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26150,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26145,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26147,
+    "description": "The vale continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "The grassy ground slopes up towards a treeline in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The grass beneath you seems trampled by frequent use.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26150,
+  "name": "A Rough Path Sloping Towards a Vale",
+  "description": "Small bushes and tall grass line the edges of this rough path.  Large\nrocks jut out from beneath the rich brown dirt.  Off to the south the land\ndrops down into a rich green vale.  Massive cypress and willow trees rise up\njust a ways off the trail, swaying gently in the breeze.  The path leads off\nnorth towards a meadow, and winds south towards a large vale.\n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 26149,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26151,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "Small bushes and tall grass line the edge of the path here.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "Small bushes and tall grass line the edge of the path here.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Jagged rocks dominate the dirt path beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26151,
+  "name": "A Rough Path Sloping Towards a Vale",
+  "description": "Small bushes and tall grass line the edges of this rough path.  Large\nrocks jut out from beneath the rich brown dirt.  Off to the south the land\ndrops down into a rich green vale.  Massive cypress and willow trees rise up\njust a ways off the trail, swaying gently in the breeze.  The path leads off\nnorth towards a meadow, and winds south towards a large vale.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26152,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26150,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "Small bushes and tall grass line the edge of the path here.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "Small bushes and tall grass line the edge of the path here.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Jagged rocks dominate the dirt path beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26152,
+  "name": "On the Fringe of a Quiet Meadow",
+  "description": "This narrow dirt path leads up to the edge of a large meadow.\nWildflowers and other scrubby brush grows along the edge of the trail.\nBirch and Ash trees form primal groves along the edges of the path.  Off to\nthe north the sound of chirping birds and the noise of wind through the\ngrass grows louder.  South of here the path leads down towards the cusp of a\ndeep vale.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26153,
+    "description": "A grassy meadow begins up ahead.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26151,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "Small bushes and tall grass line the edge of the path here.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "Small bushes and tall grass line the edge of the path here.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Jagged rocks dominate the dirt path beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26153,
+  "name": "Upon a Windswept Meadow",
+  "description": "Thousands of wildflowers of every color, nod their heads in the breeze.\nLong tufts of green grass stand stifly above the flowers.  An occasional\ntree trunk, bleached by the sun, lies on the ground half covered with\nvegitation.  The musical sweetness of birds, and the wind dancing through\nthe meadow, fills the air.  Off to the north the twin peaks of Mount Cim\nreach towards the heavens.  To the south a thick treeline looms on the\nhorizon.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26155,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26154,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26152,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "Scrubby brush and small trees line the edge of the meadow.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Tall grasses and wildflowers blanket the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26154,
+  "name": "Upon a Windswept Meadow",
+  "description": "Thousands of wildflowers of every color, nod their heads in the breeze.\nLong tufts of green grassh stand stifly above the flowers.  An occasional\ntree trunk, bleached by the sun, lies on the ground half covered with\nvegitation.  The musical sweetness of birds, and the wind dancing through\nthe meadow, fills the air.  Off to the north the twin peaks of Mount Cim\nreach towards the heavens.  To the south a thick treeline looms on the\nhorizon.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26156,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26158,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26153,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "Scrubby brush and small trees line the edge of the meadow.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Tall grasses and wildflowers blanket the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26155,
+  "name": "Upon a Windswept Meadow",
+  "description": "Thousands of wildflowers of every color, nod their heads in the breeze.\nLong tufts of green grassh stand stifly above the flowers.  An occasional\ntree trunk, bleached by the sun, lies on the ground half covered with\nvegitation.  The musical sweetness of birds, and the wind dancing through\nthe meadow, fills the air.  Off to the north the twin peaks of Mount Cim\nreach towards the heavens.  To the south a thick treeline looms on the\nhorizon.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26156,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26153,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The peaks of Mount Cim loom up over the edge of the meadow.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "Scrubby brush and small trees line the edge of the meadow.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Tall grasses and wildflowers blanket the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26156,
+  "name": "Upon a Windswept Meadow",
+  "description": "Thousands of wildflowers of every color, nod their heads in the breeze.\nLong tufts of green grassh stand stifly above the flowers.  An occasional\ntree trunk, bleached by the sun, lies on the ground half covered with\nvegitation.  The musical sweetness of birds, and the wind dancing through\nthe meadow, fills the air.  Off to the north the twin peaks of Mount Cim\nreach towards the heavens.  To the south a thick treeline looms on the\nhorizon.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26157,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26154,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26155,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The peaks of Mount Cim loom up over the edge of the meadow.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Tall grasses and wildflowers blanket the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26157,
+  "name": "Upon a Windswept Meadow",
+  "description": "Thousands of wildflowers of every color, nod their heads in the breeze.\nLong tufts of green grassh stand stifly above the flowers.  An occasional\ntree trunk, bleached by the sun, lies on the ground half covered with\nvegitation.  The musical sweetness of birds, and the wind dancing through\nthe meadow, fills the air.  Off to the north the twin peaks of Mount Cim\nreach towards the heavens.  To the south a thick treeline looms on the\nhorizon.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26159,
+    "description": "A small path leads off in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26158,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26156,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The peaks of Mount Cim loom up over the edge of the meadow.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Tall grasses and wildflowers blanket the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26158,
+  "name": "Upon a Windswept Meadow",
+  "description": "Thousands of wildflowers of every color, nod their heads in the breeze.\nLong tufts of green grassh stand stifly above the flowers.  An occasional\ntree trunk, bleached by the sun, lies on the ground half covered with\nvegitation.  The musical sweetness of birds, and the wind dancing through\nthe meadow, fills the air.  Off to the north the twin peaks of Mount Cim\nreach towards the heavens.  To the south a thick treeline looms on the\nhorizon.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26157,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26154,
+    "description": "The meadow continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "Scrubby brush and small trees line the edge of the meadow.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "Scrubby brush and small trees line the edge of the meadow.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Tall grasses and wildflowers blanket the ground beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26159,
+  "name": "On the Fringe of a Quiet Meadow",
+  "description": "This narrow dirt path leads up to the edge of a large meadow.\nWildflowers and other scrubby brush grows thicker farther down to the south.\nBirch and Ash trees form primal groves along the edge of the trail.  To the\nnorth the bare expanse of the highlands leads up towards the mountains.  The\nsound of chirping birds, and the sound of wind through the grass grows\nlouder off to the west.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26160,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26157,
+    "description": "A quiet meadow expands in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "Scrubby brush and wildflowers grow along the edge of the trail here.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "A quiet meadow expands in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks dominate the trail here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26160,
+  "name": "A Steep Trail Winding Down Towards a Meadow",
+  "description": "This narrow dirt path leads down through the highlands towards a large\nmeadow.  Wildflowers and other scrubby brush grows thicker farther down to\nthe south.  Birch and Ash trees form primal groves along the edge of the\ntrail.  To the north the bare expanse of the highlands leads up towards the\nOff to the south the woodlands loom darkly.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 26161,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26159,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The twin peaks loom up over the edge of the trail.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "A large meadow can be seen in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks dominate the trail here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26161,
+  "name": "A Rocky Trail Through the Highlands",
+  "description": "An army of jagged rocks occupies the nearly invisible trail.  Gray-blue\nlichens cover the worn places of the lifeless stones.  The twin peaks of\nMount Cim stand majestically on the northern horizon.  Occasional spruce and\nash trees sprout up defiantly through the rocky soil.  Far off to the south\nyou can see the rolling green hills of the downs, where the breeze drops in\nto linger and dance in the grass.  The Sywilm can be seen weaving between\nthe dark woods and the downs like a shimmering thread of silver.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 26162,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26160,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The foothills lead downward in this direction.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The twin peaks loom up in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks make up this difficult trail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26162,
+  "name": "A Rocky Trail Through the Highlands",
+  "description": "An army of jagged rocks occupies the nearly invisible trail.  Gray-blue\nlichens cover the worn places of the lifeless stones.  The twin peaks of\nMount Cim stand majestically on the northern horizon.  Occasional spruce and\nash trees sprout up defiantly through the rocky soil.  Far off to the south\nyou can see the rolling green hills of the downs, where the breeze drops in\nto linger and dance in the grass.  The Sywilm can be seen weaving between\nthe dark woods and the downs like a shimmering thread of silver.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 26163,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26161,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The highlands continue on in this direction.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "The foothills leaD downward in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks make up this difficult trail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26163,
+  "name": "A Rocky Trail Through the Highlands",
+  "description": "An army of jagged rocks occupies the nearly invisible trail.  Gray-blue\nlichens cover the worn places of the lifeless stones.  The twin peaks of\nMount Cim stand majestically on the northern horizon.  Occasional spruce and\nash trees sprout up defiantly through the rocky soil.  Far off to the south\nyou can see the rolling green hills of the downs, where the breeze drops in\nto linger and dance in the grass.  The Sywilm can be seen weaving between\nthe dark woods and the downs like a shimmering thread of silver.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 26164,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26162,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The twin peaks loom up in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The highlands continue on in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks make up this difficult trail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26164,
+  "name": "A Rocky Trail Through the Highlands",
+  "description": "An army of jagged rocks occupies the nearly invisible trail.  Gray-blue\nlichens cover the worn places of the lifeless stones.  The twin peaks of\nMount Cim stand majestically on the northern horizon.  Occasional spruce and\nash trees sprout up defiantly through the rocky soil.  Far off to the south\nyou can see the rolling green hills of the downs, where the breeze drops in\nto linger and dance in the grass.  The Sywilm can be seen weaving between\nthe dark woods and the downs like a shimmering thread of silver.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 26165,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26163,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The highlands continue on in this direction.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "The foothills leaD downward in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks make up this difficult trail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26165,
+  "name": "On the Stoney Banks of the Sywilm",
+  "description": "Here, the crystal waters of the Sywilm pass patiently through the\nenduring rocks of the highlands.  Gray-blue lichens cover the worn places of\nthe lifeless stones.  The twin peaks of Mount Cim stand majestically on the\nnorthern horizon.  Occasional spruce and ash trees can be seen sprouting up\ndefiantly along the river banks.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 26166,
+    "description": "A cluster of stones leads across the river in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26164,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The twin peaks loom up in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The highlands continue on in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks make up this difficult trail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26166,
+  "name": "Atop the Falls of the Sywilm",
+  "description": "The crystal clear waters of the Sywilm slide silently between the large\nstones beneath you.  Small fish can be seen hovering beneath the surface of\nthe water, above the stoney bed of the river.  As the water reaches the edge\ncliff it breaks free of the clutches of the ground, and soars through the\nair before plunging into the ground below.  A fine watery mist floats up\nover the edge of the falls, refracting the light and creating a beautiful\nspectrum.  To the north the waters of the Sywilm flow out from beneath a\nsheer rock face.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 26167,
+    "description": "A cluster of stones leads across the river in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26165,
+    "description": "A cluster of stones leads across the river in this direction.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 26199,
+    "description": "The rushing waters of the Sywilm careen off the edge of the cliff here.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The waters of the Sywilm can be seen snaking of to the south.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The waters of the Sywilm emerge in this direction, from beneath a rock \nface.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26167,
+  "name": "On the Stoney Banks of the Sywilm",
+  "description": "Here, the crystal waters of the Sywilm pass patiently through the\nenduring rocks of the highlands.  Gray-blue lichens cover the worn places of\nthe lifeless stones.  The twin peaks of Mount Cim stand majestically on the\nnorthern horizon.  Occasional spruce and ash sprout up defiantly along the\nbanks of the river.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 26168,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26166,
+    "description": "A cluster of stones leads across the river in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The twin peaks loom up in this direction.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "The foothills leaD downward in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks make up this difficult trail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26168,
+  "name": "A Rocky Trail Through the Highlands",
+  "description": "An army of jagged rocks occupies the nearly invisible trail.  Gray-blue\nlichens cover the worn places of the lifeless stones.  The twin peaks of\nMount Cim stand majestically on the northern horizon.  Occasional spruce and\nash trees sprout up defiantly through the rocky soil.  Far off to the south\nyou can see the rolling green hills of the downs, where the breeze drops in\nto linger and dance in the grass.  The Sywilm can be seen weaving between\nthe dark woods and the downs like a shimmering thread of silver.\n",
+  "sector_type": 5,
+  "exits": {
+   "south": {
+    "to": 26169,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26167,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The twin peaks loom up in this direction.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The highlands continue on in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks make up this difficult trail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26169,
+  "name": "A Rocky Trail Through the Highlands",
+  "description": "An army of jagged rocks occupies the nearly invisible trail.  Gray-blue\nlichens cover the worn places of the lifeless stones.  The twin peaks of\nMount Cim stand majestically on the northern horizon.  Occasional spruce and\nash trees sprout up defiantly through the rocky soil.  Far off to the south\nyou can see the rolling green hills of the downs, where the breeze drops in\nto linger and dance in the grass.  The Sywilm can be seen weaving between\nthe dark woods and the downs like a shimmering thread of silver.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 26168,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26170,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The highlands continue on in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The highlands continue on in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks make up this difficult trail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26170,
+  "name": "A Rocky Trail Through the Highlands",
+  "description": "An army of jagged rocks occupies the nearly invisible trail.  Gray-blue\nlichens cover the worn places of the lifeless stones.  The twin peaks of\nMount Cim stand majestically on the northern horizon.  Occasional spruce and\nash trees sprout up defiantly through the rocky soil.  Far off to the south\nyou can see the rolling green hills of the downs, where the breeze drops in\nto linger and dance in the grass.  The Sywilm can be seen weaving between\nthe dark woods and the downs like a shimmering thread of silver.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 26169,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26171,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The foothills leaD downward in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The highlands continue on in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Large, jagged rocks make up this difficult trail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26171,
+  "name": "A Narrow Trail Through the Foothills",
+  "description": "This narrow dirt path leads up through the foothills towards the\nmountains.  Tall evergreens are positioned sparsely through the hills.\nGray-blonde grasses which have made their way through the harsh rocky\nground, blow gently in the wind.  A wide variety of lichens cling to the\nabundant stones which had been thrown down from the mountain tops long ago.\nThe landscape slopes upward to the north, towards the twin peaks.  A small\ntrail leads up to the edge of a cliff to the south, and to the west the\nstoney expanse of the highlands begins.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26173,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26172,
+    "description": "The path leads up to a cliff.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26170,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The twin peaks loom in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26172,
+  "name": "A Rock Shelf Overlooking the Downs",
+  "description": "The entirety of the Downs is visible from here.  The misty emerald hills\nroll like waves on the ocean far off in the distance.  The wind rushes\nthrough the craggy rocks whistling now and then.  Off to the southwest the\nSywilm snakes down towards the lowland marshes far to the south.  A thick\nwood looms off to the west of the river.  The cliff itself drops off sharply\nand drops hundreds of feet down to the foothills below.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26171,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "A spectacular view of the downs unfolds in this direction.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "A spectacular view of the downs unfolds in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "A spectacular view of the woodlands unfolds in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26173,
+  "name": "A Narrow Trail Through the Foothills",
+  "description": "This narrow dirt path leads up through the foothills towards the\nmountains.  Tall evergreens are positioned sparsley through the hills.\nGray-blonde grasses which have made their way through the harsh rocky\nground, blow gently in the wind.  A wide variety of lichens cling to the\nabundant stones which had been thrown down from the mountain tops long ago.\nThe landcape slopes upward to the north, towards the twin peaks.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26174,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26175,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26171,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The foothills continue on in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26174,
+  "name": "A Narrow Trail Through the Foothills",
+  "description": "This narrow dirt path leads up through the foothills towards the\nmountains.  Tall evergreens are positioned sparsely through the hills.\nGray-blonde grasses which have made their way through the harsh rocky\nground, blow gently in the wind.  A wide variety of lichens cling to the\nabundant stones which had been thrown down from the mountain tops long ago.\nThe landscape slopes upward to the north, towards the twin peaks.\n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 26173,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The foothills continue on in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The foothills continue on in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26175,
+  "name": "A Narrow Trail Through the Foothills",
+  "description": "This narrow dirt path leads up through the foothills towards the\nmountains.  Tall evergreens are positioned sparsley through the hills.\nGray-blonde grasses which have made their way through the harsh rocky\nground, blow gently in the wind.  A wide variety of lichens cling to the\nabundant stones which had been thrown from the mountain tops long ago.  The\nlandscape slopes upward to the north, towards the twin peaks.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26173,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26176,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The foothills continue downhill in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The foothills continue downhill in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26176,
+  "name": "On the Threshold of the Foothills of Mount Cim",
+  "description": "Occasional evergreens stand lonely at the foot of the looming mountains.\nGray-blonde grasses which have made their way through the harsh rocky\nground, blow gently in the wind.  A wide variety of lichens cling to the\nabundant stones which had been thrown from the mountain tops long ago.  The\ngreen rolling fields of the downs end here and expand eastward.  The\nlanscape slopes upward to the north, in the direction of the twin peaks.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26110,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26175,
+    "description": "The path continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "Lush green hills rise up in this direction.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The twin peaks of Mount Cim loom in the distance.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "A combination of brown dirt and small rocks makes up the ground beneath \nyou.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26177,
+  "name": "High Above the Rushing River",
+  "description": "The soft wind whistles through the air around you.  The sound of the\nrushing waters of the Sywilm echo below.  The majestic peaks of Mount Cim\npierce the sky to the north.  Off to the south the fieldstone bridge plunges\ninto either side of the ravine.\n",
+  "sector_type": 9,
+  "exits": {
+   "south": {
+    "to": 26117,
+    "description": "A fieldstone brigde looms up ahead.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 26178,
+    "description": "The rushing, frothing, waters of the Sywilm flow beneath you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "A dense wood looms in the distance.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The twin peaks of Mount Cim rise up in the distance.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "Lush, rolling fields begin in this direction.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26178,
+  "name": "Upon the Waters of the Sywilm",
+  "description": "The white, frothing waters of the this river race down from the mountains\nto the north.  The water crashes into the jagged rocks strewn throughout the\nriver, producing a crystalline noise.  Foam from the rough waters laps up\nagainst the stoney edges of the river banks.  Swirling eddies spin silently\nbehind large grey stones, which have been worn over time.  A massive bridge\nof fieldstone towers above you, granting passage across the swift waters.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 26179,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26189,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 26177,
+    "description": "A massive bridge made of fieldstone towers above you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26179,
+  "name": "A Bend in the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "south": {
+    "to": 26178,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26180,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26180,
+  "name": "Upon the Waters of the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 26179,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26181,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26181,
+  "name": "Upon the Waters of the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 26180,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26182,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26182,
+  "name": "A Bend in the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 26183,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26181,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26183,
+  "name": "A Bend in the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "south": {
+    "to": 26182,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26184,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26184,
+  "name": "Upon the Waters of the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 26183,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26185,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26185,
+  "name": "A Bend in the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 26186,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26184,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26186,
+  "name": "Upon the Waters of the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 26187,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26185,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26187,
+  "name": "At the Base of a Magnificent Waterfall",
+  "description": "A torrent of waters comes pouring down from the cliff high above you.\nThe water careens into the rocks at the base of the falls with a deafening\nroar.  A fine veil of mist floats through the air refracting the light into\na beautiful spectrum during the daylight.  Hearty green moss clings to the\ndamp faces of the rocky cliff.  High above, large eyries can be seen sitting\nupon various rock shelves.  The swirling waters beneath the falls begin to\nmore quickly as they flow silently to the south.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 26198,
+    "description": "A shear wall of falling water crashes into the rocks in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26186,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 26199,
+    "description": "The mighty waters of the Sywilm poor down from above.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26188,
+  "name": "High Above the Rushing River",
+  "description": "The soft wind whistles through the air around you.  The sound of the\nrushing waters of the Sywilm echo below.  The majestic peaks of Mount Cim\nrise above the stone bridfe and pierce the sky to the north.  Off to the\nsouth the Sywilm snakes its way down to the lowland marshes.\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 26117,
+    "description": "A fieldstone brigde looms up ahead.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 26189,
+    "description": "The rushing, frothing, waters of the Sywilm flow beneath you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "Lush, rolling fields begin in this direction.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "The rushing waters of the Sywilm snake off in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "A dense wood looms in the distance.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26189,
+  "name": "Upon the Waters of the Sywilm",
+  "description": "The white, frothing waters of the this river race down from the mountains\nto the north.  The water crashes into the jagged rocks strewn throughout the\nriver, producing a crystalline noise.  Foam from the rough waters laps up\nagainst the stoney edges of the river banks.  Swirling eddies spin silently\nbehind large grey stones, which have been worn over time.  A massive bridge\nof fieldstone towers above you, granting passage across the swift waters.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 26178,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26190,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 26188,
+    "description": "A massive bridge made of fieldstone towers above you.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "WEST W",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26190,
+  "name": "A Bend in the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 26189,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26191,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26191,
+  "name": "Upon the Waters of the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 26192,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26190,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "NORTH N",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26192,
+  "name": "A Bend in the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "south": {
+    "to": 26193,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26191,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside of the ravine.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside of the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26193,
+  "name": "A Bend in the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 26192,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26194,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26194,
+  "name": "A Bend in the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "south": {
+    "to": 26195,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26193,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26195,
+  "name": "A Bend in the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 26194,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 26196,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "SOUTH S",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26196,
+  "name": "Upon the Waters of the Sywilm",
+  "description": "Towering walls of grass rise up on either side of the angry waters.\nWhite frothing waters race down from the mountains to the north.  All about\nyou waters crash into jagged rocks, making a crystalline sound.  Foam from\nthe rough waters lap up against the stoney river banks.  Swirling eddies\nspin silently behind large grey stones, which have been worn by time.  The\ncold and clear waters continue swiftly southward on their journey to the\nlowlands.\n",
+  "sector_type": 6,
+  "exits": {
+   "south": {
+    "to": 26197,
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 26195,
+    "description": "The river continues in this direction.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The stoney banks of the river end at the grassy turf, which runs up the \nside \nof the ravine.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The churning waters of the Sywilm flow beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26197,
+  "name": "A Widening in the Sywilm",
+  "description": "The current slows down significantly here, as the land begins to become\nmore level.  The width of the river expands, and flows patiently around the\nrocks and trees on its journey towards the marshes.  The river has overun\nthe banks here and floods out into the surrounding woodlands.  Off to the\nwest the river flows lazily into a rather large waterway.  Far to the north\nthe silhouette of the mountains stand gray-blue against the sky.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 26196,
+    "description": "The waters of the Sywilm flow in from this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 9774,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "EAST E",
+    "description": "The waters flow freely through the woodlands in this direction.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "The waters flow freely through the woodlands in this direction.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "The waters of the Sywilm flow lazily beneath you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26198,
+  "name": "A Damp Cavern Behind the Falls",
+  "description": "The walls of this small cavern are composed of gray slate that glistens\ndimly.  A garbled view of the outside world can be seen through the fall\nsheet of water to the south.  The floor shimmers as the light from the\noutside is twisted and contorted as it passes through the falls.  The\nceiling drips constantly upon the smooth wet floor over the cavern, which\nappears to have been hewn long ago.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 26187,
+    "description": "A translucent sheet of waters pours down in front of the cavern here.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "The cold, damp walls of the cave lie in this direction.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "The cold, damp walls of the cave lie in this direction.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "The cold, damp walls of the cave lie in this direction.\n"
+   },
+   {
+    "keyword": "UP U",
+    "description": "Water drips from this dull gray ceiling.\n"
+   },
+   {
+    "keyword": "DOWN D",
+    "description": "Small puddles of water collect upon the cold stone floor of the cavern.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26199,
+  "name": "Mid-air Near the Falls",
+  "description": "Hundreds of gallons of crystal clear water tumble through the air.  Tiny\ndroplets of water break off and disipate into a mist which floats on the\nwind.  Down below the waters crash dramatically into the jagged rocks below,\nmaking a tremedous noise.  A ways above the water can be seen pouring off\nthe edge of the cliff and flying freely back towards the earth.\n",
+  "sector_type": 9,
+  "exits": {
+   "up": {
+    "to": 26166,
+    "description": "The waters of the Sywilm can be seen pouring off the edge of the cliff.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 26187,
+    "description": "The waters of the Sywilm crash into the rocks below.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "NORTH N",
+    "description": "A huge mass of water falls towards the ground in this direction.\n"
+   },
+   {
+    "keyword": "EAST E",
+    "description": "A sheer rock face lies on the side of the falls here.\n"
+   },
+   {
+    "keyword": "SOUTH S",
+    "description": "The waters of the Sywilm can be seen snaking of to the south.\n"
+   },
+   {
+    "keyword": "WEST W",
+    "description": "A sheer rock face lies on the side of the falls here.\n"
+   }
+  ]
+ }
+]

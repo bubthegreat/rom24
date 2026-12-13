@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Mad Man",
+ "credits": "{ 5 35} Lichen  Mad Man",
+ "file_name": "madman.are",
+ "index": 59,
+ "min_vnum": 11100,
+ "max_vnum": 11299
+}

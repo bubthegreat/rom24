@@ -1,0 +1,1227 @@
+[
+ {
+  "vnum": 29400,
+  "name": "Outside the east gate of Arkham",
+  "description": "You are on the eastern outskirts of Arkham. A rough, barely used path heads\neast from the city while the black gates of Arkham open out westwards into it.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29401,
+    "key": 0
+   },
+   "west": {
+    "to": 715,
+    "keyword": "gate",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29401,
+  "name": "On a rough and narrow path",
+  "description": "You are on what appears to be a newly made path heading east out of Arkham.\nThe dirt is barely trodden down and there doesn't appear to be much traffic\nthough here. The path continues east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29402,
+    "key": 0
+   },
+   "west": {
+    "to": 29400,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29402,
+  "name": "On a rough and narrow path",
+  "description": "The path here is narrow and only just discernable. The few people who seem to\nhave trodden it have passed through recently and there doesn't look like it\nis being prepared for any real use.\n",
+  "sector_type": 2,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29403,
+    "key": 0
+   },
+   "west": {
+    "to": 29401,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29403,
+  "name": "On a rough and narrow path",
+  "description": "The path here is a little wet and damp underfoot. A rather strong and foul\nsmell is wafting in from the east, something smelling strongly like swamp gas.\nThe path continues north and gets even less clear to the east.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29402,
+    "key": 0
+   },
+   "east": {
+    "to": 29404,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29404,
+  "name": "On a damp, poorly walked path",
+  "description": "The pathway here is almost non-existent as the damp waters from the swampy\nland east of Arkham obliterate the recent footsteps. A foul smell is wafting\nin from the east where the Arkham swamps begin.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29405,
+    "key": 0
+   },
+   "west": {
+    "to": 29403,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29405,
+  "name": "In a damp patch of ground",
+  "description": "You are in a damp marshland region just east of Arkham. At your feet the soft\nground gives way to a rising water table that has turned the fertile lands of\nArkham's east into a useless swamp.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29418,
+    "key": 0
+   },
+   "south": {
+    "to": 29406,
+    "key": 0
+   },
+   "west": {
+    "to": 29404,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29406,
+  "name": "Shallow swamp lands",
+  "description": "The swamp is only just encroaching on this part of the land. Water seeps into\nyour clothing and the foul stench of swamp gasses cling to everything. To the\neast the swamp really begins.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29405,
+    "key": 0
+   },
+   "east": {
+    "to": 29407,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29407,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29408,
+    "key": 0
+   },
+   "east": {
+    "to": 29415,
+    "key": 0
+   },
+   "south": {
+    "to": 29409,
+    "key": 0
+   },
+   "west": {
+    "to": 29406,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29408,
+  "name": "Before a large bog",
+  "description": "",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29407,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29409,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29407,
+    "key": 0
+   },
+   "east": {
+    "to": 29410,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29410,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29415,
+    "key": 0
+   },
+   "east": {
+    "to": 29413,
+    "key": 0
+   },
+   "south": {
+    "to": 29411,
+    "key": 0
+   },
+   "west": {
+    "to": 29409,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29411,
+  "name": "Edge of the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29410,
+    "key": 0
+   },
+   "east": {
+    "to": 29412,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29412,
+  "name": "Before a huge mire",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29413,
+    "key": 0
+   },
+   "west": {
+    "to": 29412,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29413,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29416,
+    "key": 0
+   },
+   "east": {
+    "to": 29414,
+    "key": 0
+   },
+   "south": {
+    "to": 29412,
+    "key": 0
+   },
+   "west": {
+    "to": 29410,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29414,
+  "name": "Before a murky pool",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29417,
+    "key": 0
+   },
+   "west": {
+    "to": 29413,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29415,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29416,
+    "key": 0
+   },
+   "south": {
+    "to": 29410,
+    "key": 0
+   },
+   "west": {
+    "to": 29407,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29416,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29421,
+    "key": 0
+   },
+   "east": {
+    "to": 29417,
+    "key": 0
+   },
+   "south": {
+    "to": 29413,
+    "key": 0
+   },
+   "west": {
+    "to": 29415,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29417,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29422,
+    "key": 0
+   },
+   "south": {
+    "to": 29414,
+    "key": 0
+   },
+   "west": {
+    "to": 29416,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29418,
+  "name": "On a water logged ground",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29419,
+    "key": 0
+   },
+   "south": {
+    "to": 29405,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29419,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29430,
+    "key": 0
+   },
+   "east": {
+    "to": 29425,
+    "key": 0
+   },
+   "west": {
+    "to": 29418,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29420,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29425,
+    "key": 0
+   },
+   "east": {
+    "to": 29421,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29421,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29426,
+    "key": 0
+   },
+   "east": {
+    "to": 29422,
+    "key": 0
+   },
+   "south": {
+    "to": 29416,
+    "key": 0
+   },
+   "west": {
+    "to": 29420,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29422,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29427,
+    "key": 0
+   },
+   "east": {
+    "to": 29423,
+    "key": 0
+   },
+   "south": {
+    "to": 29417,
+    "key": 0
+   },
+   "west": {
+    "to": 29421,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29423,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29428,
+    "key": 0
+   },
+   "east": {
+    "to": 29424,
+    "key": 0
+   },
+   "south": {
+    "to": 29435,
+    "key": 0
+   },
+   "west": {
+    "to": 29422,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29424,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29429,
+    "key": 0
+   },
+   "south": {
+    "to": 29439,
+    "key": 0
+   },
+   "west": {
+    "to": 29423,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29425,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29431,
+    "key": 0
+   },
+   "east": {
+    "to": 29426,
+    "key": 0
+   },
+   "south": {
+    "to": 29420,
+    "key": 0
+   },
+   "west": {
+    "to": 29419,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29426,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29432,
+    "key": 0
+   },
+   "east": {
+    "to": 29427,
+    "key": 0
+   },
+   "south": {
+    "to": 29421,
+    "key": 0
+   },
+   "west": {
+    "to": 29425,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29427,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29433,
+    "key": 0
+   },
+   "east": {
+    "to": 29428,
+    "key": 0
+   },
+   "south": {
+    "to": 29422,
+    "key": 0
+   },
+   "west": {
+    "to": 29426,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29428,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29429,
+    "key": 0
+   },
+   "south": {
+    "to": 29423,
+    "key": 0
+   },
+   "west": {
+    "to": 29427,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29429,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29424,
+    "key": 0
+   },
+   "west": {
+    "to": 29428,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29430,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29431,
+    "key": 0
+   },
+   "south": {
+    "to": 29419,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29431,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29432,
+    "key": 0
+   },
+   "south": {
+    "to": 29426,
+    "key": 0
+   },
+   "west": {
+    "to": 29430,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29432,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29433,
+    "key": 0
+   },
+   "south": {
+    "to": 29426,
+    "key": 0
+   },
+   "west": {
+    "to": 29431,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29433,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29434,
+    "key": 0
+   },
+   "south": {
+    "to": 29427,
+    "key": 0
+   },
+   "west": {
+    "to": 29432,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29434,
+  "name": "On a murky trail through the swamp",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29451,
+    "key": 0
+   },
+   "west": {
+    "to": 29433,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29435,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29423,
+    "key": 0
+   },
+   "east": {
+    "to": 29439,
+    "key": 0
+   },
+   "south": {
+    "to": 29436,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29436,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29435,
+    "key": 0
+   },
+   "east": {
+    "to": 29437,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29437,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29439,
+    "key": 0
+   },
+   "east": {
+    "to": 29438,
+    "key": 0
+   },
+   "west": {
+    "to": 29436,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29438,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29440,
+    "key": 0
+   },
+   "west": {
+    "to": 29437,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29439,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29424,
+    "key": 0
+   },
+   "east": {
+    "to": 29440,
+    "key": 0
+   },
+   "south": {
+    "to": 29437,
+    "key": 0
+   },
+   "west": {
+    "to": 29435,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29440,
+  "name": "In the Arkham swamps",
+  "description": "You are in a knee deep swamp filled with foul looking plants of insects. Loud\nplopping and slurping sounds come from all around you as the local wildlife\nfeed in the slop. A foul stench almost overwhelms you as swamp gas rises in\nthick wisps of smoke all around.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29441,
+    "key": 0
+   },
+   "east": {
+    "to": 29442,
+    "key": 0
+   },
+   "south": {
+    "to": 29438,
+    "key": 0
+   },
+   "west": {
+    "to": 29439,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29441,
+  "name": "Deep in the Arkham swamps",
+  "description": "The swamp here is almost impassable. Large thick plants covered in wet vines\nand sharp thorns seem to grow everywhere, and it is only due to some recent\nclearing that you can move through it. The clearance of the swamp vegetation\ndoes not seem fully coordinated and wanders around a fair bit in what appears\nto be a hasty attempt to get somewhere.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29444,
+    "key": 0
+   },
+   "south": {
+    "to": 29440,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29442,
+  "name": "Deep in the Arkham swamps",
+  "description": "The swamp here is almost impassable. Large thick plants covered in wet vines\nand sharp thorns seem to grow everywhere, and it is only due to some recent\nclearing that you can move through it. The clearance of the swamp vegetation\ndoes not seem fully coordinated and wanders around a fair bit in what appears\nto be a hasty attempt to get somewhere.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29444,
+    "key": 0
+   },
+   "east": {
+    "to": 29443,
+    "key": 0
+   },
+   "west": {
+    "to": 29440,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29443,
+  "name": "Deep in the Arkham swamps",
+  "description": "The swamp here is almost impassable. Large thick plants covered in wet vines\nand sharp thorns seem to grow everywhere, and it is only due to some recent\nclearing that you can move through it. The clearance of the swamp vegetation\ndoes not seem fully coordinated and wanders around a fair bit in what appears\nto be a hasty attempt to get somewhere.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29447,
+    "key": 0
+   },
+   "west": {
+    "to": 29442,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29444,
+  "name": "Deep in the Arkham swamps",
+  "description": "The swamp here is almost impassable. Large thick plants covered in wet vines\nand sharp thorns seem to grow everywhere, and it is only due to some recent\nclearing that you can move through it. The clearance of the swamp vegetation\ndoes not seem fully coordinated and wanders around a fair bit in what appears\nto be a hasty attempt to get somewhere.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29445,
+    "key": 0
+   },
+   "east": {
+    "to": 29447,
+    "key": 0
+   },
+   "south": {
+    "to": 29442,
+    "key": 0
+   },
+   "west": {
+    "to": 29441,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29445,
+  "name": "Deep in the Arkham swamps",
+  "description": "The swamp here is almost impassable. Large thick plants covered in wet vines\nand sharp thorns seem to grow everywhere, and it is only due to some recent\nclearing that you can move through it. The clearance of the swamp vegetation\ndoes not seem fully coordinated and wanders around a fair bit in what appears\nto be a hasty attempt to get somewhere.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29446,
+    "key": 0
+   },
+   "south": {
+    "to": 29444,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29446,
+  "name": "Deep in the Arkham swamps",
+  "description": "The swamp here is almost impassable. Large thick plants covered in wet vines\nand sharp thorns seem to grow everywhere, and it is only due to some recent\nclearing that you can move through it. The clearance of the swamp vegetation\ndoes not seem fully coordinated and wanders around a fair bit in what appears\nto be a hasty attempt to get somewhere.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29447,
+    "key": 0
+   },
+   "west": {
+    "to": 29445,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29447,
+  "name": "Deep in the Arkham swamps",
+  "description": "The swamp here is almost impassable. Large thick plants covered in wet vines\nand sharp thorns seem to grow everywhere, and it is only due to some recent\nclearing that you can move through it. The clearance of the swamp vegetation\ndoes not seem fully coordinated and wanders around a fair bit in what appears\nto be a hasty attempt to get somewhere.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29446,
+    "key": 0
+   },
+   "east": {
+    "to": 29448,
+    "key": 0
+   },
+   "south": {
+    "to": 29443,
+    "key": 0
+   },
+   "west": {
+    "to": 29444,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29448,
+  "name": "Deep in the Arkham swamps",
+  "description": "The swamp here is almost impassable. Large thick plants covered in wet vines\nand sharp thorns seem to grow everywhere, and it is only due to some recent\nclearing that you can move through it. The clearance of the swamp vegetation\ndoes not seem fully coordinated and wanders around a fair bit in what appears\nto be a hasty attempt to get somewhere.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29449,
+    "key": 0
+   },
+   "west": {
+    "to": 29447,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29449,
+  "name": "Before an immersed wooden walkway",
+  "description": "Here deep in the Arkham swamps you have come across a hastily constructed\nwooden walkway. The wood is partially beneath the slopping swamp waters but\nit is clearly here to aid in the passage through the thick swamp to the\neast of here. To the north the vegetation has been poorly cleared in a hasty\nattempt to make a pathway through it.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29448,
+    "key": 0
+   },
+   "east": {
+    "to": 29450,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29450,
+  "name": "On a wooden walkway",
+  "description": "You are on a hastily constructed wooden walkway over the deep swamp waters.\nMany recent footprints lead east across the walkway and you can hear the faint\nsounds of people far off in the distance.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29850,
+    "key": 0
+   },
+   "west": {
+    "to": 29449,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29451,
+  "name": "On a murky trail through the swamps",
+  "description": "You are on a muddy path that seems to have been trampled down by the frequent\ncomings and goings of some local creatures. Muddy water sloshes at your feet\nand mud slurps noisily as you walk. The pathway continues north and south.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29452,
+    "key": 0
+   },
+   "south": {
+    "to": 29434,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29452,
+  "name": "On a murky trail through the swamps",
+  "description": "You are on a muddy path that seems to have been trampled down by the frequent\ncomings and goings of some local creatures. Muddy water sloshes at your feet\nand mud slurps noisily as you walk. The pathway continues south and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29451,
+    "key": 0
+   },
+   "west": {
+    "to": 29453,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29453,
+  "name": "Before a dirty and mired gate in the swamps",
+  "description": "You are standing in front of a badly built wooden gate surrounded by a decayed\nand collapsing fence. There is very little workmanship evident on the making\nof this meagre barricade. A muddy pathway leads east, or you can go west into\nthe small region surrounded by the fence.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29452,
+    "key": 0
+   },
+   "west": {
+    "to": 29455,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29454,
+  "name": "In a wet and smelly hut",
+  "description": "This hut is mostly collapsed and it mired in water and swamp mud. It appears\nthat whoever lived here has been evicted in a rather violent fashion. You can\ngo north out of the hut.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29455,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29455,
+  "name": "On a murky little path through a village",
+  "description": "You are on a muddy little path in a small village. The ruins of the village\nlie all around you and it is plain that something destroyed it in a hurry.\nThere are some claw marks in the mud that appear quite recent.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29457,
+    "key": 0
+   },
+   "east": {
+    "to": 29453,
+    "key": 0
+   },
+   "south": {
+    "to": 29454,
+    "key": 0
+   },
+   "west": {
+    "to": 29456,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29456,
+  "name": "Inside a collapsing wooden hut",
+  "description": "This is one of the last remaining huts that even has a semblance of structure.\nIt is now barely upright as the swamp waters lap at it's support and push it\naround.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29455,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29457,
+  "name": "Between two decrepit wooden huts",
+  "description": "You are in a muddy village that has been destroyed in some recent event. Two\nhuts still stand to the east and west of you.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29458,
+    "key": 0
+   },
+   "east": {
+    "to": 29460,
+    "key": 0
+   },
+   "south": {
+    "to": 29455,
+    "key": 0
+   },
+   "west": {
+    "to": 29459,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29458,
+  "name": "Before a pair of burnt wooden huts",
+  "description": "You are at the northern end of what was once a small village in the swamps. All\nthat remains now are the burnt and collapsing ruins of small huts. One such hut\nlies to the north and another is in the east.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29462,
+    "key": 0
+   },
+   "east": {
+    "to": 29461,
+    "key": 0
+   },
+   "south": {
+    "to": 29457,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29459,
+  "name": "In a collapsing wooden hut",
+  "description": "There is nothing in here but swamp water and a cold breeze. Whoever destroyed\nthis village did a very good job.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29457,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29460,
+  "name": "Inside a burnt hut",
+  "description": "Another burnt hut. One more small remaineder of what was once a little town\nhere in the Arkham swamps.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29457,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29461,
+  "name": "In a burnt hut filled with bodies",
+  "description": "This hut is in better condition than the rest in the ruins. A pile of bloated\nand disgusting bodies lie on the ground, left over from when the village was\ndestroyed. An awful smell of death is all around you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 29458,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29462,
+  "name": "In a large burnt out wooden hut",
+  "description": "Just a burnt shell of what appears to have been the main house of the village.\nIt may even have been the village meeting hall, but now it is just a broken and\nwater-logged pile of wood.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29458,
+    "key": 0
+   }
+  }
+ }
+]

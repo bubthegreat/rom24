@@ -1,0 +1,1270 @@
+[
+ {
+  "vnum": 24300,
+  "name": "Entrance to the Dying Forest",
+  "description": "The forest around you seems to be in the last stages of life. Everywhere you\nlook there is decay and rot. There are sounds of normal wildlife, but they\nseem muted and scarce. Further to the west you can see the faint glow of\norange that seems to be from fires.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24265,
+    "key": 0
+   },
+   "west": {
+    "to": 24302,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24302,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24300,
+    "key": 0
+   },
+   "west": {
+    "to": 24303,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24303,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24302,
+    "key": 0
+   },
+   "west": {
+    "to": 24304,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24304,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24305,
+    "key": 0
+   },
+   "east": {
+    "to": 24303,
+    "key": 0
+   },
+   "west": {
+    "to": 24312,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24305,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24306,
+    "key": 0
+   },
+   "south": {
+    "to": 24304,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24306,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24307,
+    "key": 0
+   },
+   "south": {
+    "to": 24305,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24307,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24368,
+    "key": 0
+   },
+   "south": {
+    "to": 24306,
+    "key": 0
+   },
+   "west": {
+    "to": 24308,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24308,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24307,
+    "key": 0
+   },
+   "west": {
+    "to": 24309,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24309,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24308,
+    "key": 0
+   },
+   "south": {
+    "to": 24310,
+    "key": 0
+   },
+   "west": {
+    "to": 24323,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24310,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24309,
+    "key": 0
+   },
+   "south": {
+    "to": 24311,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24311,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24310,
+    "key": 0
+   },
+   "south": {
+    "to": 24313,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24312,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24304,
+    "key": 0
+   },
+   "west": {
+    "to": 24313,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24313,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24311,
+    "key": 0
+   },
+   "east": {
+    "to": 24312,
+    "key": 0
+   },
+   "west": {
+    "to": 24314,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24314,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24313,
+    "key": 0
+   },
+   "west": {
+    "to": 24315,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24315,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24321,
+    "key": 0
+   },
+   "east": {
+    "to": 24314,
+    "key": 0
+   },
+   "west": {
+    "to": 24316,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24316,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24315,
+    "key": 0
+   },
+   "west": {
+    "to": 24317,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24317,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24328,
+    "key": 0
+   },
+   "east": {
+    "to": 24316,
+    "key": 0
+   },
+   "west": {
+    "to": 24318,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24318,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24317,
+    "key": 0
+   },
+   "west": {
+    "to": 24319,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24319,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24318,
+    "key": 0
+   },
+   "west": {
+    "to": 24320,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24320,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand. To the south the forest seems much greener and full of life. In\nfact, you can now hear that most of the wildlife sounds are originating from\nthat direction.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24319,
+    "key": 0
+   },
+   "south": {
+    "to": 24336,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24321,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24322,
+    "key": 0
+   },
+   "south": {
+    "to": 24315,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24322,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24324,
+    "key": 0
+   },
+   "south": {
+    "to": 24321,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24323,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24329,
+    "key": 0
+   },
+   "east": {
+    "to": 24309,
+    "key": 0
+   },
+   "west": {
+    "to": 24324,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24324,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24323,
+    "key": 0
+   },
+   "south": {
+    "to": 24322,
+    "key": 0
+   },
+   "west": {
+    "to": 24325,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24325,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24331,
+    "key": 0
+   },
+   "east": {
+    "to": 24324,
+    "key": 0
+   },
+   "west": {
+    "to": 24326,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24326,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24325,
+    "key": 0
+   },
+   "south": {
+    "to": 24327,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24327,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24326,
+    "key": 0
+   },
+   "south": {
+    "to": 24328,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24328,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24327,
+    "key": 0
+   },
+   "south": {
+    "to": 24317,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24329,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24323,
+    "key": 0
+   },
+   "west": {
+    "to": 24330,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24330,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24332,
+    "key": 0
+   },
+   "east": {
+    "to": 24329,
+    "key": 0
+   },
+   "west": {
+    "to": 24331,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24331,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24330,
+    "key": 0
+   },
+   "south": {
+    "to": 24325,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24332,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24333,
+    "key": 0
+   },
+   "south": {
+    "to": 24330,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24333,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24334,
+    "key": 0
+   },
+   "west": {
+    "to": 24332,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24334,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24335,
+    "key": 0
+   },
+   "west": {
+    "to": 24333,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24335,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24334,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24336,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures. It is almost as if the darker inhabitants avoid this\nsection.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24320,
+    "key": 0
+   },
+   "south": {
+    "to": 24337,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24337,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures. It is almost as if the darker inhabitants avoid this\nsection.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24336,
+    "key": 0
+   },
+   "south": {
+    "to": 24338,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24338,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures. It is almost as if the darker inhabitants avoid this\nsection.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24337,
+    "key": 0
+   },
+   "east": {
+    "to": 24339,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24339,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24340,
+    "key": 0
+   },
+   "west": {
+    "to": 24338,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24340,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24341,
+    "key": 0
+   },
+   "west": {
+    "to": 24339,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24341,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24342,
+    "key": 0
+   },
+   "west": {
+    "to": 24340,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24342,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24343,
+    "key": 0
+   },
+   "south": {
+    "to": 24345,
+    "key": 0
+   },
+   "west": {
+    "to": 24341,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24343,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24344,
+    "key": 0
+   },
+   "west": {
+    "to": 24342,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24344,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24349,
+    "key": 0
+   },
+   "west": {
+    "to": 24343,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24345,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24342,
+    "key": 0
+   },
+   "south": {
+    "to": 24346,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24346,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24345,
+    "key": 0
+   },
+   "east": {
+    "to": 24347,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24347,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures. To the north there appears to be some sort of hut.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24367,
+    "key": 0
+   },
+   "east": {
+    "to": 24348,
+    "key": 0
+   },
+   "west": {
+    "to": 24346,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24348,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24349,
+    "key": 0
+   },
+   "west": {
+    "to": 24347,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24349,
+  "name": "Within the Dying Forest",
+  "description": "The forest here is well kept and seems more lush than the majority of the\nregion. Plants bloom in several places and the sounds of small animals in the\nunderbrush can be heard. Large hoof marks in the dirt are the only sign of any\nreal large creatures. To the east there is a lot of noise, and you can see\nwhat looks like domesticated huts.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24344,
+    "key": 0
+   },
+   "east": {
+    "to": 24350,
+    "key": 0
+   },
+   "south": {
+    "to": 24348,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24350,
+  "name": "Within a Centaur Settlement",
+  "description": "You stand on a small pathway through what appears to be a very hastily built\nsettlement. Centaur hoof marks have dug up the ground all around you and\nsmall huts line the pathway. The forest here is much better kept than the rest\nof the region, almost like it was in a totally sperate region. To the north is\na small hut.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24351,
+    "key": 0
+   },
+   "east": {
+    "to": 24352,
+    "key": 0
+   },
+   "west": {
+    "to": 24349,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24351,
+  "name": "Within a Centaur Hut",
+  "description": "You are within a small but well kept hut. A tiny fire has been built in the\nground and the smell of recent cooking wafts through the air. The only exit\nappears back south to the settlment pathway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 24350,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24352,
+  "name": "Within a Centaur Settlement",
+  "description": "You stand on a small pathway through what appears to be a very hastily built\nsettlement. Centaur hoof marks have dug up the ground all around you and\nsmall huts line the pathway. The forest here is much better kept than the rest\nof the region, almost like it was in a totally sperate region. There are small\nhuts to the north and south.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24353,
+    "key": 0
+   },
+   "east": {
+    "to": 24355,
+    "key": 0
+   },
+   "south": {
+    "to": 24354,
+    "key": 0
+   },
+   "west": {
+    "to": 24350,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24353,
+  "name": "Within a Centaur Hut",
+  "description": "You are within a small but well kept hut. A tiny fire has been built in the\nground and the smell of recent cooking wafts through the air. The only exit\nappears back south to the settlment pathway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 24352,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24354,
+  "name": "Within a Centaur Hut",
+  "description": "You are within a small but well kept hut. A tiny fire has been built in the\nground and the smell of recent cooking wafts through the air. The only exit\nappears back north to the settlment pathway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 24352,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24355,
+  "name": "Within a Centaur Settlement",
+  "description": "You stand on a small pathway through what appears to be a very hastily built\nsettlement. Centaur hoof marks have dug up the ground all around you and\nsmall huts line the pathway. The forest here is much better kept than the\nrest of the region, almost like it was in a totally sperate region.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24356,
+    "key": 0
+   },
+   "south": {
+    "to": 24364,
+    "key": 0
+   },
+   "west": {
+    "to": 24352,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24356,
+  "name": "Within a Centaur Settlement",
+  "description": "You stand on a small pathway through what appears to be a very hastily built\nsettlement. Centaur hoof marks have dug up the ground all around you and\nsmall huts line the pathway. The forest here is much better kept than the rest\nof the region, almost like it was in a totally sperate region.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24357,
+    "key": 0
+   },
+   "west": {
+    "to": 24355,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24357,
+  "name": "Within a Centaur Settlement",
+  "description": "You stand on a small pathway through what appears to be a very hastily built\nsettlement. Centaur hoof marks have dug up the ground all around you and\nsmall huts line the pathway. The forest here is much better kept than the rest\nof the region, almost like it was in a totally sperate region.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24358,
+    "key": 0
+   },
+   "west": {
+    "to": 24356,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24358,
+  "name": "Within a Centaur Settlement",
+  "description": "You stand on a small pathway through what appears to be a very hastily built\nsettlement. Centaur hoof marks have dug up the ground all around you and\nsmall huts line the pathway. The forest here is much better kept than the rest\nof the region, almost like it was in a totally sperate region. A small hut\nlies east.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24357,
+    "key": 0
+   },
+   "east": {
+    "to": 24359,
+    "key": 0
+   },
+   "south": {
+    "to": 24361,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24359,
+  "name": "Within a Centaur Hut",
+  "description": "You are within a small but well kept hut. A tiny fire has been built in the\nground and the smell of recent cooking wafts through the air. The only exit\nappears back west to the settlment pathway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 24358,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24360,
+  "name": "Within a Centaur Hut",
+  "description": "You are within a small but well kept hut. A tiny fire has been built in the\nground and the smell of recent cooking wafts through the air. The exit\nappears back west to the settlment pathway.\n But small secret on east can be\nentrance to very strange place.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 24361,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24361,
+  "name": "Within a Centaur Settlement",
+  "description": "You stand on a small pathway through what appears to be a very hastily built\nsettlement. Centaur hoof marks have dug up the ground all around you and\nsmall huts line the pathway. The forest here is much better kept than the rest\nof the region, almost like it was in a totally sperate region. There is a\nsmall hut to the east.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24358,
+    "key": 0
+   },
+   "east": {
+    "to": 24360,
+    "key": 0
+   },
+   "west": {
+    "to": 24362,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24362,
+  "name": "Within a Centaur Settlement",
+  "description": "You stand on a small pathway through what appears to be a very hastily built\nsettlement. Centaur hoof marks have dug up the ground all around you and\nsmall huts line the pathway. The forest here is much better kept than the rest\nof the region, almost like it was in a totally sperate region. To the north is\na hut.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24366,
+    "key": 0
+   },
+   "east": {
+    "to": 24361,
+    "key": 0
+   },
+   "west": {
+    "to": 24363,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24363,
+  "name": "Within a Centaur Settlement",
+  "description": "You stand on a small pathway through what appears to be a very hastily built\nsettlement. Centaur hoof marks have dug up the ground all around you and\nsmall huts line the pathway. The forest here is much better kept than the rest\nof the region, almost like it was in a totally sperate region. You can see a\nsmall hut to the west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24364,
+    "key": 0
+   },
+   "east": {
+    "to": 24362,
+    "key": 0
+   },
+   "west": {
+    "to": 24365,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24364,
+  "name": "Within a Centaur Settlement",
+  "description": "You stand on a small pathway through what appears to be a very hastily built\nsettlement. Centaur hoof marks have dug up the ground all around you and\nsmall huts line the pathway. The forest here is much better kept than the rest\nof the region, almost like it was in a totally sperate region.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24355,
+    "key": 0
+   },
+   "south": {
+    "to": 24363,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24365,
+  "name": "Within a Centaur Hut",
+  "description": "You are within a small but well kept hut. A tiny fire has been built in the\nground and the smell of recent cooking wafts through the air. The only exit\nappears back east to the settlment pathway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 24363,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24366,
+  "name": "Within a Centaur Hut",
+  "description": "You are within a small but well kept hut. A tiny fire has been built in the\nground and the smell of recent cooking wafts through the air. The only exit\nappears back south to the settlment pathway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 24362,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24367,
+  "name": "Within a Centaur Hut",
+  "description": "You are within a small but well kept hut. A tiny fire has been built in the\nground and the smell of recent cooking wafts through the air. The only exit\nappears back south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 24347,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24368,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24369,
+    "key": 0
+   },
+   "south": {
+    "to": 24307,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24369,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24371,
+    "key": 0
+   },
+   "east": {
+    "to": 24370,
+    "key": 0
+   },
+   "west": {
+    "to": 24368,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24370,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24372,
+    "key": 0
+   },
+   "west": {
+    "to": 24369,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24371,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24369,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24372,
+  "name": "Within the Dying Forest",
+  "description": "The forest seems strangely subdued, as if in the last stages of life.\nWildlife can be heard, but it is muted and scarce. Around you there are signs\nof small bushfires that have been started but somehow stopped before getting\nout of hand.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24370,
+    "key": 0
+   }
+  }
+ }
+]

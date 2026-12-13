@@ -1,0 +1,182 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "cabal": 9,
+    "progs": {
+     "give": "give_prog_cabal_item"
+    }
+   }
+  },
+  "vnum": 4521,
+  "name": "book laws",
+  "short_descr": "the Book of Laws",
+  "description": "The Book of Laws is here.",
+  "material": "paper",
+  "item_type": "treasure",
+  "extra_flags": ["no_purge", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 3,
+  "cost": 0
+ },
+ {
+  "vnum": 4522,
+  "name": "donation pit",
+  "short_descr": "the donation pit",
+  "description": "A donation pit is here.",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [1000, 0, 0, 1000, 0],
+  "level": 60,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4523,
+  "name": "enforcer tower shield",
+  "short_descr": "an Enforcer's Tower Shield",
+  "description": "An Enforcer's Tower Shield is here.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "bless", "fixed"],
+  "wear_flags": ["take", "shield"],
+  "value": [150, 112, 150, 93, 0],
+  "level": 51,
+  "weight": 39,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 75,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 75,
+    "level": 51
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "affects": [
+     [30, 3]
+    ],
+    "limit": 2
+   }
+  },
+  "vnum": 4524,
+  "name": "enforcer longsword sword",
+  "short_descr": "the Enforcer's Longsword",
+  "description": "A massive, silver longsword is here.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "no_remove", "rot_death", "no_locate", "anti_neutral_ethos", "anti_chaotic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 15, 4, 51, 1],
+  "level": 51,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 25
+   }
+  },
+  "vnum": 4525,
+  "name": "potion sanc",
+  "short_descr": "a potion of sanctuary",
+  "description": "A small white vial is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["no_locate", "anti_neutral_ethos", "anti_chaotic"],
+  "wear_flags": ["take"],
+  "value": [51, "sanctuary", "", "", ""],
+  "level": 51,
+  "weight": 7,
+  "cost": 10000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 4526,
+  "name": "scroll dispel magic",
+  "short_descr": "a scroll of dispel magic",
+  "description": "A scroll is here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take"],
+  "value": [60, "dispel magic", "dispel magic", "", ""],
+  "level": 51,
+  "weight": 3,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 25
+   }
+  },
+  "vnum": 4527,
+  "name": "potion speed",
+  "short_descr": "a potion of speed",
+  "description": "A potion is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["anti_neutral_ethos", "anti_chaotic"],
+  "wear_flags": ["take"],
+  "value": [35, "haste", "", "", ""],
+  "level": 51,
+  "weight": 7,
+  "cost": 5000
+ },
+ {
+  "vnum": 4528,
+  "name": "potion flight",
+  "short_descr": "a potion of flight",
+  "description": "A potion of flight is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [51, "fly", "", "", ""],
+  "level": 51,
+  "weight": 7,
+  "cost": 1000
+ }
+]

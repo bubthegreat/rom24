@@ -1,0 +1,120 @@
+[
+ {
+  "vnum": 9900,
+  "name": "key black marble",
+  "short_descr": "a black marble key",
+  "description": "A black marble key is on the ground.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["no_purge", "burn_proof", "fixed"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 9901,
+  "name": "altar",
+  "short_descr": "the altar",
+  "description": "There is a huge black altar in the middle of the room.",
+  "material": "gold",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "burn_proof", "fixed"],
+  "wear_flags": ["no_sac"],
+  "value": [10, 15, 9900, 15, 100],
+  "level": 60,
+  "weight": 10,
+  "cost": 20
+ },
+ {
+  "packs": {
+   "kbk": {
+    "cabal": 5,
+    "limit": 1,
+    "progs": {
+     "give": "give_prog_cabal_item"
+    }
+   }
+  },
+  "vnum": 9902,
+  "name": "equation entropy",
+  "short_descr": "the Equation of Entropy",
+  "description": "Equation of Entropy floats here, emitting a black energy.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 5,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["outlaw"]
+   }
+  },
+  "vnum": 9903,
+  "name": "chaos blade",
+  "short_descr": "a chaos blade",
+  "description": "A shiny gold weapon is on the ground.",
+  "material": "gold",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "bless", "rot_death", "no_locate", "sell_extract"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 10, 6, 11, 8],
+  "level": 20,
+  "weight": 20,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 9904,
+  "name": "flawless titanium scalpel",
+  "short_descr": "a flawless titanium scalpel",
+  "description": "A shiny piece of silvery metal is here.",
+  "material": "titanium",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "no_locate", "fixed", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 10, 7, 50, 4104],
+  "level": 51,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 80,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 10,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 51
+   },
+   {
+    "location": 20,
+    "modifier": -20,
+    "level": 51
+   }
+  ]
+ }
+]

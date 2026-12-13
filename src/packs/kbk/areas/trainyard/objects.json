@@ -1,0 +1,274 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 17600,
+  "name": "nightstick",
+  "short_descr": "a nightstick",
+  "description": "A black, iron nightstick lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 8, 7, 13, 0],
+  "level": 45,
+  "weight": 23,
+  "cost": 1220,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 17601,
+  "name": "twisted golf club",
+  "short_descr": "a twisted golf club",
+  "description": "A demented, twisted golf club lies at your feet.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 10, 6, 27, 32],
+  "level": 45,
+  "weight": 36,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 17602,
+  "name": "switchblade",
+  "short_descr": "a Switchblade",
+  "description": "A switchblade lies here, glinting in the dirt.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 8, 31, 128],
+  "level": 51,
+  "weight": 6,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 17603,
+  "name": "black cap",
+  "short_descr": "the conductors cap",
+  "description": "The black conductors cap lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "vis_death"],
+  "wear_flags": ["take", "head"],
+  "value": [44, 58, 44, 82, 0],
+  "level": 58,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 58,
+    "where": 0,
+    "bitvector": 32
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 58
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 58
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 58
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 17604,
+  "name": "white overalls",
+  "short_descr": "pair of white overalls",
+  "description": "A pair of white overalls lay before you.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_remove", "vis_death", "no_uncurse"],
+  "wear_flags": ["take", "about"],
+  "value": [44, 58, 44, 82, 0],
+  "level": 58,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 58,
+    "where": 3,
+    "bitvector": 2048
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 58,
+    "where": 3,
+    "bitvector": 65536
+   },
+   {
+    "location": 17,
+    "modifier": 50,
+    "level": 58
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 58
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 58
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 17605,
+  "name": "pocket watch pocketwatch",
+  "short_descr": "a pocket watch",
+  "description": "A silver pocket watch lies here, connected to a silver chain.",
+  "material": "silver",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "no_drop", "no_remove", "vis_death", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 58,
+  "weight": 9,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 58,
+    "where": 0,
+    "bitvector": 32
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 58,
+    "where": 0,
+    "bitvector": 8
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 58
+   },
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 58
+   },
+   {
+    "location": 14,
+    "modifier": 30,
+    "level": 58
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 17606,
+  "name": "extension cord",
+  "short_descr": "an extension cord",
+  "description": "A freezing extension cord lies before you, on the handle it reads \"Bob, the Strangler\".",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "no_remove", "vis_death", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 10, 6, 30, 12],
+  "level": 60,
+  "weight": 2,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 17,
+    "modifier": -50,
+    "level": 60
+   }
+  ]
+ }
+]

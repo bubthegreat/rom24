@@ -1,0 +1,1502 @@
+[
+ {
+  "vnum": 1500,
+  "name": "A wet and damp trail",
+  "description": "Outside of the city begins a highly undeveloped walkway which leads from\nthe city into the southern swamps.  Before this primitive path was built,\nthere was absolutely no way into the putrid quagmire.  Now the public can\njourney into this new found land at their leisure.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 727,
+    "key": 0
+   },
+   "south": {
+    "to": 1501
+   }
+  }
+ },
+ {
+  "vnum": 1501,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1500
+   },
+   "south": {
+    "to": 1502
+   }
+  }
+ },
+ {
+  "vnum": 1502,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1501
+   },
+   "south": {
+    "to": 1503
+   }
+  }
+ },
+ {
+  "vnum": 1503,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1502
+   },
+   "south": {
+    "to": 1504
+   }
+  }
+ },
+ {
+  "vnum": 1504,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  You see that in order for you\nto continue you must make a turn towards the west to stay on the trail.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1503
+   },
+   "west": {
+    "to": 1505
+   }
+  }
+ },
+ {
+  "vnum": 1505,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1504
+   },
+   "west": {
+    "to": 1506
+   }
+  }
+ },
+ {
+  "vnum": 1506,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1505
+   },
+   "west": {
+    "to": 1507
+   }
+  }
+ },
+ {
+  "vnum": 1507,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1506
+   },
+   "west": {
+    "to": 1508
+   }
+  }
+ },
+ {
+  "vnum": 1508,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1507
+   },
+   "south": {
+    "to": 1509
+   }
+  }
+ },
+ {
+  "vnum": 1509,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1508
+   },
+   "south": {
+    "to": 1510
+   }
+  }
+ },
+ {
+  "vnum": 1510,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1509
+   },
+   "south": {
+    "to": 1511
+   }
+  }
+ },
+ {
+  "vnum": 1511,
+  "name": "A wet and damp trail",
+  "description": "As you venture deeper into the swamps, you notice that this recently\nbuilt pathway is slowly being overcome with stagnant water and swamp grass. \nThe smell of the area is foul enough to make a man's stomach turn sour.  You\nnotice a yellow tinge to the muck surrounding the path, as well as the\nconstant buzz of mosquitoes and dragonflies.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1510
+   },
+   "east": {
+    "to": 1512
+   }
+  }
+ },
+ {
+  "vnum": 1512,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\nwest, east and south.  The stench is more pungent and you can barely see any\nsigns that society once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1513
+   },
+   "south": {
+    "to": 1519
+   },
+   "west": {
+    "to": 1511
+   }
+  }
+ },
+ {
+  "vnum": 1513,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\neast.  The stench is more pungent and you can barely see any signs that\nsociety once had its influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1514
+   },
+   "west": {
+    "to": 1512
+   }
+  }
+ },
+ {
+  "vnum": 1514,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\nwest, east and south.  The stench is almost unbearable here, nearly causing\nyou to vomit.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1515
+   },
+   "south": {
+    "to": 1556
+   },
+   "west": {
+    "to": 1513
+   }
+  }
+ },
+ {
+  "vnum": 1515,
+  "name": "in the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\nwest, east and south.  The stench is almost unbearable here, nearly causing\nyou to vomit.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1516
+   },
+   "west": {
+    "to": 1514
+   }
+  }
+ },
+ {
+  "vnum": 1516,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\nwest or north.  The stench is almost unbearable here, nearly causing you to\nvomit.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1517
+   },
+   "west": {
+    "to": 1515
+   }
+  }
+ },
+ {
+  "vnum": 1517,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\nsouth or east.  The stench is almost unbearable here, nearly causing you to\nvomit.  You see an old shack off in the distance.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1518
+   },
+   "south": {
+    "to": 1516
+   }
+  }
+ },
+ {
+  "vnum": 1518,
+  "name": "An old shack",
+  "description": "Surprisingly enough, it looks as if an old man has found peace in a part\nof this swamp.  He has managed to lay a foundation to an old decrepit shack\non top of a mound of what seems to be stable earth.  Even the insects of the\nswamp seem to be less frequent here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "west": {
+    "to": 1517
+   }
+  }
+ },
+ {
+  "vnum": 1519,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\nnorth and south.  The stench is more pungent and you can barely see any\nsigns that society once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1512
+   },
+   "south": {
+    "to": 1520
+   }
+  }
+ },
+ {
+  "vnum": 1520,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\nnorth and south.  The stench is more pungent and you can barely see any\nsigns that society once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1519
+   },
+   "south": {
+    "to": 1521
+   }
+  }
+ },
+ {
+  "vnum": 1521,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\nnorth and south.  The stench is more pungent and you can barely see any\nsigns that society once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1520
+   },
+   "south": {
+    "to": 1522
+   }
+  }
+ },
+ {
+  "vnum": 1522,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\nnorth, west and south.  The stench is more pungent and you can barely see\nany signs that society once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1521
+   },
+   "south": {
+    "to": 1531
+   },
+   "west": {
+    "to": 1523
+   }
+  }
+ },
+ {
+  "vnum": 1523,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\nwest, east and south.  The stench is more pungent and you can barely see any\nsigns that society once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1522
+   },
+   "south": {
+    "to": 1530
+   },
+   "west": {
+    "to": 1524
+   }
+  }
+ },
+ {
+  "vnum": 1524,
+  "name": "In the southern swamps ",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks placed in a line allowing you to go\neast and south.  The stench is more pungent and you can barely see any signs\nthat society once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1523
+   },
+   "south": {
+    "to": 1525
+   }
+  }
+ },
+ {
+  "vnum": 1525,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks scattered around, allowing limited\nmovement.  The stench is more pungent and you can barely see any signs that\nsociety once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1524
+   },
+   "east": {
+    "to": 1530
+   },
+   "south": {
+    "to": 1526
+   }
+  }
+ },
+ {
+  "vnum": 1526,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks scattered around, allowing limited\nmovement.  The stench is more pungent and you can barely see any signs that\nsociety once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1525
+   },
+   "east": {
+    "to": 1529
+   },
+   "south": {
+    "to": 1527
+   }
+  }
+ },
+ {
+  "vnum": 1527,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks scattered around, allowing limited\nmovement.  The stench is more pungent and you can barely see any signs that\nsociety once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1526
+   },
+   "east": {
+    "to": 1528
+   }
+  }
+ },
+ {
+  "vnum": 1528,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks scattered around, allowing limited\nmovement.  The stench is more pungent and you can barely see any signs that\nsociety once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1529
+   },
+   "east": {
+    "to": 1533
+   },
+   "west": {
+    "to": 1527
+   }
+  }
+ },
+ {
+  "vnum": 1529,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks scattered around, allowing limited\nmovement.  The stench is more pungent and you can barely see any signs that\nsociety once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1530
+   },
+   "east": {
+    "to": 1532
+   },
+   "south": {
+    "to": 1528
+   },
+   "west": {
+    "to": 1526
+   }
+  }
+ },
+ {
+  "vnum": 1530,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks scattered around, allowing limited\nmovement.  The stench is more pungent and you can barely see any signs that\nsociety once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1523
+   },
+   "east": {
+    "to": 1531
+   },
+   "south": {
+    "to": 1529
+   },
+   "west": {
+    "to": 1525
+   }
+  }
+ },
+ {
+  "vnum": 1531,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks scattered around, allowing limited\nmovement.  The stench is more pungent and you can barely see any signs that\nsociety once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1522
+   },
+   "south": {
+    "to": 1532
+   },
+   "west": {
+    "to": 1530
+   }
+  }
+ },
+ {
+  "vnum": 1532,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks scattered around, allowing limited\nmovement.  The stench is more pungent and you can barely see any signs that\nsociety once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1531
+   },
+   "south": {
+    "to": 1533
+   },
+   "west": {
+    "to": 1529
+   }
+  }
+ },
+ {
+  "vnum": 1533,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks scattered around, allowing limited\nmovement.  The stench is more pungent and you can barely see any signs that\nsociety once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1532
+   },
+   "east": {
+    "to": 1534
+   },
+   "west": {
+    "to": 1528
+   }
+  }
+ },
+ {
+  "vnum": 1534,
+  "name": "In the southern swamps",
+  "description": "Here you can see that the pathway made from Arkham is just barely\napparent.  The swamp was too much for the structure of the path and all\nthere is to walk upon are large rocks scattered around, allowing limited\nmovement.  The stench is more pungent and you can barely see any signs that\nsociety once had an influence here.  \n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 1535
+   },
+   "west": {
+    "to": 1533
+   }
+  }
+ },
+ {
+  "vnum": 1535,
+  "name": "A small landing",
+  "description": "This looks to be a slightly solid piece of marsh land.  As you look\naround yourself, there is not much light being let in through the thick\nswamp gas and overwhelming vegetation.  You look to the south and see that\ndarkness is all you can see with the occassional stream of sun light peeking\nthrough the trees.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1534
+   },
+   "south": {
+    "to": 1536
+   }
+  }
+ },
+ {
+  "vnum": 1536,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1535
+   },
+   "east": {
+    "to": 1570
+   },
+   "west": {
+    "to": 1537
+   }
+  }
+ },
+ {
+  "vnum": 1537,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 1536
+   },
+   "west": {
+    "to": 1538
+   }
+  }
+ },
+ {
+  "vnum": 1538,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 1537
+   },
+   "west": {
+    "to": 1539
+   }
+  }
+ },
+ {
+  "vnum": 1539,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 1538
+   },
+   "south": {
+    "to": 1540
+   }
+  }
+ },
+ {
+  "vnum": 1540,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1539
+   },
+   "south": {
+    "to": 1541
+   }
+  }
+ },
+ {
+  "vnum": 1541,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1540
+   },
+   "south": {
+    "to": 1542
+   }
+  }
+ },
+ {
+  "vnum": 1542,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1541
+   },
+   "east": {
+    "to": 1543
+   }
+  }
+ },
+ {
+  "vnum": 1543,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 1544,
+    "flags": ["isdoor", "closed", "pickproof"]
+   },
+   "west": {
+    "to": 1542
+   }
+  }
+ },
+ {
+  "vnum": 1544,
+  "name": "Through the brambles and weeds",
+  "description": "After passing through a wall of weeds and thorns to the west, you find\nyourself on a secluded section of the swamp.  The plants around you form a\ntype of wall, a shelter, keeping most of the insects out.  Looking around\nyou see that there is a way to the south.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 1545
+   },
+   "west": {
+    "to": 1543
+   }
+  }
+ },
+ {
+  "vnum": 1545,
+  "name": "Through the brambles and weeds",
+  "description": "The shelter that seemed to be forming in the north no longer is apparent\nhere.  Now, the plants and trees part, opening up to a large, open area. \nBeautiful flowers of all types seem to blossom as you watch them.  The scent\nfrom the flowers cover up the normal stench of the swamp, making it almost\nbearable to stay here.  To the south, you see one very large plant.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1544
+   },
+   "south": {
+    "to": 1546
+   }
+  }
+ },
+ {
+  "vnum": 1546,
+  "name": "In the thicket",
+  "description": "You come to the end of a grove in the middle of the swamp.  Here, a large\nand hungry venus fly trap has decided to make its home and you have now\ndisturbed it.  From the fluids coming from his huge plant mouth, you are\nalmost certain its time for him to feed.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1545
+   },
+   "south": {
+    "to": 1547
+   }
+  }
+ },
+ {
+  "vnum": 1547,
+  "name": "A quiet place in the swamp",
+  "description": "This part of the swamp is different than the majority of it.  You see\nhere the same plant life, marsh gas, insects, and darkness, but it is very\ncalm and peaceful.  As you scan around the place you see that the plants\nbeneath your feet seem to bind together, allowing you to continue deeper\ninto the swamp.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1546
+   },
+   "west": {
+    "to": 1548
+   }
+  }
+ },
+ {
+  "vnum": 1548,
+  "name": "A quiet place in the swamp",
+  "description": "This part of the swamp is different than the majority of it.  You see\nhere the same plant life, marsh gas, insects, and darkness, but it is very\ncalm and peaceful.  As you scan around the place you see that the plants\nbeneath your feet seem to bind together, allowing you to continue deeper\ninto the swamp.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 1547
+   },
+   "west": {
+    "to": 1549
+   }
+  }
+ },
+ {
+  "vnum": 1549,
+  "name": "A quiet place in the swamp",
+  "description": "This part of the swamp is different than the majority of it.  You see\nhere the same plant life, marsh gas, insects, and darkness, but it is very\ncalm and peaceful.  As you scan around the place you see that the plants\nbeneath your feet seem to bind together, allowing you to continue deeper\ninto the swamp.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 1548
+   },
+   "south": {
+    "to": 1550
+   }
+  }
+ },
+ {
+  "vnum": 1550,
+  "name": "A quiet place in the swamp",
+  "description": "This part of the swamp is different than the majority of it.  You see\nhere the same plant life, marsh gas, insects, and darkness, but it is very\ncalm and peaceful.  As you scan around the place you see that the plants\nbeneath your feet seem to bind together, allowing you to continue deeper\ninto the swamp.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1549
+   },
+   "south": {
+    "to": 1551
+   }
+  }
+ },
+ {
+  "vnum": 1551,
+  "name": "A quiet place in the swamp",
+  "description": "This part of the swamp is different than the majority of it.  You see\nhere the same plant life, marsh gas, insects, and darkness, but it is very\ncalm and peaceful.  As you scan around the place you see that the plants\nbeneath your feet seem to bind together, allowing you to continue deeper\ninto the swamp.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1550
+   },
+   "west": {
+    "to": 1552
+   }
+  }
+ },
+ {
+  "vnum": 1552,
+  "name": "A quiet place in the swamp",
+  "description": "This part of the swamp is different than the majority of it.  You see\nhere the same plant life, marsh gas, insects, and darkness, but it is very\ncalm and peaceful.  As you scan around the place you see that the plants\nbeneath your feet seem to bind together, allowing you to continue deeper\ninto the swamp.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 1551
+   },
+   "west": {
+    "to": 1553
+   }
+  }
+ },
+ {
+  "vnum": 1553,
+  "name": "A quiet place in the swamp",
+  "description": "This part of the swamp is different than the majority of it.  You see\nhere the same plant life, marsh gas, insects, and darkness, but it is very\ncalm and peaceful.  As you scan around the place you see that the plants\nbeneath your feet seem to bind together, allowing you to continue deeper\ninto the swamp.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 1552
+   },
+   "south": {
+    "to": 1554
+   }
+  }
+ },
+ {
+  "vnum": 1554,
+  "name": "A quiet place in the swamp",
+  "description": "This part of the swamp is different than the majority of it.  You see\nhere the same plant life, marsh gas, insects, and darkness, but it is very\ncalm and peaceful.  As you scan around the place you see that the plants\nbeneath your feet seem to bind together, allowing you to continue deeper\ninto the swamp.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1553
+   },
+   "east": {
+    "to": 1555
+   }
+  }
+ },
+ {
+  "vnum": 1555,
+  "name": "A dead end in the swamp",
+  "description": "This part of the swamp is different than the majority of it.  You see\nhere the same plant life, marsh gas, insects, and darkness, but it is very\ncalm and peaceful.  As you scan around the place you see that the plants\nbeneath your feet seem to bind together into a walkway.  Unfortunely, the\npathway ends here at an impassable wall of trees and thorns.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 1554
+   }
+  }
+ },
+ {
+  "vnum": 1556,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1514
+   },
+   "south": {
+    "to": 1557
+   }
+  }
+ },
+ {
+  "vnum": 1557,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1556
+   },
+   "south": {
+    "to": 1558
+   }
+  }
+ },
+ {
+  "vnum": 1558,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1557
+   },
+   "east": {
+    "to": 1559
+   }
+  }
+ },
+ {
+  "vnum": 1559,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 1560
+   },
+   "west": {
+    "to": 1558
+   }
+  }
+ },
+ {
+  "vnum": 1560,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1559
+   },
+   "south": {
+    "to": 1561
+   }
+  }
+ },
+ {
+  "vnum": 1561,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1560
+   },
+   "south": {
+    "to": 1562
+   }
+  }
+ },
+ {
+  "vnum": 1562,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1561
+   },
+   "east": {
+    "to": 1563
+   }
+  }
+ },
+ {
+  "vnum": 1563,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1564
+   },
+   "west": {
+    "to": 1562
+   }
+  }
+ },
+ {
+  "vnum": 1564,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 1565
+   },
+   "west": {
+    "to": 1563
+   }
+  }
+ },
+ {
+  "vnum": 1565,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1564
+   },
+   "south": {
+    "to": 1566
+   }
+  }
+ },
+ {
+  "vnum": 1566,
+  "name": "A worn away path in the swamps",
+  "description": "Deeper into the swamps you can see that some of the inhabitants have\nmanaged to somewhat make a path through its center.  Even the smell is a\nlittle more tolerable due to the wild flowers growing along both sides of\nthe path.  The insects, however, frequent these flowers, and have managed to\npractically swarm the air around you.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1565
+   },
+   "south": {
+    "to": 1567
+   }
+  }
+ },
+ {
+  "vnum": 1567,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1566
+   },
+   "east": {
+    "to": 1571
+   },
+   "west": {
+    "to": 1568
+   }
+  }
+ },
+ {
+  "vnum": 1568,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1567
+   },
+   "west": {
+    "to": 1569
+   }
+  }
+ },
+ {
+  "vnum": 1569,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1568
+   },
+   "west": {
+    "to": 1570
+   }
+  }
+ },
+ {
+  "vnum": 1570,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1569
+   },
+   "west": {
+    "to": 1536
+   }
+  }
+ },
+ {
+  "vnum": 1571,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1572
+   },
+   "west": {
+    "to": 1567
+   }
+  }
+ },
+ {
+  "vnum": 1572,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1591
+   },
+   "south": {
+    "to": 1573
+   },
+   "west": {
+    "to": 1571
+   }
+  }
+ },
+ {
+  "vnum": 1573,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1572
+   },
+   "south": {
+    "to": 1574
+   }
+  }
+ },
+ {
+  "vnum": 1574,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1573
+   },
+   "south": {
+    "to": 1575
+   }
+  }
+ },
+ {
+  "vnum": 1575,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1574
+   },
+   "south": {
+    "to": 1576
+   }
+  }
+ },
+ {
+  "vnum": 1576,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1575
+   },
+   "west": {
+    "to": 1577
+   }
+  }
+ },
+ {
+  "vnum": 1577,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 1576
+   },
+   "south": {
+    "to": 1578
+   }
+  }
+ },
+ {
+  "vnum": 1578,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1577
+   },
+   "south": {
+    "to": 1579
+   }
+  }
+ },
+ {
+  "vnum": 1579,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1578
+   },
+   "east": {
+    "to": 1580
+   },
+   "south": {
+    "to": 1582
+   }
+  }
+ },
+ {
+  "vnum": 1580,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 1581
+   },
+   "west": {
+    "to": 1579
+   }
+  }
+ },
+ {
+  "vnum": 1581,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1580
+   },
+   "south": {
+    "to": 1584
+   },
+   "west": {
+    "to": 1582
+   }
+  }
+ },
+ {
+  "vnum": 1582,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1579
+   },
+   "east": {
+    "to": 1581
+   },
+   "south": {
+    "to": 1583
+   }
+  }
+ },
+ {
+  "vnum": 1583,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1582
+   },
+   "east": {
+    "to": 1584
+   }
+  }
+ },
+ {
+  "vnum": 1584,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1581
+   },
+   "south": {
+    "to": 1585
+   },
+   "west": {
+    "to": 1583
+   }
+  }
+ },
+ {
+  "vnum": 1585,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1584
+   },
+   "south": {
+    "to": 1586
+   }
+  }
+ },
+ {
+  "vnum": 1586,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1585
+   },
+   "east": {
+    "to": 1587
+   }
+  }
+ },
+ {
+  "vnum": 1587,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 1588
+   },
+   "west": {
+    "to": 1586
+   }
+  }
+ },
+ {
+  "vnum": 1588,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 1589
+   },
+   "west": {
+    "to": 1587
+   }
+  }
+ },
+ {
+  "vnum": 1589,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 1588
+   },
+   "east": {
+    "to": 1590
+   }
+  }
+ },
+ {
+  "vnum": 1590,
+  "name": "In the depths of the swamp",
+  "description": "At this point, you are almost convinced you are lost.  Looking around\nyourself, you see nothing but darkness with an occasional reflection of\nsunlight off the murky bog water.  Though you can no longer see the\ninhabitants of the swamp, you are sure they are there from the constant\nbuzzing and clicking noises.  \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13200
+   },
+   "west": {
+    "to": 1589
+   }
+  }
+ },
+ {
+  "vnum": 1591,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1592
+   },
+   "west": {
+    "to": 1572
+   }
+  }
+ },
+ {
+  "vnum": 1592,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1593
+   },
+   "west": {
+    "to": 1591
+   }
+  }
+ },
+ {
+  "vnum": 1593,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1594
+   },
+   "west": {
+    "to": 1592
+   }
+  }
+ },
+ {
+  "vnum": 1594,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1595
+   },
+   "south": {
+    "to": 1593
+   }
+  }
+ },
+ {
+  "vnum": 1595,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1596
+   },
+   "south": {
+    "to": 1594
+   }
+  }
+ },
+ {
+  "vnum": 1596,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 1597
+   },
+   "west": {
+    "to": 1595
+   }
+  }
+ },
+ {
+  "vnum": 1597,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1598
+   },
+   "west": {
+    "to": 1596
+   }
+  }
+ },
+ {
+  "vnum": 1598,
+  "name": "Deep in the quagmire",
+  "description": "You are now in the deepest part of the swamp.  The stench is thicker and\nmore putrid than ever.  With only the smallest streams of sunlight peaking\nthrough the tree line above, you can see large mudholes seeping out the gas,\ncausing the stench.  Vegetation is abnormally large and almost life like to\nthe point of seeing some of the plants actually move in your direction.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 1599
+   },
+   "south": {
+    "to": 1597
+   }
+  }
+ },
+ {
+  "vnum": 1599,
+  "name": "Before a large tree",
+  "description": "At this end of the swamp grows a large tree.  You notice that all the\nother vegetation is quite a bit smaller by comparison to the immense size of\nthis woody structure.  Gazing up towards the sky, you can see that it's\nbranches part their vegetation, allowing sunlight to pour through to the\nground.  \n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 1598
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "tree",
+    "description": "After closer inspection, you can just make out\nthe traces of a small door carved into the tree."
+   }
+  ]
+ }
+]

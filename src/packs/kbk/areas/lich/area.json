@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Lich Tower",
+ "credits": "{DEATH} Someone Lich Tower",
+ "file_name": "lich.are",
+ "index": 65,
+ "min_vnum": 29300,
+ "max_vnum": 29399
+}

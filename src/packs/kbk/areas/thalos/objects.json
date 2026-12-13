@@ -1,0 +1,765 @@
+[
+ {
+  "vnum": 5200,
+  "name": "mithril vest",
+  "short_descr": "a mithril vest",
+  "description": "A vest made of mithril plates lies heaped on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [15, 26, 17, 18, 0],
+  "level": 26,
+  "weight": 27,
+  "cost": 7600,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 26
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 26
+   }
+  ]
+ },
+ {
+  "vnum": 5201,
+  "name": "helm mithril",
+  "short_descr": "a mithril helm",
+  "description": "Here lies a large mithril helm.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [11, 20, 13, 14, 0],
+  "level": 27,
+  "weight": 21,
+  "cost": 3400,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 27
+   }
+  ]
+ },
+ {
+  "vnum": 5202,
+  "name": "gauntlets mithril",
+  "short_descr": "a pair of mithril gauntlets",
+  "description": "A pair of mithril gauntlets rests on the ground.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "hands"],
+  "value": [8, 15, 10, 10, 0],
+  "level": 25,
+  "weight": 16,
+  "cost": 2700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 5203,
+  "name": "sleeves mithril",
+  "short_descr": "some mithril sleeves",
+  "description": "A set of mithril sleeves lies on the ground.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "arms"],
+  "value": [10, 17, 11, 12, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 2700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 5204,
+  "name": "boots mithril",
+  "short_descr": "a pair of mithril boots",
+  "description": "A pair of mithril boots stands has been left here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "feet"],
+  "value": [8, 15, 10, 10, 0],
+  "level": 25,
+  "weight": 18,
+  "cost": 3100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 5205,
+  "name": "leggings mithril",
+  "short_descr": "a set of mithril leggings",
+  "description": "A set of mithril leggings lie here unattended.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [8, 15, 10, 10, 0],
+  "level": 25,
+  "weight": 22,
+  "cost": 3100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 5206,
+  "name": "girth mithril",
+  "short_descr": "a mithril girth",
+  "description": "A large iron girth lies at your feet.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "waist"],
+  "value": [8, 14, 9, 9, 0],
+  "level": 26,
+  "weight": 10,
+  "cost": 5200,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 26
+   }
+  ]
+ },
+ {
+  "vnum": 5207,
+  "name": "breast plate iron",
+  "short_descr": "a battered iron breast plate",
+  "description": "A battered iron breast plate lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 4,
+  "weight": 27,
+  "cost": 9100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -6,
+    "level": 4
+   }
+  ]
+ },
+ {
+  "vnum": 5208,
+  "name": "shield iron",
+  "short_descr": "a sturdy iron shield",
+  "description": "A small, but sturdy, iron shield has been left here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "shield"],
+  "value": [22, 38, 24, 26, 0],
+  "level": 24,
+  "weight": 32,
+  "cost": 4400,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 24
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 5210,
+  "name": "potion black",
+  "short_descr": "a black potion",
+  "description": "A jet black potion sits upright waiting to be taken.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["invis", "magic"],
+  "wear_flags": ["take"],
+  "value": [16, "blindness", "cure poison", "giant strength", ""],
+  "level": 11,
+  "weight": 8,
+  "cost": 880
+ },
+ {
+  "vnum": 5211,
+  "name": "potion orange",
+  "short_descr": "an orange potion",
+  "description": "A small orange potion lies here.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["invis", "magic"],
+  "wear_flags": ["take"],
+  "value": [20, "detect hidden", "", "", ""],
+  "level": 4,
+  "weight": 8,
+  "cost": 400
+ },
+ {
+  "vnum": 5214,
+  "name": "ball quartz",
+  "short_descr": "a smooth quartz ball",
+  "description": "A smooth quartz ball lies here gleaming.",
+  "material": "mineral",
+  "item_type": "light",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 50
+ },
+ {
+  "vnum": 5215,
+  "name": "scroll tattered",
+  "short_descr": "a tattered scroll",
+  "description": "A worn and tattered scroll has been left here.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [24, "enchant weapon", "", "", ""],
+  "level": 8,
+  "weight": 8,
+  "cost": 1280
+ },
+ {
+  "vnum": 5216,
+  "name": "scroll bound",
+  "short_descr": "a bound scroll",
+  "description": "A bound scroll of detection lies at your feet.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [15, "detect evil", "detect invis", "detect magic", ""],
+  "level": 0,
+  "weight": 8,
+  "cost": 500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "item_type": "instrument"
+   }
+  },
+  "vnum": 5217,
+  "name": "flute silver",
+  "short_descr": "a silver flute",
+  "description": "A brilliant silver flute glimmers from beneath a rock.",
+  "material": "mineral",
+  "item_type": "trash",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 9,
+  "weight": 8,
+  "cost": 3300,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 9
+   }
+  ]
+ },
+ {
+  "vnum": 5218,
+  "name": "talisman demon",
+  "short_descr": "a demon-faced talisman",
+  "description": "A demon-faced talisman glares at you angrily.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -10,
+    "level": 0
+   },
+   {
+    "location": 2,
+    "modifier": -8,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 5219,
+  "name": "venison chunk",
+  "short_descr": "a chunk of venison",
+  "description": "A large chunk of venison sits here ready to be eaten.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5220,
+  "name": "fountain water",
+  "short_descr": "a large cracked fountain",
+  "description": "Some stagnant water lies in the bottom of the fountain.",
+  "material": "mineral",
+  "item_type": "fountain",
+  "value": [10, 10, "water", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5221,
+  "name": "two-handed two sword",
+  "short_descr": "a two-handed sword",
+  "description": "A nice two-handed sword hangs on a hook in the wall.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 12, 25, 32],
+  "level": 26,
+  "weight": 20,
+  "cost": 3300,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 26
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 26
+   }
+  ]
+ },
+ {
+  "vnum": 5222,
+  "name": "robe black silk",
+  "short_descr": "a black silk robe",
+  "description": "A black silk robe lies heaped in one corner.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 21,
+  "cost": 410,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 5223,
+  "name": "cloak green",
+  "short_descr": "a dark green cloak",
+  "description": "A beautiful dark green cloak has been dropped by someone.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "neck"],
+  "value": [4, 8, 5, 5, 0],
+  "level": 20,
+  "weight": 10,
+  "cost": 1600,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 5224,
+  "name": "seal ebony",
+  "short_descr": "an engraved ebony seal",
+  "description": "A small, engraved ebony seal is here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5225,
+  "name": "desk curved",
+  "short_descr": "the desk",
+  "description": "A dirty, crumbling curved desk is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "value": [100, 13, 5224, 100, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5226,
+  "name": "seal ivory",
+  "short_descr": "an engraved ivory seal",
+  "description": "A small, engraved ivory seal lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5227,
+  "name": "cabinet glass",
+  "short_descr": "the glass cabinet",
+  "description": "A broken glass cabinet is here.",
+  "material": "mineral",
+  "item_type": "container",
+  "value": [500, 13, 5226, 100, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5228,
+  "name": "arm rotted",
+  "short_descr": "a rotten arm",
+  "description": "A rotted arm floats lazily by your feet.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5230,
+  "name": "stone pale blue",
+  "short_descr": "a pale blue stone",
+  "description": "A pale blue stone sits here.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 8,
+  "cost": 550,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 5231,
+  "name": "stone scarlet blue",
+  "short_descr": "a scarlet and blue stone",
+  "description": "A pretty scarlet and blue stone has been dropped here.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 8,
+  "cost": 550,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 5232,
+  "name": "stone blue incandescent",
+  "short_descr": "an incandescent blue stone",
+  "description": "A small incandescent blue stone lies here.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 8,
+  "cost": 550,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 5233,
+  "name": "stone red deep",
+  "short_descr": "a deep red stone",
+  "description": "Someone has left a deep red stone here.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 8,
+  "cost": 550,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 5234,
+  "name": "stone pink",
+  "short_descr": "a pink stone",
+  "description": "A tiny pink stone lies at your feet.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 8,
+  "cost": 550,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 5235,
+  "name": "stone pearly white",
+  "short_descr": "a pearly white stone",
+  "description": "This pearly white stone would probably sell for a good price.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 8,
+  "cost": 11,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 1,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 5237,
+  "name": "stone lavender green",
+  "short_descr": "a lavender and green stone",
+  "description": "A stunning lavender and green stone rests on the ground.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 150,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 5239,
+  "name": "stone grey dull",
+  "short_descr": "a dull grey stone",
+  "description": "You can barely make out a dull grey stone on the ground.",
+  "material": "mineral",
+  "item_type": "gem",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 10
+ },
+ {
+  "vnum": 5241,
+  "name": "stone pink green",
+  "short_descr": "a pink and green stone",
+  "description": "A bright pink and green stone has been left here.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 5243,
+  "name": "stone clear",
+  "short_descr": "a clear stone",
+  "description": "A odd clear stone lies at your feet.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": 3,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 5250,
+  "name": "mandolin",
+  "short_descr": "a mandolin",
+  "description": "A mandolin lies against the wall.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [13, 3, 3, "cure critical", 0],
+  "level": 9,
+  "weight": 8,
+  "cost": 2500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "item_type": "instrument"
+   }
+  },
+  "vnum": 5251,
+  "name": "harp golden",
+  "short_descr": "a golden harp",
+  "description": "A battered golden harp has been tipped over.",
+  "material": "mineral",
+  "item_type": "trash",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 7,
+  "weight": 8,
+  "cost": 2700,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 5252,
+  "name": "long dagger slim",
+  "short_descr": "a long slim dagger",
+  "description": "A long slim dagger has been left here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 2, 5, 11, 0],
+  "level": 8,
+  "weight": 5,
+  "cost": 590,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 8
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 8
+   }
+  ]
+ }
+]

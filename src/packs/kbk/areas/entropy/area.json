@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Outlaw Cabal",
+ "credits": "{CABAL} Ormthra Circle of Chaos",
+ "file_name": "entropy.are",
+ "index": 46,
+ "min_vnum": 9900,
+ "max_vnum": 9909
+}

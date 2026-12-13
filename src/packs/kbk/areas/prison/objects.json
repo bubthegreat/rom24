@@ -1,0 +1,821 @@
+[
+ {
+  "vnum": 25200,
+  "name": "key iron",
+  "short_descr": "A small iron key",
+  "description": "A small iron key lies here, perhaps you can find a use for it.",
+  "material": "iron",
+  "item_type": "key",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 500,
+  "extra_descr": [
+   {
+    "keyword": "key iron",
+    "description": "A small key reflects the dim light around you\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 25201,
+  "name": "axe silver",
+  "short_descr": "An axe made of pure silver",
+  "description": "An axe drowns out the shadows around it with it's bright glow.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 4, 10, 21, 0],
+  "level": 30,
+  "weight": 23,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "axe silver",
+    "description": "The blade of this axe is razor sharp, it looks to be well taken\ncare of while seemingly used in many a battle.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 17
+   }
+  },
+  "vnum": 25202,
+  "name": "collar justice",
+  "short_descr": "Collar of Justice",
+  "description": "A collar inscribed with the symbols of a peacekeeper lies here.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [16, 12, 16, 10, 0],
+  "level": 30,
+  "weight": 13,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 30
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "collar justice",
+    "description": "This collar has been forged by some of the greatest smiths in all\nof Thera. A piece obviously fitting to be worn by elite guardsman.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 25203,
+  "name": "poleaxe retribution",
+  "short_descr": "A large poleaxe named 'Retribution'",
+  "description": "A poleaxe lies here, its blade surrounded by a golden glow.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 8, 6, 52, 40],
+  "level": 51,
+  "weight": 39,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "poleaxe retribution",
+    "description": "This golden axe spans twelve feet in length, with a blade\nsharp enough to remove the head of an enemy with ease. The\nobvious weapon of someone who needs to be prepared at all\ntimes.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 25204,
+  "name": "poleaxe vengeance",
+  "short_descr": "A large poleaxe named 'Vengeance'",
+  "description": "A poleaxe lies here, its blade surrounded by a golden glow.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 8, 6, 20, 40],
+  "level": 51,
+  "weight": 39,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "poleaxe vengeance",
+    "description": "This golden axe spans twelve feet in length, with a blade\nsharp enough to remove the head of an enemy with ease. The\nobvious weapon of someone who needs to be prepared at all\ntimes.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 25205,
+  "name": "iron shackles purgatory",
+  "short_descr": "Iron Shackles of Purgatory",
+  "description": "A pair of broken shackles lie here gathering dust.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_drop", "no_remove", "no_locate", "no_uncurse", "fixed"],
+  "wear_flags": ["take", "wrist"],
+  "value": [60, 47, 66, 33, 4294967276],
+  "level": 60,
+  "weight": 16,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 1024
+   },
+   {
+    "location": 14,
+    "modifier": -250,
+    "level": 60
+   },
+   {
+    "location": 5,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 3,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 4,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 2,
+    "modifier": -7,
+    "level": 60
+   },
+   {
+    "location": 17,
+    "modifier": 10,
+    "level": 60
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "iron shackles purgatory",
+    "description": "These shackles are worn down, probably from their use throughout\nthe years. Small patches of rust cause layers of its metal to\ncurl......almost like skin.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 25206,
+  "name": "sleeves bronze",
+  "short_descr": "A pair of bronze-scaled sleeves",
+  "description": "A pair of dull bronze sleeves sit here rusting with age.",
+  "material": "bronze",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "magic", "no_locate"],
+  "wear_flags": ["take", "arms"],
+  "value": [61, 48, 61, 37, 0],
+  "level": 51,
+  "weight": 27,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sleeves bronze",
+    "description": "This small pair of sleeves shows some rust across it's edges.\nIt was most likely worn by a guard...possibly removed from him\nin a very unpleasant manor.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 25207,
+  "name": "eyes warden",
+  "short_descr": "Eyes of the Warden",
+  "description": "A small pair of eyes stare at you from the shadows.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil", "invis", "magic", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 5,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 0,
+    "bitvector": 16
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 0,
+    "bitvector": 4
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 0,
+    "bitvector": 64
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 0,
+    "bitvector": 32
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 0,
+    "bitvector": 8
+   },
+   {
+    "location": 20,
+    "modifier": 30,
+    "level": 60
+   },
+   {
+    "location": 24,
+    "modifier": 20,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": -200,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": -200,
+    "level": 60
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "eyes warden",
+    "description": "A pair of eyes decay and pulse. It is almost as if they\nhave a mind of their own. Thats ridiculous of course, eyes\ncan't think....can they?\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 25208,
+  "name": "belt cries forgotten",
+  "short_descr": "Cries of a Forgotten Soul",
+  "description": "The air around you materializes into being.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "invis", "magic", "anti_good", "vis_death", "no_locate"],
+  "wear_flags": ["take", "waist"],
+  "value": [36, 40, 36, 56, 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 15000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -2,
+    "level": 51
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "belt cries forgotten",
+    "description": "Pure energy has come to form this belt. The air itself seems\nto be it's blood. It moves and swirls about it like a child\nwaiting to be fed by it's mother, however more mysterious.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 25209,
+  "name": "ring",
+  "short_descr": "a ring",
+  "description": "A small ordinary ring lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "finger"],
+  "value": [27, 48, 31, 32, 0],
+  "level": 52,
+  "weight": 4,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -25,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ring",
+    "description": "This small ring gleams in the light. It isn't very heavy yet\nis of some obvious value due to the large gem within it's head.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 25210,
+  "name": "dagger tooth fang",
+  "short_descr": "a Strange Fang",
+  "description": "A fang stained with blood rests here.",
+  "material": "ebony",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 8, 11, 156],
+  "level": 52,
+  "weight": 5,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dagger tooth fang",
+    "description": "This dagger is covered in blood, removed from an uncooperative\ndragon. If you look closely, you just might see a cavity.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 25211,
+  "name": "guard skin",
+  "short_descr": "Skin of a Prison Guard",
+  "description": "A raggedly sewn hide lies here.",
+  "material": "food",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "magic", "no_locate"],
+  "wear_flags": ["take", "body"],
+  "value": [29, 29, 29, 29, 0],
+  "level": 51,
+  "weight": 15,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": -15,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": -25,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": -20,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "guard skin",
+    "description": "A guard seems to be missing something rather important after\nrunning into someone or something that didn't quite agree with\nhim. Perhaps you might find some use for it....since he's dead.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 25212,
+  "name": "shield madness disc",
+  "short_descr": "Disc of Eternal Madness",
+  "description": "A large disc sits upon the ground, 'eating' the light around it.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "bless", "no_locate"],
+  "wear_flags": ["take", "shield"],
+  "value": [150, 100, 150, 93, 0],
+  "level": 51,
+  "weight": 41,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": -15,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shield madness disc",
+    "description": "This large disc has large black rings covering it's face spiriling\nout from it's center. An engraving of eyes covers it's edges. It is\nancient in age, yet seems quite familiar.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 25213,
+  "name": "boots charcoal",
+  "short_descr": "Pair of charcoal colored boots",
+  "description": "A used pair of boots sit here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["no_locate", "burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [32, 55, 34, 37, 0],
+  "level": 51,
+  "weight": 12,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -2,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "boots charcoal",
+    "description": "This simple pair of boots is quite beat up. Small tears and folds\nare scattered across it's canvas. It's color is faded with white\nspots developing in various places.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 25214,
+  "name": "collar mastery",
+  "short_descr": "Collar of Mastery",
+  "description": "A small blue collar lies here",
+  "material": "plant",
+  "item_type": "armor",
+  "extra_flags": ["no_locate", "burn_proof"],
+  "wear_flags": ["take", "neck"],
+  "value": [24, 24, 24, 24, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 51
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "collar mastery",
+    "description": "This collar has been forged by the heavens themselves. It is a\nsymbol of the best. Only the truly dedicated wear it as a\nrepresentation of the hard work they put into their being. A\nsmall red bead hangs from its front, a belt and buckle from it's\nback.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 25215,
+  "name": "leggings runes",
+  "short_descr": "A pair of leggings inscribed with runes",
+  "description": "A pair of misty leggings lie here",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "legs"],
+  "value": [32, 32, 32, 65, 0],
+  "level": 51,
+  "weight": 5,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 51,
+    "where": 0,
+    "bitvector": 524288
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 51
+   },
+   {
+    "location": 5,
+    "modifier": -2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "leggings runes",
+    "description": "This pair of leggings is covered in glowing runes yet has almost\nno true sense of existence. It's almost as if the being who wears\nthese boots could walk on air.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 25216,
+  "name": "crown mind",
+  "short_descr": "Crown of the Mind",
+  "description": "A small crown seems to look right through you.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [35, 35, 35, 71, 0],
+  "level": 50,
+  "weight": 4,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 50
+   },
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "crown mind",
+    "description": "This small black crown houses small diamonds within each of it's\nhilts. It pulses with almost pure energy, yet seems slimey to the\ntouch.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 25217,
+  "name": "sign wooden",
+  "short_descr": "a wooden sign",
+  "description": "",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "sign wooden",
+    "description": "The Lost Prison was conceived and created by Lestregus.\nThis area is not to be traded or used in any other mud without the\npermission of the author. Author reachable at JLein@mindspring.com\nc1999\n"
+   }
+  ]
+ }
+]

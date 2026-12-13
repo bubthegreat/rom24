@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": true
+  }
+ },
+ "name": "Forgotten Isle",
+ "credits": "{50 51} Zornath Forgotten Isle",
+ "file_name": "forisle.are",
+ "index": 80,
+ "min_vnum": 8400,
+ "max_vnum": 8499
+}

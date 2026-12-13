@@ -1,0 +1,949 @@
+[
+ {
+  "vnum": 29901,
+  "name": "key charnag che'el",
+  "short_descr": "the steel gatekey of Charnag Che'el",
+  "description": "A glinting object is lying here in the ground. It looks like a key.",
+  "material": "steel",
+  "item_type": "key",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29902,
+  "name": "cavern painting",
+  "short_descr": "a painting of a cavern",
+  "description": "A painting of a cavern",
+  "material": "energy",
+  "item_type": "portal",
+  "extra_flags": ["no_locate", "hidden"],
+  "wear_flags": ["no_sac"],
+  "value": [0, 0, 0, 18169, 0],
+  "level": 0,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "vnum": 29903,
+  "name": "water weeds",
+  "short_descr": "some uprooted water weeds",
+  "description": "A thick bundle of water weeds lie here, pulled from the ground.",
+  "material": "plant",
+  "item_type": "pill",
+  "extra_flags": ["hidden"],
+  "wear_flags": ["take"],
+  "value": [40, "water breathing", "refresh", "refresh", ""],
+  "level": 50,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29904,
+  "name": "skeletal remains",
+  "short_descr": "a decaying assortment of bones rest here.",
+  "description": "The skeletal remains of an unlucky adventurer rest here.",
+  "material": "bone",
+  "item_type": "container",
+  "wear_flags": ["no_sac"],
+  "value": [20, 0, 0, 20, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29905,
+  "name": "bones skeletal remains",
+  "short_descr": "the shattered pile of bone",
+  "description": "Tiny fish dart about a pile of bones along the bottom of the lake.",
+  "material": "bone",
+  "item_type": "container",
+  "wear_flags": ["no_sac"],
+  "value": [20, 0, 0, 20, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 29906,
+  "name": "shell bracer",
+  "short_descr": "a bracer of hardened shell",
+  "description": "A chunk of broken shell rests here, still wet with moisture.",
+  "material": "ceramic",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [24, 24, 24, 12, 0],
+  "level": 51,
+  "weight": 10,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 29907,
+  "name": "shell belt",
+  "short_descr": "a sturdy belt of hardened shell",
+  "description": "A length of shell has been fashioned into a belt.",
+  "material": "ceramic",
+  "item_type": "armor",
+  "wear_flags": ["take", "waist"],
+  "value": [24, 24, 24, 12, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 29908,
+  "name": "Sturdy crossbow",
+  "short_descr": "a sturdy crossbow of fine oak",
+  "description": "A wooden bow of some sort has been left in the dust here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 6, 13, 128],
+  "level": 51,
+  "weight": 12,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 29909,
+  "name": "wicked flail iron",
+  "short_descr": "a wicked flail of barbed iron",
+  "description": "A tangle of iron and chains rest in a heap here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 6, 7, 42, 4],
+  "level": 51,
+  "weight": 19,
+  "cost": 4500,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -20,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 29910,
+  "name": "claymore splitter sword",
+  "short_descr": "a claymore of silver named, 'Shadow Splitter'",
+  "description": "A massive sword is firmly embedded into the earth before you.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "anti_evil", "anti_neutral", "no_locate", "metal", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 8, 40, 40],
+  "level": 52,
+  "weight": 24,
+  "cost": 9500,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -4,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 9,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 9,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3,
+    "progs": {
+     "fight": "fight_prog_cloak_embrace"
+    }
+   }
+  },
+  "vnum": 29911,
+  "name": "cloak embrace",
+  "short_descr": "a buzzing cloak named, 'Light's Embrace'",
+  "description": "A cloak writhes and hums of its own power on the ground.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "anti_evil", "anti_neutral", "no_locate"],
+  "wear_flags": ["take", "about"],
+  "value": [48, 53, 48, 74, 0],
+  "level": 51,
+  "weight": 14,
+  "cost": 12500,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "embrace",
+    "description": "Strange tendrils of flowing golden light whiz around to resemble the\nshape of a common cloak.  The strange energy flows outward from this garment\nfilling you with the strength and faith to continue on in your mission\nagainst those that oppose your crusade.  \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3,
+    "restrict": ["arcana"]
+   }
+  },
+  "vnum": 29912,
+  "name": "charm chain",
+  "short_descr": "a mithril chain dangling a heartstone charm",
+  "description": "A simple chain of mithril is tangled into a knot.",
+  "material": "mithril",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [54, 40, 54, 34, 0],
+  "level": 51,
+  "weight": 13,
+  "cost": 5700,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -15,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29913,
+  "name": "Gauntlets grasp",
+  "short_descr": "within the gauntlets grasp",
+  "description": "Within the gauntlets grasp",
+  "material": "mithril",
+  "item_type": "container",
+  "extra_flags": ["hidden"],
+  "value": [0, 0, 0, 1, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5,
+    "restrict": ["healer"]
+   }
+  },
+  "vnum": 29914,
+  "name": "scepter skulls",
+  "short_descr": "a scepter of skulls",
+  "description": "A long row of skulls rot along the ground here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["invis", "magic", "no_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 7, 33, 4],
+  "level": 51,
+  "weight": 16,
+  "cost": 3500,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": -4,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 29915,
+  "name": "slender wand ebony",
+  "short_descr": "a slender ebony wand",
+  "description": "A forgotten piece of onyx glimmers here.",
+  "material": "gem",
+  "item_type": "wand",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, 2, 2, "soften", 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 4000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4,
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 29916,
+  "name": "elemental ring",
+  "short_descr": "a thin band of adamantite engraved with runes",
+  "description": "A tiny circle of metal glints along the ground.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["invis"],
+  "wear_flags": ["take", "finger"],
+  "value": [30, 33, 30, 46, 0],
+  "level": 51,
+  "weight": 2,
+  "cost": 3500,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5,
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 29917,
+  "name": "sash glyphs",
+  "short_descr": "a thick sash embroidered with glyphs",
+  "description": "A band of cloth has been forgotten here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "waist"],
+  "value": [26, 34, 26, 48, 0],
+  "level": 51,
+  "weight": 3,
+  "cost": 2400,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 51
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 29918,
+  "name": "slender sword",
+  "short_descr": "a well-balanced blade of engraved steel",
+  "description": "A fine blade of steel is stuck into the earth here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["metal"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 6, 3, 0],
+  "level": 51,
+  "weight": 17,
+  "cost": 3500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "wear": "wear_prog_cloak_displacement",
+     "remove": "remove_prog_cloak_displacement"
+    }
+   }
+  },
+  "vnum": 29919,
+  "name": "shifting cloak darkness",
+  "short_descr": "a shifting cloak of swirling shadows",
+  "description": "A writhing mass of darkness swells upon the ground.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["invis", "no_remove", "no_locate"],
+  "wear_flags": ["take", "about"],
+  "value": [55, 62, 55, 86, 0],
+  "level": 55,
+  "weight": 14,
+  "cost": 6500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29920,
+  "name": "gloves might",
+  "short_descr": "dark leather gloves of infernal might",
+  "description": "A simple looking pair of leather gloves lay forgotten.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["hum", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [32, 55, 34, 37, 0],
+  "level": 51,
+  "weight": 10,
+  "cost": 6500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29921,
+  "name": "Armguards intestine",
+  "short_descr": "armguards made of woven storm giant entrails",
+  "description": "A pile of entrails fester along the path here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "arms"],
+  "value": [32, 48, 26, 21, 0],
+  "level": 51,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 51,
+    "where": 3,
+    "bitvector": 262144
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 29922,
+  "name": "sack red hide",
+  "short_descr": "a sack made of ancient dragon hide",
+  "description": "A simple sack lies in a heap here.",
+  "material": "dragonscale",
+  "item_type": "container",
+  "extra_flags": ["no_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [100, 0, 0, 100, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 4500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29923,
+  "name": "pulsing vortex",
+  "short_descr": "a pulsing vortex swirls within an ebony frame.",
+  "description": "A pulsing vortex swirls within an ebony frame.",
+  "material": "energy",
+  "item_type": "portal",
+  "extra_flags": ["no_purge", "no_locate"],
+  "wear_flags": ["no_sac"],
+  "value": [0, 0, 0, 14249, 0],
+  "level": 0,
+  "weight": 5,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pulsing",
+    "description": "The swirling mass pulses within a blackened wooden frame, as a faint howling echoes.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 29924,
+  "name": "onyx kris",
+  "short_descr": "a jagged kris of pure onyx",
+  "description": "A wavy piece of onyx glistens in the light here.",
+  "material": "gem",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "no_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 8, 6, 2, 16],
+  "level": 51,
+  "weight": 4,
+  "cost": 2900,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 29925,
+  "name": "carapace spider",
+  "short_descr": "a carapace of the massive spider",
+  "description": "Some leathery hide forms a carapace along the ground.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["vis_death"],
+  "wear_flags": ["take", "body"],
+  "value": [43, 65, 36, 29, 0],
+  "level": 51,
+  "weight": 21,
+  "cost": 1200,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 29926,
+  "name": "spider bracer",
+  "short_descr": "a bracer made of spider hide",
+  "description": "A simple bracer of some sort of hide rots along the ground.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["vis_death"],
+  "wear_flags": ["take", "wrist"],
+  "value": [40, 40, 40, 40, 0],
+  "level": 51,
+  "weight": 15,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29927,
+  "name": "spider eyes wand",
+  "short_descr": "a cluster of spider eyes",
+  "description": "Several eyes stare up at you from the ground here.",
+  "material": "flesh",
+  "item_type": "wand",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, 3, 3, "web", 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 3500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 29930,
+  "name": "dark axe fluid",
+  "short_descr": "an iron axe coated in a dark, thick fluid",
+  "description": "Flies buzz around what appears to be an axe here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 7, 31, 128],
+  "level": 51,
+  "weight": 23,
+  "cost": 4500,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -20,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3,
+    "restrict": ["giant"]
+   }
+  },
+  "vnum": 29931,
+  "name": "spider pendant",
+  "short_descr": "a swirling pendant shaped like a spider",
+  "description": "A tiny vortex of energy calls out to you on the ground here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["hum", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "neck"],
+  "value": [36, 40, 36, 56, 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 5500,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 51,
+    "where": 3,
+    "bitvector": 8
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4,
+    "restrict": ["giant"]
+   }
+  },
+  "vnum": 29933,
+  "name": "pure blood sword blade",
+  "short_descr": "a blade of shining onyx named,'Pure Blood'",
+  "description": "A exquisite blade of onyx awaits an able hand along the ground here.",
+  "material": "gem",
+  "item_type": "weapon",
+  "extra_flags": ["anti_good", "anti_neutral", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 7, 49, 8],
+  "level": 52,
+  "weight": 10,
+  "cost": 45000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29937,
+  "name": "pulsing violet altar",
+  "short_descr": "a pulsing violet altar of glass",
+  "description": "A pulsing violet altar of glass hums here.",
+  "material": "glass",
+  "item_type": "container",
+  "extra_flags": ["hum", "no_locate"],
+  "wear_flags": ["no_sac"],
+  "value": [25, 1, 0, 1, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3,
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 29938,
+  "name": "onyx figurine spider",
+  "short_descr": "an onyx figurine of a spider",
+  "description": "What seems to be a spider made of onyx rests on the ground here, twitching.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["anti_good", "rot_death", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 6,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 50,
+    "where": 2,
+    "bitvector": 2048
+   },
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 29942,
+  "name": "cracked vial",
+  "short_descr": "a tiny, cracked vial",
+  "description": "Almost too small to see, a tiny vial is here.",
+  "material": "glass",
+  "item_type": "pill",
+  "extra_flags": ["no_drop", "no_uncurse"],
+  "wear_flags": ["take"],
+  "value": [70, "hex", "atrophy", "power word kill", ""],
+  "level": 51,
+  "weight": 7,
+  "cost": 10000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5,
+    "restrict": ["bard"]
+   }
+  },
+  "vnum": 29943,
+  "name": "shield silver",
+  "short_descr": "a shining tower shield of pure silver",
+  "description": "Light reflects off this shield of pure silver.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "shield"],
+  "value": [150, 112, 150, 93, 0],
+  "level": 51,
+  "weight": 39,
+  "cost": 8500,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 51,
+    "where": 3,
+    "bitvector": 65536
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 51
+   }
+  ]
+ }
+]

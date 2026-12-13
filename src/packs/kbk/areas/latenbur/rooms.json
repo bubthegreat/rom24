@@ -1,0 +1,630 @@
+[
+ {
+  "vnum": 111,
+  "name": "A carved stone archway",
+  "description": "A well-kept cobblestone path leads under a wide archway into the heart of the village.\nFaint sounds of traders and a clang of steel ring out from beyond. Judging from the\namount of wagons that roll past and the presence of armed guards nearby, wealth and\npleasure is merely a few steps towards the bustling village. Near the base of the arch\nan unusually crude carving stands out amongst the other more skillfully done etchings.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 112,
+    "description": "Further down a cobblestone path\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26108,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "carving",
+    "description": "Welcome to the Lattenburrow Downs! Entertainment for the Masses!\n"
+   },
+   {
+    "keyword": "crude",
+    "description": "Tiny scratching can be made out to read, My first area, hope you boys and girls enjoy\nit. A hefty thanks to everyone that helped me. Especially to Zornath and barley and hops.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 112,
+  "name": "Along the cobblestone path",
+  "description": "On further down the path the cobblestone shows sign of wear from the constant foot and\nwagon traffic it sees on a daily basis. Towards the east, the vibrant sounds of buying\nand selling echo. While towards the north, you believe you hear whips cracking and deep\ngutteral growls. A wide variety of people shuffle by, though the majority head towards the\nvillage heart. While huge beasts of men in odd armors and hides trudge towards the north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 120,
+    "description": "A bend on the cobblestone path.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 113,
+    "description": "The entrance of the marketplace lies to the east.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 111,
+    "description": "The archway towers over the path to the south.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 113,
+  "name": "Entrance to the Marketplace",
+  "description": "An almost overwhelming blur of activity and noise fills your eyes and ears all at once.\nVillagers scramble towards the next makeshift shop, where the merchants yell their latest\nwares and prices. Guards push their way through the swarming crowds to maintain the peace\nthe best they can among the chaos. Towards the east the crowd thickens even more and\nfurther north the sounds of combat and a deep voice yelling orders rings out.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 114,
+    "description": "Borlabor's House of Combat\n",
+    "key": 0
+   },
+   "east": {
+    "to": 115,
+    "description": "The central marketplace is to the east.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 112,
+    "description": "The cobblestone path is to the west\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 114,
+  "name": "House of Combat",
+  "description": "A flurry of activity and the ringing of steel on steel echoes throughout this stone\nhall. Built stone by stone by the retired dwarf champion of the arena, Borlabor, he\nchose to pass on his knowledge of battle to young warriors within this school. The\nreputation of brutal teaching methods float on hushed whispers through the village.\nBanners hang down from the ceiling bearing the names and feats of former champions and\nonce students that were trained here. Every corner is filled with students wildly \nhacking away at their opponent, while a sturdy dwarf circles them hooting and hollering.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 113,
+    "description": "The bustling marketplace is to the south\n",
+    "key": 0
+   },
+   "up": {
+    "to": 144,
+    "description": "Fine stone stairs lead up into another chamber.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 115,
+  "name": "The Central Marketplace",
+  "description": "A massive sea of people struggle to move to one of the numerous stalls\nthat have been set up here.  A finer quality of wares can be found here, for\nthe right price.  A maddening pace seems commonplace here and the guards\nhave an uneasy look about them. They realize that with this amount of\npeople they would be hard pressed to keep the peace if any violence should erupt.\nWith the fevered pitch of the haggling, and the common arguments over prices\nperhaps they do have reason to be concerned. A flowery scent wafts in from the north.\nWhile to the east, a battered sign swings in the wind indicating a weapon shop.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 116,
+    "description": "A pleasing sight of greenery catches your vision.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 117,
+    "description": "What seems to be a weapons shop lies to the east.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 118,
+    "description": "Towards the south, you see a multitude of wagons.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 113,
+    "description": "The entrance to the marketplace lies westward.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "A heavily weathered sign swings from above the shops door reading:\nThe Crimson Rapier: Fine weapons at reasonable prices!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 116,
+  "name": "Trader's Retreat",
+  "description": "The sounds of the roaring marketplace slowly fade away as the small shrubs and maple\ntrees shield out the chaos. A few exhausted traders line the lush grass taking a\nbreak from shopping. Vibrant flowers sprinkle the ground and a cool breeze blows through\nthe treetops. It is hard to believe a place this serene and beautiful is only paces\naway from such a bustling scene. A few park benches line the small dirt path as the\nwarmth and calmness of the greenery seems to wash over you. \n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 115,
+    "description": "The hustle and the bustle of the marketplace is south.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 117,
+  "name": "The Crimson Rapier",
+  "description": "A well lit and tidy shop, a huge counter of oak spreads across the room. A young boy\nstands behind it, eagerly watching your every move. A broad display of blades line the \nback wall behind the shopkeep. They all seem in pristine shape and well-crafted. There\nare a few signs indicating a particular model of sword is out of stock. Apparently\nthis shop does quite a brisk business. Wondering if you are going to buy anything\nthe boy looks out the door to make sure the guards are well within reach, should you\ndecide to cause any trouble in his shop. The noisy marketplace is towards the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 115,
+    "description": "The central marketplace is to the west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 118,
+  "name": "A loosely-paved square",
+  "description": "Uneven rows of wagons and carts line the sides of the path here. This is where the\nmerchants unload all their wares to transport them into the marketplace. The paving\nstones are battered and chipped from the heavy loads of the wagons that come to rest\nhere. Runners run back and forth from wagons to merchants, keeping them well supplied.\nGuards hired by the merchants lean against their appointed wagons keeping any would\nbe thieves at bay. A strange smell comes from an unusual looking shop to the south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 115,
+    "description": "The central marketplace is to the north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 119,
+    "description": "A strange looking shop lies to the south.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "wagon",
+    "description": "A line of wagons sit side by side on this narrow path. You believe one of them to be\nopen allowing you to look into the back of it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 119,
+  "name": "Everyday Elixirs",
+  "description": "As you enter this strange little shop, a loud chime rings through the shop. The ring\nbrings a frazzled looking old man out from the backroom to lean on the front counter.\nAll around you, beakers, flasks and testubes bubble and glow upon their shelves. Some\nare clearly labeled while others you can't imagine ingesting the vile liquid within.\nWhile the name of the shop might be misleading, the wicked gleam in the old wizards\neyes reassures you there can be some powerful concoctions purchased here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 118,
+    "description": "The wagons and carts rest outside the shop to the north.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 120,
+  "name": "A bend in the path",
+  "description": "The fine cobblestone path bends towards an imposing structure. Massive reinforced gates\nare swung open allowing access into the arena's stands. Multi-colored banners whip in\nthe wind alongside the path and a roaring crowd can be heard among blasting horns.\nSmall crowds gather here talking in hushed tones about the latest champion and many a\ngold piece is exchanged between hands for lost bets. The cheers and jeers swell in\nvolume within as the battles wage. The excitement of the arena is towards the west.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 112,
+    "description": "The cobblestone path is south\n",
+    "key": 0
+   },
+   "west": {
+    "to": 121,
+    "description": "The grand entrance of the arena awaits.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 121,
+  "name": "The Grand Entrance",
+  "description": "Granite pillars soar to the ceiling in this lavish hall. Gold and silver inlays sparkle\nupon the walls and every stone shines as if newly set. Everything seems designed to\nimpress and please any who would come here. A large steel porticullis is closed to the\nwest, but peering through it you notice warriors preparing themselves to do battle\nwithin the arena. A muscular man ushers would be champions into the arena while keeping\ngawkers away and selling them tickets into the stands to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 120,
+    "description": "The cobblestone path leads away.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 122,
+    "description": "The stands for the audience lies to the south.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 126,
+    "description": "Through the door to the west, you hear muffled voices.\n",
+    "key": 121,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 122,
+  "name": "Beginning of the Stands",
+  "description": "Rows upon rows of orange colored stone benches stairstep towards the sky providing a\ngrand view of the battles taking place on the floor of the arena. Several vendors move\nthrough the crowd, selling the rowdy on-lookers roses, mead and the occasional rotten\ntomato. There are many standing on the benches screaming at the warriors of what they\nshould do next, as another beside them yells out the total opposite. More of the stands\nare towards the south which seem even louder and unruly.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 121,
+    "description": "The grand entrance of the arena is north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 123,
+    "description": "The stands continue on.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 123,
+  "name": "Middle of the stands",
+  "description": "These seats are coveted among those that frequent the arena as they provide the best\nview of the entire battleground. Fights are common here as someone tries to get a better\nseat to view the carnage below them. Guard patrols are often seen strutting through\nto maintain the peace. Though their presence does not go unoticed, it does little to\ncurtail the rampant gambling and underhanded dealings this section of the stands are\nfamous for. Only the most unruly and die hard fans with something to lose sit here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 122,
+    "description": "The beginning of the stands roar to the north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 124,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 124,
+  "name": "End of the stands",
+  "description": "The crowd is sparse along the rows of stands here. The majority that sit here are dressed\nin fine robes and have obtained these seats due to their wealth and power. Slaves run\nback and forth delivering to their rich masters anything their hearts desire. Guards\npatrols here are heavy and ever vigilant. To the south a tiny flight of stairs lead up\nto a box overlooking the entire stands and battlegrounds.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 123,
+    "key": 0
+   },
+   "up": {
+    "to": 125,
+    "key": 124,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 125,
+  "name": "The Proprietor's Box",
+  "description": "Lavish in every way, it seems this is where the majority of the wealth of the arena ends\nup. Gold trim runs along the ceiling of the dark maple walls that boast several fine\nworks of art hanging from them. A finely carved desk, topped with a polished granite\nsurface holds many small jewels and trinkets. Peering from behind this grand statement \nof wealth is a rather chubby man, wringing his hands in anticipation of your visit.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate"],
+  "exits": {
+   "down": {
+    "to": 124,
+    "key": 124,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "jaw",
+    "description": "The intricate carving of the dragon ends in this gaping jaw, it seems to be just slightly\nbig enough to be able to hold something within. Let's hope this dragon does not bite.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 126,
+  "name": "Preparation Room",
+  "description": "A flurry of activity fills this room, as would be fighters make final checks to their\nweapons and armor. A giant of a man barks out names off the list he carries and quickly\nlets them through the oaken door to the south to seek fame and glory. This room smells\nof old sweat and tensions run high as wild-eyed men size up their competition. In the\nshadows of the back of the room, several men spar with each other, while others sit\nand calmly meditate, trying to overcome the fear and nerves that have taken hold.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 121,
+    "description": "The grand entrance lies back to the east.\n",
+    "key": 121,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]
+   },
+   "south": {
+    "to": 127,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 127,
+  "name": "Beginning of the arena floor",
+  "description": "The expanse of the arena floor opens up before the screaming crowds and the relentless\nheat that rises from the sandy floor. There is no covering overhead, allowing any sort\nof weather to fall upon the competitors heads. When the sun comes out, the stands to\nthe east seem to be on fire, thanks to their orange coloring, which has often led to\na champion being felled by the distraction. The arena spreads out in all directions.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 126,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 134,
+    "key": 0
+   },
+   "south": {
+    "to": 133,
+    "key": 0
+   },
+   "west": {
+    "to": 128,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 128,
+  "name": "The northwestern corner",
+  "description": "The dull roar of the crowds still echo within the furthest corner from the stands, often\nreferred to as the \"Cowards Corner\", for it's distance from the true battles. Small\nclouds of dust whip in the wind with even the slightest footfall upon the dry sand floor.\nA gut wrenching odor infests this place, it's source the battered cage of iron bars that\nrests to the west. The rest of the arena lies towards the east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 127,
+    "key": 0
+   },
+   "south": {
+    "to": 130,
+    "key": 0
+   },
+   "west": {
+    "to": 129,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 129,
+  "name": "The beast cages",
+  "description": "A cramped cage lined with a stinking layer of hay and woodchips borders the arena.\nIt is here that the animals and beasts are held that are used to spice up what would\nbe rather dull fights. Deep grooves run along the stone walls, made by the thrashing\nof hooves and horns of some unwilling participant in these games. The foul odor and\nthe dry winds from the arena floor blowing in make this quite the hellish prison.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 128,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 130,
+  "name": "Beside the cages",
+  "description": "Raw iron bars run the length of the wall to the west, keeping the wild beasts that are\nreleased into the arena at bay. The crowds cheers and the growling from the pens make it\nquite difficult to hear anything, or anyone that might be coming over the hill in the\ncenter, which is towards the east. While not the best position, it does provide one with\nquick knowledge of when the cages open..though by then, it is almost too late.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 128,
+    "key": 0
+   },
+   "east": {
+    "to": 133,
+    "key": 0
+   },
+   "south": {
+    "to": 135,
+    "key": 0
+   },
+   "west": {
+    "to": 131,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 131,
+  "name": "The beast cages",
+  "description": "Piles of dung are beginning to pile up in the corners of this musty cell. Sturdy hooks\nline the back wall from which hang thick iron chains. Scattered tufts of fur are upon\nthe floor, embedded in the moist filth that coats it. The multitude of buzzing insects\nin the air is nearly too much to handle. Whatever poor creature calls this place home\ncan only be expected to be fierce and more importantly..hungry.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 130,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 132,
+  "name": "You are screwed.",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "no_newbie", "no_gate"]
+ },
+ {
+  "vnum": 133,
+  "name": "Center of the arena",
+  "description": "Upon this slightly raised hill of sand is where the bloodiest battles often happen for\nthis is where the contestants can catch the eye and the cheers of the crowds. Crimson\nstains are everywhere upon the ground, as well as shattered blades and the splinters of\nbroken shields. The heat of the sun beats down from above mercilessly as the dry wind\nwhips through. The rest of the arena spreads out in all directions from the hill.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 127,
+    "key": 0
+   },
+   "east": {
+    "to": 140,
+    "key": 0
+   },
+   "south": {
+    "to": 137,
+    "key": 0
+   },
+   "west": {
+    "to": 130,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 134,
+  "name": "The northeastern corner",
+  "description": "The bottom wall of the massive stands runs down the eastern side of this patch of \nsunbaked earth, while a stone wall is to the north. A vantage point that many champions\nhave come to use, to guard their backs against the walls, or at times creating for \nthemselves a corner in which to die painfully. The roar from the crowd can be quite the\ndistraction here, as well as the occasional rotten tomatoes that come hurtling in from \na displeased onlooker. An escape from the corner can be had to the west or south.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 140,
+    "key": 0
+   },
+   "west": {
+    "to": 127,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 135,
+  "name": "Southwestern corner",
+  "description": "The heat rises from the sunbaked earth with brutal intensity presenting another challenge\nof the arena itself. If battling other champions were not enough, the elements play a\nrole in this place as well. Several champions have succumbed to the severe heat and have\nsurrendered their lives in times past. Hot breezes carry with it a foul stench emanating\nfrom the west, as the rest of the arena spreads out to the north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 130,
+    "key": 0
+   },
+   "east": {
+    "to": 137,
+    "key": 0
+   },
+   "west": {
+    "to": 136,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 136,
+  "name": "The Beastmaster's Den",
+  "description": "A dank and cramped cell houses the arena's master of the beasts. Tools rest within reach\nupon rickety looking workbenches as upon the walls various collars and barbed whips\nhang awaiting their next victim. Lanterns slowly burn, just casting enough light to give\nthis place strange shadows that play along the rusted jaws of traps. The floor is a \nsoggy mess of discarded waste and excrement, and the being responsible for it all turns\non his heel to wonder why you have dared set foot into his sanctuary.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 135,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 137,
+  "name": "The southern wall",
+  "description": "Along the southern wall, this has become a favorite vantage point for many that compete\nhere. With their back protected by the wall to the south, they can watch others come\nover the hill in the center, allowing them to rain death on the unlucky soul trudging\ndown the sandy descent. A multitude of small, loose stones rest lightly in the sand on\nthe ground perhaps ammunition for a sling in battles past. From here the hill of the\ncenter can be seen north, and the rest of the arena is west and east.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 133,
+    "key": 0
+   },
+   "east": {
+    "to": 138,
+    "key": 0
+   },
+   "west": {
+    "to": 135,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 138,
+  "name": "Southeastern corner",
+  "description": "The proprietors box sits overhead the stands to the east, casting a shadow onto the sands\nhere providing much needed shade to the champions. This place has come to be known as \nthe \"Oasis\", for its meager escape from the punishing rays of the sun. The roar of the\ncrowd is more subdued here due to the fact that only the eyes of the most powerful and\nwealthy can afford the southernmost seats and hooting and hollering would only make them\nlook like common folk. The rest of the sun drenched arena continues north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 140,
+    "key": 0
+   },
+   "west": {
+    "to": 137,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 139,
+  "name": "Mistake number two",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "no_newbie", "no_gate"]
+ },
+ {
+  "vnum": 140,
+  "name": "Near the stands",
+  "description": "Tiny patches of green speckle the ground throughout this patch of sandy soil. The only\nreason being, is that this place is known between the competitors and the crowd alike\nas where showboating happens. More theatrical battles happen here, instead of the bloody\ncarnage elsewhere. This wise move by the arena's proprietor keeps up attendance and\nmakes the seats overlooking this place highly sought after by poor and rich alike.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 134,
+    "key": 0
+   },
+   "south": {
+    "to": 138,
+    "key": 0
+   },
+   "west": {
+    "to": 133,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 141,
+  "name": "Mistake Number one",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "no_newbie", "no_gate"]
+ },
+ {
+  "vnum": 144,
+  "name": "Upper training grounds",
+  "description": "The breakneck pace of the training below seems to fade away slightly as students focus\nmore upon ripostes and blocking within this hall. They move slowly and with a practiced\nhand making them appear to stand still compared with the bustle below. A red circle is\ndrawn upon the wooden floor, creating a dueling ring to put their new found tactics\nto a true test. From a stone archway to the north, a deep voiced chanting resonates.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_newbie"],
+  "exits": {
+   "north": {
+    "to": 145,
+    "description": "A stone archway leads into a solemn looking chamber.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 114,
+    "description": "Stairs lead down to the lower floor.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "scribbles",
+    "description": "Tiny, crude letters read, \"Hello. My name is Katistrofik. Please beat me.\". Strange.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 145,
+  "name": "Chapel of War",
+  "description": "The same fine stone lines the walls here as the rest of the school, the only difference\nbeing that it has been buffed to a natural luster. Various instruments of battle are\ndisplayed upon a row of short stone pillars that lead the way to an altar of unfinished\nstone. Broadswords, shields and flails rest upon these pillars, allowing one to pick\nthem up and feel their weight and edge. Tiny dwarven runes flicker upon the slab of\nstone that makes up the altar, and it is here one might meditate before the eyes of \nthe lords of battle and war before a match in the arena.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_newbie"],
+  "exits": {
+   "south": {
+    "to": 144,
+    "description": "The grunts and clashing of blades echoes from the south.\n",
+    "key": 0
+   }
+  }
+ }
+]

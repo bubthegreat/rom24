@@ -1,0 +1,434 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 17800,
+  "name": "hide green sea serpent",
+  "short_descr": "a hide from a green sea serpent",
+  "description": "A green hide lays balled up here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [24, 37, 20, 16, 0],
+  "level": 45,
+  "weight": 16,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 17801,
+  "name": "rear claws green sea serpent",
+  "short_descr": "the rear claws of a green sea serpent",
+  "description": "A pair of claws lay here looking deadly.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [21, 32, 18, 14, 0],
+  "level": 45,
+  "weight": 14,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 45
+   },
+   {
+    "location": 14,
+    "modifier": 75,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 17802,
+  "name": "hide red sea serpent",
+  "short_descr": "a hide of a red sea serpent",
+  "description": "A red hide lays balled up here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [34, 51, 28, 22, 0],
+  "level": 45,
+  "weight": 21,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 17803,
+  "name": "front claws red sea serpent",
+  "short_descr": "the front claws of a red sea serpent",
+  "description": "A pair of claws lay here looking deadly.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [21, 32, 18, 14, 0],
+  "level": 45,
+  "weight": 12,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -7,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 17804,
+  "name": "arm bands golden",
+  "short_descr": "a pair of golden arm bands inscribed with a trident",
+  "description": "A pair of golden arm bands lays discarded in a corner.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "arms"],
+  "value": [41, 31, 44, 26, 0],
+  "level": 40,
+  "weight": 27,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 17805,
+  "name": "trident golden",
+  "short_descr": "a golden trident",
+  "description": "A golden trident lays here looking menacing.",
+  "material": "gold",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "no_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 6, 7, 28, 0],
+  "level": 40,
+  "weight": 20,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 17806,
+  "name": "helm golden",
+  "short_descr": "a golden helm decorated with sea serpent horns",
+  "description": "A large helm rests here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [41, 31, 44, 26, 0],
+  "level": 40,
+  "weight": 27,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 17807,
+  "name": "spear poison-tipped",
+  "short_descr": "a poison-tipped spear",
+  "description": "A thin, golden stick with a sharp, pointed end lies here.",
+  "material": "gold",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "no_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 10, 6, 11, 32],
+  "level": 40,
+  "weight": 33,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 17808,
+  "name": "comb finger coral",
+  "short_descr": "a comb made from finger coral",
+  "description": "A skillfully crafted comb lays half hidden here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 8,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 17809,
+  "name": "necklace blue starfish",
+  "short_descr": "a necklace made from blue starfish",
+  "description": "A necklace made from blue starfish lays in a crumpled heap.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless"],
+  "wear_flags": ["take", "neck"],
+  "value": [11, 16, 9, 7, 0],
+  "level": 35,
+  "weight": 8,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 17810,
+  "name": "bracelet seahorses",
+  "short_descr": "a bracelet made from seahorses",
+  "description": "A bracelet made from seahorses lies neglected in a small pile.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless"],
+  "wear_flags": ["take", "wrist"],
+  "value": [11, 16, 9, 7, 0],
+  "level": 35,
+  "weight": 10,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 17811,
+  "name": "ring black pearl",
+  "short_descr": "a black pearl ring",
+  "description": "A black pearl ring lies here completely fogotten.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless"],
+  "wear_flags": ["take", "finger"],
+  "value": [12, 18, 15, 14, 0],
+  "level": 35,
+  "weight": 3,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": -4,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   }
+  ]
+ }
+]

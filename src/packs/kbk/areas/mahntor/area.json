@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Mahn-Tor",
+ "credits": "{ 5 35} Chris   The Keep of Mahn-Tor",
+ "file_name": "mahntor.are",
+ "index": 16,
+ "min_vnum": 2300,
+ "max_vnum": 2399
+}

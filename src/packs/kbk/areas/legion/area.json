@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Arkham legion",
+ "credits": "{30 51} Ceran   Arkham Legion",
+ "file_name": "legion.are",
+ "index": 26,
+ "min_vnum": 29500,
+ "max_vnum": 29899
+}

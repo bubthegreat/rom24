@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Sands of Sorrow",
+ "credits": "{10 20} Anon    Sands of Sorrow",
+ "file_name": "eastern.are",
+ "index": 11,
+ "min_vnum": 5000,
+ "max_vnum": 5099
+}

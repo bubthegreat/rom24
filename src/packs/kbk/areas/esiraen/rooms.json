@@ -1,0 +1,326 @@
+[
+ {
+  "vnum": 27500,
+  "name": "Beneath a Tumultuous Waterfall",
+  "description": "The deluge pounds and writhes about you as it spills forth into this\nlarge hollowed out river basin and eagerly froths toward the south. \nOccasionally the tenacious form of a colorful salmon appears for a fleeting\nmoment amidst the foaming white waters, locked in a primordial need to throw\nitself against the currents and oft-times fruitlessly seek out the place of\nits spawning.  Without a care for you, the wildly churning river continues\nonward towards the south.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 27501,
+    "description": "Fiercely churning with white water and foam, the river continues. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27501,
+  "name": "Headwaters of the Esiraen River",
+  "description": "Swift, and unbridled in its perpetually flowing course the river broadens\nwithout warning, though its southward course seems to show no signs of\nslowing.  From the debris of felled trees and the odd piece of worked wood\nor rusted steel, it appears that this river often crests above its banks and\nmakes short work of most things in its path.  The great river continues\nsouthward, the roaring tumult of water sounding from both directions.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27500,
+    "description": "The churning whitewater continues in this direction, towards a waterfall.  \n",
+    "key": 0
+   },
+   "south": {
+    "to": 27502,
+    "description": "The swiftly flowing whitewater rushes onward in this direction, a distant\nroar audible towards the south.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27502,
+  "name": "Above a Tumultuous Waterfall",
+  "description": "Shimmering plumes of mist rise in billowing clouds as the frothing white\nwater rushes and careens over the lichenous rocks and boulders which line\nthe sides and sit amidst the frightful currents.  Churning ferociously as it\ncast itself over the edge of the falls, the water rambles forward and\nfollows the winding, serpentine path of the river.  Towering conifers, rowan\nand oaks rise with simple beauty towards the heavens, the swaying of their\nbranches lost amidst the roar of the waterfall.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27501,
+    "description": "Towards the north, the continuous roar of rapidly flowing white water\ngreets you, and the wide expanse of the river lies spread before you.  \n",
+    "key": 0
+   },
+   "down": {
+    "to": 27503,
+    "description": "Peering downward as you hold precariously against the currents, anything\nvisible below is lost in the cloy, billowing mist which flows constantly.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27503,
+  "name": "Beneath a Tumultuous Waterfall",
+  "description": "It's almost impossible to avoid getting wet, as you stand near this\nraging waterfall.  The soft hiss of foam is devoured by the unintelligable\ngurgling and splashing of water as it beats upon rocks and the frothing\nsurface of the river.  Crystal clear stripes writhe about, appearing and\nvanishing as the water swirls with bubbles and suds.  At the sides of the\nwaterfall miniature whirlpools form with impressive frequency before\ndispersing as the water rushes onward.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 27504,
+    "description": "Swirling wildly, the rapidly flowing water continues on its course.  \n",
+    "key": 0
+   },
+   "up": {
+    "to": 27502,
+    "description": "Water rushes downward with crushing force as the river continues.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27504,
+  "name": "Along the Esiraen River",
+  "description": "A loud crashing sounds from off toward the east, its point of origin hard\nto distinguish amidst the churning of the water as it rushes onward and laps\nat the sides of the river.  Towering rowans and oaks skirt the river on\neither side, the distant canopy of conifers visible toward the north, where\nthe ground slopes steeply upward.  A great eagle preens itself over the\npartially devoured corpse of a salmon on the western bank, its luminous eyes\nturning towards you as you pause momentarily.  Heedless of anything save\ncontinuous motion, the Esiraen River flows ever southward.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27503,
+    "description": "Swiftly flowing white-water rushes towards you as the river slopes\ngradually upward.  \n",
+    "key": 0
+   },
+   "south": {
+    "to": 27505,
+    "description": "Churning and gurgling with vigorous strength, the river continues onward.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27505,
+  "name": "A bend in the Esiraen River",
+  "description": "Rushing forward the indomitable river waters have carved a thick swathe\ninto the rocky earth.  Flowing from the north towards the east, the river\ntwists like an enormous, sinuous serpent, winding its forward like a\nshimmering juggernaut.  Luxuriant rowans rise skyward to the southwest,\ntheir leafy boughs swaying gently within the wind.  High above you see the\ngraceful silhouette of an eagle as it glides upon the winds, its keen eyes\nno doubt scouring the frothing river for an unlucky salmon to feast upon.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27504,
+    "description": "With a dull roar, the foam-covered waters rush onward.  \n",
+    "key": 0
+   },
+   "east": {
+    "to": 27506,
+    "description": "Swirling and twisting, the fiercely flowing waters continue onward.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27506,
+  "name": "A bend in the Esiraen River",
+  "description": "The exposed roots of ancient oaks and rowan trees some thirty or more\nmeters upward upon the river slope, tell of how great the channel can become\nin times of flooding as you move along its path.  The shattered remnants of\ntrees and oddly placed rocks and boulders of middling size lay strewn about\nhaphazardly, still further testament to the potential strength of the\nonrushing waters.  The water about you has shifted into a dirty brown and\noff-colored white here and towards the south, while its winding form appears\nmore wholesome toward the west.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 27507,
+    "description": "The murky brown water froths and rages onward.  \n",
+    "key": 0
+   },
+   "west": {
+    "to": 27505,
+    "description": "The river winds westward, though the current pushes against you in this\ndirection.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27507,
+  "name": "Along the Esiraen River",
+  "description": "Murky brown water swirls and gurgles about you as it washes its way\nsouthward, thick tendrils of dirty-white foam forming and shifting along its\nprotean surface.  Occasionally an errant branch washes past you with\nimpressive speed, a hapless victim of the raging waters.  Along the\nriverbanks matted refuse composed of tree limbs, trunks and oddly placed\nrocks mar the lush beauty of the great oak and rowan trees.  Treacherous due\nto the errosive waters, the muddy banks are simply impassable, preventing\nyou from venturing into the wilds, while likewise keeping any wildlife save\nfor the bravest from attempting to quench their thirst here.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27506,
+    "description": "The river is a murky brown in this direction, its fierce currents\nfighting to push you back.  \n",
+    "key": 0
+   },
+   "south": {
+    "to": 27508,
+    "description": "The roar of the river builds into a frightening crescendo as you look\ntowards the south.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27508,
+  "name": "Above a Tumultuous Waterfall",
+  "description": "The water froths and churns wildly around you, silt and fallen tree limbs\ninexorably flowing towards the east, despite being on the verge of a\ntorrential waterfall.  A few brave fish wriggle in vain as they try to avoid\nthe overwhelming strength of the currents, their slim bodies taking to the\nair in hopes of gaining against the onrushing waters.  Gossamer fine mists\nrise high into the air, only to waft downward anew.  The constant play of\nforce creating a billowing cloud of moisture which has obviously aided the\nsurrounding fauna with an abundance of life-giving sustenance.  Regardless,\nyou know you can't remain here long as you fight against the warring\ncurrents.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27507,
+    "description": "The water towards the north is dark and murky, silt and earth reduced to\nminiscule granules caught amidst the rapid currents as they push you in two\ndirections at once.  \n",
+    "key": 0
+   },
+   "east": {
+    "to": 27516,
+    "key": 0
+   },
+   "down": {
+    "to": 27509,
+    "description": "Devoid of the murky brown which marks the water which flows from the\nnorth, the great river plummets downward and out of sight.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27509,
+  "name": "Beneath a Tumultuous Waterfall",
+  "description": "Plumes of foam rise amid the moisture burdened air, saturating your skin\nand garments with finely beaded water droplets as you gaze upward at the\nwaterfall.  Wan shafts of light filter through the cloy deluge of mist,\nreflecting and refracting in beautifully eclectic patterns, no two of which\nare ever the same.  A variety of fish swim and cavort about the outer\nfringes of the waterfall, taking full advantage of the hapless insects,\nwhose wings have succumbed to the weight of the moisture and have fallen\ninto the swiftly flowing waters.  Fighting against the current, which\ngurgles and roils southward, you can attempt to make your way to the apex of\nthe waterfall or let the waters carry you away.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 27510,
+    "description": "The raging white-water continues unabated.  \n",
+    "key": 0
+   },
+   "up": {
+    "to": 27508,
+    "description": "The apex of the waterfall froths and roils high above you.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27510,
+  "name": "Along the Esiraen River",
+  "description": "The air is alive with the sound of onrushing water and the reflective\nforms of nimble dragonflies as they wind speedily about.  Occasionally an\nagile bird tests itself against the dragonflies, darting from the precincts\nof the trees, which rise above the river's slopes, intent upon devouring one\nof the frantic insects.  Rarer still, are the instances where a fish erupts\nfrom the writhing surface of the river and attempts to make a meal of the\naerial acrobats.  Why the dragonflies seem to gather in such profusion here\nis a mystery.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27509,
+    "description": "A billowing mist rises from the falls in the distance.  \n",
+    "key": 0
+   },
+   "south": {
+    "to": 27511,
+    "description": "The frothing white-water continues unabated.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27511,
+  "name": "Along the Esiraen River",
+  "description": "You get the impression that large boulders line the riverbed here, as the\ncurrents roil and froth with renewed vigor.  An endless cacophonic symphony\nof gurgling and sloshing fills your ears as you fight the everflowing liquid\ntorrent.  Lithe dragonflies wind about the steep banks, playing amidst the\nleafy ferns and occasional catstail which mark the water's edge.  Beyond\nthis sparse vegetation lie towering rowan trees, their leafy boughs waving\ngently in the wind, the wholesome scent of nature filling the air.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27510,
+    "description": "The current pushes you southward as you gaze towards the northern expanse\nof the river.  \n",
+    "key": 0
+   },
+   "south": {
+    "to": 27512,
+    "description": "The rapids wind southward, frothing white-water dancing atop the river's\nsurface.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27512,
+  "name": "A bend in the Esiraen River",
+  "description": "Child-sized whirlpools play along the southeastern bank of the river as\nthe raging torrent twists sharply towards the west.  Fallen leaves swirl and\ncavort, seemingly trapped between the currents of the river and one\nparticularly large watery vortex.  Occasionally an unlucky silver-hued fish\nswims too close and after a bit of abuse, wriggles frantically to escape the\nsmall bed of whirlpools.  The sight would make you laugh aloud, were it not\nfor the fact that your attention is focused on keeping yourself from being\nwashed away by the wild white-water.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27511,
+    "description": "Frothing white water rushes towards you from the north.  \n",
+    "key": 0
+   },
+   "west": {
+    "to": 27513,
+    "description": "Swirling wildly, the frothing river continues in this direction.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27513,
+  "name": "A bend in the Esiraen River",
+  "description": "Swirling madly about you, the currents writhe and froth from the east as\nthe river's swiftly flowing waters churn ever onward.  An avalanche of white\nfoam, softly hissing as bubbles form and disperse with the motion of the\nwater hide what fish or other creatures might be frolicking amidst beneath. \nThe broad channel curves steeply towards the south, the hiss of foam joined\nby a new oddly familiar sound from the east.  A distant roar seems to be\nemanating from further down the river, though what might be its source\nremains a mystery.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 27512,
+    "description": "The sucking sound of whirlpools and the everpresent gurgling of rushing\nwater sound as the river rushes towards you.  \n",
+    "key": 0
+   },
+   "south": {
+    "to": 27514,
+    "description": "The waters churn and froth as they rush swiftly in this direction.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27514,
+  "name": "Approaching a Monstrous Waterfall",
+  "description": "Shimmering silverfish are joined by colorful rainbow trout and\nbeautifully colored salmon each leaping high above this foam covered expanse\nof water as they fight the relentless current.  The flora and fauna around\nyou has grown to prodigious size and is composed of vibrant, tenaciously\nclinging ferns and rich green tussocks of algae surrounding grass.  Massive\nplumes of mist rise towards the south and the roar of a monstrous waterfall\nmakes anything but shouting or yelling in an attempt to communicate, almost\nlaughable.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27513,
+    "description": "The water froths and churns as it rushes towards you.  \n",
+    "key": 0
+   },
+   "south": {
+    "to": 27515,
+    "description": "Billowing mists and the ceaseless roar of a great waterfall sound in the\ndistance.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27515,
+  "name": "Atop a Great Waterfall",
+  "description": "Beautiful plumes of life-giving moisture rise high into the air, only to\nswirl about, stirred into billowing clouds by the passage of the great\ntorrent of water.  Clinging water droplets douse you repeatedly as you\ntenuously stand at the apex of this great waterfall, the lush expanse of a\nbeautiful forest and vast mist-enshrouded lake spreading out before you,\nmade all the more magical by the view from this great height.  Colorful\nbirds and their water fairing cousins rise and glide in small flocks as they\nmove about the forest below, heedless of man and his interference.  The roar\nof passing water is deafening as it rages downward, both pushed by still\nmore water and pulled by the unwavering strength of gravity.  Looking\ndownward there appears to be a small expanse of muddy sludge which is\nlittered with clinging vines and tenacious creepers, though whether it might\nprovide a safe landing upon which to alight is another question altogether. \n \nLooking down, you see only destruction in the waters below.\n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 27514,
+    "description": "The water froths and churns as it rushes towards you.  \n",
+    "key": 0
+   },
+   "down": {
+    "to": 27517,
+    "key": 0,
+    "flags": ["nonobvious"]
+   }
+  }
+ },
+ {
+  "vnum": 27516,
+  "name": "Caught within a Voracious Whirlpool",
+  "description": "A tumultuous noise fills the air as you gaze in stunned silence at the\ngreat whirlpool before you.  You try as best you can to fight the\nunrelenting current but realize in moments that there is no hope of escape. \nBlackened with a profusion of silt and other varied refuse the water laps at\nyou like the greedy tongue of some great beast, inexorably pulling you\nunder...  \n",
+  "sector_type": 12,
+  "room_flags": ["dark", "no_mob", "no_recall", "no_magic"]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "entry": "rprog_entry_esiraen_fall"
+    }
+   }
+  },
+  "vnum": 27517,
+  "name": "Under The Falls",
+  "description": "All that can be heard or felt here is the sound of the waterfall\npummeling your body.  For a brief moment, you manage to hold your head above\nthe surface of the water and catch a glimpse of the magnificent lake around\nyou.  The water aerated, making any hope of escaping the chaotic waters\nimpossible.  \n",
+  "sector_type": 12,
+  "room_flags": ["dark", "no_mob", "no_recall", "nowhere", "no_gate", "no_summon", "no_magic"]
+ }
+]

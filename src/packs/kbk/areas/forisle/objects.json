@@ -1,0 +1,1692 @@
+[
+ {
+  "vnum": 8400,
+  "name": "shipwreck sunken ship",
+  "short_descr": "a shipwreck",
+  "description": "The mast of a ship protrudes the water, revealing a sunken ship.",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate"],
+  "value": [300, 0, 0, 300, 0],
+  "level": 55,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "shipwreck",
+    "description": "The mast of this sunken ship thrusts out of the water, giving the ship's\nlocation away.  Upon closer inspection, you realize that this ship may just\ncontain treasure.  \n"
+   },
+   {
+    "keyword": "ship",
+    "description": "The mast of this sunken ship thrusts out of the water, giving the ship's\nlocation away.  Upon closer inspection, you realize that this ship may just\ncontain treasure.  \n"
+   },
+   {
+    "keyword": "sunken",
+    "description": "The mast of this sunken ship thrusts out of the water, giving the ship's\nlocation away.  Upon closer inspection, you realize that this ship may just\ncontain treasure.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8401,
+  "name": "treasure chest",
+  "short_descr": "a treasure chest",
+  "description": "A wooden treasure chest lies here.",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [100, 5, 0, 5, 0],
+  "level": 50,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "chest",
+    "description": "This chest was acquired from a sunken ship in the Lost Ocean.  It may\ncontain treasure.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8402,
+  "name": "shipwreck ship sunken",
+  "short_descr": "a shipwreck",
+  "description": "A long-abandoned ship has run atop a massive rock here.",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate"],
+  "value": [300, 0, 0, 300, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "ship",
+    "description": "This ship has driven itself onto the massive rock, trapping it.  The crew\nhas long since either drowned or died of starvation.  Examining further, one\nmight find abandoned treasure.  \n"
+   },
+   {
+    "keyword": "shipwreck",
+    "description": "This ship has driven itself onto the massive rock, trapping it.  The\ncrew has long since either drowned or died of starvation.  Examining\nfurther, one might find abandoned treasure.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8403,
+  "name": "wealth gold",
+  "short_descr": "a wealth of gold",
+  "description": "A wealth of gold lies here, shimmering in the light.",
+  "material": "gold",
+  "item_type": "money",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take"],
+  "value": [1000, 0, 0, 0, 0],
+  "level": 55,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 8404,
+  "name": "massive rock",
+  "short_descr": "a massive rock",
+  "description": "A massive rock juts out of the water.",
+  "material": "stone",
+  "item_type": "trash",
+  "extra_flags": ["no_purge", "no_locate"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 55,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "rock",
+    "description": "A massive rock thrusts out of the water into the air like a spire here. \nAn unfortunate ship has run aground on it.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8405,
+  "name": "shadow sunken ship shipwreck",
+  "short_descr": "a shipwreck",
+  "description": "An enormous shadow reveals a shipwreck in the shallow water.",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate"],
+  "value": [300, 0, 0, 300, 0],
+  "level": 55,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "ship",
+    "description": "This shipwreck appears to have met its end at the jagged cliff face to\nthe south.  It is broken in half like a twig and settled at the bottom of\nthe shallow ocean.  It may contain treasure.  \n"
+   },
+   {
+    "keyword": "sunken",
+    "description": "This shipwreck appears to have met its end at the jagged cliff face to\nthe south.  It is broken in half like a twig and settled at the bottom of\nthe shallow ocean.  It may contain treasure.  \n"
+   },
+   {
+    "keyword": "shipwreck",
+    "description": "This shipwreck appears to have met its end at the jagged cliff face to\nthe south.  It is broken in half like a twig and settled at the bottom of\nthe shallow ocean.  It may contain treasure.  \n"
+   },
+   {
+    "keyword": "shadow",
+    "description": "This shipwreck appears to have met its end at the jagged cliff face to\nthe south.  It is broken in half like a twig and settled at the bottom of\nthe shallow ocean.  It may contain treasure.  \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 8406,
+  "name": "leaf le'afah plant",
+  "short_descr": "a leaf of a le'afah plant",
+  "description": "The leaf of a rare plant lies here.",
+  "material": "unknown",
+  "item_type": "pill",
+  "extra_flags": ["glow", "no_locate", "melt_drop", "burn_proof", "hidden"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, "cure serious", "cure serious", "cure serious", "cure serious"],
+  "level": 50,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 8407,
+  "name": "spear lost ancient",
+  "short_descr": "'The Ancient', Spear of the Lost",
+  "description": "An ancient spear lies here, unearthed once more.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "bless", "no_locate", "burn_proof", "metal"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 8, 7, 11, 48],
+  "level": 54,
+  "weight": 33,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 54
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 54
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 54
+   },
+   {
+    "location": 19,
+    "modifier": 11,
+    "level": 54
+   },
+   {
+    "location": 18,
+    "modifier": 11,
+    "level": 54
+   },
+   {
+    "location": 24,
+    "modifier": -7,
+    "level": 54
+   },
+   {
+    "location": 17,
+    "modifier": 20,
+    "level": 54
+   }
+  ]
+ },
+ {
+  "vnum": 8408,
+  "name": "tightly secured chest",
+  "short_descr": "a tightly secured chest",
+  "description": "A tightly secured chest lies at the bottom of the ocean, gleaming softly.",
+  "material": "steel",
+  "item_type": "container",
+  "extra_flags": ["lock", "no_purge", "no_locate", "hidden"],
+  "value": [500, 15, 8409, 200, 0],
+  "level": 60,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "chest",
+    "description": "This chest appears to be securely locked in several places.  Whoever\nlocked this wanted it to stay locked.  \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 8409,
+  "name": "plain steel key",
+  "short_descr": "a plain steel key",
+  "description": "A plain steel key lies here.",
+  "material": "unknown",
+  "item_type": "key",
+  "extra_flags": ["rot_death", "no_locate", "melt_drop", "burn_proof", "metal", "hidden"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3,
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 8410,
+  "name": "ring lion tooth",
+  "short_descr": "a ring inlaid with a polished lion tooth",
+  "description": "A ring set with a gleaming lion's tooth lies here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["no_drop", "vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "finger"],
+  "value": [31, 48, 38, 23, 0],
+  "level": 55,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -6,
+    "level": 55
+   },
+   {
+    "location": 5,
+    "modifier": 4,
+    "level": 55
+   },
+   {
+    "location": 4,
+    "modifier": 4,
+    "level": 55
+   },
+   {
+    "location": 3,
+    "modifier": 4,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 80,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 8411,
+  "name": "club tree trunk",
+  "short_descr": "a hefty club crafted from a tree's trunk",
+  "description": "A chunk of a tree's trunk lies here, shaped into a club.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 6, 8, 27, 0],
+  "level": 52,
+  "weight": 14,
+  "cost": 0
+ },
+ {
+  "vnum": 8412,
+  "name": "breastplate mammoth bone",
+  "short_descr": "a breastplate of mammoth bone",
+  "description": "A breastplate of massive bones lies here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["no_locate", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 0
+   },
+   {
+    "location": 2,
+    "modifier": -5,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 8413,
+  "name": "shield bone",
+  "short_descr": "a well-crafted shield of bone",
+  "description": "A bone shield of superior craftsmanship lies here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["no_locate", "burn_proof"],
+  "wear_flags": ["take", "shield"],
+  "value": [103, 162, 129, 77, 0],
+  "level": 52,
+  "weight": 32,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 52
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "vnum": 8414,
+  "name": "bone axe",
+  "short_descr": "a razor-sharp bone axe",
+  "description": "A razor-sharp axe of bone lies here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 6, 6, 25, 8],
+  "level": 53,
+  "weight": 21,
+  "cost": 0
+ },
+ {
+  "vnum": 8415,
+  "name": "carpet",
+  "short_descr": "the underside of the carpet",
+  "description": "A carpet lies here.",
+  "material": "cloth",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate", "hidden"],
+  "value": [100, 0, 0, 1, 0],
+  "level": 0,
+  "weight": 2,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "carpet",
+    "description": "This carpet appears to be slightly higher than it should be.  Perhaps\nfurther examination is necessary.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8416,
+  "name": "key",
+  "short_descr": "an oddly-shaped key",
+  "description": "A oddly-shaped key is lying here.",
+  "material": "bone",
+  "item_type": "key",
+  "extra_flags": ["no_locate", "melt_drop"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 55,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 8417,
+  "name": "small hole",
+  "short_descr": "a small hole",
+  "description": "A small hole is here in the ground.",
+  "material": "dirt",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate", "hidden"],
+  "value": [100, 0, 0, 100, 0],
+  "level": 55,
+  "weight": 0,
+  "cost": 0
+ },
+ {
+  "vnum": 8418,
+  "name": "twisted key",
+  "short_descr": "a twisted key",
+  "description": "A twisted key lies here.",
+  "material": "bone",
+  "item_type": "key",
+  "extra_flags": ["no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 55,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 8419,
+  "name": "gleaming white cloth belt",
+  "short_descr": "a gleaming white belt",
+  "description": "A soft gleaming white belt is lying here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "bless", "no_locate"],
+  "wear_flags": ["take", "waist"],
+  "value": [30, 39, 30, 55, 0],
+  "level": 55,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 200,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 80,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 8420,
+  "name": "tunic feather eagle",
+  "short_descr": "a tunic crafted from eagle feathers",
+  "description": "A pile of eagle feathers lie on the ground in a shape of a tunic.",
+  "material": "flesh",
+  "item_type": "container",
+  "extra_flags": ["hum", "magic", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [300, 5, 0, 300, 0],
+  "level": 55,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 4,
+    "level": 55
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "tunic",
+    "description": "You realize that there is a hidden pouch on the side of the tunic!  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8421,
+  "name": "key",
+  "short_descr": "a chipped bone key",
+  "description": "A chipped bone key is lying here.",
+  "material": "bone",
+  "item_type": "key",
+  "extra_flags": ["no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 8422,
+  "name": "herbs shielding",
+  "short_descr": "the herbs of shielding",
+  "description": "Some glowing herbs lie here on the ground.",
+  "material": "plant",
+  "item_type": "pill",
+  "extra_flags": ["glow", "magic", "no_drop", "vis_death", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [25, "shield of dust", "", "", ""],
+  "level": 51,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["human", "elementalist", "arcana"]
+   }
+  },
+  "vnum": 8423,
+  "name": "book meditation",
+  "short_descr": "the book of nirvana",
+  "description": "A book of meditation lies here.",
+  "material": "paper",
+  "item_type": "weapon",
+  "extra_flags": ["anti_evil", "anti_neutral", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 11, 6, 43, 48],
+  "level": 60,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 65,
+    "level": 60
+   },
+   {
+    "location": 24,
+    "modifier": -10,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 15,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 15,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 8425,
+  "name": "hole",
+  "short_descr": "a hole in the wall behind the shelf",
+  "description": "A hole is hidden behind the shelf.",
+  "material": "dirt",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate", "hidden"],
+  "value": [20, 15, 8426, 20, 0],
+  "level": 53,
+  "weight": 0,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "compartment",
+    "description": "A piece of wood is firmly placed over this hole in the wall.  A small\noddly-shaped hole in the center is indicative of a key of some kind.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8426,
+  "name": "strange key",
+  "short_descr": "a strange key",
+  "description": "A strange key is lying here, glinting softly.",
+  "material": "bone",
+  "item_type": "key",
+  "extra_flags": ["no_purge", "no_locate", "melt_drop", "hidden"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 55,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 8427,
+  "name": "bubbling mixture",
+  "short_descr": "a bubbling aqua-colored mixture",
+  "description": "A bubbling mixture with a blue tint lies here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [52, "word of recall", "", "", ""],
+  "level": 51,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 50
+   }
+  },
+  "vnum": 8428,
+  "name": "beaded bracelet ceremonial",
+  "short_descr": "a ceremonial beaded bracelet",
+  "description": "A ceremonial bracelets of beads lies here.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 8430,
+  "name": "broken key",
+  "short_descr": "a broken key",
+  "description": "A key lies broken in half here.",
+  "material": "bone",
+  "item_type": "key",
+  "extra_flags": ["no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 8431,
+  "name": "devotion worship",
+  "short_descr": "the chest of the Gods",
+  "description": "Devotion and worship",
+  "material": "energy",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate", "hidden"],
+  "value": [100, 0, 0, 100, 0],
+  "level": 51,
+  "weight": 5,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "worship",
+    "description": "The chest of the Gods has been revealed to you.\n"
+   },
+   {
+    "keyword": "devotion",
+    "description": "The chest of the Gods has been revealed to you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8432,
+  "name": "tarnished key",
+  "short_descr": "a tarnished key",
+  "description": "A tarnished key to some foreign door lies here.",
+  "material": "bone",
+  "item_type": "key",
+  "extra_flags": ["no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 8433,
+  "name": "keyhole",
+  "short_descr": "the keyhole",
+  "description": "An object glints within this keyhole.",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "hidden"],
+  "value": [100, 0, 0, 100, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 8434,
+  "name": "cloak red silk",
+  "short_descr": "a cloak of finely woven red silk",
+  "description": "A cloak of red silk lies here in a heap.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["bless", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [36, 47, 36, 66, 0],
+  "level": 52,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 52
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 52
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 8435,
+  "name": "beam ray energy exzon'nera",
+  "short_descr": "a short, focused ray of energy named \"Exzon'nera\"",
+  "description": "A focused beam of energy lies here.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 9, 40, 1],
+  "level": 56,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 9,
+    "level": 56
+   },
+   {
+    "location": 18,
+    "modifier": 9,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 8436,
+  "name": "robe infused power god",
+  "short_descr": "a robe infused with the power of a god",
+  "description": "A massive robe hovers in the air here, radiating god-like energy.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_drop", "bless", "anti_evil", "no_remove", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "about"],
+  "value": [66, 73, 66, 103, 0],
+  "level": 60,
+  "weight": 14,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -7,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 70,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 8437,
+  "name": "rift",
+  "short_descr": "a rift in time and space",
+  "description": "A rift in time and space floats here, pulsing with immense power.",
+  "material": "magic",
+  "item_type": "portal",
+  "extra_flags": ["no_purge", "no_locate"],
+  "value": [0, 0, 0, 8495, 0],
+  "level": 60,
+  "weight": 1,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 8438,
+  "name": "shining armplates saint triayn",
+  "short_descr": "the shining armplates of Saint Triayn",
+  "description": "The armplates of a god lie here on the ground.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_drop", "bless", "anti_evil", "anti_neutral", "no_remove", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "arms"],
+  "value": [57, 64, 57, 90, 0],
+  "level": 56,
+  "weight": 14,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 300,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 56
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 56
+   },
+   {
+    "location": 24,
+    "modifier": -6,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3,
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 8439,
+  "name": "gold-trimmed cloak heavens",
+  "short_descr": "a gold-trimmed cloak of the heavens",
+  "description": "A gold-trimmed cloak lies here, radiating powerful energy.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["magic", "no_drop", "bless", "anti_evil", "no_remove", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "neck"],
+  "value": [43, 48, 43, 67, 0],
+  "level": 56,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 56
+   },
+   {
+    "location": 13,
+    "modifier": 80,
+    "level": 56
+   },
+   {
+    "location": 12,
+    "modifier": 150,
+    "level": 56
+   },
+   {
+    "location": 1,
+    "modifier": 6,
+    "level": 56
+   },
+   {
+    "location": 5,
+    "modifier": 3,
+    "level": 56
+   },
+   {
+    "location": 24,
+    "modifier": -6,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 8440,
+  "name": "shimmering circlet light",
+  "short_descr": "a shimmering circlet forged of pure light",
+  "description": "A beam of concentrated light is lying here in the form of a circlet.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_drop", "bless", "anti_evil", "anti_neutral", "no_remove", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "head"],
+  "value": [57, 64, 57, 90, 0],
+  "level": 56,
+  "weight": 14,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 90,
+    "level": 56
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 56
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 8441,
+  "name": "boots crafted hooves immortal centaur",
+  "short_descr": "boots crafted from the hooves of the immortal centaur",
+  "description": "A pair of shining hooves crafted from centaur hooves lie here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["no_drop", "anti_good", "anti_neutral", "no_remove", "vis_death", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "feet"],
+  "value": [50, 56, 50, 78, 0],
+  "level": 56,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 56
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 56
+   },
+   {
+    "location": 14,
+    "modifier": 135,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 8442,
+  "name": "twisted horns brooyan fallen",
+  "short_descr": "the Twisted Horns of Brooyan the Fallen",
+  "description": "Massive twisted horns once belonging to a centaur lie here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "magic", "no_drop", "bless", "anti_good", "anti_neutral", "no_remove", "vis_death", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "head"],
+  "value": [57, 64, 57, 90, 0],
+  "level": 56,
+  "weight": 14,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -8,
+    "level": 56
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 56
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 56
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 56,
+    "where": 3,
+    "bitvector": 4096
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 8443,
+  "name": "centaur tail",
+  "short_descr": "a centaur tail wrapped in flames",
+  "description": "A tail is here, blazing brightly.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil", "no_drop", "bless", "no_remove", "vis_death", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 7, 10, 38, 1],
+  "level": 56,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 56
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 56
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 56
+   },
+   {
+    "location": 3,
+    "modifier": 8,
+    "level": 56
+   },
+   {
+    "location": 4,
+    "modifier": 8,
+    "level": 56
+   },
+   {
+    "location": 24,
+    "modifier": -9,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 56
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 56,
+    "where": 0,
+    "bitvector": 16384
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 56,
+    "where": 0,
+    "bitvector": 8192
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "affects": [
+     [28, -20]
+    ],
+    "limit": 1
+   }
+  },
+  "vnum": 8444,
+  "name": "mountainrock field plate",
+  "short_descr": "the mountainrock field plate",
+  "description": "A massive plate of armor lies here, filling the room.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["magic", "no_drop", "bless", "vis_death", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "body"],
+  "value": [79, 88, 79, 123, 0],
+  "level": 56,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -5,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 8445,
+  "name": "ring justice",
+  "short_descr": "a ring blessed with the essence of Justice ",
+  "description": "A ring of Justice lies here, infused with immortal power.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "bless", "anti_evil", "anti_neutral", "no_remove", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "finger"],
+  "value": [36, 40, 36, 56, 0],
+  "level": 56,
+  "weight": 2,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 56
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 56
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 56
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 8446,
+  "name": "band corrupt souls",
+  "short_descr": "a band of corrupt souls",
+  "description": "Corrupt souls lie here, twisted into a band.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_drop", "bless", "anti_good", "no_remove", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "wrist"],
+  "value": [43, 48, 43, 67, 0],
+  "level": 56,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 20,
+    "level": 56
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 56
+   },
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 56
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 56
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 56
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 56
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 56,
+    "where": 3,
+    "bitvector": 65536
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 56,
+    "where": 3,
+    "bitvector": 2048
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 8447,
+  "name": "demonhide leggings malatehsta",
+  "short_descr": "a pair of black demonhide leggings",
+  "description": "A pair of glowing black demonhide leggings lie here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "bless", "anti_neutral", "no_remove", "vis_death", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "legs"],
+  "value": [50, 56, 50, 78, 0],
+  "level": 56,
+  "weight": 15,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 56
+   },
+   {
+    "location": 20,
+    "modifier": -8,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 56
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 8448,
+  "name": "wailing soul",
+  "short_descr": "a wailing soul",
+  "description": "A wailing soul lies here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_drop", "bless", "anti_good", "anti_neutral", "no_remove", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "waist"],
+  "value": [43, 48, 43, 67, 0],
+  "level": 56,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 56
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 56
+   },
+   {
+    "location": 17,
+    "modifier": -25,
+    "level": 56
+   },
+   {
+    "location": 24,
+    "modifier": -10,
+    "level": 56
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 56
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 56
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 56,
+    "where": 3,
+    "bitvector": 16
+   }
+  ]
+ },
+ {
+  "vnum": 8449,
+  "name": "mass energy",
+  "short_descr": "a mass of energy",
+  "description": "A mass of energy lies here.",
+  "material": "energy",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate", "hidden"],
+  "value": [200, 0, 0, 200, 0],
+  "level": 60,
+  "weight": 5,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "energy",
+    "description": "The object that appears to be a sun from a distance is no more than a\nsmall brilliant mass of energy.  You cannot even see if anything might be\ncontained inside of it.  The only way to know would be to stick your hand in\nand find out.  \n"
+   },
+   {
+    "keyword": "mass",
+    "description": "The object that appears to be a sun from a distance is no more than a\nsmall brilliant mass of energy.  You cannot even see if anything might be\ncontained inside of it.  The only way to know would be to stick your hand in\nand find out.  \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "fight": "fight_prog_earthsplitter"
+    }
+   }
+  },
+  "vnum": 8450,
+  "name": "bolt earthsplitter",
+  "short_descr": "a sizzling bolt of energy named \"The Earthsplitter\"",
+  "description": "A crackling bolt of energy is lying here.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "bless", "no_remove", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 10, 7, 51, 72],
+  "level": 56,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 56
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 56
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 56
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 56
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 56
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 56
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 56
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 56
+   },
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 8451,
+  "name": "light creation",
+  "short_descr": "the Light of Creation",
+  "description": "A blinding light is on the ground.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_drop", "bless", "no_remove", "vis_death", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "strap"],
+  "value": [31, 34, 31, 48, 0],
+  "level": 60,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 60
+   },
+   {
+    "location": 14,
+    "modifier": 300,
+    "level": 60
+   },
+   {
+    "location": 24,
+    "modifier": -10,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 3,
+    "bitvector": 8192
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 3,
+    "bitvector": 4096
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 8452,
+  "name": "ring god",
+  "short_descr": "the gleaming ring of a god",
+  "description": "A ring lies here, radiating immense energy.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "bless", "no_remove", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "finger"],
+  "value": [41, 46, 41, 64, 0],
+  "level": 60,
+  "weight": 2,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 8453,
+  "name": "key temperance",
+  "short_descr": "the Key of Temperance",
+  "description": "A key lies here.",
+  "material": "energy",
+  "item_type": "key",
+  "extra_flags": ["vis_death", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 56,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "vnum": 8454,
+  "name": "key avarice",
+  "short_descr": "the Key of Avarice",
+  "description": "A key lies here.",
+  "material": "energy",
+  "item_type": "key",
+  "extra_flags": ["vis_death", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 56,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "vnum": 8455,
+  "name": "key justice",
+  "short_descr": "the Key of Justice",
+  "description": "A key lies here.",
+  "material": "energy",
+  "item_type": "key",
+  "extra_flags": ["vis_death", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 56,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "vnum": 8456,
+  "name": "key wrath",
+  "short_descr": "the Key of Wrath",
+  "description": "A key lies here.",
+  "material": "energy",
+  "item_type": "key",
+  "extra_flags": ["vis_death", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 56,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "vnum": 8457,
+  "name": "key creation",
+  "short_descr": "the Key of Creation",
+  "description": "A key lies here.",
+  "material": "energy",
+  "item_type": "key",
+  "extra_flags": ["vis_death", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 56,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "vnum": 8458,
+  "name": "corpse sailor",
+  "short_descr": "the corpse of a sailor",
+  "description": "The rotting corpse of a sailor lies here, covered in dried blood.",
+  "material": "flesh",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate"],
+  "value": [500, 0, 0, 50, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0
+ }
+]

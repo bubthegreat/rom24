@@ -1,0 +1,1572 @@
+[
+ {
+  "vnum": 17700,
+  "name": "In the foyer of a stone building",
+  "description": "You find yourself standing at the entrance to a large stone building. Unlike\nmost buildings in the ruins this one has been restored and kept in reasonable\ncondition. Large sticky globs of some fluid line the walls and floors, and\na disgusting smell fills the air. To the east and west you can see that the\ncorridor heads towards a pair of balconys overlooking the main entrance here.\nSouth of here is a door leading out to the ruins.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17704,
+    "key": 0
+   },
+   "south": {
+    "to": 13870,
+    "key": 0
+   },
+   "west": {
+    "to": 17701,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17701,
+  "name": "In a stone corridor",
+  "description": "You are standing within a wide stone hallway. There are large pools of ichor\nand fluids on the walls and floors. A horrible smell permeates the air and\nthreatens to choke you. To the east you can see the corridor leading to\nthe entrance of the building, while west the corridor turns towards a large\nbalcony that overlooks the entrance.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17700,
+    "key": 0
+   },
+   "west": {
+    "to": 17702,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17702,
+  "name": "A bend in the stone corridor",
+  "description": "You are in a wide stone corridor of what appears to be a recently restored\nbuilding. The sticky ichor that clings to the walls of the building is very\nthick here, almost like it was smothered onto the walls. To the north you\ncan see a staircase heading up to a balcony. The corridor itself heads back\neast.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17703,
+    "key": 0
+   },
+   "east": {
+    "to": 17701,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17703,
+  "name": "Beneath a wide staircase",
+  "description": "You are standing beneath a wide stairwell made of wood. It appears to be a\nnew feature of the building, replacing the older stone steps that had been\ndestroyed with the rest of Myth Drannor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 17702,
+    "key": 0
+   },
+   "up": {
+    "to": 17709,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17704,
+  "name": "In a stone corridor",
+  "description": "You are standing within a wide stone hallway. There are large pools of ichor\nand fluids on the walls and floors. A horrible smell permeates the air and\nthreatens to choke you. The corridor heads east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17705,
+    "key": 0
+   },
+   "west": {
+    "to": 17700,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17705,
+  "name": "A bend in the stone corridor",
+  "description": "You are in a wide stone corridor of what appears to be a recently restored\nbuilding. The sticky ichor that clings to the walls of the building is very\nthick here, almost like it was smothered onto the walls. To the north you\ncan see a staircase heading up to a balcony. The corirdor itself heads back\nwest.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17706,
+    "key": 0
+   },
+   "west": {
+    "to": 17704,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17706,
+  "name": "Beneath a wide staircase",
+  "description": "You are standing beneath a wide stairwell made of wood. It appears to be a\nnew feature of the building, replacing the older stone steps that had been\ndestroyed with the rest of Myth Drannor. Sticky ichor drips from the stairs\nand hangs heavily from the roof. Above you there are faint sounds of\nsomething breathing hard.\n\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 17705,
+    "key": 0
+   },
+   "up": {
+    "to": 17707,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17707,
+  "name": "On a recently built wooden balcony",
+  "description": "You are standing on a recently constructed platform overlooking the main\nentrance to this building. Your feet make SQUELCHing sounds as you step in\nthe thick, sticky ichor and gore that clings to the floor. There is an almost\noverwhelming stench of something putrid in the air. The balcony heads west\nto an alcove, or back down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 17708,
+    "key": 0
+   },
+   "down": {
+    "to": 17706,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17708,
+  "name": "An alcove overlooking the main entrance",
+  "description": "You stand in wide alcove overlooking the building's entranec. From here it\nis easy to see any intruders who may enter. There is a huge pool of sticky\nfluids and green ichor on the floor and dripping from the walls here. The\nonly exit appears to be back east along the balcony.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17707,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17709,
+  "name": "On a recently built wooden balcony",
+  "description": "You are standing on a recently constructed platform overlooking the main\nentrance to this building. Your feet make SQUELCHing sounds as you step in\nthe thick, sticky ichor and gore that clings to the floor. There is an almost\noverwhelming stench of something putrid in the air. The balcony heads east\nto an alcove with some stairs leading up, or back down to the main entrance\nplace.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17710,
+    "key": 0
+   },
+   "down": {
+    "to": 17703,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17710,
+  "name": "An alcove overlooking the main entrance",
+  "description": "You stand in wide alcove overlooking the building's entrance. From here it\nis easy to see any intruders who may enter. There are huge pools of sticky\nfluids on the floor and green ichor dripps from the walls. The balcony heads\nback west. A stairwell heads up to the second floor where you can hear heavy\nghastly breathing and disgusting suction sounds.\n\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 17709,
+    "key": 0
+   },
+   "up": {
+    "to": 17711,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17711,
+  "name": "On a wide stairwell",
+  "description": "You are standing at the top of a wide stairwell. The stone walls around you\nare covered in sticky gore and the air is almost unbreathable. Something\ntruly disgusting has been living in the building and the air reeks of it's\nprescence. A decaying stone corridor heads south into the building's\nsecond floor where you can hear the sounds of awful sucking and breathing.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 17712,
+    "key": 0
+   },
+   "down": {
+    "to": 17710,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17712,
+  "name": "In a stone corridor",
+  "description": "You are walking down a wide corridor made of rough hewn stone. The most\nimmediate aspect of the region is the terrible stench of some disgusting\ncreature. On the floor and walls are large sticky masses of slime and\ngore. A pair of alcoves are to the east and west, while the corridor heads\nnorth and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17711,
+    "key": 0
+   },
+   "east": {
+    "to": 17716,
+    "key": 0
+   },
+   "south": {
+    "to": 17713,
+    "key": 0
+   },
+   "west": {
+    "to": 17714,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17713,
+  "name": "In a stone corridor",
+  "description": "You are walking down a wide corridor made of rough hewn stone. The most\nimmediate aspect of the region is the terrible stench of some disgusting\ncreature. On the floor and walls are large sticky masses of slime and\ngore. A pair of alcoves are to the east and west, while the corridor heads\nnorth and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17712,
+    "key": 0
+   },
+   "east": {
+    "to": 17717,
+    "key": 0
+   },
+   "south": {
+    "to": 17718,
+    "key": 0
+   },
+   "west": {
+    "to": 17715,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17714,
+  "name": "In a beholder's alcove",
+  "description": "You are in a large alcove in the stone building. The walls are packed with\ngross slime and fluids from some unspeakable beast. Burnt and mangled\ncorpses of some unidentifiable creatures litter the floor. There is very\nlittle else other than the overwhelming smell of putrid decay. The alcove\nheads back east to the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17712,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17715,
+  "name": "In a beholder's alcove",
+  "description": "You are in a large alcove in the stone building. The walls are packed with\ngross slime and fluids from some unspeakable beast. Burnt and mangled\ncorpses of some unidentifiable creatures litter the floor. There is very\nlittle else other than the overwhelming smell of putrid decay. The alcove\nheads back east to the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17713,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17716,
+  "name": "In a beholder's alcove",
+  "description": "You are in a large alcove in the stone building. The walls are packed with\ngross slime and fluids from some unspeakable beast. Burnt and mangled\ncorpses of some unidentifiable creatures litter the floor. There is very\nlittle else other than the overwhelming smell of putrid decay. You can\nonly head back west to the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 17712,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17717,
+  "name": "In a beholder's alcove",
+  "description": "You are in a large alcove in the stone building. The walls are packed with\ngross slime and fluids from some unspeakable beast. Burnt and mangled\ncorpses of some unidentifiable creatures litter the floor. There is very\nlittle else other than the overwhelming smell of putrid decay. The only\nexit is back west to the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 17713,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17718,
+  "name": "Bottom of a wide stairwell",
+  "description": "You are standing at the southern end of a wide stone corridor. Sticky\ngreen fluids and ichor drip off the walls and an awful stench reeks in the\nair. A wide, slime encrusted stairwell heads up into the building.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17713,
+    "key": 0
+   },
+   "up": {
+    "to": 17719,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17719,
+  "name": "On a large stairwell in a building",
+  "description": "You are standing on a large, wide stone stariwell. The steps are slippery\nand slick with strange green ichor and thick sticky slime. Heavy breathing\nand disgusting sounds of eating can be heard echoing all around you. There\nare small alcoves in the stairwell in all directions, while the stairs\nthemselves head up and down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17720,
+    "key": 0
+   },
+   "east": {
+    "to": 17721,
+    "key": 0
+   },
+   "south": {
+    "to": 17722,
+    "key": 0
+   },
+   "west": {
+    "to": 17723,
+    "key": 0
+   },
+   "up": {
+    "to": 17724,
+    "key": 0
+   },
+   "down": {
+    "to": 17718,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17720,
+  "name": "In a beholder's alcove",
+  "description": "You find yourself in a small chamber off of the stairwell heading up and\ndown in the building. Putrid, decayed corpses of some unidentifiable\ncreatures lie upon the floor and smaller body parts are stuck in the slime\nand ichor clinging to the walls. You can only go south to the stairwell.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 17719,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17721,
+  "name": "In a beholder's alcove",
+  "description": "You find yourself in a small chamber off of the stairwell heading up and\ndown in the building. Putrid, decayed corpses of some unidentifiable\ncreatures lie upon the floor and smaller body parts are stuck in the slime\nand ichor clinging to the walls. You can go west to the stairwell.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 17719,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17722,
+  "name": "In a beholder's alcove",
+  "description": "You find yourself in a small chamber off of the stairwell heading up and\ndown in the building. Putrid, decayed corpses of some unidentifiable\ncreatures lie upon the floor and smaller body parts are stuck in the slime\nand ichor clinging to the walls. The only exit is north to the stairwell.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17719,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17723,
+  "name": "In a beholder's alcove",
+  "description": "You find yourself in a small chamber off of the stairwell heading up and\ndown in the building. Putrid, decayed corpses of some unidentifiable\ncreatures lie upon the floor and smaller body parts are stuck in the slime\nand ichor clinging to the walls. The only exit is east to the stairwell.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17719,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17724,
+  "name": "At the top of a wide stairwell",
+  "description": "You are standing at the northern end of a wide stone corridor. Sticky\ngreen fluids and ichor drip off the walls and an awful stench reeks in the\nair. A wide, slime encrusted stairwell heads down into a dark stairwell.\nTo the south you can hear muted sucking sounds and heavy wet breathing.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 17725,
+    "key": 0
+   },
+   "down": {
+    "to": 17719,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17725,
+  "name": "In a slime encrusted corridor",
+  "description": "The corridor here is filled with thick warm mucus and green bile. It looks\nlike dozens of huge mouths have been drooling their saliva onto the floor\nand walls for days on end. There is also an almost deadening stench of\nsomething vile and despicable. The corridor heads north to some wide stairs\nor south to a doorway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17724,
+    "key": 0
+   },
+   "south": {
+    "to": 17726,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17726,
+  "name": "Outside a huge iron door",
+  "description": "You are standing at the southern end of a slimy, disgusting corridor in the\nstone building. Wisps of steaming green mist rise from the slime that lies\non the floor, indicating that it is very fresh and warm. A huge ornate iron\ndoor has been set into the east wall, and you can make out belaboured\nbreathing of some horrible beasts on the other side. The corridor itself\nheads back north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17725,
+    "key": 0
+   },
+   "east": {
+    "to": 17727,
+    "keyword": "iron door",
+    "key": 17710,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 17727,
+  "name": "SW corner of the Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate. There is a large iron door in the west wall, and the\nhall heads of north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17730,
+    "key": 0
+   },
+   "east": {
+    "to": 17728,
+    "key": 0
+   },
+   "west": {
+    "to": 17726,
+    "keyword": "iron door",
+    "key": 17710,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 17728,
+  "name": "Southern end of the Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17731,
+    "key": 0
+   },
+   "east": {
+    "to": 17729,
+    "key": 0
+   },
+   "west": {
+    "to": 17727,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17729,
+  "name": "SE corner of the Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17732,
+    "key": 0
+   },
+   "west": {
+    "to": 17728,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17730,
+  "name": "Western Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17733,
+    "key": 0
+   },
+   "east": {
+    "to": 17731,
+    "key": 0
+   },
+   "south": {
+    "to": 17727,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17731,
+  "name": "Central Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17734,
+    "key": 0
+   },
+   "east": {
+    "to": 17732,
+    "key": 0
+   },
+   "south": {
+    "to": 17728,
+    "key": 0
+   },
+   "west": {
+    "to": 17730,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17732,
+  "name": "Eastern Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17735,
+    "key": 0
+   },
+   "south": {
+    "to": 17729,
+    "key": 0
+   },
+   "west": {
+    "to": 17731,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17733,
+  "name": "Western Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17736,
+    "key": 0
+   },
+   "east": {
+    "to": 17734,
+    "key": 0
+   },
+   "south": {
+    "to": 17730,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17734,
+  "name": "Central Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17737,
+    "key": 0
+   },
+   "east": {
+    "to": 17735,
+    "key": 0
+   },
+   "south": {
+    "to": 17731,
+    "key": 0
+   },
+   "west": {
+    "to": 17733,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17735,
+  "name": "Easter Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17738,
+    "key": 0
+   },
+   "south": {
+    "to": 17732,
+    "key": 0
+   },
+   "west": {
+    "to": 17734,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17736,
+  "name": "NW corner of the Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17737,
+    "key": 0
+   },
+   "south": {
+    "to": 17733,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17737,
+  "name": "Northern end of the Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17738,
+    "key": 0
+   },
+   "south": {
+    "to": 17734,
+    "key": 0
+   },
+   "west": {
+    "to": 17736,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17738,
+  "name": "NE corner of the Beholder Corps hall",
+  "description": "You stand within a massive open hall. The stone walls of the building have\nbeen broken down between the individual rooms up here and cleared away in\norder to provide a single huge, open area. Green warm gas fills the air as\nit rises in stinking clouds from the mucus and slime pooling on the floor.\nLarge globs of ichor drip off the ceiling and onto you, causing burning and\nitching. All around you the sounds of heavy breathing and rumbling voices\necho and revererate. To the east is an elaborate golden door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17739,
+    "keyword": "golden door",
+    "key": 17711,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 17735,
+    "key": 0
+   },
+   "west": {
+    "to": 17737,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17739,
+  "name": "The Inner Chamber",
+  "description": "You are in th dangerous inner chamber of the beholder corps' main level.\nHere there is very little to see but blank walls, there beholders\npreferring to indulge themsleves in amusements not seen in the mortal\nrealm. There is a golden door in the west wall, and the chambers continue\neast.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17740,
+    "key": 0
+   },
+   "west": {
+    "to": 17738,
+    "keyword": "golden door",
+    "key": 17711,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 17740,
+  "name": "The Inner Chamber",
+  "description": "You are in th dangerous inner chamber of the beholder corps' main level.\nHere there is very little to see but blank walls, there beholders\npreferring to indulge themsleves in amusements not seen in the mortal\nrealm. There is a single ebon door in the south wall, or you can head west\nthrough the chambers.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 17741,
+    "keyword": "ebon door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 17739,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17741,
+  "name": "The Chamber of Xanath",
+  "description": "You stand in the blank but foreboding room of the Myth Drannor beholder\nCorps' current beholder leader.  It is rather bland, but then beholder's\nsee things that mortals don't and there is probably more to the room than\nmeets the eye. An ebon door heads north, or you can climb some stairs up.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 17740,
+    "keyword": "ebon door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 17742,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17742,
+  "name": "On a wide stairwell",
+  "description": "You stand at the head of a large staircase heading down. The walls here are\ncleaner than those in the rest of the building and the stench of beholder\nexcretions is not so strong in the air. To the north the building opens into\na crossroads of corridors. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17743,
+    "key": 0
+   },
+   "down": {
+    "to": 17741,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "inscriptions paintings",
+    "description": "The paintings and inscriptions are all related to the power of the dark elf\nenclaves and houses. They seem to be asserting the drow power and making sure\nit is being acknowledged here with the beholder corps.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 17743,
+  "name": "A junction in the cleared corridors",
+  "description": "You are in a corridor of the old building that seems better restored and kept\nthan the majority of the region. The air still has the foul stench that fills\nthe area, but it is not so strong here. Some inscriptions and paintings of dark\nelven people adorn the walls along the corridor. The junction here goes north,\neast and west, or south towards some stairs heading down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17757,
+    "key": 0
+   },
+   "east": {
+    "to": 17749,
+    "key": 0
+   },
+   "south": {
+    "to": 17742,
+    "key": 0
+   },
+   "west": {
+    "to": 17756,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17744,
+  "name": "In a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17745,
+    "key": 0
+   },
+   "west": {
+    "to": 17743,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17745,
+  "name": "A bend in a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the foul\nstench of beholder excretions is not so strong here. The corridor heads off to\nthe north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17746,
+    "key": 0
+   },
+   "west": {
+    "to": 17744,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17746,
+  "name": "In a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the foul\nstench of beholder excretions is not so strong here. The corridor heads off to\nthe north and south, while plain wooden door are set into the east and west\nwalls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17747,
+    "key": 0
+   },
+   "east": {
+    "to": 17766,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 17745,
+    "key": 0
+   },
+   "west": {
+    "to": 17769,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17747,
+  "name": "In a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the north and south, while plain wooden door are set into the east and\nwest walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17748,
+    "key": 0
+   },
+   "east": {
+    "to": 17767,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 17746,
+    "key": 0
+   },
+   "west": {
+    "to": 17768,
+    "keyword": "wood door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17748,
+  "name": "A bend in a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the south and west. To the east is a large stairwell leading up.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17760,
+    "key": 0
+   },
+   "south": {
+    "to": 17747,
+    "key": 0
+   },
+   "west": {
+    "to": 17749,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17749,
+  "name": "In a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17748,
+    "key": 0
+   },
+   "west": {
+    "to": 17750,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17750,
+  "name": "A junction in the corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the east, south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17749,
+    "key": 0
+   },
+   "south": {
+    "to": 17758,
+    "key": 0
+   },
+   "west": {
+    "to": 17751,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17751,
+  "name": "In a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17750,
+    "key": 0
+   },
+   "west": {
+    "to": 17752,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17752,
+  "name": "A bend in a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the east and south. There is a large stairwell to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17751,
+    "key": 0
+   },
+   "south": {
+    "to": 17753,
+    "key": 0
+   },
+   "west": {
+    "to": 17759,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17753,
+  "name": "In a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the north and south, while plain wooden door are set into the east and\nwest walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17752,
+    "key": 0
+   },
+   "east": {
+    "to": 17776,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 17754,
+    "key": 0
+   },
+   "west": {
+    "to": 17774,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17754,
+  "name": "In a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the north and south, while plain wooden door are set into the east and\nwest walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17753,
+    "key": 0
+   },
+   "east": {
+    "to": 17777,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 17755,
+    "key": 0
+   },
+   "west": {
+    "to": 17775,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17755,
+  "name": "A bend in a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the north amd east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17754,
+    "key": 0
+   },
+   "east": {
+    "to": 17756,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17756,
+  "name": "In a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17743,
+    "key": 0
+   },
+   "west": {
+    "to": 17755,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17757,
+  "name": "In a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the north and south, while plain wooden door are set into the east and\nwest walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17758,
+    "key": 0
+   },
+   "east": {
+    "to": 17772,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 17743,
+    "key": 0
+   },
+   "west": {
+    "to": 17771,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17758,
+  "name": "In a wide cleaned corridor",
+  "description": "You are in a wide cleared out corridor in the restored beholder building. The\nwalls and floor are much cleaner than in the rest of the building, and the\nfoul stench of beholder excretions is not so strong here. The corridor heads\noff to the north and south, while plain wooden door are set into the east and\nwest walls.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17750,
+    "key": 0
+   },
+   "east": {
+    "to": 17773,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 17757,
+    "key": 0
+   },
+   "west": {
+    "to": 17770,
+    "keyword": "wood door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17759,
+  "name": "Beneath a large stairwell",
+  "description": "There is a strong odour of disgusting beholder excretions blowing in from the\narea above the stairs. Down here the stench is not so strong and the corridors\nseem to have been cleaned of the sticky green saliva like mess. The stairs go\nup or you can head east into the corridors.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17752,
+    "key": 0
+   },
+   "up": {
+    "to": 17761,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17760,
+  "name": "Beneath a large stairwell",
+  "description": "There is a strong odour of disgusting beholder excretions blowing in from the\narea above the stairs. Down here the stench is not so strong and the corridors\nseem to have been cleaned of the sticky green saliva like mess. The stairs go\nup or you can head west into the corridors.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 17748,
+    "key": 0
+   },
+   "up": {
+    "to": 17765,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17761,
+  "name": "Above a large stairwell",
+  "description": "You are standing at the top of a stairwell amidst a virtual lake of disgusting\nbeholder excretions. The stench from here is overwhelming and you can barely\nbreath as it rises around you in steaming wafts. To the east is a large open\nspace that almost looks like it's a pool of exrection and waste. The stairwell\nleads back down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17762,
+    "key": 0
+   },
+   "down": {
+    "to": 17759,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17762,
+  "name": "In a hall of beholders",
+  "description": "You stand ankle deep in the sticky green excretions of a massive number of\nbeholders. The room is filled with thick steaming gas as it rises from the mess\non the floor, and you find it hard to breath. All around you there is the sick\nsound of heavy laboured breathing. You can see a stairwell to the west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 17763,
+    "key": 0
+   },
+   "south": {
+    "to": 17784,
+    "key": 0
+   },
+   "west": {
+    "to": 17761,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17763,
+  "name": "In a hall of beholders",
+  "description": "You stand ankle deep in the sticky green excretions of a massive number of\nbeholders. The room is filled with thick steaming gas as it rises from the mess\non the floor, and you find it hard to breath. All around you there is the sick\nsound of heavy laboured breathing. The halls head east, south and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 17764,
+    "key": 0
+   },
+   "south": {
+    "to": 17785,
+    "key": 0
+   },
+   "west": {
+    "to": 17762,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17764,
+  "name": "In a hall of beholders",
+  "description": "You stand ankle deep in the sticky green excretions of a massive number of\nbeholders. The room is filled with thick steaming gas as it rises from the mess\non the floor, and you find it hard to breath. All around you there is the sick\nsound of heavy laboured breathing. You can see a stairwell to the east.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 17765,
+    "key": 0
+   },
+   "south": {
+    "to": 17786,
+    "key": 0
+   },
+   "west": {
+    "to": 17763,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17765,
+  "name": "Above a large stairwell",
+  "description": "You are standing at the top of a stairwell amidst a virtual lake of disgusting\nbeholder excretions. The stench from here is overwhelming and you can barely\nbreath as it rises around you in steaming wafts. To the west is a large open\nspace that almost looks like it's a pool of exrection and waste. The stairwell\nleads back down.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 17764,
+    "key": 0
+   },
+   "down": {
+    "to": 17760,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17766,
+  "name": "In a well furnished room",
+  "description": "This room has all the trappings of a lords bedroom. It is spacious and very\nexpensively decorated. It looks like something other than just foul beholder\nbeasts live in this tower. There is a door in the west wall leading out to\nthe corridors.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 17746,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17767,
+  "name": "In a dark room of arcana power",
+  "description": "This room has the feel of supressed violence and magical forces waiting to\nbe released. Despite the vileness of the room there is something almost making\nyou feel in awe of the power that is building up in here. The only exit out of\nthe room is to the west through a door.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 17747,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17768,
+  "name": "In a bare room filled with rubble",
+  "description": "This room hasn't been restored like the rest of the building. There is a pile\nof rock and debris dumped in here, indicating that much of the clean up ended\nup being deposited in this room rather than carried all the way outside. There\nis a door in the east wall leading out into the corridors.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 17747,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17769,
+  "name": "The prisoner's room",
+  "description": "This bare room is mostly filled with rocks and derbis left over from the clean\nup of the building. Some strong manacles hang off the west wall and pools of\nthick blood and torn black fur are scattered around the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 17746,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17770,
+  "name": "In a bare room filled with rubble",
+  "description": "This room hasn't been restored like the rest of the building. There is a pile\nof rock and debris dumped in here, indicating that much of the clean up ended\nup being deposited in this room rather than carried all the way outside. There\nis a door in the east wall leading out into the corridors.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 17758,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17771,
+  "name": "In a bare room filled with rubble",
+  "description": "This room hasn't been restored like the rest of the building. There is a pile\nof rock and debris dumped in here, indicating that much of the clean up ended\nup being deposited in this room rather than carried all the way outside. There\nis a door in the east wall leading out into the corridors.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 17757,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17772,
+  "name": "In a bare room filled with rubble",
+  "description": "This room hasn't been restored like the rest of the building. There is a pile\nof rock and debris dumped in here, indicating that much of the clean up ended\nup being deposited in this room rather than carried all the way outside. There\nis a door in the west wall leading out into the corridors.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 17757,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17773,
+  "name": "In a slime encrusted room",
+  "description": "The room is totally drenched in the foul smelling liquids of beholder drool.\nThere is nothing in the room untouched by the sticky green substance, and you\ncan barely see through the steaming mist rising from the warm mess. There is\na door leading west into the clean aired corridors.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 17758,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17774,
+  "name": "A stone filled room",
+  "description": "The room is filled with stones and rubble of all size. The rocks here are in a\nvery ordered fashion, set up almost as if being used as furniture. There is a\ndoor leading east out to the corridor.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 17753,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17775,
+  "name": "A room of foul smelling vapours",
+  "description": "This room is filled with the smell of disgusting beholder matter. There is\nlittle of real interest in it however, and you can barely breathe while in\nhere. The best way out is the door in the east wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 17754,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17776,
+  "name": "In a bare room filled with rubble",
+  "description": "This room hasn't been restored like the rest of the building. There is a pile\nof rock and debris dumped in here, indicating that much of the clean up ended\nup being deposited in this room rather than carried all the way outside. There\nis a door in the west wall leading out into the corridors.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 17753,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17777,
+  "name": "In a bare room filled with rubble",
+  "description": "This room hasn't been restored like the rest of the building. There is a pile\nof rock and debris dumped in here, indicating that much of the clean up ended\nup being deposited in this room rather than carried all the way outside. There\nis a door in the west wall leading out into the corridors.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 17754,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 17780,
+  "name": "The Dark Room",
+  "description": "This room is dark, with no lights at all within it. It is like some kind\nof shrine to the night. The only thing you can see of interest is a lage\niron door in the north wall. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17788,
+    "keyword": "iron door",
+    "key": 17720,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 17784,
+  "name": "In a hall of beholders",
+  "description": "You stand ankle deep in the sticky green excretions of a massive number of\nbeholders. The room is filled with thick steaming gas as it rises from the mess\non the floor, and you find it hard to breath. All around you there is the sick\nsound of heavy laboured breathing. The halls head north, east and south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 17762,
+    "key": 0
+   },
+   "east": {
+    "to": 17785,
+    "key": 0
+   },
+   "south": {
+    "to": 17787,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17785,
+  "name": "In a hall of beholders",
+  "description": "You stand ankle deep in the sticky green excretions of a massive number of\nbeholders. The room is filled with thick steaming gas as it rises from the mess\non the floor, and you find it hard to breath. All around you there is the sick\nsound of heavy laboured breathing. The halls in all directions around you.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 17763,
+    "key": 0
+   },
+   "east": {
+    "to": 17786,
+    "key": 0
+   },
+   "south": {
+    "to": 17788,
+    "key": 0
+   },
+   "west": {
+    "to": 17784,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17786,
+  "name": "In a hall of beholders",
+  "description": "You stand ankle deep in the sticky green excretions of a massive number of\nbeholders. The room is filled with thick steaming gas as it rises from the mess\non the floor, and you find it hard to breath. All around you there is the sick\nsound of heavy laboured breathing. The halls head north, south and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 17764,
+    "key": 0
+   },
+   "south": {
+    "to": 17789,
+    "key": 0
+   },
+   "west": {
+    "to": 17785,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17787,
+  "name": "In a hall of beholders",
+  "description": "You stand ankle deep in the sticky green excretions of a massive number of\nbeholders. The room is filled with thick steaming gas as it rises from the mess\non the floor, and you find it hard to breath. All around you there is the sick\nsound of heavy laboured breathing. The halls head north and east.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 17784,
+    "key": 0
+   },
+   "east": {
+    "to": 17788,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17788,
+  "name": "In a hall of beholders",
+  "description": "You stand ankle deep in the sticky green excretions of a massive number of\nbeholders. The room is filled with thick steaming gas as it rises from the mess\non the floor, and you find it hard to breath. All around you there is the sick\nsound of heavy laboured breathing. The halls head north, east and west. To the\nsouth is a large iron door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 17785,
+    "key": 0
+   },
+   "east": {
+    "to": 17789,
+    "key": 0
+   },
+   "south": {
+    "to": 17780,
+    "keyword": "iron door",
+    "key": 17720,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 17787,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17789,
+  "name": "In a hall of beholders",
+  "description": "You stand ankle deep in the sticky green excretions of a massive number of\nbeholders. The room is filled with thick steaming gas as it rises from the mess\non the floor, and you find it hard to breath. All around you there is the sick\nsound of heavy laboured breathing. The halls head north and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 17786,
+    "key": 0
+   },
+   "west": {
+    "to": 17788,
+    "key": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Cave of Shadows",
+ "credits": "{CABAL} Tracera The Citadel of the Ancients",
+ "file_name": "shadcave.are",
+ "index": 48,
+ "min_vnum": 3800,
+ "max_vnum": 3850
+}

@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Arkham Swamps",
+ "credits": "{15 25} Ceran   Arkham Swamps",
+ "file_name": "aswamp.are",
+ "index": 25,
+ "min_vnum": 29400,
+ "max_vnum": 29470
+}

@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Elemental Temple",
+ "credits": "{35 51} Amlarui Elemental Temple",
+ "file_name": "elementemp.are",
+ "index": 63,
+ "min_vnum": 13100,
+ "max_vnum": 13199
+}

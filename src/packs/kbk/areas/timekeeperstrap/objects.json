@@ -1,0 +1,1214 @@
+[
+ {
+  "vnum": 31000,
+  "name": "silver box elia",
+  "short_descr": "a small silver box",
+  "description": "A small silver box, half-buried in silt, lies here.",
+  "material": "silver",
+  "item_type": "container",
+  "wear_flags": ["take"],
+  "value": [25, 1, 0, 25, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "box lid elia",
+    "description": "The box is worked from a single piece of pale silver, no larger than two\ncupped hands. The letter 'E' is embellished on the lid in a flowing script,\nand along the front edge someone has inscribed the name \"Elia\". The metal is\nuntouched by the years, without tarnish or dent, as bright as the day it was\nworked. When you lift the lid the inside is bare and empty, lined with the\nfaint smell of pond water."
+   }
+  ]
+ },
+ {
+  "vnum": 31001,
+  "name": "journal elia diary",
+  "short_descr": "Elia's journal",
+  "description": "A slim journal bound in soft blue cloth rests here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "journal diary elia",
+    "description": "The pages are filled with a bright, looping hand. Most of it is ordinary:\nthe price of flour, a neighbour's new goat, how tall the beans have grown,\nbut the later entries return again and again to Midian. \"M. swears the old\napple tree runs backward,\" one reads. \"He found a seam in the air beneath\nit, he says, a crack where a rotten tree and a living one share the same\nroots. He is so happy I could cry. I have never seen him so alive as when he\nis chasing something no one else believes in.\" The final written page simply\nsays: \"He has started calling it a paradox. I do not like the word, but I\nlike his smile.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31002,
+  "name": "journals notes midian papers",
+  "short_descr": "a heap of frantic notes",
+  "description": "A heap of loose, ink-blotted notes has been swept into a pile here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "notes journals papers midian",
+    "description": "The handwriting has decayed along with the man, once neat, now a cramped and\nshaking scrawl. Whole pages are crossed out. What survives is grim. \"There\nis no undoing it from inside. Every attempt only widens the seam.\" And\nlater: \"The only cut that does not bleed into the rest is the one that\nremoves the hand that made it. If I was never here to begin the work, the\nwork was never begun. I must take myself out of time entirely, and I cannot\ndo it myself without becoming the very paradox I am trying to close.\" A\nfinal note, underlined twice: \"The way down is a lie of stone. Look for the\nrock that is too even to be a rock. Press the triangle.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31003,
+  "name": "triangular rock switch stone",
+  "short_descr": "a triangular rock",
+  "description": "One stone in the wall is a little too even, a little too triangular.",
+  "material": "stone",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "rock stone triangle triangular switch",
+    "description": "Set flush into the workshop wall is a stone shaped in too clean a triangle\nto be natural, each edge straight, each face flat. Faint scratches around\nits rim show where fingers have pressed it a thousand times. It gives\nslightly when you lean on it, sinking slightly into the wall."
+   }
+  ]
+ },
+ {
+  "vnum": 31004,
+  "name": "apple ripe red",
+  "short_descr": "a ripe red apple",
+  "description": "A ripe red apple has fallen here in the grass.",
+  "material": "wood",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 3, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "apple ripe red",
+    "description": "The apple is flawless, firm, unblemished, its skin a deep sunset red. It\nlooks freshly fallen, though the tree above has borne nothing but rot for\nlonger than anyone can remember. Held here in the cold air, it feels out of\nplace, a fruit from a season that does not match the dead year around it."
+   }
+  ]
+ },
+ {
+  "vnum": 31005,
+  "name": "apple rotten mush",
+  "short_descr": "a rotten apple",
+  "description": "A rotten, half-collapsed apple lies here among the roots.",
+  "material": "wood",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "apple rotten mush",
+    "description": "The apple has caved in on itself, brown and soft and crawling with slow\ndecay. Yet its shape is unmistakably a match for the ripe fruit beneath the\nliving tree: the same curve, the same twist of the stem. It is one apple\nsomehow rotting and whole at once, in two places at the same time."
+   }
+  ]
+ },
+ {
+  "vnum": 31006,
+  "name": "coin silver worn",
+  "short_descr": "a worn silver coin",
+  "description": "A worn silver coin glints up from the mud.",
+  "material": "silver",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "coin silver",
+    "description": "The coin is old and its face rubbed nearly smooth, but you can still make\nout the worn profile of some long-forgotten sovereign. One of dozens tossed\ndown the well by travellers over the years, a small silver wish against the\ndark."
+   }
+  ]
+ },
+ {
+  "vnum": 31007,
+  "name": "stew bowl meal hot",
+  "short_descr": "a bowl of hot stew",
+  "description": "A bowl of hot stew steams gently on the table.",
+  "material": "wood",
+  "item_type": "pill",
+  "wear_flags": ["take"],
+  "value": [5, "cure light", "bless", "", ""],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "stew bowl meal",
+    "description": "Thick and savoury, the stew is crowded with soft vegetables and tender meat,\nand it steams still, as hot as the moment it was ladled out. Someone made\nthis with care. Just the smell of it eases the ache out of your shoulders\nand lifts your heart a little."
+   }
+  ]
+ },
+ {
+  "vnum": 31008,
+  "name": "locket silver tarnished",
+  "short_descr": "a tarnished silver locket",
+  "description": "A tarnished silver locket lies here on its broken chain.",
+  "material": "silver",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "locket silver",
+    "description": "The little locket is black with tarnish and its clasp is bent, plainly\nstolen and carried a long, careless way. Thumbing it open reveals a tiny,\nfaded portrait of a young woman with a kind, laughing face. Whoever she was,\nsomeone once loved her enough to carry her over their heart."
+   }
+  ]
+ },
+ {
+  "vnum": 31009,
+  "name": "map crude parchment",
+  "short_descr": "a crude map",
+  "description": "A crumpled, crude map has been dropped here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "map parchment",
+    "description": "The map is scrawled in charcoal on a scrap of greasy parchment. It sketches\nthe old road, the treeline, and the fresh scar of the landslide, with a\ncrude X inked over the mountains and, beside it, a single scratched word:\n\"gold?\" Others have come sniffing after the trap, and got no further than\nthis."
+   }
+  ]
+ },
+ {
+  "vnum": 31010,
+  "name": "mote fixed starlight piece",
+  "short_descr": "a mote of fixed starlight",
+  "description": "A mote of fixed starlight hangs in the air here, not falling.",
+  "material": "silver",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "mote starlight piece",
+    "description": "No larger than a seed and brighter than a lamp, the mote simply holds\nwherever it is set, perfectly still while the world ages around it. This is\nthe first of Midian's \"final work\", a sliver of time made to stand outside\nof time. It is shaped, you sense, to be set into something: a fitting, a\nsocket, the seat of a small silver box."
+   }
+  ]
+ },
+ {
+  "vnum": 31011,
+  "name": "lunar calendar dial",
+  "short_descr": "a lunar calendar",
+  "description": "A brass lunar calendar, its dials still turning, has been left here.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "calendar dial moon phases",
+    "description": "The calendar is a nest of engraved brass dials that turn of their own\naccord, tracking the true moon in the sky far outside. An inner ring names\nthe eight phases; an outer ring, in Midian's hand, carries a single\ninstruction: \"To climb the Axis, leave each firmament only by the room whose\nmoon matches the moon of tonight. The heavens do not forgive the wrong door.\nThey simply send you down again.\" A glance at the dial tells you which phase\nholds sway right now."
+   }
+  ]
+ },
+ {
+  "vnum": 31012,
+  "name": "star-chart chart notes astral",
+  "short_descr": "Midian's star-chart",
+  "description": "A great star-chart, dense with notes in a young hand, is spread here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "chart star-chart notes astral",
+    "description": "The chart is beautiful and obsessive, every star numbered, every margin\ncrammed with a young man's certainty. \"Time is not a river,\" one note\ninsists, \"but a thing you can outpace. I have watched the heavens slow when\nI run the gallery, I swear it.\" Traced over the constellations in fresh ink\nis a single winding path, climbing from the base of the sky to its summit:\nthe true way up the Axis, if you can match it to the rooms. In one corner,\nsofter: \"E. asks why I never sleep. How can I sleep, with this so close?\""
+   }
+  ]
+ },
+ {
+  "vnum": 31013,
+  "name": "astrolabe brass",
+  "short_descr": "a brass astrolabe",
+  "description": "A finely made brass astrolabe rests here.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "astrolabe brass",
+    "description": "The astrolabe is a masterwork of nested brass plates and hair-thin pointers,\nworn bright along its edges by constant handling. With it a careful\nastronomer can fix the height of any star or the exact phase of the moon.\nTurned over, its back is engraved: \"For M, so you need never lose your way\namong them. From E.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31014,
+  "name": "key silver dome orrery",
+  "short_descr": "a silver dome key",
+  "description": "A silver key, its bow shaped like a tiny domed observatory, lies here.",
+  "material": "silver",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key silver dome",
+    "description": "The key is silver and untarnished, its bow worked into the shape of a tiny\ndomed observatory. It fits, you are certain, the great blast doors of the\nsealed experiment chamber, the only way in to the mote of starlight held\nbeyond the glass."
+   }
+  ]
+ },
+ {
+  "vnum": 31015,
+  "name": "key silver restored bright",
+  "short_descr": "a restored silver key",
+  "description": "A silver key rests in the engine's cradle, gleaming bright as new metal.",
+  "material": "silver",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key silver restored bright",
+    "description": "The key is bright, unblemished silver, its wards crisp and new, and yet it\nis plainly old. Beside where it lay rests its ruined twin: the same key\neaten to brown lace by rust, crumbling at a touch. This one was that one,\nonce. Midian ran it backward through his engine until every year of\ncorrosion fell away, and it shines now as it did the day it was cut. It\nfits, surely, some lock this wing was built around."
+   }
+  ]
+ },
+ {
+  "vnum": 31016,
+  "name": "grain sand falling piece work",
+  "short_descr": "a grain of sand that will not fall",
+  "description": "A single grain of sand hangs in the air beneath a bell of glass, not\nfalling.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "grain sand falling piece work",
+    "description": "A lone grain of pale sand, held a finger's breadth above the pillar where it\nshould rest, and never closing that gap. It does not drift, does not settle.\nFor it, the fall has simply stopped. This is a piece of Midian's final work,\ncut and balanced with impossible care, its underside shaped to a small facet\nmeant to seat into the socket of a little silver box. Held in the hand it\nweighs nothing at all, barely there against your palm."
+   }
+  ]
+ },
+ {
+  "vnum": 31017,
+  "name": "letter folded friend first",
+  "short_descr": "a folded letter",
+  "description": "A folded letter lies here, its wax seal already broken.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "letter folded friend first",
+    "description": "The hand is not Midian's, rounder, hurried, warm.\n\n\"Midian, I have read your pages three times and still I cannot hold the\nshape of it in my head. You say you moved the coin, not through the room,\nbut through the hour, that it sat on your table yesterday and today both,\nand you chose which. I believe you because it is you, and for no better\nreason. Send me the smaller proofs first. I am not ready for the large ones,\nand I do not think you are either. Your friend\""
+   }
+  ]
+ },
+ {
+  "vnum": 31018,
+  "name": "letter friend second pebble",
+  "short_descr": "a second letter",
+  "description": "A second letter rests here, weighted against the draught by a small pebble.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "letter friend second pebble",
+    "description": "The same warm, hurried hand, pressed harder this time.\n\n\"The seed you sent came as a staff of dark wood, aged forty years in a\nnight, you wrote, and I do not doubt it, though my wife will not keep it in\nthe house. Midian, I marvel and I am afraid in the same breath. You move\nstones and seeds and rusted keys through their years as easily as I turn a\npage. But I hear the next question already behind your teeth, and I beg you:\nan object does not grieve if the moving goes wrong. A man would. Do not make\nyourself the proof. I will come when you have gone slower, not sooner. Your\nfriend\""
+   }
+  ]
+ },
+ {
+  "vnum": 31019,
+  "name": "hourglass great still sand",
+  "short_descr": "a great hourglass of still sand",
+  "description": "A great hourglass stands on a velvet-draped table, its sand heaped and\nstill.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "hourglass great still sand",
+    "description": "Taller than your forearm, its frame of dark polished wood and its glass\nwithout a single flaw. The whole of its sand is heaped in the upper bulb,\nand there it stays, not trickling, not even the faintest thread of it\nslipping through the narrow waist. A brass plaque at its foot reads, in\nMidian's neat early hand: \"The first hour I told to wait. It has waited ever\nsince.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31020,
+  "name": "ledger notes aging midian",
+  "short_descr": "Midian's aging ledger",
+  "description": "A ledger lies open on the workbench, its pages dense with a careful hand.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "ledger notes aging midian",
+    "description": "Column after neat column records objects set into the cradle and the years\npoured into or out of them: a nail rusted forward a century, a twig greened\nbackward to its spring, an apple held whole and rotten at once. Near the\nbottom of the last filled page a note stands apart:\n\n\"The vault's own key was lost to rust years ago, crumbled past use. No\nmatter. I have made another. I set its ruined twin in the engine and ran it\nbackward, year by year, until the corrosion fell away and it shone new. It\nrests now in the engine's cradle, and it opens the silver door as if freshly\ncut.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31021,
+  "name": "pendulum brass bob clock piece",
+  "short_descr": "a brass pendulum",
+  "description": "A brass pendulum, its lens-shaped bob still faintly swinging, lies here.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pendulum brass bob",
+    "description": "The pendulum is a slender brass rod tipped with a polished lens-shaped bob,\nheavy and cool in the hand. It swings a moment longer than it should when\nyou hold it still, its swing dying away only slowly. It is plainly one part\nof some larger clock, the piece that keeps the beat."
+   }
+  ]
+ },
+ {
+  "vnum": 31022,
+  "name": "gear drive brass cog clock piece",
+  "short_descr": "a brass drive gear",
+  "description": "A large brass drive gear, its teeth bright with use, has been dropped here.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "gear drive brass cog",
+    "description": "The drive gear is a broad wheel of brass, its teeth machined to a flawless\nedge and worn bright where they have meshed with a thousand others. Turned\nin the hand it whirs softly and spins a long time before it stills. It\nbelongs to the great clock the workshop was built to assemble."
+   }
+  ]
+ },
+ {
+  "vnum": 31023,
+  "name": "escapement wheel pallet clock piece",
+  "short_descr": "an escapement wheel",
+  "description": "An escapement wheel and its forked pallet lie here, ticking faintly.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "escapement wheel pallet",
+    "description": "The escapement is a fine toothed wheel paired with a forked steel pallet,\nthe clever heart that lets a clock release its power one measured tick at a\ntime. Even loose in your hand it will not stay still, rocking back and forth\nwith a sound like a steady, quiet count. It is one of the four parts of the\nmaster clock."
+   }
+  ]
+ },
+ {
+  "vnum": 31024,
+  "name": "weight driving lead slug clock piece",
+  "short_descr": "a driving weight",
+  "description": "A heavy driving weight of cased lead sits here, trailing a length of chain.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "weight driving lead",
+    "description": "The driving weight is a slug of lead in a brass case, absurdly heavy for its\nsize, with a stub of chain still fixed to its top. This is the muscle of the\nclock: hung on its chain, it feeds the whole mechanism the slow, steady pull\nof its falling. Without it, nothing else would move."
+   }
+  ]
+ },
+ {
+  "vnum": 31025,
+  "name": "clock assembled master regulator piece",
+  "short_descr": "the assembled master clock",
+  "description": "The assembled master clock stands here, ticking, whole at last.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "clock assembled master",
+    "description": "Pendulum, drive gear, escapement, and weight have been married into a single\nticking machine, the master clock the whole workshop was built to make. It\nis oddly light for its size, and its beat does not quite match any clock\naround it, running a heartbeat ahead of every other clock in the room. Its\nsilhouette exactly matches the sealed door of the innermost vault."
+   }
+  ]
+ },
+ {
+  "vnum": 31026,
+  "name": "heart escapement final work piece",
+  "short_descr": "the escapement heart",
+  "description": "The escapement heart rests here on its stand, machined to impossible\nfineness.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "heart escapement final work",
+    "description": "The escapement heart is a single flawless component no larger than a walnut,\nits wheel and pallets cut so fine the eye cannot follow them. Where an\nordinary escapement merely counts time, this one grips it, holding a moment\nfast instead of letting it pass. It is a piece of Midian's final work,\nshaped and sized to be set into the small silver box you carry. Holding it,\nyou feel the seconds around you draw thin."
+   }
+  ]
+ },
+ {
+  "vnum": 31027,
+  "name": "journal toller timekeeper log paper",
+  "short_descr": "Toller's journal",
+  "description": "A worn journal lies open on the desk, its pages dense with a timekeeper's\nnotes.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "journal toller timekeeper log",
+    "description": "The journal is Toller's. \"Thirty years we were friends,\" an early page\nreads, \"he and I, two boys who loved the shape of an hour. Then Elia died,\nand something in him died with her, and he ran, not away, but sideways, into\nthe years themselves. I have followed him through age after age of this\ndreadful place, and he does not know my face. To Midian I am only a shadow\nat his heels, a rival, a thing to outrun. He would weep if he knew it was\nme. So I do not tell him. I only follow, and try to reach the work before it\nfinishes him.\" Lower down, in a steadier hand: \"The clock here opens the\nway, built in the order the pendulums are tuned, longest beat to shortest,\nthe last piece the key. For M, whatever he has become.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31028,
+  "name": "heat-scarred logbook log book",
+  "short_descr": "a heat-scarred logbook",
+  "description": "A heat-scarred logbook lies open here, its pages fused at the edges.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "logbook log book",
+    "description": "The logbook's cover is warped and its pages fused at the edges, but the\nmiddle survives. The hand is Midian's, still firm in these years, still\nproud. \"Fire is the first honest power,\" one entry reads. \"The pendulum and\nthe lens only watched time; fire feeds it. I can pour heat into the seam and\nforce it wider.\" Later the pride curdles: \"The others feel it now. I have\npushed heat into our hour, and three hundred years downstream a summer never\nends. I did not think the wound would travel.\" A final legible line: \"The\ninner hearth is sealed. Only the key drawn from the great crucible will open\nit, and only fire can make that key.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31029,
+  "name": "cinder key crucible-forged crucible forged",
+  "short_descr": "a crucible-forged cinder-key",
+  "description": "A key of dark iron lies at the crucible's edge, its teeth still glowing a\ndull red.",
+  "material": "metal",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key cinder-key cinder crucible",
+    "description": "The key was drawn straight from the great crucible and never allowed to\ncool; its teeth are shaped like tongues of flame, and it glows a sullen red\nthat no forge could sustain for this long. It is warm, almost too warm to\nhold, and it sheds a dry, forge-hot heat that does not fade."
+   }
+  ]
+ },
+ {
+  "vnum": 31030,
+  "name": "cinder cold burns final work piece",
+  "short_descr": "a cinder that burns cold",
+  "description": "A single ember rests upon the pedestal here, glowing, though the air around\nit aches with cold.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "cinder cold ember piece",
+    "description": "It looks like a live coal, small enough to close your hand around, and it\nsheds a steady orange light, yet it draws warmth out of everything near it,\nso that your fingers ache the way they would around a fistful of winter.\nThis is a piece of Midian's final work: a cinder that burns cold, heat and\nits absence bound into one impossible thing. One face of it is ground flat\nand true, sized and shaped to be set into a small silver box."
+   }
+  ]
+ },
+ {
+  "vnum": 31031,
+  "name": "console plate cracked message",
+  "short_descr": "a cracked console plate",
+  "description": "A cracked console plate lies here, still flickering with a half-formed\nmessage.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "plate console message",
+    "description": "Power still crawls through the plate's fractured glass, spelling out the\nsame unfinished line again and again: \"HEAT SEAM STABLE AT ... HEAT SEAM\nSTABLE AT ...\". The number never comes. Whatever reading Midian was waiting\nfor, the instrument burned out before it could be spoken, frozen forever on\nthe edge of an answer."
+   }
+  ]
+ },
+ {
+  "vnum": 31032,
+  "name": "heat-sink rod heatsink sink rod",
+  "short_descr": "a heat-sink rod",
+  "description": "A slender rod of frost-blackened metal lies racked against the wall here.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "rod heat-sink heatsink",
+    "description": "The rod is one of a bank built to drink the wing's excess fire and carry it\naway into the cold-vault. This one is icy to the touch and beaded with frost\nthat will not melt even in the surrounding heat. Fine frost-script, etched\nby no tool you recognise, spirals along its length, a warning, perhaps, or\nan apology."
+   }
+  ]
+ },
+ {
+  "vnum": 31033,
+  "name": "tablet ash-etched warden stone",
+  "short_descr": "an ash-etched tablet",
+  "description": "A flat stone tablet, its face etched through the soot, leans against the\ncrucible's rim.",
+  "material": "stone",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "tablet stone warden",
+    "description": "The hand here is plainer than Midian's, a servant's or a guard's, scratched\nthrough the soot on the stone: \"The master forges his keys in the fire and\nforgets them here when the burning takes his mind. The glowing key sits at\nthe crucible's edge and never cools. I leave it where he drops it, and I do\nnot put my hand to it.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31034,
+  "name": "note card logic engine primer problem",
+  "short_descr": "a logic-engine primer",
+  "description": "A brittle card of waxed paper, printed with gate-symbols and a hand-inked\nproblem, lies here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "note card logic engine primer problem",
+    "description": "The card is Midian's own primer for the engine, in a hand grown harder and\nmore exact than the young star-watcher's. \"Three gates. AND yields ONE only\nwhen both feeds are ONE. OR yields ONE when either is. NOT flips what it is\ngiven. From these three I built an adder, and from the adder, a key.\" Below\nit a single worked problem stands ringed in ink: \"0101 + 0011, in the old\nbase of two. The engine holds shut until the answer is read into it.\" A line\nin the margin sets down the wiring: \"The relay door to the north stays\nsealed unless a charged capacitor is seated in it. The Adder Console takes\none live bit and one dead bit and fuses them into the circuit key.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31035,
+  "name": "note schematic adder console",
+  "short_descr": "the Adder's schematic",
+  "description": "A folded schematic, pinned open beside the Adder Console, is covered in\ncareful sums.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "note schematic adder console sum",
+    "description": "The schematic walks the sum out one column at a time, right to left, the way\nthe engine reads it: 0101 plus 0011. \"One and one make zero, carry one. Zero\nand one and the carry make zero, carry one. One and zero and the carry make\nzero, carry one. Zero and zero and the carry make one.\" At the foot, circled\ntwice, the answer word: 1000. Under it Midian has set down his own note:\n\"Seat the ONE, then the ZERO, in the order the answer names them, and the\nconsole closes the circuit and casts the key. No room for a wrong guess\nhere. The stars forgave one. The current does not.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31036,
+  "name": "bolt lightning glass frozen piece",
+  "short_descr": "a bolt held frozen in glass",
+  "description": "A shard of thick glass hangs in the air here, and caught inside it a fork of\nlightning is frozen mid-strike.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "bolt lightning glass frozen piece work",
+    "description": "Sealed in a palm of flawless glass is a single bolt of lightning, stopped in\nthe instant of its leap, every branch and filament held perfectly still,\nstill white-hot, and utterly silent. This is a piece of Midian's \"final\nwork,\" a moment of raw power measured and pinned so exactly that it no\nlonger moves in time at all. Its base is cut to a small, familiar shape:\nmade, you understand, to be set into the seat of a silver box."
+   }
+  ]
+ },
+ {
+  "vnum": 31037,
+  "name": "capacitor cell charged component",
+  "short_descr": "a charged capacitor cell",
+  "description": "A glass capacitor cell, still holding a faint blue charge, sits in a cradle\nof copper here.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "capacitor cell charged component",
+    "description": "A hand's-length cylinder of wound foil and clouded glass, warm to the touch\nand humming with the last of a charge laid down long ago. Most of its\nsiblings in the banks are cracked and dead; this one still holds. Its copper\nfeet are shaped to drop into the empty cradle at the heart of the sealed\nrelay door, the one thing that will wake the lock and let the gallery doors\npart."
+   }
+  ]
+ },
+ {
+  "vnum": 31038,
+  "name": "bit token one live charged",
+  "short_descr": "a live bit-token",
+  "description": "A small brass token stamped with a single upright stroke lies here,\ncrackling faintly.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "bit token one live charged stroke",
+    "description": "A brass disc no wider than a coin, stamped with a single upright stroke, the\nengine's mark for ONE. It is live: a thin, angry charge runs its rim and\nstings the fingers. The Adder Console takes it, the primer said, seated in\nits turn to spell out the answer word."
+   }
+  ]
+ },
+ {
+  "vnum": 31039,
+  "name": "bit token zero dead ring",
+  "short_descr": "a dead bit-token",
+  "description": "A small brass token stamped with an open ring lies here, cold and inert.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "bit token zero dead ring",
+    "description": "A brass disc stamped with an open ring, the engine's mark for ZERO. Unlike\nits live twin it holds no charge at all; it is cold, dead metal, and that\ndeadness is the whole of its meaning. The Adder Console reads absence as\nsurely as it reads current."
+   }
+  ]
+ },
+ {
+  "vnum": 31040,
+  "name": "key circuit assembled cast",
+  "short_descr": "the assembled circuit key",
+  "description": "A key of etched copper and glass, freshly cast by the Adder Console, rests\nin its tray.",
+  "material": "metal",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key circuit assembled cast",
+    "description": "The circuit key is a slender wafer of etched copper sealed under glass, its\nface a maze of fused logic-lines that still glow a dim blue, the engine's\nanswer made solid. It is cut to fit the great blast door of the experiment\nchamber, the only lock left between you and the bolt held frozen beyond it."
+   }
+  ]
+ },
+ {
+  "vnum": 31041,
+  "name": "readout log console paradox",
+  "short_descr": "a paradox-engine readout",
+  "description": "A brass readout torn from a console lies here, its printed ribbon spooling\nonto the floor.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "readout log console paradox ribbon",
+    "description": "The ribbon prints the same six lines forever, each stamped a second later\nthan the last. \"Trial 411: closed the loop by hand. Held four minutes.\nSubject survived. Trial 412: closed the loop by hand. Held four minutes.\nSubject survived.\" In the margin, in a shaking version of Midian's neat\nhand: \"A paradox is only a door with the same room on both sides. If I can\nmake one on purpose, I can find the seam in the one that took her, and reach\nback through. I will risk anything now. There is nothing left that I am\nafraid to lose.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31042,
+  "name": "note page corin apprentice",
+  "short_descr": "Corin's last page",
+  "description": "A single page in a cramped, ink-stained hand has been pressed flat beneath a\npaperweight here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "note page corin apprentice",
+    "description": "\"He has not been the same since the mistress died. He does not say her name.\nHe only works, and the work has gone somewhere I cannot follow him. Today he\nasked me to stand inside the loop while he closed it, just to hold the\nmoment steady, he said, only for a minute. I trust him. I have always\ntrusted him. If you are reading this and I have not come out, then the\nminute did not end, and it is not his fault, and please, tell him it is not\nhis fault.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31043,
+  "name": "shard mirror glass",
+  "short_descr": "a cracked mirror-shard",
+  "description": "A long shard of mirror lies on the floor, catching the light at a wrong\nangle.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "shard mirror glass",
+    "description": "When you lift the shard your reflection arrives a heartbeat behind your\nhand, so that for an instant the glass holds an empty room and then, a beat\nlate, shows you standing in it."
+   }
+  ]
+ },
+ {
+  "vnum": 31044,
+  "name": "hourglass glass broken",
+  "short_descr": "a broken hourglass",
+  "description": "A small hourglass lies on its side here, its frame cracked, its sand\nmisbehaving.",
+  "material": "wood",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "hourglass glass sand broken",
+    "description": "The sand runs down into the lower bulb, pauses, and then climbs back up\nagain, tracing the same fall over and over. It has been doing this, you\nsuspect, for a very long time, and does not stop."
+   }
+  ]
+ },
+ {
+  "vnum": 31046,
+  "name": "heartbeat instant moment stilled key",
+  "short_descr": "a stilled heartbeat",
+  "description": "A single stilled heartbeat hangs in the air here, cold and heavy as a key of\nice.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "heartbeat instant moment stilled",
+    "description": "This is the exact instant of Corin's death, lifted whole out of the loop\nthat would not let it finish. Now that it is complete it has weight, and\nedges, and a shape, the blunt, deliberate shape of a key. It is faintly warm\nin the centre and unbearably cold at its rim, and holding it feels like\nholding still the only thing in this place that was ever allowed to end."
+   }
+  ]
+ },
+ {
+  "vnum": 31047,
+  "name": "moment piece work paradox unending",
+  "short_descr": "a moment that will not end",
+  "description": "A sliver of frozen time rests here, no larger than a coin, humming with a\nsound just under hearing.",
+  "material": "silver",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "moment piece work paradox unending",
+    "description": "A moment that will not end, sealed by Midian at the height of his madness, a\nsingle instant made to repeat forever, so that nothing inside it can ever be\nlost, because nothing inside it can ever finish. It is a piece of his final\nwork, ground and faceted like a gem, and its edge is cut to be set into a\nsmall silver box. When you hold it to your ear it whispers the same\nhalf-second of a woman's laugh, again, and again, and again."
+   }
+  ]
+ },
+ {
+  "vnum": 31048,
+  "name": "piece certainty final work last",
+  "short_descr": "the last certainty",
+  "description": "The last certainty rests here on its plinth, impossibly still.",
+  "material": "silver",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "certainty piece final work last",
+    "description": "No larger than a coin and far heavier than it has any right to be, this is\nthe seventh and last piece of Midian's final work. Where the earlier pieces\nhummed with borrowed time, this one is simply, flatly certain, a fixed point\nyou could no more argue with than argue with the past. Its underside is cut\nto seat into a small silver box, the last of seven sockets it was always\nmeant to fill. Set together, the seven were to make the box into the one\nthing that could mend a paradox: a fixer of what cannot be fixed. That\njoining is for later. For now it lies in your hand, quiet and inevitable."
+   }
+  ]
+ },
+ {
+  "vnum": 31049,
+  "name": "page folded note prophecy",
+  "short_descr": "a folded page",
+  "description": "A single folded page rests on the arm of the chair.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "page note prophecy folded",
+    "description": "The engine still shows me three futures, and two of them are kindnesses it\ninvents to spare me. In one she burns; in one she drowns; and in both I am\nthere, too slow, and the seam tears wider for my trying. The moving plates\nlie. The true future is the still one: the empty chair, the seam sewn shut,\nElia breathing, and my own place at the table swept clean of me. The still\nplate in the orrery is the only key cut to the last door, and the only end I\ncan bear to make true."
+   }
+  ]
+ },
+ {
+  "vnum": 31050,
+  "name": "plate still fixed future glass",
+  "short_descr": "the still prediction-plate",
+  "description": "A small pane of glass lies here, showing a moment perfectly still.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "plate still fixed future glass",
+    "description": "The pane is cool and unmoving in your hand. Where the other predictions\nseethe with fire and water, this one holds a single quiet scene: a plain\nroom, an empty chair drawn back from a table, a seam in the air stitched\nclosed, and a woman standing in a doorway, alive and unaware. Of Midian\nthere is no sign at all, not dead, simply never there. It is the future he\ndreads and the only one he will allow. The plate's edge is cut, oddly, like\na key."
+   }
+  ]
+ },
+ {
+  "vnum": 31051,
+  "name": "plate burning fire future glass",
+  "short_descr": "the burning prediction-plate",
+  "description": "A pane of glass lies here, lit from within by a fire that gives no heat.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "plate burning fire future glass",
+    "description": "The scene trapped in the glass never stops moving: a cottage takes fire in\nthe dark, a shape struggles at a window, and a familiar figure reaches the\ndoor a heartbeat too late. It is vivid, and cruel, and false, a comfort of\nthe engine's making, a death Midian could tell himself he merely failed to\nprevent. Its edge is smooth and worn. It fits no lock but grief."
+   }
+  ]
+ },
+ {
+  "vnum": 31052,
+  "name": "plate drowning water future glass",
+  "short_descr": "the drowning prediction-plate",
+  "description": "A pane of glass lies here, dark and streaming with water that never spills.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "plate drowning water future glass",
+    "description": "Within the glass a night river rises without end; a pale hand slips beneath\nthe black water, and a boat strains always one stroke short. Like the fire,\nit is convincing in the way a nightmare is convincing, all weight, no truth,\nanother kindly lie in which the fault was only slowness, only luck. Its edge\nis smooth and fits nothing. It is not the future he chose."
+   }
+  ]
+ },
+ {
+  "vnum": 31053,
+  "name": "letter midian final elia",
+  "short_descr": "a letter in a familiar hand",
+  "description": "A letter juts from one of the few drawers that remain.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "letter midian final elia",
+    "description": "It is addressed to no one, or to her. \"I have watched every road, Elia,\" it\nbegins, \"and there is only one where you go on and the world holds. It is\nthe road where I am never on it. I cannot cut the paradox from inside; every\nattempt only widens the wound. The single cut that does not bleed is the one\nthat takes away the hand that made it, takes away me, back before the\nbeginning, so the beginning never comes. I am not brave. I am only certain.\nForgive me the arithmetic of it. I would rather be forgotten than be the\nreason you were.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31054,
+  "name": "lens seer reading crystal",
+  "short_descr": "a seer's lens",
+  "description": "A seer's lens of ground crystal rests on the reading-desk.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "lens seer reading crystal",
+    "description": "A disc of ground crystal on a worn brass handle, the tool Midian used to\nread the prediction-plates true. Held up to the light it sorts the honest\nfutures from the flattering ones: the moving scenes smear and run under its\ngaze, revealing themselves as invention, while a true prediction stays sharp\nand still. Only one of the orrery's three plates does not blur when you\nraise the lens to it, the quiet one, the empty chair."
+   }
+  ]
+ },
+ {
+  "vnum": 31055,
+  "name": "note toller last final timekeeper",
+  "short_descr": "Toller's last note",
+  "description": "A page in a jagged, hurried hand lies beneath a dead man's open hand.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "note toller last final",
+    "description": "The hand is Toller's, the letters burned into the page as much as written:\n\"M. cannot cut himself free from the inside. I have watched him try, and\nevery try tears the wound wider. But I am not inside it. I never was. I am\nonly the timekeeper who followed him here, the friend he no longer knows. An\noutside hand can close what an inside hand cannot, and it must be paid for\nfrom outside, in a life freely given. I have the charge built. I know what\nit will do to me. In all this chase he never once knew my face, so you must\nbe the one who knows it: tell it true, that it was Toller, his oldest\nfriend, who paid. Take what is left of me onward. Finish it. Save them both.\nYou cannot save me, and that is right. Someone has to be the price.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31056,
+  "name": "watch toller pocket ticking friend",
+  "short_descr": "Toller's watch",
+  "description": "A watch, still wound and softly ticking, is cupped in the finger-bones of a\nskeleton here.",
+  "material": "silver",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "watch toller pocket ticking",
+    "description": "Toller's watch, still wound, still ticking, carried to the very end and past\nit, a timekeeper's own timepiece, made and wound from outside the paradox,\nthe one clock Midian could never wind for himself. This is the thing his\nwhole sacrifice was folded into. Carried to the End of Time, an outside hand\ncould use it to close the wound for good: to give Midian back his life and\nElia back her breath, and undo the trap entire. All of it, save the one man\nwho made it possible, the best friend Midian chased across the years and\nnever once recognized. The watch ticks on in your hand, steady as its owner,\ncounting out a time he will never see, for a man who will never know he had\nit counted."
+   }
+  ]
+ },
+ {
+  "vnum": 31057,
+  "name": "journal toller second chase page",
+  "short_descr": "Toller's travelling journal",
+  "description": "A travelling journal, its cover warped by heat, has been set down open here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "journal toller second chase page",
+    "description": "Toller's hand again, later and more desperate: \"Another age, another failure\nto reach him. He burns himself for power now, and I stood not ten feet away\nwhile he looked through me and asked, quite politely, that the 'stranger'\nstop crowding his instruments. I laughed, so that I would not weep. Thirty\nyears, and I am a stranger crowding his instruments. I begin to see what\nsaving him will cost, not merely a hand from outside, but a life paid from\noutside, one for one. I am not afraid of that. I am afraid only that when it\nis done he will still never know it was me.\""
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "fight": "fight_prog_clock_tattoo"
+    }
+   }
+  },
+  "vnum": 31058,
+  "name": "tattoo clock",
+  "short_descr": "a ticking clock tattoo",
+  "description": "A small clock tattoo, its hands faintly ticking, has been inked here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["no_drop"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 52,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "tattoo clock",
+    "description": "A small clock is inked into the skin, and its hands, impossibly, tick. This\nis Midian's parting gift to the one who set him free: in the heat of battle\nit sometimes quickens of its own accord, and for a moment time itself opens\na little around you."
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "fight": "fight_prog_clock_tattoo"
+    }
+   }
+  },
+  "vnum": 31059,
+  "name": "tattoo clock twinned",
+  "short_descr": "a twinned clock tattoo",
+  "description": "A twinned clock tattoo, two faces ticking as one, has been inked here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["no_drop"],
+  "wear_flags": ["take", "float"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 52,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "tattoo clock twinned",
+    "description": "Two small clocks are inked into the skin side by side, their hands ticking\nin perfect step, one for Midian, one for Elia, both of them living and whole\nbecause of you, and because of the friend who paid for it. In battle the\ntwinned faces quicken readily, and time opens wide around you."
+   }
+  ]
+ },
+ {
+  "vnum": 31060,
+  "name": "lock hair pale keepsake",
+  "short_descr": "a lock of pale hair",
+  "description": "A lock of pale hair, bound with a thread of silver, rests here.",
+  "material": "flesh",
+  "item_type": "trash",
+  "extra_flags": ["no_drop"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "lock hair pale keepsake",
+    "description": "A single lock of pale hair, bound with a thread of that untarnishable\nsilver. Elia pressed it into your hand herself, alive and unaware of\neverything it cost, with a quiet word of thanks whose weight she will never\nknow. You will keep it."
+   }
+  ]
+ },
+ {
+  "vnum": 31061,
+  "name": "recess hidden",
+  "short_descr": "a hidden recess in the wall",
+  "description": "",
+  "material": "stone",
+  "item_type": "container",
+  "value": [50, 0, 0, 50, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "recess hidden",
+    "description": "A shallow recess set into the stone behind the too-even triangular block,\njust deep enough to have kept something safe and out of sight."
+   }
+  ]
+ },
+ {
+  "vnum": 31109,
+  "name": "draught vial diving water breathing stoppered small",
+  "short_descr": "a small stoppered vial",
+  "description": "A small stoppered vial has been left here.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [40, "water breathing", "", "", ""],
+  "level": 0,
+  "weight": 7,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "draught vial diving water breathing stoppered",
+    "description": "The vial is small enough to close in one fist, its glass fogged from the\ninside. The liquid within is the flat grey-green of deep pondwater and turns\nslowly against the glass long after your hand goes still. A strip of waxed\npaper tied at the neck reads, in a cramped hand, \"one swallow, no more. Come\nup before it leaves you.\""
+   }
+  ]
+ },
+ {
+  "vnum": 31110,
+  "name": "drawer workbench bench",
+  "short_descr": "a workbench drawer",
+  "description": "",
+  "material": "wood",
+  "item_type": "container",
+  "value": [20, 0, 0, 20, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "drawer workbench bench",
+    "description": "A shallow drawer set under the workbench top, swollen in its runners so it\nsticks halfway open. Behind the stack of tools inside there is just room for\nsomething small."
+   }
+  ]
+ }
+]

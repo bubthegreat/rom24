@@ -1,0 +1,2752 @@
+[
+ {
+  "vnum": 2400,
+  "name": "A sandy path south of New Thalos",
+  "description": "The temperature has suddenly risen drastically and become almost\nunbearable.  Towards the north, the vast city of New Thalos stands tall and\nmajestically.  This path has been artificially constructed towards the south\nand is covered in a shallow layer of sand.  The path is lined on both sides\nby tall grass.  Lizards and other small creatures scurry across your path\noccasionally as you walk about.  Towards the south, a massive desert opens\nup and stretches towards the horizon like a vast ocean, while New Thalos's\nsouthern gate lies to the north.  \n \nA sign is planted here in the ground, beckoning you.\n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_newbie"],
+  "exits": {
+   "north": {
+    "to": 9511,
+    "key": 0
+   },
+   "south": {
+    "to": 2401,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "Towards the south lies the Dunes of Aarid'dorr. This area is more than likely\nimpossible to muster alone, and only the strongest might survive to see its\ntreasures.\n \nProceed with great caution.\n \nWithin this area, there is one room you may recall from, and that is the wooden\nbridge in the center of the area.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2401,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2400,
+    "key": 0
+   },
+   "east": {
+    "to": 2407,
+    "key": 0
+   },
+   "south": {
+    "to": 2417,
+    "key": 0
+   },
+   "west": {
+    "to": 2402,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2402,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2401,
+    "key": 0
+   },
+   "south": {
+    "to": 2418,
+    "key": 0
+   },
+   "west": {
+    "to": 2403,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2403,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2402,
+    "key": 0
+   },
+   "south": {
+    "to": 2419,
+    "key": 0
+   },
+   "west": {
+    "to": 2404,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2404,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2403,
+    "key": 0
+   },
+   "south": {
+    "to": 2420,
+    "key": 0
+   },
+   "west": {
+    "to": 2405,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2405,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2404,
+    "key": 0
+   },
+   "south": {
+    "to": 2421,
+    "key": 0
+   },
+   "west": {
+    "to": 2406,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2406,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2405,
+    "key": 0
+   },
+   "south": {
+    "to": 2422,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2407,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2408,
+    "key": 0
+   },
+   "south": {
+    "to": 2416,
+    "key": 0
+   },
+   "west": {
+    "to": 2401,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2408,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2409,
+    "key": 0
+   },
+   "south": {
+    "to": 2415,
+    "key": 0
+   },
+   "west": {
+    "to": 2407,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2409,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2410,
+    "key": 0
+   },
+   "south": {
+    "to": 2414,
+    "key": 0
+   },
+   "west": {
+    "to": 2408,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2410,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2411,
+    "key": 0
+   },
+   "south": {
+    "to": 2413,
+    "key": 0
+   },
+   "west": {
+    "to": 2409,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2411,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A small sandy path breaks away from\nthe desert into the mountains to the east.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2467,
+    "key": 0
+   },
+   "south": {
+    "to": 2412,
+    "key": 0
+   },
+   "west": {
+    "to": 2410,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2412,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2411,
+    "key": 0
+   },
+   "south": {
+    "to": 2433,
+    "key": 0
+   },
+   "west": {
+    "to": 2413,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2413,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2410,
+    "key": 0
+   },
+   "east": {
+    "to": 2412,
+    "key": 0
+   },
+   "south": {
+    "to": 2432,
+    "key": 0
+   },
+   "west": {
+    "to": 2414,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2414,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2409,
+    "key": 0
+   },
+   "east": {
+    "to": 2413,
+    "key": 0
+   },
+   "south": {
+    "to": 2431,
+    "key": 0
+   },
+   "west": {
+    "to": 2415,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2415,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2408,
+    "key": 0
+   },
+   "east": {
+    "to": 2414,
+    "key": 0
+   },
+   "south": {
+    "to": 2430,
+    "key": 0
+   },
+   "west": {
+    "to": 2416,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2416,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2407,
+    "key": 0
+   },
+   "east": {
+    "to": 2415,
+    "key": 0
+   },
+   "south": {
+    "to": 2429,
+    "key": 0
+   },
+   "west": {
+    "to": 2417,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2417,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2401,
+    "key": 0
+   },
+   "east": {
+    "to": 2416,
+    "key": 0
+   },
+   "south": {
+    "to": 2428,
+    "key": 0
+   },
+   "west": {
+    "to": 2418,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2418,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2402,
+    "key": 0
+   },
+   "east": {
+    "to": 2417,
+    "key": 0
+   },
+   "south": {
+    "to": 2427,
+    "key": 0
+   },
+   "west": {
+    "to": 2419,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2419,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2403,
+    "key": 0
+   },
+   "east": {
+    "to": 2418,
+    "key": 0
+   },
+   "south": {
+    "to": 2426,
+    "key": 0
+   },
+   "west": {
+    "to": 2420,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2420,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2404,
+    "key": 0
+   },
+   "east": {
+    "to": 2419,
+    "key": 0
+   },
+   "south": {
+    "to": 2425,
+    "key": 0
+   },
+   "west": {
+    "to": 2421,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2421,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2405,
+    "key": 0
+   },
+   "east": {
+    "to": 2420,
+    "key": 0
+   },
+   "south": {
+    "to": 2424,
+    "key": 0
+   },
+   "west": {
+    "to": 2422,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2422,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2406,
+    "key": 0
+   },
+   "east": {
+    "to": 2421,
+    "key": 0
+   },
+   "south": {
+    "to": 2423,
+    "key": 0
+   },
+   "west": {
+    "to": 2469,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2423,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2422,
+    "key": 0
+   },
+   "east": {
+    "to": 2424,
+    "key": 0
+   },
+   "south": {
+    "to": 2444,
+    "key": 0
+   },
+   "west": {
+    "to": 5283,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2424,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2421,
+    "key": 0
+   },
+   "east": {
+    "to": 2425,
+    "key": 0
+   },
+   "south": {
+    "to": 2443,
+    "key": 0
+   },
+   "west": {
+    "to": 2423,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2425,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2420,
+    "key": 0
+   },
+   "east": {
+    "to": 2426,
+    "key": 0
+   },
+   "south": {
+    "to": 2442,
+    "key": 0
+   },
+   "west": {
+    "to": 2424,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2426,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2419,
+    "key": 0
+   },
+   "east": {
+    "to": 2427,
+    "key": 0
+   },
+   "south": {
+    "to": 2441,
+    "key": 0
+   },
+   "west": {
+    "to": 2425,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2427,
+  "name": "Among a number of poorly-crafted tents",
+  "description": "You stand in a small gathering of hide tents in the middle of the desert.\nThe tents are sparsely decorated, smeared only with dull paint and markings.\nAs the wind blows over the desert, the shoddy hide tents are nearly torn off\nthe ground and hurled into the air.  The sand has accumulated on the sides\nof the tents in large piles and continues to blow frustratingly into your\nface.  The vast desert continues in all directions as far as the eye can\nsee.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2418,
+    "key": 0
+   },
+   "east": {
+    "to": 2428,
+    "key": 0
+   },
+   "south": {
+    "to": 2440,
+    "key": 0
+   },
+   "west": {
+    "to": 2426,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2428,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2417,
+    "key": 0
+   },
+   "east": {
+    "to": 2429,
+    "key": 0
+   },
+   "south": {
+    "to": 2439,
+    "key": 0
+   },
+   "west": {
+    "to": 2427,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2429,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2416,
+    "key": 0
+   },
+   "east": {
+    "to": 2430,
+    "key": 0
+   },
+   "south": {
+    "to": 2438,
+    "key": 0
+   },
+   "west": {
+    "to": 2428,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2430,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2415,
+    "key": 0
+   },
+   "east": {
+    "to": 2431,
+    "key": 0
+   },
+   "south": {
+    "to": 2437,
+    "key": 0
+   },
+   "west": {
+    "to": 2429,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2431,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2414,
+    "key": 0
+   },
+   "east": {
+    "to": 2432,
+    "key": 0
+   },
+   "south": {
+    "to": 2436,
+    "key": 0
+   },
+   "west": {
+    "to": 2430,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2432,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2413,
+    "key": 0
+   },
+   "east": {
+    "to": 2433,
+    "key": 0
+   },
+   "south": {
+    "to": 2435,
+    "key": 0
+   },
+   "west": {
+    "to": 2431,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2433,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2412,
+    "key": 0
+   },
+   "south": {
+    "to": 2434,
+    "key": 0
+   },
+   "west": {
+    "to": 2432,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2434,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2433,
+    "key": 0
+   },
+   "south": {
+    "to": 2455,
+    "key": 0
+   },
+   "west": {
+    "to": 2435,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2435,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2432,
+    "key": 0
+   },
+   "east": {
+    "to": 2434,
+    "key": 0
+   },
+   "south": {
+    "to": 2454,
+    "key": 0
+   },
+   "west": {
+    "to": 2436,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2436,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2431,
+    "key": 0
+   },
+   "east": {
+    "to": 2435,
+    "key": 0
+   },
+   "south": {
+    "to": 2453,
+    "key": 0
+   },
+   "west": {
+    "to": 2437,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2437,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2430,
+    "key": 0
+   },
+   "east": {
+    "to": 2436,
+    "key": 0
+   },
+   "south": {
+    "to": 2452,
+    "key": 0
+   },
+   "west": {
+    "to": 2438,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2438,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2429,
+    "key": 0
+   },
+   "east": {
+    "to": 2437,
+    "key": 0
+   },
+   "south": {
+    "to": 2451,
+    "key": 0
+   },
+   "west": {
+    "to": 2439,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2439,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2428,
+    "key": 0
+   },
+   "east": {
+    "to": 2438,
+    "key": 0
+   },
+   "south": {
+    "to": 2450,
+    "key": 0
+   },
+   "west": {
+    "to": 2440,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2440,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2427,
+    "key": 0
+   },
+   "east": {
+    "to": 2439,
+    "key": 0
+   },
+   "south": {
+    "to": 2449,
+    "key": 0
+   },
+   "west": {
+    "to": 2441,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2441,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2426,
+    "key": 0
+   },
+   "east": {
+    "to": 2440,
+    "key": 0
+   },
+   "south": {
+    "to": 2448,
+    "key": 0
+   },
+   "west": {
+    "to": 2442,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2442,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2425,
+    "key": 0
+   },
+   "east": {
+    "to": 2441,
+    "key": 0
+   },
+   "south": {
+    "to": 2447,
+    "key": 0
+   },
+   "west": {
+    "to": 2443,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2443,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2424,
+    "key": 0
+   },
+   "east": {
+    "to": 2442,
+    "key": 0
+   },
+   "south": {
+    "to": 2446,
+    "key": 0
+   },
+   "west": {
+    "to": 2444,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2444,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2423,
+    "key": 0
+   },
+   "east": {
+    "to": 2443,
+    "key": 0
+   },
+   "south": {
+    "to": 2445,
+    "key": 0
+   },
+   "west": {
+    "to": 2470,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2445,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2444,
+    "key": 0
+   },
+   "east": {
+    "to": 2446,
+    "key": 0
+   },
+   "south": {
+    "to": 2466,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2446,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2443,
+    "key": 0
+   },
+   "east": {
+    "to": 2447,
+    "key": 0
+   },
+   "south": {
+    "to": 2465,
+    "key": 0
+   },
+   "west": {
+    "to": 2445,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2447,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2442,
+    "key": 0
+   },
+   "east": {
+    "to": 2448,
+    "key": 0
+   },
+   "south": {
+    "to": 2464,
+    "key": 0
+   },
+   "west": {
+    "to": 2446,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "d",
+    "description": "Moving the sand aside, you uncover a small iron key.\n"
+   },
+   {
+    "keyword": "down",
+    "description": "Moving the sand aside, you uncover a small iron key.\n"
+   },
+   {
+    "keyword": "ground",
+    "description": "Moving the sand aside, you uncover a small iron key.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2448,
+  "name": "Among a number of poorly-crafted tents",
+  "description": "You stand in a small gathering of hide tents in the middle of the desert.\nThe tents are sparsely decorated, smeared only with dull paint and markings.\nAs the wind blows over the desert, the shoddy hide tents are nearly torn off\nthe ground and hurled into the air.  The sand has accumulated on the sides\nof the tents in large piles and continues to blow frustratingly into your\nface.  The vast desert continues in all directions as far as the eye can\nsee.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2441,
+    "key": 0
+   },
+   "east": {
+    "to": 2449,
+    "key": 0
+   },
+   "south": {
+    "to": 2463,
+    "key": 0
+   },
+   "west": {
+    "to": 2447,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2449,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2440,
+    "key": 0
+   },
+   "east": {
+    "to": 2450,
+    "key": 0
+   },
+   "south": {
+    "to": 2462,
+    "key": 0
+   },
+   "west": {
+    "to": 2448,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2450,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2439,
+    "key": 0
+   },
+   "east": {
+    "to": 2451,
+    "key": 0
+   },
+   "south": {
+    "to": 2461,
+    "key": 0
+   },
+   "west": {
+    "to": 2449,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2451,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2438,
+    "key": 0
+   },
+   "east": {
+    "to": 2452,
+    "key": 0
+   },
+   "south": {
+    "to": 2460,
+    "key": 0
+   },
+   "west": {
+    "to": 2450,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2452,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2437,
+    "key": 0
+   },
+   "east": {
+    "to": 2453,
+    "key": 0
+   },
+   "south": {
+    "to": 2459,
+    "key": 0
+   },
+   "west": {
+    "to": 2451,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2453,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2436,
+    "key": 0
+   },
+   "east": {
+    "to": 2454,
+    "key": 0
+   },
+   "south": {
+    "to": 2458,
+    "key": 0
+   },
+   "west": {
+    "to": 2452,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2454,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2435,
+    "key": 0
+   },
+   "east": {
+    "to": 2455,
+    "key": 0
+   },
+   "south": {
+    "to": 2457,
+    "key": 0
+   },
+   "west": {
+    "to": 2453,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2455,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2434,
+    "key": 0
+   },
+   "east": {
+    "to": 2468,
+    "key": 0
+   },
+   "south": {
+    "to": 2456,
+    "key": 0
+   },
+   "west": {
+    "to": 2454,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2456,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the south, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2455,
+    "key": 0
+   },
+   "west": {
+    "to": 2457,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2457,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the south, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2454,
+    "key": 0
+   },
+   "east": {
+    "to": 2456,
+    "key": 0
+   },
+   "west": {
+    "to": 2458,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2458,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the south, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2453,
+    "key": 0
+   },
+   "east": {
+    "to": 2457,
+    "key": 0
+   },
+   "west": {
+    "to": 2459,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2459,
+  "name": "Among a number of poorly-crafted tents",
+  "description": "You stand in a small gathering of hide tents in the middle of the desert.\nThe tents are sparsely decorated, smeared only with dull paint and markings.\nAs the wind blows over the desert, the shoddy hide tents are nearly torn off\nthe ground and hurled into the air.  The sand has accumulated on the sides\nof the tents in large piles and continues to blow frustratingly into your\nface.  The vast desert continues in all directions as far as the eye can\nsee.  Towards the south, a river impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2452,
+    "key": 0
+   },
+   "east": {
+    "to": 2458,
+    "key": 0
+   },
+   "west": {
+    "to": 2460,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2460,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert p ain with relentless fury, preventing\nthe growth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Izards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A wooden bridge lies over a river\ntowards the south.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2451,
+    "key": 0
+   },
+   "east": {
+    "to": 2459,
+    "key": 0
+   },
+   "south": {
+    "to": 2478,
+    "key": 0
+   },
+   "west": {
+    "to": 2461,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2461,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A small slope lies directly south\nbefore immersing itself in a river.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2450,
+    "key": 0
+   },
+   "east": {
+    "to": 2460,
+    "key": 0
+   },
+   "south": {
+    "to": 2476,
+    "key": 0
+   },
+   "west": {
+    "to": 2462,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2462,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the south, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2449,
+    "key": 0
+   },
+   "east": {
+    "to": 2461,
+    "key": 0
+   },
+   "west": {
+    "to": 2463,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2463,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the south, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2448,
+    "key": 0
+   },
+   "east": {
+    "to": 2462,
+    "key": 0
+   },
+   "west": {
+    "to": 2464,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2464,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the south, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2447,
+    "key": 0
+   },
+   "east": {
+    "to": 2463,
+    "key": 0
+   },
+   "west": {
+    "to": 2465,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2465,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the south, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2446,
+    "key": 0
+   },
+   "east": {
+    "to": 2464,
+    "key": 0
+   },
+   "west": {
+    "to": 2466,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2466,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the south, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2445,
+    "key": 0
+   },
+   "east": {
+    "to": 2465,
+    "key": 0
+   },
+   "west": {
+    "to": 2471,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2467,
+  "name": "A sandy path",
+  "description": "A crudely-made path has been made through the sand and mountains here off\nthe Dunes of Aarid'dorr.  The sand appears to have been pushed aside with a\nvery large object, causing a wide gap of shallow sand to contrast its\nsurrounding large hills.  The mountains loom high and ominously on all sides\nof the path save west, where the desert lies.  To the east, the path\ndisappears into a large crevice in one of the mountains.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2473,
+    "key": 0
+   },
+   "west": {
+    "to": 2411,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2468,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out towards the west, and tall mountains block all travel to the\neast \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "west": {
+    "to": 2455,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2469,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out towards the east, and tall mountains block all travel to the\nwest.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2422,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2470,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out towards the east, and tall mountains block all travel to the\nwest.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2444,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2471,
+  "name": "A dirt path from the Dunes",
+  "description": "This dirt path strays away from the Dunes of Aarid'dorr into a valley in\nthe West Aarid'dorr Mountains.  The effects of the sun can still be felt\nhere in full force, but the ground is composed of dirt, leading you to\nbelieve there is a source of water nearby.  The mountains form blockades to\nthe north and south, while in the distance to the west, you can almost make\nout trees among the mirages.  The central desert lies to the east.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2466,
+    "key": 0
+   },
+   "west": {
+    "to": 2472,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2472,
+  "name": "A Lost Oasis",
+  "description": "You can scarcely believe what you see before you: a small jungle,\nsupplied with a large pond of water, tucked away in the mountains.  The\ntemperature here is significantly cooler than the desert, providing comfort\nto the weary traveler.  Birds sing carelessly into the wind, worried by\nnothing in this hidden paradise.  Shrubs, palm trees, cocunut trees, and a\nmultitude of other tropical vegetation springs from the ground here,\nnourished by the pond.  The cruel desert lies back to the east, while the\nmountains surround this lost oasis on all sides.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2471,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2473,
+  "name": "A cave entrance",
+  "description": "You stand within a massive hole that appears to have been forcefully\ncarved into the base of the East Aarid'dorr Mountains.  There is no light in\nthis place, and you can hear the sound of bats and other cave-dwelling\ncreatures echoing in the distance from deep within the caverns to the east. \nThe cave entrance and walls are extremely jagged to the touch, leading you\nto believe that this cave is not man-made.  In the distance amongst all the\nnoise, you can make out, with some difficulty, the low growling of a\nhungered animal.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2474,
+    "key": 0
+   },
+   "west": {
+    "to": 2467,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2474,
+  "name": "A large underground cavern",
+  "description": "You stand within a massive cave that appears to have been forcefully\ncarved into the base of the East Aarid'dorr Mountains.  There is no light in\nthis place, and you can hear the sound of bats and other cave-dwelling\ncreatures echoing in the distance from deep within the caverns.  The cave\nwalls are extremely jagged to the touch, leading you to believe that this\ncave is not man-made.  In the distance amongst all the noise, you can make\nout, with some difficulty, the low growling of a hungered animal.  The cave\nsuddenly slopes downward here.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "west": {
+    "to": 2473,
+    "key": 0
+   },
+   "down": {
+    "to": 2475,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2475,
+  "name": "The lair of the sand dragon",
+  "description": "A gruesome scene: bones, partially-eatern carcasses, and limbs litter\nthis dead-end in the cave.  The cavern walls suddenly widen into a massive\nblood-drenched room, and the sand from the desert appears to have partially\nfilled the chamber through a hole to the west.  The pressure of the sand,\nhowever, makes travel into the hole impossible.  There is no natural light\nhere, as in the rest of the cave, and the sounds of bats and other\ncave-dwellers continues on, including the low growling of an unknown beast. \nThe cavern depths end here, while the retreat back to the entrance lies up\nalong a steep slope.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "up": {
+    "to": 2474,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2476,
+  "name": "A small slope before the river",
+  "description": "This slope is much smoother and easier to climb than the slopes anywhere\nelse on the riverbanks.  Still steep, however, you must walk precariously to\navoid slipping and rolling downwards into the river.  This slope has not\nescaped the sun's wrath.  The sands are bleached white, and the heat is no\nmore merciful here near the river than it is towards the north, where the\nvast Dunes lay.  Towards the east, you find yourself able to walk under the\nwooden bridge across the river.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2461,
+    "key": 0
+   },
+   "east": {
+    "to": 2477,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2477,
+  "name": "Under a wooden bridge",
+  "description": "You stand underneath a wooden bridge, on a small ledge above the flowing\nriver.  It is considerably cooler here, as the sun cannot reach you.  It\nshines brightly towards the east and west, making this place a welcome\nretreat from the dangers of the desert.  The water flows calmly, filling the\nair with the sound of a tranquil stream.  The slope to return to the desert\nlies to the west, and the ledge ends here, blocking all travel in any other\ndirection.  A piece of paper has entangled itself on a nearby rock and\nrustles softly in the wind.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "west": {
+    "to": 2476,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "paper",
+    "description": "The piece of paper reads:\n \n   \"Commander, we have found the ancient relic of great power we have\n   sought for so long. The men and I have secured it upon our ship and\n   will return it to New Thalos as soon as we can. To prevent thieves\n   and pirates from stealing it, we have secured it within our most\n   sturdy chest. Picking, bashing, casting, what have you, this chest is\n   impossible to open without the key, so you may relieve your mind of\n   unnecessary worries.\"\n \nFurther down, in a separate entry, the paper reads:\n \n   \"Commander, while we have secured the relic, the Dragon Sea has grown\n   unusually violent. We have been swept southward into a lost ocean and\n   have no means of returning to New Thalos, as the only apparent entrance\n   is the one through which we came, and the current flows so strongly that\n   no boat could ever hope to sail up the rapids. We may be stranded here\n   for an indefinite amount of time... we have limited food rations and\n   clean water, and while the ocean appears calm, I believe calm waters to be\n   the most dangerous for sailors. After studying the currents for some\n   time, our men have concluded that all currents here flow westward through\n   the mountains, more than likely pouring into the dreaded Dunes of\n   Aarid'dorr. In addition, the ship is much too large to fit through such\n   a narrow crevice in the mountains.\"\n \nA third entry, written nervously, and evidently a few days later, reads:\n \n   \"The strong currents in this ocean have rammed the ship into a shallow\n   reef. A few of the crew members and I have managed to swim ashore, but\n   the ship has disappeared beneath the water's surface, along with the\n   relic... We will attempt to recover it after we have determined our --\"\n \nThe writing stops there, and you notice suddenly that the paper is smeared\nwith blood in some places. Surveying the river and examining upstream,\nyou notice some wood fragments floating downstream in the water. Apparently,\nobjects from upstream flow here and end their trek right before you: caught\non the rocks.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2478,
+  "name": "A wooden bridge over the river",
+  "description": "You stand upon a wooden bridge connecting the two halves of the Dunes of\nAarid'dorr.  The wooden bridge has been mostly burnt away by the sun's\nintense rays, but is still sturdy enough to support travelers as they cross.\nThe river runs under the bridge, filling the hot air with the sound of a\ntranquil stream.  Towards the north and south, the vast Dunes of Aarid'dorr\nthrust out in every direction.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 2460,
+    "key": 0
+   },
+   "south": {
+    "to": 2479,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2479,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing\nthe growth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A wooden bridge has been erected\nover the bridge to the north.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2478,
+    "key": 0
+   },
+   "east": {
+    "to": 2480,
+    "key": 0
+   },
+   "south": {
+    "to": 2495,
+    "key": 0
+   },
+   "west": {
+    "to": 2487,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2480,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2481,
+    "key": 0
+   },
+   "south": {
+    "to": 2496,
+    "key": 0
+   },
+   "west": {
+    "to": 2479,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2481,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2482,
+    "key": 0
+   },
+   "south": {
+    "to": 2497,
+    "key": 0
+   },
+   "west": {
+    "to": 2480,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2482,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2483,
+    "key": 0
+   },
+   "south": {
+    "to": 2498,
+    "key": 0
+   },
+   "west": {
+    "to": 2481,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2483,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2484,
+    "key": 0
+   },
+   "south": {
+    "to": 2499,
+    "key": 0
+   },
+   "west": {
+    "to": 2482,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2484,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2485,
+    "key": 0
+   },
+   "south": {
+    "to": 2500,
+    "key": 0
+   },
+   "west": {
+    "to": 2483,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2485,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2486,
+    "key": 0
+   },
+   "south": {
+    "to": 2501,
+    "key": 0
+   },
+   "west": {
+    "to": 2484,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2486,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "west": {
+    "to": 2485,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2487,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2479,
+    "key": 0
+   },
+   "south": {
+    "to": 2494,
+    "key": 0
+   },
+   "west": {
+    "to": 2488,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2488,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2487,
+    "key": 0
+   },
+   "south": {
+    "to": 2493,
+    "key": 0
+   },
+   "west": {
+    "to": 2489,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2489,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2488,
+    "key": 0
+   },
+   "south": {
+    "to": 2492,
+    "key": 0
+   },
+   "west": {
+    "to": 2490,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2490,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  Towards the north, a river impedes\nall travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2489,
+    "key": 0
+   },
+   "south": {
+    "to": 2491,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2491,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A path has been cleanly placed\nthrough the mountains to the west, leading to the unknown.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2490,
+    "key": 0
+   },
+   "east": {
+    "to": 2492,
+    "key": 0
+   },
+   "south": {
+    "to": 2514,
+    "key": 0
+   },
+   "west": {
+    "to": 2516,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2492,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2489,
+    "key": 0
+   },
+   "east": {
+    "to": 2493,
+    "key": 0
+   },
+   "south": {
+    "to": 2513,
+    "key": 0
+   },
+   "west": {
+    "to": 2491,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2493,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2488,
+    "key": 0
+   },
+   "east": {
+    "to": 2494,
+    "key": 0
+   },
+   "south": {
+    "to": 2512,
+    "key": 0
+   },
+   "west": {
+    "to": 2492,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2494,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2487,
+    "key": 0
+   },
+   "east": {
+    "to": 2495,
+    "key": 0
+   },
+   "south": {
+    "to": 2511,
+    "key": 0
+   },
+   "west": {
+    "to": 2493,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2495,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2479,
+    "key": 0
+   },
+   "east": {
+    "to": 2496,
+    "key": 0
+   },
+   "south": {
+    "to": 2510,
+    "key": 0
+   },
+   "west": {
+    "to": 2494,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2496,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2480,
+    "key": 0
+   },
+   "east": {
+    "to": 2497,
+    "key": 0
+   },
+   "south": {
+    "to": 2509,
+    "key": 0
+   },
+   "west": {
+    "to": 2495,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2497,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2481,
+    "key": 0
+   },
+   "east": {
+    "to": 2498,
+    "key": 0
+   },
+   "south": {
+    "to": 2508,
+    "key": 0
+   },
+   "west": {
+    "to": 2496,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2498,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2482,
+    "key": 0
+   },
+   "east": {
+    "to": 2499,
+    "key": 0
+   },
+   "south": {
+    "to": 2507,
+    "key": 0
+   },
+   "west": {
+    "to": 2497,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2499,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2483,
+    "key": 0
+   },
+   "east": {
+    "to": 2500,
+    "key": 0
+   },
+   "south": {
+    "to": 2506,
+    "key": 0
+   },
+   "west": {
+    "to": 2498,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2500,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2484,
+    "key": 0
+   },
+   "east": {
+    "to": 2501,
+    "key": 0
+   },
+   "south": {
+    "to": 2505,
+    "key": 0
+   },
+   "west": {
+    "to": 2499,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2501,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2485,
+    "key": 0
+   },
+   "south": {
+    "to": 2504,
+    "key": 0
+   },
+   "west": {
+    "to": 2500,
+    "key": 0
+   },
+   "up": {
+    "to": 2515,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2502,
+  "name": ".",
+  "description": "",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 2503,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2503,
+  "name": ".",
+  "description": "",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 2502,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2504,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A massive split in the earth\ntowards the south impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2501,
+    "key": 0
+   },
+   "west": {
+    "to": 2505,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2505,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A massive split in the earth\ntowards the south impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2500,
+    "key": 0
+   },
+   "east": {
+    "to": 2504,
+    "key": 0
+   },
+   "west": {
+    "to": 2506,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2506,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A massive split in the earth\ntowards the south impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2499,
+    "key": 0
+   },
+   "east": {
+    "to": 2505,
+    "key": 0
+   },
+   "west": {
+    "to": 2507,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2507,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A massive split in the earth\ntowards the south impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2498,
+    "key": 0
+   },
+   "east": {
+    "to": 2506,
+    "key": 0
+   },
+   "west": {
+    "to": 2508,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2508,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A massive split in the earth\ntowards the south impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2497,
+    "key": 0
+   },
+   "east": {
+    "to": 2507,
+    "key": 0
+   },
+   "west": {
+    "to": 2509,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2509,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A massive split in the earth\ntowards the south impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2496,
+    "key": 0
+   },
+   "east": {
+    "to": 2508,
+    "key": 0
+   },
+   "west": {
+    "to": 2510,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2510,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A massive split in the earth\ntowards the south impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2495,
+    "key": 0
+   },
+   "east": {
+    "to": 2509,
+    "key": 0
+   },
+   "west": {
+    "to": 2511,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2511,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A massive split in the earth\ntowards the south impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2494,
+    "key": 0
+   },
+   "east": {
+    "to": 2510,
+    "key": 0
+   },
+   "west": {
+    "to": 2512,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2512,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A massive split in the earth\ntowards the south impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2493,
+    "key": 0
+   },
+   "east": {
+    "to": 2511,
+    "key": 0
+   },
+   "west": {
+    "to": 2513,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2513,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  A massive split in the earth\ntowards the south impedes all travel.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2492,
+    "key": 0
+   },
+   "east": {
+    "to": 2512,
+    "key": 0
+   },
+   "west": {
+    "to": 2514,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2514,
+  "name": "The Dunes of Aarid'dorr",
+  "description": "The sun has seared this desert plain with relentless fury, preventing the\ngrowth of any plant life.  The sky is illuminated, even at night, as a\nresult of the sun's burning rays.  Lizards and other small creatures scurry\nby occasionally before diving behind rocks and pebbles of sand, hiding from\nyou and other desert predators.  The wind picks up often, hurling sand into\nyour face and eyes, stinging and blinding you.  The vast desert stretches\nhopelessly out in every direction as far as the eye can see, creating\ndeceptive illusions of oases and water.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2491,
+    "key": 0
+   },
+   "east": {
+    "to": 2513,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2515,
+  "name": "Atop a desert mountain peak",
+  "description": "You stand upon one of the higher peaks in the Eastern Aarid'dorr\nMountains.  The hillside is steep, rocky, and highly jagged, making for an\nincredibly dangerous trek to climb the mountain face.  From this high\naltitude, you can see clearly New Thalos in the distance to the north and\nArkham through the foggy seas to the northeast.  The vast desert is laid out\nbefore you to the west and you can see the West Aarid'dorr Mountains in the\ndistance.  The only way from this high peak is back down the side of the\nmountain.  \n",
+  "sector_type": 5,
+  "room_flags": ["no_mob", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "down": {
+    "to": 2501,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2516,
+  "name": "A manmade mountain pass",
+  "description": "This pathway has been smoothly cut into the mountains, creating an\nartificial pass.  The path becomes more dirt than sand towards the west, and\nthe temperature has dropped considerably, growing comfortable.  Towards the\neast, the vast Dunes of Aarid'dorr open up in all directions, while towards\nthe west you can see some smoke and hear voices.  \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2491,
+    "key": 0
+   },
+   "west": {
+    "to": 2517,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2517,
+  "name": "A tribal village in the mountains",
+  "description": "This village has been placed into an artificial man-made valley created\nin the West Aarid'dorr Mountains.  The ground here is only partially sand,\nand while the sun is not as strong here as it is in the desert, it is still\ntaxing on the body.  Tents have been set up here in the mountains, providing\na less harsh lifestyle for the tribal people.  The pass is towards the east,\nwhile the villages stretches out in all other directions.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2522,
+    "key": 0
+   },
+   "east": {
+    "to": 2516,
+    "key": 0
+   },
+   "south": {
+    "to": 2525,
+    "key": 0
+   },
+   "west": {
+    "to": 2518,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2518,
+  "name": "A tribal village in the mountains",
+  "description": "This village has been placed into an artificial man-made valley created\nin the West Aarid'dorr Mountains.  The ground here is only partially sand,\nand while the sun is not as strong here as it is in the desert, it is still\ntaxing on the body.  Tents have been set up here in the mountains, providing\na less harsh lifestyle for the tribal people.  The village continues in all\ndirections.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2521,
+    "key": 0
+   },
+   "east": {
+    "to": 2517,
+    "key": 0
+   },
+   "south": {
+    "to": 2524,
+    "key": 0
+   },
+   "west": {
+    "to": 2519,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2519,
+  "name": "Before the Chieftain's Tent",
+  "description": "This village has been placed into an artificial man-made valley created\nin the West Aarid'dorr Mountains.  The ground here is only partially sand,\nand while the sun is not as strong here as it is in the desert, it is still\ntaxing on the body.  Tents have been set up here in the mountains, providing\na less harsh lifestyle for the tribal people.  This tent in particular looks\nof great importance.  It is much larger than the others, and decorated with\nskull and animal hides.  The village continues towards the north, east, and\nsouth.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2520,
+    "key": 0
+   },
+   "east": {
+    "to": 2518,
+    "key": 0
+   },
+   "south": {
+    "to": 2523,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2520,
+  "name": "A tribal village in the mountains",
+  "description": "This village has been placed into an artificial man-made valley created\nin the West Aarid'dorr Mountains.  The ground here is only partially sand,\nand while the sun is not as strong here as it is in the desert, it is still\ntaxing on the body.  Tents have been set up here in the mountains, providing\na less harsh lifestyle for the tribal people.  The village continues towards\nthe south and east.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2521,
+    "key": 0
+   },
+   "south": {
+    "to": 2519,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2521,
+  "name": "A tribal village in the mountains",
+  "description": "This village has been placed into an artificial man-made valley created\nin the West Aarid'dorr Mountains.  The ground here is only partially sand,\nand while the sun is not as strong here as it is in the desert, it is still\ntaxing on the body.  Tents have been set up here in the mountains, providing\na less harsh lifestyle for the tribal people.  The village continues towards\nthe east, south, and west.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 2522,
+    "key": 0
+   },
+   "south": {
+    "to": 2518,
+    "key": 0
+   },
+   "west": {
+    "to": 2520,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2522,
+  "name": "A tribal village in the mountains",
+  "description": "This village has been placed into an artificial man-made valley created\nin the West Aarid'dorr Mountains.  The ground here is only partially sand,\nand while the sun is not as strong here as it is in the desert, it is still\ntaxing on the body.  Tents have been set up here in the mountains, providing\na less harsh lifestyle for the tribal people.  The village continues towards\nthe south and west.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 2517,
+    "key": 0
+   },
+   "west": {
+    "to": 2521,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2523,
+  "name": "A tribal village in the mountains",
+  "description": "This village has been placed into an artificial man-made valley created\nin the West Aarid'dorr Mountains.  The ground here is only partially sand,\nand while the sun is not as strong here as it is in the desert, it is still\ntaxing on the body.  Tents have been set up here in the mountains, providing\na less harsh lifestyle for the tribal people.  The village continues towards\nthe north and east.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2519,
+    "key": 0
+   },
+   "east": {
+    "to": 2524,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2524,
+  "name": "A tribal village in the mountains",
+  "description": "This village has been placed into an artificial man-made valley created\nin the West Aarid'dorr Mountains.  The ground here is only partially sand,\nand while the sun is not as strong here as it is in the desert, it is still\ntaxing on the body.  Tents have been set up here in the mountains, providing\na less harsh lifestyle for the tribal people.  The village continues towards\nthe north, east, and west.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2518,
+    "key": 0
+   },
+   "east": {
+    "to": 2525,
+    "key": 0
+   },
+   "west": {
+    "to": 2523,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2525,
+  "name": "A tribal village in the mountains",
+  "description": "This village has been placed into an artificial man-made valley created\nin the West Aarid'dorr Mountains.  The ground here is only partially sand,\nand while the sun is not as strong here as it is in the desert, it is still\ntaxing on the body.  Tents have been set up here in the mountains, providing\na less harsh lifestyle for the tribal people.  The village continues towards\nthe north and west.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_recall", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 2517,
+    "key": 0
+   },
+   "west": {
+    "to": 2524,
+    "key": 0
+   }
+  }
+ }
+]

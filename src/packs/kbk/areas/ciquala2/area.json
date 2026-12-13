@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Ciquala's Lair",
+ "credits": "{40 52} Binky   Ciquala's Lair",
+ "file_name": "ciquala2.are",
+ "index": 21,
+ "min_vnum": 13400,
+ "max_vnum": 13499
+}

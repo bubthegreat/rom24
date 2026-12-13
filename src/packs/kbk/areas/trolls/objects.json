@@ -1,0 +1,648 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 9
+   }
+  },
+  "vnum": 22000,
+  "name": "blood-covered blood axe",
+  "short_descr": "a blood-covered axe",
+  "description": "A blood-covered axe is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 4, 11, 1, 0],
+  "level": 40,
+  "weight": 23,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 22001,
+  "name": "deadly bow",
+  "short_descr": "a deadly bow",
+  "description": "A deadly bow rests here in a pool of blood.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 5, 4, 37, 0],
+  "level": 45,
+  "weight": 12,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 22002,
+  "name": "signet ring",
+  "short_descr": "a Varggin Shih signet ring",
+  "description": "A silver ring is here, the signet of Varggin Shih adorns it.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "anti_good", "no_remove", "no_locate"],
+  "wear_flags": ["take", "finger"],
+  "value": [38, 28, 38, 24, 0],
+  "level": 50,
+  "weight": 4,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 22003,
+  "name": "crude iron belt",
+  "short_descr": "a crude iron belt",
+  "description": "A crude-looking iron belt is here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil"],
+  "wear_flags": ["take", "waist"],
+  "value": [42, 32, 46, 23, 0],
+  "level": 50,
+  "weight": 13,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 23,
+    "modifier": -3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 22004,
+  "name": "helm furs black",
+  "short_descr": "the helm of blackened furs",
+  "description": "A dirty helm of blackened furs is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "head"],
+  "value": [30, 46, 25, 20, 0],
+  "level": 50,
+  "weight": 16,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 22005,
+  "name": "centaur hoof",
+  "short_descr": "a centaur hoof",
+  "description": "A large hoof of a centaur is here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 5,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 14,
+    "modifier": 100,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 22006,
+  "name": "blood-covered bloody battlearmor armor battle",
+  "short_descr": "some blood-covered battlearmor",
+  "description": "Some blood-covered battle armor is here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "body"],
+  "value": [56, 84, 70, 63, 0],
+  "level": 50,
+  "weight": 21,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 50
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 22007,
+  "name": "potion smelly strange",
+  "short_descr": "a strange smelly potion",
+  "description": "A strange smelly potion is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [55, "fireball", "fireball", "fireball", "word of recall"],
+  "level": 55,
+  "weight": 7,
+  "cost": 9000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 22008,
+  "name": "wicked iron longsword",
+  "short_descr": "the wicked iron longsword",
+  "description": "A wicked iron longsword is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 11, 1, 32],
+  "level": 50,
+  "weight": 24,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 9
+   }
+  },
+  "vnum": 22009,
+  "name": "staff zargg troll",
+  "short_descr": "the staff of Zargg Nihl",
+  "description": "A large staff is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 8, 6, 14, 32],
+  "level": 45,
+  "weight": 32,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 22010,
+  "name": "potion strange black",
+  "short_descr": "a strange black potion",
+  "description": "A strange black potion is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take"],
+  "value": [50, "heal", "heal", "", ""],
+  "level": 50,
+  "weight": 7,
+  "cost": 900
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 22011,
+  "name": "bone bones plate breastplate",
+  "short_descr": "a bone breastplate",
+  "description": "A pile of bones is here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "body"],
+  "value": [56, 88, 70, 42, 0],
+  "level": 50,
+  "weight": 27,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 22012,
+  "name": "bone bones leggings",
+  "short_descr": "a pair of bone leggings",
+  "description": "A pile of bones is here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "legs"],
+  "value": [35, 56, 44, 26, 0],
+  "level": 50,
+  "weight": 22,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 22013,
+  "name": "bone bones boots",
+  "short_descr": "a pair of bone boots",
+  "description": "A pile of bones is here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "feet"],
+  "value": [35, 56, 44, 26, 0],
+  "level": 50,
+  "weight": 18,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 22014,
+  "name": "bone bones shield",
+  "short_descr": "a bone shield",
+  "description": "A pile of bones is here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "shield"],
+  "value": [96, 150, 120, 72, 0],
+  "level": 50,
+  "weight": 32,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 22015,
+  "name": "robe pain black",
+  "short_descr": "the robe of Pain",
+  "description": "A black robe is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "about"],
+  "value": [33, 43, 33, 61, 0],
+  "level": 50,
+  "weight": 7,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 200,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": -200,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 22016,
+  "name": "bracelet suffering",
+  "short_descr": "the bracelet of suffering",
+  "description": "A large iron bracelet is here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wrist"],
+  "value": [44, 34, 48, 24, 0],
+  "level": 51,
+  "weight": 16,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 22017,
+  "name": "skull cracked",
+  "short_descr": "the cracked skull of the shaman of Varggin Shih",
+  "description": "A cracked skull of the shaman of Varggin Shih is here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_good", "no_remove"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 24,
+    "modifier": -10,
+    "level": 50
+   },
+   {
+    "location": 4,
+    "modifier": 6,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 22018,
+  "name": "strange bone",
+  "short_descr": "the strange bone",
+  "description": "A strange looking bone is humming here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 8,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -25,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 18
+   }
+  },
+  "vnum": 22019,
+  "name": "fur leggings",
+  "short_descr": "some tough fur leggings",
+  "description": "A pile of tough-looking fur is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "legs"],
+  "value": [17, 25, 14, 11, 0],
+  "level": 40,
+  "weight": 17,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 40
+   },
+   {
+    "location": 6,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ }
+]

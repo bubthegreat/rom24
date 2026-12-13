@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": true
+  }
+ },
+ "name": "Charnag Che'el",
+ "credits": "{50 51} Ormthrak Charnag Che'el",
+ "file_name": "deepcity.are",
+ "index": 84,
+ "min_vnum": 29900,
+ "max_vnum": 29999
+}

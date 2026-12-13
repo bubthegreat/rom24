@@ -1,0 +1,2693 @@
+[
+ {
+  "vnum": 16100,
+  "name": "armor blackened solamnic plate",
+  "short_descr": "a suit of blackened Solamnic plate",
+  "description": "An antique suit of black armor resembling the armor of the Solamnic Knights lays on the floor.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_drop", "anti_evil", "no_remove", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [54, 36, 54, 33, 0],
+  "level": 40,
+  "weight": 34,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": -20,
+    "level": 40
+   },
+   {
+    "location": 5,
+    "modifier": -2,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 40
+   },
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 40
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "plate solamnic blackened darkened armor",
+    "description": "It is embossed with what used to be the White Rose of Solamnia ... Now it\nis blackened all over, and the Rose is now Black. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16101,
+  "name": "throne",
+  "short_descr": "the black throne of Lord Soth",
+  "description": "A throne of flame-blasted black stone towers in the center of the hall.",
+  "material": "stone",
+  "item_type": "furniture",
+  "extra_flags": ["evil", "no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "throne",
+    "description": "It is evil and darkened, and it feels like the focal point of the room\n... Like the focal point for souls. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16102,
+  "name": "broadsword rusted jagged iron",
+  "short_descr": "a rusty, jagged iron broadsword",
+  "description": "A rusty broadsword emitting undead intent lies on the floor.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "magic", "no_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 7, 21, 8],
+  "level": 30,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 30
+   },
+   {
+    "location": 5,
+    "modifier": -1,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "jagged broadsword iron rusty",
+    "description": "Although rusty, it is jagged and sharp, able to do heavy damage with one\nswing of its thick, heavy blade. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16103,
+  "name": "gloves gauntlets blackened solamnic",
+  "short_descr": "a pair of blackened Solamnic gauntlets",
+  "description": "Two black gauntlets bearing an uncanny resemblance to Solamnic armor lie here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_drop", "anti_neutral", "no_remove", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [34, 22, 34, 21, 0],
+  "level": 40,
+  "weight": 20,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 40
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "gauntlets blackened solamnic",
+    "description": "They are blackened and evil, and glow with a slightly red unlight ... On\neach finger of the right glove are tiny red runes. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16104,
+  "name": "elven skirt torn tattered grey",
+  "short_descr": "a tattered grey elven skirt",
+  "description": "A pile of torn and tattered grey cloth has a slight odor of death and perfume.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil", "no_remove", "no_disarm"],
+  "wear_flags": ["take", "legs"],
+  "value": [10, 13, 10, 19, 0],
+  "level": 30,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 30
+   },
+   {
+    "location": 12,
+    "modifier": 70,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "skirt tattered torn grey elven",
+    "description": "It looks like an old, worn elven skirt that was once snowy-white and\ndecorated with beautiful designs, but time and something more profound than\ntime has ruined it forever. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16105,
+  "name": "shield tower onyx",
+  "short_descr": "a tower shield of black onyx",
+  "description": "A large tower shield with a horrific bearing on it radiates black fire.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_drop", "anti_neutral", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "shield"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 41,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 0
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 12,
+    "modifier": -60,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "black steel shield kite dying phoenix",
+    "description": "The phoenix depicted on the shield is being consumed by a black fire, and\nthe impression is that this phoenix will never rise back to life again. The\nfire seems as if it is absorbing all light, as if it were real. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 16106,
+  "name": "longsword pitchblack black",
+  "short_descr": "a longsword wrapped in black flame",
+  "description": "A longsword burning with black flame sears the ground and absorbs the light.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "magic", "no_drop", "anti_good", "anti_neutral", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 8, 33, 4],
+  "level": 33,
+  "weight": 17,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -20,
+    "level": 33
+   },
+   {
+    "location": 5,
+    "modifier": -1,
+    "level": 33
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 33
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 33
+   },
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 33
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "longsword sword pitch black",
+    "description": "The blade is black and shaped like a forked tongue, and it is constantly\ndripping thick, red blood. The sword seems to take in all light and life\naround it. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16107,
+  "name": "wrappings head mummy decaying",
+  "short_descr": "a mummy's decaying head wrappings",
+  "description": "A pile of putrid, filthy rags is heaped on the floor.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_remove"],
+  "wear_flags": ["take", "head"],
+  "value": [11, 15, 11, 22, 0],
+  "level": 30,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": -30,
+    "level": 30
+   },
+   {
+    "location": 3,
+    "modifier": -2,
+    "level": 30
+   },
+   {
+    "location": 4,
+    "modifier": -1,
+    "level": 30
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "head wrappings decaying mummy",
+    "description": "The rags are old and smell horrible, a combination of death and embalming\nfluids. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16108,
+  "name": "bed old musty",
+  "short_descr": "an old musty bed",
+  "description": "An old, musty bed is in the corner of the room, the bedclothes eaten away.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "bed old musty",
+    "description": "The bedclothes look like they've been eaten away by moths. The bed itself\nis giving off a damp, musty odor, probably from mold and fungus growing on\nit. You can at least try to use it ... If you're not too scared of something\ncoming and eating YOU. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16109,
+  "name": "goblet silver fine blood",
+  "short_descr": "a fine silver goblet",
+  "description": "A goblet of fine silver sits here.",
+  "material": "silver",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [10, 10, "blood", 0, 0],
+  "level": 30,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "goblet silver fine blood",
+    "description": "As you look inside the goblet, you see a distinctive red stain. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16110,
+  "name": "table dining long wooden",
+  "short_descr": "a great dining table",
+  "description": "A great dining table extends most of the length of the hall.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "wooden table long great dining",
+    "description": "The long, wooden table seems to not have aged at all. It is of the finest\noak, covered with beautiful plates and candelabras. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16111,
+  "name": "scythe ethereal shimmering cold",
+  "short_descr": "a cold-bladed ethereal scythe",
+  "description": "A shimmering scythe fades in and out of your sight.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "magic", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 5, 10, 1, 38],
+  "level": 30,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 30
+   },
+   {
+    "location": 12,
+    "modifier": -10,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "scythe cold ethereal shimmering",
+    "description": "The blade chills you as you touch the staff, and the aura around it feels\nlike that of a wraith. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16112,
+  "name": "key tarnished silver",
+  "short_descr": "a tarnished silver key",
+  "description": "A dull, tarnished silver key lies on the floor, encrusted with blood.",
+  "material": "silver",
+  "item_type": "key",
+  "extra_flags": ["magic", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key tarnished silver",
+    "description": "It must have gleamed beautifully when it was new ... The key is sculpted\nwith designs of intricate lace. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16113,
+  "name": "fourposter poster bed large",
+  "short_descr": "a large four-poster bed",
+  "description": "A large four-poster bed is in the middle of the room.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "bed large fourposter poster",
+    "description": "The bed must have been Soth's and his wife's. It was probably very\nbeautiful at the time when it was in use, but now it is ruined and has not\nbeen used for a long, long time. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16114,
+  "name": "key courtyard nondescript",
+  "short_descr": "a nondescript key",
+  "description": "A fairly normal key lies here.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key courtyard nondescript",
+    "description": "It's just a key, but on the head, it says \"To the courtyard.\" \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16115,
+  "name": "chandelier fallen crystal",
+  "short_descr": "a fallen crystal chandelier",
+  "description": "A fallen crystal chandelier has crushed a chair under its weight.",
+  "material": "gem",
+  "item_type": "trash",
+  "extra_flags": ["evil", "magic", "no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "crystal chandelier fallen",
+    "description": "The chandelier fell atop the chair to the right of the head of the table,\nthe seat that would have belonged to Soth's wife. And as legend has it,\nbefore she died she cursed Soth to eternal corruption in an undead body with\nher last breath. Even now, the chandelier exudes evil and malice. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16116,
+  "name": "black chest oaken bolted steel",
+  "short_descr": "a black oaken chest",
+  "description": "A black chest bolted with steel sits beside the throne.",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [10000, 15, 16117, 100, 100],
+  "level": 35,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "oaken black chest steel bolted",
+    "description": "The chest is made of oak, stained black and reinforced with steel. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16117,
+  "name": "simple steel key",
+  "short_descr": "a simple steel key",
+  "description": "A simple key of steel is here.",
+  "material": "steel",
+  "item_type": "key",
+  "extra_flags": ["no_drop", "no_remove"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "steel key simple",
+    "description": "It is a simple key, with no real distinguishing features to it. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16118,
+  "name": "gold small amount coins",
+  "short_descr": "a small amount of gold",
+  "description": "A small amount of gold is in the chest.",
+  "material": "gold",
+  "item_type": "money",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 16119,
+  "name": "red key bone barbed",
+  "short_descr": "a barbed red key of bone",
+  "description": "A crimson key of bone lies at your feet.",
+  "material": "bone",
+  "item_type": "key",
+  "extra_flags": ["glow", "evil", "no_remove", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key barbed red bone",
+    "description": "The key is needle-sharp in places, smooth as bone in others. Its deep red\nglow gives you an idea of the evil power contained within. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16120,
+  "name": "wedding gown intangible elven",
+  "short_descr": "an intangible elven wedding gown",
+  "description": "A wedding gown that you can barely make out shimmers on the floor..",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "invis", "magic", "anti_evil", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "body"],
+  "value": [28, 28, 28, 56, 0],
+  "level": 38,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 38
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 38
+   },
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 38
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "gown wedding intangible elven",
+    "description": "The gown looks smeared with blood, but still glowing with a faint bluish-\ngold aura of light and goodness. It is of obvious elven design, and is\nabsolutely beautiful, even though it flickers in and out of your sight. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16121,
+  "name": "veil wedding immaterial elven",
+  "short_descr": "an immaterial elven wedding veil",
+  "description": "An immaterial white wedding veil lies heaped on the floor.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "invis", "magic", "anti_evil", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "head"],
+  "value": [20, 20, 20, 41, 0],
+  "level": 38,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 38
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 38
+   },
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 38
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 38
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "veil wedding immaterial elven",
+    "description": "The veil shimmers in and out of your sight, even if you wear it. It is as\nif it were not wholly of this realm, nor wholly of the spiritual realm. The\nveil is beautiful and white, glowing with a magical radiance. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16122,
+  "name": "chair waiting old",
+  "short_descr": "an old waiting chair",
+  "description": "An old but comfortable-looking chair is up against the wall.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "chair old waiting",
+    "description": "The chair is old and big, but it still looks comfortable after untold\nyears of not being used. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16123,
+  "name": "cape solamnic torn tattered black red cloak",
+  "short_descr": "a torn red and black Solamnic cape",
+  "description": "A torn, tattered and worn Solamnic cloak lies on the floor in a thick heap.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "anti_neutral", "no_remove", "no_locate"],
+  "wear_flags": ["take", "about"],
+  "value": [19, 25, 19, 35, 0],
+  "level": 38,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 38
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 38
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 38
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 38
+   },
+   {
+    "location": 5,
+    "modifier": -1,
+    "level": 38
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cape torn tattered cloak solamnic red black",
+    "description": "The cape is ancient beyond belief, incredibly surviving unknown years and\nyears of use and war. The cape is darkened with necromancy, and the\nonce-white rose that graced the rear of the cloak is blackened. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16124,
+  "name": "nightstand table old",
+  "short_descr": "an old nightstand",
+  "description": "An old nightstand is next to the bed.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "nightstand old table",
+    "description": "The nightstand is a beautifully carved piece of craftsmanship, possibly\nof either elven or dwarven creation. Intricate designs are carved all over\nthe table, weaving in and out of each other with fluid grace. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16125,
+  "name": "shrine small stone",
+  "short_descr": "a small stone shrine",
+  "description": "A small stone shrine is set up against the eastern wall.",
+  "material": "stone",
+  "item_type": "trash",
+  "extra_flags": ["magic", "no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "shrine small stone",
+    "description": "The shrine is small, made of fairly common grey stone, much like the\nstone that makes up the walls of the Keep. A small offering plate is on the\nshrine, used to hold gifts and sacrifices to Paladine and the gods of good,\nbut of late, it has not been used at all, but it has not been defiled,\neither. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16126,
+  "name": "altar small wooden",
+  "short_descr": "a small wooden altar",
+  "description": "A small wooden altar is set up at the eastern wall.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["magic", "no_purge", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "altar wooden small",
+    "description": "The altar is a simple wooden altar, with some delicate stylizations of\nthe gods of good on it. It is cushioned for kneeling in prayer, but the soft\npillows used for it have since begun to rot away and crumble. Mysteriously,\neven though the Keep is inhabited by many undead, the altar has not been\ndefiled or ruined in any way. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16127,
+  "name": "helmet full battle blackened solamnic",
+  "short_descr": "a blackened full Solamnic battle helmet",
+  "description": "A black full helm representing the armor of the Knights of Solamnia rests on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "anti_neutral", "no_remove", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [30, 20, 30, 18, 0],
+  "level": 35,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 35
+   },
+   {
+    "location": 3,
+    "modifier": -10,
+    "level": 35
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "helmet full blackened solamnic battle",
+    "description": "The helmet is full around the face and head, protecting everything but\nthe eyes. The air around the helmet is cold and strangely fearsome, like a\ngreat evil wore this helmet. The tassle on the helmet is vermillion, a deep\nred that seems like it was dyed with blood. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16128,
+  "name": "black heart skeleton burning",
+  "short_descr": "the black heart of a burning skeleton",
+  "description": "The impossibly beating black heart of a skeleton lies on the ground in a pool of blood.",
+  "material": "food",
+  "item_type": "treasure",
+  "extra_flags": ["evil", "magic", "no_drop", "no_remove", "vis_death", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": -10,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "heart beating black",
+    "description": "The beating is rhythmic ... Not so unnatural. Holding it, you get an evil\nfeeling from the blood that drips down your hand constantly. And for as long\nas you've seen it, black blood has never ceased to pour from the horrific\norgan. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16129,
+  "name": "candelabra silver",
+  "short_descr": "a silver candelabra",
+  "description": "A silver candelabra is here, unused.",
+  "material": "silver",
+  "item_type": "light",
+  "extra_flags": ["glow", "anti_evil", "no_disarm"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 30,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "silver candelabra",
+    "description": "There are enough candles in here to last for a long time, it seems. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16130,
+  "name": "hand axe iron green light",
+  "short_descr": "a light iron green-tinted hand axe",
+  "description": "A hand axe is tainted a peculiar green color.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 4, 12, 21, 128],
+  "level": 30,
+  "weight": 23,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 30
+   },
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "hand axe iron green light",
+    "description": "The surprising thing about this axe is its lightness for being made\nentirely of iron ... The other surprising thing is the odd green tint which\nthe weapon has. Iron is usually reddish. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16131,
+  "name": "gnarled wooden staff steelcapped blue",
+  "short_descr": "a gnarled wooden staff capped with blue steel",
+  "description": "A gnarled wooden staff lies on the floor.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "anti_good", "anti_evil", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 4, 12, 52, 36],
+  "level": 35,
+  "weight": 20,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 35
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "staff wooden gnarled blue steelcapped",
+    "description": "The staff is twisted and has a strange aura, neither holy nor unholy. At\nthe tip of the steel cap is a worn symbol of the Healer. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16132,
+  "name": "mace obsidian emeralds inlaid",
+  "short_descr": "a massive obsidian mace inlaid with emeralds",
+  "description": "A black club sparkling with emeralds is glittering in the light.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 3, 16, 27, 0],
+  "level": 37,
+  "weight": 18,
+  "cost": 6000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 37
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 37
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 37
+   },
+   {
+    "location": 14,
+    "modifier": -50,
+    "level": 37
+   },
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 37
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "mace obsidian emeralds inlaid",
+    "description": "The club is almost too heavy to use. You'd have to be strong as a\nminotaur to even hold it with one hand. But it is absolutely beautiful, with\nall the emeralds set against the black obsidian. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16133,
+  "name": "platinum flail morningstar star diamond spiked",
+  "short_descr": "a platinum morningstar spiked with diamonds",
+  "description": "A silvery spiked flail lies unused on the floor.",
+  "material": "metal",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "magic", "anti_neutral", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 4, 11, 8, 0],
+  "level": 38,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 38
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 38
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 38
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "platinum morninstar spiked diamonds",
+    "description": "The head is beautiful, and the diamonds glitter in the light wonderfully.\nIt is connected to the haft by a rather long chain, and the haft itself is\ncarved from ebon wood. Into the central part of it is an elegant sign of the\nPlatinum Dragon Claw. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16134,
+  "name": "window",
+  "short_descr": "a window",
+  "description": "A window is carved out of the stone of the wall.",
+  "material": "stone",
+  "item_type": "trash",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "window",
+    "description": "Looking out the window, out into the dark skies beyond the Keep, you get\na feeling of peacefulness. You can see well into the distance, and you are\nquite high up in the Keep. A fall from this height would be fatal to you. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16135,
+  "name": "wisp ether ghostly",
+  "short_descr": "a wisp of ether",
+  "description": "A ghostly wisp floats passively in the air.",
+  "material": "magic",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "evil", "invis", "magic", "no_drop", "no_remove", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 2,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": -8,
+    "level": 35
+   },
+   {
+    "location": 12,
+    "modifier": 45,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "wisp ether ghostly",
+    "description": "It is somewhat immaterial, but you can still strangely touch and look at\nit. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16136,
+  "name": "bookshelf tall stone",
+  "short_descr": "a stone bookshelf",
+  "description": "A tall stone bookshelf is carved into the wall.",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [1000, 0, 0, 1000, 1],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "bookshelf tall stone",
+    "description": "The bookshelf is elegantly carved out of the very wall. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16137,
+  "name": "solamnic code book old copy",
+  "short_descr": "a copy of the Solamnic Code",
+  "description": "An old book with a leather cover lies here.",
+  "material": "paper",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "solamnic code book old",
+    "description": "The code is a simple yet elegant book of parchment, small and beautiful.\nOn the cover is simply inscribed \"Est Sularus Oth Mithas.\" \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16138,
+  "name": "footstool small oak",
+  "short_descr": "an oak footstool",
+  "description": "An oak footstool is in front of the chair.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 128, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 10000
+ },
+ {
+  "vnum": 16139,
+  "name": "chair reading",
+  "short_descr": "a reading chair",
+  "description": "A reading chair is set beside the wall.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 1024, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 10000,
+  "extra_descr": [
+   {
+    "keyword": "reading chair",
+    "description": "For as old as it must be, it still looks very comfortable. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16140,
+  "name": "desk oak",
+  "short_descr": "a grand oak desk",
+  "description": "A grand oak desk is against the wall.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "oak desk",
+    "description": "It is beautiful and antique, and covered with a thick layer of dust. The\ncraftsmanship is obviously dwarven, since you can barely tell where the\nindividual pieces of the desk were fitted together. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16141,
+  "name": "large window",
+  "short_descr": "a large window",
+  "description": "A large window is opened in the north wall.",
+  "material": "stone",
+  "item_type": "trash",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 2,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "window large",
+    "description": "Looking out the large picture window, you can see a hauntingly beautiful\nvista of the Vingaard mountains. Mist is all about them, and they look as if\nthey were taken from a faerie tale. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16142,
+  "name": "window",
+  "short_descr": "a wide window",
+  "description": "A wide window is carved out of the wall.",
+  "material": "stone",
+  "item_type": "trash",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "window wide",
+    "description": "The view here is breathtaking, like many of the creatures that now\ninhabit Dargaard Keep. You can see the misty mountaintops of Vingaard for\nmiles and miles. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16143,
+  "name": "torso armor iron",
+  "short_descr": "the torso of a suit of armor",
+  "description": "The torso of an antique iron armor rocks on the floor.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_drop", "no_remove", "no_purge", "vis_death", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [37, 29, 41, 20, 0],
+  "level": 35,
+  "weight": 33,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": -4,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": -5,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "torso iron armor",
+    "description": "The armor radiates magic and malevolence, daring any to wear it. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16144,
+  "name": "sword iron antique",
+  "short_descr": "a black iron antique longsword",
+  "description": "An old-looking iron sword lies on the ground.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "magic", "no_drop", "no_remove", "vis_death", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 9, 3, 8],
+  "level": 35,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -5,
+    "level": 35
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": -50,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "antique iron sword",
+    "description": "The sword doesn't look real, like it was taken from a sketch of a sword\nand given substance. It almost seems to be daring you to hold it in your\nhand. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16145,
+  "name": "fountain marble mossy mosscovered",
+  "short_descr": "a moss-covered fountain",
+  "description": "A large marble fountain, covered with black moss, has been built in the center   of the clearing.",
+  "material": "mineral",
+  "item_type": "drink",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [100000, 100000, "blood", 0, 0],
+  "level": 12,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "marble fountain moss",
+    "description": "The fountain may have been endlessly spraying water in its day, but now\nit has been corrupted and only endlessly spews forth a jet of thick red\nblood. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16146,
+  "name": "blood pool thick",
+  "short_descr": "a pool of blood",
+  "description": "A pool of thick red blood seeps from beneath a stone wall to the west.",
+  "material": "liquid",
+  "item_type": "drink",
+  "extra_flags": ["no_purge", "burn_proof", "no_disarm"],
+  "value": [100, 100, "blood", 0, 0],
+  "level": 12,
+  "weight": 2,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pool blood thick",
+    "description": "The blood is slowly coming from the wall to the west, but the wall is\njust high enough so that you can't see over it. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16147,
+  "name": "log fallen grey tree",
+  "short_descr": "a fallen grey log",
+  "description": "A fallen tree lies on the cold soil of the courtyard.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["evil", "burn_proof", "no_disarm"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "tree fallen grey log",
+    "description": "The tree seems to have been felled quite recently. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16148,
+  "name": "scimitar sword grey",
+  "short_descr": "a skeletal scimitar",
+  "description": "A sword rests here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "magic", "anti_good", "anti_neutral", "rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 3, 9, 3, 48],
+  "level": 30,
+  "weight": 20,
+  "cost": 0
+ },
+ {
+  "vnum": 16149,
+  "name": "apple rotten",
+  "short_descr": "a rotten apple",
+  "description": "An apple rots on the ground.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "apple rotten",
+    "description": "Ugh ... Not even the worms will eat this one. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16150,
+  "name": "tapestry magic",
+  "short_descr": "a tapestry depicting great magic",
+  "description": "A tapestry that shows great acts of magic lies stretched out on the floor.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "about"],
+  "value": [16, 21, 16, 30, 0],
+  "level": 35,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 35
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "tapestry magic",
+    "description": "A great battle of sorcerers is shown on this old tapestry, and great\nmagical power flows from the cloth. It shimmers with energy. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16151,
+  "name": "tapestry war",
+  "short_descr": "a tapestry depicting great war",
+  "description": "A tapestry showing a great scene of battle is laid out on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "about"],
+  "value": [16, 21, 16, 30, 0],
+  "level": 35,
+  "weight": 7,
+  "cost": 6500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 35
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "tapestry war",
+    "description": "The tapestry exhibits explicit acts of war and violence. Strong bloodlust\nexudes from the cloth. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16152,
+  "name": "bed bunked servants",
+  "short_descr": "a set of bunked beds",
+  "description": "Two beds are bunked in the corner, one atop the other.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 1024, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "beds bunked servants",
+    "description": "The beds look narrow but comfortable, just enough for the servants that\nwere employed here. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16153,
+  "name": "ring skull bone",
+  "short_descr": "a ring embellished with a skull",
+  "description": "A small ring of bone lies on the floor.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [9, 14, 11, 6, 0],
+  "level": 30,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": -20,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ring skull bone",
+    "description": "The ring is made from smooth carved bone, and at the top, where a jewel\nwould normally be, is a very tiny skull, something that would probably not\nbe an easy thing to find in Krynn. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16154,
+  "name": "girdle steel black skull",
+  "short_descr": "a black steel girdle decorated with a skull",
+  "description": "A tight girdle made of blackened steel is on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "anti_good", "no_remove"],
+  "wear_flags": ["take", "waist"],
+  "value": [18, 12, 18, 11, 0],
+  "level": 32,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 32
+   },
+   {
+    "location": 18,
+    "modifier": -3,
+    "level": 32
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "girdle steel black skull",
+    "description": "The girth looks tight ... You might have a hard time of getting the thing\noff. And although horrible, it is strangely beautiful. Something about it\ncompels you to look at it, something about the image of pain projected by\nthe skull. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16155,
+  "name": "rose ring black silver",
+  "short_descr": "a silver ring of the Order of the Rose",
+  "description": "A silver ring with a black rose on it glistens in the light.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "magic", "anti_neutral"],
+  "wear_flags": ["take", "finger"],
+  "value": [17, 13, 17, 11, 0],
+  "level": 34,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 34
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 34
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 34
+   },
+   {
+    "location": 5,
+    "modifier": -3,
+    "level": 34
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "rose ring silver black",
+    "description": "It is beautiful and ugly at the same time. Obviously of Solamnic make,\nalthough very old, it has been desecrated by evil and something about it\nmakes you feel stronger and weaker at the same time. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16156,
+  "name": "ring ruby adamantite",
+  "short_descr": "a ruby ring streaked with adamantite",
+  "description": "A ring of solid red crystal laced with metal sticks out strangely.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "magic", "no_drop", "anti_neutral", "no_disarm"],
+  "wear_flags": ["take", "finger"],
+  "value": [10, 15, 13, 11, 0],
+  "level": 32,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 32
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 32
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 32
+   },
+   {
+    "location": 3,
+    "modifier": -1,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ring red ruby adamantite",
+    "description": "The ring is solid ruby, somehow marbled with adamantite. The effect is\nsomewhat startling, so much that the pattern sticks in your mind. The\ncolours blend together well, creating a feeling of strength. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16157,
+  "name": "scale vambraces stained",
+  "short_descr": "a pair of stained scale-mail vambraces",
+  "description": "Some scale-mail vambraces lie on the floor, glowing with a strange light.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "magic"],
+  "wear_flags": ["take", "arms"],
+  "value": [21, 16, 23, 11, 0],
+  "level": 31,
+  "weight": 26,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 31
+   },
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 31
+   },
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 31
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "scale vambraces stained",
+    "description": "The armguards are stained, but still made of fine scale mail, closely\nlinked to prevent a weapon from penetrating them and rendering the arms\nuseless, which would be quite fatal in combat. But the stains ... They are\nquite strange. It is not blood which stains them, but the blemishes are red.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 16158,
+  "name": "heavy scalemail greaves",
+  "short_descr": "a set of heavy scalemail greaves",
+  "description": "A pair of long greaves made of scalemail lie on the floor.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [20, 15, 22, 11, 0],
+  "level": 32,
+  "weight": 28,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 32
+   },
+   {
+    "location": 18,
+    "modifier": -4,
+    "level": 32
+   },
+   {
+    "location": 17,
+    "modifier": 10,
+    "level": 32
+   },
+   {
+    "location": 14,
+    "modifier": -50,
+    "level": 32
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 32
+   }
+  ]
+ },
+ {
+  "vnum": 16159,
+  "name": "shackle black iron",
+  "short_descr": "a black iron shackle",
+  "description": "A thick band of forged iron lies on the floor, attached to a chain.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "no_remove"],
+  "wear_flags": ["take", "wrist"],
+  "value": [17, 13, 18, 9, 0],
+  "level": 32,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 32
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 32
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 32
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shackle iron black",
+    "description": "The shackle looks very strong. It looks like you wouldn't be able to take\nit off very easily. But it does look like it will give you a decent amount\nof protection. And it looks like it could be fun later. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16160,
+  "name": "signet dargaard black",
+  "short_descr": "the Dargaard signet ring",
+  "description": "A ring with royal symbols engraved on it lies on the floor, radiating evil.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "magic", "no_drop", "anti_neutral", "no_disarm"],
+  "wear_flags": ["take", "finger"],
+  "value": [14, 11, 15, 7, 0],
+  "level": 32,
+  "weight": 4,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 32
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 32
+   },
+   {
+    "location": 17,
+    "modifier": 10,
+    "level": 32
+   },
+   {
+    "location": 3,
+    "modifier": -1,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "signet dargaard",
+    "description": "A ring of Dargaard Keep's ruler, engraved with symbols of might. Once\nbeing a knight of Solamnia this ring was a symbol of loyality and honor, now\nit only burns as a symbol of death and unlife, once carried by an undead\nknight. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16161,
+  "name": "head mummified dragon",
+  "short_descr": "a mummified head of black dragon",
+  "description": "A mummified head of a giant scaled beast lies on the ground.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 6,
+  "cost": 7000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 35
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "head dragon",
+    "description": "A large head of the black dragon has been severed and mummified as a\ndeadly and powerful artifact. Black scales flare as they are being polished,\nand the head seems to be alive. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16162,
+  "name": "vial dragon blood",
+  "short_descr": "a crystal vial of dragon blood",
+  "description": "A crystal vial filled with bubbling liquid lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 6,
+  "cost": 7000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 35
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "vial blood",
+    "description": "A large crystal vial has been filled with a strange, deep red liquid. It\nis bubbling with horrible smelling smoke. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16163,
+  "name": "rod cold ice",
+  "short_descr": "the black and blue crystal rod",
+  "description": "A rod forged from black and blue crystal lies on the ground.",
+  "material": "gem",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "magic", "no_drop", "no_remove", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 8, 6, 28, 8],
+  "level": 35,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -5,
+    "level": 35
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": -50,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "rod crystal",
+    "description": "A translucent crystal rod looks ghostly, absorbing the light around your\nhands. While you look at it, purple smoke appears inside it, shrouding the\ninside of the crystal. Creating a hypnotic feeling, it start shudders in\nyour hands when all are effects gone, and rod starts to look like a useless\npiece of glass. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16164,
+  "name": "pendant bone",
+  "short_descr": "a pendant of two crossed bones",
+  "description": "A pendant made from trick of bones lies on the ground, radiating unholy powers.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "no_remove"],
+  "wear_flags": ["take", "neck"],
+  "value": [12, 19, 15, 9, 0],
+  "level": 32,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 32
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 32
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "pendant bone",
+    "description": "A pendant made as some kind of evil symbol. Ancient runes are engraved on\ncrossed bones. Between the bones you can see a small demonic skull grinning\nat you with immense hatred. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16165,
+  "name": "whip bone",
+  "short_descr": "a bone-handled leather whip",
+  "description": "A whip with the handle made from humanoid bone lies on the ground before your feet.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 5, 8, 37, 0],
+  "level": 37,
+  "weight": 10,
+  "cost": 13000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 37
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 37
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 37
+   },
+   {
+    "location": 14,
+    "modifier": -50,
+    "level": 37
+   },
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 37
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "whip bone bone-handled",
+    "description": "A massive leather whip looks like a weapon of immense pain and torturing. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16166,
+  "name": "wings skeletal dracolich red",
+  "short_descr": "the red wings of a dracolich",
+  "description": "Two detached skeletal wings lie radiating hatred on the floor",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_remove", "vis_death", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "about"],
+  "value": [33, 51, 41, 24, 0],
+  "level": 45,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 45
+   },
+   {
+    "location": 14,
+    "modifier": -50,
+    "level": 45
+   },
+   {
+    "location": 5,
+    "modifier": -1,
+    "level": 45
+   },
+   {
+    "location": 4,
+    "modifier": -2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 45
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "wings skeletal red dracolich",
+    "description": "The wings are massive, and look heavy and unwieldy. They would probably\nrestrict movement and agility drastically, but the aura of hate coming off\nthem commands fear and weakness from foes. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16167,
+  "name": "head dracolich red freezing",
+  "short_descr": "the red skull of a mighty dracolich",
+  "description": "A skull lies on the ground, freezing the air around it.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_remove", "vis_death", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "head"],
+  "value": [33, 51, 41, 24, 0],
+  "level": 45,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": -35,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 45
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "skull red freezing head dracolich",
+    "description": "The skull is far too large to be used as a helmet of any kind, but\nsomething about the arrangement of the bones on the back make it look like\nit would be good as a shield, perhaps ... If it didn't bite you and not let\ngo. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16168,
+  "name": "dracolich red claw helmet",
+  "short_descr": "the clenched claw of a red dracolich",
+  "description": "A large clenched claw lies on the floor.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_drop", "no_remove", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hands"],
+  "value": [29, 45, 36, 21, 0],
+  "level": 45,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -20,
+    "level": 45
+   },
+   {
+    "location": 4,
+    "modifier": -1,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 45
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "claw clenched dracolich red",
+    "description": "The claw is a bit big to be used as a weapon, but it is clenched enough\nso that it might fit on your head ... It could be a little tight, though. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16169,
+  "name": "spine red dracolich",
+  "short_descr": "the red spine of a great dracolich",
+  "description": "A coiled mass of hard red bone absorbs light around it.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_remove", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "about"],
+  "value": [33, 51, 41, 24, 0],
+  "level": 45,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -20,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 45
+   },
+   {
+    "location": 3,
+    "modifier": -3,
+    "level": 45
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "spine red dracolich",
+    "description": "The spine is very long, long enough to coil around you twice, and thick\nenough to give a decent amount of protection. But to trust such an evil\nartifact of undeath ... Requires either great courage or great stupidity. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16170,
+  "name": "rib cage bone red dracolich",
+  "short_descr": "the rib cage of a red dracolich",
+  "description": "A red pair of greaves made from dragonbone lie on the floor.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_drop", "no_remove", "vis_death", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "legs"],
+  "value": [17, 27, 21, 13, 0],
+  "level": 35,
+  "weight": 22,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": -50,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 35
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": -35,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "red rib cage dracolich greaves",
+    "description": "The rib cage is fairly small, considering it came from a dracolich. It's\ntoo small to fit onto your body, but you might be able to squeeze your legs\ninto the bones. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16171,
+  "name": "skeleton",
+  "short_descr": "a skeleton",
+  "description": "A skeleton lies in a puddle of decayed flesh.",
+  "material": "bone",
+  "item_type": "treasure",
+  "extra_flags": ["evil", "no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "skeleton",
+    "description": "The skeleton looks freshly decayed, as the puddle of molten flesh around\nit will testify. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16172,
+  "name": "dirk white-bladed serpentine",
+  "short_descr": "a serpentine white-bladed dirk",
+  "description": "A dirk with a white blade glistens in its own vileness.",
+  "material": "dragonscale",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil", "invis", "magic", "anti_good", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 9, 11, 16],
+  "level": 35,
+  "weight": 5,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 35
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": -25,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "white-bladed dirk serpentine",
+    "description": "The dirk's wide white blade looks very sharp, even though it is scratched\nand chipped in numerous places. The hilt of the dagger is shaped like a\nserpent biting its own tail. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16173,
+  "name": "necklace tongue",
+  "short_descr": "a necklace of dried elven tongues",
+  "description": "A shuddering necklace made of chunks of flesh twitches on the floor.",
+  "material": "food",
+  "item_type": "armor",
+  "extra_flags": ["no_remove", "no_locate"],
+  "wear_flags": ["take", "neck"],
+  "value": [5, 5, 5, 5, 0],
+  "level": 29,
+  "weight": 6,
+  "cost": 400,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 29
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 29
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 29
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 29
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "tongue necklace",
+    "description": "The tongues are strung together on a bit of iron wire. They are dried\nout, but strangely bloody. They writhe and twist, and occasionally they all\nscream at the same time, with a horrible noise to all. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16174,
+  "name": "tongue ghoul",
+  "short_descr": "the hideous black tongue of a ghoul-like being",
+  "description": "A tongue lies convulsing disquietingly on the floor, splashing saliva everywhere.",
+  "material": "food",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good"],
+  "wear_flags": ["take", "neck"],
+  "value": [6, 6, 6, 6, 0],
+  "level": 32,
+  "weight": 6,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -25,
+    "level": 32
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 32
+   },
+   {
+    "location": 3,
+    "modifier": -2,
+    "level": 32
+   },
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 32
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "tongue black",
+    "description": "The tongue writhes and writhes unceasingly, maddeningly, mindlessly. No\nrhyme or reason is behind it at all but black, foul magic from beyond the\nlimits of imagination ... Magic from the edge of the world. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16175,
+  "name": "spear ice",
+  "short_descr": "an ice-tipped ebony spear",
+  "description": "A long and dangerous looking spear lies here.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "anti_good", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 7, 6, 30, 48],
+  "level": 35,
+  "weight": 5,
+  "cost": 2400,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 16176,
+  "name": "bandage mummy",
+  "short_descr": "some loose bandages of a mummy",
+  "description": "A pile of half-decayed cloth lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["anti_good", "no_remove"],
+  "wear_flags": ["take", "arms"],
+  "value": [11, 14, 11, 20, 0],
+  "level": 29,
+  "weight": 7,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 29
+   },
+   {
+    "location": 5,
+    "modifier": -2,
+    "level": 29
+   },
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 29
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bandage mummy",
+    "description": "The bandages reek of rot and decay. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16177,
+  "name": "morningstar corroded",
+  "short_descr": "a corroded iron morningstar",
+  "description": "A corroded morningstar lies here in a pool of blood.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 9, 4, 8, 0],
+  "level": 30,
+  "weight": 20,
+  "cost": 1400,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "morningstar corroded",
+    "description": "It's rusty, but still looks like it could be used safely. There are worse\nweapons one could use. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16178,
+  "name": "crystal talisman",
+  "short_descr": "a talisman of blue-green crystal",
+  "description": "A talisman carved from blue and green crystal lies on the ground.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "no_remove"],
+  "wear_flags": ["take", "neck"],
+  "value": [7, 10, 8, 7, 0],
+  "level": 24,
+  "weight": 8,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 24
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 24
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 24
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "talisman crystal",
+    "description": "What a beautiful necklace ... It radiates strange magics and mystical\npowers. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16179,
+  "name": "bracer glass polished",
+  "short_descr": "an bracer of polished black glass",
+  "description": "A small bracer made from dark glass lies on the ground, absorbing the light within itself.",
+  "material": "glass",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wrist"],
+  "value": [23, 7, 21, 14, 0],
+  "level": 34,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 34
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 34
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 34
+   }
+  ]
+ },
+ {
+  "vnum": 16180,
+  "name": "tablet golden skull",
+  "short_descr": "a golden tablet engraved with a skull",
+  "description": "A tablet engraved with a skull lies here.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "anti_good", "vis_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 32,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "tablet skull gold",
+    "description": "The tablet is tarnished, and in the center is a skull. A few runes are on\nit, but not too many. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16181,
+  "name": "cross silver burned",
+  "short_descr": "a burned silver cross",
+  "description": "A cross made from silver lies here, covered by ash.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 32,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 32
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cross burned silver",
+    "description": "The cross was probably beautiful in its day, but it has been desecrated. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 16182,
+  "name": "banner of the dead",
+  "short_descr": "a banner of the dead",
+  "description": "A banner of the dead lies here.",
+  "material": "cloth",
+  "item_type": "treasure",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 2,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "banner dead",
+    "description": "Something is not right about this banner. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["healer"]
+   }
+  },
+  "vnum": 16183,
+  "name": "crystalline orb",
+  "short_descr": "a crystalline orb named \"quortek kul'gobsula\"",
+  "description": "A crystalline orb lies here, dark energy swirling within it.",
+  "material": "gem",
+  "item_type": "treasure",
+  "extra_flags": ["dark", "evil", "magic", "no_drop", "anti_good", "no_remove", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0
+ }
+]

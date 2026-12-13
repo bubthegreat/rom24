@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Knight Cabal",
+ "credits": "{CABAL} Zornath The Golden Fortress",
+ "file_name": "knightcastle.are",
+ "index": 49,
+ "min_vnum": 4500,
+ "max_vnum": 4520
+}

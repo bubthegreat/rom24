@@ -1,0 +1,2103 @@
+[
+ {
+  "vnum": 20601,
+  "name": "A Fog-Shrouded Trail",
+  "description": "You are on a fog-shrouded trail which runs up the side of this dark\nmountain. The ground is wet and muddy with melted snow, and the path which\nshould lead to the Miden'nir disappears amongst the mist and the trees.\nThere is nothing for you to do but follow the trail that twists up towards\nthe broken, snow-covered heights of the mountain range. An old stone tablet\nwith inscriptions stands beside a bush in the corner. \n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 17801,
+    "key": 0
+   },
+   "east": {
+    "to": 3511,
+    "description": "You don't see anything there. \n",
+    "keyword": "secret",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 20602,
+    "description": "The Haunted Pine Forest lies above. \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "stone tablet sign",
+    "description": "You may obtain a free copy of Emerald Forest from any of the authors\nbelow. No part of this area may be modified or transmitted, in any form\nknown to mankind without the formal consent of the author(s). You may\nhowever modify it so as to render it compatible with the running of your\nmud. Modified to Never NeverLands By Rhax the Chaotic Spirit of Rangers \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20602,
+  "name": "The Haunted Pine Forest",
+  "description": "The snow begins to fall thickly as you enter a pine forest in the\nmountains. The burnt remains of two log cabins lie in a clearing about a\ndozen yards off the path. There is a disconcerting silence in these woods,\nan oppressive lifelessness that makes you want to leave them immediately.\nThe trail stretches through these haunted woods up the side of the mountain\nand down through the fog to the foothills of the range. \n",
+  "sector_type": 5,
+  "exits": {
+   "up": {
+    "to": 20603,
+    "description": "Move further up and you'll be near the summit. \n",
+    "key": 0
+   },
+   "down": {
+    "to": 20601,
+    "description": "You see a fog shrouded trail. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20603,
+  "name": "Near the Summit",
+  "description": "It has become almost unbearably cold as you trek near the very summit of\nthe mountain. The bare and broken trees provide no cover for you as a cold\nand gusty wind whips the falling snow harshly into your face. A pine forest\ncovers the slopes of the mountain, while to your south you spot a narrow\nmountain pass. \n",
+  "sector_type": 5,
+  "exits": {
+   "south": {
+    "to": 20604,
+    "description": "Southward lies a Mountain Pass. \n",
+    "key": 0
+   },
+   "down": {
+    "to": 20602,
+    "description": "The Haunted Pine forest is below. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20604,
+  "name": "A Mountain Pass",
+  "description": "You are in a steep pass between mountain peaks. It descends sharply to\nthe south, while heading north towards a summit. All around you, you see\nonly the mountain rises and the wind-swept plateaus of these ancient\nhighlands. \n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 20603,
+    "description": "You see the summit of the mountain. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20605,
+    "description": "A mountain pass lies there. \n",
+    "key": 0
+   },
+   "down": {
+    "to": 20697,
+    "description": "You don't see anything there. \n",
+    "keyword": "secret",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 20605,
+  "name": "A Mountain Pass",
+  "description": "The mountains part breath-takingly to reveal a huge forest of tall and\nmajestic oaks. You can walk along a mountain creek which winds west, down\nthe side of the mountain and into the forest, or follow the trail you are on\nand continue up the mountain pass. \n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 20604,
+    "description": "You see a mountain pass. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20606,
+    "description": "Westwards is a thickly-wooded dell. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20606,
+  "name": "A Thickly-Wooded Dell",
+  "description": "You are in a secluded dell at the foot of a great mountain range. Old\nvalley ash are crowned with the slightest hint of frost, and bushes of\nflowering foxglove line the bank of a stream which runs west into a small\nvale. To the south there is a great forest of majestic oaks, while to your\neast a trail that seems little-used heads into the mountains. \n",
+  "sector_type": 4,
+  "exits": {
+   "east": {
+    "to": 20605,
+    "description": "You see a mountain pass. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20607,
+    "description": "You can make out a Signpost of sort in that direction. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20609,
+    "description": "The road to Clover lies to the west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20607,
+  "name": "A Signpost in the Enchanted Forests",
+  "description": "Through the majestic oaks of these ancient woods, the deep earthiness of\nthe forest permeates your senses, while a gentle hum of magic in the air\npulses low and vibrant. A shy nymph peeks inquisitively at you from behind a\ntree before disappearing with a titter. An old but sturdy signpost stands\nbeside a crossing in the paths, which lead in every direction. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20606,
+    "description": "Westwards is a thickly-wooded dell. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20633,
+    "description": "A well-used trail through the forest lies to the east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20631,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20608,
+    "description": "You see a Fae Crossing. \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign post signpost",
+    "description": "The sign seems to provide directions etched in a spidery hand. North to\nthe Vale of Clover South into the Emerald Forest East to the Rangers' Lodge\nWest to the Witch Wood where evil lurks \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20608,
+  "name": "A Fae Crossing",
+  "description": "The path has taken you to a junction over which hangs the twisted\nbranches of two Blackthorn trees and an Elderwood tree. You remember\nfolktales which tell that spiteful faeries lurk under the meetings of such\ntrees to waylay and confound woodland travellers. Feeling a little\nuncomfortable, you look south, where the forest seems to darken menacingly.\nThe east trail beckons you to the safety of the Emerald Forest. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 20607,
+    "description": "You can make out a Signpost of sort in that direction. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20630,
+    "description": "Dark Woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20609,
+  "name": "Road to the Vale of Clover",
+  "description": "You are on an old road which runs alongside a clear stream. It leads to\nthe Vale of Clover, a small valley at the foot of the mountains. Looking\ndown the road, you see a small village nestled beside a bend in the stream.\nTall heather blows in the wind and you see some cows grazing idly nearby.\nThe road east runs down into a wooded dell. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20610,
+    "description": "A village lies ahead. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20606,
+    "description": "You see a thickly wooded Dell. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20610,
+  "name": "In Clover",
+  "description": "It's quite beautiful here in the quiet village of Clover. The air is\nfresh and filled with the scent of flowers. There are some quaintly-\nappointed cottages painted in bright colors on either side of the road. You\nhear ringing laughter to the east, where a country path winds up a hillock.\nThe village square lies to the north. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20613,
+    "description": "You see a village square. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20611,
+    "description": "The Green Hillock is to the East. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20609,
+    "description": "The road leading out of Clover is there. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20611,
+  "name": "A Green Hillock",
+  "description": "You are on a small meadow on the hillock. This seems to be where the folk\nof Clover have their picnics. From the sound of manly crooning accompanied\nby girlish titters, you deduce it also where the local lasses receive the\nattentions of their suitors. Scattered trees and trimmed hedges provide the\ngreen with shadynooks and pivate arbors. The hillock continues north, while\nthe path west will take you back to the village. \n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 20612,
+    "description": "You see nothing special there. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20610,
+    "description": "The road to Clover is to the West. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20612,
+  "name": "A Secluded Corner of the Meadow",
+  "description": "You are in a quiet corner of the meadow, well-shaded by two large cypress\ntrees. Though empty now, it seems a likely spot for young couples to\nexchange professions of love, undisturbed by friends or irate parents.\nHaving no time for such adolescent frivolities, you quickly scan the\ncountryside and note that from this vantage point, you can look over the\nentire village of Clover. You espy a dirt track which leads west from the\nvillage and then turns north to a ruined abbey. \n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 20611,
+    "description": "The Green Hillock is to the South. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20613,
+  "name": "The Village Square",
+  "description": "A couple of farmers are erecting a \"Harvest Moon Festival\" sign over\nwhere you are standing. A gaggle of goodwives are gossiping by the village\nwell while their children are chasing a playful dog. An apple tree lends its\nshade to two old men who are sharing a large tankard of cider. You see a\nlarge farm to the north and a beaten dirt track to the west. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20616,
+    "description": "A farm lies ahead. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20610,
+    "description": "You see a path leading out of the villlage. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20614,
+    "description": "You see an old dirt track. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20614,
+  "name": "An Old Dirt Track",
+  "description": "You are on an old dirt track outside the village of Clover. The path\nseems little travelled, and wildflowers grow abundantly by the side of the\ntrack. Heading east, you will return to the village. The dirt track\ncontinues north for some miles. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20615,
+    "description": "The old dirt track continues north. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20613,
+    "description": "The village square is to the east. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20615,
+  "name": "An Old Dirt Track",
+  "description": "Looking north, you see a ruined monastery at the end of the track, half-\nhidden by a copse of cypress trees. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20688,
+    "description": "You see a huge monastary ahead. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20614,
+    "description": "The old dirt track continues south. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20616,
+  "name": "Farmer Griff' Farm",
+  "description": "You stand in front of a gaily-painted barnhouse. Old Griff - farmer,\nfreeman and entrepreneur - seems to be having a little trouble keeping his\nlivestock in order. His chickens are harrying his ducks in the duck pond,\nwhile a big brown shaggy dog is chasing his pigs around the entire farm.\nFrom inside a blue and yellow farmhouse you hear Princess Yaruga, the\nfarmer's wife, shouting angrily in a foreign tongue. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 20613,
+    "description": "The village square is to the south. \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "Buy <item> - Buy an Item. Sell <item> - I don't want your stuff dude!\nValue <item> - I ain't an educated chap pal! **** I Don't Give CREDIT **** \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20617,
+  "name": "The Witch Wood",
+  "description": "You are in the eerie domain of the Weird Sisters. Ghost lights flicker\npalely about your feet and cast a shadowed eye on a variety of rotting\nplants and animals that cover the forest floor. The twisted thorn trees\ngroan at your approach, and you are aware of a slow hissing that seems to\ntaunt you from the cover of darkness. The forest stretches on for miles. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20618,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20629,
+    "description": "You see the entrance of witch wood to the south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20627,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20618,
+  "name": "The Witch Wood",
+  "description": "You are in the eerie domain of the Weird Sisters. Ghost lights flicker\npalely about your feet and cast a shadowed eye on a variety of rotting\nplants and animals that cover the forest floor. The twisted thorn trees\ngroan at your approach, and you are aware of a slow hissing that seems to\ntaunt you from the cover of darkness. The forest stretches on for miles. \n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 20617,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20619,
+    "description": "You see an altar ahead. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20619,
+  "name": "The Altar of Sacrifice",
+  "description": "The trees seem to hang back in fear as you walk into a wide clearing in\nthe witch wood. The clearing is dominated by a broken stone altar that is\ncaked red and black and the blood and grime of centuries of evil. The\ntorches that hang from the boles of the trees ringing the clearing throw a\nhalflight on a deep hole in the altar. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20620,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20618,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20627,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20625,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20620,
+  "name": "The Witch Wood",
+  "description": "You are in the eerie domain of the Weird Sisters. Ghost lights flicker\npalely about your feet and cast a shadowed eye on a variety of rotting\nplants and animals that cover the forest floor. The twisted thorn trees\ngroan at your approach, and you are aware of a slow hissing that seems to\ntaunt you from the cover of darkness. The forest stretches on for miles. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 20621,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20619,
+    "description": "You see an altar ahead. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20622,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20621,
+  "name": "The Witch Wood",
+  "description": "You are in the eerie domain of the Weird Sisters. Ghost lights flicker\npalely about your feet and cast a shadowed eye on a variety of rotting\nplants and animals that cover the forest floor. The twisted thorn trees\ngroan at your approach, and you are aware of a slow hissing that seems to\ntaunt you from the cover of darkness. The forest stretches on for miles. \n",
+  "sector_type": 3,
+  "exits": {
+   "west": {
+    "to": 20620,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20622,
+  "name": "The Witch Wood",
+  "description": "You are deep in the Witch Wood. The evil that taints these woods grows\npalpable here. Directly to your north is a wall of shifting shadows that\nyour light cannot penetrate. Tall reeds with thorny blades grow around a\npath that leads west into the mists. The forest lies to your east and south.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20623,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20620,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20625,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20695,
+    "description": "You see a broken jetty ahead. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20623,
+  "name": "The Wall of Shadows",
+  "description": "You step into shadows and suddenly hellish voices shriek into your ears.\nYour light flares brightly for an instant and you see the trees around you\nwrithing while they burn in black flames. They bend their branches into a\nseries of glyphs and runes, forming an archway across the entrance of a\ncavern to the east. The voices stop suddenly, and you are once again all\nalone in the darkness. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 20624,
+    "description": "You make out 3 figures in the darkness ahead. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20622,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20624,
+  "name": "The Cavern of the Witch Sisters",
+  "description": "This is the abode of the Witch Sisters. Gibbets hang from the ceiling,\nscrying pools lie placid while cauldrons gurgle awfully. From a large rift\nin the ground infernal flames belch forth. The heat in the cavern is almost\nunbearable and you begin to feel yourself passing out from the oppressive\nstench of brimstone. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 20623,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "rift chasm",
+    "description": "A low voice from the dark beckons you gravely into the flames. You feel\ncompelled to plunge deep into the fiery chasm. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20625,
+  "name": "The Witch Wood",
+  "description": "You are in the eerie domain of the Weird Sisters. Ghost lights flicker\npalely about your feet and cast a shadowed eye on a variety of rotting\nplants and animals that cover the forest floor. The twisted thorn trees\ngroan at your approach, and you are aware of a slow hissing that seems to\ntaunt you from the cover of darkness. The forest stretches on for miles. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20622,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20619,
+    "description": "You see an altar ahead. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20626,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20626,
+  "name": "The Witch Wood",
+  "description": "You are in the eerie domain of the Weird Sisters. Ghost lights flicker\npalely about your feet and cast a shadowed eye on a variety of rotting\nplants and animals that cover the forest floor. The twisted thorn trees\ngroan at your approach, and you are aware of a slow hissing that seems to\ntaunt you from the cover of darkness. The forest stretches on for miles. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20625,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20627,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20694,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20627,
+  "name": "The Witch Wood",
+  "description": "You are in the eerie domain of the Weird Sisters. Ghost lights flicker\npalely about your feet and cast a shadowed eye on a variety of rotting\nplants and animals that cover the forest floor. The twisted thorn trees\ngroan at your approach, and you are aware of a slow hissing that seems to\ntaunt you from the cover of darkness. The forest stretches on for miles. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20619,
+    "description": "You see an altar ahead. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20617,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20628,
+    "description": "The Dead Moors! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20626,
+    "description": "The Dead Moors! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20628,
+  "name": "The Witch Wood",
+  "description": "You are in the eerie domain of the Weird Sisters. Ghost lights flicker\npalely about your feet and cast a shadowed eye on a variety of rotting\nplants and animals that cover the forest floor. The twisted thorn trees\ngroan at your approach, and you are aware of a slow hissing that seems to\ntaunt you from the cover of darkness. To the south a fog rolls out onto a\ndead marsh. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20627,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20629,
+    "description": "You see the entrance of witch wood to the east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20693,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20694,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20629,
+  "name": "The Entrance of the Witch Wood",
+  "description": "Your uneasiness mounts as you walk along this haunted stretch of road.\nThe mist clears, and you find yourself in a nightmarish forest. The empty\nhusk of a dead nymph lies at your feet, and on either side of you, the trees\nlook twisted and tortured into unnatural shapes. The depths of the forest\nsends up a hopeless cry to usher you into the woods that ring the edge of\nHell. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20617,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20630,
+    "description": "Dark woods! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20628,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20630,
+  "name": "Under Dark Woods",
+  "description": "The path continues darkly under rows of Elder trees. A crooked road leads\nwest through a tangled hedge of briars. A mist prevents you from looking\nbeyond the hedge, but you sense a powerful and oppressive evil reaching out\ntowards you with cold and clawed fingers. To the south, the forest seems to\nlighten considerably, and you are about to leave in that direction when a\ntattered parchment, flapping weakly in the wind, falls at your feet. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20608,
+    "description": "A crossing of sorts lies to the north. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20648,
+    "description": "A Forest Road \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20629,
+    "description": "You see the entrance of witch wood to the west. \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "parchment",
+    "description": "(Parchment: It is yellowed and seems savagely ripped from a tome. \"... I\nmouthed a prayer for my fallen brother Alandro as I raised his morning-star\nto smite the foul witch who had struck him down. But I had reckoned without\nher Sisters, and the twain now flew shrieking towards me. The first,\ndiabolically transformed, pinioned me to the ground, while her corrupt\nbreath drove the sight from my eyes and caused boils to burst from my skin.\nThe other, whom I had seen to be beautiful but terrible even as I was made\nblind, wrested my weapon from me and tore at my face. I know not how I fled\nfrom their cursed abode, but the relief I felt then at my escape was vainly\nfelt, for even now, I nightly suffer the torments of their evil\nblandishments. In my sleep I see myself being chased at the edge of a black\nabyss by the Devil's huntsmen and their hellhounds slavering for my soul. I\nwake up drained, I feel both my faith and my sanity slipping from me. We had\nbeen foolishly proud, thinking we could destroy those servants of evil\nalone. Now we are undone, and the relic of our Holy Saint is lost forever.\"\n) \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20631,
+  "name": "The Emerald Forest",
+  "description": "All the lingering beauty of these green woods conspire to charm you into\nstaying here forever. Woodlarks are singing high in the boughs of trees\nwhile shafts of sunlight turn the forest floor into a carpet of gold and\ngreen. The woodland trails running through this area of the forest seem\nwell-kept, yet untravelled. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20607,
+    "description": "A sign post lies ahead. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20632,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20647,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20632,
+  "name": "The Emerald Forest",
+  "description": "All the lingering beauty of these green woods conspire to charm you into\nstaying here forever. Woodlarks are singing high in the boughs of trees\nwhile shafts of sunlight turn the forest floor into a carpet of gold and\ngreen. The woodland trails running through this area of the forest seem\nwell-kept, yet untravelled. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20633,
+    "description": "A well-used trail through the forest lies to there. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20637,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20631,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20633,
+  "name": "A Well-Used Trail Through The Forest",
+  "description": "You are on a forest trail that runs in all directions but north, where\nthe forest skirts the sheer mountain face. Dew-covered hawthorn bushes flank\nthe east trail, along which several rangers are walking. It seems to be the\nwoodkeepers' outpost. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 20634,
+    "description": "The Woodkeepers' Outpost is to the east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20632,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20607,
+    "description": "A sigh post lies there. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20634,
+  "name": "The Woodkeepers' Outpost",
+  "description": "Your fellow rangers hail you as you stride into this wide clearing. Some\nare preparing to leave on their daily treks through the forest, while others\nare tending to injured woodland animals. The Guildmaster's cabin lies to the\nnorth, while several smaller cabins lie to the south. A fair-sized lodge\nsits beneath a Redwood tree to your east. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 20635,
+    "description": "The Guildmaster's cabin lies to the north. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20636,
+    "description": "Smokey's Supplies is to the east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20696,
+    "description": "A wood-keeper's cabin is to the south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20633,
+    "description": "A well-used trail through the forest lies there. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20635,
+  "name": "The Guildmaster's Cabin",
+  "description": "Built from the logs of sturdy cypress trees from the Vale of Clover, the\nGuildmaster's cabin has a homely feel to it. Oaks have grown their low\nbranches across the roof of the cabin and any number of small forest animals\nrace along the length of the porch. Elesar of the Woods is here, instructing\na young woodkeeper. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 20634,
+    "description": "The Wood-Keepers' Outpost is to the south. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20636,
+  "name": "Smokey's Supplies",
+  "description": "You enter a lodge which sits under the shade of an ancient Redwood tree.\nAll manner of supplies and equipment useful to rangers and woodkeepers are\nneatly stacked on shelves or stored in closets. A parchment tacked on a wall\nlists the supplies which you may purchase from Smokey, the Ranger Bear who\nruns the supply store. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 20634,
+    "description": "The Wood-Keepers' Outpost is to the west. \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign parchment",
+    "description": "Buy - Buy an Item. *brrrrrrr* Sell - Smokey needs nothing from ya! Value\n- *Brrrrrrrrrrrrrrrrrrrrrrrrrr* *** NO HAGGLING ALLOWED *** \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20637,
+  "name": "The Emerald Forest",
+  "description": "All the lingering beauty of these green woods conspire to charm you into\nstaying here forever. Woodlarks are singing high in the boughs of trees\nwhile shafts of sunlight turn the forest floor into a carpet of gold and\ngreen. The woodland trails running through this area of the forest seem\nwell-kept, yet untravelled. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20632,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20638,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20645,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20647,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20638,
+  "name": "In the Emerald Forest",
+  "description": "A circle of blue-capped mushrooms form an old faerie ring by the side of\nthe path you are on. On certain nights of the year, the faerie folk wander\nout into such rings for wild dances by the moonlight. It is said that\nmortals who are drawn into the dancing circle on such nights can be held\ncaptive by faerie food or a faerie's kiss and made to dance on and on for a\nperiod of seven years. You hear a titter of laughter from the branches of a\ntree, but when you look up you see nothing. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 20639,
+    "description": "A great tree lies to the east. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20637,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20639,
+  "name": "Before the Great Tree",
+  "description": "You stand at the perimeter of the largest, most incredible tree that you\nhave ever laid eyes on. It has gold-flecked leaves that are the size of\nsmall horses, with thick roots supporting a massive trunk that is easily\ntwice the size of the grand fortress of the Templar Knights of Renhorden. It\nseems to stretch endlessly into the sky, and you wonder why you did not see\nit towering above all the other trees in the forest. You long to inch\ncloser, but cannot seem to move beyond an invisible barrier that keeps you\nabout a hundred yards away. You see movement and lights in and about the\ntree, but there seems to be no way you can get closer to it. \n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 20643,
+    "description": "A faerie hill lies to the south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20638,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20640,
+  "name": "The Lost Grotto",
+  "description": "You follow the stream to a limpid pool where the waters lap gently\nagainst the rocks. Large ferns provide shade from above and the petals of\nbrightly-colored flowers float in the pool. Sitting on the moss- covered\nrocks by the pool is a slim young girl dressed in green. She has long black\nhair and elfin features, a yew bow slung across her back. She seems\noblivious to your presence and hums softly as she passes her hand through\nthe waters. \n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 20641,
+    "description": "A stream flows to the south. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20641,
+  "name": "By a Stream",
+  "description": "You stand by a wide stream that flows swiftly to the north. Drawn by the\nsudden sound of musical laughter, you look over the tops of some lilac\nbushes and spy a group of nymphs frolicking in the stream. It seems like a\nvision captured from some nature god's idyllic dream. You hear the distant\nroar of a waterfall to your south. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20640,
+    "description": "A pool forms to the north. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20642,
+    "description": "A waterfall glade lies to the south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20643,
+    "description": "A faerie hill lies to the west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20642,
+  "name": "The Waterfall Glade",
+  "description": "A majestic waterfall pours from high above the mountains to the south.\nGreat torrents of water crash down on the rocks in a wide pool, and even\nwhere you stand in a shaded glade, the wind blows sprays of water into your\nface. A profusion of flowering shrubs grow at the edge of the pool. In a\nlarge shaded retreat made by the overhanging branches of silver oak trees\nstands a likeness of Altariel, the Lady of the Woods. At the base of the\nwaterfall, a rock pool with crystal clear water has formed. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20641,
+    "description": "A stream flows to the north. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20643,
+  "name": "In the Emerald Forest",
+  "description": "The path here runs around a low grassy mound. Looking closer, you see the\nsmallest of windows built into the mound. It appears this is a faerie hill,\nfrom which the faerie Rades ride out in celebration through the wood paths\nof the Emerald Forest. The angry face of a faerie suddenly stares out at you\nfrom the window and interrupts your scrutiny with a string of curses. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20639,
+    "description": "You see a great tree there. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20641,
+    "description": "A stream flows to the east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20661,
+    "description": "A Woodland Trail. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20644,
+    "description": "You see a three-way junction to the west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20644,
+  "name": "In the Emerald Forest",
+  "description": "You are at a three-way junction in the middle of the woods. Wild trumpet\ncreepers run along the footpaths here. It would seem some mischievous pixie\nhas drawn the vines across the path with the hope of tripping woodland\ntravellers such as you. You watch your step. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 20643,
+    "description": "A faerie hill lies to the east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20662,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20645,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20645,
+  "name": "The Emerald Forest",
+  "description": "All the lingering beauty of these green woods conspire to charm you into\nstaying here forever. Woodlarks are singing high in the boughs of trees\nwhile shafts of sunlight turn the forest floor into a carpet of gold and\ngreen. The woodland trails running through this area of the forest seem\nwell-kept, yet untravelled. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20637,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20644,
+    "description": "You see a three-way junction to the east. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20646,
+    "description": "You see a STUMP! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20646,
+  "name": "The Only Stump in the Forest",
+  "description": "In this small lonely clearing is an ancient stump. Many years ago, a\nforester callously hewed down a tree here. In retribution, Altariel, whose\nsanctuary the Emerald Forest is, transformed him into a poplar tree. The\npoplar tree stands here beside the stump, its branches cut by the rangers of\nthe forest whenever they are in need of wood. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20647,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20645,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20647,
+  "name": "The Emerald Forest",
+  "description": "All the lingering beauty of these green woods conspire to charm you into\nstaying here forever. Woodlarks are singing high in the boughs of trees\nwhile shafts of sunlight turn the forest floor into a carpet of gold and\ngreen. The woodland trails running through this area of the forest seem\nwell-kept, yet untravelled. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20631,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20637,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20646,
+    "description": "You see a STUMP! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20648,
+    "description": "A Forest Road\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20648,
+  "name": "The Forest Road",
+  "description": "You are at the head of a long north-south road in the forest. The\nGreenbrier bushes that grow beside the path have shed their heart-shaped\nleaves on the road. All is quiet here. To the north, dark Elder trees loom\nout ominously. The road continues south. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20630,
+    "description": "Dark Woods! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20647,
+    "description": "More Emerald Forest! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20655,
+    "description": "A Forest Road. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20649,
+  "name": "The Dead Moors",
+  "description": "Everything is black here. These bleak moorlands are where the witches\nplant the bodies of their victims, where the rotted corpses will rise by\nmoonlight as souless pumpkin men. The fetid marsh pools have been the graves\nof countless creatures, and the choking stench of death rises from them. \n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 20650,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20693,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20650,
+  "name": "The Dead Moors",
+  "description": "Everything is black here. These bleak moorlands are where the witches\nplant the bodies of their victims, where the rotted corpses will rise by\nmoonlight as soulless pumpkin men. The fetid marsh pools have been the\ngraves of countless creatures, and the choking stench of death rises from\nthem. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20649,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20653,
+    "description": "You see a hill in the marsh. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20651,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20651,
+  "name": "The Dead Moors",
+  "description": "Everything is black here. These bleak moorlands are where the witches\nplant the bodies of their victims, where the rotted corpses will rise by\nmoonlight as soulless pumpkin men. The fetid marsh pools have been the\ngraves of countless creatures, and the choking stench of death rises from\nthem. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20693,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20650,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20652,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20691,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20652,
+  "name": "The Dead Moors",
+  "description": "Everything is black here. These bleak moorlands are where the witches\nplant the bodies of their victims, where the rotted corpses will rise by\nmoonlight as soulless pumpkin men. The fetid marsh pools have been the\ngraves of countless creatures, and the choking stench of death rises from\nthem. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20651,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20653,
+    "description": "You see a hill in the marsh. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20653,
+  "name": "A Hill in the Marsh",
+  "description": "You have come upon a low hill in the marsh. As you ascend it, you notice\nthat the fog that covers the rest of the fens rolls away. The weeds are dry\nat the edge of the mound and the grass that grows here is is lush and green.\nA lone oak tree stands on the mound, like a beacon of goodness that repels\nthe evil of the witches. \n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 20650,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20652,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20654,
+  "name": "The Forest Road",
+  "description": "You are walking a long a north-south road in the forest. The Greenbrier\nbushes that grow beside the path have shed many heart-shaped leaves on the\nroad. Two blue-breasted swallows swoop low in front of you, trilling out a\nmorning song. The road continues north and south. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20655,
+    "description": "A Forest Road. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20656,
+    "description": "A trail lies to the south. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20655,
+  "name": "The Forest Road",
+  "description": "You are walking a long a north-south road in the forest. The Greenbrier\nbushes that grow beside the path have shed many heart-shaped leaves on the\nroad. Two blue-breasted swallows swoop low in front of you, trilling out a\nmorning song. The road continues north and south. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20648,
+    "description": "A Forest Road. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20654,
+    "description": "A Forest Road. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20656,
+  "name": "A Trail",
+  "description": "Pausing a moment from your travels through the Emerald forest, you hear\nthe gurgling sound of moving water coming from the east, while to the south\nthe forest continues on with oak, pine and rosewood. Peering intently toward\nthe source of the sound, you notice a faint outline of a bridge resting in\nthe shade of the long leafy branches of the tall, flanking trees. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 20654,
+    "description": "A Forest Road. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20657,
+    "description": "You see a shady bridge. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20670,
+    "description": "A woodland trail lies to the south. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20657,
+  "name": "A Shady Bridge",
+  "description": "You stand on the western end of a wooden bridge in the Emerald Forest.\nIt's origin is a mystery, but the fine detail and craftsmanship it bears\nwould rival even the most cunning of woodsmiths. The branches of the tall\ntrees that grow on the banks of the stream cover the bridge in a soft cool\nembrace while a breeze flows in from the north. Huge salmon and rainbow\ntrout weave their way amongst the rocks in the stream below. To the west the\nforest stretches on, while the sounds of laughter and play drift in softly\nfrom the south. \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 20658,
+    "description": "A shady bridge lies eastwards. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20656,
+    "description": "You see a trail. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20658,
+  "name": "The Shady bridge",
+  "description": "You stand on the eastern end of a finely crafted wooden bridge. It's\nedges have small engraved runes carved into them, and the wood is probably a\nform of pine or oak from the Emerald Forest itself. Lacking the dull\nweathered tone and creaking of most wooden bridges, it spans across a fairly\nwide river flowing in a north-south direction. The height of the surrounding\ntrees provide a pleasant shade from the noon-day sun. \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 20659,
+    "description": "A woodland trail continues eastwards. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20657,
+    "description": "You see a shady bridge. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20659,
+  "name": "A Woodland Trail",
+  "description": "You are following a small woodland trail in the Emerald Forest. The hear\nthe sound of moving water to the west, and squinting a bit intently you see\na blurred outline of a small wooden bridge in the distance. Who built that\nbridge? And why? Only a few seasoned rangers have ever come this deep into\nthe enchanted wood, and none ever mentioned the existence of construction of\na bridge. As far as you know, the forest has resisted gently but firmly all\nattempts at colonisation or lumbering, which makes it quite a curiousity. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20662,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20660,
+    "description": "A dense path lies to the east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20667,
+    "description": "You see a ragged trail. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20658,
+    "description": "A shady bridge lies to the west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20660,
+  "name": "A Dense Path",
+  "description": "You are walking deep in the Emerald Forest. The protective canopy of the\ntall rosewood trees offer a welcomed protection against the sun's rays as\nwell as providing a home for thousands of living things, some of whom chirp,\nsing or buzz their existence for all to know, while others remain silent, at\nleast to your ears while the aroma of fresh woodland flowers fill the air. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20661,
+    "description": "A woodland trail. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20666,
+    "description": "A clearing opens to the south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20659,
+    "description": "You see a woodland trail there. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20661,
+  "name": "A Woodland Trail",
+  "description": "You are following a small woodland trail in the Emerald Forest. Off in\nthe distance to the east, you hear the sound of a roaring waterfall. The\ntrail continues to the north and south. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20643,
+    "description": "A faerie hill lies to the north. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20660,
+    "description": "A dense path is to the south. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20662,
+  "name": "In the Emerald Forest",
+  "description": "You are walking deep in the Emerald Forest. The tall oak trees all around\nyou offer welcome shade and provide homes for innumerable woodland\ncreatures. You spot a brown squirrel darting away from the bole of a tree in\nan industrious search for more nuts and berries. The paths lead north, south\nand west. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20644,
+    "description": "A three-way junction lies to the north. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20659,
+    "description": "A woodland trail is to the south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20663,
+    "description": "The Emerald Forest! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20663,
+  "name": "The Emerald Forest Choir",
+  "description": "Pushing aside a tangle of falling vines, you find yourself on a trail\ndeep in an unexplored area of the Emerald Forest. Passage to the north and\nsouth are blocked by clustered thickets of sagebrush and rosemary. The\ncheerful croaking of a tree-frog catches your eat, accompanied by the\nsoprano trill of a swallow and an acapella team of bush insects. The trail\nallows travel to the east and west. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 20662,
+    "description": "More Emerald Forest! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20664,
+    "description": "A woody copse is to the west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20664,
+  "name": "A Woody Copse",
+  "description": "You've stumbled into a small woody copse. The trees here have grown close\nand their curtains of vines obscure the view in any direction. The fresh\nscent of wild thicket flowers hang in the air, the source of which cannot be\nfound. A small green carpet lies in the middle of a clearing, leading you to\nbelieve you've happened across someone's quiet time area. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 20663,
+    "description": "More Emerald Forest! \n",
+    "key": 0
+   },
+   "up": {
+    "to": 20665,
+    "keyword": "secret",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 20665,
+  "name": "The Tree House",
+  "description": "This is a small platform with four walls and a leaf roof rather than a\nproper tree house. Nevertheless, it is very cosy and could accomodate two\nquite comfortably. A pot of jasmine tea is simmering over a fire and a few\nplush cushions are scattered on a rug in one corner. On a shelf on the west\nwall are the complete works of Shakespeare, while another book lies\nhalf-read on the floor. \n",
+  "sector_type": 0,
+  "exits": {
+   "down": {
+    "to": 20664,
+    "keyword": "secret",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 20666,
+  "name": "A Small Clearing",
+  "description": "You stand in a small clearing deep in the Emerald Forest. The ground\nshows no evidence of trees being cut down or any other indication that the\nclearing is carved from axe or hand, yet the borders seem too neat to be the\nresult of Mother Nature's whim. In some areas the shrubs and bushes appear\nto have gone out of their way (if that is possible) to align themselves, and\nthe soft wood grass while not having the blunt heads of a kept garden seem\nto be growing neatly in line all by themselves. Strong magic is at work\nhere. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20660,
+    "description": "A dense path is northwards. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20667,
+    "description": "A ragged trail lies westwards. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20667,
+  "name": "The Ragged Trail",
+  "description": "You stand on a ragged forest trail with passage leading in all four\ndirections. The pathways to the north, south and east lead deeper into the\nwoods, while a winding trail west seems to end in a small clearing. From\nwhere you stand you can see small movement and curious sound which you can't\nquite make out. The tree branches sway softly while you decide your next\ncourse. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20659,
+    "description": "A woodland trail lies northwards. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20666,
+    "description": "A small clearing opens eastwards. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20684,
+    "description": "You see the south-easterly end of the forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20668,
+    "description": "You see a bunch of pixies and brownies in a game. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20668,
+  "name": "The Honey Bun",
+  "description": "Two lines of pixies and brownies stand facing one another yelling and\nhooting in excitement. They seem to be deep in a game of 'Pixie, Brownie and\nHoney Bun'. A small bag filled with pipeweed seed is placed squarely in the\nmiddle of the line, while both teams are numbered off. A number is called,\nand the respective brownie or pixie has to run forward, grab the bag and\nreturn to the line without being touched. Looks like great fun. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 20667,
+    "description": "A ragged trail lies to the east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20683,
+    "description": "The south-east end of the Bonanza is there. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20669,
+    "description": "You see a fairly large clearing to the west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20669,
+  "name": "A fairly large clearing",
+  "description": "There is an incredible sight before you! Dozens and dozens of green clad\npixies and oak brown dressed brownies are milling around in a fairly large\nclearing, which stretches on to the east and south. Little temporary stalls\nhave been set up, selling a wide variety of enchanting desserts, cream puffs\nand wonderful potions. The grand Pixie-Brownie Bonanza Festival seems up in\nforce, and there are no signs of it ending in the near future... \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 20668,
+    "description": "You see a bunch of pixies and brownies in a game. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20681,
+    "description": "The south-west end of the pixie bonanza is there. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20670,
+    "description": "You see a three way woodland ahead. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20670,
+  "name": "The three way woodland",
+  "description": "You stand at the middling spot of a three way woodland trail deep in the\nEmerald Forest. There are clear passages to the north, west and east, while\nthe path to the south abruptly ends at the foot of a sheer cliff face, with\na wall so smooth that it would be impossible to climb. A variety of bird\nsong and animal sound fill the air. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20656,
+    "description": "You see a trail ahead. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20669,
+    "description": "You see a fairly large clearing to the east. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20671,
+    "description": "A forest trail lies to the west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20671,
+  "name": "A Forest Trail",
+  "description": "The somewhat ragged west-ward forest trail makes a sharp right and\nsouthernly turn here, making further travel to the west difficult if not\nimpossible, would be safer to backtrack and find another path instead of\nhacking through the notoriously resilient trees of the Emerald Forest. A\ntall tree with huge leafy branches branches stands here tempting you to take\na break and rest in it's shade. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20653,
+    "description": "A tall tree with huge leafy branches blocks your way. \n",
+    "keyword": "tree",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 20670,
+    "description": "You see a three way woodland to the east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20673,
+    "description": "A lovely trail lies south. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20672,
+  "name": "A Dwindling Forest Path",
+  "description": "The forest path begins to dwindle here. It's obvious you've entered a\npart of the forest seldom visited by anyone. You notice the richness of the\nflora here, with a wider and thicker range of herbs growing in wild abandon\nacross the ground or in small cul-de-sacs formed at the roots of the oak\ntrees. You hear a rustle in the bushes, but staring intently without trying\nto look too obvious, you notice nothing. \n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 20673,
+    "description": "A Lovely trail lies there. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20674,
+    "description": "You see a small tombstone to the south. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20673,
+  "name": "A Lovely Trail",
+  "description": "You are following a faint north-south trail in the Emerald Forest.\nSwallows and Bluebirds fill the air with song and laughter, and you spy a\nsmall red-breast Robin sitting motionless on a branch on one of the oak\ntrees. The serenity of this forest is amazing, you feel at peace and safe,\nas though you just stepped into a fairy tale where the knights kill all the\ntrolls, and nobody stays hungry. It's hard not to day dream, walking here. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20671,
+    "description": "A Forest trail lies to the north. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20675,
+    "description": "You see a wood-path. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20672,
+    "description": "A forest path lies to the west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20674,
+  "name": "The Tombstone",
+  "description": "There is something rather peculiar about this part of the Emerald Forest.\nA small tombstone sits in the middle of a small clearing. Carved from a\nwhite substance, it's shiny surface reflects what little sunlight that\nmanages to escape from the umbrella covering of trees surrounding the grave.\nFreshly picked flowers lie at the foot of the tombstone, while strange\nsymbols are lovingly engraved on it. The strange thing is there are no paths\nleading from or to the area, which would puzzle even the most observant elf\nor ranger. Who would pick flowers for a lone grave and leave no evidence of\npassing? \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20672,
+    "description": "A forest path lies northwards. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20675,
+    "description": "You see a wood-path. \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "tomb tombstone",
+    "description": "Etched on the well-dusted tombstone are the following words... In loving\nmemory of my beloved Bella.. DD. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20675,
+  "name": "The Wood-Path",
+  "description": "The Wood-path you're following gets more pronounced and used here, a\ntestimony that the Emerald Forest isn't populated (or at least explored and\ntravelled) only by it's original furry or buzzing citizens. Multi-coloured\nflowers dance gaily in the wind while clinging to the feet of the tall oak\nand pine trees flanking the forest road. Flying squirrels leap from branch\nto branch, probably searching for a delicious cashew or two. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20673,
+    "description": "A lovely hail lies north. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20676,
+    "description": "You see a clearing. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20674,
+    "description": "You see a tombstone. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20676,
+  "name": "Woodkeeper's Clearing",
+  "description": "The path ends in a medium sized clearing. A small wooden sign states\nquite dogmatically \"WoodKeeper's Clearing. Forest haters not welcomed. Orcs,\nBugbears and Goblins keep out!\" . A number of elves and humans dressed in a\nmixture of green and brown stand around here engaging in friendly\nconversation. The actual Keeper's Meet hasn't started yet, apparently there\nare rangers from distant woodlands still trying to make it for the meeting.\nA pile of scrolls sit on a small table, probably pamphlets to be distributed\nto the arriving participants of the meeting. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20675,
+    "description": "A wood-path lies ahead. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20677,
+    "description": "Some green vines lies to the east. \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "map scroll scrolls pamphlets",
+    "description": "*-* O oooo The Map of Emerald Forest ( ) as pawed by \\ | Smokey, Ranger\nBear extrordinaire ( ) N /--- =-\\ | --/==========\\ \\ /^\\ \\--- < > /------\\\\\nmiden'ir | \\ CLOVER / _/ \\ -|- /-----\\ \\\\ / | \\ | / \\ \\- /--| / \\\\ / The \\ /\n/ \\ / / / / \\\\ -/ Witch --------|-----------|---\\ \\\\ // - | \\ /=====> \\ -\nWoods | | \\--------< MY | \\\\\\\\\\\\\\\\ | | | \\ HOME| /\\\\-|-\\\\--|\\ | \\====> | | \\\n| | The DEAD // | E M E R A L D | /// | | MOORS / | F O R E S T \\ /- ---\n-\\\\---/ | /---\\\\ | // The \\\\\\ \\-----/ \\ \\ Bonanza \\ \\\\--===\\\\\\\\\\\\\\ \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20677,
+  "name": "The Green Vines",
+  "description": "Thick green vines form an impossible barrier to the south. There is no\nreason to doubt that these vines possess the same ability to block even the\nmost determined machete-armed lumber-dwarf then all the others. What does\nseem a bit strange, however, are faint footsteps leading up to the vines and\nabruptly stopping. Could they merely be tracks from an age past, now lost to\nthe world and found only in time and memory? \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20678,
+    "description": "You see a grove in the forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20679,
+    "description": "The border of the forest lies east. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20676,
+    "description": "You see a clearing. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20678,
+  "name": "The Silent Grove",
+  "description": "You've managed to wander into a small silent grove in the forest. For\nsome strange reason most of the forest noises seem to have disappeared,\nthough you can feel the rustle of the leaves beneath your feet as you walk.\nThe silence isn't really eerie, however, but more of a contemplative\nquietness. Small stones are arranged in an odd fashion on the ground, much\nthe way seating chairs would be arranged should the speaker be in the middle\nof a circle. It's almost as though a little tribe of beavers just had a\nriver-dam guild meeting and have left for lunch. \n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 20677,
+    "description": "You see thick green vines in the yonder. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20679,
+  "name": "The Southern border",
+  "description": "You are skirting the southern border of the Emerald Forest. A sheer\nmountain face blocks any further exploring to the south and east, while the\nforest streches on to the north and to the west. A fallen log lies here,\nsofting morning due and rain spray clinging to it's sparkling bark. No\nrotting scent seems to come from it as most logs would emit. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20680,
+    "description": "You see nothing special there. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20677,
+    "description": "You see thick green vines in the yonder. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20680,
+  "name": "The Wood Area",
+  "description": "The trail leading south from here starts sloping downward into a richer\nwood area. The undisturbed nature of the flora suggests that this is a\nrarely travelled part of the forest even by it's own standards. A small\nmouse-deer runs across the trail, followed by a lazy looking lynx. To the\nnorth you can just make out a clearing through the trees, and there seems to\nbe movement. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20681,
+    "description": "You see nothing special there. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20682,
+    "description": "A clearing is to the east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20679,
+    "description": "You see the southern border of the forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20681,
+  "name": "The Bonanza",
+  "description": "Standing here at the south-west end of the Brownie-Pixie Bonanza\nFestival, your senses are quickly overloaded with sight, sound and smell.\nBrownies clad in soft brown cloth with little feathered hats mingle happily\nwith their slightly smaller and greener cousins, the forest pixies. An\nalmost musical chitter-chatter fills the air, while the aroma of freshly\nbaked treats drift in from the north. There seems to be a forest dweller's\ncompetition, what with the many games the pixies and brownies seem to be\nplaying. A tug of war is currently in progress, with the heaving Brownies\nhaving a slight lead over the grunting Pixies. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20669,
+    "description": "You see a fairly large clearing. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20683,
+    "description": "The south-east end of the Bonanza is there. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20680,
+    "description": "You see nothing special there. \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "Buy - Buy an Item. Order your flowers fast! \n"
+   }
+  ]
+ },
+ {
+  "vnum": 20682,
+  "name": "In a Myrtle Shade",
+  "description": "You are in a clearing ringed by mulberry bushes. You hear racuous shouts\nof festivity coming from the north where the Brownie-Pixie Bonanza is in\nfull swing. In the centre of the clearing is an old Myrtle tree, under the\nshade of which some revellers have taken to rest. A lone thrush sighs from a\nbranch of the tree. To the west a trail slopes gently down. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20683,
+    "description": "The south-east end of the Bonanza is there. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20680,
+    "description": "A wood area. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20683,
+  "name": "The Bonanza",
+  "description": "You are standing at the south-east end of the Brownie-Pixie Bonanza\nFestival. A major element of the celebration involves the grand feasting of\nthe Great Pie of Friendship. A great huge pumpkin pie the size of farmer's\ncart stands proudly on a stone table with a white tablecloth amidst a\nbodyguard regiment of apples, peaches, raspberries and cookies. The dozens\nof eager eaters seem a bit impatient, apparently this year's Bonanza\nChairman (or Grand Pooh-ba) hasn't opened the ceremony yet. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20668,
+    "description": "You see a bunch of pixies and brownies in a game of Honey Bun. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20684,
+    "description": "You see the South-easterly end of the forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20682,
+    "description": "A clearing is to the south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20681,
+    "description": "The south-west end of the Bonanza is there. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20684,
+  "name": "South-easterly end of the forest",
+  "description": "You stand at the southern most end of the Emerald Forest. The path\ncontinues on north, while to the west appears to be a large clearing with\nsounds of laughter and conversation drifting in with the breeze. There is a\nsheer drop to the south, while moutains stretch on as far as your eyes can\nsee. The terrain belows seems mostly rock and stone and has spare\nvegetation. You can just make out a small path heading roughly to the east\nthrough a cluster of bushes and trees. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20667,
+    "description": "You see a ragged trail. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20685,
+    "description": "You see a garden. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20683,
+    "description": "A Bonanza!. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20685,
+  "name": "Within a garden",
+  "description": "You've managed to stumble into an oriental home. A small wooden hut sits\nto the south of a garden lovingly nurtured with blooming yellow, white and\nred flower blossoms. Two stone lions sit on wooden pillars guarding entrance\nto the garden, while two jade dragons guard the door to the hut proper. A\nsmall bucket pulled well stands next to a pen of chickens and ducks who\ncluck and quack away merrily. Carrots, cabbages and rice are grown in a\nmedium sized plot of land to the north. There is a small rock pool to the\neast. \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 20686,
+    "description": "You see a rocky pool. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20687,
+    "description": "You see somebody's house. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20684,
+    "description": "You see the southern end of the forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20686,
+  "name": "A peaceful rock pool",
+  "description": "You've entered a very peaceful part of the mystic's home. A crystal clear\npool sits here with large smooth pebbles neatly arranged all around it's\ncircumference. Peering into the pool, the unmoving mirror like surface of\nthe water reflect your image. There is no way of knowing exactly how deep\nthe pool is, but it must be very deep since you can't see the bottom. There\nis a small wooden bench here beckoning you to sit and rest for a while, and\nponder things you've put aside, and think on matters you've forgotten. \n",
+  "sector_type": 2,
+  "exits": {
+   "west": {
+    "to": 20685,
+    "description": "You see a garden. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20687,
+  "name": "Yun Fei Yang's humble abode",
+  "description": "You stand in the living room of a small wooden hut. A small partioned\nkitchen is to the south of here. The spartan furniture, tidiness and simple\nbasic furniture hint at the occupier's character. There is a beautiful\npainting of a young oriental women dressed in long flowing silk on one of\nthe walls. Parchments with foreign exotic wordings in flowing black ink\nscript sit on a desk. A small book catches your eye, it's title being \"Zhuge\nLiang's Chinese-Theran Dictionary\". Some of the scrolls here are written in\na language you can understand. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 20685,
+    "description": "You see a garden. \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "book dictionary",
+    "description": "As you flip open the dictionary, it falls open to a well-read page...\nTian -> Heavenly sky Can -> Mystical web Shen -> Special Gong -> Force Ni ->\nYou Wo -> Me Gan -> Dare Dou -> Fight Kan -> See Si -> Die Gou -> Dog Yan Se\n-> Colour Qi Dao -> Pray Jiu Ming -> Help! Pang Pai -> Cabal Jing Cha ->\nJustice Ruan Dang -> Entropy Tan Dang -> Shadow Shen Shi -> Master Zhan Shi\n-> Battle Yong Shi -> Knight Shen Xian -> Immortal Fa Lao Sao -> Whining -*-\n"
+   }
+  ]
+ },
+ {
+  "vnum": 20688,
+  "name": "The Ruined Monastery",
+  "description": "Tangled vines of ivy hang down from what remains of the arch-entranced of\nthis small monastery. It is ruined beyond repair and seems to have been\nabandoned many years ago. There is a quiet and melancholic silence in the\nair. You notice footprints in the dust that lead west into a leaf-strewn\ncourtyard and continue into a small chapel. You notice for the first time\nthat that area of the monastery seems to have been spared the dereliction\nthat the rest of the monastery has fallen into. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 20615,
+    "description": "The old dirt track continues south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20689,
+    "description": "You see a huge chapel. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20689,
+  "name": "The Chapel of Saint Sebastian",
+  "description": "You stand within the only standing structure of the once proud Monastery.\nEvidently the chapel is looked after for the floors are swept, pews wiped\nand the stained-glass windows in good working order. A modest pulpit made of\nmahogany with a carved pine cross attached to it faces a few rows of wooden\nbenches. Probably cared for by questing paladins or clerics on a pilgrimage,\nyou wonder if any of the faithful might be nearby. To the west wall you see\na hole large enough for you to squeeze through. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 20688,
+    "description": "You see a huge monastary there. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20690,
+    "description": "You see a knight in the distance. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20690,
+  "name": "Outside the Wall of the Monastery",
+  "description": "You stand in a small clearing outside the west wall of a small chapel\nwithin a monastery. Birdsong fills the air while butterflies yellow and red\nflutter about happily. A tall large oak brings shade further west, but all\nmovement to the north and south is prevented by a combination of trees and\nthe old stone walls of the monastery. There is a serenity and a sense of\nlife and peace, hinting that it is often used by others as a place of\nworship or contemplation. \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 20689,
+    "description": "You see a chapel in the distance. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20691,
+  "name": "The Dead Moors",
+  "description": "Everything is black here. These bleak moorlands are where the witches\nplant the bodies of their victims, where the rotted corpses will rise by\nmoonlight as soulless pumpkin men. The fetid marsh pools have been the\ngraves of countless creatures, and the choking stench of death rises from\nthem. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20692,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20651,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20692,
+  "name": "The Dead Moors",
+  "description": "Everything is black here. The fogs rolls into the edge of the woods to\nthe north, while in every other direction the desolate marshes darken your\nspirits. Small creatures are feeding on each other at your feet, while\nothers are clawing their way to the surface of the mud. A sudden wind blows\nthe fog away, and you see a small lake through the tall reeds to the west. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20694,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20693,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20691,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20693,
+  "name": "The Dead Moors",
+  "description": "Everything is black here. The fog rolls into the edge of the woods to the\nnorth, while in every other direction the desolate marshes darken your\nspirits. Small creatures are feeding on each other at your feet, while\nothers are clawing their way to the surface of the mud. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20628,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20649,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20651,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   },
+   "west": {
+    "to": 20692,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20694,
+  "name": "The Witch Wood",
+  "description": "You are in the eerie domain of the Weird Sisters. Ghost lights flicker\npalely about your feet and cast a shadowed eye on a variety of rotting\nplants and animals that cover the forest floor. The twisted thorn trees\ngroan at your approach, and you are aware of a slow hissing that seems to\ntaunt you from the cover of darkness. To the south a fog rolls out onto a\ndead marsh. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 20626,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "east": {
+    "to": 20628,
+    "description": "More eerie woods! \n",
+    "key": 0
+   },
+   "south": {
+    "to": 20692,
+    "description": "More Dead Moors! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20695,
+  "name": "A Broken Jetty",
+  "description": "You are at the head of a broken jetty, feeling the rotted timbers give\nway beneath your feet. The end of the jetty, which has long since collapsed,\nstands over a dark still lake. You look over the deep black waters and see\nlights on the shore of an island hidden in the mists. \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 20622,
+    "description": "More eerie woods! \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20696,
+  "name": "A Woodkeeper's Cabin",
+  "description": "You walk into the first cabin you see. It is simply but comfortably\nfurnished. There are four beds in the cabin, where the woodkeepers of the\nForest may rest after their patrols. There is a small chest by the foot of\nthe bed. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 20634,
+    "description": "The Wood-Keepers' Outpost is to the north. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20697,
+  "name": "Inside the mountain",
+  "description": "You walk into a large enclosure with gracious bison carvings and imported\nSwiss furniture. Cracked Egyptian pots with large flowering ferns sit on\nrainbow coloured sheepskin rugs. On the east wall, there is a charcoal\nsketched portrait of a party of raiding ragers standing over a field of\nmultilated bodies of mages and clerics. Someone with bad taste obviously\nlives here. \n",
+  "sector_type": 5,
+  "exits": {
+   "west": {
+    "to": 20606,
+    "description": "You see a huge boulder there. \n",
+    "keyword": "boulder",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 20698,
+  "name": "Inside a Cottage",
+  "description": "You are inside a neat and spotlessly clean cottage. The sanded wood plank\nfloors and timbered walls gleam in the soft light of several small oil\nlamps, polished and waxed. Small ornaments of various shapes and sizes hang\non the walls and bright tapestries drape the rough wooden furniture and\ncurtained glass windows. Odd pieces of silver and crystal are sitting upon a\nlong trestled table in the middle of the room. Flowers from the forest, all\ncut and arranged blossom from various vases and clay pots. The whole cottage\nlooks bright and cheerful even with nightfall. Obviously, someone with good\ntastes lives here! \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 20699,
+    "description": "A Bedroom. \n",
+    "keyword": "rose-wood door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 20699,
+  "name": "Iuppiter's Bedroom",
+  "description": "You walk into a much smaller room filled with sculptures instead of small\nornaments: over a hundred of them, lining the walls in holographic niches as\nwell as scattered around the floor on ornate pedestals. The variety, as you\nhave come to expect, is astonishing, ranging from human-style chunks of\nsimple stone and wood to others that were more like tethered living\ncreatures than works of art. Each is illuminated by a flaming blood candle,\ngiving a sharp contrast to the darkness around. You can barely make out a\nhuge bed that lies in the northeast corner of this gloomy room. Several\nother portals seem to lead out of this room. You wonder where they may lead\nto... \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 1211,
+    "description": "A door blocks the Arena of Judgement. \n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 1200,
+    "description": "A door blocks the chat-room. \n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 3054,
+    "description": "You see a portal leading to Midgaard! \n",
+    "keyword": "portal",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 20698,
+    "description": "You see a lovely living room. \n",
+    "keyword": "rose-wood door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ }
+]

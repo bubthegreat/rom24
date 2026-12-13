@@ -49,11 +49,13 @@ def text(ch):
 
 
 def test_the_world_is_kbks(booted_world):
-    assert sorted(area.file_name for area in instance.area_templates.values()) == [
-        "limbo.are", "midgaard.are", "obsidian.are", "school.are", "skills.are",
-    ]
-    assert len(instance.room_templates) == 248
-    assert len(instance.npc_templates) == 165 and len(instance.item_templates) == 347
+    # All of KBK's areas (its area.lst but helps and socials), as convert_areas.py --check counts them.
+    assert len(instance.area_templates) == 87
+    assert {"limbo.are", "midgaard.are", "obsidian.are", "school.are", "skills.are"} <= {
+        area.file_name for area in instance.area_templates.values()
+    }
+    assert len(instance.room_templates) == 7823
+    assert len(instance.npc_templates) == 1893 and len(instance.item_templates) == 3110
     assert loading.report.failed == {}
     prince = instance.npc_templates[28011]
     assert prince.packs["kbk"].damage_percent == 20  # its part came with it

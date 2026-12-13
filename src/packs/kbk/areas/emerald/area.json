@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Emerald Forest",
+ "credits": "{15 51} FeaR    Emerald Forest",
+ "file_name": "emerald.are",
+ "index": 43,
+ "min_vnum": 20600,
+ "max_vnum": 20699
+}

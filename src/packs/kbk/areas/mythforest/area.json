@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Forest of Myth Drannor",
+ "credits": "{20 40} Ceran   Forest of Drannor",
+ "file_name": "mythforest.are",
+ "index": 32,
+ "min_vnum": 22500,
+ "max_vnum": 22599
+}

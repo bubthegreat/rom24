@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": true
+  }
+ },
+ "name": "Dunes of Aarid'dorr",
+ "credits": "{DEATH} Zornath The Dunes of Aarid'dorr",
+ "file_name": "aarid1.are",
+ "index": 79,
+ "min_vnum": 2400,
+ "max_vnum": 2599
+}

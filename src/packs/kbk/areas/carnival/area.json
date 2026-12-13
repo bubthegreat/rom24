@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Strange Carnival",
+ "credits": "{25 51} Ceran   Strange Carnival",
+ "file_name": "carnival.are",
+ "index": 30,
+ "min_vnum": 24400,
+ "max_vnum": 24499
+}

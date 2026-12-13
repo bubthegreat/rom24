@@ -1,0 +1,1016 @@
+[
+ {
+  "vnum": 900,
+  "name": "Entrance to the Snow Caves",
+  "description": "You are standing at the entrance to a massive tunnel. Snow and ice seem\nto split and make a passage way. Giant footprints lay in the snow, leading\nnorthward into the caves. Whomever they belong to they are very large. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 901,
+    "key": 0
+   },
+   "south": {
+    "to": 16100,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 901,
+  "name": "Within the Snow Caves",
+  "description": "You are wandering through the endless snow and ice. Your only light is\nthe magical glow off the ice. It seems as if the snow is enchanted by the\nlight. You see the same familiar footprints in the snow. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 904,
+    "key": 0
+   },
+   "south": {
+    "to": 900,
+    "key": 0
+   },
+   "west": {
+    "to": 902,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 902,
+  "name": "Within the Snow Caves",
+  "description": "You are wandering through the endless snow and ice. Your only light is\nthe magical glow off the ice. It seems as if the snow is enchanted by the\nlight. You see the same familiar footprints in the snow. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 903,
+    "key": 0
+   },
+   "east": {
+    "to": 901,
+    "key": 0
+   },
+   "south": {
+    "to": 908,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 903,
+  "name": "Within the Snow Caves",
+  "description": "You are wandering through the endless snow and ice. Your only light is\nthe magical glow off the ice. It seems as if the snow is enchanted by the\nlight. You see the same familiar footprints in the snow. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 902,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 904,
+  "name": "Within the Snow Caves",
+  "description": "You are wandering through the endless snow and ice. Your only light is\nthe magical glow off the ice. It seems as if the snow is enchanted by the\nlight. You see the same familiar footprints in the snow. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 905,
+    "key": 0
+   },
+   "west": {
+    "to": 901,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 905,
+  "name": "Within the Snow Caves",
+  "description": "You are wandering through the endless snow and ice. Your only light is\nthe magical glow off the ice. It seems as if the snow is enchanted by the\nlight. You see the same familiar footprints in the snow. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 906,
+    "key": 0
+   },
+   "south": {
+    "to": 904,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 906,
+  "name": "Within the Snow Caves",
+  "description": "You are wandering through the endless snow and ice. Your only light is\nthe magical glow off the ice. It seems as if the snow is enchanted by the\nlight. You see the same familiar footprints in the snow. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 907,
+    "key": 0
+   },
+   "south": {
+    "to": 905,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 907,
+  "name": "An Empty Cave",
+  "description": "You have stumbled upon an empty part of the caves. All that surrounds you\nis ice and snow. The cold blue-ice seems to impair your sight, but you think\nyou see an evil being glowing in the corner. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 906,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 908,
+  "name": "Ankle-High in Snow",
+  "description": "You come across an opening in the caves. Seems like the roof of ice has\ncollapsed, and allowed the snow from outside to build up. You find it hard\nto move, as the snow raises up almost consuming your legs. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 902,
+    "key": 0
+   },
+   "south": {
+    "to": 909,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 909,
+  "name": "Ankle-High in Snow",
+  "description": "You come across an opening in the caves. Seems like the roof of ice has\ncollapsed, and allowed the snow from outside to build up. You find it hard\nto move, as the snow raises up almost consuming your legs. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 908,
+    "key": 0
+   },
+   "south": {
+    "to": 910,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 910,
+  "name": "Ankle-High in Snow",
+  "description": "You come across an opening in the caves. Seems like the roof of ice has\ncollapsed, and allowed the snow from outside to build up. You find it hard\nto move, as the snow raises up almost consuming your legs. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 909,
+    "key": 0
+   },
+   "west": {
+    "to": 911,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 911,
+  "name": "Ankle-High in Snow",
+  "description": "You come across an opening in the caves. Seems like the roof of ice has\ncollapsed, and allowed the snow from outside to build up. You find it hard\nto move, as the snow raises up almost consuming your legs. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 910,
+    "key": 0
+   },
+   "down": {
+    "to": 912,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 912,
+  "name": "Deep Under the Caves",
+  "description": "You have fallen through the floor of ice. Sharp shards of ice rain down\non your head. You can barely make out the northward glow of civilization.\nThe same familiar footprints can be found in the snow. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 913,
+    "key": 0
+   },
+   "up": {
+    "to": 911,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 913,
+  "name": "A Village Under the Snow",
+  "description": "You have found a village under the snow. Plumes of smoke rise out of the\nsmall buildings of ice. You can make out sharp looking figures wandering\naround in the snow. There are paths of packed down snow leading all around\nthe village. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 945,
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 926,
+    "key": 0
+   },
+   "south": {
+    "to": 912,
+    "key": 0
+   },
+   "west": {
+    "to": 914,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 914,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 944,
+    "key": 0
+   },
+   "east": {
+    "to": 913,
+    "key": 0
+   },
+   "south": {
+    "to": 943,
+    "key": 0
+   },
+   "west": {
+    "to": 915,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 915,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 916,
+    "key": 0
+   },
+   "east": {
+    "to": 914,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 916,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 917,
+    "key": 0
+   },
+   "east": {
+    "to": 942,
+    "key": 0
+   },
+   "south": {
+    "to": 915,
+    "key": 0
+   },
+   "west": {
+    "to": 941,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 917,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 918,
+    "key": 0
+   },
+   "east": {
+    "to": 940,
+    "key": 0
+   },
+   "south": {
+    "to": 916,
+    "key": 0
+   },
+   "west": {
+    "to": 939,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 918,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 919,
+    "key": 0
+   },
+   "south": {
+    "to": 917,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 919,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 937,
+    "key": 0
+   },
+   "east": {
+    "to": 920,
+    "key": 0
+   },
+   "south": {
+    "to": 938,
+    "key": 0
+   },
+   "west": {
+    "to": 918,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 920,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 935,
+    "key": 0
+   },
+   "east": {
+    "to": 921,
+    "key": 0
+   },
+   "south": {
+    "to": 936,
+    "key": 0
+   },
+   "west": {
+    "to": 919,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 921,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 934,
+    "key": 0
+   },
+   "east": {
+    "to": 922,
+    "key": 0
+   },
+   "south": {
+    "to": 933,
+    "key": 0
+   },
+   "west": {
+    "to": 920,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 922,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 923,
+    "key": 0
+   },
+   "west": {
+    "to": 921,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 923,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 922,
+    "key": 0
+   },
+   "east": {
+    "to": 932,
+    "key": 0
+   },
+   "south": {
+    "to": 924,
+    "key": 0
+   },
+   "west": {
+    "to": 931,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 924,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 923,
+    "key": 0
+   },
+   "east": {
+    "to": 928,
+    "key": 0
+   },
+   "south": {
+    "to": 925,
+    "key": 0
+   },
+   "west": {
+    "to": 929,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 925,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 924,
+    "key": 0
+   },
+   "west": {
+    "to": 926,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 926,
+  "name": "Walking in the Village",
+  "description": "You find yourself walking in a spectacular village. The air is so frigid\nit feels like tiny needles against your skin. Funny looking giants peer at\nyou with great intent. They are short for giants, although they're skin is\nbright white. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 927,
+    "key": 0
+   },
+   "east": {
+    "to": 925,
+    "key": 0
+   },
+   "south": {
+    "to": 930,
+    "key": 0
+   },
+   "west": {
+    "to": 913,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 927,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 926,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 928,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 924,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 929,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 924,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 930,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 926,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 931,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 923,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 932,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 923,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 933,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 921,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 934,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 921,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 935,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 920,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 936,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 920,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 937,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 919,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 938,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 919,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 939,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 917,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 940,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 917,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 941,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 916,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 942,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 916,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 943,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 914,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 944,
+  "name": "A Hut",
+  "description": "You have stumbled upon the living quarters of these giant creatures.\nBones of some unknown creature lay in the corner. A little meat still\nattached to it. A cot sits in the north-east corner, although it is composed\nof snow and ice, there is a cloth blanket at the foot of it. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 914,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 945,
+  "name": "A Snow Covered Path",
+  "description": "You seem to have found a secret path through the ice and snow. It is so\nfrigidly cold right now, your limps go numb. You must find your way to some\nheat fast, or you could end up a wall ornament to one of these giants. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 946,
+    "key": 0
+   },
+   "south": {
+    "to": 913,
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 946,
+  "name": "A Snow Covered Path",
+  "description": "You seem to have found a secret path through the ice and snow. It is so\nfrigidly cold right now, your limps go numb. You must find your way to some\nheat fast, or you could end up a wall ornament to one of these giants. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 945,
+    "key": 0
+   },
+   "west": {
+    "to": 947,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 947,
+  "name": "A Clear Path",
+  "description": "There is no snow or ice to be found. The path is entirely clear of ice or\nsnow. The frigid weather seems to end in one spot. It almost looks like a\nforce field was erected to keep the cold out, and the warmth of the world\nin. You see a small tunnel leading downwards, deep into a black nothingness.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 946,
+    "key": 0
+   },
+   "down": {
+    "to": 948,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 948,
+  "name": "A Pitch-Black Nothingness",
+  "description": "The air that surrounds you is warm and sweet smelling. You can't see much\ninfront of you, although you hear the scuffing of little hoofs on the\ngranite cave floor. There is a torch on the wall flickering, and throwing\nsome light into the tunnel. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 949,
+    "key": 0
+   },
+   "up": {
+    "to": 947,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 949,
+  "name": "A Pitch-Black Nothingness",
+  "description": "The air that surrounds you is warm and sweet smelling. You can't see much\ninfront of you, although you hear the scuffing of little hoofs on the\ngranite cave floor. There is a torch on the wall flickering, and throwing\nsome light into the tunnel. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 950,
+    "key": 0
+   },
+   "south": {
+    "to": 948,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 950,
+  "name": "A Pitch-Black Nothingness",
+  "description": "The air that surrounds you is warm and sweet smelling. You can't see much\ninfront of you, although you hear the scuffing of little hoofs on the\ngranite cave floor. There is a torch on the wall flickering, and throwing\nsome light into the tunnel. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 957,
+    "key": 0
+   },
+   "south": {
+    "to": 949,
+    "key": 0
+   },
+   "west": {
+    "to": 951,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 951,
+  "name": "A Pitch-Black Nothingness",
+  "description": "The air that surrounds you is warm and sweet smelling. You can't see much\ninfront of you, although you hear the scuffing of little hoofs on the\ngranite cave floor. There is a torch on the wall flickering, and throwing\nsome light into the tunnel. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 955,
+    "key": 0
+   },
+   "east": {
+    "to": 950,
+    "key": 0
+   },
+   "south": {
+    "to": 956,
+    "key": 0
+   },
+   "west": {
+    "to": 952,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 952,
+  "name": "A Pitch-Black Nothingness",
+  "description": "The air that surrounds you is warm and sweet smelling. You can't see much\ninfront of you, although you hear the scuffing of little hoofs on the\ngranite cave floor. There is a torch on the wall flickering, and throwing\nsome light into the tunnel. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 954,
+    "key": 0
+   },
+   "east": {
+    "to": 951,
+    "key": 0
+   },
+   "south": {
+    "to": 953,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 953,
+  "name": "A Dark Tomb",
+  "description": "You have stumbled into a dark dank cavern. The light of a camp fire in\nthe center of the cave flickers and throws a pale blue red light onto a dark\nbeing in the corner of the cave. Its eyes burning red as it lunges toward\nyou with a battle cry of rage. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 952,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 954,
+  "name": "A Dark Tomb",
+  "description": "You have stumbled into a dark dank cavern. The light of a camp fire in\nthe center of the cave flickers and throws a pale blue red light onto a dark\nbeing in the corner of the cave. Its eyes burning red as it lunges toward\nyou with a battle cry of rage. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 952,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 955,
+  "name": "A Dark Tomb",
+  "description": "You have stumbled into a dark dank cavern. The light of a camp fire in\nthe center of the cave flickers and throws a pale blue red light onto a dark\nbeing in the corner of the cave. Its eyes burning red as it lunges toward\nyou with a battle cry of rage. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 951,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 956,
+  "name": "A Dark Tomb",
+  "description": "You have stumbled into a dark dank cavern. The light of a camp fire in\nthe center of the cave flickers and throws a pale blue red light onto a dark\nbeing in the corner of the cave. Its eyes burning red as it lunges toward\nyou with a battle cry of rage. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 951,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 957,
+  "name": "A Pitch-Black Nothingess",
+  "description": "The air that surrounds you is warm and sweet smelling. You can't see much\ninfront of you, although you hear the scuffing of little hoofs on the\ngranite cave floor. There is a torch on the wall flickering, and throwing\nsome light into the tunnel. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 959,
+    "key": 0
+   },
+   "east": {
+    "to": 958,
+    "key": 0
+   },
+   "south": {
+    "to": 960,
+    "key": 0
+   },
+   "west": {
+    "to": 950,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 958,
+  "name": "A Pitch-Black Nothingness",
+  "description": "The air that surrounds you is warm and sweet smelling. You can't see much\ninfront of you, although you hear the scuffing of little hoofs on the\ngranite cave floor. There is a torch on the wall flickering, and throwing\nsome light into the tunnel. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 961,
+    "key": 0
+   },
+   "south": {
+    "to": 962,
+    "key": 0
+   },
+   "west": {
+    "to": 957,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 959,
+  "name": "A Dark Tomb",
+  "description": "You have stumbled into a dark dank cavern. The light of a camp fire in\nthe center of the cave flickers and throws a pale blue red light onto a dark\nbeing in the corner of the cave. Its eyes burning red as it lunges toward\nyou with a battle cry of rage. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 957,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 960,
+  "name": "A Dark Tomb",
+  "description": "You have stumbled into a dark dank cavern. The light of a camp fire in\nthe center of the cave flickers and throws a pale blue red light onto a dark\nbeing in the corner of the cave. Its eyes burning red as it lunges toward\nyou with a battle cry of rage. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 957,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 961,
+  "name": "A Dark Tomb",
+  "description": "You have stumbled into a dark dank cavern. The light of a camp fire in\nthe center of the cave flickers and throws a pale blue red light onto a dark\nbeing in the corner of the cave. Its eyes burning red as it lunges toward\nyou with a battle cry of rage. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 958,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 962,
+  "name": "A Dark Tomb",
+  "description": "You have stumbled into a dark dank cavern. The light of a camp fire in\nthe center of the cave flickers and throws a pale blue red light onto a dark\nbeing in the corner of the cave. Its eyes burning red as it lunges toward\nyou with a battle cry of rage. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 958,
+    "key": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "Builder",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Timekeeperstrap",
+ "credits": "",
+ "file_name": "timekeeperstrap.are",
+ "index": 88,
+ "min_vnum": 31000,
+ "max_vnum": 31599
+}

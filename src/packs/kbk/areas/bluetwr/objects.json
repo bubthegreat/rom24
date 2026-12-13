@@ -1,0 +1,224 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 200
+   }
+  },
+  "vnum": 23230,
+  "name": "parchment blue tinted seal",
+  "short_descr": "a blue tinted seal",
+  "description": "A piece of parchment scrawled with blue writing is here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "blue seal parchment",
+    "description": "The writing on the parchment relates how the elves of Myth Drannor were used\nas sacrifices to provide the pure blood needed to help raise and evil of total\ncorruption and unspeakable power that lay dormant beneath the city. Thie red\nbloodletting was to be accompanied by two other merging powers, that of the\npure magics, the blue energies, and the divine magics, green energies. Yet\nsomething went wrong and now forces of darkness are fighting for the last\nkeys to the power that lies hidden. Once the red, blue and green are finally\njoined the black tower will reveal it's secrets..\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "wear": "wear_prog_crystal_tiara",
+     "remove": "remove_prog_crystal_tiara"
+    }
+   }
+  },
+  "vnum": 23231,
+  "name": "blue crystal tiara",
+  "short_descr": "a blue crystal tiara",
+  "description": "An intricate tiara formed from blue crystal is on the ground.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "magic"],
+  "wear_flags": ["take", "head"],
+  "value": [26, 39, 32, 29, 10],
+  "level": 40,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 23232,
+  "name": "blue ice dagger",
+  "short_descr": "a blue-ice dagger",
+  "description": "A dagger carved from deep blue ice is on the floor.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["invis", "magic", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 10, 6, 30, 2],
+  "level": 45,
+  "weight": 3,
+  "cost": 20000
+ },
+ {
+  "vnum": 23233,
+  "name": "blue sapphire collar",
+  "short_descr": "a blue sapphire collar",
+  "description": "A perfectly formed collar of blue sapphire is here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [15, 22, 18, 16, 9],
+  "level": 35,
+  "weight": 8,
+  "cost": 9999,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 35
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 35
+   },
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 23235,
+  "name": "wand spellfire",
+  "short_descr": "(blue-green) a wand of spellfire",
+  "description": "A deadly looking wand covered in blue green flames is here.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "vis_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 5, 5, 19, 0],
+  "level": 48,
+  "weight": 10,
+  "cost": 14999
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 23236,
+  "name": "gold ring wizardry",
+  "short_descr": "a ring of wizardry",
+  "description": "A shiny golden ring is on the ground.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["invis", "magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [25, 19, 27, 16, 10],
+  "level": 40,
+  "weight": 5,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 40
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 23237,
+  "name": "blue key",
+  "short_descr": "a blue key",
+  "description": "A key of some strange blue material is here.",
+  "material": "steel",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "wear": "wear_prog_ring_wizardry",
+     "remove": "remove_prog_ring_wizardry"
+    }
+   }
+  },
+  "vnum": 23238,
+  "name": "gold ring wizardry",
+  "short_descr": "a ring of wizardry",
+  "description": "A shiny golden ring is on the ground.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["invis", "magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [32, 24, 35, 20, 10],
+  "level": 45,
+  "weight": 5,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 45
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ }
+]

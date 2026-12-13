@@ -1,0 +1,137 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 24200,
+  "name": "trollsword troll sword",
+  "short_descr": "a Troll-sword",
+  "description": "A large double-bladed troll sword is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 9, 3, 0],
+  "level": 33,
+  "weight": 17,
+  "cost": 6000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 33
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 33
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 24201,
+  "name": "troll skin robe",
+  "short_descr": "a robe of toughened troll-skin",
+  "description": "A piece of disgusting green troll skin lies on the ground.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "no_drop", "anti_good"],
+  "wear_flags": ["take", "about"],
+  "value": [15, 22, 12, 10, 0],
+  "level": 35,
+  "weight": 16,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 24202,
+  "name": "slayer sword troll-slayer",
+  "short_descr": "a sword named 'Troll-slayer'",
+  "description": "A large sword named 'Troll-slayer' is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 7, 31, 0],
+  "level": 40,
+  "weight": 17,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "slayer sword troll-slayer",
+    "description": "This sword seems to have been designed specifically for the slaying of trolls.\nLike someone wanted to have something special in case they needed to suddenly\ncontrol a large number of trolls or something.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 24203,
+  "name": "dagger naga-slayer",
+  "short_descr": "a dagger named 'naga-slayer'",
+  "description": "A wickedly sharp dagger is sticking into the ground here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 9, 1, 0],
+  "level": 42,
+  "weight": 6,
+  "cost": 9100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 42
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 42
+   }
+  ]
+ }
+]

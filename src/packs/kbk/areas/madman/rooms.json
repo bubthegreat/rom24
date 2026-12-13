@@ -1,0 +1,2968 @@
+[
+ {
+  "vnum": 11100,
+  "name": "A path through the Mountains of Dhoom",
+  "description": "At the base of the Mountains of Dhoom, you notice a newly made break\nin the rock forming a walkable path. The path leads into a small rock\nquarry. You see the path continuing to the north.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 11101
+   },
+   "south": {
+    "to": 16092
+   }
+  }
+ },
+ {
+  "vnum": 11101,
+  "name": "A path through the Mountains of Dhoom",
+  "description": "The path through the mountains is starting to form into a formal path\nnow. Boulders are becoming less frequent around the edges of the path\nand the rock faces are starting to develop a brownish red tint.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 11102
+   },
+   "south": {
+    "to": 11100
+   }
+  }
+ },
+ {
+  "vnum": 11102,
+  "name": "A path through the Mountains of Dhoom",
+  "description": "The path through the mountains is starting to form into a formal path\nnow. Boulders are becoming less frequent around the edges of the path\nand the rock faces are starting to develop a brownish red tint.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 11103
+   },
+   "south": {
+    "to": 11101
+   }
+  }
+ },
+ {
+  "vnum": 11103,
+  "name": "A path through the Mountains of Dhoom",
+  "description": "The path through the mountains is starting to form into a formal path\nnow. Boulders are becoming less frequent around the edges of the path\nand the rock faces are starting to develop a brownish red tint.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 11104
+   },
+   "west": {
+    "to": 11102
+   }
+  }
+ },
+ {
+  "vnum": 11104,
+  "name": "The screaming cave",
+  "description": "It seems someone or something has carved a large face into the side of\nthis mountain before you. A look of excitement and mischevious wonder\nstrikes the massive stone being as he opens his mouth to speak to you.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 11105
+   },
+   "south": {
+    "to": 11103
+   }
+  }
+ },
+ {
+  "vnum": 11105,
+  "name": "Inside the mouth",
+  "description": "After coming through the opening of the cave, you realize the giant mouth\nhas decided to shut. Looking back at the would be exit, you see no other way\nto go but deeper into the cave.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 11106
+   }
+  }
+ },
+ {
+  "vnum": 11106,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.  You notice a sign floating casually around the now forming\npurple clouds off to the right of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11107
+   },
+   "south": {
+    "to": 11105
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign clouds",
+    "description": "The sign floating before you is hard to read but you eventually make out the \nwords, \"You have entered the mind of a madman. Enjoy your stay.\""
+   }
+  ]
+ },
+ {
+  "vnum": 11107,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11108
+   },
+   "west": {
+    "to": 11106
+   }
+  }
+ },
+ {
+  "vnum": 11108,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11109
+   },
+   "west": {
+    "to": 11107
+   }
+  }
+ },
+ {
+  "vnum": 11109,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11110
+   },
+   "west": {
+    "to": 11108
+   }
+  }
+ },
+ {
+  "vnum": 11110,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11111
+   },
+   "south": {
+    "to": 11109
+   }
+  }
+ },
+ {
+  "vnum": 11111,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11112
+   },
+   "south": {
+    "to": 11110
+   }
+  }
+ },
+ {
+  "vnum": 11112,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11113
+   },
+   "west": {
+    "to": 11111
+   }
+  }
+ },
+ {
+  "vnum": 11113,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11114
+   },
+   "west": {
+    "to": 11112
+   }
+  }
+ },
+ {
+  "vnum": 11114,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11115
+   },
+   "west": {
+    "to": 11113
+   }
+  }
+ },
+ {
+  "vnum": 11115,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11116
+   },
+   "south": {
+    "to": 11114
+   }
+  }
+ },
+ {
+  "vnum": 11116,
+  "name": "Casual thoughts",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11117
+   },
+   "south": {
+    "to": 11115
+   }
+  }
+ },
+ {
+  "vnum": 11117,
+  "name": "A bridge in consciousness",
+  "description": "At this point in the path, everything seems to be extremely unstable. Wild\nvortexs of colors and random shapes gather around you making it hard for you\nto stand still. The ground under your feet seems to feel softer as waves\nbegin to slowly grow beneath you. You think to yourself that you should move\nout of this room.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11152
+   },
+   "east": {
+    "to": 11118
+   },
+   "south": {
+    "to": 11116
+   }
+  }
+ },
+ {
+  "vnum": 11118,
+  "name": "The beginning of the Id",
+  "description": "Walking into this section of the hallway, you notice lots of interesting\nthings. Besides the walls of solid gold and the presence of a yellow brick\nroad, random items have been scattered everywhere. Large bundles of fruit,\nbottles of alcoholic beverages, large italian pastries, computer monitors\nand musical CD's can be seen in everywhere.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11119
+   },
+   "west": {
+    "to": 11117
+   }
+  }
+ },
+ {
+  "vnum": 11119,
+  "name": "The Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays\nof fine wine come to greet you. Trees bearing gold coins and jewels seem to\nbe the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11120
+   },
+   "south": {
+    "to": 11136
+   },
+   "west": {
+    "to": 11118
+   }
+  }
+ },
+ {
+  "vnum": 11120,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays\nof fine wine come to greet you. Trees bearing gold coins and jewels seem to\nbe the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11121
+   },
+   "south": {
+    "to": 11119
+   }
+  }
+ },
+ {
+  "vnum": 11121,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays\nof fine wine come to greet you. Trees bearing gold coins and jewels seem to\nbe the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11122
+   },
+   "south": {
+    "to": 11120
+   }
+  }
+ },
+ {
+  "vnum": 11122,
+  "name": "Inside the Id",
+  "description": "This room is filled with the finest candies and chocolates. The floor \nbeneath your feet looks to be made of gingerbread and cinnamin sticks.\nKids tumble around being constantly walloped on the head with a large\nmallet which effortlessly flies through the air after them. The kids\nwould yell out in pain if a muzzle hadn't been securely fastened over\ntheir tiny little mouths.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11123
+   },
+   "south": {
+    "to": 11121
+   }
+  }
+ },
+ {
+  "vnum": 11123,
+  "name": "Inside the Id",
+  "description": "This room is filled with the finest candies and chocolates. The floor \nbeneath your feet looks to be made of gingerbread and cinnamin sticks.\nKids tumble around being constantly walloped on the head with a large\nmallet which effortlessly flies through the air after them. The kids\nwould yell out in pain if a muzzle hadn't been securely fastened over\ntheir tiny little mouths.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11137
+   },
+   "east": {
+    "to": 11124
+   },
+   "west": {
+    "to": 11122
+   }
+  }
+ },
+ {
+  "vnum": 11124,
+  "name": "Inside the Id",
+  "description": "This room is filled with the finest candies and chocolates. The floor \nbeneath your feet looks to be made of gingerbread and cinnamin sticks.\nKids tumble around being constantly walloped on the head with a large\nmallet which effortlessly flies through the air after them. The kids\nwould yell out in pain if a muzzle hadn't been securely fastened over\ntheir tiny little mouths.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11125
+   },
+   "west": {
+    "to": 11123
+   }
+  }
+ },
+ {
+  "vnum": 11125,
+  "name": "Inside the Id",
+  "description": "This room is filled with the finest candies and chocolates. The floor \nbeneath your feet looks to be made of gingerbread and cinnamin sticks.\nKids tumble around being constantly walloped on the head with a large\nmallet which effortlessly flies through the air after them. The kids\nwould yell out in pain if a muzzle hadn't been securely fastened over\ntheir tiny little mouths.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11126
+   },
+   "west": {
+    "to": 11124
+   }
+  }
+ },
+ {
+  "vnum": 11126,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays \nof fine wine come to greet you. Trees bearing gold coins and jewels seem\nto be the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11125
+   },
+   "south": {
+    "to": 11127
+   }
+  }
+ },
+ {
+  "vnum": 11127,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays \nof fine wine come to greet you. Trees bearing gold coins and jewels seem\nto be the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11126
+   },
+   "east": {
+    "to": 11141
+   },
+   "south": {
+    "to": 11128
+   }
+  }
+ },
+ {
+  "vnum": 11128,
+  "name": "Inside the Id",
+  "description": "You've walked into a large lab filled with all sorts of experimental plant\nlife and huge growing lamps. The tops of these pungent plants reach the top\nof the room leaving a crystalline residue trailing along the ceiling. Smoke\nslowly rises from the floor leaving you very light headed.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11127
+   },
+   "south": {
+    "to": 11129
+   }
+  }
+ },
+ {
+  "vnum": 11129,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays\nof fine wine come to greet you. Trees bearing gold coins and jewels seem to\nbe the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11128
+   },
+   "south": {
+    "to": 11130
+   }
+  }
+ },
+ {
+  "vnum": 11130,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays\nof fine wine come to greet you. Trees bearing gold coins and jewels seem to\nbe the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11129
+   },
+   "east": {
+    "to": 11144
+   },
+   "south": {
+    "to": 11131
+   }
+  }
+ },
+ {
+  "vnum": 11131,
+  "name": "Inside the Id",
+  "description": "This room is filled with the finest candies and chocolates. The floor \nbeneath your feet looks to be made of gingerbread and cinnamin sticks.\nKids tumble around being constantly walloped on the head with a large\nmallet which effortlessly flies through the air after them. The kids\nwould yell out in pain if a muzzle hadn't been securely fastened over\ntheir tiny little mouths.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11130
+   },
+   "west": {
+    "to": 11132
+   }
+  }
+ },
+ {
+  "vnum": 11132,
+  "name": "Inside the Id",
+  "description": "This room is filled with loud music coming from the walls and the ceilings.\nYoung women and men are dancing their hearts out and heavily drinking beer.\nA smokey cloud is left hanging above them while multi-colored lights pierce\nthrough them on to the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11131
+   },
+   "west": {
+    "to": 11133
+   }
+  }
+ },
+ {
+  "vnum": 11133,
+  "name": "Inside the Id",
+  "description": "This room is filled with loud music coming from the walls and the ceilings.\nYoung women and men are dancing their hearts out and heavily drinking beer.\nA smokey cloud is left hanging above them while multi-colored lights pierce\nthrough them on to the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11132
+   },
+   "south": {
+    "to": 11147
+   },
+   "west": {
+    "to": 11134
+   }
+  }
+ },
+ {
+  "vnum": 11134,
+  "name": "Inside the Id",
+  "description": "This room is filled with loud music coming from the walls and the ceilings.\nYoung women and men are dancing their hearts out and heavily drinking beer.\nA smokey cloud is left hanging above them while multi-colored lights pierce\nthrough them on to the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11135
+   },
+   "east": {
+    "to": 11133
+   }
+  }
+ },
+ {
+  "vnum": 11135,
+  "name": "Inside the Id",
+  "description": "This room is filled with the finest candies and chocolates. The floor \nbeneath your feet looks to be made of gingerbread and cinnamin sticks.\nKids tumble around being constantly walloped on the head with a large\nmallet which effortlessly flies through the air after them. The kids\nwould yell out in pain if a muzzle hadn't been securely fastened over\ntheir tiny little mouths.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11136
+   },
+   "south": {
+    "to": 11134
+   }
+  }
+ },
+ {
+  "vnum": 11136,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays\nof fine wine come to greet you. Trees bearing gold coins and jewels seem to\nbe the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11119
+   },
+   "south": {
+    "to": 11135
+   }
+  }
+ },
+ {
+  "vnum": 11137,
+  "name": "Inside the Id",
+  "description": "This room is filled with the finest candies and chocolates. The floor \nbeneath your feet looks to be made of gingerbread and cinnamin sticks.\nKids tumble around being constantly walloped on the head with a large\nmallet which effortlessly flies through the air after them. The kids\nwould yell out in pain if a muzzle hadn't been securely fastened over\ntheir tiny little mouths.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11138
+   },
+   "south": {
+    "to": 11123
+   }
+  }
+ },
+ {
+  "vnum": 11138,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays\nof fine wine come to greet you. Trees bearing gold coins and jewels seem to\nbe the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11139
+   },
+   "south": {
+    "to": 11137
+   }
+  }
+ },
+ {
+  "vnum": 11139,
+  "name": "Inside the Id",
+  "description": "This room is filled with loud music coming from the walls and the ceilings.\nYoung women and men are dancing their hearts out and heavily drinking beer.\nA smokey cloud is left hanging above them while multi-colored lights pierce\nthrough them on to the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11140
+   },
+   "south": {
+    "to": 11138
+   }
+  }
+ },
+ {
+  "vnum": 11140,
+  "name": "A cornerstone in the Id",
+  "description": "The corridor here seems to come to an end. A large waterfall of colorful\nliquors slowly pours upwards into a shallow pool on the ceiling. Stone\nfigures of gargoyles and small animals playfully romp in and out of the pool\ninviting you to join them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 11139
+   }
+  }
+ },
+ {
+  "vnum": 11141,
+  "name": "Inside the Id",
+  "description": "This room is filled with the finest candies and chocolates. The floor \nbeneath your feet looks to be made of gingerbread and cinnamin sticks.\nKids tumble around being constantly walloped on the head with a large\nmallet which effortlessly flies through the air after them. The kids\nwould yell out in pain if a muzzle hadn't been securely fastened over\ntheir tiny little mouths.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11142
+   },
+   "west": {
+    "to": 11127
+   }
+  }
+ },
+ {
+  "vnum": 11142,
+  "name": "Inside the Id",
+  "description": "This room is filled with loud music coming from the walls and the ceilings.\nYoung women and men are dancing their hearts out and heavily drinking beer.\nA smokey cloud is left hanging above them while multi-colored lights pierce\nthrough them on to the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11143
+   },
+   "west": {
+    "to": 11141
+   }
+  }
+ },
+ {
+  "vnum": 11143,
+  "name": "A cornerstone in the Id",
+  "description": "The corridor here seems to come to an end. A large waterfall of colorful\nliquors slowly pours upwards into a shallow pool on the ceiling. Stone\nfigures of gargoyles and small animals playfully romp in and out of the\npool inviting you to join them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11142
+   }
+  }
+ },
+ {
+  "vnum": 11144,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays\nof fine wine come to greet you. Trees bearing gold coins and jewels seem to\nbe the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11145
+   },
+   "west": {
+    "to": 11130
+   }
+  }
+ },
+ {
+  "vnum": 11145,
+  "name": "Inside the Id",
+  "description": "This room is filled with loud music coming from the walls and the ceilings.\nYoung women and men are dancing their hearts out and heavily drinking beer.\nA smokey cloud is left hanging above them while multi-colored lights pierce\nthrough them on to the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11146
+   },
+   "west": {
+    "to": 11144
+   }
+  }
+ },
+ {
+  "vnum": 11146,
+  "name": "A cornerstone in the Id",
+  "description": "The corridor here seems to come to an end. A large waterfall of colorful\nliquors slowly pours upwards into a shallow pool on the ceiling. Stone\nfigures of gargoyles and small animals playfully romp in and out of the\npool inviting you to join them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11145
+   }
+  }
+ },
+ {
+  "vnum": 11147,
+  "name": "Inside the Id",
+  "description": "This room is filled with loud music coming from the walls and the ceilings.\nYoung women and men are dancing their hearts out and heavily drinking beer.\nA smokey cloud is left hanging above them while multi-colored lights pierce\nthrough them on to the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11133
+   },
+   "south": {
+    "to": 11148
+   }
+  }
+ },
+ {
+  "vnum": 11148,
+  "name": "Inside the Id",
+  "description": "This room is filled with the finest candies and chocolates. The floor \nbeneath your feet looks to be made of gingerbread and cinnamin sticks.\nKids tumble around being constantly walloped on the head with a large\nmallet which effortlessly flies through the air after them. The kids\nwould yell out in pain if a muzzle hadn't been securely fastened over\ntheir tiny little mouths.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11147
+   },
+   "south": {
+    "to": 11149
+   }
+  }
+ },
+ {
+  "vnum": 11149,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays \nof fine wine come to greet you. Trees bearing gold coins and jewels seem\nto be the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11148
+   },
+   "east": {
+    "to": 11150
+   }
+  }
+ },
+ {
+  "vnum": 11150,
+  "name": "Inside the Id",
+  "description": "You are surrounded by all sorts of activities, pleasing and pleasurable to\nthe eye. Scantily clad women and midgets walking around with serving trays \nof fine wine come to greet you. Trees bearing gold coins and jewels seem\nto be the dominant plant life here.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11151
+   },
+   "west": {
+    "to": 11149
+   }
+  }
+ },
+ {
+  "vnum": 11151,
+  "name": "A cornerstone in the Id",
+  "description": "The corridor here seems to come to an end. A large waterfall of colorful\nliquors slowly pours upwards into a shallow pool on the ceiling. Stone\nfigures of gargoyles and small animals playfully romp in and out of the\npool inviting you to join them.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 11150
+   }
+  }
+ },
+ {
+  "vnum": 11152,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11153
+   },
+   "south": {
+    "to": 11117
+   }
+  }
+ },
+ {
+  "vnum": 11153,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11154
+   },
+   "south": {
+    "to": 11152
+   }
+  }
+ },
+ {
+  "vnum": 11154,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11153
+   },
+   "west": {
+    "to": 11155
+   }
+  }
+ },
+ {
+  "vnum": 11155,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11154
+   },
+   "west": {
+    "to": 11156
+   }
+  }
+ },
+ {
+  "vnum": 11156,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11155
+   },
+   "west": {
+    "to": 11157
+   }
+  }
+ },
+ {
+  "vnum": 11157,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11158
+   },
+   "east": {
+    "to": 11156
+   }
+  }
+ },
+ {
+  "vnum": 11158,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11159
+   },
+   "south": {
+    "to": 11157
+   }
+  }
+ },
+ {
+  "vnum": 11159,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11160
+   },
+   "south": {
+    "to": 11158
+   }
+  }
+ },
+ {
+  "vnum": 11160,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11161
+   },
+   "south": {
+    "to": 11159
+   }
+  }
+ },
+ {
+  "vnum": 11161,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11162
+   },
+   "south": {
+    "to": 11160
+   }
+  }
+ },
+ {
+  "vnum": 11162,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11161
+   },
+   "west": {
+    "to": 11163
+   }
+  }
+ },
+ {
+  "vnum": 11163,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11162
+   },
+   "west": {
+    "to": 11164
+   }
+  }
+ },
+ {
+  "vnum": 11164,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11165
+   },
+   "east": {
+    "to": 11163
+   }
+  }
+ },
+ {
+  "vnum": 11165,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11166
+   },
+   "south": {
+    "to": 11164
+   }
+  }
+ },
+ {
+  "vnum": 11166,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11167
+   },
+   "south": {
+    "to": 11165
+   }
+  }
+ },
+ {
+  "vnum": 11167,
+  "name": "A misty vortex",
+  "description": "At this point in the path, everything seems to be extremely unstable. Wild\nvortexs of colors and random shapes gather around you making it hard for you\nto stand still. The ground under your feet seems to feel softer as waves\nbegin to slowly grow beneath you. The misty essence flowing through the room\nseems to branch off in two directions: east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11168
+   },
+   "south": {
+    "to": 11166
+   },
+   "west": {
+    "to": 11187
+   }
+  }
+ },
+ {
+  "vnum": 11168,
+  "name": "Towards the back corner of the mind",
+  "description": "This room is more placent than the previous rooms visited in this strange\nplace. What this room has instead is a soft illumination emanating from the\nfloor and a light breeze carrying the soft misty chain deeper into the \ndepths\nof the cave.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11169
+   },
+   "west": {
+    "to": 11167
+   }
+  }
+ },
+ {
+  "vnum": 11169,
+  "name": "Towards the back corner of the mind",
+  "description": "This room is more placent than the previous rooms visited in this strange\nplace. What this room has instead is a soft illumination emanating from the\nfloor and a light breeze carrying the soft misty chain deeper into the \ndepths\nof the cave.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11170
+   },
+   "west": {
+    "to": 11168
+   }
+  }
+ },
+ {
+  "vnum": 11170,
+  "name": "Towards the back corner of the mind",
+  "description": "This room is more placent than the previous rooms visited in this strange\nplace. What this room has instead is a soft illumination emanating from the\nfloor and a light breeze carrying the soft misty chain deeper into the \ndepths\nof the cave.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11171
+   },
+   "south": {
+    "to": 11169
+   }
+  }
+ },
+ {
+  "vnum": 11171,
+  "name": "Towards the back corner of the mind",
+  "description": "This room is more placent than the previous rooms visited in this strange\nplace. What this room has instead is a soft illumination emanating from the\nfloor and a light breeze carrying the soft misty chain deeper into the \ndepths\nof the cave.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11172
+   },
+   "south": {
+    "to": 11170
+   }
+  }
+ },
+ {
+  "vnum": 11172,
+  "name": "Towards the back corner of the mind",
+  "description": "This room is more placent than the previous rooms visited in this strange\nplace. What this room has instead is a soft illumination emanating from the\nfloor and a light breeze carrying the soft misty chain deeper into the \ndepths\nof the cave.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11173
+   },
+   "west": {
+    "to": 11171
+   }
+  }
+ },
+ {
+  "vnum": 11173,
+  "name": "Back corner of the mind",
+  "description": "The room around you suddenly shifts into that of a dark room covered in\nblackened stone. A smell of mold and decay seems to set in as moisture from\nthe ceiling slowly drops down on top of you. Around you is the constant \nsound of skittering feet on the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11174
+   },
+   "south": {
+    "to": 11186
+   },
+   "west": {
+    "to": 11172
+   }
+  }
+ },
+ {
+  "vnum": 11174,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11175
+   },
+   "south": {
+    "to": 11173
+   }
+  }
+ },
+ {
+  "vnum": 11175,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11176
+   },
+   "south": {
+    "to": 11174
+   }
+  }
+ },
+ {
+  "vnum": 11176,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11177
+   },
+   "south": {
+    "to": 11175
+   }
+  }
+ },
+ {
+  "vnum": 11177,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11178
+   },
+   "west": {
+    "to": 11176
+   }
+  }
+ },
+ {
+  "vnum": 11178,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11179
+   },
+   "west": {
+    "to": 11177
+   }
+  }
+ },
+ {
+  "vnum": 11179,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11178
+   },
+   "south": {
+    "to": 11180
+   }
+  }
+ },
+ {
+  "vnum": 11180,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11179
+   },
+   "south": {
+    "to": 11181
+   }
+  }
+ },
+ {
+  "vnum": 11181,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11180
+   },
+   "south": {
+    "to": 11182
+   }
+  }
+ },
+ {
+  "vnum": 11182,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11181
+   },
+   "south": {
+    "to": 11183
+   }
+  }
+ },
+ {
+  "vnum": 11183,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11182
+   },
+   "west": {
+    "to": 11184
+   }
+  }
+ },
+ {
+  "vnum": 11184,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11183
+   },
+   "west": {
+    "to": 11185
+   }
+  }
+ },
+ {
+  "vnum": 11185,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11186
+   },
+   "east": {
+    "to": 11184
+   }
+  }
+ },
+ {
+  "vnum": 11186,
+  "name": "Back corner of the mind",
+  "description": "The dark room you have entered is covered in blackened stone. A smell of \nmold and decay seems to set in as moisture from the ceiling slowly drops\ndown on top of you. Around you is the constant sound of skittering feet\non the floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11173
+   },
+   "south": {
+    "to": 11185
+   }
+  }
+ },
+ {
+  "vnum": 11187,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11167
+   },
+   "west": {
+    "to": 11188
+   }
+  }
+ },
+ {
+  "vnum": 11188,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11187
+   },
+   "west": {
+    "to": 11189
+   }
+  }
+ },
+ {
+  "vnum": 11189,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11188
+   },
+   "west": {
+    "to": 11190
+   }
+  }
+ },
+ {
+  "vnum": 11190,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11189
+   },
+   "south": {
+    "to": 11191
+   }
+  }
+ },
+ {
+  "vnum": 11191,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11190
+   },
+   "south": {
+    "to": 11192
+   }
+  }
+ },
+ {
+  "vnum": 11192,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11191
+   },
+   "west": {
+    "to": 11193
+   }
+  }
+ },
+ {
+  "vnum": 11193,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11192
+   },
+   "west": {
+    "to": 11194
+   }
+  }
+ },
+ {
+  "vnum": 11194,
+  "name": "The train of thought",
+  "description": "All around you is a world which doesn't seem to have any normal bounds or\nstructure. The hallway around you changes constantly. The colors, the \ntexture, the lighting, and even the sounds twist and distort before your\nvery eyes. A long misty essence seems to travel down the path ahead of you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11193
+   },
+   "south": {
+    "to": 11195
+   }
+  }
+ },
+ {
+  "vnum": 11195,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls,\nthe floor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11194
+   },
+   "south": {
+    "to": 11196
+   }
+  }
+ },
+ {
+  "vnum": 11196,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors, the\ntexture, the lighting, and even the sounds twist and distort even more so\nthan before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11195
+   },
+   "west": {
+    "to": 11197
+   }
+  }
+ },
+ {
+  "vnum": 11197,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors, the\ntexture, the lighting, and even the sounds twist and distort even more so\nthan before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11196
+   },
+   "south": {
+    "to": 11198
+   }
+  }
+ },
+ {
+  "vnum": 11198,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11197
+   },
+   "south": {
+    "to": 11199
+   }
+  }
+ },
+ {
+  "vnum": 11199,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11198
+   },
+   "south": {
+    "to": 11200
+   }
+  }
+ },
+ {
+  "vnum": 11200,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11199
+   },
+   "south": {
+    "to": 11201
+   }
+  }
+ },
+ {
+  "vnum": 11201,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors, the\ntexture, the lighting, and even the sounds twist and distort even more so\nthan before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11200
+   },
+   "south": {
+    "to": 11202
+   }
+  }
+ },
+ {
+  "vnum": 11202,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11201
+   },
+   "south": {
+    "to": 11203
+   }
+  }
+ },
+ {
+  "vnum": 11203,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors, the\ntexture, the lighting, and even the sounds twist and distort even more so\nthan before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11202
+   },
+   "west": {
+    "to": 11204
+   }
+  }
+ },
+ {
+  "vnum": 11204,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11203
+   },
+   "west": {
+    "to": 11205
+   }
+  }
+ },
+ {
+  "vnum": 11205,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11206
+   },
+   "east": {
+    "to": 11204
+   }
+  }
+ },
+ {
+  "vnum": 11206,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11207
+   },
+   "south": {
+    "to": 11205
+   }
+  }
+ },
+ {
+  "vnum": 11207,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even\nmore so than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11208
+   },
+   "south": {
+    "to": 11206
+   }
+  }
+ },
+ {
+  "vnum": 11208,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11209
+   },
+   "south": {
+    "to": 11207
+   }
+  }
+ },
+ {
+  "vnum": 11209,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11210
+   },
+   "south": {
+    "to": 11208
+   }
+  }
+ },
+ {
+  "vnum": 11210,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11211
+   },
+   "south": {
+    "to": 11209
+   }
+  }
+ },
+ {
+  "vnum": 11211,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11212
+   },
+   "south": {
+    "to": 11210
+   }
+  }
+ },
+ {
+  "vnum": 11212,
+  "name": "Deeper in the psyche",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail continues down the corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11211
+   },
+   "west": {
+    "to": 11213
+   }
+  }
+ },
+ {
+  "vnum": 11213,
+  "name": "Entering the consciousness",
+  "description": "When you enter this room everything begins to come alive. The walls, the\nfloor, the strange plants and pictures all around begin to speak to you.\nYou can barely tell what direction you are travelling now. The colors,\nthe texture, the lighting, and even the sounds twist and distort even more\nso than before. The misty trail becomes very thick here almost covering\nup the entire corridor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11212
+   },
+   "west": {
+    "to": 11214
+   }
+  }
+ },
+ {
+  "vnum": 11214,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11215
+   },
+   "east": {
+    "to": 11213
+   },
+   "south": {
+    "to": 11226
+   }
+  }
+ },
+ {
+  "vnum": 11215,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11216
+   },
+   "south": {
+    "to": 11214
+   }
+  }
+ },
+ {
+  "vnum": 11216,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11217
+   },
+   "south": {
+    "to": 11215
+   },
+   "west": {
+    "to": 11224
+   }
+  }
+ },
+ {
+  "vnum": 11217,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11218
+   },
+   "south": {
+    "to": 11216
+   }
+  }
+ },
+ {
+  "vnum": 11218,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11219
+   },
+   "south": {
+    "to": 11217
+   },
+   "west": {
+    "to": 11222
+   }
+  }
+ },
+ {
+  "vnum": 11219,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11220
+   },
+   "south": {
+    "to": 11218
+   }
+  }
+ },
+ {
+  "vnum": 11220,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11219
+   },
+   "west": {
+    "to": 11221
+   }
+  }
+ },
+ {
+  "vnum": 11221,
+  "name": "A shadowy room",
+  "description": "You enter a room covered in a green metallic room with a being sitting\nagainst the western wall. Energy crackles all around as the being slowly\nrises to his feet and stares at your direction. Once he is standing you\nstart to hear a silent chorus chanting someone's name.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11220
+   }
+  }
+ },
+ {
+  "vnum": 11222,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11218
+   },
+   "west": {
+    "to": 11223
+   }
+  }
+ },
+ {
+  "vnum": 11223,
+  "name": "A shadowy room",
+  "description": "You enter a room covered in a green metallic room with a being sitting\nagainst the western wall. Energy crackles all around as the being slowly\nrises to his feet and stares at your direction. Once he is standing you\nstart to hear a silent chorus chanting someone's name.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11222
+   }
+  }
+ },
+ {
+  "vnum": 11224,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11216
+   },
+   "west": {
+    "to": 11225
+   }
+  }
+ },
+ {
+  "vnum": 11225,
+  "name": "A shadowy room",
+  "description": "You enter a room covered in a green metallic room with a being sitting\nagainst the western wall. Energy crackles all around as the being slowly\nrises to his feet and stares at your direction. Once he is standing you\nstart to hear a silent chorus chanting someone's name.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11224
+   }
+  }
+ },
+ {
+  "vnum": 11226,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11214
+   },
+   "south": {
+    "to": 11227
+   },
+   "west": {
+    "to": 11252
+   }
+  }
+ },
+ {
+  "vnum": 11227,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11226
+   },
+   "south": {
+    "to": 11228
+   }
+  }
+ },
+ {
+  "vnum": 11228,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11227
+   },
+   "south": {
+    "to": 11229
+   }
+  }
+ },
+ {
+  "vnum": 11229,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11228
+   },
+   "south": {
+    "to": 11230
+   }
+  }
+ },
+ {
+  "vnum": 11230,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11229
+   },
+   "south": {
+    "to": 11231
+   },
+   "west": {
+    "to": 11254
+   }
+  }
+ },
+ {
+  "vnum": 11231,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11230
+   },
+   "south": {
+    "to": 11232
+   }
+  }
+ },
+ {
+  "vnum": 11232,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11231
+   },
+   "south": {
+    "to": 11233
+   }
+  }
+ },
+ {
+  "vnum": 11233,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11232
+   },
+   "south": {
+    "to": 11234
+   }
+  }
+ },
+ {
+  "vnum": 11234,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11233
+   },
+   "south": {
+    "to": 11235
+   }
+  }
+ },
+ {
+  "vnum": 11235,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11234
+   },
+   "east": {
+    "to": 11259,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 11236
+   }
+  }
+ },
+ {
+  "vnum": 11236,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11235
+   },
+   "south": {
+    "to": 11237
+   }
+  }
+ },
+ {
+  "vnum": 11237,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11236
+   },
+   "east": {
+    "to": 11238
+   },
+   "west": {
+    "to": 11260,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11238,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11239
+   },
+   "west": {
+    "to": 11237
+   }
+  }
+ },
+ {
+  "vnum": 11239,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11240
+   },
+   "west": {
+    "to": 11238
+   }
+  }
+ },
+ {
+  "vnum": 11240,
+  "name": "Outer reaches of the mind",
+  "description": "Walking into this room is somewhat of a shock to you to find that all the\nmist around you has started to become somewhat flammable. The mist begins\nto explode like fireworks raining colorful sparkles of red and green all\naround. Through this display you can barely see a path forming before you're\neyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11239
+   },
+   "south": {
+    "to": 11241
+   }
+  }
+ },
+ {
+  "vnum": 11241,
+  "name": "Outer reaches of the mind",
+  "description": "Walking into this room is somewhat of a shock to you to find that all the\nmist around you has started to become somewhat flammable. The mist begins\nto explode like fireworks raining colorful sparkles of red and green all\naround. Through this display you can barely see a path forming before\nyou're eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11240
+   },
+   "south": {
+    "to": 11242
+   }
+  }
+ },
+ {
+  "vnum": 11242,
+  "name": "Outer reaches of the mind",
+  "description": "Walking into this room is somewhat of a shock to you to find that all the\nmist around you has started to become somewhat flammable. The mist begins\nto explode like fireworks raining colorful sparkles of red and green all\naround. Through this display you can barely see a path forming before\nyou're eyes. You notice a large wooden door within all the chaos on the\neast door.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11241
+   },
+   "east": {
+    "to": 11261,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 11243
+   }
+  }
+ },
+ {
+  "vnum": 11243,
+  "name": "Outer reaches of the mind",
+  "description": "Walking into this room is somewhat of a shock to you to find that all the\nmist around you has started to become somewhat flammable. The mist begins\nto explode like fireworks raining colorful sparkles of red and green all\naround. Through this display you can barely see a path forming before\nyou're eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11242
+   },
+   "south": {
+    "to": 11244
+   }
+  }
+ },
+ {
+  "vnum": 11244,
+  "name": "Outer reaches of the mind",
+  "description": "Walking into this room is somewhat of a shock to you to find that all the\nmist around you has started to become somewhat flammable. The mist begins\nto explode like fireworks raining colorful sparkles of red and green all\naround. Through this display you can barely see a path forming before\nyou're eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11243
+   },
+   "south": {
+    "to": 11245
+   }
+  }
+ },
+ {
+  "vnum": 11245,
+  "name": "Outer reaches of the mind",
+  "description": "Walking into this room is somewhat of a shock to you to find that all the\nmist around you has started to become somewhat flammable. The mist begins\nto explode like fireworks raining colorful sparkles of red and green all\naround. Through this display you can barely see a path forming before\nyou're eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11244
+   },
+   "west": {
+    "to": 11246
+   }
+  }
+ },
+ {
+  "vnum": 11246,
+  "name": "Outer reaches of the mind",
+  "description": "Walking into this room is somewhat of a shock to you to find that all the\nmist around you has started to become somewhat flammable. The mist begins\nto explode like fireworks raining colorful sparkles of red and green all\naround. Through this display you can barely see a path forming before\nyou're eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11245
+   },
+   "west": {
+    "to": 11247
+   }
+  }
+ },
+ {
+  "vnum": 11247,
+  "name": "Outer reaches of the mind",
+  "description": "Walking into this room is somewhat of a shock to you to find that all the\nmist around you has started to become somewhat flammable. The mist begins\nto explode like fireworks raining colorful sparkles of red and green all\naround. Through this display you can barely see a path forming before\nyou're eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11246
+   },
+   "south": {
+    "to": 11248
+   }
+  }
+ },
+ {
+  "vnum": 11248,
+  "name": "Outer reaches of the mind",
+  "description": "Walking into this room is somewhat of a shock to you to find that all the\nmist around you has started to become somewhat flammable. The mist begins\nto explode like fireworks raining colorful sparkles of red and green all\naround. Through this display you can barely see a path forming before\nyou're eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11247
+   },
+   "south": {
+    "to": 11249
+   }
+  }
+ },
+ {
+  "vnum": 11249,
+  "name": "Outer reaches of the mind",
+  "description": "Walking into this room is somewhat of a shock to you to find that all the\nmist around you has started to become somewhat flammable. The mist begins\nto explode like fireworks raining colorful sparkles of red and green all\naround. Through this display you can barely see a path forming before\nyou're eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11248
+   },
+   "east": {
+    "to": 11250
+   },
+   "west": {
+    "to": 11251
+   }
+  }
+ },
+ {
+  "vnum": 11250,
+  "name": "A shadowy room",
+  "description": "You enter a room covered in a green metallic room with a being sitting\nagainst the western wall. Energy crackles all around as the being slowly\nrises to his feet and stares at your direction. Once he is standing you\nstart to hear a silent chorus chanting someone's name.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 11249
+   }
+  }
+ },
+ {
+  "vnum": 11251,
+  "name": "A shadowy room",
+  "description": "You enter a room covered in a green metallic room with a being sitting\nagainst the western wall. Energy crackles all around as the being slowly\nrises to his feet and stares at your direction. Once he is standing you\nstart to hear a silent chorus chanting someone's name.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11249
+   }
+  }
+ },
+ {
+  "vnum": 11252,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11226
+   },
+   "west": {
+    "to": 11253
+   }
+  }
+ },
+ {
+  "vnum": 11253,
+  "name": "A shadowy room",
+  "description": "You enter a room covered in a green metallic room with a being sitting\nagainst the western wall. Energy crackles all around as the being slowly\nrises to his feet and stares at your direction. Once he is standing you\nstart to hear a silent chorus chanting someone's name.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11252
+   }
+  }
+ },
+ {
+  "vnum": 11254,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11230
+   },
+   "west": {
+    "to": 11255
+   }
+  }
+ },
+ {
+  "vnum": 11255,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11254
+   },
+   "south": {
+    "to": 11256
+   }
+  }
+ },
+ {
+  "vnum": 11256,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11255
+   },
+   "south": {
+    "to": 11257
+   }
+  }
+ },
+ {
+  "vnum": 11257,
+  "name": "A stream of consciousness",
+  "description": "The corridor once around you all of a sudden turns to mist. Looking around\nyou, you see nothing but more and more of the mist. You take your hand to\nthe wall and attempt to move the mist away. To your surprise behind the\nmist you see a star filled sky that goes on for miles and miles.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11256
+   },
+   "south": {
+    "to": 11258,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11258,
+  "name": "A shadowy room",
+  "description": "You enter a room covered in a green metallic room with a being sitting\nagainst the western wall. Energy crackles all around as the being slowly\nrises to his feet and stares at your direction. Once he is standing you\nstart to hear a silent chorus chanting someone's name.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11257
+   }
+  }
+ },
+ {
+  "vnum": 11259,
+  "name": "A shadowy room",
+  "description": "You enter a room covered in a green metallic room with a being sitting\nagainst the western wall. Energy crackles all around as the being slowly\nrises to his feet and stares at your direction. Once he is standing you\nstart to hear a silent chorus chanting someone's name.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 11235,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 11260,
+  "name": "A shadowy room",
+  "description": "You enter a room covered in a green metallic room with a being sitting\nagainst the western wall. Energy crackles all around as the being slowly\nrises to his feet and stares at your direction. Once he is standing you\nstart to hear a silent chorus chanting someone's name.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11237,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 11261,
+  "name": "Entering the subconscious",
+  "description": "After entering the door, everything becomes quiet. So quiet you think that\nthis place could not be a part of what you have seen thus far. It seems that\nyou are entering some sort of grove in the middle of the woods. Wild flowers\nand lush trees can be found all around with small animals playing oblivious\nto your presence.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11262
+   },
+   "west": {
+    "to": 11242,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 11262,
+  "name": "The subconscious",
+  "description": "It seems that you are entering some sort of grove in the middle of the \nwoods.  Wild flowers and lush trees can be found all around with small\nanimals playing oblivious to your presence.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11263
+   },
+   "west": {
+    "to": 11261
+   }
+  }
+ },
+ {
+  "vnum": 11263,
+  "name": "The subconscious",
+  "description": "It seems that you are entering some sort of grove in the middle of the \nwoods.  Wild flowers and lush trees can be found all around with small\nanimals playing oblivious to your presence.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11264
+   },
+   "south": {
+    "to": 11262
+   }
+  }
+ },
+ {
+  "vnum": 11264,
+  "name": "The subconscious",
+  "description": "It seems that you are entering some sort of grove in the middle of the \nwoods.  Wild flowers and lush trees can be found all around with small\nanimals playing oblivious to your presence.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11265
+   },
+   "south": {
+    "to": 11263
+   }
+  }
+ },
+ {
+  "vnum": 11265,
+  "name": "The subconscious",
+  "description": "It seems that you are entering some sort of grove in the middle of the \nwoods.  Wild flowers and lush trees can be found all around with small\nanimals playing oblivious to your presence.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11266
+   },
+   "south": {
+    "to": 11264
+   }
+  }
+ },
+ {
+  "vnum": 11266,
+  "name": "The subconscious",
+  "description": "It seems that you are entering some sort of grove in the middle of the \nwoods.  Wild flowers and lush trees can be found all around with small\nanimals playing oblivious to your presence.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11267
+   },
+   "west": {
+    "to": 11265
+   }
+  }
+ },
+ {
+  "vnum": 11267,
+  "name": "The subconscious",
+  "description": "It seems that you are entering some sort of grove in the middle of the \nwoods.  Wild flowers and lush trees can be found all around with small\nanimals playing oblivious to your presence.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11268
+   },
+   "west": {
+    "to": 11266
+   }
+  }
+ },
+ {
+  "vnum": 11268,
+  "name": "The subconscious",
+  "description": "It seems that you are entering some sort of grove in the middle of the \nwoods.  Wild flowers and lush trees can be found all around with small\nanimals playing oblivious to your presence.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11269
+   },
+   "south": {
+    "to": 11267
+   }
+  }
+ },
+ {
+  "vnum": 11269,
+  "name": "The subconscious",
+  "description": "It seems that you are entering some sort of grove in the middle of the \nwoods.  Wild flowers and lush trees can be found all around with small\nanimals playing oblivious to your presence.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11270
+   },
+   "south": {
+    "to": 11268
+   }
+  }
+ },
+ {
+  "vnum": 11270,
+  "name": "The grand entrance",
+  "description": "The grove which you were just in as led you to a large gate made of wooden\npoles and brass rings. A sign hangs over the top of the gate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11271
+   },
+   "south": {
+    "to": 11269
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign gate",
+    "description": "The sign reads, \"WELCOME TO AMUSEMENT PARK!\""
+   }
+  ]
+ },
+ {
+  "vnum": 11271,
+  "name": "Just inside the park",
+  "description": "You have entered what looked to be a normal park from the outside of the \ngate but is now much more than what was expected. The animals which were\nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11272
+   },
+   "east": {
+    "to": 11288
+   },
+   "south": {
+    "to": 11270
+   }
+  }
+ },
+ {
+  "vnum": 11272,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11273
+   },
+   "east": {
+    "to": 11287
+   },
+   "south": {
+    "to": 11271
+   }
+  }
+ },
+ {
+  "vnum": 11273,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11274
+   },
+   "east": {
+    "to": 11282
+   },
+   "south": {
+    "to": 11272
+   }
+  }
+ },
+ {
+  "vnum": 11274,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11275
+   },
+   "east": {
+    "to": 11281
+   },
+   "south": {
+    "to": 11273
+   }
+  }
+ },
+ {
+  "vnum": 11275,
+  "name": "A small carousel",
+  "description": "At this point of the park, a small carousel is here barely operational for\nuse. Small goblin-like creatures are using it for whatever reasons they come\nup with.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11276
+   },
+   "south": {
+    "to": 11274
+   }
+  }
+ },
+ {
+  "vnum": 11276,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11277
+   },
+   "south": {
+    "to": 11281
+   },
+   "west": {
+    "to": 11275
+   }
+  }
+ },
+ {
+  "vnum": 11277,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11278
+   },
+   "south": {
+    "to": 11280
+   },
+   "west": {
+    "to": 11276
+   }
+  }
+ },
+ {
+  "vnum": 11278,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11279
+   },
+   "west": {
+    "to": 11277
+   }
+  }
+ },
+ {
+  "vnum": 11279,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11278
+   },
+   "south": {
+    "to": 11284
+   },
+   "west": {
+    "to": 11280
+   }
+  }
+ },
+ {
+  "vnum": 11280,
+  "name": "A refuse pit",
+  "description": "Inside the park you come to find a blackened pit filled with old bones of\nanimals, people, and other inhuman creatures. A large dragon sits at the \nedge of this pit skillfully cleaning the carcass of its last victim.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11277
+   },
+   "east": {
+    "to": 11279
+   },
+   "south": {
+    "to": 11283
+   },
+   "west": {
+    "to": 11281
+   }
+  }
+ },
+ {
+  "vnum": 11281,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11276
+   },
+   "east": {
+    "to": 11280
+   },
+   "south": {
+    "to": 11282
+   },
+   "west": {
+    "to": 11274
+   }
+  }
+ },
+ {
+  "vnum": 11282,
+  "name": "An empty sandbox",
+  "description": "Coming to this point of the park you see a large box sitting in the middle \nof the grass. Little remains of the sand that was once in this box for\nchildren to play with and from the looks of the two kids still here they\nare looking to blame someone.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11281
+   },
+   "east": {
+    "to": 11283
+   },
+   "south": {
+    "to": 11287
+   },
+   "west": {
+    "to": 11273
+   }
+  }
+ },
+ {
+  "vnum": 11283,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11280
+   },
+   "east": {
+    "to": 11284
+   },
+   "south": {
+    "to": 11286
+   },
+   "west": {
+    "to": 11282
+   }
+  }
+ },
+ {
+  "vnum": 11284,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11279
+   },
+   "east": {
+    "to": 11291
+   },
+   "south": {
+    "to": 11285
+   },
+   "west": {
+    "to": 11283
+   }
+  }
+ },
+ {
+  "vnum": 11285,
+  "name": "A set of park benches",
+  "description": "This part of the park is somewhat unused from the rest. Grass is slightly\novergrown and weeds are starting to kill the wild flowers. Set in the middle\nof all this is a worn out pair of park benches which are currently occupied\nby a bitter old couple. Seems they are mad because no one will cut the \ngrass.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11284
+   },
+   "south": {
+    "to": 11290
+   },
+   "west": {
+    "to": 11286
+   }
+  }
+ },
+ {
+  "vnum": 11286,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11283
+   },
+   "east": {
+    "to": 11285
+   },
+   "south": {
+    "to": 11289
+   },
+   "west": {
+    "to": 11287
+   }
+  }
+ },
+ {
+  "vnum": 11287,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11282
+   },
+   "east": {
+    "to": 11286
+   },
+   "south": {
+    "to": 11288
+   },
+   "west": {
+    "to": 11272
+   }
+  }
+ },
+ {
+  "vnum": 11288,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11287
+   },
+   "east": {
+    "to": 11289
+   },
+   "west": {
+    "to": 11271
+   }
+  }
+ },
+ {
+  "vnum": 11289,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11286
+   },
+   "east": {
+    "to": 11290
+   },
+   "west": {
+    "to": 11288
+   }
+  }
+ },
+ {
+  "vnum": 11290,
+  "name": "The park of the absurd",
+  "description": "You are now in the midst of this hellish park. The animals which were \nromping about outside of the gates are now grinning evily at you, flesh\nslowly rotting off their bodies. Kids who were playing are now fighting,\nlooking to slay each other by any means possible. Clowns are overlooking\neverything with mischevious grins bearing razor sharp teeth.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11285
+   },
+   "west": {
+    "to": 11289
+   }
+  }
+ },
+ {
+  "vnum": 11291,
+  "name": "The throne of a madman",
+  "description": "After stepping into this grove, everything around you changes into nothing\nbut blackness. You cannot even see the clothes you wear. You say something\naloud and cannot even hear yourself speak. An overwhelming fear grips your\nheart as you realize you are in total emptiness. Suddenly a light from in\nfront of you begins to emanate a red glow bright enough for you to see a\nman sitting on a throne made of a large skeleton.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors"]
+ }
+]

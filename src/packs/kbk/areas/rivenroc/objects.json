@@ -1,0 +1,699 @@
+[
+ {
+  "vnum": 12300,
+  "name": "barb cactus",
+  "short_descr": "the barb of a sentinel cactus",
+  "description": "A wicked looking barb glints with baneful intent.",
+  "material": "plant",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 4, 8, 0],
+  "level": 10,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 12301,
+  "name": "triple spiked tail",
+  "short_descr": "the triple spiked tail of a turquiose dragon",
+  "description": "A dragon's tail, with a trio of spikes, forms a crude belt.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "waist"],
+  "value": [20, 26, 21, 17, 0],
+  "level": 36,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -3,
+    "level": 36
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 36
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 12302,
+  "name": "glossy wing",
+  "short_descr": "the glossy wing of a sable and silver dragon",
+  "description": "A glossy wing of sable and silver molds itself into a supple cape.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [32, 42, 34, 28, 0],
+  "level": 39,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 39
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 39
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 39
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 39
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 12303,
+  "name": "rear claws",
+  "short_descr": "the rear claws of an olive and gold dragon",
+  "description": "A deadly pair of olive and gold claws gleam malignantly.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 0
+   },
+   {
+    "location": 14,
+    "modifier": 60,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 12304,
+  "name": "front claws",
+  "short_descr": "the front claws of a ruby and emerald dragon",
+  "description": "A pair of emerald and ruby claws sparkle like cut gems.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [27, 34, 28, 23, 0],
+  "level": 38,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 38
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 38
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 38
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 12305,
+  "name": "dragon teeth necklace",
+  "short_descr": "a necklace of sapphire and coral dragon teeth",
+  "description": "A jumble of various sized teeth glitter in the dirt.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 12306,
+  "name": "dragonscale shield",
+  "short_descr": "a shield of amethyst and jade dragonscales",
+  "description": "A pile of amethyst and jade scales form a dazzling shield.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "shield"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 32,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 0
+   },
+   {
+    "location": 14,
+    "modifier": 10,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 12307,
+  "name": "ribcage dragonbone",
+  "short_descr": "the ribcage of an azure and copper dragon",
+  "description": "A large mound of bones glints dully in the dirt.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [32, 50, 40, 24, 0],
+  "level": 38,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 38
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 38
+   },
+   {
+    "location": 24,
+    "modifier": -7,
+    "level": 38
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 12308,
+  "name": "skull dragon",
+  "short_descr": "the skull of an onyx and aquamarine dragon",
+  "description": "A graceful looking skull is half buried in the ground.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [22, 35, 28, 16, 0],
+  "level": 37,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 37
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 37
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 37
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 37
+   },
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 37
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 12309,
+  "name": "scales suit armor dragonscales",
+  "short_descr": "the scales of a topaz and scarlet dragon",
+  "description": "A pile of topaz and scarlett scales glow radiantly.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [47, 60, 49, 40, 0],
+  "level": 40,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 12310,
+  "name": "dragonscale sleeves",
+  "short_descr": "a pair of obsidian and vermilion dragonscale sleeves",
+  "description": "A clump of obsidian and vermilian dragonscales shimmer brightly.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "arms"],
+  "value": [31, 39, 32, 26, 0],
+  "level": 38,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 38
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 38
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 38
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 12311,
+  "name": "dragonscale leggings",
+  "short_descr": "a pair of ivory and apricot dragonscale leggings",
+  "description": "A heap of ivory and apricot dragonscales clutters the ground.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "legs"],
+  "value": [25, 33, 27, 22, 0],
+  "level": 37,
+  "weight": 22,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 37
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 37
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 37
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 37
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 37
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 37
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 12312,
+  "name": "ring ivory dragonbone",
+  "short_descr": "an ivory ring of dragonbone",
+  "description": "A crudely carved ring of ivory catches your eye.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "finger"],
+  "value": [21, 27, 22, 18, 0],
+  "level": 40,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 90,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 12313,
+  "name": "bracelet dragon bone sapphire coral dragonbone",
+  "short_descr": "a bracelet carved from sapphire and coral dragonbone",
+  "description": "A rustic looking bracelet carved from the bone of a dragon grabs your attention.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "wrist"],
+  "value": [17, 27, 22, 13, 10],
+  "level": 38,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 38
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 38
+   },
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 38
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 12314,
+  "name": "eye dragon",
+  "short_descr": "an amethyst and jade dragon's eye",
+  "description": "A large eye glitters with amethyst and jade hues.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 18],
+  "level": 35,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": -25,
+    "level": 35
+   },
+   {
+    "location": 24,
+    "modifier": -10,
+    "level": 35
+   },
+   {
+    "location": 12,
+    "modifier": 60,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 12315,
+  "name": "tail mace olive gold",
+  "short_descr": "a mace fashioned from an olive and gold dragon tail",
+  "description": "A wicked looking mace fashioned from the tail of a dragon lays in the dirt.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 6, 8, 28, 0],
+  "level": 37,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 9,
+    "level": 37
+   },
+   {
+    "location": 18,
+    "modifier": 9,
+    "level": 37
+   },
+   {
+    "location": 12,
+    "modifier": 60,
+    "level": 37
+   },
+   {
+    "location": 13,
+    "modifier": 60,
+    "level": 37
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 12316,
+  "name": "sabre bone dragon dragonbone",
+  "short_descr": "a dragonbone sabre",
+  "description": "An exquisitely carved saber of dragon bone is stuck in the ground.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 8, 31, 0],
+  "level": 45,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 75,
+    "level": 45
+   },
+   {
+    "location": 20,
+    "modifier": -15,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 12317,
+  "name": "sable silver talon blade",
+  "short_descr": "the talon of a sable and silver dragon",
+  "description": "A blade carved from a dragons talon gleams from excessive polish.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["vis_death", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 6, 8, 20, 0],
+  "level": 35,
+  "weight": 5,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 35
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 35
+   }
+  ]
+ }
+]

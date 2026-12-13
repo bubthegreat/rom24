@@ -1,0 +1,283 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 900,
+  "name": "breastplate breast plate onyx",
+  "short_descr": "a breastplate of onyx",
+  "description": "A darkend plate of pure onyx lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil"],
+  "wear_flags": ["take", "body"],
+  "value": [45, 68, 57, 51, 0],
+  "level": 45,
+  "weight": 21,
+  "cost": 200,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 901,
+  "name": "forgotten lore",
+  "short_descr": "a scroll of forgotten lore",
+  "description": "An ancient scroll lies in the dust.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [55, "acid blast", "blindness", "haunting", "poison"],
+  "level": 50,
+  "weight": 3,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 902,
+  "name": "fiery axe",
+  "short_descr": "the fiery axe of D'Aryth",
+  "description": "A sharp fiery axe lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "evil", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 8, 29, 1],
+  "level": 50,
+  "weight": 23,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 903,
+  "name": "soul forgotten",
+  "short_descr": "a soul of a forgotten warrior",
+  "description": "A golden enity floats just above your head.",
+  "material": "energy",
+  "item_type": "light",
+  "extra_flags": ["glow", "hum", "invis"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 500, 0, 0],
+  "level": 51,
+  "weight": 5,
+  "cost": 200,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -30,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 200,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 200,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3,
+    "restrict": ["zealot"]
+   }
+  },
+  "vnum": 904,
+  "name": "dagger named eruptor of souls",
+  "short_descr": "a dagger named 'Eruptor of Souls'",
+  "description": "A long bladed daggers lies stuck in the floor.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "dark", "evil", "magic", "anti_good", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 8, 7, 6, 8],
+  "level": 52,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 905,
+  "name": "hammer of c'dyl",
+  "short_descr": "the Hammer of C'Dyl",
+  "description": "a heavy hammer lies on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "evil", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 9, 6, 9, 4],
+  "level": 53,
+  "weight": 24,
+  "cost": 200,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 53
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 53
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 53
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 906,
+  "name": "song of sorrow",
+  "short_descr": "the song of sorrow",
+  "description": "A stick of oak lies here.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [35, 2, 2, "resist weapon", 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 5000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 907,
+  "name": "armbands of the apocalypse",
+  "short_descr": "the armbands of the apocalypse",
+  "description": "Energy radiates from a pair of armbands lieing on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_good", "vis_death", "no_locate"],
+  "wear_flags": ["take", "arms"],
+  "value": [71, 47, 71, 44, 0],
+  "level": 54,
+  "weight": 27,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 54
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 54
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 908,
+  "name": "strong broadsword",
+  "short_descr": "a strong looking broadsword",
+  "description": "A large broadsword lies on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 5, 31, 0],
+  "level": 45,
+  "weight": 17,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Neraka",
+ "credits": "{30 35} Mishaka Neraka",
+ "file_name": "neraka.are",
+ "index": 57,
+ "min_vnum": 21600,
+ "max_vnum": 21999
+}

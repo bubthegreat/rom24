@@ -1,0 +1,305 @@
+[
+ {
+  "vnum": 4500,
+  "name": "key small golden",
+  "short_descr": "a small golden key",
+  "description": "A small golden key is on the ground.",
+  "material": "gold",
+  "item_type": "key",
+  "extra_flags": ["no_purge", "burn_proof", "fixed"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 4501,
+  "name": "altar",
+  "short_descr": "the altar",
+  "description": "An intricate and beautiful marble altar has been erected here.",
+  "material": "gold",
+  "item_type": "trash",
+  "extra_flags": ["no_purge", "burn_proof", "fixed"],
+  "wear_flags": ["no_sac"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 10,
+  "cost": 20
+ },
+ {
+  "packs": {
+   "kbk": {
+    "cabal": 2,
+    "limit": 1,
+    "progs": {
+     "give": "give_prog_cabal_item"
+    }
+   }
+  },
+  "vnum": 4502,
+  "name": "code honor",
+  "short_descr": "the Code of Honor",
+  "description": "The Code of Honor lies here.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["no_purge", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 10,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["arcana"],
+    "progs": {
+     "fight": "fight_prog_golden_weapon"
+    }
+   }
+  },
+  "vnum": 4503,
+  "name": "golden claymore sword scimitar blade rapier broadsword cutlass",
+  "short_descr": "a Golden Sword",
+  "description": "A shiny gold sword is resting on the ground.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "bless", "anti_evil", "anti_neutral", "rot_death", "no_locate", "sell_extract"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 7, 45, 0],
+  "level": 52,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 52,
+    "where": 0,
+    "bitvector": 4
+   }
+  ]
+ },
+ {
+  "vnum": 4504,
+  "name": "golden dagger",
+  "short_descr": "a golden dagger",
+  "description": "There is a shiny golden dagger on the ground.",
+  "material": "gold",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "bless", "anti_evil", "anti_neutral", "rot_death", "no_locate", "sell_extract"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 7, 11, 8],
+  "level": 20,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4505,
+  "name": "golden mace",
+  "short_descr": "a golden mace",
+  "description": "A shiny gold mace is on the ground.",
+  "material": "gold",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "bless", "anti_evil", "anti_neutral", "rot_death", "no_locate", "sell_extract"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 7, 7, 8, 0],
+  "level": 20,
+  "weight": 24,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["arcana"]
+   }
+  },
+  "vnum": 4506,
+  "name": "golden dragonplate plate armor battle",
+  "short_descr": "ornately crafted golden battle armor",
+  "description": "A shining set of dragonplate lies on the floor.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "bless", "anti_evil", "anti_neutral", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [95, 72, 102, 60, 2],
+  "level": 52,
+  "weight": 34,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 52,
+    "where": 0,
+    "bitvector": 8192
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 52
+   },
+   {
+    "location": 13,
+    "modifier": 60,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["arcana"]
+   }
+  },
+  "vnum": 4507,
+  "name": "shield rose white",
+  "short_descr": "a Shield of White Roses",
+  "description": "A beautiful shield of white rose lies here.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "shield"],
+  "value": [87, 87, 87, 175, 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 4508,
+  "name": "monument honor",
+  "short_descr": "a monument of honor",
+  "description": "A monument has been erected here to hold the Code of Honor.",
+  "material": "gold",
+  "item_type": "trash",
+  "extra_flags": ["no_purge", "no_locate"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "monument",
+    "description": "This golden monument has been erected here to honor the deeds of the\nKnights of Thera.  A small area has been pushed into the monument at its\ncenter to hold the Code of Honor.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 4509,
+  "name": "beds bed",
+  "short_descr": "a comfortable bed",
+  "description": "A multitude of comfortable beds line either side of the room here.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "no_locate"],
+  "wear_flags": ["no_sac"],
+  "value": [30, 10000, 1170, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4510,
+  "name": "rack",
+  "short_descr": "a wooden equipment rack",
+  "description": "A wooden rack stands here, waiting to hold equipment.",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate"],
+  "wear_flags": ["no_sac"],
+  "value": [20000, 0, 0, 10000, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 4511,
+  "name": "duel circle",
+  "short_descr": "a duel circle",
+  "description": "A circular outline on the ground forms a dueling circle here.",
+  "material": "unknown",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge"],
+  "wear_flags": ["no_sac"],
+  "value": [2, 4000, 4, 0, 0],
+  "level": 60,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "affects": [
+     [29, 2]
+    ],
+    "limit": 1,
+    "restrict": ["bard"],
+    "progs": {
+     "fight": "fight_prog_golden_weapon"
+    }
+   }
+  },
+  "vnum": 4512,
+  "name": "flamberge phoenix legendary sword brand",
+  "short_descr": "'Phoenix Brand' the Legendary Flamberge",
+  "description": "Pendragon's LEADER WEAPON is here.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "bless", "fixed", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 8, 52, 4128],
+  "level": 55,
+  "weight": 24,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 55
+   }
+  ]
+ }
+]

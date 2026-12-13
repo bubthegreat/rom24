@@ -1,0 +1,66 @@
+[
+ {
+  "vnum": 4521,
+  "name": "The Entrance",
+  "description": "You are in a large hallway.  The floor is compleately marble, and on\nseveral locations, there are beautiful carvings.  The walls and windows are\ndecorated with red curtains, swords, and ceramonial shields.  Bright armors\ndecorates all exits from the room.  \n",
+  "sector_type": 0,
+  "room_flags": ["law", "no_newbie", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 651,
+    "key": 0
+   },
+   "west": {
+    "to": 4522,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4522,
+  "name": "Inside the HQ",
+  "description": "This hall connects to two rooms at north and west.  There is a large\nstairway leading up.  There is a big map of thera drawn on the east wall. \nThere is also a big symbol on the floor, it looks like the symbol of\nJustice, but you can't see if briefly.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "law", "no_newbie", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 4524,
+    "key": 0
+   },
+   "east": {
+    "to": 4521,
+    "key": 0
+   },
+   "west": {
+    "to": 4523,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4523,
+  "name": "The Room of Laws",
+  "description": "This place is the room where all Justices' study the laws, and learn how\nto use them.  There is a big big plaque on the north wall, the code of\nJustice.  There is also another big notice, a red curtain with silvery\nletters, the laws.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "law", "no_newbie", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 4522,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4524,
+  "name": "The Chapel",
+  "description": "You are in the Chapel of Head Quarters.  This place is for those\ndefenders of laws, not to heal, and rest but also to pray to their gods, and\nlisten their cleric to learn the manners of praying.  The western and\neastern walls of chapel have shelves enlarging from up to down, and\nhunderets of candles emiting their soft light in to the room.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "law", "no_newbie", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 4522,
+    "key": 0
+   }
+  }
+ }
+]

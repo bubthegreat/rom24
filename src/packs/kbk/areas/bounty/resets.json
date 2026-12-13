@@ -1,0 +1,72 @@
+[
+ {
+  "command": "M",
+  "arg1": 8803,
+  "arg2": 1,
+  "arg3": 8800,
+  "arg4": 1
+ },
+ {
+  "command": "M",
+  "arg1": 8804,
+  "arg2": 1,
+  "arg3": 8802,
+  "arg4": 1
+ },
+ {
+  "command": "O",
+  "arg1": 8805,
+  "arg2": 0,
+  "arg3": 8802
+ },
+ {
+  "command": "O",
+  "arg1": 8806,
+  "arg2": 0,
+  "arg3": 8802
+ },
+ {
+  "command": "M",
+  "arg1": 8801,
+  "arg2": 1,
+  "arg3": 8803,
+  "arg4": 1
+ },
+ {
+  "command": "O",
+  "arg1": 8801,
+  "arg2": 0,
+  "arg3": 8803
+ },
+ {
+  "command": "M",
+  "arg1": 8802,
+  "arg2": 1,
+  "arg3": 8805,
+  "arg4": 1
+ },
+ {
+  "command": "G",
+  "arg1": 8802,
+  "arg2": -1,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 8803,
+  "arg2": -1,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 8804,
+  "arg2": -1,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 8807,
+  "arg2": -1,
+  "arg3": 0
+ }
+]

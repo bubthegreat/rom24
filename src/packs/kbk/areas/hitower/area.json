@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "High Tower",
+ "credits": "{10 30} Skylar  High Tower of Sorcery",
+ "file_name": "hitower.are",
+ "index": 14,
+ "min_vnum": 1300,
+ "max_vnum": 1499
+}

@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "UnderDark",
+ "credits": "{13 50} Someone UnderDark",
+ "file_name": "under2.are",
+ "index": 8,
+ "min_vnum": 17000,
+ "max_vnum": 17499
+}

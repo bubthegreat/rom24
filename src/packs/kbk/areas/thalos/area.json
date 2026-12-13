@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Thalos",
+ "credits": "{10 25} Drkside Thalos",
+ "file_name": "thalos.are",
+ "index": 9,
+ "min_vnum": 5200,
+ "max_vnum": 5299
+}

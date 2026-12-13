@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Lost Prison",
+ "credits": "{31 51} Lestreg The Lost Prison",
+ "file_name": "prison.are",
+ "index": 45,
+ "min_vnum": 25200,
+ "max_vnum": 25299
+}

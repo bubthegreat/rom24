@@ -1,0 +1,719 @@
+[
+ {
+  "vnum": 17600,
+  "name": "A beaten path",
+  "description": "This small path is nearly completely hidden from view due to the valley\nfar above. This trail leads down to a smaller, narrow path. A broken, small\nwooden sign is stuck in the ground. Looking back you find the trail gone!\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17601,
+    "key": 0
+   },
+   "west": {
+    "to": 11030,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "Welcome to the Hobo Train Yard!\n\n  Beware, Hobo's await you!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 17601,
+  "name": "A narrow road",
+  "description": "This narrow road leads north to the old trail tracks. The roadside is\nlined with medium sized rocks and flowers to give it a welcoming look. To\nthe sides of the road you notice old boxes and beer bottles, along with many\nsigns of hobo life. \n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17602,
+    "key": 0
+   },
+   "south": {
+    "to": 17600,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17602,
+  "name": "A narrow road",
+  "description": "This narrow road leads north to the old trail tracks. The roadside is\nlined with medium sized rocks and flowers to give it a welcoming look. To\nthe sides of the road you notice old boxes and beer bottles, along with many\nsigns of hobo life. \n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17603,
+    "key": 0
+   },
+   "south": {
+    "to": 17601,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17603,
+  "name": "A narrow road",
+  "description": "This narrow road leads north to the old trail tracks. The roadside is\nlined with medium sized rocks and flowers to give it a welcoming look. To\nthe sides of the road you notice old boxes and beer bottles, along with many\nsigns of hobo life. \n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17604,
+    "key": 0
+   },
+   "south": {
+    "to": 17602,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17604,
+  "name": "Beside an iron gate",
+  "description": "The small road widens here before an iron fence. North is a massive ion\ngate with an automatic lock. The gates lock is however, not locked. To the\nwest is a small shack for the watchman to sit on his ass and keep out the\nriff raff. The road continues to the north. \n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17606,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 17603,
+    "key": 0
+   },
+   "west": {
+    "to": 17605,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17605,
+  "name": "The watchman's shack",
+  "description": "This small wooden shack is here to keep the watchman comfortable while\nkeeping watch over the old train tracks. On the southern wall is a small\nportable TV, along with a variety of muchies and drinks. On the eastern wall\nis the door, which you came through. To the west and north is a counter\npiled high with papers. A cracked light bulb flickers and buzzes from the\nceiling. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 17604,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17606,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17617,
+    "key": 0
+   },
+   "east": {
+    "to": 17612,
+    "key": 0
+   },
+   "south": {
+    "to": 17604,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 17607,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17607,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17618,
+    "key": 0
+   },
+   "east": {
+    "to": 17606,
+    "key": 0
+   },
+   "west": {
+    "to": 17608,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17608,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17619,
+    "key": 0
+   },
+   "east": {
+    "to": 17607,
+    "key": 0
+   },
+   "west": {
+    "to": 17609,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17609,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17620,
+    "key": 0
+   },
+   "east": {
+    "to": 17608,
+    "key": 0
+   },
+   "west": {
+    "to": 17610,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17610,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17621,
+    "key": 0
+   },
+   "east": {
+    "to": 17609,
+    "key": 0
+   },
+   "west": {
+    "to": 17611,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17611,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17622,
+    "key": 0
+   },
+   "east": {
+    "to": 17610,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17612,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17623,
+    "key": 0
+   },
+   "east": {
+    "to": 17613,
+    "key": 0
+   },
+   "west": {
+    "to": 17606,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17613,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17624,
+    "key": 0
+   },
+   "east": {
+    "to": 17614,
+    "key": 0
+   },
+   "west": {
+    "to": 17612,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17614,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17625,
+    "key": 0
+   },
+   "east": {
+    "to": 17615,
+    "key": 0
+   },
+   "west": {
+    "to": 17613,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17615,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17626,
+    "key": 0
+   },
+   "east": {
+    "to": 17616,
+    "key": 0
+   },
+   "west": {
+    "to": 17614,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17616,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17627,
+    "key": 0
+   },
+   "west": {
+    "to": 17615,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17617,
+  "name": "A boxcar",
+  "description": "A family of white trash, low-income hoboes, occupies this old, wooden\nboxcar. A small fire lights and heats the area. A small woman and child are\nhuddled near the fire. A large, gray-bearded wife beater is snarling towards\nthe corner of the boxcar. The northern exit opposite the door you entered is\nnailed shut. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 17606,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17618,
+  "name": "A boxcar",
+  "description": "This old, rotting boxcar is empty for even the lowest, poorest, cheapest\nhobo in all of Thera would not take the shame of living here. The only\nremains are a few scraps of paper and rusted bolts. The old wooden door to\nthe north is closed. \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 17634,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 17607,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17619,
+  "name": "A platform",
+  "description": "This steel platform was once used for transporting logs and pipes,\nalthough now its only purpose is a boxing arena. Large wooden pegs hold the\npolice tape around the platform making a fighting ring. Near the sides are\nbroken bottles and iron pipes used as weapons. When two hobos get into a\nfight, it is resolved here. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17635,
+    "key": 0
+   },
+   "south": {
+    "to": 17608,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17620,
+  "name": "An oil tanker",
+  "description": "This dark, smelly tanker is inches deep in dark, cold water. The hole\nabove is the only source of light. Although this place really is a shit-hole\nthe two children swimming in the piss-infected water seems as happy as if\nthey where swimming in the ocean. \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 17609,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17621,
+  "name": "A boxcar",
+  "description": "This boxcar looks to be the best of them all. Not a single cracked board\nor broken window. Yes, this boxcar is the Beverly Hills of trailer trash\nheaven. A group of pretty fucked up looking people occupy the area. A large\nlantern and bug-zapper light the entire area. A large hole opens north. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17637,
+    "key": 0
+   },
+   "south": {
+    "to": 17610,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17622,
+  "name": "The caboose",
+  "description": "You find yourself in the caboose of the old, hobo train. This car is\nempty and seems to be used as storage for all of the hobos. The entire room\nis filled with boxes and crates, of course, none of them less than 20 years\nold. The old door to the north is open. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 17638,
+    "key": 0
+   },
+   "south": {
+    "to": 17611,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17623,
+  "name": "A platform",
+  "description": "This platform is smaller than the others on the train. The unstable\nwooden floor gives you an unsafe feeling. The platform is clear except for a\ncollection of the worlds biggest hicks and hobo's. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 17632,
+    "key": 0
+   },
+   "south": {
+    "to": 17612,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17624,
+  "name": "A boxcar",
+  "description": "Whoever occupies this boxcar has made a sad attempt to lock it using an\nold master lock with no dial that simply pops right open. The floor is dry\nand cracked, the walls warped and the paint scratched off. Towards the\neastern end of the boxcar is an old man shivering back and fourth. A small\nopen door exits north. \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob"],
+  "exits": {
+   "north": {
+    "to": 17631,
+    "key": 0
+   },
+   "south": {
+    "to": 17613,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17625,
+  "name": "A collapsed boxcar",
+  "description": "You stand within the ruins of an aged boxcar. The piles of broken wood\nand maimed iron look ages old. This wreck is not occupied by anyone except\nthe small children crawling upon it. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 17614,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17626,
+  "name": "The passenger car",
+  "description": "This once well-decorated car now lies in ruins. The lights all broken and\nwalls torn and warped. The window are shattered and glass is all over the\nfloor. There is no exit to the north. \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 17615,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17627,
+  "name": "The engine room",
+  "description": "This small car is cluttered with controls, levers, and ropes. The small\nlight still flickers from above. Despite the fact that the controls look\nun-touched it is doubtful the train would ever move. Right at the front of\nthe train is a rope marked \"Horn\". A small door and ladders leads out both\nnorth and south. \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 17628,
+    "key": 0
+   },
+   "south": {
+    "to": 17616,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17628,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 17627,
+    "key": 0
+   },
+   "west": {
+    "to": 17629,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17629,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 17628,
+    "key": 0
+   },
+   "west": {
+    "to": 17630,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17630,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 17629,
+    "key": 0
+   },
+   "west": {
+    "to": 17631,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17631,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 17630,
+    "key": 0
+   },
+   "south": {
+    "to": 17624,
+    "key": 0
+   },
+   "west": {
+    "to": 17632,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17632,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 17631,
+    "key": 0
+   },
+   "south": {
+    "to": 17623,
+    "key": 0
+   },
+   "west": {
+    "to": 17633,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17633,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 17632,
+    "key": 0
+   },
+   "west": {
+    "to": 17634,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17634,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 17633,
+    "key": 0
+   },
+   "south": {
+    "to": 17618,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 17635,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17635,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 17634,
+    "key": 0
+   },
+   "south": {
+    "to": 17619,
+    "key": 0
+   },
+   "west": {
+    "to": 17636,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17636,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 17635,
+    "key": 0
+   },
+   "west": {
+    "to": 17637,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17637,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 17636,
+    "key": 0
+   },
+   "south": {
+    "to": 17621,
+    "key": 0
+   },
+   "west": {
+    "to": 17638,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17638,
+  "name": "A small sidewalk",
+  "description": "This small concrete sidewalk leads east west along with train tracks. The\nsidewalk is lit by a series of old rusty streetlights. The shadows of the\nold train cars leaves an eerie feeling all around you. You can here voices\nand grumbles from the hobos living inside the train cars. \n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 17637,
+    "key": 0
+   },
+   "south": {
+    "to": 17622,
+    "key": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,1901 @@
+[
+ {
+  "vnum": 17800,
+  "name": "A Crescent-Shaped Beach",
+  "description": "A beautiful beach, forming the shape of a crescent moon, stretches\nout from the edge of the woods.  Deep, red sand lends an air of\nrelaxation to this utopian setting.  The water, in sharp contrast,\nto the sand, starts out as a brilliant green, then turns to a\nbeautiful shade of turquoise all the way to the horizon.  A few\nislands can be seen far into the distance.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17805,
+    "key": 0
+   },
+   "east": {
+    "to": 17801,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17801,
+  "name": "A Crescent-Shaped Beach",
+  "description": "Extending out in the shape of a crescent-moon, the beach is a\nperfect paradise.  It gives off the appearance of twilight no\nmatter the time of day, as deep, red sand stretches from one\nend to the other.  A few palm trees dapple the shoreline,\nadding to the breathtaking beauty of the place.  Some small\nislands can be seen off in the horizon.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17806,
+    "key": 0
+   },
+   "east": {
+    "to": 17802,
+    "key": 0
+   },
+   "south": {
+    "to": 20601,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17802,
+  "name": "A Crescent-Shaped Beach",
+  "description": "Extending out in the shape of a crescent-moon, the beach is a\nperfect paradise.  It gives off the appearance of twilight no\nmatter the time of day, as deep, red sand stretches from one\nend to the other.  A few palm trees dapple the shoreline,\nadding to the breathtaking beauty of the place.  Some small\nislands can be seen off in the horizon.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17807,
+    "key": 0
+   },
+   "east": {
+    "to": 17803,
+    "key": 0
+   },
+   "west": {
+    "to": 17801,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17803,
+  "name": "A Crescent-Shaped Beach",
+  "description": "A beautiful beach, forming the shape of a crescent moon, stretches\nout from the edge of the woods.  Deep, red sand lends an air of\nrelaxation to this utopian setting.  The water, in sharp contrast,\nto the sand, starts out as a brilliant green, then turns to a\nbeautiful shade of turquoise all the way to the horizon.  A few\nislands can be seen far into the distance.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17808,
+    "key": 0
+   },
+   "west": {
+    "to": 17802,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17804,
+  "name": "The Shallows",
+  "description": "Brilliant, green water breaks gently off the shoreline.  Here\nand there, small fish can be seen darting in and out among the\nwaves in what appears to be a playful manner.  Far off in the\ndistance, a seagull is heard calling to its mate.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17809,
+    "key": 0
+   },
+   "east": {
+    "to": 17805,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17805,
+  "name": "The Shallows",
+  "description": "The soothing sound of the surf can clearly be heard as beautiful,\nclear, green water rushes back and forth to the shore, creating\ncomplex patterns in the sand below.  Sunlight dances off the\ncresting waves, creating a dazzling display of sparkles.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17810,
+    "key": 0
+   },
+   "east": {
+    "to": 17806,
+    "key": 0
+   },
+   "south": {
+    "to": 17800,
+    "key": 0
+   },
+   "west": {
+    "to": 17804,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17806,
+  "name": "The Shallows",
+  "description": "Brilliant, green water breaks gently off the shoreline.  Here\nand there, small fish can be seen darting in and out among the\nwaves in what appears to be a playful manner.  Far off in the\ndistance, a seagull is heard calling to its mate.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17807,
+    "key": 0
+   },
+   "south": {
+    "to": 17801,
+    "key": 0
+   },
+   "west": {
+    "to": 17805,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17807,
+  "name": "The Shallows",
+  "description": "The soothing sound of the surf can clearly be heard as beautiful,\nclear, green water rushes back and forth to the shore, creating\ncomplex patterns in the sand below.  Sunlight dances off the\ncresting waves, creating a dazzling display of sparkles.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17808,
+    "key": 0
+   },
+   "south": {
+    "to": 17802,
+    "key": 0
+   },
+   "west": {
+    "to": 17806,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17808,
+  "name": "The Shallows",
+  "description": "Brilliant, green water breaks gently off the shoreline.  Here\nand there, small fish can be seen darting in and out among the\nwaves in what appears to be a playful manner.  Far off in the\ndistance, a seagull is heard calling to its mate.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17812,
+    "key": 0
+   },
+   "south": {
+    "to": 17803,
+    "key": 0
+   },
+   "west": {
+    "to": 17807,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17809,
+  "name": "Sandbar",
+  "description": "A large sandbar runs parallel to the beach.  The normally clear\nwater is murky here as waves break violently across it trying\nto reach the shoreline.  No life teems beneath these rough,\ncloudy depths.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17815,
+    "key": 0
+   },
+   "east": {
+    "to": 17810,
+    "key": 0
+   },
+   "south": {
+    "to": 17804,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17810,
+  "name": "Sandbar",
+  "description": "No life can be seen here, as the water hurtles across the sandbar\nin protest to being denied easy access to the shore.  A piece of\nseaweed gets tossed violently about, caught in the endless currents\nripping back and forth.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17821,
+    "key": 0
+   },
+   "east": {
+    "to": 17811,
+    "key": 0
+   },
+   "south": {
+    "to": 17805,
+    "key": 0
+   },
+   "west": {
+    "to": 17809,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17811,
+  "name": "Sandbar",
+  "description": "A large sandbar runs parallel to the beach.  The normally clear\nwater is murky here as waves break violently across it trying\nto reach the shoreline.  No life teems beneath these rough,\ncloudy depths.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17816,
+    "key": 0
+   },
+   "west": {
+    "to": 17810,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17812,
+  "name": "A Coral Reef",
+  "description": "Clear, turquoise water houses a spectacular variety of exotic,\ncolorful fish living on a magnificent reef.  The reef is composed\nof various hues of coral, sea fans and seaweed.   Numerous species\nof sea urchins and starfish cling to the coral, waiting for food\nto drift close.  Crabs can be seen scurrying about, trying to\navoid predators.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17823,
+    "key": 0
+   },
+   "east": {
+    "to": 17813,
+    "key": 0
+   },
+   "south": {
+    "to": 17808,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17813,
+  "name": "A Coral Reef",
+  "description": "Hundreds of different species of fish drift across the reef,\ntheir painted bodies blending together with the corals and\nsea fans to create a glorious kalidescope of swirling colors.\nTiny seahorses cling to seaweed, drifting back and forth with\nthe tides.  A large stingray skims across the top of the reef,\nsearching for its next meal.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17817,
+    "key": 0
+   },
+   "west": {
+    "to": 17812,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17814,
+  "name": "Sandbar",
+  "description": "No life can be seen here, as the water hurtles across the sandbar\nin protest to being denied easy access to the shore.  A piece of\nseaweed gets tossed violently about, caught in the endless currents\nripping back and forth.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17819,
+    "key": 0
+   },
+   "east": {
+    "to": 17815,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17815,
+  "name": "Sandbar",
+  "description": "A large sandbar runs parallel to the beach.  The normally clear\nwater is murky here as waves break violently across it trying\nto reach the shoreline.  No life teems beneath these rough,\ncloudy depths.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17820,
+    "key": 0
+   },
+   "south": {
+    "to": 17809,
+    "key": 0
+   },
+   "west": {
+    "to": 17814,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17816,
+  "name": "Sandbar",
+  "description": "No life can be seen here, as the water hurtles across the sandbar\nin protest to being denied easy access to the shore.  A piece of\nseaweed gets tossed violently about, caught in the endless currents\nripping back and forth.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17822,
+    "key": 0
+   },
+   "south": {
+    "to": 17811,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17817,
+  "name": "A Coral Reef",
+  "description": "Clear, turquoise water houses a spectacular variety of exotic,\ncolorful fish living on a magnificent reef.  The reef is composed\nof various hues of coral, sea fans and seaweed.   Numerous species\nof sea urchins and starfish cling to the coral, waiting for food\nto drift close.  Crabs can be seen scurrying about, trying to\navoid predators.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17818,
+    "key": 0
+   },
+   "south": {
+    "to": 17813,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17818,
+  "name": "A Coral Reef",
+  "description": "Hundreds of different species of fish drift across the reef,\ntheir painted bodies blending together with the corals and\nsea fans to create a glorious kalidescope of swirling colors.\nTiny seahorses cling to seaweed, drifting back and forth with\nthe tides.  A large stingray skims across the top of the reef,\nsearching for its next meal.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17824,
+    "key": 0
+   },
+   "west": {
+    "to": 17817,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17819,
+  "name": "Sandbar",
+  "description": "A large sandbar runs parallel to the beach.  The normally clear\nwater is murky here as waves break violently across it trying\nto reach the shoreline.  No life teems beneath these rough,\ncloudy depths.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "east": {
+    "to": 17820,
+    "key": 0
+   },
+   "south": {
+    "to": 17814,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17820,
+  "name": "Sandbar",
+  "description": "No life can be seen here, as the water hurtles across the sandbar\nin protest to being denied easy access to the shore.  A piece of\nseaweed gets tossed violently about, caught in the endless currents\nripping back and forth.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17826,
+    "key": 0
+   },
+   "east": {
+    "to": 17821,
+    "key": 0
+   },
+   "south": {
+    "to": 17815,
+    "key": 0
+   },
+   "west": {
+    "to": 17819,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17821,
+  "name": "Sandbar",
+  "description": "A large sandbar runs parallel to the beach.  The normally clear\nwater is murky here as waves break violently across it trying\nto reach the shoreline.  No life teems beneath these rough,\ncloudy depths.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "east": {
+    "to": 17822,
+    "key": 0
+   },
+   "south": {
+    "to": 17810,
+    "key": 0
+   },
+   "west": {
+    "to": 17820,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17822,
+  "name": "Sandbar",
+  "description": "No life can be seen here, as the water hurtles across the sandbar\nin protest to being denied easy access to the shore.  A piece of\nseaweed gets tossed violently about, caught in the endless currents\nripping back and forth.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17827,
+    "key": 0
+   },
+   "east": {
+    "to": 17823,
+    "key": 0
+   },
+   "south": {
+    "to": 17816,
+    "key": 0
+   },
+   "west": {
+    "to": 17821,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17823,
+  "name": "A Coral Reef",
+  "description": "Clear, turquoise water houses a spectacular variety of exotic,\ncolorful fish living on a magnificent reef.  The reef is composed\nof various hues of coral, sea fans and seaweed.   Numerous species\nof sea urchins and starfish cling to the coral, waiting for food\nto drift close.  Crabs can be seen scurrying about, trying to\navoid predators.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17824,
+    "key": 0
+   },
+   "south": {
+    "to": 17812,
+    "key": 0
+   },
+   "west": {
+    "to": 17822,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17824,
+  "name": "A Coral Reef",
+  "description": "Hundreds of different species of fish drift across the reef,\ntheir painted bodies blending together with the corals and\nsea fans to create a glorious kalidescope of swirling colors.\nTiny seahorses cling to seaweed, drifting back and forth with\nthe tides.  A large stingray skims across the top of the reef,\nsearching for its next meal.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17828,
+    "key": 0
+   },
+   "east": {
+    "to": 17825,
+    "key": 0
+   },
+   "south": {
+    "to": 17818,
+    "key": 0
+   },
+   "west": {
+    "to": 17823,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17825,
+  "name": "A Coral Reef",
+  "description": "Clear, turquoise water houses a spectacular variety of exotic,\ncolorful fish living on a magnificent reef.  The reef is composed\nof various hues of coral, sea fans and seaweed.   Numerous species\nof sea urchins and starfish cling to the coral, waiting for food\nto drift close.  Crabs can be seen scurrying about, trying to\navoid predators.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17829,
+    "key": 0
+   },
+   "west": {
+    "to": 17824,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17826,
+  "name": "A Coral Reef",
+  "description": "Hundreds of different species of fish drift across the reef,\ntheir painted bodies blending together with the corals and\nsea fans to create a glorious kalidescope of swirling colors.\nTiny seahorses cling to seaweed, drifting back and forth with\nthe tides.  A large stingray skims across the top of the reef,\nsearching for its next meal.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17833,
+    "key": 0
+   },
+   "south": {
+    "to": 17820,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17827,
+  "name": "A Coral Reef",
+  "description": "Clear, turquoise water houses a spectacular variety of exotic,\ncolorful fish living on a magnificent reef.  The reef is composed\nof various hues of coral, sea fans and seaweed.   Numerous species\nof sea urchins and starfish cling to the coral, waiting for food\nto drift close.  Crabs can be seen scurrying about, trying to\navoid predators.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17834,
+    "key": 0
+   },
+   "east": {
+    "to": 17828,
+    "key": 0
+   },
+   "south": {
+    "to": 17822,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17828,
+  "name": "A Coral Reef",
+  "description": "Hundreds of different species of fish drift across the reef,\ntheir painted bodies blending together with the corals and\nsea fans to create a glorious kalidescope of swirling colors.\nTiny seahorses cling to seaweed, drifting back and forth with\nthe tides.  A large stingray skims across the top of the reef,\nsearching for its next meal.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17836,
+    "key": 0
+   },
+   "east": {
+    "to": 17829,
+    "key": 0
+   },
+   "south": {
+    "to": 17824,
+    "key": 0
+   },
+   "west": {
+    "to": 17827,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17829,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17830,
+    "key": 0
+   },
+   "south": {
+    "to": 17825,
+    "key": 0
+   },
+   "west": {
+    "to": 17828,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17830,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17837,
+    "key": 0
+   },
+   "west": {
+    "to": 17829,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17831,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17852,
+    "key": 0
+   },
+   "east": {
+    "to": 17832,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17832,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17838,
+    "key": 0
+   },
+   "east": {
+    "to": 17833,
+    "key": 0
+   },
+   "west": {
+    "to": 17831,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17833,
+  "name": "Shallow Water",
+  "description": "The soothing sound of the surf can clearly be heard as beautiful,\nclear, green water rushes back and forth to the shore, creating\ncomplex patterns in the sand below.  Sunlight dances off the\ncresting waves, creating a dazzling display of sparkles.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17839,
+    "key": 0
+   },
+   "east": {
+    "to": 17834,
+    "key": 0
+   },
+   "south": {
+    "to": 17826,
+    "key": 0
+   },
+   "west": {
+    "to": 17832,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17834,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17835,
+    "key": 0
+   },
+   "south": {
+    "to": 17827,
+    "key": 0
+   },
+   "west": {
+    "to": 17833,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17835,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17841,
+    "key": 0
+   },
+   "west": {
+    "to": 17834,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17836,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17843,
+    "key": 0
+   },
+   "east": {
+    "to": 17837,
+    "key": 0
+   },
+   "south": {
+    "to": 17828,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17837,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17844,
+    "key": 0
+   },
+   "south": {
+    "to": 17830,
+    "key": 0
+   },
+   "west": {
+    "to": 17836,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17838,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17846,
+    "key": 0
+   },
+   "south": {
+    "to": 17832,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17839,
+  "name": "Shallow Water",
+  "description": "Brilliant, green water breaks gently off the shoreline.  Here\nand there, small fish can be seen darting in and out among the\nwaves in what appears to be a playful manner.  Far off in the\ndistance, a seagull is heard calling to its mate.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17847,
+    "key": 0
+   },
+   "east": {
+    "to": 17840,
+    "key": 0
+   },
+   "south": {
+    "to": 17833,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17840,
+  "name": "A Sandy Beach",
+  "description": "Nestled in a small, rocky cove, this tiny beach is the only\nfeasible access to the island.  Pitch black sand is covered\nin sand dollars of varying shapes, washed in from the\noccasional storm raging across the sea.  The clear, green\nwater is placid here, protected by the jutting rocks that\nform the cove.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "east": {
+    "to": 20460,
+    "key": 0
+   },
+   "west": {
+    "to": 17839,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17841,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17842,
+    "key": 0
+   },
+   "south": {
+    "to": 17835,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17842,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17848,
+    "key": 0
+   },
+   "east": {
+    "to": 17843,
+    "key": 0
+   },
+   "west": {
+    "to": 17841,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17843,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17856,
+    "key": 0
+   },
+   "south": {
+    "to": 17836,
+    "key": 0
+   },
+   "west": {
+    "to": 17842,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17844,
+  "name": "Shallow Water",
+  "description": "The soothing sound of the surf can clearly be heard as beautiful,\nclear, green water rushes back and forth to the shore, creating\ncomplex patterns in the sand below.  Sunlight dances off the\ncresting waves, creating a dazzling display of sparkles.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17850,
+    "key": 0
+   },
+   "east": {
+    "to": 17845,
+    "key": 0
+   },
+   "south": {
+    "to": 17837,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17845,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17851,
+    "key": 0
+   },
+   "west": {
+    "to": 17844,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17846,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17853,
+    "key": 0
+   },
+   "south": {
+    "to": 17838,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17847,
+  "name": "Shallow Water",
+  "description": "The soothing sound of the surf can clearly be heard as beautiful,\nclear, green water rushes back and forth to the shore, creating\ncomplex patterns in the sand below.  Sunlight dances off the\ncresting waves, creating a dazzling display of sparkles.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17854,
+    "key": 0
+   },
+   "east": {
+    "to": 17848,
+    "key": 0
+   },
+   "south": {
+    "to": 17839,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17848,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "south": {
+    "to": 17842,
+    "key": 0
+   },
+   "west": {
+    "to": 17847,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17849,
+  "name": "A Sandy Beach",
+  "description": "Nestled in a small, rocky cove, this tiny beach is the only\nfeasible access to the island.  Pitch black sand is covered\nin sand dollars of varying shapes, washed in from the\noccasional storm raging across the sea.  The clear, green\nwater is placid here, protected by the jutting rocks that\nform the cove.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "east": {
+    "to": 17850,
+    "key": 0
+   },
+   "west": {
+    "to": 20466,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17850,
+  "name": "Shallow Water",
+  "description": "Brilliant, green water breaks gently off the shoreline.  Here\nand there, small fish can be seen darting in and out among the\nwaves in what appears to be a playful manner.  Far off in the\ndistance, a seagull is heard calling to its mate.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17857,
+    "key": 0
+   },
+   "south": {
+    "to": 17844,
+    "key": 0
+   },
+   "west": {
+    "to": 17849,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17851,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rhythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17858,
+    "key": 0
+   },
+   "south": {
+    "to": 17845,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17852,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17853,
+    "key": 0
+   },
+   "south": {
+    "to": 17831,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17853,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17854,
+    "key": 0
+   },
+   "south": {
+    "to": 17846,
+    "key": 0
+   },
+   "west": {
+    "to": 17852,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17854,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17855,
+    "key": 0
+   },
+   "south": {
+    "to": 17847,
+    "key": 0
+   },
+   "west": {
+    "to": 17853,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17855,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17859,
+    "key": 0
+   },
+   "west": {
+    "to": 17854,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17856,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17862,
+    "key": 0
+   },
+   "east": {
+    "to": 17857,
+    "key": 0
+   },
+   "south": {
+    "to": 17843,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17857,
+  "name": "Shallow Water",
+  "description": "The soothing sound of the surf can clearly be heard as beautiful,\nclear, green water rushes back and forth to the shore, creating\ncomplex patterns in the sand below.  Sunlight dances off the\ncresting waves, creating a dazzling display of sparkles.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17858,
+    "key": 0
+   },
+   "south": {
+    "to": 17850,
+    "key": 0
+   },
+   "west": {
+    "to": 17856,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17858,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17864,
+    "key": 0
+   },
+   "south": {
+    "to": 17851,
+    "key": 0
+   },
+   "west": {
+    "to": 17857,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17859,
+  "name": "An Outcropping of Rocks",
+  "description": "Massive boulders jut up out of the depths of the sea from a\ndormant volcano just beneath the surface.  Worn smooth from\nthousands of years of sea water, the rocks have become a\nfavored sun bathing spot of the merfolk, for which the sea\nwas named.  The water is a deep blue here, not even a hint\nof green can be detected.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17866,
+    "key": 0
+   },
+   "east": {
+    "to": 17860,
+    "key": 0
+   },
+   "south": {
+    "to": 17855,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17860,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17867,
+    "key": 0
+   },
+   "east": {
+    "to": 17861,
+    "key": 0
+   },
+   "west": {
+    "to": 17859,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17861,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17862,
+    "key": 0
+   },
+   "west": {
+    "to": 17860,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17862,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17868,
+    "key": 0
+   },
+   "east": {
+    "to": 17863,
+    "key": 0
+   },
+   "south": {
+    "to": 17856,
+    "key": 0
+   },
+   "west": {
+    "to": 17861,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17863,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17864,
+    "key": 0
+   },
+   "west": {
+    "to": 17862,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17864,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17878,
+    "key": 0
+   },
+   "south": {
+    "to": 17858,
+    "key": 0
+   },
+   "west": {
+    "to": 17863,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17865,
+  "name": "An Outcropping of Rocks",
+  "description": "A soft, warm breeze whispers through the rocks, not even\nstrong enough to stir up the dark blue water just barely\ndrifting through.  The rocks, worn smooth from the pressure\nof the water, are part of an old, dormant volcano just below\nthe water's surface.  At any given time, merfolk can be seen\nhere, either sunbathing or gazing up at the stars.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17871,
+    "key": 0
+   },
+   "east": {
+    "to": 17866,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17866,
+  "name": "An Outcropping of Rocks",
+  "description": "Massive boulders jut up out of the depths of the sea from a\ndormant volcano just beneath the surface.  Worn smooth from\nthousands of years of sea water, the rocks have become a\nfavored sun bathing spot of the merfolk, for which the sea\nwas named.  The water is a deep blue here, not even a hint\nof green can be detected.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17872,
+    "key": 0
+   },
+   "south": {
+    "to": 17859,
+    "key": 0
+   },
+   "west": {
+    "to": 17865,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17867,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17873,
+    "key": 0
+   },
+   "east": {
+    "to": 17868,
+    "key": 0
+   },
+   "south": {
+    "to": 17860,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17868,
+  "name": "Shallow Water",
+  "description": "Brilliant, green water breaks gently off the shoreline.  Here\nand there, small fish can be seen darting in and out among the\nwaves in what appears to be a playful manner.  Far off in the\ndistance, a seagull is heard calling to its mate.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17875,
+    "key": 0
+   },
+   "east": {
+    "to": 17869,
+    "key": 0
+   },
+   "south": {
+    "to": 17862,
+    "key": 0
+   },
+   "west": {
+    "to": 17867,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17869,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17876,
+    "key": 0
+   },
+   "west": {
+    "to": 17868,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17870,
+  "name": "An Outcropping of Rocks",
+  "description": "A soft, warm breeze whispers through the rocks, not even\nstrong enough to stir up the dark blue water just barely\ndrifting through.  The rocks, worn smooth from the pressure\nof the water, are part of an old, dormant volcano just below\nthe water's surface.  At any given time, merfolk can be seen\nhere, either sunbathing or gazing up at the stars.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17880,
+    "key": 0
+   },
+   "east": {
+    "to": 17871,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17871,
+  "name": "An Outcropping of Rocks",
+  "description": "Massive boulders jut up out of the depths of the sea from a\ndormant volcano just beneath the surface.  Worn smooth from\nthousands of years of sea water, the rocks have become a\nfavored sun bathing spot of the merfolk, for which the sea\nwas named.  The water is a deep blue here, not even a hint\nof green can be detected.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "east": {
+    "to": 17872,
+    "key": 0
+   },
+   "south": {
+    "to": 17865,
+    "key": 0
+   },
+   "west": {
+    "to": 17870,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17872,
+  "name": "An Outcropping of Rocks",
+  "description": "A soft, warm breeze whispers through the rocks, not even\nstrong enough to stir up the dark blue water just barely\ndrifting through.  The rocks, worn smooth from the pressure\nof the water, are part of an old, dormant volcano just below\nthe water's surface.  At any given time, merfolk can be seen\nhere, either sunbathing or gazing up at the stars.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17881,
+    "key": 0
+   },
+   "east": {
+    "to": 17873,
+    "key": 0
+   },
+   "south": {
+    "to": 17866,
+    "key": 0
+   },
+   "west": {
+    "to": 17871,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17873,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "south": {
+    "to": 17867,
+    "key": 0
+   },
+   "west": {
+    "to": 17872,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17874,
+  "name": "A Sandy Beach",
+  "description": "Nestled in a small, rocky cove, this tiny beach is the only\nfeasible access to the island.  Pitch black sand is covered\nin sand dollars of varying shapes, washed in from the\noccasional storm raging across the sea.  The clear, green\nwater is placid here, protected by the jutting rocks that\nform the cove.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "east": {
+    "to": 17875,
+    "key": 0
+   },
+   "south": {
+    "to": 20431,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17875,
+  "name": "Shallow Water",
+  "description": "The soothing sound of the surf can clearly be heard as beautiful,\nclear, green water rushes back and forth to the shore, creating\ncomplex patterns in the sand below.  Sunlight dances off the\ncresting waves, creating a dazzling display of sparkles.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17883,
+    "key": 0
+   },
+   "south": {
+    "to": 17868,
+    "key": 0
+   },
+   "west": {
+    "to": 17874,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17876,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17877,
+    "key": 0
+   },
+   "south": {
+    "to": 17869,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17877,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17884,
+    "key": 0
+   },
+   "east": {
+    "to": 17878,
+    "key": 0
+   },
+   "west": {
+    "to": 17876,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17878,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17879,
+    "key": 0
+   },
+   "south": {
+    "to": 17864,
+    "key": 0
+   },
+   "west": {
+    "to": 17877,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17879,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17885,
+    "key": 0
+   },
+   "west": {
+    "to": 17878,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17880,
+  "name": "An Outcropping of Rocks",
+  "description": "Massive boulders jut up out of the depths of the sea from a\ndormant volcano just beneath the surface.  Worn smooth from\nthousands of years of sea water, the rocks have become a\nfavored sun bathing spot of the merfolk, for which the sea\nwas named.  The water is a deep blue here, not even a hint\nof green can be detected.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "east": {
+    "to": 17881,
+    "key": 0
+   },
+   "south": {
+    "to": 17870,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17881,
+  "name": "An Outcropping of Rocks",
+  "description": "A soft, warm breeze whispers through the rocks, not even\nstrong enough to stir up the dark blue water just barely\ndrifting through.  The rocks, worn smooth from the pressure\nof the water, are part of an old, dormant volcano just below\nthe water's surface.  At any given time, merfolk can be seen\nhere, either sunbathing or gazing up at the stars.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 17886,
+    "key": 0
+   },
+   "east": {
+    "to": 17882,
+    "key": 0
+   },
+   "south": {
+    "to": 17872,
+    "key": 0
+   },
+   "west": {
+    "to": 17880,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17882,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17888,
+    "key": 0
+   },
+   "east": {
+    "to": 17883,
+    "key": 0
+   },
+   "west": {
+    "to": 17881,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17883,
+  "name": "Shallow Water",
+  "description": "Brilliant, green water breaks gently off the shoreline.  Here\nand there, small fish can be seen darting in and out among the\nwaves in what appears to be a playful manner.  Far off in the\ndistance, a seagull is heard calling to its mate.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17889,
+    "key": 0
+   },
+   "south": {
+    "to": 17875,
+    "key": 0
+   },
+   "west": {
+    "to": 17882,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17884,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17891,
+    "key": 0
+   },
+   "south": {
+    "to": 17877,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17885,
+  "name": "A Bed of Kelp",
+  "description": "A massive bed of seaweed drifts along with the currents,\ncompletely obliterating any view of the ocean depths.\nNothing dares go near it for fear of becoming entangled.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 17892,
+    "key": 0
+   },
+   "south": {
+    "to": 17879,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17886,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17887,
+    "key": 0
+   },
+   "south": {
+    "to": 17881,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17887,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17893,
+    "key": 0
+   },
+   "east": {
+    "to": 17888,
+    "key": 0
+   },
+   "west": {
+    "to": 17886,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17888,
+  "name": "A Bed of Kelp",
+  "description": "A massive bed of seaweed drifts along with the currents,\ncompletely obliterating any view of the ocean depths.\nNothing dares go near it for fear of becoming entangled.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 17894,
+    "key": 0
+   },
+   "south": {
+    "to": 17882,
+    "key": 0
+   },
+   "west": {
+    "to": 17887,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17889,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17895,
+    "key": 0
+   },
+   "east": {
+    "to": 17890,
+    "key": 0
+   },
+   "south": {
+    "to": 17883,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17890,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17896,
+    "key": 0
+   },
+   "east": {
+    "to": 17891,
+    "key": 0
+   },
+   "west": {
+    "to": 17889,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17891,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17897,
+    "key": 0
+   },
+   "east": {
+    "to": 17892,
+    "key": 0
+   },
+   "south": {
+    "to": 17884,
+    "key": 0
+   },
+   "west": {
+    "to": 17890,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17892,
+  "name": "A Bed of Kelp",
+  "description": "A massive bed of seaweed drifts along with the currents,\ncompletely obliterating any view of the ocean depths.\nNothing dares go near it for fear of becoming entangled.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 17885,
+    "key": 0
+   },
+   "west": {
+    "to": 17891,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17893,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 17898,
+    "key": 0
+   },
+   "south": {
+    "to": 17887,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17894,
+  "name": "A Bed of Kelp",
+  "description": "A massive bed of seaweed drifts along with the currents,\ncompletely obliterating any view of the ocean depths.\nNothing dares go near it for fear of becoming entangled.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 17895,
+    "key": 0
+   },
+   "south": {
+    "to": 17888,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17895,
+  "name": "The Naiadian Sea",
+  "description": "Gentle swells, no more than two feet in height, rise up and down\nin a gentle rythm.  The water is a brilliant shade of turquoise,\nso crystal clear it almost seems like you can see the bottom.\nHere and there, small pieces of seaweed can be seen floating on\nthe waters surface.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17896,
+    "key": 0
+   },
+   "south": {
+    "to": 17889,
+    "key": 0
+   },
+   "west": {
+    "to": 17894,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17896,
+  "name": "A Bed of Kelp",
+  "description": "A massive bed of seaweed drifts along with the currents,\ncompletely obliterating any view of the ocean depths.\nNothing dares go near it for fear of becoming entangled.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 17890,
+    "key": 0
+   },
+   "west": {
+    "to": 17895,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17897,
+  "name": "A Bed of Kelp",
+  "description": "A massive bed of seaweed drifts along with the currents,\ncompletely obliterating any view of the ocean depths.\nNothing dares go near it for fear of becoming entangled.\n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 17899,
+    "key": 0
+   },
+   "south": {
+    "to": 17891,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17898,
+  "name": "The Naiadian Sea",
+  "description": "Diamond-like sparkles ripple across the turquoise water, dazzling\nthe eyes with its brilliance.  Dark shapes, large and small, can\nbe seen darting beneath the water's surface.  Some shapes are\nclearly distinguishable as fish, while others just appears as\ndark blurs moving to and fro.\n",
+  "sector_type": 6,
+  "exits": {
+   "east": {
+    "to": 17899,
+    "key": 0
+   },
+   "south": {
+    "to": 17893,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 17899,
+  "name": "The Naiadian Sea",
+  "description": "Crystal clear, turquoise water rises gently up and down, teeming\nwith life.  A large school of fish can be seen dashing about\na short distance below the surface, its sheer mass turning the\nwater black.  A large piece of seaweed drifts along the surface,\nbobbing up and down in the gentle waves.\n",
+  "sector_type": 6,
+  "exits": {
+   "south": {
+    "to": 17897,
+    "key": 0
+   },
+   "west": {
+    "to": 17898,
+    "key": 0
+   }
+  }
+ }
+]

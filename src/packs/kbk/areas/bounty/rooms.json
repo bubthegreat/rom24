@@ -1,0 +1,112 @@
+[
+ {
+  "vnum": 8800,
+  "name": "Entrance to the Bounty Hunter's Guild",
+  "description": "Crowds of people walk past this large building in the alley as they go\nabout their business in Midgaard.  The structure is similar to a typical\nMidgaard pub, yet the general characteristics of those who the bouncer\nallows to enter state otherwise: as opposed to drunkards and brawlers, the\nbouncer seems to only allow powerful warriors and sorcerers to enter the\nbuilding.  The walls are made of chipped stone and granite, giving the\nbuilding a run-down feel, yet for some reason, considering the guards\npatrolling nearby, this building seems more important than most others in\nthe city.  \n \nA sign hangs beside the door.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_newbie", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 3044,
+    "key": 0
+   },
+   "south": {
+    "to": 8801,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "BOUNTY HUNTER'S GUILD\n \n    Notice from the Master Hunter:\n      Only qualified Bounty Hunters are permitted to enter the Bounty\n      Guild Halls. Those unwise enough to find a way to bypass the \n      Guild bouncer will be attacked on sight by me or another Bounty\n      Hunter. You have been warned.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8801,
+  "name": "Inside the Bounty Hunter's Guild",
+  "description": "Contrasting the shoddy outer appearance of the building, the inside of\nthe structure is exceptionally well-kept.  The marble-tiled floors have been\nso feverishly polished and waxxed they create detailed reflections of the\nroom above them.  The walls are decorated with multitudes of portraits of\nthe world's most famous bounty hunters.  A neatly laid carpet runs towards\nthe east and west into the Hall of Records and a nondescript room,\nrespectively.  Towards the south, the entrance hall opens up into a large\ndome-shaped room.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "law", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 8800,
+    "key": 0
+   },
+   "east": {
+    "to": 8804,
+    "key": 0
+   },
+   "south": {
+    "to": 8802,
+    "key": 0
+   },
+   "west": {
+    "to": 8803,
+    "key": 0
+   },
+   "up": {
+    "to": 8805,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8802,
+  "name": "The Inner Bounty Guild Chambers",
+  "description": "The entrance hall opens into a massive dome room here.  At the far end of\nthe room, a steel altar has been erected upon an intricately decorated,\nelevated platform.  Banners bearing the insignia of the Bounty Hunter's\nGuild line a small ledge high on the wall that runs around the entire room. \nExpensive tables and chairs fill the east and west sides of the room,\nserving as meeting places for the members and administrators of the Bounty\nHunters Guild.  A gold-trimmed carpet runs straight across the room from the\nentrance to the platform, where the Bounty Hunter Contracts are stored.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "law", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 8801,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8803,
+  "name": "Within the Bounty Guild Barracks",
+  "description": "These barracks are used by the Bounty Guild to house recruits and train\nrecruits.  The walls and floor here are dirtier than elsewhere in the Guild\nhalls, simply because this room is always occupied by trainees.  A small\nsparring circle has been set up in the northwest corner of the room, but\nappears to be in use.  Beds, weapon racks, and practice dummies line the\nsides of the room.  In the center of the barracks, an area has been cleared\nto make room for a manmade pit in the ground and to allow the Bounty Guild\nhealer to perform his duties without constraint.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "law", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 8801,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8804,
+  "name": "The Hall of Records",
+  "description": "This grand hall honors the achievements of Bounty Hunters throughout the\nages.  Here, the records of their completed contracts are kept to assess the\nstrongest and most suitable Bounty Hunters to complete certain \"tasks\". \nHundreds of carelessly-crafted pictures line the walls, listing victims and\nthe rewards for the slaying of those targets.  Other than that, the room\nappears almost identical to a library, filled with shelves packed with\nbooks.  One book in particular sticks out from one of the bookcases.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate", "no_summon"],
+  "exits": {
+   "west": {
+    "to": 8801,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "book",
+    "description": "BOUNTY HUNTING - A GUIDE FOR THE BEGINNER\n \n    * Persistence is key to completing a contract. If your target\n      runs and hides, use your connections and knowledge of the land\n      to capture and slay them.\n \n    * Brains over brawn. Pure strength is not always the way to fulfill\n      a contract. Rushing into combat unprepared may have catastrophic\n      results. If your target is stronger than you, devise a trap or use\n      a cunning, underhanded tactic to kill them.\n \n    * Safety in numbers? Rushing into a group of opponents in an\n      attempt to kill a target is generally an unhealthy idea. When\n      possible, attempt to disrupt an enemy group or attack them when\n      they are least prepared, such as when fighting. Remember, your\n      main priority is to complete the contract, not exterminate the\n      entire group. Retreat as necessary when the job is done. As a\n      Bounty Hunter with steady bounty income, you may be able to bribe\n      an enemy group to allow you to kill the target without interference.\n \n    * Bounty Hunters have no friends. While you may acquire help from someone\n      one day, you may be required to kill them the day after. Do not\n      foster attachments, they will only drive you into the ground in the\n      long run.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8805,
+  "name": "The Ramparts Overlooking Midgaard",
+  "description": "You stand high atop the ramparts of the Bounty Guild.  These ramparts lie\nat a much greater altitude than any building nearby, giving a perfect view\nof Midgaard's many streets and roads.  You can see the treetops of Sywilm\nWoods to the west, and the vast eastern road lies far to the east, ending in\nthe horizon at New Thalos's gates.  The wind whips around you furiously\nhere, threatening to hurl the unwary from the Guild's ramparts, delivering\nthem to a gruesome demise on the streets below.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "law", "no_gate", "no_summon"],
+  "exits": {
+   "down": {
+    "to": 8801,
+    "key": 0
+   }
+  }
+ }
+]

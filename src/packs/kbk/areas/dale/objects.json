@@ -1,0 +1,1055 @@
+[
+ {
+  "vnum": 13500,
+  "name": "sign signpost",
+  "short_descr": "a signpost",
+  "description": "Planted in the ground is a signpost reading 'Welcome to Greenleaf dale'.",
+  "material": "steel",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "signpost",
+    "description": "It reads:\n\"Welcome to Greenleaf dale, home of peace and tolerance to all races\".\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13501,
+  "name": "sign signpost",
+  "short_descr": "a signpost",
+  "description": "A small signpost is here.",
+  "material": "steel",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "signpost",
+    "description": "It reads:\nNorth -- To Myth Drannor.\nEast -- The Greenleaf dale market and temple.\nWest -- Fields.\n\nAll traders must talk to the quarter master to the east before taking goods\ninto the market.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13502,
+  "name": "sign signpost",
+  "short_descr": "a signpost",
+  "description": "A worn sign rests here in the muddy ground.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "signpost sign",
+    "description": "The sign reads:\nThe Forests of Myth Drannor beyond this point to the east are dangerous\nlands leading to deadly lands. Any who pass beyond this point are not \nguaranteed safe passage.\n\n        It is signed, Knights of Myth Drannor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13503,
+  "name": "well",
+  "short_descr": "a well",
+  "description": "A large open well has been dug into the ground here.",
+  "material": "stone",
+  "item_type": "fountain",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, "water", 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13504,
+  "name": "fountain",
+  "short_descr": "fountain",
+  "description": "A large well has been built here for all.",
+  "material": "stone",
+  "item_type": "fountain",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, "water", 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 13505,
+  "name": "steel plate armor platemail",
+  "short_descr": "a suit of steel platemail",
+  "description": "A set of steel plate armor is on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil", "rot_death"],
+  "wear_flags": ["take", "body"],
+  "value": [13, 9, 13, 8, 0],
+  "level": 20,
+  "weight": 34,
+  "cost": 11000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 13506,
+  "name": "steel gauntlets",
+  "short_descr": "a pair of steel gauntlets",
+  "description": "A set of steel gauntlets lie here unused.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [4, 3, 4, 3, 0],
+  "level": 15,
+  "weight": 20,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 15
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 15
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13507,
+  "name": "dale helmet helm",
+  "short_descr": "a dale-forged helm",
+  "description": "A finely made helmet lies upon the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil", "rot_death"],
+  "wear_flags": ["take", "head"],
+  "value": [22, 14, 22, 13, 5],
+  "level": 30,
+  "weight": 27,
+  "cost": 17000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 13508,
+  "name": "leggings iron",
+  "short_descr": "a pair of iron leggings",
+  "description": "A pair of strong iron leggings lie here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "legs"],
+  "value": [12, 9, 13, 6, 0],
+  "level": 25,
+  "weight": 28,
+  "cost": 14000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 13509,
+  "name": "steel sleeves",
+  "short_descr": "some reinforced steel sleeves",
+  "description": "A set of steel sleeves are on the floor.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [9, 6, 9, 6, 5],
+  "level": 20,
+  "weight": 27,
+  "cost": 11000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 20
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 13511,
+  "name": "steel sword longsword",
+  "short_descr": "a steel longsword",
+  "description": "A fine steel longsword is lying on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 5, 3, 0],
+  "level": 22,
+  "weight": 17,
+  "cost": 9000
+ },
+ {
+  "vnum": 13512,
+  "name": "daleforged dale-forged dale mace",
+  "short_descr": "a dale-forged mace",
+  "description": "A large mace has been left on the floor here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 7, 7, 0],
+  "level": 35,
+  "weight": 24,
+  "cost": 18000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 13513,
+  "name": "fine dagger",
+  "short_descr": "a fine dagger",
+  "description": "A finely made dagger is on the ground.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 3, 11, 0],
+  "level": 18,
+  "weight": 6,
+  "cost": 4000
+ },
+ {
+  "vnum": 13515,
+  "name": "flail",
+  "short_descr": "A dual-headed flail",
+  "description": "A flail with two lengths of corded steel lies on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 8, 3, 4, 0],
+  "level": 20,
+  "weight": 20,
+  "cost": 7500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13516,
+  "name": "arcane Darokin hat",
+  "short_descr": "a hat covered in arcane symbols",
+  "description": "A large floppy hat covered in strange symbols is on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "head"],
+  "value": [34, 45, 34, 64, 20],
+  "level": 51,
+  "weight": 7,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "hat arcane",
+    "description": "This wide brimmed hat looks silly but the runes inscribed on it are of\nthe highest powers. It once belonged to the archmage Darokin of Greenleaf\ndale and perhaps he will come looking for it someday...\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 13517,
+  "name": "archmagi robes robe",
+  "short_descr": "robes of the archmagi",
+  "description": "A large robe of swirling energy lies here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless"],
+  "wear_flags": ["take", "body"],
+  "value": [65, 73, 65, 102, 20],
+  "level": 51,
+  "weight": 18,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 75,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -8,
+    "level": 51
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 51
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 51,
+    "where": 0,
+    "bitvector": 1048576
+   }
+  ]
+ },
+ {
+  "vnum": 13521,
+  "name": "jug beer",
+  "short_descr": "a jug of beer",
+  "description": "A large jug of beer is here slowly warming up.",
+  "material": "magic",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [40, 40, "beer", 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 40
+ },
+ {
+  "vnum": 13522,
+  "name": "mug ale",
+  "short_descr": "a mug of ale",
+  "description": "A mug of frothing ale is here.",
+  "material": "magic",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [10, 10, "ale", 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 15
+ },
+ {
+  "vnum": 13523,
+  "name": "dwarf ale",
+  "short_descr": "a mug of dwarven ale",
+  "description": "A mug of powerful dwarf ale is here.",
+  "material": "magic",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [20, 20, "ale", 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 50
+ },
+ {
+  "vnum": 13524,
+  "name": "shot flaming dragon spirits",
+  "short_descr": "a shot of flaming dragon spirits",
+  "description": "A small shot of flaming dragon spirit is on the floor.",
+  "material": "magic",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [10, 10, "ale", 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 100
+ },
+ {
+  "vnum": 13525,
+  "name": "orc breath",
+  "short_descr": "a shot of orc's breath",
+  "description": "A shot of vile looking alcohol is on the ground.",
+  "material": "magic",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [10, 10, "ale", 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 75
+ },
+ {
+  "vnum": 13527,
+  "name": "cart",
+  "short_descr": "a farmer's cart",
+  "description": "A large farmer's cart filled with produce is here.",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [1000, 1000, 1000, 1000, 1000],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 13528,
+  "name": "apple",
+  "short_descr": "an apple",
+  "description": "A ripe, fresh apple is lying here.",
+  "material": "magic",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [15, 15, 0, 0, 0],
+  "level": 0,
+  "weight": 1,
+  "cost": 0
+ },
+ {
+  "vnum": 13529,
+  "name": "steel longsword sword",
+  "short_descr": "a fine steel longsword",
+  "description": "A superbly crafted steel longsword has been left here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 9, 1, 0],
+  "level": 45,
+  "weight": 17,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": -3,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 13530,
+  "name": "steel mithril-lined shield",
+  "short_descr": "a mithril-lined steel shield",
+  "description": "A perfect steel shield with mithril lining is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil"],
+  "wear_flags": ["take", "shield"],
+  "value": [144, 96, 144, 90, 18],
+  "level": 50,
+  "weight": 41,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 13531,
+  "name": "fine steel sleeves",
+  "short_descr": "A set of fine steel sleeves",
+  "description": "A pair of steel sleeves of superior make lie here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil"],
+  "wear_flags": ["take", "arms"],
+  "value": [54, 36, 54, 33, 15],
+  "level": 47,
+  "weight": 27,
+  "cost": 7500,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 47
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 47
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 47
+   }
+  ]
+ },
+ {
+  "vnum": 13532,
+  "name": "green tunic",
+  "short_descr": "a green tunic",
+  "description": "A tunic colored in forest green is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [3, 4, 3, 6, 0],
+  "level": 14,
+  "weight": 9,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 40,
+    "level": 14
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 14
+   }
+  ]
+ },
+ {
+  "vnum": 13533,
+  "name": "leather boots",
+  "short_descr": "a pair of soft leather boots",
+  "description": "A pair of soft leather boots is here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [4, 6, 4, 4, 4],
+  "level": 18,
+  "weight": 12,
+  "cost": 7000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 18
+   },
+   {
+    "location": 14,
+    "modifier": 30,
+    "level": 18
+   }
+  ]
+ },
+ {
+  "vnum": 13534,
+  "name": "camoflauge poncho",
+  "short_descr": "a camoflauge poncho",
+  "description": "A poncho colored in forest green is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 2,
+  "weight": 7,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "vnum": 13537,
+  "name": "potion blue",
+  "short_descr": "a blue potion",
+  "description": "A potion of blue liquid is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [25, "detect invis", "", "", ""],
+  "level": 1,
+  "weight": 7,
+  "cost": 8400
+ },
+ {
+  "vnum": 13538,
+  "name": "green potion",
+  "short_descr": "a pale green potion",
+  "description": "A pale green potion lies on the ground.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [40, "fly", "", "", ""],
+  "level": 1,
+  "weight": 7,
+  "cost": 6500
+ },
+ {
+  "vnum": 13539,
+  "name": "wand silver",
+  "short_descr": "a silver wand",
+  "description": "A silver handled wand lies on the ground.",
+  "material": "silver",
+  "item_type": "wand",
+  "wear_flags": ["take", "hold"],
+  "value": [20, 10, 10, "create spring", 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 2000
+ },
+ {
+  "vnum": 13540,
+  "name": "rod black",
+  "short_descr": "a black rod",
+  "description": "A black rod is on the floor here.",
+  "material": "steel",
+  "item_type": "wand",
+  "wear_flags": ["take", "hold"],
+  "value": [20, 3, 3, "cure critical", 0],
+  "level": 20,
+  "weight": 10,
+  "cost": 11000
+ },
+ {
+  "vnum": 13541,
+  "name": "bread",
+  "short_descr": "a loaf of bread",
+  "description": "A loaf of bread is lying here.",
+  "material": "magic",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [40, 40, 0, 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 40
+ },
+ {
+  "vnum": 13542,
+  "name": "pie",
+  "short_descr": "a pie",
+  "description": "A steaming hot pie is on the floor.",
+  "material": "magic",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [20, 20, 0, 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 30
+ },
+ {
+  "vnum": 13543,
+  "name": "donut",
+  "short_descr": "a donut",
+  "description": "A delicious looking donut is on the ground.",
+  "material": "magic",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [15, 15, 0, 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 60
+ },
+ {
+  "vnum": 13544,
+  "name": "apple",
+  "short_descr": "an apple",
+  "description": "A large fresh apple is on the ground.",
+  "material": "magic",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [10, 10, 0, 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 15
+ },
+ {
+  "vnum": 13546,
+  "name": "meal",
+  "short_descr": "a hot meal",
+  "description": "A hot meal has been dropped here.",
+  "material": "magic",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [50, 50, 0, 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 70
+ },
+ {
+  "vnum": 13547,
+  "name": "leather boots",
+  "short_descr": "a pair of leather boots",
+  "description": "A pair of leather boots are on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 12,
+  "cost": 60
+ },
+ {
+  "vnum": 13548,
+  "name": "white dress",
+  "short_descr": "a beautiful white dress",
+  "description": "A well made white dress is on the ground.",
+  "material": "cloth",
+  "item_type": "trash",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 150
+ },
+ {
+  "vnum": 13549,
+  "name": "suit black",
+  "short_descr": "a black suit",
+  "description": "A finely stitched black suit is on the floor.",
+  "material": "cloth",
+  "item_type": "trash",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 140
+ },
+ {
+  "vnum": 13554,
+  "name": "steel ring",
+  "short_descr": "a smooth-steel ring",
+  "description": "A ring of prefectly smooth steel lies on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "finger"],
+  "value": [18, 12, 18, 11, 0],
+  "level": 35,
+  "weight": 5,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 13555,
+  "name": "white cloth cape",
+  "short_descr": "a cape of pure white cloth",
+  "description": "A piece of white cloth has been dropped on the floor.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_evil"],
+  "wear_flags": ["take", "about"],
+  "value": [21, 27, 21, 39, 12],
+  "level": 40,
+  "weight": 7,
+  "cost": 18000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -8,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 40
+   },
+   {
+    "location": 14,
+    "modifier": 40,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 13556,
+  "name": "silver belt",
+  "short_descr": "a silver-studded belt buckle",
+  "description": "A beautiful belt buckle lies on the ground.",
+  "material": "silver",
+  "item_type": "armor",
+  "wear_flags": ["take", "waist"],
+  "value": [29, 22, 29, 18, 5],
+  "level": 40,
+  "weight": 13,
+  "cost": 19800,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 13558,
+  "name": "steel buckler shield",
+  "short_descr": "a reinforced steel buckler",
+  "description": "A large steel buckler is on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_evil"],
+  "wear_flags": ["take", "shield"],
+  "value": [92, 61, 92, 57, 3],
+  "level": 40,
+  "weight": 41,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13560,
+  "name": "ivory steel sword longsword",
+  "short_descr": "an ivory-hilted steel longsword",
+  "description": "A large sword with an ivory hilt is on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "bless", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 5, 3, 32],
+  "level": 44,
+  "weight": 25,
+  "cost": 14000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 44
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 44
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 44
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "item_type": "instrument",
+    "limit": 12
+   }
+  },
+  "vnum": 13561,
+  "name": "mandolin",
+  "short_descr": "a carefully crafted mandolin",
+  "description": "A carefully crafted mandolin is here.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 6,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 80,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 40
+   }
+  ]
+ }
+]

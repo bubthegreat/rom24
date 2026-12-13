@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Shadowlands",
+ "credits": "{35 51} TheDark Nightfall Keep",
+ "file_name": "nightfall.are",
+ "index": 76,
+ "min_vnum": 14000,
+ "max_vnum": 14299
+}

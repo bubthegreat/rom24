@@ -1,0 +1,136 @@
+[
+ {
+  "vnum": 5800,
+  "name": "A Shimmering Portal - The Pinnacle",
+  "description": "You stand in a rift in time and space, and perhaps reality itself.  Blue,\nteal, and purple hues move quickly and chaotically around you in every\ndirection, and there are no defined walls or ceiling.  Countless cryptic\nrunes dance in the air about the portal, giving testament to the immense\namount of magical power harnessed by the founders to tear reality itself. \nThe air around you vibrates and hums with raw magical energy and the sheer\npotency of the magic can be felt in waves through the body.  In the chaos of\nthis void, the Seneschal, the Tower's most powerful mage, stands watch over\nthe sacred Orb of Magic and the Tome of Infinity, where the most powerful\nspells and magical secrets of the Tower are kept.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "law", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "down": {
+    "to": 5801,
+    "description": "The third floor of the Tower of the Collective lies down.  \n"
+   }
+  }
+ },
+ {
+  "vnum": 5801,
+  "name": "The Tower of the Collective - Third Level",
+  "description": "The third level of the Tower of the Collective is the first level where\ntrue sorcerers and magicians are admitted.  Students and other learners are\nforced to stay below in the lower levels, as serious study and delving into\nthe realm of magic begins here.  On this floor, the members of Arcana\nfurther Thera's knowledge and uses of magic.  Tables with massive texts line\nthe walls of the room, and the center of the room is entirely clear,\nintended for the sorcerers to experiment newfound magic.  The library and\nlower levels are down a spiral staircase on the eastern side of the room,\nwhile a large staircase leads up through a shimmering portal in the center\nof the room.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 5806,
+    "description": "The smell of concoctions and bubbling noises emanate from the south.  \n",
+    "key": 0
+   },
+   "up": {
+    "to": 5800,
+    "description": "A shimmering portal has been ripped in space at the Tower's peak.  \n"
+   },
+   "down": {
+    "to": 5802,
+    "description": "The second floor of the tower lies down.  \n"
+   }
+  }
+ },
+ {
+  "vnum": 5802,
+  "name": "The Tower of the Collective - Second Level",
+  "description": "The whole circumfrance of this room is lined with bookshelves.  Fellow\nstudents bustle about with books in thier hands reading books on spells and\nrepeating incantions as they walk about.  Different chairs and couches fill\nthe center of the room where students can sit and discuss different spells\nwith one another.  Countless bookshelves adorn this massive room that forms\nthe second level of the tower.  Students and full-fledged sorcerers alike\nfind leisure in spending time here, reading books on magic and the history\nof the Collective.  Desks fill certain cleared areas of the library and are\nall populated to near-capacity by studious magicians, and couches are\ncomfortably, and conveniently, placed to promote discussion about spells and\nknowledge between the library's visitors.  The outer walls retain their\nshimmering, glass-like appearance.  A large spiral staircase in the eastern\nend of the room leads back down to the first level, while another spiral\nstaircase on the western end of the room leads upwards to the third level of\nthe tower.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "up": {
+    "to": 5801,
+    "description": "The third floor of the Tower of the Collective lies up.  \n"
+   },
+   "down": {
+    "to": 5803,
+    "description": "The bottom floor of the Tower of the Collective lies down.  \n"
+   }
+  }
+ },
+ {
+  "vnum": 5803,
+  "name": "The Tower of the Collective - First Level",
+  "description": "You stand in the lowest level of the tower, in a room reminiscent of an\nindoor courtyard.  The floors are tiled with white marble and what would be\na large circular room is divided into several: some classrooms, and others\npractice rooms.  The outer walls are composed of a material similar to\nglass, but the tough, ethereal texture hints unnatural forces at work. \nStudents of magic and those hoping to one day be found among the tower's\nranks comprise most of the magicians on this level, studying and practicing\ntheir magic.  A large spiral staircase begins on the western end of this\nroom, leading to the second level, and the tower's exterior is towards the\nsouth.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 5804,
+    "description": "The entrance to the Tower of the Collective, a spectral bridge, lies to\nthe south.  \n"
+   },
+   "up": {
+    "to": 5802,
+    "description": "The second floor of the tower lies up.\n"
+   }
+  }
+ },
+ {
+  "vnum": 5804,
+  "name": "Outside the Tower",
+  "description": "You stand outside a tower wrought of pure magic.  The outer walls\nshimmer similarly to glass and reflect a spectrum of colors when the pulsing\nstars in the distance reach their peak brightness.  Near the entrance, large\ncrystal spires pierce high into the dark sky above.  Mere proximity to the\ntower heightens the mind's awareness, and it is obvious that raw power\nradiates from the tower and spires themselves.  A rune-covered arch stands\nat the entrance to the tower to the north, while the mystical path continues\nto the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 5803,
+    "description": "The bottom floor of the Tower of the Collective lies north.  \n"
+   },
+   "south": {
+    "to": 5805,
+    "description": "The spectral bridge runs towards the south, ending at magnificent\nspectral gates.  \n"
+   }
+  }
+ },
+ {
+  "vnum": 5805,
+  "name": "The Mystical Path",
+  "description": "A shimmering arch, made of cyan-colored crystal, stands erect here. \nPulsing white runes not only cover the sides and top of the gate, but also\nfloat in mid-air about it.  The stars in the distance pulse in coordination\nwith the runes, making the surrounding light shift repeatedly from\nsignificantly bright to eerily dim.  Past the gate, to the north, a road of\nflickering white leads the way through space towards the Tower of the\nEternal Collective.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 5804,
+    "description": "The spectral bridge runs toward the north, ending in front of a looming tower.\n"
+   },
+   "east": {
+    "to": 9310,
+    "description": "Uncharted parts of the galaxy lie to the east.\n"
+   }
+  }
+ },
+ {
+  "vnum": 5806,
+  "name": "The Arcane Brewery",
+  "description": "Bubbling can be heard from all directions in this room.  Here, sorcerers\ndelving in the art of potion-brewing and other physical creations infused\nwith magic perform their work.  Laboratories in separate rooms nearby study\nthe effects of certain concoctions, as well as how to transfer existing\nmagic to bottles of liquid for the Collective to use.  A man stands behind a\ncounter, being handed potions by workers and selling them as necessary. \nTowards the north, the main room of the third level can be found.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 5801,
+    "description": "The third floor of the Tower lies back to the north.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5809,
+  "name": "The Source Of Magic",
+  "description": "You are in a limitless area of white. The essence of pure magic surrounds you,\nand your power knows no limits in this sea of magic. You feel as though you are\none with all magic.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob", "indoors", "private", "no_recall"],
+  "extra_descr": [
+   {
+    "keyword": "writing wall",
+    "description": "The writing says 'A pray to the GODS will not be heard, though\nthe only exit is death..... Mother, I love you'.\n"
+   },
+   {
+    "keyword": "skeletons",
+    "description": "The skeletons looks like they had suffered the death of hunger.\nOne of them looks like he has written something at the wall.\n"
+   }
+  ]
+ }
+]

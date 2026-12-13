@@ -1,0 +1,658 @@
+[
+ {
+  "vnum": 29350,
+  "name": "black mace ",
+  "short_descr": "an old black mace",
+  "description": "An old, black iron mace lies here undisturbed",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 6, 7, 7, 0],
+  "level": 40,
+  "weight": 23,
+  "cost": 1000
+ },
+ {
+  "vnum": 29351,
+  "name": "glowing skull",
+  "short_descr": "a Flaming Skull",
+  "description": "A human skull floats here, outlined in blue flames.",
+  "material": "stone",
+  "item_type": "light",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 48,
+  "weight": 9,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": -2,
+    "level": 48
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 48
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 48
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 48
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 48
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 48
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 29352,
+  "name": "wand onyx",
+  "short_descr": "an onyx encrusted wand",
+  "description": "A wand carved from onyx is laying here.",
+  "material": "gem",
+  "item_type": "wand",
+  "extra_flags": ["hum", "evil", "vis_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, 10, 10, "shield", 0],
+  "level": 50,
+  "weight": 6,
+  "cost": 500
+ },
+ {
+  "vnum": 29353,
+  "name": "rod iron crystals blackwhite black white",
+  "short_descr": "a rod of iron, covered with black and white crystals",
+  "description": "A rod of iron sits here, radiating an aura of darkness.",
+  "material": "iron",
+  "item_type": "wand",
+  "extra_flags": ["dark", "evil", "magic", "rot_death", "melt_drop"],
+  "wear_flags": ["take", "hold"],
+  "value": [55, 3, 3, "earthbind", 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 20000
+ },
+ {
+  "vnum": 29354,
+  "name": "garnet ring",
+  "short_descr": "a Garnet Ring",
+  "description": "A small garnet ring lies here amongst the treasure.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "magic", "no_drop"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 58,
+  "weight": 5,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 58
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 58
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 58
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 58
+   }
+  ]
+ },
+ {
+  "vnum": 29355,
+  "name": "bracer night",
+  "short_descr": "the Bracer of the Night",
+  "description": "A black bracer covered in ancient runes lies here.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [58, 44, 58, 40, 0],
+  "level": 54,
+  "weight": 18,
+  "cost": 1500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 54
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 54
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 54
+   }
+  ]
+ },
+ {
+  "vnum": 29356,
+  "name": "amulet night",
+  "short_descr": "the Amulet of the Night",
+  "description": "An old amulet lies here glowing in unnatural blue light.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [66, 49, 66, 41, 0],
+  "level": 60,
+  "weight": 13,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 60
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 29357,
+  "name": "ancient longsword sword",
+  "short_descr": "an Ancient Longsword",
+  "description": "An old longsword floats here, glowing slightly.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 10, 6, 3, 136],
+  "level": 60,
+  "weight": 18,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 29358,
+  "name": "black scale dragon",
+  "short_descr": "a black dragon scale",
+  "description": "A black dragon scale that's been torn from one of the beasts.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [224, 173, 224, 155, 0],
+  "level": 60,
+  "weight": 43,
+  "cost": 1200,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 60
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 3,
+    "modifier": -2,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29359,
+  "name": "hell sword wraith",
+  "short_descr": "the Hell's Wraith",
+  "description": "This sword was supposedly forged in the depths of Hell.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "magic", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 9, 6, 42, 20],
+  "level": 60,
+  "weight": 21,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 60
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 4,
+    "modifier": -1,
+    "level": 60
+   },
+   {
+    "location": 3,
+    "modifier": -1,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["healer"]
+   }
+  },
+  "vnum": 29360,
+  "name": "robes sorceror",
+  "short_descr": "the sorceror's robes",
+  "description": "The sorcerors robes lay here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark", "invis", "magic", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "about"],
+  "value": [47, 62, 47, 88, 0],
+  "level": 60,
+  "weight": 7,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 150,
+    "level": 60
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 29361,
+  "name": "infinity scroll",
+  "short_descr": "the Infinity Scroll",
+  "description": "The old scroll rumored to have answers to all questions. (Unfortunately you just killed the last thing in existance that could read it.)",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 9,
+  "cost": 7500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 60
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 60
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 29362,
+  "name": "silvery potion",
+  "short_descr": "a silvery potion ",
+  "description": "A silvery potion has been left in the desk",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, "invisibility", "detect invis", "detect magic", "detect poison"],
+  "level": 40,
+  "weight": 7,
+  "cost": 1000
+ },
+ {
+  "vnum": 29363,
+  "name": "key golden",
+  "short_descr": "a golden key",
+  "description": "A golden key lies here in the book.",
+  "material": "gold",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 29364,
+  "name": "boots water walking waterwalking",
+  "short_descr": "boots of waterwalking",
+  "description": "Some old leather boots with fish painted on them rest here in the closet.",
+  "material": "mithril",
+  "item_type": "boat",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 92,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 40
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 40,
+    "where": 0,
+    "bitvector": 268435456
+   }
+  ]
+ },
+ {
+  "vnum": 29365,
+  "name": "thieve's tunic",
+  "short_descr": "a Thieve's Tunic",
+  "description": "A black shirt with many pockets.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "body"],
+  "value": [58, 45, 58, 40, 0],
+  "level": 40,
+  "weight": 36,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 29366,
+  "name": "paper blank",
+  "short_descr": "a blank piece of paper",
+  "description": "A deteriorating piece of blank paper rests here on a shelf.",
+  "material": "paper",
+  "item_type": "gem",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 3],
+  "level": 35,
+  "weight": 3,
+  "cost": 2000
+ },
+ {
+  "vnum": 29367,
+  "name": "chair wooden",
+  "short_descr": "a large wooden chair",
+  "description": "A large wooden chair sits here at the head of the table",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 29368,
+  "name": "table dining",
+  "short_descr": "a huge dining table",
+  "description": "A huge dining table",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 29369,
+  "name": "book shelf bookshelf",
+  "short_descr": "an old wooden bookshelf",
+  "description": "An old wooden bookshelf lining the eastern wall",
+  "material": "wood",
+  "item_type": "container",
+  "value": [10, 0, 0, 0, 75],
+  "level": 40,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 29370,
+  "name": "desk mahogany",
+  "short_descr": "a large mahogany desk",
+  "description": "A large mahogany desk rests against the western wall",
+  "material": "wood",
+  "item_type": "container",
+  "value": [999, 0, 22001, 499, 75],
+  "level": 40,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 29371,
+  "name": "closet",
+  "short_descr": "a closet carved into the wall",
+  "description": "A large closet, carved into the wall.",
+  "material": "stone",
+  "item_type": "container",
+  "value": [999, 0, 29363, 499, 75],
+  "level": 40,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 29372,
+  "name": "pedestal",
+  "short_descr": "the bone pedestal",
+  "description": "A ancient, infernal bone pedestal rises from the floor.",
+  "material": "leather",
+  "item_type": "container",
+  "extra_flags": ["glow", "magic"],
+  "value": [100, 0, 0, 50, 75],
+  "level": 40,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "vnum": 29373,
+  "name": "cross obsidian",
+  "short_descr": "a large obsidian cross",
+  "description": "A large obsidian cross",
+  "material": "stone",
+  "item_type": "furniture",
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["healer"]
+   }
+  },
+  "vnum": 29374,
+  "name": "strange urn bolidy fluids",
+  "short_descr": "a strange urn containing bodily fluids",
+  "description": "A strange urn is here, its gruesome contents glowing purple.",
+  "material": "glass",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "dark", "evil", "no_drop", "anti_good", "no_remove", "no_locate", "no_uncurse"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 52,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29375,
+  "name": "sceptre necruvian",
+  "short_descr": "the sceptre of necruvian",
+  "description": "A small black sceptre lies here, burning with infernal energy.",
+  "material": "bone",
+  "item_type": "wand",
+  "extra_flags": ["glow", "dark", "evil", "no_drop", "anti_good", "anti_neutral", "rot_death", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [55, 1, 1, "rot", 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 75,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 51
+   }
+  ]
+ }
+]

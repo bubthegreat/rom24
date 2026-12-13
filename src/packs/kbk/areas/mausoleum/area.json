@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Mausoleum",
+ "credits": "{25 51} Khargqw Mausoleum",
+ "file_name": "mausoleum.are",
+ "index": 74,
+ "min_vnum": 4600,
+ "max_vnum": 4699
+}

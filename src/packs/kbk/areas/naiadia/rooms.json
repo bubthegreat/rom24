@@ -1,0 +1,2207 @@
+[
+ {
+  "vnum": 20400,
+  "name": "The Respite",
+  "description": "A cool pond of crystal clear water lies in the middle of a small\nclearing.  Flowers of various colors surround the pond, and birds \nfrolic through the air singing happy songs.  The peaceful sensation\nurges you to sit down, rest, have a drink of fresh water, and take\na relaxing break from the toils the forest has to offer.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "private"],
+  "exits": {
+   "down": {
+    "to": 20532,
+    "key": 20400,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 20401,
+  "name": "The Channeler's & Elementalist's Guild",
+  "description": "Upon entering this room, you are amazed at how tidy it actually is.  \nIt goes against everything you have ever heard of about a wizard's\nworkshop.  There are orderly bookshelves along all of the walls,\ncontaining treatises on magic and magic theory.  Tables are spaced\nevenly throughout the room, allowing contemplative study and thought.\nThe guildmaster sits at his desk, patiently leafing through a\nspellbook, waiting to answer any questions you may have for him.\nThe doorway to the south leads outside.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 20405,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20402,
+  "name": "The Ranger's Guild",
+  "description": "This peaceful appearing glade contains several people tending to a \nwide variety of wild animals or working on an assortment of wooded \nprojects.  The fluid grace with which they go about their tasks\nbelies their deadly combative skills.  The guildmaster queitly\napproaches and offers her services.  Civilization starts to the\nsouth.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 20410,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20405,
+  "name": "Entrance to the Channeler's & Elementalist's Guild",
+  "description": "A nice footpath leads to an elegant house set back off the street,\noverlooking the ocean.  A crisp breeze ruffles your hair as you walk\nup to the door.  The front door of the residence is to the north and\nthe street continues to the south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20401,
+    "key": 0
+   },
+   "south": {
+    "to": 20416,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20406,
+  "name": "Entrance to the Necromancer's Guild",
+  "description": "A wizard's tower stands before you.  Tendrils of smoke seem to waft \nfrom the windows as you approach.  The door appears to be to the\neast, while the street continues to the south.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20407,
+    "key": 0
+   },
+   "south": {
+    "to": 20417,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20407,
+  "name": "The Necromancer's Guild",
+  "description": "The prototypical wizard's laboratory.  Beakers and vials of every \nshape and size clutter the workbenches lining the walls of this\nroom.  Corpses in every state of decay are strewn throughout the\nroom.  A wizened old woman stands by one of the tables and offers\nher assistance in training you.  The doorway to the west leads out.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 20406,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20408,
+  "name": "The Warrior's Guild",
+  "description": "A large training field and parade ground are here.  Scores of young\npeople are paired off to train defensive and offensive skills with \neach other, both hand to hand and weapon's training.  A very large\nman is efficiently aiding any and all who seek to learn from his\ngreat wisdom in all the tactical disciplines.  A doorway leads to\nthe east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 20409,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20409,
+  "name": "Entrance to the Warrior's Guild",
+  "description": "A large tent-like structure sits right off the roadway here.  It\nhas a weapons rack and an armor rack leaned against opposite walls.\nThrough the doorway to the west, sounds of clashing arms can be\nheard.  The street continues to the south.\n",
+  "sector_type": 1,
+  "exits": {
+   "south": {
+    "to": 20420,
+    "key": 0
+   },
+   "west": {
+    "to": 20408,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20410,
+  "name": "Entrance to the Ranger's Guild",
+  "description": "A small glade is here.  It appears very peaceful and quiet.  A sense \nof serenity passes over you as you hear a large variety of birds \nsinging.  A trail leads further north through the glade while the\nstreet is to the south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20402,
+    "key": 0
+   },
+   "south": {
+    "to": 20421,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20414,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  The road continues to\nthe south and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20415,
+    "key": 0
+   },
+   "south": {
+    "to": 20426,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20415,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  The road continues to\nthe east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20416,
+    "key": 0
+   },
+   "west": {
+    "to": 20414,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20416,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  To the north is the\nChanneler's & Elementalist's Guild, to the south is the Mayor's\nOffice and the road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20405,
+    "key": 0
+   },
+   "east": {
+    "to": 20417,
+    "key": 0
+   },
+   "south": {
+    "to": 20428,
+    "key": 0
+   },
+   "west": {
+    "to": 20415,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20417,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  To the north is the\nNecromancer's Guild and the road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20406,
+    "key": 0
+   },
+   "east": {
+    "to": 20418,
+    "key": 0
+   },
+   "west": {
+    "to": 20416,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20418,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  The road continues\nto the south and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "south": {
+    "to": 20430,
+    "key": 0
+   },
+   "west": {
+    "to": 20417,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20419,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  The road continues to the south and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20420,
+    "key": 0
+   },
+   "south": {
+    "to": 20432,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20420,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  The the north lies the Warrior's Guild and the road\ncontinues to the east and the west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20409,
+    "key": 0
+   },
+   "east": {
+    "to": 20421,
+    "key": 0
+   },
+   "west": {
+    "to": 20419,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20421,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  To the north is the Ranger's Guild, to the south is\nthe Memorial and the road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20410,
+    "key": 0
+   },
+   "east": {
+    "to": 20422,
+    "key": 0
+   },
+   "south": {
+    "to": 20434,
+    "key": 0
+   },
+   "west": {
+    "to": 20420,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20422,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  The road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20423,
+    "key": 0
+   },
+   "west": {
+    "to": 20421,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20423,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  The road continues to the south and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "south": {
+    "to": 20436,
+    "key": 0
+   },
+   "west": {
+    "to": 20422,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20426,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  To the east is the\nNaiadian Guardsmen's Headquarters and the road continues to the\nnorth and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20414,
+    "key": 0
+   },
+   "east": {
+    "to": 20427,
+    "key": 0
+   },
+   "south": {
+    "to": 20438,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20427,
+  "name": "The Naiadian Guardsmen's Headquarters",
+  "description": "This obsidian building stands out like a rose among briars in\nthis lovely city, but it has a beauty of a subtly different\nnature, making it fit in easily.  The shield and symbol of the\nNaiadian Guardsmen adorn the walls to either side of the doorway.\nThe business offices are functional, but slightly enchanting as\nwell.  The guardsmen come here to receive their orders for the\nday and to unwind after their shifts.  The place seems to be alive\nwith a constant bustle, but no one seems to be rushed.  The lack of\nserious crime on this island is apparent in the easy manner of the\nguards; however, they do handle their weapons in a professional\nmanner.  The training facilities are state of the art and the\ninstructors are firm taskmasters.  Clearly this professional force\ncan handle any amount of trouble if the need were ever to arise.\nThe street continues to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 20426,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20428,
+  "name": "The Mayor's Office",
+  "description": "This is the place where it all begins, the office of the lady in\ncharge.  Here is where legislation from the town council is signed\ninto law.  The mayor is a happy woman, and it shows in the way\nshe runs things.  People from near and far come to Naiadia to study\nthe day to day operation of this government, for it is truly a\nmarvel of the known world.  The street continues to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 20416,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20429,
+  "name": "The Naiadian Townhall",
+  "description": "This is the building in which the Naiadian Council meets to pass the\nlaws governing this fair city.  All meetings are open to any who wish\nto view them, but only the council members may vote.  No meeting is\ncurrently going on, but people wander through the building, admiring\nthe works of art and talking.  The street continues to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 20430,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20430,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  To the west is the\nNaiadian Townhall and the road continues to the north and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20418,
+    "key": 0
+   },
+   "south": {
+    "to": 20442,
+    "key": 0
+   },
+   "west": {
+    "to": 20429,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20431,
+  "name": "A Sandy Path",
+  "description": "This lovely, palm tree lined path is covered in fine beach sand, polished\nby the wind and waves for so long that it is nearly white.  It reflects back\nboth the sunlight by day and the moonlight by night in an almost hypnotic\nfashion.  The North Gate is to the south and the beach is to the \nnorth.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 17874,
+    "key": 0
+   },
+   "south": {
+    "to": 20443,
+    "keyword": "gate",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 20432,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  To the east is the Lobster Pot and the road continues\nto the north and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20419,
+    "key": 0
+   },
+   "east": {
+    "to": 20433,
+    "key": 0
+   },
+   "south": {
+    "to": 20444,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20433,
+  "name": "The Lobster Pot",
+  "description": "This small cozy restaurant has a decided nautical cast to its decor. \nThere are lifebuoys, life preservers, sailor's outfits, and other seagoing\nitems lining the walls.  The aroma of boiled lobster wafts from the kitchen,\nmaking your mouth water as you wait for the first taste of the exquisitely\nprepared food.  The doorway to the west leads back outside.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 20432,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20434,
+  "name": "The Memorial",
+  "description": "As you enter this room, a wave of reverence fills your entire body.  This\nshrine is dedicated to all of the ships that have been lost at sea over the\nyears.  The people of this fine city have placed a marker here commemorating\nall the sailors lost in this region.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 20421,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20435,
+  "name": "The Armory",
+  "description": "This small store is filled with an unbelievable assortment of armor \nand protective devices.  There is a slight nautical cast to the\nselection, as is to be expected in the middle of the sea, but there\nare more common items as well.  The shopkeeper smiles a winning\nsmile as you enter the door and proudly shows you his wares.  The\nstreet continues to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 20436,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20436,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  To the west is the Armory and the road continues to\nthe north and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20423,
+    "key": 0
+   },
+   "south": {
+    "to": 20448,
+    "key": 0
+   },
+   "west": {
+    "to": 20435,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20438,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  To the east is the\nNaiadian Jail and the road continues to the north and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20426,
+    "key": 0
+   },
+   "east": {
+    "to": 20439,
+    "key": 0
+   },
+   "south": {
+    "to": 20449,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20439,
+  "name": "The Naiadian Jail",
+  "description": "Even the detention center for this community is aesthetically pleasing. \nTroublemakers are kept in orderly rooms, furnished adequate food, and\ntreated with respect even though they broke the law.  The windows are\nnumerous and filled with a magical construct of glassteel, utterly\nunbreakable but transparent as a still pond.  The walls are of thick marble,\nbut they are in pastel shades to match the ever present flora of the city. \nThe doorway to the west leads back to the street.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 20438,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20440,
+  "name": "First Bank of Naiadia",
+  "description": "Tastefully decorated in an ocean motif, the First Bank of Naiadia\nhappily caters to the townsfolk and all the seafarers just passing\nthrough.  A small, plush couch has been placed along one wall for\nthe comfort of those waiting their turn in line.  Beautifully hand\nembroidered, it depicts a scene of a coral reef.  The road is to\nthe south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_newbie"],
+  "exits": {
+   "south": {
+    "to": 20451,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20441,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  The road continues\nto the south and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20442,
+    "key": 0
+   },
+   "south": {
+    "to": 20452,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20442,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  To the east is the\nNorth Gate and the road continues to the north and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20430,
+    "key": 0
+   },
+   "east": {
+    "to": 20443,
+    "key": 0
+   },
+   "west": {
+    "to": 20441,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20443,
+  "name": "North Gate",
+  "description": "Ivy, carefully pruned back so as not to overwhelm the flowers\ngrowing nearby, creeps up the brick colonnades and onto the\ngates themselves.  Painted white to offset the gracefully\nclimbing vines, the gates are handworked wrought iron, specially\ntreated to avoid rust in the corrosive sea air.  Although\nclosed at night, the gates are never locked, for the people of\nNaiadia have always led an untroubled, worry-free existance.\nNorth leads to the sea, south leads to the Center Square, east\nleads to the NorthEast Quadrant and west leads to the NorthWest\nQuadrant.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20431,
+    "keyword": "gate",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 20444,
+    "key": 0
+   },
+   "south": {
+    "to": 20454,
+    "key": 0
+   },
+   "west": {
+    "to": 20442,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20444,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  To the west is the North Gate and the road continues\nto the north and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20432,
+    "key": 0
+   },
+   "east": {
+    "to": 20445,
+    "key": 0
+   },
+   "west": {
+    "to": 20443,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20445,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  The road continues to the south and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "south": {
+    "to": 20456,
+    "key": 0
+   },
+   "west": {
+    "to": 20444,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20446,
+  "name": "The Training Yard",
+  "description": "People from all walks of life come to this place to enrich \nthemselves, physically and mentally.  There are knowledgeable\ninstructors on hand to show you how to properly work out to\nincrease your physical and mental attributes.  As you enter,\na genial, young man walks up to you and offers his services.\nThe street continues to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 20457,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20447,
+  "name": "The Weapon's Emporium",
+  "description": "This small shop contains the finest in weaponry, both exotic and\ncommonplace.  There is a large variety to choose from and the salesman is\nquite knowledgeable about their origins.  With a knowing eye he appraises\nyour weapons and offers you the assortment that seems to be what you are in\nneed of.  The doorway to the east leads back out to the street.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 20448,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20448,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  To the west is the Weapon's Emporium and the road\ncontinues to the north and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20436,
+    "key": 0
+   },
+   "south": {
+    "to": 20459,
+    "key": 0
+   },
+   "west": {
+    "to": 20447,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20449,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  The road continues to\nthe north and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20438,
+    "key": 0
+   },
+   "east": {
+    "to": 20450,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20450,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  The road continues to\nthe east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20451,
+    "key": 0
+   },
+   "west": {
+    "to": 20449,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20451,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  To the north is the\nFirst Bank of Naiadia and the road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20440,
+    "key": 0
+   },
+   "east": {
+    "to": 20452,
+    "key": 0
+   },
+   "west": {
+    "to": 20450,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20452,
+  "name": "Road in the NorthWest Quadrant",
+  "description": "Varicolored peonies, of every imaginable tint, create a winsome,\nlighthearted atmostphere along the street leading around the \nNorthWest Quadrant.  Carefully laid out and lovingly tended, they\nform the shapes of the exotic, and sometimes dangerous, fish that\ngrace the sea surrounding the town.  The street itself is paved\nin brick, imported from some faraway land.  To the south is the\nWest Gate and the road continues to the north and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20441,
+    "key": 0
+   },
+   "south": {
+    "to": 20461,
+    "key": 0
+   },
+   "west": {
+    "to": 20451,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20453,
+  "name": "The Central Walkway",
+  "description": "The busiest section of Naiadia, many townsfolk stroll around\nthe walkway, stopping almost constantly to chat with neighbors\nand friends.  Wrought iron benches, painted white and handworked\nto depict life under the sea, have been thoughfully laid out at\nintervals so that those wishing to stay and talk for a while can\nmake themselves comfortable.  Tulips of various shading and hues\nhave been lovingly planted on either side of the benches to\nfurther enhance the cozy atmosphere.  The gentle fragrance of\nmagnolias drifts past from a nearby tree.  The walkway continues\nto the south and east.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 20454,
+    "key": 0
+   },
+   "south": {
+    "to": 20462,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20454,
+  "name": "The Central Walkway",
+  "description": "The busiest section of Naiadia, many townsfolk stroll around\nthe walkway, stopping almost constantly to chat with neighbors\nand friends.  Wrought iron benches, painted white and handworked\nto depict life under the sea, have been thoughfully laid out at\nintervals so that those wishing to stay and talk for a while can\nmake themselves comfortable.  Tulips of various shading and hues\nhave been lovingly planted on either side of the benches to\nfurther enhance the cozy atmosphere.  The gentle fragrance of\nmagnolias drifts past from a nearby tree.  To the north is the\nNorth Gate, to the south is the Center Square and the walkway\ncontinues to the east and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 20443,
+    "key": 0
+   },
+   "east": {
+    "to": 20455,
+    "key": 0
+   },
+   "south": {
+    "to": 20463,
+    "key": 0
+   },
+   "west": {
+    "to": 20453,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20455,
+  "name": "The Central Walkway",
+  "description": "The busiest section of Naiadia, many townsfolk stroll around\nthe walkway, stopping almost constantly to chat with neighbors\nand friends.  Wrought iron benches, painted white and handworked\nto depict life under the sea, have been thoughfully laid out at\nintervals so that those wishing to stay and talk for a while can\nmake themselves comfortable.  Tulips of various shading and hues\nhave been lovingly planted on either side of the benches to\nfurther enhance the cozy atmosphere.  The gentle fragrance of\nmagnolias drifts past from a nearby tree.  The walkway continues\nto the south and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 20464,
+    "key": 0
+   },
+   "west": {
+    "to": 20454,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20456,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  To the south is the East Gate and the road continues\nto the north and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20445,
+    "key": 0
+   },
+   "east": {
+    "to": 20457,
+    "key": 0
+   },
+   "south": {
+    "to": 20465,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20457,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  To the north is the Practice Yard and the road\ncontinues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20446,
+    "key": 0
+   },
+   "east": {
+    "to": 20458,
+    "key": 0
+   },
+   "west": {
+    "to": 20456,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20458,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  The road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20459,
+    "key": 0
+   },
+   "west": {
+    "to": 20457,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20459,
+  "name": "Road in the NorthEast Quadrant",
+  "description": "Violets, ranging from the lightest mauves to the deepest midnight \nblues, cheerfully decorate the street leading around the NorthEast\nQuadrant.  Carefully laid out and lovingly tended, they form the\nshapes of the various seashells that wash up on the beaches outside\nof town.  The street itself is paved in brick, imported from some\nfaraway land.  The road continues to the north and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20448,
+    "key": 0
+   },
+   "west": {
+    "to": 20458,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20460,
+  "name": "A Sandy Path",
+  "description": "This lovely, palm tree lined path is covered in fine beach sand, polished\nby the wind and waves for so long that it is nearly white.  It reflects back\nboth the sunlight by day and the moonlight by night in an almost hypnotic\nfashion.  The West Gate is to the east and the beach is to the north.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 20461,
+    "keyword": "gate",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 17840,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20461,
+  "name": "West Gate",
+  "description": "Ivy, carefully pruned back so as not to overwhelm the flowers\ngrowing nearby, creeps up the brick colonnades and onto the\ngates themselves.  Painted white to offset the gracefully\nclimbing vines, the gates are handworked wrought iron, specially\ntreated to avoid rust in the corrosive sea air.  Although closed\nat night, the gates are never locked, for the people of Naiadia\nhave always led an untroubled, worry-free existance.  North leads\nto the NorthWest Quadrant, south leads to the SouthWest Quadrant,\neast leads to the Center Square and west leads to the sea.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20452,
+    "key": 0
+   },
+   "east": {
+    "to": 20462,
+    "key": 0
+   },
+   "south": {
+    "to": 20470,
+    "key": 0
+   },
+   "west": {
+    "to": 20460,
+    "keyword": "gate",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 20462,
+  "name": "The Central Walkway",
+  "description": "The busiest section of Naiadia, many townsfolk stroll around\nthe walkway, stopping almost constantly to chat with neighbors\nand friends.  Wrought iron benches, painted white and handworked\nto depict life under the sea, have been thoughfully laid out at\nintervals so that those wishing to stay and talk for a while can\nmake themselves comfortable.  Tulips of various shading and hues\nhave been lovingly planted on either side of the benches to\nfurther enhance the cozy atmosphere.  The gentle fragrance of\nmagnolias drifts past from a nearby tree.  To the east is the\nCenter Square, to the west is the West Gate and the walkway\ncontinues to the north and south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 20453,
+    "key": 0
+   },
+   "east": {
+    "to": 20463,
+    "key": 0
+   },
+   "south": {
+    "to": 20471,
+    "key": 0
+   },
+   "west": {
+    "to": 20461,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20463,
+  "name": "Center Square",
+  "description": "A giant magnolia tree, its heady fragrance intoxicating the senses,\nstands in the heart of Naiadia casting soft shadows all across the Center\nSquare.  It's branches sway back and forth in the gentle breeze drifting in\noff the ocean, gently rocking the small swing someone attached to it.  When\nthe healer is free from his regular duties, he gladly pushes any small child\nwho wants a ride.  Despite the fact that all meeting and gatherings are held\nhere, the grass is always perfectly manicured and not a speck of litter can\nbe found anywhere.  The Square leads north, south, east and west to \nthe Central Walkway.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 20454,
+    "key": 0
+   },
+   "east": {
+    "to": 20464,
+    "key": 0
+   },
+   "south": {
+    "to": 20472,
+    "key": 0
+   },
+   "west": {
+    "to": 20462,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20464,
+  "name": "The Central Walkway",
+  "description": "The busiest section of Naiadia, many townsfolk stroll around\nthe walkway, stopping almost constantly to chat with neighbors\nand friends.  Wrought iron benches, painted white and handworked\nto depict life under the sea, have been thoughfully laid out at\nintervals so that those wishing to stay and talk for a while can\nmake themselves comfortable.  Tulips of various shading and hues\nhave been lovingly planted on either side of the benches to\nfurther enhance the cozy atmosphere.  The gentle fragrance of\nmagnolias drifts past from a nearby tree.  To the east is the\nEast Gate, to the west is the Center Square and the walkway\ncontinues to the north and south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 20455,
+    "key": 0
+   },
+   "east": {
+    "to": 20465,
+    "key": 0
+   },
+   "south": {
+    "to": 20473,
+    "key": 0
+   },
+   "west": {
+    "to": 20463,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20465,
+  "name": "East Gate",
+  "description": "Ivy, carefully pruned back so as not to overwhelm the flowers\ngrowing nearby, creeps up the brick colonnades and onto the\ngates themselves.  Painted white to offset the gracefully climbing\nvines, the gates are handworked wrought iron, specially treated\nto avoid rust in the corrosive sea air.  Although closed at night,\nthe gates are never locked, for the people of Naiadia have always\nled an untroubled, worry-free existance.  North leads to the\nNorthEast Quadrant, south leads to the SouthEast Quadrant, east\nleads to the sea and west leads to the Center Square.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20456,
+    "key": 0
+   },
+   "east": {
+    "to": 20466,
+    "keyword": "gate",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 20474,
+    "key": 0
+   },
+   "west": {
+    "to": 20464,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20466,
+  "name": "A Sandy Path",
+  "description": "This lovely, palm tree lined path is covered in fine beach sand, polished\nby the wind and waves for so long that it is nearly white.  It reflects back\nboth the sunlight by day and the moonlight by night in an almost hypnotic\nfashion.  The East Gate is to the west and the beach is to the east.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 17849,
+    "key": 0
+   },
+   "west": {
+    "to": 20465,
+    "keyword": "gate",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 20467,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  The road continues\nto the south and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20468,
+    "key": 0
+   },
+   "south": {
+    "to": 20478,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20468,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  The road continues\nto the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20469,
+    "key": 0
+   },
+   "west": {
+    "to": 20467,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20469,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  To the south is\nthe Source of Magic and the road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20470,
+    "key": 0
+   },
+   "south": {
+    "to": 20480,
+    "key": 0
+   },
+   "west": {
+    "to": 20468,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20470,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  To the north is\nthe West Gate and the road continues to the south and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20461,
+    "key": 0
+   },
+   "south": {
+    "to": 20481,
+    "key": 0
+   },
+   "west": {
+    "to": 20469,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20471,
+  "name": "The Central Walkway",
+  "description": "The busiest section of Naiadia, many townsfolk stroll around\nthe walkway, stopping almost constantly to chat with neighbors\nand friends.  Wrought iron benches, painted white and handworked\nto depict life under the sea, have been thoughfully laid out at\nintervals so that those wishing to stay and talk for a while can\nmake themselves comfortable.  Tulips of various shading and hues\nhave been lovingly planted on either side of the benches to\nfurther enhance the cozy atmosphere.  The gentle fragrance of\nmagnolias drifts past from a nearby tree.  The walkway continues\nto the north and east.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 20462,
+    "key": 0
+   },
+   "east": {
+    "to": 20472,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20472,
+  "name": "The Central Walkway",
+  "description": "The busiest section of Naiadia, many townsfolk stroll around\nthe walkway, stopping almost constantly to chat with neighbors\nand friends.  Wrought iron benches, painted white and handworked\nto depict life under the sea, have been thoughfully laid out at\nintervals so that those wishing to stay and talk for a while can\nmake themselves comfortable.  Tulips of various shading and hues\nhave been lovingly planted on either side of the benches to\nfurther enhance the cozy atmosphere.  The gentle fragrance of\nmagnolias drifts past from a nearby tree.  To the north is the\nCenter Square, to the South is the South Gate and the walkway\ncontinues to the east and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 20463,
+    "key": 0
+   },
+   "east": {
+    "to": 20473,
+    "key": 0
+   },
+   "south": {
+    "to": 20483,
+    "key": 0
+   },
+   "west": {
+    "to": 20471,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20473,
+  "name": "The Central Walkway",
+  "description": "The busiest section of Naiadia, many townsfolk stroll around\nthe walkway, stopping almost constantly to chat with neighbors\nand friends.  Wrought iron benches, painted white and handworked\nto depict life under the sea, have been thoughfully laid out at\nintervals so that those wishing to stay and talk for a while can\nmake themselves comfortable.  Tulips of various shading and hues\nhave been lovingly planted on either side of the benches to\nfurther enhance the cozy atmosphere.  The gentle fragrance of\nmagnolias drifts past from a nearby tree.  The walkway continues\nto the north and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 20464,
+    "key": 0
+   },
+   "west": {
+    "to": 20472,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20474,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  To the north is the East Gate and the road continues to the\nsouth and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20465,
+    "key": 0
+   },
+   "east": {
+    "to": 20475,
+    "key": 0
+   },
+   "south": {
+    "to": 20485,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20475,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  To the south is the General Store and the road continues to\nthe east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20476,
+    "key": 0
+   },
+   "south": {
+    "to": 20486,
+    "key": 0
+   },
+   "west": {
+    "to": 20474,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20476,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  The road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20477,
+    "key": 0
+   },
+   "west": {
+    "to": 20475,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20477,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  The road continues to the south and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "south": {
+    "to": 20488,
+    "key": 0
+   },
+   "west": {
+    "to": 20476,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20478,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  To the east is the\nLand Lubber's Boat Shop and the road continues to the north and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20467,
+    "key": 0
+   },
+   "east": {
+    "to": 20479,
+    "key": 0
+   },
+   "south": {
+    "to": 20490,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20479,
+  "name": "The Land Lubber's Boat Shop",
+  "description": "This bungalow contains rafts and boats of all types.  All of the\nselections are in pristine order, as if the proprietor had just finished the\nfinal coat of paint.  A smiling sailor welcomes you and offers his wares. \nThe steet continues to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 20478,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20480,
+  "name": "The Source of Magic",
+  "description": "This small shop is crammed full of magical things, although\neverything is very orderly and well seperated.  There are\npotions, scrolls, artifacts, components, and other items too\nnumerous to mention.  A beautiful woman, with gentle brown\neyes, offers you foci and implements of magical origins.  She\nhas quite a collection of some of the most fascinating treasures\nyou have ever seen.  The doorway to the north leads back out\ninto town.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 20469,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20481,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  The road continues\nto the north and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20470,
+    "key": 0
+   },
+   "east": {
+    "to": 20482,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20482,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  To the east is\nthe South gate and the road continues to the south and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20483,
+    "key": 0
+   },
+   "south": {
+    "to": 20494,
+    "key": 0
+   },
+   "west": {
+    "to": 20481,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20483,
+  "name": "South Gate",
+  "description": "Ivy, carefully pruned back so as not to overwhelm the flowers growing\nnearby, creeps up the brick colonnades and onto the gates themselves. \nPainted white to offset the gracefully climbing vines, the gates are\nhandworked wrought iron, specially treated to avoid rust in the corrosive\nsea air.  This gate is never closed, as many couples, yearning for a \nfew minutes alone, and townsfolk, seeking some exercise, enjoy taking\nmoonlit strolls through the beautiful gardens to the south.  North\nleads to the Center Square, east leads to the SouthEast Quadrant and\nwest leads to the SouthWest Quadrant.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20472,
+    "key": 0
+   },
+   "east": {
+    "to": 20484,
+    "key": 0
+   },
+   "south": {
+    "to": 20495,
+    "keyword": "gate",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 20482,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20484,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  To the west is the South Gate and the road continues to the\nsouth and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20485,
+    "key": 0
+   },
+   "south": {
+    "to": 20496,
+    "key": 0
+   },
+   "west": {
+    "to": 20483,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20485,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  The road continues to the north and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20474,
+    "key": 0
+   },
+   "west": {
+    "to": 20484,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20486,
+  "name": "The General Store",
+  "description": "Bins of various supplies fill this store.  Adventuring needs, \nhousehold provisions and more are available to suit any purpose.\nThe items have been thoughtfully grouped together by type of\nneed to make shopping easier.  The shopkeeper stands behind a\ncounter, smiling a friendly, welcoming smile as you enter the\nroom.  The doorway to the north leads back out to the street.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 20475,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20487,
+  "name": "Antiques and Collectibles",
+  "description": "At first, the clutter in this room seems to be just junk and refuse \nof the worst possible sort.  But, after consideration, you notice\nthat these items are retrieved salvage from nearby shipwrecks.  Each\nindividual piece has its own unique history.  Entering this room is\nlike stepping back in time to when these pieces belonged to others.\nA matronly woman bustles up and begins telling you tales about each\npiece that you seem interested in.  The doorway to the east leads\nback to the normal flow of things.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 20488,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20488,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  To the west is Antiques and Collectibles and the road continues\nto the north and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20477,
+    "key": 0
+   },
+   "south": {
+    "to": 20500,
+    "key": 0
+   },
+   "west": {
+    "to": 20487,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20490,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  To the east is \nAquatic Pets and the road continues to the north and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20478,
+    "key": 0
+   },
+   "east": {
+    "to": 20491,
+    "key": 0
+   },
+   "south": {
+    "to": 20503,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20491,
+  "name": "Aquatic Pets",
+  "description": "This classy little shop contains an assortment of playful animals.  \nJust like everything else on the island, there is a little bit of\na maritime air about the place.  There are large fishtanks with\nbeautiful exotic species of fish swimming inside.  There are also\nisland lizards, a few species of bird, and even a few seals.  A\nfriendly young lady walks up and ask to assist you in any way she\ncan.  The street continues to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "pet_shop"],
+  "exits": {
+   "west": {
+    "to": 20490,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20492,
+  "name": "The Storeroom",
+  "description": "The pets are kept here.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors"]
+ },
+ {
+  "vnum": 20493,
+  "name": "The Vegetarian's Delight",
+  "description": "A tempting variety of fruits and vegetables fill the shelves of this cozy\ncafe.  Everything from seaweed to fresh fruits of many varieties are offered\nhere.  The owner smiles pleasantly at you as he points out the specials he\nis offering today.  The street continues to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 20494,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20494,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  To the west is the\nVegetarian's Delight and the road continues to the north and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20482,
+    "key": 0
+   },
+   "south": {
+    "to": 20507,
+    "key": 0
+   },
+   "west": {
+    "to": 20493,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20495,
+  "name": "Path to the Gardens",
+  "description": "Half sand, half dirt, this small path is extremely well traversed.  \nRows of multicolored pansies and petunias, patterened in the shapes of the\nsurrounding sealife, line both sides of the walkway, giving passerbys \na small preview of the elegantly laid out gardens they lead to.  The \npath leads north to town and south to the gardens.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20483,
+    "keyword": "gate",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 20508,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20496,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  To the east is the Sushi Bar and the road continues to the\nnorth and south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20484,
+    "key": 0
+   },
+   "east": {
+    "to": 20497,
+    "key": 0
+   },
+   "south": {
+    "to": 20509,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20497,
+  "name": "The Sushi Bar",
+  "description": "Several intimate tables have been spaciously scattered throughout the\nrestuarant.  Vases, artistically decorated with deep blue orchids, grace the\ncenter of each table.  Candlelight casts soft shadows across the room, as\nwaiters move discretely from table to table, serving meals with the utmost\neffeciency and decorum.  The road is to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 20496,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20498,
+  "name": "Ye Olde Salt Saloon",
+  "description": "Walking the streets of this island paradise can sure work up a thirst. \nLuckily, an old sailor noticed the lack of quality drinking establishments\nin the city.  Opening this tavern turned out to be the finest decision of\nhis life.  People fill this room constantly.  There is always a line at the\ndoor waiting to get in.  Waitresses walk by carrying trays laden with fine\nbeverages.  A large bouncer sits at one end of a long teakwood and mahoganey\nbar, while the bartender rushes to keep up with all the orders.  The doorway\nto the south leads out to the street.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 20511,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20499,
+  "name": "Gemstones",
+  "description": "Long glass cases containing red velvet settings fill this chamber.  \nThe jewelry and baubles here would impress anyone.  There are rare\nblack pearls and fascinating amethysts and sapphires.  Diamonds,\nemeralds, and rubies abound as well.  All of the fittings appear\nto be either platinum or gold of the highest quality.  Necklaces\nthat seem to be worth a king's ransom lie beside some of the most\nexquisite rings you have ever seen.  A leathery old man with a\njeweller's loupe in his eye looks up as you enter and offers to\nhelp you make your selection.  The doorway to the east returns to\nthe street.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 20500,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20500,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  To the west is Gemstones and the road continues to the north\nand south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20488,
+    "key": 0
+   },
+   "south": {
+    "to": 20513,
+    "key": 0
+   },
+   "west": {
+    "to": 20499,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20503,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  The road continues\nto the north and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20490,
+    "key": 0
+   },
+   "east": {
+    "to": 20504,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20504,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  To the south is the\nAnti-Paladin's Guild and the road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20505,
+    "key": 0
+   },
+   "south": {
+    "to": 20516,
+    "key": 0
+   },
+   "west": {
+    "to": 20503,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20505,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  To the north is\nSkins 'R' Us, to the south is the Paladin's Guild and the road continues\nto the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20540,
+    "key": 0
+   },
+   "east": {
+    "to": 20506,
+    "key": 0
+   },
+   "south": {
+    "to": 20517,
+    "key": 0
+   },
+   "west": {
+    "to": 20504,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20506,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  To the south is\nthe Cleric's Guild and the road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20507,
+    "key": 0
+   },
+   "south": {
+    "to": 20518,
+    "key": 0
+   },
+   "west": {
+    "to": 20505,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20507,
+  "name": "Road in the SouthWest Quadrant",
+  "description": "Anemonies, ranging in various shades of white, red and purple, lend a\nlively air to the street leading around the SouthWest Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the beautiful mermaids\nand handsome mermen for which the town was named.  The street itself \nis paved in brick, imported from some faraway land.  The road continues\nto the north and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20494,
+    "key": 0
+   },
+   "west": {
+    "to": 20506,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20508,
+  "name": "Path to the Gardens",
+  "description": "Half sand, half dirt, this small path is extremely well traversed.  \nRows of multicolored pansies and petunias, patterened in the shapes\nof the surrounding sealife, line both sides of the walkway, giving\npasserbys a small preview of the elegantly laid out gardens they\nlead to.  The path leads north to town and south to the gardens.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20495,
+    "key": 0
+   },
+   "south": {
+    "to": 20520,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20509,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  The road continues to the north and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20496,
+    "key": 0
+   },
+   "east": {
+    "to": 20510,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20510,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  The road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20511,
+    "key": 0
+   },
+   "west": {
+    "to": 20509,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20511,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  To the north is Ye Olde Salt Saloon, to the south is the\nAssassin's Guild and the road continues to the east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20498,
+    "key": 0
+   },
+   "east": {
+    "to": 20512,
+    "key": 0
+   },
+   "south": {
+    "to": 20523,
+    "key": 0
+   },
+   "west": {
+    "to": 20510,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20512,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  To the south is the Thieves' Guild and the road continues to\nthe east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20513,
+    "key": 0
+   },
+   "south": {
+    "to": 20524,
+    "key": 0
+   },
+   "west": {
+    "to": 20511,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20513,
+  "name": "Road in the SouthEast Quadrant",
+  "description": "Multicolored crocus, of every conceivable hue and shade, stylishly\nenchace the street leading around the SouthEast Quadrant.  Carefully\nlaid out and lovingly tended, they form the shapes of the wild and\ndeadly sea serpents that plague those who travel across the Naiadian\nSea.  The street itself is paved in brick, imported from some faraway\nland.  The road continues to the north and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20500,
+    "key": 0
+   },
+   "west": {
+    "to": 20512,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20515,
+  "name": "The Anti-Paladin's Guild",
+  "description": "You are in a dark, cold room filled with devices of torture and \nunholy symbols dedicated to the dark Gods. Men and women of all\nraces study to better themselves at the arts of harming the realm\nand its' inhabitants.  The only exit is east to the buildings\nentrance.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 20516,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20516,
+  "name": "Entrance to the Anti-Paladin's",
+  "description": "The building erected here is dark and forboding.  Unlike the\nrest of the city this guild appears almost to be relegated to\nthe backstreets as some kind of foul parasitic presence.  The\nroad lies to the north.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20504,
+    "key": 0
+   },
+   "west": {
+    "to": 20515,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20517,
+  "name": "Entrance to the Paladin's Guild",
+  "description": "A small plot of undeveloped land is here.  There are various plants\ngrowing upon it that, although naturally occurring in this environment,\ndon't really fit in with the general aesthetic beauty of the rest of\nthe town.  The street continues to the north or you can go further into\nthe plot to the south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20505,
+    "key": 0
+   },
+   "south": {
+    "to": 20526,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20518,
+  "name": "Entrance to the Cleric's & Monk's Guild",
+  "description": "A small wayside temple is to the east.  Non-descript and completely\nunadorned, you barely glance at it once and then continue on your way.\nThe road continues to the north.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20506,
+    "key": 0
+   },
+   "east": {
+    "to": 20519,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20519,
+  "name": "The Cleric's & Monk's Guild",
+  "description": "This temple is much grander than it appeared from the outside.\nThere are many men and women here, some are involved in hand\nto hand and light weapons combat training, while others sit in\ncontemplative study.  A woman with a broad smile on her face\nwalks toward you and offers her services.  The doorway to the\nwest leads outside.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 20518,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20520,
+  "name": "Path to the Gardens",
+  "description": "Half sand, half dirt, this small path is extremely well traversed.  \nRows of multicolored pansies and petunias, patterened in the shapes\nof the surrounding sealife, line both sides of the walkway, giving\npasserbys  a small preview of the elegantly laid out gardens they\nlead to.  The path leads north to town and south to the gardens.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20508,
+    "key": 0
+   },
+   "south": {
+    "to": 20528,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20523,
+  "name": "Entrance to the Assassin's Guild",
+  "description": "A beautiful Zan rock garden is open here beside the street.  Every\nindividual stone seems to have its own place in the greater whole.  \nThe mastery of this garden shows that someone or more than likely\na group of someones has dedicated years to making this garden perfect.\nA small pagoda-style building stands to the south or you may continue\nalong the road to the north.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20511,
+    "key": 0
+   },
+   "south": {
+    "to": 20530,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20524,
+  "name": "Entrance to the Thieves' Guild",
+  "description": "A warehouse sits here, abutting the city wall.  This is more than \nlikely the storage location for most of the merchants in this area.\nThe door into the offices leads to the east, and the street lies\nback to the north.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20512,
+    "key": 0
+   },
+   "east": {
+    "to": 20525,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20525,
+  "name": "The Thieves' Guild",
+  "description": "With surprise, you realize just how much of those merchant's wealth\ncomes here.  There are piles of every conceivable type of valuable \nmerchandise from everywhere in the town.  The thieves in this town\nmust use this as a centralized clearing house.  From the look of\nthings, the local law enforcement officials are woefully overpaid.\nA short, nondescript man looks up as you enter.  He quietly asks\nyou to state your business.  The doorway to the west returns you\nto the warehouse.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 20524,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20526,
+  "name": "The Paladin's Guild",
+  "description": "The back half of the plot contains a magnificent altar.  An elegant\nman intones words of praise to the Gods of good.  Wave after wave of\npeace washes over you as the beauty of this holy place eases your\nfears and worries.  The elegant looking man turns toward you and offers\nyou a comfortable place to rest before asking what assistance you might\nhave need of.  The street is farther back to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 20517,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20527,
+  "name": "The Orchid Garden",
+  "description": "Graceful and delicate, orchids of every imaginable color and size \nfill one corner of the garden.  Every available space is taken up\nby these beautiful buds, barely leaving enough room for people to\nstroll through.  Here and there, a hummingbird can be seen flitting\nfrom flower to flower, looking for nectar.  The path leads south\nand east.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 20528,
+    "key": 0
+   },
+   "south": {
+    "to": 20531,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20528,
+  "name": "A Path in the Garden",
+  "description": "Rows of rare and exotic flowers line the carpeted pathway.  The fusion of\ncolors is perfectly coordinated to create a magnificent feast for the eyes. \nLovingly tended and perfectly manicured, the gardens are treasured by all\nwho call Naiadia home.  The path leads north to town and south, east \nand west through the gardens.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20520,
+    "key": 0
+   },
+   "east": {
+    "to": 20529,
+    "key": 0
+   },
+   "south": {
+    "to": 20532,
+    "key": 0
+   },
+   "west": {
+    "to": 20527,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20529,
+  "name": "The Sunflower Garden",
+  "description": "Sunflowers, bright as the midday sun, create a haven for frogs, mice \nand other small creatures that thrive within their gentle shade.\nStanding as tall as a the tallest man, they lend a lively, cheerful\nair to their corner of the gardens.  The path leads south and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "south": {
+    "to": 20533,
+    "key": 0
+   },
+   "west": {
+    "to": 20528,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20530,
+  "name": "The Assassin's Guild",
+  "description": "This pagoda contains the local branch of the brotherhood of assassins, \na closeknit group of people whose worldwide network of guilds allow\nthem the ultimate in information gathering.  These people do not kill\nfor spite or whim.  They serve any who will meet their price, merely\ndoing their job in a slick and businesslike manner.  An aged man bows\nas you enter and offers his service in training you in the ways of\nyour path.  The garden lies back to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 20523,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20531,
+  "name": "A Path in the Garden",
+  "description": "Rows of rare and exotic flowers line the carpeted pathway.  The fusion of\ncolors is perfectly coordinated to create a magnificent feast for the eyes. \nLovingly tended and perfectly manicured, the gardens are treasured by all\nwho call Naiadia home.  The path leads north, south and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20527,
+    "key": 0
+   },
+   "east": {
+    "to": 20532,
+    "key": 0
+   },
+   "south": {
+    "to": 20534,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20532,
+  "name": "The Fountain",
+  "description": "Four beautiful mermaids, contentedly sunning themselves on an\noutcropping of rocks, graces this finely detailed and exquisitely\nsculpted fountain.  Each mermaid, lovingly fashioned by a true\nmaster of his craft, is such a rare and stunning beauty that you\nfind yourself completely mesmerized, wondering if such perfection\nof form and face could truly exist.  A small rainbow archs\ngracefully over the fountain, shimmering with a magical aura.\nThe path leads north, south, east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20528,
+    "key": 0
+   },
+   "east": {
+    "to": 20533,
+    "key": 0
+   },
+   "south": {
+    "to": 20535,
+    "key": 0
+   },
+   "west": {
+    "to": 20531,
+    "key": 0
+   },
+   "up": {
+    "to": 20400,
+    "key": 20400,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 20533,
+  "name": "A Path in the Garden",
+  "description": "Rows of rare and exotic flowers line the carpeted pathway.  The fusion of\ncolors is perfectly coordinated to create a magnificent feast for the eyes. \nLovingly tended and perfectly manicured, the gardens are treasured by all\nwho call Naiadia home.  The path leads north, south and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20529,
+    "key": 0
+   },
+   "south": {
+    "to": 20536,
+    "key": 0
+   },
+   "west": {
+    "to": 20532,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20534,
+  "name": "The Lily Garden",
+  "description": "Virginal white water lilies fill the small pond in this quiet\ncorner of the gardens.  Here and there, a goldfish can be\nswimming amongst the flowers, its golden scales reflecting the\nlight, while dragonflies whiz about, causing tiny ripples along\nthe waters surface.  A multitudes of tiger lilies surround the\npond on three sides, lending a tropical air to this serene\nsetting.  The path leads north and east.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20531,
+    "key": 0
+   },
+   "east": {
+    "to": 20535,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20535,
+  "name": "A Path in the Garden",
+  "description": "Rows of rare and exotic flowers line the carpeted pathway.  The fusion of\ncolors is perfectly coordinated to create a magnificent feast for the eyes. \nLovingly tended and perfectly manicured, the gardens are treasured by all\nwho call Naiadia home.  The path leads north, south, east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20532,
+    "key": 0
+   },
+   "east": {
+    "to": 20536,
+    "key": 0
+   },
+   "south": {
+    "to": 20538,
+    "key": 0
+   },
+   "west": {
+    "to": 20534,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20536,
+  "name": "The Rose Garden",
+  "description": "Tall and proud, a multitude of rose bushes vie for dominance in this\ncorner of the garden, their riotous colours sparkling brilliantly with dew. \nEven in the heat of midday, the bushes are so dense and healthy that the sun\ncannot burn off the water.  Their distinct, yet delicate fragrances swirl\ntogether to create an intoxicating aphrodesiac that stimulates the senses. \nThe path leads north and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20533,
+    "key": 0
+   },
+   "west": {
+    "to": 20535,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20537,
+  "name": "The Lover's Nest",
+  "description": "The only spot in the gardens where trees can be found, this tiny paradise\nis almost completely hidden away, making it a perfect spot for clandestine\nmeetings.  Flowering vines, nurtured by the tiny pool in the center of the\nglade, wind their way up the tree trunks, as they lightly scent the air with\ntheir intoxicating fragrance.  A small path leads east.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "east": {
+    "to": 20538,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20538,
+  "name": "A Path in the Garden",
+  "description": "Rows of rare and exotic flowers line the carpeted pathway.  The fusion of\ncolors is perfectly coordinated to create a magnificent feast for the eyes. \nLovingly tended and perfectly manicured, the gardens are treasured by all\nwho call Naiadia home.  The path leads north, east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 20535,
+    "key": 0
+   },
+   "east": {
+    "to": 20539,
+    "key": 0
+   },
+   "west": {
+    "to": 20537,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20539,
+  "name": "A Cozy Nook",
+  "description": "Nestled admist the wildflowers is a beautifully carved, wooden bench \nfor two.  Barely discernible from the path, many lovers seek it as\na refuge from the rest of the world.  The muted sounds of bird calls\nfill the air, lending to the tranquil quality of this tiny hide-a-way.\nA small path leads west.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "west": {
+    "to": 20538,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 20540,
+  "name": "Skins 'R' Us",
+  "description": "This quaint little boutique contains a nice selection of various\narticles of clothing made from the local sealife.  Everything\nfrom a genuine sharkskin suit to a naughty little teddy made of\nseashells.  Trained salesclerks wander through the store assisting\nthe customers.  The doorway to the south leads back to the street.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 20505,
+    "key": 0
+   }
+  }
+ }
+]

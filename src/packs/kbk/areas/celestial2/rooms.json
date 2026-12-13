@@ -1,0 +1,1248 @@
+[
+ {
+  "vnum": 10100,
+  "name": "Jacob's Ladder",
+  "description": "You are at the bottom of what seems to be an endless ladder.  This large\ngolden ladder reaches up into the clouds as far as the eye can see.  \n",
+  "sector_type": 9,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "south": {
+    "to": 10179
+   },
+   "west": {
+    "to": 623,
+    "key": 0
+   },
+   "up": {
+    "to": 10101
+   }
+  }
+ },
+ {
+  "vnum": 10101,
+  "name": "Jabob's Ladder",
+  "description": "As you climb the ladder a cloud floats by lazily.  You try not to look\ndown for fear of falling, but do anyways.  As you look down you can only see\nclouds and as you look upward only the ladder continuing.  \n",
+  "sector_type": 9,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "up": {
+    "to": 10102
+   },
+   "down": {
+    "to": 10100
+   }
+  }
+ },
+ {
+  "vnum": 10102,
+  "name": "Jacob's Ladder",
+  "description": "As you continue to climb the ladder you notice something very large\ncomming into view.  You cannot quite make out what it is because the clouds\ncover it for the most part.  \n",
+  "sector_type": 9,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "up": {
+    "to": 10103
+   },
+   "down": {
+    "to": 10101
+   }
+  }
+ },
+ {
+  "vnum": 10103,
+  "name": "Before the pearly gates",
+  "description": "Before you stands a massive pearly gate.  Light reflects in every\ndirection making a beautify display.  You can detect the sweet smell of\nincense as it wafts through the air.  \n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 10104,
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 10102
+   }
+  }
+ },
+ {
+  "vnum": 10104,
+  "name": "The courtyard",
+  "description": "No man has beheld such a beautiful sight as this.  As you enter the\ncourtyard you notice you are standing on pure crystal.  Lush greens surround\nyou on all sides.  Six golden stands burn incense constantly makeing you\nfeel very calm.  To the North a spectacular temple rises above the other\nbuildings.  To the east is a library.  To the west is an academy, and behind\nyou lies the gates.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10107
+   },
+   "east": {
+    "to": 10106,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 10103,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 10105,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10105,
+  "name": "The Academy",
+  "description": "You are in a large war room with practice dummies and sparing weapons\ndispersed throughout the room.  No doubt this is where the celestial beings\nprepare themselves to combat evil, and protect the righteous.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10104,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10106,
+  "name": "The Library",
+  "description": "It is quite a bit darker in here because of the lack of windows.  Torches\nlining the walls between the bookcases cause shadows to dance across the\nroom.  There are several tables piled high with papers and books that seem\nto be in no particular order.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 10104,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10107,
+  "name": "Road to the Temple",
+  "description": "You are walking down a road composed of solid gold bricks.  As you head\ncloser to the temple you can hear beautiful voices singing.  There seems to\nbe a aura of radiant light surrounding the whole temple.  To the east there\nis a small shop.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10108
+   },
+   "east": {
+    "to": 10178,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 10104
+   }
+  }
+ },
+ {
+  "vnum": 10108,
+  "name": "Steps before the Temple gates",
+  "description": "You are standing at the bottom of a large flight of stairs leading up to\nthe temple gates.  The gate is made completely of jasper that refracts light\nin every direction.  There is a large key hole in the middle of the gate.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10109,
+    "key": 10107,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "south": {
+    "to": 10107
+   }
+  }
+ },
+ {
+  "vnum": 10109,
+  "name": "The Temple's Foyer",
+  "description": "You are standing in a spacious room adorned with colorful tapestrys and\nrugs.  The walls are made of gold, and the arches that lead in all\ndirections are lined with emerald.  You feel the floor undulate with waves\nseeming to come from the north.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10156
+   },
+   "east": {
+    "to": 10148
+   },
+   "south": {
+    "to": 10108,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "west": {
+    "to": 10110
+   }
+  }
+ },
+ {
+  "vnum": 10110,
+  "name": "A hallway lined with torches",
+  "description": "The torches in this hall flicker, causing golden light to reflect off of\nthe walls giving it a breathtaking appearence.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10109
+   },
+   "west": {
+    "to": 10111
+   }
+  }
+ },
+ {
+  "vnum": 10111,
+  "name": "A hallway lined with torches",
+  "description": "The torches in this hall flicker, causing golden light to reflect off of\nthe walls giving it a breathtaking appearence.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10110
+   },
+   "west": {
+    "to": 10112
+   }
+  }
+ },
+ {
+  "vnum": 10112,
+  "name": "A hallway lined with torches",
+  "description": "The torches in this hall flicker, causing golden light to reflect off of\nthe walls giving it a breathtaking appearence.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10111
+   },
+   "west": {
+    "to": 10113
+   }
+  }
+ },
+ {
+  "vnum": 10113,
+  "name": "A bend in the hallway",
+  "description": "The torches in this hall flicker causing golden light to reflect off of\nthe walls giving it a breathtaking appearence.  The hall makes a turn to the\nnorth.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10114
+   },
+   "east": {
+    "to": 10112
+   }
+  }
+ },
+ {
+  "vnum": 10114,
+  "name": "A hallway lined with torches",
+  "description": "The torches in this hall flicker causing golden light to reflect off of\nthe walls giving it a breathtaking appearence.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10115
+   },
+   "south": {
+    "to": 10113
+   },
+   "west": {
+    "to": 10119,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 10115,
+  "name": "A hallway lined with torches",
+  "description": "The torches in this hall flicker causing golden light to reflect off of\nthe walls giving it a breathtaking appearence.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10116
+   },
+   "south": {
+    "to": 10114
+   }
+  }
+ },
+ {
+  "vnum": 10116,
+  "name": "A hallway lined with torches",
+  "description": "The torches in this hall flicker causing golden light to reflect off of\nthe walls giving it a breathtaking appearence.  There a small rooms to the\neast and west.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10118,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 10115
+   },
+   "west": {
+    "to": 10117,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 10117,
+  "name": "A prayer room.",
+  "description": "You have entered a very plain room with only a kneeling bench and a small\nwindow looking outdoors.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10116,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10118,
+  "name": "A prayer room",
+  "description": "You have entered a very plain room with only a kneeling bench and a small\nwindow looking outdoors.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 10116,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10119,
+  "name": "A storage room",
+  "description": "A small cramped storage room filled with odds and ends.  There are some\nshelfs against the back wall stacked with cleaning supplies.  There is also\na grating on the floor large enough to fit through.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10114,
+    "flags": ["isdoor"]
+   },
+   "down": {
+    "to": 10120,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 10120,
+  "name": "A musty shaft",
+  "description": "You are climbing down a rusty ladder toward an strange purple light below.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "up": {
+    "to": 10119,
+    "flags": ["isdoor"]
+   },
+   "down": {
+    "to": 10121
+   }
+  }
+ },
+ {
+  "vnum": 10121,
+  "name": "Entrance to the Amethyst cavern",
+  "description": "You now stand at the bottom of the shaft.  Before you is a purple\ncrystaline arch radiating light and and emitting a faint humming noise.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10122
+   },
+   "up": {
+    "to": 10120
+   }
+  }
+ },
+ {
+  "vnum": 10122,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10140
+   },
+   "east": {
+    "to": 10132
+   },
+   "south": {
+    "to": 10121
+   },
+   "west": {
+    "to": 10123
+   }
+  }
+ },
+ {
+  "vnum": 10123,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10122
+   },
+   "west": {
+    "to": 10124
+   }
+  }
+ },
+ {
+  "vnum": 10124,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10123
+   },
+   "west": {
+    "to": 10125
+   }
+  }
+ },
+ {
+  "vnum": 10125,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10124
+   },
+   "south": {
+    "to": 10126
+   }
+  }
+ },
+ {
+  "vnum": 10126,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10125
+   },
+   "south": {
+    "to": 10127
+   }
+  }
+ },
+ {
+  "vnum": 10127,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10126
+   },
+   "west": {
+    "to": 10128
+   }
+  }
+ },
+ {
+  "vnum": 10128,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10127
+   },
+   "south": {
+    "to": 10129
+   }
+  }
+ },
+ {
+  "vnum": 10129,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10128
+   },
+   "south": {
+    "to": 10130,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 10130,
+  "name": "Before an obsidian door",
+  "description": "A large obsidian door with glowing runes inscribed upon it blocks the way\nsouth.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10129,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 10131,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10131,
+  "name": "The Keeper's room",
+  "description": "You are in a large room that seems to have been carved out of the\namethyst.  There is a bookshelf against the back wall, and a cot to the the\nleft.  In the middle of the room the Keeper of the cavern sits at his desk. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10130,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10132,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10133
+   },
+   "west": {
+    "to": 10122
+   }
+  }
+ },
+ {
+  "vnum": 10133,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10134
+   },
+   "west": {
+    "to": 10132
+   }
+  }
+ },
+ {
+  "vnum": 10134,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10135,
+    "key": 0
+   },
+   "west": {
+    "to": 10133
+   }
+  }
+ },
+ {
+  "vnum": 10135,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 10136,
+    "key": 0
+   },
+   "west": {
+    "to": 10134,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 10136,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10137
+   },
+   "south": {
+    "to": 10135,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 10137,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10138
+   },
+   "west": {
+    "to": 10136
+   }
+  }
+ },
+ {
+  "vnum": 10138,
+  "name": "In front of a cage",
+  "description": "You stand before a large iron cage.  You cannot quite see into the cage\nbut you hear a soft hissing.  Perhaps you should go back the way you came.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10139,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 10137
+   }
+  }
+ },
+ {
+  "vnum": 10139,
+  "name": "The Serpent's cage",
+  "description": "There are bones scatered about in the cage.  You feel very uneasy.  Just\nas you are about to leave.  HSssssss!  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 10138,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10140,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10141
+   },
+   "south": {
+    "to": 10122
+   }
+  }
+ },
+ {
+  "vnum": 10141,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10142
+   },
+   "south": {
+    "to": 10140
+   }
+  }
+ },
+ {
+  "vnum": 10142,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 10141
+   },
+   "west": {
+    "to": 10143
+   }
+  }
+ },
+ {
+  "vnum": 10143,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10142
+   },
+   "west": {
+    "to": 10144
+   }
+  }
+ },
+ {
+  "vnum": 10144,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10145
+   },
+   "east": {
+    "to": 10143
+   }
+  }
+ },
+ {
+  "vnum": 10145,
+  "name": "The Amethyst cavern",
+  "description": "The walls of this cavern are encrusted with gorgeous purple gems.  All\naround you the cavern glows and hums softly.  The cavern winds off in\nseveral directions.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10146
+   },
+   "south": {
+    "to": 10144
+   }
+  }
+ },
+ {
+  "vnum": 10146,
+  "name": "Before the Great Portal",
+  "description": "You have come to a dead end in the cavern.  Before you lies a great\namethyst portal.  The humming is much stronger here, and the walls are quite\na bit brighter.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10147,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 10145
+   }
+  }
+ },
+ {
+  "vnum": 10147,
+  "name": "A dragon's lair",
+  "description": "You have entered the lair of the Amethyst Dragon.  You cannot even see\nthe floor through the mounds of human bones lying everywhere.  The humming\nin this room seems ro resonate in your skull, and the light is so bright you\nhave to shield your eyes.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 10146,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10148,
+  "name": "A slender hallway",
+  "description": "This hallway is quite a bit smaller than the others, its floors are a\nbeautiful black marble, and all along the hallway there are beautiful\nstained glass windows depicting different scenes.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10149
+   },
+   "west": {
+    "to": 10109
+   }
+  }
+ },
+ {
+  "vnum": 10149,
+  "name": "A slender hallway",
+  "description": "This hallway is quite a bit smaller than the others, its floors are a\nbeautiful black marble, and all along the hallway there are beautiful\nstained glass windows depicting different scenes.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10150
+   },
+   "west": {
+    "to": 10148
+   }
+  }
+ },
+ {
+  "vnum": 10150,
+  "name": "A slender hallway",
+  "description": "This hallway is quite a bit smaller than the others, its floors are a\nbeautiful black marble, and all along the hallway there are beautiful\nstained glass windows depicting different scenes.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10151
+   },
+   "west": {
+    "to": 10149
+   }
+  }
+ },
+ {
+  "vnum": 10151,
+  "name": "A slender hallway",
+  "description": "This hallway is quite a bit smaller than the others, its floors are a\nbeautiful black marble, and all along the hallway there are beautiful\nstained glass windows depicting different scenes.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10152
+   },
+   "west": {
+    "to": 10150
+   }
+  }
+ },
+ {
+  "vnum": 10152,
+  "name": "A slender hallway",
+  "description": "This hallway is quite a bit smaller than the others, its floors are a\nbeautiful black marble, and all along the hallway there are beautiful\nstained glass windows depicting different scenes.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10153
+   },
+   "west": {
+    "to": 10151
+   }
+  }
+ },
+ {
+  "vnum": 10153,
+  "name": "Before the chapel doors",
+  "description": "You have reached the end of the hallway and a large oaken door stands\nbefore you.  It seems to have a strange language carved upon it.  Two potted\nplants sit ornamently on either side of the door.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10154,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 10152
+   }
+  }
+ },
+ {
+  "vnum": 10154,
+  "name": "An extremely large chapel",
+  "description": "The chapel's ceiling towers at least 30 feet above you.  There are\nbeautiful white marble pillars, golden pews, and gorgeous stained glass\nwindows here.  To the front of the chapel there is an ornate pulpit inlaid\nwith precious stones.  The door to the priests vestibule is behind the\npulpit.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10155,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 10153,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10155,
+  "name": "The priest's vestibule",
+  "description": "This is a small quiet room with nothing but a small chair, and a desk. \nThis is where the priest prepares himself before he enters the chapel.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 10154,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10156,
+  "name": "A grand stairwell",
+  "description": "A beautiful spiral staircase made of gold leads to the temples second\nlevel.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 10109
+   },
+   "up": {
+    "to": 10157
+   }
+  }
+ },
+ {
+  "vnum": 10157,
+  "name": "The second floor of the temple",
+  "description": "Halls head in every direction from this point.  This seems to be a floor\ntotally dedicated to the higher powers of goodness.  You can see each\nhallway is heavely guarded, especially to the north.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 10173
+   },
+   "east": {
+    "to": 10163
+   },
+   "south": {
+    "to": 10168
+   },
+   "west": {
+    "to": 10158
+   },
+   "down": {
+    "to": 10156
+   }
+  }
+ },
+ {
+  "vnum": 10158,
+  "name": "The western hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10157
+   },
+   "west": {
+    "to": 10159
+   }
+  }
+ },
+ {
+  "vnum": 10159,
+  "name": "The western hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10158
+   },
+   "west": {
+    "to": 10160
+   }
+  }
+ },
+ {
+  "vnum": 10160,
+  "name": "The western hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10159
+   },
+   "west": {
+    "to": 10161
+   }
+  }
+ },
+ {
+  "vnum": 10161,
+  "name": "The end of the hall",
+  "description": "A large golden door dominates the western wall, and radiant light pours\nout from under the door.  You suddenly develop a righteous fear and doubt\nyour purity.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10160
+   },
+   "west": {
+    "to": 10162,
+    "key": 10116,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 10162,
+  "name": "Michael's chamber",
+  "description": "As you step into this room you realize there are no walls, no floor, and\nno ceiling.  You are suspended in a pure white light that seems to radiate\nfrom a being with the apearing to be comprized of energy crckleing about the\nair.  \n",
+  "sector_type": 9,
+  "room_flags": ["indoors", "no_recall", "consecrated"],
+  "exits": {
+   "east": {
+    "to": 10161,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 10163,
+  "name": "The eastern hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10164
+   },
+   "west": {
+    "to": 10157
+   }
+  }
+ },
+ {
+  "vnum": 10164,
+  "name": "The eastern hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10165
+   },
+   "west": {
+    "to": 10163
+   }
+  }
+ },
+ {
+  "vnum": 10165,
+  "name": "The eastern hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10166
+   },
+   "west": {
+    "to": 10164
+   }
+  }
+ },
+ {
+  "vnum": 10166,
+  "name": "The end of the hall",
+  "description": "A large emerald door dominates the eastern wall, and radiant light pours\nout from under the door.  You suddenly develop a righteous fear and doubt\nyour purity.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 10167,
+    "key": 10117,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "west": {
+    "to": 10165
+   }
+  }
+ },
+ {
+  "vnum": 10167,
+  "name": "Gabriel's chammber",
+  "description": "As you step into this room you realize there are no walls, no floor, and\nno ceiling.  You are suspended in a pure white light that seems to radiat\nfrom a being with the appearance of lightning.  \n",
+  "sector_type": 9,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 10166,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 10168,
+  "name": "The southern hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 10157
+   },
+   "south": {
+    "to": 10169
+   }
+  }
+ },
+ {
+  "vnum": 10169,
+  "name": "The southern hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 10168
+   },
+   "south": {
+    "to": 10170
+   }
+  }
+ },
+ {
+  "vnum": 10170,
+  "name": "The southern hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 10169
+   },
+   "south": {
+    "to": 10171
+   }
+  }
+ },
+ {
+  "vnum": 10171,
+  "name": "The end of the hall",
+  "description": "A large ruby door dominates the southern wall, and radiant light pours\nout from under the door.  You suddenly develop a righteous fear and doubt\nyour purity.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 10170
+   },
+   "south": {
+    "to": 10172,
+    "key": 10118,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 10172,
+  "name": "A holy spirit's chamber",
+  "description": "This room seems to be formed like a square.  The air shimmers, and seems\nto wave back and forth.  In the exact center of the room there is a strange\nwhite vapor.  \n",
+  "sector_type": 9,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 10171,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 10173,
+  "name": "The northern hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 9,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 10174
+   },
+   "south": {
+    "to": 10157
+   }
+  }
+ },
+ {
+  "vnum": 10174,
+  "name": "The northern hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 10175
+   },
+   "south": {
+    "to": 10173
+   }
+  }
+ },
+ {
+  "vnum": 10175,
+  "name": "The northern hall",
+  "description": "This hall is lined on both sides with golden statues of angels with thier\nwings arched over forming a kind of canopy.  The floor is covered by a long\nrug embroidered with cherubs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 10176
+   },
+   "south": {
+    "to": 10174
+   }
+  }
+ },
+ {
+  "vnum": 10176,
+  "name": "A door of pure energy",
+  "description": "Here stands a barrier of pure light.  It shines a pure white light that\nseems to pass right through you.  A feeling of eminant judgement permiates\nyou.  A plaque on the door says \"Only those of the purest heart can escape\nthe wrath\".  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 10177,
+    "key": 10119,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "south": {
+    "to": 10175
+   },
+   "up": {
+    "to": 1206,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 10177,
+  "name": "The Judgement seat",
+  "description": "A giant throne is seated directly in front of you.  You seem to be on\nsome sort of endless plane.  As far as the eye can see there is a crystal\nsea.  On the throne is seated the incarnate of good.  He has the appearance\nof jasper and shines brighter than the sun.  Peals of thunder roll out from\nthe throne and you are frozen in terror.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "consecrated"],
+  "exits": {
+   "south": {
+    "to": 10176,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 10178,
+  "name": "The Herbary",
+  "description": "You are in a small shack type building with a ceiling made of glass. \nThere are a few cross beams over head that have many different kinds of\nherbs hung upside down.  Your skin seems to tingle from all the smells in\nthis shop.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 10107,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10179,
+  "name": "Within a blood soaked boat house",
+  "description": "This destroyed boat house is still covered in wet, warm blood.  It is\nalmost as if the annihilation of the elven people in the city had onlyjust\noccurred in the last few hours, rather than centuries ago.  The scent of\nwarm salty blood still hangs in the air, and the waters outside lap up into\nthe shack carrying more bloody red waters.  The only exit is back to the\nsouth onto the ruined docks of the harbour.  \n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 10100
+   }
+  }
+ }
+]

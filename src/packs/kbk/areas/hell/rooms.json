@@ -1,0 +1,1945 @@
+[
+ {
+  "vnum": 27000,
+  "name": "Purgatory",
+  "description": "A large marble reception desk is layed out in a u-shape, spanning\nthe entire room.  Behind it lies the door of the lost souls.  The\ndoor is carved from an unkown substance by the most highly skilled\ncraftsman in the realm, a vivid depiction of those lost behind its\nwalls screaming in agony, their faces contorted beyond recognition,\ndesperately trying to break free.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 27000,
+    "key": 0
+   },
+   "west": {
+    "to": 27001,
+    "key": 27035,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "up": {
+    "to": 16136
+   }
+  }
+ },
+ {
+  "vnum": 27001,
+  "name": "Entrance to the Vice and Sin Casino",
+  "description": "As the door of the lost souls slams shut behind you, a wave of fear\npasses over you.  You quickly realize you cannot go back the way you\ncame.  As you stare about you in dismay, you feel sweat beginning to\ndrench your body, partially from your fear, partially from the almost\nunbearable heat.  There is nothing in the room save for a red velvet\ncarpet leading to a revolving door to the west.  Above the door is a\nneon sign that reads, \"Welcome to HELL!\"\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "consecrated"],
+  "exits": {
+   "west": {
+    "to": 27002,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27002,
+  "name": "Top of the Stairs",
+  "description": "After passing through the revolving door, you find yourself at the\ntop of a giant staircase.  Covered in the red velvet carpet, the\nstairs lead down into the heart of the casino.  Music and laughter\ncan clearly be heard from below.  You chastise yourself for feeling\nso nervous.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27001,
+    "key": 0
+   },
+   "down": {
+    "to": 27003,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27003,
+  "name": "The Stairs",
+  "description": "Finely crafted oak banisters, stained to a brassy luster,\nlead up and down the stairs.  Steep and narrow, they are\nhighly treacherous to the unwary.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "up": {
+    "to": 27002,
+    "key": 0
+   },
+   "down": {
+    "to": 27004,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27004,
+  "name": "The Stairs",
+  "description": "Finely crafted oak banisters, stained to a brassy luster,\nlead up and down the stairs.  Steep and narrow, they are\nhighly treacherous to the unwary.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "up": {
+    "to": 27003,
+    "key": 0
+   },
+   "down": {
+    "to": 27005,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27005,
+  "name": "Bottom of the Stairs",
+  "description": "Standing at the bottom of the giant staircase, you are nearly\ndeafened by the noise coming from the casino.  Dealers can be\nheard calling out bets, as people laugh and chatter incescantly.\nThe sound of glasses clinking together in toast to a winning\nhand adds to the feeling of merriment all around.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 27035,
+    "key": 0
+   },
+   "up": {
+    "to": 27004,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27006,
+  "name": "A Bedroom",
+  "description": "Done all in red velvet, from the curtains to the bed coverings,\nthis boudoir is a hotbed of illicit, immoral and deviate acts.\nA massive, four-poster bed dominates the room, barely leaving\nroom for occupants to move about.  Dresser draws have been built\ninto the wall to better accomodate the over-sized bed.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 27007,
+    "key": 0,
+    "flags": ["isdoor", "closed", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 27007,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27006,
+    "key": 27036,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 27015,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27008,
+  "name": "The Craps Tables",
+  "description": "Rows of craps tables are laid out systematically so as to maximize\nthe space available.  A dealer stands at each table, taking bets\nand handing the dice to whoever is going to toss them..  People sit\naround them, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes are won and\nlost with each toss of the dice.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 27016,
+    "key": 0
+   },
+   "west": {
+    "to": 27009,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27009,
+  "name": "The Craps Tables",
+  "description": "Rows of craps tables are laid out systematically so as to maximize\nthe space available.  A dealer stands at each table, taking bets\nand handing the dice to whoever is going to toss them..  People sit\naround them, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes are won and\nlost with each toss of the dice.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27008,
+    "key": 0
+   },
+   "south": {
+    "to": 27017,
+    "key": 0
+   },
+   "west": {
+    "to": 27010,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27010,
+  "name": "The Poker Tables",
+  "description": "Rows of poker tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each\ntable, taking bets and dealing cards.  People sit around\nthem, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes\nare won and lost with each hand.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27009,
+    "key": 0
+   },
+   "south": {
+    "to": 27018,
+    "key": 0
+   },
+   "west": {
+    "to": 27011,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27011,
+  "name": "The Poker Tables",
+  "description": "Rows of poker tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each\ntable, taking bets and dealing cards.  People sit around\nthem, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes\nare won and lost with each hand.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27010,
+    "key": 0
+   },
+   "south": {
+    "to": 27019,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27012,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 27020,
+    "key": 0
+   },
+   "west": {
+    "to": 27013,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27013,
+  "name": "The Tabacco Shop",
+  "description": "Smoke fills your lungs as you step into the store.  Your eyes\nbegin to water and you strain to see through the thick haze\nfilling the entire room.  Someone was obviously not paying\nattention to details and forgot to put in a ventilation system,\nRacks of pipes are stacked on the counters, while cigarettes,\ntabacco and cigars can vaguely be seen on shelves behind.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27012,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27014,
+  "name": "A Bedroom",
+  "description": "Done all in red velvet, from the curtains to the bed coverings,\nthis boudoir is a hotbed of illicit, immoral and deviate acts.\nA massive, four-poster bed dominates the room, barely leaving\nroom for occupants to move about.  Dresser draws have been built\ninto the wall to better accomodate the over-sized bed.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 27015,
+    "key": 0,
+    "flags": ["isdoor", "closed", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 27015,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27007,
+    "key": 0
+   },
+   "east": {
+    "to": 27014,
+    "key": 27036,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 27023,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27016,
+  "name": "The Craps Tables",
+  "description": "Rows of craps tables are laid out systematically so as to maximize\nthe space available.  A dealer stands at each table, taking bets\nand handing the dice to whoever is going to toss them..  People sit\naround them, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes are won and\nlost with each toss of the dice.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27008,
+    "key": 0
+   },
+   "south": {
+    "to": 27024,
+    "key": 0
+   },
+   "west": {
+    "to": 27017,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27017,
+  "name": "The Craps Tables",
+  "description": "Rows of craps tables are laid out systematically so as to maximize\nthe space available.  A dealer stands at each table, taking bets\nand handing the dice to whoever is going to toss them..  People sit\naround them, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes are won and\nlost with each toss of the dice.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27009,
+    "key": 0
+   },
+   "east": {
+    "to": 27016,
+    "key": 0
+   },
+   "south": {
+    "to": 27025,
+    "key": 0
+   },
+   "west": {
+    "to": 27018,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27018,
+  "name": "The Poker Tables",
+  "description": "Rows of poker tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each\ntable, taking bets and dealing cards.  People sit around\nthem, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes\nare won and lost with each hand.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27010,
+    "key": 0
+   },
+   "east": {
+    "to": 27017,
+    "key": 0
+   },
+   "south": {
+    "to": 27026,
+    "key": 0
+   },
+   "west": {
+    "to": 27019,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27019,
+  "name": "The Poker Tables",
+  "description": "Rows of poker tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each\ntable, taking bets and dealing cards.  People sit around\nthem, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes\nare won and lost with each hand.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27011,
+    "key": 0
+   },
+   "east": {
+    "to": 27018,
+    "key": 0
+   },
+   "south": {
+    "to": 27027,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27020,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27012,
+    "key": 0
+   },
+   "south": {
+    "to": 27028,
+    "key": 0
+   },
+   "west": {
+    "to": 27021,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27021,
+  "name": "The Candy Store",
+  "description": "The smell of sugar and cocoa assail you the moment you enter\nthe store.  Specially designed shelves are brimming over with\ncandies of every conceivable possibility.  A large, oblong\ntable graces the middle of the store, prominently displaying\nthe confectionist's favorites treats.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27020,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27022,
+  "name": "A Bedroom",
+  "description": "Done all in red velvet, from the curtains to the bed coverings,\nthis boudoir is a hotbed of illicit, immoral and deviate acts.\nA massive, four-poster bed dominates the room, barely leaving\nroom for occupants to move about.  Dresser draws have been built\ninto the wall to better accomodate the over-sized bed.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 27023,
+    "key": 0,
+    "flags": ["isdoor", "closed", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 27023,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27015,
+    "key": 0
+   },
+   "east": {
+    "to": 27022,
+    "key": 27036,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 27035,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27024,
+  "name": "The Craps Tables",
+  "description": "Rows of craps tables are laid out systematically so as to maximize\nthe space available.  A dealer stands at each table, taking bets\nand handing the dice to whoever is going to toss them..  People sit\naround them, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes are won and\nlost with each toss of the dice.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27016,
+    "key": 0
+   },
+   "south": {
+    "to": 27036,
+    "key": 0
+   },
+   "west": {
+    "to": 27025,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27025,
+  "name": "The Craps Tables",
+  "description": "Rows of craps tables are laid out systematically so as to maximize\nthe space available.  A dealer stands at each table, taking bets\nand handing the dice to whoever is going to toss them..  People sit\naround them, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes are won and\nlost with each toss of the dice.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27017,
+    "key": 0
+   },
+   "east": {
+    "to": 27024,
+    "key": 0
+   },
+   "west": {
+    "to": 27026,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27026,
+  "name": "The Poker Tables",
+  "description": "Rows of poker tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each\ntable, taking bets and dealing cards.  People sit around\nthem, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes\nare won and lost with each hand.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27018,
+    "key": 0
+   },
+   "east": {
+    "to": 27025,
+    "key": 0
+   },
+   "west": {
+    "to": 27027,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27027,
+  "name": "The Poker Tables",
+  "description": "Rows of poker tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each\ntable, taking bets and dealing cards.  People sit around\nthem, laughing into their glasses as they place exorbitant\nwagers against the house and each other.  Small fortunes\nare won and lost with each hand.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 27019,
+    "key": 0
+   },
+   "east": {
+    "to": 27026,
+    "key": 0
+   },
+   "south": {
+    "to": 27037,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27028,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27020,
+    "key": 0
+   },
+   "south": {
+    "to": 27038,
+    "key": 0
+   },
+   "west": {
+    "to": 27029,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27029,
+  "name": "The Weapons Shop",
+  "description": "Barrels of weapons are placed haphazardly throughout the\nshop, allowing little room for potential buyers to walk\naround and choose their weapon.  Each weapon is skillfully\ncrafted from finest materials in the realm.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27028,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27030,
+  "name": "A Bar",
+  "description": "A small, gilded bar is recessed discretely into the wall of the\nlounge next to the entrace.  Bottles of every imaginable alcohol\nare lined up in alphabetical order on specially designed shelves.\nA massive mirror is set behind the bottles, quietly reflecting\nthe soft glow of candlelight.  Looking across to the opposite\nside of the bar, you notice a second, identical bar recessed into\nthe wall there.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 27040,
+    "key": 0
+   },
+   "west": {
+    "to": 27031,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27031,
+  "name": "A Bar",
+  "description": "A small, gilded bar is recessed discretely into the wall of the\nlounge next to the entrace.  Bottles of every imaginable alcohol\nare lined up in alphabetical order on specially designed shelves.\nA massive mirror is set behind the bottles, quietly reflecting\nthe soft glow of candlelight.  Looking across to the opposite\nside of the bar, you notice a second, identical bar recessed into\nthe wall there.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27030,
+    "key": 0
+   },
+   "south": {
+    "to": 27041,
+    "key": 0
+   },
+   "west": {
+    "to": 27032,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27032,
+  "name": "A Group of Tables Scattered About",
+  "description": "Large, unfinished, oaken tables are scattered all around the room,\nin between the bars and before the stage.  Several high-backed\nchairs, upholstered in red velvet, can be seen around each table,\nall facing towards the stage.  The floor is done in rough-hewn\nwood, expertly pieced together so that not even the slightest crack\ncan be found.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27031,
+    "key": 0
+   },
+   "south": {
+    "to": 27042,
+    "key": 0
+   },
+   "west": {
+    "to": 27033,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27033,
+  "name": "The Stage",
+  "description": "A large stage of pitch-black ebony is set into the west wall of\nthe lounge.  Lava pits surround the stage from all sides, except\nfor three small walkways leading to the dressing rooms.  They\nact as deterrents to any who would get on the stage with the girls\nand as lighting.  Several gilded poles are set throughout the\nstage to aid the strippers in their dances.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27032,
+    "key": 0
+   },
+   "south": {
+    "to": 27043,
+    "key": 0
+   },
+   "west": {
+    "to": 27034,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27034,
+  "name": "A Dressing Room",
+  "description": "Barely bigger than a closet, the girls cram their clothes onto a\nbar running the full length of the south wall.  Directly across,\na dressing table as been built into the wall, jam packed with\nmakeup, perfumes and other odds and ends.  Several girls stand\nbefore the mirror, trying to see themselves well enough to get\nready for their next show.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27033,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27035,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27023,
+    "key": 0
+   },
+   "east": {
+    "to": 27005,
+    "key": 0
+   },
+   "south": {
+    "to": 27046,
+    "key": 0
+   },
+   "west": {
+    "to": 27036,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27036,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27024,
+    "key": 0
+   },
+   "east": {
+    "to": 27035,
+    "key": 0
+   },
+   "south": {
+    "to": 27047,
+    "key": 0
+   },
+   "west": {
+    "to": 27074,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27037,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27027,
+    "key": 0
+   },
+   "east": {
+    "to": 27075,
+    "key": 0
+   },
+   "south": {
+    "to": 27050,
+    "key": 0
+   },
+   "west": {
+    "to": 27038,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27038,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27028,
+    "key": 0
+   },
+   "east": {
+    "to": 27037,
+    "key": 0
+   },
+   "south": {
+    "to": 27051,
+    "key": 0
+   },
+   "west": {
+    "to": 27039,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27039,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27038,
+    "key": 0
+   },
+   "west": {
+    "to": 27040,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27040,
+  "name": "Entrance to the Den of Iniquity",
+  "description": "A small, intimate lounge stretches out before you.  A number\nof tables clutter most of available space in the room.  To\nthe west is a large stage surrounded by lava.  Music can be\nheard from an unknown source, while strippers perform for\nthe patrons pleasures.  Two small bars can be seen to the\nnorth and south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 27030,
+    "key": 0
+   },
+   "east": {
+    "to": 27039,
+    "key": 0
+   },
+   "south": {
+    "to": 27053,
+    "key": 0
+   },
+   "west": {
+    "to": 27041,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27041,
+  "name": "A Group of Tables Scattered About",
+  "description": "Large, unfinished, oaken tables are scattered all around the room,\nin between the bars and before the stage.  Several high-backed\nchairs, upholstered in red velvet, can be seen around each table,\nall facing towards the stage.  The floor is done in rough-hewn\nwood, expertly pieced together so that not even the slightest crack\ncan be found.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27031,
+    "key": 0
+   },
+   "east": {
+    "to": 27040,
+    "key": 0
+   },
+   "south": {
+    "to": 27054,
+    "key": 0
+   },
+   "west": {
+    "to": 27042,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27042,
+  "name": "A Group of Tables Scattered About",
+  "description": "Large, unfinished, oaken tables are scattered all around the room,\nin between the bars and before the stage.  Several high-backed\nchairs, upholstered in red velvet, can be seen around each table,\nall facing towards the stage.  The floor is done in rough-hewn\nwood, expertly pieced together so that not even the slightest crack\ncan be found.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27032,
+    "key": 0
+   },
+   "east": {
+    "to": 27041,
+    "key": 0
+   },
+   "south": {
+    "to": 27055,
+    "key": 0
+   },
+   "west": {
+    "to": 27043,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27043,
+  "name": "The Stage",
+  "description": "A large stage of pitch-black ebony is set into the west wall of\nthe lounge.  Lava pits surround the stage from all sides, except\nfor three small walkways leading to the dressing rooms.  They\nact as deterrents to any who would get on the stage with the girls\nand as lighting.  Several gilded poles are set throughout the\nstage to aid the strippers in their dances.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27033,
+    "key": 0
+   },
+   "east": {
+    "to": 27042,
+    "key": 0
+   },
+   "south": {
+    "to": 27056,
+    "key": 0
+   },
+   "west": {
+    "to": 27044,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27044,
+  "name": "A Dressing Room",
+  "description": "Barely bigger than a closet, the girls cram their clothes onto a\nbar running the full length of the south wall.  Directly across,\na dressing table as been built into the wall, jam packed with\nmakeup, perfumes and other odds and ends.  Several girls stand\nbefore the mirror, trying to see themselves well enough to get\nready for their next show.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27043,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27045,
+  "name": "A Bedroom",
+  "description": "Done all in red velvet, from the curtains to the bed coverings,\nthis boudoir is a hotbed of illicit, immoral and deviate acts.\nA massive, four-poster bed dominates the room, barely leaving\nroom for occupants to move about.  Dresser draws have been built\ninto the wall to better accomodate the over-sized bed.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 27046,
+    "key": 0,
+    "flags": ["isdoor", "closed", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 27046,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27035,
+    "key": 0
+   },
+   "east": {
+    "to": 27045,
+    "key": 27037,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 27059,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27047,
+  "name": "The Blackjack Tables",
+  "description": "Rows of blackjack tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and dealing cards.  People sit around them, laughing\ninto their glasses as they place exorbitant wagers against the\nhouse and each other.  Small fortunes are won and lost as each\nhand is played.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27036,
+    "key": 0
+   },
+   "south": {
+    "to": 27060,
+    "key": 0
+   },
+   "west": {
+    "to": 27048,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27048,
+  "name": "The BlackJack Tables",
+  "description": "Rows of blackjack tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and dealing cards.  People sit around them, laughing\ninto their glasses as they place exorbitant wagers against the\nhouse and each other.  Small fortunes are won and lost as each\nhand is played.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27047,
+    "key": 0
+   },
+   "south": {
+    "to": 27061,
+    "key": 0
+   },
+   "west": {
+    "to": 27049,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27049,
+  "name": "The Roulette Wheels",
+  "description": "Rows of roulette tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and spinning the wheel.  People sit around them,\nlaughing into their glasses as they place exorbitant wagers\nagainst the house and each other.  Small fortunes are won and\nlost each time the wheel stops.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27048,
+    "key": 0
+   },
+   "south": {
+    "to": 27062,
+    "key": 0
+   },
+   "west": {
+    "to": 27050,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27050,
+  "name": "The Roulette Wheels",
+  "description": "Rows of roulette tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and spinning the wheel.  People sit around them,\nlaughing into their glasses as they place exorbitant wagers\nagainst the house and each other.  Small fortunes are won and\nlost each time the wheel stops.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27037,
+    "key": 0
+   },
+   "east": {
+    "to": 27049,
+    "key": 0
+   },
+   "south": {
+    "to": 27063,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27051,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27038,
+    "key": 0
+   },
+   "south": {
+    "to": 27064,
+    "key": 0
+   },
+   "west": {
+    "to": 27052,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27052,
+  "name": "The Toy Store",
+  "description": "Filled to the brim, the toy store carries every imagineable\nitem, and some that cannot be imagined, to bring sexual\npleasure.  Thousands of books line the shelves along the\nwalls, while the center of the store is piled high with\ntoys and lotions.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27051,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27053,
+  "name": "A Bar",
+  "description": "A small, gilded bar is recessed discretely into the wall of the\nlounge next to the entrace.  Bottles of every imaginable alcohol\nare lined up in alphabetical order on specially designed shelves.\nA massive mirror is set behind the bottles, quietly reflecting\nthe soft glow of candlelight.  Looking across to the opposite\nside of the bar, you notice a second, identical bar recessed into\nthe wall there.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27040,
+    "key": 0
+   },
+   "west": {
+    "to": 27054,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27054,
+  "name": "A Bar",
+  "description": "A small, gilded bar is recessed discretely into the wall of the\nlounge next to the entrace.  Bottles of every imaginable alcohol\nare lined up in alphabetical order on specially designed shelves.\nA massive mirror is set behind the bottles, quietly reflecting\nthe soft glow of candlelight.  Looking across to the opposite\nside of the bar, you notice a second, identical bar recessed into\nthe wall there.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27041,
+    "key": 0
+   },
+   "east": {
+    "to": 27053,
+    "key": 0
+   },
+   "west": {
+    "to": 27055,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27055,
+  "name": "A Group of Tables Scattered About",
+  "description": "Large, unfinished, oaken tables are scattered all around the room,\nin between the bars and before the stage.  Several high-backed\nchairs, upholstered in red velvet, can be seen around each table,\nall facing towards the stage.  The floor is done in rough-hewn\nwood, expertly pieced together so that not even the slightest crack\ncan be found.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27042,
+    "key": 0
+   },
+   "east": {
+    "to": 27054,
+    "key": 0
+   },
+   "west": {
+    "to": 27056,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27056,
+  "name": "The Stage",
+  "description": "A large stage of pitch-black ebony is set into the west wall of\nthe lounge.  Lava pits surround the stage from all sides, except\nfor three small walkways leading to the dressing rooms.  They\nact as deterrents to any who would get on the stage with the girls\nand as lighting.  Several gilded poles are set throughout the\nstage to aid the strippers in their dances.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27043,
+    "key": 0
+   },
+   "east": {
+    "to": 27055,
+    "key": 0
+   },
+   "west": {
+    "to": 27057,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27057,
+  "name": "A Dressing Room",
+  "description": "Barely bigger than a closet, the girls cram their clothes onto a\nbar running the full length of the south wall.  Directly across,\na dressing table as been built into the wall, jam packed with\nmakeup, perfumes and other odds and ends.  Several girls stand\nbefore the mirror, trying to see themselves well enough to get\nready for their next show.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27056,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27058,
+  "name": "A Bedroom",
+  "description": "Done all in red velvet, from the curtains to the bed coverings,\nthis boudoir is a hotbed of illicit, immoral and deviate acts.\nA massive, four-poster bed dominates the room, barely leaving\nroom for occupants to move about.  Dresser draws have been built\ninto the wall to better accomodate the over-sized bed.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 27059,
+    "key": 0,
+    "flags": ["isdoor", "closed", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 27059,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27046,
+    "key": 0
+   },
+   "east": {
+    "to": 27058,
+    "key": 27037,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 27067,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27060,
+  "name": "The Blackjack Tables",
+  "description": "Rows of blackjack tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and dealing cards.  People sit around them, laughing\ninto their glasses as they place exorbitant wagers against the\nhouse and each other.  Small fortunes are won and lost as each\nhand is played.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27047,
+    "key": 0
+   },
+   "south": {
+    "to": 27068,
+    "key": 0
+   },
+   "west": {
+    "to": 27061,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27061,
+  "name": "The Blackjack Tables",
+  "description": "Rows of blackjack tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and dealing cards.  People sit around them, laughing\ninto their glasses as they place exorbitant wagers against the\nhouse and each other.  Small fortunes are won and lost as each\nhand is played.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27048,
+    "key": 0
+   },
+   "east": {
+    "to": 27060,
+    "key": 0
+   },
+   "south": {
+    "to": 27069,
+    "key": 0
+   },
+   "west": {
+    "to": 27062,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27062,
+  "name": "The Roulette Wheels",
+  "description": "Rows of roulette tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and spinning the wheel.  People sit around them,\nlaughing into their glasses as they place exorbitant wagers\nagainst the house and each other.  Small fortunes are won and\nlost each time the wheel stops.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27049,
+    "key": 0
+   },
+   "east": {
+    "to": 27061,
+    "key": 0
+   },
+   "south": {
+    "to": 27070,
+    "key": 0
+   },
+   "west": {
+    "to": 27063,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27063,
+  "name": "The Roulette Wheels",
+  "description": "Rows of roulette tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and spinning the wheel.  People sit around them,\nlaughing into their glasses as they place exorbitant wagers\nagainst the house and each other.  Small fortunes are won and\nlost each time the wheel stops.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27050,
+    "key": 0
+   },
+   "east": {
+    "to": 27062,
+    "key": 0
+   },
+   "south": {
+    "to": 27071,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27064,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27051,
+    "key": 0
+   },
+   "south": {
+    "to": 27072,
+    "key": 0
+   },
+   "west": {
+    "to": 27065,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27065,
+  "name": "The Decadent Deserts Shop",
+  "description": "Every available shelf and counter space is overrun with\ndelectible goodies make to tempt even the strongest of\nwills and to please even the most discering of palates.\nArtfully decorated, each desert is a perfect masterpiece\nof taste and scent.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27064,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27066,
+  "name": "A Bedroom",
+  "description": "Done all in red velvet, from the curtains to the bed coverings,\nthis boudoir is a hotbed of illicit, immoral and deviate acts.\nA massive, four-poster bed dominates the room, barely leaving\nroom for occupants to move about.  Dresser draws have been built\ninto the wall to better accomodate the over-sized bed.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 27067,
+    "key": 0,
+    "flags": ["isdoor", "closed", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 27067,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27059,
+    "key": 0
+   },
+   "east": {
+    "to": 27066,
+    "key": 27037,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 27068,
+  "name": "The Blackjack Tables",
+  "description": "Rows of blackjack tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and dealing cards.  People sit around them, laughing\ninto their glasses as they place exorbitant wagers against the\nhouse and each other.  Small fortunes are won and lost as each\nhand is played.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27060,
+    "key": 0
+   },
+   "west": {
+    "to": 27069,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27069,
+  "name": "The Blackjack Tables",
+  "description": "Rows of blackjack tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and dealing cards.  People sit around them, laughing\ninto their glasses as they place exorbitant wagers against the\nhouse and each other.  Small fortunes are won and lost as each\nhand is played.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27061,
+    "key": 0
+   },
+   "east": {
+    "to": 27068,
+    "key": 0
+   },
+   "west": {
+    "to": 27070,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27070,
+  "name": "The Roulette Wheels",
+  "description": "Rows of roulette tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and spinning the wheel.  People sit around them,\nlaughing into their glasses as they place exorbitant wagers\nagainst the house and each other.  Small fortunes are won and\nlost each time the wheel stops.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27062,
+    "key": 0
+   },
+   "east": {
+    "to": 27069,
+    "key": 0
+   },
+   "west": {
+    "to": 27071,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27071,
+  "name": "The Roulette Wheels",
+  "description": "Rows of roulette tables are laid out systematically so as to\nmaximize the space available.  A dealer stands at each table,\ntaking bets and spinning the wheel.  People sit around them,\nlaughing into their glasses as they place exorbitant wagers\nagainst the house and each other.  Small fortunes are won and\nlost each time the wheel stops.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27063,
+    "key": 0
+   },
+   "east": {
+    "to": 27070,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27072,
+  "name": "A Hallway",
+  "description": "Murals depicting scenes of wanton acts and heinous misdeeds are\npainted directly onto the walls.  The scenes flow into each other,\ncreating a giant panorama of horror and lust.  The floors are\ncarpeted in red velvet, worn thin from many years of use.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27064,
+    "key": 0
+   },
+   "west": {
+    "to": 27073,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27073,
+  "name": "The Liquor Store",
+  "description": "Rows of racks, generally used to store wine, are filled with\nwith an assortment of liquor bottles.  Wiskey, gin, rum and\nand every other hard liquor you could want are here for you\nto purchase.  Several, large barrels of beer are stacked\nalong the back wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27072,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27074,
+  "name": "Top of the Stairs",
+  "description": "Two large staircases, carpeted in the same red velvet as the rest\nof the casino, lead down into the depths of hell.  Waves of intense\nheat rise up from the abyss, drenching you in sweat.  Trepidition\ntakes hold of you, causing a chill to run down your spine and you\nto carefully reconsider going any further.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "consecrated"],
+  "exits": {
+   "east": {
+    "to": 27036,
+    "key": 0
+   },
+   "down": {
+    "to": 27076,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27075,
+  "name": "Top of the Stairs",
+  "description": "Two large staircases, carpeted in the same red velvet as the rest\nof the casino, lead down into the depths of hell.  Waves of intense\nheat rise up from the abyss, drenching you in sweat.  Trepidition\ntakes hold of you, causing a chill to run down your spine and you\nto carefully reconsider going any further.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 27037,
+    "key": 0
+   },
+   "down": {
+    "to": 27077,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27076,
+  "name": "The Stairs",
+  "description": "Finely crafted oak banisters, stained to a brassy luster,\nlead up and down the stairs.  Steep and narrow, they are\nhighly treacherous to the unwary.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "up": {
+    "to": 27074,
+    "key": 0
+   },
+   "down": {
+    "to": 27078,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27077,
+  "name": "The Stairs",
+  "description": "Finely crafted oak banisters, stained to a brassy luster,\nlead up and down the stairs.  Steep and narrow, they are\nhighly treacherous to the unwary.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "up": {
+    "to": 27075,
+    "key": 0
+   },
+   "down": {
+    "to": 27079,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27078,
+  "name": "Bottom of the Stairs",
+  "description": "Awash with fear and sweat, you wonder if you should proceed or\nreturn back up the stairs.  A giant labyrinth stretches out\nbefore you, threatening to lose you forever within it's fiery\ndepths.  The heat has become so unbearable that you can hardly\nbreath anymore.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 27085,
+    "key": 0
+   },
+   "south": {
+    "to": 27093,
+    "key": 0
+   },
+   "up": {
+    "to": 27076,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27079,
+  "name": "Bottom of the Stairs",
+  "description": "Awash with fear and sweat, you wonder if you should proceed or\nreturn back up the stairs.  A giant labyrinth stretches out\nbefore you, threatening to lose you forever within it's fiery\ndepths.  The heat has become so unbearable that you can hardly\nbreath anymore.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27086,
+    "key": 0
+   },
+   "south": {
+    "to": 27094,
+    "key": 0
+   },
+   "up": {
+    "to": 27077,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27080,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 27084,
+    "key": 0
+   },
+   "west": {
+    "to": 27081,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27081,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27080,
+    "key": 0
+   },
+   "south": {
+    "to": 27085,
+    "key": 0
+   },
+   "west": {
+    "to": 27082,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27082,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27081,
+    "key": 0
+   },
+   "south": {
+    "to": 27086,
+    "key": 0
+   },
+   "west": {
+    "to": 27083,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27083,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 27082,
+    "key": 0
+   },
+   "south": {
+    "to": 27087,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27084,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27080,
+    "key": 0
+   },
+   "south": {
+    "to": 27089,
+    "key": 0
+   },
+   "west": {
+    "to": 27085,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27085,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27081,
+    "key": 0
+   },
+   "east": {
+    "to": 27084,
+    "key": 0
+   },
+   "south": {
+    "to": 27078,
+    "key": 0
+   },
+   "west": {
+    "to": 27086,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27086,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27082,
+    "key": 0
+   },
+   "east": {
+    "to": 27085,
+    "key": 0
+   },
+   "south": {
+    "to": 27079,
+    "key": 0
+   },
+   "west": {
+    "to": 27087,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27087,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27083,
+    "key": 0
+   },
+   "east": {
+    "to": 27086,
+    "key": 0
+   },
+   "south": {
+    "to": 27090,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27088,
+  "name": "The Underpass",
+  "description": "It's pitch black...\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 27089,
+    "key": 0
+   },
+   "up": {
+    "to": 3014
+   }
+  }
+ },
+ {
+  "vnum": 27089,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27084,
+    "key": 0
+   },
+   "east": {
+    "to": 27088,
+    "key": 0
+   },
+   "south": {
+    "to": 27092,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27090,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 27087,
+    "key": 0
+   },
+   "south": {
+    "to": 27095,
+    "key": 27015
+   },
+   "west": {
+    "to": 27091,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27091,
+  "name": "The Heart of Hell",
+  "description": "Your blood starts to boil as you enter a raging inferno of fire and\nbrimstone, then freezes as you find yourself face to face with MASTER of\nhell himself...  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "consecrated", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 27090,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27092,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27089,
+    "key": 0
+   },
+   "south": {
+    "to": 27096,
+    "key": 0
+   },
+   "west": {
+    "to": 27093,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27093,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27078,
+    "key": 0
+   },
+   "east": {
+    "to": 27092,
+    "key": 0
+   },
+   "south": {
+    "to": 27097,
+    "key": 0
+   },
+   "west": {
+    "to": 27094,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27094,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27079,
+    "key": 0
+   },
+   "east": {
+    "to": 27093,
+    "key": 0
+   },
+   "south": {
+    "to": 27098,
+    "key": 0
+   },
+   "west": {
+    "to": 27095,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27095,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27090,
+    "key": 0
+   },
+   "east": {
+    "to": 27094,
+    "key": 0
+   },
+   "south": {
+    "to": 27099,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27096,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27092,
+    "key": 0
+   },
+   "west": {
+    "to": 27097,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27097,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27093,
+    "key": 0
+   },
+   "east": {
+    "to": 27096,
+    "key": 0
+   },
+   "west": {
+    "to": 27098,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27098,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27094,
+    "key": 0
+   },
+   "east": {
+    "to": 27097,
+    "key": 0
+   },
+   "west": {
+    "to": 27099,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 27099,
+  "name": "Labyrinth of the Underworld",
+  "description": "Of pitch black ebony, the stone walkways are just wide enough for\ntwo people to pass each other without falling into the molten lava\npits found on either side.  Occasionally the lava flares upward,\nsplattering the pathways and burning any who are unfortunate enough\nto be walking along where it lands.  Fumes rise up from the pits,\nmaking this otherwise easily transgressible maze nearly impossible\nto navigate.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 27095,
+    "key": 0
+   },
+   "east": {
+    "to": 27098,
+    "key": 0
+   }
+  }
+ }
+]

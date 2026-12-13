@@ -1,0 +1,695 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 2400,
+  "name": "hardened carapace scorpion",
+  "short_descr": "the hardened carapace of the Scorpion",
+  "description": "A hardened carapace lies here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_drop", "bless", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "wrist"],
+  "value": [28, 43, 24, 19, 0],
+  "level": 56,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 60,
+    "level": 56
+   },
+   {
+    "location": 20,
+    "modifier": -12,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 56
+   },
+   {
+    "location": 17,
+    "modifier": -30,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 2401,
+  "name": "feathered medallion vulture",
+  "short_descr": "the feathered medallion of the Vulture",
+  "description": "A glowing medallion of feathers lies here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_drop", "bless", "vis_death", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "neck"],
+  "value": [27, 41, 23, 18, 0],
+  "level": 55,
+  "weight": 8,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 4,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 2402,
+  "name": "barbed shield cactus",
+  "short_descr": "the barbed shield of the Cactus",
+  "description": "A spiked shield lies here.",
+  "material": "plant",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_drop", "bless", "vis_death", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "shield"],
+  "value": [90, 90, 90, 90, 0],
+  "level": 56,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 12,
+    "level": 56
+   },
+   {
+    "location": 19,
+    "modifier": 12,
+    "level": 56
+   },
+   {
+    "location": 24,
+    "modifier": -8,
+    "level": 56
+   },
+   {
+    "location": 13,
+    "modifier": 80,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 2403,
+  "name": "rigid hide basilisk",
+  "short_descr": "the rigid hide of the Basilisk",
+  "description": "Some toughened hide lies here in a heap.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_drop", "bless", "no_remove", "vis_death", "no_uncurse"],
+  "wear_flags": ["take", "body"],
+  "value": [60, 91, 50, 40, 0],
+  "level": 60,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": -150,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": -7,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": -7,
+    "level": 60
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 3,
+    "bitvector": 8
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 2404,
+  "name": "long steel chained whip",
+  "short_descr": "a long steel-chained whip",
+  "description": "A long steel whip lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "bless", "no_locate", "no_uncurse", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 7, 9, 37, 0],
+  "level": 59,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 59
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 59
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 2405,
+  "name": "skull arkzarr",
+  "short_descr": "the dragonbone skull of Arkzarr",
+  "description": "A massive skull lies here, waiting to be worn.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "no_remove", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "head"],
+  "value": [59, 92, 73, 44, 0],
+  "level": 60,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 0,
+    "bitvector": 32
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 0,
+    "bitvector": 8
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 2406,
+  "name": "scaled dragonhide leggings ",
+  "short_descr": "the dragonhide leggings of an ancient dragon",
+  "description": "Ancient dragonhide leggings lie here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["dark", "magic", "no_drop", "bless", "vis_death", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "legs"],
+  "value": [67, 87, 71, 58, 0],
+  "level": 60,
+  "weight": 22,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 2407,
+  "name": "poorly crafted bow",
+  "short_descr": "a poorly-crafted bow",
+  "description": "A poorly-maintained bow lies here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 5, 5, 11, 0],
+  "level": 55,
+  "weight": 12,
+  "cost": 0
+ },
+ {
+  "vnum": 2408,
+  "name": "poorly crafted spear",
+  "short_descr": "a poorly-crafted wooden spear",
+  "description": "A mistreated and unkempt wooden spear lies here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 4, 9, 34, 0],
+  "level": 55,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 2409,
+  "name": "white ceremonial robes",
+  "short_descr": "some white ceremonial robes",
+  "description": "Some plain white robes lie here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_drop", "bless", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "about"],
+  "value": [47, 62, 47, 88, 0],
+  "level": 60,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -16,
+    "level": 60
+   },
+   {
+    "location": 5,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 17,
+    "modifier": -40,
+    "level": 60
+   },
+   {
+    "location": 14,
+    "modifier": 100,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 2410,
+  "name": "smoldering hide sash",
+  "short_descr": "a smoldering hide sash",
+  "description": "A sash lies here on the ground, set ablaze.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_drop", "bless", "no_remove", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "waist"],
+  "value": [55, 55, 55, 55, 0],
+  "level": 60,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 60
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 3,
+    "bitvector": 128
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 2411,
+  "name": "copper ring set sandstone",
+  "short_descr": "a copper ring set with a sandstone",
+  "description": "A copper ring lies here with a polished rock set in it.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["magic", "no_drop", "bless", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "finger"],
+  "value": [48, 36, 48, 32, 0],
+  "level": 60,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 60
+   },
+   {
+    "location": 24,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 60,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 2412,
+  "name": "oddly shaped vest",
+  "short_descr": "an oddly shaped vest",
+  "description": "An oddly shaped vest lies here. You can barely tell it is a piece of armor.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["magic", "no_drop", "no_remove", "vis_death", "no_locate", "no_uncurse", "no_disarm"],
+  "wear_flags": ["take", "strap"],
+  "value": [20, 31, 17, 13, 0],
+  "level": 60,
+  "weight": 14,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 2413,
+  "name": "shining poleaxe desert gale",
+  "short_descr": "'Desert Gale', the shining poleaxe of the sands",
+  "description": "A powerful shining poleaxe lies here, imbued with magic.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "bless", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 6, 11, 21, 96],
+  "level": 60,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 65,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 2414,
+  "name": "chest",
+  "short_descr": "a sturdy chest",
+  "description": "A sturdy chest lies here in the water.",
+  "material": "steel",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate", "hidden"],
+  "value": [200, 15, 2416, 200, 0],
+  "level": 60,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "chest",
+    "description": "In the shallow waters of the river, you discover a large steel chest. \nThis chest must have flowed downstream from the east.  The chest is quite\nsturdy, and appears impossible to open by any means other than the key.  \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 2415,
+  "name": "boots frozen immortal blood",
+  "short_descr": "boots crafted from frozen immortal blood",
+  "description": "A pair of frozen red boots lie here, glowing softly.",
+  "material": "liquid",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_drop", "bless", "no_locate"],
+  "wear_flags": ["take", "feet"],
+  "value": [25, 38, 25, 64, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 125,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 2416,
+  "name": "rusted iron key",
+  "short_descr": "a rusted iron key",
+  "description": "A small iron key lies here.",
+  "material": "iron",
+  "item_type": "key",
+  "extra_flags": ["no_purge", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 2500,
+  "name": "ironwood staff",
+  "short_descr": "an ironwood staff lined with pixie skulls named 'Faerie Swatter'",
+  "description": "Kooble's walking staff sits here, return it or suffer the consequences.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "no_purge", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 11, 20, 37, 215],
+  "level": 56,
+  "weight": 14,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 100,
+    "level": 56
+   },
+   {
+    "location": 18,
+    "modifier": 500,
+    "level": 56
+   },
+   {
+    "location": 12,
+    "modifier": 1000,
+    "level": 56
+   },
+   {
+    "location": 13,
+    "modifier": 1000,
+    "level": 56
+   }
+  ]
+ }
+]

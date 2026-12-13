@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Dragon Tower",
+ "credits": "{35 51} Barsak  The Dragon Tower",
+ "file_name": "tower.are",
+ "index": 42,
+ "min_vnum": 11400,
+ "max_vnum": 11599
+}

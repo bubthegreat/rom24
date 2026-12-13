@@ -1,0 +1,746 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 24401,
+  "name": "baba-yaga baba yaga broom",
+  "short_descr": "Baba-yaga's broom",
+  "description": "An oddly shaped broom lies on the ground.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "evil", "invis", "magic", "no_drop", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 8, 6, 7, 0],
+  "level": 50,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 50
+   },
+   {
+    "location": 6,
+    "modifier": 1,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 24403,
+  "name": "throwing knife",
+  "short_descr": "a barbed throwing-knife",
+  "description": "A barbed knife has been let protruding in the floor here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 7, 11, 0],
+  "level": 50,
+  "weight": 6,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 24405,
+  "name": "belt barbed wire",
+  "short_descr": "a belt of entwined barbed wire",
+  "description": "A piece of barbed wire lies dangerously on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "no_drop", "no_remove"],
+  "wear_flags": ["take", "waist"],
+  "value": [29, 19, 29, 18, 0],
+  "level": 40,
+  "weight": 13,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 40
+   },
+   {
+    "location": 14,
+    "modifier": -20,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 24406,
+  "name": "bracelet ringmaster blue emerald",
+  "short_descr": "the Ringmaster's Bracelet",
+  "description": "A large wide bracelet of blue emerald lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "invis", "magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [32, 48, 40, 36, 10],
+  "level": 51,
+  "weight": 10,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 51
+   },
+   {
+    "location": 14,
+    "modifier": 15,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 24407,
+  "name": "ringmaster whip black",
+  "short_descr": "the Ringmaster's whip",
+  "description": "A whip of black leather lies upon the ground.",
+  "material": "leather",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "evil", "no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 6, 7, 26, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 19100,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 24408,
+  "name": "robe silver stars",
+  "short_descr": "a robe of silver-stars",
+  "description": "A robe covered in silver stars lies on the floor.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [47, 62, 47, 87, 15],
+  "level": 51,
+  "weight": 9,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 24409,
+  "name": "toe-spikes toe spikes",
+  "short_descr": "a pair of toe-spikes",
+  "description": "A pair of sharp spikes lie on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["no_remove"],
+  "wear_flags": ["take", "feet"],
+  "value": [55, 37, 55, 34, 5],
+  "level": 51,
+  "weight": 24,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 24410,
+  "name": "finger-spikes finger spikes",
+  "short_descr": "a set of finger-spikes",
+  "description": "Some sharp finger spikes have been dropped here.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [55, 37, 55, 34, 5],
+  "level": 51,
+  "weight": 20,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 24411,
+  "name": "blood iron nail",
+  "short_descr": "a blood-encrusted iron nail",
+  "description": "An iron nail covered in blood lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 8, 5, 11, 0],
+  "level": 36,
+  "weight": 6,
+  "cost": 12200
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 24412,
+  "name": "gold golden hood",
+  "short_descr": "the golden hood of Gullveig",
+  "description": "A hood of gold lies on the floor waiting to be used.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "no_drop"],
+  "wear_flags": ["take", "head"],
+  "value": [66, 50, 72, 42, 15],
+  "level": 51,
+  "weight": 27,
+  "cost": 13000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 51
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 24414,
+  "name": "leggings quickening",
+  "short_descr": "some leggings of quickening",
+  "description": "A pair of strange leggings lie upon the ground.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "legs"],
+  "value": [41, 46, 41, 65, 12],
+  "level": 51,
+  "weight": 15,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 9
+   }
+  },
+  "vnum": 24416,
+  "name": "bracelet sin avarice fifth",
+  "short_descr": "a bracelet inscribed with the Fifth Sin",
+  "description": "An evil looking bracelet rests on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "invis"],
+  "wear_flags": ["take", "wrist"],
+  "value": [39, 26, 39, 24, 5],
+  "level": 46,
+  "weight": 17,
+  "cost": 6000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 46
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 46
+   },
+   {
+    "location": 4,
+    "modifier": -3,
+    "level": 46
+   },
+   {
+    "location": 3,
+    "modifier": -2,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 24417,
+  "name": "ring blight",
+  "short_descr": "the ring of Blight",
+  "description": "An oddly shaped ring lies on the floor.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["dark", "lock", "evil", "anti_good"],
+  "wear_flags": ["take", "finger"],
+  "value": [31, 20, 31, 19, 5],
+  "level": 45,
+  "weight": 5,
+  "cost": 14000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 45
+   },
+   {
+    "location": 5,
+    "modifier": -3,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 45
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 24418,
+  "name": "strange girdle",
+  "short_descr": "a strange girdle",
+  "description": "A girdle made for some strange creature lies on the ground.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["hum", "dark", "evil", "magic"],
+  "wear_flags": ["take", "about"],
+  "value": [49, 55, 49, 77, 5],
+  "level": 52,
+  "weight": 14,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 52
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 52
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 24419,
+  "name": "mask pumpkin",
+  "short_descr": "a pumpkin-head mask",
+  "description": "A pumpkin that has been carved to look like a mask lies here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["hum", "dark", "evil", "anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [29, 32, 29, 45, 10],
+  "level": 40,
+  "weight": 14,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 24420,
+  "name": "brown robe",
+  "short_descr": "a brown robe",
+  "description": "A pile of brown cloth lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [19, 25, 19, 35, 0],
+  "level": 38,
+  "weight": 7,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 38
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 38
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 38
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 24421,
+  "name": "leather gloves striking",
+  "short_descr": "some gloves of striking",
+  "description": "A pair of reinforced leather gloves lies here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hands"],
+  "value": [25, 43, 27, 29, 6],
+  "level": 45,
+  "weight": 10,
+  "cost": 19890,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 24422,
+  "name": "silver scimitar samurai",
+  "short_descr": "the Silver-scimitar of the Samurai",
+  "description": "A silver scimitar has been left here by someone.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "bless", "anti_evil", "no_remove", "vis_death", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 7, 45, 64],
+  "level": 51,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 24423,
+  "name": "hell scimitar",
+  "short_descr": "a hell-forged scimitar",
+  "description": "A scimitar wreathed in blackened flames lies here.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "bless", "anti_good", "no_remove", "vis_death", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 7, 46, 4],
+  "level": 51,
+  "weight": 9,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 24424,
+  "name": "samurai black belt",
+  "short_descr": "a Samurai black belt",
+  "description": "A black belt inscribed with runes is on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil"],
+  "wear_flags": ["take", "waist"],
+  "value": [23, 30, 23, 42, 5],
+  "level": 48,
+  "weight": 3,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 48
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 48
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 48
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 48
+   }
+  ]
+ }
+]

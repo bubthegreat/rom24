@@ -1,0 +1,34 @@
+[
+ {
+  "keeper": 13210,
+  "buy_type": [9, 0, 0, 0, 0],
+  "profit_buy": 115,
+  "profit_sell": 95,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 13211,
+  "buy_type": [5, 0, 0, 0, 0],
+  "profit_buy": 115,
+  "profit_sell": 95,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 13212,
+  "buy_type": [19, 0, 0, 0, 0],
+  "profit_buy": 115,
+  "profit_sell": 95,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 13213,
+  "buy_type": [17, 0, 0, 0, 0],
+  "profit_buy": 115,
+  "profit_sell": 95,
+  "open_hour": 0,
+  "close_hour": 23
+ }
+]

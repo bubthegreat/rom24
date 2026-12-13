@@ -1,0 +1,1109 @@
+[
+ {
+  "vnum": 13901,
+  "name": "Before the Rakshasa Tower",
+  "description": "You are standing before a massive tower seemingly carved from a single piece\nof solid granite.  Black as night, the stone appears to absorb all light that\ncomes near, and the closer you get, the less light your lanterns seem to\nradiate.  At the base of the tower is a pair of huge doors, apparently leading\ninside.  Up ahead you see a guard post, manned by some large tigers which seem\nto be standing on two feet. To the south there is an open door way leading\nout to the ruins.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13903,
+    "description": "You see a guard post up ahead.\n"
+   },
+   "south": {
+    "to": 13807,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13902,
+  "name": "Guard Post Outside the Tower",
+  "description": "This area teems with activity, many rakshasa and drow coming and going from\nthe tower up ahead.  There are guards stationed here, observing those coming\nand going, and questioning those who they deem not to belong.  As you watch,\none of the guards stops a young drow man, asks him a few questions, and\nseeming dissatisfied, proceeds to beat the young man, sending him fleeing\nback the way he came.  You may enter the tower to the north, or return to the\nwest.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13906,
+    "description": "You may enter the tower in this direction.\n"
+   },
+   "east": {
+    "to": 13903,
+    "description": "The guard post continues in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13903,
+  "name": "Guard Post Outside the Tower",
+  "description": "This area teems with activity, many rakshasa and drow coming and going from\nthe tower up ahead.  There are guards stationed here, observing those coming\nand going, and questioning those who they deem not to belong.  As you watch,\none of the guards stops a young drow man, asks him a few questions, and\nseeming dissatisfied, proceeds to beat the young man, sending him fleeing\nback the way he came.  You may continue east or west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13904,
+    "description": "The guard post continues in this direction.\n"
+   },
+   "south": {
+    "to": 13901,
+    "description": "You can leave the guard post in this direction.\n"
+   },
+   "west": {
+    "to": 13902,
+    "description": "The guard post continues in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13904,
+  "name": "Guard Post Outside the Tower",
+  "description": "This area teems with activity, many rakshasa and drow coming and going from\nthe tower up ahead.  There are guards stationed here, observing those coming\nand going, and questioning those who they deem not to belong.  As you watch,\none of the guards stops a young drow man, asks him a few questions, and\nseeming dissatisfied, proceeds to beat the young man, sending him fleeing\nback the way he came.  You may continue east or west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13908,
+    "description": "You may enter the tower in this direction.\n"
+   },
+   "west": {
+    "to": 13903,
+    "description": "The guard post continues in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13905,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the north\nor return to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13913,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "east": {
+    "to": 13906,
+    "description": "You see a faint light in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13906,
+  "name": "Inside the Tower",
+  "description": "You are standing inside the left gate of the tower.  Light spills in through\nthe cracks around the gate, but is obscured by light wisps of steam seeming\ncoming from nowhere.  There is a sort of opressive darkness here, boding of\ngreat evil somewhere within these walls.  Perhaps you should turn back now?\nYou may continue into the tower to the east and west, or leave to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13907,
+    "description": "You may head farther into the tower this way.\n"
+   },
+   "south": {
+    "to": 13902,
+    "description": "You see a guard post this way.\n"
+   },
+   "west": {
+    "to": 13905,
+    "description": "You may head farther into the tower this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13907,
+  "name": "Entrance to the Dark Temple",
+  "description": "Before you lies a sight like nothing you have ever seen.  Tall guards stand\ninside the entrance to what appears to be a temple.  The doorway is in the\nshape of a gigantic skull, with torches lit in the eye sockets for\nillumination.  From inside you can hear a deep, resonant chanting, and \noccasionally a scream.  You may head back into the the darkness to the east\nand west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13915,
+    "description": "You see a dark temple this way.\n"
+   },
+   "east": {
+    "to": 13908,
+    "description": "You may head farther into the tower this way.\n"
+   },
+   "west": {
+    "to": 13906,
+    "description": "You may head farther into the tower this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13908,
+  "name": "Inside the Tower",
+  "description": "You are standing inside the left gate of the tower.  Light spills in through\nthe cracks around the gate, but is obscured by light wisps of steam seeming\ncoming from nowhere.  There is a sort of opressive darkness here, boding of\ngreat evil somewhere within these walls.  Perhaps you should turn back now?\nYou may continue into the tower to the east and west, or leave to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13909,
+    "description": "You may head farther into the tower this way.\n"
+   },
+   "south": {
+    "to": 13904,
+    "description": "You see a guard post this way.\n"
+   },
+   "west": {
+    "to": 13907,
+    "description": "You may head farther into the tower this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13909,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the north\nor return to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13917,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "west": {
+    "to": 13908,
+    "description": "You see a faint light in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13910,
+  "name": "Barracks",
+  "description": "Rows of bunks line the walls in this small alcove.  Plush furs adorn the bunks,\nobviously used by the rakshasa guards at night.  At the base of each bunk is a\nsmall footlocker, which upon examination contains little of value.  The room\nis lit by a single lantern suspended from the ceiling.  You may exit this part\nof the barracks to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13922,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13911,
+  "name": "Barracks",
+  "description": "Rows of bunks line the walls in this small alcove.  Plush furs adorn the bunks,\nobviously used by the rakshasa guards at night.  At the base of each bunk is a\nsmall footlocker, which upon examination contains little of value.  The room\nis lit by a single lantern suspended from the ceiling.  You may exit this part\nof the barracks to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13923,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13912,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the north\nor return to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13924,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "east": {
+    "to": 13913,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13913,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the west\nor return to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13905,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "west": {
+    "to": 13912,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13914,
+  "name": "Inside the Lich Temple",
+  "description": "You are standing in the southwestern corner of a Temple of the Lich.  Rakshasa\ncome here to worship the lich priest and pay their respects to their God.\nTowering above you is a pile of bones, many of them human and elven, which form\nthe Lich's altar of sacrifice.  The temple continues north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13926,
+    "description": "The temple continues this way.\n"
+   },
+   "east": {
+    "to": 13915,
+    "description": "You see the temple entrance this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13915,
+  "name": "Entrance to the Lich Temple",
+  "description": "As you enter this temple, you are filled with a feeling of dread and fear.\nEvil fills the air, the chants of rakshasa sing tales of doom and dread, and\nrising up before you is one of the most hideous things you have ever seen.  A\nmassive pile of bones and carrion forms an altar of worship to the Lich, a\nrevered and respected religious head in rakshasa lore.  It is a testament to\nthe sincerity of the rakshasa's hold on this land that one such as this would\nbe here.  The temple continues east and west, or you can leave to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13916,
+    "description": "The temple continues this way.\n"
+   },
+   "south": {
+    "to": 13907,
+    "description": "You may leave the temple in this direction.\n"
+   },
+   "west": {
+    "to": 13914,
+    "description": "The temple continues this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13916,
+  "name": "Inside the Lich Temple",
+  "description": "You are standing in the southeastern corner of a Temple of the Lich.  Rakshasa\ncome here to worship the lich priest and pay their respects to their God.\nTowering above you is a pile of bones, many of them human and elven, which form\nthe Lich's altar of sacrifice.  The temple continues north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13928,
+    "description": "The temple continues this way.\n"
+   },
+   "west": {
+    "to": 13915,
+    "description": "You see the temple entrance this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13917,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the east\nor return to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13918,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "south": {
+    "to": 13909,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13918,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the north\nor return to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13930,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "west": {
+    "to": 13917,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13919,
+  "name": "Barracks",
+  "description": "Rows of bunks line the walls in this small alcove.  Plush furs adorn the bunks,\nobviously used by the rakshasa guards at night.  At the base of each bunk is a\nsmall footlocker, which upon examination contains little of value.  The room\nis lit by a single lantern suspended from the ceiling.  You may exit this part\nof the barracks to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13931,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13920,
+  "name": "Barracks",
+  "description": "Rows of bunks line the walls in this small alcove.  Plush furs adorn the bunks,\nobviously used by the rakshasa guards at night.  At the base of each bunk is a\nsmall footlocker, which upon examination contains little of value.  The room\nis lit by a single lantern suspended from the ceiling.  You may exit this part\nof the barracks to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13932,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13921,
+  "name": "Officer's Quarters",
+  "description": "This room is different to the normal barracks.  The beds are single, not bunks,\nand next to each is a small writing desk, obviously for filling out forms and\nsuch.  The trappings on the bunks are more plush than those in the regular\nbarracks, and the footlockers are larger, but equally as uninteresting.  You\nmay return to the barracks to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13922,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13922,
+  "name": "Corridor in the Barracks",
+  "description": "You are standing in a spartan corridor in what appears to be a soldier's\nbarracks.  There are schedules for guard changes on the walls, and lists of\nnames indicating merit or lack thereof.  You notice three different lists, each\nof which being a different color, black, red or brown, indicating status in the\nKing's guard.  You see small alcoves to the north and south, a door to the\nwest, or you can return to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13934,
+    "description": "You see a small alcove this way.\n"
+   },
+   "east": {
+    "to": 13923,
+    "description": "You see a long torchlit corridor this way.\n"
+   },
+   "south": {
+    "to": 13910,
+    "description": "You see a small alcove this way.\n"
+   },
+   "west": {
+    "to": 13921,
+    "description": "You see a small room this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13923,
+  "name": "Corridor in the Barracks",
+  "description": "You are standing in a spartan corridor in what appears to be a soldier's\nbarracks.  There are schedules for guard changes on the walls, and lists of\nnames indicating merit or lack thereof.  You notice three different lists, each\nof which being a different color, black, red or brown, indicating status in the\nKing's guard.  You see small alcoves to the north and south,  or you can return\nto the east.  The barracks continue to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13935,
+    "description": "You see a small alcove this way.\n"
+   },
+   "east": {
+    "to": 13924,
+    "description": "You may head back into the darkness this way.\n"
+   },
+   "south": {
+    "to": 13911,
+    "description": "You see a small alcove this way.\n"
+   },
+   "west": {
+    "to": 13922,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13924,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the north\nor return to the south.  You see light coming from a corridor to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13936,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "south": {
+    "to": 13912,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "west": {
+    "to": 13923,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13925,
+  "name": "Alcove in the Temple",
+  "description": "You are standing in a small alcove off the main temple.  Squat wooden benches\nlined with furs sit here in rows.  Worshippers wait here before paying their\nrespects to the Lich, although it appears to be rather quiet at the moment.  In\nthe north wall you see the faint outline of a door.  You can enter the temple\nto the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13937,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "east": {
+    "to": 13926,
+    "description": "You can return to the temple in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13926,
+  "name": "Inside the Lich Temple",
+  "description": "You are standing on the western side of a Temple of the Lich.  Rakshasa\ncome here to worship the lich priest and pay their respects to their God.\nTowering above you is a pile of bones, many of them human and elven, which form\nthe Lich's altar of sacrifice.  The temple continues north and south.  You see\na small alcove to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13938,
+    "description": "You can continue into the temple this way.\n"
+   },
+   "south": {
+    "to": 13914,
+    "description": "You can continue into the temple this way.\n"
+   },
+   "west": {
+    "to": 13925,
+    "description": "You see a small alcove in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13927,
+  "name": "Atop the Tower of Carrion",
+  "description": "You are currently standing atop the tower of carrion, before the Altar of the\nLich.  The floor here is made up of femurs of humans and elves, slick with\nthick blood of recent sacrifices.  There is an altar of human skulls standing\nin the centre of the tower where the sacrifices to the Dark Lord are made.\nBehind this altar is the throne of the Lich himself.  The only way out of here\nis back down the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "down": {
+    "to": 13939,
+    "description": "You can head back down the bone steps in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13928,
+  "name": "Inside the Lich Temple",
+  "description": "You are standing on the eastern side of a Temple of the Lich.  Rakshasa\ncome here to worship the lich priest and pay their respects to their God.\nTowering above you is a pile of bones, many of them human and elven, which form\nthe Lich's altar of sacrifice.  The temple continues north and south.  You see\na small alcove to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13940,
+    "description": "You can continue into the temple this way.\n"
+   },
+   "east": {
+    "to": 13929,
+    "description": "You see a small alcove in this direction.\n"
+   },
+   "south": {
+    "to": 13916,
+    "description": "You can continue into the temple this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13929,
+  "name": "Alcove in the Temple",
+  "description": "You are standing in a small alcove off the main temple.  Squat wooden benches\nlined with furs sit here in rows.  Worshippers wait here before paying their\nrespects to the Lich, although it appears to be rather quiet at the moment.  In\nthe north wall you see the faint outline of a door.  You can enter the temple\nto the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13941,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "west": {
+    "to": 13928,
+    "description": "You can return to the temple in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13930,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the north\nor return to the south.  You see light coming from a corridor to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13942,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "east": {
+    "to": 13931,
+    "description": "You see a long torchlit corridor this way.\n"
+   },
+   "south": {
+    "to": 13918,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13931,
+  "name": "Corridor in the Barracks",
+  "description": "You are standing in a spartan corridor in what appears to be a soldier's\nbarracks.  There are schedules for guard changes on the walls, and lists of\nnames indicating merit or lack thereof.  You notice three different lists, each\nof which being a different color, black, red or brown, indicating status in the\nKing's guard.  You see small alcoves to the north and south,  or you can return\nto the west.  The barracks continue to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13943,
+    "description": "You see a small alcove this way.\n"
+   },
+   "east": {
+    "to": 13932,
+    "description": "You see a long torchlit corridor this way.\n"
+   },
+   "south": {
+    "to": 13919,
+    "description": "You see a small alcove this way.\n"
+   },
+   "west": {
+    "to": 13930,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13932,
+  "name": "Corridor in the Barracks",
+  "description": "You are standing in a spartan corridor in what appears to be a soldier's\nbarracks.  There are schedules for guard changes on the walls, and lists of\nnames indicating merit or lack thereof.  You notice three different lists, each\nof which being a different color, black, red or brown, indicating status in the\nKing's guard.  You see small alcoves to the north and south, a door to the\neast, or you can return to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13944,
+    "description": "You see a small alcove this way.\n"
+   },
+   "east": {
+    "to": 13933,
+    "description": "You see a small room this way.\n"
+   },
+   "south": {
+    "to": 13920,
+    "description": "You see a small alcove this way.\n"
+   },
+   "west": {
+    "to": 13931,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13933,
+  "name": "Officer's Quarters",
+  "description": "This room is different to the normal barracks.  The beds are single, not bunks,\nand next to each is a small writing desk, obviously for filling out forms and\nsuch.  The trappings on the bunks are more plush than those in the regular\nbarracks, and the footlockers are larger, but equally as uninteresting.  You\nmay return to the barracks to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 13932,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13934,
+  "name": "Barracks",
+  "description": "Rows of bunks line the walls in this small alcove.  Plush furs adorn the bunks,\nobviously used by the rakshasa guards at night.  At the base of each bunk is a\nsmall footlocker, which upon examination contains little of value.  The room\nis lit by a single lantern suspended from the ceiling.  You may exit this part\nof the barracks to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13922,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13935,
+  "name": "Barracks",
+  "description": "Rows of bunks line the walls in this small alcove.  Plush furs adorn the bunks,\nobviously used by the rakshasa guards at night.  At the base of each bunk is a\nsmall footlocker, which upon examination contains little of value.  The room\nis lit by a single lantern suspended from the ceiling.  You may exit this part\nof the barracks to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13923,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13936,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the east\nor return to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13937,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "south": {
+    "to": 13924,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13937,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the north\nor return to the west.  You see the faint outline of a door to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13945,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "south": {
+    "to": 13925,
+    "description": "You see a small alcove in this direction.\n"
+   },
+   "west": {
+    "to": 13936,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13938,
+  "name": "Inside the Lich Temple",
+  "description": "You are standing on the northwestern corner of a Temple of the Lich.  Rakshasa\ncome here to worship the lich priest and pay their respects to their God.\nTowering above you is a pile of bones, many of them human and elven, which form\nthe Lich's altar of sacrifice.  The temple continues east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13939,
+    "description": "You can continue into the temple this way.\n"
+   },
+   "south": {
+    "to": 13926,
+    "description": "You can continue into the temple this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13939,
+  "name": "Inside the Lich Temple",
+  "description": "You are standing on the northern side of a Temple of the Lich.  Rakshasa\ncome here to worship the lich priest and pay their respects to their God.\nTowering above you is a pile of bones, many of them human and elven, which form\nthe Lich's altar of sacrifice.  From here you can see a staircase of bones,\nslick with blood, leading up to the top of the tower of carrion.  The temple\ncontinues east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13940,
+    "key": 0
+   },
+   "west": {
+    "to": 13938,
+    "key": 0
+   },
+   "up": {
+    "to": 13927,
+    "description": "You can head up the bony stairs this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13940,
+  "name": "Inside the Lich Temple",
+  "description": "You are standing on the northwestern corner of a Temple of the Lich.  Rakshasa\ncome here to worship the lich priest and pay their respects to their God.\nTowering above you is a pile of bones, many of them human and elven, which form\nthe Lich's altar of sacrifice.  The temple continues east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13928,
+    "description": "You can continue into the temple this way.\n"
+   },
+   "west": {
+    "to": 13939,
+    "description": "You can continue into the temple this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13941,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the north\nor return to the east.  You see the faint outline of a door to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13949,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "east": {
+    "to": 13942,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "south": {
+    "to": 13929,
+    "description": "You see a small alcove in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13942,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the west\nor return to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13930,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "west": {
+    "to": 13941,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13943,
+  "name": "Barracks",
+  "description": "Rows of bunks line the walls in this small alcove.  Plush furs adorn the bunks,\nobviously used by the rakshasa guards at night.  At the base of each bunk is a\nsmall footlocker, which upon examination contains little of value.  The room\nis lit by a single lantern suspended from the ceiling.  You may exit this part\nof the barracks to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13931,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13944,
+  "name": "Barracks",
+  "description": "Rows of bunks line the walls in this small alcove.  Plush furs adorn the bunks,\nobviously used by the rakshasa guards at night.  At the base of each bunk is a\nsmall footlocker, which upon examination contains little of value.  The room\nis lit by a single lantern suspended from the ceiling.  You may exit this part\nof the barracks to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13932,
+    "description": "You see a long torchlit corridor this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13945,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the east\nor return to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13946,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "south": {
+    "to": 13937,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13946,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the north\nor return to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13950,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "west": {
+    "to": 13945,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13947,
+  "name": "Antechamber",
+  "description": "This small room is furnished with some of the finest furs and wall hangings\nthat you have seen yet.  Along the walls are several plush chairs and small\ntables containing various refreshments.  Guests wait here before going in to\nsee the King, but this doesn't mean they shouldn't be comfortable.  You can\nexit the antechamber to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13951,
+    "description": "You see a well lit room in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13948,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the north\nor return to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13952,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "east": {
+    "to": 13949,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13949,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can continue into the darkness to the west\nor return to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13941,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "west": {
+    "to": 13948,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13950,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can see a brightly lit room to the east,\nor return to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13951,
+    "description": "You see a well lit room in this direction.\n"
+   },
+   "south": {
+    "to": 13946,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13951,
+  "name": "Before the Throne room",
+  "description": "Standing here you know majesty.  This room is lit by large sconces on the walls\nadorned with precious stones of all descriptions.  The floor is of polished\ngranite overlaid with fine rugs and pelts.  In the centre of the room is a\nlarge crystal chandelier lit by over 50 candles which throws sparkling light\nover everything in the room.  Tall golden doors fill the north wall, and you\ncan see a smaller alcove to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13953,
+    "description": "You may enter the throne room this way.\n"
+   },
+   "east": {
+    "to": 13952,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "south": {
+    "to": 13947,
+    "description": "You see an antechamber in this direction.\n"
+   },
+   "west": {
+    "to": 13950,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13952,
+  "name": "A Corridor in the Tower",
+  "description": "Dark, steamy, and quiet.  Too quiet.  Long shadows creep up and down the walls\nin the flickering torchlight, occasionally obscured by the steam whisping along\nthe floor.  The flagstones here are slick with moisture, and the roof is\nslightly too low for comfort.  You can see a brightly lit room to the west,\nor return to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13948,
+    "description": "You may continue into the darkness this way.\n"
+   },
+   "west": {
+    "to": 13951,
+    "description": "You may continue into the darkness this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13953,
+  "name": "Entrance of the Throne Room",
+  "description": "You are standing in the entrance area of the King's throne room.  Valuable furs\nand gold leaf are everywhere, opulence seeming to be a part of life for the\nKing and his family.  The vaulted ceilings are so high that you can't see all\nof them, and the walls are made of black granite with gold flecks.  This huge\nroom extends far to the north, or you can exit through the double doors to the\nsouth.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13958,
+    "description": "The throne room extends as far as the eye can see this way.\n"
+   },
+   "south": {
+    "to": 13951,
+    "description": "You see a well lit room in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13954,
+  "name": "King's Chambers",
+  "description": "You are standing in a small side-room of the King's chambers, which appears to\nbe used for nothing more than closet space.  There are racks of clothing here\ncovering three out of four walls, and dozens of pairs of furry slippers on the\nfloor.  You can return to the main chambers to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13960,
+    "description": "You can return to the King's chambers this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13955,
+  "name": "Prince's Chambers",
+  "description": "You are standing in the bedchamber of the rakshasa Prince.  There is a large\nfur covered bed sitting in the centre of the room, and a tall changing screen\nin one corner, obviously for the benefit of his mistresses.  There are lurid\ntapestries on the wall showing all types of erotic scenes, the centrepiece\nbeing one showing the Prince himself.  You may exit to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13956,
+    "description": "You can head back into the main chamber this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13956,
+  "name": "Prince's Chambers",
+  "description": "This is the main chamber in the Prince's quarters.  It has 3 plush couches\nalong the walls for guests to relax on, and a pair of smaller tables containing\nrefreshments.  There is a large, decorative rug on the granite floor and a\nchandelier hung from the ceiling.  You can continue into the Prince's chambers\nto the west, or leave through the door in the east wall.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13957,
+    "description": "You see a small alcove in this direction.\n"
+   },
+   "west": {
+    "to": 13955,
+    "description": "You can continue into the Prince's chambers this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13957,
+  "name": "West Alcove of the Throne Room",
+  "description": "This is a small alcove off the west side of the throne room.  It is lit by a\npair of flaming torches, one on each wall.  On the west wall is a pair of\ncurtains covering a heavy wooden door.  There is also a pair of curtains on\nthe eastern entrance to hide this alcove from the throne room proper.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13958,
+    "description": "The throne room extends as far as the eye can see this way.\n"
+   },
+   "west": {
+    "to": 13956,
+    "description": "You can head into the Prince's quarters this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13958,
+  "name": "The Throne Room",
+  "description": "Stupendous, opulent beyond belief, you stand in the throne room of the rakshasa\nKing.  Polished granite highlighted with carved gold inlays are features of\nthis enormous room, but the massive crystal chandelier lit by magical globes\nis possibly the single most marvellous thing you have ever seen.  Furs, rugs,\ntapestries, fine metals, gemstones all are in abundance here, fixed into the\nfurnishings here.  There are piles of soft cushions for dignitaries to rest\nupon whilst talking to the king, and tables filled with every delicacy\nimaginable lining the edges of the room.  Just to the north is the King's\nthrone, and you can see curtains east and west covering small alcoves.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13962,
+    "description": "You can see the King's throne in this direction.\n"
+   },
+   "east": {
+    "to": 13959,
+    "description": "You see a small alcove in this direction.\n"
+   },
+   "south": {
+    "to": 13953,
+    "description": "You can head back out of the throne room this way.\n"
+   },
+   "west": {
+    "to": 13957,
+    "description": "You see a small alcove in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13959,
+  "name": "West Alcove of the Throne Room",
+  "description": "This is a small alcove off the west side of the throne room.  It is lit by a\npair of flaming torches, one on each wall.  On the east wall is a pair of\ncurtains covering a heavy wooden door.  There is also a pair of curtains on\nthe western entrance to hide this alcove from the throne room proper.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 13960,
+    "description": "You can head into the King's quarters this way.\n"
+   },
+   "west": {
+    "to": 13958,
+    "description": "The throne room extends as far as the eye can see this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13960,
+  "name": "King's Chambers",
+  "description": "You are standing in the centre of the King's private chambers.  There is a\nsmall desk and chair here, and a small but comfortable sofa.  On the walls\nthere are several ceremonial swords and shields, made of various precious\nmetals, and as such unsuitable for battle.  The room is very much different\nfrom the throne room outside, having almost no luxuries, but instead being\nquite spartan and neat.  The throne room continues north and south.  On the\neast wall you see a very large reinforced door.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 13963,
+    "description": "The King's chambers continue in this direction.\n"
+   },
+   "east": {
+    "to": 13961,
+    "description": "You see a small room in this direction.\n"
+   },
+   "south": {
+    "to": 13954,
+    "description": "The King's chambers continue in this direction.\n"
+   },
+   "west": {
+    "to": 13959,
+    "description": "You see a small alcove in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13961,
+  "name": "King's Treasure Chamber",
+  "description": "This is a small, fortified room with a steel-lined door, and a large chest\nbolted to the floor.  The walls aren't finished smoothly like the rest of the\ntower, but instead have been left rough, you don't know why.  You can, however,\nsee various stains on the walls which appear to be the blood of former\npilferers...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 13960,
+    "description": "You can return to the King's chambers this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13962,
+  "name": "Before the King's Throne",
+  "description": "You are standing before the King's throne.  Finely crafted from rare woods,\ngold and cut rubies, you are duly impressed by this throne.  It stands on\na pedestal of polished black granite and is upholstered in fine velvet.\nBehind the throne is a rack for the King to store his sword and shield\nhandy for any emergency.  You can return to the throne room to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13958,
+    "description": "The throne room extends as far as the eye can see this way.\n"
+   }
+  }
+ },
+ {
+  "vnum": 13963,
+  "name": "King's Chambers",
+  "description": "You are now in the King's private bedchamber.  Along one wall is a large\nbut relatively plain single bed.  On the walls are two tapestries, both\ndepicting scenes of war and bloodshed.  The floor is polished granite,\nbut there are no rugs to warm the floor, only cold hard stone.  It seems\nthe King doesn't wish to become soft in his reign.  You can return to the\nmain part of the chambers to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 13960,
+    "description": "You can return to the King's chambers this way.\n"
+   }
+  }
+ }
+]

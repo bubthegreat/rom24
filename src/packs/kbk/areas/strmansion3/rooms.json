@@ -1,0 +1,483 @@
+[
+ {
+  "vnum": 10950,
+  "name": "Front Door",
+  "description": "You stand in front of a grand cherry wooden front door.  On either side\nof the door, old-fashioned lamps softly glow, illuminating the surreal\ndarkness that seems to resonate from within the mansion.  Although huge and\nmajestic, the peculiar mansion appears to have been abandoned long ago and\nhas fallen into a slow state of decay.  Strange sounds seem to emanate from\nwithin the massive home, and the surroundings of the mansion have grown\nstill to a dull silence.\n \nA cracked wooden plaque lies before the mansion, urging great caution.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 10951,
+    "description": "You see inside the house.",
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 9782,
+    "description": "You see the plains."
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "plaque",
+    "description": "----------------------------------------\n|    WELCOME TO THE STRANGE MANSION    |\n----------------------------------------\n| Be warned, do not venture here alone |\n| or you will become a corpse quickly. |\n|                                      |\n| Only very high levels will survive.  |\n|                                      |\n| This area used only with permission  |\n|  from Dioxide.                       |\n|                                      | \n| (C)Copyright 1999 Dioxide            |\n----------------------------------------\n|              GOOD LUCK.              |\n----------------------------------------\n"
+   }
+  ]
+ },
+ {
+  "vnum": 10951,
+  "name": "Entrance Hall",
+  "description": "This gloomy entrance hall of the mansion is illuminated by a number of\nlit lamps.  A red carpet edged with patterns golden thread is laid out here,\nleading in all directions and covering the solid stone floor.  The walls are\ndecorated with various paintings, most of which can be considered enigmatic\nand abstract, depicting feudal lords of ages past, angels, and even fiends\nfrom the depths of Hell.  The entire scene continues to the east and west\nthrough hallways, while what from here appears to be a living room lies to\nthe north.  On the northwest end of the hall, a stone staircase leads to the\nsecond floor.  Southward, the door to the mansion leads back to the outer\nworld.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 10952,
+    "description": "You see the living room."
+   },
+   "east": {
+    "to": 10953,
+    "description": "You see a hallway."
+   },
+   "south": {
+    "to": 10950,
+    "description": "You see the front door.",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 10974,
+    "description": "You see a hallway."
+   },
+   "up": {
+    "to": 10969,
+    "description": "You see a stairwell."
+   }
+  }
+ },
+ {
+  "vnum": 10952,
+  "name": "Living Room",
+  "description": "This enormous room is mostly dominated by dust- or tarp-covered\nfurniture.  In the center of the room, hanging from the ceiling, a massive\nchandelier provides the room's only source of light.  The shadows flicker\nand dance behind the furniture in the chandelier's dim candlelight, casting\na chilling and ominous sensation into all but the bravest who enter this\nroom.  The polished gray marble floors and walls reflect everything the room\nback and forth, creating an illusion in which the room stretches onward\ninfinitely.  Embedded into the western wall of the living room, a fireplace\nlarge enough to fit the largest of giants has been erected.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 10951,
+    "description": "You see the Entrance Hall."
+   },
+   "west": {
+    "to": 10955,
+    "description": "You see a fireplace.",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10953,
+  "name": "A hallway",
+  "description": "This dark hallway extends from the east and west.  The lamps hanging\nfrom the walls here appear to have suffered many years of neglect and are\nnow unusable.  A gold-lined red carpet lies beneath your feet, covering the\nsolid stone floor and stretching towards the east and west.  The hallway\ncontinues to the west, intersecting the Entrance Hall, and continues to the\neast.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 10954,
+    "description": "The hallway continues."
+   },
+   "west": {
+    "to": 10951,
+    "description": "You see the Entrance Hall."
+   }
+  }
+ },
+ {
+  "vnum": 10954,
+  "name": "A hallway",
+  "description": "This dark hallway extends from the east and west.  The lamps hanging\nfrom the walls here appear to have suffered many years of neglect and are\nnow unusable.  A gold-lined red carpet lies beneath your feet, covering the\nsolid stone floor and stretching towards the east and west.  The hallway\ncontinues to the east and west, while a kitchen lies north.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 10956,
+    "description": "You see the kitchen."
+   },
+   "east": {
+    "to": 10958
+   },
+   "west": {
+    "to": 10953,
+    "description": "The hallway continues."
+   }
+  }
+ },
+ {
+  "vnum": 10955,
+  "name": "The fireplace",
+  "description": "The flames of the fireplace flare up suddenly.  In here, you can make out\nalmost nothing through the red-hued smoke and ash.  The heat is almost\noverwhelming, and the thick smoke eliminates almost any possibility of being\nable to breathe.  A loud clanging sound suddenly fills the fireplace as the\ngrating is closed behind you.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 10952,
+    "description": "You see the Living Room.",
+    "key": 10962,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 10956,
+  "name": "Kitchen",
+  "description": "You are standing in the kitchen of this house.  Assorted knives lay\nabout, with a strange maroonish stains.  A foul smell emits from the ovens. \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 10957
+   },
+   "south": {
+    "to": 10954,
+    "description": "You see the hallway."
+   }
+  }
+ },
+ {
+  "vnum": 10957,
+  "name": "Family Room",
+  "description": "You are standing in the 'family' room of this mansion.  It does not look\ntoo homely, with corpses strewn about.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 10977
+   },
+   "west": {
+    "to": 10956
+   }
+  }
+ },
+ {
+  "vnum": 10958,
+  "name": "Top of the main floor stairwell",
+  "description": "You are standing at the top of the stairs to the basement.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 10954,
+    "description": "The hallway continues."
+   },
+   "down": {
+    "to": 10959,
+    "description": "You see the stairwell."
+   }
+  }
+ },
+ {
+  "vnum": 10959,
+  "name": "On the main floor stairwell",
+  "description": "You are standing on the stairwell down to the basement, or up to the main\nfloor.  Strange sounds come from the basement.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "up": {
+    "to": 10958,
+    "description": "You see the top of the stairwell."
+   },
+   "down": {
+    "to": 10960
+   }
+  }
+ },
+ {
+  "vnum": 10960,
+  "name": "Bottom of the main floor stairwell",
+  "description": "You are standing at the bottom of the main floor stairwell.  The basement\nspans out in many directions.  To the north, you see the library.  To the\nwest, you see a hallway.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 10961
+   },
+   "south": {
+    "to": 10967,
+    "description": "You see a damp room."
+   },
+   "west": {
+    "to": 10963,
+    "description": "You see the dark hallway."
+   },
+   "up": {
+    "to": 10959,
+    "description": "You see the stairwell."
+   }
+  }
+ },
+ {
+  "vnum": 10961,
+  "name": "Library",
+  "description": "You look in awe of this room, with walls covered in bookshelves.  A door\nis to your west.  The dusty smell clogs your nostrils.  Something seems to\nmove in the shadows of the corner, however...  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 10960,
+    "description": "You see the bottom of the main floor stairwell."
+   },
+   "west": {
+    "to": 10962,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10962,
+  "name": "Master's Study",
+  "description": "You are standing in the master's study.  He does not look very happy at\nall.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 10961,
+    "description": "You see the library.",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 10963,
+  "name": "Dark hallway",
+  "description": "This pitch-black hallway smells putrid as the air is cold and damp.  The\nstairwell is to the east, and a large room is to the west.  A beaten-up door\nis directly to the south.  A sign hangs crooked, stating clearly, \"DANGER.\" \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 10965,
+    "description": "You see a bathroom."
+   },
+   "east": {
+    "to": 10960,
+    "description": "You see the stairwell."
+   },
+   "south": {
+    "to": 10964,
+    "description": "You see a strange room.",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 10966
+   }
+  }
+ },
+ {
+  "vnum": 10964,
+  "name": "Strange mechanical room",
+  "description": "You are wading in sewage.  A strong smell fills your nostrils.  The walls\nare covered with moss.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 10963,
+    "description": "You see the dark hallway.",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 10965,
+  "name": "A bathroom",
+  "description": "You are standing in a bathroom.  Sewage is flooding slightly.  A lone\ntoilet rests in the middle of the room.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 10963,
+    "description": "You see the dark hallway."
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "toilet",
+    "description": "Raw sewage floods over the edge. You struggle to hold back vomit."
+   }
+  ]
+ },
+ {
+  "vnum": 10966,
+  "name": "A large room",
+  "description": "You are standing in large room.  It seems empty.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob", "indoors"],
+  "exits": {
+   "east": {
+    "to": 10963,
+    "description": "You see the dark hallway."
+   }
+  }
+ },
+ {
+  "vnum": 10967,
+  "name": "A damp room",
+  "description": "This room is cluttered with strange objects all over.  The walls are\ngrimy and the hard floors have maroon colored chunks littered about.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 10960,
+    "description": "You see the stairwell."
+   },
+   "east": {
+    "to": 10973,
+    "description": "You see a closet."
+   },
+   "south": {
+    "to": 10968,
+    "description": "You see a bathroom."
+   }
+  }
+ },
+ {
+  "vnum": 10968,
+  "name": "A bathroom",
+  "description": "You are standing in tiny bathroom.  You gasp for breath.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 10967,
+    "description": "You see the stairwell."
+   }
+  }
+ },
+ {
+  "vnum": 10969,
+  "name": "Second floor stairwell",
+  "description": "You are standing on the stairwell to the second floor, or down to the\nmain floor.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "up": {
+    "to": 10970
+   },
+   "down": {
+    "to": 10951,
+    "description": "You see the Entrance Hall."
+   }
+  }
+ },
+ {
+  "vnum": 10970,
+  "name": "Top of the second floor stairwell",
+  "description": "You are standing on the top of the second floor stairwell.  Bright light\ncomes from nearby rooms.  You can return to the main floor by going down the\nstairwell.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 10972,
+    "description": "You see a bright room."
+   },
+   "west": {
+    "to": 10971,
+    "description": "You see a bright room."
+   },
+   "down": {
+    "to": 10969,
+    "description": "You see the stairwell."
+   }
+  }
+ },
+ {
+  "vnum": 10971,
+  "name": "A chilly, bright room",
+  "description": "You are standing in a room different from the rest in this house.  It is\nbright with a brilliant white light.  There seems to be a soft ambiance of\ngoodness.  Strange.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe"],
+  "exits": {
+   "east": {
+    "to": 10970,
+    "description": "You see the stairwell."
+   }
+  }
+ },
+ {
+  "vnum": 10972,
+  "name": "A warm, bright room",
+  "description": "You are standing in a room different from the rest in this house.  It is\nbright with a brilliant white light.  There seems to be a soft ambiance of\ngoodness.  Strange.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe"],
+  "exits": {
+   "north": {
+    "to": 10970,
+    "description": "You see the top of the stairwell."
+   }
+  }
+ },
+ {
+  "vnum": 10973,
+  "name": "A closet",
+  "description": "You are standing in a small closet.  A few empty racks can been seen.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 10967,
+    "description": "You see a damp room."
+   }
+  }
+ },
+ {
+  "vnum": 10974,
+  "name": "A hallway",
+  "description": "This dark hallway extends from the east, where the Entrance Hall lies. \nThe lamps hanging from the walls here appear to have suffered many years of\nneglect and are now unusable.  A gold-lined red carpet lies beneath your\nfeet, covering the solid stone floor and stretching towards the east.  A\nwindow in the west wall reveals a haunting moon and pitch-black night draped\nacross a foggy landscape.  Towards the north lies the entrance to a\nbathroom, while the entrance to a closet lies south.  The hallway continues\nto the east, meeting the Entrance Hall.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 10976
+   },
+   "east": {
+    "to": 10951,
+    "description": "You see the Entrance Hall."
+   },
+   "south": {
+    "to": 10975
+   }
+  }
+ },
+ {
+  "vnum": 10975,
+  "name": "A closet",
+  "description": "This closet is large enough to fit a crowd of people.  A solitary lamp\nhangs from the ceiling in the center of the closet, softly illuminating the\narea.  The walls are made of a once expensive wood that is now rotten and\neaten away by termites and other bugs.  The hallway is towards the north.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 10974,
+    "description": "You see a hallway."
+   }
+  }
+ },
+ {
+  "vnum": 10976,
+  "name": "A bathroom",
+  "description": "This tiny, unlit bathroom appears to have been in an unkempt condition\nfor quite some time.  The walls are cracked and filled with holes created by\nbugs and other creatures dwelling within the mansion.  The toilet is filled\nwith a putrid, slimy substance, and the floor of the shower contains a moldy\ngreen layer of dirt.  The hallway lies to the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 10974,
+    "description": "You see a hallway."
+   }
+  }
+ },
+ {
+  "vnum": 10977,
+  "name": "A bathroom",
+  "description": "You are standing in a small bathroom.  It smells.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 10957,
+    "description": "You see the Family Room."
+   }
+  }
+ }
+]

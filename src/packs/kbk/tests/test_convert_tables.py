@@ -179,7 +179,8 @@ def tables(tool, src):
 
 def test_the_races(tables):
     races = tables["race_table.json"]
-    assert list(races) == ["human", "dwarf", "bat"]  # not "null"
+    assert list(races) == ["human", "dwarf", "bat", "null"]  # a mob may be "null" (race 0): last, so no prefix finds it first
+    assert races["null"] == {"name": "null", **{field: [] for field in ("act", "aff", "off", "imm", "res", "vuln", "form", "parts")}}
     assert races["bat"] == {
         "name": "bat", "act": [], "aff": ["flying"], "off": [], "imm": [], "res": [], "vuln": [], "form": ["edible"],
         "parts": ["head", "eye"],
@@ -238,7 +239,7 @@ def test_the_groups(tables):
 def test_the_count_of_the_source_is_the_same(tool, src):
     tables = tool.convert(tool.read_kbk(str(src)), {}, set())
     assert tool.count_source(str(src)) == tool.counts(tables) == {
-        "races": 3, "pc races": 2, "classes": 2, "titles": 122, "skills": 5, "groups": 3, "hometowns": 1,
+        "races": 4, "pc races": 2, "classes": 2, "titles": 122, "skills": 5, "groups": 3, "hometowns": 1,
     }
     assert tool.main(["--check", str(src)]) == 0
 
@@ -267,7 +268,7 @@ def test_the_pack_has_all_of_kbks_tables():
             return json.load(fp)
 
     races, guilds = load("race_table.json"), load("guild_table.json")
-    assert len(races) == 49 and sum("xpadd" in row for row in races.values()) == 23
+    assert len(races) == 50 and sum("xpadd" in row for row in races.values()) == 23
     assert len(guilds) == 13 and sum(len(row["titles"]) for row in guilds.values()) == 13 * 61
     order, skills = load("skill_order.json"), load("skill_table.json")
     assert len(order) == len(load("kbk_skills.json")) == 637

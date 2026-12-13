@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Wyvern's Tower",
+ "credits": "{ 5 30} Tyrst   Wyvern's Tower",
+ "file_name": "wyvern.are",
+ "index": 23,
+ "min_vnum": 1600,
+ "max_vnum": 1799
+}

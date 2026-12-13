@@ -1,0 +1,1479 @@
+[
+ {
+  "vnum": 22500,
+  "name": "On a rough dirt path through the forest",
+  "description": "You are walking on a narrow, badly kept dirt track. All around you the trees\nare thick and dark, creating cool shadows all around you. The path heads east\ninto the forest or west to what looks like a small outpost.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 4200,
+    "key": 0
+   },
+   "east": {
+    "to": 22501,
+    "key": 0
+   },
+   "west": {
+    "to": 13606,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22501,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path heads east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 22502,
+    "key": 0
+   },
+   "west": {
+    "to": 22500,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22502,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path heads south and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 22503,
+    "key": 0
+   },
+   "west": {
+    "to": 22501,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22503,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. All around you lies the darkened forest, while\nthe path heads north and east.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22502,
+    "key": 0
+   },
+   "east": {
+    "to": 22504,
+    "key": 0
+   },
+   "south": {
+    "to": 22554,
+    "key": 0
+   },
+   "west": {
+    "to": 22536,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22504,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path continues east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22536,
+    "key": 0
+   },
+   "east": {
+    "to": 22505,
+    "key": 0
+   },
+   "south": {
+    "to": 22554,
+    "key": 0
+   },
+   "west": {
+    "to": 22503,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22505,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path continues east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 22506,
+    "key": 0
+   },
+   "south": {
+    "to": 22553,
+    "key": 0
+   },
+   "west": {
+    "to": 22504,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22506,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path continues east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22535,
+    "key": 0
+   },
+   "east": {
+    "to": 22507,
+    "key": 0
+   },
+   "south": {
+    "to": 22554,
+    "key": 0
+   },
+   "west": {
+    "to": 22505,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22507,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path continues east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22534,
+    "key": 0
+   },
+   "east": {
+    "to": 22508,
+    "key": 0
+   },
+   "south": {
+    "to": 22552,
+    "key": 0
+   },
+   "west": {
+    "to": 22506,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22508,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path continues south and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22530,
+    "key": 0
+   },
+   "east": {
+    "to": 22559,
+    "key": 0
+   },
+   "south": {
+    "to": 22509,
+    "key": 0
+   },
+   "west": {
+    "to": 22507,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22509,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path heads north, east and south.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22508,
+    "key": 0
+   },
+   "east": {
+    "to": 22510,
+    "key": 0
+   },
+   "south": {
+    "to": 22520,
+    "key": 0
+   },
+   "west": {
+    "to": 22553,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22510,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. All around you lies the darkened forest, while\nthe path heads east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22536,
+    "key": 0
+   },
+   "east": {
+    "to": 22511,
+    "key": 0
+   },
+   "south": {
+    "to": 22554,
+    "key": 0
+   },
+   "west": {
+    "to": 22509,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22511,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. All around you lies the darkened forest, while\nthe path heads east and west. To the south you can see large stone ruins in\nthe trees.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22535,
+    "key": 0
+   },
+   "east": {
+    "to": 22512,
+    "key": 0
+   },
+   "south": {
+    "to": 22524,
+    "key": 0
+   },
+   "west": {
+    "to": 22510,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22512,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. All around you lies the darkened forest, while\nthe path heads east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22536,
+    "key": 0
+   },
+   "east": {
+    "to": 22513,
+    "key": 0
+   },
+   "south": {
+    "to": 22554,
+    "key": 0
+   },
+   "west": {
+    "to": 22511,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22513,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path heads south and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22536,
+    "key": 0
+   },
+   "east": {
+    "to": 22553,
+    "key": 0
+   },
+   "south": {
+    "to": 22514,
+    "key": 0
+   },
+   "west": {
+    "to": 22512,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22514,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path heads north and east.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22513,
+    "key": 0
+   },
+   "east": {
+    "to": 22515,
+    "key": 0
+   },
+   "south": {
+    "to": 22553,
+    "key": 0
+   },
+   "west": {
+    "to": 22535,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22515,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path heads east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22542,
+    "key": 0
+   },
+   "east": {
+    "to": 22516,
+    "key": 0
+   },
+   "south": {
+    "to": 22554,
+    "key": 0
+   },
+   "west": {
+    "to": 22514,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22516,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path heads south and west.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22536,
+    "key": 0
+   },
+   "east": {
+    "to": 22552,
+    "key": 0
+   },
+   "south": {
+    "to": 22517,
+    "key": 0
+   },
+   "west": {
+    "to": 22515,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22517,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path heads north and south.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22516,
+    "key": 0
+   },
+   "east": {
+    "to": 22560,
+    "key": 0
+   },
+   "south": {
+    "to": 22518,
+    "key": 0
+   },
+   "west": {
+    "to": 22530,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22518,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. To the west you can make out some stone ruins\namidst the trees. The path heads north.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22517,
+    "key": 0
+   },
+   "east": {
+    "to": 22553,
+    "key": 0
+   },
+   "south": {
+    "to": 22536,
+    "key": 0
+   },
+   "west": {
+    "to": 22519,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22519,
+  "name": "Before some stone ruins",
+  "description": "You find yourself standing amidst the rubble and decay of some ancient city.\nBeautifully worked stones of old dwarven workmanship lie scattered across the\nground and a dark, cold shadow seems to cover everything. The faint shapes of\ncreatures can be seen moving from within the ruins, while all around you the\nforests seem subdued and quiet. A narrow path heads east into the forest, or\nyou can go west into the ruins of Myth Drannor.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 22518,
+    "key": 0
+   },
+   "west": {
+    "to": 13705,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22520,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path heads north and south through the\ndark forest.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22509,
+    "key": 0
+   },
+   "east": {
+    "to": 22553,
+    "key": 0
+   },
+   "south": {
+    "to": 22521,
+    "key": 0
+   },
+   "west": {
+    "to": 22536,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22521,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. The path heads north and south through the\ndark forest.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22520,
+    "key": 0
+   },
+   "east": {
+    "to": 22553,
+    "key": 0
+   },
+   "south": {
+    "to": 22522,
+    "key": 0
+   },
+   "west": {
+    "to": 22536,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22522,
+  "name": "On a rough dirt track through the forest",
+  "description": "You find yourself on a narrow pathway through the dense forest. It apppears\nlittle used and much of the surrounding foliage has overgrown onto it. In the\nshadow of the surrounding forest you see faint movement and hear the sounds\nof creatures in the underbrush. You can see some stone ruins to the east, and\nthe path heads north.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22521,
+    "key": 0
+   },
+   "east": {
+    "to": 22523,
+    "key": 0
+   },
+   "south": {
+    "to": 22535,
+    "key": 0
+   },
+   "west": {
+    "to": 22554,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22523,
+  "name": "Before some stone ruins",
+  "description": "You find yourself standing amidst the rubble and decay of some ancient city.\nBeautifully worked stones of old dwarven workmanship lie scattered across the\nground and a dark, cold shadow seems to cover everything. The faint shapes of\ncreatures can be seen moving from within the ruins, while all around you the\nforests seem subdued and quiet. A narrow path heads west into the forest, or\nyou can go north into the ruins of Myth Drannor.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13700,
+    "key": 0
+   },
+   "west": {
+    "to": 22522,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22524,
+  "name": "Before some stone ruins",
+  "description": "You find yourself standing amidst the rubble and decay of some ancient city.\nBeautifully worked stones of old dwarven workmanship lie scattered across the\nground and a dark, cold shadow seems to cover everything. The faint shapes of\ncreatures can be seen moving from within the ruins, while all around you the\nforests seem subdued and quiet. A narrow path heads north into the forest, or\nyou can go south into the ruins of Myth Drannor.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22511,
+    "key": 0
+   },
+   "south": {
+    "to": 13712,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22525,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22537,
+    "key": 0
+   },
+   "east": {
+    "to": 22526,
+    "key": 0
+   },
+   "south": {
+    "to": 22531,
+    "key": 0
+   },
+   "west": {
+    "to": 22506,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22526,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22538,
+    "key": 0
+   },
+   "east": {
+    "to": 22527,
+    "key": 0
+   },
+   "south": {
+    "to": 22532,
+    "key": 0
+   },
+   "west": {
+    "to": 22525,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22527,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22539,
+    "key": 0
+   },
+   "east": {
+    "to": 22528,
+    "key": 0
+   },
+   "south": {
+    "to": 22533,
+    "key": 0
+   },
+   "west": {
+    "to": 22526,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22528,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22540,
+    "key": 0
+   },
+   "east": {
+    "to": 22529,
+    "key": 0
+   },
+   "south": {
+    "to": 22534,
+    "key": 0
+   },
+   "west": {
+    "to": 22527,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22529,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22541,
+    "key": 0
+   },
+   "east": {
+    "to": 22530,
+    "key": 0
+   },
+   "south": {
+    "to": 22535,
+    "key": 0
+   },
+   "west": {
+    "to": 22528,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22530,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22542,
+    "key": 0
+   },
+   "east": {
+    "to": 22525,
+    "key": 0
+   },
+   "south": {
+    "to": 22536,
+    "key": 0
+   },
+   "west": {
+    "to": 22529,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22531,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22525,
+    "key": 0
+   },
+   "east": {
+    "to": 22532,
+    "key": 0
+   },
+   "south": {
+    "to": 22537,
+    "key": 0
+   },
+   "west": {
+    "to": 22506,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22532,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22526,
+    "key": 0
+   },
+   "east": {
+    "to": 22533,
+    "key": 0
+   },
+   "south": {
+    "to": 22538,
+    "key": 0
+   },
+   "west": {
+    "to": 22531,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22533,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22527,
+    "key": 0
+   },
+   "east": {
+    "to": 22534,
+    "key": 0
+   },
+   "south": {
+    "to": 22539,
+    "key": 0
+   },
+   "west": {
+    "to": 22532,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22534,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22528,
+    "key": 0
+   },
+   "east": {
+    "to": 22535,
+    "key": 0
+   },
+   "south": {
+    "to": 22540,
+    "key": 0
+   },
+   "west": {
+    "to": 22533,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22535,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22529,
+    "key": 0
+   },
+   "east": {
+    "to": 22536,
+    "key": 0
+   },
+   "south": {
+    "to": 22541,
+    "key": 0
+   },
+   "west": {
+    "to": 22534,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22536,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22530,
+    "key": 0
+   },
+   "east": {
+    "to": 22541,
+    "key": 0
+   },
+   "south": {
+    "to": 22542,
+    "key": 0
+   },
+   "west": {
+    "to": 22535,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22537,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22531,
+    "key": 0
+   },
+   "east": {
+    "to": 22538,
+    "key": 0
+   },
+   "south": {
+    "to": 22525,
+    "key": 0
+   },
+   "west": {
+    "to": 22506,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22538,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22532,
+    "key": 0
+   },
+   "east": {
+    "to": 22539,
+    "key": 0
+   },
+   "south": {
+    "to": 22526,
+    "key": 0
+   },
+   "west": {
+    "to": 22537,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22539,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22533,
+    "key": 0
+   },
+   "east": {
+    "to": 22540,
+    "key": 0
+   },
+   "south": {
+    "to": 22527,
+    "key": 0
+   },
+   "west": {
+    "to": 22538,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22540,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22534,
+    "key": 0
+   },
+   "east": {
+    "to": 22541,
+    "key": 0
+   },
+   "south": {
+    "to": 22528,
+    "key": 0
+   },
+   "west": {
+    "to": 22539,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22541,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22535,
+    "key": 0
+   },
+   "east": {
+    "to": 22542,
+    "key": 0
+   },
+   "south": {
+    "to": 22529,
+    "key": 0
+   },
+   "west": {
+    "to": 22540,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22542,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22536,
+    "key": 0
+   },
+   "east": {
+    "to": 22539,
+    "key": 0
+   },
+   "south": {
+    "to": 22530,
+    "key": 0
+   },
+   "west": {
+    "to": 22541,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22543,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22555,
+    "key": 0
+   },
+   "east": {
+    "to": 22544,
+    "key": 0
+   },
+   "south": {
+    "to": 22549,
+    "key": 0
+   },
+   "west": {
+    "to": 22506,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22544,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22556,
+    "key": 0
+   },
+   "east": {
+    "to": 22545,
+    "key": 0
+   },
+   "south": {
+    "to": 22550,
+    "key": 0
+   },
+   "west": {
+    "to": 22543,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22545,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22557,
+    "key": 0
+   },
+   "east": {
+    "to": 22546,
+    "key": 0
+   },
+   "south": {
+    "to": 22551,
+    "key": 0
+   },
+   "west": {
+    "to": 22544,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22546,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22558,
+    "key": 0
+   },
+   "east": {
+    "to": 22547,
+    "key": 0
+   },
+   "south": {
+    "to": 22552,
+    "key": 0
+   },
+   "west": {
+    "to": 22545,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22547,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22559,
+    "key": 0
+   },
+   "east": {
+    "to": 22548,
+    "key": 0
+   },
+   "south": {
+    "to": 22553,
+    "key": 0
+   },
+   "west": {
+    "to": 22546,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22548,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22560,
+    "key": 0
+   },
+   "east": {
+    "to": 22559,
+    "key": 0
+   },
+   "south": {
+    "to": 22554,
+    "key": 0
+   },
+   "west": {
+    "to": 22547,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22549,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22543,
+    "key": 0
+   },
+   "east": {
+    "to": 22550,
+    "key": 0
+   },
+   "south": {
+    "to": 22555,
+    "key": 0
+   },
+   "west": {
+    "to": 22506,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22550,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22544,
+    "key": 0
+   },
+   "east": {
+    "to": 22551,
+    "key": 0
+   },
+   "south": {
+    "to": 22556,
+    "key": 0
+   },
+   "west": {
+    "to": 22549,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22551,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22545,
+    "key": 0
+   },
+   "east": {
+    "to": 22552,
+    "key": 0
+   },
+   "south": {
+    "to": 22557,
+    "key": 0
+   },
+   "west": {
+    "to": 22550,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22552,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22546,
+    "key": 0
+   },
+   "east": {
+    "to": 22553,
+    "key": 0
+   },
+   "south": {
+    "to": 22558,
+    "key": 0
+   },
+   "west": {
+    "to": 22551,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22553,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22547,
+    "key": 0
+   },
+   "east": {
+    "to": 22554,
+    "key": 0
+   },
+   "south": {
+    "to": 22559,
+    "key": 0
+   },
+   "west": {
+    "to": 22552,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22554,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22548,
+    "key": 0
+   },
+   "east": {
+    "to": 22547,
+    "key": 0
+   },
+   "south": {
+    "to": 22560,
+    "key": 0
+   },
+   "west": {
+    "to": 22553,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22555,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22549,
+    "key": 0
+   },
+   "east": {
+    "to": 22556,
+    "key": 0
+   },
+   "south": {
+    "to": 22543,
+    "key": 0
+   },
+   "west": {
+    "to": 22506,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22556,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22550,
+    "key": 0
+   },
+   "east": {
+    "to": 22557,
+    "key": 0
+   },
+   "south": {
+    "to": 22544,
+    "key": 0
+   },
+   "west": {
+    "to": 22555,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22557,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22551,
+    "key": 0
+   },
+   "east": {
+    "to": 22558,
+    "key": 0
+   },
+   "south": {
+    "to": 22545,
+    "key": 0
+   },
+   "west": {
+    "to": 22556,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22558,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22552,
+    "key": 0
+   },
+   "east": {
+    "to": 22559,
+    "key": 0
+   },
+   "south": {
+    "to": 22546,
+    "key": 0
+   },
+   "west": {
+    "to": 22557,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22559,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22553,
+    "key": 0
+   },
+   "east": {
+    "to": 22560,
+    "key": 0
+   },
+   "south": {
+    "to": 22547,
+    "key": 0
+   },
+   "west": {
+    "to": 22558,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22560,
+  "name": "Within the Forest of Myth Drannor",
+  "description": "You are standing deep within the darkened forests of Myth Drannor. What the\nelves once cared for is now corrupted and twisted, and much of the beauty of\nthe land if now gone. The trees are foreboding and loom threateningly above\nyou, and the undergrowth is filled with small, scuttling creatures. The\nforest spreads out all around you, making it hard to see anything.\n",
+  "sector_type": 3,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 22554,
+    "key": 0
+   },
+   "east": {
+    "to": 22553,
+    "key": 0
+   },
+   "south": {
+    "to": 22548,
+    "key": 0
+   },
+   "west": {
+    "to": 22559,
+    "key": 0
+   }
+  }
+ }
+]

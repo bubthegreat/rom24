@@ -1,0 +1,950 @@
+[
+ {
+  "vnum": 5001,
+  "name": "A long tunnel",
+  "description": "You encounter some rapids as you enter this tunnel cut out of\nthe mountains by the river.\n",
+  "sector_type": 7,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5002,
+    "key": 0
+   },
+   "west": {
+    "to": 3205,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5002,
+  "name": "A long tunnel",
+  "description": "The tunnel branches off north.\n",
+  "sector_type": 7,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5008,
+    "key": 0
+   },
+   "east": {
+    "to": 5003,
+    "key": 0
+   },
+   "west": {
+    "to": 5001,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5003,
+  "name": "A long tunnel",
+  "description": "The tunnel branches off south.\n",
+  "sector_type": 7,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5004,
+    "key": 0
+   },
+   "south": {
+    "to": 5017,
+    "key": 0
+   },
+   "west": {
+    "to": 5002,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5004,
+  "name": "A long tunnel",
+  "description": "The tunnel branches off to the south.\n",
+  "sector_type": 7,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5005,
+    "key": 0
+   },
+   "south": {
+    "to": 5018,
+    "key": 0
+   },
+   "west": {
+    "to": 5003,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5005,
+  "name": "An underground lake",
+  "description": "You are floating on a jet-black underground lake fed by dripping\nwater and lime from above. The tunnel continues to the east and the river\nleads back west. To the north is a roughly-hewn hallway. There is also\na tunnel south.\n",
+  "sector_type": 7,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5016,
+    "key": 0
+   },
+   "east": {
+    "to": 5006,
+    "key": 0
+   },
+   "south": {
+    "to": 5023,
+    "key": 0
+   },
+   "west": {
+    "to": 5004,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5006,
+  "name": "A long narrow tunnel",
+  "description": "The tunnel rises sharply to the east.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5007,
+    "key": 0
+   },
+   "west": {
+    "to": 5005,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5007,
+  "name": "A wide tunnel",
+  "description": "The tunnel continues east and west. To the east the tunnel dives\ndown into a bright light.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5027,
+    "key": 0
+   },
+   "west": {
+    "to": 5006,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5008,
+  "name": "Cave-in",
+  "description": "You stand at the edge of a large pile of rubble created from the last\nrockslide.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5002,
+    "key": 0
+   },
+   "down": {
+    "to": 5009,
+    "description": "You can easily slide down the rocks without getting hurt.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5009,
+  "name": "At the foot of the rubble",
+  "description": "You are at the bottom of a large pile of rubble. A tunnel branches\noff to the north and east.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5010,
+    "key": 0
+   },
+   "east": {
+    "to": 5012,
+    "key": 0
+   },
+   "up": {
+    "to": 5008,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5010,
+  "name": "Cave entrance",
+  "description": "You stand in the middle of a large and beautiful cave. A path leads\ndeeper into the darkness.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5009,
+    "key": 0
+   },
+   "down": {
+    "to": 5011,
+    "description": "You look down into the cave. Bones are strewn about everywhere.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5011,
+  "name": "Within a stinking sinkhole",
+  "description": "The slender entrance into this sinkhole widens to unveil a massive\nunderground cavern which is apparently home to a very large inhabitant.  The\nground is covered with shattered bones and rusted weapons and the stench of\ndeath seems to ooze from the jagged walls.  The small shaft of light from\nabove illuminates this hidden place just enough to catch a fleeting glimpse\nof a shambling pile of bones moving from the back of the cavern.  \n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "up": {
+    "to": 5010,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5012,
+  "name": "Narrow bend",
+  "description": "The tunnel turns to the south and west.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5013,
+    "key": 0
+   },
+   "west": {
+    "to": 5009,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5013,
+  "name": "Large cave",
+  "description": "You are standing in a large cave. Many furs are spread out on the floor.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5012,
+    "key": 0
+   },
+   "east": {
+    "to": 5014,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5014,
+  "name": "Damp hallway",
+  "description": "The walls here are extremely damp, as well as the floor.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5015,
+    "description": "You hear drops of water.",
+    "key": 0
+   },
+   "west": {
+    "to": 5013,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5015,
+  "name": "Underground pool",
+  "description": "You are wading in a knee deep pool of lime-water.\n",
+  "sector_type": 6,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5016,
+    "key": 0
+   },
+   "west": {
+    "to": 5014,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5016,
+  "name": "Damp hallway",
+  "description": "The walls of the tunnel are extremely damp here. You hear the faint\nsound of running water to the south.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5015,
+    "description": "You hear drops of water.",
+    "key": 0
+   },
+   "south": {
+    "to": 5005,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5017,
+  "name": "Narrow crawlway",
+  "description": "This crawlway is just big enough for a human to crawl through or a\nhalfling to walk through.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5003,
+    "key": 0
+   },
+   "east": {
+    "to": 5018,
+    "key": 0
+   },
+   "south": {
+    "to": 5019,
+    "description": "You smell the fragrant odor of fungus.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5018,
+  "name": "Large cavern",
+  "description": "You have entered a very large cavern. The rock formations would amaze\nalmost any dwarf.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5004,
+    "key": 0
+   },
+   "west": {
+    "to": 5017,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5019,
+  "name": "Fungus patch",
+  "description": "As you walk through the fungus patch, you are shot at by many millions of\nspores. You can hardly breathe.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5017,
+    "key": 0
+   },
+   "east": {
+    "to": 5020,
+    "description": "The fragrant smell of fungus spores continues to the east",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5020,
+  "name": "Fungus path",
+  "description": "As you walk along the path, millions of spores are shot at you. You can\nhardly breathe.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5021,
+    "description": "A giant mushroom temple stands to the south.",
+    "key": 0
+   },
+   "west": {
+    "to": 5019,
+    "description": "The fragrant smell of spores continues to the west.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5021,
+  "name": "Fungus temple",
+  "description": "You find yourself standing inside of a giant mushroom. The inside\nis decorated in the fashion of a temple.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5020,
+    "key": 0
+   },
+   "east": {
+    "to": 5022,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5022,
+  "name": "Sloping passage",
+  "description": "You follow a path sloping down from the fungus temple.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 5021,
+    "key": 0
+   },
+   "down": {
+    "to": 5023,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5023,
+  "name": "Sloping passage",
+  "description": "You are on a path that gently slopes up from the underground pool.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5005,
+    "description": "You hear sounds of trickling water.",
+    "key": 0
+   },
+   "up": {
+    "to": 5022,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5024,
+  "name": "The Sands of Sorrow",
+  "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
+  "sector_type": 10,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 5030,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5025,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5027,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 5026,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5025,
+  "name": "The Sands of Sorrow",
+  "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
+  "sector_type": 10,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 5056,
+    "description": "You see a nomad camp by an oasis.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5026,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5028,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 5024,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5026,
+  "name": "The Sands of Sorrow",
+  "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
+  "sector_type": 10,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 5032,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5024,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5029,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 5025,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5027,
+  "name": "The Sands of Sorrow",
+  "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
+  "sector_type": 10,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 5024,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5028,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5030,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 5007,
+    "description": "You see a river flowing into the mountain.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5028,
+  "name": "The Sands of Sorrow",
+  "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
+  "sector_type": 10,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 5025,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5029,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5031,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 5027,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5029,
+  "name": "The Sands of Sorrow",
+  "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
+  "sector_type": 10,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 5026,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5062,
+    "description": "The sand is glowing in this direction.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5032,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 5028,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5030,
+  "name": "The Sands of Sorrow",
+  "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
+  "sector_type": 10,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 5027,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5031,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5024,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 5032,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5031,
+  "name": "The Sands of Sorrow",
+  "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
+  "sector_type": 10,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 5028,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5032,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5063,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 5030,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5032,
+  "name": "The Sands of Sorrow",
+  "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
+  "sector_type": 10,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 5029,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5030,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5026,
+    "description": "You see a tiny ledge.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 5031,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5056,
+  "name": "A nomad camp",
+  "description": "This small group of desert nomads has stopped for the day to rest\nand refresh themselves beside this beautiful oasis. Three tents and some\ncamels make up the party. From within two of the tents you hear muffled\nvoices, obviously surprised at your visit.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 5058,
+    "description": "You see ill-tempered camels.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5057,
+    "description": "You see inside one of the tents a huddled mass of people, probably slaves.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5025,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5057,
+  "name": "Inside a cramped tent",
+  "description": "The reek of sweat hangs heavy in the air in this small, slightly filthy\ntent.  Simple woven mats litter the ground, along with a few puddles of\nstinking urine.  A band of muscular men rest themselves as they can in this\nhellish place, while scantily clad women tend to cooking their meager meals\nover a simple firepit in the middle of the tent.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 5056,
+    "description": "You see the center of the nomad camp.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5058,
+  "name": "Beside the camels",
+  "description": "Here stand about ten camels, all hitched to some stakes plugged into\nthe ground. To the east you see a small tent while to the north you see a\nlarger, fancier tent.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 5060,
+    "description": "This tent seems to be the temporary abode of the nomad leader. You make a\nmental note to visit it before you leave.",
+    "key": 0
+   },
+   "east": {
+    "to": 5059,
+    "description": "In this tent there are very large men, all carrying weapons.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5056,
+    "description": "You see the center of the nomad camp.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5059,
+  "name": "Makeshift barracks",
+  "description": "Within the confines of this rather hot tent, the bravest of the nomad warriors come to\nrest and prepare for their next voyage and with it, the battles they will surely face.\nThe heat radiates throughout, and it doesn't seem to aid the warriors in gaining the\nrest that their battered bodies need from the relentless sun of the sprawling desert.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "bit_7"],
+  "exits": {
+   "west": {
+    "to": 5058,
+    "description": "Outside you see some peaceful camels.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5060,
+  "name": "The commander's tent",
+  "description": "The inside of this tent is spartan, only a lone table and a few stools\noccupy the rather large space.  A makeshift weapons rack is near the\nentrance holding a few swords that look desperately in need of repair. \nHovering over the lone table, pouring over a few tattered maps, is a beast\nof a man, who the other nomads of the camp call their commander.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "bit_7"],
+  "exits": {
+   "east": {
+    "to": 5061,
+    "description": "Perfumed air drifts in from the east.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 5058,
+    "description": "You see some peaceful camels.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5061,
+  "name": "A lavish tent",
+  "description": "The fragrance of exotic scents fills the air within this shrine of\nwealth.  Lush in every aspect, silk tapestries flutter along the walls in\nthe warm air as a mix-match of thick carpets and rugs cover the floor.  A\ntable has been set with a platter of steaming food the likes of which are\nrarely seen outside the nomad culture.  Smoked meats and thick creamy,\npastes await to fatten the belly of the wealthiest nomad of them all.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "bit_7"],
+  "exits": {
+   "west": {
+    "to": 5060,
+    "description": "You see the entrance to this tent.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5062,
+  "name": "Strange Glowing Sand",
+  "description": "A vast desert stretches for miles, the sand constantly shifting around\nyou.  But this patch of desert looks different...the sand glows.  You see a\nfuturistic city to the south.\n",
+  "sector_type": 5,
+  "room_flags": ["no_mob", "indoors"],
+  "exits": {
+   "west": {
+    "to": 5029,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5063,
+  "name": "The wind-swept ledge",
+  "description": "Being very careful not to lose your balance, you look around and\nfind that this canyon is about a half a kilometer deep. To the west is\na dark cave leading under the desert sands.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 5031,
+    "description": "Sand as far as the eye can see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 5064,
+    "description": "You see a dark cave.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5064,
+  "name": "The cave mouth",
+  "description": "The air in here is MUCH cooler than outside. From the west you hear\nstrange sounds, but can see nothing. The cave slopes down into the\ndarkness.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5063,
+    "description": "Outside is lighter and very windy.",
+    "key": 0
+   },
+   "west": {
+    "to": 5065,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5065,
+  "name": "The mysterious lair.",
+  "description": "You have stumbled upon the home of something. From the treasure\nhaphazardly strewn about and the rotting carcasses, you would guess that\nthis is a dragon's lair. As to what type, you can't really say. The cave\nnarrows out into a tunnel to the west.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors", "bit_7"],
+  "exits": {
+   "east": {
+    "to": 5064,
+    "key": 0
+   },
+   "west": {
+    "to": 5066,
+    "keyword": "door",
+    "key": 5024,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 5066,
+  "name": "A wide tunnel",
+  "description": "This tunnel seems to go on forever into the darkness. You carefully\nfeel your way along the walls.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "no_mob", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5065,
+    "keyword": "door",
+    "key": 5024,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "west": {
+    "to": 5067,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5067,
+  "name": "A narrower tunnel",
+  "description": "The tunnel becomes very narrow and you fight to squeeze your way through.\nThe floor seems to level off a little.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5066,
+    "key": 0
+   },
+   "south": {
+    "to": 5068,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5068,
+  "name": "A narrow crack",
+  "description": "This part of the tunnel is the hardest to move through as the walls\nmove in to meet you.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5067,
+    "key": 0
+   },
+   "west": {
+    "to": 5069,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5069,
+  "name": "A small cavern.",
+  "description": "It is dark and damp and bats hang from the ceiling. A narrow crack is\nin the east wall. The floor now slopes upwards.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5070,
+    "key": 0
+   },
+   "east": {
+    "to": 5068,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5070,
+  "name": "A small shaft",
+  "description": "From within this shaft you can see a narrow hole in the roof just\nlarge enough for one person. Back south is the cavern.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5069,
+    "key": 0
+   },
+   "up": {
+    "to": 5009,
+    "key": 0
+   }
+  }
+ }
+]

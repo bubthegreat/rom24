@@ -1,0 +1,308 @@
+[
+ {
+  "vnum": 24300,
+  "name": "centaur arm armguards armguard",
+  "short_descr": "a pair of centaur armguards",
+  "description": "A set of centaur armguards have been left here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "arms"],
+  "value": [25, 16, 25, 15, 0],
+  "level": 32,
+  "weight": 27,
+  "cost": 800,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 32
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 32
+   }
+  ]
+ },
+ {
+  "vnum": 24301,
+  "name": "centaur steel bracer",
+  "short_descr": "a steel centaur bracer",
+  "description": "A steel bracer have been left here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "wrist"],
+  "value": [18, 12, 18, 11, 0],
+  "level": 32,
+  "weight": 17,
+  "cost": 800,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 32
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 32
+   }
+  ]
+ },
+ {
+  "vnum": 24302,
+  "name": "centaur helm",
+  "short_descr": "a centaur helm",
+  "description": "A fine centaur helm has been left here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [25, 16, 25, 15, 0],
+  "level": 32,
+  "weight": 27,
+  "cost": 800,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 32
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 24303,
+  "name": "centaur plate armor",
+  "short_descr": "a suit of centaur plate",
+  "description": "A set of centaur plate has been dropped here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [41, 27, 41, 25, 0],
+  "level": 35,
+  "weight": 34,
+  "cost": 800,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10,
+    "restrict": ["troll"]
+   }
+  },
+  "vnum": 24304,
+  "name": "hoof plates copper",
+  "short_descr": "a set of copper plated hoof-plates",
+  "description": "Strange plates of copper have been discarded here.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "feet"],
+  "value": [48, 37, 48, 32, 0],
+  "level": 51,
+  "weight": 21,
+  "cost": 35000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 24305,
+  "name": "steel spear",
+  "short_descr": "a steel-tipped spear",
+  "description": "A superbly crafted steel spear lies on the floor.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "bless", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 13, 3, 11, 0],
+  "level": 44,
+  "weight": 22,
+  "cost": 8800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 44
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 44
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 24306,
+  "name": "circlet centaur hair",
+  "short_descr": "a circlet of braided centaur hair",
+  "description": "Some hair woven into a circlet has been left here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "bless"],
+  "wear_flags": ["take", "head"],
+  "value": [30, 46, 25, 20, 12],
+  "level": 50,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 24308,
+  "name": "black bastard sword",
+  "short_descr": "a blackened bastard sword",
+  "description": "A charred and etched bastard sword lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 6, 3, 0],
+  "level": 32,
+  "weight": 17,
+  "cost": 4600,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 32
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 32
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 24309,
+  "name": "fist earth metagon",
+  "short_descr": "Fist of the Earth",
+  "description": "A massive mallet of dark metal lies upon the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "evil", "no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 7, 8, 0],
+  "level": 51,
+  "weight": 20,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 24312,
+  "name": "bark ebon ebonwood",
+  "short_descr": "a casing of ebonwood bark",
+  "description": "A pile of darkened bark lies on the ground.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "no_drop", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [58, 43, 69, 36, 0],
+  "level": 51,
+  "weight": 21,
+  "cost": 18000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -8,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 51
+   }
+  ]
+ }
+]
