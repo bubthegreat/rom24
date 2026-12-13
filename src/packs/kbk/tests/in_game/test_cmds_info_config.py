@@ -215,6 +215,8 @@ def test_who_shows_pk_newbies_and_ghosts(players, said, online):
     run(ch, "who pk")
     assert said(ch).endswith("Players found: 1\n")
     run(ch, "who knight")
+    assert said(ch) == "You're not a member of that cabal.\n"  # KBK act_info.c 3004
+    run(ch, "who xyzzy")
     assert said(ch) == "That's not a valid race or cabal.\n"
 
 

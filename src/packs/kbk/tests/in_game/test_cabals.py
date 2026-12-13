@@ -6,7 +6,7 @@ what the stand-ins of other parts now read, and a ghost's leaving
 import pytest
 from helpers import _room, run, spawn_item, spawn_mob
 
-from rom24 import api, const, hooks, instance, merc, nanny
+from rom24 import api, const, handler_game, hooks, instance, merc, nanny
 
 PRIEST, GUARDIAN, CODE_OF_HONOR = 4500, 4501, 4502  # knightcastle: the knights' healer, guardian and item
 TEMPLE = 3001
@@ -176,12 +176,12 @@ def test_the_cabal_channel(players, said, online):
     eaves.packs["kbk"].eavesdrop = cabals().number("knight")
     online(one, two, other, eaves)
     run(one, "cb for honor")
-    assert said(one) == "[KNIGHT] Cbone: for honor\n"
-    assert said(two) == said(eaves) == "[KNIGHT] Cbone: for honor\n" and said(other) == ""
+    assert said(one) == "[[KNIGHT]] Cbone: for honor\n"
+    assert said(two) == said(eaves) == "[[KNIGHT]] Cbone: for honor\n" and said(other) == ""
     run(two, "cb")
     assert said(two) == "Cabal channel is now OFF\n"
     run(one, "cb again")
-    assert said(two) == "" and said(eaves) == "[KNIGHT] Cbone: again\n"
+    assert said(two) == "" and said(eaves) == "[[KNIGHT]] Cbone: again\n"
     run(other, "channels")
     assert "cabal channel  ON\n" in said(other)
 
@@ -191,7 +191,7 @@ def test_a_guardian_announces_a_login(players, said, online, mobs):
     online(ch, two)
     mobs(GUARDIAN, ch.in_room)
     hooks.logged_in(ch)
-    assert said(two) == "[KNIGHT] the Guardian of Light: The Code of Honor gleams as Annone enters the Castle.\n"
+    assert said(two) == "[[KNIGHT]] the Guardian of Light: The Code of Honor gleams as Annone enters the Castle.\n"
 
 
 def test_a_ghost_leaves_its_cabal_and_is_off_the_channel(players, said):
@@ -213,7 +213,7 @@ def test_who_shows_a_cabal_and_filters_by_it(players, said, online):
     one, two = member(players("Whoknight"), "knight"), players("Whonone")
     online(one, two)
     out = run(one, "who knight")
-    assert "[KNIGHT] " in out and "Whonone" not in out
+    assert "[[KNIGHT]] " in out and "Whonone" not in out
     assert run(two, "who knight") == "You're not a member of that cabal.\n"
 
 
@@ -253,4 +253,33 @@ def test_a_rager_prays_for_recall(players, said):
     assert ch.in_room.vnum == 3054 and ch.is_affected("recall")
     run(ch, "recall")
     assert said(ch) == "You have already been granted recall by your Immortal recently.\n"
+
+
+
+def test_a_guardian_reports_its_items_and_where_they_are(players, said, mobs):
+    ch = member(players("Askknight"), "knight")
+    guardian = mobs(GUARDIAN, ch.in_room)
+    item = spawn_item(CODE_OF_HONOR, guardian)
+    run(ch, "say which items do you have?")
+    assert "The Guardian of Light says 'I hold the Code of Honor.'" in said(ch)
+    run(ch, "say where is it?")
+    assert "The Guardian of Light says 'The Code of Honor is carried by the Guardian of Light.'" in said(ch)
+    outsider = players("Askother")
+    run(outsider, "say which items?")
+    assert "I hold" not in said(outsider)
+    item.extract()
+
+
+def test_saying_the_bloodoath_finishes_it(players, said):
+    ch = players("Oathsayer")
+    ch.packs["kbk"].empire = 1  # EMPIRE_PBLOOD: asked to bloodoath
+    run(ch, "say My heart, my soul, my life for the Empire")
+    assert ch.packs["kbk"].empire == 2 and "The bloodoath is finalized." in said(ch)
+
+
+def test_an_ancient_sees_who_speaks_in_a_cloak(players, said):
+    speaker, ancient = players("Cloakspeak"), member(players("Ancientear"), "ancient")
+    speaker.affect_add(handler_game.AFFECT_DATA(type="cloak", level=50, duration=5))
+    run(speaker, "say hush")
+    assert said(ancient) == "A Cloakspeak [[Cloakspeak]] says 'hush'\n"
 

@@ -10,9 +10,6 @@ reads the rest.
 
 Left out, as no part of KBK has them here yet:
 
-- the cabals: an Ancient's view of a cloaked
-  speaker (``victim->cabal == CABAL_ANCIENT`` in do_say), and do_say's
-  report_cabal_items and check_bloodoath;
 - disguises (``original_name``): a character's own name is its name here,
   so globaltalk's line for an immortal about a disguised speaker never shows;
 - a room's speech prog (the engine has none).
@@ -164,7 +161,11 @@ def do_say(ctx: api.CommandCtx) -> None:
             not state_checks.IS_IMMORTAL(ch) and state_checks.is_affected(victim, "deafen")
         ):
             handler_game.act("$n says something you can't quite hear.", ch, None, victim, merc.TO_VICT)
-        elif state_checks.IS_IMMORTAL(victim) and victim is not ch and state_checks.is_affected(ch, CLOAK):
+        elif (
+            (state_checks.IS_IMMORTAL(victim) or api.pack_module("kbk/lib/cabals_helpers.py").of(victim) == "ancient")
+            and victim is not ch
+            and state_checks.is_affected(ch, CLOAK)
+        ):
             victim.send("A %s [[%s]] says '%s'\n" % (terminal.as_typed(ch.name), own_name(ch), terminal.as_typed(argument)))
         else:
             handler_game.act("$n says '$t'", ch, argument, victim, merc.TO_VICT)
@@ -173,6 +174,8 @@ def do_say(ctx: api.CommandCtx) -> None:
         mob = instance.characters.get(number)
         if mob is not None and mob is not ch and mob.is_npc():
             api.prog_triggers.fire_speech(cast("Npc", mob), ch, argument, room)  # Npc: is_npc() above
+    api.pack_module("kbk/lib/cabals_helpers.py").report_cabal_items(ch, argument)
+    api.pack_module("kbk/commands/cabals_morecabal_empire.py").check_bloodoath(ch, argument)
     for number in (*ch.inventory, *room.items):
         item = instance.items.get(number)
         if item is not None:
@@ -668,8 +671,8 @@ def do_cb(ctx: api.CommandCtx) -> None:
     if state_checks.is_affected(ch, "deafen"):
         argument = upstring(argument)
     ch.comm &= ~nocabal
-    who = cabals.row(cabal).who_name
-    speaker = cast("Npc", ch).short_descr if ch.is_npc() else own_name(ch)
+    who = terminal.as_typed(cabals.row(cabal).who_name)
+    speaker = terminal.as_typed(cast("Npc", ch).short_descr) if ch.is_npc() else own_name(ch)
     said = terminal.as_typed(argument)
     if not state_checks.IS_IMMORTAL(ch):
         ch.send("%s%s: %s\n" % (who, speaker, said))

@@ -123,7 +123,7 @@ def line(ch: Living, wch: Living, full: bool, who: bool) -> str:
         "[[C]] " if who and cloaked(wch) else "",
         "(Incog) " if wch.incog_level >= merc.LEVEL_HERO else "",
         "(Wizi) " if wch.invis_level >= merc.LEVEL_HERO else "",
-        api.pack_module("kbk/lib/cabals_helpers.py").row(cabal(wch)).who_name,
+        terminal.as_typed(api.pack_module("kbk/lib/cabals_helpers.py").row(cabal(wch)).who_name),
         "[[AFK]] " if wch.comm & CommFlag.AFK else "",
     ]
     if full:

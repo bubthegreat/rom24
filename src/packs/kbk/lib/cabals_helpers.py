@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     import types
 
     from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
@@ -352,3 +353,62 @@ def announce(ch: Living, logout: bool) -> None:
     mob = guardian(cabal)
     if mob is not None:
         mob.do_cb(message % _state().original_name(ch) if "%s" in message else message)  # ty: ignore[missing-attribute] as in guardian_says
+
+
+def _carrying(ch: Living) -> list[Items]:
+    """KBK ch->carrying, newest first (obj_to_char puts it at the head)."""
+    return [instance.items[number] for number in reversed(ch.inventory) if number in instance.items]
+
+
+def report_cabal_items(ch: Living, argument: str) -> None:
+    """KBK extra.c report_cabal_items 3947-4040: a member who asks "which
+    items" or "where is" near its cabal's guardian is told what it holds,
+    or who carries the cabal's item."""
+    if "which items" in argument or "Which items" in argument:
+        if not of(ch) and not ch.is_immortal():
+            return
+        found = afound = False
+        speaker: Living | None = None
+        text = ""
+        for gch in in_room(ch.in_room):
+            if not _state().cabal_guard(gch):
+                continue
+            if of(ch) != of(gch) and not ch.is_immortal():
+                continue
+            text = "I hold "
+            total = 0
+            carrying = _carrying(gch)
+            for at, obj in enumerate(carrying):
+                if obj.vnum and is_cabal_item(obj):
+                    total += 1
+                    found = True
+                    if at + 1 < len(carrying):
+                        text += "%s, " % obj.short_descr
+                    elif total == 1:
+                        text += "%s." % obj.short_descr
+                    else:
+                        text += "and %s." % obj.short_descr
+            speaker = gch
+            if not found:
+                text += "nothing."
+            afound = True
+        if afound and speaker is not None:
+            speaker.do_say(text)
+        return
+    if "where is" in argument or "Where is" in argument:
+        if not of(ch) and not ch.is_immortal():
+            return
+        speaker = None
+        for gch in in_room(ch.in_room):
+            if _state().cabal_guard(gch) and (of(ch) == of(gch) or ch.is_immortal()):
+                speaker = gch
+        if speaker is None:
+            return
+        for obj in instance.items.values():
+            carrier = holder(obj)
+            if obj.vnum and of(obj) and of(obj) == of(speaker) and carrier is not None:
+                who = cast("Npc", carrier).short_descr if carrier.is_npc() else carrier.name
+                text = "%s is carried by %s." % (obj.short_descr, who)
+                speaker.do_say(text[:1].upper() + text[1:])
+                return
+
