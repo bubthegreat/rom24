@@ -1310,3 +1310,49 @@ def test_legacy_load_char_obj_touches_no_file_for_any_name(booted_world):
 
         for ch in made:
             comm._free_unplaced_character(ch)
+
+
+def test_stock_offers_every_class_and_three_alignments(new_login, discord):
+    d = new_login
+    try:
+        out = "".join(_type(d, line) for line in ["Nlstock", "y", "secret1", "secret1", "human", "m"])
+        assert "Select a class [mage cleric thief warrior]: " in out
+        assert "You may be good, neutral, or evil.\nWhich alignment (G/N/E)? " in _type(d, "warrior")
+        assert "That's not a valid alignment.\nWhich alignment (G/N/E)? " in _type(d, "x")
+        _type(d, "e")
+        assert d.character.alignment == -750
+    finally:
+        _gone(d.character)
+
+
+@pytest.mark.parametrize(
+    "guild, told, alignment",
+    [("warrior", "You may be good or evil.\nWhich alignment (G/E)? ", None), ("thief", "You must be of evil alignment.", -1000)],
+)
+def test_a_pack_says_which_classes_and_alignments_a_race_has(new_login, discord, guild, told, alignment):
+    from rom24 import hooks
+
+    @hooks.hook(hooks.may_choose_class)
+    def classes(race, guild):
+        return guild.name != "mage"
+
+    @hooks.hook(hooks.alignment_choices)
+    def alignments(race, guild):
+        return {"g": 1000, "e": -1000} if guild.name == "warrior" else {"e": -1000}
+
+    d = new_login
+    try:
+        out = "".join(_type(d, line) for line in ["Nlpicky", "y", "secret1", "secret1", "human", "m"])
+        assert "Select a class [cleric thief warrior]: " in out
+        assert "That's not a class." in _type(d, "mage")
+        out = _type(d, guild)
+        assert told in out
+        if alignment is None:
+            assert "That's not a valid alignment.\nWhich alignment (G/E)? " in _type(d, "n")
+            out = _type(d, "g")
+            alignment = 1000
+        assert "Customize (Y/N)?" in out and d.character.alignment == alignment
+    finally:
+        for name in ("may_choose_class", "alignment_choices"):
+            hooks.HOOKS._put((name,), [])
+        _gone(d.character)

@@ -225,9 +225,9 @@ class Guild(Row):
         list[Annotated[list[str], Field(min_length=2, max_length=2)]],
         Field(min_length=merc.MAX_LEVEL + 1, max_length=merc.MAX_LEVEL + 1),
     ]  # for each level, [a man's, a woman's]
-    poses: Annotated[
-        list[Annotated[list[str], Field(min_length=2, max_length=2)]], Field(min_length=1)
-    ]  # `pose`: [what the player sees, what the room sees], the weakest first
+    # `pose`: [what the player sees, what the room sees], the weakest first.
+    # With none, `pose` shows nothing.
+    poses: list[Annotated[list[str], Field(min_length=2, max_length=2)]]
 
     # What this class learns apart from the skills' and groups' own rows, so
     # that a pack's class needs no change to another pack's spells.

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, instance
+from rom24 import api, const, game_utils, instance
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -55,22 +55,11 @@ def exp_change_at_death(victim: Pc) -> int:
     return 0
 
 
-# KBK const.c pc_race_table and class_table: the experience each adds to a level.
-RACE_ADDS = {
-    "dwarf": 250, "elf": 400, "svirfnebli": 250, "dark-elf": 400, "centaur": 500, "troll": 450, "cloud": 500,
-    "gnome": 200, "draconian": 300, "ethereal": 400, "changeling": 500, "arial": 400, "fire": 500, "duergar": 250,
-    "storm": 500, "wood-elf": 340, "illithid": 350, "vuuhu": 500, "ruugrah": 500, "malefisti": 500,
-}
-CLASS_ADDS = {
-    "paladin": 500, "anti-paladin": 400, "ranger": 250, "channeler": 100, "necromancer": 100, "elementalist": 200,
-    "bard": 200, "healer": 300,
-}
-
-
 def per_level(race: str, guild: str, level: int) -> int:
     """KBK skills.c exp_per_level 411-421: 1500 and the race's and the
-    class's more, 8% more for each level past the first (C's double)."""
-    epl = RACE_ADDS.get(race, 0) + CLASS_ADDS.get(guild, 0) + 1500
+    class's xpadd (race_table.json, guild_table.json), 8% more for each level
+    past the first (C's double). A race or class that is not KBK's adds none."""
+    epl = getattr(const.race_table.get(race), "xpadd", 0) + getattr(const.guild_table.get(guild), "xpadd", 0) + 1500
     return int(epl + (level - 1) * epl * 0.08)
 
 

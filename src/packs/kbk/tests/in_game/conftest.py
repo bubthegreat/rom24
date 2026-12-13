@@ -1,7 +1,10 @@
+import os
+
 import pytest
 from helpers import make_pc
 
-from rom24 import instance, merc
+from rom24 import comm, instance, merc, settings
+from rom24.miniboa.telnet import TelnetClient
 
 
 @pytest.fixture
@@ -33,3 +36,46 @@ def said():
         return text
 
     return said
+
+
+class _Sock:
+    sent = b""
+
+    def fileno(self):
+        return 1
+
+    def send(self, data):
+        self.sent += data
+        return len(data)
+
+    def close(self):
+        pass
+
+
+@pytest.fixture
+def new_player(booted_world, monkeypatch):
+    """new_player(): a new connection, and type_in(line), which gives what the
+    game sent back. Each character it makes is gone after the test."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    open(os.path.join(settings.PLAYER_DIR, "someone"), "w").close()  # not the first player ever
+    made = []
+
+    def connect():
+        d = TelnetClient(_Sock(), ("127.0.0.1", 4000))
+        comm.init_descriptor(d)
+        made.append(d)
+
+        def type_in(line):
+            d.sock.sent = b""
+            d.command_list.append(line)
+            d.cmd_ready = True
+            comm.process_input()
+            d.socket_send()
+            return d.sock.sent.decode("cp1252")
+
+        return d, type_in
+
+    yield connect
+    for d in made:
+        if d.character is not None and d.character.instance_id in instance.characters:
+            d.character.extract(True)

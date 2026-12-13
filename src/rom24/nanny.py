@@ -449,16 +449,35 @@ def con_get_new_sex(self: TelnetClient) -> None:
 
     # Stock comm.c 1884-1891: the names joined by single spaces. "[[" and
     # "]]" are the color-code escapes for "[" and "]".
-    ch.send("Select a class [[%s]]: " % " ".join(guild.name for guild in const.guild_table.values()))
+    ch.send("Select a class [[%s]]: " % " ".join(_classes_to_pick(ch)))
     self.set_connected(con_get_new_class)
     return
+
+
+def _pc_race(ch: handler_pc.Pc) -> const.PcRace:
+    """A new character's race: one of races_to_pick."""
+    return const.pc_race_table[ch.race.name]
+
+
+def _classes_to_pick(ch: handler_pc.Pc) -> dict[str, const.Guild]:
+    """The classes a new character of its race may take (hooks.may_choose_class)."""
+    race = _pc_race(ch)
+    return {name: guild for name, guild in const.guild_table.items() if hooks.may_choose_class(race, guild)}
+
+
+_ALIGNMENT_WORDS = {"g": "good", "n": "neutral", "e": "evil"}
+
+
+def _which_alignment(choices: dict[str, int]) -> str:
+    """Stock's question, "Which alignment (G/N/E)? ", for the letters of the choices."""
+    return "Which alignment (%s)? " % "/".join(letter.upper() for letter in choices)
 
 
 def con_get_new_class(self: TelnetClient) -> None:
     argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
     ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
 
-    guild = state_checks.prefix_lookup(const.guild_table, argument)
+    guild = state_checks.prefix_lookup(_classes_to_pick(ch), argument)
 
     if not guild:
         ch.send("That's not a class.\nWhat IS your class? ")
@@ -471,8 +490,18 @@ def con_get_new_class(self: TelnetClient) -> None:
     handler_game.wiznet("Newbie alert!  $N sighted.", ch, None, WizFlag.NEWBIES, 0, 0)
     handler_game.wiznet(log_buf, None, None, WizFlag.SITES, 0, ch.trust)
 
-    ch.send("\nYou may be good, neutral, or evil.\n")
-    ch.send("Which alignment (G/N/E)? ")
+    choices = hooks.alignment_choices(_pc_race(ch), guild)
+    if len(choices) < 2:
+        for letter, alignment in choices.items():
+            ch.send("\nYou must be of %s alignment.\n" % _ALIGNMENT_WORDS[letter])
+            ch.alignment = alignment
+        _alignment_chosen(ch)
+        self.set_connected(con_default_choice)
+        return
+    words = [_ALIGNMENT_WORDS[letter] for letter in choices]
+    either = ", ".join(words[:-1]) + ("," if len(words) > 2 else "") + " or " + words[-1]
+    ch.send("\nYou may be %s.\n" % either)
+    ch.send(_which_alignment(choices))
     self.set_connected(con_get_alignment)
     return
 
@@ -481,18 +510,20 @@ def con_get_alignment(self: TelnetClient) -> None:
     argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
     ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
 
-    if argument == "g":
-        ch.alignment = 750
-    elif argument == "n":
-        ch.alignment = 0
-    elif argument == "e":
-        ch.alignment = -750
-    else:
+    choices = hooks.alignment_choices(_pc_race(ch), cast("const.Guild", ch.guild))  # CON_GET_NEW_CLASS set it
+    if argument not in choices:
         ch.send("That's not a valid alignment.\n")
-        ch.send("Which alignment (G/N/E)? ")
+        ch.send(_which_alignment(choices))
         return
+    ch.alignment = choices[argument]
 
     ch.send("\n")
+    _alignment_chosen(ch)
+    self.set_connected(con_default_choice)
+
+
+def _alignment_chosen(ch: handler_pc.Pc) -> None:
+    """The rest of stock CON_GET_ALIGNMENT, once the alignment is set."""
     ch.group_add("rom basics", False)
     ch.group_add(ch.guild.base_group, False)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     ch.learned["recall"] = 50
@@ -501,7 +532,6 @@ def con_get_alignment(self: TelnetClient) -> None:
         "Customization takes time, but allows a wider range of skills and abilities.\n"
     )
     ch.send("Customize (Y/N)? ")
-    self.set_connected(con_default_choice)
 
 
 def con_default_choice(self: TelnetClient) -> None:

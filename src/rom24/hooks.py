@@ -34,6 +34,7 @@ from rom24 import boundary, registry
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from rom24.const import Guild, PcRace
     from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
@@ -278,6 +279,22 @@ def wield_weight(ch: Living) -> int:
     from rom24 import const, merc
 
     return const.str_app[ch.stat(merc.STAT_STR)].wield * 10
+
+
+@_point(bool)
+def may_choose_class(race: PcRace, guild: Guild) -> bool:
+    """May a new character of this race take this class? Creation offers only
+    those it may. Stock comm.c CON_GET_NEW_CLASS: every race, every class."""
+    return True
+
+
+@_point(dict)
+def alignment_choices(race: PcRace, guild: Guild) -> dict[str, int]:
+    """What a new character of this race and class may be: each letter it may
+    answer ("g", "n" or "e") to the alignment it then has. With one, it is
+    told so and not asked; with none, it is not asked and stays as it is.
+    Stock comm.c CON_GET_ALIGNMENT: good, neutral or evil, 750, 0 or -750."""
+    return {"g": 750, "n": 0, "e": -750}
 
 
 # --- questions ----------------------------------------------------------------------

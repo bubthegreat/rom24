@@ -1,4 +1,6068 @@
 {
+    "warrior": {
+        "name": "warrior",
+        "who_name": "War",
+        "attr_prime": 0,
+        "weapon": 3702,
+        "guild_rooms": [
+            3022,
+            8818,
+            20408
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -10,
+        "hp_min": 8,
+        "hp_max": 19,
+        "fMana": false,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Swordpupil",
+                "Swordpupil"
+            ],
+            [
+                "Recruit",
+                "Recruit"
+            ],
+            [
+                "Sentry",
+                "Sentress"
+            ],
+            [
+                "Fighter",
+                "Fighter"
+            ],
+            [
+                "Soldier",
+                "Soldier"
+            ],
+            [
+                "Warrior",
+                "Warrior"
+            ],
+            [
+                "Veteran",
+                "Veteran"
+            ],
+            [
+                "Swordsman",
+                "Swordswoman"
+            ],
+            [
+                "Fencer",
+                "Fenceress"
+            ],
+            [
+                "Combatant",
+                "Combatess"
+            ],
+            [
+                "Hero",
+                "Heroine"
+            ],
+            [
+                "Myrmidon",
+                "Myrmidon"
+            ],
+            [
+                "Swashbuckler",
+                "Swashbuckleress"
+            ],
+            [
+                "Mercenary",
+                "Mercenaress"
+            ],
+            [
+                "Swordmaster",
+                "Swordmistress"
+            ],
+            [
+                "Lieutenant",
+                "Lieutenant"
+            ],
+            [
+                "Champion",
+                "Lady Champion"
+            ],
+            [
+                "Dragoon",
+                "Lady Dragoon"
+            ],
+            [
+                "Cavalier",
+                "Lady Cavalier"
+            ],
+            [
+                "Knight",
+                "Lady Knight"
+            ],
+            [
+                "Grand Knight",
+                "Grand Knight"
+            ],
+            [
+                "Master Knight",
+                "Master Knight"
+            ],
+            [
+                "Grand Warrior",
+                "Grand Warrior"
+            ],
+            [
+                "Greater Combatant",
+                "Greater Combatant"
+            ],
+            [
+                "Demon Slayer",
+                "Demon Slayer"
+            ],
+            [
+                "Greater Demon Slayer",
+                "Greater Demon Slayer"
+            ],
+            [
+                "Dragon Slayer",
+                "Dragon Slayer"
+            ],
+            [
+                "Greater Dragon Slayer",
+                "Greater Dragon Slayer"
+            ],
+            [
+                "Underlord",
+                "Underlord"
+            ],
+            [
+                "Overlord",
+                "Overlord"
+            ],
+            [
+                "Baron of Thunder",
+                "Baroness of Thunder"
+            ],
+            [
+                "Baron of Storms",
+                "Baroness of Storms"
+            ],
+            [
+                "Baron of Tornadoes",
+                "Baroness of Tornadoes"
+            ],
+            [
+                "Baron of Hurricanes",
+                "Baroness of Hurricanes"
+            ],
+            [
+                "Baron of Meteors",
+                "Baroness of Meteors"
+            ],
+            [
+                "Rock Crusher",
+                "Rock Crusher"
+            ],
+            [
+                "Shield Cleaver",
+                "Shield Cleaver"
+            ],
+            [
+                "Student of War",
+                "Student of War"
+            ],
+            [
+                "Learned of War",
+                "Learned of War"
+            ],
+            [
+                "Master of War",
+                "Mistress of War"
+            ],
+            [
+                "Bone Shatterer",
+                "Bone Shatterer"
+            ],
+            [
+                "Skull Cracker",
+                "Skull Cracker"
+            ],
+            [
+                "Armor Splitter",
+                "Armor Splitter"
+            ],
+            [
+                "Sword Breaker",
+                "Sword Breaker"
+            ],
+            [
+                "Weapon Master",
+                "Weapon Mistress"
+            ],
+            [
+                "Student of Battle",
+                "Student of Battle"
+            ],
+            [
+                "Learned of Battle",
+                "Learned of Battle"
+            ],
+            [
+                "Master of Battle",
+                "Mistress of Battle"
+            ],
+            [
+                "Grand Battle Master",
+                "Grand Battle Mistress"
+            ],
+            [
+                "Supreme Battle Master",
+                "Supreme Battle Mistress"
+            ],
+            [
+                "Knight Hero",
+                "Knight Heroine"
+            ],
+            [
+                "Avatar",
+                "Avatar"
+            ],
+            [
+                "Angel",
+                "Angel"
+            ],
+            [
+                "Demigod",
+                "Demigoddess"
+            ],
+            [
+                "Immortal",
+                "Immortal"
+            ],
+            [
+                "God",
+                "God"
+            ],
+            [
+                "Deity",
+                "Deity"
+            ],
+            [
+                "Supreme Master",
+                "Supreme Mistress"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [
+            [
+                "You sizzle with energy.",
+                "$n sizzles with energy."
+            ],
+            [
+                "You turn into a butterfly, then return to your normal shape.",
+                "$n turns into a butterfly, then returns to $s normal shape."
+            ],
+            [
+                "Blue sparks fly from your fingers.",
+                "Blue sparks fly from $n's fingers."
+            ],
+            [
+                "Little red lights dance in your eyes.",
+                "Little red lights dance in $n's eyes."
+            ],
+            [
+                "A slimy green monster appears before you and bows.",
+                "A slimy green monster appears before $n and bows."
+            ],
+            [
+                "You turn everybody into a little pink elephant.",
+                "You are turned into a little pink elephant by $n."
+            ],
+            [
+                "A small ball of light dances on your fingertips.",
+                "A small ball of light dances on $n's fingertips."
+            ],
+            [
+                "Smoke and fumes leak from your nostrils.",
+                "Smoke and fumes leak from $n's nostrils."
+            ],
+            [
+                "The light flickers as you rap in magical languages.",
+                "The light flickers as $n raps in magical languages."
+            ],
+            [
+                "Your head disappears.",
+                "$n's head disappears."
+            ],
+            [
+                "A fire elemental singes your hair.",
+                "A fire elemental singes $n's hair."
+            ],
+            [
+                "The sky changes color to match your eyes.",
+                "The sky changes color to match $n's eyes."
+            ],
+            [
+                "The stones dance to your command.",
+                "The stones dance to $n's command."
+            ],
+            [
+                "The heavens and grass change colour as you smile.",
+                "The heavens and grass change colour as $n smiles."
+            ],
+            [
+                "Everyone's clothes are transparent, and you are laughing.",
+                "Your clothes are transparent, and $n is laughing."
+            ],
+            [
+                "A black hole swallows you.",
+                "A black hole swallows $n."
+            ],
+            [
+                "The world shimmers in time with your whistling.",
+                "The world shimmers in time with $n's whistling."
+            ]
+        ],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                53,
+                1
+            ],
+            "bless": [
+                53,
+                1
+            ],
+            "blindness": [
+                53,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                53,
+                1
+            ],
+            "calm": [
+                53,
+                1
+            ],
+            "cancellation": [
+                53,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                53,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                53,
+                1
+            ],
+            "cure blindness": [
+                53,
+                1
+            ],
+            "cure critical": [
+                53,
+                1
+            ],
+            "cure disease": [
+                53,
+                1
+            ],
+            "cure light": [
+                53,
+                1
+            ],
+            "cure poison": [
+                53,
+                1
+            ],
+            "cure serious": [
+                53,
+                1
+            ],
+            "curse": [
+                53,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                53,
+                1
+            ],
+            "detect good": [
+                53,
+                1
+            ],
+            "detect hidden": [
+                53,
+                1
+            ],
+            "detect invis": [
+                53,
+                1
+            ],
+            "detect magic": [
+                53,
+                1
+            ],
+            "detect poison": [
+                53,
+                1
+            ],
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                53,
+                1
+            ],
+            "dispel magic": [
+                53,
+                1
+            ],
+            "earthquake": [
+                53,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                53,
+                1
+            ],
+            "faerie fire": [
+                53,
+                1
+            ],
+            "faerie fog": [
+                53,
+                1
+            ],
+            "fireball": [
+                53,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                53,
+                1
+            ],
+            "frenzy": [
+                53,
+                1
+            ],
+            "gate": [
+                53,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                53,
+                1
+            ],
+            "infravision": [
+                53,
+                1
+            ],
+            "invisibility": [
+                53,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                53,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                53,
+                1
+            ],
+            "plague": [
+                53,
+                1
+            ],
+            "poison": [
+                53,
+                1
+            ],
+            "protection evil": [
+                53,
+                1
+            ],
+            "protection good": [
+                53,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                53,
+                1
+            ],
+            "remove curse": [
+                53,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                53,
+                1
+            ],
+            "summon": [
+                53,
+                1
+            ],
+            "teleport": [
+                53,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                53,
+                1
+            ],
+            "word of recall": [
+                53,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "any",
+        "xpadd": 0,
+        "ctype": "fighter"
+    },
+    "thief": {
+        "name": "thief",
+        "who_name": "Thi",
+        "attr_prime": 3,
+        "weapon": 3701,
+        "guild_rooms": [
+            3028,
+            8850,
+            20525
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -4,
+        "hp_min": 8,
+        "hp_max": 17,
+        "fMana": false,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Pilferer",
+                "Pilferess"
+            ],
+            [
+                "Footpad",
+                "Footpad"
+            ],
+            [
+                "Filcher",
+                "Filcheress"
+            ],
+            [
+                "Pick-Pocket",
+                "Pick-Pocket"
+            ],
+            [
+                "Sneak",
+                "Sneak"
+            ],
+            [
+                "Pincher",
+                "Pincheress"
+            ],
+            [
+                "Cut-Purse",
+                "Cut-Purse"
+            ],
+            [
+                "Snatcher",
+                "Snatcheress"
+            ],
+            [
+                "Sharper",
+                "Sharpress"
+            ],
+            [
+                "Rogue",
+                "Rogue"
+            ],
+            [
+                "Robber",
+                "Robber"
+            ],
+            [
+                "Magsman",
+                "Magswoman"
+            ],
+            [
+                "Highwayman",
+                "Highwaywoman"
+            ],
+            [
+                "Burglar",
+                "Burglaress"
+            ],
+            [
+                "Thief",
+                "Thief"
+            ],
+            [
+                "Knifer",
+                "Knifer"
+            ],
+            [
+                "Quick-Blade",
+                "Quick-Blade"
+            ],
+            [
+                "Killer",
+                "Murderess"
+            ],
+            [
+                "Brigand",
+                "Brigand"
+            ],
+            [
+                "Cut-Throat",
+                "Cut-Throat"
+            ],
+            [
+                "Spy",
+                "Spy"
+            ],
+            [
+                "Grand Spy",
+                "Grand Spy"
+            ],
+            [
+                "Master Spy",
+                "Master Spy"
+            ],
+            [
+                "Greater Thief",
+                "Greater Thief"
+            ],
+            [
+                "Master of Thievery",
+                "Mistress of Thievery"
+            ],
+            [
+                "Master of Vision",
+                "Mistress of Vision"
+            ],
+            [
+                "Master of Hearing",
+                "Mistress of Hearing"
+            ],
+            [
+                "Master of Smell",
+                "Mistress of Smell"
+            ],
+            [
+                "Master of Taste",
+                "Mistress of Taste"
+            ],
+            [
+                "Master of Touch",
+                "Mistress of Touch"
+            ],
+            [
+                "Crime Lord",
+                "Crime Mistress"
+            ],
+            [
+                "Infamous Crime Lord",
+                "Infamous Crime Mistress"
+            ],
+            [
+                "Greater Crime Lord",
+                "Greater Crime Mistress"
+            ],
+            [
+                "Master Crime Lord",
+                "Master Crime Mistress"
+            ],
+            [
+                "Godfather",
+                "Godmother"
+            ],
+            [
+                "Student of Speed",
+                "Student of Speed"
+            ],
+            [
+                "Learned of Speed",
+                "Learned of Speed"
+            ],
+            [
+                "Master of Speed",
+                "Mistress of Speed"
+            ],
+            [
+                "Shadow",
+                "Shadow"
+            ],
+            [
+                "Master of Shadows",
+                "Mistress of Shadows"
+            ],
+            [
+                "Hidden",
+                "Hidden"
+            ],
+            [
+                "Unseen",
+                "Unseen"
+            ],
+            [
+                "Undetectable",
+                "Undetectable"
+            ],
+            [
+                "Untouchable",
+                "Untouchable"
+            ],
+            [
+                "Covert",
+                "Covert"
+            ],
+            [
+                "Master of Disguise",
+                "Mistress of Disguise"
+            ],
+            [
+                "Master Blackjacker",
+                "Mistress Blackjacker"
+            ],
+            [
+                "Master Backstabber",
+                "Mistress Backstabber"
+            ],
+            [
+                "Master of the Blade",
+                "Mistress of the Blade"
+            ],
+            [
+                "Grand Master of Thieves",
+                "Grand Mistress of Thieves"
+            ],
+            [
+                "Thief Hero",
+                "Thief Heroine"
+            ],
+            [
+                "Avatar",
+                "Avatar"
+            ],
+            [
+                "Angel",
+                "Angel"
+            ],
+            [
+                "Demigod",
+                "Demigoddess"
+            ],
+            [
+                "Immortal",
+                "Immortal"
+            ],
+            [
+                "God",
+                "God"
+            ],
+            [
+                "Deity",
+                "Deity"
+            ],
+            [
+                "Supreme Master",
+                "Supreme Mistress"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [
+            [
+                "You feel very holy.",
+                "$n looks very holy."
+            ],
+            [
+                "You nonchalantly turn wine into water.",
+                "$n nonchalantly turns wine into water."
+            ],
+            [
+                "A halo appears over your head.",
+                "A halo appears over $n's head."
+            ],
+            [
+                "You recite words of wisdom.",
+                "$n recites words of wisdom."
+            ],
+            [
+                "Deep in prayer, you levitate.",
+                "Deep in prayer, $n levitates."
+            ],
+            [
+                "An angel consults you.",
+                "An angel consults $n."
+            ],
+            [
+                "Your body glows with an unearthly light.",
+                "$n's body glows with an unearthly light."
+            ],
+            [
+                "A spot light hits you.",
+                "A spot light hits $n."
+            ],
+            [
+                "Everyone levitates as you pray.",
+                "You levitate as $n prays."
+            ],
+            [
+                "A cool breeze refreshes you.",
+                "A cool breeze refreshes $n."
+            ],
+            [
+                "The sun pierces through the clouds to illuminate you.",
+                "The sun pierces through the clouds to illuminate $n."
+            ],
+            [
+                "The ocean parts before you.",
+                "The ocean parts before $n."
+            ],
+            [
+                "A thunder cloud kneels to you.",
+                "A thunder cloud kneels to $n."
+            ],
+            [
+                "The Burning Man speaks to you.",
+                "The Burning Man speaks to $n."
+            ],
+            [
+                "An eye in a pyramid winks at you.",
+                "An eye in a pyramid winks at $n."
+            ],
+            [
+                "Valentine Michael Smith offers you a glass of water.",
+                "Valentine Michael Smith offers $n a glass of water."
+            ],
+            [
+                "The great god Mota gives you a staff.",
+                "The great god Mota gives $n a staff."
+            ]
+        ],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                53,
+                1
+            ],
+            "bless": [
+                53,
+                1
+            ],
+            "blindness": [
+                53,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                53,
+                1
+            ],
+            "calm": [
+                53,
+                1
+            ],
+            "cancellation": [
+                53,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                53,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                53,
+                1
+            ],
+            "cure blindness": [
+                53,
+                1
+            ],
+            "cure critical": [
+                53,
+                1
+            ],
+            "cure disease": [
+                53,
+                1
+            ],
+            "cure light": [
+                53,
+                1
+            ],
+            "cure poison": [
+                53,
+                1
+            ],
+            "cure serious": [
+                53,
+                1
+            ],
+            "curse": [
+                53,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                53,
+                1
+            ],
+            "detect good": [
+                53,
+                1
+            ],
+            "detect hidden": [
+                15,
+                1
+            ],
+            "detect invis": [
+                53,
+                1
+            ],
+            "detect magic": [
+                53,
+                1
+            ],
+            "detect poison": [
+                53,
+                1
+            ],
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                53,
+                1
+            ],
+            "dispel magic": [
+                53,
+                1
+            ],
+            "earthquake": [
+                53,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                53,
+                1
+            ],
+            "faerie fire": [
+                53,
+                1
+            ],
+            "faerie fog": [
+                53,
+                1
+            ],
+            "fireball": [
+                53,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                53,
+                1
+            ],
+            "frenzy": [
+                53,
+                1
+            ],
+            "gate": [
+                53,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                53,
+                1
+            ],
+            "infravision": [
+                53,
+                1
+            ],
+            "invisibility": [
+                53,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                53,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                53,
+                1
+            ],
+            "plague": [
+                53,
+                1
+            ],
+            "poison": [
+                53,
+                1
+            ],
+            "protection evil": [
+                53,
+                1
+            ],
+            "protection good": [
+                53,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                53,
+                1
+            ],
+            "remove curse": [
+                53,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                53,
+                1
+            ],
+            "summon": [
+                53,
+                1
+            ],
+            "teleport": [
+                53,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                53,
+                1
+            ],
+            "word of recall": [
+                53,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "any",
+        "xpadd": 0,
+        "ctype": "fighter"
+    },
+    "zealot": {
+        "name": "zealot",
+        "who_name": "Zea",
+        "attr_prime": 2,
+        "weapon": 3702,
+        "guild_rooms": [
+            3003,
+            8836,
+            20519
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -6,
+        "hp_min": 10,
+        "hp_max": 13,
+        "fMana": true,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Apprentice of Magic",
+                "Apprentice of Magic"
+            ],
+            [
+                "Altar Boy",
+                "Altar Girl"
+            ],
+            [
+                "Believer",
+                "Believer"
+            ],
+            [
+                "Attendant",
+                "Attendant"
+            ],
+            [
+                "Acolyte",
+                "Acolyte"
+            ],
+            [
+                "Novice",
+                "Novice"
+            ],
+            [
+                "Hermit",
+                "Hermit"
+            ],
+            [
+                "Monk",
+                "Nun"
+            ],
+            [
+                "Adept",
+                "Adept"
+            ],
+            [
+                "Deacon",
+                "Deaconess"
+            ],
+            [
+                "Seminary Student",
+                "Seminary Student"
+            ],
+            [
+                "Seminary Scholar",
+                "Seminary Scholar"
+            ],
+            [
+                "Receiver of the Call",
+                "Receiver of the Call"
+            ],
+            [
+                "Chosen",
+                "Chosen"
+            ],
+            [
+                "Ordained",
+                "Ordained"
+            ],
+            [
+                "Priest",
+                "Priestess"
+            ],
+            [
+                "Minister",
+                "Lady Minister"
+            ],
+            [
+                "Curate",
+                "Curate"
+            ],
+            [
+                "Canon",
+                "Canon"
+            ],
+            [
+                "Healer",
+                "Healeress"
+            ],
+            [
+                "Chaplain",
+                "Chaplain"
+            ],
+            [
+                "Expositor",
+                "Expositoress"
+            ],
+            [
+                "Missionary",
+                "Missionary"
+            ],
+            [
+                "Seminary Teacher",
+                "Seminary Teacher"
+            ],
+            [
+                "Bishop",
+                "Bishop"
+            ],
+            [
+                "Arch Bishop",
+                "Arch Bishop"
+            ],
+            [
+                "Patriarch",
+                "Matriarch"
+            ],
+            [
+                "Elder Patriarch",
+                "Elder Matriarch"
+            ],
+            [
+                "Grand Patriarch",
+                "Grand Matriarch"
+            ],
+            [
+                "Great Patriarch",
+                "Great Matriarch"
+            ],
+            [
+                "Exorcist",
+                "Exorcist"
+            ],
+            [
+                "Demon Killer",
+                "Demon Killer"
+            ],
+            [
+                "Greater Demon Killer",
+                "Greater Demon Killer"
+            ],
+            [
+                "Cardinal of the Earth",
+                "Cardinal of the Earth"
+            ],
+            [
+                "Cardinal of the Seas",
+                "Cardinal of the Seas"
+            ],
+            [
+                "Cardinal of the Winds",
+                "Cardinal of the Winds"
+            ],
+            [
+                "Cardinal of the Fire",
+                "Cardinal of the Fire"
+            ],
+            [
+                "Cardinal of the Ether",
+                "Cardinal of the Ether"
+            ],
+            [
+                "Cardinal of the North",
+                "Cardinal of the North"
+            ],
+            [
+                "Cardinal of the East",
+                "Cardinal of the East"
+            ],
+            [
+                "Cardinal of the South",
+                "Cardinal of the South"
+            ],
+            [
+                "Cardinal of the West",
+                "Cardinal of the West"
+            ],
+            [
+                "Avatar of an Immortal",
+                "Avatar of an Immortal"
+            ],
+            [
+                "Avatar of a Deity",
+                "Avatar of a Deity"
+            ],
+            [
+                "Avatar of a God",
+                "Avatar of a God"
+            ],
+            [
+                "Avatar of an Implementor",
+                "Avatar of an Implementor"
+            ],
+            [
+                "Master of Divinity",
+                "Mistress of Divinity"
+            ],
+            [
+                "Saint",
+                "Saint"
+            ],
+            [
+                "Divine",
+                "Divine"
+            ],
+            [
+                "Holy Father",
+                "Holy Mother"
+            ],
+            [
+                "Avatar of Faith",
+                "Avatar of Faith"
+            ],
+            [
+                "Avatar",
+                "Avatar"
+            ],
+            [
+                "Angel",
+                "Angel"
+            ],
+            [
+                "Demigod",
+                "Demigoddess"
+            ],
+            [
+                "Immortal",
+                "Immortal"
+            ],
+            [
+                "God",
+                "Goddess"
+            ],
+            [
+                "Deity",
+                "Deity"
+            ],
+            [
+                "Supremity",
+                "Supremity"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [
+            [
+                "You perform a small card trick.",
+                "$n performs a small card trick."
+            ],
+            [
+                "You wiggle your ears alternately.",
+                "$n wiggles $s ears alternately."
+            ],
+            [
+                "You nimbly tie yourself into a knot.",
+                "$n nimbly ties $mself into a knot."
+            ],
+            [
+                "You juggle with daggers, apples, and eyeballs.",
+                "$n juggles with daggers, apples, and eyeballs."
+            ],
+            [
+                "You steal the underwear off every person in the room.",
+                "Your underwear is gone!  $n stole it!"
+            ],
+            [
+                "The dice roll ... and you win again.",
+                "The dice roll ... and $n wins again."
+            ],
+            [
+                "You count the money in everyone's pockets.",
+                "Check your money, $n is counting it."
+            ],
+            [
+                "You balance a pocket knife on your tongue.",
+                "$n balances a pocket knife on your tongue."
+            ],
+            [
+                "You produce a coin from everyone's ear.",
+                "$n produces a coin from your ear."
+            ],
+            [
+                "You step behind your shadow.",
+                "$n steps behind $s shadow."
+            ],
+            [
+                "Your eyes dance with greed.",
+                "$n's eyes dance with greed."
+            ],
+            [
+                "You deftly steal everyone's weapon.",
+                "$n deftly steals your weapon."
+            ],
+            [
+                "The Grey Mouser buys you a beer.",
+                "The Grey Mouser buys $n a beer."
+            ],
+            [
+                "Everyone's pocket explodes with your fireworks.",
+                "Your pocket explodes with $n's fireworks."
+            ],
+            [
+                "Everyone discovers your dagger a centimeter from their eye.",
+                "You discover $n's dagger a centimeter from your eye."
+            ],
+            [
+                "Where did you go?",
+                "Where did $n go?"
+            ],
+            [
+                "Click.",
+                "Click."
+            ]
+        ],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                53,
+                1
+            ],
+            "bless": [
+                53,
+                1
+            ],
+            "blindness": [
+                11,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                53,
+                1
+            ],
+            "calm": [
+                53,
+                1
+            ],
+            "cancellation": [
+                19,
+                1
+            ],
+            "cause critical": [
+                18,
+                1
+            ],
+            "cause light": [
+                3,
+                1
+            ],
+            "cause serious": [
+                12,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                53,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                53,
+                1
+            ],
+            "cure blindness": [
+                13,
+                1
+            ],
+            "cure critical": [
+                18,
+                1
+            ],
+            "cure disease": [
+                15,
+                1
+            ],
+            "cure light": [
+                3,
+                1
+            ],
+            "cure poison": [
+                13,
+                1
+            ],
+            "cure serious": [
+                9,
+                1
+            ],
+            "curse": [
+                20,
+                1
+            ],
+            "demonfire": [
+                40,
+                1
+            ],
+            "detect evil": [
+                10,
+                1
+            ],
+            "detect good": [
+                10,
+                1
+            ],
+            "detect hidden": [
+                53,
+                1
+            ],
+            "detect invis": [
+                9,
+                1
+            ],
+            "detect magic": [
+                4,
+                1
+            ],
+            "detect poison": [
+                8,
+                1
+            ],
+            "dispel evil": [
+                15,
+                1
+            ],
+            "dispel good": [
+                15,
+                1
+            ],
+            "dispel magic": [
+                20,
+                1
+            ],
+            "earthquake": [
+                15,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                25,
+                1
+            ],
+            "faerie fire": [
+                11,
+                1
+            ],
+            "faerie fog": [
+                14,
+                1
+            ],
+            "fireball": [
+                53,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                19,
+                1
+            ],
+            "frenzy": [
+                25,
+                1
+            ],
+            "gate": [
+                20,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                24,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                35,
+                1
+            ],
+            "identify": [
+                14,
+                1
+            ],
+            "infravision": [
+                10,
+                1
+            ],
+            "invisibility": [
+                53,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                20,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                36,
+                1
+            ],
+            "plague": [
+                21,
+                1
+            ],
+            "poison": [
+                10,
+                1
+            ],
+            "protection evil": [
+                15,
+                1
+            ],
+            "protection good": [
+                15,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                7,
+                1
+            ],
+            "remove curse": [
+                20,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                53,
+                1
+            ],
+            "summon": [
+                15,
+                1
+            ],
+            "teleport": [
+                13,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                8,
+                1
+            ],
+            "word of recall": [
+                28,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "ge",
+        "xpadd": 0,
+        "ctype": "communer"
+    },
+    "paladin": {
+        "name": "paladin",
+        "who_name": "Pal",
+        "attr_prime": 0,
+        "weapon": 3702,
+        "guild_rooms": [
+            3370,
+            8835,
+            9754,
+            20526
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -6,
+        "hp_min": 8,
+        "hp_max": 18,
+        "fMana": true,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Paladin Pupil",
+                "Paladin Pupil"
+            ],
+            [
+                "Scullery Man",
+                "Scullery Maid"
+            ],
+            [
+                "Squire Candidate",
+                "Squire Candidate"
+            ],
+            [
+                "Shield Bearer",
+                "Shield Bearer"
+            ],
+            [
+                "Sword Bearer",
+                "Sword Bearer"
+            ],
+            [
+                "Bow Bearer",
+                "Bow Bearer"
+            ],
+            [
+                "Standard Bearer",
+                "Standard Bearer"
+            ],
+            [
+                "Horseman",
+                "Horsewoman"
+            ],
+            [
+                "Squire Initiate",
+                "Squire Initiate"
+            ],
+            [
+                "Squire",
+                "Squire"
+            ],
+            [
+                "Footman",
+                "Footwoman"
+            ],
+            [
+                "Pikeman",
+                "Pikewoman"
+            ],
+            [
+                "Bowman",
+                "Bowwoman"
+            ],
+            [
+                "Swordsman",
+                "Swordsman"
+            ],
+            [
+                "Honorable",
+                "Honorable"
+            ],
+            [
+                "Noble",
+                "Noble"
+            ],
+            [
+                "Trustworthy",
+                "Trustworthy"
+            ],
+            [
+                "Truthful",
+                "Truthful"
+            ],
+            [
+                "Chivalrous",
+                "Chivalrous"
+            ],
+            [
+                "Paladin",
+                "Paladin"
+            ],
+            [
+                "Questor",
+                "Questor"
+            ],
+            [
+                "Cavalier",
+                "Cavalier"
+            ],
+            [
+                "Champion",
+                "Champion"
+            ],
+            [
+                "Knight of Renown",
+                "Knight of Renown"
+            ],
+            [
+                "Paladin Knight",
+                "Paladin Knight"
+            ],
+            [
+                "Templar Initiate",
+                "Templar Initiate"
+            ],
+            [
+                "Priest-Knight",
+                "Priestess-Knight"
+            ],
+            [
+                "Knight of the Cross",
+                "Knight of the Cross"
+            ],
+            [
+                "Champion of the Cross",
+                "Champion of the Cross"
+            ],
+            [
+                "Knight Templar",
+                "Lady Templar"
+            ],
+            [
+                "Warrior of the White Rose",
+                "Warrior of the White Rose"
+            ],
+            [
+                "Knight of the White Rose",
+                "Lady of the White Rose"
+            ],
+            [
+                "Master of the White Rose",
+                "Mistress of the White Rose"
+            ],
+            [
+                "Prince of the White Rose",
+                "Princess of the White Rose"
+            ],
+            [
+                "King of the White Rose",
+                "Queen of the White Rose"
+            ],
+            [
+                "Valiant",
+                "Valiant"
+            ],
+            [
+                "Courageous",
+                "Courageous"
+            ],
+            [
+                "Healer-Knight",
+                "Healer-Lady"
+            ],
+            [
+                "Avenger",
+                "Avenger"
+            ],
+            [
+                "Defender",
+                "Defender"
+            ],
+            [
+                "Protector of Innocents",
+                "Protector of Innocents"
+            ],
+            [
+                "Champion of Innocents",
+                "Champion of Innocents"
+            ],
+            [
+                "Champion of the Templars",
+                "Champion of the Templars"
+            ],
+            [
+                "Priest of the Templars",
+                "Priestess of the Templars"
+            ],
+            [
+                "High Priest of the Templars",
+                "High Priestess of the Templars"
+            ],
+            [
+                "Lord of the Templars",
+                "Lady of the Templars"
+            ],
+            [
+                "Hammer of Heretics",
+                "Hammer of Heretics"
+            ],
+            [
+                "Slayer of Infidels",
+                "Slayer of Infidels"
+            ],
+            [
+                "Pious",
+                "Pious"
+            ],
+            [
+                "Holy Knight",
+                "Holy Lady"
+            ],
+            [
+                "Paladin Hero",
+                "Paladin Heroine"
+            ],
+            [
+                "Avatar",
+                "Avatar"
+            ],
+            [
+                "Angel",
+                "Angel"
+            ],
+            [
+                "Demigod",
+                "Demigoddess"
+            ],
+            [
+                "Immortal",
+                "Immortal"
+            ],
+            [
+                "God",
+                "Goddess"
+            ],
+            [
+                "Deity",
+                "Deity"
+            ],
+            [
+                "Supremity",
+                "Supremity"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [
+            [
+                "You show your bulging muscles.",
+                "$n shows $s bulging muscles."
+            ],
+            [
+                "You crack nuts between your fingers.",
+                "$n cracks nuts between $s fingers."
+            ],
+            [
+                "You grizzle your teeth and look mean.",
+                "$n grizzles $s teeth and looks mean."
+            ],
+            [
+                "You hit your head, and your eyes roll.",
+                "$n hits $s head, and $s eyes roll."
+            ],
+            [
+                "Crunch, crunch -- you munch a bottle.",
+                "Crunch, crunch -- $n munches a bottle."
+            ],
+            [
+                "... 98, 99, 100 ... you do pushups.",
+                "... 98, 99, 100 ... $n does pushups."
+            ],
+            [
+                "The gods admire your physique.",
+                "The gods admire $n's physique."
+            ],
+            [
+                "Watch your feet, you are juggling granite boulders.",
+                "Watch your feet, $n is juggling granite boulders."
+            ],
+            [
+                "Oomph!  You squeeze water out of a granite boulder.",
+                "Oomph!  $n squeezes water out of a granite boulder."
+            ],
+            [
+                "You pick your teeth with a spear.",
+                "$n picks $s teeth with a spear."
+            ],
+            [
+                "Everyone is swept off their foot by your hug.",
+                "You are swept off your feet by $n's hug."
+            ],
+            [
+                "Your karate chop splits a tree.",
+                "$n's karate chop splits a tree."
+            ],
+            [
+                "A strap of your armor breaks over your mighty thews.",
+                "A strap of $n's armor breaks over $s mighty thews."
+            ],
+            [
+                "A boulder cracks at your frown.",
+                "A boulder cracks at $n's frown."
+            ],
+            [
+                "Mercenaries arrive to do your bidding.",
+                "Mercenaries arrive to do $n's bidding."
+            ],
+            [
+                "Four matched Percherons bring in your chariot.",
+                "Four matched Percherons bring in $n's chariot."
+            ],
+            [
+                "Atlas asks you to relieve him.",
+                "Atlas asks $n to relieve him."
+            ]
+        ],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                5,
+                1
+            ],
+            "bless": [
+                4,
+                1
+            ],
+            "blindness": [
+                53,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                53,
+                1
+            ],
+            "calm": [
+                53,
+                1
+            ],
+            "cancellation": [
+                53,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                53,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                12,
+                1
+            ],
+            "cure blindness": [
+                15,
+                1
+            ],
+            "cure critical": [
+                20,
+                1
+            ],
+            "cure disease": [
+                18,
+                1
+            ],
+            "cure light": [
+                6,
+                1
+            ],
+            "cure poison": [
+                19,
+                1
+            ],
+            "cure serious": [
+                53,
+                1
+            ],
+            "curse": [
+                53,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                10,
+                1
+            ],
+            "detect good": [
+                53,
+                1
+            ],
+            "detect hidden": [
+                53,
+                1
+            ],
+            "detect invis": [
+                10,
+                1
+            ],
+            "detect magic": [
+                53,
+                1
+            ],
+            "detect poison": [
+                53,
+                1
+            ],
+            "dispel evil": [
+                7,
+                1
+            ],
+            "dispel good": [
+                53,
+                1
+            ],
+            "dispel magic": [
+                53,
+                1
+            ],
+            "earthquake": [
+                53,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                53,
+                1
+            ],
+            "faerie fire": [
+                53,
+                1
+            ],
+            "faerie fog": [
+                53,
+                1
+            ],
+            "fireball": [
+                53,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                15,
+                1
+            ],
+            "fly": [
+                53,
+                1
+            ],
+            "frenzy": [
+                32,
+                1
+            ],
+            "gate": [
+                51,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                30,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                40,
+                1
+            ],
+            "identify": [
+                16,
+                1
+            ],
+            "infravision": [
+                53,
+                1
+            ],
+            "invisibility": [
+                53,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                20,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                53,
+                1
+            ],
+            "plague": [
+                53,
+                1
+            ],
+            "poison": [
+                53,
+                1
+            ],
+            "protection evil": [
+                12,
+                1
+            ],
+            "protection good": [
+                53,
+                1
+            ],
+            "ray of truth": [
+                40,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                14,
+                1
+            ],
+            "remove curse": [
+                21,
+                1
+            ],
+            "sanctuary": [
+                28,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                53,
+                1
+            ],
+            "summon": [
+                20,
+                1
+            ],
+            "teleport": [
+                53,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                53,
+                1
+            ],
+            "word of recall": [
+                31,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "g",
+        "xpadd": 500,
+        "ctype": "communer"
+    },
+    "anti-paladin": {
+        "name": "anti-paladin",
+        "who_name": "A-P",
+        "attr_prime": 0,
+        "weapon": 3702,
+        "guild_rooms": [
+            3368,
+            8820,
+            20515
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -6,
+        "hp_min": 8,
+        "hp_max": 18,
+        "fMana": true,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Scum",
+                "Scum"
+            ],
+            [
+                "Bully",
+                "Bully"
+            ],
+            [
+                "Thug",
+                "Moll"
+            ],
+            [
+                "Brute",
+                "Brute"
+            ],
+            [
+                "Ruffian",
+                "Ruffian"
+            ],
+            [
+                "Pillager",
+                "Pillager"
+            ],
+            [
+                "Destroyer",
+                "Destroyer"
+            ],
+            [
+                "Arsonist",
+                "Arsonist"
+            ],
+            [
+                "Hired Killer",
+                "Hired Killer"
+            ],
+            [
+                "Brigand",
+                "Brigand"
+            ],
+            [
+                "Mercenary",
+                "Mercenary"
+            ],
+            [
+                "Black Sword",
+                "Black Sword"
+            ],
+            [
+                "Crimson Sword",
+                "Crimson Sword"
+            ],
+            [
+                "Black Hearted",
+                "Black Hearted"
+            ],
+            [
+                "Cruel",
+                "Cruel"
+            ],
+            [
+                "Stealer",
+                "Stealer"
+            ],
+            [
+                "Infamous",
+                "Infamous"
+            ],
+            [
+                "Despised",
+                "Despised"
+            ],
+            [
+                "Complete Bastard",
+                "Complete Bitch"
+            ],
+            [
+                "Anti-Paladin",
+                "Anti-Paladin"
+            ],
+            [
+                "Evil Fighter",
+                "Evil Fighter"
+            ],
+            [
+                "Rogue Knight",
+                "Rogue Lady"
+            ],
+            [
+                "Evil Champion",
+                "Evil Champion"
+            ],
+            [
+                "Slayer of Innocents",
+                "Slayer of Innocents"
+            ],
+            [
+                "Black Knight",
+                "Black Lady"
+            ],
+            [
+                "Crimson Knight",
+                "Crimson Lady"
+            ],
+            [
+                "Knight of Brimstone",
+                "Lady of Brimstone"
+            ],
+            [
+                "Knight of the Inverted Cross",
+                "Lady of the Inverted Cross"
+            ],
+            [
+                "Knight of Pain",
+                "Lady of Pain"
+            ],
+            [
+                "Knight of Darkness",
+                "Lady of Darkness"
+            ],
+            [
+                "Footman of Darkness",
+                "Footwoman of Darkness"
+            ],
+            [
+                "Cavalier of Darkness",
+                "Cavalier of Darkness"
+            ],
+            [
+                "Captain of Darkness",
+                "Captain of Darkness"
+            ],
+            [
+                "General of Darkness",
+                "General of Darkness"
+            ],
+            [
+                "Field Marshall of Darkness",
+                "Field Marshall of Darkness"
+            ],
+            [
+                "Knight of the Apocalypse",
+                "Lady of the Apocalypse"
+            ],
+            [
+                "LightSlayer",
+                "LightSlayer"
+            ],
+            [
+                "Invoker of Suffering",
+                "Invoker of Suffering"
+            ],
+            [
+                "Arch-Fiend",
+                "Arch-Friend"
+            ],
+            [
+                "Evil Lord",
+                "Evil Lady"
+            ],
+            [
+                "Evil Prince",
+                "Evil Princess"
+            ],
+            [
+                "Evil King",
+                "Evil Queen"
+            ],
+            [
+                "Destroyer of Hope",
+                "Destroyer of Hope"
+            ],
+            [
+                "Spreader of Pestilence",
+                "Spreader of Pestilence"
+            ],
+            [
+                "Bringer of Famine",
+                "Bringer of Famine"
+            ],
+            [
+                "Harbinger of Death",
+                "Harbinger of Death"
+            ],
+            [
+                "Herald of Doom",
+                "Herald of Doom"
+            ],
+            [
+                "Dark Slayer",
+                "Dark Slayer"
+            ],
+            [
+                "Evil Incarnate",
+                "Evil Incarnate"
+            ],
+            [
+                "Hand of the Dark",
+                "Hand of the Dark"
+            ],
+            [
+                "Anti-Hero",
+                "Anti-Heroine"
+            ],
+            [
+                "Avatar",
+                "Avatar"
+            ],
+            [
+                "Angel",
+                "Angel"
+            ],
+            [
+                "Demigod",
+                "Demigoddess"
+            ],
+            [
+                "Immortal",
+                "Immortal"
+            ],
+            [
+                "God",
+                "Goddess"
+            ],
+            [
+                "Deity",
+                "Deity"
+            ],
+            [
+                "Supremity",
+                "Supremity"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                5,
+                1
+            ],
+            "bless": [
+                53,
+                1
+            ],
+            "blindness": [
+                9,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                53,
+                1
+            ],
+            "calm": [
+                53,
+                1
+            ],
+            "cancellation": [
+                53,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                3,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                53,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                53,
+                1
+            ],
+            "cure blindness": [
+                53,
+                1
+            ],
+            "cure critical": [
+                53,
+                1
+            ],
+            "cure disease": [
+                53,
+                1
+            ],
+            "cure light": [
+                53,
+                1
+            ],
+            "cure poison": [
+                53,
+                1
+            ],
+            "cure serious": [
+                53,
+                1
+            ],
+            "curse": [
+                17,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                53,
+                1
+            ],
+            "detect good": [
+                10,
+                1
+            ],
+            "detect hidden": [
+                53,
+                1
+            ],
+            "detect invis": [
+                9,
+                1
+            ],
+            "detect magic": [
+                53,
+                1
+            ],
+            "detect poison": [
+                53,
+                1
+            ],
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                7,
+                1
+            ],
+            "dispel magic": [
+                35,
+                1
+            ],
+            "earthquake": [
+                53,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                27,
+                1
+            ],
+            "faerie fire": [
+                6,
+                1
+            ],
+            "faerie fog": [
+                53,
+                1
+            ],
+            "fireball": [
+                22,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                53,
+                1
+            ],
+            "frenzy": [
+                53,
+                1
+            ],
+            "gate": [
+                53,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                16,
+                1
+            ],
+            "infravision": [
+                53,
+                1
+            ],
+            "invisibility": [
+                12,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                16,
+                1
+            ],
+            "locate object": [
+                53,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                53,
+                1
+            ],
+            "plague": [
+                26,
+                1
+            ],
+            "poison": [
+                27,
+                1
+            ],
+            "protection evil": [
+                53,
+                1
+            ],
+            "protection good": [
+                21,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                53,
+                1
+            ],
+            "remove curse": [
+                53,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                18,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                53,
+                1
+            ],
+            "summon": [
+                21,
+                1
+            ],
+            "teleport": [
+                14,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                27,
+                1
+            ],
+            "word of recall": [
+                53,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "e",
+        "xpadd": 400,
+        "ctype": "caster"
+    },
+    "ranger": {
+        "name": "ranger",
+        "who_name": "Ran",
+        "attr_prime": 0,
+        "weapon": 3702,
+        "guild_rooms": [
+            6156,
+            1874,
+            1890,
+            1891,
+            20402
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -8,
+        "hp_min": 8,
+        "hp_max": 18,
+        "fMana": false,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Forest Pupil",
+                "Forest Pupil"
+            ],
+            [
+                "Forest Recruit",
+                "Forest Recruit"
+            ],
+            [
+                "Forest Squire",
+                "Forest Squire"
+            ],
+            [
+                "Forester",
+                "Forester"
+            ],
+            [
+                "Apprentice Forester",
+                "Apprentice Forester"
+            ],
+            [
+                "Forester",
+                "Forester"
+            ],
+            [
+                "Master Forester",
+                "Mistress Forester"
+            ],
+            [
+                "Trapper",
+                "Trapper"
+            ],
+            [
+                "Hunter",
+                "Hunter"
+            ],
+            [
+                "Scout",
+                "Scout"
+            ],
+            [
+                "Master Scout",
+                "Mistress Scout"
+            ],
+            [
+                "Tracker",
+                "Tracker"
+            ],
+            [
+                "Master Tracker",
+                "Master Tracker"
+            ],
+            [
+                "Forest Walker",
+                "Forest Walker"
+            ],
+            [
+                "Woodsman",
+                "Woodswoman"
+            ],
+            [
+                "Master Woodsman",
+                "Mistress Woodswoman"
+            ],
+            [
+                "Ranger Initiate",
+                "Ranger Initiate"
+            ],
+            [
+                "Ranger Candidate",
+                "Ranger Candidate"
+            ],
+            [
+                "Ranger Squire",
+                "Ranger Squire"
+            ],
+            [
+                "Apprentice Ranger",
+                "Apprentice Ranger"
+            ],
+            [
+                "Ranger",
+                "Ranger"
+            ],
+            [
+                "Greater Ranger",
+                "Greater Ranger"
+            ],
+            [
+                "Ranger Captain",
+                "Ranger Captain"
+            ],
+            [
+                "Ranger General",
+                "Ranger General"
+            ],
+            [
+                "Master Ranger",
+                "Mistress Ranger"
+            ],
+            [
+                "Ranger Lord",
+                "Ranger Lady"
+            ],
+            [
+                "Ranger Baron",
+                "Ranger Baroness"
+            ],
+            [
+                "Ranger Prince",
+                "Ranger Princess"
+            ],
+            [
+                "Ranger King",
+                "Ranger Queen"
+            ],
+            [
+                "Warder",
+                "Warder"
+            ],
+            [
+                "Warder Captain",
+                "Warder Captain"
+            ],
+            [
+                "Warder General",
+                "Warder General"
+            ],
+            [
+                "Master of Warders",
+                "Master of Warders"
+            ],
+            [
+                "Lord of Warders",
+                "Lady of Warders"
+            ],
+            [
+                "Warder Baron",
+                "Warder Baroness"
+            ],
+            [
+                "Warder Prince",
+                "Warder Princess"
+            ],
+            [
+                "Warder King",
+                "Warder King"
+            ],
+            [
+                "Warrior of the Forest",
+                "Warrior of the Forest"
+            ],
+            [
+                "Sword of the Forest",
+                "Sword of the Forest"
+            ],
+            [
+                "Knight of the Forest",
+                "Knight of the Forest"
+            ],
+            [
+                "Master of the Forest",
+                "Mistress of the Forest"
+            ],
+            [
+                "Lord of the Forest",
+                "Lady of the Forest"
+            ],
+            [
+                "Baron of the Forest",
+                "Baron of the Forest"
+            ],
+            [
+                "Prince of the Forest",
+                "Princess of the Forest"
+            ],
+            [
+                "King of the Forest",
+                "Queen of the Forest"
+            ],
+            [
+                "Watcher of the Glade",
+                "Watcher of the Glade"
+            ],
+            [
+                "Defender of the Glade",
+                "Defender of the Glade"
+            ],
+            [
+                "Keeper of the Glade",
+                "Keeper of the Glade"
+            ],
+            [
+                "Preserver of Nature",
+                "Preserver of Nature"
+            ],
+            [
+                "Supreme Protector of Nature",
+                "Supreme Protector of Nature"
+            ],
+            [
+                "Ranger Hero",
+                "Ranger Heroine"
+            ],
+            [
+                "Avatar",
+                "Avatar"
+            ],
+            [
+                "Angel",
+                "Angel"
+            ],
+            [
+                "Demigod",
+                "Demigoddess"
+            ],
+            [
+                "Immortal",
+                "Immortal"
+            ],
+            [
+                "God",
+                "Goddess"
+            ],
+            [
+                "Deity",
+                "Deity"
+            ],
+            [
+                "Supremity",
+                "Supremity"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                7,
+                1
+            ],
+            "bless": [
+                53,
+                1
+            ],
+            "blindness": [
+                53,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                22,
+                1
+            ],
+            "calm": [
+                53,
+                1
+            ],
+            "cancellation": [
+                53,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                20,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                53,
+                1
+            ],
+            "cure blindness": [
+                53,
+                1
+            ],
+            "cure critical": [
+                53,
+                1
+            ],
+            "cure disease": [
+                53,
+                1
+            ],
+            "cure light": [
+                53,
+                1
+            ],
+            "cure poison": [
+                53,
+                1
+            ],
+            "cure serious": [
+                53,
+                1
+            ],
+            "curse": [
+                53,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                53,
+                1
+            ],
+            "detect good": [
+                53,
+                1
+            ],
+            "detect hidden": [
+                53,
+                1
+            ],
+            "detect invis": [
+                53,
+                1
+            ],
+            "detect magic": [
+                53,
+                1
+            ],
+            "detect poison": [
+                53,
+                1
+            ],
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                53,
+                1
+            ],
+            "dispel magic": [
+                53,
+                1
+            ],
+            "earthquake": [
+                53,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                53,
+                1
+            ],
+            "faerie fire": [
+                53,
+                1
+            ],
+            "faerie fog": [
+                53,
+                1
+            ],
+            "fireball": [
+                53,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                53,
+                1
+            ],
+            "frenzy": [
+                53,
+                1
+            ],
+            "gate": [
+                53,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                53,
+                1
+            ],
+            "infravision": [
+                53,
+                1
+            ],
+            "invisibility": [
+                53,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                53,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                53,
+                1
+            ],
+            "plague": [
+                53,
+                1
+            ],
+            "poison": [
+                53,
+                1
+            ],
+            "protection evil": [
+                53,
+                1
+            ],
+            "protection good": [
+                53,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                53,
+                1
+            ],
+            "remove curse": [
+                53,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                27,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                53,
+                1
+            ],
+            "summon": [
+                53,
+                1
+            ],
+            "teleport": [
+                53,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                53,
+                1
+            ],
+            "word of recall": [
+                53,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "any",
+        "xpadd": 250,
+        "ctype": "fighter"
+    },
+    "druid": {
+        "name": "druid",
+        "who_name": "Dru",
+        "attr_prime": 3,
+        "weapon": 3700,
+        "guild_rooms": [
+            8819,
+            20519
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": 2,
+        "hp_min": 7,
+        "hp_max": 15,
+        "fMana": false,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Novice",
+                "Novice"
+            ],
+            [
+                "White Belt",
+                "White Belt"
+            ],
+            [
+                "Monastic",
+                "Monastic"
+            ],
+            [
+                "Thoughtful",
+                "Thoughtful"
+            ],
+            [
+                "Novice pugilist",
+                "Novice Pugilist"
+            ],
+            [
+                "Scholar of Combat",
+                "Scholar of Combat"
+            ],
+            [
+                "Yellow Belt",
+                "Yellow Belt"
+            ],
+            [
+                "Learned pugilist",
+                "Learned Pugilist"
+            ],
+            [
+                "Scholar of War",
+                "Scholar of War"
+            ],
+            [
+                "Unarmed Fighter",
+                "Unarmed Fighter"
+            ],
+            [
+                "Orange Belt",
+                "Orange Belt"
+            ],
+            [
+                "Boxer",
+                "Boxer"
+            ],
+            [
+                "Kickboxer",
+                "Kickboxer"
+            ],
+            [
+                "Green Belt",
+                "Green Belt"
+            ],
+            [
+                "Learned Combatant",
+                "Learned Combatant"
+            ],
+            [
+                "Blue Belt",
+                "Blue Belt"
+            ],
+            [
+                "Red Belt",
+                "Red Belt"
+            ],
+            [
+                "Novice Monk",
+                "Novice Monk"
+            ],
+            [
+                "Initiate Monk",
+                "Initiate Monk"
+            ],
+            [
+                "Monk",
+                "Monk"
+            ],
+            [
+                "Brown Belt",
+                "Brown Belt"
+            ],
+            [
+                "Expert Pugilist",
+                "Expert Pugilist"
+            ],
+            [
+                "2nd Brown",
+                "2nd Brown"
+            ],
+            [
+                "Master Pugilist",
+                "Mistress Pugilist"
+            ],
+            [
+                "Black Belt",
+                "Black Belt"
+            ],
+            [
+                "Second Dan",
+                "Second Dan"
+            ],
+            [
+                "Third Dan",
+                "Third Dan"
+            ],
+            [
+                "Master of Akemi",
+                "Mistress of Akemi"
+            ],
+            [
+                "Master of Patience",
+                "Mistress of Patience"
+            ],
+            [
+                "Master of Thought",
+                "Mistress of Thought"
+            ],
+            [
+                "Master of Mind",
+                "Mistress of Mind"
+            ],
+            [
+                "Master of Combat",
+                "Mistress of Combat"
+            ],
+            [
+                "Master of Unarmed Combat",
+                "Mistress of Unarmed Combat"
+            ],
+            [
+                "Tranquil",
+                "Tranquil"
+            ],
+            [
+                "Master of Shuto",
+                "Mistress of Shuto"
+            ],
+            [
+                "Enlightened",
+                "Enlightened"
+            ],
+            [
+                "Lore Master",
+                "Lore Mistress"
+            ],
+            [
+                "Adept",
+                "Adept"
+            ],
+            [
+                "Adept of Wind",
+                "Adept of Wind"
+            ],
+            [
+                "Adept of Mind",
+                "Adept of Mind"
+            ],
+            [
+                "Adept of Thought",
+                "Adept of Thought"
+            ],
+            [
+                "Adept of State",
+                "Adept of State"
+            ],
+            [
+                "Kaiden",
+                "Kaiden"
+            ],
+            [
+                "Sensei",
+                "Sensei"
+            ],
+            [
+                "Sensei",
+                "Sensei"
+            ],
+            [
+                "Shihan",
+                "Shihan"
+            ],
+            [
+                "Archon of Thought",
+                "Archon of Thought"
+            ],
+            [
+                "Archon of State",
+                "Archon of State"
+            ],
+            [
+                "Transcendant",
+                "Transcendant"
+            ],
+            [
+                "Lord Adept",
+                "Lady Adept"
+            ],
+            [
+                "Hero of the Druids",
+                "Heroine of the Druids"
+            ],
+            [
+                "Avatar of Magic",
+                "Avatar of Magic"
+            ],
+            [
+                "Angel of Magic",
+                "Angel of Magic"
+            ],
+            [
+                "Demigod of Magic",
+                "Demigoddess of Magic"
+            ],
+            [
+                "Immortal of Magic",
+                "Immortal of Magic"
+            ],
+            [
+                "God of Magic",
+                "Goddess of Magic"
+            ],
+            [
+                "Deity of Magic",
+                "Deity of Magic"
+            ],
+            [
+                "Supremity of Magic",
+                "Supremity of Magic"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                1,
+                1
+            ],
+            "bless": [
+                53,
+                1
+            ],
+            "blindness": [
+                53,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                18,
+                1
+            ],
+            "calm": [
+                53,
+                1
+            ],
+            "cancellation": [
+                23,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                53,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                53,
+                1
+            ],
+            "cure blindness": [
+                53,
+                1
+            ],
+            "cure critical": [
+                12,
+                1
+            ],
+            "cure disease": [
+                53,
+                1
+            ],
+            "cure light": [
+                53,
+                1
+            ],
+            "cure poison": [
+                53,
+                1
+            ],
+            "cure serious": [
+                8,
+                1
+            ],
+            "curse": [
+                53,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                53,
+                1
+            ],
+            "detect good": [
+                53,
+                1
+            ],
+            "detect hidden": [
+                53,
+                1
+            ],
+            "detect invis": [
+                7,
+                1
+            ],
+            "detect magic": [
+                53,
+                1
+            ],
+            "detect poison": [
+                53,
+                1
+            ],
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                53,
+                1
+            ],
+            "dispel magic": [
+                53,
+                1
+            ],
+            "earthquake": [
+                7,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                53,
+                1
+            ],
+            "faerie fire": [
+                6,
+                1
+            ],
+            "faerie fog": [
+                19,
+                1
+            ],
+            "fireball": [
+                53,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                15,
+                1
+            ],
+            "frenzy": [
+                21,
+                1
+            ],
+            "gate": [
+                53,
+                1
+            ],
+            "giant strength": [
+                12,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                16,
+                1
+            ],
+            "infravision": [
+                7,
+                1
+            ],
+            "invisibility": [
+                53,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                17,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                26,
+                1
+            ],
+            "plague": [
+                53,
+                1
+            ],
+            "poison": [
+                53,
+                1
+            ],
+            "protection evil": [
+                53,
+                1
+            ],
+            "protection good": [
+                53,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                9,
+                1
+            ],
+            "remove curse": [
+                53,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                53,
+                1
+            ],
+            "summon": [
+                53,
+                1
+            ],
+            "teleport": [
+                53,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                53,
+                1
+            ],
+            "word of recall": [
+                34,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "n",
+        "xpadd": 0,
+        "ctype": "communer"
+    },
+    "channeler": {
+        "name": "channeler",
+        "who_name": "Cha",
+        "attr_prime": 1,
+        "weapon": 3701,
+        "guild_rooms": [
+            8817,
+            20401
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": 2,
+        "hp_min": 7,
+        "hp_max": 15,
+        "fMana": true,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Apprentice Channeler",
+                "Apprentice Channeler"
+            ],
+            [
+                "Student of Channeling",
+                "Student of Channeling"
+            ],
+            [
+                "Journeyman Channeler",
+                "Journeywoman Channeler"
+            ],
+            [
+                "Novice Channeler",
+                "Novice Channeler"
+            ],
+            [
+                "Medium of Channeling",
+                "Medium of Channeling"
+            ],
+            [
+                "Apprentice Scrivener",
+                "Apprentice Scrivener"
+            ],
+            [
+                "Journeyman Scrivener",
+                "Journeywoman Scrivener"
+            ],
+            [
+                "Scrivener",
+                "Scrivener"
+            ],
+            [
+                "Accomplished Scrivener",
+                "Accomplished Scrivener"
+            ],
+            [
+                "Master Scribe",
+                "Master Scribe"
+            ],
+            [
+                "Apprentice Alchemist",
+                "Apprentice Alchemist"
+            ],
+            [
+                "Student of Alchemy",
+                "Student of Alchemy "
+            ],
+            [
+                "Journeyman Alchemist",
+                "Jourenywoman Alchemist"
+            ],
+            [
+                "Alchemist",
+                "Alchemist"
+            ],
+            [
+                "Master of Alchemy",
+                "Master of Alchemy"
+            ],
+            [
+                "Wizard",
+                "Witch"
+            ],
+            [
+                "Sorcerer",
+                "Sorceress"
+            ],
+            [
+                "Grand Sorcerer",
+                "Grand Sorceress"
+            ],
+            [
+                "Master of Sorcery",
+                "Mistress of Sorcery"
+            ],
+            [
+                "Channeler",
+                "Channeler"
+            ],
+            [
+                "Maker of Stones",
+                "Maker of Stones"
+            ],
+            [
+                "Maker of Wands",
+                "Maker of Wands"
+            ],
+            [
+                "Maker of Potions",
+                "Maker of Potions"
+            ],
+            [
+                "Maker of Staves",
+                "Maker of Staves"
+            ],
+            [
+                "Craftsman",
+                "Craftswoman"
+            ],
+            [
+                "Master Craftsman",
+                "Mistress Craftswoman"
+            ],
+            [
+                "Student of Light",
+                "Student of Light"
+            ],
+            [
+                "Student of Focus",
+                "Student of Focus"
+            ],
+            [
+                "Student of Absorption",
+                "Student of Absorption"
+            ],
+            [
+                "Student of Form",
+                "Student of Form"
+            ],
+            [
+                "Student of Space",
+                "Student of Space"
+            ],
+            [
+                "Student of Time",
+                "Student of Time"
+            ],
+            [
+                "Wizard of Light",
+                "Wizard of Light"
+            ],
+            [
+                "Wizard of Focus",
+                "Wizard of Focus"
+            ],
+            [
+                "Wizard of Absorption",
+                "Wizard of Absorption"
+            ],
+            [
+                "Wizard of Form",
+                "Wizard of Form"
+            ],
+            [
+                "Wizard of Space",
+                "Wizard of Space"
+            ],
+            [
+                "Temporal Wizard",
+                "Temporal Wizard"
+            ],
+            [
+                "Temporal Master",
+                "Temporal Mistress"
+            ],
+            [
+                "Mystic",
+                "Mystic"
+            ],
+            [
+                "Grand Mystic",
+                "Grand Mystic"
+            ],
+            [
+                "Master Mystic",
+                "Mistress Mystic"
+            ],
+            [
+                "Archmage of Light",
+                "Archmage of Light"
+            ],
+            [
+                "Archmage of Focus",
+                "Archmage of Focus"
+            ],
+            [
+                "Archmage of Absorption",
+                "Archmage of Absorption"
+            ],
+            [
+                "Archmage of Form",
+                "Archmage of Form"
+            ],
+            [
+                "Archmage of Space",
+                "Archmage of Space"
+            ],
+            [
+                "Temporal Archmage",
+                "Temporal Archmage"
+            ],
+            [
+                "Archmage of Mystism",
+                "Archmage of Mystism"
+            ],
+            [
+                "Archmage of Channeling",
+                "Archmage of Channeling"
+            ],
+            [
+                "Hero of Magical Transferance",
+                "Heroine of Magical Transferance"
+            ],
+            [
+                "Avatar of Magic",
+                "Avatar of Magic"
+            ],
+            [
+                "Angel of Magic",
+                "Angel of Magic"
+            ],
+            [
+                "Demigod of Magic",
+                "Demigoddess of Magic"
+            ],
+            [
+                "Immortal of Magic",
+                "Immortal of Magic"
+            ],
+            [
+                "God of Magic",
+                "Goddess of Magic"
+            ],
+            [
+                "Deity of Magic",
+                "Deity of Magic"
+            ],
+            [
+                "Supremity of Magic",
+                "Supremity of Magic"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                1,
+                1
+            ],
+            "bless": [
+                53,
+                1
+            ],
+            "blindness": [
+                53,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                53,
+                1
+            ],
+            "calm": [
+                53,
+                1
+            ],
+            "cancellation": [
+                18,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                26,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                50,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                16,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                53,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                53,
+                1
+            ],
+            "cure blindness": [
+                53,
+                1
+            ],
+            "cure critical": [
+                53,
+                1
+            ],
+            "cure disease": [
+                53,
+                1
+            ],
+            "cure light": [
+                53,
+                1
+            ],
+            "cure poison": [
+                53,
+                1
+            ],
+            "cure serious": [
+                53,
+                1
+            ],
+            "curse": [
+                53,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                53,
+                1
+            ],
+            "detect good": [
+                53,
+                1
+            ],
+            "detect hidden": [
+                53,
+                1
+            ],
+            "detect invis": [
+                3,
+                1
+            ],
+            "detect magic": [
+                2,
+                1
+            ],
+            "detect poison": [
+                53,
+                1
+            ],
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                53,
+                1
+            ],
+            "dispel magic": [
+                17,
+                1
+            ],
+            "earthquake": [
+                53,
+                1
+            ],
+            "enchant armor": [
+                17,
+                1
+            ],
+            "enchant weapon": [
+                20,
+                1
+            ],
+            "energy drain": [
+                53,
+                1
+            ],
+            "faerie fire": [
+                1,
+                1
+            ],
+            "faerie fog": [
+                13,
+                1
+            ],
+            "fireball": [
+                27,
+                1
+            ],
+            "fireproof": [
+                25,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                10,
+                1
+            ],
+            "frenzy": [
+                53,
+                1
+            ],
+            "gate": [
+                27,
+                1
+            ],
+            "giant strength": [
+                11,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                21,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                15,
+                1
+            ],
+            "infravision": [
+                9,
+                1
+            ],
+            "invisibility": [
+                5,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                9,
+                1
+            ],
+            "locate object": [
+                15,
+                1
+            ],
+            "magic missile": [
+                3,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                24,
+                1
+            ],
+            "plague": [
+                53,
+                1
+            ],
+            "poison": [
+                53,
+                1
+            ],
+            "protection evil": [
+                53,
+                1
+            ],
+            "protection good": [
+                53,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                27,
+                1
+            ],
+            "refresh": [
+                53,
+                1
+            ],
+            "remove curse": [
+                53,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                5,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                23,
+                1
+            ],
+            "stone skin": [
+                15,
+                1
+            ],
+            "summon": [
+                53,
+                1
+            ],
+            "teleport": [
+                14,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                53,
+                1
+            ],
+            "word of recall": [
+                28,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "any",
+        "xpadd": 100,
+        "ctype": "caster"
+    },
+    "assassin": {
+        "name": "assassin",
+        "who_name": "Asn",
+        "attr_prime": 3,
+        "weapon": 3702,
+        "guild_rooms": [
+            3361,
+            8837,
+            20530
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -4,
+        "hp_min": 8,
+        "hp_max": 17,
+        "fMana": false,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Uke",
+                "Uke"
+            ],
+            [
+                "Tori",
+                "Tori"
+            ],
+            [
+                "White Belt",
+                "White Belt"
+            ],
+            [
+                "Yellow Belt",
+                "Yellow Belt"
+            ],
+            [
+                "Green Belt",
+                "Green Belt"
+            ],
+            [
+                "3rd Brown",
+                "3rd Brown"
+            ],
+            [
+                "2nd Brown",
+                "2nd Brown"
+            ],
+            [
+                "1st Brown",
+                "1st Brown"
+            ],
+            [
+                "3rd Black",
+                "3rd Black"
+            ],
+            [
+                "2nd Black",
+                "2nd Black"
+            ],
+            [
+                "Okuri",
+                "Okuri"
+            ],
+            [
+                "Shuto",
+                "Shuto"
+            ],
+            [
+                "Uraken",
+                "Uraken"
+            ],
+            [
+                "Hidden",
+                "Hidden"
+            ],
+            [
+                "Shrouded",
+                "Shrouded"
+            ],
+            [
+                "Prowler",
+                "Prowler"
+            ],
+            [
+                "Tailer",
+                "Tailer"
+            ],
+            [
+                "Stalker",
+                "Stalker"
+            ],
+            [
+                "Master Stalker",
+                "Master Stalker"
+            ],
+            [
+                "Nightwalker",
+                "Nightwalker"
+            ],
+            [
+                "Master of the Shadows",
+                "Mistress of the Shadows"
+            ],
+            [
+                "Master of the Darkness",
+                "Mistress of the Darkness"
+            ],
+            [
+                "Master of the Night",
+                "Mistress of the Night"
+            ],
+            [
+                "King of Black",
+                "King of Black"
+            ],
+            [
+                "Shadowwalker",
+                "Shadowwalker"
+            ],
+            [
+                "Master of Stealth",
+                "Mistress of Stealth"
+            ],
+            [
+                "Master of Initiative",
+                "Mistress of Initiative"
+            ],
+            [
+                "Master of Surprise",
+                "Mistress of Surprise"
+            ],
+            [
+                "Contracted Killer",
+                "Contracted Killer"
+            ],
+            [
+                "Assassin",
+                "Assassin"
+            ],
+            [
+                "Master of Guile",
+                "Mistress of Guile"
+            ],
+            [
+                "Master of Severance",
+                "Mistress of Severance"
+            ],
+            [
+                "Master of the Blade",
+                "Mistress of the Blade"
+            ],
+            [
+                "Mad Knifer",
+                "Mad Knifer"
+            ],
+            [
+                "Slasher",
+                "Slasher"
+            ],
+            [
+                "Lord of the Night",
+                "Lady of the Night"
+            ],
+            [
+                "Prince of the Night",
+                "Princess of the Night"
+            ],
+            [
+                "King of the Night",
+                "Queen of the Night"
+            ],
+            [
+                "Overlord of Darkness",
+                "Overlord of Darkness"
+            ],
+            [
+                "Malevolent",
+                "Malevolent"
+            ],
+            [
+                "Sadist",
+                "Sadist"
+            ],
+            [
+                "Malignant",
+                "Malignant"
+            ],
+            [
+                "Conspirator",
+                "Conspirator"
+            ],
+            [
+                "Despised",
+                "Despised"
+            ],
+            [
+                "Forsaken",
+                "Forsaken"
+            ],
+            [
+                "Unseen",
+                "Unseen"
+            ],
+            [
+                "Unheard",
+                "Unheard"
+            ],
+            [
+                "Unknown",
+                "Unknown"
+            ],
+            [
+                "Unspeakable Thing",
+                "Unspeakable Thing"
+            ],
+            [
+                "Unholy Terror",
+                "Unholy Terror"
+            ],
+            [
+                "Assassin Hero",
+                "Assassin Hero"
+            ],
+            [
+                "Avatar",
+                "Avatar"
+            ],
+            [
+                "Angel",
+                "Angel"
+            ],
+            [
+                "Demigod",
+                "Demigoddess"
+            ],
+            [
+                "Immortal",
+                "Immortal"
+            ],
+            [
+                "God",
+                "Goddess"
+            ],
+            [
+                "Deity",
+                "Deity"
+            ],
+            [
+                "Supremity",
+                "Supremity"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                53,
+                1
+            ],
+            "bless": [
+                53,
+                1
+            ],
+            "blindness": [
+                53,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                53,
+                1
+            ],
+            "calm": [
+                53,
+                1
+            ],
+            "cancellation": [
+                53,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                53,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                53,
+                1
+            ],
+            "cure blindness": [
+                53,
+                1
+            ],
+            "cure critical": [
+                53,
+                1
+            ],
+            "cure disease": [
+                53,
+                1
+            ],
+            "cure light": [
+                53,
+                1
+            ],
+            "cure poison": [
+                53,
+                1
+            ],
+            "cure serious": [
+                53,
+                1
+            ],
+            "curse": [
+                53,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                53,
+                1
+            ],
+            "detect good": [
+                53,
+                1
+            ],
+            "detect hidden": [
+                16,
+                1
+            ],
+            "detect invis": [
+                53,
+                1
+            ],
+            "detect magic": [
+                53,
+                1
+            ],
+            "detect poison": [
+                53,
+                1
+            ],
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                53,
+                1
+            ],
+            "dispel magic": [
+                53,
+                1
+            ],
+            "earthquake": [
+                53,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                53,
+                1
+            ],
+            "faerie fire": [
+                53,
+                1
+            ],
+            "faerie fog": [
+                53,
+                1
+            ],
+            "fireball": [
+                53,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                53,
+                1
+            ],
+            "frenzy": [
+                53,
+                1
+            ],
+            "gate": [
+                53,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                53,
+                1
+            ],
+            "infravision": [
+                53,
+                1
+            ],
+            "invisibility": [
+                53,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                53,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                53,
+                1
+            ],
+            "plague": [
+                53,
+                1
+            ],
+            "poison": [
+                53,
+                1
+            ],
+            "protection evil": [
+                53,
+                1
+            ],
+            "protection good": [
+                53,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                53,
+                1
+            ],
+            "remove curse": [
+                53,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                53,
+                1
+            ],
+            "summon": [
+                53,
+                1
+            ],
+            "teleport": [
+                53,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                53,
+                1
+            ],
+            "word of recall": [
+                53,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "any",
+        "xpadd": 0,
+        "ctype": "fighter"
+    },
     "necromancer": {
         "name": "necromancer",
         "who_name": "Nec",
@@ -263,237 +6327,2309 @@
                 "Implementress"
             ]
         ],
-        "poses": [
-            [
-                "You sizzle with energy.",
-                "$n sizzles with energy."
-            ],
-            [
-                "You turn into a butterfly, then return to your normal shape.",
-                "$n turns into a butterfly, then returns to $s normal shape."
-            ],
-            [
-                "Blue sparks fly from your fingers.",
-                "Blue sparks fly from $n's fingers."
-            ],
-            [
-                "Little red lights dance in your eyes.",
-                "Little red lights dance in $n's eyes."
-            ],
-            [
-                "A slimy green monster appears before you and bows.",
-                "A slimy green monster appears before $n and bows."
-            ],
-            [
-                "You turn everybody into a little pink elephant.",
-                "You are turned into a little pink elephant by $n."
-            ],
-            [
-                "A small ball of light dances on your fingertips.",
-                "A small ball of light dances on $n's fingertips."
-            ],
-            [
-                "Smoke and fumes leak from your nostrils.",
-                "Smoke and fumes leak from $n's nostrils."
-            ],
-            [
-                "The light flickers as you rap in magical languages.",
-                "The light flickers as $n raps in magical languages."
-            ],
-            [
-                "Your head disappears.",
-                "$n's head disappears."
-            ],
-            [
-                "A fire elemental singes your hair.",
-                "A fire elemental singes $n's hair."
-            ],
-            [
-                "The sky changes color to match your eyes.",
-                "The sky changes color to match $n's eyes."
-            ],
-            [
-                "The stones dance to your command.",
-                "The stones dance to $n's command."
-            ],
-            [
-                "The heavens and grass change colour as you smile.",
-                "The heavens and grass change colour as $n smiles."
-            ],
-            [
-                "Everyone's clothes are transparent, and you are laughing.",
-                "Your clothes are transparent, and $n is laughing."
-            ],
-            [
-                "A black hole swallows you.",
-                "A black hole swallows $n."
-            ],
-            [
-                "The world shimmers in time with your whistling.",
-                "The world shimmers in time with $n's whistling."
-            ]
-        ],
+        "poses": [],
         "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                45,
+                1
+            ],
             "armor": [
                 1,
                 1
             ],
-            "dagger": [
-                1,
+            "bless": [
+                53,
                 1
             ],
-            "flail": [
-                1,
+            "blindness": [
+                12,
                 1
             ],
-            "sword": [
-                1,
+            "burning hands": [
+                53,
                 1
             ],
-            "whip": [
-                1,
+            "call lightning": [
+                53,
                 1
             ],
-            "scrolls": [
-                1,
-                2
+            "calm": [
+                53,
+                1
             ],
-            "staves": [
-                1,
-                2
+            "cancellation": [
+                53,
+                1
             ],
-            "wands": [
-                1,
-                2
+            "cause critical": [
+                53,
+                1
             ],
-            "recall": [
-                1,
-                2
+            "cause light": [
+                53,
+                1
             ],
-            "detect good": [
-                2,
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
                 1
             ],
             "chill touch": [
                 3,
                 1
             ],
-            "faerie fire": [
-                3,
+            "colour spray": [
+                53,
                 1
             ],
-            "infravision": [
-                6,
+            "continual light": [
+                53,
                 1
             ],
-            "detect invis": [
-                8,
+            "control weather": [
+                53,
                 1
             ],
-            "invisibility": [
-                8,
+            "create food": [
+                53,
                 1
             ],
-            "haggle": [
-                10,
-                2
-            ],
-            "meditation": [
-                11,
-                2
-            ],
-            "blindness": [
-                12,
+            "create rose": [
+                53,
                 1
             ],
-            "hand to hand": [
-                12,
+            "create spring": [
+                53,
                 1
             ],
-            "identify": [
-                14,
+            "create water": [
+                53,
                 1
             ],
-            "fast healing": [
-                14,
-                2
-            ],
-            "protection good": [
-                15,
+            "cure blindness": [
+                53,
                 1
             ],
-            "teleport": [
-                15,
+            "cure critical": [
+                53,
+                1
+            ],
+            "cure disease": [
+                53,
+                1
+            ],
+            "cure light": [
+                53,
+                1
+            ],
+            "cure poison": [
+                53,
+                1
+            ],
+            "cure serious": [
+                53,
                 1
             ],
             "curse": [
                 16,
                 1
             ],
-            "sleep": [
-                16,
+            "demonfire": [
+                53,
                 1
             ],
-            "faerie fog": [
-                17,
+            "detect evil": [
+                53,
                 1
             ],
-            "poison": [
-                17,
+            "detect good": [
+                2,
                 1
             ],
-            "kick": [
-                18,
+            "detect hidden": [
+                53,
                 1
             ],
-            "parry": [
-                18,
+            "detect invis": [
+                8,
                 1
             ],
-            "energy drain": [
-                19,
+            "detect magic": [
+                53,
                 1
             ],
-            "locate object": [
-                20,
+            "detect poison": [
+                53,
                 1
             ],
-            "second attack": [
-                21,
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                53,
                 1
             ],
             "dispel magic": [
                 25,
                 1
             ],
-            "plague": [
-                25,
+            "earthquake": [
+                53,
                 1
             ],
-            "summon": [
-                27,
+            "enchant armor": [
+                53,
                 1
             ],
-            "weaken": [
-                29,
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                19,
+                1
+            ],
+            "faerie fire": [
+                3,
+                1
+            ],
+            "faerie fog": [
+                17,
+                1
+            ],
+            "fireball": [
+                53,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                53,
+                1
+            ],
+            "frenzy": [
+                53,
+                1
+            ],
+            "gate": [
+                53,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                14,
+                1
+            ],
+            "infravision": [
+                6,
+                1
+            ],
+            "invisibility": [
+                8,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                20,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
                 1
             ],
             "mass invis": [
                 30,
                 1
             ],
+            "pass door": [
+                53,
+                1
+            ],
+            "plague": [
+                25,
+                1
+            ],
+            "poison": [
+                17,
+                1
+            ],
+            "protection evil": [
+                53,
+                1
+            ],
+            "protection good": [
+                15,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                53,
+                1
+            ],
+            "remove curse": [
+                53,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                16,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                53,
+                1
+            ],
+            "summon": [
+                27,
+                1
+            ],
+            "teleport": [
+                15,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                29,
+                1
+            ],
             "word of recall": [
                 33,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
                 1
             ],
             "vampiric touch": [
                 35,
                 1
+            ]
+        },
+        "align": "e",
+        "xpadd": 100,
+        "ctype": "caster"
+    },
+    "elementalist": {
+        "name": "elementalist",
+        "who_name": "Ele",
+        "attr_prime": 1,
+        "weapon": 3701,
+        "guild_rooms": [
+            8897,
+            20401
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -4,
+        "hp_min": 8,
+        "hp_max": 16,
+        "fMana": true,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Apprentice of Magic",
+                "Apprentice of Magic"
+            ],
+            [
+                "Spell Student",
+                "Spell Student"
+            ],
+            [
+                "Scholar of Magic",
+                "Scholar of Magic"
+            ],
+            [
+                "Delver in Spells",
+                "Delver in Spells"
+            ],
+            [
+                "Medium of Magic",
+                "Medium of Magic"
+            ],
+            [
+                "Scribe of Magic",
+                "Scribe of Magic"
+            ],
+            [
+                "Seer",
+                "Seer"
+            ],
+            [
+                "Sage",
+                "Sage"
+            ],
+            [
+                "Illusionist",
+                "Illusionist"
+            ],
+            [
+                "Abjurer",
+                "Abjurer"
+            ],
+            [
+                "Invoker",
+                "Invoker"
+            ],
+            [
+                "Conjurer",
+                "Conjurer"
+            ],
+            [
+                "Magician",
+                "Magician"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Savant",
+                "Savant"
+            ],
+            [
+                "Magus",
+                "Magus"
+            ],
+            [
+                "Wizard",
+                "Witch"
+            ],
+            [
+                "Warlock",
+                "War Witch"
+            ],
+            [
+                "Elemental Apprentice",
+                "Elemental Apprentice"
+            ],
+            [
+                "Elemental Magician",
+                "Elemental Magician"
+            ],
+            [
+                "Student of the Elements",
+                "Student of the Elements"
+            ],
+            [
+                "Student of Fire",
+                "Student of Fire"
+            ],
+            [
+                "Student of Ice",
+                "Student of Ice"
+            ],
+            [
+                "Student of Earth",
+                "Student of Earth"
+            ],
+            [
+                "Student of Water",
+                "Student of Water"
+            ],
+            [
+                "Student of Air",
+                "Student of Air"
+            ],
+            [
+                "Student of Ether",
+                "Student of Ether"
+            ],
+            [
+                "Student of Conjuration",
+                "Student of Conjuration"
+            ],
+            [
+                "Student of Abjuration",
+                "Student of Abjuration"
+            ],
+            [
+                "Elder Elemental Magician",
+                "Elder Elemental Magician"
+            ],
+            [
+                "Learned of the Elements",
+                "Learned of the Elements"
+            ],
+            [
+                "Master of Fire",
+                "Mistress of Fire"
+            ],
+            [
+                "Master of Ice",
+                "Mistress of Ice"
+            ],
+            [
+                "Master of Earth",
+                "Mistress of Earth"
+            ],
+            [
+                "Master of Water",
+                "Mistress of Water"
+            ],
+            [
+                "Master of Air",
+                "Mistress of Air"
+            ],
+            [
+                "Master of Ether",
+                "Mistress of Ether"
+            ],
+            [
+                "Master of Conjuration",
+                "Mistress of Conjuration"
+            ],
+            [
+                "Master of Abjuration",
+                "Mistress of Abjuration"
+            ],
+            [
+                "Master of the Elements",
+                "Mistress of the Elements"
+            ],
+            [
+                "Greater Elemental Magician",
+                "Greater Elemental Magician"
+            ],
+            [
+                "Master of Alteration",
+                "Mistress of Alteration"
+            ],
+            [
+                "Master of Evocation",
+                "Mistress of Evocation"
+            ],
+            [
+                "Master of Creation",
+                "Mistress of Creation"
+            ],
+            [
+                "Grand Elemental Magician",
+                "Grand Elemental Magician"
+            ],
+            [
+                "Commander of Air",
+                "Commander of Air"
+            ],
+            [
+                "Summoner of Water",
+                "Summoner of Water"
+            ],
+            [
+                "Caller of Fire",
+                "Caller of Fire"
+            ],
+            [
+                "Wielder of Earth",
+                "Wielder of Earth"
+            ],
+            [
+                "Grand Master of the Elements",
+                "Grand Mistress of the Elements"
+            ],
+            [
+                "Elemental Hero",
+                "Elemental Heroine"
+            ],
+            [
+                "Avatar",
+                "Avatar"
+            ],
+            [
+                "Angel",
+                "Angel"
+            ],
+            [
+                "Demigod",
+                "Demigoddess"
+            ],
+            [
+                "Immortal",
+                "Immortal"
+            ],
+            [
+                "God",
+                "Goddess"
+            ],
+            [
+                "Deity",
+                "Deity"
+            ],
+            [
+                "Supreme Master",
+                "Supreme Mistress"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [],
+        "skills": {
+            "acid blast": [
+                53,
+                1
             ],
             "animate dead": [
-                45,
+                53,
+                1
+            ],
+            "armor": [
+                1,
+                1
+            ],
+            "bless": [
+                53,
+                1
+            ],
+            "blindness": [
+                53,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                53,
+                1
+            ],
+            "calm": [
+                14,
+                1
+            ],
+            "cancellation": [
+                53,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                14,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                8,
+                1
+            ],
+            "cure blindness": [
+                53,
+                1
+            ],
+            "cure critical": [
+                53,
+                1
+            ],
+            "cure disease": [
+                53,
+                1
+            ],
+            "cure light": [
+                53,
+                1
+            ],
+            "cure poison": [
+                53,
+                1
+            ],
+            "cure serious": [
+                53,
+                1
+            ],
+            "curse": [
+                53,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                53,
+                1
+            ],
+            "detect good": [
+                53,
+                1
+            ],
+            "detect hidden": [
+                53,
+                1
+            ],
+            "detect invis": [
+                10,
+                1
+            ],
+            "detect magic": [
+                1,
+                1
+            ],
+            "detect poison": [
+                4,
+                1
+            ],
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                53,
+                1
+            ],
+            "dispel magic": [
+                23,
+                1
+            ],
+            "earthquake": [
+                53,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                53,
+                1
+            ],
+            "faerie fire": [
+                5,
+                1
+            ],
+            "faerie fog": [
+                17,
+                1
+            ],
+            "fireball": [
+                27,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                16,
+                1
+            ],
+            "frenzy": [
+                53,
+                1
+            ],
+            "gate": [
+                53,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                15,
+                1
+            ],
+            "infravision": [
+                8,
+                1
+            ],
+            "invisibility": [
+                10,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                20,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                25,
+                1
+            ],
+            "plague": [
+                53,
+                1
+            ],
+            "poison": [
+                53,
+                1
+            ],
+            "protection evil": [
+                53,
+                1
+            ],
+            "protection good": [
+                53,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                9,
+                1
+            ],
+            "remove curse": [
+                53,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                25,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                26,
+                1
+            ],
+            "summon": [
+                53,
+                1
+            ],
+            "teleport": [
+                16,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                53,
+                1
+            ],
+            "word of recall": [
+                30,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
                 1
             ]
-        }
+        },
+        "align": "any",
+        "xpadd": 200,
+        "ctype": "caster"
+    },
+    "bard": {
+        "name": "bard",
+        "who_name": "Bar",
+        "attr_prime": 3,
+        "weapon": 3721,
+        "guild_rooms": [
+            8897,
+            20401
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -4,
+        "hp_min": 8,
+        "hp_max": 11,
+        "fMana": true,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Apprentice of Magic",
+                "Apprentice of Magic"
+            ],
+            [
+                "Spell Student",
+                "Spell Student"
+            ],
+            [
+                "Scholar of Magic",
+                "Scholar of Magic"
+            ],
+            [
+                "Delver in Spells",
+                "Delver in Spells"
+            ],
+            [
+                "Medium of Magic",
+                "Medium of Magic"
+            ],
+            [
+                "Scribe of Magic",
+                "Scribe of Magic"
+            ],
+            [
+                "Seer",
+                "Seer"
+            ],
+            [
+                "Sage",
+                "Sage"
+            ],
+            [
+                "Illusionist",
+                "Illusionist"
+            ],
+            [
+                "Abjurer",
+                "Abjurer"
+            ],
+            [
+                "Invoker",
+                "Invoker"
+            ],
+            [
+                "Conjurer",
+                "Conjurer"
+            ],
+            [
+                "Magician",
+                "Magician"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Savant",
+                "Savant"
+            ],
+            [
+                "Magus",
+                "Magus"
+            ],
+            [
+                "Wizard",
+                "Witch"
+            ],
+            [
+                "Warlock",
+                "War Witch"
+            ],
+            [
+                "Elemental Apprentice",
+                "Elemental Apprentice"
+            ],
+            [
+                "Elemental Magician",
+                "Elemental Magician"
+            ],
+            [
+                "Student of the Elements",
+                "Student of the Elements"
+            ],
+            [
+                "Student of Fire",
+                "Student of Fire"
+            ],
+            [
+                "Student of Ice",
+                "Student of Ice"
+            ],
+            [
+                "Student of Earth",
+                "Student of Earth"
+            ],
+            [
+                "Student of Water",
+                "Student of Water"
+            ],
+            [
+                "Student of Air",
+                "Student of Air"
+            ],
+            [
+                "Student of Ether",
+                "Student of Ether"
+            ],
+            [
+                "Student of Conjuration",
+                "Student of Conjuration"
+            ],
+            [
+                "Student of Abjuration",
+                "Student of Abjuration"
+            ],
+            [
+                "Elder Elemental Magician",
+                "Elder Elemental Magician"
+            ],
+            [
+                "Learned of the Elements",
+                "Learned of the Elements"
+            ],
+            [
+                "Master of Fire",
+                "Mistress of Fire"
+            ],
+            [
+                "Master of Ice",
+                "Mistress of Ice"
+            ],
+            [
+                "Master of Earth",
+                "Mistress of Earth"
+            ],
+            [
+                "Master of Water",
+                "Mistress of Water"
+            ],
+            [
+                "Master of Air",
+                "Mistress of Air"
+            ],
+            [
+                "Master of Ether",
+                "Mistress of Ether"
+            ],
+            [
+                "Master of Conjuration",
+                "Mistress of Conjuration"
+            ],
+            [
+                "Master of Abjuration",
+                "Mistress of Abjuration"
+            ],
+            [
+                "Master of the Elements",
+                "Mistress of the Elements"
+            ],
+            [
+                "Greater Elemental Magician",
+                "Greater Elemental Magician"
+            ],
+            [
+                "Master of Alteration",
+                "Mistress of Alteration"
+            ],
+            [
+                "Master of Evocation",
+                "Mistress of Evocation"
+            ],
+            [
+                "Master of Creation",
+                "Mistress of Creation"
+            ],
+            [
+                "Grand Elemental Magician",
+                "Grand Elemental Magician"
+            ],
+            [
+                "Commander of Air",
+                "Commander of Air"
+            ],
+            [
+                "Summoner of Water",
+                "Summoner of Water"
+            ],
+            [
+                "Caller of Fire",
+                "Caller of Fire"
+            ],
+            [
+                "Wielder of Earth",
+                "Wielder of Earth"
+            ],
+            [
+                "Grand Master of the Elements",
+                "Grand Mistress of the Elements"
+            ],
+            [
+                "Bard Hero",
+                "Bard Heroine"
+            ],
+            [
+                "Avatar",
+                "Avatar"
+            ],
+            [
+                "Angel",
+                "Angel"
+            ],
+            [
+                "Demigod",
+                "Demigoddess"
+            ],
+            [
+                "Immortal",
+                "Immortal"
+            ],
+            [
+                "God",
+                "Goddess"
+            ],
+            [
+                "Deity",
+                "Deity"
+            ],
+            [
+                "Supreme Master",
+                "Supreme Mistress"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                53,
+                1
+            ],
+            "bless": [
+                53,
+                1
+            ],
+            "blindness": [
+                53,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                53,
+                1
+            ],
+            "calm": [
+                53,
+                1
+            ],
+            "cancellation": [
+                53,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                53,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                53,
+                1
+            ],
+            "cure blindness": [
+                53,
+                1
+            ],
+            "cure critical": [
+                53,
+                1
+            ],
+            "cure disease": [
+                53,
+                1
+            ],
+            "cure light": [
+                53,
+                1
+            ],
+            "cure poison": [
+                53,
+                1
+            ],
+            "cure serious": [
+                53,
+                1
+            ],
+            "curse": [
+                53,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                53,
+                1
+            ],
+            "detect good": [
+                53,
+                1
+            ],
+            "detect hidden": [
+                53,
+                1
+            ],
+            "detect invis": [
+                53,
+                1
+            ],
+            "detect magic": [
+                53,
+                1
+            ],
+            "detect poison": [
+                53,
+                1
+            ],
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                53,
+                1
+            ],
+            "dispel magic": [
+                53,
+                1
+            ],
+            "earthquake": [
+                53,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                53,
+                1
+            ],
+            "faerie fire": [
+                53,
+                1
+            ],
+            "faerie fog": [
+                53,
+                1
+            ],
+            "fireball": [
+                53,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                53,
+                1
+            ],
+            "frenzy": [
+                53,
+                1
+            ],
+            "gate": [
+                53,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                53,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                53,
+                1
+            ],
+            "infravision": [
+                53,
+                1
+            ],
+            "invisibility": [
+                53,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                53,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                53,
+                1
+            ],
+            "mass invis": [
+                53,
+                1
+            ],
+            "pass door": [
+                53,
+                1
+            ],
+            "plague": [
+                53,
+                1
+            ],
+            "poison": [
+                53,
+                1
+            ],
+            "protection evil": [
+                53,
+                1
+            ],
+            "protection good": [
+                53,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                53,
+                1
+            ],
+            "remove curse": [
+                53,
+                1
+            ],
+            "sanctuary": [
+                53,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                53,
+                1
+            ],
+            "summon": [
+                53,
+                1
+            ],
+            "teleport": [
+                53,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                53,
+                1
+            ],
+            "word of recall": [
+                53,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "any",
+        "xpadd": 200,
+        "ctype": "sing"
+    },
+    "healer": {
+        "name": "healer",
+        "who_name": "Hea",
+        "attr_prime": 2,
+        "weapon": 3700,
+        "guild_rooms": [
+            3366,
+            8897
+        ],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -10,
+        "hp_min": 8,
+        "hp_max": 14,
+        "fMana": true,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Believer",
+                "Believer"
+            ],
+            [
+                "Scribe",
+                "Scribe"
+            ],
+            [
+                "Missionary",
+                "Missionary"
+            ],
+            [
+                "Novice",
+                "Novice"
+            ],
+            [
+                "Brother",
+                "Nun"
+            ],
+            [
+                "Curate",
+                "Curate"
+            ],
+            [
+                "Attendant",
+                "Attendant"
+            ],
+            [
+                "Vicar",
+                "Vicar"
+            ],
+            [
+                "Deacon",
+                "Deaconess"
+            ],
+            [
+                "Priest",
+                "Priestess"
+            ],
+            [
+                "Minister",
+                "Lady Minister"
+            ],
+            [
+                "Canon",
+                "Canon"
+            ],
+            [
+                "Levite",
+                "Levite"
+            ],
+            [
+                "Chaplain",
+                "Chaplain"
+            ],
+            [
+                "Holy Physician",
+                "Holy Physician"
+            ],
+            [
+                "Apothecary",
+                "Apothecary"
+            ],
+            [
+                "Caretaker",
+                "Caretaker"
+            ],
+            [
+                "Bishop",
+                "Lady Bishop"
+            ],
+            [
+                "Arch Bishop of the Church",
+                "Arch Lady of the Church"
+            ],
+            [
+                "Apprentice Healer",
+                "Apprentice Healer"
+            ],
+            [
+                "Brother of the Blue Sash",
+                "Sister of the Blue Sash"
+            ],
+            [
+                "Brother of the Green Sash",
+                "Sister of the Green Sash"
+            ],
+            [
+                "Brother of the Grey Sash",
+                "Sister of the Grey Sash"
+            ],
+            [
+                "Brother of the White Sash",
+                "Sister of the White Sash"
+            ],
+            [
+                "Blessed Man",
+                "Blessed Lady"
+            ],
+            [
+                "Enlightened",
+                "Enlightened"
+            ],
+            [
+                "Sacred Man",
+                "Sacred Lady"
+            ],
+            [
+                "Holy Man",
+                "Holy Lady"
+            ],
+            [
+                "Divine Man",
+                "Divine Lady"
+            ],
+            [
+                "Saint",
+                "Saint"
+            ],
+            [
+                "Baptist",
+                "Baptist"
+            ],
+            [
+                "Healer",
+                "Healer"
+            ],
+            [
+                "Healer of Blindness",
+                "Healer of Blindness"
+            ],
+            [
+                "Healer of Poison",
+                "Healer of Poison"
+            ],
+            [
+                "Healer of Disease",
+                "Healer of Disease"
+            ],
+            [
+                "Healer of Deafness",
+                "Healer of Deafness"
+            ],
+            [
+                "Healer of Curses",
+                "Healer of Curses"
+            ],
+            [
+                "Healer of Paralysis",
+                "Healer of Paralysis"
+            ],
+            [
+                "Cleanser of Maladictions",
+                "Cleanser of Maladictions"
+            ],
+            [
+                "Rejuvinator",
+                "Rejuvinator"
+            ],
+            [
+                "Priest of Life",
+                "Priestess of Life"
+            ],
+            [
+                "Priest of Healing",
+                "Priestess of Healing"
+            ],
+            [
+                "Living Touch",
+                "Living Touch"
+            ],
+            [
+                "Giver of Life",
+                "Giver of Life"
+            ],
+            [
+                "Hand of Faith",
+                "Hand of Faith"
+            ],
+            [
+                "Shepherd of the Flock",
+                "Shepherdess of the Flock"
+            ],
+            [
+                "Defender of the Faithful",
+                "Defender of the Faithful"
+            ],
+            [
+                "Pillar of Faith",
+                "Pillar of Faith"
+            ],
+            [
+                "Holy Father",
+                "Holy Mother"
+            ],
+            [
+                "Patriach of Healing",
+                "Matriach of Healing"
+            ],
+            [
+                "Holy Hero",
+                "Holy Heroine"
+            ],
+            [
+                "Avatar of Healing",
+                "Avatar of Healing"
+            ],
+            [
+                "Angel of Healing",
+                "Angel of Healing"
+            ],
+            [
+                "Demigod of Healing",
+                "Demigoddess of Healing"
+            ],
+            [
+                "Immortal of Healing",
+                "Immortal of Healing"
+            ],
+            [
+                "God of Healing",
+                "Goddess of Healing"
+            ],
+            [
+                "Deity of Healing",
+                "Deity of Healing"
+            ],
+            [
+                "Supremity of Healing",
+                "Supremity of Healing"
+            ],
+            [
+                "Creator",
+                "Creator"
+            ],
+            [
+                "Implementor",
+                "Implementress"
+            ]
+        ],
+        "poses": [],
+        "skills": {
+            "acid blast": [
+                53,
+                1
+            ],
+            "animate dead": [
+                53,
+                1
+            ],
+            "armor": [
+                1,
+                1
+            ],
+            "bless": [
+                7,
+                1
+            ],
+            "blindness": [
+                53,
+                1
+            ],
+            "burning hands": [
+                53,
+                1
+            ],
+            "call lightning": [
+                53,
+                1
+            ],
+            "calm": [
+                16,
+                1
+            ],
+            "cancellation": [
+                24,
+                1
+            ],
+            "cause critical": [
+                53,
+                1
+            ],
+            "cause light": [
+                53,
+                1
+            ],
+            "cause serious": [
+                53,
+                1
+            ],
+            "chain lightning": [
+                53,
+                1
+            ],
+            "change sex": [
+                53,
+                1
+            ],
+            "charm person": [
+                53,
+                1
+            ],
+            "chill touch": [
+                53,
+                1
+            ],
+            "colour spray": [
+                53,
+                1
+            ],
+            "continual light": [
+                53,
+                1
+            ],
+            "control weather": [
+                53,
+                1
+            ],
+            "create food": [
+                53,
+                1
+            ],
+            "create rose": [
+                53,
+                1
+            ],
+            "create spring": [
+                53,
+                1
+            ],
+            "create water": [
+                53,
+                1
+            ],
+            "cure blindness": [
+                7,
+                1
+            ],
+            "cure critical": [
+                9,
+                1
+            ],
+            "cure disease": [
+                11,
+                1
+            ],
+            "cure light": [
+                1,
+                1
+            ],
+            "cure poison": [
+                10,
+                1
+            ],
+            "cure serious": [
+                2,
+                1
+            ],
+            "curse": [
+                14,
+                1
+            ],
+            "demonfire": [
+                53,
+                1
+            ],
+            "detect evil": [
+                5,
+                1
+            ],
+            "detect good": [
+                5,
+                1
+            ],
+            "detect hidden": [
+                53,
+                1
+            ],
+            "detect invis": [
+                8,
+                1
+            ],
+            "detect magic": [
+                53,
+                1
+            ],
+            "detect poison": [
+                8,
+                1
+            ],
+            "dispel evil": [
+                53,
+                1
+            ],
+            "dispel good": [
+                53,
+                1
+            ],
+            "dispel magic": [
+                53,
+                1
+            ],
+            "earthquake": [
+                53,
+                1
+            ],
+            "enchant armor": [
+                53,
+                1
+            ],
+            "enchant weapon": [
+                53,
+                1
+            ],
+            "energy drain": [
+                53,
+                1
+            ],
+            "faerie fire": [
+                3,
+                1
+            ],
+            "faerie fog": [
+                18,
+                1
+            ],
+            "fireball": [
+                53,
+                1
+            ],
+            "fireproof": [
+                53,
+                1
+            ],
+            "flamestrike": [
+                53,
+                1
+            ],
+            "fly": [
+                17,
+                1
+            ],
+            "frenzy": [
+                22,
+                1
+            ],
+            "gate": [
+                11,
+                1
+            ],
+            "giant strength": [
+                53,
+                1
+            ],
+            "harm": [
+                53,
+                1
+            ],
+            "haste": [
+                53,
+                1
+            ],
+            "heal": [
+                17,
+                1
+            ],
+            "heat metal": [
+                53,
+                1
+            ],
+            "holy word": [
+                53,
+                1
+            ],
+            "identify": [
+                21,
+                1
+            ],
+            "infravision": [
+                10,
+                1
+            ],
+            "invisibility": [
+                53,
+                1
+            ],
+            "know alignment": [
+                53,
+                1
+            ],
+            "lightning bolt": [
+                53,
+                1
+            ],
+            "locate object": [
+                24,
+                1
+            ],
+            "magic missile": [
+                53,
+                1
+            ],
+            "mass healing": [
+                35,
+                1
+            ],
+            "mass invis": [
+                22,
+                1
+            ],
+            "pass door": [
+                26,
+                1
+            ],
+            "plague": [
+                53,
+                1
+            ],
+            "poison": [
+                53,
+                1
+            ],
+            "protection evil": [
+                8,
+                1
+            ],
+            "protection good": [
+                8,
+                1
+            ],
+            "ray of truth": [
+                53,
+                1
+            ],
+            "recharge": [
+                53,
+                1
+            ],
+            "refresh": [
+                6,
+                1
+            ],
+            "remove curse": [
+                12,
+                1
+            ],
+            "sanctuary": [
+                21,
+                1
+            ],
+            "shield": [
+                53,
+                1
+            ],
+            "shocking grasp": [
+                53,
+                1
+            ],
+            "sleep": [
+                53,
+                1
+            ],
+            "slow": [
+                53,
+                1
+            ],
+            "stone skin": [
+                20,
+                1
+            ],
+            "summon": [
+                53,
+                1
+            ],
+            "teleport": [
+                19,
+                1
+            ],
+            "ventriloquate": [
+                53,
+                1
+            ],
+            "weaken": [
+                53,
+                1
+            ],
+            "word of recall": [
+                27,
+                1
+            ],
+            "acid breath": [
+                53,
+                1
+            ],
+            "fire breath": [
+                53,
+                1
+            ],
+            "frost breath": [
+                53,
+                1
+            ],
+            "gas breath": [
+                53,
+                1
+            ],
+            "lightning breath": [
+                53,
+                1
+            ],
+            "vampiric touch": [
+                53,
+                1
+            ]
+        },
+        "align": "any",
+        "xpadd": 300,
+        "ctype": "communer"
     }
 }

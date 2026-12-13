@@ -1,19 +1,81 @@
 {
-    "cloud": {
-        "name": "cloud",
+    "human": {
+        "name": "human",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Human",
+        "points": 0,
+        "class_mult": {},
+        "skills": [],
+        "stats": [
+            20,
+            20,
+            20,
+            20,
+            20
+        ],
+        "max_stats": [
+            20,
+            20,
+            20,
+            20,
+            20
+        ],
+        "size": 2,
+        "new_characters": true,
+        "align": "any",
+        "xpadd": 0,
+        "classes": [
+            "warrior",
+            "thief",
+            "zealot",
+            "paladin",
+            "anti-paladin",
+            "ranger",
+            "channeler",
+            "assassin",
+            "necromancer",
+            "elementalist",
+            "healer"
+        ]
+    },
+    "dwarf": {
+        "name": "dwarf",
         "act": [],
         "aff": [
-            "flying"
+            "infrared"
         ],
         "off": [],
         "imm": [],
         "res": [
-            "weapon",
-            "bash"
+            "poison",
+            "disease"
         ],
         "vuln": [
-            "mental",
-            "holy"
+            "drowning"
         ],
         "form": [
             "edible",
@@ -33,6 +95,645 @@
             "fingers",
             "ear",
             "eye"
+        ],
+        "who_name": "Dwarf",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "berserk"
+        ],
+        "stats": [
+            22,
+            18,
+            22,
+            16,
+            25
+        ],
+        "max_stats": [
+            22,
+            18,
+            22,
+            16,
+            25
+        ],
+        "size": 2,
+        "new_characters": true,
+        "align": "gn",
+        "xpadd": 250,
+        "classes": [
+            "warrior",
+            "zealot",
+            "paladin",
+            "healer"
+        ]
+    },
+    "elf": {
+        "name": "elf",
+        "act": [],
+        "aff": [
+            "infrared",
+            "sneak"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "charm"
+        ],
+        "vuln": [
+            "iron"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": " Elf ",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "awareness",
+            "forest blending"
+        ],
+        "stats": [
+            18,
+            25,
+            20,
+            23,
+            17
+        ],
+        "max_stats": [
+            18,
+            25,
+            20,
+            23,
+            17
+        ],
+        "size": 2,
+        "new_characters": true,
+        "align": "g",
+        "xpadd": 400,
+        "classes": [
+            "warrior",
+            "thief",
+            "paladin",
+            "ranger",
+            "channeler",
+            "elementalist",
+            "healer"
+        ]
+    },
+    "svirfnebli": {
+        "name": "svirfnebli",
+        "act": [],
+        "aff": [
+            "detect_invis",
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison",
+            "disease"
+        ],
+        "vuln": [
+            "bash"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Svirf",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "lore"
+        ],
+        "stats": [
+            22,
+            18,
+            22,
+            20,
+            23
+        ],
+        "max_stats": [
+            22,
+            18,
+            22,
+            20,
+            23
+        ],
+        "size": 1,
+        "new_characters": true,
+        "align": "n",
+        "xpadd": 250,
+        "classes": [
+            "warrior",
+            "thief",
+            "elementalist",
+            "healer"
+        ]
+    },
+    "dark-elf": {
+        "name": "dark-elf",
+        "act": [],
+        "aff": [
+            "infrared",
+            "sneak"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "charm"
+        ],
+        "vuln": [],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "D-Elf",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "globe of darkness",
+            "infravision"
+        ],
+        "stats": [
+            18,
+            24,
+            20,
+            24,
+            17
+        ],
+        "max_stats": [
+            18,
+            24,
+            20,
+            24,
+            17
+        ],
+        "size": 2,
+        "new_characters": true,
+        "align": "e",
+        "xpadd": 400,
+        "classes": [
+            "warrior",
+            "thief",
+            "zealot",
+            "anti-paladin",
+            "channeler",
+            "assassin",
+            "necromancer",
+            "elementalist",
+            "healer"
+        ]
+    },
+    "centaur": {
+        "name": "centaur",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [
+            "charm",
+            "bash"
+        ],
+        "vuln": [],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": " Cen ",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "rear kick",
+            "enhanced damage",
+            "kick",
+            "bash"
+        ],
+        "stats": [
+            24,
+            18,
+            20,
+            20,
+            22
+        ],
+        "max_stats": [
+            24,
+            18,
+            20,
+            20,
+            22
+        ],
+        "size": 3,
+        "new_characters": true,
+        "align": "g",
+        "xpadd": 500,
+        "classes": [
+            "warrior",
+            "paladin",
+            "ranger",
+            "elementalist"
+        ]
+    },
+    "troll": {
+        "name": "troll",
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "weapon",
+            "poison",
+            "disease"
+        ],
+        "vuln": [
+            "fire",
+            "acid"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Troll",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "regeneration",
+            "enhanced damage",
+            "bash",
+            "door bash"
+        ],
+        "stats": [
+            24,
+            16,
+            17,
+            17,
+            24
+        ],
+        "max_stats": [
+            24,
+            16,
+            17,
+            17,
+            24
+        ],
+        "size": 3,
+        "new_characters": true,
+        "align": "e",
+        "xpadd": 450,
+        "classes": [
+            "warrior",
+            "anti-paladin",
+            "ranger"
+        ]
+    },
+    "cloud": {
+        "name": "cloud",
+        "act": [],
+        "aff": [
+            "flying"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "weapon",
+            "bash"
+        ],
+        "vuln": [
+            "holy",
+            "mental"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Cloud",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "door bash",
+            "enhanced damage",
+            "bash"
+        ],
+        "stats": [
+            24,
+            16,
+            17,
+            18,
+            23
+        ],
+        "max_stats": [
+            24,
+            16,
+            17,
+            18,
+            23
+        ],
+        "size": 4,
+        "new_characters": true,
+        "align": "n",
+        "xpadd": 500,
+        "classes": [
+            "warrior",
+            "ranger",
+            "druid",
+            "healer"
+        ]
+    },
+    "gnome": {
+        "name": "gnome",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [
+            "charm",
+            "mental"
+        ],
+        "vuln": [
+            "bash"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Gnome",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "staves",
+            "wands"
+        ],
+        "stats": [
+            18,
+            23,
+            25,
+            20,
+            19
+        ],
+        "max_stats": [
+            18,
+            23,
+            25,
+            20,
+            19
+        ],
+        "size": 1,
+        "new_characters": true,
+        "align": "n",
+        "xpadd": 200,
+        "classes": [
+            "warrior",
+            "druid",
+            "channeler",
+            "elementalist",
+            "healer"
+        ]
+    },
+    "draconian": {
+        "name": "draconian",
+        "act": [],
+        "aff": [
+            "flying"
+        ],
+        "off": [],
+        "imm": [
+            "poison"
+        ],
+        "res": [
+            "slash",
+            "acid",
+            "disease"
+        ],
+        "vuln": [
+            "cold"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Draco",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "breath fire"
+        ],
+        "stats": [
+            22,
+            23,
+            21,
+            18,
+            20
+        ],
+        "max_stats": [
+            22,
+            23,
+            21,
+            18,
+            20
+        ],
+        "size": 2,
+        "new_characters": true,
+        "align": "e",
+        "xpadd": 300,
+        "classes": [
+            "warrior",
+            "thief",
+            "zealot",
+            "anti-paladin",
+            "healer"
+        ]
+    },
+    "ethereal": {
+        "name": "ethereal",
+        "act": [],
+        "aff": [
+            "infrared",
+            "flying",
+            "pass_door"
+        ],
+        "off": [],
+        "imm": [
+            "poison"
+        ],
+        "res": [
+            "weapon",
+            "bash",
+            "mental"
+        ],
+        "vuln": [
+            "lightning",
+            "drowning"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": " Eth ",
+        "points": 0,
+        "class_mult": {},
+        "skills": [],
+        "stats": [
+            17,
+            24,
+            24,
+            22,
+            17
+        ],
+        "max_stats": [
+            17,
+            24,
+            24,
+            22,
+            17
+        ],
+        "size": 1,
+        "new_characters": true,
+        "align": "gn",
+        "xpadd": 400,
+        "classes": [
+            "warrior",
+            "thief",
+            "channeler",
+            "elementalist",
+            "healer"
         ]
     },
     "changeling": {
@@ -60,6 +761,237 @@
             "fingers",
             "ear",
             "eye"
+        ],
+        "who_name": "Chnge",
+        "points": 0,
+        "class_mult": {},
+        "skills": [],
+        "stats": [
+            17,
+            23,
+            22,
+            24,
+            15
+        ],
+        "max_stats": [
+            17,
+            23,
+            22,
+            24,
+            15
+        ],
+        "size": 2,
+        "new_characters": false,
+        "align": "any",
+        "xpadd": 500,
+        "classes": [
+            "warrior",
+            "thief",
+            "paladin",
+            "anti-paladin",
+            "channeler",
+            "necromancer",
+            "elementalist"
+        ]
+    },
+    "arial": {
+        "name": "arial",
+        "act": [],
+        "aff": [
+            "flying"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "cold"
+        ],
+        "vuln": [
+            "lightning",
+            "drowning"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Arial",
+        "points": 0,
+        "class_mult": {},
+        "skills": [],
+        "stats": [
+            19,
+            23,
+            20,
+            25,
+            19
+        ],
+        "max_stats": [
+            19,
+            23,
+            20,
+            25,
+            19
+        ],
+        "size": 2,
+        "new_characters": true,
+        "align": "any",
+        "xpadd": 400,
+        "classes": [
+            "warrior",
+            "thief",
+            "zealot",
+            "anti-paladin",
+            "channeler",
+            "assassin",
+            "necromancer",
+            "elementalist",
+            "healer"
+        ]
+    },
+    "fire": {
+        "name": "fire",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [
+            "weapon",
+            "bash",
+            "fire"
+        ],
+        "vuln": [
+            "cold"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Fire",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "door bash",
+            "enhanced damage",
+            "bash"
+        ],
+        "stats": [
+            25,
+            15,
+            17,
+            17,
+            24
+        ],
+        "max_stats": [
+            25,
+            15,
+            17,
+            17,
+            24
+        ],
+        "size": 4,
+        "new_characters": true,
+        "align": "e",
+        "xpadd": 500,
+        "classes": [
+            "warrior",
+            "zealot",
+            "anti-paladin"
+        ]
+    },
+    "duergar": {
+        "name": "duergar",
+        "act": [],
+        "aff": [
+            "detect_hidden",
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison"
+        ],
+        "vuln": [
+            "holy",
+            "light"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Duerg",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "berserk",
+            "pick lock"
+        ],
+        "stats": [
+            23,
+            16,
+            18,
+            21,
+            23
+        ],
+        "max_stats": [
+            23,
+            16,
+            18,
+            21,
+            23
+        ],
+        "size": 2,
+        "new_characters": true,
+        "align": "e",
+        "xpadd": 250,
+        "classes": [
+            "warrior",
+            "thief",
+            "zealot",
+            "anti-paladin"
         ]
     },
     "storm": {
@@ -96,33 +1028,65 @@
             "fingers",
             "ear",
             "eye"
+        ],
+        "who_name": "Storm",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "door bash",
+            "enhanced damage",
+            "bash"
+        ],
+        "stats": [
+            24,
+            17,
+            17,
+            17,
+            23
+        ],
+        "max_stats": [
+            24,
+            17,
+            17,
+            17,
+            23
+        ],
+        "size": 4,
+        "new_characters": true,
+        "align": "g",
+        "xpadd": 500,
+        "classes": [
+            "warrior",
+            "zealot",
+            "paladin",
+            "healer"
         ]
     },
     "lich": {
         "name": "lich",
         "act": [],
         "aff": [
-            "dark_vision",
+            "detect_invis",
             "flying",
             "pass_door",
-            "detect_invis"
+            "dark_vision"
         ],
         "off": [],
         "imm": [
+            "summon",
             "charm",
-            "mental",
             "poison",
-            "energy",
-            "disease",
             "negative",
-            "sleep",
-            "summon"
+            "energy",
+            "mental",
+            "disease",
+            "sleep"
         ],
         "res": [],
         "vuln": [
-            "holy",
+            "fire",
             "acid",
-            "fire"
+            "holy"
         ],
         "form": [
             "edible",
@@ -164,21 +1128,33 @@
             25
         ],
         "size": 2,
-        "new_characters": false
+        "new_characters": false,
+        "align": "e",
+        "xpadd": 0,
+        "classes": [
+            "necromancer"
+        ]
     },
-    "fire": {
-        "name": "fire",
+    "angel": {
+        "name": "angel",
         "act": [],
-        "aff": [],
+        "aff": [
+            "flying",
+            "dark_vision"
+        ],
         "off": [],
-        "imm": [],
+        "imm": [
+            "charm",
+            "poison",
+            "holy",
+            "mental",
+            "disease"
+        ],
         "res": [
-            "weapon",
-            "bash",
-            "fire"
+            "magic"
         ],
         "vuln": [
-            "cold"
+            "negative"
         ],
         "form": [
             "edible",
@@ -198,6 +1174,635 @@
             "fingers",
             "ear",
             "eye"
+        ],
+        "who_name": "Angel",
+        "points": 0,
+        "class_mult": {},
+        "skills": [],
+        "stats": [
+            25,
+            25,
+            25,
+            25,
+            25
+        ],
+        "max_stats": [
+            25,
+            25,
+            25,
+            25,
+            25
+        ],
+        "size": 2,
+        "new_characters": false,
+        "align": "g",
+        "xpadd": 0,
+        "classes": [
+            "warrior",
+            "thief",
+            "zealot",
+            "paladin",
+            "anti-paladin",
+            "ranger",
+            "channeler",
+            "necromancer",
+            "elementalist",
+            "healer"
+        ]
+    },
+    "wood-elf": {
+        "name": "wood-elf",
+        "act": [],
+        "aff": [
+            "sneak"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "charm",
+            "wood"
+        ],
+        "vuln": [
+            "iron"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "W-Elf",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "dispel magic",
+            "forest blending"
+        ],
+        "stats": [
+            19,
+            24,
+            21,
+            25,
+            18
+        ],
+        "max_stats": [
+            19,
+            24,
+            21,
+            25,
+            18
+        ],
+        "size": 2,
+        "new_characters": true,
+        "align": "n",
+        "xpadd": 340,
+        "classes": [
+            "warrior",
+            "ranger",
+            "druid"
+        ]
+    },
+    "illithid": {
+        "name": "illithid",
+        "act": [],
+        "aff": [
+            "infrared",
+            "flying"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "mental"
+        ],
+        "vuln": [
+            "fire",
+            "light"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Illd",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "hand to hand",
+            "psionic blast"
+        ],
+        "stats": [
+            16,
+            25,
+            23,
+            20,
+            18
+        ],
+        "max_stats": [
+            16,
+            25,
+            23,
+            20,
+            18
+        ],
+        "size": 2,
+        "new_characters": true,
+        "align": "e",
+        "xpadd": 350,
+        "classes": [
+            "channeler",
+            "necromancer",
+            "elementalist"
+        ]
+    },
+    "vuuhu": {
+        "name": "vuuhu",
+        "act": [],
+        "aff": [
+            "detect_invis",
+            "flying"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "fire",
+            "negative"
+        ],
+        "vuln": [
+            "holy"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Vuuhu",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "agility"
+        ],
+        "stats": [
+            21,
+            20,
+            20,
+            25,
+            23
+        ],
+        "max_stats": [
+            21,
+            20,
+            20,
+            25,
+            23
+        ],
+        "size": 1,
+        "new_characters": false,
+        "align": "e",
+        "xpadd": 500,
+        "classes": [
+            "warrior",
+            "anti-paladin"
+        ]
+    },
+    "ruugrah": {
+        "name": "ruugrah",
+        "act": [],
+        "aff": [
+            "detect_invis"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "weapon",
+            "bash",
+            "acid",
+            "negative"
+        ],
+        "vuln": [
+            "holy"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Rugrh",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "enhanced damage III"
+        ],
+        "stats": [
+            25,
+            19,
+            18,
+            23,
+            25
+        ],
+        "max_stats": [
+            25,
+            19,
+            18,
+            23,
+            25
+        ],
+        "size": 4,
+        "new_characters": false,
+        "align": "e",
+        "xpadd": 500,
+        "classes": [
+            "warrior",
+            "anti-paladin"
+        ]
+    },
+    "malefisti": {
+        "name": "malefisti",
+        "act": [],
+        "aff": [
+            "detect_invis",
+            "flying"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "weapon",
+            "fire",
+            "acid",
+            "negative"
+        ],
+        "vuln": [
+            "holy"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ],
+        "who_name": "Malef",
+        "points": 0,
+        "class_mult": {},
+        "skills": [
+            "trance",
+            "meditation"
+        ],
+        "stats": [
+            19,
+            25,
+            25,
+            24,
+            21
+        ],
+        "max_stats": [
+            19,
+            25,
+            25,
+            24,
+            21
+        ],
+        "size": 1,
+        "new_characters": false,
+        "align": "e",
+        "xpadd": 500,
+        "classes": [
+            "channeler",
+            "necromancer",
+            "elementalist"
+        ]
+    },
+    "bat": {
+        "name": "bat",
+        "act": [],
+        "aff": [
+            "flying",
+            "dark_vision"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [
+            "light"
+        ],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "wings"
+        ]
+    },
+    "bear": {
+        "name": "bear",
+        "act": [],
+        "aff": [],
+        "off": [
+            "berserk",
+            "disarm",
+            "crush"
+        ],
+        "imm": [],
+        "res": [
+            "bash",
+            "cold"
+        ],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "claws",
+            "fangs"
+        ]
+    },
+    "cat": {
+        "name": "cat",
+        "act": [],
+        "aff": [
+            "dark_vision"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "claws",
+            "fangs"
+        ]
+    },
+    "centipede": {
+        "name": "centipede",
+        "act": [],
+        "aff": [
+            "dark_vision"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "pierce",
+            "cold"
+        ],
+        "vuln": [
+            "bash"
+        ],
+        "form": [
+            "edible",
+            "poison",
+            "animal",
+            "insect"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "eye"
+        ]
+    },
+    "dog": {
+        "name": "dog",
+        "act": [],
+        "aff": [],
+        "off": [
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "claws",
+            "fangs"
+        ]
+    },
+    "doll": {
+        "name": "doll",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [
+            "cold",
+            "poison",
+            "negative",
+            "holy",
+            "mental",
+            "disease",
+            "drowning"
+        ],
+        "res": [
+            "bash",
+            "light"
+        ],
+        "vuln": [
+            "slash",
+            "fire",
+            "lightning",
+            "acid",
+            "energy"
+        ],
+        "form": [
+            "other",
+            "construct",
+            "biped",
+            "cold_blood"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "hands",
+            "feet",
+            "eye"
+        ]
+    },
+    "dragon": {
+        "name": "dragon",
+        "act": [],
+        "aff": [
+            "infrared",
+            "flying"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "charm",
+            "bash",
+            "fire"
+        ],
+        "vuln": [
+            "pierce",
+            "cold"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "dragon"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye",
+            "wings",
+            "tail",
+            "claws",
+            "fangs",
+            "scales"
+        ]
+    },
+    "fido": {
+        "name": "fido",
+        "act": [],
+        "aff": [],
+        "off": [
+            "dodge",
+            "assist_race"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [
+            "magic"
+        ],
+        "form": [
+            "edible",
+            "poison",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "fangs"
         ]
     },
     "fish": {
@@ -227,6 +1832,451 @@
             "eye",
             "fins",
             "tail",
+            "scales"
+        ]
+    },
+    "fox": {
+        "name": "fox",
+        "act": [],
+        "aff": [
+            "dark_vision"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "fangs"
+        ]
+    },
+    "goblin": {
+        "name": "goblin",
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "disease"
+        ],
+        "vuln": [
+            "magic"
+        ],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "hobgoblin": {
+        "name": "hobgoblin",
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison",
+            "disease"
+        ],
+        "vuln": [],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye",
+            "tusks"
+        ]
+    },
+    "kobold": {
+        "name": "kobold",
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison"
+        ],
+        "vuln": [
+            "magic"
+        ],
+        "form": [
+            "edible",
+            "poison",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye",
+            "tail"
+        ]
+    },
+    "lizard": {
+        "name": "lizard",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison"
+        ],
+        "vuln": [
+            "cold"
+        ],
+        "form": [
+            "edible",
+            "animal",
+            "reptile",
+            "cold_blood"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "eye",
+            "tail",
+            "fangs"
+        ]
+    },
+    "modron": {
+        "name": "modron",
+        "act": [],
+        "aff": [
+            "infrared"
+        ],
+        "off": [
+            "assist_align",
+            "assist_race"
+        ],
+        "imm": [
+            "charm",
+            "negative",
+            "holy",
+            "mental",
+            "disease"
+        ],
+        "res": [
+            "fire",
+            "cold",
+            "acid"
+        ],
+        "vuln": [],
+        "form": [
+            "sentient"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "hands",
+            "feet",
+            "ear",
+            "eye"
+        ]
+    },
+    "pig": {
+        "name": "pig",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye"
+        ]
+    },
+    "rabbit": {
+        "name": "rabbit",
+        "act": [],
+        "aff": [],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye"
+        ]
+    },
+    "school monster": {
+        "name": "school monster",
+        "act": [
+            "noalign"
+        ],
+        "aff": [],
+        "off": [],
+        "imm": [
+            "summon",
+            "charm"
+        ],
+        "res": [],
+        "vuln": [
+            "magic"
+        ],
+        "form": [
+            "edible",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "claws"
+        ]
+    },
+    "snake": {
+        "name": "snake",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [
+            "poison"
+        ],
+        "vuln": [
+            "cold"
+        ],
+        "form": [
+            "edible",
+            "animal",
+            "reptile",
+            "snake",
+            "cold_blood"
+        ],
+        "parts": [
+            "head",
+            "heart",
+            "brains",
+            "guts",
+            "eye",
+            "long_tongue",
+            "tail",
+            "fangs",
+            "scales"
+        ]
+    },
+    "song bird": {
+        "name": "song bird",
+        "act": [],
+        "aff": [
+            "flying"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "bird"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "eye",
+            "wings"
+        ]
+    },
+    "water fowl": {
+        "name": "water fowl",
+        "act": [],
+        "aff": [
+            "flying",
+            "waterbreathing"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "drowning"
+        ],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "bird"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "eye",
+            "wings"
+        ]
+    },
+    "wolf": {
+        "name": "wolf",
+        "act": [],
+        "aff": [
+            "dark_vision"
+        ],
+        "off": [
+            "dodge",
+            "fast"
+        ],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [
+            "edible",
+            "animal",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "ear",
+            "eye",
+            "tail",
+            "fangs"
+        ]
+    },
+    "wyvern": {
+        "name": "wyvern",
+        "act": [],
+        "aff": [
+            "detect_invis",
+            "detect_hidden",
+            "flying"
+        ],
+        "off": [
+            "bash",
+            "dodge",
+            "fast"
+        ],
+        "imm": [
+            "poison"
+        ],
+        "res": [],
+        "vuln": [
+            "light"
+        ],
+        "form": [
+            "edible",
+            "poison",
+            "animal",
+            "dragon"
+        ],
+        "parts": [
+            "head",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "feet",
+            "ear",
+            "eye",
+            "tail",
+            "fangs",
             "scales"
         ]
     },
@@ -265,5 +2315,49 @@
             "fangs",
             "scales"
         ]
+    },
+    "titan": {
+        "name": "titan",
+        "act": [],
+        "aff": [
+            "regeneration"
+        ],
+        "off": [],
+        "imm": [],
+        "res": [
+            "weapon",
+            "bash"
+        ],
+        "vuln": [],
+        "form": [
+            "edible",
+            "sentient",
+            "biped",
+            "mammal"
+        ],
+        "parts": [
+            "head",
+            "arms",
+            "legs",
+            "heart",
+            "brains",
+            "guts",
+            "hands",
+            "feet",
+            "fingers",
+            "ear",
+            "eye"
+        ]
+    },
+    "unique": {
+        "name": "unique",
+        "act": [],
+        "aff": [],
+        "off": [],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": [],
+        "parts": []
     }
 }

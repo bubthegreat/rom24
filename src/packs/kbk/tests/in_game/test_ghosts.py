@@ -90,7 +90,7 @@ def test_years_make_a_ghost(players, said):
 
 @pytest.mark.parametrize(
     "race, hours, age, con, dies",
-    [("human", 70, 28, 18, 88), ("elf", 100, 150, 18, 680), ("dwarf", 10, 48, 18, 450), ("lich", 70, 28, 25, 1625), ("giant", 70, 28, 18, 114)],
+    [("human", 70, 28, 18, 88), ("elf", 100, 150, 18, 680), ("dwarf", 10, 48, 18, 450), ("lich", 70, 28, 25, 1625), ("centaur", 70, 28, 18, 114)],
 )
 def test_kbks_years(players, race, hours, age, con, dies):
     """update.c get_age_new, get_death_age_new."""
@@ -126,7 +126,7 @@ PASSES = "Your hand passes through the ghost.\n"
 def test_the_living_and_the_ghosts_are_apart(players, said, command, ghost_first):
     ch, other = players("Ghosta", ghost=ghost_first), players("Ghostb", ghost=not ghost_first)
     ch.clan = other.clan = next(clan for clan in __import__("rom24").tables.clan_table.values() if clan.name and not clan.independent)
-    ch.guild = other.guild = const.guild_table["cleric" if "cure" in command else "mage" if "cast" in command else "thief"]
+    ch.guild = other.guild = const.guild_table["zealot" if "cure" in command else "channeler" if "cast" in command else "thief"]
     ch.learned = dict.fromkeys(const.skill_table, 100)
     sword, ch.silver = spawn_item(SWORD, ch), 5
     theirs = spawn_item(SWORD, other)

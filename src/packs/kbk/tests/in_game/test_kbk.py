@@ -6,7 +6,6 @@ import pytest
 from helpers import _room, corpse_in_room, make_pc, pin_range, run, spawn_item, spawn_mob
 
 from rom24 import (
-    comm,
     const,
     fight,
     flags,
@@ -17,10 +16,8 @@ from rom24 import (
     loading,
     merc,
     prog_triggers,
-    settings,
 )
 from rom24.flags import AffectFlag, ExtraFlag, ImmFlag
-from rom24.miniboa.telnet import TelnetClient
 
 INFINITY = 28025
 CITYGUARD = 3060
@@ -100,34 +97,8 @@ def test_a_reload_in_the_game(lich, target):
 # --- the class and the race -------------------------------------------------------
 
 
-class _Sock:
-    sent = b""
-
-    def fileno(self):
-        return 1
-
-    def send(self, data):
-        self.sent += data
-        return len(data)
-
-    def close(self):
-        pass
-
-
-def test_a_new_necromancer(booted_world, monkeypatch):
-    monkeypatch.setattr(merc, "descriptor_list", [])
-    open(os.path.join(settings.PLAYER_DIR, "someone"), "w").close()  # not the first player ever
-    d = TelnetClient(_Sock(), ("127.0.0.1", 4000))
-    comm.init_descriptor(d)
-
-    def type_in(line):
-        d.sock.sent = b""
-        d.command_list.append(line)
-        d.cmd_ready = True
-        comm.process_input()
-        d.socket_send()
-        return d.sock.sent.decode("cp1252")
-
+def test_a_new_necromancer(new_player):
+    d, type_in = new_player()
     for line in ("Kbknew", "y", "secret1"):
         type_in(line)
     races = type_in("secret1")
@@ -135,10 +106,13 @@ def test_a_new_necromancer(booted_world, monkeypatch):
     assert "That is not a valid race." in type_in("lich")
     type_in("human")
     assert "necromancer" in type_in("m")
-    for line in ("necromancer", "e", "n", "dagger", "", ""):
+    told = type_in("necromancer")  # KBK's necromancer is evil (const.c 649): not asked
+    assert "You must be of evil alignment." in told and "Which alignment" not in told
+    for line in ("n", "dagger", "", ""):
         type_in(line)
     ch = d.character
     assert ch.guild.name == "necromancer" and ch.level == 1 and ch.in_room.vnum == merc.ROOM_VNUM_SCHOOL
+    assert ch.alignment == -1000
     assert {"chill touch", "animate dead", "vampiric touch"} <= set(ch.learned)
     assert ch.title.strip() == "the Apprentice of Black Magic"
     for spell, level in (("chill touch", 3), ("plague", 25), ("vampiric touch", 35), ("animate dead", 45), ("fireball", 53)):

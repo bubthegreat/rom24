@@ -219,7 +219,9 @@ def _missing(area: str, found: AreaRows) -> list[str]:
             wants.setdefault("no table has race %r (mobs %%s)" % mob.race, []).append(mob.vnum)
     for row in found.objects:
         for value in (row.value[place] for place in _SPELL_VALUES.get(row.item_type, ())):
-            if isinstance(value, str) and value and value not in const.skill_table:
+            if isinstance(value, str) and value and (
+                value not in const.skill_table or const.skill_table[value].spell_fun is const.SPELL_FUN_NULL
+            ):
                 wants.setdefault("no loaded code has spell %r (objects %%s)" % value, []).append(row.vnum)
     return ["area %s: %s" % (area, text % ", ".join(str(vnum) for vnum in vnums)) for text, vnums in wants.items()]
 
