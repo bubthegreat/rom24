@@ -843,7 +843,7 @@ def check_playing(d: TelnetClient, name: str) -> bool:
             and not dold.is_connected(nanny.con_get_old_password)
             and not dold.is_connected(nanny.con_get_timecode)
             # Stock str_cmp: case does not matter (comm.c 2290-2300).
-            and name.lower() == (dold.original.name if dold.original else dold.character.name).lower()
+            and name.lower() == (dold.original.true_name if dold.original else dold.character.true_name).lower()
         ):
             d.send("That character is already playing.\n")
             d.send("Do you wish to connect anyway (Y/N)?")
@@ -865,7 +865,7 @@ def check_reconnect(d: TelnetClient, name: str, fConn: bool) -> bool:
             and (not fConn or not ch.desc)
             # d.character is what con_get_name made: a CharDummy, or the
             # new Pc of a name with no pfile.
-            and cast("Pc | CharDummy", d.character).name.lower() == ch.name.lower()  # stock str_cmp (comm.c 2251-2255)
+            and cast("Pc | CharDummy", d.character).name.lower() == ch.true_name.lower()  # stock str_cmp (comm.c 2251-2255)
         ):
             if not fConn:
                 cast("Pc | CharDummy", d.character).pwd = ch.pwd

@@ -57,6 +57,11 @@ class CharDummy:
         self.failed_attempts = 0
         self._view = _UNREAD
 
+    @property
+    def true_name(self) -> str:
+        """The name it logs in with (Living.true_name)."""
+        return self.name
+
     def send(self, pstr: str) -> None:
         pass
 
@@ -749,7 +754,7 @@ def con_break_connect(self: TelnetClient) -> None:
             if d_old == self or not d_old.character:
                 continue
             chname = (
-                d_old.original.name if d_old.original else d_old.character.name
+                d_old.original.true_name if d_old.original else d_old.character.true_name
             )
             if ch.name.lower() != chname.lower():  # stock str_cmp
                 continue

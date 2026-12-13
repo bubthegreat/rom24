@@ -355,3 +355,30 @@ def test_an_affect_of_a_spell_that_is_gone_wears_off(saved, monkeypatch, discord
     assert ch.affected == [] and ch.mod_stat[merc.STAT_STR] == strong - 2
     assert discord.drain() == []
     ch.extract(True)
+
+
+def test_one_seen_by_another_name_saves_under_its_own(booted_world):
+    """Living.true_name: a pack may show a character by another name (a
+    disguise); its file and its connection keep its own. Stock: the same."""
+    from rom24 import comm, nanny
+
+    ch = handler_pc.Pc("Truename")
+    assert ch.true_name == "Truename"
+    ch.true_name = ch.name
+    ch.name = "cloaked figure"
+    assert ch.true_name == "Truename"
+    ch.save()
+    assert os.path.isfile(os.path.join(handler_pc.pfile_dir("Truename"), "player.json"))
+    assert not os.path.exists(handler_pc.pfile_dir("cloaked figure"))
+    assert handler_pc.Pc.load_stub("Truename").name == "Truename"
+    instance.players[ch.instance_id] = ch
+    try:
+        dummy = nanny.CharDummy()
+        dummy.name = "truename"
+        d = type("D", (), {"character": dummy, "send": lambda self, text: None})()
+        assert comm.check_reconnect(d, "truename", False)
+    finally:
+        instance.players.pop(ch.instance_id, None)
+    back = handler_pc.Pc.load("Truename")
+    assert back.name == back.true_name == "Truename"
+    handler_pc.retire_pfile("Truename")

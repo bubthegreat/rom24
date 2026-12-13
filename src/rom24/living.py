@@ -357,6 +357,20 @@ class Living(
     position: int
     alignment: int
     slots: equipment.Equipped
+    # One's own name, the name of one's file; "": ``name``. ``name`` is the
+    # name others see and call one by. A pack may give a character another
+    # for a while (a disguise) and keep its own here. Stock never does.
+    _true_name: str = ""
+
+    @property
+    def true_name(self) -> str:
+        """One's own name, whatever others see (``name``): the name of one's
+        file and of one's connection."""
+        return self._true_name or self.name
+
+    @true_name.setter
+    def true_name(self, value: str) -> None:
+        self._true_name = value
 
     if TYPE_CHECKING:
         # Pc and Npc each define these.
@@ -1318,6 +1332,7 @@ class Living(
         item.environment = self.instance_id
         for i in range(4):
             self.armor[i] -= item.apply_ac(i)
+        hooks.put_on(self, item, to_location)
         self.apply_affect(item)
         if item.item_type == merc.ITEM_LIGHT and item.value[2] != 0 and self.in_room:
             self.in_room.available_light += 1
@@ -1597,7 +1612,9 @@ class Living(
             return None
         for i in range(4):
             self.armor[i] += item.apply_ac(i)
-        self.equipped[item.equipped_to] = None
+        slot = item.equipped_to
+        self.equipped[slot] = None
+        hooks.taken_off(self, item, slot)
         self.remove_affect(item)
         if (
             item.item_type == merc.ITEM_LIGHT

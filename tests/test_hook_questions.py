@@ -378,3 +378,20 @@ def test_a_new_name_may_be_refused(pack, booted_world, monkeypatch):
     comm.close_socket(d)
 
 
+
+
+def test_command(pack, two):
+    """hooks.command_refusal: asked by interpret for each line, with the
+    command's name and position ("" and POS_DEAD for no command)."""
+    ch, _other = two
+    assert run(ch, "score") != "" and hooks.command_refusal(ch, "score", merc.POS_DEAD) == ""
+    told = pack(
+        "@api.hook(api.hooks.command_refusal)\n"
+        "def no(ch, command, position):\n"
+        "    told.append((command, position))\n"
+        "    return 'You cannot.' if command in ('kill', '') else None\n"
+    )
+    assert run(ch, "kill nobody") == "You cannot.\n"
+    assert run(ch, "smile") == "You cannot.\n"
+    assert run(ch, "score") != "You cannot.\n"
+    assert told == [("kill", merc.POS_FIGHTING), ("", merc.POS_DEAD), ("score", merc.POS_DEAD)]

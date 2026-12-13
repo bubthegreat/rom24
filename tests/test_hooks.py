@@ -385,3 +385,22 @@ def test_a_pack_says_a_skill_learning_affects_and_private_rooms(pack):
     finally:
         room.room_flags = was
         ch.extract(True)
+
+
+def test_a_pack_hears_what_one_puts_on_and_takes_off(pack):
+    """hooks.put_on and hooks.taken_off: at Living.raw_equip and
+    raw_unequip, after the armor, before the affects."""
+    from helpers import spawn_item
+
+    ch = make_pc(name="Hookwear", level=10)
+    told = pack(
+        "a/one.py",
+        _event("put_on", "ch, obj, slot", "told.append(('on', obj, slot, obj.equipped_to, ch.hitroll))")
+        + _event("taken_off", "ch, obj, slot", "told.append(('off', obj, slot, obj.equipped_to, ch.hitroll))", "off"),
+    )
+    sword = spawn_item(SWORD, ch)
+    before = ch.hitroll
+    ch.raw_equip(sword, "main_hand")
+    ch.raw_unequip(sword)
+    assert told == [("on", sword, "main_hand", "main_hand", before), ("off", sword, "main_hand", None, ch.hitroll)]
+    ch.extract(True)

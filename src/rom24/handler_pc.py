@@ -1188,6 +1188,10 @@ class Pc(living.Living):
             self.desc.snoop_by.send("% ")
             self.desc.snoop_by.send(terminal.as_typed(logline))
             self.desc.snoop_by.send("\n")
+        reason = hooks.command_refusal(self, cmd.name if cmd else "", cmd.position if cmd else merc.POS_DEAD)
+        if reason:
+            self.send(reason + "\n")
+            return
         if not cmd:
             # * Look for command in socials table.
             if not Pc.check_social(self, command, argument):
@@ -1248,7 +1252,7 @@ class Pc(living.Living):
             if item.instance_id in seen:
                 continue
             seen.add(item.instance_id)
-            path, row = item.file(self.name, lambda obj: handler_item.pfile_keeps(self, obj))
+            path, row = item.file(self.true_name, lambda obj: handler_item.pfile_keeps(self, obj))
             files.append((path, row))
             stack += [instance.items[i] for i in row.contents]
         return files
@@ -1285,6 +1289,8 @@ class Pc(living.Living):
         fields: dict[str, object] = {name: getattr(self, name) for name in _SAME_NAME if name != "played"}
         # An object the pfile does not hold (pfile_keeps) leaves the list, and
         # its slot empty.
+        # The file keeps one's own name, whatever others see now (true_name).
+        fields["name"] = self.true_name
         fields["inventory"] = [i for i in self.inventory if i in kept]
         # Gold and Silv are 0 unless positive (205-212).
         fields["gold"] = max(self.gold, 0)
@@ -1332,7 +1338,7 @@ class Pc(living.Living):
             player_files.LoginFile,
             path,
             format=player_files.FORMAT,
-            name=self.name,
+            name=self.true_name,
             pwd=self.pwd,
             auth=self.auth.key if self.auth else None,
             is_immortal=self.is_immortal(),
@@ -1358,7 +1364,7 @@ class Pc(living.Living):
         force it (do_password, do_steal, the authenticator, the first
         player's promotion) could lose its change. `force` no longer
         matters here; it stays for the callers."""
-        pathname = pfile_dir(self.name)
+        pathname = pfile_dir(self.true_name)
         player_path = os.path.join(pathname, "player.json")
         login_path = os.path.join(pathname, "login.json")
         # Every row is made and checked before the first file is written, so
@@ -1378,7 +1384,7 @@ class Pc(living.Living):
         # leave an object listed twice (the first holder loads it), but never
         # in no list. Only then are those containers written as they are, and
         # the files of objects no longer carried removed.
-        kept = {file.id for _path, file in objects} | handler_item.files_of(self.name, self.waiting).keys()
+        kept = {file.id for _path, file in objects} | handler_item.files_of(self.true_name, self.waiting).keys()
         lost_some: list[tuple[str, player_files.ObjectFile]] = []
         for path, file in objects:
             moved = [number for number in _old_contents(path) if number in kept and number not in file.contents]

@@ -175,6 +175,20 @@ def carried(ch: Living, obj: Items) -> None:
 
 
 @_point(None)
+def put_on(ch: Living, obj: Items, slot: str) -> None:
+    """``ch`` now wears ``obj`` at ``slot`` (Living.raw_equip), and its armor
+    counts. Its affects and its wear prog come right after. Not asked when
+    a player's file loads."""
+
+
+@_point(None)
+def taken_off(ch: Living, obj: Items, slot: str) -> None:
+    """``ch`` no longer wears ``obj``, which was at ``slot``
+    (Living.raw_unequip): its armor no longer counts. Its affects go and
+    its remove prog runs right after."""
+
+
+@_point(None)
 def brought(ch: Living, obj: Items) -> None:
     """An object lies in the room by a deed of ``ch``: its spell made it, or it
     was torn from the hands of another. Not: one that ``ch`` dropped."""
@@ -954,6 +968,17 @@ def refused(ch: Living, deed: Deed, target: Living | Items | Room | None) -> boo
     if reason:
         ch.send(reason + "\n")
     return bool(reason)
+
+
+@_point(str, "first")
+def command_refusal(ch: Living, command: str, position: int) -> str:
+    """Why ``ch`` may not run the command it typed now; "": it may. Asked by
+    interpret after the log and the snoop, before the socials and the
+    position check. ``command`` is the command's full name, "" when the
+    word is no command; ``position`` is the least position it needs
+    (merc.POS_*), POS_DEAD when it is no command. Stock refuses nothing
+    there."""
+    return ""
 
 
 @_point(str, "all")
