@@ -237,7 +237,7 @@ class Bot:
             ("customize", r"Customize \(Y/N\)\? ?$"),
             ("weapon", r"Your choice\? ?$"),
             ("cabal", r"Which cabal do you wish to join\? ?$"),
-            ("hometown", r"Which hometown will you begin in\? ?$"),
+            ("hometown", r"(Which hometown will you begin in|Choose your hometown)\? ?$"),
             ("prompt", PROMPT_RE.pattern + r"$"),
         ]
         pattern = "|".join("(?P<%s>%s)" % (key, regex) for key, regex in questions)
@@ -279,8 +279,7 @@ class Bot:
                 answer = rng.choice([*offered, "none", "none"])
             else:  # hometown
                 towns = re.search(r"Your hometown can be: ([^\n]*)\.", seen)
-                answer = rng.choice(re.split(r",\s*|\s+or\s+|\s+", towns.group(1).strip())) if towns else "midgaard"
-                answer = answer or "midgaard"
+                answer = rng.choice(re.split(r",\s*|\s+or\s+", towns.group(1).strip())) if towns else "midgaard"
             p.send(answer)
         raise p.fail("creation did not end in 40 answers")
 
