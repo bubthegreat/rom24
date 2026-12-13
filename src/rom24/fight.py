@@ -96,6 +96,9 @@ def violence_update() -> None:
                     prog_triggers.fire_fight(cast("Npc", ch), victim)  # Npc: is_npc() above (see Living.is_npc)
                     if ch.in_room is None:
                         continue  # its prog took it out of the game
+                    victim = ch.fighting
+                    if not victim:
+                        continue  # its prog ended the fight
                 #
                 # * Fun for the whole family!
                 # */
@@ -1382,7 +1385,7 @@ def death_cry(ch: Living) -> None:
     return
 
 
-def raw_kill(victim: Living, cry: bool = True, killer: Living | None = None) -> None:
+def raw_kill(victim: Living, *, cry: bool = True, killer: Living | None = None) -> None:
     """The victim dies: its corpse, and its body is taken away. ``cry``: the
     room hears its death cry (always, in stock). ``killer``: who killed it
     (None: it died by itself), for the corpse."""

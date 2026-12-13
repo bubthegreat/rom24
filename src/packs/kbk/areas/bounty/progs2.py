@@ -27,7 +27,7 @@ def _blow(mob: Npc, ch: Living, dt: str, multiplier: int) -> None:
     fight.one_hit_new(mob, ch, dt, fight.HIT_NOSPECIALS, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, multiplier, None)
 
 
-@api.on_fight(WARRIOR)
+@api.on_fight(mob=WARRIOR)
 def fight_prog_warrior_mercenary(ctx: Ctx) -> None:
     """KBK mprog.c 873-915: the drum of maces, or a bone-shattering blow."""
     mob, ch = cast("Npc", ctx.mob), cast("Living", ctx.victim)
@@ -58,7 +58,7 @@ def fight_prog_warrior_mercenary(ctx: Ctx) -> None:
                 )
 
 
-@api.on_fight(THIEF)
+@api.on_fight(mob=THIEF)
 def fight_prog_thief_mercenary(ctx: Ctx) -> None:
     """KBK mprog.c 917-931: a circle, or a trip."""
     mob, ch = cast("Npc", ctx.mob), cast("Living", ctx.victim)
@@ -71,7 +71,7 @@ def fight_prog_thief_mercenary(ctx: Ctx) -> None:
         api.pack_module("kbk/lib/progs_helpers.py").command(mob, "trip", "")
 
 
-@api.on_fight(ASSASSIN)
+@api.on_fight(mob=ASSASSIN)
 def fight_prog_assassin_mercenary(ctx: Ctx) -> None:
     """KBK mprog.c 933-966: a stunning throw."""
     mob = cast("Npc", ctx.mob)

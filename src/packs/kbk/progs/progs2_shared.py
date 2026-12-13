@@ -233,11 +233,11 @@ def greet_prog_battlefield_paladin(ctx: Ctx) -> None:
 for _vnum in OUTER_GUARDIANS:
     api.on_greet(_vnum)(greet_prog_outer_guardian)
     api.on_attack(_vnum)(attack_prog_outer_guardian)
-    api.on_death(_vnum)(death_prog_outer_guardian)
+    api.on_death(mob=_vnum)(death_prog_outer_guardian)
     api.on_move(_vnum)(move_prog_outer_guardian)
 for _vnum in INNER_GUARDIANS:
     api.on_greet(_vnum)(greet_prog_inner_guardian)
-    api.on_death(_vnum)(death_prog_inner_guardian)
+    api.on_death(mob=_vnum)(death_prog_inner_guardian)
 for _vnum in CABAL_ITEMS:
     api.on_give(obj=_vnum)(give_prog_cabal_item)
 for _vnum in CURE_CRITICAL:

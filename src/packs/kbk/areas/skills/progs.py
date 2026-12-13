@@ -106,7 +106,7 @@ def remove_prog_quest_reward_warrior_gauntlets(ctx: Ctx) -> None:
         ch.affect_remove(af)
 
 
-@api.on_pulse(PLATE)
+@api.on_pulse(obj=PLATE)
 def pulse_prog_quest_reward_warrior_plate(ctx: Ctx) -> None:
     """KBK iprog.c 3649-3671: at a tick, it may fill its wearer with zeal."""
     ch, obj = ctx.actor, cast("Items", ctx.obj)
@@ -121,7 +121,7 @@ def pulse_prog_quest_reward_warrior_plate(ctx: Ctx) -> None:
         )
 
 
-@api.on_pulse(GAUNTLETS)
+@api.on_pulse(obj=GAUNTLETS)
 def pulse_prog_quest_reward_warrior_gauntlets(ctx: Ctx) -> None:
     """KBK iprog.c 3673-3693: at a tick, the weapon may meld to the hand."""
     ch, obj = ctx.actor, cast("Items", ctx.obj)
@@ -743,7 +743,7 @@ def invoke_prog_black_diamond(ch: Living, obj: Items, argument: str) -> None:
 # --- the animated armor and weapon -------------------------------------------------------------------
 
 
-@api.on_fight(2917)
+@api.on_fight(mob=2917)
 def fight_prog_animate_armor(ctx: Ctx) -> None:
     """KBK mprog.c 526-571: it rescues its master."""
     ch = cast("Npc", ctx.mob)
@@ -793,7 +793,7 @@ def _three(ch: Npc, victim: Living, to_vict: str, to_notvict: str, to_char: str 
 WEAPON_KINDS = ("sword", "axe", "spear", "mace", "polearm", "flail", "whip", "staff")
 
 
-@api.on_fight(2918)
+@api.on_fight(mob=2918)
 def fight_prog_animate_weapon(ctx: Ctx) -> None:
     """KBK mprog.c 573-871: it strikes as the weapon it was."""
     ch, victim = cast("Npc", ctx.mob), cast("Living", ctx.victim)

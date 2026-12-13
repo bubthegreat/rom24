@@ -94,7 +94,10 @@ The defenses that KBK's skills give are KBK's: `fight.check_parry`,
 `check_ironhands`, `check_unarmed_defense`, `check_shield_magnetism`,
 `check_questdodge` (the skill "agility"), `check_restrike` and
 `check_ward_diminution`; `check_absorb` waits for its spell. A kill outright is
-`fight.raw_kill(ch, victim)`. KBK's own arithmetic was
+the pack's `raw_kill(ch, victim)` (lib/fight.py), in KBK's order: who kills,
+then who dies. It calls the engine's `rom24.fight.raw_kill(victim, *,
+cry=True, killer=None)`, which takes only the victim by position; `cry` and
+`killer` must be named. KBK's own arithmetic was
 checked against KBK's C compiled with gcc: 1,185,859 sums, no difference.
 
 ## How to bring the next thing over

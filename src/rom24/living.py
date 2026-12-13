@@ -853,9 +853,8 @@ class Living(
     # * True if char can see obj.
     def can_see_item(self, item: Items | int | None) -> bool:
         """Whether this one can see ``item`` (an object or its id): the hook
-        sees_object, whose stock answer is stock_can_see_item."""
-        if not self.is_npc() and self.act & PlrFlag.HOLYLIGHT:
-            return True
+        sees_object, whose stock answer is stock_can_see_item. A holylight
+        viewer is the answer's to judge too (stock's sees everything)."""
         if type(item) == int:
             item = instance.items.get(item, None)
             # Stock can_see_obj takes the object itself (handler.c 2495), so

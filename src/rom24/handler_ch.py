@@ -67,7 +67,7 @@ def stock_move_char(ch: Living, door: int, follow: bool) -> None:
     if turned != door:
         door = turned
         pexit = in_room.exit[door]  # ty: ignore[missing-union-attribute] as above
-        if not pexit or not pexit.to_room:
+        if not pexit or not pexit.to_room or not ch.can_see_room(pexit.to_room):
             ch.send("Alas, you cannot go that way.\n")
             return
         to_room = instance.rooms[pexit.to_room]

@@ -86,10 +86,10 @@ def on_give(mob: int | None = None, override: bool = False, obj: int | None = No
     return _on(*_vnum_of("give", mob, obj), override)
 
 
-def on_death(mob: int | None = None, override: bool = False, obj: int | None = None) -> Callable[[_ProgF], _ProgF]:
-    """Fire when the mob, or one who carries the object, is about to die. A
-    prog that returns True saves the victim (it may also have taken the mob
-    out of the game)."""
+def on_death(*, mob: int | None = None, obj: int | None = None, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire when the mob (``mob=``), or one who carries the object
+    (``obj=``), is about to die. A prog that returns True saves the victim
+    (it may also have taken the mob out of the game)."""
     return _on(*_vnum_of("death", mob, obj), override)
 
 
@@ -108,9 +108,10 @@ def on_get(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
     return _on("object get", obj, override)
 
 
-def on_fight(mob: int | None = None, override: bool = False, obj: int | None = None) -> Callable[[_ProgF], _ProgF]:
-    """Fire in each round of a fight of the one who carries the object, or of
-    the mob when it is not waiting (ctx.victim is its foe)."""
+def on_fight(*, mob: int | None = None, obj: int | None = None, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire in each round of a fight of the one who carries the object
+    (``obj=``), or of the mob (``mob=``) when it is not waiting (ctx.victim
+    is its foe)."""
     return _on(*_vnum_of("fight", mob, obj), override)
 
 
@@ -120,8 +121,8 @@ def on_invoke(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
     return _on("object invoke", obj, override)
 
 
-def on_pulse(obj: int | None = None, override: bool = False, mob: int | None = None) -> Callable[[_ProgF], _ProgF]:
-    """Fire each second for the object while a player is in its area.
+def on_pulse(*, mob: int | None = None, obj: int | None = None, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire each second for the object (``obj=``) while a player is in its area.
     ctx.actor is who carries it (None: nobody); ctx.arg is "tick" in the
     second of a tick, else "". For a mob (``mob=``): at each mob update,
     when it stands and a player is in its area (or it always updates)."""

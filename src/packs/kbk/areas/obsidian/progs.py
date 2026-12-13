@@ -158,7 +158,7 @@ def fight_prog_sword_infinity(ctx: Ctx) -> None:
             _kbk().spell("dispel magic", 53, ch, victim)
 
 
-@api.on_pulse(INFINITY)
+@api.on_pulse(obj=INFINITY)
 def pulse_prog_sword_infinity(ctx: Ctx) -> None:
     """KBK iprog.c 1499-1506: its wielder's lag passes sooner."""
     ch, sword = ctx.actor, cast("Items", ctx.obj)
@@ -465,7 +465,7 @@ def speech_prog_elthian(ctx: Ctx) -> None:
         act("The Devil Be'lal says 'You're the best they've got to send against me?'", ch, None, None, merc.TO_CHAR)
 
 
-@api.on_death(28011)
+@api.on_death(mob=28011)
 def death_prog_obsidian_prince(ctx: Ctx) -> bool:
     """KBK mprog.c 490-524: he escapes, and leaves his arms to a player there."""
     mob = cast("Npc", ctx.mob)

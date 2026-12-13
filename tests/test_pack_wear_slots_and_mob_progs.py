@@ -174,7 +174,7 @@ def test_the_new_triggers_key_their_progs(monkeypatch):
     prog_triggers.on_give(obj=SWORD)(prog)
     prog_triggers.on_give(CITYGUARD)(prog)
     prog_triggers.on_pulse(mob=CITYGUARD)(prog)
-    prog_triggers.on_pulse(SWORD)(prog)
+    prog_triggers.on_pulse(obj=SWORD)(prog)
     prog_triggers.on_attack(CITYGUARD)(prog)
     prog_triggers.on_move(CITYGUARD)(prog)
     assert set(prog_triggers.PROGS.table) == {

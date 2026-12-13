@@ -129,7 +129,7 @@ def kill(ch: Living, victim: Living, cry: bool = True) -> None:
         return
     hooks.character_died(victim, ch)
     if victim.in_room is not None:
-        fight.raw_kill(victim, cry)
+        fight.raw_kill(victim, cry=cry)
 
 
 def spell(name: str, level: int, ch: Living, victim: Living | None, target: int = merc.TARGET_CHAR) -> None:

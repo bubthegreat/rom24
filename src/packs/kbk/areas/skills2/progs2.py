@@ -104,7 +104,7 @@ def invoke_prog_quest_reward_channeler_ankh(ctx: Ctx) -> None:
     act("$n fades slightly out of existence.", ch, None, None, merc.TO_ROOM)
 
 
-@api.on_pulse(THIEF_ROBE)
+@api.on_pulse(obj=THIEF_ROBE)
 def pulse_prog_quest_reward_thief_robe(ctx: Ctx) -> None:
     """KBK iprog.c 3695-3733: at each tick, the shroud eats faerie dust,
     and feeds its hidden wearer on the shadows."""
@@ -283,4 +283,4 @@ def fight_prog_sequestered(ctx: Ctx) -> None:
 
 for _vnum in (REVENANT, APPARITION, DEVIL):
     api.on_pulse(mob=_vnum)(pulse_prog_sequestered)
-    api.on_fight(_vnum)(fight_prog_sequestered)
+    api.on_fight(mob=_vnum)(fight_prog_sequestered)
