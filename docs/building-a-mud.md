@@ -57,8 +57,12 @@ In `src/data/players` that never happens, because it is not empty.
 The log shows a load report at each boot: what each pack loaded, what one
 pack put in the place of another's, what is named and missing, and what failed
 to load. A file with a mistake is left out; the rest loads. In the game, the
-implementor's `reload` shows the report, and `reload mygame` loads the pack's
-new code without a reboot.
+implementor's `reload` shows the report. Changes load without a reboot:
+
+- `reload mygame` loads the pack's code (the folders of `code_dirs`), its
+  tables, and its helps and socials.
+- `reload mygame/glade` loads one area: its rooms, mobs, objects, resets,
+  shops and `progs.py`. `reload mygame` does not.
 
 ## 3. Grow it
 

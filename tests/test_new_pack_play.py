@@ -115,6 +115,10 @@ def test_a_new_pack_is_played_over_telnet(tmp_path: Path, world: bool) -> None:
         hello.write_text(hello.read_text(encoding="utf-8").replace("Hello, %s!", "Good day, %s!"), encoding="utf-8")
         p.cmd("reload mygame", expect=r"Reloaded mygame")
         p.cmd("hello", expect=r"Good day, everyone! This is the mygame pack\.")
+        rooms = pack / "areas" / "glade" / "rooms.json"
+        rooms.write_text(rooms.read_text(encoding="utf-8").replace("Beside a Still Pool", "Beside a Clear Pool"), encoding="utf-8")
+        p.cmd("reload mygame/glade", expect=r"Reloaded mygame/glade: room 2")
+        p.cmd("look", expect=r"Beside a Clear Pool")
         p.send("quit")
         p.wait_for(r"Alas, all good things must come to an end\.")
         server.check_log()

@@ -128,7 +128,8 @@ Failed:      a file that did not load, and why
 ```
 
 A file with a mistake is left out, and the rest loads. The line under
-"Failed" names the file. Fix it and type `reload` (or `reload __PACK__`).
+"Failed" names the file. Fix it and type `reload __PACK__` (its code and
+tables) or `reload __PACK__/glade` (an area: its rows and `progs.py`).
 
 ## Tests
 
