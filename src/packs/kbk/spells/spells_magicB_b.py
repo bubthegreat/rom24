@@ -416,8 +416,9 @@ def spell_earthfade(ctx: api.SpellCtx) -> None:
     msg_obj="",
 )
 def spell_forget(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_forget 8982-9015. What the affect does to one's
-    skills is the work of the code that reads it (not here yet)."""
+    """KBK magic.c spell_forget 8982-9015. The affect cuts one's skills
+    (lib/sys_handler.py get_skill) and refuses commands of a fight
+    (hooks/sys_handler.py command_refusal)."""
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level

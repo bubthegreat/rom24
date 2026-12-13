@@ -2,7 +2,7 @@
 hooks/sys_handler.py): every caller of the engine's gets KBK's."""
 
 import pytest
-from helpers import _room, spawn_mob
+from helpers import _room, run, spawn_mob
 
 from rom24 import api, fight, game_utils, handler_game, handler_magic, merc
 from rom24.flags import ActFlag, AffectFlag, ImmFlag, OffFlag
@@ -322,3 +322,52 @@ def test_the_rooms_of_the_low_levels_and_of_no_newbies(players):
         assert ch.can_see_room(room) is True
     finally:
         room.room_flags = was
+
+
+# --- what an affect keeps one from typing (interp.c) ---------------------------------------------
+
+
+def _held_by(ch, name):
+    from rom24 import handler_game
+
+    ch.affect_add(handler_game.AFFECT_DATA(type=name, level=50, duration=5))
+
+
+def test_forget_keeps_one_from_a_command_of_a_fight_three_times_in_four(players, monkeypatch):
+    """KBK interp.c interpret 706-710: forget refuses a command that needs
+    one to fight, but flee, when number_percent is under 75."""
+    ch = players("Shforget")
+    _held_by(ch, "forget")
+    rolls = iter([74, 75])
+    monkeypatch.setattr(game_utils, "number_percent", lambda: next(rolls))
+    assert run(ch, "kill nobody") == "You can't remember how to do that!\n"
+    assert run(ch, "kill nobody") == "They aren't here.\n"
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 0)
+    assert "You can't remember" not in run(ch, "flee")
+    assert "You can't remember" not in run(ch, "score")
+
+
+def test_hold_person_snare_and_resurrect_freeze_all_but_immtalk(players):
+    """KBK interp.c 687-704: one held, snared or rising from the dead may do
+    nothing but immtalk and astrip; a social is no exception."""
+    for name, words in (
+        ("hold person", "You are totally frozen.\n"),
+        ("resurrect", "You cannot concentrate while resurrecting.\n"),
+        ("snare", "Your futile struggling only manages to entangle you further!\n"),
+    ):
+        ch = players("Shheld" + name.split()[0][:4])
+        _held_by(ch, name)
+        assert run(ch, "score") == words and run(ch, "smile") == words
+
+
+def test_timestop_and_power_word_stun(players):
+    """KBK interp.c 668-685: timestop leaves immtalk only; power word stun
+    leaves score, look, who, affects, group, gt, gtell, astrip and immtalk."""
+    ch = players("Shtime")
+    _held_by(ch, "timestop")
+    assert run(ch, "look") == "Time has frozen for you and you are trapped between ticks of the clock...\n"
+    stunned = players("Shstun")
+    _held_by(stunned, "power word stun")
+    assert run(stunned, "north") == "You are far too stunned by the power word to move.\n"
+    assert run(stunned, "smile") == "You are far too stunned by the power word to move.\n"
+    assert "far too stunned" not in run(stunned, "score")

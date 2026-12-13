@@ -119,3 +119,38 @@ def own_name_back(ch: Living, paf: AFFECT_DATA) -> None:
     """KBK handler.c affect_remove 1590-1596: a disguise or a cloak ends,
     and one's own name is back."""
     api.pack_module("kbk/lib/state.py").own_name_back(ch, paf)
+
+
+# KBK interp.c 679: what one stunned by the power word may still do.
+_STUNNED_MAY = ("score", "look", "who", "affects", "group", "gt", "gtell", ":", "astrip", "immtalk")
+
+
+@api.hook(api.hooks.command_refusal)
+def command_refusal(ch: Living, command: str, position: int) -> str | None:
+    """KBK interp.c interpret 668-710: timestop leaves only immtalk; the
+    power word's stun a few looks and talk; hold person, resurrect and a
+    snare only immtalk and astrip; forget refuses a command of a fight, but
+    flee, three times in four. A word that is no command (a social) is
+    refused by all but forget. KBK's next test, of a dead spirit
+    (death_status HAS_DIED), never holds: KBK sets it nowhere."""
+    from rom24 import game_utils
+
+    if ch.is_affected("timestop") and command not in ("immtalk", ":"):
+        return "Time has frozen for you and you are trapped between ticks of the clock..."
+    if ch.is_affected("power word stun") and command not in _STUNNED_MAY:
+        return "You are far too stunned by the power word to move."
+    for name, words in (
+        ("hold person", "You are totally frozen."),
+        ("resurrect", "You cannot concentrate while resurrecting."),
+        ("snare", "Your futile struggling only manages to entangle you further!"),
+    ):
+        if ch.is_affected(name) and command not in ("immtalk", "astrip"):
+            return words
+    if (
+        ch.is_affected("forget")
+        and game_utils.number_percent() < 75
+        and position == merc.POS_FIGHTING
+        and command != "flee"
+    ):
+        return "You can't remember how to do that!"
+    return None
