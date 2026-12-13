@@ -565,7 +565,7 @@ def do_give(ctx: api.CommandCtx) -> None:
         return
     if prog_triggers.PROGS.table.get(("object give", item.vnum)):
         # KBK 841-846: an object with a give prog gives itself, or not.
-        prog_triggers.fire_object("give", item, ch)
+        prog_triggers.fire_object("give", item, ch, victim=victim)
         return
     ch.get(item)
     victim.put(item)

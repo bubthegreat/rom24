@@ -1,0 +1,183 @@
+"""What a pack may add that stock never uses: a place to wear things
+(api.wear_slot), and a mob's attack, move and pulse progs and the other one of
+an object's prog (whom it is given to). With none of them, nothing changes."""
+import pytest
+from helpers import _room, make_pc, run, spawn_item, spawn_mob
+
+from rom24 import equipment, fight, flags, handler_pc, hooks, instance, merc, prog_triggers, registry, special, update
+from rom24.flags import ActFlag, WearFlag
+
+SWORD = 3022
+CITYGUARD = 3060
+TAIL = """from rom24 import api
+TAIL = api.flag(api.WearFlag, "tail", 1 << 20)
+api.wear_slot("tail", TAIL, "<worn on tail>      ", "You wear $p on your tail.", "$n wears $p on $s tail.", armor=2)
+"""
+
+
+@pytest.fixture
+def tail_pack(booted_world, tmp_path, monkeypatch):
+    """A pack that adds a tail to wear things on. It is gone after the test."""
+    monkeypatch.setattr(flags, "_names", {family: dict(held) for family, held in flags._names.items()})
+    monkeypatch.setattr(flags, "_unsettable", dict(flags._unsettable))
+    path = tmp_path / "tail.py"
+    path.write_text(TAIL)
+    registry.load(str(path), "a/tail.py")
+    yield WearFlag(1 << 20)
+    registry.unload("a/tail.py")
+
+
+@pytest.fixture
+def ch(booted_world):
+    ch = make_pc(name="Wearslot", level=20)
+    yield ch
+    if ch.instance_id in instance.characters:
+        ch.extract(True)
+
+
+def _tail_armor(ch, flag):
+    item = spawn_item(SWORD, ch)
+    item.item_type = merc.ITEM_ARMOR
+    item.value = [5, 5, 5, 5, 0]
+    item.wear_flags = WearFlag.TAKE | flag
+    return item
+
+
+def test_without_a_pack_the_places_are_stocks(ch):
+    assert "tail" not in ch.equipped and "tail" not in merc.eq_slot_strings
+    assert hooks.armor_times("tail") == 0
+
+
+def test_a_packs_place_is_worn_listed_and_counts_its_armor(tail_pack):
+    ch = make_pc(name="Wearslot", level=20)
+    assert "tail" in ch.equipped and merc.eq_slot_strings["tail"] == "<worn on tail>      "
+    item = _tail_armor(ch, tail_pack)
+    armor = list(ch.armor)
+    assert run(ch, "wear sword") == "You wear a long sword on your tail.\n"
+    assert ch.get_eq("tail") is item and item.equipped_to == "tail"
+    assert ch.armor == [value - 10 for value in armor[:3]] + [armor[3] - 10]
+    assert "<worn on tail>      a long sword" in run(ch, "equipment")
+    assert run(ch, "remove sword") == "You stop using a long sword.\n" and ch.armor == armor
+    ch.extract(True)
+
+
+def test_what_is_worn_there_is_saved(tail_pack):
+    ch = make_pc(name="Wearsave", level=20)
+    item = _tail_armor(ch, tail_pack)
+    ch.wear_obj(item, True)
+    ch.save(force=True)
+    ch.extract(True)
+    back = handler_pc.Pc.load("Wearsave")
+    worn = back.equipped["tail"]
+    assert worn is not None and instance.items[worn].vnum == SWORD
+    back._environment = None
+    _room(merc.ROOM_VNUM_TEMPLE).put(back)
+    back.extract(True)
+
+
+def test_the_place_goes_with_its_pack(booted_world, tmp_path, monkeypatch):
+    monkeypatch.setattr(flags, "_names", {family: dict(held) for family, held in flags._names.items()})
+    monkeypatch.setattr(flags, "_unsettable", dict(flags._unsettable))
+    path = tmp_path / "tail.py"
+    path.write_text(TAIL)
+    registry.load(str(path), "a/tail.py")
+    assert "tail" in equipment.PLACES.table and "tail" in merc.eq_slot_strings
+    registry.unload("a/tail.py")
+    assert "tail" not in equipment.PLACES.table and "tail" not in merc.eq_slot_strings
+
+
+def listen(monkeypatch, key, answer=None):
+    heard = []
+
+    def prog(ctx):
+        heard.append(ctx)
+        return answer
+
+    monkeypatch.setitem(prog_triggers.PROGS.table, key, [(None, prog)])
+    return heard
+
+
+def test_a_mob_hears_who_starts_to_fight_it(ch, monkeypatch):
+    heard = listen(monkeypatch, ("attack", CITYGUARD))
+    mob = spawn_mob(CITYGUARD, ch.in_room)
+    fight.set_fighting(ch, mob)
+    assert [(ctx.mob, ctx.actor) for ctx in heard] == [(mob, ch)]
+    fight.set_fighting(mob, ch)  # a player has no attack prog
+    assert len(heard) == 1
+    fight.stop_fighting(ch, True)
+    mob.extract(True)
+
+
+@pytest.mark.parametrize("answer", [True, None])
+def test_a_mob_may_keep_a_player_in(ch, monkeypatch, answer):
+    heard = listen(monkeypatch, ("move", CITYGUARD), answer)
+    ch.in_room.get(ch)
+    temple = _room(merc.ROOM_VNUM_TEMPLE)
+    temple.put(ch)
+    mob = spawn_mob(CITYGUARD, temple)
+    move = ch.move
+    run(ch, "south")
+    assert [(ctx.mob, ctx.actor, ctx.arg, ctx.room) for ctx in heard] == [(mob, ch, "south", temple)]
+    assert (ch.in_room is temple) is bool(answer) and (ch.move == move) is bool(answer)
+    mob.extract(True)
+
+
+def test_a_mob_that_moves_is_not_kept(ch, monkeypatch):
+    heard = listen(monkeypatch, ("move", CITYGUARD), True)
+    temple = _room(merc.ROOM_VNUM_TEMPLE)
+    keeper, walker = spawn_mob(CITYGUARD, temple), spawn_mob(CITYGUARD, temple)
+    from rom24 import handler_ch
+
+    handler_ch.move_char(walker, merc.DIR_SOUTH, False)
+    assert heard == [] and walker.in_room is not temple
+    keeper.extract(True)
+    walker.extract(True)
+
+
+def test_a_mob_pulses_while_it_stands_where_a_player_is(ch, monkeypatch):
+    heard = listen(monkeypatch, ("pulse", CITYGUARD))
+    mob = spawn_mob(CITYGUARD, ch.in_room)
+    monkeypatch.setitem(special.spec_table, "spec_guard", lambda mob: False)
+    monkeypatch.setattr(instance, "characters", {ch.instance_id: ch, mob.instance_id: mob})
+    update.npc_update()
+    assert [ctx.mob for ctx in heard] == [mob]
+    mob.position = merc.POS_RESTING
+    update.npc_update()
+    assert len(heard) == 1
+    mob.position = merc.POS_STANDING
+    monkeypatch.setattr(mob.in_area, "player_chars", [])
+    monkeypatch.setattr(mob.in_area, "empty", False)
+    update.npc_update()
+    assert len(heard) == 1
+    mob.act |= ActFlag.UPDATE_ALWAYS
+    update.npc_update()
+    assert len(heard) == 2
+    monkeypatch.undo()
+    mob.extract(True)
+
+
+def test_an_objects_prog_hears_whom_it_is_given_to(ch, monkeypatch):
+    heard = listen(monkeypatch, ("object give", SWORD))
+    sword = spawn_item(SWORD, ch)
+    mob = spawn_mob(CITYGUARD, ch.in_room)
+    prog_triggers.fire_object("give", sword, ch, victim=mob)
+    assert [(ctx.actor, ctx.victim, ctx.obj) for ctx in heard] == [(ch, mob, sword)]
+    mob.extract(True)
+
+
+def test_the_new_triggers_key_their_progs(monkeypatch):
+    monkeypatch.setattr(prog_triggers.PROGS, "table", {})
+
+    def prog(ctx):
+        return None
+
+    prog_triggers.on_give(obj=SWORD)(prog)
+    prog_triggers.on_give(CITYGUARD)(prog)
+    prog_triggers.on_pulse(mob=CITYGUARD)(prog)
+    prog_triggers.on_pulse(SWORD)(prog)
+    prog_triggers.on_attack(CITYGUARD)(prog)
+    prog_triggers.on_move(CITYGUARD)(prog)
+    assert set(prog_triggers.PROGS.table) == {
+        ("object give", SWORD), ("give", CITYGUARD), ("pulse", CITYGUARD), ("object pulse", SWORD),
+        ("attack", CITYGUARD), ("move", CITYGUARD),
+    }

@@ -1438,10 +1438,14 @@ class Living(
         if item.item_type == merc.ITEM_LIGHT:
             category = ("light",)
         else:
+            # A pack's places come after stock's (equipment.wear_slot).
             category = next(
                 (
                     slots
-                    for flag, slots in WEAR_SLOTS.items()
+                    for flag, slots in [
+                        *WEAR_SLOTS.items(),
+                        *((place.flag, (name,)) for name, place in equipment.PLACES.table.items()),
+                    ]
                     if item.wear_flags & flag
                 ),
                 None,
@@ -1740,6 +1744,12 @@ class Living(
                 None,
                 merc.TO_CHAR,
             )
+            return
+        elif slot in equipment.PLACES.table:
+            place = equipment.PLACES.table[slot]
+            if place.to_room:
+                handler_game.act(place.to_room, self, item, None, merc.TO_ROOM)
+            handler_game.act(place.to_char, self, item, None, merc.TO_CHAR)
             return
         else:
             raise LookupError("Unable to find verbose wear string for %s" % slot)

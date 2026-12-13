@@ -1166,6 +1166,8 @@ def set_fighting(ch: Living, victim: Living) -> None:
 
     ch.fighting = victim
     ch.position = POS_FIGHTING
+    if victim.is_npc():
+        prog_triggers.fire_attack(cast("Npc", victim), ch)  # Npc: is_npc() on the line above (see Living.is_npc)
 
 
 # Stop fights.

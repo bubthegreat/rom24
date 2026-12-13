@@ -66,10 +66,7 @@ def test_the_report_tells_what_is_not_written_yet(booted_world):
     hooks.boot_finished(4000, 5, 1.0)
     missing = loading.report.missing
     assert not any("spec_" in line for lines in missing.values() for line in lines)  # all of KBK's specials are written
-    progs = missing["kbk progs"]
-    assert "mob 8101: KBK's greet_prog_outer_guardian is not written yet (greet)" in progs
-    assert not any("28025" in line or "28011" in line for line in progs)
-    assert not any("28025" in line and "sac_prog" in line for line in progs)
+    assert missing.get("kbk progs", []) == []  # and every prog that KBK's rows name
 
 
 def test_every_race_of_the_mobs_is_there(booted_world):
