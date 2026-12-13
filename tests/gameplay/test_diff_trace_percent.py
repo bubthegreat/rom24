@@ -103,7 +103,7 @@ def test_saves_spell_rolls_number_percent(room, trace):
     decision saving_throw's stock body)."""
     mob = spawn_mob(MOB_VNUM, room, level=10)
     handler_magic.saves_spell(10, mob, merc.DAM_FIRE)
-    assert own(trace, "stock_saves_spell")[0][:3] == ["percent", "-", "-"]
+    assert own(trace, "saves_spell")[0][:3] == ["percent", "-", "-"]
 
 
 def test_check_improve_rolls_number_percent(room, trace):
@@ -117,7 +117,7 @@ def test_check_improve_rolls_number_percent(room, trace):
         pc.check_improve("kick", True, 1)
     finally:
         pc.extract(True)
-    ops = own(trace, "stock_check_improve")
+    ops = own(trace, "check_improve")
     assert [line[:3] for line in ops[:2]] == [["range", "1", "1000"], ["percent", "-", "-"]]
 
 
