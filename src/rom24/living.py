@@ -104,14 +104,7 @@ class Grouping:
     def is_same_group(self: Living, bch: Living | None) -> bool:
         if self is None or bch is None:
             return False
-
-        # leader is an instance_id; fall back to self if it's stale/invalid
-        # (e.g. the leader logged off) so group checks never crash the command.
-        if self.leader is not None:
-            self = instance.characters.get(self.leader, self)
-        if bch.leader is not None:
-            bch = instance.characters.get(bch.leader, bch)
-        return self == bch
+        return hooks.same_group(self, bch)  # stock: each stands for its leader
 
     @property
     def clan(self) -> tables.clan_type:
@@ -1439,12 +1432,7 @@ class Living(
         is sent before equip_char, so an anti-aligned item's zap follows
         it. A wield's skill line comes after equip_char.
         """
-        if self.level < item.level:
-            self.send("You must be level %d to use this object.\n" % item.level)
-            handler_game.act(
-                "$n tries to use $p, but is too inexperienced.",
-                self, item, None, merc.TO_ROOM,
-            )
+        if not hooks.may_wear(self, item):
             return
         if hooks.refused(self, "wear", item):
             return

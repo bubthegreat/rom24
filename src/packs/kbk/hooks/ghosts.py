@@ -244,8 +244,7 @@ def into_the_light(ch: Living) -> None:
     ch.send("You walk into the light, and it is warm.\n")
     handler_game.act("$n walks into a light that nobody else can see.", ch, None, None, merc.TO_ROOM)
     handler_game.wiznet("$N has gone to the light.", ch, None, 0, 0, 0)
-    if hours >= IS_LOGGED:
-        _write_down(ch, hours)
+    _write_down(ch, hours, cast("str", _held(ch).ghost))
     _crumble(ch)
     fight.stop_fighting(ch, True)
     ch.position = merc.POS_STANDING  # quit asks for one who is not fighting or dying
@@ -253,29 +252,88 @@ def into_the_light(ch: Living) -> None:
     handler_pc.retire_pfile(name, dead=hours >= NAME_IS_KEPT)
 
 
-def _write_down(ch: Living, hours: int) -> None:
-    """KBK act_comm.c perm_death_log, without the kills, which nobody counts
-    yet."""
+def _write_down(ch: Living, hours: int, kind: str) -> None:
+    """KBK act_comm.c perm_death_log 2580-2615: one who played 5 hours or
+    more is written down when it dies for good or deletes itself. ``kind``
+    is KBK's (DELETED, CON-DIE, OLD-AGE) or this pack's (BY-WORD). The kills
+    are those KBK's temp_death_log counts (Player.kills, killed)."""
+    if hours < IS_LOGGED:
+        return
+    held = _held(ch)
+    empire = cast("int", held.empire)
     row = (
-        _held(ch).ghost, "[%2d %5s %s]" % (ch.level, const.pc_race_table[ch.race.name].who_name, cast("const.Guild", ch.guild).who_name),
-        ch.name + cast("Pc", ch).title, str(hours), time.ctime(merc.current_time),
+        kind,
+        "[%2d %5s %s]" % (ch.level, const.pc_race_table[ch.race.name].who_name, cast("const.Guild", ch.guild).who_name),
+        "%s%s%s%s%s" % (
+            CABAL_WHO.get(cast("str", held.cabal), ""),
+            EMPIRE_WHO[empire + 1] if -1 <= empire < len(EMPIRE_WHO) - 1 else "",
+            api.pack_module("kbk/lib/state.py").original_name(ch),
+            cast("Pc", ch).title,
+            held.extitle,
+        ),
+        *(str(number) for number in (*held.kills, *held.killed)),
+        str(hours),
+        time.ctime(merc.current_time),
     )
     with open(os.path.join(settings.SYSTEM_DIR, "permanent_deaths.txt"), "a", encoding="utf-8") as fp:
         fp.write("||".join(row) + "\n")
 
 
+# KBK tables.c cabal_table and empire_table: the who entries.
+CABAL_WHO = {
+    "ancient": "[ANCIENT] ", "knight": "[KNIGHT] ", "arcana": "[ARCANA] ", "rager": "[RAGER] ", "outlaw": "[OUTLAW] ",
+    "empire": "[EMPIRE] ", "bounty": "[BOUNTY] ", "sylvan": "[SYLVAN] ", "enforcer": "[ENFORCER] ",
+}
+EMPIRE_WHO = ("[ANATHEMA] ", "", "", "[BLOODOATH] ", "[CITIZEN] ", "[LEADER] ", "[EMPEROR] ", "")
+
+
 @api.command("delete", pos=merc.POS_STANDING, log=merc.LOG_ALWAYS, override=True)
-def do_end_life(ctx: api.CommandCtx) -> None:
-    """A ghost has only the light. Any other `delete` is stock's."""
-    if _is_ghost(ctx.ch):
-        ctx.ch.send("You are dead already. Type 'go to the light'.\n")
-    else:
-        ctx.ch.do_delete(ctx.arg)
+def do_delete(ctx: api.CommandCtx) -> None:
+    """KBK act_comm.c do_delete 45-99. A ghost has only the light. After
+    15 hours of play the name is never free again, and the player is told
+    so; the first `delete` costs 3 rounds; one who played 5 hours is
+    written down (perm_death_log)."""
+    ch = ctx.ch
+    if ch.is_npc():
+        return
+    if _is_ghost(ch):
+        ch.send("You are dead already. Type 'go to the light'.\n")
+        return
+    player = cast("Pc", ch)
+    hours = _played(ch) // 3600
+    if player.confirm_delete:
+        if ctx.arg:
+            ch.send("Delete status removed.\n")
+            player.confirm_delete = False
+            return
+        _write_down(ch, hours, "DELETED")
+        name = api.pack_module("kbk/lib/state.py").original_name(ch)
+        handler_game.wiznet("$N turns $Mself into line noise.", ch, None, 0, 0, 0)
+        for af in ch.affected[:]:
+            ch.affect_remove(af)
+        fight.stop_fighting(ch, True)
+        ch.position = merc.POS_STANDING  # KBK's do_quit_new(ch, "", TRUE) quits whatever the state
+        ch.do_quit("")
+        handler_pc.retire_pfile(name, dead=hours >= NAME_IS_KEPT)
+        return
+    if ctx.arg:
+        ch.send("Just type delete. No argument.\n")
+        return
+    ch.send("Type delete again to confirm this command.\n")
+    ch.send("WARNING: this command is irreversible.\n")
+    ch.send("Typing delete with an argument will undo delete status.\n")
+    player.confirm_delete = True
+    if hours >= NAME_IS_KEPT:
+        ch.send("ALERT: Deletion will render this name unusable.\n")
+    handler_game.wiznet("$N is contemplating deletion.", ch, None, 0, 0, ch.trust)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
 
 
 @api.hook(api.hooks.name_refused)
-def name_of_the_dead(name: str) -> bool:
-    return os.path.isdir(os.path.join(settings.PLAYER_DIR, "dead", name.capitalize()))
+def name_of_the_dead(name: str) -> Literal[True] | None:
+    """None, not False, for a free name: the first answer that is not None
+    counts, and hooks/sys_world.py refuses names too."""
+    return True if os.path.isdir(os.path.join(settings.PLAYER_DIR, "dead", name.capitalize())) else None
 
 
 @api.hook(api.hooks.pulse)

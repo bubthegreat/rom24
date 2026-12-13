@@ -384,6 +384,9 @@ def write_to_buffer(d: TelnetClient, txt: str, wrap: int | None = None, terminal
     if not isinstance(txt, str) or not txt or txt.startswith(IAC):
         d.raw_send(txt, wrap, terminal)
         return
+    character = getattr(d, "character", None)
+    if character is not None and not isinstance(character, nanny.CharDummy):
+        txt = hooks.text_out(character, txt)  # stock: as it is
     lead = ""
     if not _queued_output(d):
         # Nothing is waiting, so a snooper has seen everything before this.

@@ -282,18 +282,14 @@ def _update_area(area: Area) -> None:
     # * Check age and reset.
     # * Note: Mud School resets every 3 minutes (not 15).
     # */
-    if (
-        not area.empty and (area.player_count == 0 or area.age >= 15)
-    ) or area.age >= 31:
+    if hooks.area_due(area):  # stock: emptied, or 15, or 31
         reset_area(area)
         handler_game.wiznet(
             "%s has just been reset." % area.name, None, None, WizFlag.RESETS, 0, 0
         )
 
         area.age = game_utils.number_range(0, 3)
-        school_instance_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
-        school_instance = instance.rooms[school_instance_id]
-        if school_instance and school_instance.in_area is area:
+        if hooks.quick_reset(area):  # stock: the mud school's
             area.age = 15 - 2
         elif area.player_count == 0:
             area.empty = True
