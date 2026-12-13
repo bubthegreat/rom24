@@ -242,6 +242,36 @@ def immunity(ch: Living, dam_type: int) -> int:
     return ch.stock_check_immune(dam_type)
 
 
+@_point(bool)
+def saving_throw(level: int, victim: Living, dam_type: int) -> bool:
+    """Whether ``victim`` resists a spell, or another magic, of ``level`` and
+    ``dam_type``. Each saving throw asks it (handler_magic.saves_spell).
+    Stock magic.c saves_spell."""
+    from rom24 import handler_magic
+
+    return handler_magic.stock_saves_spell(level, victim, dam_type)
+
+
+@_point(bool)
+def dispel_save(dis_level: int, spell_level: int, duration: int) -> bool:
+    """Whether an affect of ``spell_level`` and ``duration`` (-1: permanent)
+    holds against a dispel of ``dis_level`` (handler_magic.saves_dispel).
+    Stock magic.c saves_dispel."""
+    from rom24 import handler_magic
+
+    return handler_magic.stock_saves_dispel(dis_level, spell_level, duration)
+
+
+@_point(bool)
+def dispel(dis_level: int, victim: Living, sn: str) -> bool:
+    """Try to end ``victim``'s affects of the spell ``sn`` by a dispel of
+    ``dis_level`` (handler_magic.check_dispel); True when they went. Stock
+    magic.c check_dispel: each affect of it that holds loses a level."""
+    from rom24 import handler_magic
+
+    return handler_magic.stock_check_dispel(dis_level, victim, sn)
+
+
 @_point(int)
 def armor_cut(victim: Living, dam: int, dam_type: int) -> int:
     """The damage left of a blow or a spell after ``victim``'s armor, at the

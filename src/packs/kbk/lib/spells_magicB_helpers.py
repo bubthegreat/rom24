@@ -181,24 +181,13 @@ def un_earthfade(ch: Living) -> None:
 
 
 def saves_dispel(dis_level: int, spell_level: int, duration: int) -> bool:
-    """KBK magic.c saves_dispel 304-314: no draw for a permanent affect."""
-    if duration == -1:
-        return True
-    save = max(20, min(68 + (spell_level - dis_level) * 5, 80))
-    return game_utils.number_percent() < save
+    """KBK magic.c saves_dispel 304-314: lib/sys_handler.py's, the one copy."""
+    return cast("bool", registry.module_of("kbk/lib/sys_handler.py").saves_dispel(dis_level, spell_level, duration))
 
 
 def check_dispel(dis_level: int, victim: Living, sn: str) -> bool:
-    """KBK magic.c check_dispel 10479-10503: the first affect of ``sn`` that
-    fails its save goes, all of that spell with it. A save costs nothing
-    (stock's lowers the affect's level)."""
-    for af in victim.affected[:]:
-        if af.type == sn and not saves_dispel(dis_level, af.level, af.duration):
-            victim.affect_strip(sn)
-            if sn in const.skill_table and const.skill_table[sn].msg_off:
-                victim.send(const.skill_table[sn].msg_off + "\n")
-            return True
-    return False
+    """KBK magic.c check_dispel 10479-10503: lib/sys_handler.py's, the one copy."""
+    return cast("bool", registry.module_of("kbk/lib/sys_handler.py").check_dispel(dis_level, victim, sn))
 
 
 # KBK magic.c check_spellcraft 8033-8078: how each spell's chance moves.

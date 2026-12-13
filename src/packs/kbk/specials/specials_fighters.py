@@ -293,7 +293,7 @@ BLITZ_DISPELS = (
 def spec_blitz(ch: Npc) -> bool:
     """KBK special.c 3998-4127: it slams the first one in the room, if that
     one fights it, and may knock a spell of defence away. The dispel is the
-    engine's check_dispel (stock's) until KBK's is ported."""
+    engine's check_dispel, which is KBK's (hooks/sys_handler.py)."""
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False

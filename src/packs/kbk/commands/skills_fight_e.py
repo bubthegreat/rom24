@@ -182,31 +182,6 @@ def do_unbind(ctx: api.CommandCtx) -> None:
 # --- blitz ----------------------------------------------------------------------------------
 
 
-def _saves_dispel(dis_level: int, spell_level: int, duration: int) -> bool:
-    """KBK magic.c saves_dispel 304-314 (not stock's: 68 and 20-80, and a
-    lasting affect always saves, without a draw)."""
-    save = 68 + (spell_level - dis_level) * 5
-    if duration == -1:
-        return True
-    save = max(20, min(save, 80))
-    return game_utils.number_percent() < save
-
-
-def _check_dispel(dis_level: int, victim: Living, name: str) -> bool:
-    """KBK magic.c check_dispel 10479-10503: the first of the affects of that
-    name that fails its save goes (KBK does not weaken the others)."""
-    if not victim.is_affected(name):
-        return False
-    for af in list(victim.affected):
-        if af.type == name and not _saves_dispel(dis_level, af.level, af.duration):
-            victim.affect_strip(name)
-            msg_off = const.skill_table[name].msg_off if name in const.skill_table else ""
-            if msg_off:
-                victim.send(msg_off + "\n")
-            return True
-    return False
-
-
 def do_blitz(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_blitz 9783-9982: the rager's charge. It pummels the
     victim to the ground, and one time in ten it may strip a protection."""
@@ -292,7 +267,7 @@ def do_blitz(ctx: api.CommandCtx) -> None:
         ("wraithform", ch.level - 2, "The body of $n fades back into the Prime Material Plane!"),
         ("shroud", ch.level, "The black aura about $n vanishes!"),
     ):
-        if victim.is_affected(name) and game_utils.number_percent() < chance - imod and _check_dispel(level, victim, name):
+        if victim.is_affected(name) and game_utils.number_percent() < chance - imod and api.pack_module("kbk/lib/sys_handler.py").check_dispel(level, victim, name):
             handler_game.act("$n looks stunned as $s mind wanders from $s spells.", victim, None, None, merc.TO_ROOM)
             handler_game.act("Your head throbs with pain as you lose control over your spells.", victim, None, None, merc.TO_CHAR)
             handler_game.act(gone, victim, None, None, merc.TO_ROOM)
