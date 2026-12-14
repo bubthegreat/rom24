@@ -36,6 +36,7 @@ keeps it (it is printed). The exit status is 0 only when every game passed.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import select
@@ -48,6 +49,7 @@ import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -356,6 +358,104 @@ def create_stock(p: Player, name: str, password: str) -> None:
     p.settle()
 
 
+COMPASS = {"north": "south", "east": "west", "south": "north", "west": "east"}
+NO_WANDER = {"no_mob", "private", "imp_only", "nowhere"}
+
+
+def streets(rooms: list[dict[str, Any]]) -> dict[int, dict[str, int]]:
+    """The ways a wandering mob may take between ``rooms`` (an area's
+    rooms.json): north, east, south and west, with no door, to a room a mob
+    may enter, and with an open way back."""
+    walkable = {room["vnum"]: room for room in rooms if not NO_WANDER & set(room.get("room_flags") or ())}
+
+    def way(vnum: int, direction: str) -> int | None:
+        pexit = (walkable[vnum].get("exits") or {}).get(direction)
+        to = pexit.get("to") if pexit and not pexit.get("flags") else None
+        return to if isinstance(to, int) and to in walkable else None
+
+    found: dict[int, dict[str, int]] = {}
+    for vnum in walkable:
+        for direction, back in COMPASS.items():
+            to = way(vnum, direction)
+            if to is not None and way(to, back) == vnum:
+                found.setdefault(vnum, {})[direction] = to
+    return found
+
+
+def tour(ways: dict[int, dict[str, int]], start: int) -> list[tuple[str, int]]:
+    """Steps (direction, room) that see every room ``ways`` reaches from
+    ``start`` and end there: a depth-first walk that goes back the way it
+    came."""
+    steps: list[tuple[str, int]] = []
+    seen = {start}
+
+    def visit(vnum: int) -> None:
+        for direction, to in ways.get(vnum, {}).items():
+            if to not in seen:
+                seen.add(to)
+                steps.append((direction, to))
+                visit(to)
+                steps.append((COMPASS[direction], vnum))
+
+    visit(start)
+    return steps
+
+
+ENFORCER = re.compile(r"Enforcer")
+
+
+def hunt_the_enforcer(a: Player, deadline: float, start: int) -> int:
+    """Find KBK's Enforcer and open the fight with an iceball. He resets in
+    the Temple of Mota (3001), where no mob may walk in, and wanders the
+    city once he leaves; so walk Midgaard's streets from ``start``, where
+    the player is, until he is in sight. The iceball hits all in the room,
+    him too, and he fights back. Gives back the room they meet in."""
+    rooms = json.loads((ROOT / "src/packs/kbk/areas/midgaard/rooms.json").read_text(encoding="utf-8"))
+    names = {room["vnum"]: room["name"] for room in rooms}
+    ways = streets(rooms)
+    ways[3001] = {"south": 3005}  # the temple: the tour starts here, and he may still be in it
+    ways.setdefault(3005, {})["north"] = 3001
+    steps = tour(ways, start)
+    a.cmd("look", expect=re.escape(names[start]))
+    while time.monotonic() < deadline:
+        for direction, vnum in [("", start), *steps]:
+            if direction:
+                a.cmd(direction, expect=re.escape(names[vnum]))
+            if not ENFORCER.search(a.reply):
+                continue
+            for _ in range(5):
+                a.cmd("cast iceball", expect=r"You conjure a shattering iceball into the room!|You lost your concentration")
+                if "iceball into the room" in a.reply:
+                    return vnum
+            raise a.fail("five casts of iceball, and none came off")
+    raise a.fail("no Enforcer seen in Midgaard's streets in time")
+
+
+def die_at_the_enforcers_hands(a: Player, deadline: float) -> None:
+    """Fight the Enforcer until he kills the player. His stun ends the fight
+    and leaves the player asleep (KBK extra.c do_stun: stop_fighting,
+    POS_SLEEPING), so after it the player wakes and attacks again, and hunts
+    him again if he has walked on."""
+    at = hunt_the_enforcer(a, deadline, 3001)
+    while time.monotonic() < deadline:
+        try:
+            a.wait_for(r"You have been KILLED!!", 20, what="the player's death")
+        except PlayError:
+            pass
+        else:
+            a.settle(1.0)
+            return
+        if re.search(r"Enforcer is DEAD!", a.reply):
+            raise a.fail("the player killed the Enforcer")
+        a.cmd("kill enforcer")
+        if "In your dreams" in a.reply:  # the stun leaves the player asleep (POS_SLEEPING)
+            a.cmd("wake")
+            continue
+        if "They aren't here" in a.reply:
+            at = hunt_the_enforcer(a, deadline, at)
+    raise a.fail("no death at the Enforcer's hands in time")
+
+
 def walk(p: Player, steps: str) -> None:
     """Walk ``steps``: "north:Room name,east:Other room", each room checked."""
     for step in steps.split(","):
@@ -572,13 +672,7 @@ def play_kbk(server: Server, idle_ticks: int, verbose: bool) -> None:
                 "north:The Temple Square,north:The Temple Of Mota",
             )
         # A KBK spell, then death and KBK's short ghost: the Enforcer wins.
-        for _ in range(5):
-            a.cmd("cast iceball", expect=r"You conjure a shattering iceball into the room!|You lost your concentration")
-            if "iceball into the room" in a.reply:
-                break
-        else:
-            raise a.fail("five casts of iceball, and none came off")
-        a.fight("kill enforcer", victim_dies=False, timeout=240)
+        die_at_the_enforcers_hands(a, time.monotonic() + 420)
         if "You have died and turned into an invincible ghost" not in a.reply:
             raise a.fail("no short ghost after a death")
         a.cmd("look", expect=r"By the Temple Altar")
