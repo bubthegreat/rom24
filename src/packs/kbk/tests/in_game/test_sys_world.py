@@ -5,7 +5,7 @@ import os
 import pytest
 from helpers import _room, pin_bits, pin_range, run, spawn_item, spawn_mob
 
-from rom24 import api, handler_ch, handler_game, handler_pc, hooks, instance, merc, settings
+from rom24 import api, handler_game, handler_pc, hooks, instance, merc, settings
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, OffFlag, WearFlag
 
 CITYGUARD = 3060
@@ -118,10 +118,24 @@ def test_a_charmie_fades_when_its_master_leaves(players, said):
     mob.master, mob.affected_by = master.instance_id, mob.affected_by | AffectFlag.CHARM
     friend.master = master.instance_id
     said(seer)
-    handler_ch.die_follower(master)
+    run(master, "nofollow")
     assert mob.instance_id not in instance.characters
     assert "slowly fades away." in said(seer)
     assert friend.master is None and friend.instance_id in instance.characters
+
+
+def test_a_pet_stays_at_a_death_and_fades_when_its_master_quits(players, said):
+    """KBK handler.c extract_char 2661-2665: no pet is nuked. Pulled, KBK's
+    die_follower: the charmed pet fades away."""
+    master, seer = players("Swquit"), players("Swseen")
+    pet = spawn_mob(CITYGUARD, master.in_room)
+    pet.master, master.pet = master.instance_id, pet.instance_id
+    pet.affected_by |= AffectFlag.CHARM
+    hooks.followers_at_extract(master, False)
+    assert pet.instance_id in instance.characters and pet.master == master.instance_id
+    said(seer)
+    hooks.followers_at_extract(master, True)
+    assert pet.instance_id not in instance.characters and "slowly fades away." in said(seer)
 
 
 # --- move_char -------------------------------------------------------------------------------

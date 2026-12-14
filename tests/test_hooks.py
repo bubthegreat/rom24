@@ -4,6 +4,7 @@ import pytest
 from helpers import _room, corpse_in_room, make_pc, run, spawn_mob
 
 from rom24 import fight, game_utils, hooks, instance, merc, registry, state_checks, stock_rng, update
+from rom24.flags import AffectFlag
 
 CITYGUARD, SWORD = 3060, 3022
 HEAD = "from rom24 import api\ntold = []\n"
@@ -419,3 +420,33 @@ def test_a_pack_hears_when_an_affect_leaves_a_character(pack):
     ch.affect_strip("bless")
     assert told == [("bless", before, False)]
     ch.extract(True)
+
+
+def _a_leader(name):
+    """A player, its charmed pet and a player who follows it."""
+    master = make_pc(name=name, level=10)
+    pet = spawn_mob(CITYGUARD, master.in_room)
+    pet.master, master.pet = master.instance_id, pet.instance_id
+    pet.affected_by |= AffectFlag.CHARM
+    friend = make_pc(name=name + "f", level=10)
+    friend.master = friend.leader = master.instance_id
+    return master, pet, friend
+
+
+def test_followers_at_extract_is_the_one_hook_of_a_leader_who_goes(pack):
+    """followers_at_extract alone says what happens to the pet and the
+    followers of one who leaves the game (there is no master_gone). Stock:
+    the pet fades, and the followers stop following. A pack's answer is
+    all of it."""
+    assert not hasattr(hooks, "master_gone")
+    master, pet, friend = _a_leader("Leadone")
+    master.extract(True)
+    assert pet.instance_id not in instance.characters and friend.master is None
+    told = pack("a/one.py", _answer("followers_at_extract", "ch, pulled", "told.append((ch.name, pulled)); return True"))
+    master, pet, friend = _a_leader("Leadtwo")
+    master.extract(True)
+    assert told == [("Leadtwo", True)]
+    assert pet.instance_id in instance.characters and friend.master == master.instance_id
+    for one in (pet, friend):
+        one.master = one.leader = None
+        one.extract(True)

@@ -21,7 +21,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import api, db, fight, game_utils, handler_game, instance, merc, object_creator, prog_triggers, state_checks
+from rom24 import api, db, fight, game_utils, handler_ch, handler_game, instance, merc, object_creator, prog_triggers, state_checks
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, OffFlag, RoomFlag
 
 logger = logging.getLogger(__name__)
@@ -623,17 +623,30 @@ def _head(ch: Living) -> Living:
     return leader
 
 
-def master_gone(fch: Living, master: Living) -> bool | None:
-    """KBK act_comm.c die_follower 2060-2095: a charmed or animated mob of
-    ``master`` fades away. None: stock's rule for any other."""
-    if not (fch.is_npc() and (fch.is_affected("animate dead") or fch.is_affected(AffectFlag.CHARM))):
-        return None
-    if fch.master == master.instance_id:
-        fch.affected_by &= ~AffectFlag.CHARM
-        fch.affect_strip("animate dead")
-        handler_game.act("$n slowly fades away.", fch, None, None, merc.TO_ROOM)
-        fch.extract(True)
-    return True
+def die_follower(ch: Living) -> None:
+    """KBK act_comm.c die_follower 2060-2098: ``ch`` stops following; a
+    charmed or animated mob that follows it fades away and leaves the game;
+    the others stop following, and one it leads leads itself. KBK walks
+    char_list, newest first (as the engine's die_follower). The engine's
+    followers_at_extract (hooks/remainder_handler.py), KBK's nofollow and a
+    permanent ghost (hooks/ghosts.py) ask it."""
+    if ch.master:
+        handler_ch.stop_follower(ch)
+    ch.leader = None
+    for fch in reversed(list(instance.characters.values())):
+        if fch.instance_id not in instance.characters:
+            continue  # gone with an earlier one
+        if fch.is_npc() and (fch.is_affected("animate dead") or fch.is_affected(AffectFlag.CHARM)):
+            if fch.master == ch.instance_id:
+                fch.affected_by &= ~AffectFlag.CHARM
+                fch.affect_strip("animate dead")
+                handler_game.act("$n slowly fades away.", fch, None, None, merc.TO_ROOM)
+                fch.extract(True)
+        else:
+            if fch.master == ch.instance_id:
+                handler_ch.stop_follower(fch)
+            if fch.leader == ch.instance_id:
+                fch.leader = fch.instance_id
 
 
 # --- the looking glass ------------------------------------------------------------------------

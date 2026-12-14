@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_ch, handler_game, instance, merc, prog_triggers
+from rom24 import api, game_utils, instance, merc, prog_triggers
 from rom24.flags import ActFlag, AffectFlag, ExtraFlag, PlrFlag
 
 if TYPE_CHECKING:
@@ -239,30 +239,12 @@ def entry_prog(ch: Living, room: Room) -> None:
 
 @api.hook(api.hooks.followers_at_extract)
 def followers_at_extract(ch: Living, pulled: bool) -> bool:
-    """KBK handler.c extract_char 2661-2662: no pet is nuked. Pulled, KBK's
-    die_follower (act_comm.c 2060-2098): a charmed or animated mob that
-    follows one fades away and leaves the game; the others stop following.
-    At a death the followers go in raw_kill (hooks/skills_fight_death.py)."""
-    if not pulled:
-        return True
-    if ch.master:
-        handler_ch.stop_follower(ch)
-    ch.leader = None
-    # KBK walks char_list, newest first (as the engine's die_follower).
-    for fch in reversed(list(instance.characters.values())):
-        if fch.instance_id not in instance.characters:
-            continue  # gone with an earlier one
-        if fch.is_npc() and (fch.is_affected("animate dead") or fch.is_affected(AffectFlag.CHARM)):
-            if fch.master == ch.instance_id:
-                fch.affected_by &= ~AffectFlag.CHARM
-                fch.affect_strip("animate dead")
-                handler_game.act("$n slowly fades away.", fch, None, None, merc.TO_ROOM)
-                fch.extract(True)
-        else:
-            if fch.master == ch.instance_id:
-                handler_ch.stop_follower(fch)
-            if fch.leader == ch.instance_id:
-                fch.leader = fch.instance_id
+    """KBK handler.c extract_char 2661-2665: no pet is nuked. Pulled, KBK's
+    die_follower (lib/sys_world.py): a charmed or animated mob that follows
+    one fades away; the others stop following. At a death the followers go
+    in raw_kill (hooks/skills_fight_death.py)."""
+    if pulled:
+        api.pack_module("kbk/lib/sys_world.py").die_follower(ch)
     return True
 
 

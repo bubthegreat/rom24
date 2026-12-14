@@ -102,7 +102,7 @@ def rise(dead: Living, corpse: Items) -> None:
 
 def _leave_the_group(ch: Living) -> None:
     handler_ch.nuke_pets(ch)
-    handler_ch.die_follower(ch)
+    api.pack_module("kbk/lib/sys_world.py").die_follower(ch)
 
 
 @api.hook(api.hooks.logged_in)

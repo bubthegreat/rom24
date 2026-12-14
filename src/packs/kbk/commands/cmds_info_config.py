@@ -12,7 +12,6 @@ from rom24 import (
     comm,
     const,
     game_utils,
-    handler_ch,
     handler_game,
     handler_magic,
     hooks,
@@ -292,7 +291,7 @@ def do_nofollow(ctx: api.CommandCtx) -> None:
     else:
         ch.send("You no longer accept followers.\n")
         ch.act |= PlrFlag.NOFOLLOW
-        handler_ch.die_follower(ch)
+        api.pack_module("kbk/lib/sys_world.py").die_follower(ch)
 
 
 @api.command("nosummon", pos=merc.POS_DEAD, override=True)

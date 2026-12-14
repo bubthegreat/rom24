@@ -231,8 +231,10 @@ def die_follower(ch: Living) -> None:
     # Stock act_comm.c die_follower walks char_list, newest first (new
     # characters go to its head); instance.characters is oldest first.
     for fch in reversed(list(instance.characters.values())):
-        if fch.instance_id in instance.characters:  # an earlier answer may have taken one out
-            hooks.master_gone(fch, ch)  # stock: stop following, lead oneself
+        if fch.master == ch.instance_id:
+            stop_follower(fch)
+        if fch.leader == ch.instance_id:
+            fch.leader = fch.instance_id
     return
 
 

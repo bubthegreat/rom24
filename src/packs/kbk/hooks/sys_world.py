@@ -1,10 +1,11 @@
 """KBK's answers to the engine's rules of the world (KBK act_obj.c wear_obj,
-db.c create_mobile, act_comm.c is_same_group and die_follower, act_move.c
-move_char, comm.c write_to_buffer). The code is lib/sys_world.py's."""
+db.c create_mobile, act_comm.c is_same_group, act_move.c move_char, comm.c
+write_to_buffer). The code is lib/sys_world.py's. KBK's die_follower is
+there too: hooks/remainder_handler.py's followers_at_extract asks it."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Literal, cast
+from typing import TYPE_CHECKING, Literal
 
 from rom24 import api, game_utils, instance, merc, nanny
 
@@ -39,12 +40,6 @@ def mobs_talk(npc: Npc) -> int:
 def same_group(ach: Living, bch: Living) -> bool:
     """KBK act_comm.c is_same_group 2448-2469."""
     return bool(api.pack_module("kbk/lib/sys_world.py").is_same_group(ach, bch))
-
-
-@api.hook(api.hooks.master_gone)
-def charmies_fade(fch: Living, master: Living) -> bool | None:
-    """KBK act_comm.c die_follower 2060-2095."""
-    return cast("bool | None", api.pack_module("kbk/lib/sys_world.py").master_gone(fch, master))
 
 
 @api.hook(api.hooks.char_moves)

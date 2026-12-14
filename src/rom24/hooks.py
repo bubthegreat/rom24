@@ -717,9 +717,11 @@ def walk_runs_entry_progs(ch: Living, room: Room) -> bool:
 @_point(bool)
 def followers_at_extract(ch: Living, pulled: bool) -> bool:
     """``ch`` dies, or leaves the game (``pulled``): see to its pet and those
-    who follow it. Any answer counts. Stock handler.c extract_char 1926-1931:
-    the pet fades away (nuke_pets); pulled, the followers stop following
-    (die_follower)."""
+    who follow it. The one hook of what befalls them when their leader goes;
+    a pack's answer is all of it. Any answer counts. Stock handler.c
+    extract_char 1926-1931: the pet fades away (nuke_pets); pulled, the
+    followers stop following (die_follower: one who follows ``ch`` stops,
+    and one it leads leads itself)."""
     from rom24 import handler_ch
 
     handler_ch.nuke_pets(ch)
@@ -966,21 +968,6 @@ def same_group(ach: Living, bch: Living) -> bool:
     if bch.leader is not None:
         bch = instance.characters.get(bch.leader, bch)
     return ach == bch
-
-
-@_point(bool)
-def master_gone(fch: Living, master: Living) -> bool:
-    """``master`` leaves the game or dies (handler_ch.die_follower), and
-    ``fch`` is another character: see to ``fch``. True when done. Stock
-    act_comm.c die_follower's loop: one who follows ``master`` stops, and
-    one it leads leads itself."""
-    from rom24 import handler_ch
-
-    if fch.master == master.instance_id:
-        handler_ch.stop_follower(fch)
-    if fch.leader == master.instance_id:
-        fch.leader = fch.instance_id
-    return True
 
 
 @_point(bool)
