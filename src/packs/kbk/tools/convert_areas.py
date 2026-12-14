@@ -8,6 +8,13 @@ The first form converts each area named (or every one of area.lst) to
 second converts all of them in memory, and compares how many rooms, mobs and so
 on came out with a count of the source made another way.
 
+area_fixes.json, beside this file, says what the pack takes beyond KBK's
+files: the areas it loads that area.lst leaves out ("areas", after those of
+the list), and the exits it mends ("exits"). Each fix names a room, an exit,
+what the exit was in KBK's file (null: there was none), what it is now, and
+why. A fix whose "was" no longer matches stops the area: the source changed,
+and the fix must be looked at again.
+
 It reads as KBK does (src/db.c fread_room, fread_mobile, fread_object,
 load_resets, load_shops, load_helps; src/db2.c load_socials, load_improgs).
 What KBK works out as it loads an object, the armor and the weight by material,
@@ -20,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+import json
 import os
 import re
 import struct
@@ -37,7 +45,17 @@ if __name__ == "__main__":
 
 from rom24 import area_files, merc, packs  # noqa: E402
 from rom24 import flags as F  # noqa: E402, N812
-from rom24.area_files import AreaRow, HelpRow, MobRow, ObjectRow, ResetRow, RoomRow, ShopRow, SocialRow  # noqa: E402
+from rom24.area_files import (  # noqa: E402
+    AreaRow,
+    ExitRow,
+    HelpRow,
+    MobRow,
+    ObjectRow,
+    ResetRow,
+    RoomRow,
+    ShopRow,
+    SocialRow,
+)
 
 for _folder in ("flags", "sections"):  # the names this pack adds, and its part of a row
     packs.load_code(packs.folder_files(os.path.join(_PACK, _folder), "kbk/" + _folder))
@@ -393,6 +411,8 @@ def _read_mob(read: Reader, vnum: int) -> _Row:
             row[numbers[key]] = read.number()
         elif key in own:
             held[own[key]] = read.number()
+        elif key == "AFF" and len(read.text[read.at : read.text.find("\n", read.at)].split()) > 1:
+            row["affected_by"] = _flags(F.AffectFlag, _bitmask(read))  # saved when it was a bitmask
         elif key in families:
             field, family = families[key]
             row[field] = _flags(family, read.flag())
@@ -451,13 +471,8 @@ def _read_object(read: Reader, vnum: int, materials: dict[str, list[int]]) -> _R
             row["condition"] = read.number()
         elif key == "WEAR":
             row["wear_flags"] = _flags(F.WearFlag, read.flag())
-        elif key == "EXTRA":  # newbit.c load_bitmask: how many masks, how many bits, then each mask
-            masks, _count = read.number(), read.number()
-            value = 0
-            for _ in range(masks):
-                number, mask = read.number(), read.number()
-                value |= (mask & 0xFFFFFFFF) << (32 * number)  # an int: its last bit is the sign
-            row["extra_flags"] = _flags(F.ExtraFlag, value)
+        elif key == "EXTRA":
+            row["extra_flags"] = _flags(F.ExtraFlag, _bitmask(read))
         elif key == "RESTR":
             held["restrict"] = _bits(_RESTRICT, read.flag())
         elif key == "LIMIT":
@@ -485,6 +500,17 @@ def _read_object(read: Reader, vnum: int, materials: dict[str, list[int]]) -> _R
         row["material"] = row.get("material", "").lower() if row.get("material", "").lower() in materials else "none"
         _weigh(row, materials[row["material"]])
     return row
+
+
+def _bitmask(read: Reader) -> int:
+    """newbit.c load_bitmask: how many masks, how many bits, then each mask:
+    its place and its bits."""
+    masks, _count = read.number(), read.number()
+    value = 0
+    for _ in range(masks):
+        number, mask = read.number(), read.number()
+        value |= (mask & 0xFFFFFFFF) << (32 * number)  # an int: its last bit is the sign
+    return value
 
 
 def _read_type(read: Reader, vnum: int, row: _Row) -> None:
@@ -623,6 +649,40 @@ def _read_socials(read: Reader, socials: list[SocialRow]) -> None:
         socials.append(SocialRow(**row))
 
 
+# --- the pack's fixes ---------------------------------------------------------------
+
+FIXES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "area_fixes.json")
+
+
+def read_fixes(path: str = FIXES) -> dict[str, Any]:
+    with open(path, encoding="utf-8") as fp:
+        found: dict[str, Any] = json.load(fp)
+    return found
+
+
+def apply_fixes(found: Area, fixes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Mend the exits of the area's rooms that the fixes name. Returns the
+    fixes used: a fix for a room of another area is not."""
+    rooms = {room.vnum: at for at, room in enumerate(found.rooms)}
+    used = []
+    for fix in fixes:
+        if fix["room"] not in rooms:
+            continue
+        at = rooms[fix["room"]]
+        room = found.rooms[at]
+        door: ExitRow | None = getattr(room.exits, fix["exit"])
+        was = None if door is None else door.model_dump(mode="json")
+        if (fix["was"] is None) != (was is None) or any(
+            cast("dict[str, Any]", was)[field] != value for field, value in (fix["was"] or {}).items()
+        ):
+            raise KbkError("%s: room %d %s is %r, not %r as the fix says" % (found.name, fix["room"], fix["exit"], was, fix["was"]))
+        new = ExitRow.model_validate({**(was or {"to": None}), **fix["now"]})
+        exits = room.exits.model_copy(update={fix["exit"]: new})
+        found.rooms[at] = room.model_copy(update={"exits": exits})
+        used.append(fix)
+    return used
+
+
 # --- files ---------------------------------------------------------------------------
 
 
@@ -697,12 +757,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true", help="convert all in memory and compare counts with the source")
     parser.add_argument("source", help="KBK's area folder; only read")
     parser.add_argument("new", nargs="?", help="where the area folders go")
-    parser.add_argument("areas", nargs="*", help="the areas to convert (default: all of area.lst)")
+    parser.add_argument("areas", nargs="*", help="the areas to convert (default: all of area.lst, and area_fixes.json's)")
     args = parser.parse_args(argv)
     if not args.check and not args.new:
         parser.error("where to?")
     materials = read_materials(args.source)
-    names = area_names(args.source)
+    fixes = read_fixes()
+    names = area_names(args.source) + [name for name in fixes["areas"] if name not in area_names(args.source)]
+    used: list[dict[str, Any]] = []
     wrong = 0
     total: dict[str, int] = {}
     helps: list[HelpRow] = []
@@ -712,6 +774,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         try:
             found = read_file(args.source, name, index, materials)
+            used += apply_fixes(found, fixes["exits"])
         except ValueError as exc:
             print("NOT CONVERTED %s: %s" % (name, exc), file=sys.stderr)
             wrong += 1
@@ -730,6 +793,11 @@ def main(argv: list[str] | None = None) -> int:
                     wrong += 1
         elif found.area:
             save(found, os.path.join(args.new, name))
+    if not args.areas:
+        for fix in fixes["exits"]:
+            if fix not in used:
+                print("NOT USED: the fix of room %d %s: no area has the room" % (fix["room"], fix["exit"]), file=sys.stderr)
+                wrong += 1
     if not args.check:
         helps = with_login_screen(helps, login_screen(args.source))
         for file, rows in (("helps", helps), ("socials", socials)):

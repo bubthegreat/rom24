@@ -373,3 +373,52 @@ def test_the_login_screen_takes_the_place_of_the_greeting(tool, tmp_path):
     assert [row.text for row in tool.with_login_screen(helps, screen)] == [screen, "x"]
     (tmp_path / "bare" / "area").mkdir(parents=True)
     assert tool.with_login_screen(helps, tool.login_screen(str(tmp_path / "bare" / "area"))) == helps
+
+
+def test_an_older_aff_is_a_bitmask(tool):
+    """air.are and the other areas KBK's area.lst leaves out were saved when
+    a mob's AFF was a bitmask, as an object's EXTRA is (newbit.c
+    load_bitmask: how many masks, how many bits, then each mask)."""
+    old = AREA.replace("AFF   Le", "AFF   1 2 0 536", 1)
+    (mob,) = tool.parse("test", old, 0, MATERIALS).mobiles
+    assert flags.Names(flags.AffectFlag).write(mob.affected_by) == ["detect_invis", "detect_magic", "infrared"]
+    (bare,) = tool.parse("test", AREA.replace("AFF   Le", "AFF   0 0", 1), 0, MATERIALS).mobiles
+    assert bare.affected_by == flags.AffectFlag(0)
+
+
+def test_a_fix_changes_an_exit(tool, area):
+    fix = {"room": 5, "exit": "east", "was": {"key": 3120}, "now": {"key": 1, "flags": ["isdoor", "closed"]}, "why": "-"}
+    assert tool.apply_fixes(area, [fix]) == [fix]
+    door = area.rooms[0].exits.east
+    assert door.key == 1 and flags.Names(flags.ExitFlag).write(door.flags) == ["isdoor", "closed"]
+    assert door.to == 6 and door.keyword == "door oak"
+
+
+def test_a_fix_may_add_an_exit(tool, area):
+    fix = {"room": 6, "exit": "west", "was": None, "now": {"to": 5}, "why": "-"}
+    tool.apply_fixes(area, [fix])
+    assert area_files.dump(area.rooms[1])["exits"] == {"west": {"to": 5}}
+
+
+def test_a_fix_for_a_room_of_another_area_is_not_used(tool, area):
+    assert tool.apply_fixes(area, [{"room": 99, "exit": "east", "was": None, "now": {"to": 5}, "why": "-"}]) == []
+
+
+@pytest.mark.parametrize(
+    "fix",
+    [
+        {"room": 5, "exit": "east", "was": {"key": 7}, "now": {"key": 1}, "why": "-"},
+        {"room": 5, "exit": "east", "was": None, "now": {"key": 1}, "why": "-"},
+        {"room": 5, "exit": "west", "was": {"key": 3120}, "now": {"key": 1}, "why": "-"},
+    ],
+)
+def test_a_fix_whose_source_changed_stops_the_area(tool, area, fix):
+    """The source is not what the fix was made for: it must be looked at again."""
+    with pytest.raises(tool.KbkError):
+        tool.apply_fixes(area, [fix])
+
+
+def test_the_fixes_file_names_air(tool):
+    fixes = tool.read_fixes()
+    assert "air" in fixes["areas"]
+    assert all(set(fix) == {"room", "exit", "was", "now", "why"} and fix["why"] for fix in fixes["exits"])

@@ -1,0 +1,21 @@
+[
+ {
+  "vnum": 1001,
+  "name": "rose",
+  "short_descr": "a red rose",
+  "description": "A red rose is lying on the ground.",
+  "material": "none",
+  "item_type": "treasure",
+  "wear_flags": ["take", "head"],
+  "value": [6, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 24,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "rose",
+    "description": "It's a beautiful red rose, with a soft and romantic fragrance.\n"
+   }
+  ]
+ }
+]

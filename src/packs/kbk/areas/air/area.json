@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "In the Air",
+ "credits": "{ 5 10} Copper  In the Air",
+ "file_name": "air.are",
+ "index": 89,
+ "min_vnum": 1000,
+ "max_vnum": 1099
+}
