@@ -385,3 +385,29 @@ def test_one_seen_by_another_name_saves_under_its_own(booted_world):
     back = handler_pc.Pc.load("Truename")
     assert back is not None and back.name == back.true_name == "Truename"
     handler_pc.retire_pfile("Truename")
+
+
+TRACKED_PLAYERS = os.path.join(settings.DATA_DIR, "players")
+
+
+def _tracked_names():
+    return sorted(
+        name
+        for letter in os.listdir(TRACKED_PLAYERS)
+        if os.path.isdir(os.path.join(TRACKED_PLAYERS, letter))
+        for name in os.listdir(os.path.join(TRACKED_PLAYERS, letter))
+    )
+
+
+@pytest.mark.parametrize("name", _tracked_names())
+def test_each_character_the_repo_keeps_loads(name, booted_world, monkeypatch):
+    """A fresh clone boots on src/data/players, so each character there is
+    in the form the game reads now, with every object it names."""
+    monkeypatch.setattr(settings, "PLAYER_DIR", TRACKED_PLAYERS)
+    stub = handler_pc.Pc.load_stub(name)
+    assert stub is not None and stub.name == name
+    file = player_files.read(os.path.join(handler_pc.pfile_dir(name), "player.json"), PlayerFile)
+    ch = handler_pc.Pc.load(name)
+    assert ch is not None and ch.name == name
+    assert len(ch.inventory) == len(file.inventory) and not file.waiting
+    _gone(ch)
