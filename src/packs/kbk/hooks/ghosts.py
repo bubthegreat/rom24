@@ -124,6 +124,16 @@ def mark(ch: Living) -> str:
 @api.hook(api.hooks.refusal)
 def refusal(ch: Living, deed: hooks.Deed, target: Living | Items | Room | None) -> str | None:
     """Among characters, and of rooms. An immortal may do anything."""
+    return _refused(ch, deed, target)
+
+
+def attack_refusal(ch: Living, victim: Living) -> str | None:
+    """Why ``ch`` may not attack ``victim``, as refusal's. KBK's is_safe and
+    is_safe_spell ask it first (lib/sys_fight.py), as KBK's C does."""
+    return _refused(ch, "attack", victim)
+
+
+def _refused(ch: Living, deed: str, target: Living | Items | Room | None) -> str | None:
     one = handler_ch.answers_for(ch)
     if deed == "steal":
         return "The coins of the dead stick to their fingers." if _is_ghost(cast("Living", target)) else None
@@ -151,7 +161,7 @@ def refusal(ch: Living, deed: hooks.Deed, target: Living | Items | Room | None) 
     return "Your hand passes through the ghost." if _is_ghost(other) else None
 
 
-def _of_a_mob(ch: Living, deed: hooks.Deed, mob: Living) -> str | None:
+def _of_a_mob(ch: Living, deed: str, mob: Living) -> str | None:
     """What a ghost, or its charmed mob ``ch``, may not do to a mob."""
     if deed == "give coins":
         return None if mob.act & api.ActFlag.CHANGER else "Nobody living takes the coins of the dead."

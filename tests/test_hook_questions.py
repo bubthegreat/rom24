@@ -74,15 +74,37 @@ def test_the_first_reason_of_several_files_counts(pack, two, discord):
     assert "the answer must be of type str" in "".join(discord.drain())
 
 
-def test_attack(no, two):
+SAFE = """
+@api.hook(api.hooks.is_safe)
+def safe(ch, victim):
+    told.append(("melee", victim))
+    if victim is ch:
+        return None
+    ch.send("No attack.\\n")
+    return True
+
+@api.hook(api.hooks.is_safe_spell)
+def spell(ch, victim, area):
+    told.append(("spell", victim))
+    return True if area else None
+"""
+
+
+def test_attack(pack, two):
+    """is_safe and is_safe_spell are the one check of an attack (there is no
+    refusal "attack"): stock's rules, or a pack's answer."""
     ch, other = two
+    assert "attack" not in deeds()
     mob = spawn_mob(CITYGUARD, ch.in_room)
+    asked = pack("@api.hook(api.hooks.refusal)\ndef any(ch, deed, target):\n    told.append(deed)\n", "b/asked.py")
     for victim in (mob, other):
-        assert not (victim is mob and (fight.is_safe(ch, mob) or fight.is_safe_spell(ch, mob, False)))
-    heard = no("attack")
+        fight.is_safe(ch, victim), fight.is_safe_spell(ch, victim, False)
+    assert not (fight.is_safe(ch, mob) or fight.is_safe_spell(ch, mob, False)) and asked == []
+    said(ch)
+    heard = pack(SAFE)
     run(ch, "kill cityguard")
-    assert said(ch) == "No attack.\n" and ch.fighting is None and ("attack", mob) in heard
-    assert fight.is_safe_spell(ch, mob, True) and said(ch) == ""
+    assert said(ch) == "No attack.\n" and ch.fighting is None and ("melee", mob) in heard
+    assert fight.is_safe_spell(ch, mob, True) and said(ch) == "" and ("spell", mob) in heard
     assert not fight.is_safe(ch, ch)
     hit = mob.hit
     fight.damage(ch, mob, 50, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)

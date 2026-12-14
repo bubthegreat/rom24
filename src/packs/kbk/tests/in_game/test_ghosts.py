@@ -4,11 +4,16 @@ import os
 import pytest
 from helpers import _room, corpse_in_room, run, spawn_item, spawn_mob
 
-from rom24 import const, fight, handler_pc, hooks, instance, merc, settings
+from rom24 import api, const, fight, handler_pc, hooks, instance, merc, settings
 from rom24.flags import ActFlag, AffectFlag
 
 CITYGUARD, SWORD, BAG, ZOMBIE = 3060, 3022, 3032, 2901
 HOUR = 3600
+
+
+def refuses(ch, victim):
+    """Why a ghost's rules keep ``ch`` from attacking ``victim``; "": they do not."""
+    return api.pack_module("kbk/hooks/ghosts.py").attack_refusal(ch, victim) or ""
 
 
 def kbk(thing):
@@ -147,12 +152,12 @@ def test_a_pet_is_its_masters(players, said):
     ghost, living = players("Ghosta", ghost=True), players("Ghostb")
     zombie = spawn_mob(ZOMBIE, ghost.in_room)
     zombie.master, zombie.affected_by = ghost.instance_id, zombie.affected_by | AffectFlag.CHARM
-    assert hooks.refusal(zombie, "attack", living) and hooks.refusal(living, "attack", zombie)
-    assert hooks.refusal(ghost, "attack", zombie) == ""
+    assert refuses(zombie, living) and refuses(living, zombie)
+    assert refuses(ghost, zombie) == ""
     zombie.master = living.instance_id
-    assert hooks.refusal(ghost, "attack", zombie) and hooks.refusal(living, "attack", zombie) == ""
+    assert refuses(ghost, zombie) and refuses(living, zombie) == ""
     zombie.master = None
-    assert hooks.refusal(ghost, "attack", zombie) == "" and hooks.refusal(zombie, "attack", ghost) == ""
+    assert refuses(ghost, zombie) == "" and refuses(zombie, ghost) == ""
     zombie.extract(True)
 
 
@@ -185,7 +190,7 @@ def test_a_fight_of_the_living(players, said):
     ghost, living = players("Ghosta", ghost=True), players("Ghostb")
     guard = spawn_mob(CITYGUARD, ghost.in_room)
     guard.hit = guard.max_hit = 30000
-    assert hooks.refusal(ghost, "attack", guard) == ""
+    assert refuses(ghost, guard) == ""
     fight.set_fighting(living, guard)
     run(ghost, "kill cityguard")
     assert "That is a fight of the living." in said(ghost) and ghost.fighting is None
@@ -197,11 +202,11 @@ def test_a_fight_of_the_living(players, said):
     hooks.pulse("violence")
     assert guard.fighting is ghost and kbk(guard).ghosts
     fight.set_fighting(living, guard)
-    assert hooks.refusal(ghost, "attack", guard) == ""
+    assert refuses(ghost, guard) == ""
     hooks.pulse("violence")
     assert ghost.fighting is None and guard.fighting is living and not kbk(guard).ghosts
     assert "slips out of your hands" in said(ghost)
-    assert hooks.refusal(ghost, "attack", guard)
+    assert refuses(ghost, guard)
     fight.stop_fighting(guard, True)
     fight.stop_fighting(living, True)
     guard.extract(True)

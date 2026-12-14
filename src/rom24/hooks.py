@@ -460,9 +460,11 @@ def round_of_blows(ch: Living, victim: Living, dt: int | str) -> bool:
 @_point(bool)
 def is_safe(ch: Living, victim: Living) -> bool:
     """May ``ch`` not attack ``victim``? True: it may not, and ``ch`` has
-    been told why. Each caller of fight.is_safe asks this. Stock fight.c
-    is_safe: a pack's refusal ("attack"), then the safe rooms, the shops, the
-    pets and the clans."""
+    been told why. Each caller of fight.is_safe asks this: at each blow, for
+    a mob too, and by a skill that harms. A pack may add its own refusal
+    (True, after telling ``ch``), allow (False), or pass to stock (None).
+    Stock fight.c is_safe: the safe rooms, the shops, the pets and the
+    clans."""
     from rom24 import fight
 
     return fight.stock_is_safe(ch, victim)
@@ -471,8 +473,9 @@ def is_safe(ch: Living, victim: Living) -> bool:
 @_point(bool)
 def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
     """May ``ch``'s spell not hit ``victim``? ``area``: a spell at the whole
-    room. Nobody is told. Each caller of fight.is_safe_spell asks this. Stock
-    fight.c is_safe_spell."""
+    room. Nobody is told. Each caller of fight.is_safe_spell asks this; it
+    does not ask is_safe, so a pack's refusal of an attack answers both.
+    Stock fight.c is_safe_spell."""
     from rom24 import fight
 
     return fight.stock_is_safe_spell(ch, victim, area)
@@ -1023,15 +1026,15 @@ def text_out(ch: Living, text: str) -> str:
 
 # What one may do to another, to an object, or where it may go.
 type Deed = Literal[
-    "attack", "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "sacrifice",
+    "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "sacrifice",
     "sell", "buy", "buy many", "use", "steal", "enter", "invoke",
 ]
 
 
 @_point(str, "first")
 def refusal(ch: Living, deed: Deed, target: Living | Items | Room | None) -> str:
-    """Why ``ch`` may not do this; "": it may. "attack" is asked at each blow,
-    for a mob too, and by a spell or a skill that harms; "cast" by every spell
+    """Why ``ch`` may not do this; "": it may. (Whether one may attack another
+    is the decisions is_safe and is_safe_spell.) "cast" is asked by every spell
     at another; "take" of an object in a room or a container, also by a spell
     at one; "use" to drink of, fill from or go through what lies in the room;
     "buy" of what the keeper shows; "steal" by a thief among the mobs, at its

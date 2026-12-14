@@ -17,8 +17,8 @@ Shared code of the pack: ``api.pack_module("kbk/lib/sys_fight.py")``.
 KBK's short ghost is KBK's char_data ``ghost``: for 8 ticks after a death a
 player is an invincible ghost (Player.ghost_timer). It is not the pack's
 permanent ghost (hooks/ghosts.py, Player.ghost). The permanent ghost's rules
-come first: ``is_safe`` asks the engine's refusal (ghosts.py) before KBK's
-own rules, as stock's is_safe does.
+come first: ``is_safe`` and ``is_safe_spell`` ask ghosts.py's
+``attack_refusal`` before KBK's own rules.
 """
 
 from __future__ import annotations
@@ -83,6 +83,10 @@ def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
 
 
+def _ghosts() -> types.ModuleType:
+    return api.pack_module("kbk/hooks/ghosts.py")
+
+
 def _held(ch: Living) -> Any:  # noqa: ANN401 sections.py's Player or Mob
     return _state().char(ch)
 
@@ -135,14 +139,15 @@ def _protected(ch: Living, victim: Living) -> None:
 
 def is_safe(ch: Living, victim: Living) -> bool:
     """KBK fight.c is_safe 2186-2339. True: ``ch`` may not attack ``victim``,
-    and has been told why. First the pack's refusal (ghosts.py), as stock's.
+    and has been told why. First a ghost's rules (ghosts.py attack_refusal).
 
     KBK has no safe room, shop or pet here: those are is_safe_spell's.
     pc_data death_status HAS_DIED is left out: KBK never sets it (only a
     player's file could hold it)."""
     if victim.in_room is None or ch.in_room is None:
         return True
-    if victim is not ch and hooks.refused(ch, "attack", victim):
+    if victim is not ch and (reason := _ghosts().attack_refusal(ch, victim)):
+        ch.send(reason + "\n")
         return True
     if ch.is_npc() and victim.invis_level >= merc.LEVEL_HERO:
         return True
@@ -227,13 +232,13 @@ def _pk_of_masters(ch: Living, victim: Living) -> bool:
 
 def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
     """KBK fight.c is_safe_spell 2341-2434: stock's, with a newbie safe from
-    players, and a cabal where stock asks for a clan. First the pack's
-    refusal (ghosts.py), as stock's."""
+    players, and a cabal where stock asks for a clan. First a ghost's rules
+    (ghosts.py attack_refusal)."""
     if victim.in_room is None or ch.in_room is None:
         return True
     if victim is ch and area:
         return True
-    if victim is not ch and hooks.refusal(ch, "attack", victim):
+    if victim is not ch and _ghosts().attack_refusal(ch, victim):
         return True
     if victim.fighting is ch or victim is ch:
         return False

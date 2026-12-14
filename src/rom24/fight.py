@@ -891,8 +891,6 @@ def stock_is_safe(ch: Living, victim: Living) -> bool:
     """Stock fight.c is_safe."""
     if victim.in_room is None or ch.in_room is None:
         return True
-    if victim != ch and hooks.refused(ch, "attack", victim):
-        return True
     if victim.fighting == ch or victim == ch:
         return False
     if ch.is_immortal() and ch.level > LEVEL_IMMORTAL:
@@ -973,8 +971,6 @@ def stock_is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
     if victim.in_room is None or ch.in_room is None:
         return True
     if victim == ch and area:
-        return True
-    if victim != ch and hooks.refusal(ch, "attack", victim):
         return True
     if victim.fighting == ch or victim == ch:
         return False
