@@ -5,6 +5,9 @@ A pack is a folder that adds to the game, or takes the place of a part of it.
 kind of thing. Change them into your own game. The KBK pack (`src/packs/kbk`)
 is a big pack that shows each kind at full size.
 
+What a pack may and may not do is in the engine repo's `src/packs/AGENTS.md`.
+Read it, and give it to any coding agent that works on this pack.
+
 ## Turn it on
 
 ```
