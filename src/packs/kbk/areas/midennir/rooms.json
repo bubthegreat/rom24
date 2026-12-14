@@ -241,7 +241,9 @@
    },
    "west": {
     "to": 20601,
-    "key": 0
+    "keyword": "secret",
+    "key": 0,
+    "flags": ["isdoor"]
    }
   }
  },

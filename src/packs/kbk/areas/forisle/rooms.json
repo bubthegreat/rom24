@@ -1859,7 +1859,7 @@
    },
    "south": {
     "to": 8489,
-    "key": 0,
+    "key": 8432,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }
@@ -1879,7 +1879,7 @@
    },
    "south": {
     "to": 8490,
-    "key": 0,
+    "key": 8416,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }
@@ -1899,7 +1899,7 @@
    },
    "south": {
     "to": 8491,
-    "key": 0,
+    "key": 8418,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }
@@ -1919,7 +1919,7 @@
    },
    "south": {
     "to": 8492,
-    "key": 0,
+    "key": 8421,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }
@@ -1932,7 +1932,7 @@
   "exits": {
    "south": {
     "to": 8493,
-    "key": 0,
+    "key": 8430,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }
@@ -1965,7 +1965,7 @@
    },
    "down": {
     "to": 8495,
-    "key": 0,
+    "key": 8453,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }
@@ -1984,7 +1984,7 @@
    },
    "down": {
     "to": 8496,
-    "key": 0,
+    "key": 8454,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }
@@ -2003,7 +2003,7 @@
    },
    "down": {
     "to": 8497,
-    "key": 0,
+    "key": 8455,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   },
@@ -2028,7 +2028,7 @@
    },
    "down": {
     "to": 8498,
-    "key": 0,
+    "key": 8456,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }

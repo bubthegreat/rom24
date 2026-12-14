@@ -432,7 +432,9 @@
   "exits": {
    "north": {
     "to": 1124,
-    "description": "A watermill meets your gaze.\n"
+    "description": "A watermill meets your gaze.\n",
+    "keyword": "door",
+    "flags": ["isdoor"]
    },
    "down": {
     "to": 1146,
@@ -608,7 +610,8 @@
    },
    "south": {
     "to": 1134,
-    "description": "You see Delving Lane.\n"
+    "description": "You see Delving Lane.\n",
+    "flags": ["isdoor"]
    },
    "west": {
     "to": 1136,

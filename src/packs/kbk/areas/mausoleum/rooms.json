@@ -9,7 +9,8 @@
    "south": {
     "to": 4602,
     "keyword": "door",
-    "key": 4600
+    "key": 4600,
+    "flags": ["isdoor"]
    },
    "up": {
     "to": 717,
@@ -235,7 +236,8 @@
    },
    "west": {
     "to": 4609,
-    "key": 0
+    "key": 0,
+    "flags": ["isdoor"]
    }
   }
  },
@@ -321,7 +323,8 @@
    },
    "east": {
     "to": 4634,
-    "key": 0
+    "key": 0,
+    "flags": ["isdoor"]
    }
   }
  },
@@ -469,7 +472,8 @@
    "west": {
     "to": 4636,
     "keyword": "hidden",
-    "key": 0
+    "key": 0,
+    "flags": ["isdoor"]
    }
   }
  },
@@ -781,7 +785,8 @@
    "west": {
     "to": 4625,
     "keyword": "hidden",
-    "key": 0
+    "key": 0,
+    "flags": ["isdoor"]
    }
   }
  },

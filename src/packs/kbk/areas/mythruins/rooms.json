@@ -2811,7 +2811,8 @@
    },
    "down": {
     "to": 18114,
-    "key": 0
+    "key": 0,
+    "flags": ["isdoor", "nopass"]
    }
   }
  },

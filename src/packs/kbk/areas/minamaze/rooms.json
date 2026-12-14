@@ -1893,7 +1893,8 @@
   "exits": {
    "north": {
     "to": 17990,
-    "key": 0
+    "key": 17915,
+    "flags": ["isdoor", "pickproof", "nopass", "nobash"]
    },
    "east": {
     "to": 17981,

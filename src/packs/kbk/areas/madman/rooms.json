@@ -2399,7 +2399,8 @@
   "room_flags": ["indoors"],
   "exits": {
    "north": {
-    "to": 11257
+    "to": 11257,
+    "flags": ["isdoor"]
    }
   }
  },

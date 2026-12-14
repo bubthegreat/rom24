@@ -1,0 +1,70 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 1000,
+  "name": "oldstyle fairy dragon",
+  "short_descr": "A fairy dragon",
+  "long_descr": "A fairy dragon is fluttering around here looking for something to do...\n",
+  "description": "It's a cute little multi-colored dragon...about 2 foot long.\nIt gracefully dances around your head.\n",
+  "race": "human",
+  "sex": 0,
+  "level": 5,
+  "alignment": 500,
+  "act": ["npc", "stay_area", "mage"],
+  "affected_by": ["detect_invis", "detect_magic", "infrared"],
+  "off_flags": ["dodge", "assist_vnum"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hit_dice": [2, 7, 46],
+  "mana_dice": [5, 9, 100],
+  "dam_dice": [1, 5, 0],
+  "dam_type": 0,
+  "armor": [60, 60, 60, 80],
+  "start_pos": 8,
+  "default_pos": 8,
+  "wealth": 1,
+  "size": 2,
+  "spec_fun": "spec_cast_mage"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 1001,
+  "name": "oldstyle griffin",
+  "short_descr": "A griffin",
+  "long_descr": "A large black winged griffin swoops into an attack.\n",
+  "description": "Golden maned and black all over.  It's quite a beautiful creature if not\nfor the fact it is hungry and is attacking you!\n",
+  "race": "human",
+  "sex": 1,
+  "level": 8,
+  "alignment": 300,
+  "act": ["npc", "aggressive", "stay_area"],
+  "off_flags": ["disarm", "dodge", "trip", "assist_vnum"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hit_dice": [2, 7, 96],
+  "mana_dice": [4, 9, 100],
+  "dam_dice": [1, 7, 2],
+  "dam_type": 0,
+  "armor": [30, 30, 30, 90],
+  "start_pos": 8,
+  "default_pos": 8,
+  "wealth": 25,
+  "size": 2
+ }
+]

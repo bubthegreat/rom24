@@ -871,7 +871,10 @@
     "to": 9545
    },
    "south": {
-    "to": 9653
+    "to": 9653,
+    "keyword": "secret gate",
+    "key": 9593,
+    "flags": ["isdoor", "pickproof"]
    },
    "up": {
     "to": 9659
@@ -2775,7 +2778,10 @@
     "to": 9781
    },
    "south": {
-    "to": 9522
+    "to": 9522,
+    "keyword": "gate",
+    "key": 9501,
+    "flags": ["isdoor"]
    }
   }
  },
@@ -2793,7 +2799,10 @@
     "to": 9670
    },
    "west": {
-    "to": 9531
+    "to": 9531,
+    "keyword": "gate",
+    "key": 9501,
+    "flags": ["isdoor"]
    }
   }
  },
@@ -2835,7 +2844,9 @@
   "room_flags": ["indoors", "law"],
   "exits": {
    "north": {
-    "to": 9672
+    "to": 9672,
+    "keyword": "double doors",
+    "flags": ["isdoor"]
    },
    "east": {
     "to": 9661
@@ -2936,7 +2947,9 @@
   "room_flags": ["indoors", "law"],
   "exits": {
    "north": {
-    "to": 9677
+    "to": 9677,
+    "keyword": "door",
+    "flags": ["isdoor"]
    }
   },
   "extra_descr": [
@@ -3039,7 +3052,9 @@
   "room_flags": ["indoors", "law"],
   "exits": {
    "north": {
-    "to": 9682
+    "to": 9682,
+    "keyword": "door south",
+    "flags": ["isdoor"]
    }
   }
  },
@@ -3139,7 +3154,10 @@
     "flags": ["isdoor"]
    },
    "east": {
-    "to": 9682
+    "to": 9682,
+    "keyword": "door west",
+    "key": 9601,
+    "flags": ["isdoor", "pickproof"]
    },
    "south": {
     "to": 9686
@@ -3154,10 +3172,14 @@
   "room_flags": ["indoors", "law"],
   "exits": {
    "north": {
-    "to": 9689
+    "to": 9689,
+    "keyword": "secret door",
+    "flags": ["isdoor"]
    },
    "south": {
-    "to": 9687
+    "to": 9687,
+    "keyword": "secret door",
+    "flags": ["isdoor"]
    }
   }
  },
@@ -3197,7 +3219,10 @@
     "to": 9685
    },
    "south": {
-    "to": 9689
+    "to": 9689,
+    "keyword": "secret throne",
+    "key": 9600,
+    "flags": ["isdoor", "pickproof"]
    }
   }
  },

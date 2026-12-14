@@ -69,6 +69,7 @@
    "south": {
     "to": 28002,
     "description": "The gates are behind you.\n",
+    "key": 28005,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }

@@ -224,7 +224,9 @@
    },
    "west": {
     "to": 13004,
-    "key": 0
+    "keyword": "iron-clad",
+    "key": 0,
+    "flags": ["isdoor"]
    }
   }
  },
@@ -952,7 +954,8 @@
    "west": {
     "to": 13015,
     "keyword": "wooden door",
-    "key": 0
+    "key": 0,
+    "flags": ["isdoor"]
    }
   }
  },
@@ -974,7 +977,9 @@
    },
    "west": {
     "to": 13053,
-    "key": 0
+    "keyword": "iron",
+    "key": 0,
+    "flags": ["isdoor"]
    }
   }
  },
@@ -1028,7 +1033,9 @@
    },
    "west": {
     "to": 13010,
-    "key": 0
+    "keyword": "iron",
+    "key": 0,
+    "flags": ["isdoor"]
    }
   }
  },

@@ -7522,7 +7522,9 @@
     "description": "The entrance hall\n"
    },
    "south": {
-    "to": 17000
+    "to": 17000,
+    "keyword": "map",
+    "flags": ["isdoor"]
    }
   },
   "extra_descr": [

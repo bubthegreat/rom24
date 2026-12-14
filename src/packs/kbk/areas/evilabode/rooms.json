@@ -1232,6 +1232,7 @@
   "exits": {
    "east": {
     "to": 7676,
+    "key": 7661,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }
@@ -1339,7 +1340,7 @@
    },
    "west": {
     "to": 7688,
-    "key": 0,
+    "key": 7627,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }
@@ -1369,7 +1370,7 @@
   "exits": {
    "east": {
     "to": 7688,
-    "key": 0,
+    "key": 7627,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }
@@ -1488,6 +1489,7 @@
   "exits": {
    "up": {
     "to": 7693,
+    "key": 7662,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
    }
   }

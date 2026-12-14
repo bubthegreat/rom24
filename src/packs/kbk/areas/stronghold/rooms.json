@@ -1452,7 +1452,8 @@
    "down": {
     "to": 4304,
     "description": "A thick haze prevents seeing the way ahead of you.\n",
-    "key": 0
+    "key": 0,
+    "flags": ["isdoor"]
    }
   },
   "extra_descr": [
@@ -3040,7 +3041,8 @@
    "north": {
     "to": 4321,
     "description": "A thick haze prevents seeing the way ahead of you.\n",
-    "key": 0
+    "key": 4255,
+    "flags": ["isdoor", "pickproof"]
    },
    "east": {
     "to": 4330,
@@ -4604,7 +4606,8 @@
    "north": {
     "to": 4385,
     "description": "A thick haze prevents seeing the way ahead of you.\n",
-    "key": 0
+    "key": 4256,
+    "flags": ["isdoor", "pickproof"]
    },
    "east": {
     "to": 4387,

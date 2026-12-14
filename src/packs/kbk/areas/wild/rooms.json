@@ -3000,7 +3000,7 @@
   "exits": {
    "east": {
     "to": 26317,
-    "key": 0,
+    "key": 26200,
     "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]
    }
   }

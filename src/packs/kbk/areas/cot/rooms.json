@@ -1632,7 +1632,8 @@
   "room_flags": ["no_recall"],
   "exits": {
    "north": {
-    "to": 18353
+    "to": 18353,
+    "flags": ["isdoor", "pickproof"]
    },
    "east": {
     "to": 18305
