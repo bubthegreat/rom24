@@ -34,8 +34,8 @@ def spell_create_rose(ctx: api.SpellCtx) -> None:
     template = instance.item_templates.get(merc.OBJ_VNUM_ROSE)
     if template is None:
         # Stock's world always has the rose (limbo.are). A pack's world may
-        # not: KBK names 1001 but does not load the area that holds it, and
-        # its create_object(NULL) ends the game.
+        # not: it may name 1001 and not load the area that holds it. C's
+        # create_object(NULL) would end the game there.
         logger.warning("create rose: there is no object %d in this world", merc.OBJ_VNUM_ROSE)
         ch.send("You try to create a rose, but nothing happens.\n")
         return
