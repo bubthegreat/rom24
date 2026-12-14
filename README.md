@@ -64,6 +64,8 @@ Every file under `src` and `tools` is strict (per-area tests are exempt). New co
 
 ## Contributing ##
 
+AI coding agents, and people too, start with [AGENTS.md](AGENTS.md). It says where a change goes (the engine or a pack) and how to prove that it works.
+
 For the love of god, someone please help - I'm doing this because it's fun, but it's more fun to do it together!  Just PR changes - I'm not going to be very picky as long as they're an improvement.
 
 Even if you just pull it and test it locally to open bugs, opening bugs is awesome and appreciated.  If you're interested in becoming an owner on the repo, send me an email at bubthegreat@gmail.com
