@@ -670,7 +670,7 @@ def apply_fixes(found: Area, fixes: list[dict[str, Any]]) -> list[dict[str, Any]
             continue
         at = rooms[fix["room"]]
         room = found.rooms[at]
-        door: ExitRow | None = getattr(room.exits, fix["exit"])
+        door = cast("ExitRow | None", getattr(room.exits, fix["exit"]))
         was = None if door is None else door.model_dump(mode="json")
         if (fix["was"] is None) != (was is None) or any(
             cast("dict[str, Any]", was)[field] != value for field, value in (fix["was"] or {}).items()

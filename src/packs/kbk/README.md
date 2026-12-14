@@ -52,7 +52,8 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 
 | Part | From KBK |
 | --- | --- |
-| `areas/` | All of KBK's areas (87), with its helps and socials. Made by the converter: do not edit by hand while KBK's `.are` file is the source. |
+| `areas/` | All of KBK's areas (87), and air.are, which KBK's area.lst leaves out (88), with its helps and socials. Made by the converter: do not edit by hand while KBK's `.are` file is the source. |
+| `tools/area_fixes.json` | What the pack takes beyond KBK's files: the areas it adds (air) and the exits it mends, each with the evidence. The converter applies it. |
 | `lib/` | The pack's shared code (below): `state.py` (KBK's state of a character and an affect, KBK's lookups) and `fight.py` (KBK's damage and blows). |
 | `flags/`, `sections/` | The flags only KBK has, and what KBK keeps on a thing that stock does not (`thing.packs["kbk"]`): every field of KBK's `char_data` and `pc_data` that stock lacks, and of its `affect_data` (aftype, name, owner, message). A flag or a field that KBK's own code never reads is only kept and shown: the flags attack_evil, attack_good (a mob's) and current (an exit's), and the fields style, styles and forms. |
 | `commands/notes.py`, `lib/notes_helpers.py`, `hooks/notes.py` | KBK's note, idea, news and changes (note.c parse_note), with its rules of who reads what, `unread`'s count, and its 30-day prune at boot. Notes stay on the engine's boards; KBK's sqlite quirks that lose or change a note (a quote doubled; a note with a double quote, or a second one of the same key, lost while the player is told "Note sent.") are not copied: every note is kept as typed. |
@@ -149,7 +150,9 @@ checked against KBK's C compiled with gcc: 1,185,859 sums, no difference.
    Name every area that is in the pack, with `help` and `social`: those two
    make `areas/_global`. `--check <KBK's area folder>` converts all of them in
    memory and compares the counts. An exit to an area that is not here leads
-   nowhere, and the log says so.
+   nowhere, and the log says so. `tools/audit_world.py kbk` then lists the
+   world's broken exits, doors, keys and resets; mend one in
+   `tools/area_fixes.json`, not in the area's files, so a re-run keeps it.
 2. **A prog:** the load report (`reload` in the game shows it) has a line for
    each one that waits. Write it in the area's `progs.py` with the decorator of
    its trigger (`api.on_wear(28025)`). The line then goes away.
