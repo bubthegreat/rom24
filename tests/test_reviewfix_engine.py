@@ -1,13 +1,12 @@
 """Fixes from a review of the engine's extension points: each one keeps stock
 play as it was and makes a pack's answer behave as its docstring says."""
 import os
-import pathlib
 import sys
 
 import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
-from rom24 import fight, handler_game, hooks, instance, merc, notify, prog_triggers, registry, reload, settings
+from rom24 import fight, handler_game, instance, merc, notify, prog_triggers, registry, reload, settings
 from rom24.flags import ExitFlag, ExtraFlag, PlrFlag, RoomFlag
 
 HEAD = "from rom24 import api\ntold = []\n"
@@ -187,18 +186,7 @@ def test_an_affect_the_room_lacks_does_not_end(pack, booted_world):
     assert told == ["zzfog"]
 
 
-# --- 9. no derived game's names in the engine --------------------------------------------
-
-
-def test_the_engine_names_no_derived_game():
-    engine = pathlib.Path(hooks.__file__).parent
-    named = [
-        "%s:%d" % (path.name, number)
-        for path in sorted(engine.glob("*.py"))
-        for number, line in enumerate(path.read_text().splitlines(), 1)
-        if "kbk" in line.lower()
-    ]
-    assert named == []
+# --- 9. no derived game's names in the engine: tests/test_engine_pack_line.py ----------
 
 
 # --- 10. a fight prog that ends the fight: no assist --------------------------------------
