@@ -321,3 +321,22 @@ def test_a_mob_does_not_follow_tracks_out_of_its_area(hunter):
     kbk(ch).track_dir[edge.vnum] = door + 1
     api.pack_module("kbk/lib/sys_update.py").track_char(mob, ch)
     assert mob.in_room is edge
+
+
+def test_a_flyer_goes_up_from_temple_square_into_air(players):
+    """area_fixes.json gives back stock's way into air.are: Temple Square
+    (3005) up to "In the air..." (3057), up again to air's 1017, and down
+    the same way."""
+    from rom24.flags import AffectFlag
+    from rom24.handler_room import get_room_by_vnum
+
+    ch = players("Skyward")
+    ch.affected_by |= AffectFlag.FLYING
+    move_to(ch, get_room_by_vnum(3005))
+    run(ch, "up")
+    assert ch.in_room.vnum == 3057
+    run(ch, "up")
+    assert ch.in_room.vnum == 1017
+    run(ch, "down")
+    run(ch, "down")
+    assert ch.in_room.vnum == 3005
