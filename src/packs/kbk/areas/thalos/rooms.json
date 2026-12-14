@@ -870,7 +870,8 @@
    "west": {
     "to": 5210,
     "description": "A small side street runs past the house. \n",
-    "key": 0
+    "key": 0,
+    "flags": ["isdoor"]
    }
   }
  },

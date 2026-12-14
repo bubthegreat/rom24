@@ -422,3 +422,16 @@ def test_the_fixes_file_names_air(tool):
     fixes = tool.read_fixes()
     assert "air" in fixes["areas"]
     assert all(set(fix) == {"room", "exit", "was", "now", "why"} and fix["why"] for fix in fixes["exits"])
+
+
+def test_the_pack_has_what_each_fix_says(tool):
+    """The rooms in areas/ are the converter's, with the fixes applied: a
+    re-run gives the same files."""
+    rooms = {}
+    for path in (PACK / "areas").glob("*/rooms.json"):
+        rooms.update({row.vnum: row for row in area_files.load(str(path), area_files.RoomRow)})
+    for fix in tool.read_fixes()["exits"]:
+        door = getattr(rooms[fix["room"]].exits, fix["exit"])
+        assert door is not None, fix
+        have = door.model_dump(mode="json")
+        assert {field: have[field] for field in fix["now"]} == fix["now"], fix

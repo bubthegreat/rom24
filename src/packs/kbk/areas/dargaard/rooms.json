@@ -957,6 +957,7 @@
    },
    "west": {
     "to": 16146,
+    "key": 16112,
     "flags": ["isdoor", "closed", "locked", "pickproof"]
    }
   }

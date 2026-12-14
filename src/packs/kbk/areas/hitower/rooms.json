@@ -518,6 +518,7 @@
    "south": {
     "to": 1323,
     "keyword": "oak door",
+    "key": 1323,
     "flags": ["isdoor", "closed", "locked"]
    }
   }
@@ -1416,7 +1417,8 @@
     "flags": ["isdoor", "closed"]
    },
    "south": {
-    "to": 1381
+    "to": 1381,
+    "flags": ["isdoor"]
    }
   }
  },
@@ -2371,7 +2373,9 @@
     "to": 1439
    },
    "east": {
-    "to": 1436
+    "to": 1436,
+    "keyword": "door wooden",
+    "flags": ["isdoor"]
    },
    "south": {
     "to": 1440,
@@ -2941,7 +2945,7 @@
    "north": {
     "to": 1474,
     "keyword": "door metal grey",
-    "key": 1473,
+    "key": 0,
     "flags": ["isdoor", "closed", "pickproof"]
    },
    "south": {
@@ -2959,13 +2963,13 @@
    "north": {
     "to": 1475,
     "keyword": "door obsidian black",
-    "key": 1474,
+    "key": 0,
     "flags": ["isdoor", "closed", "pickproof"]
    },
    "south": {
     "to": 1473,
     "keyword": "door metal grey",
-    "key": 1473,
+    "key": 0,
     "flags": ["isdoor", "closed", "pickproof"]
    }
   }
@@ -2980,13 +2984,13 @@
    "north": {
     "to": 1476,
     "keyword": "door ivory white",
-    "key": 1475,
+    "key": 0,
     "flags": ["isdoor", "closed", "pickproof"]
    },
    "south": {
     "to": 1474,
     "keyword": "door obsidian black",
-    "key": 1474,
+    "key": 0,
     "flags": ["isdoor", "closed", "pickproof"]
    }
   }
@@ -3004,7 +3008,7 @@
    "south": {
     "to": 1475,
     "keyword": "door white ivory",
-    "key": 1475,
+    "key": 0,
     "flags": ["isdoor", "closed", "pickproof"]
    }
   }

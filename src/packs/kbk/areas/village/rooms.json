@@ -982,7 +982,9 @@
   "room_flags": ["indoors", "no_recall", "law", "no_gate"],
   "exits": {
    "north": {
-    "to": 13253
+    "to": 13253,
+    "keyword": "iron door",
+    "flags": ["isdoor"]
    }
   }
  },

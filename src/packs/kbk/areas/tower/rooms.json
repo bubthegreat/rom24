@@ -352,7 +352,9 @@
   "exits": {
    "east": {
     "to": 11424,
-    "key": 0
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
    },
    "south": {
     "to": 11417,

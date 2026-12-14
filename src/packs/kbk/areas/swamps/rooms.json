@@ -678,7 +678,8 @@
     "to": 1545
    },
    "west": {
-    "to": 1543
+    "to": 1543,
+    "flags": ["isdoor", "pickproof"]
    }
   }
  },

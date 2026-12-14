@@ -2360,6 +2360,7 @@
   "exits": {
    "up": {
     "to": 21670,
+    "key": 21625,
     "flags": ["isdoor", "closed", "locked", "pickproof"]
    }
   }
