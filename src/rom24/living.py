@@ -1457,8 +1457,6 @@ class Living(
         """
         if not hooks.may_wear(self, item):
             return
-        if hooks.refused(self, "wear", item):
-            return
         if item.item_type == merc.ITEM_LIGHT:
             category = ("light",)
         else:

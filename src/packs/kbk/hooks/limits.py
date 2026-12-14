@@ -135,13 +135,22 @@ def a_mob_died(victim: Living, killer: Living) -> None:
 @api.hook(api.hooks.refusal)
 def refusal(ch: Living, deed: hooks.Deed, target: Living | Items | Room | None) -> str | None:
     """Of things. An immortal may do anything, and a mob too."""
-    one = handler_ch.answers_for(ch)
-    if deed not in ("take", "use", "wear", "sacrifice", "sell", "buy", "buy many"):
+    if deed not in ("take", "use", "sacrifice", "sell", "buy", "buy many"):
         return None
+    return _refused(ch, deed, cast("Items", target))
+
+
+def wear_refusal(ch: Living, thing: Items) -> str | None:
+    """Why ``ch`` may not wear ``thing``, as refusal's. KBK's answer to the
+    engine's may_wear asks it (hooks/sys_world.py)."""
+    return _refused(ch, "wear", thing)
+
+
+def _refused(ch: Living, deed: str, thing: Items) -> str | None:
+    one = handler_ch.answers_for(ch)
     if one.is_npc() or state_checks.IS_IMMORTAL(one):
         return None
     ghost = _is_ghost(one)
-    thing = cast("Items", target)
     ghostly = _held(thing).ghostly
     if deed in ("buy", "buy many"):
         if ghost or not _limit(thing.vnum) or not thing.extra_flags & api.ExtraFlag.INVENTORY:

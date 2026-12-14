@@ -16,9 +16,14 @@ if TYPE_CHECKING:
 
 
 @api.hook(api.hooks.may_wear)
-def no_level_gate(ch: Living, item: Items) -> Literal[True]:
+def no_level_gate(ch: Living, item: Items) -> bool:
     """KBK act_obj.c wear_obj 1630-1925 and wield_obj 4496-4657: no level
-    gate. Anyone may wear what it has."""
+    gate. Anyone may wear what it has, but for a ghost's rules and a limited
+    thing's (hooks/limits.py), which tell ``ch`` why."""
+    reason = api.pack_module("kbk/hooks/limits.py").wear_refusal(ch, item)
+    if reason:
+        ch.send(reason + "\n")
+        return False
     return True
 
 

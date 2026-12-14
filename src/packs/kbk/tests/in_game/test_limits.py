@@ -3,7 +3,7 @@ import pytest
 from helpers import _room, corpse_in_room, run, spawn_item, spawn_mob
 
 from rom24 import const, db, fight, handler_magic, handler_pc, hooks, instance, merc, object_creator, update
-from rom24.flags import AffectFlag, ExtraFlag
+from rom24.flags import AffectFlag, ExtraFlag, WearFlag
 
 CITYGUARD, SWORD, BAG, ZOMBIE = 3060, 3022, 3032, 2901
 SHOP, CAP = 3035, 3067
@@ -75,6 +75,24 @@ def test_all_a_ghost_takes_is_ghostly_for_good(players, said):
     assert inner.in_room is living.in_room and living.inventory == []
     run(ghost, "get all")
     assert {inner.instance_id, bag.instance_id} == set(ghost.inventory)
+
+
+def test_the_living_may_not_wear_what_is_ghostly(players, said):
+    """KBK's answer to the engine's may_wear (hooks/sys_world.py): no level
+    gate, but a ghost's rules (wear_refusal here) still refuse."""
+    living = players("Ghostb", level=5)
+    vnum = next(
+        vnum for vnum, item in sorted(instance.item_templates.items())
+        if item.wear_flags & WearFlag.BODY and item.item_type == merc.ITEM_ARMOR
+    )
+    armor = spawn_item(vnum, living)
+    armor.level, kbk(armor).ghostly = 40, True
+    said(living)
+    run(living, "wear %s" % armor.name.split()[0])
+    assert said(living) == "Your hand passes through it.\n" and not armor.equipped_to
+    kbk(armor).ghostly = False
+    run(living, "wear %s" % armor.name.split()[0])
+    assert armor.equipped_to
 
 
 def test_a_ghostly_thing_is_saved_as_one(players):

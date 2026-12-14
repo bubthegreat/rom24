@@ -928,9 +928,10 @@ def update_aggression() -> bool:
 @_point(bool)
 def may_wear(ch: Living, item: Items) -> bool:
     """May ``ch`` put on, wield or hold ``item``? When not, the handler tells
-    ``ch`` and the room why. Asked first by Living.wear_obj. Stock
-    act_obj.c wear_obj 1379-1386: the item's level must not be above
-    one's own."""
+    ``ch`` (and the room, if it likes) why. Asked first by Living.wear_obj:
+    the one check of wearing. A pack may lift stock's rule (True), refuse in
+    its own words (False), or pass to it (None). Stock act_obj.c wear_obj
+    1379-1386: the item's level must not be above one's own."""
     from rom24 import handler_game, merc
 
     if ch.level < item.level:
@@ -1022,7 +1023,7 @@ def text_out(ch: Living, text: str) -> str:
 
 # What one may do to another, to an object, or where it may go.
 type Deed = Literal[
-    "attack", "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "wear", "sacrifice",
+    "attack", "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "sacrifice",
     "sell", "buy", "buy many", "use", "steal", "enter", "invoke",
 ]
 

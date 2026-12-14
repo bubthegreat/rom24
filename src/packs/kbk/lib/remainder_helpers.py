@@ -419,9 +419,9 @@ def wear_obj(ch: Living, obj: Items, replace: bool) -> None:
     """KBK act_obj.c wear_obj 1630-1921: the first place the object fits, in
     KBK's order. No level gate. The hands (held, shield, light) share KBK's
     second hand with the second weapon (hands_full). A weapon is wielded,
-    not worn. The pack's refusals of "wear" (ghosts, limits) come first, as
-    in the engine's wear_obj."""
-    if hooks.refused(ch, "wear", obj):
+    not worn. KBK's answer to the engine's may_wear (a ghost's and a
+    limited thing's rules) comes first, as in the engine's wear_obj."""
+    if not hooks.may_wear(ch, obj):
         return
     flags = obj.wear_flags
     if flags & WearFlag.FINGER:

@@ -1,5 +1,6 @@
 """The questions that the engine asks (rom24.hooks), each at its place."""
 import os
+import typing
 from types import SimpleNamespace
 
 import pytest
@@ -65,11 +66,11 @@ def test_the_first_reason_of_several_files_counts(pack, two, discord):
     ch, other = two
     assert hooks.refusal(ch, "take", other) == "" and not hooks.refused(ch, "take", other)
     pack(REFUSE.replace("{deeds!r}", "('take',)"))
-    pack("@api.hook(api.hooks.refusal)\ndef no(ch, deed, target):\n    return 'Never.' if deed == 'wear' else None\n", "b/two.py")
+    pack("@api.hook(api.hooks.refusal)\ndef no(ch, deed, target):\n    return 'Never.' if deed == 'sell' else None\n", "b/two.py")
     assert hooks.refused(ch, "take", other) and said(ch) == "No take.\n"
-    assert hooks.refusal(ch, "wear", other) == "Never." and hooks.refusal(ch, "give", other) == ""
+    assert hooks.refusal(ch, "sell", other) == "Never." and hooks.refusal(ch, "give", other) == ""
     pack("@api.hook(api.hooks.refusal)\ndef no(ch, deed, target):\n    return 5\n", "c/three.py")
-    assert hooks.refusal(ch, "wear", other) == "Never."
+    assert hooks.refusal(ch, "sell", other) == "Never."
     assert "the answer must be of type str" in "".join(discord.drain())
 
 
@@ -117,11 +118,50 @@ def test_cast_reaches_each_spell_at_another(no, two, monkeypatch):
     assert all(target is not ch for _deed, target in heard)
 
 
+def deeds():
+    return typing.get_args(hooks.Deed.__value__)
+
+
+WEAR_GATE = """
+@api.hook(api.hooks.may_wear)
+def gate(ch, item):
+    told.append(item.level)
+    if item.level > 60:
+        ch.send("Too grand.\\n")
+        return False
+    return True if item.level > ch.level else None
+"""
+
+
+def test_wearing_is_one_decision(pack, two):
+    """may_wear is wear_obj's one check (there is no refusal "wear"): stock's
+    level gate, or a pack's answer, which may lift the gate, refuse with its
+    own words, or pass (None) to stock's."""
+    ch, _other = two
+    assert "wear" not in deeds()
+    sword = spawn_item(SWORD, ch)
+    sword.level = ch.level + 1
+    run(ch, "wield sword")
+    assert said(ch) == "You must be level %d to use this object.\n" % sword.level and not sword.equipped_to
+    told = pack(WEAR_GATE)
+    run(ch, "wield sword")
+    assert sword.equipped_to and told == [sword.level]
+    run(ch, "remove sword")
+    sword.level = 61
+    said(ch)
+    run(ch, "wield sword")
+    assert said(ch) == "Too grand.\n" and not sword.equipped_to
+    sword.level = 1
+    run(ch, "wield sword")
+    assert sword.equipped_to
+    sword.extract()
+
+
 @pytest.mark.parametrize(
     "deed, command",
     [
         ("follow", "follow asktwo"), ("give", "give sword asktwo"), ("give coins", "give 5 gold asktwo"),
-        ("drop coins", "drop 5 gold"), ("take", "get bag"), ("wear", "wield sword"), ("sacrifice", "sacrifice bag"),
+        ("drop coins", "drop 5 gold"), ("take", "get bag"), ("sacrifice", "sacrifice bag"),
         ("group", "group asktwo"), ("rescue", "rescue asktwo"),
     ],
 )
@@ -141,7 +181,7 @@ def test_a_command_is_refused(no, two, deed, command):
     heard = no(deed)
     run(ch, command)
     assert said(ch) == "No %s.\n" % deed
-    assert (deed, {"drop coins": None, "take": bag, "wear": sword, "sacrifice": bag}.get(deed, other)) in heard
+    assert (deed, {"drop coins": None, "take": bag, "sacrifice": bag}.get(deed, other)) in heard
     assert ch.gold == 5 and sword.in_living is ch and not sword.equipped_to and bag.in_room is ch.in_room
     assert ch.master is None and other.leader in (None, ch.instance_id)
     other.master = other.leader = other.fighting = None
