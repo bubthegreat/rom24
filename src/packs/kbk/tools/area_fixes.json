@@ -123,6 +123,12 @@
     {"room": 26319, "exit": "east", "was": {"key": 0}, "now": {"key": 26200},
      "why": "KBK's file has the same. Room 26319 (Within the Spirit Realm, wild) east is locked with key 0; the other side, 26317 (On the Path, wild) west, takes key 26200. Who went in with key 26200 could not unlock it from this side, so a reset locked them in."},
     {"room": 28003, "exit": "south", "was": {"key": -1}, "now": {"key": 28005},
-     "why": "KBK's file has the same. Room 28003 (Inside the Obsidian Palace, obsidian) south is locked with key -1; the other side, 28002 (Gates of the Obsidian Palace, obsidian) north, takes key 28005. Who went in with key 28005 could not unlock it from this side, so a reset locked them in. Its own text says \"The gates are behind you.\""}
+     "why": "KBK's file has the same. Room 28003 (Inside the Obsidian Palace, obsidian) south is locked with key -1; the other side, 28002 (Gates of the Obsidian Palace, obsidian) north, takes key 28005. Who went in with key 28005 could not unlock it from this side, so a reset locked them in. Its own text says \"The gates are behind you.\""},
+    {"room": 3005, "exit": "up", "was": null, "now": {"to": 3057, "description": "You see the air.\n"},
+     "why": "Stock ROM's way into air.are, which the pack loads (\"areas\"). KBK kept Midgaard's \"In the air...\" (3057), \"You are floating in the air above Temple Square\", and air's 1017 still leads down to it, but KBK cut Temple Square's way up (its 'down' leads elsewhere). This gives back stock's exit as stock has it (src/areas/midgaard, rooms 3005 and 3057)."},
+    {"room": 3057, "exit": "up", "was": null, "now": {"to": 1017, "description": "More of the same.\n"},
+     "why": "Stock ROM's way into air.are, which the pack loads (\"areas\"). KBK kept Midgaard's \"In the air...\" (3057), \"You are floating in the air above Temple Square\", and air's 1017 still leads down to it, but KBK cut 3057's way up. This gives back stock's exit as stock has it (src/areas/midgaard, rooms 3005 and 3057)."},
+    {"room": 3057, "exit": "down", "was": null, "now": {"to": 3005, "description": "Back down on the earth where you should be!\n"},
+     "why": "Stock ROM's way into air.are, which the pack loads (\"areas\"). KBK kept Midgaard's \"In the air...\" (3057), \"You are floating in the air above Temple Square\", and air's 1017 still leads down to it, but KBK cut 3057's way down. This gives back stock's exit as stock has it (src/areas/midgaard, rooms 3005 and 3057)."}
   ]
 }

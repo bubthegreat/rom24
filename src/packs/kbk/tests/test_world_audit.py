@@ -31,10 +31,12 @@ def test_kbk_has_no_error(report):
     assert report["errors"] == []
 
 
-def test_air_loads_and_nothing_leads_there(report):
-    """air.are is in the game (area_fixes.json). KBK leads no exit into it, and
-    its one way out goes down to Midgaard's "In the air..." (3057), which KBK
-    left with no exits: the owner rules on a way in."""
+def test_air_is_reached_the_way_stock_reaches_it(report):
+    """air.are is in the game (area_fixes.json). KBK kept Midgaard's "In the
+    air..." (3057) but cut its exits; area_fixes.json gives back stock's:
+    Temple Square 3005 up to 3057, 3057 up to air's 1017 and down to 3005."""
     notes = report["notes"]
-    assert "one-way exit: 1017 down -> 3057 (3057 has no up)" in notes
-    assert "unreachable room: 1017" in notes
+    assert not any(note.startswith("one-way exit: 1017 down") for note in notes)
+    assert not any(note.startswith("one-way exit: 3057") for note in notes)
+    assert "unreachable room: 1017" not in notes
+    assert "unreachable room: 3057" not in notes

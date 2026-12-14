@@ -107,6 +107,10 @@
     "to": 3004,
     "description": "You see the entrance to the Priests Guild.\n"
    },
+   "up": {
+    "to": 3057,
+    "description": "You see the air.\n"
+   },
    "down": {
     "to": 29350,
     "description": "You see a strange rift torn in the ground.\n"
@@ -1174,7 +1178,17 @@
   "name": "In the air...",
   "description": "WOW you can fly!  You are floating in the air above Temple Square of Midgaard.\n",
   "sector_type": 9,
-  "room_flags": ["no_mob", "law"]
+  "room_flags": ["no_mob", "law"],
+  "exits": {
+   "up": {
+    "to": 1017,
+    "description": "More of the same.\n"
+   },
+   "down": {
+    "to": 3005,
+    "description": "Back down on the earth where you should be!\n"
+   }
+  }
  },
  {
   "vnum": 3058,
