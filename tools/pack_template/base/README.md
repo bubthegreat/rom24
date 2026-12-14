@@ -25,7 +25,7 @@ Several folders are separated by `:` (on Windows, `;`).
 The three folders are the game's own: its players, its notes and bans, and
 its world's saved state. The first character made in an empty player folder
 becomes the implementor. The engine's own `src/data/players` holds a few test
-characters in an old form, and the game will not start on them.
+characters, so a game started on it has no implementor to make.
 
 ## What is here
 

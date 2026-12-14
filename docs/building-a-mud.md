@@ -52,9 +52,8 @@ PYROM_EXTRA_PACKS_DIRS=<folder> PYROM_PACKS=core,mygame uv run pytest <folder>/m
 Connect with any telnet client to port 1337 (`PYROM_PORT` changes it).
 
 The folders hold your game's players, its notes and bans, and its world's
-saved state. Without them it uses `src/data`, which every game shares, and
-whose `players` holds a few test characters in an old form that the game
-will not start on.
+saved state. Without them it uses `src/data`, which every game run from
+this checkout shares, and whose `players` holds a few test characters.
 
 The first character made in an empty player folder becomes the implementor:
 the highest level, with every immortal command (`goto`, `sset`, `reload`).

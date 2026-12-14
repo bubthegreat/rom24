@@ -32,8 +32,8 @@ telnet localhost 1337
 
 The three folders hold the game's players, its notes and bans, and its
 world's saved state. The repo's own `src/data/players` holds a few test
-characters in an old form, and the game will not start on them. The first
-character made in an empty player folder becomes the implementor.
+characters, and the first character made in an empty player folder becomes
+the implementor.
 
 `tools/play_check.py` proves the game is playable by playing it. It starts a
 real server with its own temporary folders, connects over telnet, and plays:
