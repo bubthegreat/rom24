@@ -83,20 +83,44 @@ def test_a_reverse_exit_to_another_room_is_a_note():
     assert "one-way exit: 1 west -> 3 (3 east -> 2)" in notes
 
 
-def test_a_locked_door_with_no_key_is_an_error():
+def test_a_locked_door_nothing_opens_is_an_error():
+    """No key, no pick (key -1, or pickproof) and no pass door (nopass)."""
     found = world()
-    found["rooms"][1]["exits"]["north"] = {"to": 2, "key": -1, "flags": ["isdoor", "closed", "locked"]}
-    found["rooms"][2]["exits"]["south"] = {"to": 1, "key": -1, "flags": ["isdoor", "closed", "locked"]}
+    found["rooms"][1]["exits"]["north"] = {"to": 2, "key": -1, "flags": ["isdoor", "closed", "locked", "nopass"]}
+    found["rooms"][2]["exits"]["south"] = {"to": 1, "key": 0, "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]}
     assert keys(audit_world.audit(found).errors) == [
         "locked door with no key: 1 north",
         "locked door with no key: 2 south",
     ]
 
 
+def test_a_locked_side_whose_other_side_takes_a_key_is_an_error():
+    """The key opens the door from one side only: who goes in with it is
+    locked in at the next reset."""
+    found = world(objects={5: {"area": "Test", "item_type": "key", "value": [0, 0, 0, 0, 0]}})
+    found["rooms"][1]["exits"]["north"] = {"to": 2, "key": 5, "flags": ["isdoor", "closed", "locked"]}
+    found["rooms"][2]["exits"]["south"] = {"to": 1, "key": -1, "flags": ["isdoor", "closed", "locked"]}
+    assert keys(audit_world.audit(found).errors) == ["locked door with no key: 2 south (the other side takes 5)"]
+
+
+def test_a_locked_door_a_pick_or_pass_door_opens_is_a_note():
+    """Stock do_pick: a key of 0 may be picked, -1 not; pass door goes
+    through a door that is not nopass."""
+    found = world()
+    found["rooms"][1]["exits"]["north"] = {"to": 2, "key": 0, "flags": ["isdoor", "closed", "locked", "nopass"]}
+    found["rooms"][2]["exits"]["south"] = {"to": 1, "key": -1, "flags": ["isdoor", "closed", "locked", "pickproof"]}
+    report = audit_world.audit(found)
+    assert keys(report.errors) == []
+    assert keys(report.notes) == [
+        "locked door only a pick or pass door opens: 1 north",
+        "locked door only a pick or pass door opens: 2 south",
+    ]
+
+
 def test_a_door_a_reset_locks_needs_a_key_too():
     found = world(resets=[{"area": "Test", "command": "D", "arg1": 1, "arg2": 0, "arg3": 2, "arg4": 0}])
-    found["rooms"][1]["exits"]["north"]["flags"] = ["isdoor"]
-    found["rooms"][2]["exits"]["south"]["flags"] = ["isdoor"]
+    found["rooms"][1]["exits"]["north"]["flags"] = ["isdoor", "nopass"]
+    found["rooms"][2]["exits"]["south"]["flags"] = ["isdoor", "nopass"]
     assert keys(audit_world.audit(found).errors) == ["locked door with no key: 1 north"]
 
 
@@ -203,7 +227,7 @@ STOCK_ERRORS: list[str] = [
     "door on one side only: 939 up (948 down is no door)",
     "door on one side only: 1124 south (1125 north is no door)",
     "door on one side only: 1134 north (1135 south is no door)",
-    "locked door with no key: 1327 south",
+    "locked door with no key: 1327 south (the other side takes 1323)",
     "door on one side only: 1381 north (1379 south is no door)",
     "door on one side only: 1436 west (1437 east is no door)",
     "key is no object: 1473 north key 1473",
@@ -215,10 +239,8 @@ STOCK_ERRORS: list[str] = [
     "door on one side only: 2201 north (2202 south is no door)",
     "key is no object: 2205 east key 2297",
     "door on one side only: 2211 east (2212 west is no door)",
-    "locked door with no key: 2222 west",
     "door on one side only: 2222 west (2232 east is no door)",
     "key is no object: 2223 west key 2297",
-    "locked door with no key: 3405 north",
     "door on one side only: 5142 east (5146 west is no door)",
     "door on one side only: 5210 east (5244 west is no door)",
     "door on one side only: 5310 east (5344 west is no door)",
@@ -229,7 +251,7 @@ STOCK_ERRORS: list[str] = [
     "door on one side only: 7102 down (7400 up is no door)",
     "door on one side only: 7207 west (7204 east is no door)",
     "door on one side only: 8306 west (8305 east is no door)",
-    "locked door with no key: 8727 east",
+    "locked door with no key: 8727 east (the other side takes 8712)",
     "door on one side only: 9138 north (9139 south is no door)",
     "door on one side only: 9522 north (9667 south is no door)",
     "door on one side only: 9531 east (9668 west is no door)",

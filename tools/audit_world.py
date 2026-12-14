@@ -12,8 +12,11 @@ another.
 Errors, which a player meets as a broken world:
 
 - an exit to a room vnum that does not exist;
-- a locked door with no key (the exit's flags, or a 'D' reset that locks it),
-  a key vnum that no object has, a door on one side but not the other;
+- a locked door with no key (the exit's flags, or a 'D' reset, lock it):
+  its other side takes a key and it does not, or nothing opens it at all (no
+  key, no pick: stock do_pick will not pick a key of -1 or a pickproof
+  lock, and no pass door: nopass);
+- a key vnum that no object has, a door on one side but not the other;
 - a reset that names a mob, an object, a room, an exit or a door that does
   not exist, and a 'G' or 'E' with no 'M' before it in its area.
 
@@ -22,6 +25,8 @@ Notes, which are often meant (mazes, slides, one-way portals):
 - a one-way exit: A leads to B, and B has no way back to A in the reverse
   direction;
 - an exit to vnum 0 or less (stock fix_exits: it leads nowhere, quietly);
+- a locked door with no key on either side that a pick or pass door opens
+  (a thief's door, or one a prog opens);
 - a door whose two sides reset to different states (open, closed, locked);
 - a room that no exit or portal reaches from the rooms where the engine puts
   characters (area_loader_json.NEEDED);
@@ -141,6 +146,7 @@ def _check_exits(
     one_way: list[Finding] = []
     nowhere: list[Finding] = []
     differ: list[Finding] = []
+    keyless: list[Finding] = []
 
     def state(vnum: int, door: str, flags: set[str]) -> int:
         """How a reset leaves the door: 0 open, 1 closed, 2 locked. A 'D'
@@ -162,11 +168,17 @@ def _check_exits(
             if to not in rooms:
                 errors.append(Finding("exit to missing room", "%s -> %d" % (where, to)))
                 continue
+            back = rooms[to]["exits"].get(REVERSE[door])
             if state(vnum, door, flags) == 2 and key <= 0:
-                errors.append(Finding("locked door with no key", where))
+                other = back["key"] if back is not None and back["to"] == vnum else -1
+                if other > 0:
+                    errors.append(Finding("locked door with no key", "%s (the other side takes %d)" % (where, other)))
+                elif (key < 0 or "pickproof" in flags) and "nopass" in flags:
+                    errors.append(Finding("locked door with no key", where))
+                else:
+                    keyless.append(Finding("locked door only a pick or pass door opens", where))
             if key > 0 and key not in objects:
                 errors.append(Finding("key is no object", "%s key %d" % (where, key)))
-            back = rooms[to]["exits"].get(REVERSE[door])
             if back is None:
                 one_way.append(Finding("one-way exit", "%s -> %d (%d has no %s)" % (where, to, to, REVERSE[door])))
             elif back["to"] != vnum:
@@ -184,7 +196,7 @@ def _check_exits(
                     differ.append(Finding("door sides differ", text))
     # The resets' errors came first.
     report.errors[:0] = errors
-    report.notes += one_way + nowhere + differ
+    report.notes += one_way + nowhere + keyless + differ
 
 
 def _check_resets(
