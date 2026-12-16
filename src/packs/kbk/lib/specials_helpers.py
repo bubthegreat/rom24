@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import api, const, game_utils, handler_game, instance, merc, special
+from rom24 import api, const, game_utils, instance, merc, special
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
@@ -135,32 +135,6 @@ def cast_spell(name: str, level: int, ch: Living, victim: Living | None, as_sn: 
 def absorbed(ch: Living, victim: Living, name: str) -> bool:
     """KBK magic.c check_absorb: the victim's absorb takes the spell."""
     return cast("bool", api.pack_module("kbk/lib/fight.py").check_absorb(ch, victim, name))
-
-
-def affect(
-    ch: Living,
-    name: str | int,
-    *,
-    level: int,
-    duration: int,
-    location: int = merc.APPLY_NONE,
-    modifier: int = 0,
-    bitvector: int = 0,
-    aftype: int | None = None,
-    label: str = "",
-    strippable: bool = True,
-) -> None:
-    """KBK init_affect, the fields set, affect_to_char. ``label`` is KBK's
-    af.name (what `affects` calls it)."""
-    paf = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type=name, level=level, duration=duration, location=location, modifier=modifier,
-        bitvector=bitvector,
-    )
-    kbk = _state().affect(paf)
-    kbk.aftype = _state().AFT_SPELL if aftype is None else aftype
-    kbk.name = label
-    kbk.strippable = strippable
-    ch.affect_add(paf)
 
 
 # --- words ------------------------------------------------------------------------------------

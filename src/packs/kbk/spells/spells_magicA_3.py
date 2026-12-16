@@ -78,6 +78,7 @@ def spell_curse_weapon(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8386-8644. KBK works out a chance to fail from the
     weapon's bonuses, then throws it away for number_range(5, 95); only
     whether it has this spell's hitroll and damroll is kept."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
@@ -129,7 +130,7 @@ def spell_curse_weapon(ctx: api.SpellCtx) -> None:
                     bitvector=paf.bitvector,
                 ),
             )
-    af = magic.affect(sn, level, -1, modifier=-1, where=merc.TO_OBJECT)
+    af = handler.init_affect(sn, level, -1, modifier=-1, where=merc.TO_OBJECT)
     mod2 = game_utils.number_range(0, 6)
     if mod2 < 5:
         af.location = (merc.APPLY_STR, merc.APPLY_DEX, merc.APPLY_CON, merc.APPLY_INT, merc.APPLY_WIS)[mod2]
@@ -166,7 +167,7 @@ def spell_curse_weapon(ctx: api.SpellCtx) -> None:
                     paf.modifier += added
                     paf.level = max(paf.level, level)
         else:
-            obj.affected.insert(0, magic.affect(sn, level, -1, location, added, where=where))
+            obj.affected.insert(0, handler.init_affect(sn, level, -1, location, added, where=where))
 
 
 @api.spell(
@@ -186,6 +187,7 @@ def spell_bless_weapon(ctx: api.SpellCtx) -> None:
     """KBK magic.c 7350-7525. The sword becomes a holy avenger (2906) that
     its caster owns (KBK's weapon flags avenger, shadowbane and lightbringer:
     flags/spells_magicA_flags.py)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -231,7 +233,7 @@ def spell_bless_weapon(ctx: api.SpellCtx) -> None:
     avenger.value[1] = number
     avenger.value[2] = size
     avenger.weight = obj.weight
-    af = magic.affect(sn, level, -1, merc.APPLY_HITROLL, dam_bonus, where=merc.TO_OBJECT, aftype=state.AFT_SPELL)
+    af = handler.init_affect(sn, level, -1, merc.APPLY_HITROLL, dam_bonus, where=merc.TO_OBJECT, aftype=state.AFT_SPELL)
     avenger.affect_add(af)
     af.location, af.modifier = merc.APPLY_DAMROLL, hit_bonus
     avenger.affect_add(af)
@@ -271,6 +273,7 @@ def spell_brew(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6656-7016. A spell slot of the made item holds the spell's
     name, "" where KBK holds -1 (none); a wand's or staff's charges stay
     numbers."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -438,7 +441,7 @@ def spell_brew(ctx: api.SpellCtx) -> None:
     else:
         ch.send("Your alchemy process causes a small explosion!\n")
         handler_game.act("BANG!  A small explosion errupts in $N's face.", ch, None, ch, merc.TO_ROOM)
-    ch.affect_add(magic.affect(sn, level, 8, aftype=state.AFT_POWER))
+    ch.affect_add(handler.init_affect(sn, level, 8, aftype=state.AFT_POWER))
     obj.extract()
 
 
@@ -717,14 +720,14 @@ def _too_many(ch: Living, young: bool, only_one: bool, by_leader: bool) -> bool:
 def _elemental_comes(ctx: api.SpellCtx, elemental: Npc, msg: str, arrive: str, rebel: str, obeys: int) -> None:
     """KBK magic.c 5751-5780 and the like: the elemental's level, health and
     alignment, the caster's wait to call the next, and whether it obeys."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     elemental.level = 51
     elemental.hit = elemental.max_hit
     elemental.alignment = ch.alignment
-    ch.affect_add(magic.affect(ctx.sn, ctx.level, 15, aftype=state.AFT_SPELL, msg=msg))
+    ch.affect_add(handler.init_affect(ctx.sn, ctx.level, 15, aftype=state.AFT_SPELL, msg=msg))
     cast("Room", ch.in_room).put(elemental)
     handler_game.act(arrive, elemental, None, None, merc.TO_ROOM)
     if game_utils.number_percent() > obeys:

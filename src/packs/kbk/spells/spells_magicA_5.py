@@ -137,6 +137,7 @@ def spell_acid_blast(ctx: api.SpellCtx) -> None:
 def spell_armor(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1174-1201. Stock: -20 armor; KBK: -75 (AC_PER_ONE_PERCENT_DECREASE_DAMAGE), and the caster's
     aftype."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     victim = cast(
         "Living", ctx.target
@@ -148,7 +149,7 @@ def spell_armor(ctx: api.SpellCtx) -> None:
             handler_game.act("$N is already armored.", ch, None, victim, merc.TO_CHAR)
         return
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, ctx.level, 24, merc.APPLY_AC, AC_PER_ONE_PERCENT_DECREASE_DAMAGE, aftype=magic.spell_aftype(ch)
     )
     victim.affect_add(af)
@@ -174,6 +175,7 @@ def spell_armor(ctx: api.SpellCtx) -> None:
 def spell_bless(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1203-1249. Stock blesses an object; KBK refuses one, and the affect is a supplication's
     (AFT_COMMUNE)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     if ctx.target_type == merc.TARGET_ITEM:
         ch.send("Uh, what are you thinking?\n")
@@ -186,9 +188,8 @@ def spell_bless(ctx: api.SpellCtx) -> None:
             handler_game.act("$N already has divine favor.", ch, None, victim, merc.TO_CHAR)
         return
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     bonus = 1 if level < 8 else level // 8
-    af = magic.affect(ctx.sn, level, 6 + level, merc.APPLY_HITROLL, bonus, aftype=state.AFT_COMMUNE)
+    af = handler.init_affect(ctx.sn, level, 6 + level, merc.APPLY_HITROLL, bonus, aftype=state.AFT_COMMUNE)
     victim.affect_add(af)
     af.location, af.modifier = merc.APPLY_SAVING_SPELL, -bonus
     victim.affect_add(af)
@@ -214,6 +215,7 @@ def spell_bless(ctx: api.SpellCtx) -> None:
 def spell_blindness(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1251-1286. Stock: 1 + level hours, and the race may shrug it off; KBK: level / 3 hours, at
     most 9, and a lich always makes the caster fail."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -225,7 +227,7 @@ def spell_blindness(ctx: api.SpellCtx) -> None:
         handler_game.act("You failed to blind $N.", ch, None, victim, merc.TO_CHAR)
         return
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, level, min(level // 3, 9), merc.APPLY_HITROLL, -4, AffectFlag.BLIND, aftype=magic.spell_aftype(ch)
     )
     victim.affect_add(af)
@@ -291,6 +293,7 @@ def spell_calm(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1355-1436. Stock: a player's level counts half, and a calmed mob or player gets -2 or -5; KBK
     counts the whole level, skips the cabals' mobs, and a player's calm is 2 hours at -level / 10. The engine's
     refusal of a spell on another is kept, as core's calm keeps it."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -323,7 +326,7 @@ def spell_calm(ctx: api.SpellCtx) -> None:
             duration, modifier = level // 4, -5
         else:
             duration, modifier = 2, game_utils.c_div(-1 * level, 10)
-        af = magic.affect(
+        af = handler.init_affect(
             ctx.sn, level, duration, merc.APPLY_HITROLL, modifier, AffectFlag.CALM, aftype=magic.spell_aftype(ch)
         )
         vch.affect_add(af)
@@ -468,6 +471,7 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
 )
 def spell_change_sex(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1665-1697. KBK adds the aftype and the affect's words for `affects`."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -481,11 +485,10 @@ def spell_change_sex(ctx: api.SpellCtx) -> None:
     if handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
         return
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     modifier = 0
     while modifier == 0:
         modifier = game_utils.number_range(0, 2) - victim.sex
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, level, 2 * level, merc.APPLY_SEX, modifier, aftype=state.AFT_SPELL, msg="modifies anatomy"
     )
     victim.affect_add(af)
@@ -511,12 +514,12 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1699-1786. KBK: only mobs; a shopkeeper kills the caster (raw_kill: here fight.slain, the
     engine's death, with the shopkeeper as the killer); a mob with a special, an aggressive one or a cabal guard
     ignores it; one charmed follower at most; and words for each refusal."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if not victim.is_npc() and not ch.is_immortal():
         ch.send("You can only charm mobiles.\n")
         return
@@ -561,7 +564,7 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
         handler_ch.stop_follower(victim)
     handler_ch.add_follower(victim, ch)
     victim.leader = ch.instance_id
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn,
         level,
         game_utils.number_fuzzy(level // 4),
@@ -591,6 +594,7 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
 )
 def spell_chill_touch(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1788-1830. KBK's table differs, the damage is doubled, and spellcraft doubles it again."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     victim = cast(
         "Living", ctx.target
@@ -603,7 +607,7 @@ def spell_chill_touch(ctx: api.SpellCtx) -> None:
         dam *= 2
     if not handler_magic.saves_spell(level, victim, merc.DAM_COLD):
         handler_game.act("$n turns blue and shivers.", victim, None, None, merc.TO_ROOM)
-        victim.affect_join(magic.affect(ctx.sn, level, 6, merc.APPLY_STR, -1, aftype=state.AFT_SPELL))
+        victim.affect_join(handler.init_affect(ctx.sn, level, 6, merc.APPLY_STR, -1, aftype=state.AFT_SPELL))
     else:
         dam = game_utils.c_div(dam, 2)
     _damage(ch, victim, dam, ctx.sn, merc.DAM_COLD)
@@ -709,6 +713,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2356-2465. KBK: a curse on an object adds 5 to saves (stock 1); on a character it lasts 2 +
     level / 5 (stock 2 * level), adds an affect that keeps one from recall, tells who resists, and the vest of
     vnum 14005 takes 20 levels off it."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level, sn = ctx.ch, ctx.level, ctx.sn
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -729,7 +734,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
                     "The holy aura of $p is too powerful for you to overcome.", ch, obj, None, merc.TO_CHAR
                 )
             return
-        af = magic.affect(
+        af = handler.init_affect(
             sn, level, 2 * level, merc.APPLY_SAVES, 5, ExtraFlag.EVIL, merc.TO_OBJECT, aftype=magic.spell_aftype(ch)
         )
         obj.affect_add(af)
@@ -754,7 +759,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
             handler_game.act("You resist $n's curse.", ch, None, victim, merc.TO_VICT)
             handler_game.act("$N resists $n's curse.", ch, None, victim, merc.TO_ROOM)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         sn,
         level,
         2 + game_utils.c_div(level, 5),

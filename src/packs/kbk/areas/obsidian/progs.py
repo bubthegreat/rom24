@@ -284,6 +284,7 @@ def speech_prog_sword_prince(ctx: Ctx) -> None:
 @api.on_fight(obj=28027)
 def fight_prog_crown_prince(ctx: Ctx) -> None:
     """KBK iprog.c 1195-1238."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, obj, victim = _bearer(ctx)
     if not (_kbk().is_worn(obj) and game_utils.number_percent() < 80 and victim is not None):
         return
@@ -293,7 +294,7 @@ def fight_prog_crown_prince(ctx: Ctx) -> None:
         act(text, ch, None, victim, merc.TO_ROOM)
         act(text, ch, None, victim, merc.TO_CHAR)
         if not victim.is_affected("hold person") and not handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER):
-            _kbk().affect(victim, "hold person", aftype=_kbk().AFT_SPELL, level=ch.level)
+            victim.affect_add(handler.init_affect("hold person", level=ch.level))
             victim.send("Your muscles stop responding as the terror of the Abyss strikes you!\n")
             act("$n suddenly stiffens up, $s face the only sign of the terrors $e faces.", victim, None, None, merc.TO_ROOM)
     if 60 < infchance < 90:
@@ -313,6 +314,8 @@ def fight_prog_crown_prince(ctx: Ctx) -> None:
 @api.on_speech(obj=28027)
 def speech_prog_crown_prince(ctx: Ctx) -> None:
     """KBK iprog.c 1240-1283: with the prince's blade in hand, a word stuns."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, obj, victim = _bearer(ctx)
     if not _kbk().is_worn(obj):
         return
@@ -336,9 +339,7 @@ def speech_prog_crown_prince(ctx: Ctx) -> None:
     act("$n's wrath crushes you into submission!", ch, None, victim, merc.TO_VICT)
     fight.stop_fighting(victim, True)
     victim.position = merc.POS_SLEEPING
-    _kbk().affect(
-        victim, "stun", level=obj.level, aftype=_kbk().AFT_MALADY, duration=2, bitvector=api.AffectFlag.SLEEP
-    )
+    victim.affect_add(handler.init_affect("stun", obj.level, 2, bitvector=api.AffectFlag.SLEEP, aftype=state.AFT_MALADY))
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
 
 

@@ -17,10 +17,6 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-# KBK merc.h AFT_*: what kind of affect it is (KBK shows them apart).
-AFT_SPELL, AFT_SKILL, AFT_POWER, AFT_MALADY, AFT_COMMUNE, AFT_INVIS = range(6)
-# KBK merc.h APPLY_* past stock's: hooks/combat.py answers the engine for them (affect_location).
-APPLY_REGENERATION, APPLY_DAM_MOD, APPLY_ATTACK_MOD, APPLY_ENHANCED_MOD, APPLY_SIZE = 27, 28, 29, 30, 31
 HIT_NOMULT = 1  # KBK merc.h: damage_new's multiplier that multiplies nothing
 
 # KBK merc.h WEAPON_*, by number. KBK has a staff class (9), which stock has not.
@@ -63,39 +59,6 @@ def people(where: Room) -> list[Living]:
 def master(ch: Living) -> Living | None:
     """KBK ch->master."""
     return instance.characters.get(ch.master) if ch.master is not None else None
-
-
-def affect(
-    ch: Living,
-    sn: str,
-    *,
-    where: int = merc.TO_AFFECTS,
-    level: int = 0,
-    duration: int = 0,
-    location: int = merc.APPLY_NONE,
-    modifier: int = 0,
-    bitvector: int = 0,
-    aftype: int = AFT_SPELL,
-    name: str | None = None,
-    owner: str | None = None,
-    shown: str | None = None,
-) -> handler_game.AFFECT_DATA:
-    """KBK init_affect, then affect_to_char. KBK's own fields (aftype, name,
-    owner_name, affect_list_msg) go in the affect's KBK section, where
-    `affects` and the player file read them."""
-    af = handler_game.AFFECT_DATA(
-        where=where,
-        type=sn,
-        level=level,
-        duration=duration,
-        location=location,
-        modifier=modifier,
-        bitvector=bitvector,
-    )
-    held = af.packs["kbk"]
-    held.aftype, held.name, held.owner_name, held.affect_list_msg = aftype, name or "", owner or "", shown or ""
-    ch.affect_add(af)
-    return af
 
 
 def find_affect(ch: Living, sn: str) -> handler_game.AFFECT_DATA | None:

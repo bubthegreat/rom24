@@ -66,6 +66,7 @@ def _room_of(vnum: int) -> Room | None:
 def _protection(ctx: api.SpellCtx, bit: AffectFlag, rejected: bool, refusal: str, msg: str, felt: str, told: str) -> None:
     """KBK magic.c spell_protection_evil 4581-4619 and spell_protection_good
     4621-4659: two affects, one of saves and one that says what it does."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character
@@ -80,11 +81,11 @@ def _protection(ctx: api.SpellCtx, bit: AffectFlag, rejected: bool, refusal: str
         return
     aftype = helpers.spell_aftype(ch)
     victim.affect_add(
-        helpers.affect(ctx.sn, ctx.level, 24, location=merc.APPLY_SAVING_SPELL, modifier=-1, bitvector=bit, aftype=aftype)
+        handler.init_affect(ctx.sn, ctx.level, 24, location=merc.APPLY_SAVING_SPELL, modifier=-1, bitvector=bit, aftype=aftype)
     )
     if bit == AffectFlag.PROTECT_EVIL:  # KBK tells the victim before the second affect for evil, after it for good
         victim.send(felt)
-    victim.affect_add(helpers.affect(ctx.sn, ctx.level, 24, bitvector=bit, aftype=aftype, msg=msg))
+    victim.affect_add(handler.init_affect(ctx.sn, ctx.level, 24, bitvector=bit, aftype=aftype, msg=msg))
     if bit == AffectFlag.PROTECT_GOOD:
         victim.send(felt)
     if ch is not victim:
@@ -245,6 +246,7 @@ def spell_remove_curse(ctx: api.SpellCtx) -> None:
 )
 def spell_sanctuary(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_sanctuary 4837-4901."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
@@ -261,7 +263,7 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
         ch.send("You can only grant this supplications on yourself.\n")
         return
     if 50 < state.skill(ch, "shroud") and not state.cabal_down(ch, "empire", True) and state.is_evil(ch):
-        af = helpers.affect(
+        af = handler.init_affect(
             "shroud", level, level // 6, bitvector=AffectFlag.SANCTUARY, aftype=state.AFT_POWER,
             msg="reduces damage taken by %d%%" % DAM_REDUX_BLACK_SANC,
         )
@@ -270,7 +272,7 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
         handler_game.act("$n is surrounded by a black aura.", victim, None, None, merc.TO_ROOM)
         victim.send("You are surrounded by a black aura.\n")
         return
-    af = helpers.affect(
+    af = handler.init_affect(
         ctx.sn, level, level // 6, bitvector=AffectFlag.SANCTUARY, aftype=helpers.spell_aftype(ch),
         msg="reduces damage taken by %d%%" % DAM_REDUX_SANC,
     )
@@ -295,6 +297,7 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
 )
 def spell_shield(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_shield 4903-4928."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: as above
@@ -305,7 +308,7 @@ def spell_shield(ctx: api.SpellCtx) -> None:
             handler_game.act("$N is already protected by a shield.", ch, None, victim, merc.TO_CHAR)
         return
     victim.affect_add(
-        helpers.affect(ctx.sn, ctx.level, 14 + ctx.level, aftype=helpers.spell_aftype(ch), msg="reduces damage taken by 5%")
+        handler.init_affect(ctx.sn, ctx.level, 14 + ctx.level, aftype=helpers.spell_aftype(ch), msg="reduces damage taken by 5%")
     )
     handler_game.act("$n is surrounded by a force shield.", victim, None, None, merc.TO_ROOM)
     victim.send("You are surrounded by a force shield.\n")
@@ -328,6 +331,7 @@ def spell_shield(ctx: api.SpellCtx) -> None:
 def spell_stone_skin(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_stone_skin 5066-5093. As KBK, the caster's own
     affect is the one that stops it."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: as above
@@ -338,7 +342,7 @@ def spell_stone_skin(ctx: api.SpellCtx) -> None:
             handler_game.act("$N is already as hard as can be.", ch, None, victim, merc.TO_CHAR)
         return
     victim.affect_add(
-        helpers.affect(ctx.sn, ctx.level, ctx.level, aftype=helpers.spell_aftype(ch), msg="reduces damage taken by 20%")
+        handler.init_affect(ctx.sn, ctx.level, ctx.level, aftype=helpers.spell_aftype(ch), msg="reduces damage taken by 20%")
     )
     handler_game.act("$n's skin turns to stone.", victim, None, None, merc.TO_ROOM)
     victim.send("Your skin turns to stone.\n")
@@ -398,7 +402,7 @@ def spell_shocking_grasp(ctx: api.SpellCtx) -> None:
 )
 def spell_sleep(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_sleep 4952-4988."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: as above
@@ -414,7 +418,7 @@ def spell_sleep(ctx: api.SpellCtx) -> None:
     if state.cabal_outer_guard(victim):
         handler_game.act("$N resisted your sleep spell.", ch, None, victim, merc.TO_CHAR)
         return
-    af = helpers.affect(ctx.sn, level, 5, bitvector=AffectFlag.SLEEP, aftype=state.AFT_SPELL, msg="afflicts sleep")
+    af = handler.init_affect(ctx.sn, level, 5, bitvector=AffectFlag.SLEEP, aftype=state.AFT_SPELL, msg="afflicts sleep")
     victim.affect_join(af)
     if state_checks.IS_AWAKE(victim):
         victim.send("You feel very sleepy ..... zzzzzz.\n")
@@ -438,6 +442,7 @@ def spell_sleep(ctx: api.SpellCtx) -> None:
 )
 def spell_slow(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_slow 4990-5064."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
@@ -472,7 +477,7 @@ def spell_slow(ctx: api.SpellCtx) -> None:
         handler_game.act("$n starts moving at normal speed again.", victim, None, None, merc.TO_ROOM)
         return
     modifier = -1 - (level >= 18) - (level >= 25) - (level >= 32)
-    af = helpers.affect(
+    af = handler.init_affect(
         ctx.sn, level, level // 4, location=merc.APPLY_DEX, modifier=modifier, bitvector=AffectFlag.SLOW,
         aftype=state.AFT_SPELL, msg="reduces likelihood of attacks and decreases dexterity by %d" % modifier,
     )
@@ -501,13 +506,14 @@ def spell_slow(ctx: api.SpellCtx) -> None:
 )
 def spell_weaken(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_weaken 5267-5290."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: as above
     if victim.is_affected(ctx.sn) or handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
         ch.send("You failed to weaken them.\n")
         return
-    af = helpers.affect(
+    af = handler.init_affect(
         ctx.sn, level, level // 2, location=merc.APPLY_STR, modifier=-1 * (level // 8), bitvector=AffectFlag.WEAKEN,
         aftype=helpers.spell_aftype(ch),
     )

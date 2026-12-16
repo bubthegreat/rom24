@@ -53,14 +53,6 @@ def _improve(ch: Living, name: str, success: bool, mult: int) -> None:
         cast("Pc", ch).check_improve(name, success, mult)  # Pc: is_pc above (see Living.is_npc)
 
 
-def _kbk(af: handler_game.AFFECT_DATA, aftype: str, msg: str = "") -> handler_game.AFFECT_DATA:
-    """KBK's af.aftype (AFT_SPELL, ...) and af.affect_list_msg of an affect."""
-    state = api.pack_module("kbk/lib/state.py")
-    state.affect(af).aftype = getattr(state, aftype)
-    state.affect(af).affect_list_msg = msg
-    return af
-
-
 def _cabal_of(ch: Living) -> str:
     """KBK's ch->cabal (lib/cabals_helpers.py)."""
     return cast("str", api.pack_module("kbk/lib/cabals_helpers.py").of(ch))
@@ -277,6 +269,7 @@ def do_brandish(ctx: api.CommandCtx) -> None:
 def _brandish_sceptre_dead(ch: Living) -> None:
     """KBK act_obj.c brandish_sceptre_dead 4017-4062: the undead mobs here
     stand still, and may be stunned."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     stun = "power word stun" if "power word stun" in const.skill_table else ""
     for victim_id in list(cast("Room", ch.in_room).people):  # Room: one who does this is in a room, as in KBK's C
         victim = instance.characters.get(victim_id)
@@ -294,9 +287,7 @@ def _brandish_sceptre_dead(ch: Living) -> None:
         if not stun:
             continue
         if not victim.is_affected(stun) and not handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER):
-            victim.affect_add(_kbk(handler_game.AFFECT_DATA(
-                where=merc.TO_AFFECTS, type=stun, location=merc.APPLY_DEX, modifier=-5, duration=6, bitvector=0, level=ch.level,
-            ), "AFT_SPELL"))
+            victim.affect_add(handler.init_affect(stun, ch.level, 6, location=merc.APPLY_DEX, modifier=-5))
 
 
 def _horn_count(ch: Living) -> int:
@@ -440,6 +431,8 @@ def do_zap(ctx: api.CommandCtx) -> None:
 def do_quaff(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_quaff 2167-2267. No level test; not while fighting; the lich
     quest's elixirs and the Timekeeper's diver's draught."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if _rager_refuses(ch, "potions"):
@@ -463,16 +456,17 @@ def do_quaff(ctx: api.CommandCtx) -> None:
     if obj.vnum in (OBJ_VNUM_CORRECT_LICH_ELIXIR, OBJ_VNUM_INCORRECT_LICH_ELIXIR):
         # The lich quest reads the level: 59 is the right elixir, 60 the wrong.
         level = 59 if obj.vnum == OBJ_VNUM_CORRECT_LICH_ELIXIR else 60
-        ch.affect_add(_kbk(handler_game.AFFECT_DATA(
-            where=merc.TO_AFFECTS, type="lich elixir affect", duration=-1, location=APPLY_ENHANCED_MOD, modifier=8, level=level,
-        ), "AFT_INVIS"))
+        ch.affect_add(handler.init_affect(
+            "lich elixir affect", level, -1, location=APPLY_ENHANCED_MOD, modifier=8, aftype=state.AFT_INVIS,
+        ))
         obj.extract()
         return
     if obj.vnum == OBJ_VNUM_DIVERS_DRAUGHT:
         # The diver's draught. AffectFlag.SWIM is KBK's AFF_WATERBREATHING (flags.py).
-        ch.affect_add(_kbk(handler_game.AFFECT_DATA(
-            where=merc.TO_AFFECTS, type="water breathing", bitvector=AffectFlag.SWIM, duration=3, level=cast("int", obj.value[0]),
-        ), "AFT_SKILL", "lets you breathe water, for a while"))
+        ch.affect_add(handler.init_affect(
+            "water breathing", cast("int", obj.value[0]), 3, bitvector=AffectFlag.SWIM, aftype=state.AFT_SKILL,
+            msg="lets you breathe water, for a while",
+        ))
         if ch.is_affected("drowning"):
             ch.affect_strip("drowning")
         ch.send("Your chest tightens, then eases. The next breath tastes of pondwater.\n")
@@ -576,6 +570,7 @@ def _recite_libram(ch: Living, victim: Living | None, scroll: Items, obj: Items 
 @api.command("drink", pos=merc.POS_RESTING, override=True)
 def do_drink(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_drink 1378-1505. Not while fighting; no fullness."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     obj = None
@@ -624,10 +619,9 @@ def do_drink(ctx: api.CommandCtx) -> None:
     if obj.value[3] != 0:  # the drink was poisoned
         handler_game.act("$n chokes and gags.", ch, None, None, merc.TO_ROOM)
         ch.send("You choke and gag.\n")
-        ch.affect_join(_kbk(handler_game.AFFECT_DATA(
-            where=merc.TO_AFFECTS, type="poison", level=game_utils.number_fuzzy(amount), duration=3 * amount,
-            location=merc.APPLY_NONE, modifier=0, bitvector=AffectFlag.POISON,
-        ), "AFT_SPELL"))
+        ch.affect_join(handler.init_affect(
+            "poison", game_utils.number_fuzzy(amount), 3 * amount, bitvector=AffectFlag.POISON,
+        ))
     if cast("int", obj.value[0]) > 0:
         obj.value[1] = cast("int", obj.value[1]) - amount
 
@@ -636,6 +630,7 @@ def do_drink(ctx: api.CommandCtx) -> None:
 def do_eat(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_eat 1507-1590. Food feeds by three times its value[1]; a
     pill casts four spells; not while fighting; no fullness."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if not arg:
@@ -665,10 +660,10 @@ def do_eat(ctx: api.CommandCtx) -> None:
         if obj.value[3] != 0:  # the food was poisoned
             handler_game.act("$n chokes and gags.", ch, None, None, merc.TO_ROOM)
             ch.send("You choke and gag.\n")
-            ch.affect_join(_kbk(handler_game.AFFECT_DATA(
-                where=merc.TO_AFFECTS, type="poison", level=game_utils.number_fuzzy(cast("int", obj.value[0])),
-                duration=2 * cast("int", obj.value[0]), location=merc.APPLY_NONE, modifier=0, bitvector=AffectFlag.POISON,
-            ), "AFT_SPELL"))
+            ch.affect_join(handler.init_affect(
+                "poison", game_utils.number_fuzzy(cast("int", obj.value[0])), 2 * cast("int", obj.value[0]),
+                bitvector=AffectFlag.POISON,
+            ))
     elif obj.item_type == merc.ITEM_PILL:
         for slot in (1, 2, 3, 4):
             handler_magic.obj_cast_spell(_spell(obj.value[slot]), cast("int", obj.value[0]), ch, ch, None)
@@ -679,6 +674,8 @@ def do_eat(ctx: api.CommandCtx) -> None:
 def do_envenom(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_envenom 1061-1183. A weapon of any kind may take the poison; the
     venom lasts by level and adds hit and damage."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, argument = ctx.ch, ctx.arg
     if not argument:
         ch.send("Envenom what item?\n")
@@ -726,9 +723,10 @@ def do_envenom(ctx: api.CommandCtx) -> None:
                 (merc.TO_WEAPON, merc.APPLY_DAMROLL, game_utils.c_div(ch.level, 9), 0),
                 (merc.TO_WEAPON, merc.APPLY_HITROLL, game_utils.c_div(ch.level, 9), 0),
             ):
-                item.affect_add(_kbk(handler_game.AFFECT_DATA(
-                    where=where, type="poison", level=level, duration=duration, location=location, modifier=modifier, bitvector=bit,
-                ), "AFT_SKILL"))
+                item.affect_add(handler.init_affect(
+                    "poison", level, duration, location=location, modifier=modifier, bitvector=bit, where=where,
+                    aftype=state.AFT_SKILL,
+                ))
             handler_game.act("$n coats $p with deadly venom.", ch, item, None, merc.TO_ROOM)
             handler_game.act("You coat $p with venom.", ch, item, None, merc.TO_CHAR)
             _improve(ch, "envenom", True, 3)

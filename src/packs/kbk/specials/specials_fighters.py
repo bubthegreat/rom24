@@ -441,6 +441,7 @@ def spec_agamemnon(ch: Npc) -> bool:
     """KBK special.c 4391-4451: its pincers, or a disembowelment that leaves
     the victim weaker (impale's affect, -4 dexterity and strength, 7 hours;
     none on one the blow took out of the game)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     h = _h()
     if game_utils.number_percent() == 1:
         h.do(ch, "zecho", "You hear a horrible scuttling sound of something crawling.")
@@ -468,7 +469,7 @@ def spec_agamemnon(ch: Npc) -> bool:
     if h.present(victim):
         skill = _state().AFT_SKILL
         for location in (merc.APPLY_DEX, merc.APPLY_STR):
-            h.affect(victim, "impale", level=ch.level, duration=7, location=location, modifier=-4, aftype=skill)
+            victim.affect_add(handler.init_affect("impale", ch.level, 7, location=location, modifier=-4, aftype=skill))
     return True
 
 
@@ -477,6 +478,7 @@ def spec_meph(ch: Npc) -> bool:
     """KBK special.c 4453-4511: no shield of fire lasts near it; then fire
     of a spell, or a pillar of flame that burns (incinerate's affect, -5
     strength, 3 hours), after which it does more at this turn."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     h = _h()
     victim = ch.fighting
     if victim is None:
@@ -500,9 +502,10 @@ def spec_meph(ch: Npc) -> bool:
         handler_game.act("$n throws back his head and cackles as a pillar of flame consumes you!", ch, None, victim, merc.TO_VICT)
         _damage_new(ch, victim, game_utils.number_range(200, 300), merc.DAM_FIRE, "flames of the apocalypse")
         if h.present(victim):
-            h.affect(
-                victim, "incinerate", level=ch.level, duration=3, location=merc.APPLY_STR, modifier=-5,
-                aftype=_state().AFT_MALADY,
+            victim.affect_add(
+                handler.init_affect(
+                    "incinerate", ch.level, 3, location=merc.APPLY_STR, modifier=-5, aftype=_state().AFT_MALADY,
+                )
             )
         return False
     if not h.known(spell):
@@ -515,6 +518,7 @@ def spec_meph(ch: Npc) -> bool:
 def spec_baalzebub(ch: Npc) -> bool:
     """KBK special.c 4513-4567: it gouges an eye of one who fights it and
     sees, or stabs."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     h = _h()
     if game_utils.number_percent() > 85 or ch.position != merc.POS_FIGHTING:
         return False
@@ -529,9 +533,11 @@ def spec_baalzebub(ch: Npc) -> bool:
         handler_game.act("$n attempts to gouge at $N's eye.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("You are blinded.", ch, None, victim, merc.TO_VICT)
         handler_game.act("$N appears to be blinded.", ch, None, victim, merc.TO_NOTVICT)
-        h.affect(
-            victim, "gouge", level=ch.level, duration=game_utils.c_div(ch.level, 25), location=merc.APPLY_HITROLL,
-            modifier=-5, bitvector=int(AffectFlag.BLIND), aftype=_state().AFT_MALADY,
+        victim.affect_add(
+            handler.init_affect(
+                "gouge", ch.level, game_utils.c_div(ch.level, 25), location=merc.APPLY_HITROLL, modifier=-5,
+                bitvector=int(AffectFlag.BLIND), aftype=_state().AFT_MALADY,
+            )
         )
         _state().improve(ch, "gouge", True, 1)
         f.one_hit_new(ch, victim, "gouge", f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 120, "eye gouge")
@@ -592,6 +598,7 @@ def spec_obsidian_prince(ch: Npc) -> bool:
 def spec_golden_knight(ch: Npc) -> bool:
     """KBK special.c 4694-4801: a flurry (then not again while the trophy
     affect lasts), a jab, a doublethrust, or a spell of light."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -613,7 +620,7 @@ def spec_golden_knight(ch: Npc) -> bool:
                     f.damage(ch, victim, 0, "flurry", merc.DAM_NONE, True)
                     continue
                 f.one_hit(ch, victim, "flurry")
-            h.affect(ch, "trophy", level=0, duration=0)
+            ch.affect_add(handler.init_affect("trophy", 0, 0))
             return True
         if number == 1:
             handler_game.act("$n jabs viciously at you with his sword!", ch, None, victim, merc.TO_VICT)
@@ -711,6 +718,7 @@ def spec_master_warrior(ch: Npc) -> bool:
     new aim, a battle cry, or words. KBK never gives gsn_feint a skill, so the
     feint's affect is of skill 0 ("reserved"). The aim, as in KBK, sets the
     first player of the victim's group to fight the victim."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     h = _h()
     victim = ch.fighting
     if victim is None:
@@ -719,7 +727,7 @@ def spec_master_warrior(ch: Npc) -> bool:
     f = _fight()
     skill = _state().AFT_SKILL
     if action == 0:
-        h.affect(ch, "reserved", level=ch.level, duration=1, aftype=skill, strippable=False)
+        ch.affect_add(handler.init_affect("reserved", ch.level, 1, aftype=skill, strippable=False))
     elif action == 1:
         f.one_hit_new(ch, victim, merc.TYPE_UNDEFINED, f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 125, "crushing assault")
         h.wait(victim, merc.PULSE_VIOLENCE * 2)
@@ -739,7 +747,7 @@ def spec_master_warrior(ch: Npc) -> bool:
             return spec_master_warrior(ch)
         handler_game.act("$n lets out a savage battle cry!", ch, None, None, merc.TO_ALL)
         for location in (merc.APPLY_HITROLL, merc.APPLY_DAMROLL):
-            h.affect(ch, "berserk", level=ch.level, duration=12, location=location, modifier=20, aftype=skill)
+            ch.affect_add(handler.init_affect("berserk", ch.level, 12, location=location, modifier=20, aftype=skill))
     else:
         words = game_utils.number_range(0, 5)
         if words > 4:
@@ -810,7 +818,8 @@ def spec_chimera(ch: Npc) -> bool:
 
 def _trophy(ch: Npc) -> None:
     """The titan's trophy affect: only a mark, for 2 hours, that it spoke."""
-    _h().affect(ch, "trophy", level=0, duration=2)
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    ch.affect_add(handler.init_affect("trophy", 0, 2))
 
 
 @api.special("spec_titan")
@@ -875,13 +884,14 @@ def spec_titan(ch: Npc) -> bool:
 def spec_cockatrice(ch: Npc) -> bool:
     """KBK special.c 5384-5408: its gaze petrifies (hold person's affect,
     named petrification, until the next tick)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     victim = ch.fighting
     if victim is None or game_utils.number_percent() >= 25:
         return False
     handler_game.act("$n petrifies you with its piercing gaze!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n petrifies $N with its piercing gaze!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("You petrify $N with your piercing gaze!", ch, None, victim, merc.TO_CHAR)
-    _h().affect(victim, "hold person", level=ch.level, duration=0, aftype=_state().AFT_MALADY, label="petrification")
+    victim.affect_add(handler.init_affect("hold person", ch.level, 0, aftype=_state().AFT_MALADY, name="petrification"))
     return True
 
 

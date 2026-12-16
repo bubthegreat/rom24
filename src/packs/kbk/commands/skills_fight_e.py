@@ -22,7 +22,6 @@ from rom24 import (
 from rom24.flags import AffectFlag, ExtraFlag, OffFlag, WeaponFlag
 
 if TYPE_CHECKING:
-    from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
     from rom24.handler_room import Room
     from rom24.living import Living
@@ -349,16 +348,13 @@ def _counter(ch: Living, level: int) -> None:
     ch.affect_add(af)
 
 
-def _skill_affect(name: str, level: int, duration: int, location: int = merc.APPLY_NONE, modifier: int = 0) -> AFFECT_DATA:
-    state = api.pack_module("kbk/lib/state.py")
-    af = handler_game.AFFECT_DATA(type=name, level=level, duration=duration, location=location, modifier=modifier)
-    state.affect(af).aftype = state.AFT_SKILL
-    return af
-
-
 def _shatter(victim: Living, duration: int, modifier: int) -> None:
     """Boneshatter: less dexterity and strength."""
-    af = _skill_affect("boneshatter", 51, duration, merc.APPLY_DEX, modifier)
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    af = handler.init_affect(
+        "boneshatter", 51, duration, location=merc.APPLY_DEX, modifier=modifier, aftype=state.AFT_SKILL,
+    )
     victim.affect_add(af)
     af.location = merc.APPLY_STR
     victim.affect_add(af)
@@ -366,11 +362,14 @@ def _shatter(victim: Living, duration: int, modifier: int) -> None:
 
 def _soften(ch: Living, victim: Living, wield: Items | None, modifier: int) -> None:
     """Soften: more damage taken (APPLY_DAM_MOD)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     handler_game.act("You feel frail.", ch, wield, victim, merc.TO_VICT)
     handler_game.act("$N seems more frail.", ch, wield, victim, merc.TO_NOTVICT)
     handler_game.act("$N seems more frail.", ch, wield, victim, merc.TO_CHAR)
-    victim.affect_add(_skill_affect("soften", 51, 3, state.APPLY_DAM_MOD, modifier))
+    victim.affect_add(handler.init_affect(
+        "soften", 51, 3, location=state.APPLY_DAM_MOD, modifier=modifier, aftype=state.AFT_SKILL,
+    ))
 
 
 def _bones_message(ch: Living, victim: Living, wield: Items | None) -> None:
@@ -461,6 +460,7 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_swordplay 10608-10880: the paladin's techniques with a
     two-handed sword. Each strikes and gains combo points (an invisible
     affect, "paladin combo counter PC"); check_paladin_combo spends them."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
@@ -512,7 +512,7 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
             handler_game.act("$n's slash leaves a deep wound within you!", ch, None, victim, merc.TO_VICT)
             handler_game.act("$n's slash leaves a deep wound within $N!", ch, None, victim, merc.TO_NOTVICT)
             handler_game.act("Your slash leaves a deep wound within $N!", ch, None, victim, merc.TO_CHAR)
-            wound = _skill_affect("crossslice", 25, 10)
+            wound = handler.init_affect("crossslice", 25, 10, aftype=state.AFT_SKILL)
             wound.where = merc.TO_AFFECTS
             state.affect(wound).name = "bleeding"
             victim.affect_add(wound)
@@ -564,7 +564,7 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
             handler_game.act("A shooting pain runs through your thigh and you find yourself limping!", ch, None, victim, merc.TO_VICT)
             handler_game.act("$N's eyes widen as $S thigh begins pouring blood!", ch, None, victim, merc.TO_NOTVICT)
             handler_game.act("$N's eyes widen as $S thigh begins pouring blood!", ch, None, victim, merc.TO_CHAR)
-            hobble = _skill_affect("hobble", 51, game_utils.number_range(1, 3))
+            hobble = handler.init_affect("hobble", 51, game_utils.number_range(1, 3), aftype=state.AFT_SKILL)
             hobble.where = merc.TO_AFFECTS
             victim.affect_add(hobble)
             hobble.location = merc.APPLY_DEX

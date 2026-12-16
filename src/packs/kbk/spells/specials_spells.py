@@ -100,7 +100,7 @@ def spell_acid_spit(ctx: api.SpellCtx) -> None:
     """KBK special.c 1491-1523: a spray of acid; one who does not save takes
     4d5 and, if not blind yet, is blinded for an hour (-2 hitroll, a
     malady)."""
-    h = api.pack_module("kbk/lib/specials_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     kfight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
@@ -112,9 +112,11 @@ def spell_acid_spit(ctx: api.SpellCtx) -> None:
         return
     kfight.damage(ch, victim, game_utils.dice(4, 5), ctx.sn, merc.DAM_ACID, True)
     if not victim.is_affected(AffectFlag.BLIND):
-        h.affect(
-            victim, ctx.sn, level=0, duration=1, location=merc.APPLY_HITROLL, modifier=-2,
-            bitvector=AffectFlag.BLIND, aftype=state.AFT_MALADY,
+        victim.affect_add(
+            handler.init_affect(
+                ctx.sn, 0, 1, location=merc.APPLY_HITROLL, modifier=-2, bitvector=AffectFlag.BLIND,
+                aftype=state.AFT_MALADY,
+            )
         )
         victim.send("You are blinded by the searing acid!\n")
         handler_game.act("$n appears blinded by the acid.", victim, None, None, merc.TO_ROOM)

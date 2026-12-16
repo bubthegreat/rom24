@@ -149,6 +149,7 @@ def do_outfit(ctx: api.CommandCtx) -> None:
     no level gate), a map and a guide too, and the "outfit" affect keeps
     one from asking again for 80 hours. Stock gives the school's things to
     level 5 and under."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     if ch.is_affected("outfit"):
         ch.send("You cannot yet reequip yourself.\n")
@@ -163,9 +164,8 @@ def do_outfit(ctx: api.CommandCtx) -> None:
     _newbie_thing(ch, NEWBIE_GUIDE, False)
     ch.send("You have been equipped by the gods.\n")
     ch.send("You may buy weapons and instruments one south and one up from the recall pit in Midgaard.\n")
-    helpers = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch.affect_add(
-        helpers.affect(
+        handler.init_affect(
             "outfit", ch.level, 80, bitvector=AffectFlag.INFRARED, aftype=_state().AFT_SKILL, msg="grants newbie gear"
         )
     )

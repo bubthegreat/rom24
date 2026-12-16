@@ -57,6 +57,7 @@ def _room(ch: Living) -> Room:
 )
 def spell_ice_slick(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_ice_slick 575-621."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn = ctx.ch, ctx.sn
     raffects, state = _raffects(), _state()
     if ch.is_affected(sn):
@@ -68,7 +69,7 @@ def spell_ice_slick(ctx: api.SpellCtx) -> None:
     if game_utils.number_percent() > _magic().learned(ch, sn):
         ch.send("You attempt to freeze the ground but fail.\n")
         return
-    ch.affect_add(_magic().affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="restricts casting of Ice Slick"))
+    ch.affect_add(handler.init_affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="restricts casting of Ice Slick"))
     raffects.affect_to_room(
         ch.in_room,
         raffects.new_affect(sn, ch.level, ch.level // 5, aftype=state.AFT_SPELL, bitvector=raffects.AFF_ROOM_ICE_SLICK),
@@ -93,6 +94,7 @@ def spell_ice_slick(ctx: api.SpellCtx) -> None:
 def spell_create_vacume(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_create_vacume 623-668. A failed roll costs a
     wait, and KBK goes on and makes the vacume all the same."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn = ctx.ch, ctx.sn
     raffects, state = _raffects(), _state()
     if ch.is_affected(sn):
@@ -104,7 +106,7 @@ def spell_create_vacume(ctx: api.SpellCtx) -> None:
     if game_utils.number_percent() > _magic().learned(ch, sn):
         ch.send("You attempt to pull all the air out of the room but fail.\n")
         state_checks.WAIT_STATE(ch, merc.PULSE_TICK // 2)
-    ch.affect_add(_magic().affect(sn, ch.level, 60, aftype=state.AFT_SPELL))
+    ch.affect_add(handler.init_affect(sn, ch.level, 60, aftype=state.AFT_SPELL))
     raffects.affect_to_room(
         ch.in_room, raffects.new_affect(sn, ch.level, 4, aftype=state.AFT_SPELL, bitvector=raffects.AFF_ROOM_VACUME)
     )
@@ -130,6 +132,7 @@ def spell_create_vacume(ctx: api.SpellCtx) -> None:
 )
 def spell_wall_of_thorns(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_wall_of_thorns 2497-2551 (Sylvan's)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn = ctx.ch, ctx.sn
     raffects, state = _raffects(), _state()
     if state.cabal_down(ch, "sylvan", True) and not ch.is_immortal():
@@ -146,7 +149,7 @@ def spell_wall_of_thorns(ctx: api.SpellCtx) -> None:
     if game_utils.number_percent() > _magic().learned(ch, sn):
         ch.send("You attempt to create a wall of thorns but fail.\n")
         return
-    ch.affect_add(_magic().affect(sn, ch.level, 48, aftype=state.AFT_POWER, msg="prevents usage of wall of thorns"))
+    ch.affect_add(handler.init_affect(sn, ch.level, 48, aftype=state.AFT_POWER, msg="prevents usage of wall of thorns"))
     raffects.affect_to_room(
         ch.in_room,
         raffects.new_affect(sn, ch.level, ch.level // 5, aftype=state.AFT_POWER, bitvector=raffects.AFF_ROOM_WALL_THORNS),
@@ -173,6 +176,7 @@ def spell_wall_of_thorns(ctx: api.SpellCtx) -> None:
 def spell_hallow_cry(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_hallow_cry 2665-2709 (Rager's): no mana comes
     back in the room (its mana rate less 100) for 8 to 16 area pulses."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     raffects, state = _raffects(), _state()
     if state.cabal_down(ch, "rager", True):
@@ -191,7 +195,7 @@ def spell_hallow_cry(ctx: api.SpellCtx) -> None:
             owner=state.original_name(ch),
         ),
     )
-    ch.affect_add(_magic().affect(sn, level, dur + 2, aftype=state.AFT_POWER))
+    ch.affect_add(handler.init_affect(sn, level, dur + 2, aftype=state.AFT_POWER))
     handler_game.act("You cry out with an ancestral war cry, hallowing the ground you stand upon!", ch, None, None, merc.TO_CHAR)
     handler_game.act("$n cries out with an ancestral war cry, hallowing this ground!", ch, None, None, merc.TO_ROOM)
 

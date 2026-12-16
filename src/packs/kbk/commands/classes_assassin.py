@@ -72,19 +72,6 @@ def _kick_damage(ch: Living, base: int) -> int:
     return dam + game_utils.number_range(game_utils.c_div(ch.level, 5), game_utils.c_div(ch.level, 4))
 
 
-def _affect(name: str, **fields: int) -> handler_game.AFFECT_DATA:
-    """KBK init_affect, then the fields given: where TO_AFFECTS."""
-    return handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type=name, **fields)
-
-
-def _set(af: handler_game.AFFECT_DATA, **kbk: object) -> handler_game.AFFECT_DATA:
-    """KBK's own fields of an affect (aftype, owner_name, affect_list_msg, wait)."""
-    state = api.pack_module("kbk/lib/state.py")
-    for key, value in kbk.items():
-        setattr(state.affect(af), key, value)
-    return af
-
-
 def _look(ch: Living) -> None:
     """KBK do_look(ch, "auto")."""
     api.pack_module("kbk/lib/fight.py")._do(ch, "look", "auto")
@@ -162,6 +149,7 @@ api.register("crescentkick", do_crescent_kick, pos=merc.POS_FIGHTING, show=1)
 def do_axe_kick(ctx: api.CommandCtx) -> None:
     """KBK assassin.c do_axe_kick 190-289: a heel brought down on the
     shoulder, which may shatter it (strength and dexterity lost)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -192,12 +180,9 @@ def do_axe_kick(ctx: api.CommandCtx) -> None:
                 handler_game.act("The sound of bones cracking echos from $N's shoulder as you shatter $S shoulder blade.", ch, None, victim, merc.TO_CHAR)
                 handler_game.act("The sound of bones cracking echos from your shoulder as $n shatters your shoulder blade.", ch, None, victim, merc.TO_VICT)
                 handler_game.act("The sound of bones cracking echos from $N's shoulder as $n shatters $S shoulder blade.", ch, None, victim, merc.TO_NOTVICT)
-                af = _set(
-                    _affect(
-                        "axe kick", level=ch.level, duration=game_utils.c_div(ch.level, 8),
-                        modifier=-game_utils.c_div(ch.level, 6), location=merc.APPLY_STR,
-                    ),
-                    aftype=state.AFT_MALADY,
+                af = handler.init_affect(
+                    "axe kick", ch.level, game_utils.c_div(ch.level, 8), location=merc.APPLY_STR,
+                    modifier=-game_utils.c_div(ch.level, 6), aftype=state.AFT_MALADY,
                 )
                 victim.affect_add(af)
                 af.location = merc.APPLY_DEX
@@ -267,6 +252,7 @@ def do_tigerclaw(ctx: api.CommandCtx) -> None:
     """KBK assassin.c do_tigerclaw 362-461: a knuckle to the throat, which
     closes it for a few hours (myell and spells check the affect).
     hands_full (act_obj.c 3169) is two hands or more in use."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -308,7 +294,7 @@ def do_tigerclaw(ctx: api.CommandCtx) -> None:
         handler_game.act("You strike $N's throat, temporarily closing $S vocal passage!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n strikes your throat, temporarily closing your vocal passage!", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n strikes $N's throat, temporarily closing $S vocal passage!", ch, None, victim, merc.TO_NOTVICT)
-        af = _set(_affect("tigerclaw", level=ch.level, duration=game_utils.number_range(1, 3)), aftype=state.AFT_MALADY)
+        af = handler.init_affect("tigerclaw", ch.level, game_utils.number_range(1, 3), aftype=state.AFT_MALADY)
         victim.affect_add(af)
         state.improve(ch, "tigerclaw", True, 1)
     else:
@@ -328,6 +314,7 @@ def do_bindwounds(ctx: api.CommandCtx) -> None:
     """KBK assassin.c do_bindwounds 463-548: a tenth of one's life back, and
     a chance, by the levels, to cure blindness, blindness dust and poison.
     For plague and poison dust see the module's note."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -366,7 +353,7 @@ def do_bindwounds(ctx: api.CommandCtx) -> None:
         handler_game.act("$n looks better.", ch, None, None, merc.TO_ROOM)
     game_utils.number_percent()  # KBK: then is_affected(ch, gsn_poison_dust), never
     state.improve(ch, "bindwounds", True, 3)
-    af = _set(_affect("bindwounds", duration=game_utils.number_range(4, 8), level=ch.level), aftype=state.AFT_SKILL)
+    af = handler.init_affect("bindwounds", ch.level, game_utils.number_range(4, 8), aftype=state.AFT_SKILL)
     ch.affect_add(af)
 
 
@@ -409,6 +396,7 @@ def do_vanish(ctx: api.CommandCtx) -> None:
     of the same area picked by number_range(0, 30000) until one fits. Where
     no room of the area fits, KBK would look for ever; here one fails as in
     a no-vanish area (no roll is drawn in that case)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -459,7 +447,7 @@ def do_vanish(ctx: api.CommandCtx) -> None:
         engine_fight.stop_fighting(ch, False)
         if victim is not None:
             engine_fight.stop_fighting(victim, False)
-    ch.affect_add(_set(_affect("vanish", duration=0, level=ch.level), aftype=state.AFT_SKILL))
+    ch.affect_add(handler.init_affect("vanish", ch.level, 0, aftype=state.AFT_SKILL))
     helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
 
 
@@ -471,6 +459,7 @@ api.register("vanish", do_vanish, pos=merc.POS_FIGHTING, show=1)
 
 def do_endure(ctx: api.CommandCtx) -> None:
     """KBK assassin.c do_endure 643-702: better saves against spells."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -492,11 +481,11 @@ def do_endure(ctx: api.CommandCtx) -> None:
         handler_game.act("$n concentrates and resumes $s position.", ch, None, None, merc.TO_ROOM)
         ch.send("You prepare yourself for magical encounters.\n")
         ch.mana -= 30
-        af = _affect(
-            "endure", location=merc.APPLY_SAVING_SPELL, duration=game_utils.c_div(ch.level, 2),
-            modifier=-game_utils.c_div(ch.level, 4), level=ch.level,
+        af = handler.init_affect(
+            "endure", ch.level, game_utils.c_div(ch.level, 2), location=merc.APPLY_SAVING_SPELL,
+            modifier=-game_utils.c_div(ch.level, 4), aftype=state.AFT_SKILL,
         )
-        ch.affect_add(_set(af, aftype=state.AFT_SKILL))
+        ch.affect_add(af)
         state.improve(ch, "endure", True, 1)
     else:
         ch.send("You fail to prepare yourself for magical encounters.\n")
@@ -510,6 +499,7 @@ api.register("endure", do_endure, pos=merc.POS_STANDING, show=0)
 def do_heightened_awareness(ctx: api.CommandCtx) -> None:
     """KBK assassin.c do_heightened_awareness 704-768: to see the invisible
     and in the dark."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -530,13 +520,14 @@ def do_heightened_awareness(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() < chance:
         ch.send("You feel more aware of your surroundings.\n")
         ch.mana -= 20
-        af = _affect(
-            "heightened awareness", duration=game_utils.c_div(ch.level, 2), level=ch.level,
-            bitvector=AffectFlag.DETECT_INVIS,
+        af = handler.init_affect(
+            "heightened awareness", ch.level, game_utils.c_div(ch.level, 2), bitvector=AffectFlag.DETECT_INVIS,
+            aftype=state.AFT_SKILL, msg="grants the ability to detect the invisible",
         )
-        ch.affect_add(_set(af, aftype=state.AFT_SKILL, affect_list_msg="grants the ability to detect the invisible"))
+        ch.affect_add(af)
         af.bitvector = AffectFlag.INFRARED
-        ch.affect_add(_set(af, affect_list_msg="grants dark vision"))
+        state.affect(af).affect_list_msg = "grants dark vision"
+        ch.affect_add(af)
         state.improve(ch, "heightened awareness", True, 1)
     else:
         ch.send("You fail to heighten your awareness.\n")
@@ -553,6 +544,7 @@ api.register("heightenedawareness", do_heightened_awareness, pos=merc.POS_STANDI
 def do_owaza(ctx: api.CommandCtx) -> None:
     """KBK assassin.c do_owaza 770-830: ``ch`` prepares a chain of throws and
     strikes; prelag_skills lets it go at the next round (check_owaza)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -574,8 +566,9 @@ def do_owaza(ctx: api.CommandCtx) -> None:
         handler_game.act("$n prepares $mself for a complex manuever.", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n prepares $mself for a complex manuever.", ch, None, victim, merc.TO_NOTVICT)
         ch.affect_strip("owaza")
-        af = _affect("owaza", duration=2, level=ch.level)
-        ch.affect_add(_set(af, aftype=state.AFT_INVIS, wait=3, owner_name=state.original_name(ch)))
+        af = handler.init_affect("owaza", ch.level, 2, aftype=state.AFT_INVIS, owner=state.original_name(ch))
+        state.affect(af).wait = 3
+        ch.affect_add(af)
     else:
         ch.send("You attempt to prepare yourself for a complex maneuver, but lose your rhythm.\n")
     helpers.wait_state(ch, merc.PULSE_VIOLENCE * 3)
@@ -687,6 +680,7 @@ def prelag_skills(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
 def do_assassinate(ctx: api.CommandCtx) -> None:
     """KBK assassin.c do_assassinate 941-1116: a kill at a stroke, by a
     small chance; else a wound that bleeds (constitution lost) and a fight."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -772,13 +766,15 @@ def do_assassinate(ctx: api.CommandCtx) -> None:
         dam += game_utils.c_div(game_utils.number_percent() * dam, 100)
     if not victim.is_affected("assassinate"):
         duration = game_utils.number_range(7, 10)
-        af = _affect(
+        af = handler.init_affect(
             "assassinate", duration=duration, location=merc.APPLY_CON, modifier=-1 * game_utils.number_range(4, 6),
+            aftype=state.AFT_SKILL, owner=state.original_name(ch),
         )
-        victim.affect_add(_set(af, aftype=state.AFT_SKILL, owner_name=state.original_name(ch)))
+        victim.affect_add(af)
         af.location = 0
         af.modifier = 0
-        victim.affect_add(_set(af, affect_list_msg="bleeding profusely"))
+        state.affect(af).affect_list_msg = "bleeding profusely"
+        victim.affect_add(af)
     fight.damage(ch, victim, dam, "assassinate", merc.DAM_ENERGY, True)
     state.improve(ch, "assassinate", False, 1)
     if not victim.is_npc() and not ch.is_npc() and not state.is_ghost(victim):

@@ -83,14 +83,6 @@ def _wait(ch: Living, pulses: int) -> None:
     _helpers().wait_state(ch, pulses)
 
 
-def _affect(ch: Living, sn: str, duration: int, *, location: int = merc.APPLY_NONE, modifier: int = 0, msg: str = "") -> None:
-    """KBK init_affect, an AFT_POWER affect of ``sn`` at ``ch``'s level."""
-    af = api.pack_module("kbk/lib/spells_magicB_helpers.py").affect(
-        sn, ch.level, duration, location=location, modifier=modifier, aftype=_state().AFT_POWER, msg=msg
-    )
-    ch.affect_add(af)
-
-
 def easy_induct(ch: Living, cabal: str) -> None:
     """KBK act_wiz.c easy_induct 823-911, as do_empire uses it (the Empire):
     the cabal, its group, and its powers at 75%."""
@@ -257,6 +249,7 @@ def do_anathema(ctx: api.CommandCtx) -> None:
 def do_nightfist(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_nightfist 973-1031: unholy might. KBK sums a
     leader's bonus (mod) it never uses."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     chance = state.skill(ch, "nightfist")
@@ -281,7 +274,11 @@ def do_nightfist(ctx: api.CommandCtx) -> None:
     ch.send("Your pulse races as you are filled with unholy might!\n")
     state.improve(ch, "nightfist", True, 2)
     for location, modifier in ((merc.APPLY_HITROLL, 10), (merc.APPLY_DAMROLL, 10), (merc.APPLY_SAVES, -5)):
-        _affect(ch, "nightfist", ch.level // 3, location=location, modifier=modifier)
+        ch.affect_add(
+            handler.init_affect(
+                "nightfist", ch.level, ch.level // 3, location=location, modifier=modifier, aftype=_state().AFT_POWER,
+            )
+        )
     ch.mana -= 80
     _wait(ch, PULSE)
 
@@ -346,6 +343,7 @@ def do_centurion_call(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_centurion_call 1132-1257: two centurions (three for
     a leader, four for the Emperor) block a road; `centurions release`
     sends them home."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     chance = state.skill(ch, "centurions")
@@ -412,7 +410,7 @@ def do_centurion_call(ctx: api.CommandCtx) -> None:
         handler_game.act("$N arrives at $n's demand!", ch, None, centurion, merc.TO_ROOM)
         handler_game.act("$N arrives at your demand!", centurion, None, ch, merc.TO_CHAR)
         centurion.hit = centurion.max_hit
-    _affect(ch, "centurions", ch.level // 2)
+    ch.affect_add(handler.init_affect("centurions", ch.level, ch.level // 2, aftype=_state().AFT_POWER))
     state.improve(ch, "centurions", True, 1)
 
 
@@ -542,6 +540,7 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_imperial_training 1446-1543: a focus on offense or
     on defense. What the focus does in a fight is read by fight.c, which
     asks check_imperial_training."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     if state.skill(ch, "imperial training") == 0:
@@ -583,4 +582,8 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
         return
     ch.send("You now focus your training on %s.\n" % told)
     ch.affect_strip("imperial training")
-    _affect(ch, "imperial training", ch.level // 2, modifier=kind, msg=msg)
+    ch.affect_add(
+        handler.init_affect(
+            "imperial training", ch.level, ch.level // 2, modifier=kind, aftype=_state().AFT_POWER, msg=msg,
+        )
+    )

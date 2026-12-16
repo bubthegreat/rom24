@@ -21,7 +21,6 @@ if TYPE_CHECKING:
     import types
 
     from rom24.const import SpellFun
-    from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
@@ -33,31 +32,6 @@ _PACK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
-
-
-def affect(
-    sn: str,
-    level: int,
-    duration: int,
-    location: int = merc.APPLY_NONE,
-    modifier: int = 0,
-    bitvector: int = 0,
-    where: int = merc.TO_AFFECTS,
-    aftype: int = 0,
-    msg: str = "",
-    owner: str = "",
-) -> AFFECT_DATA:
-    """KBK handler.c init_affect 1198-1217 and the fields a spell then sets:
-    an affect of ``sn``, with KBK's aftype (AFT_SPELL 0 by default),
-    affect_list_msg and owner_name."""
-    af = handler_game.AFFECT_DATA(
-        where=where, type=sn, level=level, duration=duration, location=location, modifier=modifier, bitvector=bitvector
-    )
-    kbk = _state().affect(af)
-    kbk.aftype = aftype
-    kbk.affect_list_msg = msg
-    kbk.owner_name = owner
-    return af
 
 
 def skill_level(ch: Living, sn: str) -> int:

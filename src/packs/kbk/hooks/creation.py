@@ -599,15 +599,16 @@ def _cloak_again(ch: Pc) -> None:
 
 def _own_rot(ch: Pc) -> None:
     """KBK comm.c 2427-2455: rot, as it was, of one's own making."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     rot = next((af for af in ch.affected if af.type == "rot"), None)
     if rot is None:
         return
     level, duration, modifier = rot.level, rot.duration, rot.modifier
     ch.affect_strip("rot")
-    progs = api.pack_module("kbk/lib/progs_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    progs.affect(
-        ch, "rot", level=level, duration=duration, location=merc.APPLY_CON, modifier=modifier,
-        aftype=state.AFT_MALADY, owner=state.original_name(ch),
+    ch.affect_add(
+        handler.init_affect(
+            "rot", level, duration, location=merc.APPLY_CON, modifier=modifier, aftype=state.AFT_MALADY,
+            owner=state.original_name(ch),
+        )
     )
-

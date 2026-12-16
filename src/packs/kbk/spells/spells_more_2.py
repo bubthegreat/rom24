@@ -236,7 +236,7 @@ RESISTS = {
 def _resist(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_resist_* 1159-1391: a supplication's
     resistance for 4 hours and a fifth of the caster's level."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim, sn = ctx.ch, _victim(ctx), ctx.sn
     word, bits = RESISTS[sn]
@@ -248,7 +248,7 @@ def _resist(ctx: api.SpellCtx) -> None:
         return
     victim.send("You feel resistant to %s.\n" % word)
     handler_game.act("$n is resistant to %s." % word, victim, None, None, merc.TO_ROOM)
-    af = magic.affect(
+    af = handler.init_affect(
         sn, ctx.level, 4 + game_utils.c_div(ch.level, 5), location=0, bitvector=bits, where=merc.TO_RESIST,
         aftype=state.AFT_COMMUNE,
     )
@@ -415,13 +415,13 @@ def spell_resist_weapon(ctx: api.SpellCtx) -> None:
 def spell_strength(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_strength 1465-1485: holy resistance for twice
     the caster's level in hours."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_affected(ctx.sn):
         ch.send("You are as sure of your faith as you will ever get.\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, ctx.level, ch.level * 2, location=0, bitvector=ImmFlag.HOLY, where=merc.TO_RESIST,
         aftype=state.AFT_COMMUNE,
     )
@@ -486,7 +486,7 @@ def spell_duo_dimension(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_duo_dimension 1513-1548: improved invisibility
     (what it hides one from is KBK's can_see: hooks/remainder_handler.py).
     KBK has no spell "dew": that test never holds."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected("faerie fog") or ch.is_affected("faerie fire"):
@@ -497,7 +497,7 @@ def spell_duo_dimension(ctx: api.SpellCtx) -> None:
         return
     handler_game.act("You blink and $n is gone.", ch, None, None, merc.TO_ROOM)
     ch.send("You lose a dimension and disappear from view.\n")
-    af = magic.affect(
+    af = handler.init_affect(
         "duo dimension", level, game_utils.c_div(level, 5), location=0, aftype=state.AFT_SPELL,
         msg="grants improved invisibility",
     )
@@ -663,12 +663,13 @@ def spell_protection(ctx: api.SpellCtx) -> None:
     never set (const.c gives the row no gsn), so it is 0, the skill
     "reserved": the affect is of that type, as in KBK, and nothing reads
     it."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch = ctx.ch
     if ch.is_affected("reserved"):
         ch.send("You are already protected.\n")
         return
-    ch.affect_add(magic.affect("reserved", ctx.level, 24, location=0, aftype=magic.spell_aftype(ch)))
+    ch.affect_add(handler.init_affect("reserved", ctx.level, 24, location=0, aftype=magic.spell_aftype(ch)))
     ch.send("You feel protected.\n")
 
 
@@ -706,6 +707,7 @@ def spell_prismatic_spray(ctx: api.SpellCtx) -> None:
     one's foe; one beam of eight. Green poisons, white blinds and blue
     weakens the saves against petrification (KBK's affect of no
     duration)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -736,7 +738,7 @@ def spell_prismatic_spray(ctx: api.SpellCtx) -> None:
     elif i == 5:
         magic.cast_spell("blindness", ch.level, ch, victim, merc.TARGET_CHAR)
     else:
-        af = magic.affect(ctx.sn, ch.level, 0, merc.APPLY_SAVING_PETRI, 60, aftype=state.AFT_SPELL)
+        af = handler.init_affect(ctx.sn, ch.level, 0, merc.APPLY_SAVING_PETRI, 60, aftype=state.AFT_SPELL)
         victim.affect_add(af)
     kbk_fight.damage(ch, victim, dam, ctx.sn, merc.DAM_OTHER, True)
 
@@ -793,7 +795,7 @@ def spell_spire_of_flames(ctx: api.SpellCtx) -> None:
 def spell_worldbind(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_worldbind 1926-1958: no commune for 3 hours
     (commands/spells_more_commune.py)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if victim.is_affected(ctx.sn):
@@ -805,7 +807,7 @@ def spell_worldbind(ctx: api.SpellCtx) -> None:
     handler_game.act("You sever $N's ties to the spiritual world!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n severs $N's ties to the spiritual world!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n severs your ties to the spiritual world!", ch, None, victim, merc.TO_VICT, merc.POS_DEAD)
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, ctx.level, 3, location=0, aftype=state.AFT_SPELL, msg="restricts the ability to commune"
     )
     victim.affect_add(af)
@@ -867,8 +869,8 @@ def spell_icy_shards(ctx: api.SpellCtx) -> None:
 def spell_sunray(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_sunray 1990-2040: the sun burns by the hour and
     the sky, and a strong ray may blind."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
     if _room(ch).sector_type == merc.SECT_INSIDE:
@@ -886,7 +888,7 @@ def spell_sunray(ctx: api.SpellCtx) -> None:
     if dam > 120 and game_utils.number_percent() > 80:
         handler_game.act("$n appears to be blinded by the sun in $s eyes!", victim, None, None, merc.TO_ROOM)
         handler_game.act("You are blinded by the sun in your eyes!", victim, None, None, merc.TO_CHAR)
-        af = magic.affect(
+        af = handler.init_affect(
             ctx.sn, level, game_utils.c_div(level, 12), merc.APPLY_HITROLL, -6, bitvector=AffectFlag.BLIND,
             aftype=state.AFT_COMMUNE,
         )
@@ -945,7 +947,7 @@ def _resize(ctx: api.SpellCtx, grow: bool) -> None:
     """KBK moremagic.c spell_enlarge 2098-2142 and spell_reduce 2144-2188:
     a groupmate a size bigger and 20% frailer, or a size smaller and 20%
     sturdier; the other spell is undone instead."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
@@ -969,7 +971,7 @@ def _resize(ctx: api.SpellCtx, grow: bool) -> None:
             handler_game.act("$n shrinks down to $s normal size.", victim, None, ch, merc.TO_ROOM)
         victim.affect_strip(other)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         this, level, game_utils.c_div(level, 8), state.APPLY_SIZE, 1 if grow else -1, aftype=state.AFT_SPELL,
         msg="increases size by 1" if grow else "decreases size by 1",
     )
@@ -1038,7 +1040,7 @@ def spell_soften(ctx: api.SpellCtx) -> None:
     """KBK extra.c spell_soften 4090-4133 (moremagic.c's at 1487 is
     commented out): by one's skill the skin softens, 3000 worse armor; a
     stone skin makes it 75 harder and goes with it."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if victim.is_affected("soften"):
@@ -1050,7 +1052,7 @@ def spell_soften(ctx: api.SpellCtx) -> None:
         found = True
         chance -= 75
     if game_utils.number_percent() < chance:
-        af = magic.affect(
+        af = handler.init_affect(
             "soften",
             0,
             game_utils.c_div(ch.level, 7),

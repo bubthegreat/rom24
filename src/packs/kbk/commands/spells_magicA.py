@@ -349,6 +349,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
 
 def do_detect_hidden(ctx: api.CommandCtx) -> None:
     """KBK magic.c do_detect_hidden 2575-2613: the skill detect hidden."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -362,7 +363,7 @@ def do_detect_hidden(ctx: api.CommandCtx) -> None:
         ch.send("You peer into the shadows but your vision stays the same.\n")
         state.improve(ch, "detect hidden", False, 2)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         "detect hidden",
         ch.level,
         ch.level,
@@ -388,6 +389,7 @@ CURES = (
 def do_laying_hands(ctx: api.CommandCtx) -> None:
     """KBK magic.c do_laying_hands 324-430: a paladin's healing touch, once
     a day."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -417,7 +419,7 @@ def do_laying_hands(ctx: api.CommandCtx) -> None:
     skill = const.skill_table["laying hands"]
     ch.mana -= skill.min_mana
     state_checks.WAIT_STATE(ch, skill.beats)
-    af = magic.affect(
+    af = handler.init_affect(
         "laying hands", ch.level, 24, location=0, aftype=state.AFT_SKILL, msg="prevents usage of laying hands"
     )
     ch.affect_add(af)

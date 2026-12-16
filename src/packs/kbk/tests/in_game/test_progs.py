@@ -566,12 +566,13 @@ def test_the_falls_of_esiraen(ch, monkeypatch):
 
 
 def test_a_prog_affect_keeps_kbks_fields_in_its_section(players):
-    """lib/progs_helpers.affect: KBK's fields go where `affects` and the
+    """lib/sys_handler.init_affect: KBK's fields go where `affects` and the
     player file read them, the affect's KBK section (sections.py Affect)."""
     from rom24 import api
 
-    helpers = api.pack_module("kbk/lib/progs_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = players("Progaffect")
-    af = helpers.affect(ch, "armor", duration=5, aftype=2, name="strange", owner="Someone", shown="glows")
+    ch.affect_add(handler.init_affect("armor", duration=5, aftype=2, name="strange", owner="Someone", msg="glows"))
+    [af] = ch.affected
     held = af.packs["kbk"]
     assert (held.aftype, held.name, held.owner_name, held.affect_list_msg) == (2, "strange", "Someone", "glows")

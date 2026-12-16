@@ -27,14 +27,6 @@ def _helpers() -> types.ModuleType:
     return api.pack_module("kbk/lib/extra_helpers.py")
 
 
-def _affect(sn: str, aftype: int, name: str = "", **fields: object) -> handler_game.AFFECT_DATA:
-    """KBK init_affect, then the fields, and the affect's own name."""
-    paf = handler_game.AFFECT_DATA(type=sn, where=merc.TO_AFFECTS, **fields)
-    _state().affect(paf).aftype = aftype
-    _state().affect(paf).name = name
-    return paf
-
-
 def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: one who types a command stands somewhere
 
@@ -44,16 +36,20 @@ def _room(ch: Living) -> Room:
 
 def _stance(ch: Living, level: int, name: str, *applies: tuple[int, int]) -> None:
     """The affects of a stance: one for each (location, modifier)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     for location, modifier in applies:
         ch.affect_add(
-            _affect("stance", state.AFT_SKILL, name, level=level, duration=-1, location=location, modifier=modifier)
+            handler.init_affect(
+                "stance", level, -1, location=location, modifier=modifier, aftype=state.AFT_SKILL, name=name,
+            )
         )
 
 
 @api.command("stance", pos=merc.POS_FIGHTING)
 def do_stance(ctx: api.CommandCtx) -> None:
     """KBK extra.c 4189-4379. Some stances are for some races only."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     prefix = _helpers().prefix
     ch, argument = ctx.ch, ctx.arg
@@ -106,13 +102,15 @@ def do_stance(ctx: api.CommandCtx) -> None:
         shown = "Ent"
     elif prefix(argument, "hawk"):
         _stance(ch, 8, "hawk stance", (state.APPLY_ENHANCED_MOD, 6), (merc.APPLY_HITROLL, 20))
-        flight = _affect("stance", state.AFT_SKILL, "hawk stance", level=8, duration=-1, bitvector=AffectFlag.FLYING)
+        flight = handler.init_affect(
+            "stance", 8, -1, bitvector=AffectFlag.FLYING, aftype=state.AFT_SKILL, name="hawk stance",
+        )
         state.affect(flight).affect_list_msg = "grants flight"
         ch.affect_add(flight)
         shown = "Hawk"
     elif prefix(argument, "diamondback"):
-        ch.affect_add(_affect("stance", state.AFT_INVIS, "diamondback stance", level=8, duration=-1))
-        diamond = _affect("body of diamond", state.AFT_SKILL, "diamondback stance", level=8, duration=-1)
+        ch.affect_add(handler.init_affect("stance", 8, -1, aftype=state.AFT_INVIS, name="diamondback stance"))
+        diamond = handler.init_affect("body of diamond", 8, -1, aftype=state.AFT_SKILL, name="diamondback stance")
         state.affect(diamond).affect_list_msg = "grants a chance to reflect spellcasting"
         ch.affect_add(diamond)
         shown = "Diamondback"
@@ -130,6 +128,7 @@ def do_stance(ctx: api.CommandCtx) -> None:
 def do_march(ctx: api.CommandCtx) -> None:
     """KBK extra.c 4381-4409: moves for life. KBK's number_range(1.2, 1.3)
     takes ints, 1 and 1: one's moves are doubled."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     ch = ctx.ch
     if state.skill(ch, "march") < 75:
@@ -141,9 +140,9 @@ def do_march(ctx: api.CommandCtx) -> None:
     move, hp = ch.move, ch.hit
     ch.move = min(ch.move + move * game_utils.number_range(1, 1), ch.max_move)
     ch.hit = int(ch.hit - hp * 0.2)
-    paf = _affect(
-        "march", state.AFT_SKILL, "march of the zephyr", duration=10, bitvector=AffectFlag.FLYING,
-        location=merc.APPLY_DEX, modifier=2,
+    paf = handler.init_affect(
+        "march", duration=10, location=merc.APPLY_DEX, modifier=2, bitvector=AffectFlag.FLYING, aftype=state.AFT_SKILL,
+        name="march of the zephyr",
     )
     state.affect(paf).affect_list_msg = "grants flight and raises dexterity by 2"
     ch.affect_add(paf)
@@ -227,6 +226,7 @@ def do_lightwalk(ctx: api.CommandCtx) -> None:
 def do_snare(ctx: api.CommandCtx) -> None:
     """KBK extra.c 430-489: a snare on the room, which holds the next player
     who walks in (hooks/room_affects.py arrived)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     ch = ctx.ch
@@ -247,7 +247,7 @@ def do_snare(ctx: api.CommandCtx) -> None:
     raffects.affect_to_room(
         room, raffects.new_affect("snare", ch.level, 24, aftype=state.AFT_SKILL, owner=state.original_name(ch))
     )
-    paf = _affect("snaretimer", state.AFT_SKILL, level=ch.level, duration=24)
+    paf = handler.init_affect("snaretimer", ch.level, 24, aftype=state.AFT_SKILL)
     state.affect(paf).affect_list_msg = "unable to create a snare"
     ch.affect_add(paf)
     ch.send("You lay down vines and plants in a cunningly concealed snare to trap the unwary.\n")

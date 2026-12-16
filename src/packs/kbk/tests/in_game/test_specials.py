@@ -531,10 +531,11 @@ def test_agamemnon_pincers(players, mob, no_blows, done, monkeypatch):
 
 
 def test_meph_burns_away_fire_shields_and_casts(players, mob, no_blows, casts, done, monkeypatch):
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = players("Spmeph")
     it = mob(ch, "spec_meph")
     fight_each_other(ch, it)
-    helpers().affect(ch, "fireshield", level=50, duration=5)
+    ch.affect_add(handler.init_affect("fireshield", 50, 5))
     seen = casts("spire of flames")
     rolls(monkeypatch, 2)
     assert spec("spec_meph")(it) is True

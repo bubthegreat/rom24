@@ -36,6 +36,7 @@ MOB_VNUM_RAGER = 5700  # KBK merc.h 869
 )
 def spell_fly(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_fly 3413-3445."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
@@ -48,7 +49,7 @@ def spell_fly(ctx: api.SpellCtx) -> None:
     if ch.is_affected("bolo toss"):
         ch.send("Your magic cannot overcome the weight of the bolo twisted around your torso.\n")
         return
-    af = helpers.affect(
+    af = handler.init_affect(
         ctx.sn, ctx.level, ctx.level + 3, bitvector=AffectFlag.FLYING, aftype=helpers.spell_aftype(ch), msg="grants flight"
     )
     victim.affect_add(af)
@@ -88,6 +89,7 @@ def _is_same_group(ach: Living | None, bch: Living | None) -> bool:
 )
 def spell_frenzy(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_frenzy 3450-3502."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
@@ -115,7 +117,7 @@ def spell_frenzy(ctx: api.SpellCtx) -> None:
     for location, amount in ((merc.APPLY_HITROLL, modifier), (merc.APPLY_DAMROLL, modifier), (merc.APPLY_AC, 150)):
         # 150: -2 * AC_PER_ONE_PERCENT_DECREASE_DAMAGE (-75.0), as KBK writes it
         victim.affect_add(
-            helpers.affect(sn, level, level // 3, location=location, modifier=amount, aftype=state.AFT_COMMUNE)
+            handler.init_affect(sn, level, level // 3, location=location, modifier=amount, aftype=state.AFT_COMMUNE)
         )
     victim.send("You are filled with holy wrath!\n")
     handler_game.act("$n gets a wild look in $s eyes!", victim, None, None, merc.TO_ROOM)
@@ -204,6 +206,7 @@ def spell_gate(ctx: api.SpellCtx) -> None:
 )
 def spell_giant_strength(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_giant_strength 3552-3582."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
@@ -216,8 +219,8 @@ def spell_giant_strength(ctx: api.SpellCtx) -> None:
         return
     aftype = helpers.spell_aftype(ch)
     strength = 1 + (level >= 18) + (level >= 25) + (level >= 32)
-    victim.affect_add(helpers.affect(sn, level, level, location=merc.APPLY_STR, modifier=strength, aftype=aftype))
-    victim.affect_add(helpers.affect(sn, level, level, location=state.APPLY_ENHANCED_MOD, modifier=2, aftype=aftype))
+    victim.affect_add(handler.init_affect(sn, level, level, location=merc.APPLY_STR, modifier=strength, aftype=aftype))
+    victim.affect_add(handler.init_affect(sn, level, level, location=state.APPLY_ENHANCED_MOD, modifier=2, aftype=aftype))
     victim.send("Your muscles surge with heightened power!\n")
     handler_game.act("$n's muscles surge with heightened power.", victim, None, None, merc.TO_ROOM)
 
@@ -263,7 +266,7 @@ def spell_harm(ctx: api.SpellCtx) -> None:
 )
 def spell_haste(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_haste 3599-3647."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
@@ -287,7 +290,7 @@ def spell_haste(ctx: api.SpellCtx) -> None:
         return
     modifier = 1 + (level >= 18) + (level >= 25) + (level >= 32)
     victim.affect_add(
-        helpers.affect(
+        handler.init_affect(
             sn, level, level // 2, location=merc.APPLY_DEX, modifier=modifier, bitvector=AffectFlag.HASTE,
             aftype=state.AFT_SPELL, msg="increases likelihood of attacks and dexterity by %d" % modifier,
         )
@@ -466,7 +469,7 @@ def spell_identify(ctx: api.SpellCtx) -> None:
 )
 def spell_infravision(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_infravision 4039-4068."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
@@ -478,7 +481,7 @@ def spell_infravision(ctx: api.SpellCtx) -> None:
         return
     handler_game.act("$n's eyes glow red.\n", victim, None, None, merc.TO_ROOM)
     victim.affect_add(
-        helpers.affect(
+        handler.init_affect(
             ctx.sn, level, 2 * level, bitvector=AffectFlag.INFRARED, aftype=state.AFT_SPELL, msg="grants dark vision"
         )
     )
@@ -501,7 +504,7 @@ def spell_infravision(ctx: api.SpellCtx) -> None:
 )
 def spell_invis(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_invis 4070-4109."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected("faerie fog") or ch.is_affected("faerie fire"):
@@ -515,7 +518,7 @@ def spell_invis(ctx: api.SpellCtx) -> None:
         return
     handler_game.act("$n fades out of existence.", victim, None, None, merc.TO_ROOM)
     victim.affect_add(
-        helpers.affect(
+        handler.init_affect(
             ctx.sn, level, level + 12, bitvector=AffectFlag.INVISIBLE, aftype=state.AFT_SPELL, msg="grants invisibility"
         )
     )
@@ -756,6 +759,7 @@ def spell_mass_healing(ctx: api.SpellCtx) -> None:
 )
 def spell_mass_invis(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_mass_invis 4320-4355."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     for gch_id in list(cast("Room", ch.in_room).people):  # Room: a caster stands somewhere
@@ -768,7 +772,7 @@ def spell_mass_invis(ctx: api.SpellCtx) -> None:
         handler_game.act("$n slowly fades out of existence.", gch, None, None, merc.TO_ROOM)
         gch.send("You slowly fade out of existence.\n")
         gch.affect_add(
-            helpers.affect(
+            handler.init_affect(
                 ctx.sn, level // 2, 24, bitvector=AffectFlag.INVISIBLE, aftype=helpers.spell_aftype(ch),
                 msg="grants invisibility",
             )
@@ -792,6 +796,7 @@ def spell_mass_invis(ctx: api.SpellCtx) -> None:
 )
 def spell_pass_door(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_pass_door 4364-4390."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character
@@ -802,7 +807,7 @@ def spell_pass_door(ctx: api.SpellCtx) -> None:
             handler_game.act("$N is already shifted out of phase.", ch, None, victim, merc.TO_CHAR)
         return
     victim.affect_add(
-        helpers.affect(
+        handler.init_affect(
             ctx.sn, level, game_utils.number_fuzzy(level // 4), bitvector=AffectFlag.PASS_DOOR,
             aftype=helpers.spell_aftype(ch), msg="grants the ability to pass through doors",
         )
@@ -829,8 +834,8 @@ def spell_plague(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_plague 4396-4434. KBK first tests the victim's
     class against class_lookup("lich"); no class has that name (-1), so the
     test is never true, and it is left out."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
     if (
@@ -844,7 +849,7 @@ def spell_plague(ctx: api.SpellCtx) -> None:
             handler_game.act("$N seems to be unaffected.", ch, None, victim, merc.TO_CHAR)
         return
     victim.affect_join(
-        helpers.affect(
+        handler.init_affect(
             ctx.sn, level * 3 // 4, 12, location=merc.APPLY_STR, modifier=-2, bitvector=AffectFlag.PLAGUE,
             aftype=state.AFT_MALADY, owner=state.original_name(ch),
         )
@@ -871,6 +876,7 @@ def spell_poison(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_poison 4438-4528. KBK's object case asks for
     ``target == TAR_OBJ_INV`` (4), which no caller passes for a spell of
     TAR_CHAR_OFFENSIVE; it is kept as KBK writes it."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
@@ -894,7 +900,7 @@ def spell_poison(ctx: api.SpellCtx) -> None:
                 handler_game.act("$p is already envenomed.", ch, obj, None, merc.TO_CHAR)
                 return
             obj.affect_add(
-                helpers.affect(
+                handler.init_affect(
                     sn, level // 2, level // 8, bitvector=WeaponFlag.POISON, where=merc.TO_WEAPON,
                     aftype=helpers.spell_aftype(ch),
                 )
@@ -916,7 +922,7 @@ def spell_poison(ctx: api.SpellCtx) -> None:
         return
     # KBK sets af.type to the aftype, then to sn: the aftype stays 0, a spell's.
     victim.affect_join(
-        helpers.affect(
+        handler.init_affect(
             sn, level, level // 8, location=merc.APPLY_STR, modifier=-2, bitvector=AffectFlag.POISON,
             aftype=state.AFT_SPELL, owner=state.original_name(ch),
         )

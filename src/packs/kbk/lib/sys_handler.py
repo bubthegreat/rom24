@@ -324,7 +324,35 @@ def can_pk(ch: Living, victim: Living | None) -> bool:
     return not state.is_newbie(victim) and not state.is_newbie(ch)
 
 
-# --- affects (handler.c affect_join, affect_to_char) ------------------------------------
+# --- affects (handler.c init_affect, affect_join, affect_to_char) -------------------------
+
+
+def init_affect(
+    sn: str | int,
+    level: int = 0,
+    duration: int = 0,
+    location: int = merc.APPLY_NONE,
+    modifier: int = 0,
+    bitvector: int = 0,
+    where: int = merc.TO_AFFECTS,
+    aftype: int = 0,
+    msg: str = "",
+    owner: str = "",
+    name: str = "",
+    strippable: bool = True,
+) -> AFFECT_DATA:
+    """KBK handler.c init_affect 1198-1217 and the fields KBK's code then sets:
+    an affect of ``sn`` with KBK's own aftype (state.AFT_SPELL, 0, unless
+    given), affect_list_msg (``msg``, what `affects` says it does), owner_name
+    (``owner``), name (what `affects` calls it) and strippable. Give it with
+    ``ch.affect_add(af)``, KBK's affect_to_char."""
+    af = handler_game.AFFECT_DATA(
+        where=where, type=sn, level=level, duration=duration, location=location, modifier=modifier, bitvector=bitvector
+    )
+    held = _state().affect(af)
+    held.aftype, held.affect_list_msg, held.owner_name = aftype, msg, owner
+    held.name, held.strippable = name, strippable
+    return af
 
 
 def joined_duration(old: AFFECT_DATA, new: AFFECT_DATA) -> int:

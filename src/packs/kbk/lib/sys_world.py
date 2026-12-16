@@ -21,7 +21,19 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import api, db, fight, game_utils, handler_ch, handler_game, instance, merc, object_creator, prog_triggers, state_checks
+from rom24 import (
+    api,
+    db,
+    fight,
+    game_utils,
+    handler_ch,
+    handler_game,
+    instance,
+    merc,
+    object_creator,
+    prog_triggers,
+    state_checks,
+)
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, OffFlag, RoomFlag
 
 logger = logging.getLogger(__name__)

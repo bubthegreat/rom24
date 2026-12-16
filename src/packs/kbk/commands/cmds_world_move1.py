@@ -758,7 +758,7 @@ def _rager_recall(ch: Living) -> None:
     cast("Room", ch.in_room).get(ch)
     instance.rooms[rooms[0]].put(ch)
     ch.do_look("auto")
-    af = api.pack_module("kbk/lib/spells_magicA_helpers.py").affect(
+    af = api.pack_module("kbk/lib/sys_handler.py").init_affect(
         "recall", ch.level, 24, aftype=state.AFT_POWER, msg="unable to call upon your immortal to recall"
     )
     ch.affect_add(af)

@@ -24,7 +24,7 @@ from rom24 import (
     object_creator,
     state_checks,
 )
-from rom24.flags import AffectFlag, ExtraFlag, ImmFlag, OffFlag, PlrFlag
+from rom24.flags import AffectFlag, ExtraFlag, OffFlag, PlrFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -56,49 +56,6 @@ def _strangers(ch: Living, victim: Living) -> bool:
     return ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None)
 
 
-def _affect(
-    name: str,
-    level: int,
-    duration: int,
-    aftype: int,
-    location: int = merc.APPLY_NONE,
-    modifier: int = 0,
-    bitvector: int = 0,
-    where: int = merc.TO_AFFECTS,
-    owner: Living | None = None,
-    message: str = "",
-) -> handler_game.AFFECT_DATA:
-    """KBK init_affect, then the fields a skill sets."""
-    state = api.pack_module("kbk/lib/state.py")
-    af = handler_game.AFFECT_DATA(
-        where=where, type=name, level=level, duration=duration, location=location, modifier=modifier,
-        bitvector=AffectFlag(bitvector),
-    )
-    held = state.affect(af)
-    held.aftype = aftype
-    if owner is not None:
-        held.owner_name = state.original_name(owner)
-    held.affect_list_msg = message
-    return af
-
-
-def _affect_to_char(ch: Living, af: handler_game.AFFECT_DATA) -> None:
-    """KBK handler.c affect_to_char 1513-1540: one immune to sleep is
-    unaffected by a sleep; one asleep by a sleep gets no other; a cabal's
-    guardian never sleeps."""
-    state = api.pack_module("kbk/lib/state.py")
-    sleep = bool(af.bitvector & AffectFlag.SLEEP)
-    if ch.imm_flags & state.flag(ImmFlag, "sleep") and sleep and af.where == merc.TO_AFFECTS:
-        ch.send("You are unaffected.\n")
-        handler_game.act("$n is unaffected.", ch, None, None, merc.TO_ROOM)
-        return
-    if ch.is_affected(AffectFlag.SLEEP) and sleep and ch.position == merc.POS_SLEEPING:
-        return
-    if sleep and (state.cabal_guard(ch) or state.cabal_outer_guard(ch)):
-        return
-    ch.affect_add(af)
-
-
 def _here(ch: Living) -> list[Living]:
     """Who is in ``ch``'s room now."""
     room = ch.in_room
@@ -113,6 +70,7 @@ def _here(ch: Living) -> list[Living]:
 def do_cranial(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_cranial 49-176: a blow of a mace to the head knocks
     one out. As KBK, no word finds no one."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -158,9 +116,9 @@ def do_cranial(ctx: api.CommandCtx) -> None:
     if state.cabal_outer_guard(victim) or state.cabal_guard(victim):
         chance = 0
     chance -= 15
-    af = _affect(
-        "cranial", ch.level + victim.level, 2, state.AFT_SKILL, bitvector=AffectFlag.SLEEP,
-        message="knocked unconscious",
+    af = handler.init_affect(
+        "cranial", ch.level + victim.level, 2, bitvector=AffectFlag.SLEEP, aftype=state.AFT_SKILL,
+        msg="knocked unconscious",
     )
     if ch.is_pc and ch.trust == merc.MAX_LEVEL:
         chance = 101
@@ -169,7 +127,7 @@ def do_cranial(ctx: api.CommandCtx) -> None:
         handler_game.act("You strike $N over the head with $p.", ch, mace, victim, merc.TO_CHAR)
         handler_game.act("$n strikes $N over the head with $p.", ch, mace, victim, merc.TO_NOTVICT)
         victim.send("You feel a crack in the back of your head, followed by a thud as you hit the ground.\n")
-        _affect_to_char(victim, af)
+        victim.affect_add(af)
         fight.stop_fighting(victim, True)
         victim.position = merc.POS_SLEEPING
         state.improve(ch, "cranial", True, 1)
@@ -203,6 +161,7 @@ def do_entwine(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_entwine 178-278: a whip or a flail wraps the legs of
     the one fought, who cannot flee for a round. As KBK, a word changes
     nothing: it is always whom one fights."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -233,7 +192,7 @@ def do_entwine(ctx: api.CommandCtx) -> None:
     if victim.is_affected(AffectFlag.FLYING):
         chance -= game_utils.dice(3, 6)
     chance += (ch.level - victim.level) * 3
-    af = _affect("entwine", ch.level + helpers.drain(victim), 1, state.AFT_SKILL, message="unable to flee")
+    af = handler.init_affect("entwine", ch.level + helpers.drain(victim), 1, aftype=state.AFT_SKILL, msg="unable to flee")
     if game_utils.number_percent() > chance:
         handler_game.act("$n lashes at $N's legs in an attempt to entwine $M, but fails.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n lashes at your legs in an attempt to entwine you, but fails.", ch, None, victim, merc.TO_VICT)
@@ -244,7 +203,7 @@ def do_entwine(ctx: api.CommandCtx) -> None:
     handler_game.act("$n wraps $p around $N's legs, entwining $M tightly!", ch, wield, victim, merc.TO_NOTVICT)
     handler_game.act("$n wraps $p around your legs, entwining you tightly!", ch, wield, victim, merc.TO_VICT)
     handler_game.act("You wrap $p around $N's legs, entwining $M tightly!", ch, wield, victim, merc.TO_CHAR)
-    _affect_to_char(victim, af)
+    victim.affect_add(af)
     state.improve(ch, "entwine", True, 1)
     helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
 
@@ -506,6 +465,7 @@ api.register("charge", do_charge, pos=merc.POS_STANDING, show=1)
 def do_kotegaeshi(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_kotegaeshi 648-701: a twist of the wrist that saps
     strength and dexterity. KBK's number_range(1.5, 2) takes ints: 1 or 2."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -532,9 +492,13 @@ def do_kotegaeshi(ctx: api.CommandCtx) -> None:
     fight_lib.damage(ch, victim, dam, "kotegaeshi", merc.DAM_BASH, True)
     if not victim.is_affected("kotegaeshi"):
         dex = -(6 + game_utils.number_range(3, 5))
-        _affect_to_char(victim, _affect("kotegaeshi", ch.level, 15, state.AFT_MALADY, merc.APPLY_DEX, dex))
+        victim.affect_add(handler.init_affect(
+            "kotegaeshi", ch.level, 15, location=merc.APPLY_DEX, modifier=dex, aftype=state.AFT_MALADY,
+        ))
         strength = -(6 + game_utils.number_range(3, 5))
-        _affect_to_char(victim, _affect("kotegaeshi", ch.level, 15, state.AFT_MALADY, merc.APPLY_STR, strength))
+        victim.affect_add(handler.init_affect(
+            "kotegaeshi", ch.level, 15, location=merc.APPLY_STR, modifier=strength, aftype=state.AFT_MALADY,
+        ))
     helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
     state.improve(ch, "kotegaeshi", True, 1)
 
@@ -548,6 +512,7 @@ api.register("kotegaeshi", do_kotegaeshi, pos=merc.POS_FIGHTING, show=1)
 def do_impale(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_impale 740-887: a spear driven through; a master's
     may pierce the heart. KBK's ``skill *= .75`` and the rest cut to ints."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -630,11 +595,19 @@ def do_impale(ctx: api.CommandCtx) -> None:
     helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
     loss = -game_utils.c_div(ch.level, 5)
     # KBK: aftype MALADY, then SKILL; the third keeps the modifier and adds the message.
-    _affect_to_char(victim, _affect("impale", ch.level, 5, state.AFT_SKILL, merc.APPLY_DEX, loss, owner=ch))
-    _affect_to_char(victim, _affect("impale", ch.level, 5, state.AFT_SKILL, merc.APPLY_STR, loss, owner=ch))
-    _affect_to_char(
-        victim,
-        _affect("impale", ch.level, 5, state.AFT_SKILL, merc.APPLY_NONE, loss, owner=ch, message="induces major bleeding"),
+    victim.affect_add(handler.init_affect(
+        "impale", ch.level, 5, location=merc.APPLY_DEX, modifier=loss, aftype=state.AFT_SKILL,
+        owner=state.original_name(ch),
+    ))
+    victim.affect_add(handler.init_affect(
+        "impale", ch.level, 5, location=merc.APPLY_STR, modifier=loss, aftype=state.AFT_SKILL,
+        owner=state.original_name(ch),
+    ))
+    victim.affect_add(
+        handler.init_affect(
+            "impale", ch.level, 5, modifier=loss, aftype=state.AFT_SKILL, owner=state.original_name(ch),
+            msg="induces major bleeding",
+        ),
     )
 
 
@@ -737,6 +710,7 @@ def do_trip_wire(ctx: api.CommandCtx) -> None:
     one). Who walks in trips (hooks/room_affects.py entered_room); its maker
     loses it by leaving the room (leaving_room). A word that is neither
     "high" nor "low" makes a wire of level 0, which trips nobody, as in KBK."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     prefix = api.pack_module("kbk/lib/extra_helpers.py").prefix
@@ -768,8 +742,8 @@ def do_trip_wire(ctx: api.CommandCtx) -> None:
         ch.send("You attempt to set up a tripwire, but botch the effort.\n")
         state.improve(ch, "tripwire", False, 1)
         return
-    ch.affect_add(_affect("tripwire", ch.level, 3, state.AFT_INVIS))
-    delay = _affect("wire delay", ch.level, 3, state.AFT_SKILL, message="prevents usage of tripwire")
+    ch.affect_add(handler.init_affect("tripwire", ch.level, 3, aftype=state.AFT_INVIS))
+    delay = handler.init_affect("wire delay", ch.level, 3, aftype=state.AFT_SKILL, msg="prevents usage of tripwire")
     state.affect(delay).name = "tripwire"
     ch.affect_add(delay)
     raffects.affect_to_room(
@@ -799,6 +773,7 @@ api.register("tripwire", do_trip_wire, pos=merc.POS_STANDING, show=1)
 def do_weapontrip(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_weapontrip 1055-1188: a low swing of the weapon
     knocks the legs out; a prepared assassin breaks one's leg instead."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -841,11 +816,10 @@ def do_weapontrip(ctx: api.CommandCtx) -> None:
         fight_lib.damage(victim, ch, dam, "legbreak", merc.DAM_BASH, True)
         if not ch.is_affected("legbreak"):
             level = victim.level
-            _affect_to_char(
-                ch,
-                _affect(
-                    "legbreak", level, game_utils.c_div(level, 5), state.AFT_MALADY, merc.APPLY_DEX,
-                    1 - game_utils.c_div(level, 5),
+            ch.affect_add(
+                handler.init_affect(
+                    "legbreak", level, game_utils.c_div(level, 5), location=merc.APPLY_DEX,
+                    modifier=1 - game_utils.c_div(level, 5), aftype=state.AFT_MALADY,
                 ),
             )
         victim.affect_strip("preparation")
@@ -885,6 +859,7 @@ api.register("weapontrip", do_weapontrip, pos=merc.POS_FIGHTING, show=1)
 def do_barkskin(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_barkskin 1245-1282: skin of bark, 10% less damage
     (armor class 10 * -75)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -898,8 +873,11 @@ def do_barkskin(ctx: api.CommandCtx) -> None:
         ch.send("You do not have the mana.\n")
         return
     modifier = int(10 * AC_PER_ONE_PERCENT_DECREASE_DAMAGE)
-    _affect_to_char(
-        ch, _affect("barkskin", ch.level, game_utils.c_div(ch.level, 4), state.AFT_SKILL, merc.APPLY_AC, modifier)
+    ch.affect_add(
+        handler.init_affect(
+            "barkskin", ch.level, game_utils.c_div(ch.level, 4), location=merc.APPLY_AC, modifier=modifier,
+            aftype=state.AFT_SKILL,
+        )
     )
     ch.mana -= 40
     handler_game.act("$n's skin slowly becomes covered in bark.", ch, None, None, merc.TO_ROOM)
@@ -932,6 +910,7 @@ api.register("jinx", do_jinx, pos=merc.POS_DEAD, level=60, show=0)
 def do_pummel(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_pummel 1303-1409: blows of the bare fists, two to
     six; six may leave the foe open to more (30% more damage taken)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -977,11 +956,10 @@ def do_pummel(ctx: api.CommandCtx) -> None:
             fight_lib.HIT_NOMULT, None,
         )
     if numhits == 6 and game_utils.number_percent() < 50 and not victim.is_affected("pummel"):
-        _affect_to_char(
-            victim,
-            _affect(
-                "pummel", ch.level, 1, state.AFT_MALADY, state.APPLY_DAM_MOD, 30, where=merc.TO_VULN, owner=ch,
-                message="adds vulnerability to additional strikes",
+        victim.affect_add(
+            handler.init_affect(
+                "pummel", ch.level, 1, location=state.APPLY_DAM_MOD, modifier=30, where=merc.TO_VULN,
+                aftype=state.AFT_MALADY, owner=state.original_name(ch), msg="adds vulnerability to additional strikes",
             ),
         )
         handler_game.act("You pummel $N with your fists, and they look battered and bruised.", ch, None, victim, merc.TO_CHAR)
@@ -1060,6 +1038,7 @@ def do_darkshout(ctx: api.CommandCtx) -> None:
     eight devils answers. The marks of Mephistopheles, Necruvian and Baal
     (the affect's modifier) act in lib/fight.py, hooks/skills_fight_death.py
     and KBK's update.c."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -1090,19 +1069,22 @@ def do_darkshout(ctx: api.CommandCtx) -> None:
                 devil = game_utils.number_range(1, 8)
 
     def shout(name: str, duration: int, location: int, modifier: int) -> handler_game.AFFECT_DATA:
-        return _affect(name, ch.level, duration, state.AFT_SKILL, location, modifier)
+        return cast(
+            "handler_game.AFFECT_DATA",
+            handler.init_affect(name, ch.level, duration, location, modifier, aftype=state.AFT_SKILL),
+        )
 
     if devil == DARKSHOUT_BELAL:
         ch.send("The will of The Devil Be'lal overcomes you.\n")
         handler_game.act("The will of The Devil Be'lal overcomes $n.", ch, None, None, merc.TO_ROOM)
         duration = game_utils.number_fuzzy(ch.level)
-        _affect_to_char(ch, shout("darkshout", duration, merc.APPLY_DAMROLL, 20))
-        _affect_to_char(ch, shout("darkshout", duration, merc.APPLY_HITROLL, 20))
+        ch.affect_add(shout("darkshout", duration, merc.APPLY_DAMROLL, 20))
+        ch.affect_add(shout("darkshout", duration, merc.APPLY_HITROLL, 20))
     elif devil == DARKSHOUT_ISHMAEL:
         ch.send("The will of The Devil Ishmael overcomes you.\n")
         handler_game.act("The will of The Devil Ishmael overcomes $n.", ch, None, None, merc.TO_ROOM)
         duration = game_utils.number_fuzzy(game_utils.c_div(ch.level, 4))
-        _affect_to_char(ch, shout("darkshout", duration, state.APPLY_DAM_MOD, -50))
+        ch.affect_add(shout("darkshout", duration, state.APPLY_DAM_MOD, -50))
     elif devil == DARKSHOUT_AGAMEMNON:
         ch.send("The fiery hand of Agamemnon cauterizes your wounds.\n")
         handler_game.act("The fiery hand of Agamemnon cauterizes $n's wounds.", ch, None, None, merc.TO_ROOM)
@@ -1125,8 +1107,8 @@ def do_darkshout(ctx: api.CommandCtx) -> None:
         ch.send("The will of Thanatos overcomes you.\n")
         handler_game.act("The will of Thanatos overcomes $n.", ch, None, None, merc.TO_ROOM)
         duration = game_utils.number_fuzzy(game_utils.c_div(ch.level, 3))
-        _affect_to_char(ch, shout("darkshout", duration, merc.APPLY_DAMROLL, 35))
-        _affect_to_char(ch, shout("darkshout", duration, merc.APPLY_HITROLL, 35))
+        ch.affect_add(shout("darkshout", duration, merc.APPLY_DAMROLL, 35))
+        ch.affect_add(shout("darkshout", duration, merc.APPLY_HITROLL, 35))
     else:
         ch.send("The will of Baal overcomes you.\n")
         handler_game.act("The will of Baal overcomes $n.", ch, None, None, merc.TO_ROOM)
@@ -1139,7 +1121,7 @@ def do_darkshout(ctx: api.CommandCtx) -> None:
     if devil in marks:
         af = shout("darkshout", game_utils.number_fuzzy(game_utils.c_div(ch.level, 2)), merc.APPLY_NONE, devil)
         state.affect(af).affect_list_msg = marks[devil]
-        _affect_to_char(ch, af)
+        ch.affect_add(af)
     state.improve(ch, "darkshout", True, 1)
 
 
@@ -1210,6 +1192,7 @@ def do_blackjack(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_blackjack 1865-2019: a heavy sack to the head puts
     one to sleep. Each try leaves the victim on guard (black guard) for 6
     hours."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -1266,7 +1249,9 @@ def do_blackjack(ctx: api.CommandCtx) -> None:
     chance = game_utils.c_div(chance * 8, 10)
     if ch.level == merc.MAX_LEVEL:
         chance = 100
-    _affect_to_char(victim, _affect("black guard", 51, 6, state.AFT_INVIS, owner=ch))
+    victim.affect_add(handler.init_affect(
+        "black guard", 51, 6, aftype=state.AFT_INVIS, owner=state.original_name(ch),
+    ))
     if game_utils.number_percent() < chance:
         handler_game.act("You whack $N over the head with a heavy looking sack. Ouch.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n whacks $N over the head with a heavy looking sack. Ouch.", ch, None, victim, merc.TO_NOTVICT)
@@ -1275,15 +1260,16 @@ def do_blackjack(ctx: api.CommandCtx) -> None:
             victim.send("You feel the pain push agonizingly forward through your head, numbing your brain.\n")
         fight.stop_fighting(victim, True)
         victim.position = merc.POS_SLEEPING
-        _affect_to_char(
-            victim,
-            _affect(
-                "blackjack", 51, 4 if improved else 2, state.AFT_MALADY, bitvector=AffectFlag.SLEEP, owner=ch,
-                message="inflicts sleep",
+        victim.affect_add(
+            handler.init_affect(
+                "blackjack", 51, 4 if improved else 2, bitvector=AffectFlag.SLEEP, aftype=state.AFT_MALADY,
+                owner=state.original_name(ch), msg="inflicts sleep",
             ),
         )
         if improved:
-            _affect_to_char(victim, _affect("confuse", 53, 2, state.AFT_MALADY, message="inflicts a confused state"))
+            victim.affect_add(handler.init_affect(
+                "confuse", 53, 2, aftype=state.AFT_MALADY, msg="inflicts a confused state",
+            ))
             victim.send("The impact against your skull leaves you dazed and confused.\n")
             handler_game.act("Your brutal head impact leaves $N dazed and confused.", ch, None, victim, merc.TO_CHAR)
             handler_game.act("The brutal impact leaves $N appearing dazed and confused.", ch, None, victim, merc.TO_NOTVICT)
@@ -1313,6 +1299,7 @@ api.register("blackjack", do_blackjack, pos=merc.POS_STANDING, show=0)
 def do_garrotte(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_garrotte 2258-2398: a cord around the neck chokes
     one to sleep; a failure leaves the victim weaker and on guard."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -1368,13 +1355,15 @@ def do_garrotte(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() > chance:
         duration = game_utils.number_range(1, 5)
         modifier = -game_utils.number_range(4, 6)
-        af = _affect("garrotte timer", ch.level, duration, state.AFT_SKILL, merc.APPLY_CON, modifier)
+        af = handler.init_affect(
+            "garrotte timer", ch.level, duration, location=merc.APPLY_CON, modifier=modifier, aftype=state.AFT_SKILL,
+        )
         state.affect(af).name = "garrotte"
-        _affect_to_char(victim, af)
+        victim.affect_add(af)
         fight_lib.damage(ch, victim, -modifier * game_utils.number_range(30, 50), "garrotte", merc.DAM_BASH, True)
         af.location = merc.APPLY_HITROLL
         af.modifier = game_utils.c_div(-state.hitroll(victim), 3)
-        _affect_to_char(victim, af)
+        victim.affect_add(af)
         state.improve(ch, "garrotte", False, 2)
         helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         if ch.is_pc and victim.is_pc:
@@ -1396,11 +1385,10 @@ def do_garrotte(ctx: api.CommandCtx) -> None:
     )
     if victim.position == merc.POS_FIGHTING:
         fight.stop_fighting(victim, True)
-    _affect_to_char(
-        victim,
-        _affect(
-            "garrotte", ch.level, game_utils.number_range(2, 3), state.AFT_MALADY, bitvector=AffectFlag.SLEEP,
-            message="knocked unconscious",
+    victim.affect_add(
+        handler.init_affect(
+            "garrotte", ch.level, game_utils.number_range(2, 3), bitvector=AffectFlag.SLEEP, aftype=state.AFT_MALADY,
+            msg="knocked unconscious",
         ),
     )
     victim.position = merc.POS_SLEEPING
@@ -1417,6 +1405,7 @@ api.register("garrotte", do_garrotte, pos=merc.POS_STANDING, show=1)
 def do_intercept(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_intercept 2429-2473: a thief turns on or off the
     lasting mark (intercept) that KBK's steal reads."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     argument = ctx.rest
@@ -1429,7 +1418,7 @@ def do_intercept(ctx: api.CommandCtx) -> None:
     if argument.lower() == "on":
         if ch.is_affected("intercept"):
             return
-        af = _affect("intercept", ch.level, -1, state.AFT_INVIS)
+        af = handler.init_affect("intercept", ch.level, -1, aftype=state.AFT_INVIS)
         state.affect(af).strippable = False
         ch.affect_add(af)
         ch.send("You will now attempt to intercept items from other thieves.\n")

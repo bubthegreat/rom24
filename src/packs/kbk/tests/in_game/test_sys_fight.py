@@ -290,11 +290,11 @@ def test_a_kill_by_a_mob_counts_for_the_dead(two, mobs):
 
 
 def test_an_unholy_weapon_steals_a_soul(two, said):
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     a, b = two
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     sword = spawn_item(SWORD, a)
     for location, modifier in ((merc.APPLY_HITROLL, 1), (merc.APPLY_DAMROLL, 1), (merc.APPLY_HIT, 50), (merc.APPLY_MANA, 50)):
-        sword.affect_add(helpers.affect("unholy bless", 50, -1, location=location, modifier=modifier, where=merc.TO_OBJECT))
+        sword.affect_add(handler.init_affect("unholy bless", 50, -1, location=location, modifier=modifier, where=merc.TO_OBJECT))
     a.equip(sword, True, False, False, "main_hand")
     hit = a.max_hit
     kill(a, b)

@@ -23,11 +23,6 @@ def _kbk() -> ModuleType:
     return api.pack_module("kbk/lib/progs_helpers.py")
 
 
-def _affect(ch: Living, sn: str, **fields: object) -> None:
-    """KBK init_affect and affect_to_char (lib/progs2_helpers.py affect)."""
-    api.pack_module("kbk/lib/progs2_helpers.py").affect(ch, sn, **fields)
-
-
 def _cabals() -> ModuleType:
     return api.pack_module("kbk/lib/progs2_helpers.py")
 
@@ -84,6 +79,7 @@ def wear_prog_stone_skin(ctx: Ctx) -> None:
     """KBK iprog.c 1810-1819: the beak casts KBK's stone skin (magic.c
     5066-5093, at level -1: it lasts while worn). Stock's spell of that name
     is another (armor, not 20% less damage), so its body is here."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, obj = _who(ctx)
     if _cabals().cabal(ch) == "rager":
         ch.send("The stench of this magical relic disgusts you and you ignore its effects.\n")
@@ -92,9 +88,8 @@ def wear_prog_stone_skin(ctx: Ctx) -> None:
     if ch.is_affected("stone skin"):
         ch.send("Your skin is already as hard as a rock.\n")
         return
-    _affect(
-        ch, "stone skin", aftype=_cabals().spell_aftype(ch), level=-1, duration=-1,
-        shown="reduces damage taken by 20%",
+    ch.affect_add(
+        handler.init_affect("stone skin", -1, -1, aftype=_cabals().spell_aftype(ch), msg="reduces damage taken by 20%")
     )
     act("$n's skin turns to stone.", ch, None, None, merc.TO_ROOM)
     ch.send("Your skin turns to stone.\n")

@@ -172,12 +172,13 @@ def spell_windwall(ctx: api.SpellCtx) -> None:
     (is_same_cabal): cabal 0, none, is not independent in KBK's
     cabal_table, so a caster in no cabal spares all others in none, as in
     KBK. DAM_WIND is KBK's damage type 22 (see _wind_immune)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, level, game_utils.number_range(0, 1), merc.APPLY_HITROLL, -3, AffectFlag.BLIND, aftype=state.AFT_SPELL
     )
     ch.send("You raise a violent wall of wind to strike your foes.\n")
@@ -357,6 +358,7 @@ def spell_cone_of_cold(ctx: api.SpellCtx) -> None:
 def spell_protective_shield(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6391-6414. Bash and the other blows that knock one down
     read it (commands/skills_fight_b.py and others)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
@@ -364,7 +366,7 @@ def spell_protective_shield(ctx: api.SpellCtx) -> None:
         ch.send("You are already protected by a protective shield.\n")
         return
     aftype = state.AFT_COMMUNE if magic.class_kind(ch) == "communer" else state.AFT_SPELL  # extra.c get_spell_aftype
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, ctx.level, 3 + ctx.level // 9, aftype=aftype, msg="grants immunity to most bashing attempts"
     )
     ch.affect_add(af)
@@ -402,15 +404,16 @@ def spell_timestop(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6450-6503. KBK's gsn_timestop_done is "timestop spell":
     a day before one may stop time again. Who is frozen has "timestop" for a
     tick; what it stops is in the code that reads it."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected("timestop spell"):
         ch.send("The Gods prevent you from rupturing the fabric of time in such periodic bursts.\n")
         return
-    done = magic.affect("timestop spell", level, 24, aftype=state.AFT_SPELL, msg="restricts casting of Timestop")
+    done = handler.init_affect("timestop spell", level, 24, aftype=state.AFT_SPELL, msg="restricts casting of Timestop")
     ch.affect_add(done)
-    af = magic.affect("timestop", level, 1, aftype=state.AFT_SPELL, msg="restricts all movement")
+    af = handler.init_affect("timestop", level, 1, aftype=state.AFT_SPELL, msg="restricts all movement")
     ch.send("You draw upon the essence of time, causing a temporal break!\n")
     handler_game.act(
         "The room shifts and warps as $n ruptures the flow of time within it!\n", ch, None, None, merc.TO_ROOM
@@ -447,6 +450,7 @@ def spell_timestop(ctx: api.SpellCtx) -> None:
 def spell_consecrate(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6505-6581: a room without recall gets the consecrated
     flag. As in KBK, nothing takes the flag away again."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
@@ -483,7 +487,7 @@ def spell_consecrate(ctx: api.SpellCtx) -> None:
     handler_game.act("The atmosphere in the room lightens.", ch, None, None, merc.TO_ROOM)
     ch.send("You succeed in consecrating the ground for a brief period!\n")
     room.room_flags |= consecrated
-    af = magic.affect(
+    af = handler.init_affect(
         "consecrate", ctx.level, 12, modifier=room.vnum, aftype=state.AFT_COMMUNE, msg="restricts consecration"
     )
     ch.affect_add(af)
@@ -504,8 +508,8 @@ def spell_consecrate(ctx: api.SpellCtx) -> None:
 )
 def spell_wither(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6583-6616: five saves, each 30 less damage."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
@@ -520,7 +524,7 @@ def spell_wither(ctx: api.SpellCtx) -> None:
     handler_game.act("You wither the flesh of $N!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n withers the flesh of $N!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n withers your flesh!", ch, None, victim, merc.TO_VICT)
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, level, level // 4, merc.APPLY_STR, -5, aftype=state.AFT_MALADY, owner=state.original_name(ch)
     )
     victim.affect_add(af)
@@ -543,7 +547,7 @@ def spell_wither(ctx: api.SpellCtx) -> None:
 def spell_shadowstrike(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6618-6654: two affects, -2 dexterity and the hold.
     do_cast reads the hold (a cast may fail)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
@@ -570,10 +574,10 @@ def spell_shadowstrike(ctx: api.SpellCtx) -> None:
         return
     owner = state.original_name(ch)
     victim.affect_add(
-        magic.affect("shadowstrike", level, level // 10, merc.APPLY_DEX, -2, aftype=state.AFT_SPELL, owner=owner)
+        handler.init_affect("shadowstrike", level, level // 10, merc.APPLY_DEX, -2, aftype=state.AFT_SPELL, owner=owner)
     )
     victim.affect_add(
-        magic.affect("shadowstrike", level, level // 10, aftype=state.AFT_SPELL, msg="restricts motion", owner=owner)
+        handler.init_affect("shadowstrike", level, level // 10, aftype=state.AFT_SPELL, msg="restricts motion", owner=owner)
     )
     handler_game.act("A pair of intangible arms form beside $n and embrace him.", victim, None, None, merc.TO_ROOM)
     handler_game.act("A pair of intangible arms form beside you and embrace you!", victim, None, None, merc.TO_CHAR)
@@ -662,7 +666,7 @@ def spell_lightshield(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8795-8836: armor 2 * AC_PER_ONE_PERCENT_DECREASE_DAMAGE
     (-150), and better saves with infravision. Only the good may have it
     (KBK's IS_GOOD: any alignment above 0)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
@@ -681,10 +685,10 @@ def spell_lightshield(ctx: api.SpellCtx) -> None:
             handler_game.act("$N is already protected.", ch, None, victim, merc.TO_CHAR)
         return
     victim.affect_add(
-        magic.affect(ctx.sn, level, level, merc.APPLY_AC, int(2 * AC_PER_ONE_PERCENT), aftype=state.AFT_SPELL)
+        handler.init_affect(ctx.sn, level, level, merc.APPLY_AC, int(2 * AC_PER_ONE_PERCENT), aftype=state.AFT_SPELL)
     )
     victim.affect_add(
-        magic.affect(
+        handler.init_affect(
             ctx.sn,
             level,
             level,

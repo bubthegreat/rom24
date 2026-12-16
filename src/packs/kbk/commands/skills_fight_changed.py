@@ -41,17 +41,6 @@ def _strangers(ch: Living, victim: Living) -> bool:
     return ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None)
 
 
-def _malady(name: str, level: int, duration: int, location: int, modifier: int, bitvector: int = 0) -> handler_game.AFFECT_DATA:
-    """KBK init_affect with where TO_AFFECTS and aftype AFT_MALADY."""
-    state = api.pack_module("kbk/lib/state.py")
-    af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type=name, level=level, duration=duration, location=location, modifier=modifier,
-        bitvector=AffectFlag(bitvector),
-    )
-    state.affect(af).aftype = state.AFT_MALADY
-    return af
-
-
 def _room_affected(room: Room | None, name: str) -> bool:
     """KBK IS_ROOM_AFFECTED(room, AFF_ROOM_WALL_THORNS) (merc.h 1226, 3292)."""
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
@@ -263,6 +252,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     on the victim takes 30, drained levels count, it strikes true (DAM_
     TRUESTRIKE), a player yells, and the blindness is a malady of no hours
     (it ends at the next tick)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word()
     fight_k = api.pack_module("kbk/lib/fight.py")
@@ -334,7 +324,10 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         state.improve(ch, "dirt kicking", True, 2)
         helpers.wait_state(ch, _beats("dirt kicking"))
         victim.affect_add(
-            _malady("dirt kicking", ch.level + helpers.drain(ch), 0, merc.APPLY_HITROLL, -4, AffectFlag.BLIND)
+            handler.init_affect(
+                "dirt kicking", ch.level + helpers.drain(ch), 0, location=merc.APPLY_HITROLL, modifier=-4,
+                bitvector=AffectFlag.BLIND, aftype=state.AFT_MALADY,
+            )
         )
     else:
         if _strangers(ch, victim):
@@ -358,6 +351,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
     breaks the tripper's leg, haste on the victim takes 40, drained levels
     count, a player yells, the victim waits 2 rounds, and a downstrike and a
     cheap shot may follow."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word()
     fight_k = api.pack_module("kbk/lib/fight.py")
@@ -396,7 +390,10 @@ def do_trip(ctx: api.CommandCtx) -> None:
         fight_k.damage(victim, ch, dam, "legbreak", merc.DAM_BASH, True)
         if not ch.is_affected("legbreak"):
             level = victim.level
-            ch.affect_add(_malady("legbreak", level, game_utils.c_div(level, 5), merc.APPLY_DEX, 1 - game_utils.c_div(level, 5)))
+            ch.affect_add(handler.init_affect(
+                "legbreak", level, game_utils.c_div(level, 5), location=merc.APPLY_DEX,
+                modifier=1 - game_utils.c_div(level, 5), aftype=state.AFT_MALADY,
+            ))
         victim.affect_strip("preparation")
         return
     if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
@@ -714,6 +711,7 @@ def do_disarm(ctx: api.CommandCtx) -> None:
     assassin's preparation breaks the disarmer's arm, a second weapon may be
     taken, spiderhands and an unholy blessing hold on, strength resists at
     1.25, drained levels count."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     fight_k = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -745,7 +743,10 @@ def do_disarm(ctx: api.CommandCtx) -> None:
         if not ch.is_affected("armbreak"):
             level = victim.level
             for location in (merc.APPLY_DEX, merc.APPLY_STR):
-                ch.affect_add(_malady("armbreak", level, game_utils.c_div(level, 5), location, 1 - game_utils.c_div(level, 5)))
+                ch.affect_add(handler.init_affect(
+                    "armbreak", level, game_utils.c_div(level, 5), location=location,
+                    modifier=1 - game_utils.c_div(level, 5), aftype=state.AFT_MALADY,
+                ))
         victim.affect_strip("preparation")
         return
     if victim.get_eq("main_hand") is None and state.second_weapon(victim) is None:

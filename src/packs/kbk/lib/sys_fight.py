@@ -755,11 +755,11 @@ def check_unholy_new(ch: Living, victim: Living, obj: Items | None) -> bool:
     steals the soul of a player that ``ch`` kills, who is not guarded: it
     grows by 1 hitroll and damroll and 50 health and mana, and is ``ch``'s.
     The second weapon (carried here, state.second_weapon) changes too."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if obj is None or not any(paf.type == "unholy bless" for paf in obj.affected):
         return False
     if victim.is_npc() or victim.is_affected("unholy guard"):
         return False
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     worn = obj.equipped_to
     if worn:
         ch.unequip(obj, silent=True)
@@ -771,7 +771,7 @@ def check_unholy_new(ch: Living, victim: Living, obj: Items | None) -> bool:
     owner = _state().original_name(ch)
     for location in (merc.APPLY_HIT, merc.APPLY_MANA, merc.APPLY_HITROLL, merc.APPLY_DAMROLL):
         obj.affect_add(
-            helpers.affect("unholy bless", ch.level, -1, location=location, modifier=more[location], where=merc.TO_OBJECT, owner=owner)
+            handler.init_affect("unholy bless", ch.level, -1, location=location, modifier=more[location], where=merc.TO_OBJECT, owner=owner)
         )
     if worn:
         ch.equip(obj, True, False, False, worn)
@@ -783,10 +783,10 @@ def check_unholy_new(ch: Living, victim: Living, obj: Items | None) -> bool:
 def unholy_guard(victim: Living) -> None:
     """KBK fight.c raw_kill_new 4237-4254: one whose soul was stolen is safe
     from the next theft for 18 ticks, past its death."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if victim.is_affected("unholy guard"):
         return
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
-    guard = helpers.affect(
+    guard = handler.init_affect(
         "unholy guard", victim.level, 18, aftype=_state().AFT_SPELL, msg="protects your soul from unholy bless"
     )
     _state().affect(guard).dispel_at_death = False
@@ -886,12 +886,12 @@ def duel_won(ch: Living, victim: Living) -> None:
     could walk the other room's zombies for ever; here it does not). With no
     room to go back to, KBK's char_to_room sends one to room 1, and nothing
     goes along."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if ch.is_npc() or ch.in_room is None or ch.in_room.vnum != ROOM_FORCE_DUEL:
         return
     state = _state()
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     victim.affect_add(
-        helpers.affect("honorable combat", ch.level, 50, aftype=state.AFT_POWER, msg="safe from honorable combat")
+        handler.init_affect("honorable combat", ch.level, 50, aftype=state.AFT_POWER, msg="safe from honorable combat")
     )
     arena = ch.in_room
     old = instance.instances_by_room.get(state.char(ch).old_room) or instance.instances_by_room.get(1)

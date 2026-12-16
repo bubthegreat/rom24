@@ -132,8 +132,8 @@ def spell_iceball(ctx: api.SpellCtx) -> None:
 def spell_familiar(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_familiar 7018-7087: a unicorn for the good, a dragon
     for the others, who may refuse a weak will."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
@@ -145,7 +145,7 @@ def spell_familiar(ctx: api.SpellCtx) -> None:
             ch.send("You already have a familiar under your command.\n")
             return
     ch.affect_add(
-        helpers.affect(ctx.sn, level, 24, aftype=state.AFT_SPELL, msg="prevents summoning of another familiar")
+        handler.init_affect(ctx.sn, level, 24, aftype=state.AFT_SPELL, msg="prevents summoning of another familiar")
     )
     vnum = MOB_VNUM_UNICORN if state.is_good(ch) else MOB_VNUM_DRAGON
     familiar = object_creator.create_mobile(instance.npc_templates[vnum])
@@ -187,8 +187,8 @@ def spell_familiar(ctx: api.SpellCtx) -> None:
 def spell_slave_of_purgatory(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_slave_of_purgatory 9820-9896: under cloak form, a
     slave as strong as oneself. KBK sets its master without add_follower."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
     if not ch.is_affected("cloak form"):
@@ -228,7 +228,7 @@ def spell_slave_of_purgatory(ctx: api.SpellCtx) -> None:
     handler_game.act("A Slave of Purgatory rises from the shadows!", ch, None, None, merc.TO_ROOM)
     ch.send("A Slave of Purgatory kneels before you.")
     handler_game.act("A Slave of Purgatory kneels before $n!", ch, None, None, merc.TO_ROOM)
-    ch.affect_add(helpers.affect(ctx.sn, level, 18, aftype=state.AFT_POWER))
+    ch.affect_add(handler.init_affect(ctx.sn, level, 18, aftype=state.AFT_POWER))
     slave.affected_by |= AffectFlag.CHARM
     slave.master = slave.leader = ch.instance_id
 
@@ -249,8 +249,8 @@ def spell_slave_of_purgatory(ctx: api.SpellCtx) -> None:
 def spell_shroud(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_shroud 9898-9941 (ancient's): damroll, hitroll,
     saves, and protection from good."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level, sn = ctx.ch, ctx.level, ctx.sn
     if state.cabal_down(ch, "ancient", True):
         return
@@ -258,9 +258,9 @@ def spell_shroud(ctx: api.SpellCtx) -> None:
         ch.send("You are still shrouded.\n")
         return
     for location, modifier in ((merc.APPLY_DAMROLL, 5), (merc.APPLY_HITROLL, 5), (merc.APPLY_SAVING_SPELL, -5)):
-        ch.affect_add(helpers.affect(sn, level, 24, location=location, modifier=modifier, aftype=state.AFT_POWER))
+        ch.affect_add(handler.init_affect(sn, level, 24, location=location, modifier=modifier, aftype=state.AFT_POWER))
     ch.affect_add(
-        helpers.affect(
+        handler.init_affect(
             "protection good", level, 24, bitvector=AffectFlag.PROTECT_GOOD, aftype=state.AFT_POWER,
             msg="reduces damage from good opponents by 25%",
         )
@@ -331,8 +331,8 @@ def spell_frostbolt(ctx: api.SpellCtx) -> None:
 def spell_icelance(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_icelance 8899-8936: and three times in ten, a wound
     that bleeds."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch = ctx.ch
     victim = _bolt(
         ctx,
@@ -357,7 +357,7 @@ def spell_icelance(ctx: api.SpellCtx) -> None:
             merc.TO_CHAR,
         )
         victim.affect_add(
-            helpers.affect(
+            handler.init_affect(
                 "icelance", ch.level, 5, aftype=state.AFT_SKILL, name="icelance wound", owner=state.original_name(ch),
                 msg="induces major bleeding",
             )
@@ -379,8 +379,8 @@ def spell_icelance(ctx: api.SpellCtx) -> None:
 )
 def spell_earthfade(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_earthfade 8938-8980: one melds with the ground."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
     if ch.is_affected(ctx.sn):
@@ -398,7 +398,7 @@ def spell_earthfade(ctx: api.SpellCtx) -> None:
     handler_game.act("$n vanishes into the ground!", ch, None, None, merc.TO_ROOM)
     ch.send("You vanish into the ground!\n")
     ch.affect_add(
-        helpers.affect("earthfade", level, level // 5, aftype=state.AFT_SPELL, msg="grants improved invisibility")
+        handler.init_affect("earthfade", level, level // 5, aftype=state.AFT_SPELL, msg="grants improved invisibility")
     )
 
 
@@ -419,8 +419,8 @@ def spell_forget(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_forget 8982-9015. The affect cuts one's skills
     (lib/sys_handler.py get_skill) and refuses commands of a fight
     (hooks/sys_handler.py command_refusal)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
     if victim.is_affected(ctx.sn):
@@ -433,7 +433,7 @@ def spell_forget(ctx: api.SpellCtx) -> None:
         ch.send("Spell failed.\n")
         return
     victim.affect_add(
-        helpers.affect(
+        handler.init_affect(
             ctx.sn, level, level // 10, aftype=state.AFT_SPELL, msg="induces memory loss of skills and spells"
         )
     )
@@ -457,8 +457,8 @@ def spell_forget(ctx: api.SpellCtx) -> None:
 def spell_earthbind(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_earthbind 9017-9045. KBK's affect has no flag: what
     keeps one from flying is the work of the code that reads it."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
     if victim.is_affected(ctx.sn) or not victim.is_affected(AffectFlag.FLYING):
@@ -467,7 +467,7 @@ def spell_earthbind(ctx: api.SpellCtx) -> None:
     if handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
         ch.send("Spell failed.\n")
         return
-    victim.affect_add(helpers.affect("earthbind", level, level // 5, aftype=state.AFT_SPELL))
+    victim.affect_add(handler.init_affect("earthbind", level, level // 5, aftype=state.AFT_SPELL))
     victim.send("Your feet suddenly become heavy and earthbound.\n")
     handler_game.act("$n suddenly drops to the ground.", victim, None, None, merc.TO_ROOM)
 
@@ -487,13 +487,13 @@ def spell_earthbind(ctx: api.SpellCtx) -> None:
 )
 def spell_divine_touch(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_divine_touch 9047-9067."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected(ctx.sn):
         ch.send("You are already blessed with a divine touch.\n")
         return
-    ch.affect_add(helpers.affect(ctx.sn, level, level // 5, aftype=state.AFT_SPELL))
+    ch.affect_add(handler.init_affect(ctx.sn, level, level // 5, aftype=state.AFT_SPELL))
     ch.send("Your hands are surrounded in holy energy.\n")
     handler_game.act("$n's hands seem to glow with an inner energy.", ch, None, None, merc.TO_ROOM)
 
@@ -637,15 +637,15 @@ def spell_disintegrate(ctx: api.SpellCtx) -> None:
 def spell_grounding(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_grounding 9197-9219. Its immunity is KBK's
     check_immune's (hooks/spells_more_immune.py)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected(ctx.sn):
         ch.send("Your body is already at a ground potential.\n")
         return
     ch.send("Your body loses all affinity to electricity.\n")
     ch.affect_add(
-        helpers.affect(
+        handler.init_affect(
             ctx.sn, level, ch.level // 8, aftype=state.AFT_SPELL, msg="provides immunity to lightning-based spells"
         )
     )
@@ -669,8 +669,8 @@ def spell_shock_sphere(ctx: api.SpellCtx) -> None:
     ``is_affected(victim, gsn_shock_sphere || is_affected(victim, gsn_deafen))``:
     the ``||`` makes it sn 1, which is absorb; that is kept. The affect's
     line for `affects` is set after it is given, so it has none."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level, sn = ctx.ch, ctx.level, ctx.sn
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
@@ -694,7 +694,7 @@ def spell_shock_sphere(ctx: api.SpellCtx) -> None:
     if victim.is_affected("deafen"):
         return
     victim.affect_add(
-        helpers.affect("shock sphere", level, 2, location=merc.APPLY_HITROLL, modifier=-2, aftype=state.AFT_SPELL)
+        handler.init_affect("shock sphere", level, 2, location=merc.APPLY_HITROLL, modifier=-2, aftype=state.AFT_SPELL)
     )
     handler_game.act("$n appears deafened.", victim, None, None, merc.TO_ROOM)
     victim.send("You can't hear a thing!\n")

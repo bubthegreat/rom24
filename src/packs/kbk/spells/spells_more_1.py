@@ -49,13 +49,13 @@ def spell_self_immolation(ctx: api.SpellCtx) -> None:
     burn of each tick is KBK update.c 1329-1340, lib/sys_update.py); a blow at
     the caster sears the striker (lib/fight.py). KBK never sets the
     affect's level: it is 0."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_affected(ctx.sn):
         ch.send("You are already immolating.\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn,
         0,
         game_utils.c_div(ch.level, 4),
@@ -116,7 +116,7 @@ def _shield(ctx: api.SpellCtx) -> None:
     less damage taken (APPLY_DAM_MOD) with the words of the immunity, the
     second with the words of the 3%. The immunity itself is KBK handler.c
     check_immune (hooks/spells_more_immune.py)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim, sn = ctx.ch, _victim(ctx), ctx.sn
     immunity, to_room, to_victim, word = _SHIELDS[sn]
@@ -126,7 +126,7 @@ def _shield(ctx: api.SpellCtx) -> None:
         else:
             handler_game.act("$N is already surrounded by a shield of %s." % word, ch, None, victim, merc.TO_CHAR)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         sn, ctx.level, 18, state.APPLY_DAM_MOD, -3, aftype=state.AFT_SPELL, msg="grants immunity to %s" % immunity
     )
     victim.affect_add(af)
@@ -364,13 +364,13 @@ def spell_shockwave(ctx: api.SpellCtx) -> None:
 def spell_static_charge(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_static_charge 359-384: the next blow at the
     caster shocks the striker (lib/fight.py)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     victim = _victim(ctx)
     if victim.is_affected(ctx.sn):
         victim.send("You are already fully charged!\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn,
         ctx.level,
         game_utils.number_range(1, 5),
@@ -456,7 +456,7 @@ def spell_flicker(ctx: api.SpellCtx) -> None:
 )
 def spell_smoke(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_smoke 434-476: a round of blindness."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if victim.is_affected(AffectFlag.BLIND):
@@ -473,7 +473,7 @@ def spell_smoke(ctx: api.SpellCtx) -> None:
         handler_game.act("$n doesn't seem to be affected by the smoke.", victim, None, None, merc.TO_ROOM)
         handler_game.act("The smoke doesn't seem to affect you.", victim, None, None, merc.TO_CHAR)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, ctx.level, 1, merc.APPLY_HITROLL, -4, bitvector=AffectFlag.BLIND, aftype=state.AFT_SPELL
     )
     victim.affect_add(af)
@@ -497,7 +497,7 @@ def spell_smoke(ctx: api.SpellCtx) -> None:
 def spell_nullify_sound(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_nullify_sound 478-511. KBK reads the affect
     nowhere (gsn_nullify_sound is never used): it only lasts its 3 hours."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if ch is victim:
@@ -508,7 +508,7 @@ def spell_nullify_sound(ctx: api.SpellCtx) -> None:
         return
     if handler_magic.saves_spell(ctx.level, victim, merc.DAM_NONE):
         return
-    victim.affect_add(magic.affect(ctx.sn, ctx.level, 3, location=0, aftype=state.AFT_SPELL))
+    victim.affect_add(handler.init_affect(ctx.sn, ctx.level, 3, location=0, aftype=state.AFT_SPELL))
     handler_game.act("You have destroyed all sound near $N!", ch, None, victim, merc.TO_CHAR)
     victim.send("The world suddenly grows very silent!\n")
 
@@ -529,7 +529,7 @@ def spell_nullify_sound(ctx: api.SpellCtx) -> None:
 def spell_displacement(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_displacement 513-543: a chance that a blow
     misses outright (lib/fight.py faded)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if ch is not victim:
@@ -538,7 +538,7 @@ def spell_displacement(ctx: api.SpellCtx) -> None:
     if ch.is_affected(ctx.sn):
         handler_game.act("Your true location is already masked.", ch, None, None, merc.TO_CHAR)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, ctx.level, 10, location=0, aftype=state.AFT_SPELL, msg="grants a chance to avoid attacks completely"
     )
     victim.affect_add(af)
@@ -562,7 +562,7 @@ def spell_detect_illusion(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_detect_illusion 545-573. As in KBK, it asks
     whether the caster (not the target) has it already. KBK reads the
     affect nowhere (gsn_detect_illusion is never used): it only lasts."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     dur = game_utils.c_div(ch.level, 3)
@@ -571,7 +571,7 @@ def spell_detect_illusion(ctx: api.SpellCtx) -> None:
     if ch.is_affected(ctx.sn):
         handler_game.act("Your senses are already enhanced.", ch, None, None, merc.TO_CHAR)
         return
-    victim.affect_add(magic.affect(ctx.sn, ctx.level, dur, location=0, aftype=state.AFT_SPELL))
+    victim.affect_add(handler.init_affect(ctx.sn, ctx.level, dur, location=0, aftype=state.AFT_SPELL))
     handler_game.act("Your eyes gleam with a heightened awareness of illusion.", victim, None, None, merc.TO_CHAR)
 
 
@@ -592,6 +592,7 @@ def spell_hellfire(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_hellfire 671-706: a great burn, and burns that
     last 4 hours (their damage each tick is KBK update.c 1341-1352,
     lib/sys_update.py)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -609,7 +610,7 @@ def spell_hellfire(ctx: api.SpellCtx) -> None:
     kbk_fight.damage(ch, victim, dam, ctx.sn, merc.DAM_FIRE, True)
     if victim.is_affected(ctx.sn):
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, level, 4, location=0, aftype=state.AFT_SPELL, msg="induces major burns", owner=state.original_name(ch)
     )
     victim.affect_add(af)
@@ -780,7 +781,7 @@ def spell_rot(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_rot 972-1005: the body decomposes, a point of
     constitution at first (the rest of the rot each tick is KBK update.c
     1287-1316, lib/sys_update.py)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if victim.is_affected(ctx.sn):
@@ -791,7 +792,7 @@ def spell_rot(ctx: api.SpellCtx) -> None:
     ):
         handler_game.act("$N's body resists the decomposition.", ch, None, victim, merc.TO_CHAR)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn,
         ctx.level,
         game_utils.c_div(victim.stat(merc.STAT_CON) * 6, 5),
@@ -822,6 +823,7 @@ def spell_psi_blast(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_psi_blast 1393-1433: the illithids' blast of
     the mind, and the caster rests 10 hours. As in KBK, two of its lines end
     with no new line."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -844,7 +846,7 @@ def spell_psi_blast(ctx: api.SpellCtx) -> None:
     handler_game.act("$N reels as their mind is brutally assaulted!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$N reels from your mental blast!", ch, None, victim, merc.TO_CHAR)
     victim.send("Your reels from the brutal assault.")
-    ch.affect_add(magic.affect(ctx.sn, level, 10, aftype=state.AFT_SPELL))
+    ch.affect_add(handler.init_affect(ctx.sn, level, 10, aftype=state.AFT_SPELL))
     state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE * 3)
 
 
@@ -865,8 +867,8 @@ def spell_haunting(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_haunting 1864-1908: a mental blow, and haunting
     thoughts that weaken one's saves for 10 hours (their pain each tick is
     KBK update.c 1125-1136, lib/sys_update.py)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
     if victim is ch:
@@ -882,7 +884,7 @@ def spell_haunting(ctx: api.SpellCtx) -> None:
     handler_game.act("You plague $N's mind with haunting images!", ch, None, victim, merc.TO_CHAR)
     if victim.instance_id not in instance.characters or victim.is_affected("haunting"):
         return
-    af = magic.affect(
+    af = handler.init_affect(
         "haunting",
         level,
         10,

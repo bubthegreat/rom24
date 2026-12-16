@@ -167,18 +167,10 @@ api.register("lunge", do_lunge, pos=merc.POS_FIGHTING, show=1)
 # --- bandage, herb ------------------------------------------------------------------------------
 
 
-def _aid_affect(name: str, duration: int, level: int, aftype: int, message: str) -> handler_game.AFFECT_DATA:
-    """The timer that bandage and herb leave on the one who used them."""
-    state = api.pack_module("kbk/lib/state.py")
-    af = handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type=name, level=level, duration=duration)
-    state.affect(af).aftype = aftype
-    state.affect(af).affect_list_msg = message
-    return af
-
-
 def do_bandage(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_bandage 6577-6690: a rager's battle dressing heals,
     and may cure plague, blindness, poison and poison dust."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -235,7 +227,9 @@ def do_bandage(ctx: api.CommandCtx) -> None:
             victim.send("The dust in your eyes is cleaned out.\n")
             handler_game.act("The dust in $n's eyes looks cleaned out.", victim, None, None, merc.TO_ROOM)
     state.improve(ch, "bandage", True, 3)
-    ch.affect_add(_aid_affect("bandage", game_utils.number_range(5, 8), ch.level, state.AFT_POWER, "unable to bandage"))
+    ch.affect_add(handler.init_affect(
+        "bandage", ch.level, game_utils.number_range(5, 8), aftype=state.AFT_POWER, msg="unable to bandage",
+    ))
 
 
 api.register("bandage", do_bandage, pos=merc.POS_RESTING, show=1)
@@ -244,6 +238,7 @@ api.register("bandage", do_bandage, pos=merc.POS_RESTING, show=1)
 def do_herb(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_herb 6693-6772: herbs found in the wild heal, and may
     cure the plague."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
@@ -285,7 +280,7 @@ def do_herb(ctx: api.CommandCtx) -> None:
     state.improve(ch, "herb", True, 4)
     levels = ch.level + helpers.drain(ch)
     victim.hit = min(victim.hit + 4 * levels, victim.max_hit)
-    ch.affect_add(_aid_affect("herb", 4, levels, state.AFT_SKILL, "unable to search for herbs"))
+    ch.affect_add(handler.init_affect("herb", levels, 4, aftype=state.AFT_SKILL, msg="unable to search for herbs"))
 
 
 api.register("herb", do_herb, pos=merc.POS_STANDING, show=1)

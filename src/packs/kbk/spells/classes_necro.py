@@ -33,11 +33,6 @@ def _helpers() -> types.ModuleType:
     return api.pack_module("kbk/lib/classes_helpers.py")
 
 
-def _affect(sn: str, level: int, duration: int, **more: object) -> handler_game.AFFECT_DATA:
-    """KBK init_affect and what a spell sets (lib/spells_magicB_helpers.py)."""
-    return cast("handler_game.AFFECT_DATA", api.pack_module("kbk/lib/spells_magicB_helpers.py").affect(sn, level, duration, **more))
-
-
 def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: a caster stands somewhere
 
@@ -64,6 +59,7 @@ def spell_hex(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_hex 38-100: a curse that may also blind, plague and
     poison; the worse it strikes, the more of the caster's health it
     takes."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     victim = cast("Living", ctx.target)  # TAR_CHAR_OFFENSIVE: a character
@@ -85,7 +81,7 @@ def spell_hex(ctx: api.SpellCtx) -> None:
             "You stagger as the power of the hex strikes you, but manage to resist it.", victim, None, None, merc.TO_CHAR
         )
         return
-    hex_af = _affect(
+    hex_af = handler.init_affect(
         sn, level, level // 4, location=merc.APPLY_SAVING_SPELL, modifier=10, bitvector=AffectFlag.CURSE,
         owner=state.original_name(ch),
     )
@@ -123,6 +119,7 @@ def spell_hex(ctx: api.SpellCtx) -> None:
 def spell_dark_summons(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_black_circle 102-136: one's undead and golems,
     wherever they are, come to the black circle."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = _helpers()
     ch, sn = ctx.ch, ctx.sn
@@ -149,10 +146,7 @@ def spell_dark_summons(ctx: api.SpellCtx) -> None:
         ch.send("Your summonings went unanswered.\n")
         return
     ch.affect_add(
-        _affect(
-            sn, ch.level, 10, aftype=state.AFT_SPELL, owner=state.original_name(ch),
-            msg="unable to perform the summoning ritual",
-        )
+        handler.init_affect(sn, ch.level, 10, owner=state.original_name(ch), msg="unable to perform the summoning ritual")
     )
 
 
@@ -166,7 +160,7 @@ def spell_dark_summons(ctx: api.SpellCtx) -> None:
 def spell_banshee_call(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_banshee_call 138-192: banshee spirits rise until
     five undead serve the caster."""
-    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = _helpers()
     ch = ctx.ch
     count = sum(
@@ -200,7 +194,7 @@ def spell_banshee_call(ctx: api.SpellCtx) -> None:
         handler_game.act("A banshee rises from the earth before $n.", ch, None, None, merc.TO_ROOM)
         handler_game.act("A banshee rises from the earth before you.", ch, None, None, merc.TO_CHAR)
         count += 1
-    ch.affect_add(_affect("banshee call", 0, 35, aftype=state.AFT_SPELL, msg="unable to summon an army of banshees"))
+    ch.affect_add(handler.init_affect("banshee call", 0, 35, msg="unable to summon an army of banshees"))
 
 
 # --- the minion spells ----------------------------------------------------------------------------
@@ -456,7 +450,7 @@ def _has_golem(ch: Living, vnum: int) -> bool:
 def spell_lesser_golem(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_lesser_golem 815-914: a flesh golem from the body
     parts one carries; the more parts (to level / 5), the stronger."""
-    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = _helpers()
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     if ch.is_affected(sn):
@@ -477,7 +471,7 @@ def spell_lesser_golem(ctx: api.SpellCtx) -> None:
         part.extract()
     count = min(len(parts), ch.level // 5)
     lvl = level - 3 + count
-    ch.affect_add(_affect(sn, level, 35, aftype=state.AFT_SPELL, msg="unable to summon a lesser golem"))
+    ch.affect_add(handler.init_affect(sn, level, 35, msg="unable to summon a lesser golem"))
     handler_game.act("$n fashions a flesh golem!", ch, None, None, merc.TO_ROOM)
     ch.send("You fashion a flesh golem to serve you!\n")
     golem = object_creator.create_mobile(instance.npc_templates[helpers.MOB_VNUM_L_GOLEM])
@@ -500,7 +494,7 @@ def spell_lesser_golem(ctx: api.SpellCtx) -> None:
 def spell_greater_golem(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_greater_golem 916-963: an iron golem of one's own
     level."""
-    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = _helpers()
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     if ch.is_affected(sn):
@@ -509,7 +503,7 @@ def spell_greater_golem(ctx: api.SpellCtx) -> None:
     if _has_golem(ch, helpers.MOB_VNUM_G_GOLEM):
         ch.send("You already have a golem under your command.\n")
         return
-    ch.affect_add(_affect(sn, level, 35, aftype=state.AFT_SPELL, msg="unable to summon a greater golem"))
+    ch.affect_add(handler.init_affect(sn, level, 35, msg="unable to summon a greater golem"))
     handler_game.act("$n fashions an iron golem!", ch, None, None, merc.TO_ROOM)
     ch.send("You fashion an iron golem to serve you!\n")
     golem = object_creator.create_mobile(instance.npc_templates[helpers.MOB_VNUM_G_GOLEM])
@@ -544,6 +538,7 @@ def spell_mummify(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_mummify 1108-1250: a corpse rises as a mummy. Level
     70 and up (a mob's cast) takes the corpse at hand and leaves no
     timer."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = _helpers()
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
@@ -570,7 +565,7 @@ def spell_mummify(ctx: api.SpellCtx) -> None:
         return
     room = _room(ch)
     _empty(corpse, room)
-    af = _affect(sn, level, 20, aftype=state.AFT_SPELL)
+    af = handler.init_affect(sn, level, 20)
     if level < 70:
         ch.affect_add(af)
     chance = state.skill(ch, sn)
@@ -610,6 +605,7 @@ def spell_animate_skeleton(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_animate_skeleton 1252-1398: a skeleton (KBK's item
     type, from decay corpse) rises; three at most. As KBK, the charm's
     affect is the timer's, of aftype 0."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = _helpers()
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
@@ -661,7 +657,6 @@ def spell_animate_skeleton(ctx: api.SpellCtx) -> None:
     skeleton.long_descr = "A skeleton of %s is standing here.\n" % whose
     room.put(skeleton)
     _serve(skeleton, ch)
-    af = _affect(sn, level, 8)
+    af = handler.init_affect(sn, level, 8)
     ch.affect_add(af)
     _charmed_by(skeleton, af)
-

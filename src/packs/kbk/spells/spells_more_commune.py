@@ -35,7 +35,7 @@ def spell_healing_sleep(ctx: api.SpellCtx) -> None:
     """KBK commune.c spell_healing_sleep 515-554: a groupmate (a player not
     fighting) sleeps 3 hours. What the sleep heals is KBK's update.c, not
     here yet: the sleep only lasts."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
@@ -52,7 +52,7 @@ def spell_healing_sleep(ctx: api.SpellCtx) -> None:
     if victim.is_affected(AffectFlag.SLEEP) or not state_checks.IS_AWAKE(victim):
         handler_game.act("$N is already asleep.", ch, None, victim, merc.TO_CHAR)
         return
-    af = magic.affect("healing sleep", ctx.level, 3, merc.APPLY_NONE, 0, bitvector=AffectFlag.SLEEP, aftype=state.AFT_COMMUNE)
+    af = handler.init_affect("healing sleep", ctx.level, 3, merc.APPLY_NONE, 0, bitvector=AffectFlag.SLEEP, aftype=state.AFT_COMMUNE)
     victim.affect_add(af)
     handler_game.act("You put $N into a deep healing sleep.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n puts you into a deep healing sleep.", ch, None, victim, merc.TO_VICT)
@@ -75,7 +75,7 @@ def spell_healing_sleep(ctx: api.SpellCtx) -> None:
 def spell_righteousness(ctx: api.SpellCtx) -> None:
     """KBK commune.c spell_righteousness 556-585: immunity to holy harm for
     8 hours, on oneself only."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if ch is not victim:
@@ -84,7 +84,7 @@ def spell_righteousness(ctx: api.SpellCtx) -> None:
     if ch.is_affected(ctx.sn):
         ch.send("You're already feeling righteous.\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, ctx.level, 8, merc.APPLY_NONE, 0, bitvector=ImmFlag.HOLY, where=merc.TO_IMMUNE, aftype=state.AFT_COMMUNE
     )
     victim.affect_add(af)

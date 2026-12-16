@@ -35,30 +35,6 @@ def spell_aftype(ch: Living) -> int:
     return cast("int", state.AFT_COMMUNE if getattr(guild, "ctype", "") == "communer" else state.AFT_SPELL)
 
 
-def affect(
-    sn: str,
-    level: int,
-    duration: int,
-    *,
-    location: int = merc.APPLY_NONE,
-    modifier: int = 0,
-    bitvector: int = 0,
-    where: int = merc.TO_AFFECTS,
-    aftype: int = 0,
-    name: str = "",
-    owner: str = "",
-    msg: str = "",
-) -> handler_game.AFFECT_DATA:
-    """KBK handler.c init_affect 1198-1217 and the fields a spell then sets:
-    an affect with KBK's aftype, name, owner_name and affect_list_msg."""
-    af = handler_game.AFFECT_DATA(
-        where=where, type=sn, level=level, duration=duration, location=location, modifier=modifier, bitvector=bitvector
-    )
-    kbk = _state().affect(af)
-    kbk.aftype, kbk.name, kbk.owner_name, kbk.affect_list_msg = aftype, name, owner, msg
-    return af
-
-
 def is_neutral(ch: Living) -> bool:
     """KBK merc.h IS_NEUTRAL: neither good nor evil (alignment 0)."""
     state = _state()
