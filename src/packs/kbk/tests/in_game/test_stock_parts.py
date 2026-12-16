@@ -151,6 +151,34 @@ def test_who_cannot_wake(players):
     assert "".join(ch.captured) == "Wakerone wakes you.\nYou can't wake up!\n"
 
 
+def test_no_one_gets_up_out_of_the_sleep_spell(players):
+    """KBK act_move.c do_stand 1490, do_rest 1622, do_sit 1772: AFF_SLEEP."""
+    from rom24.flags import AffectFlag
+
+    ch = players("Sleepspell")
+    ch.affect_add(handler_game.AFFECT_DATA(type="sleep", duration=5, level=50, bitvector=AffectFlag.SLEEP))
+    ch.position = merc.POS_SLEEPING
+    for command in ("stand", "rest", "sit", "wake"):
+        assert run(ch, command) == "You can't wake up!\n" and ch.position == merc.POS_SLEEPING
+
+
+def test_the_libram_finds_a_spell_by_its_start(players, monkeypatch):
+    """KBK act_obj.c recite_libram_conjuration asks skill_lookup, which takes
+    a prefix: "cure blind", "charm" and "invis" are spells too."""
+    from rom24 import api, game_utils
+
+    lib = api.pack_module("kbk/areas/legion/progs2.py")
+    ch = players("Libramist")
+    scroll = spawn_item(lib.LIBRAM, ch)
+    for word, name in (("cure blind", "cure blindness"), ("charm", "charm person"), ("invis", "invisibility")):
+        monkeypatch.setattr(game_utils, "number_range", lambda low, high, at=lib._LIBRAM.index(word): at if (low, high) == (0, 53) else low)
+        monkeypatch.setattr(game_utils, "number_percent", lambda: 50)
+        ch.learned["scrolls"] = 0
+        run(ch, "recite %s" % scroll.name.split()[0])
+        assert scroll.value[1] == name
+    scroll.extract()
+
+
 def test_the_emperors_throne_burns_another(players, monkeypatch):
     hurt = []
     monkeypatch.setattr("rom24.fight.damage", lambda ch, victim, dam, *rest: hurt.append((ch, victim, dam)))

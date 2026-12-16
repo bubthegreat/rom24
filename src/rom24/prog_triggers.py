@@ -177,7 +177,10 @@ def on_drop(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
 def on_sit(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
     """Fire when a character is about to take its place on the furniture:
     ctx.arg is "stand", "rest", "sit" or "sleep". True: the prog has seen to
-    it all, and the command ends (it tells what happens, and moves nobody)."""
+    it all, and the command ends (it tells what happens, and moves nobody).
+    The command may still refuse after a False: one who cannot wake, or who
+    sits already; and "sleep" fires before it is known if one can sleep on
+    the thing. So a prog that only tells something asks for those itself."""
     return _on("object sit", obj, override)
 
 

@@ -127,8 +127,8 @@ def recite_libram_conjuration(ctx: Ctx) -> bool:
     scroll.value[1] = scroll.value[2] = scroll.value[3] = ""  # KBK's -1: no spell
     slot = 1
     while True:
-        spell = _LIBRAM[game_utils.number_range(0, 53)]
-        if spell not in const.skill_table or spell == "reserved":  # skill_lookup's sn <= 0
+        spell = handler_magic.skill_lookup(_LIBRAM[game_utils.number_range(0, 53)])  # a prefix will do ("invis")
+        if spell is None or spell == "reserved":  # skill_lookup's sn <= 0
             continue
         scroll.value[slot] = spell
         if slot == 3 or game_utils.number_percent() < (75 if slot == 1 else 85):

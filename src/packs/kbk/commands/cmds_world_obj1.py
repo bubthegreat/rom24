@@ -274,7 +274,8 @@ def _dropped(ch: Living, item: Items) -> None:
     if not _sneaking(ch):
         handler_game.act("$n drops $p.", ch, item, None, merc.TO_ROOM)
     handler_game.act("You drop $p.", ch, item, None, merc.TO_CHAR)
-    prog_triggers.fire_object("drop", item, ch)  # KBK's IPROG_DROP
+    if prog_triggers.fire_object("drop", item, ch):  # KBK's IPROG_DROP
+        return
     if item.extra_flags & ExtraFlag.MELT_DROP:
         handler_game.act("$p dissolves into smoke.", ch, item, None, merc.TO_ROOM)
         handler_game.act("$p dissolves into smoke.", ch, item, None, merc.TO_CHAR)

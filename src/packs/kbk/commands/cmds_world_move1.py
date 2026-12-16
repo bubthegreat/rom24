@@ -306,6 +306,9 @@ def do_sit(ctx: api.CommandCtx) -> None:
         ch.on = obj.instance_id
     where = _where(obj, FurnitureFlag.SIT_AT, FurnitureFlag.SIT_ON) if obj else ""
     if ch.position == merc.POS_SLEEPING:
+        if ch.is_affected(AffectFlag.SLEEP):
+            ch.send("You can't wake up!\n")
+            return
         if hooks.refused(ch, "wake", ch):
             return
         hooks.wakes(ch, merc.POS_SITTING, obj)
