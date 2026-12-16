@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Literal, cast
 
-from rom24 import api, game_utils, handler_game, merc, state_checks
+from rom24 import api, game_utils, handler_game, merc
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
@@ -142,7 +142,7 @@ def entered_room(ch: Living, room: Room) -> None:
                 kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "The fall", kbk_fight.PLURAL,
                 kbk_fight.DAM_NOT_POSSESSIVE, None, False,
             )
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         owner.affect_strip("tripwire")
         raffects.affect_strip_room(room, "tripwire")
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, merc, state_checks
+from rom24 import api, game_utils, handler_game, merc
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -61,6 +61,7 @@ def fight_prog_hair_bracelet(ctx: Ctx) -> None:
 @api.on_fight(obj=WINGS)
 def fight_prog_shredded_wings(ctx: Ctx) -> None:
     """KBK iprog.c 799-823. The damage is rolled first, worn or not."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, obj = _who(ctx)
     victim = ch.fighting
     if victim is None:
@@ -78,4 +79,4 @@ def fight_prog_shredded_wings(ctx: Ctx) -> None:
             fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "savage buffet",
         )
         if victim.check_immune(wind) != merc.IS_IMMUNE:
-            state_checks.WAIT_STATE(victim, 1 * merc.PULSE_VIOLENCE)
+            state.wait_state(victim, 1 * merc.PULSE_VIOLENCE)

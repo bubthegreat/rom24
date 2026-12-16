@@ -580,6 +580,7 @@ def _limit_bonus(limit: int) -> int:
 def spell_disintegrate(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_disintegrate 9140-9195: three saves, or the victim
     dies at once, and up to nine of what it carries go with it."""
+    state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
@@ -593,7 +594,7 @@ def spell_disintegrate(ctx: api.SpellCtx) -> None:
         dam = game_utils.dice(level, 10)
         hurt = dam // 2 if handler_magic.saves_spell(level, victim, merc.DAM_ENERGY) else dam
         kbk_fight.damage(ch, victim, hurt, ctx.sn, merc.DAM_ENERGY, True)
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         return
     handler_game.act("$n vaporizes in a cloud of bloody red mist!", victim, None, None, merc.TO_ROOM)
     victim.send("You feel a sudden intense pain as your body vaporizes into a red mist!\n")
@@ -612,7 +613,7 @@ def spell_disintegrate(ctx: api.SpellCtx) -> None:
             obj.extract()
             count += 1
     api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)  # KBK raw_kill: KBK's death, no experience
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
 
 
 @api.spell(

@@ -44,7 +44,6 @@ def do_serpent_strike(ctx: api.CommandCtx) -> None:
     takes nothing; that is kept. A miss is a blow of 0%."""
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "serpent strike")
     if chance == 0 or ch.level < state.skill_level(ch, "serpent strike"):
@@ -62,7 +61,7 @@ def do_serpent_strike(ctx: api.CommandCtx) -> None:
     beats = const.skill_table["serpent strike"].beats
     if game_utils.number_percent() < chance:
         state.improve(ch, "serpent strike", True, 1)
-        helpers.wait_state(ch, beats)
+        state.wait_state(ch, beats)
         handler_game.act("$n strikes forward suddenly, piercing through your defenses!", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n strikes forward suddenly, piercing through $N's defenses!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("With the speed of an Anaconda, you penetrate $N's defenses!", ch, None, victim, merc.TO_CHAR)
@@ -95,7 +94,7 @@ def do_serpent_strike(ctx: api.CommandCtx) -> None:
         victim.affect_add(venom)
         return
     state.improve(ch, "serpent strike", False, 1)
-    helpers.wait_state(ch, beats)
+    state.wait_state(ch, beats)
     handler_game.act("$n strikes forward suddenly, but cannot penetrate your defenses!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n strikes forward suddenly, but cannot penetrate through $N's defenses!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("Your serpent strike is blocked by $N's defenses!", ch, None, victim, merc.TO_CHAR)

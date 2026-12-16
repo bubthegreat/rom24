@@ -160,7 +160,7 @@ def do_request(ctx: api.CommandCtx) -> None:
     prog_triggers.fire_give(mob, ch, obj, ch.in_room)
     ch.send("You stop and contemplate the goodness you have seen in the world.\n")
     ch.move -= obj.level
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 6)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 6)
     handler_game.wiznet(
         "%s has requested %s (%d) from %s in room %d."
         % (ch.name, instance.item_templates[obj.vnum].short_descr, obj.vnum, victim.short_descr, cast("Room", ch.in_room).vnum),
@@ -248,7 +248,7 @@ def do_demand(ctx: api.CommandCtx) -> None:
     handler_game.act("$N shivers in fright and caves in to your bully tactics.", ch, None, victim, merc.TO_CHAR)
     _hands_over(ch, victim, obj)
     state.improve(ch, "demand", True, 2)
-    state_checks.WAIT_STATE(ch, 24)
+    state.wait_state(ch, 24)
     victim.get(obj)
     ch.put(obj)
     ch.mana -= 30

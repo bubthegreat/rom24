@@ -196,7 +196,7 @@ def spell_hold_person(ctx: api.SpellCtx) -> None:
     if victim.is_affected(sn):
         ch.send("They are are already as paralyzed as they can be.\n")
         state.improve(ch, sn, False, 1)
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         return
     chance = int(55 + victim.saving_throw * 0.5)
     if chance < 35:
@@ -214,13 +214,13 @@ def spell_hold_person(ctx: api.SpellCtx) -> None:
     if chance < game_utils.number_percent():
         ch.send("You failed.\n")
         victim.send("You feel a slight tightening of your muscles, but it goes away.\n")
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         return
     victim.affect_add(handler.init_affect("hold person", level, 1, aftype=state.AFT_SPELL, msg="restricts movement"))
     victim.send("Your body stiffens up, you can't do anything!\n")
     handler_game.act("$n suddenly stiffens up, $s face taut with agony.", victim, None, None, merc.TO_ROOM)
     state.improve(ch, sn, True, 1)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
 
 
 @api.spell(
@@ -288,7 +288,7 @@ def spell_power_word_fear(ctx: api.SpellCtx) -> None:
         if victim.position == merc.POS_FIGHTING:
             victim.do_flee("")
     if bad_fail:
-        state_checks.WAIT_STATE(victim, 12)
+        state.wait_state(victim, 12)
 
 
 @api.spell(

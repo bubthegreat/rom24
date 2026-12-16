@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, handler_game, merc, state_checks
+from rom24 import api, handler_game, merc
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -37,5 +37,5 @@ def speech_prog_enforcer(ctx: Ctx) -> None:
     handler_game.act("A portal of pure gray energy opens on the western wall, and you step through it.", ch, None, None, merc.TO_CHAR)
     state.move(ch, state.room(vnum))
     handler_game.act("$n appears.", ch, None, None, merc.TO_ROOM)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     ch.do_look("auto")

@@ -5,7 +5,7 @@ from __future__ import annotations
 from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, merc, state_checks
+from rom24 import api, game_utils, handler_game, merc
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -76,6 +76,7 @@ def fight_prog_thief_mercenary(ctx: Ctx) -> None:
 @api.on_fight(mob=ASSASSIN)
 def fight_prog_assassin_mercenary(ctx: Ctx) -> None:
     """KBK mprog.c 933-966: a stunning throw."""
+    state = api.pack_module("kbk/lib/state.py")
     mob = cast("Npc", ctx.mob)
     if game_utils.number_percent() > 90:
         return
@@ -93,4 +94,4 @@ def fight_prog_assassin_mercenary(ctx: Ctx) -> None:
     act("You grab $N and throw $M to the ground with stunning force!", mob, None, ch, merc.TO_CHAR)
     act("$n grabs you and throws you to the ground with stunning force!", mob, None, ch, merc.TO_VICT)
     _fight().damage(mob, ch, dam, "throw", merc.DAM_BASH, True)
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)

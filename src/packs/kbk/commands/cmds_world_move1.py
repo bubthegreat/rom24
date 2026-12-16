@@ -97,6 +97,7 @@ def _rejected_by_throne(ch: Living, obj: Items) -> bool:
 
 def _check_ice_slick(ch: Living) -> bool:
     """KBK act_move.c check_ice_slick 581."""
+    state = api.pack_module("kbk/lib/state.py")
     if not _room_affected(ch.in_room, "ice slick"):
         return False
     chance = game_utils.number_range(80, 100)
@@ -114,13 +115,14 @@ def _check_ice_slick(ch: Living) -> bool:
     handler_game.act("$n slips on the ice and falls to the ground!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You slip on the ice and fall to the ground!", ch, None, None, merc.TO_CHAR)
     fight.damage(ch, ch, game_utils.number_range(20, 40), "ice slick", merc.DAM_BASH, True)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     return True
 
 
 def check_wall_thorns(ch: Living) -> bool:
     """KBK act_move.c check_wall_thorns 609. KBK also lets the cabal Sylvan and
     its own short ghosts through (ch->ghost); neither is here."""
+    state = api.pack_module("kbk/lib/state.py")
     if ch.is_immortal() or api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "sylvan":
         return False
     if not _room_affected(ch.in_room, "wall of thorns"):
@@ -130,7 +132,7 @@ def check_wall_thorns(ch: Living) -> bool:
     handler_game.act("A wall of thorns entraps $n, shredding $s unprotected skin!", ch, None, None, merc.TO_ROOM)
     handler_game.act("A wall of thorns entraps you, shredding any unprotected skin!", ch, None, None, merc.TO_CHAR)
     fight.damage(ch, ch, game_utils.number_range(20, 40), "wall of thorns", merc.DAM_BASH, True)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     return True
 
 
@@ -757,7 +759,7 @@ def do_recall(ctx: api.CommandCtx) -> None:
         skill = ch.get_skill("recall")
         if game_utils.number_percent() < game_utils.c_div(80 * skill, 100):
             state.improve(ch, "recall", False, 6)
-            state_checks.WAIT_STATE(ch, 4)
+            state.wait_state(ch, 4)
             ch.send("You failed!\n")
             return
         state.improve(ch, "recall", True, 4)

@@ -103,7 +103,7 @@ def do_berserk(ctx: api.CommandCtx) -> None:
     hp_percent = 0 if ch.max_hit == 0 else game_utils.c_div(100 * ch.hit, ch.max_hit)
     chance += 25 - game_utils.c_div(hp_percent, 2)
     if game_utils.number_percent() < chance:
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         ch.mana -= 100
         ch.move = int(ch.move / 1.2)
         ch.hit += (helpers.drain(ch) + ch.level) * 4
@@ -124,7 +124,7 @@ def do_berserk(ctx: api.CommandCtx) -> None:
             state.affect(af).aftype = state.AFT_SKILL
             ch.affect_add(af)
     else:
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         ch.mana -= 25
         ch.send("Your pulse speeds up, but nothing happens.\n")
         state.improve(ch, "berserk", False, 2)
@@ -173,13 +173,13 @@ def do_bash(ctx: api.CommandCtx) -> None:
         handler_game.act("$N's bash seems to slide around you.", victim, None, ch, merc.TO_CHAR)
         handler_game.act("$N's bash seems to slide around $n.", victim, None, ch, merc.TO_NOTVICT)
         handler_game.act("Your bash seems to slide around $n.", victim, None, ch, merc.TO_VICT)
-        helpers.wait_state(ch, int(merc.PULSE_VIOLENCE * 0.5))
+        state.wait_state(ch, int(merc.PULSE_VIOLENCE * 0.5))
         return
     if victim.is_affected("preparation"):  # KBK's gsn_asscounter
         handler_game.act("You deftly sidestep $N's bash, throwing them to the ground.", victim, None, ch, merc.TO_CHAR)
         handler_game.act("$n quickly dodges $N's bash, throwing $s down in the process.", victim, None, ch, merc.TO_NOTVICT)
         handler_game.act("$n deftly dodges your bash, throwing you to the ground in the process.", victim, None, ch, merc.TO_VICT)
-        helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
         dam = victim.level * 2 + game_utils.number_percent() * 2 - 50
         fight_k.damage(victim, ch, dam, "throw", merc.DAM_BASH, True)
         victim.affect_strip("preparation")
@@ -188,7 +188,7 @@ def do_bash(ctx: api.CommandCtx) -> None:
         handler_game.act("$N's tries to bash you but stumbles through thin air.", victim, None, ch, merc.TO_CHAR)
         handler_game.act("$N's tries to bash $n but stumbles through thin air.", victim, None, ch, merc.TO_NOTVICT)
         handler_game.act("You stumble as you try to bash $n but stumble through thin air.", victim, None, ch, merc.TO_VICT)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         return
 
     chance += game_utils.c_div(ch.carry_weight, 250)
@@ -215,10 +215,10 @@ def do_bash(ctx: api.CommandCtx) -> None:
         handler_game.act("You slam into $N, and send $M flying!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n sends $N sprawling with a powerful bash.", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "bash", True, 1)
-        helpers.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
         dam = game_utils.number_range(2, 2 + 2 * ch.size + game_utils.c_div(chance, 20))
         fight_k.damage(ch, victim, dam, "bash", merc.DAM_BASH, True)
-        helpers.wait_state(ch, _beats("bash"))
+        state.wait_state(ch, _beats("bash"))
         victim.position = merc.POS_RESTING
     else:
         fight_k.damage(ch, victim, 0, "bash", merc.DAM_BASH, False)
@@ -228,7 +228,7 @@ def do_bash(ctx: api.CommandCtx) -> None:
         helpers.check_cheap_shot(victim, ch)
         state.improve(ch, "bash", False, 1)
         ch.position = merc.POS_RESTING
-        helpers.wait_state(ch, _beats("bash"))
+        state.wait_state(ch, _beats("bash"))
     fight.check_killer(ch, victim)
 
 
@@ -317,7 +317,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         fight_k.damage(ch, victim, game_utils.number_range(2, 5), "dirt kicking", fight_k.DAM_TRUESTRIKE, True)
         victim.send("You can't see a thing!\n")
         state.improve(ch, "dirt kicking", True, 2)
-        helpers.wait_state(ch, _beats("dirt kicking"))
+        state.wait_state(ch, _beats("dirt kicking"))
         victim.affect_add(
             handler.init_affect(
                 "dirt kicking", ch.level + helpers.drain(ch), 0, location=merc.APPLY_HITROLL, modifier=-4,
@@ -333,7 +333,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
             helpers.myell(victim, text)
         fight_k.damage(ch, victim, 0, "dirt kicking", merc.DAM_NONE, True)
         state.improve(ch, "dirt kicking", False, 2)
-        helpers.wait_state(ch, _beats("dirt kicking"))
+        state.wait_state(ch, _beats("dirt kicking"))
     fight.check_killer(ch, victim)
 
 
@@ -373,14 +373,14 @@ def do_trip(ctx: api.CommandCtx) -> None:
         return
     if victim == ch:
         ch.send("You fall flat on your face!\n")
-        helpers.wait_state(ch, 2 * _beats("trip"))
+        state.wait_state(ch, 2 * _beats("trip"))
         handler_game.act("$n trips over $s own feet!", ch, None, None, merc.TO_ROOM)
         return
     if victim.is_affected("preparation"):  # KBK's gsn_asscounter
         handler_game.act("You dart to the side kicking the inside of $N's knee!", victim, None, ch, merc.TO_CHAR)
         handler_game.act("$n darts to the side kicking the inside of $N's knee!", victim, None, ch, merc.TO_NOTVICT)
         handler_game.act("$n dodges your trip, then kicks the inside of your knee!", victim, None, ch, merc.TO_VICT)
-        helpers.wait_state(victim, merc.PULSE_VIOLENCE)
+        state.wait_state(victim, merc.PULSE_VIOLENCE)
         dam = victim.level * 2 + game_utils.number_percent() * 2 - 50
         fight_k.damage(victim, ch, dam, "legbreak", merc.DAM_BASH, True)
         if not ch.is_affected("legbreak"):
@@ -412,8 +412,8 @@ def do_trip(ctx: api.CommandCtx) -> None:
         state.improve(ch, "trip", True, 1)
         if _strangers(ch, victim):
             helpers.myell(victim, "Help! %s just tripped me!" % state_checks.PERS(ch, victim))
-        helpers.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
-        helpers.wait_state(ch, _beats("trip"))
+        state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(ch, _beats("trip"))
         victim.position = merc.POS_RESTING
         fight_k.damage(ch, victim, game_utils.number_range(2, 2 + 2 * victim.size), "trip", merc.DAM_BASH, True)
         helpers.check_downstrike(ch, victim)
@@ -422,7 +422,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
         if _strangers(ch, victim):
             helpers.myell(victim, "Help! %s just tried to trip me!" % state_checks.PERS(ch, victim))
         fight_k.damage(ch, victim, 0, "trip", merc.DAM_BASH, True)
-        helpers.wait_state(ch, game_utils.c_div(_beats("trip") * 2, 3))
+        state.wait_state(ch, game_utils.c_div(_beats("trip") * 2, 3))
         state.improve(ch, "trip", False, 1)
     fight.check_killer(ch, victim)
 
@@ -433,9 +433,9 @@ def do_trip(ctx: api.CommandCtx) -> None:
 def do_kill(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_kill 5637-5686: a player must be murdered; no rule
     against stealing a kill."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     arg = ctx.word()
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     if not arg:
         ch.send("Kill whom?\n")
         return
@@ -458,7 +458,7 @@ def do_kill(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_FIGHTING:
         ch.send("You do the best you can!\n")
         return
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
 
 
@@ -497,7 +497,7 @@ def do_murder(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_FIGHTING:
         ch.send("You do the best you can!\n")
         return
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     if ch.is_npc():
         text = "Help! I am being attacked by %s!" % ch.short_descr
     else:
@@ -566,7 +566,7 @@ def do_backstab(ctx: api.CommandCtx) -> None:
         handler_game.act("$N is hurt and suspicious ... you can't sneak up.", ch, None, victim, merc.TO_CHAR)
         return
 
-    helpers.wait_state(ch, _beats("backstab"))
+    state.wait_state(ch, _beats("backstab"))
     skill = state.skill(ch, "backstab")
     yell = ch.is_pc and victim.is_pc and victim.fighting is None
     if game_utils.number_percent() < skill or (skill >= 2 and not state_checks.IS_AWAKE(victim)):
@@ -624,7 +624,6 @@ def do_rescue(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     arg = ctx.word()
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     if not arg:
         ch.send("Rescue whom?\n")
         return
@@ -650,12 +649,12 @@ def do_rescue(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, fch):
         return
-    helpers.wait_state(ch, _beats("rescue"))
+    state.wait_state(ch, _beats("rescue"))
     if game_utils.number_percent() > state.skill(ch, "rescue"):
         ch.send("You fail the rescue.\n")
         state.improve(ch, "rescue", False, 1)
         return
-    helpers.wait_state(victim, 12)
+    state.wait_state(victim, 12)
     handler_game.act("You rescue $N!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n rescues you!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n rescues $N!", ch, None, victim, merc.TO_NOTVICT)
@@ -684,7 +683,7 @@ def do_kick(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("You aren't fighting anyone.\n")
         return
-    helpers.wait_state(ch, _beats("kick"))
+    state.wait_state(ch, _beats("kick"))
     if state.skill(ch, "kick") > game_utils.number_percent():
         levels = helpers.drain(ch) + ch.level
         dam = game_utils.c_div(levels, 2)
@@ -733,7 +732,7 @@ def do_disarm(ctx: api.CommandCtx) -> None:
         handler_game.act("With blinding speed you hit $N's arm, breaking it!", victim, None, ch, merc.TO_CHAR)
         handler_game.act("With blinding speed $n hits $N's arm, breaking it!", victim, None, ch, merc.TO_NOTVICT)
         handler_game.act("With blinding speed $n hits your arm, breaking it instantly!", victim, None, ch, merc.TO_VICT)
-        helpers.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
         dam = victim.level * 2 + game_utils.number_percent() * 2 - 50
         fight_k.damage(victim, ch, dam, "armbreak", merc.DAM_BASH, True)
         if not ch.is_affected("armbreak"):
@@ -773,7 +772,7 @@ def do_disarm(ctx: api.CommandCtx) -> None:
     chance = int(chance - 1.25 * victim.stat(merc.STAT_STR))
     chance += (helpers.drain(ch) + ch.level - helpers.drain(victim) - victim.level) * 2
 
-    helpers.wait_state(ch, _beats("disarm"))
+    state.wait_state(ch, _beats("disarm"))
     if game_utils.number_percent() < chance:
         helpers.disarm(ch, victim)
         state.improve(ch, "disarm", True, 1)
@@ -850,12 +849,12 @@ def do_flee(ctx: api.CommandCtx) -> None:
     if ch.is_affected("shadowstrike") and game_utils.number_percent() < 20:
         handler_game.act("$n tries to flee but the shadowy arms stop his movements.", ch, None, None, merc.TO_ROOM)
         handler_game.act("You try to flee but the shadow arms block you.", ch, None, None, merc.TO_CHAR)
-        helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
         return
     if ch.is_affected("shackles") and game_utils.number_percent() < 20:
         handler_game.act("$n tries to flee but trips over his shackles.", ch, None, None, merc.TO_ROOM)
         handler_game.act("You try to flee but trip over your shackles.", ch, None, None, merc.TO_CHAR)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         helpers.check_cheap_shot(victim, ch)
         return
     if ch.is_affected("entwine"):
@@ -863,16 +862,16 @@ def do_flee(ctx: api.CommandCtx) -> None:
         handler_game.act("You try to flee with your legs entwined, but trip.", ch, None, None, merc.TO_CHAR)
         helpers.check_downstrike(victim, ch)
         helpers.check_cheap_shot(victim, ch)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         return
     if ch.is_affected("bloodthirst") and game_utils.number_percent() < 70:
         ch.send("You gasp for breath as you attempt to snap out of your insanity!\n")
         handler_game.act("$n gasps for breath, attempting to snap out of $s insanity!", ch, None, None, merc.TO_ROOM)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
     if ch.is_affected("binds"):
         handler_game.act("$n attempts to flee but his bindings cause $m to trip up and fall!", ch, None, None, merc.TO_ROOM)
         handler_game.act("You attempt to flee but your bindings cause you to trip up and fall!", ch, None, None, merc.TO_CHAR)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         helpers.check_cheap_shot(victim, ch)
         helpers.check_parting_blow(ch, victim)
         return

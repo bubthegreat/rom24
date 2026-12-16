@@ -125,6 +125,7 @@ def spell_tsunami(ctx: api.SpellCtx) -> None:
 def spell_earthmaw(ctx: api.SpellCtx) -> None:
     """KBK magic.c 5994-6031. DAM_EARTH is KBK's damage type 21, which the
     engine's check_immune does not know yet (KBK takes it as bash)."""
+    state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, level = ctx.ch, ctx.level
@@ -151,7 +152,7 @@ def spell_earthmaw(ctx: api.SpellCtx) -> None:
         return
     dam = game_utils.c_div(dam, save_num * 2)
     fight.damage(ch, victim, dam, ctx.sn, fight.DAM_EARTH, True)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
 
 
 @api.spell(
@@ -207,7 +208,7 @@ def spell_windwall(ctx: api.SpellCtx) -> None:
             handler_game.act("$n is thrown wildly to the ground by the air blast!", vch, None, None, merc.TO_ROOM)
             vch.send("You are thrown down by the air blast!\n")
             vch.affect_strip("fly")
-            state_checks.WAIT_STATE(vch, merc.PULSE_VIOLENCE)
+            state.wait_state(vch, merc.PULSE_VIOLENCE)
 
 
 @api.spell(
@@ -734,4 +735,4 @@ def spell_wrath_of_purity(ctx: api.SpellCtx) -> None:
                 magic.myell(vch, buf)
         saved = handler_magic.saves_spell(level, vch, merc.DAM_HOLY)
         fight.damage(ch, vch, dam // 2 if saved else dam, ctx.sn, merc.DAM_HOLY, True)
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 3)

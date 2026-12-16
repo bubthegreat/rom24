@@ -123,21 +123,21 @@ def do_cranial(ctx: api.CommandCtx) -> None:
         fight.stop_fighting(victim, True)
         victim.position = merc.POS_SLEEPING
         state.improve(ch, "cranial", True, 1)
-        helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
         return
     handler_game.act("You strike $N over the head with $p.", ch, mace, victim, merc.TO_CHAR)
     handler_game.act("$n strikes $N over the head with $p.", ch, mace, victim, merc.TO_NOTVICT)
     handler_game.act("$n strikes you over the head with $p.", ch, mace, victim, merc.TO_VICT)
     state.improve(ch, "cranial", False, 1)
     fight_lib.damage(ch, victim, 2 + 8 * game_utils.number_range(2, 5), "cranial", merc.DAM_BASH, True)
-    helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     wtime = victim.size - ch.size
     if wtime > 0:
-        helpers.wait_state(victim, merc.PULSE_VIOLENCE)
+        state.wait_state(victim, merc.PULSE_VIOLENCE)
     if wtime == 0:
-        helpers.wait_state(victim, int(1.7 * merc.PULSE_VIOLENCE))
+        state.wait_state(victim, int(1.7 * merc.PULSE_VIOLENCE))
     if wtime < 0:
-        helpers.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
     if victim.is_pc and victim.fighting is not ch:
         helpers.myell(victim, "Help! %s hit me over the head!" % ch.name)
         fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
@@ -190,14 +190,14 @@ def do_entwine(ctx: api.CommandCtx) -> None:
         handler_game.act("$n lashes at your legs in an attempt to entwine you, but fails.", ch, None, victim, merc.TO_VICT)
         handler_game.act("You lash at $N's legs in an attempt to entwine $M, but fails.", ch, None, victim, merc.TO_CHAR)
         state.improve(ch, "entwine", False, 1)
-        helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
         return
     handler_game.act("$n wraps $p around $N's legs, entwining $M tightly!", ch, wield, victim, merc.TO_NOTVICT)
     handler_game.act("$n wraps $p around your legs, entwining you tightly!", ch, wield, victim, merc.TO_VICT)
     handler_game.act("You wrap $p around $N's legs, entwining $M tightly!", ch, wield, victim, merc.TO_CHAR)
     victim.affect_add(af)
     state.improve(ch, "entwine", True, 1)
-    helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
 
 
 api.register("entwine", do_entwine, pos=merc.POS_FIGHTING, show=1)
@@ -252,10 +252,10 @@ def do_legsweep(ctx: api.CommandCtx) -> None:
         if _strangers(ch, victim):
             helpers.myell(victim, "Help! %s is legsweeping me!" % state_checks.PERS(ch, victim))
         if victim.is_affected(AffectFlag.FLYING) and not victim.is_affected("earthbind"):
-            helpers.wait_state(victim, merc.PULSE_VIOLENCE)
+            state.wait_state(victim, merc.PULSE_VIOLENCE)
         else:
-            helpers.wait_state(victim, int(1.75 * merc.PULSE_VIOLENCE))
-        helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+            state.wait_state(victim, int(1.75 * merc.PULSE_VIOLENCE))
+        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
         victim.position = merc.POS_RESTING
         fight_lib.damage(ch, victim, game_utils.number_range(2, 2 + 10 * victim.size), "legsweep", merc.DAM_BASH, True)
         helpers.check_downstrike(ch, victim)
@@ -264,7 +264,7 @@ def do_legsweep(ctx: api.CommandCtx) -> None:
         if _strangers(ch, victim):
             helpers.myell(victim, "Help! %s is trying to legsweep me!" % state_checks.PERS(ch, victim))
         fight_lib.damage(ch, victim, 0, "legsweep", merc.DAM_BASH, True)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         state.improve(ch, "legsweep", False, 1)
     fight.check_killer(ch, victim)
 
@@ -310,7 +310,7 @@ def do_rising_phoenix_kick(ctx: api.CommandCtx) -> None:
             handler_game.act("With a powerful leap, $n executes the rising pheonix kick on you!", ch, None, victim, merc.TO_VICT)
             handler_game.act("With a powerful leap, $n executes the rising pheonix kick on $M!", ch, None, victim, merc.TO_NOTVICT)
             fight_lib.damage(ch, victim, dam, "rising pheonix kick", merc.DAM_BASH, True)
-            helpers.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+            state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
             state.improve(ch, "rising pheonix kick", True, 1)
             helpers.check_follow_through(ch, victim, dam)
         else:
@@ -319,7 +319,7 @@ def do_rising_phoenix_kick(ctx: api.CommandCtx) -> None:
             handler_game.act("$N narrowly avoids $n's rising phoenix kick!", ch, None, victim, merc.TO_NOTVICT)
             fight_lib.damage(ch, victim, 0, "rising pheonix kick", merc.DAM_BASH, True)
             state.improve(ch, "rising pheonix kick", True, 1)  # as KBK: a success either way
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
 
 
 api.register("risingphoenixkick", do_rising_phoenix_kick, pos=merc.POS_FIGHTING, show=1)
@@ -367,7 +367,7 @@ def do_double_spin_kick(ctx: api.CommandCtx) -> None:
     else:
         fight_lib.damage(ch, victim, 0, "double spin kick", merc.DAM_SLASH, True)
         state.improve(ch, "double spin kick", True, 2)  # as KBK: a success either way
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         return
     if blind:
         again = False
@@ -385,9 +385,9 @@ def do_double_spin_kick(ctx: api.CommandCtx) -> None:
         )
         fight_lib.damage(ch, victim, dam, "double spin kick", merc.DAM_BASH, True)
         helpers.check_follow_through(ch, victim, dam)
-        helpers.wait_state(victim, merc.PULSE_VIOLENCE)
+        state.wait_state(victim, merc.PULSE_VIOLENCE)
         state.improve(ch, "double spin kick", True, 2)
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
 
 
 api.register("doublespinkick", do_double_spin_kick, pos=merc.POS_FIGHTING, show=1)
@@ -439,13 +439,13 @@ def do_charge(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() > state.skill(ch, "charge"):
         fight_lib.damage(ch, victim, 0, "charge", merc.DAM_NONE, True)
         state.improve(ch, "charge", False, 2)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         return
     fight_lib.one_hit_new(
         ch, victim, "charge", fight_lib.HIT_NOSPECIALS, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD, 250, None
     )
     state.improve(ch, "charge", True, 2)
-    helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
 
 
 api.register("charge", do_charge, pos=merc.POS_STANDING, show=1)
@@ -460,7 +460,6 @@ def do_kotegaeshi(ctx: api.CommandCtx) -> None:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "kotegaeshi")
     if chance < 1:
@@ -479,7 +478,7 @@ def do_kotegaeshi(ctx: api.CommandCtx) -> None:
     if chance < game_utils.number_percent():
         fight_lib.damage(ch, victim, 0, "kotegaeshi", merc.DAM_BASH, True)
         state.improve(ch, "kotegaeshi", False, 1)
-        helpers.wait_state(ch, int(merc.PULSE_VIOLENCE * 1.5))
+        state.wait_state(ch, int(merc.PULSE_VIOLENCE * 1.5))
         return
     fight_lib.damage(ch, victim, dam, "kotegaeshi", merc.DAM_BASH, True)
     if not victim.is_affected("kotegaeshi"):
@@ -491,7 +490,7 @@ def do_kotegaeshi(ctx: api.CommandCtx) -> None:
         victim.affect_add(handler.init_affect(
             "kotegaeshi", ch.level, 15, location=merc.APPLY_STR, modifier=strength, aftype=state.AFT_MALADY,
         ))
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
     state.improve(ch, "kotegaeshi", True, 1)
 
 
@@ -547,7 +546,7 @@ def do_impale(ctx: api.CommandCtx) -> None:
         handler_game.act("You gasp for breath as you feel your heart explode.", victim, None, None, merc.TO_CHAR)
         fight_lib.raw_kill(ch, victim)
         state.improve(ch, "impale", True, 3)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         return
     if victim.is_pc and not combat:
         seen = state_checks.PERS(ch, victim)
@@ -575,7 +574,7 @@ def do_impale(ctx: api.CommandCtx) -> None:
             victim, ch, merc.TYPE_UNDEFINED, fight_lib.HIT_NOSPECIALS, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
             120, None,
         )
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         return
     handler_game.act("$n drives $p into $N, impaling $M!", ch, spear, victim, merc.TO_NOTVICT)
     handler_game.act("$n drives $p into you, impaling you!", ch, spear, victim, merc.TO_VICT)
@@ -584,7 +583,7 @@ def do_impale(ctx: api.CommandCtx) -> None:
         ch, victim, merc.TYPE_UNDEFINED, fight_lib.HIT_NOSPECIALS, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD, 180, None
     )
     state.improve(ch, "impale", True, 1)
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
     loss = -game_utils.c_div(ch.level, 5)
     # KBK: aftype MALADY, then SKILL; the third keeps the modifier and adds the message.
     victim.affect_add(handler.init_affect(
@@ -613,7 +612,6 @@ def do_chop(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_chop 889-943: an overhead blow of a polearm, 130%."""
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "chop")
     if chance == 0:
@@ -636,13 +634,13 @@ def do_chop(ctx: api.CommandCtx) -> None:
         handler_game.act("$n's chop is a little too slow and you evade it.", ch, None, victim, merc.TO_VICT)
         fight_lib.damage(ch, victim, 0, "chop", merc.DAM_NONE, True)
         state.improve(ch, "chop", False, 2)
-        helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
         return
     handler_game.act("You execute a controlled overhead attack with your polearm.", ch, None, None, merc.TO_CHAR)
     handler_game.act("$n executes a controlled overhead attack with $s polearm.", ch, None, None, merc.TO_ROOM)
     fight_lib.one_hit_new(ch, victim, "chop", fight_lib.HIT_NOSPECIALS, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD, 130, None)
     state.improve(ch, "chop", True, 2)
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
 
 
 api.register("chop", do_chop, pos=merc.POS_FIGHTING, show=1)
@@ -653,7 +651,6 @@ def do_crescent(ctx: api.CommandCtx) -> None:
     chest, 135%."""
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "crescent")
     if chance == 0:
@@ -677,7 +674,7 @@ def do_crescent(ctx: api.CommandCtx) -> None:
         handler_game.act("$n swings $p in a wide arc, but fails to hit $N.", ch, wield, victim, merc.TO_NOTVICT)
         fight_lib.damage(ch, victim, 0, "crescent", merc.DAM_NONE, True)
         state.improve(ch, "crescent", False, 2)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         return
     handler_game.act("You swing $p in a wide arc, slashing $N across the chest.", ch, wield, victim, merc.TO_CHAR)
     handler_game.act("$n swings $p in a wide arc, slashing you across the chest.", ch, wield, victim, merc.TO_VICT)
@@ -686,7 +683,7 @@ def do_crescent(ctx: api.CommandCtx) -> None:
         "crescent slash",
     )
     state.improve(ch, "crescent", True, 2)
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
 
 
 # KBK interp.c 265: crescent comes long before crescentkick (321), so "crescent" is this.
@@ -803,7 +800,7 @@ def do_weapontrip(ctx: api.CommandCtx) -> None:
         handler_game.act("You dart to the side kicking the inside of $N's knee!", victim, None, ch, merc.TO_CHAR)
         handler_game.act("$n darts to the side kicking the inside of $N's knee!", victim, None, ch, merc.TO_NOTVICT)
         handler_game.act("$n dodges your weapon trip, then kicks the inside of your knee!", victim, None, ch, merc.TO_VICT)
-        helpers.wait_state(victim, merc.PULSE_VIOLENCE)
+        state.wait_state(victim, merc.PULSE_VIOLENCE)
         dam = victim.level * 2 + game_utils.number_percent() * 2 - 30
         fight_lib.damage(victim, ch, dam, "legbreak", merc.DAM_BASH, True)
         if not ch.is_affected("legbreak"):
@@ -824,8 +821,8 @@ def do_weapontrip(ctx: api.CommandCtx) -> None:
         state.improve(ch, "weapon trip", True, 1)
         if _strangers(ch, victim):
             helpers.myell(victim, "Help! %s just tripped me with %s weapon!" % (state_checks.PERS(ch, victim), whose))
-        helpers.wait_state(victim, merc.PULSE_VIOLENCE)
-        helpers.wait_state(ch, _beats("weapon trip"))
+        state.wait_state(victim, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, _beats("weapon trip"))
         victim.position = merc.POS_RESTING
         fight_lib.damage_new(
             ch, victim, dam, merc.TYPE_UNDEFINED, fight_lib.DAM_TRUESTRIKE, True, fight_lib.HIT_UNBLOCKABLE,
@@ -837,7 +834,7 @@ def do_weapontrip(ctx: api.CommandCtx) -> None:
         if _strangers(ch, victim):
             helpers.myell(victim, "Help! %s just tried to trip me with %s weapon!" % (state_checks.PERS(ch, victim), whose))
         fight_lib.damage(ch, victim, 0, "weapon trip", merc.DAM_BASH, True)
-        helpers.wait_state(ch, game_utils.c_div(_beats("weapon trip") * 2, 3))
+        state.wait_state(ch, game_utils.c_div(_beats("weapon trip") * 2, 3))
         state.improve(ch, "weapon trip", False, 1)
     fight.check_killer(ch, victim)
 
@@ -904,7 +901,6 @@ def do_pummel(ctx: api.CommandCtx) -> None:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     skill = state.skill(ch, "pummel")
     if skill == 0:
@@ -922,7 +918,7 @@ def do_pummel(ctx: api.CommandCtx) -> None:
         handler_game.act("You attempt to pummel $N with your fists, but fail.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n attempts to pummel $N with $s fists, but fails.", ch, None, victim, merc.TO_ROOM)
         state.improve(ch, "pummel", False, 2)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         return
     chance += ch.stat(merc.STAT_STR) * 2
     chance -= 30
@@ -956,7 +952,7 @@ def do_pummel(ctx: api.CommandCtx) -> None:
         handler_game.act("You pummel $N with your fists, and they look battered and bruised.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n pummels you with their fists, leaving you battered and bruised.", ch, None, victim, merc.TO_VICT)
     state.improve(ch, "pummel", True, 1)
-    helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
 
 
 api.register("pummel", do_pummel, pos=merc.POS_FIGHTING, show=1)
@@ -1031,7 +1027,6 @@ def do_darkshout(ctx: api.CommandCtx) -> None:
     and KBK's update.c."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     if state.skill(ch, "darkshout") == 0:
         ch.send("You haven't the slightest idea how to invoke an unholy presence.\n")
@@ -1046,7 +1041,7 @@ def do_darkshout(ctx: api.CommandCtx) -> None:
         ch.send("You shout into the night, but no unholy presence responds.\n")
         handler_game.act("$n shouts into the night, but no unholy presence responds.", ch, None, None, merc.TO_ROOM)
         state.improve(ch, "darkshout", False, 1)
-        helpers.wait_state(ch, 24)
+        state.wait_state(ch, 24)
         return
     devil = game_utils.number_range(1, 8)
     for gch in list(instance.characters.values()):
@@ -1126,7 +1121,6 @@ def do_dent(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_dent 1736-1795: a mace smashes a piece of the foe's
     armor (named by the argument). Energy and a brand are unharmed."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "dent")
     if chance == 0:
@@ -1140,7 +1134,7 @@ def do_dent(ctx: api.CommandCtx) -> None:
     if mace is None or mace.value[0] != "mace":
         ch.send("You need a mace in your primary hand to dent with.\n")
         return
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
 
     def wild() -> None:
         handler_game.act("You swing wildly at $N's armor, but fail to make contact with anything.", ch, None, victim, merc.TO_CHAR)
@@ -1164,7 +1158,7 @@ def do_dent(ctx: api.CommandCtx) -> None:
         else:
             handler_game.act("You dent $p with your mace, destroying it.", ch, item, victim, merc.TO_CHAR)
             handler_game.act("$n dents $p with $s mace, destroying it.", ch, item, None, merc.TO_ROOM)
-        helpers.add_wait_state(ch, merc.PULSE_VIOLENCE)
+        state.add_wait_state(ch, merc.PULSE_VIOLENCE)
         victim.raw_unequip(item)
         item.extract()
         state.improve(ch, "dent", True, 4)
@@ -1265,7 +1259,7 @@ def do_blackjack(ctx: api.CommandCtx) -> None:
             handler_game.act("Your brutal head impact leaves $N dazed and confused.", ch, None, victim, merc.TO_CHAR)
             handler_game.act("The brutal impact leaves $N appearing dazed and confused.", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "blackjack", True, 3)
-        helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
         return
     handler_game.act("You attempt to blackjack $N but fail.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n attempts to blackjack $N but misses.", ch, None, victim, merc.TO_NOTVICT)
@@ -1275,7 +1269,7 @@ def do_blackjack(ctx: api.CommandCtx) -> None:
         ch, victim, 85, "blackjack", merc.DAM_BASH, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
         fight_lib.HIT_NOMULT, "blow to the head",
     )
-    helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     if victim.is_pc:
         helpers.myell(victim, "Help! %s tried to blackjack me!" % state_checks.PERS(ch, victim))
         fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
@@ -1318,7 +1312,7 @@ def do_garrotte(ctx: api.CommandCtx) -> None:
     if victim.is_affected("preparation"):  # KBK's gsn_asscounter
         handler_game.act("Seeing $N's attack coming, you grab $S arm and throw $M to the ground.", victim, None, ch, merc.TO_CHAR)
         handler_game.act("$n senses your attack and grabs your arm, throwing you to the ground.", victim, None, ch, merc.TO_VICT)
-        helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
         fight_lib.damage(victim, ch, state.damroll(victim) * 2, "throw", merc.DAM_BASH, True)
         victim.affect_strip("preparation")
         return
@@ -1356,7 +1350,7 @@ def do_garrotte(ctx: api.CommandCtx) -> None:
         af.modifier = game_utils.c_div(-state.hitroll(victim), 3)
         victim.affect_add(af)
         state.improve(ch, "garrotte", False, 2)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         if ch.is_pc and victim.is_pc:
             helpers.myell(victim, "Help! %s is trying to choke me with a cord!" % state_checks.PERS(ch, victim))
         if victim.in_room is not None:  # the cord may have killed
@@ -1384,7 +1378,7 @@ def do_garrotte(ctx: api.CommandCtx) -> None:
     )
     victim.position = merc.POS_SLEEPING
     state.improve(ch, "garrotte", True, 2)
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE * 3)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
 
 
 api.register("garrotte", do_garrotte, pos=merc.POS_STANDING, show=1)

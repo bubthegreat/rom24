@@ -22,7 +22,6 @@ from rom24 import (
     instance,
     merc,
     object_creator,
-    state_checks,
 )
 from rom24.flags import AffectFlag, ExitFlag, ImmFlag, PlrFlag, RoomFlag
 
@@ -150,7 +149,7 @@ def do_forest_blending(ctx: api.CommandCtx) -> None:
     else:
         state.improve(ch, "forest blending", False, 1)
         ch.affect_strip("forest blending")
-    state_checks.WAIT_STATE(ch, 6)
+    state.wait_state(ch, 6)
 
 
 ANIMALS = {"falcon": MOB_VNUM_FALCON, "wolf": MOB_VNUM_WOLF, "bear": MOB_VNUM_BEAR, "lion": MOB_VNUM_LION}
@@ -266,12 +265,12 @@ def do_door_bash(ctx: api.CommandCtx) -> None:
         handler_game.act("You fly into the door $T but simply bounce off it like a lump of rock!", ch, None, direction, merc.TO_CHAR)
         fight.damage(ch, ch, game_utils.dice(3, 5), "door bash", merc.DAM_BASH, True)
         state.improve(ch, "door bash", False, 1)
-        state_checks.WAIT_STATE(ch, 12)
+        state.wait_state(ch, 12)
         return
     handler_game.act("$n slams into the $T door and throws it open with a mighty crash!", ch, None, direction, merc.TO_ROOM)
     handler_game.act("You slam into the $T door and it cracks open with a deafening sound!", ch, None, direction, merc.TO_CHAR)
     state.improve(ch, "door bash", True, 1)
-    state_checks.WAIT_STATE(ch, 12)
+    state.wait_state(ch, 12)
     pexit.exit_info &= ~(ExitFlag.LOCKED | ExitFlag.CLOSED)
     to_room = instance.rooms.get(pexit.to_room) if pexit.to_room else None
     pexit_rev = to_room.exit[merc.rev_dir[door]] if to_room else None
@@ -312,7 +311,7 @@ def do_creep(ctx: api.CommandCtx) -> None:
     handler_ch.move_char(ch, direction, False)
     ch.affect_strip("creep")
     state.improve(ch, "creep", True, 2)
-    state_checks.WAIT_STATE(ch, 100 - chance)
+    state.wait_state(ch, 100 - chance)
 
 
 @api.command("acute", pos=merc.POS_STANDING)
@@ -371,7 +370,7 @@ def do_shadowgate(ctx: api.CommandCtx) -> None:
     victim = ch.get_char_world(arg1)
     if not _may_gate_to(ch, victim, level):
         ch.send("You failed.\n")
-        state_checks.WAIT_STATE(ch, 12)
+        state.wait_state(ch, 12)
         return
     there = cast("Room", cast("Living", victim).in_room)  # _may_gate_to: a victim in a room
     ch.mana -= 70
@@ -385,7 +384,7 @@ def do_shadowgate(ctx: api.CommandCtx) -> None:
     ch.send("You step into the shadowplane and vanish.\n")
     handler_game.act("A vortex of shadows blasts into the room and $n step forth!", ch, None, None, merc.TO_ROOM)
     ch.do_look("auto")
-    state_checks.WAIT_STATE(ch, 12)
+    state.wait_state(ch, 12)
 
 
 def _may_gate_to(ch: Living, victim: Living | None, level: int) -> bool:
@@ -428,7 +427,7 @@ def do_camouflage(ctx: api.CommandCtx) -> None:
     else:
         state.improve(ch, "camouflage", False, 2)
         ch.affected_by &= ~AFF_CAMOUFLAGE
-        state_checks.WAIT_STATE(ch, 8)
+        state.wait_state(ch, 8)
 
 
 @api.command("camp", pos=merc.POS_RESTING)

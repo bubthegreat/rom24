@@ -322,6 +322,7 @@ def do_call(ctx: api.CommandCtx) -> None:
     cast calls a spell. An immortal may call any. A row with no code
     (KBK's NULL spell_fun, such as "icelance wound") is refused: KBK would
     call through the NULL and crash."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc() and not ch.desc:
         return
@@ -360,7 +361,7 @@ def do_call(ctx: api.CommandCtx) -> None:
     if not ch.is_npc() and ch.mana < mana:
         ch.send("You don't have enough mana.\n")
         return
-    state_checks.WAIT_STATE(ch, sn.beats)
+    state.wait_state(ch, sn.beats)
     if not ch.is_npc() and game_utils.number_percent() > ch.get_skill(sn.name):
         ch.send("You lost your concentration.\n")
         cast("Pc", ch).check_improve(sn.name, False, 1)  # Pc: not is_npc()
@@ -584,7 +585,7 @@ def do_gag(ctx: api.CommandCtx) -> None:
         return
     chance += ch.stat(merc.STAT_DEX) - victim.stat(merc.STAT_DEX)
     chance += max(-10, min(ch.level - victim.level, 10))
-    state_checks.WAIT_STATE(ch, const.skill_table["gag"].beats)
+    state.wait_state(ch, const.skill_table["gag"].beats)
     percent = game_utils.number_percent()
     if percent > chance or percent > 90:
         _myell(victim, "Help!  %s just tried to gag me!" % state_checks.PERS(ch, victim))

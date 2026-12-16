@@ -104,6 +104,18 @@ def test_the_healer_sees_one_out_of_hiding(players):
     assert not any(ch.is_affected(sn) for sn in HIDDEN) and not ch.is_affected("sneak")
 
 
+@pytest.mark.parametrize("level, wait", [(merc.MAX_LEVEL, 0), (50, 10)])
+def test_the_highest_trust_waits_for_nothing(players, level, wait):
+    """KBK tracerah.c WAIT_STATE 618-628, which is a function of KBK's own:
+    one of trust MAX_LEVEL does not wait (stock's macro has no such test)."""
+    ch = players("Swwaiter", level=level)
+    affect(ch, "earthfade")
+    ch.do_visible("")  # un_earthfade: 8
+    assert ch.wait == (8 if wait else 0)
+    run(ch, "pray hello")  # 10
+    assert ch.wait == wait
+
+
 # --- wear_obj: no level gate --------------------------------------------------------------
 
 

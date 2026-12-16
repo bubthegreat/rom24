@@ -132,7 +132,7 @@ def un_earthfade(ch: Living) -> None:
         ch.affect_strip("earthfade")
         handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
         ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
+        _state().wait_state(ch, 8)
 
 
 def un_duo(ch: Living) -> None:
@@ -141,7 +141,7 @@ def un_duo(ch: Living) -> None:
         ch.affect_strip("duo dimension")
         handler_game.act("$n pops back into existence.", ch, None, None, merc.TO_ROOM)
         ch.send("You step back into three dimensions.\n")
-        state_checks.WAIT_STATE(ch, 2)
+        _state().wait_state(ch, 2)
 
 
 def visible(ch: Living) -> None:
@@ -321,7 +321,7 @@ def _hurricane(ch: Living, room: Room, times: int) -> bool:
         owner if owner is not None else ch, ch, dam, merc.TYPE_UNDEFINED, fight_lib.DAM_WIND, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
         fight_lib.HIT_NOMULT, "fall", fight_lib.PLURAL, fight_lib.DAM_POSSESSIVE, None, False,
     )
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
+    _state().wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     return True
 
 
@@ -426,7 +426,7 @@ def _pays_the_way(ch: Living, door: int, in_room: Room, to_room: Room, state: An
         state.improve(ch, "pathfinding", True, 1)
     if ch.is_affected("hobble"):
         wait = 3
-    state_checks.WAIT_STATE(ch, wait)
+    _state().wait_state(ch, wait)
     ch.move -= move
     return True
 
@@ -507,7 +507,7 @@ def _dragsnare(ch: Living, in_room: Room, to_room: Room) -> bool:
     there = cast("Room", owner.in_room)
     there.put(ch)
     prog_triggers.fire_entry(there, ch)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    _state().wait_state(ch, merc.PULSE_VIOLENCE)
     raffects.affect_strip_room(in_room, "drag snare")
     owner.affect_strip("drag snare")
     handler_game.act("$N is dragged into the room on the end of your rope!", owner, None, ch, merc.TO_CHAR)

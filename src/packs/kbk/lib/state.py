@@ -177,6 +177,20 @@ def holder(obj: Items) -> Living | None:
     return cast("Living", env) if env is not None and env.is_living else None
 
 
+def wait_state(ch: Living, npulse: int) -> None:
+    """KBK tracerah.c WAIT_STATE 618-627: ``ch`` waits at least so many
+    pulses; one of the highest trust waits for nothing (the engine's
+    state_checks.WAIT_STATE, stock's macro, has no such test)."""
+    if ch.trust == merc.MAX_LEVEL:
+        npulse = 0
+    ch.wait = max(ch.wait, int(npulse))
+
+
+def add_wait_state(ch: Living, npulse: int) -> None:
+    """KBK tracerah.c ADD_WAIT_STATE 609-616: so many pulses more."""
+    wait_state(ch, ch.wait + npulse)
+
+
 def by_id(number: int | None) -> Living | None:
     """The character of that instance id (ch.master, ch.leader, ...), if it
     is still in the game."""

@@ -48,7 +48,7 @@ def spell_true_sight(ctx: api.SpellCtx) -> None:
     if ch.is_affected("blindness"):
         ch.send("You can see again!\n")
         ch.affect_strip("blindness")
-        api.pack_module("kbk/lib/skills_fight_helpers.py").wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
     ch.affect_add(
         handler.init_affect(
             "true sight", level, ch.level // 2, bitvector=AffectFlag.DETECT_INVIS | AffectFlag.DETECT_MAGIC,

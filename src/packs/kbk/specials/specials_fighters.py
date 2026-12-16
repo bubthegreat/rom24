@@ -90,7 +90,7 @@ def spec_flurry(ch: Npc) -> bool:
         return True
     handler_game.act("$n begins a wild flurry of attacks!", ch, None, None, merc.TO_ROOM)
     _blows(ch, victim, hits, 80, "flurry")
-    _h().wait(ch, merc.PULSE_VIOLENCE * 3)
+    _state().wait_state(ch, merc.PULSE_VIOLENCE * 3)
     return True
 
 
@@ -105,7 +105,7 @@ def spec_pincer(ch: Npc) -> bool:
         return True
     handler_game.act("$n pincers $s between his axes!", ch, None, None, merc.TO_ROOM)
     _blows(ch, victim, hits, 80, "pincer")
-    _h().wait(ch, merc.PULSE_VIOLENCE)
+    _state().wait_state(ch, merc.PULSE_VIOLENCE)
     return True
 
 
@@ -125,7 +125,7 @@ def spec_drum(ch: Npc) -> bool:
     if _h().present(victim):
         f = _fight()
         f.one_hit_new(ch, victim, "pincer", f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 150, None)
-    _h().wait(ch, 3 * merc.PULSE_VIOLENCE)
+    _state().wait_state(ch, 3 * merc.PULSE_VIOLENCE)
     return True
 
 
@@ -330,8 +330,8 @@ def spec_blitz(ch: Npc) -> bool:
     handler_game.act("You slam into $N, pummeling $M into the ground!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n pummels $N into the ground with a powerful blitz.", ch, None, victim, merc.TO_NOTVICT)
     _fight().damage(ch, victim, c_div(3 * ch.size + chance, 2), "blitz", merc.DAM_BASH, True)
-    h.wait(victim, merc.PULSE_VIOLENCE)
-    h.wait(ch, 2 * merc.PULSE_VIOLENCE)
+    _state().wait_state(victim, merc.PULSE_VIOLENCE)
+    _state().wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     if game_utils.number_percent() < 40 and h.present(victim):
         for spell, less, gone in BLITZ_DISPELS:
             if victim.is_affected(spell) and game_utils.number_percent() < 20:
@@ -416,7 +416,7 @@ def spec_destructorcombo(ch: Npc) -> bool:
         if chance < below:
             handler_game.act(end_vict, ch, None, victim, merc.TO_VICT)
             handler_game.act(end_room, ch, None, victim, merc.TO_NOTVICT)
-            h.wait(victim, beats)
+            _state().wait_state(victim, beats)
             return True
         if victim.in_room != ch.in_room:
             return True
@@ -425,7 +425,7 @@ def spec_destructorcombo(ch: Npc) -> bool:
             handler_game.act(next_room, ch, None, victim, merc.TO_VICT)
             for _blow in range(3):
                 _damage_new(ch, victim, game_utils.number_range(70, 95), merc.DAM_BASH, "pummeling blow")
-            h.wait(victim, 6)
+            _state().wait_state(victim, 6)
             return True
         handler_game.act(next_room, ch, None, victim, merc.TO_NOTVICT)
         low, high, noun = blow
@@ -456,7 +456,7 @@ def spec_agamemnon(ch: Npc) -> bool:
         handler_game.act("$n brings its appendages around in a deadly assault, pincering you between its claws!", ch, None, victim, merc.TO_VICT)
         _damage_new(ch, victim, game_utils.number_range(120, 170), truestrike, "left pincer")
         _damage_new(ch, victim, game_utils.number_range(190, 210), truestrike, "right pincer")
-        h.wait(victim, merc.PULSE_VIOLENCE * 2)
+        _state().wait_state(victim, merc.PULSE_VIOLENCE * 2)
         return True
     if game_utils.number_percent() > 85:
         handler_game.act("$n attempts to disembowel $N with a slashing pincer, but $E evades it!", ch, None, victim, merc.TO_NOTVICT)
@@ -693,7 +693,7 @@ def spec_ranger(ch: Npc) -> bool:
             f.one_hit_new(ch, victim, "pugil", f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 120, "pugil")
         else:
             _damage_new(ch, victim, game_utils.number_range(40, 80), merc.DAM_BASH, "bearcharge")
-            _h().add_wait(victim, merc.PULSE_VIOLENCE * 2)
+            _state().add_wait_state(victim, merc.PULSE_VIOLENCE * 2)
     elif action == 1:
         _damage_new(ch, victim, game_utils.number_range(80, 100), merc.DAM_BASH, "serpent strike")
     else:
@@ -729,7 +729,7 @@ def spec_master_warrior(ch: Npc) -> bool:
         ch.affect_add(handler.init_affect("reserved", ch.level, 1, aftype=skill, strippable=False))
     elif action == 1:
         f.one_hit_new(ch, victim, merc.TYPE_UNDEFINED, f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 125, "crushing assault")
-        h.wait(victim, merc.PULSE_VIOLENCE * 2)
+        _state().wait_state(victim, merc.PULSE_VIOLENCE * 2)
     elif action == 2:
         f.one_hit_new(ch, victim, merc.TYPE_UNDEFINED, f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 250, "jaw smash")
     elif action == 3:
@@ -872,8 +872,8 @@ def spec_titan(ch: Npc) -> bool:
         handler_game.act("You grab hold of $N and slam $M to the ground!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n grabs hold of you and slams you to the ground!", ch, None, victim, merc.TO_VICT)
         _fight().damage(ch, victim, dam, "crush", merc.DAM_BASH, True)
-        h.wait(ch, 24)
-        h.wait(victim, 12)
+        _state().wait_state(ch, 24)
+        _state().wait_state(victim, 12)
         return True
     h.cast_spell(spell, ch.level, ch, victim)
     return True
@@ -957,5 +957,5 @@ def spec_elemental(ch: Npc) -> bool:
     if spell is None or not h.known(spell):
         return False
     h.cast_spell(spell, ch.level, ch, victim)
-    h.wait(ch, const.skill_table[spell].beats)
+    _state().wait_state(ch, const.skill_table[spell].beats)
     return False

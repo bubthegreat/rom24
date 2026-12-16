@@ -74,7 +74,7 @@ def do_circle_stab(ctx: api.CommandCtx) -> None:
     levels = helpers.drain(ch) + ch.level
     chance += levels - victim.level - helpers.drain(victim)
     chance = max(5, min(chance, 95))
-    helpers.wait_state(ch, ctx.skill_beats("circle stab"))
+    state.wait_state(ch, ctx.skill_beats("circle stab"))
     if game_utils.number_percent() < chance:
         handler_game.act("You circle around $N to land a critical strike.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n cirlces around you to land a critical strike.", ch, None, victim, merc.TO_VICT)
@@ -140,7 +140,7 @@ def do_lunge(ctx: api.CommandCtx) -> None:
     handler_game.act("$n attempts to impale you with a quick lunge!", ch, None, victim, merc.TO_VICT)
     if game_utils.number_percent() < chance:
         state.improve(ch, "lunge", True, 1)
-        helpers.wait_state(ch, ctx.skill_beats("lunge"))
+        state.wait_state(ch, ctx.skill_beats("lunge"))
         low, high = cast("int", wield.value[1]), cast("int", wield.value[2])
         dam = game_utils.dice(low, high) if wield.new_format else game_utils.number_range(low, high)
         if state.skill(ch, "enhanced damage") > 0 and game_utils.number_percent() <= state.skill(ch, "enhanced damage"):
@@ -158,7 +158,7 @@ def do_lunge(ctx: api.CommandCtx) -> None:
     else:
         fight_lib.damage(ch, victim, dam, "lunge", merc.DAM_PIERCE, True)
         state.improve(ch, "lunge", False, 1)
-        helpers.wait_state(ch, ctx.skill_beats("lunge"))
+        state.wait_state(ch, ctx.skill_beats("lunge"))
 
 
 api.register("lunge", do_lunge, pos=merc.POS_FIGHTING, show=1)
@@ -379,8 +379,8 @@ def do_cleave(ctx: api.CommandCtx) -> None:
         fight_lib.damage(ch, victim, dam, "cleave", dam_type, True)
         if victim.is_pc and ch.is_pc and victim.hit > 1:
             helpers.myell(victim, buf)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE * 3)
-        helpers.wait_state(victim, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
+        state.wait_state(victim, merc.PULSE_VIOLENCE * 2)
         return
     handler_game.act("Your cleave slices $S body in half with a clean cut!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n cleaves you in half, tearing your body into two bloody bits!", ch, None, victim, merc.TO_VICT)
@@ -487,7 +487,7 @@ def do_crush(ctx: api.CommandCtx) -> None:
         handler_game.act("$N's crush attempt seems to slide around you.", victim, None, ch, merc.TO_CHAR)
         handler_game.act("$N's crush attempt seems to slide around $n.", victim, None, ch, merc.TO_NOTVICT)
         handler_game.act("Your crush attempt seems to slide around $n.", victim, None, ch, merc.TO_VICT)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         return
     chance -= helpers.c_div(chance, 4)
     levels = helpers.drain(ch) + ch.level
@@ -512,8 +512,8 @@ def do_crush(ctx: api.CommandCtx) -> None:
         state.improve(ch, "crush", True, 4)
         dam = next((dam for most, dam in ((20, 20), (25, 30), (30, 40), (35, 50), (40, 60)) if levels < most), 70)
         dam += api.pack_module("kbk/lib/skills_fight_helpers.py").str_todam(ch)
-        helpers.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
-        helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
         fight_lib.damage(ch, victim, dam, "crush", merc.DAM_BASH, True)
         victim.position = merc.POS_RESTING
         if ch.fighting is victim:
@@ -521,7 +521,7 @@ def do_crush(ctx: api.CommandCtx) -> None:
         return
     handler_game.act("Your crush attempt misses $N.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n lashes out wildly with $s arms but misses.", ch, None, None, merc.TO_ROOM)
-    helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     state.improve(ch, "crush", False, 3)
 
 
@@ -565,8 +565,8 @@ def do_tail(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() < knock:
         handler_game.act("$n is sent crashing to the ground by the force of the blow!", victim, None, None, merc.TO_ROOM)
         victim.send("The tail strike sends you crashing to the ground!\n")
-        helpers.wait_state(victim, helpers.c_div(3 * merc.PULSE_VIOLENCE, 2))
-    helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(victim, helpers.c_div(3 * merc.PULSE_VIOLENCE, 2))
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
 
 
 api.register("tail", do_tail, pos=merc.POS_FIGHTING, show=0)

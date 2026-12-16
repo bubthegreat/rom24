@@ -334,7 +334,7 @@ def do_lagout(ctx: api.CommandCtx) -> None:
     victim = ch.get_char_world(arg)
     if victim is None:
         return
-    api.pack_module("kbk/lib/skills_fight_helpers.py").wait_state(victim, 24)
+    _state().wait_state(victim, 24)
 
 
 @api.command("clearreply", pos=merc.POS_DEAD, level=54)

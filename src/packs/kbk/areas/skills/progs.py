@@ -7,7 +7,7 @@ from __future__ import annotations
 from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, fight, game_utils, handler_game, instance, merc, nanny, state_checks
+from rom24 import api, fight, game_utils, handler_game, instance, merc, nanny
 
 
 def _kbk() -> ModuleType:
@@ -213,6 +213,7 @@ def phylactery(vnum: int) -> Callable[[Invoke], Invoke]:
 
     def deco(power: Invoke) -> Invoke:
         def invoke(ctx: Ctx) -> None:
+            state = api.pack_module("kbk/lib/state.py")
             ch, obj = _who(ctx)
             if ch.race.name != "lich":
                 ch.send(ESCAPES)
@@ -228,7 +229,7 @@ def phylactery(vnum: int) -> Callable[[Invoke], Invoke]:
                 obj.extract()
             else:
                 obj.condition -= 1
-            state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
+            state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
 
         invoke.__name__ = getattr(power, "__name__", "invoke")
         api.on_invoke(vnum)(invoke)
@@ -325,6 +326,7 @@ def invoke_prog_soapstone(ch: Living, obj: Items, argument: str) -> bool | None:
 @phylactery(2973)
 def invoke_prog_bloodstone(ch: Living, obj: Items, argument: str) -> bool | None:
     """KBK iprog.c 2209-2252: one rots, and attacks the lich."""
+    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     if not argument:
         ch.send("Invoke it upon who?\n")
@@ -343,7 +345,7 @@ def invoke_prog_bloodstone(ch: Living, obj: Items, argument: str) -> bool | None
         ch.send("They are already rotting away.\n")
     _spend(ch, obj)
     fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
     return False
 
 

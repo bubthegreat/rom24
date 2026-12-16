@@ -434,10 +434,11 @@ def tell_reconnect(ch: Pc, d: TelnetClient) -> bool:
     """KBK comm.c check_reconnect 2779-2786: the log, the immortals of its
     trust, and four rounds of wait. (KBK then frees its static log_buf,
     which C may not do: left out.)"""
+    state = api.pack_module("kbk/lib/state.py")
     tables = _tables()
     logger.info("(%s) %s@%s reconnected.", tables.timestamp(), ch.name, d.host)
     handler_game.wiznet("(%s) $N recovers from link death." % tables.timestamp(), ch, None, api.WizFlag.LINKS, 0, ch.trust)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
     ch.comm |= api.CommFlag.TELNET_GA  # 2788-2789
     return True
 

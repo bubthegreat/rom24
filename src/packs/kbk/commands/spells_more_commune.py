@@ -213,7 +213,7 @@ def do_commune(ctx: api.CommandCtx) -> None:
     if not ch.is_npc() and ch.mana < mana:
         ch.send("You don't have enough mana.\n")
         return
-    state_checks.WAIT_STATE(ch, sn.beats)
+    state.wait_state(ch, sn.beats)
     if not ch.is_npc() and game_utils.number_percent() > ch.get_skill(sn.name):
         ch.send("You lost your concentration.\n")
         state.improve(ch, sn.name, False, 1)

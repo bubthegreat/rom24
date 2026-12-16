@@ -335,7 +335,7 @@ def do_delete(ctx: api.CommandCtx) -> None:
     if hours >= NAME_IS_KEPT:
         ch.send("ALERT: Deletion will render this name unusable.\n")
     handler_game.wiznet("$N is contemplating deletion.", ch, None, 0, 0, ch.trust)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
 
 
 @api.hook(api.hooks.name_denied)

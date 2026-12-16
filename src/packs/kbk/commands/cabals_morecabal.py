@@ -70,11 +70,6 @@ def _helpers() -> types.ModuleType:
     return api.pack_module("kbk/lib/skills_fight_helpers.py")
 
 
-def _wait(ch: Living, pulses: int) -> None:
-    """KBK WAIT_STATE (tracerah.c 618)."""
-    _helpers().wait_state(ch, pulses)
-
-
 def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: one who types a command is somewhere
 
@@ -211,15 +206,15 @@ def do_hacksaw(ctx: api.CommandCtx) -> None:
         handler_game.act("$n releases $N's legs by sawing off the shackles.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n releases your legs by sawing off the shackles.", ch, None, victim, merc.TO_VICT)
         victim.affect_strip("shackles")
-        _wait(ch, PULSE * 2)
-        _wait(victim, PULSE)
+        state.wait_state(ch, PULSE * 2)
+        state.wait_state(victim, PULSE)
         state.improve(ch, "hacksaw", True, 1)
         return
     handler_game.act("You attempt to saw off $N's shackles, and fail.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n attempts to saw off $N's shackles, and fails.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n attempts to saw off your shackles, and fails.", ch, None, victim, merc.TO_VICT)
-    _wait(ch, PULSE * 2)
-    _wait(victim, PULSE * 2)
+    state.wait_state(ch, PULSE * 2)
+    state.wait_state(victim, PULSE * 2)
     state.improve(ch, "hacksaw", False, 4)
 
 
@@ -273,7 +268,7 @@ def do_disperse(ctx: api.CommandCtx) -> None:
     ch.affect_add(
         handler.init_affect("disperse", ch.level, 15, aftype=_state().AFT_POWER, msg="prevents usage of disperse")
     )
-    _wait(ch, PULSE * 2)
+    state.wait_state(ch, PULSE * 2)
 
 
 # --- the Sylvan ------------------------------------------------------------------------
@@ -301,7 +296,7 @@ def do_chameleon(ctx: api.CommandCtx) -> None:
     ch.send("You change color to blend with your surroundings.\n")
     ch.affected_by |= AffectFlag(CAMOUFLAGE)
     state.improve(ch, "chameleon", True, 1)
-    _wait(ch, 12)
+    state.wait_state(ch, 12)
 
 
 @api.command("insectswarm", pos=merc.POS_STANDING, show=1)
@@ -341,7 +336,7 @@ def do_insectswarm(ctx: api.CommandCtx) -> None:
         return
     if game_utils.number_percent() < state.skill(ch, "insectswarm") - 15:
         _helpers().myell(victim, "Help! %s is calling down insects on me!" % state_checks.PERS(ch, victim))
-        _wait(ch, PULSE)
+        state.wait_state(ch, PULSE)
         ch.mana -= 50
         victim.affect_add(
             handler.init_affect(
@@ -353,7 +348,7 @@ def do_insectswarm(ctx: api.CommandCtx) -> None:
         handler_game.act("$n waves $s arms as a cloud of insects descends upon $m.", victim, None, None, merc.TO_ROOM)
         state.improve(ch, "insectswarm", True, 1)
         return
-    _wait(ch, PULSE)
+    state.wait_state(ch, PULSE)
     ch.mana -= 25
     ch.send("You fail to call down insects.\n")
     state.improve(ch, "insectswarm", False, 1)
@@ -461,7 +456,7 @@ def do_dragonarmor(ctx: api.CommandCtx) -> None:
         handler.init_affect("dragonarmor", 51, 40, aftype=_state().AFT_POWER, msg="prevents usage of dragonarmor")
     )
     state.improve(ch, "dragonarmor", True, 4)
-    _wait(ch, PULSE)
+    state.wait_state(ch, PULSE)
 
 
 @api.command("honorable", pos=merc.POS_STANDING)
@@ -504,7 +499,7 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
         handler_game.act("You failed to call $N away to honorable combat.\n", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n tries to call upon the Light to take you away to fight to the death, but fails!\n", ch, None, victim, merc.TO_VICT)
         ch.mana -= 200
-        _wait(ch, PULSE * 3)
+        state.wait_state(ch, PULSE * 3)
         _fight().multi_hit(victim, ch, merc.TYPE_UNDEFINED)
         return
     pronoun = "her" if ch.sex == merc.SEX_FEMALE else "him"
@@ -533,7 +528,7 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
     victim.do_look("auto")
     ch.do_look("auto")
     _fight().multi_hit(victim, ch, merc.TYPE_UNDEFINED)
-    _wait(ch, PULSE)
+    state.wait_state(ch, PULSE)
     ch.affect_add(
         handler.init_affect(
             "honorable combat", ch.level, 24, aftype=_state().AFT_POWER, msg="prevents usage of honorable combat",

@@ -697,7 +697,7 @@ def _intercepted(ch: Living, victim: Living, item: Items) -> bool:
             if one.get_skill(-1) < game_utils.number_percent():
                 _strip_sneak(ch)
                 # KBK's check_improve of sn -1 improves nothing.
-            state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+            state.wait_state(ch, merc.PULSE_VIOLENCE)
             return True
     return False
 
@@ -732,7 +732,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
         ch.send("You cannot steal from them.\n")
         return
     _check_eagle_eyes(ch, victim)
-    state_checks.WAIT_STATE(ch, const.skill_table["steal"].beats)
+    state.wait_state(ch, const.skill_table["steal"].beats)
     chance = ch.get_skill("steal")
     percent = game_utils.number_percent() + 25 + (victim.level - ch.level) * 2
     if state_checks.IS_AWAKE(victim):

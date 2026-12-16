@@ -126,19 +126,6 @@ def myell(ch: Living, text: str) -> None:
 # --- moves ------------------------------------------------------------------------------------
 
 
-def wait(ch: Living, beats: int) -> None:
-    """KBK tracerah.c WAIT_STATE 618-628: ``ch`` waits at least so many
-    beats; one of the highest trust never waits."""
-    if ch.trust == merc.MAX_LEVEL:
-        beats = 0
-    ch.wait = max(ch.wait, beats)
-
-
-def add_wait(ch: Living, beats: int) -> None:
-    """KBK tracerah.c ADD_WAIT_STATE 609-616: so many beats more."""
-    wait(ch, ch.wait + beats)
-
-
 def mob(ch: Living) -> Npc:
     """``ch`` as a mob, for a special procedure's own mob."""
     return cast("Npc", ch)

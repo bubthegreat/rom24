@@ -60,19 +60,6 @@ def trust(ch: Living) -> int:
     return ch.trust
 
 
-def wait_state(ch: Living, npulse: int) -> None:
-    """KBK tracerah.c WAIT_STATE 618-627: the highest immortal waits for
-    nothing."""
-    if trust(ch) == merc.MAX_LEVEL:
-        npulse = 0
-    ch.wait = max(ch.wait, int(npulse))
-
-
-def add_wait_state(ch: Living, npulse: int) -> None:
-    """KBK tracerah.c ADD_WAIT_STATE 609-616."""
-    wait_state(ch, ch.wait + npulse)
-
-
 def get_ac(ch: Living, kind: int) -> int:
     """KBK merc.h GET_AC: the armor and, awake, dexterity's part."""
     return state_checks.GET_AC(ch, kind)
@@ -171,12 +158,12 @@ def check_cheap_shot(ch: Living, victim: Living) -> None:
             handler_game.act("You grunt in pain as $n lands a particularly vicious kick!", ch, None, victim, merc.TO_VICT)
             handler_game.act("$N grunts in pain as $n lands a particularly vicious kick!", ch, None, victim, merc.TO_NOTVICT)
             dam = 125
-            add_wait_state(victim, merc.PULSE_VIOLENCE)
+            state.add_wait_state(victim, merc.PULSE_VIOLENCE)
         if spike_toed_boots(ch):
             dam = int(dam * 1.5)
         fight.damage(ch, victim, dam, "cheap shot", merc.DAM_PIERCE, True)
         state.improve(ch, "cheap shot", True, 1)
-        add_wait_state(victim, merc.PULSE_VIOLENCE)
+        state.add_wait_state(victim, merc.PULSE_VIOLENCE)
         return
     ch.send("You were unable to get a cheap shot in.\n")
     state.improve(ch, "cheap shot", False, 1)
@@ -203,7 +190,7 @@ def check_ground_control(ch: Living, victim: Living, chance: int, dam: int) -> N
     dam -= 10
     state.improve(ch, "ground control", True, 2)
     _fight().damage(ch, victim, dam, "ground control", merc.DAM_BASH, True)
-    wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
 
 
 def check_follow_through(ch: Living, victim: Living, dam: int) -> None:

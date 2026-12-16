@@ -224,7 +224,7 @@ def do_brandish(ctx: api.CommandCtx) -> None:
     if sn not in const.skill_table or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL:
         logger.error("BUG: Do_brandish: bad sn %s.", sn)
         return
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     if cast("int", staff.value[2]) > 0:  # a staff: value[2] is its charges
         handler_game.act("$n brandishes $p.", ch, staff, None, merc.TO_ROOM)
         handler_game.act("You brandish $p.", ch, staff, None, merc.TO_CHAR)
@@ -333,7 +333,8 @@ def _brandish_horn_valere(ch: Living, horn: Items) -> None:
 
 def _brandish_phylactery(ch: Living, staff: Items) -> None:
     """KBK act_obj.c obj_brandish_phylactery 4194-4201."""
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state = api.pack_module("kbk/lib/state.py")
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     handler_game.act("$n invokes $p.", ch, staff, None, merc.TO_ROOM)
     handler_game.act("You invoke $p.", ch, staff, None, merc.TO_CHAR)
     handler_magic.obj_cast_spell(_spell(staff.value[3]), cast("int", staff.value[0]), ch, None, None)
@@ -399,7 +400,7 @@ def do_zap(ctx: api.CommandCtx) -> None:
         if victim is None and obj is None:
             ch.send("You can't find it.\n")
             return
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     if cast("int", wand.value[2]) > 0:  # a wand: value[2] is its charges
         if victim is not None:
             handler_game.act("$n zaps $N with $p.", ch, wand, victim, merc.TO_NOTVICT)
@@ -447,7 +448,7 @@ def do_quaff(ctx: api.CommandCtx) -> None:
         return
     handler_game.act("$n quaffs $p.", ch, obj, None, merc.TO_ROOM)
     handler_game.act("You quaff $p.", ch, obj, None, merc.TO_CHAR)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     if obj.vnum in (OBJ_VNUM_CORRECT_LICH_ELIXIR, OBJ_VNUM_INCORRECT_LICH_ELIXIR):
         # The lich quest reads the level: 59 is the right elixir, 60 the wrong.
         level = 59 if obj.vnum == OBJ_VNUM_CORRECT_LICH_ELIXIR else 60
@@ -696,12 +697,12 @@ def do_envenom(ctx: api.CommandCtx) -> None:
             if not item.value[3]:
                 item.value[3] = 1
                 state.improve(ch, "envenom", True, 4)
-            state_checks.WAIT_STATE(ch, beats)
+            state.wait_state(ch, beats)
             return
         handler_game.act("You fail to poison $p.", ch, item, None, merc.TO_CHAR)
         if not item.value[3]:
             state.improve(ch, "envenom", False, 4)
-        state_checks.WAIT_STATE(ch, beats)
+        state.wait_state(ch, beats)
         return
     if item.item_type == merc.ITEM_WEAPON:
         kind = cast("int", item.value[3])  # a weapon: value[3] is its attack
@@ -730,7 +731,7 @@ def do_envenom(ctx: api.CommandCtx) -> None:
         else:
             handler_game.act("You fail to envenom $p.", ch, item, None, merc.TO_CHAR)
             state.improve(ch, "envenom", False, 3)
-        state_checks.WAIT_STATE(ch, beats)
+        state.wait_state(ch, beats)
         return
     handler_game.act("You can't poison $p.", ch, item, None, merc.TO_CHAR)
 

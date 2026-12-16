@@ -261,7 +261,7 @@ def spell_eyes_of_intrigue(ctx: api.SpellCtx) -> None:
         return
     if (victim.level > ch.level + 7 and handler_magic.saves_spell(level, victim, merc.DAM_NONE)) or api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(victim.in_room):
         ch.send("Your spy network cannot find that player.\n")
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 5)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 5)
         return
     if fight.is_safe(victim, ch):
         return
@@ -269,7 +269,7 @@ def spell_eyes_of_intrigue(ctx: api.SpellCtx) -> None:
         ch.do_look("")
         return
     _look_from(ch, cast("Room", victim.in_room))  # Room: get_char_world finds only those in a room
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
     if handler_magic.saves_spell(level - 10, victim, merc.DAM_NONE):
         victim.send("You feel somebody is watching you.\n")
     duration = game_utils.number_range(5, 10)
@@ -336,6 +336,7 @@ def spell_confuse(ctx: api.SpellCtx) -> None:
 )
 def spell_crushing_hand(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_crushing_hand 10279-10309."""
+    state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
@@ -354,7 +355,7 @@ def spell_crushing_hand(ctx: api.SpellCtx) -> None:
         handler_game.act("$N appears to be stunned by the blow.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("You feel stunned by the brutal blow.", ch, None, victim, merc.TO_VICT)
         handler_game.act("$N appears to be stunned by the blow.", ch, None, victim, merc.TO_CHAR)
-        state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(victim, merc.PULSE_VIOLENCE * 2)
     kbk_fight.damage_new(
         ch, victim, dam, ctx.sn, merc.DAM_BASH, True, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD,
         kbk_fight.HIT_NOMULT, "crushing hand",
@@ -416,6 +417,7 @@ def spell_deafen(ctx: api.SpellCtx) -> None:
 def spell_scrying(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_scrying 9960-9999: Arcana's Orb of Magic shows where
     someone is."""
+    state = api.pack_module("kbk/lib/state.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     if cabals.cabal_down(ch, "arcana", True):
@@ -431,7 +433,7 @@ def spell_scrying(ctx: api.SpellCtx) -> None:
         victim.in_room
     ):
         ch.send("You peer intently into the Orb of Magic, but cannot see who you search for.\n")
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
         return
     if ch is victim:
         ch.send("The mists inside the Orb of Magic swirl about, slowly revealing what you seek.\n")
@@ -439,7 +441,7 @@ def spell_scrying(ctx: api.SpellCtx) -> None:
         return
     victim.send("You feel somebody is watching you.\n")
     _look_from(ch, cast("Room", victim.in_room))  # Room: get_char_world finds only those in a room
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 5)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 5)
 
 
 @api.spell(
@@ -458,6 +460,7 @@ def spell_scrying(ctx: api.SpellCtx) -> None:
 def spell_nova(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_nova 10000-10049: heat sears all in the room but
     one's group, the safe and one's cabal."""
+    state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
@@ -488,7 +491,7 @@ def spell_nova(ctx: api.SpellCtx) -> None:
         handler_game.act("You are seared by the blistering heat of $n's spell.", ch, None, vch, merc.TO_VICT)
         handler_game.act("$N is seared by the blistering heat of your spell.", ch, None, vch, merc.TO_CHAR)
         kbk_fight.damage(ch, vch, dam, ctx.sn, merc.DAM_FIRE, True)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
 
 
 @api.spell(
@@ -582,7 +585,7 @@ def spell_incinerate(ctx: api.SpellCtx) -> None:
     if not killed or (victim.instance_id in instance.characters and victim.in_room is ch.in_room):
         kbk_fight.damage(ch, victim, dam, "incinerate", merc.DAM_FIRE, True)
     ch.mana -= 50
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
 
 
 @api.spell(
@@ -686,7 +689,7 @@ def spell_ward_diminution(ctx: api.SpellCtx) -> None:
     )
     handler_game.act("A shield of pure mana forms around you.", ch, None, None, merc.TO_CHAR)
     handler_game.act("A shield of pure mana forms around $n.", ch, None, None, merc.TO_ROOM)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
 
 
 @api.spell(
@@ -756,7 +759,7 @@ def spell_hand_of_vengeance(ctx: api.SpellCtx) -> None:
         handler_game.act("The blow hammers $n to the ground with savage force!", victim, None, None, merc.TO_ROOM)
         victim.send("The blow hammers you to the ground with savage force!\n")
         dam += game_utils.dice(level, 4)
-        state_checks.WAIT_STATE(victim, 24)
+        state.wait_state(victim, 24)
     kbk_fight.damage(ch, victim, dam, ctx.sn, merc.DAM_BASH, True)
 
 

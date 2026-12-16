@@ -407,7 +407,7 @@ def spell_preserve(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_preserve 777-813: a body part rots more slowly. As
     KBK, the chance is the skill times 90, so it fails only at 0."""
     state = api.pack_module("kbk/lib/state.py")
-    wait_state = api.pack_module("kbk/lib/skills_fight_helpers.py").wait_state
+    wait_state = state.wait_state
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     obj = cast("Items", ctx.target)  # TAR_OBJ_INV: an object
     if obj.vnum not in _helpers().BODY_PARTS:
