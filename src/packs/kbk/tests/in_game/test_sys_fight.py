@@ -155,6 +155,19 @@ def test_whom_one_fought(two, mobs, monkeypatch):
     guard.fighting = a.fighting = None
 
 
+def test_two_players_remember_their_fight(two, mobs, monkeypatch):
+    """KBK extra.c update_pc_last_fight 602-614: only two different players."""
+    a, b = two
+    guard = mobs()
+    monkeypatch.setattr(merc, "current_time", 1000)
+    for one, other in ((a, guard), (guard, a), (a, a)):
+        lib().update_pc_last_fight(one, other)
+    assert (kbk(a).last_fight_name, kbk(a).last_fight_time) == ("", 0)
+    lib().update_pc_last_fight(a, b)
+    assert (kbk(a).last_fight_name, kbk(b).last_fight_name) == ("Sysb", "Sysa")
+    assert kbk(a).last_fight_time == kbk(b).last_fight_time == 1000
+
+
 # --- what a kill gives ---------------------------------------------------------------------------
 
 

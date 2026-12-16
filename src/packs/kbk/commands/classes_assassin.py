@@ -263,18 +263,6 @@ api.register("scissorkick", do_scissor_kick, pos=merc.POS_FIGHTING, show=1)
 # --- tigerclaw ------------------------------------------------------------------------------
 
 
-def _update_pc_last_fight(ch: Living, other: Living) -> None:
-    """KBK extra.c update_pc_last_fight 602-614: two players remember their
-    fight."""
-    state = api.pack_module("kbk/lib/state.py")
-    if ch.is_npc() or other.is_npc() or ch is other:
-        return
-    state.char(ch).last_fight_time = int(merc.current_time)
-    state.char(ch).last_fight_name = other.name
-    state.char(other).last_fight_time = int(merc.current_time)
-    state.char(other).last_fight_name = ch.name
-
-
 def do_tigerclaw(ctx: api.CommandCtx) -> None:
     """KBK assassin.c do_tigerclaw 362-461: a knuckle to the throat, which
     closes it for a few hours (myell and spells check the affect).
@@ -305,7 +293,7 @@ def do_tigerclaw(ctx: api.CommandCtx) -> None:
         return
     if helpers.check_chargeset(ch, victim):
         return
-    _update_pc_last_fight(ch, victim)
+    api.pack_module("kbk/lib/sys_fight.py").update_pc_last_fight(ch, victim)
     if _absorbed(ch):
         chance = game_utils.c_div(chance, 5)
     chance -= victim.stat(merc.STAT_DEX) - ch.stat(merc.STAT_DEX)

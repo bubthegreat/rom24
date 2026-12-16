@@ -382,10 +382,20 @@ def set_fighting(ch: Living, victim: Living) -> None:
             call("empire Help! %s is attacking me at %s!" % (state_checks.PERS(ch, victim), room))
 
 
+def update_pc_last_fight(ch: Living, other: Living) -> None:
+    """KBK extra.c update_pc_last_fight 602-614: two players remember their
+    fight (the time and the other's name)."""
+    if ch.is_npc() or other.is_npc() or ch is other:
+        return
+    for one, foe in ((ch, other), (other, ch)):
+        _held(one).last_fight_time = merc.current_time
+        _held(one).last_fight_name = foe.name
+
+
 def last_fought(ch: Living) -> None:
     """KBK fight.c violence_update 243-249: a mob remembers the player it
-    fights (it hunts it later); two players remember each other's name and
-    the time (extra.c update_pc_last_fight 602-614)."""
+    fights (it hunts it later); two players remember each other
+    (update_pc_last_fight)."""
     victim = ch.fighting
     if victim is None or ch.in_room is None:
         return
@@ -396,10 +406,7 @@ def last_fought(ch: Living) -> None:
         and not _charmed(ch)
     ):
         _held(ch).last_fought = victim.instance_id
-    if ch.is_pc and victim.is_pc and ch is not victim:
-        for one, other in ((ch, victim), (victim, ch)):
-            _held(one).last_fight_time = int(merc.current_time)
-            _held(one).last_fight_name = other.name
+    update_pc_last_fight(ch, victim)
 
 
 # --- what a kill gives ---------------------------------------------------------------------------

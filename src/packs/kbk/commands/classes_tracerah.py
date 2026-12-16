@@ -99,18 +99,6 @@ def _affect_to_char(ch: Living, af: handler_game.AFFECT_DATA) -> None:
     ch.affect_add(af)
 
 
-def _last_fight(ch: Living, other: Living) -> None:
-    """KBK extra.c update_pc_last_fight 602-614: two players remember their
-    fight (the time and the other's name)."""
-    if ch.is_npc() or other.is_npc() or ch is other:
-        return
-    state = api.pack_module("kbk/lib/state.py")
-    state.char(ch).last_fight_time = merc.current_time
-    state.char(ch).last_fight_name = other.name
-    state.char(other).last_fight_time = merc.current_time
-    state.char(other).last_fight_name = ch.name
-
-
 def _here(ch: Living) -> list[Living]:
     """Who is in ``ch``'s room now."""
     room = ch.in_room
@@ -177,7 +165,7 @@ def do_cranial(ctx: api.CommandCtx) -> None:
     if ch.is_pc and ch.trust == merc.MAX_LEVEL:
         chance = 101
     if game_utils.number_percent() < chance:
-        _last_fight(ch, victim)
+        api.pack_module("kbk/lib/sys_fight.py").update_pc_last_fight(ch, victim)
         handler_game.act("You strike $N over the head with $p.", ch, mace, victim, merc.TO_CHAR)
         handler_game.act("$n strikes $N over the head with $p.", ch, mace, victim, merc.TO_NOTVICT)
         victim.send("You feel a crack in the back of your head, followed by a thud as you hit the ground.\n")
@@ -1246,7 +1234,7 @@ def do_blackjack(ctx: api.CommandCtx) -> None:
     if helpers.check_chargeset(ch, victim):
         return
     if ch.is_pc:
-        _last_fight(ch, victim)
+        api.pack_module("kbk/lib/sys_fight.py").update_pc_last_fight(ch, victim)
     size = victim.size - ch.size
     if size > 2:
         ch.send("%s is too large for you to blackjack.\n" % victim.name)
@@ -1348,7 +1336,7 @@ def do_garrotte(ctx: api.CommandCtx) -> None:
         return
     if helpers.check_chargeset(ch, victim):
         return
-    _last_fight(ch, victim)
+    api.pack_module("kbk/lib/sys_fight.py").update_pc_last_fight(ch, victim)
     if victim.is_affected("preparation"):  # KBK's gsn_asscounter
         handler_game.act("Seeing $N's attack coming, you grab $S arm and throw $M to the ground.", victim, None, ch, merc.TO_CHAR)
         handler_game.act("$n senses your attack and grabs your arm, throwing you to the ground.", victim, None, ch, merc.TO_VICT)

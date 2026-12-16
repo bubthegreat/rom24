@@ -8,6 +8,8 @@
 
 **Spec:** docs/superpowers/specs/2026-12-12-kbk-ghosts-design.md
 
+> **Changed since (2026-12-13):** this plan is a record of the first build. The deeds "attack" and "wear" are no longer part of `refusal`. Whether one may attack is now the decisions `is_safe` and `is_safe_spell`; whether one may wear a thing is `may_wear`. `src/rom24/hooks.py` is the source of truth.
+
 ## Global Constraints
 
 - With only `core` on: stock's output, and the same random draws. All 61 sweeps pass.
