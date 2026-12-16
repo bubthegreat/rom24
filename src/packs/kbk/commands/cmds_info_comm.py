@@ -650,8 +650,7 @@ def do_cb(ctx: api.CommandCtx) -> None:
     if not cabal or cabals.row(cabal).independent:
         ch.send("You aren't in a cabal.\n")
         return
-    if cabals.is_ghost(ch):
-        ch.send(cabals.GHOST_REFUSAL + "\n")
+    if cabals.ghost_refused(ch):
         return
     nocabal = state.flag(CommFlag, "nocabal")
     if not argument:

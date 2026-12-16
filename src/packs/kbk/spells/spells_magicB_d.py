@@ -443,10 +443,10 @@ def spell_slow(ctx: api.SpellCtx) -> None:
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
-    if not helpers.trusts(ch, victim) and api.pack_module("kbk/lib/spells_magicB_helpers.py").is_ghost(ch):
+    if not helpers.trusts(ch, victim) and state.is_ghost(ch):
         ch.send("You cannot cast that aggressively as a ghost!")
         return
-    if not helpers.trusts(ch, victim) and api.pack_module("kbk/lib/spells_magicB_helpers.py").is_ghost(victim):
+    if not helpers.trusts(ch, victim) and state.is_ghost(victim):
         ch.send("You cannot cast that aggressively at a ghost!")
         return
     if ch.fighting is not None:
@@ -535,7 +535,7 @@ def spell_weaken(ctx: api.SpellCtx) -> None:
 )
 def spell_summon(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_summon 5095-5112."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     here = cast("Room", ch.in_room)  # Room: a caster stands somewhere
@@ -561,7 +561,7 @@ def spell_summon(ctx: api.SpellCtx) -> None:
         or (victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON)
         or (victim.is_npc() and cast("Npc", victim).pShop is not None)  # Npc: is_npc() on the line
         or (victim.is_npc() and cast("Npc", victim).spec_fun is not None)  # Npc: as above
-        or (not victim.is_npc() and not helpers.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON)
+        or (not victim.is_npc() and not handler.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON)
         or handler_magic.saves_spell(level, victim, merc.DAM_OTHER)
     ):
         ch.send("You failed.\n")

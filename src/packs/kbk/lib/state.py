@@ -138,6 +138,40 @@ def skill(ch: Living, name: str) -> int:
     return ch.get_skill(name) if name in const.skill_table else 0
 
 
+def learned(ch: Living, name: str) -> int:
+    """KBK ch->pcdata->learned[sn]: what a player has learned, its level
+    aside. A mob has no pcdata (KBK's C would read NULL): it gets its skill."""
+    return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else skill(ch, name)
+
+
+def _guild(ch: Living) -> const.Guild:
+    """KBK class_table[ch->class]: a mob's class is 0, the first (the
+    warrior), and so is a player's before it chose one."""
+    return ch.guild if ch.is_pc and ch.guild is not None else const.first_guild()
+
+
+def class_name(ch: Living) -> str:
+    """KBK class_table[ch->class].name."""
+    return _guild(ch).name
+
+
+def class_kind(ch: Living) -> str:
+    """KBK class_table[ch->class].ctype: "caster", "communer", "sing" or
+    "fighter"."""
+    return cast("str", getattr(_guild(ch), "ctype", "fighter"))
+
+
+def skill_level(ch: Living, name: str) -> int:
+    """KBK skill_table[sn].skill_level[ch->class]."""
+    return _guild(ch).level_of(const.skill_table[name])
+
+
+def spell_aftype(ch: Living) -> int:
+    """KBK extra.c get_spell_aftype 1240-1251: a communer's affect is a
+    supplication's (AFT_COMMUNE), anyone else's a spell's."""
+    return AFT_COMMUNE if class_kind(ch) == "communer" else AFT_SPELL
+
+
 def improve(ch: Living, name: str, success: bool, multiplier: int) -> None:
     """KBK check_improve: a player may learn from it; a mob never does."""
     if ch.is_pc and name in const.skill_table:
@@ -200,6 +234,32 @@ def is_good(ch: Living) -> bool:
 def is_evil(ch: Living) -> bool:
     """KBK merc.h IS_EVIL: any alignment below 0 (stock: -350 and down)."""
     return ch.alignment <= -1
+
+
+def is_neutral(ch: Living) -> bool:
+    """KBK merc.h IS_NEUTRAL: neither good nor evil (alignment 0)."""
+    return not is_good(ch) and not is_evil(ch)
+
+
+def is_newbie(ch: Living) -> bool:
+    """KBK act_info.c isNewbie 4442-4451."""
+    return ch.is_pc and bool(char(ch).newbie)
+
+
+def ghost_timer(ch: Living) -> int:
+    """KBK ch->ghost: the ticks left as a short ghost after a death
+    (Player.ghost_timer); a mob has none."""
+    return cast("int", char(ch).ghost_timer) if ch.is_pc else 0
+
+
+def is_permanent_ghost(ch: Living) -> bool:
+    """This pack's permanent ghost (hooks/ghosts.py, Player.ghost)."""
+    return ch.is_pc and bool(char(ch).ghost)
+
+
+def is_ghost(ch: Living) -> bool:
+    """KBK ch->ghost > 0, where the pack's permanent ghost counts too."""
+    return is_permanent_ghost(ch) or ghost_timer(ch) > 0
 
 
 def mob_vnum(ch: Living) -> int:

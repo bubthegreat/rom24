@@ -92,7 +92,7 @@ def attack_prog_outer_guardian(ctx: Ctx) -> None:
     if attacker.is_npc():
         return
     buf = "Intruder! Intruder! %s is raiding the cabal!" % _state().original_name(attacker)
-    if _kbk().is_ghost(attacker):
+    if _state().is_ghost(attacker):
         _kbk().command(mob, "say", "Ghosts aren't allowed in here!")
         attacker.hit = int(attacker.max_hit * 0.75)
         _state().char(attacker).ghost_timer = 0

@@ -690,7 +690,6 @@ def do_assassinate(ctx: api.CommandCtx) -> None:
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
-    magic_b = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     if ch.is_npc():
@@ -782,7 +781,7 @@ def do_assassinate(ctx: api.CommandCtx) -> None:
         victim.affect_add(_set(af, affect_list_msg="bleeding profusely"))
     fight.damage(ch, victim, dam, "assassinate", merc.DAM_ENERGY, True)
     state.improve(ch, "assassinate", False, 1)
-    if not victim.is_npc() and not ch.is_npc() and not magic_b.is_ghost(victim):
+    if not victim.is_npc() and not ch.is_npc() and not state.is_ghost(victim):
         helpers.myell(victim, "Help! %s just tried to assassinate me!" % state_checks.PERS(ch, victim))
     fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 

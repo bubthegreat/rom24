@@ -1,8 +1,5 @@
 """KBK's update.c: what happens at each tick, pulse and level, where it is
-not stock's. hooks/sys_update.py answers the engine's decisions with these.
-
-KBK's short ghost (char_data ghost, the hours after a death) is
-Player.ghost_timer (lib/sys_fight.py ghost_timer); ``_ghost`` reads it."""
+not stock's. hooks/sys_update.py answers the engine's decisions with these."""
 
 from __future__ import annotations
 
@@ -88,7 +85,7 @@ def _fight() -> types.ModuleType:
 
 def _ghost(ch: Living) -> bool:
     """KBK ch->ghost > 0: a short ghost, the hours after a death (a mob is none)."""
-    return cast("int", api.pack_module("kbk/lib/sys_fight.py").ghost_timer(ch)) > 0
+    return cast("int", _state().ghost_timer(ch)) > 0
 
 
 def gone(ch: Living) -> bool:

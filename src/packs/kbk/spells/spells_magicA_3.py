@@ -537,7 +537,7 @@ def _may_venue(ch: Living, victim: Living | None, level: int) -> bool:
         return False
     if victim.is_npc() or not victim.act & PlrFlag.NOSUMMON:
         return True
-    return cast("bool", api.pack_module("kbk/lib/spells_magicB_helpers.py").can_pk(ch, victim))
+    return cast("bool", api.pack_module("kbk/lib/sys_handler.py").can_pk(ch, victim))
 
 
 @api.spell(

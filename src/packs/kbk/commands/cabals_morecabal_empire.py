@@ -64,14 +64,6 @@ def _helpers() -> types.ModuleType:
     return api.pack_module("kbk/lib/skills_fight_helpers.py")
 
 
-def ghost_refused(ch: Living) -> bool:
-    """A permanent ghost has no part in cabals: it is told so."""
-    if _cabals().is_ghost(ch):
-        ch.send(_cabals().GHOST_REFUSAL + "\n")
-        return True
-    return False
-
-
 def empire_of(ch: Living) -> int:
     """KBK ch->pcdata->empire; a mob has none (KBK's C would read no pcdata)."""
     return 0 if ch.is_npc() else cast("int", _state().char(ch).empire)
@@ -160,7 +152,7 @@ def do_empire(ctx: api.CommandCtx) -> None:
     if ch.level < 56 and mine not in (EMPIRE_SLEADER, EMPIRE_EMPEROR):
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if not arg1 or not arg2:
         ch.send("Syntax: empire <char> <state>\n")
@@ -203,7 +195,7 @@ def do_empire(ctx: api.CommandCtx) -> None:
     if empire == EMPIRE_NONE and not ch.is_immortal():
         ch.send("Anathema them!\n")
         return
-    if _cabals().is_ghost(victim):
+    if _state().is_permanent_ghost(victim):
         ch.send(_cabals().GHOST_REFUSAL + "\n")
         return
     held = _state().char(victim)
@@ -271,7 +263,7 @@ def do_nightfist(ctx: api.CommandCtx) -> None:
     if chance == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ch.is_affected("nightfist"):
         ch.send("You are already filled with unholy might.\n")
@@ -360,7 +352,7 @@ def do_centurion_call(ctx: api.CommandCtx) -> None:
     if chance == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ctx.arg.lower() == "release":
         found = False
@@ -433,7 +425,7 @@ def do_devour(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "devour") == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if state.cabal_down(ch, "empire", True):
         return
@@ -492,7 +484,7 @@ def do_shove(ctx: api.CommandCtx) -> None:
         else:
             ch.send("Huh?\n")
             return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if state.cabal_down(ch, "empire", True):
         return
@@ -555,7 +547,7 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "imperial training") == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if state.cabal_down(ch, "empire", True):
         return

@@ -423,22 +423,20 @@ def test_the_ghost_command(players, said):
 
 def test_a_short_ghost_counts_as_kbks_ghost(players, said):
     """KBK reads ch->ghost > 0 in can_pk (handler.c 1094), in its progs and
-    spells (progs_helpers and spells_magicB_helpers is_ghost) and shows
+    spells (state.is_ghost) and shows
     "(Ghost)" (act_info.c 362). The pack's permanent ghost counts too."""
     from rom24 import api
 
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch, other = players("Shortone"), players("Shorttwo")
     for one in (ch, other):
         kbk(one).newbie = False
-    look = api.pack_module("kbk/commands/cmds_info_look.py")
-    who = api.pack_module("kbk/commands/cmds_info_who.py")
-    magic_b = api.pack_module("kbk/lib/spells_magicB_helpers.py")
-    progs = api.pack_module("kbk/lib/progs_helpers.py")
-    assert look.can_pk(ch, other) and who.can_pk(ch, other) and magic_b.can_pk(ch, other)
+    assert handler.can_pk(ch, other) and handler.can_pk(other, ch)
     kbk(other).ghost_timer = 5
-    assert not look.can_pk(ch, other) and not who.can_pk(ch, other) and not magic_b.can_pk(ch, other)
-    assert not api.pack_module("kbk/commands/cmds_world_move2.py").can_pk(ch, other)
-    assert progs.is_ghost(other) and magic_b.is_ghost(other) and not progs.is_ghost(ch)
+    assert not handler.can_pk(ch, other) and not handler.can_pk(other, ch)
+    assert handler.can_pk(other, other) and not handler.can_pk(ch, None)
+    assert state.is_ghost(other) and not state.is_permanent_ghost(other) and not state.is_ghost(ch)
     assert "(Ghost) " in hooks.marks(other)
     said(ch)
     ch.do_look("auto")

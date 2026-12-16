@@ -12,7 +12,6 @@ from rom24 import api, const, fight, game_utils, handler_game, hooks, instance, 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
     from rom24.handler_item import Items
-    from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
 
@@ -64,15 +63,6 @@ def people(where: Room) -> list[Living]:
 def master(ch: Living) -> Living | None:
     """KBK ch->master."""
     return instance.characters.get(ch.master) if ch.master is not None else None
-
-
-def is_ghost(ch: Living) -> bool:
-    """KBK ch->ghost > 0: the short ghost after a death (Player.ghost_timer),
-    or this pack's permanent ghost (hooks/ghosts.py)."""
-    if ch.is_npc():
-        return False
-    held = cast("Pc", ch).packs["kbk"]
-    return bool(held.ghost) or cast("int", held.ghost_timer) > 0
 
 
 def affect(

@@ -394,6 +394,7 @@ def spell_group_recall(ctx: api.SpellCtx) -> None:
 def _gate_fails(ch: Living, victim: Living | None, level: int) -> bool:
     """KBK moremagic.c spell_group_gate 2441: where a group gate cannot go,
     in KBK's order (the save draws only when all before it pass)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
     here = _room(ch)
@@ -414,7 +415,7 @@ def _gate_fails(ch: Living, victim: Living | None, level: int) -> bool:
         or there.room_flags & RoomFlag.NO_RECALL
         or victim.level >= level + 9
         or handler_magic.saves_spell(level, victim, merc.DAM_OTHER)
-        or (not victim.is_npc() and not helpers.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON)
+        or (not victim.is_npc() and not handler.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON)
     )
 
 

@@ -62,7 +62,7 @@ def do_induct(ctx: api.CommandCtx) -> None:
     if not cabals.row(cabal).induct and ch.trust < 60:
         ch.send("That cabal is CLOSED.\n")
         return
-    if cabals.is_ghost(victim):
+    if state.is_permanent_ghost(victim):
         ch.send(cabals.GHOST_REFUSAL + "\n")
         return
     restriction = cabals.RESTRICTIONS[cabals.number(cabal)]

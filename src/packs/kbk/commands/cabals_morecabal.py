@@ -70,14 +70,6 @@ def _helpers() -> types.ModuleType:
     return api.pack_module("kbk/lib/skills_fight_helpers.py")
 
 
-def ghost_refused(ch: Living) -> bool:
-    """A permanent ghost has no part in cabals: it is told so."""
-    if _cabals().is_ghost(ch):
-        ch.send(_cabals().GHOST_REFUSAL + "\n")
-        return True
-    return False
-
-
 def _wait(ch: Living, pulses: int) -> None:
     """KBK WAIT_STATE (tracerah.c 618)."""
     _helpers().wait_state(ch, pulses)
@@ -135,7 +127,7 @@ def do_wanted(ctx: api.CommandCtx) -> None:
     if _cabals().of(ch) != "enforcer" and not ch.is_immortal():
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if status == "yes":
         wanted = True
@@ -179,7 +171,7 @@ def do_shackles(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "shackles") == 0 and not (ch.is_npc() and state.mob_vnum(ch) == MOB_VNUM_STALKER):
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if state.cabal_down(ch, "enforcer", True):
         return
@@ -191,7 +183,7 @@ def do_shackles(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("They aren't here.\n")
         return
-    if _cabals().is_ghost(victim):
+    if state.is_permanent_ghost(victim):
         ch.send("But they're a ghost!\n")
         return
     if victim.is_affected("bloody shackles"):
@@ -271,7 +263,7 @@ def do_disperse(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "disperse") == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if state.cabal_down(ch, "outlaw", True):
         return
@@ -320,7 +312,7 @@ def do_chameleon(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "chameleon") == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ch.is_affected("faerie fog") or ch.is_affected("faerie fire"):
         ch.send("You stand out too much to blend with your surroundings.\n")
@@ -348,7 +340,7 @@ def do_insectswarm(ctx: api.CommandCtx) -> None:
     if chance == 0 or (not ch.is_npc() and ch.level < _helpers().skill_level(ch, "insectswarm")):
         ch.send("You don't know how to do that.\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if not arg:
         ch.send("Call insects on who?\n")
@@ -400,7 +392,7 @@ def do_dragonsword(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "dragonsword") == 0:
         ch.send("You don't know how to forge golden weapons.\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ch.is_affected("dragonsword"):
         ch.send("You're not up to forging another dragonsword yet.\n")
@@ -422,7 +414,7 @@ def do_dragonplate(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "dragonplate") == 0:
         ch.send("You don't know how to forge a dragonplate.\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ch.is_affected("dragonplate"):
         ch.send("You're not up to forging another dragonplate yet.\n")
@@ -445,7 +437,7 @@ def do_dragonarmor(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "dragonarmor") == 0:
         ch.send("You don't know how to forge dragonarmor.\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ch.is_affected("dragonarmor"):
         ch.send("You're not up to forging more dragonarmor yet.\n")
@@ -494,7 +486,7 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "honorable combat") == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if state.cabal_down(ch, "knight", True):
         return

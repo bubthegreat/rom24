@@ -120,7 +120,7 @@ def entered_room(ch: Living, room: Room) -> None:
     raffects, state = _raffects(), _state()
     if not raffects.is_affected_room(room, "tripwire") or ch.is_immortal():
         return
-    if api.pack_module("kbk/lib/progs_helpers.py").is_ghost(ch):
+    if state.is_ghost(ch):
         return
     for raf in room.affected[:]:
         owner = raffects.owner(raf)
@@ -172,9 +172,7 @@ def item_expired(item: Items) -> None:
     carrier = cast("Living", where)  # Living: is_living above
     carrier.send("%s suddenly ignites and explodes into a million fragments!\n" % item.short_descr)
     handler_game.act("$n's $p suddenly ignites and explodes into a million fragments!", carrier, item, None, merc.TO_ROOM)
-    progs = api.pack_module("kbk/lib/progs_helpers.py")
-    look = api.pack_module("kbk/commands/cmds_info_look.py")
-    if look.is_newbie(carrier) or progs.is_ghost(carrier):
+    if _state().is_newbie(carrier) or _state().is_ghost(carrier):
         carrier.send("The gods protect you from harm.\n")
         return
     if game_utils.number_percent() <= 20:

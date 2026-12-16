@@ -47,12 +47,6 @@ def _kbk_field(ch: Living, name: str, default: int | str | bool) -> int | str | 
     return cast("int | str | bool", getattr(cast("Pc", ch).packs["kbk"], name, default))  # Pc: is_npc() above
 
 
-def _is_newbie(ch: Living) -> bool:
-    """KBK act_info.c isNewbie 4442. KBK sets the flag at creation (comm.c 2541)
-    and clears it later (extra.c 350)."""
-    return not ch.is_npc() and bool(_kbk_field(ch, "newbie", True))
-
-
 def _room_affected(room: Room | None, name: str) -> bool:
     """KBK's IS_ROOM_AFFECTED of the room's bit of ice slick or a wall of
     thorns (KBK merc.h 1224-1226, 3292)."""
@@ -775,11 +769,12 @@ def do_recall(ctx: api.CommandCtx) -> None:
     temple. A Rager past level 10 prays to its Immortal instead (2408-2453),
     once a day and never from a fight. Fleeing a fight this way costs no
     experience."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc() and not ch.act & ActFlag.PET:
         ch.send("Only players can recall.\n")
         return
-    if not _is_newbie(ch) and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) != "rager":
+    if not state.is_newbie(ch) and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) != "rager":
         ch.send("Those who are not a NEWBIE cannot recall.\n")
         return
     if ch.level > 10 and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "rager":

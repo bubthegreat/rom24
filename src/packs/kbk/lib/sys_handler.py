@@ -1,6 +1,7 @@
 """KBK's internal rules of handler.c, magic.c and skills.c that differ
 from stock's: saving throws and dispels, a skill's value and its learning,
-the weapon specializations, a joined affect's duration and who sleeps.
+the weapon specializations, who may kill whom (can_pk), a joined affect's
+duration and who sleeps.
 Shared code of the pack (README, "Shared code"): get it with
 ``api.pack_module("kbk/lib/sys_handler.py")`` inside the function that uses
 it. It registers nothing and keeps no state. hooks/sys_handler.py makes the
@@ -301,6 +302,26 @@ def check_improve(ch: Living, sn: str, success: bool, multiplier: int) -> None:
                 ch.send("You learn from your mistakes, and manage to perfect %s!\n" % skill.name)
             else:
                 ch.send("You learn from your mistakes, and your %s skill improves!\n" % skill.name)
+
+
+# --- who may kill whom (handler.c can_pk) ------------------------------------------------
+
+MIN_LEVEL_TO_PK = 10  # KBK merc.h 2015
+
+
+def can_pk(ch: Living, victim: Living | None) -> bool:
+    """KBK handler.c can_pk 1089-1108, where the pack's permanent ghost counts
+    as a ghost too. No one (KBK would read NULL) is no one to kill."""
+    if victim is None:
+        return False
+    if ch is victim:
+        return True
+    state = _state()
+    if ch.is_npc() or victim.is_npc() or state.is_ghost(ch) or state.is_ghost(victim):
+        return False
+    if ch.level < MIN_LEVEL_TO_PK or victim.level < MIN_LEVEL_TO_PK:
+        return False
+    return not state.is_newbie(victim) and not state.is_newbie(ch)
 
 
 # --- affects (handler.c affect_join, affect_to_char) ------------------------------------

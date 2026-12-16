@@ -43,10 +43,6 @@ def _held(thing: Items) -> Any:  # noqa: ANN401 KBK's section of an object (sect
     return thing.packs["kbk"]
 
 
-def _is_ghost(ch: Living) -> bool:
-    return not ch.is_npc() and bool(cast("Pc", ch).packs["kbk"].ghost)
-
-
 def _with_contents(thing: Items) -> Iterator[Items]:
     yield thing
     for number in thing.inventory:
@@ -72,7 +68,8 @@ def _now_of_the_living(thing: Items) -> None:
 
 @api.hook(api.hooks.carried)
 def carried(ch: Living, obj: Items) -> None:
-    if _is_ghost(ch):
+    state = api.pack_module("kbk/lib/state.py")
+    if state.is_permanent_ghost(ch):
         _make_ghostly(obj)
     elif not ch.is_npc():
         _now_of_the_living(obj)
@@ -100,10 +97,11 @@ def logged_in(ch: Pc) -> None:
 def brought(ch: Living, obj: Items) -> None:
     """A ghost's mushroom is for ghosts, and so is the sword that it struck from
     a mob's hand; the living's are theirs."""
+    state = api.pack_module("kbk/lib/state.py")
     one = handler_ch.answers_for(ch)
     if one.is_npc() or _held(obj).held:
         return
-    if _is_ghost(one):
+    if state.is_permanent_ghost(one):
         _make_ghostly(obj)
     else:
         _now_of_the_living(obj)
@@ -114,9 +112,10 @@ def a_mob_died(victim: Living, killer: Living) -> None:
     """What a ghost's kill leaves is the ghost's, but for what the living had.
     At any other's, ghostly things crumble. A poison kills in the mob's own
     name, so there the last fight tells (ghosts.py)."""
+    state = api.pack_module("kbk/lib/state.py")
     if not victim.is_npc():
         return
-    ghosts = victim.packs["kbk"].ghosts if killer is victim else _is_ghost(handler_ch.answers_for(killer))  # ty: ignore[missing-attribute] a mob has its sections
+    ghosts = victim.packs["kbk"].ghosts if killer is victim else state.is_permanent_ghost(handler_ch.answers_for(killer))  # ty: ignore[missing-attribute] a mob has its sections
     if ghosts:
         if victim.gold > 0:  # as the corpse would hold it (fight.make_corpse)
             victim.put(object_creator.create_money(victim.gold, victim.silver))
@@ -147,10 +146,11 @@ def wear_refusal(ch: Living, thing: Items) -> str | None:
 
 
 def _refused(ch: Living, deed: str, thing: Items) -> str | None:
+    state = api.pack_module("kbk/lib/state.py")
     one = handler_ch.answers_for(ch)
     if one.is_npc() or state_checks.IS_IMMORTAL(one):
         return None
-    ghost = _is_ghost(one)
+    ghost = state.is_permanent_ghost(one)
     ghostly = _held(thing).ghostly
     if deed in ("buy", "buy many"):
         if ghost or not _limit(thing.vnum) or not thing.extra_flags & api.ExtraFlag.INVENTORY:

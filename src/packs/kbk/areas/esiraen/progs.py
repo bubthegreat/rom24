@@ -29,7 +29,7 @@ def rprog_entry_esiraen_fall(ctx: Ctx) -> None:
     """KBK rprog.c 90-106: whoever comes under the falls has fallen to death,
     but a newbie, an immortal and a ghost."""
     ch = cast("Living", ctx.actor)
-    if is_newbie(ch) or ch.is_immortal() or _kbk().is_ghost(ch):
+    if is_newbie(ch) or ch.is_immortal() or api.pack_module("kbk/lib/state.py").is_ghost(ch):
         return
     ch.send("You scream in absolute terror as you realize that you've fallen from impossible heights.\n")
     ch.send("The last thing you hear is the sound of your body being slammed against the icy water.\n")

@@ -47,7 +47,6 @@ NOBASH = api.flag(api.ExitFlag, "nobash", 1 << 12)
 NONOBVIOUS = api.flag(api.ExitFlag, "nonobvious", 1 << 13)
 EVALUATION = api.flag(api.PlrFlag, "evaluation", 1 << 9)
 
-MIN_LEVEL_TO_PK = 10  # KBK merc.h 2015
 HIGHEST = 60  # KBK's MAX_LEVEL: `ch->level == 60`
 
 # KBK act_info.c 36-58 where_name, by the engine's places in KBK's order
@@ -111,25 +110,6 @@ def _to_room(exit_: Any) -> Room | None:  # noqa: ANN401 the engine's exit (worl
     if exit_ is None or exit_.is_broken or not exit_.to_room:
         return None
     return instance.rooms[exit_.to_room]
-
-
-def is_newbie(ch: Living) -> bool:
-    """KBK act_info.c 4442-4451 isNewbie."""
-    return not ch.is_npc() and bool(_kbk(ch).newbie)
-
-
-def can_pk(ch: Living, victim: Living) -> bool:
-    """KBK handler.c 1089-1108 can_pk. KBK's char_data ghost is the short
-    ghost (Player.ghost_timer), and this pack's permanent ghost counts too
-    (hooks/ghosts.py)."""
-    if ch is victim:
-        return True
-    ghost = api.pack_module("kbk/lib/progs_helpers.py").is_ghost
-    if ch.is_npc() or victim.is_npc() or ghost(ch) or ghost(victim):
-        return False
-    if ch.level < MIN_LEVEL_TO_PK or victim.level < MIN_LEVEL_TO_PK:
-        return False
-    return not (_kbk(victim).newbie or _kbk(ch).newbie)
 
 
 def true_name(ch: Living) -> str:
@@ -239,10 +219,11 @@ def show_char_0(victim: Living, ch: Living) -> None:
     this pack's ghosts (hooks/ghosts.py). KBK's "(GHOST)" for one who has
     just died (pc_data death_status) is not here: the pack has no such
     state."""
+    state = api.pack_module("kbk/lib/state.py")
     buf = ""
     if ch.is_immortal() and victim.is_npc():
         buf += "[[Mob: %d]] " % cast("Npc", victim).vnum
-    if is_newbie(victim):
+    if state.is_newbie(victim):
         buf += "(NEWBIE) "
     if victim.is_affected(AffectFlag.INVISIBLE):
         buf += "(Invis) "
@@ -858,7 +839,8 @@ def _shown_where(ch: Living, victim: Living) -> bool:
 
 
 def _where_line(ch: Living, victim: Living, name: str) -> str:
-    return "%s%s %s\n" % ("(PK) " if can_pk(ch, victim) else "", terminal.as_typed("%-28s" % name), cast("Room", victim.in_room).name)
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    return "%s%s %s\n" % ("(PK) " if handler.can_pk(ch, victim) else "", terminal.as_typed("%-28s" % name), cast("Room", victim.in_room).name)
 
 
 def _playing() -> list[Living]:
@@ -875,6 +857,7 @@ def do_where(ctx: api.CommandCtx) -> None:
     """KBK act_info.c 3380-3451 do_where. "(PK)" marks one who may be
     fought; `where pk` lists only those. A name finds one who does not
     sneak (a hidden one too)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word()
     if ch.is_affected(AffectFlag.BLIND):
@@ -892,7 +875,7 @@ def do_where(ctx: api.CommandCtx) -> None:
     elif "pk".startswith(arg):
         found = False
         for victim in _playing():
-            if not victim.is_npc() and _shown_where(ch, victim) and can_pk(ch, victim) and ch.can_see(victim):
+            if not victim.is_npc() and _shown_where(ch, victim) and handler.can_pk(ch, victim) and ch.can_see(victim):
                 found = True
                 ch.send(_where_line(ch, victim, victim.name))
         if not found:

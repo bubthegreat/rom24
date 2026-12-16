@@ -170,7 +170,7 @@ def pay_bounty(ch: Living, victim: Living) -> None:
     theirs = state.char(victim)
     if not theirs.bounty or cabals.of(ch) != "bounty":
         return
-    if cabals.is_ghost(ch) or cabals.is_ghost(victim):
+    if state.is_permanent_ghost(ch) or state.is_permanent_ghost(victim):
         return  # the dead have no part in cabals
     bounty = cast("int", theirs.bounty)
     ch.send("You claim the bounty on %s's life, receiving %d gold!\n" % (victim.name, bounty))

@@ -178,9 +178,12 @@ def is_heroimm(ch: Living) -> bool:
     return bool(ch.act & _state().flag(api.PlrFlag, "heroimm"))
 
 
-def is_ghost(ch: Living) -> bool:
-    """This pack's permanent ghost (hooks/ghosts.py): it has no part in cabals."""
-    return not ch.is_npc() and bool(_state().char(ch).ghost)
+def ghost_refused(ch: Living) -> bool:
+    """A permanent ghost has no part in cabals: it is told so."""
+    if not _state().is_permanent_ghost(ch):
+        return False
+    ch.send(GHOST_REFUSAL + "\n")
+    return True
 
 
 def is_cabal_item(obj: Items) -> bool:

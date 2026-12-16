@@ -37,15 +37,6 @@ OBJ_VNUM_ANCIENT_WHIP, OBJ_VNUM_ANCIENT_SWORD, OBJ_VNUM_ANCIENT_DAGGER = 3810, 3
 OBJ_VNUM_DRAGON_WEAPON, OBJ_VNUM_SHIELD_ORDER = 9, 4523  # KBK merc.h 1449, 1453
 
 
-def _ghost(ch: Living) -> bool:
-    """A ghost has no part in the cabals' powers: told so, it does nothing."""
-    helpers = api.pack_module("kbk/lib/cabals_helpers.py")
-    if helpers.is_ghost(ch):
-        ch.send(helpers.GHOST_REFUSAL + "\n")
-        return True
-    return False
-
-
 def _affect(
     sn: str,
     level: int,
@@ -107,9 +98,10 @@ def _people(room: Room | None) -> list[Living]:
 )
 def spell_bloodthirst(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_bloodthirst 72-154 (rager's)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     chance = state.skill(ch, "bloodthirst")
     if chance == 0:
@@ -164,9 +156,10 @@ def spell_stalker(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_stalker 537-618 (enforcer's): a stalker as strong
     as a criminal hunts it down. It shackles the criminal (do_shackles, the
     command of this pack's cabal commands) and attacks."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch) or state.cabal_down(ch, "enforcer", True):
+    if cabals.ghost_refused(ch) or state.cabal_down(ch, "enforcer", True):
         return
     if ch.is_affected(sn):
         ch.send("This power was used too recently.\n")
@@ -224,8 +217,9 @@ def spell_stalker(ctx: api.SpellCtx) -> None:
 def spell_divine_aura(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_divine_aura 678-717. KBK's check of the
     enforcers' power is commented out."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if ch.is_affected(sn):
         ch.send("You already have an aura.\n")
@@ -254,9 +248,10 @@ def spell_shield_onyx(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_shield_onyx 1545-1577 (ancient's). As in KBK the
     second affect keeps the first's bit (RES_HOLY, bit N) as an affect's
     bit: AFF_PROTECT_EVIL."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch) or state.cabal_down(ch, "ancient", True):
+    if cabals.ghost_refused(ch) or state.cabal_down(ch, "ancient", True):
         return
     if ch.is_affected(sn):
         ch.send("The power of the vanguard already protects you.\n")
@@ -282,9 +277,10 @@ def spell_shield_onyx(ctx: api.SpellCtx) -> None:
 )
 def spell_maehslin(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_maehslin 1579-1605 (ancient's)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if victim.is_affected("mantle of maehslin"):
         ch.send("You already have it.\n")
@@ -318,9 +314,10 @@ DARKFORGED = {
 def spell_darkforge(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_darkforge 1607-1711 (ancient's): a sword, a
     dagger or a whip. A word that is none of them does nothing, as in KBK."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if ch.mana < 25:
         ch.send("You don't have the mana.\n")
@@ -367,7 +364,7 @@ def spell_pandemonium(ctx: api.SpellCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn = ctx.ch, ctx.sn
-    if _ghost(ch):
+    if helpers.ghost_refused(ch):
         return
     if ch.is_affected(sn):
         ch.send("You haven't regained enough energy to cause such great pandemonium.\n")
@@ -441,7 +438,7 @@ def spell_dragonweapon(ctx: api.SpellCtx) -> None:
     lowers the rest); the others only raise the first letter."""
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch):
+    if helpers.ghost_refused(ch):
         return
     rest, arg = game_utils.read_word(handler_magic.target_name)
     rest, _arg2 = game_utils.read_word(rest)
@@ -504,7 +501,7 @@ def spell_scourge(ctx: api.SpellCtx) -> None:
     (handler.c is_same_cabal)."""
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch):
+    if helpers.ghost_refused(ch):
         return
     room = ch.in_room
     for vch in _people(room):
@@ -539,7 +536,7 @@ def spell_eavesdrop(ctx: api.SpellCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
-    if _ghost(ch) or state.cabal_down(ch, "ancient", True):
+    if helpers.ghost_refused(ch) or state.cabal_down(ch, "ancient", True):
         return
     held = state.char(ch)
     if handler_magic.target_name.lower() == "none":
@@ -580,7 +577,7 @@ def spell_guard_call(ctx: api.SpellCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch) or state.cabal_down(ch, "enforcer", True):
+    if helpers.ghost_refused(ch) or state.cabal_down(ch, "enforcer", True):
         return
     if ch.is_affected(sn):
         ch.send("You can't call more guard's yet.\n")
@@ -636,9 +633,10 @@ def spell_guard_call(ctx: api.SpellCtx) -> None:
 )
 def spell_vigilance(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_vigilance 2863-2886 (enforcer's)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch) or state.cabal_down(ch, "enforcer", True):
+    if cabals.ghost_refused(ch) or state.cabal_down(ch, "enforcer", True):
         return
     if ch.is_affected(sn):
         ch.send("You are already vigilant.\n")
@@ -664,9 +662,10 @@ def spell_vigilance(ctx: api.SpellCtx) -> None:
 def spell_shield_order(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_shield_order 2888-2918 (enforcer's): a shield for
     one's own, for a day or so. KBK's affect has init_affect's level, 0."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn = ctx.ch, ctx.sn
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if ch.is_affected(sn):
         ch.send("You aren't ready to create another shield of order yet.\n")

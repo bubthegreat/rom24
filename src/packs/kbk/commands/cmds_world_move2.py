@@ -41,7 +41,6 @@ ROOM_NO_GATE = RoomFlag(1 << 20)
 
 MOB_VNUM_FALCON, MOB_VNUM_WOLF, MOB_VNUM_BEAR, MOB_VNUM_LION = 2906, 2907, 2908, 2909  # KBK merc.h 842-845
 ROOM_VNUM_HOMETOWNS = 3008  # KBK merc.h 1788
-MIN_LEVEL_TO_PK = 10  # KBK merc.h 2015
 WILDERNESS = (merc.SECT_FIELD, merc.SECT_FOREST, merc.SECT_HILLS, merc.SECT_MOUNTAIN, merc.SECT_DESERT)
 SNEAKING_RACES = ("elf", "svirfnebli", "dark-elf")  # KBK race_table 3, 4 and 5 (un_sneak)
 
@@ -153,11 +152,6 @@ def cabal_down(ch: Living, cabal: str = "ancient") -> bool:
     """KBK act_obj.c cabal_down 3276: cabal_down_new with its word
     (lib/cabals_helpers.py)."""
     return cast("bool", api.pack_module("kbk/lib/state.py").cabal_down(ch, cabal, True))
-
-
-def can_pk(ch: Living, victim: Living) -> bool:
-    """KBK handler.c can_pk 1089-1108 (commands/cmds_info_look.py has it)."""
-    return cast("bool", api.pack_module("kbk/commands/cmds_info_look.py").can_pk(ch, victim))
 
 
 # --- the commands -----------------------------------------------------------------------
@@ -439,6 +433,7 @@ def do_shadowgate(ctx: api.CommandCtx) -> None:
 def _may_gate_to(ch: Living, victim: Living | None, level: int) -> bool:
     """KBK act_move.c 2699, in its order: a saving throw is rolled only when
     the tests before it pass."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if victim is None or victim is ch or victim.in_room is None or not ch.can_see_room(victim.in_room):
         return False
     room = victim.in_room
@@ -451,7 +446,7 @@ def _may_gate_to(ch: Living, victim: Living | None, level: int) -> bool:
         return False
     if victim.is_npc():
         return not (victim.imm_flags & ImmFlag.SUMMON or handler_magic.saves_spell(level, victim, merc.DAM_OTHER))
-    if not can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON:
+    if not handler.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON:
         return False
     return not (handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.level > merc.LEVEL_HERO)
 

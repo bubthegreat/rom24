@@ -48,7 +48,7 @@ def do_bounty(ctx: api.CommandCtx) -> None:
     ):
         ch.send("You can't do that.\n")
         return
-    if not immortal and (cabals.is_ghost(ch) or cabals.is_ghost(victim)):
+    if not immortal and (state.is_permanent_ghost(ch) or state.is_permanent_ghost(victim)):
         ch.send(cabals.GHOST_REFUSAL + "\n")
         return
     theirs = state.char(victim)

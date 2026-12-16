@@ -156,8 +156,8 @@ def do_march(ctx: api.CommandCtx) -> None:
 def _lightwalk_fails(ch: Living, victim: Living | None, level: int) -> bool:
     """KBK extra.c 2370: where one cannot walk to, in KBK's order (the saves
     draw only where they are reached)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
-    move2 = api.pack_module("kbk/commands/cmds_world_move2.py")
     if victim is None or victim is ch or victim.in_room is None:
         return True
     room, here = victim.in_room, _room(ch)
@@ -170,7 +170,7 @@ def _lightwalk_fails(ch: Living, victim: Living | None, level: int) -> bool:
     if victim.level >= level + 4:
         return True
     if victim.is_pc:
-        if not move2.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON:
+        if not handler.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON:
             return True
         return bool(handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.level > merc.LEVEL_HERO)
     return bool(victim.imm_flags & ImmFlag.SUMMON or handler_magic.saves_spell(level, victim, merc.DAM_OTHER))

@@ -137,6 +137,7 @@ def spell_frenzy(ctx: api.SpellCtx) -> None:
 )
 def spell_gate(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_gate 3506-3550."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
@@ -162,7 +163,7 @@ def spell_gate(ctx: api.SpellCtx) -> None:
         or there.room_flags & RoomFlag.SOLITARY
         or here.room_flags & RoomFlag.NO_RECALL
         or victim.level >= level + 4
-        or (not victim.is_npc() and not helpers.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON)
+        or (not victim.is_npc() and not handler.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON)
         or (not victim.is_npc() and handler_magic.saves_spell(level, victim, merc.DAM_OTHER))
         or (not victim.is_npc() and victim.level > merc.LEVEL_HERO)
         or (victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON)

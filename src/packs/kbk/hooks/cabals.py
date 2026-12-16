@@ -19,8 +19,9 @@ if TYPE_CHECKING:
 
 
 def _leave(ch: Living) -> None:
+    state = api.pack_module("kbk/lib/state.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
-    if ch.is_npc() or not cabals.is_ghost(ch) or not cabals.of(ch):
+    if ch.is_npc() or not state.is_permanent_ghost(ch) or not cabals.of(ch):
         return
     cabal = cabals.of(ch)
     cabals.easy_uninduct(ch)

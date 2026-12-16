@@ -65,11 +65,6 @@ def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: KBK reads ch->in_room here, as one who moves is somewhere
 
 
-def is_newbie(ch: Living) -> bool:
-    """KBK act_info.c isNewbie 4442-4451."""
-    return not ch.is_npc() and bool(_state().char(ch).newbie)
-
-
 def _raffects() -> Any:  # noqa: ANN401 the module lib/room_affects_helpers.py
     """The engine's room affects, as KBK reads them (lib/room_affects_helpers.py)."""
     return api.pack_module("kbk/lib/room_affects_helpers.py")
@@ -164,7 +159,7 @@ def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR09
     if not ch.is_room_owner(to_room) and to_room.is_private():
         ch.send("That room is private right now.\n")
         return
-    if not ch.is_npc() and is_newbie(ch) and magic_b.is_explore(to_room):
+    if not ch.is_npc() and state.is_newbie(ch) and magic_b.is_explore(to_room):
         ch.send("You are too young to go there.\n")
         return
     if not ch.is_npc() and state.char(ch).ghost_timer > 0 and magic_b.is_explore(to_room):
@@ -293,7 +288,7 @@ def _centurions_block(ch: Living, door: int) -> bool:
     way is blocked."""
     state = _state()
     count = sum(1 for one in _people(ch.in_room) if one.is_npc() and state.mob_vnum(one) == MOB_VNUM_CENTURION)
-    if not count or ch.is_immortal() or is_newbie(ch) or ch.is_npc():
+    if not count or ch.is_immortal() or state.is_newbie(ch) or ch.is_npc():
         return False
     held = state.char(ch)
     if held.ghost_timer > 0:  # KBK 183: no toll of a short ghost
@@ -521,7 +516,7 @@ def piranha_check(ch: Living) -> None:
     Esiraen River (rooms 27500-27515) brings a piranha, while there are no
     more than 12."""
     room = ch.in_room
-    if ch.is_npc() or room is None or is_newbie(ch) or ch.invis_level > 51:
+    if ch.is_npc() or room is None or _state().is_newbie(ch) or ch.invis_level > 51:
         return
     area = room.in_area.name if room.in_area else ""
     if area.lower() != "esiraen river" or game_utils.number_percent() > 10:

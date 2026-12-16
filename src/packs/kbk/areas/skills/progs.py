@@ -245,9 +245,10 @@ def _same_area(ch: Living) -> list[Living]:
 @phylactery(2969)
 def invoke_prog_black_sapphire(ch: Living, obj: Items, argument: str) -> None:
     """KBK iprog.c 2052-2101: a curse on all others in the area."""
+    state = api.pack_module("kbk/lib/state.py")
     _raise(ch, obj)
     for other in _same_area(ch):
-        if other.is_immortal() or _kbk().is_ghost(other) or other.is_affected(api.AffectFlag.CURSE):
+        if other.is_immortal() or state.is_ghost(other) or other.is_affected(api.AffectFlag.CURSE):
             continue
         act("You feel your stomach twist suddenly as dark magic washes over you.", other, None, None, merc.TO_CHAR)
         act("You feel unclean.", other, None, None, merc.TO_CHAR)
@@ -262,9 +263,10 @@ def invoke_prog_black_sapphire(ch: Living, obj: Items, argument: str) -> None:
 @phylactery(2971)
 def invoke_prog_black_opal(ch: Living, obj: Items, argument: str) -> None:
     """KBK iprog.c 2103-2147: plague on all others in the area."""
+    state = api.pack_module("kbk/lib/state.py")
     _raise(ch, obj)
     for other in _same_area(ch):
-        if other.is_immortal() or _kbk().is_ghost(other) or other.is_affected(api.AffectFlag.PLAGUE):
+        if other.is_immortal() or state.is_ghost(other) or other.is_affected(api.AffectFlag.PLAGUE):
             continue
         act("You feel your stomach twist suddenly as dark magic washes over you.", other, None, None, merc.TO_CHAR)
         act("You scream in agony as plague sores erupt from your skin.", other, None, None, merc.TO_CHAR)

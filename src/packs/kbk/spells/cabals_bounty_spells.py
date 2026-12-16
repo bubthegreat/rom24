@@ -30,15 +30,6 @@ def _helpers() -> types.ModuleType:
     return api.pack_module("kbk/lib/spells_magicB_helpers.py")
 
 
-def _ghost(ch: Living) -> bool:
-    """A ghost has no part in the cabals: it is told so."""
-    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
-    if cabals.is_ghost(ch):
-        ch.send(cabals.GHOST_REFUSAL + "\n")
-        return True
-    return False
-
-
 @api.spell(
     "hire mercenary",
     skill_level={},
@@ -56,9 +47,10 @@ def spell_hire_mercenary(ctx: api.SpellCtx) -> None:
     """KBK bounty.c spell_hire_mercenary 305-370. KBK makes the mercenary
     before it counts the gold (create_mobile draws); one that is not paid
     for is taken out of the game here, where KBK leaves it nowhere."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if state.cabal_down(ch, "bounty", True) or ch.is_npc():
         return
@@ -138,9 +130,10 @@ def spell_hire_mercenary(ctx: api.SpellCtx) -> None:
 )
 def spell_hunters_strength(ctx: api.SpellCtx) -> None:
     """KBK bounty.c spell_hunters_strength 372-392."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if ch.is_affected(ctx.sn) or ch.is_npc():
         ch.send("You already have the enhanced strength of a hunter.\n")
@@ -172,11 +165,12 @@ def spell_hunters_strength(ctx: api.SpellCtx) -> None:
 )
 def spell_web(ctx: api.SpellCtx) -> None:
     """KBK bounty.c spell_web 394-423 (the hunter rank's)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if fight.is_safe(ch, victim):
         return
@@ -212,9 +206,10 @@ def spell_web(ctx: api.SpellCtx) -> None:
 )
 def spell_informant(ctx: api.SpellCtx) -> None:
     """KBK bounty.c spell_informant 425-446."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if state.cabal_down(ch, "bounty", True):
         return
@@ -252,9 +247,10 @@ def spell_informant(ctx: api.SpellCtx) -> None:
 )
 def spell_hunters_vision(ctx: api.SpellCtx) -> None:
     """KBK bounty.c spell_hunters_vision 448-465 (the master rank's)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if ch.is_affected(ctx.sn):
         ch.send("You already see with the guile of a predator.\n")

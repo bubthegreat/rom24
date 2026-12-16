@@ -233,6 +233,7 @@ def _hunted(mob: Npc) -> Living | None:
 def pulse_prog_sequestered(ctx: Ctx) -> None:
     """KBK mprog.c 968-1006: a sequestered demon follows its quarry and
     strikes; with none, or once its quarry is a ghost, it fades."""
+    state = api.pack_module("kbk/lib/state.py")
     mob = cast("Npc", ctx.mob)
     victim = _hunted(mob)
     if victim is None or mob.in_room is None or victim.in_room is None:
@@ -241,7 +242,7 @@ def pulse_prog_sequestered(ctx: Ctx) -> None:
         return
     if mob.position < merc.POS_STANDING:
         mob.position = merc.POS_STANDING
-    if _kbk().is_ghost(victim):
+    if state.is_ghost(victim):
         act("Having finished it's task, $n fades into the gloom.", mob, None, None, merc.TO_ALL)
         mob.extract(True)
         return

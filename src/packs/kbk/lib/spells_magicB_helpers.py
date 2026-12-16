@@ -17,7 +17,6 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
 
-MIN_LEVEL_TO_PK = 10  # KBK merc.h 2015
 ROOM_VNUM_TEMPLE = 3001  # KBK merc.h 1763
 # KBK tables.c 136-146 hometown_table: each hometown's recall room (Char.hometown is the index).
 HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)
@@ -64,24 +63,6 @@ def is_neutral(ch: Living) -> bool:
     """KBK merc.h IS_NEUTRAL: neither good nor evil (alignment 0)."""
     state = _state()
     return not state.is_good(ch) and not state.is_evil(ch)
-
-
-def can_pk(ch: Living, victim: Living) -> bool:
-    """KBK handler.c can_pk 1089-1108."""
-    if ch is victim:
-        return True
-    if ch.is_npc() or victim.is_npc() or is_ghost(ch) or is_ghost(victim):
-        return False
-    if ch.level < MIN_LEVEL_TO_PK or victim.level < MIN_LEVEL_TO_PK:
-        return False
-    state = _state()
-    return not state.char(victim).newbie and not state.char(ch).newbie
-
-
-def is_ghost(ch: Living) -> bool:
-    """KBK's ch->ghost > 0: the short ghost after a death (Player.ghost_timer),
-    or this pack's permanent ghost (hooks/ghosts.py)."""
-    return bool(ch.is_pc and (_state().char(ch).ghost or _state().char(ch).ghost_timer > 0))
 
 
 def room_cabal(room: Room) -> str:

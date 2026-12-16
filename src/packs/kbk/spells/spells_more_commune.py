@@ -113,7 +113,6 @@ def spell_blade_barrier(ctx: api.SpellCtx) -> None:
     KBK stops when the one struck is a ghost; here also when it is gone
     from the room (dead)."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
@@ -133,7 +132,7 @@ def spell_blade_barrier(ctx: api.SpellCtx) -> None:
         dam = game_utils.c_div(dam, 2)
         kbk_fight.damage(ch, ch, dam, ctx.sn, merc.DAM_SLASH, True)
         for _i in range(spins):
-            if helpers.is_ghost(ch) or not magic.still_here(ch, room):
+            if state.is_ghost(ch) or not magic.still_here(ch, room):
                 return
             if handler_magic.saves_spell(level, ch, merc.DAM_SLASH):
                 dam = game_utils.c_div(dam, 2)
@@ -151,7 +150,7 @@ def spell_blade_barrier(ctx: api.SpellCtx) -> None:
             handler_game.act("$n's blade mastery drives the blades to strike true!", ch, None, victim, merc.TO_VICT)
         kbk_fight.damage(ch, victim, dam, ctx.sn, merc.DAM_SLASH, True)
         for _i in range(spins):
-            if helpers.is_ghost(victim) or not magic.still_here(victim, room) or ch.in_room is not room:
+            if state.is_ghost(victim) or not magic.still_here(victim, room) or ch.in_room is not room:
                 return
             if handler_magic.saves_spell(level, victim, merc.DAM_SLASH):
                 dam = game_utils.c_div(dam, 2)
@@ -161,7 +160,7 @@ def spell_blade_barrier(ctx: api.SpellCtx) -> None:
                 dam = game_utils.c_div(dam * 17, 20)
             handler_game.act("The blades spin and slice away at $n.", victim, None, None, merc.TO_ROOM)
             handler_game.act("The blades spin and slice away at you.", victim, None, None, merc.TO_CHAR)
-            if helpers.is_ghost(victim):
+            if state.is_ghost(victim):
                 return
             kbk_fight.damage(ch, victim, dam, ctx.sn, merc.DAM_SLASH, True)
     handler_game.act("The blade barrier fades away.", ch, None, None, merc.TO_ROOM)
