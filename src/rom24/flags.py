@@ -21,7 +21,6 @@ import enum
 import functools
 import operator
 import re
-
 from typing import TYPE_CHECKING
 
 from pydantic_core import core_schema

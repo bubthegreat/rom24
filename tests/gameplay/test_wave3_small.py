@@ -5,12 +5,21 @@ Each test cites the stock function it protects. Stock source lives under
 """
 from types import MethodType
 
+from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
+    _connect,
+    _create_and_quit,
+    _create_to,
+    _gone,
+    _type,
+    new_login,
+)
+
 from rom24 import (
     comm,
     const,
     fight,
     game_utils,
-    handler_game,
     handler_magic,
     handler_pc,
     instance,
@@ -21,18 +30,8 @@ from rom24 import (
     shop_utils,
     update,
 )
-from rom24.miniboa.telnet import TelnetClient
-
-from helpers import make_pc, run, spawn_item, spawn_mob, _room
-from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
-    _connect,
-    _create_and_quit,
-    _create_to,
-    _gone,
-    _type,
-    new_login,
-)
 from rom24.flags import ActFlag, AffectFlag, ExtraFlag, OffFlag, PlrFlag, WizFlag
+from rom24.miniboa.telnet import TelnetClient
 
 
 def test_say_spell_npc_caster_matches_mage_pc(discord, booted_world):
@@ -635,7 +634,7 @@ def test_get_room_treats_allworthy_as_a_literal_name_not_an_all_form(
 def test_get_missing_item_from_container_reports_the_miss(discord, booted_world):
     room = _room(merc.ROOM_VNUM_SCHOOL)
     pc = make_pc(name="Getmiss", room_vnum=merc.ROOM_VNUM_SCHOOL)
-    bag = spawn_item(BAG, room)
+    spawn_item(BAG, room)
 
     out = run(pc, "get nonexistent bag")
 
@@ -715,8 +714,8 @@ def test_get_char_world_skips_an_invisible_newer_match(discord, booted_world):
     ascending instance id (oldest-first, a separate world-order concern
     left to its own audit task), so the invisible one here is the OLDER
     (lower-id) match, to land first in that iteration order."""
-    room = _room(merc.ROOM_VNUM_SCHOOL)
-    other_room = _room(3001)
+    _room(merc.ROOM_VNUM_SCHOOL)
+    _room(3001)
     pc = make_pc(name="Worldseer", room_vnum=merc.ROOM_VNUM_SCHOOL)
     # A keyword no booted-world mob/player name collides with, so this
     # test's own pair is the only possible match.
@@ -756,7 +755,7 @@ def test_get_item_world_skips_an_invisible_newer_match(discord, booted_world):
     """This port iterates instance.items by ascending instance id
     (oldest-first); the invisible one here is the OLDER (lower-id)
     match, to land first in that iteration order."""
-    room = _room(merc.ROOM_VNUM_SCHOOL)
+    _room(merc.ROOM_VNUM_SCHOOL)
     other_room = _room(3001)
     pc = make_pc(name="Worlditemseer", room_vnum=merc.ROOM_VNUM_SCHOOL)
     # A keyword no booted-world item name collides with, so this test's
@@ -962,7 +961,7 @@ def test_multi_hit_decrements_an_npcs_wait_and_daze(discord, booted_world):
 
 
 def test_multi_hit_decrements_a_link_dead_pcs_wait_and_daze(discord, booted_world):
-    room = _room(merc.ROOM_VNUM_SCHOOL)
+    _room(merc.ROOM_VNUM_SCHOOL)
     pc = make_pc(name="Linkdeadwaiter", room_vnum=merc.ROOM_VNUM_SCHOOL)
     pc.desc = None  # link-dead
     pc.position = merc.POS_DEAD
@@ -983,7 +982,7 @@ def test_multi_hit_leaves_a_connected_pcs_wait_and_daze_alone(discord, booted_wo
     (make_pc's stub desc, same as stock's d->character != NULL) must
     NOT be decremented here; comm.c game_loop's descriptor walk alone
     counts it down."""
-    room = _room(merc.ROOM_VNUM_SCHOOL)
+    _room(merc.ROOM_VNUM_SCHOOL)
     pc = make_pc(name="Deskedwaiter", room_vnum=merc.ROOM_VNUM_SCHOOL)
     assert pc.desc is not None  # make_pc's stub desc -- "connected"
     pc.position = merc.POS_DEAD  # multi_hit returns right after the

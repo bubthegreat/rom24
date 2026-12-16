@@ -31,7 +31,8 @@ that an earlier step in the very same loop already extracted.
    port's Task 20 model is ``victim.inventory``/``victim.items``, and the
    port's objects expose ``.inventory``, not ``.contents``.
 """
-from helpers import make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob, _room
+from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
+
 from rom24 import const, fight, handler_ch, handler_magic, instance, merc
 from rom24.flags import ActFlag, AffectFlag, ExtraFlag, OffFlag, RoomFlag, WeaponFlag
 

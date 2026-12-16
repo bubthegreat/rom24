@@ -9,14 +9,12 @@ POS_DEAD, LOG_NORMAL, shown, ranked after every stock command
 (tools/stock_c/README.md "Harness commands").
 """
 from __future__ import annotations
+
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, merc, settings, stock_rng
 
-from rom24 import api
-from rom24 import merc
-from rom24 import settings
-from rom24 import stock_rng
+logger = logging.getLogger(__name__)
 
 
 def do_rngstat(ctx: api.CommandCtx) -> None:

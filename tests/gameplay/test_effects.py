@@ -23,6 +23,7 @@ which pin_range pins as ``roll(1, 100)``) is pinned to 1, which always
 clears the stock chance clamp (minimum 5).
 """
 from helpers import _room, make_pc, pin_range, spawn_item
+
 from rom24 import effects, handler_magic, instance, merc
 from rom24.flags import AffectFlag
 

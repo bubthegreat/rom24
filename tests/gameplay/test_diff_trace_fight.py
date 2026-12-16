@@ -15,9 +15,9 @@ shows the difference:
 import io
 
 import pytest
+from helpers import _room, make_pc, pin_bits_by_caller, spawn_mob
 
-from helpers import pin_bits_by_caller, _room, make_pc, spawn_item, spawn_mob
-from rom24 import fight, game_utils, instance, merc, rng_trace, stock_rng, update
+from rom24 import fight, instance, merc, rng_trace, stock_rng, update
 from rom24.flags import ActFlag, OffFlag
 
 ROOM = 3008

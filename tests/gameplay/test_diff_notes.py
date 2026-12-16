@@ -15,8 +15,8 @@ docs/superpowers/audits/2026-10-12-diff-notes.md).
 import time
 
 import pytest
-
 from helpers import make_pc, run
+
 from rom24 import merc, notes
 
 

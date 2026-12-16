@@ -2,12 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
+from rom24 import api, const, game_utils, handler_game, handler_magic, merc
 from rom24.flags import ActFlag, AffectFlag
 
 if TYPE_CHECKING:
@@ -32,7 +27,6 @@ def spell_plague(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     # RT plague spell, very nasty */
     if handler_magic.saves_spell(level, victim, merc.DAM_DISEASE) or (
         victim.is_npc() and victim.act & ActFlag.UNDEAD

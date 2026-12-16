@@ -2,17 +2,13 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, hooks, merc
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import hooks
-from rom24 import api
+logger = logging.getLogger(__name__)
 
 
 def do_equipment(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("You are using:\n")
     found = False
     # Stock act_info.c 2123 walks iWear 0..MAX_WEAR; eq_slot_strings is that

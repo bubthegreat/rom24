@@ -2,13 +2,9 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, comm, game_utils, merc, nanny
 
-from rom24 import api
-from rom24 import comm
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import nanny
+logger = logging.getLogger(__name__)
 
 
 SEPARATOR = "\n============================================================\n\n"

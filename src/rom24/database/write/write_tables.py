@@ -1,11 +1,9 @@
 from __future__ import annotations
 
+import json
 import logging
 import os
-import json
 from typing import TYPE_CHECKING
-
-logger = logging.getLogger(__name__)
 
 from rom24 import settings
 from rom24.database.tracker import tables
@@ -14,6 +12,8 @@ from rom24.settings import DATA_EXTN
 if TYPE_CHECKING:
     from rom24.database.tracker import SaveToken
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 
 def write_tables(listener: Living | None = None, loc: str | None = None, extn: str = DATA_EXTN) -> None:

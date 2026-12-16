@@ -16,9 +16,10 @@ import logging
 import os
 
 from helpers import _room, make_pc, run
+
 from rom24 import comm, fight, handler_game, handler_pc, instance, merc, nanny, settings
-from rom24.miniboa.telnet import TelnetClient
 from rom24.flags import ActFlag, AffectFlag
+from rom24.miniboa.telnet import TelnetClient
 
 PET_SHOP_ROOM = 3031
 OTHER_ROOM = 3001

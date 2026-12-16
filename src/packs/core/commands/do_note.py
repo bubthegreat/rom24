@@ -18,11 +18,7 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import comm
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import notes
+from rom24 import api, comm, game_utils, merc, notes
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:

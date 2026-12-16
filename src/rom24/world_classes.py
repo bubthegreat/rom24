@@ -1,19 +1,17 @@
 from __future__ import annotations
+
 import copy
 import logging
 from typing import TYPE_CHECKING, Any, cast, override
 
-logger = logging.getLogger(__name__)
-
-from rom24 import environment
-from rom24 import instance
-from rom24 import sections
-from rom24 import type_bypass
+from rom24 import environment, instance, sections, type_bypass
 from rom24.flags import ExitFlag
 
 if TYPE_CHECKING:
 
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 __author__ = "syn"
 
@@ -74,7 +72,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
             else:
                 Area.template_count -= 1
                 del instance.area_templates[self.name]
-        except:
+        except Exception:
             return
 
     @override
@@ -103,7 +101,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
 
     def add_pc(self, player_char: Living) -> None:
         if player_char.is_living and not player_char.is_npc():
-            if not player_char.instance_id in self.player_chars:
+            if player_char.instance_id not in self.player_chars:
                 # Transition an empty area, to an occupied one, for Resets
                 if self.empty:
                     self.empty = False

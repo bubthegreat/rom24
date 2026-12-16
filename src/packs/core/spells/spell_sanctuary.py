@@ -2,11 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import merc
+from rom24 import api, const, game_utils, handler_game, merc
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
@@ -31,7 +27,6 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     if victim.is_affected(AffectFlag.SANCTUARY):
         if victim == ch:
             ch.send("You are already in sanctuary.\n")

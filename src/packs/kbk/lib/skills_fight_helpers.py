@@ -12,8 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, game_utils, handler_game, handler_item, merc, state_checks
-from rom24 import fight as rom_fight
+from rom24 import api, const, fight as rom_fight, game_utils, handler_game, handler_item, merc, state_checks
 from rom24.flags import AffectFlag, ExtraFlag, OffFlag
 from rom24.game_utils import c_div
 

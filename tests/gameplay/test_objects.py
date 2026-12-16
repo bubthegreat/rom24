@@ -1,6 +1,5 @@
 """Object / container behavior."""
-from helpers import make_pc, spawn_item, run
-from rom24 import instance
+from helpers import make_pc, run, spawn_item
 
 
 def test_put_all_into_container(booted_world):

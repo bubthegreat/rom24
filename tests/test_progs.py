@@ -7,7 +7,7 @@ throwaway handler with ``monkeypatch.setitem`` on the registry dict, so the
 registration is undone after the test, and tests the trigger mechanism
 itself rather than any particular area's content.
 """
-from rom24 import instance, object_creator, merc, prog_triggers
+from rom24 import instance, merc, object_creator, prog_triggers
 
 
 def _spawn(vnum, room):

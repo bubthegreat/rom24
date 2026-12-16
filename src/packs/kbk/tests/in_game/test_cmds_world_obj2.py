@@ -237,7 +237,7 @@ def test_poisoned_food_is_a_spells_poison(players):
 def test_wear_all_leaves_the_weapons(players):
     ch = players("Obj2wear")
     sword = spawn_item(SWORD, ch)
-    text = run(ch, "wear all")
+    run(ch, "wear all")
     assert not sword.equipped_to and "Wear or hold what?" in run(ch, "wear")
 
 

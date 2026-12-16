@@ -2,8 +2,7 @@ from __future__ import annotations
 
 __author__ = "syn"
 
-from rom24 import api
-from rom24 import merc
+from rom24 import api, merc
 
 
 def do_apickle(ctx: api.CommandCtx) -> None:

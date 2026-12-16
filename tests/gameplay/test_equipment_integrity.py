@@ -11,12 +11,11 @@ show_list_to_char; act_obj.c do_wear; act_comm.c nuke_pets; act_wiz.c
 do_mstat; db.c number_fuzzy.
 """
 import json
-import os
 from types import SimpleNamespace
 
 import pytest
-
 from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
+
 from rom24 import (
     db,
     fight,

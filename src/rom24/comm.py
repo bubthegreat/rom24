@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-from collections import OrderedDict
-from types import MethodType
 import contextlib
+import logging
 import os
 import random
 import socket
 import time
-import logging
+from types import MethodType
 from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
@@ -20,27 +19,30 @@ if TYPE_CHECKING:
     from rom24.miniboa.telnet import NannyState, TelnetClient
     from rom24.nanny import CharDummy
 
-logger = logging.getLogger(__name__)
 
-from rom24 import ban
-from rom24 import hooks
-from rom24 import db
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import nanny
-from rom24 import handler_ch
-from rom24 import interp
-from rom24 import instance
-from rom24 import boundary
-from rom24 import lifecycle
-from rom24 import passwords
-from rom24 import settings
-from rom24 import rng_trace
+from rom24 import (
+    ban,
+    boundary,
+    db,
+    game_utils,
+    handler_ch,
+    handler_game,
+    hooks,
+    instance,
+    interp,
+    lifecycle,
+    merc,
+    nanny,
+    passwords,
+    rng_trace,
+    settings,
+)
+from rom24.flags import AffectFlag, CommFlag, ExitFlag, PlrFlag, WizFlag
 from rom24.miniboa import terminal
 from rom24.miniboa.asyncio import wait_fds
 from rom24.miniboa.telnet import GA, IAC, INPUT_CAP
-from rom24.flags import AffectFlag, CommFlag, ExitFlag, PlrFlag, WizFlag
+
+logger = logging.getLogger(__name__)
 
 
 done = False

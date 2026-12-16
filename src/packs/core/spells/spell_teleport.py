@@ -2,12 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import handler_room
-from rom24 import merc
+from rom24 import api, const, handler_game, handler_magic, handler_room, merc
 from rom24.flags import ImmFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -28,13 +23,11 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_teleport(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     if (
-        victim.in_room == None
+        victim.in_room is None
         or victim.in_room.room_flags & RoomFlag.NO_RECALL
         or (victim != ch and victim.imm_flags & ImmFlag.SUMMON)
         or (not ch.is_npc() and victim.fighting is not None)

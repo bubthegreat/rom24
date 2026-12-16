@@ -11,8 +11,9 @@ Every test uses names unique to itself: ``make_pc``'s default room is shared
 across the whole test session, so a generic name could collide with a
 leftover character from another test file.
 """
-from helpers import make_pc, pin_range, spawn_mob, run
-from rom24 import fight, update, settings, handler_pc
+from helpers import make_pc, pin_range, run, spawn_mob
+
+from rom24 import fight, settings, update
 from rom24.flags import ActFlag
 
 

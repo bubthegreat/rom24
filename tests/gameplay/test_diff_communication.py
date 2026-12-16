@@ -23,11 +23,10 @@ import time
 import pytest
 
 from rom24 import merc, settings
+from rom24.flags import CommFlag
 from rom24.miniboa import terminal
-
 from tests.gameplay.helpers import make_pc
 from tests.gameplay.wire import on_the_wire
-from rom24.flags import CommFlag
 
 
 @pytest.fixture

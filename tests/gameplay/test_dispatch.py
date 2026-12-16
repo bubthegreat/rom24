@@ -1,5 +1,6 @@
 """Command dispatch behavior (the front door: interpret -> cmd_table -> ctx)."""
 from helpers import make_pc, run
+
 from rom24 import merc
 from rom24.flags import AffectFlag
 

@@ -42,8 +42,8 @@ def test_new_thalos_exit_keywords_have_one_line_end(booted_world):
 # "You do not see that here."
 
 import pytest  # noqa: E402
-
 from helpers import _room, make_pc, run, spawn_item  # noqa: E402
+
 from rom24 import world_classes  # noqa: E402
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe

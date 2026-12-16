@@ -4,7 +4,6 @@ death_cry_part, and the event fight_started. Stock is unchanged when no pack
 answers; a pack's answer is used when one does."""
 
 import pytest
-
 from helpers import _room, corpse_in_room, make_pc, pin_bits, spawn_mob
 
 from rom24 import fight, merc, registry

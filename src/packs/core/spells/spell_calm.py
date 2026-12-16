@@ -3,15 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 # RT calm spell stops all fighting in the room */
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import state_checks
-from rom24 import instance
-from rom24 import game_utils
-from rom24 import hooks
+from rom24 import api, const, fight, game_utils, handler_game, hooks, instance, merc
 from rom24.flags import ActFlag, AffectFlag, ImmFlag
 
 if TYPE_CHECKING:
@@ -35,8 +27,6 @@ def spell_calm(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     # get sum of all mobile levels in the room */
     count = 0
     mlevel = 0

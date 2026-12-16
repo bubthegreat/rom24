@@ -3,12 +3,13 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
 from rom24 import hooks, merc
 from rom24.flags import WizFlag
 
 if TYPE_CHECKING:
     from rom24.living import Descriptor, Living
+
+logger = logging.getLogger(__name__)
 
 
 class Immortal:

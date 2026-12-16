@@ -1,12 +1,10 @@
 from __future__ import annotations
 
-from collections import OrderedDict
 import logging
+from collections import OrderedDict
 from typing import TYPE_CHECKING
 
 from rom24 import registry
-
-logger = logging.getLogger(__name__)
 
 # living is imported inside _bind: a top-level import made
 # interp (and api, which imports it) the first step of the living ->
@@ -24,6 +22,8 @@ if TYPE_CHECKING:
         __name__: str
 
         def __call__(self, ch: Living, argument: str, /) -> None: ...
+
+logger = logging.getLogger(__name__)
 
 
 class cmd_type:

@@ -11,8 +11,8 @@ Raw output keeps the port's colour escapes: "[[" prints as "[", and "]]"
 prints as "]".
 """
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
+
 from rom24 import const, fight, game_utils, handler_game, instance, merc, shop_utils
 from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WeaponFlag, WearFlag
 
@@ -231,7 +231,7 @@ def test_put_refuses_a_container_with_a_weight_multiplier(discord, booted_world)
     and reached the capacity test, which printed "It won't fit." (it is
     too big for the bag), not stock's refusal."""
     pc = make_pc(name="Aoputmult", room_vnum=ROOM, level=10)
-    bag = _item(BAG, pc, "aomultbag bag")
+    _item(BAG, pc, "aomultbag bag")
     backpack = _item(BACKPACK, pc, "aobackpack backpack")
     assert backpack.value[4] == 50
     try:

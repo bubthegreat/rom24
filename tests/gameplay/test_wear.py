@@ -4,6 +4,7 @@ Stock references: act_obj.c wear_obj, remove_obj, do_wear; handler.c
 equip_char; act_info.c show_char_to_char_1.
 """
 from helpers import make_pc, run, spawn_item
+
 from rom24 import instance, merc
 from rom24.flags import ExtraFlag
 

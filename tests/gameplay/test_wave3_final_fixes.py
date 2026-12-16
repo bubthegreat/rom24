@@ -7,8 +7,8 @@ import os
 import re
 
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
+
 from rom24 import instance, merc, settings
 from rom24.flags import ActFlag
 

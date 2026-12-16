@@ -2,13 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import hooks
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import merc
+from rom24 import api, const, fight, game_utils, handler_game, hooks, merc
 from rom24.flags import AffectFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -30,11 +24,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_word_of_recall(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
-    level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     # RT recall spell is back */
     if victim.is_npc():
         return

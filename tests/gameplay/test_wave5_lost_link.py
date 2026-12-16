@@ -32,9 +32,9 @@ import pytest
 from helpers import make_pc
 
 from rom24 import comm, handler_pc, instance, merc, nanny, pyom, settings
+from rom24.flags import CommFlag
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
-from rom24.flags import CommFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, indoors, not safe
 

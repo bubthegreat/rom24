@@ -7,6 +7,7 @@ internals. Keep additions deliberate and safe.
 from __future__ import annotations
 
 import logging
+
 # typing.cast, not a bare cast: Ctx.cast (a spell) is a method here.
 import typing
 from typing import TYPE_CHECKING
@@ -14,7 +15,7 @@ from typing import TYPE_CHECKING
 # handler_game is imported inside Ctx.act: a top-level import closed the
 # cycle prog_context -> handler_game -> ... -> area_loader_json ->
 # prog_triggers, which imports Ctx from here before it exists.
-from rom24 import merc, game_utils
+from rom24 import game_utils, merc
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun

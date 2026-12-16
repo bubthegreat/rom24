@@ -3,15 +3,13 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING
 
-logger = logging.getLogger(__name__)
-
-from rom24 import hooks
-from rom24 import merc
-from rom24 import instance
+from rom24 import hooks, instance, merc
 from rom24.flags import ActFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 
 class Inventory:

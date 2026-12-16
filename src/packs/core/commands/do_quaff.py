@@ -3,18 +3,9 @@ from __future__ import annotations
 import logging
 from typing import cast
 
+from rom24 import api, game_utils, handler_game, handler_magic, hooks, merc, prog_triggers, state_checks
 
 logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import hooks
-from rom24 import prog_triggers
-from rom24 import state_checks
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_magic
 
 
 def do_quaff(ctx: api.CommandCtx) -> None:

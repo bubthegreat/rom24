@@ -36,15 +36,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import state_checks
-from rom24 import update
-from rom24 import instance
-from rom24 import game_utils
+from rom24 import game_utils, handler_game, handler_magic, instance, merc, state_checks, update
 from rom24.flags import AffectFlag, ExtraFlag
 
 if TYPE_CHECKING:
@@ -56,6 +48,8 @@ if TYPE_CHECKING:
     # other four): a room (TARGET_ROOM), a character (TARGET_CHAR) or an
     # object (TARGET_ITEM).
     type Target = Room | Living | Items
+
+logger = logging.getLogger(__name__)
 
 
 def _act_item_effect(msg: str, item: Items) -> None:

@@ -3,8 +3,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import hooks
+from rom24 import api, hooks
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc

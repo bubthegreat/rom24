@@ -3,12 +3,9 @@ from __future__ import annotations
 import logging
 import time
 
-logger = logging.getLogger(__name__)
+from rom24 import api, handler_game, merc
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import handler_game
-from rom24 import api
+logger = logging.getLogger(__name__)
 
 
 day_name = [
@@ -42,7 +39,6 @@ month_name = [
 
 def do_time(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     day = handler_game.time_info.day + 1
     suf = ""
     if day > 4 and day < 20:

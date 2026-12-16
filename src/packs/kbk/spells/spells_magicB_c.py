@@ -6,8 +6,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, comm, const, flags, game_utils, handler_game, handler_magic, hooks, instance, merc, state_checks
-from rom24 import fight as engine_fight
+from rom24 import (
+    api,
+    comm,
+    const,
+    fight as engine_fight,
+    flags,
+    game_utils,
+    handler_game,
+    handler_magic,
+    hooks,
+    instance,
+    merc,
+    state_checks,
+)
 from rom24.flags import ActFlag, AffectFlag, ContainerFlag, ExtraFlag, ImmFlag, OffFlag, PlrFlag, RoomFlag, WeaponFlag
 from rom24.miniboa import terminal
 

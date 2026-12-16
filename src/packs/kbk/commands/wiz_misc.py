@@ -13,7 +13,20 @@ import os
 import shutil
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, comm, const, fight, game_utils, handler_game, handler_pc, instance, merc, nanny, settings, state_checks
+from rom24 import (
+    api,
+    comm,
+    const,
+    fight,
+    game_utils,
+    handler_game,
+    handler_pc,
+    instance,
+    merc,
+    nanny,
+    settings,
+    state_checks,
+)
 from rom24.flags import CommFlag, PlrFlag, WizFlag
 
 if TYPE_CHECKING:

@@ -14,14 +14,13 @@ both. Stock references: act_obj.c wear_obj; handler.c equip_char,
 get_eq_char, reset_char; act_wiz.c do_clone, recursive_clone; db.c
 reset_area.
 """
-import json
 import logging
 from types import SimpleNamespace
 
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
-from rom24 import db, handler_pc, instance, merc, settings, world_classes
+
+from rom24 import db, instance, merc, settings, world_classes
 from rom24.flags import WeaponFlag
 
 CLAYMORE = 630  # two-handed; damroll +5, hitroll -2; weight 160

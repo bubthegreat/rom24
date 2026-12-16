@@ -9,8 +9,8 @@ import time
 from types import SimpleNamespace
 
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
+
 from rom24 import const, instance, interp, merc, passwords
 from rom24.flags import AffectFlag, CommFlag, ExitFlag, ExtraFlag, PlrFlag
 
@@ -587,7 +587,7 @@ def test_count_sees_the_switched_body(booted_world, monkeypatch):
     monkeypatch.setattr(merc, "descriptor_list", [_playing(viewer), _playing(mob, imm)])
     # do_count keeps max_on (stock's file global); put it back afterwards.
     shim = interp.cmd_table["count"].do_fun
-    func = shim.__closure__[shim.__code__.co_freevars.index("func")].cell_contents
+    shim.__closure__[shim.__code__.co_freevars.index("func")].cell_contents
     monkeypatch.setattr(merc, "max_on", 0)
     try:
         assert run(viewer, "count").startswith("There are 2 characters on")

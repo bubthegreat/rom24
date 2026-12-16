@@ -2,14 +2,7 @@ from __future__ import annotations
 
 from typing import cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
-from rom24 import instance
-from rom24 import hooks
+from rom24 import api, const, handler_game, handler_magic, hooks, instance, merc
 from rom24.flags import AffectFlag
 
 
@@ -27,11 +20,8 @@ from rom24.flags import AffectFlag
     msg_obj="",
 )
 def spell_faerie_fog(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     handler_game.act(
         "$n conjures a cloud of purple smoke.", ch, None, None, merc.TO_ROOM
     )

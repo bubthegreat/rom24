@@ -13,8 +13,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Literal, cast
 
-from rom24 import api, game_utils, handler_game, handler_item, instance, merc, state_checks
-from rom24 import fight as engine_fight
+from rom24 import api, fight as engine_fight, game_utils, handler_game, handler_item, instance, merc, state_checks
 from rom24.flags import AffectFlag, ExtraFlag, PartFlag, RoomFlag
 
 if TYPE_CHECKING:

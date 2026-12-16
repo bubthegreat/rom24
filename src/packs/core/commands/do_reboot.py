@@ -2,17 +2,13 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, comm, merc
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import comm
+logger = logging.getLogger(__name__)
 
 
 def do_reboot(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     if ch.invis_level < merc.LEVEL_HERO:
         ch.do_echo("Reboot by %s." % ch.name)
     comm.done = True
@@ -22,7 +18,6 @@ def do_reboot(ctx: api.CommandCtx) -> None:
 
 def do_reboo(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("If you want to REBOOT, spell it out.\n")
     return
 

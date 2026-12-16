@@ -5,8 +5,8 @@ These paths were dead while npc_update skipped every mob, so latent bugs
 an otherwise empty room (Limbo) and asserts the in-game effect.
 """
 import pytest
-
 from helpers import _room, make_pc, pin_bits, pin_range, spawn_item, spawn_mob
+
 from rom24 import handler_game, handler_magic, instance, merc, special, update
 from rom24.flags import ActFlag, AffectFlag
 

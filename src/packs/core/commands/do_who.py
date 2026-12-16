@@ -3,27 +3,17 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import comm
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import const
-from rom24 import interp
-from rom24 import nanny
-from rom24 import tables
-from rom24 import state_checks
-from rom24 import handler_ch
-from rom24 import api
-from rom24 import hooks
-from rom24.miniboa import terminal
+from rom24 import api, comm, const, game_utils, handler_ch, hooks, merc, nanny, state_checks, tables
 from rom24.flags import CommFlag, PlrFlag
+from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from rom24.const import Guild, Race
     from rom24.handler_pc import Pc
     from rom24.living import Living
     from rom24.tables import clan_type
+
+logger = logging.getLogger(__name__)
 
 # New 'who' command originally by Alander of Rivers of Mud.
 def do_who(ctx: api.CommandCtx) -> None:

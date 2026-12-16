@@ -20,8 +20,8 @@ in the test rooms before the test is still there. "log all" flips a global
 flag, so the test puts it back.
 """
 import pytest
-
 from helpers import _room, make_pc, spawn_item, spawn_mob
+
 from rom24 import boundary, fight, instance, merc, settings
 from rom24.flags import PlrFlag
 

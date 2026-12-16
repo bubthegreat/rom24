@@ -14,13 +14,12 @@ import select
 import time
 
 import pytest
-
 from helpers import make_pc, run
 
 from rom24 import ban, comm, handler_pc, merc, nanny, player_files, pyom, settings
+from rom24.flags import PlrFlag
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
-from rom24.flags import PlrFlag
 
 
 class _FakeSock:

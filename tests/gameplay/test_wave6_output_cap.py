@@ -35,8 +35,8 @@ import pytest
 from helpers import make_pc
 
 from rom24 import comm, handler_game, instance, merc, nanny, settings, update
-from rom24.miniboa.telnet import GA, IAC, TelnetClient
 from rom24.flags import CommFlag, WizFlag
+from rom24.miniboa.telnet import GA, IAC, TelnetClient
 
 ROOM = 3008  # The Defunct Reception: empty, lit, indoors, not safe
 OTHER_ROOM = 3001  # The Temple of Mota: the snooper waits away from ROOM

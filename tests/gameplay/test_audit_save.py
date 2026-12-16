@@ -12,12 +12,11 @@ import json
 import os
 
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _connect,
-    _creation,
     _create_and_quit,
+    _creation,
     _log_back_in,
     _pfile_dir,
     _play,
@@ -41,7 +40,6 @@ from rom24 import (
     world_classes,
 )
 from rom24.flags import AffectFlag, ExitFlag, FormFlag, ImmFlag, PartFlag, PlrFlag
-
 
 
 def _player_path(name):

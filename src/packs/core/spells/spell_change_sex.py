@@ -2,13 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from rom24 import api, const, game_utils, handler_game, handler_magic, merc, state_checks
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -32,7 +26,6 @@ def spell_change_sex(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     if state_checks.is_affected(victim, sn):
         if victim == ch:
             ch.send("You've already been changed.\n")

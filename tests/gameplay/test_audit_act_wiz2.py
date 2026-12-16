@@ -8,18 +8,16 @@ run() where it can.
 
 Raw output keeps the port's colour escapes: "[[" prints as "[".
 """
-import os
 import types
 
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
+
 from rom24 import (
     comm,
     const,
     db,
     handler_game,
-    handler_pc,
     instance,
     merc,
     settings,

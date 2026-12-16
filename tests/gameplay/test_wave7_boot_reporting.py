@@ -12,8 +12,8 @@ pyom.pyom() covers every step before the first pulse, and the wrap in
 game_loop is gone. So each boot failure is reported exactly once.
 """
 import errno
-import logging
 import json
+import logging
 import os
 import signal
 import sys

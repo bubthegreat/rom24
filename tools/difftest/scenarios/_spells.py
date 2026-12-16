@@ -862,7 +862,6 @@ def fight_section(sweep: Sweep) -> None:
     (magic.c do_cast 363-370 and 456-466), and a spell whose minimum
     position is standing is refused ("You can't concentrate enough.",
     do_cast 332-336)."""
-    s = sweep.s
     for spell, arg in (("magic missile", ""), ("cause light", ""), ("curse", ""), ("armor", ""), ("armor", "self")):
         caster = caster_for(spell, sweep.level)
         if caster is None:

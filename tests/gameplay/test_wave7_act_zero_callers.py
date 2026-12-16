@@ -20,9 +20,9 @@ from types import SimpleNamespace
 import pytest
 
 from rom24 import fight, handler_game, instance, merc
+from rom24.flags import CommFlag, WearFlag
 from tests.gameplay.helpers import make_pc, spawn_item, spawn_mob
 from tests.gameplay.wire import on_the_wire
-from rom24.flags import CommFlag, WearFlag
 
 RABBIT = 3709  # school.are "the rabbit": no spec_fun, no act triggers
 SCHOOL = merc.ROOM_VNUM_SCHOOL  # mud school's entrance

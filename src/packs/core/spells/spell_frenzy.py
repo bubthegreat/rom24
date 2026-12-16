@@ -2,12 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import state_checks
+from rom24 import api, const, game_utils, handler_game, merc, state_checks
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
@@ -32,7 +27,6 @@ def spell_frenzy(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     # RT clerical berserking spell */
     if state_checks.is_affected(victim, sn) or victim.is_affected(AffectFlag.BERSERK):
         if victim == ch:

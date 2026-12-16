@@ -10,8 +10,8 @@ or game_utils.number_range and number_percent (the stock functions of the
 same names).
 """
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
+
 from rom24 import (
     const,
     fight,

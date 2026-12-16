@@ -3,23 +3,15 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import interp
-from rom24 import nanny
-from rom24 import state_checks
-from rom24 import handler_ch
-from rom24 import handler_game
-from rom24 import instance
-from rom24 import api
-from rom24.miniboa import terminal
+from rom24 import api, game_utils, handler_game, instance, merc, nanny, state_checks
 from rom24.flags import AffectFlag, RoomFlag
+from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 
 def do_where(ctx: api.CommandCtx) -> None:

@@ -13,7 +13,8 @@ Every test uses a unique item/character name: the default rooms are shared
 across the whole gameplay test session, and `is_name` keyword matching could
 otherwise pick up a leftover item from another test.
 """
-from helpers import make_pc, spawn_item, run
+from helpers import make_pc, run, spawn_item
+
 from rom24 import instance
 from rom24.flags import PlrFlag
 

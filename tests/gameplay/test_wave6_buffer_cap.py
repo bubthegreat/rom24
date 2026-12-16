@@ -31,8 +31,8 @@ import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
 from rom24 import comm, game_utils, handler_game, instance, merc, nanny
-from rom24.miniboa.telnet import TelnetClient
 from rom24.flags import CommFlag
+from rom24.miniboa.telnet import TelnetClient
 
 ROOM = 3008  # The Defunct Reception: empty, lit, indoors, not safe
 MOB_ROOM = 3001  # The Temple of Mota: the mwhere mobs wait here

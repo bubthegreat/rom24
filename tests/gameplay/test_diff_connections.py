@@ -32,7 +32,7 @@ from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
 )
 
 from rom24 import comm, game_utils, instance, merc, nanny
-from rom24.flags import ActFlag, AffectFlag, PlrFlag
+from rom24.flags import AffectFlag, PlrFlag
 
 DARK_ROOM = 3129  # midgaard.are "On the Concourse": ROOM_DARK, a city street
 LIT_ROOM = merc.ROOM_VNUM_TEMPLE

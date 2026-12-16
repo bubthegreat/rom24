@@ -6,9 +6,9 @@ from __future__ import annotations
 import code
 import logging
 
-logger = logging.getLogger(__name__)
-
 from rom24 import db
+
+logger = logging.getLogger(__name__)
 
 db.boot_db()
 

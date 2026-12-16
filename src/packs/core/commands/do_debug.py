@@ -2,13 +2,9 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, game_utils, handler_pc, merc
 
-from rom24 import handler_pc
-from rom24 import game_utils
-from rom24 import interp
-from rom24 import merc
-from rom24 import api
+logger = logging.getLogger(__name__)
 
 
 def do_debug(ctx: api.CommandCtx) -> None:

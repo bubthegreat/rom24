@@ -3,17 +3,9 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import handler_game
-from rom24 import const
-from rom24 import game_utils
-from rom24 import state_checks
-from rom24 import instance
-from rom24 import hooks
-from rom24.miniboa import terminal
+from rom24 import const, game_utils, handler_game, hooks, instance, merc, state_checks
 from rom24.flags import ActFlag, AffectFlag, CommFlag, ExitFlag, FurnitureFlag, PlrFlag, RoomFlag
+from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
@@ -22,6 +14,8 @@ if TYPE_CHECKING:
     from rom24.handler_pc import Pc
     from rom24.living import Descriptor, Living
     from rom24.nanny import CharDummy
+
+logger = logging.getLogger(__name__)
 
 depth = 0
 

@@ -5,6 +5,7 @@ and do_log did the same to ``ch.act``: the next test of a flag, or the next
 save, then crashed the character.
 """
 from helpers import make_pc, run, spawn_mob
+
 from rom24.flags import AffectFlag, CommFlag, PlrFlag
 
 CITYGUARD = 3068  # midgaard "cityguard guard" -- killable, non-hostile mob
@@ -19,7 +20,7 @@ def test_failed_steal_leaves_affected_by_a_working_bit_field(booted_world, disco
     steal from anyone), guaranteeing the failure branch without an RNG patch.
     """
     thief = make_pc(name="Taskstealthief", level=10)
-    guard = spawn_mob(CITYGUARD, thief.in_room, level=1)  # weak retaliation hit
+    spawn_mob(CITYGUARD, thief.in_room, level=1)  # weak retaliation hit
     thief.affected_by |= AffectFlag.SNEAK
     assert thief.affected_by & AffectFlag.SNEAK
 

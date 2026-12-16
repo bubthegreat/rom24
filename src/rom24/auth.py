@@ -26,15 +26,14 @@ from __future__ import annotations
 
 __author__ = "quixadhal"
 
-import time
-import struct
-import hmac
-import hashlib
 import base64
-import random
+import hashlib
+import hmac
 import logging
-
-from typing import TYPE_CHECKING, Optional
+import random
+import struct
+import time
+from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 

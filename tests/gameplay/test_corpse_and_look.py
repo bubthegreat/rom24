@@ -1,8 +1,8 @@
 """Corpse-on-kill for many mobs + look-<container> defaults to look-in."""
-import pytest
 
-from helpers import make_pc, spawn_mob, spawn_item, run, corpse_in_room
-from rom24 import merc, instance, settings
+from helpers import corpse_in_room, make_pc, run, spawn_item, spawn_mob
+
+from rom24 import instance, merc, settings
 
 
 def _midgaard_mob_vnums(limit=40):
@@ -37,7 +37,7 @@ def test_look_container_defaults_to_look_in(booted_world, monkeypatch):
     pit = spawn_item(3010, room)      # 'pit' container
     bag = spawn_item(3032, pit)       # a bag inside it
 
-    out_in = run(pc, "look in pit")
+    run(pc, "look in pit")
     out_bare = run(pc, "look pit")
     assert "holds" in out_bare.lower() or bag.name.split()[0].lower() in out_bare.lower(), (
         "'look pit' did not show contents (should default to look-in): %r" % out_bare

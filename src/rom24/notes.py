@@ -32,15 +32,12 @@ import logging
 import os
 from typing import TYPE_CHECKING, Any, Self
 
-logger = logging.getLogger(__name__)
-
-from rom24 import atomic_file
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import settings
+from rom24 import atomic_file, game_utils, merc, settings
 
 if TYPE_CHECKING:
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 NOTE_NOTE = "note"
 NOTE_IDEA = "idea"

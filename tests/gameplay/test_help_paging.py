@@ -22,11 +22,10 @@ from types import SimpleNamespace
 import pytest
 from helpers import make_pc, run, spawn_item, spawn_mob
 
-from rom24 import comm, game_utils, handler_game, handler_pc, instance, merc, nanny, notes
-from rom24 import pyom, settings
+from rom24 import comm, game_utils, handler_game, handler_pc, instance, merc, nanny, notes, pyom, settings
+from rom24.flags import CommFlag
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
-from rom24.flags import CommFlag
 
 CONTINUE = "[Hit Return to continue]\n"
 LONG_TEXT = "\n".join("Pager line %02d" % i for i in range(1, 31))

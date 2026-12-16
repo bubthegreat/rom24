@@ -3,15 +3,10 @@ from __future__ import annotations
 import logging
 from typing import cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import hooks
-from rom24 import prog_triggers
-from rom24 import handler_game
-from rom24 import interp
-from rom24 import merc
+from rom24 import api, handler_game, hooks, merc, prog_triggers
 from rom24.flags import AffectFlag, FurnitureFlag
+
+logger = logging.getLogger(__name__)
 
 
 def do_stand(ctx: api.CommandCtx) -> None:

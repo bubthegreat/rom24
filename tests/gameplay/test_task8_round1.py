@@ -7,11 +7,10 @@ task-8-round1-findings.md for the full list and
 section. Fix round 2 made several of these tests deterministic or bounded;
 its "Fix round 2" section lists the RNG/division conversion per file.
 """
-import inspect
 
 import pytest
+from helpers import _room, make_pc, pin_bits, pin_bits_by_caller, pin_range, run, spawn_item, spawn_mob
 
-from helpers import pin_bits_by_caller, _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
 from rom24 import (
     const,
     fight,
@@ -208,7 +207,7 @@ def test_one_hit_poisoned_weapon_without_a_poison_affect_does_not_crash(
     common case right after it's made/enchanted) hit `poison.level` on
     None. Stock: no affect -> use wield->level; an affect -> use its own
     level."""
-    room = _room(merc.ROOM_VNUM_LIMBO)
+    _room(merc.ROOM_VNUM_LIMBO)
     ch = make_pc(name="Poisonwielder", room_vnum=merc.ROOM_VNUM_LIMBO, level=20)
     victim = make_pc(name="Poisonvictim", room_vnum=merc.ROOM_VNUM_LIMBO, level=20)
     sword = spawn_item(SWORD, ch)
@@ -343,7 +342,7 @@ def test_char_update_plague_spread_uses_number_bits_four(
 
 
 def test_spread_plague_uses_number_bits_six(monkeypatch, booted_world):
-    from rom24 import environment, handler_game
+    from rom24 import handler_game
 
     room = _room(merc.ROOM_VNUM_LIMBO)
     host = make_pc(name="Plaguecarrier7", room_vnum=merc.ROOM_VNUM_LIMBO, level=20)

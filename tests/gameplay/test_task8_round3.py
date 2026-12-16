@@ -15,6 +15,7 @@ Items 2-3: fight.death_cry (stock fight.c:1552).
   limited to ITEM_FOOD.
 """
 from helpers import _room, make_pc, pin_bits, run, spawn_mob
+
 from rom24 import fight, handler_game, handler_magic, instance, merc
 from rom24.flags import AffectFlag, PartFlag
 

@@ -6,6 +6,7 @@ import select
 
 import pytest
 from helpers import make_pc
+
 from rom24 import comm, instance, merc, nanny, pyom
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient

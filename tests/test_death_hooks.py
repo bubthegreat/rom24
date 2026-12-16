@@ -3,7 +3,6 @@ tells character_dead after the corpse (rom24.hooks). With no pack, a death is
 stock's: every affect goes."""
 
 import pytest
-
 from helpers import corpse_in_room, make_pc, spawn_mob
 
 from rom24 import fight, handler_game, instance, merc, registry

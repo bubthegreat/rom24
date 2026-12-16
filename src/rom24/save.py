@@ -3,13 +3,12 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING
 
-logger = logging.getLogger(__name__)
-
-from rom24 import const
-from rom24 import handler_pc
+from rom24 import const, handler_pc
 
 if TYPE_CHECKING:
     from rom24.living import Descriptor
+
+logger = logging.getLogger(__name__)
 
 
 def legacy_load_char_obj(d: Descriptor, name: str) -> tuple[bool, handler_pc.Pc]:

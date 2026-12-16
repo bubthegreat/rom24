@@ -20,9 +20,9 @@ import pytest
 from helpers import make_pc, run, spawn_item, spawn_mob
 
 from rom24 import comm, handler_game, handler_pc, instance, merc, nanny, passwords, player_files, pyom
+from rom24.flags import ActFlag, WizFlag
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
-from rom24.flags import ActFlag, WizFlag
 
 
 class _FakeSock:

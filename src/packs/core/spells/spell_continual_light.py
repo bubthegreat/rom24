@@ -1,14 +1,6 @@
 from __future__ import annotations
 
-from rom24 import hooks
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import object_creator
-from rom24 import state_checks
-from rom24 import instance
+from rom24 import api, const, handler_game, handler_magic, hooks, instance, merc, object_creator
 from rom24.flags import ExtraFlag
 
 
@@ -26,11 +18,7 @@ from rom24.flags import ExtraFlag
     msg_obj="",
 )
 def spell_continual_light(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
-    level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     # Stock magic.c spell_continual_light: `if (target_name[0] != '\0')`.
     # The spell is TAR_IGNORE, so vo is always NULL; the argument lives in
     # target_name.

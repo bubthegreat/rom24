@@ -2,13 +2,10 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
 # changes your scroll
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
+from rom24 import api, game_utils, merc
+
+logger = logging.getLogger(__name__)
 
 # Stock keeps the setting minus 2 in ch.lines (room for the "[Hit Return to
 # continue]" line and the prompt); comm.page_to_char pages by ch.lines.

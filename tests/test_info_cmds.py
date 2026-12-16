@@ -3,7 +3,6 @@
 Boots the world once (same pattern as tests/test_e2e_smoke.py) and exercises
 each command against a minimal stub character whose ``send`` captures output.
 """
-import pytest
 
 
 class StubChar:

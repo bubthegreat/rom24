@@ -24,28 +24,26 @@ import subprocess
 import sys
 import threading
 import time
-from collections import OrderedDict
 from types import SimpleNamespace
 
 import pytest
-
 from helpers import _room, make_pc, run
+
 from rom24 import (
     comm,
     game_utils,
     interp,
-    living,
     merc,
     nanny,
-    registry,
     pyom,
+    registry,
     settings,
     stock_rng,
     update,
 )
+from rom24.flags import CommFlag
 from rom24.miniboa import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
-from rom24.flags import CommFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 FAR_ROOM = 3005  # The Temple Square

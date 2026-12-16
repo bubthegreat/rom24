@@ -7,8 +7,8 @@ each fighting step also runs one violence_update round, so a crash anywhere
 reaches discord. The test asserts discord stays empty.
 """
 import pytest
-
 from helpers import _room, make_pc, spawn_item, spawn_mob
+
 from rom24 import boundary, fight, instance, merc
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe

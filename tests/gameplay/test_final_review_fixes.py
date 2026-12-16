@@ -10,13 +10,12 @@ obj->in_room->people, the room's first occupant); magic.c
 spell_enchant_weapon / spell_enchant_armor (disenchant clears extra_flags
 only; ITEM_TAKE and ITEM_NO_SAC are wear flags).
 """
-import json
 import logging
 import os
 
 import pytest
-
 from helpers import _room, make_pc, pin_range, run, spawn_item, spawn_mob
+
 from rom24 import const, db, effects, handler_pc, instance, merc, settings, update, world_classes
 from rom24.flags import ExtraFlag, FurnitureFlag, WearFlag
 

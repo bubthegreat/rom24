@@ -36,8 +36,8 @@ flags; every object that was in the rooms it touches is still there; and
 no room's flags or sector changed, except the scratch room's.
 """
 import pytest
-
 from helpers import _room, make_pc, spawn_item, spawn_mob
+
 from rom24 import (
     boundary,
     comm,

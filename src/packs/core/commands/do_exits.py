@@ -3,13 +3,10 @@ from __future__ import annotations
 import logging
 from typing import cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import instance
-from rom24 import api
+from rom24 import api, instance, merc
 from rom24.flags import ExitFlag, PlrFlag
+
+logger = logging.getLogger(__name__)
 
 
 # Thanks to Zrin for auto-exit part.

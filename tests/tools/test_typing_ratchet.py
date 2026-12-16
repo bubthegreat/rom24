@@ -111,11 +111,25 @@ def test_every_suppression_has_a_reason():
     assert bad == []
 
 
-def test_ci_runs_strict_checks():
-    workflow = (REPO / ".github" / "workflows" / "mypy.yml").read_text()
-    # A warning fails CI too, as it fails test_every_file_is_strict here.
-    assert "uv run ty check src tools --error-on-warning" in workflow
-    assert "uv run ruff check src tools --select ANN" in workflow
+def test_the_build_runs_the_checks():
+    """`make check` is the one gate: CI, the image, the package and the
+    pre-commit hook all run it."""
+    makefile = (REPO / "Makefile").read_text()
+    gate = makefile.split("\ncheck:\n")[1].split("\n\n")[0]
+    # A warning fails the build too, as it fails test_every_file_is_strict here.
+    assert gate.split("\n\t") == ["\tuv run ruff check .", "uv run ty check src tools --error-on-warning"]
+    assert "\nbuild: check\n" in makefile
+    workflows = REPO / ".github" / "workflows"
+    assert "run: make check" in (workflows / "check.yml").read_text()
+    publish = (workflows / "python-publish.yml").read_text()
+    assert 0 < publish.index("make check") < publish.index("uv build")
+    assert "entry: make check" in (REPO / ".pre-commit-config.yaml").read_text()
+
+
+def test_ruff_is_clean():
+    """Lint, sorted imports, annotations and docstrings, in every file."""
+    ruff = subprocess.run([typing_ratchet._executable("ruff"), "check", "--output-format", "concise", "."], cwd=REPO, capture_output=True, text=True, check=False)
+    assert ruff.returncode == 0, ruff.stdout[-3000:]
 
 
 def _pyproject() -> dict:
@@ -156,9 +170,18 @@ def test_pinned_ty_src_exclude():
     assert _pyproject()["tool"]["ty"]["src"]["exclude"] == ["src/areas/*/tests/", "src/packs/*/tests/"]
 
 
-def test_pinned_ruff_ann():
+def test_pinned_ruff_rules():
     lint = _pyproject()["tool"]["ruff"]["lint"]
-    assert "ANN" in lint["select"]
-    assert [code for code in lint.get("ignore", []) if code.startswith("ANN")] == []
-    # The only per-file ignores are for the tests of areas and packs.
-    assert lint["per-file-ignores"] == {"src/areas/*/tests/**": ["ANN"], "src/packs/*/tests/**": ["ANN"]}
+    assert lint["select"] == ["E", "F", "I", "N", "W", "ANN", "D1"]
+    assert [code for code in lint["ignore"] if code.startswith(("ANN", "D", "F"))] == ["D105", "D107"]
+    # Only tests go without annotations and docstrings. A core command's or
+    # spell's file holds one function, whose docstring is enough.
+    tests = ["ANN", "D1", "F811"]
+    assert lint["per-file-ignores"] == {
+        "tests/**": tests,
+        "src/areas/*/tests/**": tests,
+        "src/packs/*/tests/**": tests,
+        "**/conftest.py": ["ANN", "D1"],
+        "src/packs/core/commands/*.py": ["D100"],
+        "src/packs/core/spells/*.py": ["D100"],
+    }

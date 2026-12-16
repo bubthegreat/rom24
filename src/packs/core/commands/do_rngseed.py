@@ -9,15 +9,12 @@ not in command_order.json, so it ranks after every stock command and no
 stock abbreviation changes (tools/stock_c/README.md "Harness commands").
 """
 from __future__ import annotations
+
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, game_utils, merc, settings, stock_rng
 
-from rom24 import api
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import settings
-from rom24 import stock_rng
+logger = logging.getLogger(__name__)
 
 
 def do_rngseed(ctx: api.CommandCtx) -> None:

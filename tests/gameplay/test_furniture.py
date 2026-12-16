@@ -18,10 +18,10 @@ KeyError for everyone in the room. ``update.hit_gain``/``mana_gain``/
 ``move_gain`` read ``ch.on.value[...]`` directly, which is always wrong once
 ``ch.on`` is an id.
 """
-from rom24 import handler_game, instance, merc, update  # noqa: F401 (handler_game
 # import order avoids rom24's known update<->environment circular-import quirk)
+from helpers import _room, make_pc, run, spawn_item
 
-from helpers import make_pc, run, spawn_item, _room
+from rom24 import handler_game, instance, merc, update  # noqa: F401 (handler_game
 from rom24.flags import FurnitureFlag, WearFlag
 
 
@@ -56,7 +56,7 @@ def test_look_shows_is_sleeping_on_for_another_player(booted_world, discord):
     room = _room(merc.ROOM_VNUM_ALTAR)
     sleeper = make_pc(name="Sleeper2", room_vnum=merc.ROOM_VNUM_ALTAR)
     looker = make_pc(name="Looker2", room_vnum=merc.ROOM_VNUM_ALTAR)
-    bed = _furniture(room, "sleepbedF7", FurnitureFlag.SLEEP_ON)
+    _furniture(room, "sleepbedF7", FurnitureFlag.SLEEP_ON)
 
     run(sleeper, "sleep sleepbedF7")
     out = run(looker, "look")
@@ -135,7 +135,7 @@ def test_stand_clears_on(booted_world, discord):
     run(pc, "sit chairF10")
     assert pc.on == chair.instance_id
 
-    out = run(pc, "stand")
+    run(pc, "stand")
     assert pc.position == merc.POS_STANDING
     assert pc.on is None
     assert discord.drain() == []

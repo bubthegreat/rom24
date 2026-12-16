@@ -1,14 +1,9 @@
 from __future__ import annotations
 
-__author__ = "syn"
 import logging
 from typing import TYPE_CHECKING, TypeVar, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import game_utils
-from rom24 import hooks
+from rom24 import game_utils, hooks, merc
 from rom24.flags import ActFlag, AffectFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -19,6 +14,10 @@ if TYPE_CHECKING:
     from rom24.handler_pc import Pc
     from rom24.living import Living
 
+
+__author__ = "syn"
+
+logger = logging.getLogger(__name__)
 
 _K = TypeVar("_K", bound="Hashable")
 _V = TypeVar("_V")

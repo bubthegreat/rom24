@@ -2,12 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from rom24 import api, const, handler_game, handler_magic, merc, state_checks
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -27,11 +22,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_cure_poison(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     if not state_checks.is_affected(victim, "poison"):
         if victim == ch:
             ch.send("You aren't poisoned.\n")

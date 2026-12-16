@@ -3,19 +3,14 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import comm
-from rom24 import merc
-from rom24 import game_utils
-from rom24 import instance
-from rom24 import music
-from rom24 import api
+from rom24 import api, comm, game_utils, instance, merc, music
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 
 def _find_juke(ch: Living) -> Items | None:

@@ -4,10 +4,23 @@ import typing
 from types import SimpleNamespace
 
 import pytest
-
 from helpers import _room, corpse_in_room, make_pc, run, spawn_item, spawn_mob
 
-from rom24 import comm, const, db, fight, handler_magic, handler_pc, hooks, instance, interp, merc, nanny, registry, settings
+from rom24 import (
+    comm,
+    const,
+    db,
+    fight,
+    handler_magic,
+    handler_pc,
+    hooks,
+    instance,
+    interp,
+    merc,
+    nanny,
+    registry,
+    settings,
+)
 from rom24.flags import AffectFlag, PlrFlag
 
 CITYGUARD, SWORD, BAG = 3060, 3022, 3032
@@ -429,6 +442,7 @@ def test_a_pfile_moves_to_the_dead_or_is_gone(two):
 
 def test_a_new_name_may_be_refused(pack, booted_world, monkeypatch):
     from test_new_character_login import _FakeSock, _type  # the login's own helpers
+
     from rom24.miniboa.telnet import TelnetClient
 
     pack("@api.hook(api.hooks.name_refused)\ndef no(name):\n    return name == 'Asktaken' or None\n")

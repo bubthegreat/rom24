@@ -4,8 +4,9 @@ test_combat.py only checks a kill leaves a corpse. These assert the numbers
 behind combat: a hit lowers the victim's hp, a kill grants experience, and
 'flee' ends the fight.
 """
-from helpers import make_pc, spawn_mob, run
-from rom24 import merc, instance, fight
+from helpers import make_pc, run, spawn_mob
+
+from rom24 import fight, instance, merc
 
 
 def test_hit_reduces_hp(booted_world):

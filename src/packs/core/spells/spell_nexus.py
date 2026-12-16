@@ -2,15 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import hooks
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import object_creator
-from rom24 import instance
-from rom24 import game_utils
+from rom24 import api, const, game_utils, handler_game, handler_magic, hooks, instance, merc, object_creator
 from rom24.flags import ImmFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -31,11 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_nexus(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target
-    target = ctx.target_type
     from_room = ch.in_room
     victim = ch.get_char_world(handler_magic.target_name)
     # Stock reads victim->in_room only after the NULL test.

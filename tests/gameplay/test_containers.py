@@ -3,7 +3,8 @@
 A closed container must refuse 'put' instead of swallowing the item, and 'open'
 must let it back in. The bag (vnum 3032) is made closeable for the test.
 """
-from helpers import make_pc, spawn_item, run
+from helpers import make_pc, run, spawn_item
+
 from rom24.flags import ContainerFlag
 
 

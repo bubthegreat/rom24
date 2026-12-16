@@ -3,20 +3,15 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import const
-from rom24 import object_creator
-from rom24 import instance
+from rom24 import api, const, instance, merc, object_creator
 from rom24.flags import WeaponFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 
 # Stock equip_char(): equip directly, with none of wear_obj's weight /

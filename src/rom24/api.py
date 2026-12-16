@@ -25,22 +25,22 @@ import typing
 from typing import TYPE_CHECKING
 
 from rom24 import (
-    merc,
-    interp,
     channels,
-    fight,
-    handler_game,
-    state_checks,
-    instance,
     const,
+    fight,
     game_utils,
-    handler_magic,
-    object_creator,
     handler_ch,
+    handler_game,
     handler_item,
+    handler_magic,
+    instance,
+    interp,
+    merc,
+    object_creator,
     prog_triggers,
     registry,
     special as _special,
+    state_checks,
 )
 
 if TYPE_CHECKING:
@@ -54,10 +54,10 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.interp import DoFun
     from rom24.living import Living
-    from rom24.registry import Kind
 
     # The loop below copies these onto api at run time; ty cannot follow it.
     from rom24.merc import *  # noqa: F403 the type checker's view of the loop below
+    from rom24.registry import Kind
 
     class CommandFunc(Protocol):
         """A ctx-style command: ``def do_x(ctx: api.CommandCtx) -> None``."""
@@ -90,8 +90,21 @@ for _name in dir(merc):
     if not _name.startswith("_"):
         globals()[_name] = getattr(merc, _name)
 
+# What a pack may listen to or decide: @api.hook(api.hooks.character_died).
+from rom24 import hooks as hooks  # noqa: E402 after the merc loop above
+
+# Who may hear a channel (api.channel's scope): those in the speaker's area.
+from rom24.channels import same_area as same_area  # noqa: E402 as above
+
+# The bases of a race and of a class: a pack's subclass says how it plays.
+from rom24.const import Guild as Guild, PcRace as PcRace, Race as Race  # noqa: E402 as above
+
+# A pack's place to wear things: api.wear_slot("badge", BADGE, "<pinned on>  ", "You pin it on.").
+# Other words for one of stock's: api.wear_label("waist", "<girt about waist>  ").
+from rom24.equipment import wear_label as wear_label, wear_slot as wear_slot  # noqa: E402 as above
+
 # The flag families, and flag() for a pack's own.
-from rom24.flags import (  # noqa: E402 after the merc loop above
+from rom24.flags import (  # noqa: E402 as above
     ActFlag as ActFlag,
     AffectFlag as AffectFlag,
     CommFlag as CommFlag,
@@ -106,21 +119,15 @@ from rom24.flags import (  # noqa: E402 after the merc loop above
     PartFlag as PartFlag,
     PlrFlag as PlrFlag,
     RoomFlag as RoomFlag,
-    WearFlag as WearFlag,
     WeaponFlag as WeaponFlag,
+    WearFlag as WearFlag,
     WizFlag as WizFlag,
     flag as flag,
 )
-
-# The bases of a race and of a class: a pack's subclass says how it plays.
-from rom24.const import Guild as Guild, PcRace as PcRace, Race as Race  # noqa: E402 as above
+from rom24.hooks import hook as hook  # noqa: E402 as above
 
 # missing(who, lines): tell the load report what a pack names and nothing has.
 from rom24.loading import missing as missing  # noqa: E402 as above
-
-# What a pack may listen to or decide: @api.hook(api.hooks.character_died).
-from rom24 import hooks as hooks  # noqa: E402 as above
-from rom24.hooks import hook as hook  # noqa: E402 as above
 
 # What a mob or a room does when something happens near it.
 from rom24.prog_triggers import (  # noqa: E402 as above
@@ -145,13 +152,6 @@ from rom24.prog_triggers import (  # noqa: E402 as above
     on_speech as on_speech,
     on_wear as on_wear,
 )
-
-# A pack's place to wear things: api.wear_slot("badge", BADGE, "<pinned on>  ", "You pin it on.").
-# Other words for one of stock's: api.wear_label("waist", "<girt about waist>  ").
-from rom24.equipment import wear_label as wear_label, wear_slot as wear_slot  # noqa: E402 as above
-
-# Who may hear a channel (api.channel's scope): those in the speaker's area.
-from rom24.channels import same_area as same_area  # noqa: E402 as above
 
 # A pack's own data on a player, an area, a room, a mob or an object.
 from rom24.sections import Section as Section, section as section  # noqa: E402 as above

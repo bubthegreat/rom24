@@ -15,8 +15,8 @@ here that reaches across the world (get_char_world), so its targets are
 limited to ones that cannot name a boot mob.
 """
 import pytest
-
 from helpers import _room, make_pc, spawn_item, spawn_mob
+
 from rom24 import boundary, fight, handler_magic, instance, merc
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe

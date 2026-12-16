@@ -3,7 +3,6 @@ of stock's commands, and the registry of channels (api.channel)."""
 import sys
 
 import pytest
-
 from helpers import _room, make_pc, run, spawn_mob
 
 from rom24 import channels, hooks, instance, interp, merc, nanny, registry, reload

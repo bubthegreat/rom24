@@ -19,8 +19,8 @@ import time
 from types import SimpleNamespace
 
 import pytest
-
 from helpers import make_pc, spawn_mob
+
 from rom24 import handler_game, instance, merc
 from tests.gameplay.wire import on_the_wire
 

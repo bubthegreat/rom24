@@ -17,8 +17,8 @@ import io
 import pathlib
 
 import pytest
-
 from helpers import _room, make_pc, run, spawn_mob
+
 from rom24 import handler_magic, instance, merc, rng_trace, stock_rng
 from rom24.flags import AffectFlag
 

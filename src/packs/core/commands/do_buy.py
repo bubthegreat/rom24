@@ -3,19 +3,18 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import game_utils
-from rom24 import handler_ch
-from rom24 import handler_game
-from rom24 import handler_room
-from rom24 import interp
-from rom24 import api
-from rom24 import object_creator
-from rom24 import shop_utils
-from rom24 import instance
-from rom24 import hooks
+from rom24 import (
+    api,
+    game_utils,
+    handler_ch,
+    handler_game,
+    handler_room,
+    hooks,
+    instance,
+    merc,
+    object_creator,
+    shop_utils,
+)
 from rom24.flags import ActFlag, AffectFlag, CommFlag, ExtraFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -23,6 +22,8 @@ if TYPE_CHECKING:
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
+
+logger = logging.getLogger(__name__)
 
 
 def do_buy(ctx: api.CommandCtx) -> None:

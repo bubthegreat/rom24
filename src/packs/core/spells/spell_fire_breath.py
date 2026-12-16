@@ -2,15 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import effects
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import instance
-from rom24 import merc
+from rom24 import api, const, effects, fight, game_utils, handler_game, handler_magic, instance, merc
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -35,7 +27,6 @@ def spell_fire_breath(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     handler_game.act(
         "$n breathes forth a cone of fire.", ch, None, victim, merc.TO_NOTVICT
     )

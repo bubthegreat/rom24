@@ -19,11 +19,11 @@ stays empty, and that no character the test did not make moved, lost
 gold, silver or hit points, or changed its act, comm or affect flags.
 """
 import pytest
-
 from helpers import _room, make_pc, spawn_mob
+
 from rom24 import boundary, comm, instance, merc, nanny, settings
-from rom24.miniboa.telnet import TelnetClient
 from rom24.flags import ActFlag
+from rom24.miniboa.telnet import TelnetClient
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 CITYGUARD = 3068

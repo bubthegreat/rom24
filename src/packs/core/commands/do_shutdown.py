@@ -2,19 +2,13 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, comm, game_utils, merc, settings
 
-from rom24 import api
-from rom24 import comm
-from rom24 import game_utils
-from rom24 import settings
-from rom24 import merc
-from rom24 import interp
+logger = logging.getLogger(__name__)
 
 
 def do_shutdown(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     # Stock act_wiz.c 2044-2051: the line goes to SHUTDOWN_FILE, then
     # "\n\r" is added and it is echoed, so do_echo's own newline leaves a
     # blank line. (Stock fills buf only when invis_level < LEVEL_HERO and
@@ -31,7 +25,6 @@ def do_shutdown(ctx: api.CommandCtx) -> None:
 
 def do_shutdow(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("If you want to SHUTDOWN, spell it out.\n")
     return
 

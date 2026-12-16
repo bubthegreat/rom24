@@ -2,12 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_magic
-from rom24 import merc
+from rom24 import api, const, fight, game_utils, handler_magic, merc
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -31,7 +26,6 @@ def spell_shocking_grasp(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     dam_each = [
         0,
         0,

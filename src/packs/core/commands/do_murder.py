@@ -2,17 +2,10 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import hooks
-from rom24 import merc
-from rom24 import interp
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
+from rom24 import api, fight, game_utils, handler_game, hooks, merc, state_checks
 from rom24.flags import ActFlag, AffectFlag
+
+logger = logging.getLogger(__name__)
 
 
 def do_murder(ctx: api.CommandCtx) -> None:
@@ -58,7 +51,6 @@ def do_murder(ctx: api.CommandCtx) -> None:
 
 def do_murde(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("If you want to MURDER, spell it out.\n")
     return
 

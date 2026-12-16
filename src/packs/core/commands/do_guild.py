@@ -2,14 +2,9 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, game_utils, merc, state_checks, tables
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import tables
-from rom24 import game_utils
-from rom24 import state_checks
+logger = logging.getLogger(__name__)
 
 
 def do_guild(ctx: api.CommandCtx) -> None:

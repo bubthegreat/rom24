@@ -30,7 +30,7 @@ interp.register_command(
 
 
 def test_pack_ships_a_command(booted_world, tmp_path):
-    from rom24 import packs, interp
+    from rom24 import interp, packs
 
     root = str(tmp_path)
     pack = os.path.join(root, "zzcmdpack")

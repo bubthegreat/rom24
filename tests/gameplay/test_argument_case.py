@@ -7,7 +7,8 @@ remainder came back lowercased too. Every command that prints its argument
 (say, tell, emote, title, ...) lost the player's capitals.
 """
 
-from helpers import make_pc, pin_range, spawn_item, spawn_mob, run
+from helpers import make_pc, pin_range, run, spawn_item, spawn_mob
+
 from rom24 import game_utils, handler_game, instance, merc, passwords
 from rom24.flags import ActFlag
 

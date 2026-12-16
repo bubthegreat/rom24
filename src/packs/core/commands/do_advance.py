@@ -3,17 +3,12 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import hooks
-from rom24 import game_utils
-from rom24 import update
-from rom24 import interp
-from rom24 import api
+from rom24 import api, game_utils, hooks, merc, update
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
+
+logger = logging.getLogger(__name__)
 
 
 def do_advance(ctx: api.CommandCtx) -> None:

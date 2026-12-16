@@ -2,15 +2,10 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import channels
-from rom24 import hooks
-from rom24 import instance
+from rom24 import api, channels, hooks, instance, merc
 from rom24.flags import CommFlag
+
+logger = logging.getLogger(__name__)
 
 
 def do_gtell(ctx: api.CommandCtx) -> None:

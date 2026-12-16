@@ -9,9 +9,9 @@ swallowed by ``boundary.guard``.
 """
 from types import SimpleNamespace
 
-from helpers import make_pc, spawn_mob, spawn_item, run
+from helpers import make_pc, run, spawn_item, spawn_mob
 
-from rom24 import merc, handler_pc, comm, nanny, shop_utils, interp
+from rom24 import comm, handler_pc, interp, merc, nanny, shop_utils
 from rom24.flags import PlrFlag
 
 

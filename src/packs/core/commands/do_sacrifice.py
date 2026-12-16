@@ -3,21 +3,13 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import instance
-from rom24 import prog_triggers
-from rom24 import hooks
+from rom24 import api, game_utils, handler_game, hooks, instance, merc, prog_triggers
 from rom24.flags import PlrFlag, WearFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
+
+logger = logging.getLogger(__name__)
 
 
 def do_sacrifice(ctx: api.CommandCtx) -> None:

@@ -11,8 +11,7 @@ import re
 
 import pytest
 
-from tools.difftest.scenarios import _fights as fx
-from tools.difftest.scenarios import fight_events, fight_specs, fights_1, fights_10, fights_30, fights_50
+from tools.difftest.scenarios import _fights as fx, fight_events, fight_specs, fights_1, fights_10, fights_30, fights_50
 
 AREA = pathlib.Path(__file__).resolve().parents[2] / ".superpowers" / "ref" / "rom24b6" / "area"
 needs_areas = pytest.mark.skipif(not AREA.is_dir(), reason="stock reference tree not present")

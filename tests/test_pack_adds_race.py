@@ -9,7 +9,7 @@ import shutil
 
 import pytest
 
-from rom24 import settings, packs, const, flags
+from rom24 import const, flags, packs, settings
 from rom24.database import tracker
 from rom24.database.read import read_tables as rt
 from rom24.flags import AffectFlag

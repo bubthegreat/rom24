@@ -1,11 +1,11 @@
 """Fixtures shared by the gameplay tests that drive comm.game_pulse()
 with real TelnetClients (moved here from test_game_pulse.py)."""
 import pytest
+from test_new_character_login import _FakeSock
 
 from rom24 import comm, merc, nanny, update
-from rom24.miniboa.telnet import TelnetClient
-from test_new_character_login import _FakeSock
 from rom24.flags import CommFlag
+from rom24.miniboa.telnet import TelnetClient
 
 
 @pytest.fixture

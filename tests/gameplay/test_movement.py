@@ -4,7 +4,8 @@ Smoke only proves 'north' does not raise. These assert the player actually
 changes rooms, and that a closed exit stops the move instead of silently
 teleporting through it.
 """
-from helpers import make_pc, spawn_mob, run, _room
+from helpers import _room, make_pc, run, spawn_mob
+
 from rom24 import game_utils, merc, settings
 from rom24.flags import ExitFlag, RoomFlag
 

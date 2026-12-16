@@ -3,19 +3,13 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import const
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import api
-from rom24 import game_utils
+from rom24 import api, const, game_utils, handler_game, merc, state_checks
 from rom24.flags import ExtraFlag, WeaponFlag
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
+
+logger = logging.getLogger(__name__)
 
 
 # for poisoning weapons and food/drink

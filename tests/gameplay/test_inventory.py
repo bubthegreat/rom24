@@ -7,8 +7,7 @@ actually moves between room, inventory, another character, and equip slots.
 Assertions use item identity (``instance_id``) so leftover same-named items
 from earlier tests in the session-scoped world cannot mask a failure.
 """
-from helpers import make_pc, spawn_mob, spawn_item, run
-from rom24 import merc
+from helpers import make_pc, run, spawn_item, spawn_mob
 
 
 def test_get_from_room(booted_world):

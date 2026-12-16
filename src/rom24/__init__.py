@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import os
 import logging
 import logging.config
+import os
 from typing import override
 
 LIBRARY_NAME = os.path.basename(os.path.dirname(__file__))

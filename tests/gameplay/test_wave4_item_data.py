@@ -17,15 +17,11 @@ index's list live (act_info.c 1121 and 1130, 1153 and 1161).
 """
 
 import json
-import logging
 import os
-import pathlib
-
-import pytest
 
 from helpers import make_pc, run, spawn_item
 
-from rom24 import flags, handler_game, handler_pc, instance, merc, object_creator, world_classes
+from rom24 import handler_game, handler_pc, instance, merc, object_creator, world_classes
 from rom24.flags import ExtraFlag, WeaponFlag, WearFlag
 
 LONG_SWORD = 3022

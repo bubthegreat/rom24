@@ -3,20 +3,16 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import comm
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
+from rom24 import api, comm, merc
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
 
+logger = logging.getLogger(__name__)
+
 
 def do_replay(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     if ch.is_npc():
         ch.send("You can't replay.\n")
         return

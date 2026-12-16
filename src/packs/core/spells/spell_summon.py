@@ -2,12 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import hooks
+from rom24 import api, const, handler_game, handler_magic, hooks, merc
 from rom24.flags import ActFlag, ImmFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -29,16 +24,14 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_summon(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target
-    target = ctx.target_type
     victim = ch.get_char_world(handler_magic.target_name)
     if (
         not victim
         or victim == ch
-        or victim.in_room == None
+        or victim.in_room is None
         or ch.in_room.room_flags & RoomFlag.SAFE  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_summon (magic.c 4321) reads the NULL in_room's room_flags
         or victim.in_room.room_flags & RoomFlag.SAFE
         or victim.in_room.room_flags & RoomFlag.PRIVATE

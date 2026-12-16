@@ -5,7 +5,6 @@ import os
 import shutil
 
 import pytest
-
 from helpers import make_pc, run, spawn_item
 
 from rom24 import area_loader_json, db, instance, loading, merc, registry, reload, settings

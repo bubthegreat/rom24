@@ -18,18 +18,14 @@ import logging
 import os
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import settings
-from rom24 import instance
-from rom24 import handler_ch
-from rom24 import handler_game
+from rom24 import handler_ch, handler_game, instance, merc, settings
 from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 MAX_SONGS = 20
 MAX_LINES = 100

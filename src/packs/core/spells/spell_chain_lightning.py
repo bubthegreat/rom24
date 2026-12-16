@@ -3,14 +3,7 @@ from __future__ import annotations
 import functools
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import instance
+from rom24 import api, const, fight, game_utils, handler_game, handler_magic, instance, merc
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -34,7 +27,6 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     # H first strike */
     handler_game.act(
         "A lightning bolt leaps from $n's hand and arcs to $N.",
@@ -91,7 +83,7 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
                 level = level - 4  # decrement damage */
 
         if not found:  # no target found, hit the caster */
-            if ch == None:
+            if ch is None:
                 return
 
             if last_vict == ch:  # no double hits */
@@ -117,5 +109,5 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
                 dam = game_utils.c_div(dam, 3)
             fight.damage(ch, ch, dam, sn, merc.DAM_LIGHTNING, True)
             level = level - 4  # decrement damage */
-            if ch == None:
+            if ch is None:
                 return

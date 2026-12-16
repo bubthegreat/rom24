@@ -13,10 +13,10 @@ afterwards: ``do_play`` picks the *first* jukebox it finds in the room, so a
 stale one left behind by an earlier test would shadow the one a later test
 just spawned.
 """
-from helpers import make_pc, _room, run, spawn_item
+from helpers import _room, make_pc, run, spawn_item
+
 from rom24 import merc, music, update
 from rom24.flags import CommFlag
-
 
 JUKEBOX_VNUM = 3200
 ROOM_VNUM = merc.ROOM_VNUM_SCHOOL
@@ -142,8 +142,9 @@ def test_play_loud_succeeds_for_an_immortal_and_broadcasts(booted_world, discord
     nomusic_listener = make_pc(name="Earplugs")
     nomusic_listener.comm |= CommFlag.NOMUSIC
 
-    from rom24 import nanny
     from types import MethodType
+
+    from rom24 import nanny
 
     class _ListenerDesc:
         def __init__(self, character):

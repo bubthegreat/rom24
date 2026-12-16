@@ -3,25 +3,16 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import game_utils
-from rom24 import handler_ch
-from rom24 import handler_game
-from rom24 import hooks
-from rom24 import interp
-from rom24 import api
-from rom24 import const
-from rom24 import instance
-from rom24 import settings
-from rom24.miniboa import terminal
+from rom24 import api, const, game_utils, handler_ch, handler_game, hooks, instance, merc, settings
 from rom24.flags import CommFlag, ContainerFlag, ExitFlag, PlrFlag
+from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
     from rom24.handler_room import Room
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 
 def _show_container(ch: Living, item: Items) -> bool:

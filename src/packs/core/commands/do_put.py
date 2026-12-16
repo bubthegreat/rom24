@@ -3,17 +3,10 @@ from __future__ import annotations
 import logging
 from typing import cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import hooks
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import instance
+from rom24 import api, game_utils, handler_game, hooks, instance, merc, state_checks
 from rom24.flags import ContainerFlag, ExtraFlag, WearFlag
+
+logger = logging.getLogger(__name__)
 
 
 def do_put(ctx: api.CommandCtx) -> None:

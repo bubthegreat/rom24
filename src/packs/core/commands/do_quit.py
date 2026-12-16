@@ -3,15 +3,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import comm
-from rom24 import handler_ch
-from rom24 import handler_game
-from rom24 import hooks
+from rom24 import api, comm, handler_ch, handler_game, hooks, merc
 from rom24.flags import WizFlag
 
 if TYPE_CHECKING:
@@ -19,10 +11,11 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.miniboa.telnet import TelnetClient
 
+logger = logging.getLogger(__name__)
+
 
 def do_quit(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     if ch.is_npc() or hooks.quits(cast("Pc", ch)):  # Pc: is_npc() is tested first (see Living.is_npc)
         return
     if ch.position == merc.POS_FIGHTING:
@@ -63,7 +56,6 @@ def do_quit(ctx: api.CommandCtx) -> None:
 
 def do_qui(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("If you want to QUIT, you have to spell it out.\n")
     return
 

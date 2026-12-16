@@ -25,7 +25,7 @@ direct, deterministic witness of truncating vs. floor division.
 """
 from helpers import _room, make_pc, pin_bits_by_caller, spawn_mob
 
-from rom24 import fight, game_utils, merc, state_checks
+from rom24 import fight, merc, state_checks
 from rom24.flags import ActFlag
 
 

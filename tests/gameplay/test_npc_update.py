@@ -6,8 +6,8 @@ ROM skips a mob when its area is empty, unless the mob is ACT_UPDATE_ALWAYS:
         continue;
 """
 import pytest
-
 from helpers import _room, spawn_mob
+
 from rom24 import instance, merc, special, update
 from rom24.flags import ActFlag
 

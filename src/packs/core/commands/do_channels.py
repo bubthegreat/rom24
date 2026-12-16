@@ -3,22 +3,18 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import channels
+from rom24 import api, channels, merc
 from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
 
+logger = logging.getLogger(__name__)
+
 # RT code to display channel status
 def do_channels(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     # lists all channels and their status
     ch.send("   channel     status\n")
     ch.send("---------------------\n")

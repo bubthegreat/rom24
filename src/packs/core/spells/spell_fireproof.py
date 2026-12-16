@@ -2,12 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import state_checks
+from rom24 import api, const, game_utils, handler_game, merc
 from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
@@ -32,7 +27,6 @@ def spell_fireproof(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target
-    target = ctx.target_type
     obj = cast("Items", victim)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.extra_flags & ExtraFlag.BURN_PROOF:
         handler_game.act(

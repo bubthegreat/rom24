@@ -29,25 +29,21 @@ Manage one Telnet client connected via a TCP/IP socket.
 
 from __future__ import annotations
 
-import sys
-import socket
-import time
 import logging
+import socket
+import sys
+import time
 from collections import deque
 from typing import TYPE_CHECKING, NoReturn, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24.miniboa.terminal import color_convert
-from rom24.miniboa.terminal import word_wrap
+from rom24.miniboa.terminal import color_convert, word_wrap
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+    from typing import Protocol
 
     from rom24.living import Descriptor, Living
     from rom24.nanny import CharDummy
-
-    from typing import Protocol
 
     # A nanny state (nanny.con_get_name ... nanny.con_playing): it runs
     # the descriptor's next input line. comm.set_connected binds one.
@@ -57,6 +53,8 @@ if TYPE_CHECKING:
         """TelnetClient.send's parameters (raw_send keeps that method)."""
 
         def __call__(self, text: str, wrap: int | None = None, terminal: str = "ansi") -> None: ...
+
+logger = logging.getLogger(__name__)
 
 
 # ---[ Telnet Notes ]-----------------------------------------------------------
@@ -154,7 +152,7 @@ LINEMO = chr(34)  # Line Mode
 
 
 # --[ Connection Lost ]---------------------------------------------------------
-class ConnectionLost(Exception):
+class ConnectionLost(Exception):  # noqa: N818 miniboa's own name
     """
     Custom exception to signal a lost connection to the Telnet Server.
     """
@@ -920,37 +918,37 @@ class TelnetClient(object):
 
     def _check_local_option(self, option: str) -> int:
         """Test the status of local negotiated Telnet options."""
-        if not option in self.telnet_opt_dict:
+        if option not in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         return self.telnet_opt_dict[option].local_option
 
     def _note_local_option(self, option: str, state: bool) -> None:
         """Record the status of local negotiated Telnet options."""
-        if not option in self.telnet_opt_dict:
+        if option not in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         self.telnet_opt_dict[option].local_option = state
 
     def _check_remote_option(self, option: str) -> int:
         """Test the status of remote negotiated Telnet options."""
-        if not option in self.telnet_opt_dict:
+        if option not in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         return self.telnet_opt_dict[option].remote_option
 
     def _note_remote_option(self, option: str, state: bool) -> None:
         """Record the status of local negotiated Telnet options."""
-        if not option in self.telnet_opt_dict:
+        if option not in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         self.telnet_opt_dict[option].remote_option = state
 
     def _check_reply_pending(self, option: str) -> bool:
         """Test the status of requested Telnet options."""
-        if not option in self.telnet_opt_dict:
+        if option not in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         return self.telnet_opt_dict[option].reply_pending
 
     def _note_reply_pending(self, option: str, state: bool) -> None:
         """Record the status of requested Telnet options."""
-        if not option in self.telnet_opt_dict:
+        if option not in self.telnet_opt_dict:
             self.telnet_opt_dict[option] = TelnetOption()
         self.telnet_opt_dict[option].reply_pending = state
 

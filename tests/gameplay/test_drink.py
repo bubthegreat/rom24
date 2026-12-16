@@ -8,6 +8,7 @@ and read a liq_affect field that does not exist (AttributeError on a drink
 container), so every drink crashed.
 """
 from helpers import _room, make_pc, run, spawn_item
+
 from rom24 import const, instance, merc
 
 ROOM = 3008

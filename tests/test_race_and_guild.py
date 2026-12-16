@@ -4,7 +4,6 @@ import os
 import shutil
 
 import pytest
-
 from helpers import make_pc, run
 
 from rom24 import const, game_utils, handler_pc, instance, loading, merc, packs, registry, settings

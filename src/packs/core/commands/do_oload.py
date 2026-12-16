@@ -2,16 +2,10 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import merc
-from rom24 import object_creator
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import instance
+from rom24 import api, game_utils, handler_game, instance, merc, object_creator
 from rom24.flags import WearFlag, WizFlag
+
+logger = logging.getLogger(__name__)
 
 
 def do_oload(ctx: api.CommandCtx) -> None:

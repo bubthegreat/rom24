@@ -7,11 +7,10 @@ that `string` (or a player) set must go in through terminal.as_typed.
 """
 
 from rom24 import comm, merc, settings
+from rom24.flags import CommFlag
 from rom24.miniboa import terminal
-
 from tests.gameplay.helpers import make_pc, spawn_mob
 from tests.gameplay.wire import on_the_wire
-from rom24.flags import CommFlag
 
 TEXT = "a ]]b[[ c"
 RABBIT = 3709  # school.are "the rabbit"

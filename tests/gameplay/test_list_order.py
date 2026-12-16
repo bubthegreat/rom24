@@ -12,12 +12,10 @@ object, so the oldest is written first; fread_obj then obj_to_char's each one
 in file order, and the prepends rebuild the list newest-first. A pfile round
 trip keeps the order exactly.
 """
-import json
-import os
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
-from rom24 import handler_pc, instance, merc, object_creator, settings
+from rom24 import handler_pc, instance, merc, object_creator
 from rom24.flags import ActFlag, ExtraFlag
 
 ROOM = merc.ROOM_VNUM_LIMBO

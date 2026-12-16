@@ -2,12 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import instance
-from rom24 import merc
+from rom24 import api, const, handler_game, handler_magic, instance, merc
 from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
@@ -29,12 +24,10 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_remove_curse(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    found = False
     # do object cases first */
     if target == merc.TARGET_ITEM:
         obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)

@@ -3,19 +3,12 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import fight
-from rom24 import interp
-from rom24 import nanny
-from rom24 import game_utils
-from rom24 import api
-from rom24 import hooks
+from rom24 import api, fight, game_utils, handler_game, hooks, merc, nanny
 
 if TYPE_CHECKING:
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 
 def do_transfer(ctx: api.CommandCtx) -> None:

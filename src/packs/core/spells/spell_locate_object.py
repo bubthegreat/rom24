@@ -2,16 +2,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import comm
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
-from rom24 import instance
-from rom24.miniboa import terminal
+from rom24 import api, comm, const, game_utils, handler_magic, instance, merc, state_checks
 from rom24.flags import ExtraFlag
+from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
@@ -31,11 +24,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_locate_object(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     found = False
     number = 0
     max_found = 200 if ch.is_immortal() else 2 * level

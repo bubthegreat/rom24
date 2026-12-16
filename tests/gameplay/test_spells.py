@@ -4,7 +4,8 @@
 roll, so the effect-based checks retry a few times; the mana-cost and mana-gate
 checks are deterministic (they hold whether or not the roll succeeds).
 """
-from helpers import make_pc, spawn_mob, run
+from helpers import make_pc, run, spawn_mob
+
 from rom24 import const, fight, instance, merc
 from rom24.flags import PlrFlag
 

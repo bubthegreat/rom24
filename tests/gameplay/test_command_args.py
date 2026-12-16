@@ -184,7 +184,7 @@ def test_spell_ventriloquate_reads_target_name_not_ctx_target(
 def test_cast_sets_target_name_to_whole_remainder(booted_world, monkeypatch, discord):
     """do_cast must set handler_magic.target_name to the WHOLE remainder
     after the spell name, not just the second word."""
-    from rom24 import handler_magic, const
+    from rom24 import const, handler_magic
 
     pin_range(monkeypatch, lambda a, b: 1)  # win concentration roll
     seen = {}

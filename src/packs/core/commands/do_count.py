@@ -3,21 +3,16 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import handler_ch
-from rom24 import merc
-from rom24 import interp
-from rom24 import nanny
-from rom24 import api
+from rom24 import api, merc, nanny
 
 if TYPE_CHECKING:
     from rom24.living import Living
 
+logger = logging.getLogger(__name__)
+
 
 def do_count(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     # Stock act_info.c 2091: can_see(ch, d->character), the body in use
     # (a switched immortal's mob), not the original.
     count = len(

@@ -3,20 +3,14 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import interp
-from rom24 import api
-from rom24 import handler_room
-from rom24 import merc
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import instance
+from rom24 import api, game_utils, handler_game, handler_room, instance, merc
 from rom24.flags import ContainerFlag, ExitFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.world_classes import Exit
+
+logger = logging.getLogger(__name__)
 
 
 def do_close(ctx: api.CommandCtx) -> None:

@@ -2,11 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import merc
-from rom24 import state_checks
-from rom24 import instance
+from rom24 import api, const, instance, merc
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
@@ -26,11 +22,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_mass_healing(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     for gch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_mass_healing (magic.c 3678) reads the NULL in_room's people
         gch = instance.characters[gch_id]
         if (ch.is_npc() and gch.is_npc()) or (not ch.is_npc() and not gch.is_npc()):

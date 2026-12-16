@@ -38,7 +38,6 @@ from typing import TYPE_CHECKING, cast, override
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sized
     from types import ModuleType
-
     from typing import Any
 
     # A parsed C initializer is a str, a number, a list of those, or a list of

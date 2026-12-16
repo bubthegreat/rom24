@@ -1,20 +1,14 @@
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING, cast
 
-import logging
-
-logger = logging.getLogger(__name__)
-
-from rom24 import handler_game
-from rom24 import handler_pc
-from rom24 import merc
-from rom24 import interp
-from rom24 import fight
-from rom24 import api
+from rom24 import api, fight, handler_game, handler_pc, merc
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
+
+logger = logging.getLogger(__name__)
 
 
 def do_delete(ctx: api.CommandCtx) -> None:
@@ -63,7 +57,6 @@ def do_delete(ctx: api.CommandCtx) -> None:
 
 def do_delet(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("You must type the full command to delete yourself.\n")
 
 

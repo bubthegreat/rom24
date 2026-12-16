@@ -5,10 +5,6 @@ counts to the character and do_dump runs without raising.
 """
 import os
 
-import pytest
-
-
-
 
 def _make_char(capture):
     """Build a live NPC and redirect its ``send`` into ``capture`` list."""

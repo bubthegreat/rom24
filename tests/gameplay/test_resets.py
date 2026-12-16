@@ -9,8 +9,8 @@ import re
 from types import SimpleNamespace
 
 import pytest
-
 from helpers import _room, pin_bits, pin_range, spawn_item, spawn_mob
+
 from rom24 import db, handler_magic, instance, merc, update, world_classes
 from rom24.flags import ActFlag, ExitFlag
 

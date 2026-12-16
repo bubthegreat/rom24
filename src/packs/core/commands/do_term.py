@@ -3,24 +3,20 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import miniboa
-import rom24.miniboa.colors
-from rom24 import api
+from rom24 import api, game_utils, merc
+from rom24.miniboa import colors
 
 if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.miniboa.telnet import TelnetClient
 
+logger = logging.getLogger(__name__)
+
 
 def usage(ch: Living) -> None:
     ch.send("Usage: term [[ttype]] [[cols N]] [[rows N]]\n")
     ch.send(
-        "       valid ttypes are %s.\n\n" % ", ".join(miniboa.colors.TERMINAL_TYPES)
+        "       valid ttypes are %s.\n\n" % ", ".join(colors.TERMINAL_TYPES)
     )
 
 
@@ -68,7 +64,7 @@ def do_term(ctx: api.CommandCtx) -> None:
                     ch.send("Invalid argument: %s\n\n" % a)
                     usage(ch)
                     return
-            elif not got_type and a.lower() in miniboa.colors.TERMINAL_TYPES:
+            elif not got_type and a.lower() in colors.TERMINAL_TYPES:
                 cast("TelnetClient", ch.desc).terminal_type = a.lower()  # TelnetClient: as above
                 got_type = True
                 changed = True

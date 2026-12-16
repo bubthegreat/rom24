@@ -5,7 +5,8 @@ buy_type always scored 0, plus a nonexistent ``item.sell_extract`` attribute,
 ``item.get()`` called with no arg, and a broken ``obj_to_keeper``). These lock
 the buy/sell/list loop in the Midgaard general store (room 3010, the grocer).
 """
-from helpers import make_pc, spawn_item, run
+from helpers import make_pc, run, spawn_item
+
 from rom24 import shop_utils
 from rom24.flags import ExtraFlag
 

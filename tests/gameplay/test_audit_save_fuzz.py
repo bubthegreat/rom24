@@ -10,7 +10,6 @@ import json
 import pathlib
 
 import pytest
-
 from helpers import copy_pfile
 
 from rom24 import handler_pc, instance, merc, player_files, settings

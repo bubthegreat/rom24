@@ -3,24 +3,25 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_item
-from rom24 import handler_room
-from rom24 import object_creator
-from rom24 import state_checks
-from rom24 import instance
-from rom24.miniboa import terminal
+from rom24 import (
+    api,
+    game_utils,
+    handler_game,
+    handler_item,
+    handler_room,
+    instance,
+    merc,
+    object_creator,
+    state_checks,
+)
 from rom24.flags import WizFlag
+from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
     from rom24.handler_room import Room
+
+logger = logging.getLogger(__name__)
 
 
 # command that is similar to load

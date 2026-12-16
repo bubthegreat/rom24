@@ -3,20 +3,13 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import prog_triggers
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import hooks
+from rom24 import api, game_utils, handler_game, hooks, merc, prog_triggers, state_checks
 from rom24.flags import ActFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
+
+logger = logging.getLogger(__name__)
 
 
 def do_give(ctx: api.CommandCtx) -> None:

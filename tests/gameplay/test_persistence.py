@@ -5,12 +5,15 @@ likely to break the JSON codec survive: coin, experience, permanent stats,
 carried inventory, and an equipped weapon. Death/respawn checks a slain player
 lands at the altar, stays alive, and leaves a corpse behind.
 """
+import builtins
 import json
 import os
 import tempfile
 
-from helpers import make_pc, spawn_item, corpse_in_room
-from rom24 import merc, instance, handler_pc, settings, fight
+import pytest
+from helpers import corpse_in_room, make_pc, spawn_item
+
+from rom24 import fight, handler_pc, instance, merc, settings
 
 
 def test_deep_save_load_roundtrip(booted_world):
@@ -64,11 +67,6 @@ def test_pc_death_respawns_at_altar(booted_world):
 # mid-write left a half-written pfile and the character could not load.
 # They now write a temp file in the same folder and os.replace it over the
 # real one (as the note and ban boards do).
-
-import builtins
-
-import pytest
-from rom24.flags import AffectFlag, CommFlag, PlrFlag
 
 
 def _fail_mid_write(monkeypatch, target_name):

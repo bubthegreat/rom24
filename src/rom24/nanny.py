@@ -1,37 +1,39 @@
 from __future__ import annotations
+
+import logging
 import os
 import string
-import logging
-from typing import *
 from typing import TYPE_CHECKING, cast, override
 
-logger = logging.getLogger(__name__)
-
-from rom24 import player_files
+from rom24 import (
+    ban,
+    comm,
+    const,
+    game_utils,
+    handler_game,
+    handler_pc,
+    hooks,
+    instance,
+    merc,
+    object_creator,
+    passwords,
+    pet_persist,
+    player_files,
+    save,
+    settings,
+    state_checks,
+    tables,
+    update,
+    world_classes,
+)
 from rom24.auth import TwoFactorAuth
-from rom24 import ban
-from rom24 import const
-from rom24 import object_creator
-from rom24 import passwords
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import hooks
-from rom24 import comm
-from rom24 import merc
-from rom24 import save
-from rom24 import settings
-from rom24 import state_checks
-from rom24 import handler_pc
-from rom24 import world_classes
-from rom24 import tables
-from rom24 import update
-from rom24 import instance
-from rom24 import pet_persist
 from rom24.flags import FormFlag, PartFlag, PlrFlag, WizFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.miniboa.telnet import TelnetClient
+
+logger = logging.getLogger(__name__)
 
 
 class CharDummy:

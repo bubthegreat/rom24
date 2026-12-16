@@ -1,28 +1,27 @@
 from __future__ import annotations
 
-import os
-import time
 import logging
+import time
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import db
-from rom24 import const
-from rom24 import fight
-from rom24 import settings
-from rom24 import state_checks
-from rom24 import handler_magic
-from rom24 import handler_game
-from rom24 import hooks
-from rom24 import handler_ch
-from rom24 import handler_room
-from rom24 import game_utils
-from rom24 import instance
-from rom24 import boundary
-from rom24 import music
-from rom24 import special
+from rom24 import (
+    boundary,
+    const,
+    db,
+    fight,
+    game_utils,
+    handler_ch,
+    handler_game,
+    handler_magic,
+    handler_room,
+    hooks,
+    instance,
+    merc,
+    music,
+    settings,
+    special,
+    state_checks,
+)
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag, WearFlag, WizFlag
 
 if TYPE_CHECKING:
@@ -30,6 +29,8 @@ if TYPE_CHECKING:
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 
 # Advancement stuff.
@@ -952,9 +953,6 @@ def stock_aggr_update() -> None:
 def instance_number_save() -> None:
     if instance.max_instance_id > instance.previous_max_instance_id:
         instance.previous_max_instance_id = instance.max_instance_id
-        instance_num_file = os.path.join(
-            settings.LEGACY_AREA_DIR, "instance_tracker.txt"
-        )
         fp = open(settings.INSTANCE_NUM_FILE, "w")
         fp.write(str(instance.max_instance_id))
         fp.close()

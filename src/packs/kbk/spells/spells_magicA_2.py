@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import (
     api,
+    fight as rom_fight,
     game_utils,
     handler_game,
     handler_magic,
@@ -14,7 +15,6 @@ from rom24 import (
     object_creator,
     state_checks,
 )
-from rom24 import fight as rom_fight
 from rom24.flags import ActFlag, AffectFlag, ImmFlag, OffFlag, RoomFlag, WeaponFlag, WearFlag
 
 if TYPE_CHECKING:

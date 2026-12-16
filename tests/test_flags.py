@@ -3,13 +3,22 @@ adds, and the form flags are saved in."""
 
 import copy
 import enum
-import json
 
 import pytest
 
-from rom24 import const, flags, instance, merc
+from rom24 import const, flags
 from rom24.flags import (
-    ActFlag, AffectFlag, CommFlag, ExtraFlag, FormFlag, ImmFlag, PlrFlag, RoomFlag, WeaponFlag, WearFlag, WizFlag,
+    ActFlag,
+    AffectFlag,
+    CommFlag,
+    ExtraFlag,
+    FormFlag,
+    ImmFlag,
+    PlrFlag,
+    RoomFlag,
+    WeaponFlag,
+    WearFlag,
+    WizFlag,
 )
 
 FAMILIES = [

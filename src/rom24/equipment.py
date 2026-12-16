@@ -1,14 +1,10 @@
 from __future__ import annotations
 
-__author__ = "syn"
-
-import sys
 import collections
 import logging
+import sys
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
-
-logger = logging.getLogger(__name__)
 
 from rom24 import instance, merc, registry
 
@@ -16,6 +12,10 @@ if TYPE_CHECKING:
 
     from rom24.handler_item import Items
 
+
+__author__ = "syn"
+
+logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class WearSlot:

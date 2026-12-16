@@ -16,8 +16,14 @@ import json
 import os
 
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
+    _enter_game,
+    _log_back_in,
+    _type,
+    new_login,
+)
+
 from rom24 import (
     comm,
     game_utils,
@@ -26,15 +32,8 @@ from rom24 import (
     handler_pc,
     instance,
     merc,
-    nanny,
     settings,
     update,
-)
-from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
-    _enter_game,
-    _log_back_in,
-    _type,
-    new_login,
 )
 from rom24.flags import ActFlag, AffectFlag, CommFlag, ContainerFlag, ExitFlag, GateFlag
 

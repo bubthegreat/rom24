@@ -24,8 +24,9 @@ Root causes fixed:
    anyone else was standing in the room -- which is exactly when a dragon's
    breath attack fires.
 """
+from helpers import _room, make_pc, pin_range, run, spawn_item, spawn_mob
+
 from rom24 import const, handler_game, handler_magic, instance, merc
-from helpers import _room, make_pc, pin_range, spawn_item, spawn_mob, run
 from rom24.flags import ExtraFlag
 
 
@@ -213,8 +214,8 @@ def test_dragon_fire_breath_damages_player_without_crashing(booted_world, monkey
     pc.position = merc.POS_FIGHTING
     pc.hit = pc.max_hit = 300
     pc.fighting = dragon
-    gear = spawn_item(3032, pc)  # something on the player that might burn
-    floor_item = spawn_item(3032, room)  # something on the floor that might burn
+    spawn_item(3032, pc)  # something on the player that might burn
+    spawn_item(3032, room)  # something on the floor that might burn
     before_hp = pc.hit
 
     const.skill_table["fire breath"].spell_fun(

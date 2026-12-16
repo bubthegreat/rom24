@@ -32,14 +32,12 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import *
 from typing import TYPE_CHECKING, overload
-
-logger = logging.getLogger(__name__)
-
 
 from rom24 import settings
 from rom24.miniboa.colors import TERMINAL_TYPES, active_codes, stock_text
+
+logger = logging.getLogger(__name__)
 
 _PARA_BREAK = re.compile(r"(\n\s*\n)", re.MULTILINE)
 

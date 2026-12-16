@@ -3,16 +3,13 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import nanny
-from rom24 import api
+from rom24 import api, merc, nanny
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 
 def do_echo(ctx: api.CommandCtx) -> None:

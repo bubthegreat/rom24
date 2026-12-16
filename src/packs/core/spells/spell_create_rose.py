@@ -2,12 +2,7 @@ from __future__ import annotations
 
 import logging
 
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import object_creator
-from rom24 import instance
+from rom24 import api, const, handler_game, instance, merc, object_creator
 
 logger = logging.getLogger(__name__)
 
@@ -26,11 +21,7 @@ logger = logging.getLogger(__name__)
     msg_obj="",
 )
 def spell_create_rose(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
-    level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     template = instance.item_templates.get(merc.OBJ_VNUM_ROSE)
     if template is None:
         # Stock's world always has the rose (limbo.are). A pack's world may

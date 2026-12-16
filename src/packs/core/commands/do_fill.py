@@ -3,16 +3,9 @@ from __future__ import annotations
 import logging
 from typing import cast
 
-logger = logging.getLogger(__name__)
+from rom24 import api, const, game_utils, handler_game, hooks, instance, merc
 
-from rom24 import hooks
-from rom24 import merc
-from rom24 import const
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import instance
-from rom24 import api
+logger = logging.getLogger(__name__)
 
 
 def do_fill(ctx: api.CommandCtx) -> None:

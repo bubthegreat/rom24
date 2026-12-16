@@ -1,23 +1,12 @@
 from __future__ import annotations
 
-__author__ = "syn"
-
-import os
-import re
-import collections
 import functools
 import inspect
 import logging
-from typing import *
+import re
 from typing import TYPE_CHECKING, ParamSpec, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import settings
-from rom24 import merc
-from rom24 import instance
-from rom24 import stock_rng
-from rom24 import rng_trace
+from rom24 import instance, merc, rng_trace, stock_rng
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
@@ -28,6 +17,10 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.world_classes import ExtraDescrData
 
+
+__author__ = "syn"
+
+logger = logging.getLogger(__name__)
 
 def read_word(pstr: str | None, to_lower: bool = True) -> tuple[str, str]:
     """Split the first word off `pstr` and return (remainder, word).

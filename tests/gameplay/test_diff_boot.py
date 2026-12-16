@@ -18,8 +18,8 @@ checks which value is used.
 from types import SimpleNamespace
 
 import pytest
-
 from helpers import _room, spawn_mob
+
 from rom24 import db, game_utils, instance, merc, object_creator
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
@@ -151,9 +151,9 @@ def test_g_reset_draws_number_fuzzy_as_the_umin_macro_does(booted_world, discord
 def _cast(monkeypatch, spell, level, victim_alignment, victim_hit, dice_values):
     """Cast ``spell`` at a cityguard with ``victim_hit`` hit points. The
     save fails and fight.damage is caught, so only ``dice`` draws."""
-    from rom24 import const, fight, handler_magic
-
     from helpers import make_pc
+
+    from rom24 import const, fight, handler_magic
 
     pc = make_pc(name="Umaxcaster", room_vnum=ROOM, level=level)
     mob = spawn_mob(CITYGUARD, _room(ROOM))

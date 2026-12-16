@@ -3,13 +3,10 @@ from __future__ import annotations
 import enum
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import flags
-from rom24 import game_utils
-from rom24 import api
+from rom24 import api, flags, game_utils, merc
 from rom24.flags import ActFlag
+
+logger = logging.getLogger(__name__)
 
 __author__ = "venom"
 

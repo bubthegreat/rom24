@@ -25,6 +25,7 @@ from helpers import (
     spawn_item,
     spawn_mob,
 )
+
 from rom24 import instance, merc
 
 CITYGUARD = 3068
@@ -225,6 +226,7 @@ def test_seed_rng_uses_the_salt(monkeypatch):
     import random
 
     from helpers import seed_rng
+
     from rom24 import stock_rng
 
     def seed_of(text):
@@ -250,6 +252,7 @@ def test_the_rng_is_seeded_from_the_seed_digest(request):
     import random
 
     from helpers import seed_digest
+
     from rom24 import stock_rng
 
     stock_draw = stock_rng.random()

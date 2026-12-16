@@ -2,12 +2,10 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
+from rom24 import api, merc
 from rom24.database.write import write_tables
-from rom24 import merc
-from rom24 import interp
+
+logger = logging.getLogger(__name__)
 
 
 def do_tabledump(ctx: api.CommandCtx) -> None:

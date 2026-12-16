@@ -11,14 +11,12 @@
    code never imported ``instance`` (a ``NameError`` on nearly every item) and
    mutated ``item.affected`` in place.
 """
-import random
 
-import pytest
 from rom24.flags import ActFlag, AffectFlag, RoomFlag
 
 
 def _make_mob(vnum, level=None):
-    from rom24 import instance, object_creator, merc
+    from rom24 import instance, merc, object_creator
 
     template = instance.npc_templates[vnum]
     mob = object_creator.create_mobile(template)

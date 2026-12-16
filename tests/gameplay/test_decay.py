@@ -14,9 +14,9 @@ properties returning objects, not ids), and it called ``.put()``/``.get()``
 backwards (on the item being moved instead of on its destination
 container).
 """
-from rom24 import const, handler_game, instance, merc, update
+from helpers import _room, make_pc, room_items, spawn_item
 
-from helpers import make_pc, room_items, spawn_item, _room
+from rom24 import handler_game, instance, merc, update
 
 
 def test_timer_zero_item_is_never_extracted(booted_world):
@@ -67,7 +67,7 @@ def test_npc_corpse_decay_destroys_unlooted_contents(booted_world):
 
 def test_pc_corpse_decay_spills_contents_to_the_room(booted_world):
     room = _room(merc.ROOM_VNUM_SCHOOL)
-    pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
+    make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
     corpse = spawn_item(3010, room)
     corpse.item_type = merc.ITEM_CORPSE_PC
     corpse.timer = 1

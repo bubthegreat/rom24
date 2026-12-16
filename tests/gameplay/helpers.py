@@ -13,9 +13,7 @@ import random
 import shutil
 import sys
 
-from rom24 import handler_pc, const, merc, instance, object_creator
-from rom24 import handler_item, living
-from rom24 import game_utils, player_files
+from rom24 import const, game_utils, handler_item, handler_pc, instance, living, merc, object_creator, player_files
 from tools import convert_players
 
 logger = logging.getLogger(__name__)

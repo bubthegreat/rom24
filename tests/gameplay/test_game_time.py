@@ -22,7 +22,7 @@ import time as time_mod
 
 from helpers import make_pc, pin_range, spawn_mob
 
-from rom24 import comm, merc, fight, settings, handler_pc
+from rom24 import comm, fight, handler_pc, merc, settings
 from rom24.flags import ActFlag
 
 

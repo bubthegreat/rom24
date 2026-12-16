@@ -12,7 +12,6 @@ import os
 import shutil
 
 import pytest
-
 from helpers import make_pc, run, spawn_item
 
 from rom24 import handler_pc, settings

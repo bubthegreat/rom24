@@ -2,17 +2,14 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
+from rom24 import api, merc
 from rom24.flags import PlrFlag
+
+logger = logging.getLogger(__name__)
 
 
 def do_noloot(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     if ch.is_npc():
         return
     if ch.act & PlrFlag.CAN_LOOT:

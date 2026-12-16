@@ -1,13 +1,6 @@
 from __future__ import annotations
 
-from rom24 import hooks
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import object_creator
-from rom24 import instance
-from rom24 import game_utils
+from rom24 import api, const, game_utils, handler_game, hooks, instance, merc, object_creator
 
 
 @api.spell(
@@ -24,11 +17,8 @@ from rom24 import game_utils
     msg_obj="",
 )
 def spell_create_food(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     mushroom = object_creator.create_item(
         instance.item_templates[merc.OBJ_VNUM_MUSHROOM], 0
     )

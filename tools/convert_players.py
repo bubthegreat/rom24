@@ -41,14 +41,21 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 if __name__ == "__main__":
     os.environ.setdefault("ROM24_LOGGING_LEVEL", "WARNING")  # the notes are what to read
 
-from rom24 import game_utils, instance, merc, object_creator, packs, player_files  # noqa: E402
-from rom24 import flags as F  # noqa: E402
+from rom24 import (  # noqa: E402
+    flags as F,  # noqa: N812 short: most lines of the table name it
+    game_utils,
+    instance,
+    merc,
+    object_creator,
+    packs,
+    player_files,
+)
 from rom24.handler_pc import _SAME_NAME  # noqa: E402
 
 type Old = dict[str, Any]
 
 
-class CannotConvert(ValueError):
+class CannotConvert(ValueError):  # noqa: N818 it reads as what it says
     """This character's files make no sense. The text says why."""
 
 

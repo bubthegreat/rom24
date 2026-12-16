@@ -24,6 +24,11 @@ jobs:
       with:
         enable-cache: true
 
+    - name: ruff (lint, annotations, docstrings) and ty (types)
+      run: |
+        uv sync --all-extras
+        make check
+
     - name: Build package
       run: uv build
 

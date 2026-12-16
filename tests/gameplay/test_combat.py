@@ -1,6 +1,7 @@
 """Combat + death behavior."""
-from helpers import make_pc, spawn_mob, corpse_in_room, run
-from rom24 import merc, fight
+from helpers import corpse_in_room, make_pc, run, spawn_mob
+
+from rom24 import fight, merc
 
 
 def test_kill_leaves_corpse(booted_world):
@@ -25,7 +26,7 @@ def test_slay_leaves_corpse(booted_world):
     """The immortal 'slay' command leaves a corpse (the reported case: Hassan)."""
     pc = make_pc(level=merc.MAX_LEVEL)  # immortal trust so 'slay' dispatches
     room = pc.in_room
-    hassan = spawn_mob(3011, room)  # Hassan
+    spawn_mob(3011, room)  # Hassan
 
     out = run(pc, "slay hassan")
     assert "cold blood" in out.lower(), "slay did not fire: %r" % out

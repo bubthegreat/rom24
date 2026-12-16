@@ -3,8 +3,7 @@ stock's, which KBK changed."""
 
 from __future__ import annotations
 
-from rom24 import api, game_utils, handler_game, instance, merc
-from rom24 import fight as rom_fight
+from rom24 import api, fight as rom_fight, game_utils, handler_game, instance, merc
 
 
 @api.spell(

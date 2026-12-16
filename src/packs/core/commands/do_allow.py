@@ -1,9 +1,7 @@
 """Lift a site ban: stock ban.c's do_allow."""
 from __future__ import annotations
 
-from rom24 import api
-from rom24 import ban
-from rom24 import merc
+from rom24 import api, ban, merc
 
 
 def do_allow(ctx: api.CommandCtx) -> None:

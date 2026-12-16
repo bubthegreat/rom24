@@ -21,7 +21,6 @@ Each test runs at all three prompts.
 """
 
 import pytest
-
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _connect,
     _create_and_quit,

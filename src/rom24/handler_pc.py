@@ -1,43 +1,46 @@
 from __future__ import annotations
 
+import logging
 import os
 import shutil
 import time
-import logging
 from typing import TYPE_CHECKING, Any, cast, override
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from rom24.handler_item import Items
-    from rom24.living import Living
     from rom24.handler_room import Room
+    from rom24.living import Living
     from rom24.notes import Note
     from rom24.world_classes import Gen
 
-logger = logging.getLogger(__name__)
 
-from rom24 import equipment
-from rom24 import game_utils
-from rom24 import instance
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import const
-from rom24 import interp
-from rom24 import living
-from rom24 import settings
-from rom24 import skills
-from rom24 import state_checks
-from rom24 import update
-from rom24 import handler_item
-from rom24 import pet_persist
-from rom24 import player_files
-from rom24 import sections
-from rom24 import hooks
-from rom24.miniboa import terminal
+from rom24 import (
+    const,
+    equipment,
+    game_utils,
+    handler_game,
+    handler_item,
+    handler_magic,
+    hooks,
+    instance,
+    interp,
+    living,
+    merc,
+    pet_persist,
+    player_files,
+    sections,
+    settings,
+    skills,
+    state_checks,
+    update,
+)
 from rom24.auth import TwoFactorAuth
 from rom24.flags import AffectFlag, CommFlag, FormFlag, ImmFlag, PartFlag, PlrFlag, WizFlag
+from rom24.miniboa import terminal
+
+logger = logging.getLogger(__name__)
 
 def pfile_dir(player_name: str | None) -> str:
     """The folder that holds one character's pfile: login.json (the login
@@ -618,7 +621,7 @@ class Pc(living.Living):
                     self.instance_destructor()
             else:
                 Pc.template_count -= 1
-        except:
+        except Exception:
             return
 
     @override

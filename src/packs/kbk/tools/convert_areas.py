@@ -43,8 +43,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(_PACK)))
 if __name__ == "__main__":
     os.environ.setdefault("ROM24_LOGGING_LEVEL", "WARNING")
 
-from rom24 import area_files, merc, packs  # noqa: E402
-from rom24 import flags as F  # noqa: E402, N812
+from rom24 import (  # noqa: E402
+    area_files,
+    flags as F,  # noqa: E402, N812
+    merc,
+    packs,
+)
 from rom24.area_files import (  # noqa: E402
     AreaRow,
     ExitRow,

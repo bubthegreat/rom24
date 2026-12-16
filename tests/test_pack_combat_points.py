@@ -9,11 +9,22 @@ import os
 import shutil
 
 import pytest
-
 from helpers import _room, make_pc, spawn_mob
 
-from rom24 import api, fight, handler_game, handler_item, hooks, loading, merc, packs, registry, reload, sections, settings
-from rom24 import player_files
+from rom24 import (
+    api,
+    fight,
+    handler_game,
+    handler_item,
+    loading,
+    merc,
+    packs,
+    player_files,
+    registry,
+    reload,
+    sections,
+    settings,
+)
 
 CITYGUARD = 3060
 HEAD = "from rom24 import api\ntold = []\n"

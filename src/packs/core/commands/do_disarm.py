@@ -3,27 +3,18 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import merc
-from rom24 import const
-from rom24 import interp
-from rom24 import fight
-from rom24 import api
-from rom24 import hooks
-from rom24 import game_utils
+from rom24 import api, const, fight, game_utils, handler_game, hooks, merc, state_checks
 from rom24.flags import OffFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
 
+logger = logging.getLogger(__name__)
+
 
 def do_disarm(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     hth = 0
     chance = ch.get_skill("disarm")
     if chance == 0:

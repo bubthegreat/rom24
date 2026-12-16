@@ -227,8 +227,9 @@ def _snapshot_live_objects(request):
     A world that is not booted yet has nothing to protect, and a boot later
     in the test must not count as new, so then there is no snapshot.
     """
-    from rom24 import instance
     from helpers import live_ids
+
+    from rom24 import instance
 
     request.node._live_ids_before = live_ids() if instance.rooms else None
     request.node._boot_world_before = _boot_world() if instance.rooms else None
@@ -261,6 +262,7 @@ def pytest_runtest_teardown(item, nextitem):
 def _extract_leftovers(before):
     """Never raises: a teardown error must not fail or hide a test result."""
     from helpers import extract_new_objects
+
     from rom24 import notify
 
     try:

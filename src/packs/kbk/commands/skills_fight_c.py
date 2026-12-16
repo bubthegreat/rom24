@@ -5,8 +5,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, handler_magic, instance, merc, object_creator, state_checks
-from rom24 import fight as engine_fight
+from rom24 import (
+    api,
+    fight as engine_fight,
+    game_utils,
+    handler_game,
+    handler_magic,
+    instance,
+    merc,
+    object_creator,
+    state_checks,
+)
 from rom24.flags import ActFlag, AffectFlag, OffFlag
 
 if TYPE_CHECKING:

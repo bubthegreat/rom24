@@ -1,20 +1,14 @@
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING, cast
 
-import logging
-
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import game_utils
-from rom24 import state_checks
-from rom24 import merc
-from rom24 import interp
-from rom24 import passwords
+from rom24 import api, game_utils, merc, passwords, state_checks
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
+
+logger = logging.getLogger(__name__)
 
 
 def do_password(ctx: api.CommandCtx) -> None:

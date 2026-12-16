@@ -39,8 +39,8 @@ import functools
 import sys
 
 import pytest
-
 from helpers import _room, make_pc, spawn_item, spawn_mob, tick_only
+
 from rom24 import (
     comm,
     effects,
@@ -54,8 +54,8 @@ from rom24 import (
     stock_rng,
     update,
 )
-from rom24.miniboa.telnet import TelnetClient
 from rom24.flags import ActFlag, AffectFlag, OffFlag, PlrFlag, WearFlag
+from rom24.miniboa.telnet import TelnetClient
 
 ROOM = 1  # The Void (Limbo area): no exits, city sector, not safe
 BASE_MOB = 3068  # the cityguard, used as a plain body for each spec_fun

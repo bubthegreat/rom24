@@ -13,8 +13,8 @@ only clears the slot.
 import logging
 
 import pytest
-
 from helpers import _room, make_pc, pin_range, run, spawn_item, spawn_mob
+
 from rom24 import (
     fight,
     handler_magic,

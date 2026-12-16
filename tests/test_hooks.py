@@ -1,6 +1,5 @@
 """rom24.hooks: what a pack may listen to, and the rules it may change."""
 import pytest
-
 from helpers import _room, corpse_in_room, make_pc, run, spawn_mob
 
 from rom24 import fight, game_utils, hooks, instance, merc, registry, state_checks, stock_rng, update

@@ -15,8 +15,8 @@ from rom24 import api, hooks, instance, merc, prog_triggers, state_checks
 if TYPE_CHECKING:
     from rom24.const import skill_type
     from rom24.handler_item import Items
-    from rom24.handler_room import Room
     from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
     from rom24.living import Living
 
 

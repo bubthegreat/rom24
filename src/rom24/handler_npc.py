@@ -4,14 +4,7 @@ import copy
 import logging
 from typing import TYPE_CHECKING, Any, override
 
-logger = logging.getLogger(__name__)
-
-from rom24 import living
-from rom24 import sections
-from rom24 import instance
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import merc
+from rom24 import instance, living, merc, sections
 from rom24.flags import OffFlag
 
 if TYPE_CHECKING:
@@ -23,6 +16,8 @@ if TYPE_CHECKING:
     # spec_cast_adept falls off its switch for the numbers stock does not
     # name, so it can give None (stock special.c 475-561 returns FALSE).
     type SpecFun = Callable[[Npc], bool | None]
+
+logger = logging.getLogger(__name__)
 
 
 class Npc(living.Living):
@@ -96,7 +91,7 @@ class Npc(living.Living):
                     self.instance_destructor()
             else:
                 Npc.template_count -= 1
-        except:
+        except Exception:
             return
 
     @override

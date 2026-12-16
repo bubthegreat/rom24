@@ -29,11 +29,10 @@ to make it easier to edit the actual terminal code
 
 import logging
 import re
-from typing import *
+from collections import namedtuple
+from typing import Any
 
 logger = logging.getLogger(__name__)
-
-from collections import namedtuple
 
 # Stock text (parity wave 4, Task 12). Stock ROM 2.4b6 has no colour codes:
 # send_to_char and page_to_char (comm.c) write text byte for byte, so "[H"
@@ -68,7 +67,7 @@ ColorToken = namedtuple(
     ("unknown", "pyom", "rom", "smaug", "imc2", "ansi", "greyscale", "i3", "mxp"),
 )
 
-COLOR_MAP: Dict[str, Any] = {}
+COLOR_MAP: dict[str, Any] = {}
 
 COLOR_MAP["pyom"] = {
     "[d": ColorToken(
@@ -508,7 +507,7 @@ PLAYER_UNSAFE_CODES = ("[/", "[H", "[^", "[v", "[>", "[<", "[_", "[@", "[*")
 _ACTIVE_PYOM = {key: token for key, token in COLOR_MAP["pyom"].items() if key not in PLAYER_UNSAFE_CODES}
 
 
-def active_codes() -> Dict[str, Any]:
+def active_codes() -> dict[str, Any]:
     """The pyom codes the colour pass reads when colour codes are on: the
     colours, the text styles and the "[[" / "]]" escapes."""
     return _ACTIVE_PYOM

@@ -159,9 +159,9 @@ static int run_case( int c )
     case 6:  return number_percent( );
     case 7:  return number_door( );
     case 8:  case 9: case 10: case 11: case 12: case 13: case 14:
-	     return number_bits( c - 8 );
+             return number_bits( c - 8 );
     case 15: case 16: case 17: case 18:
-	     return number_fuzzy( c - 15 );
+             return number_fuzzy( c - 15 );
     case 19: return dice( 3, 6 );
     case 20: return dice( 0, 6 );
     case 21: return dice( 3, 0 );
@@ -181,7 +181,7 @@ int main( int argc, char **argv )
 	srandom( seed );
 	rng_calls = 0;
 	for ( i = 0; i < 500; i++ )
-	    printf( "%d ", run_case( c ) );
+            printf( "%d ", run_case( c ) );
 	printf( "| %ld\n", rng_calls );
     }
     return 0;

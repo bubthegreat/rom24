@@ -8,8 +8,8 @@ boundary.guard("command") the live comm loop uses, so a crash anywhere
 reaches discord. The test asserts discord stays empty.
 """
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
+
 from rom24 import boundary, instance, merc
 from rom24.flags import AffectFlag
 
@@ -101,7 +101,7 @@ def _playing(monkeypatch, *descs):
         monkeypatch.setattr(d, "is_connected", lambda state: state is nanny.con_playing, raising=False)
     monkeypatch.setattr(merc, "descriptor_list", list(descs))
     shim = interp.cmd_table["count"].do_fun
-    count = shim.__closure__[shim.__code__.co_freevars.index("func")].cell_contents
+    shim.__closure__[shim.__code__.co_freevars.index("func")].cell_contents
     monkeypatch.setattr(merc, "max_on", merc.max_on)
 
 

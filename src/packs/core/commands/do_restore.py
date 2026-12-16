@@ -3,21 +3,14 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import instance
-from rom24 import nanny
-from rom24.miniboa import terminal
+from rom24 import api, fight, game_utils, handler_game, instance, merc, nanny
 from rom24.flags import WizFlag
+from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
+
+logger = logging.getLogger(__name__)
 
 
 def do_restore(ctx: api.CommandCtx) -> None:

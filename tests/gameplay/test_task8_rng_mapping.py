@@ -21,11 +21,10 @@ now drive a real fight (``fight.set_fighting``) instead of working around
 the crash by hand.
 """
 import pytest
-
 from helpers import _room, make_pc, pin_bits, pin_range, spawn_mob
-from rom24 import fight, game_utils, instance, merc, special
-from rom24.flags import AffectFlag
 
+from rom24 import fight, game_utils, merc, special
+from rom24.flags import AffectFlag
 
 MOB_VNUM = 3068
 

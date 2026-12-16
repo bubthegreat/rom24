@@ -25,11 +25,10 @@ from types import SimpleNamespace
 import pytest
 
 from rom24 import comm, fight, handler_game, handler_room, instance, merc, settings
+from rom24.flags import AffectFlag, ContainerFlag, FurnitureFlag
 from rom24.miniboa import terminal
-
 from tests.gameplay.helpers import make_pc, spawn_item, spawn_mob
 from tests.gameplay.wire import on_the_wire, wire_text
-from rom24.flags import AffectFlag, ContainerFlag, FurnitureFlag
 
 TEXT = "a ]]b[[ c"
 # What the colour pass makes of TEXT when nothing escapes it: the bug.

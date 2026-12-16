@@ -3,27 +3,27 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import interp
-from rom24 import api
-from rom24 import hooks
-from rom24 import prog_triggers
-from rom24 import const
-from rom24 import state_checks
-from rom24 import instance
-from rom24 import game_utils
+from rom24 import (
+    api,
+    const,
+    game_utils,
+    handler_game,
+    handler_magic,
+    hooks,
+    instance,
+    merc,
+    prog_triggers,
+    state_checks,
+)
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
 
+logger = logging.getLogger(__name__)
+
 
 def do_brandish(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     staff = ch.get_eq("held")
     if not staff:
         ch.send("You hold nothing in your hand.\n")

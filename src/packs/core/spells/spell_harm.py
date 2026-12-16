@@ -2,12 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_magic
-from rom24 import merc
+from rom24 import api, const, fight, game_utils, handler_magic, merc
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -33,7 +28,6 @@ def spell_harm(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     # Stock magic.c 2965: UMAX(20, victim->hit - dice(1,4)) is a macro, so
     # dice rolls again when victim->hit minus the first roll is the larger.
     dam = ctx.roll_damage(

@@ -2,16 +2,10 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import channels
-from rom24 import handler_game
-from rom24 import hooks
-from rom24 import merc
-from rom24 import interp
-from rom24 import instance
+from rom24 import api, channels, handler_game, hooks, instance, merc
 from rom24.flags import CommFlag
+
+logger = logging.getLogger(__name__)
 
 
 def _pmote_splice(argument: str, name: str, matches: int = 0) -> tuple[str | None, int]:

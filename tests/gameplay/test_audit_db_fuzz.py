@@ -19,8 +19,8 @@ objects the passes made.
 import collections
 
 import pytest
-
 from helpers import make_pc, run
+
 from rom24 import db, instance, merc
 from rom24.flags import ExitFlag
 

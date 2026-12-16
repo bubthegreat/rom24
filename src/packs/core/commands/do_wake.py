@@ -2,16 +2,10 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import interp
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import api
-from rom24 import hooks
+from rom24 import api, game_utils, handler_game, hooks, merc, state_checks
 from rom24.flags import AffectFlag
+
+logger = logging.getLogger(__name__)
 
 
 def do_wake(ctx: api.CommandCtx) -> None:

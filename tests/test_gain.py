@@ -5,7 +5,6 @@ Non-spell skills store ``spell_fun == magic.spell_null`` (a real function, never
 ``None``), so the guard was always true and every skill-gain was refused with
 "You must learn the full group." The fix compares against ``magic.spell_null``.
 """
-import pytest
 from rom24.flags import ActFlag
 
 
@@ -21,8 +20,7 @@ def _find_gainable_skill(guild_name):
 
 
 def test_do_gain_grants_skill(booted_world, command):
-    from rom24 import const, instance, merc, object_creator
-    from rom24 import handler_pc
+    from rom24 import const, handler_pc, instance, merc, object_creator
 
     # A real warrior PC with training sessions to spend.
     pc = handler_pc.Pc("Zgaintest")

@@ -24,10 +24,9 @@ Likewise you can effect a change TO mob from accessing either dict:
 """
 
 from __future__ import annotations
+
 import logging
 from typing import TYPE_CHECKING
-
-logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -40,6 +39,8 @@ if TYPE_CHECKING:
     # Everything Instancer.instancer() files in global_instances: the
     # characters (Pc, Npc), objects, rooms and areas.
     type GameObject = Living | Items | Room | Area
+
+logger = logging.getLogger(__name__)
 
 
 max_instance_id = 0

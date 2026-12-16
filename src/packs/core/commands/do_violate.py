@@ -3,21 +3,13 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-from rom24 import handler_game
-
-
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import instance
-from rom24 import api
+from rom24 import api, fight, game_utils, handler_game, instance, merc
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
+
+logger = logging.getLogger(__name__)
 
 
 def do_violate(ctx: api.CommandCtx) -> None:

@@ -7,9 +7,9 @@ was. These tests drive ``weather_update`` directly to pin its behavior
 against stock ``update.c``.
 """
 import pytest
+from helpers import _room, make_pc, run, spawn_mob
 
-from helpers import make_pc, _room, spawn_mob, run
-from rom24 import handler_game, instance, merc, nanny, update
+from rom24 import handler_game, merc, nanny, update
 
 
 @pytest.fixture(autouse=True)

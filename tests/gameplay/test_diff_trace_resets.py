@@ -18,8 +18,8 @@ import io
 from types import SimpleNamespace
 
 import pytest
-
 from helpers import _room, spawn_item, spawn_mob
+
 from rom24 import db, instance, merc, rng_trace, stock_rng
 
 MOB_VNUM = 3068

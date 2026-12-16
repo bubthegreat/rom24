@@ -30,8 +30,8 @@ import time
 import pytest
 
 from rom24 import auth, ban, comm, const, handler_pc, instance, merc, nanny, settings, update
-from rom24.miniboa.telnet import TelnetClient
 from rom24.flags import PlrFlag
+from rom24.miniboa.telnet import TelnetClient
 
 
 class _FakeSock:

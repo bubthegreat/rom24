@@ -3,26 +3,17 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import handler_game
-from rom24 import handler_ch
-from rom24 import merc
-from rom24 import interp
-from rom24 import fight
-from rom24 import update
-from rom24 import instance
-from rom24 import api
-from rom24 import game_utils
+from rom24 import api, fight, game_utils, handler_ch, handler_game, instance, merc, update
 from rom24.flags import ExitFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_room import Room
 
+logger = logging.getLogger(__name__)
+
 
 def do_flee(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     victim = ch.fighting
     if not victim:
         if ch.position == merc.POS_FIGHTING:

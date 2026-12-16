@@ -3,24 +3,18 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import hooks
-from rom24 import api
-from rom24 import state_checks
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24.miniboa import terminal
+from rom24 import api, game_utils, hooks, merc, state_checks
 from rom24.flags import CommFlag, PlrFlag
+from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
 
+logger = logging.getLogger(__name__)
+
 
 def do_score(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     # Stock act_info.c 1407-1412 on the game clock (current_time).
     played = getattr(ch, "played", 0)
     logon = getattr(ch, "logon", merc.current_time)

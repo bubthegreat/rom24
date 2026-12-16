@@ -1,13 +1,6 @@
 from __future__ import annotations
 
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import object_creator
-from rom24 import state_checks
-from rom24 import instance
-from rom24 import game_utils
+from rom24 import api, const, game_utils, handler_game, instance, merc, object_creator
 from rom24.flags import ExtraFlag
 
 
@@ -25,11 +18,8 @@ from rom24.flags import ExtraFlag
     msg_obj="",
 )
 def spell_floating_disc(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     floating = ch.slots.float
     if floating and floating.extra_flags & ExtraFlag.NO_REMOVE:
         handler_game.act("You can't remove $p.", ch, floating, None, merc.TO_CHAR)

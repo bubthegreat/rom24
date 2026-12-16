@@ -1,4 +1,7 @@
 """Discord notifier: message format, dedup, delivery safety. No network."""
+import threading
+import urllib.error
+
 import pytest
 
 from rom24 import notify
@@ -174,10 +177,6 @@ def test_package_version_is_a_string():
     assert isinstance(notify.package_version(), str)
 
 
-import threading
-import urllib.error
-
-
 def test_unset_webhook_is_a_noop_and_starts_no_thread():
     before = {t.name for t in threading.enumerate()}
     notify.report_exception(_raise(KeyError("x")))
@@ -264,7 +263,7 @@ def test_flush_gives_up_after_timeout():
         release.set()
 
 
-class _Unprintable(Exception):
+class _Unprintable(Exception):  # noqa: N818
     def __str__(self):
         raise RuntimeError("broken __str__")
 

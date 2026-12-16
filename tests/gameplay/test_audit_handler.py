@@ -13,8 +13,8 @@ RNG is pinned by monkeypatching game_utils.number_range,
 number_percent and number_bits (the stock functions of the same names).
 """
 import pytest
-
 from helpers import _room, make_pc, pin_bits, run, spawn_item, spawn_mob
+
 from rom24 import (
     const,
     fight,
@@ -32,7 +32,7 @@ from rom24.flags import (
     PlrFlag,
     RoomFlag,
     WeaponFlag,
-    )
+)
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 FAR_ROOM = 3005  # The Temple Square

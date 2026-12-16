@@ -3,14 +3,7 @@ from __future__ import annotations
 import functools
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import state_checks
-from rom24 import instance
+from rom24 import api, const, fight, game_utils, handler_game, instance, merc, state_checks
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
@@ -33,8 +26,6 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     # RT really nasty high-level attack spell */
     handler_game.act("$n utters a word of divine power!", ch, None, None, merc.TO_ROOM)
     ch.send("You utter a word of divine power.\n")

@@ -36,12 +36,12 @@ from rom24 import (
 )
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, OffFlag, RoomFlag
 
-logger = logging.getLogger(__name__)
-
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
     from rom24.handler_room import Room
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 # KBK merc.h 1854-1867: the sectors past stock's.
 SECT_ROAD = 11

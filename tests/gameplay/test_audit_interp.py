@@ -10,8 +10,8 @@ RNG is pinned by monkeypatching game_utils.number_range where a roll
 decides the outcome.
 """
 import pytest
+from helpers import _room, make_pc, run, spawn_mob
 
-from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import game_utils, instance, merc
 from rom24.flags import ActFlag, AffectFlag, CommFlag, ExitFlag, PlrFlag
 

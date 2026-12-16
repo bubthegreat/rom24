@@ -12,7 +12,7 @@ Stock reference: flags.c do_flag. Two bugs:
    ``str_prefix(arg3, "resist")`` direction, where the typed word must be
    a PREFIX of the field name. That broke abbreviations like "res"/"imm".
 """
-from helpers import make_pc, spawn_mob, run
+from helpers import make_pc, run, spawn_mob
 
 from rom24 import merc
 from rom24.flags import ActFlag, AffectFlag, ImmFlag, PlrFlag
@@ -101,7 +101,7 @@ def test_flag_plr_on_an_npc_is_refused_with_stock_message(booted_world):
 def test_flag_form_on_a_pc_is_refused_with_stock_message(booted_world):
     """flags.c ~153: form can't be set on a PC."""
     wizard = make_pc(name="Flagwizard10c", level=merc.L4)
-    target = make_pc(name="Flagtarget10c")
+    make_pc(name="Flagtarget10c")
 
     out = run(wizard, "flag char flagtarget10c form + animal")
 
@@ -111,7 +111,7 @@ def test_flag_form_on_a_pc_is_refused_with_stock_message(booted_world):
 def test_flag_parts_on_a_pc_is_refused_with_stock_message(booted_world):
     """flags.c ~165: parts can't be set on a PC."""
     wizard = make_pc(name="Flagwizard10d", level=merc.L4)
-    target = make_pc(name="Flagtarget10d")
+    make_pc(name="Flagtarget10d")
 
     out = run(wizard, "flag char flagtarget10d parts + head")
 

@@ -16,7 +16,6 @@ These tests read the bytes a real TelnetClient would put on the wire.
 import pytest
 
 from rom24 import settings
-
 from tests.gameplay.helpers import make_pc, run
 from tests.gameplay.wire import on_the_wire, wire_text
 

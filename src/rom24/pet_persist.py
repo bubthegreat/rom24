@@ -11,19 +11,19 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
 from rom24 import object_creator
-from rom24 import game_utils
-from rom24 import handler_item
-from rom24 import instance
-from rom24 import merc
-from rom24 import player_files
-from rom24 import sections
+
+# object_creator comes first: the engine's modules import each other in a ring, and
+# only this way in finds each base class made.
+# isort: split
+from rom24 import game_utils, handler_item, instance, merc, player_files, sections
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
+
+logger = logging.getLogger(__name__)
 
 # Set straight back on load, when the pfile holds them.
 _FIELDS = (

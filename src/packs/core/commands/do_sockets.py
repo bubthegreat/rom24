@@ -3,17 +3,12 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import comm
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import nanny
+from rom24 import api, comm, game_utils, merc, nanny
 
 if TYPE_CHECKING:
     from rom24.miniboa.telnet import TelnetClient
+
+logger = logging.getLogger(__name__)
 
 # Stock CON_* values (merc.h). The port represents a descriptor's connected
 # state as a bound nanny.con_* method rather than an int; this maps the

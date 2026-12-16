@@ -4,9 +4,8 @@ Order matches stock exactly: news, changes, note, idea, then penalty (only
 shown, and only counted, for ANGEL (L7) and above).
 """
 from __future__ import annotations
-from rom24 import api
-from rom24 import merc
-from rom24 import notes
+
+from rom24 import api, merc, notes
 
 
 def do_unread(ctx: api.CommandCtx) -> None:

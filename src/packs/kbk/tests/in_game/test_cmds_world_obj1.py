@@ -257,7 +257,7 @@ def _thief(players, name):
 
 
 def test_steal_needs_the_skill(players, said):
-    ch, other = players("Stealnot"), players("Stealmark")
+    ch, _other = players("Stealnot"), players("Stealmark")
     run(ch, "steal coins stealmark")
     assert "Huh?" in said(ch)
 

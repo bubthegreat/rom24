@@ -2,12 +2,10 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
+from rom24 import api, merc
 from rom24.miniboa import terminal
+
+logger = logging.getLogger(__name__)
 
 
 def do_prefix(ctx: api.CommandCtx) -> None:
@@ -34,7 +32,6 @@ def do_prefix(ctx: api.CommandCtx) -> None:
 
 def do_prefi(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("You cannot abbreviate the prefix command.\n")
     return
 

@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-import time
 import collections
 import logging
+import time
 from typing import TYPE_CHECKING
-
-logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from rom24.handler_game import HELP_DATA, SOCIAL_DATA
     from rom24.miniboa.telnet import TelnetClient
+
+logger = logging.getLogger(__name__)
 
 # Merc Setup
 # Boot Time, Current Time. comm.boot_game sets boot_time from current_time

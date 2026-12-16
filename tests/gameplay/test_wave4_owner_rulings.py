@@ -7,6 +7,7 @@ docs/superpowers/plans/2026-10-09-parity-wave-4-backlog.md: 1, 4, 6, 10, 15,
 19 and 24.
 """
 from helpers import _room, corpse_in_room, make_pc, run, spawn_item, spawn_mob
+
 from rom24 import instance, merc, prog_triggers, settings
 from rom24.flags import ActFlag
 

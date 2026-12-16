@@ -8,8 +8,17 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, handler_magic, instance, merc, object_creator, state_checks
-from rom24 import fight as fight_engine
+from rom24 import (
+    api,
+    fight as fight_engine,
+    game_utils,
+    handler_game,
+    handler_magic,
+    instance,
+    merc,
+    object_creator,
+    state_checks,
+)
 from rom24.flags import AffectFlag, ExtraFlag, RoomFlag
 
 if TYPE_CHECKING:

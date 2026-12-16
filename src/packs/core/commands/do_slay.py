@@ -2,15 +2,9 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, fight, game_utils, handler_game, hooks, merc
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import fight
-from rom24 import hooks
-from rom24 import game_utils
-from rom24 import handler_game
+logger = logging.getLogger(__name__)
 
 
 def do_slay(ctx: api.CommandCtx) -> None:
@@ -43,7 +37,6 @@ def do_slay(ctx: api.CommandCtx) -> None:
 
 def do_sla(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("If you want to SLAY, spell it out.\n")
     return
 

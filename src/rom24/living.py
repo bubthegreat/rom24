@@ -3,25 +3,26 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Literal, cast, override
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import equipment
-from rom24 import instance
-from rom24 import type_bypass
-from rom24 import inventory
-from rom24 import handler_game
-from rom24 import physical
-from rom24 import tables
-from rom24 import affects
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import immortal
-from rom24 import environment
-from rom24 import prog_triggers
-from rom24 import hooks
+from rom24 import (
+    affects,
+    const,
+    environment,
+    equipment,
+    fight,
+    game_utils,
+    handler_game,
+    hooks,
+    immortal,
+    instance,
+    inventory,
+    merc,
+    physical,
+    prog_triggers,
+    tables,
+    type_bypass,
+)
 from rom24.flags import (
+    WEAR_SLOTS,
     ActFlag,
     AffectFlag,
     CommFlag,
@@ -30,7 +31,6 @@ from rom24.flags import (
     OffFlag,
     PlrFlag,
     RoomFlag,
-    WEAR_SLOTS,
     WeaponFlag,
     WearFlag,
 )
@@ -68,6 +68,8 @@ if TYPE_CHECKING:
         # comm.init_descriptor binds it: is the descriptor in this nanny
         # state (nanny.con_playing and the other con_* functions)?
         def is_connected(self, state: NannyState, /) -> bool: ...
+
+logger = logging.getLogger(__name__)
 
 
 def index_affects(item: Items) -> list[handler_game.AFFECT_DATA]:
@@ -110,7 +112,7 @@ class Grouping:
     def clan(self) -> tables.clan_type:
         try:
             return tables.clan_table[self._clan]
-        except KeyError as e:
+        except KeyError:
             return tables.clan_table[""]
 
     @clan.setter
@@ -527,7 +529,7 @@ class Living(
         # newest item is first.
         self.inventory.insert(0, instance_object.instance_id)  # ty: ignore[invalid-argument-type] a live object has an id; only a template has None, and no template is put anywhere
         instance_object.environment = self.instance_id
-        if not instance_object.instance_id in self.equipped.values():
+        if instance_object.instance_id not in self.equipped.values():
             self.carry_number += instance_object.get_number()
             self.carry_weight += instance_object.get_weight()
             hooks.carried(self, instance_object)
@@ -869,7 +871,7 @@ class Living(
         """Whether this one can see ``item`` (an object or its id): the hook
         sees_object, whose stock answer is stock_can_see_item. A holylight
         viewer is the answer's to judge too (stock's sees everything)."""
-        if type(item) == int:
+        if type(item) is int:
             item = instance.items.get(item, None)
             # Stock can_see_obj takes the object itself (handler.c 2495), so
             # it has no lookup to miss. Reading .flags on None raised this
@@ -1572,12 +1574,12 @@ class Living(
         if isinstance(unequip_from, int):
             try:
                 item = instance.items[unequip_from]
-            except:
+            except Exception:
                 return False
         elif isinstance(unequip_from, str):
             try:
                 item = instance.items[self.equipped[unequip_from]]  # ty: ignore[invalid-argument-type] an empty slot's None raises KeyError, which the except below turns into False, as before
-            except:
+            except Exception:
                 return False
         elif hasattr(unequip_from, "is_item") and unequip_from.is_item:
             item = unequip_from

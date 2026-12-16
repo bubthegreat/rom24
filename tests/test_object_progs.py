@@ -1,6 +1,5 @@
 """Objects have progs (rom24.prog_triggers), and some stop what would happen."""
 import pytest
-
 from helpers import _room, corpse_in_room, make_pc, run, spawn_item, spawn_mob
 
 from rom24 import fight, handler_game, instance, merc, prog_triggers, special

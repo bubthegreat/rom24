@@ -6,9 +6,9 @@ compared a Living object to a raw instance id (always False), so it never
 retaliated.
 """
 import pytest
-
 from helpers import _room, make_pc, spawn_mob
-from rom24 import fight, handler_magic, instance, merc, special
+
+from rom24 import fight, handler_magic, merc, special
 
 MOB_VNUM = 3068
 

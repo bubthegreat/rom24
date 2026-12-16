@@ -3,15 +3,9 @@ from __future__ import annotations
 import logging
 from typing import cast
 
-logger = logging.getLogger(__name__)
+from rom24 import api, game_utils, hooks, instance, merc, settings
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import hooks
-from rom24 import game_utils
-from rom24 import instance
-from rom24 import settings
+logger = logging.getLogger(__name__)
 
 
 def do_remove(ctx: api.CommandCtx) -> None:

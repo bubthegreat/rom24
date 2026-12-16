@@ -2,10 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import merc
+from rom24 import api, const, fight, merc
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -25,11 +22,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_heal(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
-    level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
-    target = ctx.target_type
     victim.hit = min(victim.hit + 100, victim.max_hit)
     fight.update_pos(victim)
     victim.send("A warm feeling fills your body.\n")

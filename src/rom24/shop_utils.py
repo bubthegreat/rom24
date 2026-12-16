@@ -1,15 +1,9 @@
 from __future__ import annotations
 
-__author__ = "syn"
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import handler_game
-from rom24 import game_utils
-from rom24 import instance
+from rom24 import game_utils, handler_game, instance, merc
 from rom24.flags import ExtraFlag
 
 if TYPE_CHECKING:
@@ -18,6 +12,10 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.world_classes import Shop
 
+
+__author__ = "syn"
+
+logger = logging.getLogger(__name__)
 
 def is_twin(a: Items, b: Items) -> bool:
     """Stock's test for two copies of one stock item: the same index

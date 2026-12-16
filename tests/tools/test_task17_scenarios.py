@@ -10,8 +10,7 @@ import socket
 
 import pytest
 
-from tools.difftest import client as client_mod
-from tools.difftest import report, scenario, servers
+from tools.difftest import client as client_mod, report, scenario, servers
 
 
 class _FakeServer:

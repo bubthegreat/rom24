@@ -381,7 +381,10 @@ def test_the_shopper_can_afford_each_shops_buys():
             if shop.sale_wares:
                 first = shop.sale_wares[0]
                 second = shop.sale_wares[1] if len(shop.sale_wares) > 1 else first
-                price = lambda vnum: objs[vnum].cost * shop.profit_buy // 100
+
+                def price(vnum, shop=shop):
+                    return objs[vnum].cost * shop.profit_buy // 100
+
                 assert gold * 100 >= price(first) + 2 * price(second), shop
     stanley = next(shop for shop in found if shop.keeper == 10454)
     [at] = _block_starts(calls, stanley.room)

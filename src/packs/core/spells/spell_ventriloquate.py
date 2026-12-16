@@ -1,12 +1,6 @@
 from __future__ import annotations
 
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
-from rom24 import instance
+from rom24 import api, const, game_utils, handler_magic, instance, merc, state_checks
 
 
 @api.spell(

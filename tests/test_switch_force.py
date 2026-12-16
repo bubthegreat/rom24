@@ -5,13 +5,11 @@ the fix, ``interpret`` lived only on ``Pc`` so any NPC victim raised
 ``AttributeError``. These tests boot the full world and prove an ``Npc`` can now
 dispatch a command through its own ``interpret`` method.
 """
-import random
 
-import pytest
 
 
 def _make_mob(vnum):
-    from rom24 import instance, object_creator, merc
+    from rom24 import instance, merc, object_creator
 
     template = instance.npc_templates[vnum]
     mob = object_creator.create_mobile(template)

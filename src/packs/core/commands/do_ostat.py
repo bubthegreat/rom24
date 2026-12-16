@@ -3,23 +3,15 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import game_utils
-from rom24 import handler_item
-from rom24 import instance
-from rom24 import merc
-from rom24 import const
-from rom24 import interp
-from rom24 import flags
-from rom24 import handler_game
+from rom24 import api, const, flags, game_utils, handler_game, handler_item, instance, merc
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
     from rom24.handler_room import Room
     from rom24.living import Living
+
+logger = logging.getLogger(__name__)
 
 
 # Stock's weapon-type switch (act_wiz.c 1332-1365). The port stores the

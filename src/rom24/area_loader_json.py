@@ -14,7 +14,18 @@ import os
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal, NamedTuple, cast
 
-from rom24 import area_files, const, instance, loading, merc, object_creator, packs, registry, sections, settings, special
+from rom24 import (
+    area_files,
+    const,
+    instance,
+    loading,
+    merc,
+    object_creator,
+    packs,
+    registry,
+    sections,
+    special,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sequence

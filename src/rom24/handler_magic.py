@@ -1,19 +1,9 @@
 from __future__ import annotations
 
-__author__ = "syn"
-
 import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import hooks
-from rom24 import merc
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import game_utils
-from rom24 import instance
-from rom24 import const
+from rom24 import const, game_utils, handler_game, hooks, instance, merc, state_checks
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
@@ -21,6 +11,10 @@ if TYPE_CHECKING:
     from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.living import Living
+
+__author__ = "syn"
+
+logger = logging.getLogger(__name__)
 
 # Stock magic.c say_spell syl_table, in stock order (the first entry that
 # prefixes the rest of the name wins).
@@ -211,7 +205,7 @@ def find_spell(ch: Living, name: str) -> const.skill_type | None:
         return state_checks.prefix_lookup(skill_table, name)
     for key, sn in skill_table.items():
         if key.startswith(name.lower()):
-            if found == None:
+            if found is None:
                 found = sn
             # Stock: ch->pcdata->learned[sn] > 0 (an sset to 0 is skipped).
             if (
@@ -234,8 +228,7 @@ def cast_refused(ch: Living, vo: Living | Items | None) -> bool:
 
 
 def obj_cast_spell(sn: str, level: int, ch: Living, victim: Living | None, obj: Items | None) -> None:
-    from rom24 import const
-    from rom24 import fight
+    from rom24 import const, fight
 
     target = merc.TARGET_NONE
     vo = None

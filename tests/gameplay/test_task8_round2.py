@@ -18,6 +18,7 @@ case, so stock keeps the plain death-cry message and drops no body part half
 the time; the port dropped a part on every death.
 """
 from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_mob
+
 from rom24 import fight, handler_game, handler_magic, instance, merc, update
 from rom24.flags import AffectFlag, PartFlag
 

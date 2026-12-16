@@ -34,14 +34,13 @@ import threading
 import time
 
 import pytest
-
 from helpers import make_pc
-from rom24 import comm, handler_pc, instance, merc, nanny, passwords, pyom, settings, update
-from rom24.miniboa import asyncio as miniboa_asyncio
-from rom24.miniboa import telnet
-from rom24.miniboa.asyncio import TelnetServer
 from test_game_pulse import _deadline, _fill
+
+from rom24 import comm, handler_pc, instance, merc, nanny, passwords, pyom, settings, update
 from rom24.flags import CommFlag
+from rom24.miniboa import asyncio as miniboa_asyncio, telnet
+from rom24.miniboa.asyncio import TelnetServer
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 GA = "\xff\xf9"  # IAC GA

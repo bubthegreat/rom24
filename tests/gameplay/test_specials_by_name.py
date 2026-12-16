@@ -4,7 +4,6 @@ import json
 import os
 
 import pytest
-
 from helpers import _room, make_pc, run, spawn_mob
 
 from rom24 import area_loader_json, instance, merc, object_creator, registry, settings, special, update

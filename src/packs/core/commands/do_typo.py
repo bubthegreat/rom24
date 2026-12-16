@@ -2,13 +2,9 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, game_utils, merc, settings
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import settings
-from rom24 import game_utils
-from rom24 import api
+logger = logging.getLogger(__name__)
 
 
 def do_typo(ctx: api.CommandCtx) -> None:

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from collections import OrderedDict
 import logging
+from collections import OrderedDict
 
 from rom24.const import Row
 

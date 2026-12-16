@@ -2,14 +2,10 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import handler_game
+from rom24 import api, game_utils, handler_game, merc
 from rom24.flags import CommFlag, WizFlag
+
+logger = logging.getLogger(__name__)
 
 
 def do_noemote(ctx: api.CommandCtx) -> None:

@@ -29,8 +29,8 @@ is both non-zero and checkable, and ``human`` (aff=0) to check the no-op case.
 import time as time_mod
 
 import pytest
-
 from helpers import make_pc
+
 from rom24 import fight, handler_pc, instance, merc, state_checks
 from rom24.flags import AffectFlag
 

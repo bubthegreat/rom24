@@ -14,7 +14,6 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "black>=24.10.0",
     "ipdb>=0.13.13",
     "pre-commit>=4.0.1",
     "pytest>=9.0.2",
@@ -39,17 +38,34 @@ line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "W", "ANN"]
-ignore = ["E501"]  # Line too long (handled by formatter)
+# The build fails on any of these (`make check`). D1: a docstring is there.
+select = ["E", "F", "I", "N", "W", "ANN", "D1"]
+ignore = [
+    "E501",  # a long line: a row of a table or a text of the game reads better whole
+    # Names that are stock C's own (WAIT_STATE, skill_type, pShop, fAll) stay as the C has them.
+    "N801",
+    "N802",
+    "N803",
+    "N806",
+    "N815",
+    "N816",
+    "N805",  # a method of a thing calls it by what it is (`item`, `room`), not `self`
+    "D105",  # a magic method does what Python says it does
+    "D107",  # the class's docstring tells how to make one
+]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true  # one statement for a module's re-exports (rom24/api.py)
 
 [tool.ruff.lint.per-file-ignores]
-# Tests are exempt from the strict profile (permanent).
-"src/areas/*/tests/**" = ["ANN"]
-"src/packs/*/tests/**" = ["ANN"]
-
-[tool.black]
-line-length = 120
-target-version = ["py312"]
+# Tests are exempt from the strict profile (permanent). Their names say what they test.
+"tests/**" = ["ANN", "D1", "F811"]  # F811: a pytest fixture is imported, then named as an argument
+"src/areas/*/tests/**" = ["ANN", "D1", "F811"]
+"src/packs/*/tests/**" = ["ANN", "D1", "F811"]
+"**/conftest.py" = ["ANN", "D1"]
+# One command or spell in each file: its function's docstring says it all.
+"src/packs/core/commands/*.py" = ["D100"]
+"src/packs/core/spells/*.py" = ["D100"]
 
 [tool.ty.environment]
 python-version = "3.12"
@@ -85,9 +101,4 @@ python_files = ["test_*.py", "*_test.py"]
 addopts = "-v --cov=rom24 --cov-report=term-missing"
 markers = [
     "stock_c: needs the stock ROM 2.4b6 C build in .superpowers/stock_c (tools/stock_c/build.py); skips when it is missing",
-]
-
-[dependency-groups]
-dev = [
-    "pyflakes>=3.4.0",
 ]

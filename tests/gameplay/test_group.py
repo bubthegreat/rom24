@@ -12,8 +12,9 @@ this test just spawned.
 """
 import tempfile
 
-from helpers import make_pc, spawn_mob, run
-from rom24 import merc, fight, handler_ch, handler_pc, settings
+from helpers import make_pc, run, spawn_mob
+
+from rom24 import fight, handler_ch, handler_pc, merc, settings
 from rom24.flags import AffectFlag
 
 

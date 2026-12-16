@@ -14,8 +14,8 @@ RNG is pinned by monkeypatching game_utils.number_range (stock
 number_range) where a test needs a roll.
 """
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
+
 from rom24 import (
     fight,
     game_utils,
@@ -553,7 +553,7 @@ def test_a_reset_object_far_above_its_mob_is_logged(monkeypatch, caplog):
     try:
         with caplog.at_level("WARNING", logger="rom24.db"):
             db.g_e_reset(_reset("G", ONE_RING, -1), True, 0, rabbit)
-        ring = instance.items[rabbit.inventory[0]]
+        instance.items[rabbit.inventory[0]]
         assert "Err: obj the One Ring (1105) -- 20, mob the cute rabbit (309) -- %d" % rabbit.level in [
             r.getMessage() for r in caplog.records
         ]

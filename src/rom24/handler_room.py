@@ -4,17 +4,12 @@ import copy
 import logging
 from typing import TYPE_CHECKING, Any, cast, overload, override
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
 from rom24 import handler_game
-from rom24 import instance
-from rom24 import environment
-from rom24 import game_utils
-from rom24 import hooks
-from rom24 import inventory
-from rom24 import type_bypass
-from rom24 import sections
+
+# handler_game comes first: the engine's modules import each other in a ring, and
+# only this way in finds each base class made.
+# isort: split
+from rom24 import environment, game_utils, hooks, instance, inventory, merc, sections, type_bypass
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -22,6 +17,8 @@ if TYPE_CHECKING:
     from rom24.handler_item import Items
     from rom24.living import Living
     from rom24.world_classes import Exit, ExtraDescrData
+
+logger = logging.getLogger(__name__)
 
 
 class Room(
@@ -88,7 +85,7 @@ class Room(
                     self.instance_destructor()
             else:
                 Room.template_count -= 1
-        except:
+        except Exception:
             return
 
     @override
@@ -110,7 +107,7 @@ class Room(
 
     @override
     def put(self, instance_object: Items | Living) -> Items | Living:
-        if not instance_object.instance_id in self.inventory:
+        if instance_object.instance_id not in self.inventory:
             # Stock char_to_room / obj_to_room (handler.c) prepend to
             # room->people / room->contents: the newest arrival is first.
             self.inventory.insert(0, instance_object.instance_id)  # ty: ignore[invalid-argument-type] an object or character put in a room is registered, with an id; a None id would be listed, as before
@@ -131,7 +128,7 @@ class Room(
         try:
             self.carry_number += instance_object.get_number()
             self.carry_weight += instance_object.get_weight()
-        except:
+        except Exception:
             pass
         instance_object.environment = self.instance_id
         # Stock char_to_room links the character into the room first and
@@ -189,7 +186,7 @@ class Room(
         try:
             self.carry_number -= instance_object.get_number()
             self.carry_weight -= instance_object.get_weight()
-        except:
+        except Exception:
             pass
         return instance_object
 

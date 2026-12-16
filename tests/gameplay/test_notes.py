@@ -13,10 +13,9 @@ import os
 import time
 
 import pytest
-
 from helpers import make_pc, run
-from rom24 import atomic_file, comm, merc, notes, settings
 
+from rom24 import atomic_file, comm, merc, notes, settings
 
 ROM_CLAN = "rom"
 

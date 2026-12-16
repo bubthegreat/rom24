@@ -2,16 +2,13 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, interp, merc
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
+logger = logging.getLogger(__name__)
 
 
 def do_wizhelp(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     col = 0
     # Stock interp.c do_wizhelp (771-795) walks cmd_table in stock order.
     for key, cmd in interp.ordered_commands():

@@ -8,7 +8,6 @@ brief.
 """
 from rom24 import auth
 
-
 # RFC 6238 Appendix B test vectors (SHA1). The RFC's reference secret is the
 # raw ASCII bytes "12345678901234567890" used directly as the HMAC key, not
 # base32-decoded, so the vectors are checked straight against a

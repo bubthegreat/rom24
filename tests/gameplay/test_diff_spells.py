@@ -5,9 +5,10 @@ Each test fails on the port code before its fix, for the reason its
 docstring gives, and cites the stock line.
 """
 import pytest
-
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
-from rom24 import game_utils, instance, merc
+
+from rom24 import comm, game_utils, instance, merc
+from rom24.flags import AffectFlag
 
 ROOM = 3008  # The Defunct Reception: empty, lit, indoors, not safe
 FAR_ROOM = 3005  # The Temple Square
@@ -101,8 +102,7 @@ def test_locate_object_in_a_container_on_the_floor_names_the_room(monkeypatch, d
 # line ran, so `stat char` showed "Timer: 0" where stock showed
 # "Timer: 1" (spells_10 steps 513 and 642, skills steps 110, 242, ...).
 
-from rom24 import comm  # noqa: E402  (connect and quiet_pulses: tests/gameplay/conftest.py)
-from rom24.flags import AffectFlag
+# (connect and quiet_pulses: tests/gameplay/conftest.py)
 
 
 def test_a_line_waiting_out_a_lag_does_not_reset_the_idle_timer(booted_world, discord, connect, quiet_pulses):

@@ -2,13 +2,9 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
+from rom24 import api, game_utils, instance, merc
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import instance
+logger = logging.getLogger(__name__)
 
 
 def do_ofind(ctx: api.CommandCtx) -> None:
@@ -24,7 +20,6 @@ def do_ofind(ctx: api.CommandCtx) -> None:
 
     fAll = False  # !str_cmp( arg, "all" )
     found = False
-    nMatch = 0
 
     # Yeah, so iterating over all vnum's takes 10,000 loops.
     # Get_obj_index is fast, and I don't feel like threading another link.

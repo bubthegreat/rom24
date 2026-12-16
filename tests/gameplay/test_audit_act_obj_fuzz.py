@@ -19,8 +19,8 @@ mobs, and buy, sell and give move coins into and out of them, so the test
 puts every keeper's gold and silver back when it ends.
 """
 import pytest
-
 from helpers import _room, make_pc, spawn_item, spawn_mob
+
 from rom24 import boundary, fight, instance, merc
 from rom24.flags import WearFlag
 

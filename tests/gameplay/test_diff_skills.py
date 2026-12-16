@@ -5,8 +5,8 @@ Each test fails on the port code before its fix, for the reason its
 docstring gives, and cites the stock line.
 """
 import pytest
-
 from helpers import _room, make_pc, spawn_item, spawn_mob
+
 from rom24 import fight, game_utils, instance, merc, state_checks
 from rom24.flags import WeaponFlag
 

@@ -31,7 +31,6 @@ import argparse
 import collections
 import logging
 import os
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -570,15 +569,14 @@ class Tables:
     weapon_rows: list[tuple[str, int]]
 
     def __init__(self) -> None:
-        from rom24 import const, tables, special
-        from rom24 import merc
+        from rom24 import const, merc, special, tables
 
         self.races = dict(const.race_table)
         self.race_names = list(const.race_table.keys())
         self.attack_names = [a.name for a in const.attack_table.values()]
         self.position_names = [p.name for p in tables.position_table.values()]
         self.size_names = list(tables.size_table)
-        self.liq_names = [l.name for l in const.liq_table.values()]
+        self.liq_names = [liq.name for liq in const.liq_table.values()]
         self.skill_names = list(const.skill_table.keys())
         self.spec_names = list(special.spec_table.keys())
         self.clan_names = list(tables.clan_table.keys())
@@ -656,7 +654,7 @@ def _ws_norm(t: str) -> str:
 
 
 def compare(stock: StockWorld, rep: Report) -> None:
-    from rom24 import instance, merc, handler_item
+    from rom24 import handler_item, instance, merc
 
     # Areas: file order and headers.
     port_areas = list(instance.areas.values())

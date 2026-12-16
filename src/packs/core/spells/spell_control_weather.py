@@ -1,11 +1,6 @@
 from __future__ import annotations
 
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
+from rom24 import api, const, game_utils, handler_game, handler_magic, merc
 
 
 @api.spell(
@@ -22,11 +17,8 @@ from rom24 import merc
     msg_obj="",
 )
 def spell_control_weather(ctx: api.SpellCtx) -> None:
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     # Stock: !str_cmp(target_name, "better") -- the TAR_IGNORE vo is NULL;
     # the argument lives in target_name (case-insensitive compare).
     if handler_magic.target_name.lower() == "better":

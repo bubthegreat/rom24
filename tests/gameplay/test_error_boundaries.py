@@ -2,9 +2,10 @@
 from types import MethodType
 
 import pytest
+from helpers import _room, make_pc, run, spawn_mob
 
-from helpers import make_pc, run
-from rom24 import api, boundary, comm, handler_pc, instance, interp, living, merc, nanny, special
+from rom24 import api, boundary, comm, fight, handler_pc, instance, interp, living, merc, nanny, special, update
+from rom24.flags import ActFlag, CommFlag
 
 pytestmark = pytest.mark.usefixtures("booted_world")
 
@@ -111,9 +112,6 @@ def test_check_breaker_does_nothing_when_healthy(monkeypatch):
     assert comm.shutdown_reason is None
 
 
-from helpers import spawn_mob, _room
-from rom24 import fight, instance, update
-from rom24.flags import ActFlag, CommFlag
 
 
 @pytest.fixture

@@ -7,9 +7,9 @@ a container, and a mob, and fails listing every command that raised. It does not
 assert correct behavior (that's the deep suite) — only that nothing throws.
 """
 import pytest
+from helpers import make_pc, spawn_item, spawn_mob
 
-from helpers import make_pc, spawn_mob, spawn_item
-from rom24 import interp, instance
+from rom24 import interp
 
 # Commands that would end the process / mutate global server state / write files.
 DENY = {

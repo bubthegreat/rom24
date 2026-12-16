@@ -10,8 +10,8 @@ negative sector as SECT_INSIDE (move cost 1); a sector above the table
 keeps stock's clamp to desert.
 """
 import pytest
-
 from helpers import _room, make_pc, run
+
 from rom24 import instance, merc
 
 

@@ -30,18 +30,15 @@ Handle Asynchronous Telnet Connections.
 from __future__ import annotations
 
 import ipaddress
-import socket
+import logging
 import select
+import socket
 import sys
 import time
-import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
 from rom24 import settings
-from rom24.miniboa.telnet import TelnetClient
-from rom24.miniboa.telnet import ConnectionLost
+from rom24.miniboa.telnet import ConnectionLost, TelnetClient
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence, ValuesView
@@ -58,6 +55,8 @@ if TYPE_CHECKING:
     # A PROXY header once it is whole: its size in bytes, and the client's
     # (host, port), or None for a header that names no client.
     type ProxyHeader = tuple[int, tuple[str, int] | None]
+
+logger = logging.getLogger(__name__)
 
 # select.select raises ValueError for any file descriptor of 1024 or above
 # (FD_SETSIZE). Stock game_loop_unix uses select too, with the same limit

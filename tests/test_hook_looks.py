@@ -4,7 +4,6 @@ pack, and a pack's answer in stock's own commands."""
 import sys
 
 import pytest
-
 from helpers import make_pc, run, spawn_item
 
 from rom24 import equipment, hooks, instance, merc, registry, state_checks

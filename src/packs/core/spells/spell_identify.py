@@ -2,13 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import instance
-from rom24 import merc
-from rom24 import flags
-from rom24 import handler_game
+from rom24 import api, const, flags, game_utils, handler_game, instance, merc
 from rom24.merc import affect_loc_name
 from rom24.miniboa import terminal
 

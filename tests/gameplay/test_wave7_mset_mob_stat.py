@@ -10,8 +10,8 @@ AttributeError: the immortal saw nothing, and the boundary guard posted
 the error to Discord.
 """
 import pytest
-
 from helpers import _room, make_pc, run, spawn_mob
+
 from rom24 import merc
 
 ROOM = 3008

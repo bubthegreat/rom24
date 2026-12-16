@@ -34,6 +34,7 @@ def command_source(booted_world):
     copied from the real function, and finds that name in its AST scan.)
     """
     import inspect
+
     from rom24 import interp
 
     def _unwrap(fn):

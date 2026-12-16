@@ -178,7 +178,7 @@ def test_a_plague_of_level_one_ends_that_ones_tick_only(lib, players, said, monk
     """KBK update.c 1081-1085 returns from char_update, and so skips every
     later character and the autosave: a ruling (2026-12-13) keeps that as
     the end of this one's tick only, as stock's loop would."""
-    later, first = players("Updlater"), players("Updfirst")  # newest first: Updfirst goes first
+    _later, first = players("Updlater"), players("Updfirst")  # newest first: Updfirst goes first
     first.affect_add(affect("plague", level=1, bitvector=AffectFlag.PLAGUE))
     ticked = []
     monkeypatch.setattr(lib, "character_tick", lambda ch, real=lib.character_tick: ticked.append(ch.name) or real(ch))

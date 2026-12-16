@@ -12,8 +12,8 @@ the spec_fun itself wrote (the trace's caller field).
 import io
 
 import pytest
-
 from helpers import _room, make_pc, spawn_mob
+
 from rom24 import instance, merc, rng_trace, special, stock_rng
 
 MOB_VNUM = 3068  # the janitor: any mob runs a spec_fun called directly

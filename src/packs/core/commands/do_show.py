@@ -2,17 +2,14 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
-
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
+from rom24 import api, merc
 from rom24.flags import CommFlag
+
+logger = logging.getLogger(__name__)
 
 
 def do_show(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
-    argument = ctx.arg
     if ch.comm & CommFlag.SHOW_AFFECTS:
         ch.send("Affects will no longer be shown in score.\n")
         ch.comm &= ~CommFlag.SHOW_AFFECTS

@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger(__name__)
 from rom24.flags import FormFlag, PartFlag
+
+logger = logging.getLogger(__name__)
 
 
 class Physical:

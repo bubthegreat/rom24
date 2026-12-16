@@ -10,6 +10,7 @@ Stock also gates the "modifies LOC by MOD for N hours" detail behind
 unconditionally.
 """
 from helpers import make_pc, run
+
 from rom24 import handler_game, merc
 from rom24.flags import AffectFlag
 

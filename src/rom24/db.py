@@ -1,31 +1,31 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import time
-import logging
 from typing import TYPE_CHECKING, cast
 
-logger = logging.getLogger(__name__)
-
-from rom24 import merc
-from rom24 import update
-from rom24 import area_loader_json
-from rom24 import object_creator
-from rom24 import handler_item
-from rom24 import settings
-from rom24 import game_utils
-from rom24 import handler_game
+from rom24 import (
+    area_loader_json,
+    ban,
+    boundary,
+    game_utils,
+    handler_game,
+    handler_item,
+    hooks,
+    instance,
+    loading,
+    merc,
+    music,
+    notes,
+    object_creator,
+    player_files,
+    settings,
+    stock_rng,
+    update,
+)
 from rom24.database.read import read_tables as read
-from rom24 import instance
-from rom24 import ban
-from rom24 import music
-from rom24 import notes
-from rom24 import boundary
-from rom24 import loading
-from rom24 import player_files
-from rom24 import stock_rng
-from rom24 import hooks
 from rom24.flags import ActFlag, ExitFlag, ExtraFlag, RoomFlag, WizFlag
 
 if TYPE_CHECKING:
@@ -37,11 +37,11 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.world_classes import Area, Exit, Reset
 
+logger = logging.getLogger(__name__)
+
 
 def boot_db() -> None:
-    from rom24 import handler_npc
-    from rom24 import handler_room
-    from rom24 import world_classes
+    from rom24 import handler_npc, handler_room, world_classes
 
     # Stock boot_db 249-254: init_mm seeds the generator before the first
     # roll (the weather's number_range in the time setup below).

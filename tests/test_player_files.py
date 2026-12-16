@@ -5,10 +5,22 @@ from typing import Any, cast
 
 import pytest
 
-from rom24 import db, flags, game_utils, handler_game, handler_pc, instance, merc, object_creator, player_files, sections
-from rom24 import settings, world_classes
+from rom24 import (
+    db,
+    flags,
+    game_utils,
+    handler_game,
+    handler_pc,
+    instance,
+    merc,
+    object_creator,
+    player_files,
+    sections,
+    settings,
+    world_classes,
+)
 from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WearFlag
-from rom24.player_files import LoginFile, ObjectFile, OldFileError, PlayerFile, PlayerFileError
+from rom24.player_files import LoginFile, OldFileError, PlayerFile, PlayerFileError
 from rom24.sections import Section
 
 SWORD = 3022

@@ -1,26 +1,14 @@
 from __future__ import annotations
 
-__author__ = "syn"
-
 import copy
 import enum
 import logging
 import re
 from typing import TYPE_CHECKING, Any, cast, override
 
-logger = logging.getLogger(__name__)
-
-from rom24 import handler_ch
-from rom24 import handler_item
-from rom24 import living
-from rom24 import game_utils
-from rom24 import flags
-from rom24 import merc
-from rom24 import state_checks
-from rom24 import instance
-from rom24 import sections
-from rom24.miniboa import terminal
+from rom24 import flags, game_utils, handler_ch, handler_item, instance, living, merc, sections, state_checks
 from rom24.flags import WizFlag
+from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
 
@@ -29,6 +17,10 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Descriptor, Living
 
+
+__author__ = "syn"
+
+logger = logging.getLogger(__name__)
 
 class SOCIAL_DATA:
     name: str

@@ -27,8 +27,8 @@ there (both measured before anything is put back). Every exit it touched
 is then put back as booted.
 """
 import pytest
-
 from helpers import _room, make_pc, spawn_item, spawn_mob
+
 from rom24 import boundary, fight, instance, merc, nanny, world_classes
 from rom24.flags import (
     ActFlag,
