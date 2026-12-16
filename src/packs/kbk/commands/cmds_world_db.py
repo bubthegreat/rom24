@@ -5,7 +5,7 @@ and wider integer types. They print the same, so core's answer them."""
 
 from __future__ import annotations
 
-from rom24 import api, comm, game_utils, handler_game, hooks, instance, mem_report, merc, update
+from rom24 import api, comm, game_utils, handler_game, hooks, instance, merc, update
 from rom24.flags import WizFlag
 
 
@@ -13,8 +13,7 @@ def do_memory(ctx: api.CommandCtx) -> None:
     """KBK db.c 3866-3911, at KBK's level 60: the engine's counts, then
     whether KBK's database opens (the log of logins, sqlite; KBK still calls
     it MySQL) and the obsidian prince's timer (specials_fighters.py)."""
-    for line in mem_report.memory_lines():
-        ctx.ch.send(line + "\n")
+    api.pack_module("core/commands/do_memory.py").do_memory(ctx)
     try:
         with api.pack_module("kbk/lib/creation_helpers.py").traffic_db():
             opened = True
