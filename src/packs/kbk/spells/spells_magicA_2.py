@@ -544,7 +544,7 @@ def spell_heavenly_sceptre_frenzy(ctx: api.SpellCtx) -> None:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if ch.is_affected(ctx.sn) or (not state.is_good(ch) and not state.is_evil(ch)):
+    if ch.is_affected(ctx.sn) or (not ch.is_good() and not ch.is_evil()):
         handler_game.act("$n's sceptre hums softly but nothing seems to happen.", ch, None, None, merc.TO_ROOM)
         handler_game.act("Your sceptre hums softly but nothing seems to happen.", ch, None, None, merc.TO_CHAR)
         return
@@ -552,12 +552,12 @@ def spell_heavenly_sceptre_frenzy(ctx: api.SpellCtx) -> None:
     ch.affect_add(af)
     af.location = merc.APPLY_HITROLL
     ch.affect_add(af)
-    if state.is_good(ch):
+    if ch.is_good():
         handler_game.act(
             "$n's sceptre glows white and a look of righteous anger in $s eyes.", ch, None, None, merc.TO_ROOM
         )
         ch.send("Your sceptre glows white and you feel a surge of righteous anger!\n")
-    elif state.is_evil(ch):
+    elif ch.is_evil():
         handler_game.act(
             "$n's sceptre darkens and a look of righteous anger enters $s eyes.", ch, None, None, merc.TO_ROOM
         )
@@ -623,12 +623,11 @@ def spell_wrath(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2076-2105. Curse is the spell of that name in the game."""
     magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    if not state.is_evil(victim):
+    if not victim.is_evil():
         handler_game.act("$N is unaffected by $n's heavenly wrath.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("You are unaffected by $n's heavenly wrath.\n", ch, None, victim, merc.TO_VICT)
         ch.send("The Gods do not enhance your wrath and frown on your actions\n")
@@ -665,12 +664,11 @@ def spell_dark_wrath(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2467-2489. Curse is the spell of that name in the game."""
     magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    if not state.is_good(victim):
+    if not victim.is_good():
         handler_game.act("$N is unaffected by $n's dark wrath.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$N is unaffected by your dark wrath.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("You are unaffected by $n's dark wrath.", ch, None, victim, merc.TO_VICT)
@@ -749,26 +747,26 @@ def spell_turn_undead(ctx: api.SpellCtx) -> None:
     magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
-    if not state.is_evil(ch):
+    if not ch.is_evil():
         handler_game.act(
             "$n raises $s hands and calls upon the gods to destroy the unholy.", ch, None, None, merc.TO_ROOM
         )
         handler_game.act(
             "You raise your hands and call upon the gods to destroy the unholy.", ch, None, None, merc.TO_CHAR
         )
-        if not state.is_good(ch):
+        if not ch.is_good():
             level -= 3
     else:
         handler_game.act("$n turns $s unholy influence upon the room.", ch, None, None, merc.TO_ROOM)
         ch.send("You turn your unholy influence upon those in the room.\n")
-    if not state.is_evil(ch):
+    if not ch.is_evil():
         dam = 0
         for victim in state.people(room):
             if not magic.still_here(victim, room) or victim.is_same_group(ch) or not _undead(victim):
                 continue
             value = max(1, level - victim.level + 10)
             value = max(13, value - 4)
-            if state.is_good(ch):
+            if ch.is_good():
                 dam = game_utils.c_div(game_utils.dice(level, value), 2)
             else:
                 dam = game_utils.c_div(3 * dam, 4)

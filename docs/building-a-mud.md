@@ -145,6 +145,36 @@ what you want, and add `"__override__": true`. A table's row does the same.
 - `reload` shows each one under "Overrides:". Take your row out and reload your
   area, and stock's is back.
 
+### One detail of a stock spell
+
+Do not copy a spell to change one thing of it. Each of these works for any
+spell, stock's or another pack's:
+
+| To change | Use |
+| --- | --- |
+| Its mana, lag, target, slot or words | its name in your `skill_table.json`, with `"__override__": true` and only the fields that change |
+| What it puts on: strength, length, more, or nothing | the hook `spell_affects` |
+| Its damage, before the save | the hook `spell_damage` |
+| Who may cast it, at whom or at what | the hook `spell_refusal` |
+| What counts as good or evil, in every spell and item | the hook `alignment_side` |
+
+```json
+{"acid blast": {"__override__": true, "beats": 24}}
+```
+
+```python
+@api.hook(api.hooks.spell_affects)
+def stronger(ch, sn, target, paf):
+    if sn != "armor":
+        return None  # stock's
+    paf.duration = 48
+    return [paf]
+```
+
+In a spell of your own, put affects on with `ctx.put_affect(victim, af)` and
+roll with `ctx.roll_damage(victim, level, lambda: ...)`. Then other packs can
+change it too. KBK's answers are in `src/packs/kbk/hooks/spells.py`.
+
 ### How long a command makes one wait
 
 `ctx.wait(pulses, "fishing")` makes the player wait (4 pulses are a second).

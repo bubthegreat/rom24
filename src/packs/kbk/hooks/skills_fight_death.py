@@ -65,7 +65,7 @@ def siphon(victim: Living, killer: Living) -> None:
     good one, and the dying throws its cloak aside (do_cloak "auto")."""
     lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    if lib.affect_modifier(killer, "darkshout", -1) == DARKSHOUT_NECRUVIAN and state.is_good(victim):
+    if lib.affect_modifier(killer, "darkshout", -1) == DARKSHOUT_NECRUVIAN and victim.is_good():
         killer.send(
             "You invoke your bond with The Lich Necruvian and siphon life from the lifeless body of %s.\n" % victim.name
         )

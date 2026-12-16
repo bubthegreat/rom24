@@ -138,166 +138,6 @@ def spell_demonfire(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "detect evil",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_SELF,
-    min_pos=merc.POS_STANDING,
-    slot=18,
-    min_mana=5,
-    beats=12,
-    noun_damage="",
-    msg_off="The red in your vision disappears.",
-    msg_obj="",
-    override=True,
-)
-def spell_detect_evil(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 2515-2543: its aftype is always AFT_COMMUNE."""
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    state = api.pack_module("kbk/lib/state.py")
-    ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
-    if victim.is_affected(AffectFlag.DETECT_EVIL):
-        if victim is ch:
-            ch.send("You can already sense evil.\n")
-        else:
-            handler_game.act("$N can already detect evil.", ch, None, victim, merc.TO_CHAR)
-        return
-    af = handler.init_affect(
-        ctx.sn,
-        ctx.level,
-        ctx.level,
-        bitvector=AffectFlag.DETECT_EVIL,
-        aftype=state.AFT_COMMUNE,
-        msg="allows you to distinguish evil hearts",
-    )
-    victim.affect_add(af)
-    victim.send("Your eyes tingle.\n")
-    if ch is not victim:
-        ch.send("Ok.\n")
-
-
-@api.spell(
-    "detect good",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_SELF,
-    min_pos=merc.POS_STANDING,
-    slot=513,
-    min_mana=5,
-    beats=12,
-    noun_damage="",
-    msg_off="The gold in your vision disappears.",
-    msg_obj="",
-    override=True,
-)
-def spell_detect_good(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 2545-2573."""
-    state = api.pack_module("kbk/lib/state.py")
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
-    if victim.is_affected(AffectFlag.DETECT_GOOD):
-        if victim is ch:
-            ch.send("You can already sense good.\n")
-        else:
-            handler_game.act("$N can already detect good.", ch, None, victim, merc.TO_CHAR)
-        return
-    af = handler.init_affect(
-        ctx.sn,
-        ctx.level,
-        ctx.level,
-        bitvector=AffectFlag.DETECT_GOOD,
-        aftype=state.spell_aftype(ch),
-        msg="allows you to distinguish light-hearts",
-    )
-    victim.affect_add(af)
-    victim.send("Your eyes tingle.\n")
-    if ch is not victim:
-        ch.send("Ok.\n")
-
-
-@api.spell(
-    "detect invis",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_SELF,
-    min_pos=merc.POS_STANDING,
-    slot=19,
-    min_mana=5,
-    beats=12,
-    noun_damage="",
-    msg_off="You no longer see invisible objects.",
-    msg_obj="",
-    override=True,
-)
-def spell_detect_invis(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 2615-2644."""
-    state = api.pack_module("kbk/lib/state.py")
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
-    if victim.is_affected(AffectFlag.DETECT_INVIS):
-        if victim is ch:
-            ch.send("You can already see invisible.\n")
-        else:
-            handler_game.act("$N can already see invisible things.", ch, None, victim, merc.TO_CHAR)
-        return
-    af = handler.init_affect(
-        ctx.sn,
-        ctx.level,
-        ctx.level,
-        bitvector=AffectFlag.DETECT_INVIS,
-        aftype=state.spell_aftype(ch),
-        msg="grants the ability to detect the invisible",
-    )
-    victim.affect_add(af)
-    victim.send("Your eyes tingle.\n")
-    if ch is not victim:
-        ch.send("Ok.\n")
-
-
-@api.spell(
-    "detect magic",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_SELF,
-    min_pos=merc.POS_STANDING,
-    slot=20,
-    min_mana=5,
-    beats=12,
-    noun_damage="",
-    msg_off="The detect magic wears off.",
-    msg_obj="",
-    override=True,
-)
-def spell_detect_magic(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 2646-2675."""
-    state = api.pack_module("kbk/lib/state.py")
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
-    if victim.is_affected(AffectFlag.DETECT_MAGIC):
-        if victim is ch:
-            ch.send("You can already sense magical auras.\n")
-        else:
-            handler_game.act("$N can already detect magic.", ch, None, victim, merc.TO_CHAR)
-        return
-    af = handler.init_affect(
-        ctx.sn,
-        ctx.level,
-        ctx.level,
-        bitvector=AffectFlag.DETECT_MAGIC,
-        aftype=state.spell_aftype(ch),
-        msg="grants the ability to detect magical auras",
-    )
-    victim.affect_add(af)
-    victim.send("Your eyes tingle.\n")
-    if ch is not victim:
-        ch.send("Ok.\n")
-
-
-@api.spell(
     "dispel evil",
     skill_level={},
     rating={},
@@ -314,18 +154,17 @@ def spell_detect_magic(ctx: api.SpellCtx) -> None:
 def spell_dispel_evil(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2696-2724. KBK's IS_GOOD and IS_EVIL: any alignment past 0;
     neutral is 0 alone. "$N is protected" goes to the room, as KBK's."""
-    state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    if not ch.is_npc() and state.is_evil(ch):
+    if not ch.is_npc() and ch.is_evil():
         victim = ch
-    if state.is_good(victim):
+    if victim.is_good():
         handler_game.act("$N is protected.", ch, None, victim, merc.TO_ROOM)
         return
-    if not state.is_good(victim) and not state.is_evil(victim):
+    if not victim.is_good() and not victim.is_evil():
         handler_game.act("$N does not seem to be affected.", ch, None, victim, merc.TO_CHAR)
         return
     if victim.hit > ch.level * 4:
@@ -335,46 +174,6 @@ def spell_dispel_evil(ctx: api.SpellCtx) -> None:
     if handler_magic.saves_spell(level, victim, merc.DAM_HOLY):
         dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, ctx.sn, merc.DAM_HOLY, True)
-
-
-@api.spell(
-    "dispel good",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_OFFENSIVE,
-    min_pos=merc.POS_FIGHTING,
-    slot=512,
-    min_mana=15,
-    beats=12,
-    noun_damage="dispel good",
-    msg_off="!Dispel Good!",
-    msg_obj="",
-    override=True,
-)
-def spell_dispel_good(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 2726-2754. KBK's IS_GOOD and IS_EVIL: any alignment past 0;
-    neutral is 0 alone. "$N is protected" goes to the room, as KBK's."""
-    state = api.pack_module("kbk/lib/state.py")
-    fight = api.pack_module("kbk/lib/fight.py")
-    ch, level = ctx.ch, ctx.level
-    victim = cast(
-        "Living", ctx.target
-    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    if not ch.is_npc() and state.is_good(ch):
-        victim = ch
-    if state.is_evil(victim):
-        handler_game.act("$N is protected by $S evil.", ch, None, victim, merc.TO_ROOM)
-        return
-    if not state.is_good(victim) and not state.is_evil(victim):
-        handler_game.act("$N does not seem to be affected.", ch, None, victim, merc.TO_CHAR)
-        return
-    if victim.hit > ch.level * 4:
-        dam = game_utils.dice(level, 4)
-    else:
-        dam = game_utils.c_umax(victim.hit, lambda: game_utils.dice(level, 4))
-    if handler_magic.saves_spell(level, victim, merc.DAM_NEGATIVE):
-        dam = game_utils.c_div(dam, 2)
-    fight.damage(ch, victim, dam, ctx.sn, merc.DAM_NEGATIVE, True)
 
 
 @api.spell(
@@ -799,67 +598,3 @@ def spell_fireball(ctx: api.SpellCtx) -> None:
         if handler_magic.saves_spell(level, vch, merc.DAM_FIRE):
             dam = game_utils.c_div(dam, 2)
         fight.damage(ch, vch, dam, ctx.sn, merc.DAM_FIRE, True)
-
-
-@api.spell(
-    "fireproof",
-    skill_level={},
-    rating={},
-    target=merc.TAR_OBJ_INV,
-    min_pos=merc.POS_STANDING,
-    slot=523,
-    min_mana=10,
-    beats=12,
-    noun_damage="",
-    msg_off="",
-    msg_obj="$p's protective aura fades.",
-    override=True,
-)
-def spell_fireproof(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 3266-3291."""
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    state = api.pack_module("kbk/lib/state.py")
-    ch, level = ctx.ch, ctx.level
-    obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
-    if obj.extra_flags & ExtraFlag.BURN_PROOF:
-        handler_game.act("$p is already protected from burning.", ch, obj, None, merc.TO_CHAR)
-        return
-    duration = game_utils.number_fuzzy(game_utils.c_div(level, 4))
-    af = handler.init_affect(
-        ctx.sn, level, duration, bitvector=ExtraFlag.BURN_PROOF, where=merc.TO_OBJECT, aftype=state.AFT_SPELL
-    )
-    obj.affect_add(af)
-    handler_game.act("You protect $p from fire.", ch, obj, None, merc.TO_CHAR)
-    handler_game.act("$p is surrounded by a protective aura.", ch, obj, None, merc.TO_ROOM)
-
-
-@api.spell(
-    "flamestrike",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_OFFENSIVE,
-    min_pos=merc.POS_FIGHTING,
-    slot=65,
-    min_mana=20,
-    beats=12,
-    noun_damage="flamestrike",
-    msg_off="!Flamestrike!",
-    msg_obj="",
-    override=True,
-)
-def spell_flamestrike(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 3293-3306."""
-    fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/magic.py")
-    ch, level = ctx.ch, ctx.level
-    victim = cast(
-        "Living", ctx.target
-    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    dice = 6 + game_utils.c_div(level, 2)
-    if magic.check_spellcraft(ch, ctx.sn):
-        dam = magic.spellcraft_dam(dice, 8)
-    else:
-        dam = game_utils.dice(dice, 8)
-    if handler_magic.saves_spell(level, victim, merc.DAM_FIRE):
-        dam = game_utils.c_div(dam, 2)
-    fight.damage(ch, victim, dam, ctx.sn, merc.DAM_FIRE, True)

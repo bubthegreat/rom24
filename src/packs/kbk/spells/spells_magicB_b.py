@@ -140,7 +140,7 @@ def spell_familiar(ctx: api.SpellCtx) -> None:
     ch.affect_add(
         handler.init_affect(ctx.sn, level, 24, aftype=state.AFT_SPELL, msg="prevents summoning of another familiar")
     )
-    vnum = MOB_VNUM_UNICORN if state.is_good(ch) else MOB_VNUM_DRAGON
+    vnum = MOB_VNUM_UNICORN if ch.is_good() else MOB_VNUM_DRAGON
     familiar = object_creator.create_mobile(instance.npc_templates[vnum])
     familiar.alignment = ch.alignment
     handler_game.act("$n calls forth a familiar to aid $s!", ch, None, None, merc.TO_ROOM)
@@ -152,7 +152,7 @@ def spell_familiar(ctx: api.SpellCtx) -> None:
     familiar.max_move = ch.max_move
     familiar.move = familiar.max_move
     room.put(familiar)
-    if not state.is_good(ch):
+    if not ch.is_good():
         chance = state.learned(ch, ctx.sn) * 9 // 10
         if game_utils.number_percent() > chance:
             handler_game.act("$n says, 'I do not follow such weak willed mortals!'", familiar, None, None, merc.TO_ROOM)

@@ -216,7 +216,11 @@ def test_the_classes(tables):
 def test_the_skills(tables):
     skills = tables["skill_table.json"]
     assert tables["skill_order.json"] == ["reserved", "absorb", "fireball", "haggle", "awareness"]
-    assert list(skills) == ["reserved", "absorb", "haggle", "awareness"]  # fireball is core's code
+    assert list(skills) == ["reserved", "absorb", "fireball", "haggle", "awareness"]
+    assert skills["fireball"] == {  # core's code, KBK's numbers
+        "__override__": True, "target": 0, "minimum_position": 8, "slot": 26, "min_mana": 15, "beats": 12,
+        "noun_damage": "fireball", "msg_off": "!Fireball!", "msg_obj": "",
+    }
     assert skills["absorb"] == {
         "name": "absorb", "skill_level": {"warrior": 53, "necromancer": 33}, "rating": {"warrior": 1, "necromancer": 1},
         "spell_fun": "NULL", "target": 3, "minimum_position": 8, "pgsn": None, "slot": 551, "min_mana": 100,

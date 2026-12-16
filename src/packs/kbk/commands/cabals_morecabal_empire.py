@@ -91,7 +91,7 @@ def check_bloodoath(victim: Living, argument: str) -> None:
     handler_game.act("The bloodoath is finalized.", victim, None, None, merc.TO_ALL)
     held.empire = _cabals().EMPIRE_BLOOD
     _cabals().easy_uninduct(victim)
-    if not _state().is_evil(victim):
+    if not victim.is_evil():
         victim.act |= _state().flag(PlrFlag, "betrayer")
     held.oalign = victim.alignment + 2000
     victim.alignment = -1000

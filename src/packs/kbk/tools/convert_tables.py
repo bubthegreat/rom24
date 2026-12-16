@@ -14,8 +14,9 @@ is typed by hand. Where a table holds what the engine has no place for, the
 choice is written below, at the place it is made.
 
 Run it again after a spell or skill of KBK gets code here: a name that a code
-file registers (api.spell) has no row in skill_table.json, and its levels go
-to each class's own row.
+file registers (api.spell) has its levels in each class's own row. When the
+file is core's, skill_table.json has a row with "__override__" and KBK's
+numbers for it; when it is this pack's, it has no row.
 """
 
 from __future__ import annotations
@@ -465,8 +466,20 @@ def skills(kbk: Kbk, registered: dict[str, str], stock: set[str]) -> Skills:
             "ctype": kbk.defines.named("CMD_", _SKILL_KINDS)[_int(ctype)],  # cast, commune, power or both
             "stock": name in stock,  # the engine's code knows it by that name
         }
+        data: Row = {
+            "target": _int(target),
+            "minimum_position": _int(position),
+            "slot": _int(slot),
+            "min_mana": _int(mana),
+            "beats": _int(beats),
+            "noun_damage": _text(noun),
+            "msg_off": _text(off),
+            "msg_obj": _text(obj),
+        }
         if name in registered:
             found.of_code[name] = [[level, rating] for level, rating in zip(levels, ratings, strict=True)]
+            if registered[name] == "core" and function != "spell_null":
+                found.table[name] = {"__override__": True, **data}  # stock's code, KBK's numbers
             continue
         found.table[name] = {
             "name": name,
@@ -476,15 +489,8 @@ def skills(kbk: Kbk, registered: dict[str, str], stock: set[str]) -> Skills:
             # is "NULL", as stock's reserved: it is not cast, nor offered as a
             # skill, and the load report names it (hooks/skills_named.py).
             "spell_fun": None if function == "spell_null" else "NULL",
-            "target": _int(target),
-            "minimum_position": _int(position),
             "pgsn": None,
-            "slot": _int(slot),
-            "min_mana": _int(mana),
-            "beats": _int(beats),
-            "noun_damage": _text(noun),
-            "msg_off": _text(off),
-            "msg_obj": _text(obj),
+            **data,
         }
     return found
 

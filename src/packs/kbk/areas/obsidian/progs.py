@@ -51,8 +51,7 @@ def remove(ctx: Ctx) -> None:
 @api.on_get(INFINITY)
 def get(ctx: Ctx) -> None:
     ch, sword, room = _who(ctx)
-    state = api.pack_module("kbk/lib/state.py")
-    if state.is_good(ch):
+    if ch.is_good():
         return
     handler_game.act(
         "Sensing your impurity, a holy sword named 'Infinity' rejects you!", ch, None, None, merc.TO_CHAR
@@ -135,13 +134,12 @@ def fight_prog_sword_infinity(ctx: Ctx) -> None:
         ch.send("A disdainful voice in your mind whispers 'Paralyse my wielder? I think not.'\n")
         ch.affect_strip("hold person")
         ch.send("The stiffness in your body wears off.\n")
-    state = api.pack_module("kbk/lib/state.py")
-    if game_utils.number_percent() < 5 and not state.is_evil(victim):
+    if game_utils.number_percent() < 5 and victim is not None and not victim.is_evil():
         ch.send("A voice in your mind whispers 'Wouldn't you rather be fighting evil? That is what I was made for.'\n")
         return
     if game_utils.number_percent() < 40 and victim is not None:
         infchance = game_utils.number_percent()
-        if state.is_evil(victim) and infchance > 50:
+        if victim.is_evil() and infchance > 50:
             act("The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_NOTVICT)
             act("The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_CHAR)
             act("The holy sword Infinity glows a blinding white as it bites into you!", ch, None, victim, merc.TO_VICT)
@@ -177,7 +175,7 @@ def entry_prog_sword_infinity(ctx: Ctx) -> None:
     if not _kbk().is_worn(sword):
         return
     for rch in state.people(room):
-        if state.is_evil(rch) and game_utils.number_percent() > 60 and not fight.is_safe(ch, rch):
+        if rch.is_evil() and game_utils.number_percent() > 60 and not fight.is_safe(ch, rch):
             act("As you see $N, $p calls out to you to strike a blow against evil!", ch, sword, rch, merc.TO_CHAR)
             act("As $n arrives, $p seems to strike out of its own accord against $N!", ch, sword, rch, merc.TO_NOTVICT)
             act("As $n arrives, $p seems to strike out of its own accord against you!", ch, sword, rch, merc.TO_VICT)

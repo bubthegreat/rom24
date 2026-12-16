@@ -314,8 +314,8 @@ def lessened(ch: Living, victim: Living, dam: int, dam_type: int) -> int:
     if (
         dam > 1
         and (
-            (victim.is_affected(AffectFlag.PROTECT_EVIL) and state.is_evil(ch))
-            or (victim.is_affected(AffectFlag.PROTECT_GOOD) and state.is_good(ch))
+            (victim.is_affected(AffectFlag.PROTECT_EVIL) and ch.is_evil())
+            or (victim.is_affected(AffectFlag.PROTECT_GOOD) and ch.is_good())
         )
         and not true
     ):
@@ -495,8 +495,8 @@ def damage_calculate(
     if (
         dam > 1
         and (
-            (victim.is_affected(AffectFlag.PROTECT_EVIL) and state.is_evil(ch))
-            or (victim.is_affected(AffectFlag.PROTECT_GOOD) and state.is_good(ch))
+            (victim.is_affected(AffectFlag.PROTECT_EVIL) and ch.is_evil())
+            or (victim.is_affected(AffectFlag.PROTECT_GOOD) and ch.is_good())
         )
         and not true
     ):

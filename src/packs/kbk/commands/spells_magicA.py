@@ -331,7 +331,7 @@ def do_laying_hands(ctx: api.CommandCtx) -> None:
     if ch.is_affected("laying hands"):
         ch.send("The gods have not granted you divine touch yet.\n")
         return
-    if state.is_evil(victim):
+    if victim.is_evil():
         ch.send("Your deity would not approve of that.\n")
         return
     if ch.mana < 80:

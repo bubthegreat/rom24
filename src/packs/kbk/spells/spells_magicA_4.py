@@ -661,7 +661,7 @@ def spell_lightshield(ctx: api.SpellCtx) -> None:
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
-    if not state.is_good(victim):
+    if not victim.is_good():
         if victim is ch:
             ch.send("You are not pure enough to receive the gift of light.\n")
         else:
@@ -716,7 +716,7 @@ def spell_wrath_of_purity(ctx: api.SpellCtx) -> None:
     room = ch.in_room
     dam = game_utils.dice(level, 18)
     for vch in state.people(room):
-        if not magic.still_here(vch, room) or vch.is_same_group(ch) or not state.is_evil(vch):
+        if not magic.still_here(vch, room) or vch.is_same_group(ch) or not vch.is_evil():
             continue
         if not ch.is_npc() and not vch.is_npc() and (ch.fighting is None or vch.fighting is None):
             game_utils.number_range(0, 2)

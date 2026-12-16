@@ -20,8 +20,7 @@ THROW_DAMAGE = ((18, 30), (22, 35), (25, 40), (28, 45), (32, 48), (35, 52), (38,
 
 def _neutral(ch: Living) -> bool:
     """KBK merc.h IS_NEUTRAL: neither good nor evil."""
-    state = api.pack_module("kbk/lib/state.py")
-    return not state.is_good(ch) and not state.is_evil(ch)
+    return not ch.is_good() and not ch.is_evil()
 
 
 def _here(ch: Living) -> Room:
@@ -332,7 +331,7 @@ def do_enlist(ctx: api.CommandCtx) -> None:
         ch.send("You may only enlist the aid of those trained as warriors.\n")
         return
     level = helpers.drain(ch) + ch.level
-    if (state.is_good(ch) and state.is_evil(victim)) or (state.is_evil(ch) and state.is_good(victim)):
+    if (ch.is_good() and victim.is_evil()) or (ch.is_evil() and victim.is_good()):
         level = 0
     if _neutral(victim) or _neutral(ch):
         level -= 4

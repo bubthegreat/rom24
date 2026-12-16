@@ -47,9 +47,8 @@ def stop(*chars):
 
 
 @pytest.mark.parametrize(
-    "spell", ["protection evil", "protection good", "ray of truth", "remove curse", "sanctuary", "shield",
-              "shocking grasp", "sleep", "slow", "stone skin", "summon", "teleport", "weaken", "word of recall",
-              "acid breath", "fire breath", "frost breath", "gas breath", "lightning breath"],
+    "spell", ["ray of truth", "remove curse", "sanctuary", "sleep", "slow", "summon", "teleport", "weaken",
+              "word of recall", "fire breath", "frost breath", "gas breath"],
 )
 def test_each_is_kbks(booted_world, spell):
     assert const.SPELLS.source(spell).startswith("kbk/spells/spells_magicB_d")

@@ -21,92 +21,6 @@ MOB_VNUM_RAGER = 5700  # KBK merc.h 869
 
 
 @api.spell(
-    "fly",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_DEFENSIVE,
-    min_pos=merc.POS_STANDING,
-    slot=56,
-    min_mana=10,
-    beats=18,
-    noun_damage="",
-    msg_off="You slowly float to the ground.",
-    msg_obj="",
-    override=True,  # KBK: a bolo stops it, and the affect is KBK's (aftype, its line in `affects`)
-)
-def spell_fly(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_fly 3413-3445."""
-    state = api.pack_module("kbk/lib/state.py")
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
-    if victim.is_affected(AffectFlag.FLYING):
-        if victim is ch:
-            ch.send("You are already airborne.\n")
-        else:
-            handler_game.act("$N doesn't need your help to fly.", ch, None, victim, merc.TO_CHAR)
-        return
-    if ch.is_affected("bolo toss"):
-        ch.send("Your magic cannot overcome the weight of the bolo twisted around your torso.\n")
-        return
-    af = handler.init_affect(
-        ctx.sn, ctx.level, ctx.level + 3, bitvector=AffectFlag.FLYING, aftype=state.spell_aftype(ch), msg="grants flight"
-    )
-    victim.affect_add(af)
-    victim.send("Your feet rise off the ground.\n")
-    handler_game.act("$n's feet rise off the ground.", victim, None, None, merc.TO_ROOM)
-
-
-@api.spell(
-    "frenzy",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_DEFENSIVE,
-    min_pos=merc.POS_STANDING,
-    slot=504,
-    min_mana=30,
-    beats=24,
-    noun_damage="",
-    msg_off="Your rage ebbs.",
-    msg_obj="",
-    override=True,  # KBK: calm stops it, KBK's alignment bands, a commune, and its armor is 150 worse
-)
-def spell_frenzy(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_frenzy 3450-3502."""
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    state = api.pack_module("kbk/lib/state.py")
-    ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
-    if victim.is_affected(sn) or victim.is_affected(AffectFlag.BERSERK):
-        if victim is ch:
-            ch.send("You are already in a frenzy.\n")
-        else:
-            handler_game.act("$N is already in a frenzy.", ch, None, victim, merc.TO_CHAR)
-        return
-    if victim.is_affected("calm"):
-        if victim is ch:
-            ch.send("Why don't you just relax for a while?\n")
-        else:
-            handler_game.act("$N doesn't look like $e wants to fight anymore.", ch, None, victim, merc.TO_CHAR)
-        return
-    if (
-        (state.is_good(ch) and not state.is_good(victim))
-        or (state.is_neutral(ch) and not state.is_neutral(victim))
-        or (state.is_evil(ch) and not state.is_evil(victim))
-    ):
-        handler_game.act("Your god doesn't seem to like $N", ch, None, victim, merc.TO_CHAR)
-        return
-    modifier = level // 6
-    for location, amount in ((merc.APPLY_HITROLL, modifier), (merc.APPLY_DAMROLL, modifier), (merc.APPLY_AC, 150)):
-        # 150: -2 * AC_PER_ONE_PERCENT_DECREASE_DAMAGE (-75.0), as KBK writes it
-        victim.affect_add(
-            handler.init_affect(sn, level, level // 3, location=location, modifier=amount, aftype=state.AFT_COMMUNE)
-        )
-    victim.send("You are filled with holy wrath!\n")
-    handler_game.act("$n gets a wild look in $s eyes!", victim, None, None, merc.TO_ROOM)
-
-
-@api.spell(
     "gate",
     skill_level={},
     rating={},
@@ -171,65 +85,6 @@ def spell_gate(ctx: api.SpellCtx) -> None:
     world.un_earthfade(ch)
     world.un_hide(ch)
     world.un_sneak(ch)
-
-
-@api.spell(
-    "giant strength",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_DEFENSIVE,
-    min_pos=merc.POS_STANDING,
-    slot=39,
-    min_mana=20,
-    beats=12,
-    noun_damage="",
-    msg_off="You feel weaker.",
-    msg_obj="",
-    override=True,  # KBK: a duration of level, and 2% more damage dealt
-)
-def spell_giant_strength(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_giant_strength 3552-3582."""
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    state = api.pack_module("kbk/lib/state.py")
-    ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
-    if victim.is_affected(sn):
-        if victim is ch:
-            ch.send("You are already as strong as you can get!\n")
-        else:
-            handler_game.act("$N can't get any stronger.", ch, None, victim, merc.TO_CHAR)
-        return
-    aftype = state.spell_aftype(ch)
-    strength = 1 + (level >= 18) + (level >= 25) + (level >= 32)
-    victim.affect_add(handler.init_affect(sn, level, level, location=merc.APPLY_STR, modifier=strength, aftype=aftype))
-    victim.affect_add(handler.init_affect(sn, level, level, location=state.APPLY_ENHANCED_MOD, modifier=2, aftype=aftype))
-    victim.send("Your muscles surge with heightened power!\n")
-    handler_game.act("$n's muscles surge with heightened power.", victim, None, None, merc.TO_ROOM)
-
-
-@api.spell(
-    "harm",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_OFFENSIVE,
-    min_pos=merc.POS_FIGHTING,
-    slot=27,
-    min_mana=35,
-    beats=12,
-    noun_damage="harm spell",
-    msg_off="!Harm!",
-    msg_obj="",
-    override=True,  # KBK: at least 20, and never past 100
-)
-def spell_harm(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_harm 3584-3595."""
-    fight = api.pack_module("kbk/lib/fight.py")
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
-    dam = game_utils.c_umax(20, lambda: victim.hit - game_utils.dice(1, 4))
-    if handler_magic.saves_spell(ctx.level, victim, merc.DAM_HARM):
-        dam = min(50, game_utils.c_div(dam, 2))
-    dam = min(100, dam)
-    fight.damage(ctx.ch, victim, dam, ctx.sn, merc.DAM_HARM, True)
 
 
 @api.spell(
@@ -450,43 +305,6 @@ def spell_infravision(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "invisibility",
-    skill_level={},
-    rating={},
-    target=merc.TAR_OBJ_CHAR_DEF,
-    min_pos=merc.POS_STANDING,
-    slot=29,
-    min_mana=5,
-    beats=12,
-    noun_damage="",
-    msg_off="You are no longer invisible.",
-    msg_obj="$p fades into view.",
-    override=True,  # KBK: not while faerie fire or fog shows one, no object turns invisible, a duration of level + 12
-)
-def spell_invis(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_invis 4070-4109."""
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    state = api.pack_module("kbk/lib/state.py")
-    ch, level = ctx.ch, ctx.level
-    if ch.is_affected("faerie fog") or ch.is_affected("faerie fire"):
-        ch.send("You can't turn invisible while revealed.\n")
-        return
-    if ctx.target_type == merc.TARGET_ITEM:
-        ch.send("You must be crazy.\n")
-        return
-    victim = cast("Living", ctx.target)  # Living: TARGET_CHAR (the object case returned)
-    if victim.is_affected(AffectFlag.INVISIBLE):
-        return
-    handler_game.act("$n fades out of existence.", victim, None, None, merc.TO_ROOM)
-    victim.affect_add(
-        handler.init_affect(
-            ctx.sn, level, level + 12, bitvector=AffectFlag.INVISIBLE, aftype=state.AFT_SPELL, msg="grants invisibility"
-        )
-    )
-    victim.send("You fade out of existence.\n")
-
-
-@api.spell(
     "know alignment",
     skill_level={},
     rating={},
@@ -522,62 +340,6 @@ def spell_know_alignment(ctx: api.SpellCtx) -> None:
     else:
         msg = "$N has absolutely no cares for the law."
     handler_game.act(msg, ch, None, victim, merc.TO_CHAR)
-
-
-_LIGHTNING_DAM = (
-    0,
-    0, 0, 0, 0, 0, 0, 0, 0, 25, 28,
-    31, 34, 37, 40, 40, 41, 42, 42, 43, 44,
-    44, 45, 46, 46, 47, 48, 48, 49, 50, 50,
-    51, 52, 52, 53, 54, 54, 55, 56, 56, 57,
-    58, 58, 59, 60, 60, 61, 62, 62, 63, 64,
-)  # fmt: skip
-_MISSILE_DAM = (
-    0,
-    3, 3, 4, 4, 5, 6, 6, 6, 6, 6,
-    7, 7, 7, 7, 7, 8, 8, 8, 8, 8,
-    9, 9, 9, 9, 9, 10, 10, 10, 10, 10,
-    11, 11, 11, 11, 11, 12, 12, 12, 12, 12,
-    13, 13, 13, 13, 13, 14, 14, 14, 14, 14,
-)  # fmt: skip
-
-
-def _bolt(ctx: api.SpellCtx, table: tuple[int, ...], dam_type: int) -> None:
-    """KBK's table spells (lightning bolt, magic missile): a draw from the
-    level's row, the caster's level more with spellcraft, half on a save."""
-    magic = api.pack_module("kbk/lib/magic.py")
-    fight = api.pack_module("kbk/lib/fight.py")
-    ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
-    level = max(0, min(ctx.level, len(table) - 1))
-    dam = game_utils.number_range(table[level] // 2, table[level] * 2)
-    if magic.check_spellcraft(ch, ctx.sn):
-        dam += level
-    if handler_magic.saves_spell(level, victim, dam_type):
-        dam //= 2
-    fight.damage(ch, victim, dam, ctx.sn, dam_type, True)
-
-
-@api.spell(
-    "lightning bolt",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_OFFENSIVE,
-    min_pos=merc.POS_FIGHTING,
-    slot=30,
-    min_mana=15,
-    beats=12,
-    noun_damage="lightning bolt",
-    msg_off="!Lightning Bolt!",
-    msg_obj="",
-    override=True,  # KBK: grounding stops it, spellcraft adds to it
-)
-def spell_lightning_bolt(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_lightning_bolt 4174-4203."""
-    if ctx.ch.is_affected("grounding"):
-        ctx.ch.send("The electricity fizzles at your feet.\n")
-        return
-    _bolt(ctx, _LIGHTNING_DAM, merc.DAM_LIGHTNING)
 
 
 @api.spell(
@@ -639,25 +401,6 @@ def spell_locate_object(ctx: api.SpellCtx) -> None:
         ch.send("Nothing like that in heaven or earth.\n")
     else:
         comm.page_to_char(output.string, ch)
-
-
-@api.spell(
-    "magic missile",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_OFFENSIVE,
-    min_pos=merc.POS_FIGHTING,
-    slot=32,
-    min_mana=15,
-    beats=12,
-    noun_damage="magic missile",
-    msg_off="!Magic Missile!",
-    msg_obj="",
-    override=True,  # KBK: spellcraft adds to it
-)
-def spell_magic_missile(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_magic_missile 4275-4298."""
-    _bolt(ctx, _MISSILE_DAM, merc.DAM_ENERGY)
 
 
 def _heal(level: int, ch: Living, victim: Living) -> None:
@@ -739,42 +482,6 @@ def spell_mass_invis(ctx: api.SpellCtx) -> None:
             )
         )
     ch.send("Ok.\n")
-
-
-@api.spell(
-    "pass door",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_SELF,
-    min_pos=merc.POS_STANDING,
-    slot=74,
-    min_mana=20,
-    beats=12,
-    noun_damage="",
-    msg_off="You feel solid again.",
-    msg_obj="",
-    override=True,  # KBK: a duration of about level/4, KBK's affect
-)
-def spell_pass_door(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_pass_door 4364-4390."""
-    state = api.pack_module("kbk/lib/state.py")
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    ch, level = ctx.ch, ctx.level
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character
-    if victim.is_affected(AffectFlag.PASS_DOOR):
-        if victim is ch:
-            ch.send("You are already out of phase.\n")
-        else:
-            handler_game.act("$N is already shifted out of phase.", ch, None, victim, merc.TO_CHAR)
-        return
-    victim.affect_add(
-        handler.init_affect(
-            ctx.sn, level, game_utils.number_fuzzy(level // 4), bitvector=AffectFlag.PASS_DOOR,
-            aftype=state.spell_aftype(ch), msg="grants the ability to pass through doors",
-        )
-    )
-    handler_game.act("$n turns translucent.", victim, None, None, merc.TO_ROOM)
-    victim.send("You turn translucent.\n")
 
 
 @api.spell(

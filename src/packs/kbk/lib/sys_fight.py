@@ -317,7 +317,6 @@ def check_assist(ch: Living, victim: Living) -> None:
 
 def _assists(rch: Npc, ch: Npc) -> bool:
     """KBK fight.c check_assist 325: does the mob ``rch`` take the side of the mob ``ch``?"""
-    state = _state()
     return bool(
         rch.off_flags & OffFlag.ASSIST_ALL
         or (rch.group and rch.group == ch.group)
@@ -325,9 +324,9 @@ def _assists(rch: Npc, ch: Npc) -> bool:
         or (
             rch.off_flags & OffFlag.ASSIST_ALIGN
             and (
-                (state.is_good(rch) and state.is_good(ch))
-                or (state.is_evil(rch) and state.is_evil(ch))
-                or (state.is_neutral(rch) and state.is_neutral(ch))
+                (rch.is_good() and ch.is_good())
+                or (rch.is_evil() and ch.is_evil())
+                or (rch.is_neutral() and ch.is_neutral())
             )
         )
         or (rch.vnum == ch.vnum and rch.off_flags & OffFlag.ASSIST_VNUM)
@@ -460,9 +459,9 @@ def _zapped(ch: Living) -> None:
         not_its_own = not_its_own or item.owner.lower() != ch.name.lower()
         flags = item.extra_flags
         if (
-            (flags & ExtraFlag.ANTI_EVIL and state.is_evil(ch))
-            or (flags & ExtraFlag.ANTI_GOOD and state.is_good(ch))
-            or (flags & ExtraFlag.ANTI_NEUTRAL and not state.is_good(ch) and not state.is_evil(ch))
+            (flags & ExtraFlag.ANTI_EVIL and ch.is_evil())
+            or (flags & ExtraFlag.ANTI_GOOD and ch.is_good())
+            or (flags & ExtraFlag.ANTI_NEUTRAL and not ch.is_good() and not ch.is_evil())
             or (flags & state.flag(ExtraFlag, "anti_neutral_ethos") and ethos == 0)
             or (flags & state.flag(ExtraFlag, "anti_chaotic") and ethos < 0)
             or (item.item_type == merc.ITEM_WEAPON and int(item.weapon_flags) & WEAPON_UNHOLY and not_its_own)

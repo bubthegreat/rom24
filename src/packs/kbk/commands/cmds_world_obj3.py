@@ -88,7 +88,6 @@ def do_dual(ctx: api.CommandCtx) -> None:
 def do_request(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 3007 do_request: a good character asks a good mob for a
     thing it has."""
-    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     target_name, i_name = game_utils.read_word(ctx.arg)
     _rest, m_name = game_utils.read_word(target_name)
@@ -110,8 +109,8 @@ def do_request(ctx: api.CommandCtx) -> None:
     mob = cast("Npc", victim)
     for refused, line in (
         (mob.vnum == MOB_VNUM_KNIGHT, "Do not dare to request my belongings!"),
-        (not state.is_good(victim), "You dare to ask for my belongings!"),
-        (not state.is_good(ch), "You are unworthy to ask for anything!"),
+        (not victim.is_good(), "You dare to ask for my belongings!"),
+        (not ch.is_good(), "You are unworthy to ask for anything!"),
     ):
         if refused:
             victim.do_say(line)
@@ -189,9 +188,9 @@ def do_demand(ctx: api.CommandCtx) -> None:
         return
     vlevel = victim.level
     chance = game_utils.c_div(chance, 2) + 3 * ch.level - 2 * vlevel
-    if state.is_good(victim):
+    if victim.is_good():
         chance -= 4 * vlevel
-    elif state.is_evil(victim):
+    elif victim.is_evil():
         chance -= 2 * vlevel
     else:
         chance -= 3 * vlevel

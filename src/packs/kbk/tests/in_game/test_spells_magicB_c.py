@@ -28,7 +28,6 @@ def cast_on(name, ch, target, level=None, kind=merc.TARGET_CHAR):
 
 
 def test_fly_is_kbks_and_a_bolo_stops_it(players, said):
-    assert const.SPELLS.source("fly").startswith("kbk/spells/")
     ch = players("Mbflyer", guild="healer")
     cast_on("fly", ch, ch)
     assert ch.is_affected(AffectFlag.FLYING) and "Your feet rise off the ground." in said(ch)
@@ -324,7 +323,7 @@ def test_poison_envenoms_a_weapon_only_by_kbks_object_target(players, said):
 
 def test_the_stock_spells_here_are_kbks():
     names = (
-        "frenzy gate|giant strength|harm|haste|heat metal|identify|infravision|invisibility|know alignment|"
-        "lightning bolt|locate object|magic missile|mass healing|mass invis|pass door|plague|poison"
-    ).replace("frenzy gate", "frenzy|gate").split("|")
+        "gate|haste|heat metal|identify|infravision|know alignment|locate object|mass healing|mass invis|"
+        "plague|poison"
+    ).split("|")
     assert all(const.SPELLS.source(name).startswith("kbk/spells/") for name in names)

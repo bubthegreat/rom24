@@ -111,9 +111,8 @@ def spell_fire_and_ice(ctx: api.SpellCtx) -> None:
 def spell_utter_heal(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_utter_heal 9663-9701. As in KBK, the poison and the
     plague it looks for are the caster's, and it strips them from the target."""
-    state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
-    if state.is_evil(ch):
+    if ch.is_evil():
         ch.send("The Gods of darkness do not grant such beneficial spells to their clerics.\n")
         return
     if victim.is_affected("atrophy"):
@@ -691,17 +690,16 @@ def spell_alarm(ctx: api.SpellCtx) -> None:
 def spell_holy_fire(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_holy_fire 7789-7833: fire from the heavens, which
     may turn on a caster who is not good."""
-    state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, sn, level, victim = ctx.ch, ctx.sn, ctx.level, _victim(ctx)
     chance, dam_mod = 100, 10
-    if state.is_good(ch) and state.is_good(victim):
+    if ch.is_good() and victim.is_good():
         dam_mod, chance = 5, 0
-    elif state.is_evil(ch):
+    elif ch.is_evil():
         dam_mod, chance = 7, 0
-    elif state.is_good(ch) and state.is_neutral(victim):
+    elif ch.is_good() and victim.is_neutral():
         dam_mod = 8
-    elif state.is_neutral(ch):
+    elif ch.is_neutral():
         dam_mod, chance = 6, 70
     dam = game_utils.dice(level, 7)
     if game_utils.number_percent() > chance:

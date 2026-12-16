@@ -80,14 +80,13 @@ def spell_randomizer(ctx: api.SpellCtx) -> None:
 def spell_divine_aid(ctx: api.SpellCtx) -> None:
     """KBK extra.c 2899-2959: an angel (a good caster) or a demon (an evil
     one) strikes three times; a neutral caster gets either, and less."""
-    state = api.pack_module("kbk/lib/state.py")
     kfight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
     dam = level * 3
-    if state.is_good(ch):
+    if ch.is_good():
         angel = True
-    elif state.is_evil(ch):
+    elif ch.is_evil():
         angel = False
     else:
         angel = game_utils.number_range(0, 1) == 0

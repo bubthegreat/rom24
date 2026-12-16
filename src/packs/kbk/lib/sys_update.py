@@ -1163,7 +1163,7 @@ def _bloodthirst_spares(wch: Living, vch: Living) -> bool:
 
 def _baal_spares(wch: Living, vch: Living) -> bool:
     del wch
-    return bool(vch.is_npc() or vch.is_immortal() or not _state().is_good(vch))
+    return bool(vch.is_npc() or vch.is_immortal() or not vch.is_good())
 
 
 def aggr_update() -> None:

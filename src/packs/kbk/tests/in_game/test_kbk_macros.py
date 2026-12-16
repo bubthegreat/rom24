@@ -1,13 +1,10 @@
 """KBK's macros (merc.h) are not stock's, or are, and bite.
 
 - IS_GOOD, IS_EVIL, IS_NEUTRAL (3262-3264): any alignment above or below 0,
-  where stock asks for 350.
+  where stock asks for 350 (hooks/spells.py alignment_side).
 - UMIN, UMAX (3227-3228), as in stock, work out the argument they choose a
   second time: a roll in it is rolled again.
 """
-import ast
-import pathlib
-
 import pytest
 from helpers import run, spawn_mob
 
@@ -15,7 +12,6 @@ from rom24 import api, fight, game_utils, handler_magic, instance, merc
 from rom24.flags import AffectFlag, OffFlag
 
 CITYGUARD = 3060
-PACK = pathlib.Path(__file__).parents[2]
 
 
 @pytest.fixture
@@ -67,22 +63,6 @@ def test_mobs_help_their_own_side(guards, monkeypatch, theirs, helps):
     assert blows == ([other] if helps else [])
 
 
-def test_no_file_asks_stocks_alignment():
-    """state.is_good and its kin are KBK's."""
-    stock = []
-    for path in sorted(PACK.rglob("*.py")):
-        if {"tests", "tools"} & set(path.relative_to(PACK).parts):
-            continue
-        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-                name, owner = node.func.attr, ast.unparse(node.func.value)
-                if name in ("IS_GOOD", "IS_EVIL", "IS_NEUTRAL") or (
-                    name in ("is_good", "is_evil", "is_neutral") and owner not in ("state", "_state()")
-                ):
-                    stock.append("%s:%d" % (path.relative_to(PACK), node.lineno))
-    assert stock == []
-
-
 @pytest.mark.parametrize(
     ("spell", "alignment", "hit", "rolls", "dealt"),
     [
@@ -106,3 +86,26 @@ def test_a_roll_that_wins_is_rolled_again(guards, monkeypatch, spell, alignment,
         monkeypatch.setattr(module, "damage", lambda a, b, dam, *rest: blows.append(dam))
     const.skill_table[spell].spell_fun(spell, 50, ch, victim, merc.TARGET_CHAR)
     assert blows == [dealt] and left == []
+
+
+# --- stock's spells with KBK's details (hooks/spells.py) ----------------------------------
+
+
+def test_stocks_code_serves_kbks_spells(booted_world):
+    """KBK changes these by hooks and rows, with no copy of them."""
+    from rom24 import const
+
+    changed = api.pack_module("kbk/hooks/spells.py").AFFECTS
+    for name in (*changed, "magic missile", "lightning bolt", "chill touch", "shocking grasp", "acid blast",
+                 "flamestrike", "acid breath", "lightning breath", "harm", "fireproof", "dispel good", "cure disease"):
+        assert const.SPELLS.source(name).startswith("core/spells/"), name
+    assert (const.skill_table["acid blast"].beats, const.skill_table["stone skin"].min_mana) == (24, 50)
+
+
+def test_detect_hidden_is_no_spell(players, said):
+    """KBK's row has spell_null (const.c 2149): the skill is the command detect."""
+    from rom24 import const
+
+    ch = players("Macrodet")
+    const.skill_table["detect hidden"].spell_fun("detect hidden", 50, ch, ch, merc.TARGET_CHAR)
+    assert said(ch) == "That's not a spell!\n" and ch.affected == []

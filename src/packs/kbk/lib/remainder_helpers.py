@@ -117,9 +117,9 @@ def equip_char(ch: Living, obj: Items, slot: str) -> None:
     flags = obj.extra_flags
     restricted = api.pack_module("kbk/commands/cmds_world_obj2.py").is_restricted(ch, obj)
     if (
-        (flags & ExtraFlag.ANTI_EVIL and state.is_evil(ch))
-        or (flags & ExtraFlag.ANTI_GOOD and state.is_good(ch))
-        or (flags & ExtraFlag.ANTI_NEUTRAL and not state.is_good(ch) and not state.is_evil(ch))
+        (flags & ExtraFlag.ANTI_EVIL and ch.is_evil())
+        or (flags & ExtraFlag.ANTI_GOOD and ch.is_good())
+        or (flags & ExtraFlag.ANTI_NEUTRAL and not ch.is_good() and not ch.is_evil())
         or restricted
     ):
         handler_game.act("You are zapped by $p and drop it.", ch, obj, None, merc.TO_CHAR)

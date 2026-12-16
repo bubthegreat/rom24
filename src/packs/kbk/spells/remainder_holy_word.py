@@ -33,9 +33,8 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
     mana and health (stock: no moves and half its health)."""
     magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    good, evil = state.is_good(ch), state.is_evil(ch)
+    good, evil = ch.is_good(), ch.is_evil()
     wrath = "wrath" if good else "dark wrath"
     if evil:
         handler_game.act("$n utters a word of unholy power!", ch, None, None, merc.TO_ROOM)
@@ -49,8 +48,8 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
             continue  # gone, or moved by an earlier strike
         if vch.invis_level > merc.LEVEL_HERO:
             continue
-        vgood, vevil = state.is_good(vch), state.is_evil(vch)
-        if (good and vgood) or (evil and vevil) or (state.is_neutral(ch) and state.is_neutral(vch) and ch is vch):
+        vgood, vevil = vch.is_good(), vch.is_evil()
+        if (good and vgood) or (evil and vevil) or (ch.is_neutral() and vch.is_neutral() and ch is vch):
             vch.send("You feel more powerful.\n")
             magic.cast_spell("frenzy", 60, ch, vch)
             magic.cast_spell("bless", 60, ch, vch)
@@ -60,7 +59,7 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
                 magic.cast_spell("curse", level * 2, ch, vch)
                 vch.send("You are struck down!\n")
                 magic.cast_spell(wrath, level * 2, ch, vch)
-        elif state.is_neutral(ch):
+        elif ch.is_neutral():
             if not rom_fight.is_safe_spell(ch, vch, True):
                 magic.cast_spell("curse", game_utils.c_div(level, 2), ch, vch)
                 vch.send("You are struck down!\n")

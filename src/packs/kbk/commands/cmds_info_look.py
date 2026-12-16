@@ -241,9 +241,9 @@ def show_char_0(victim: Living, ch: Living) -> None:
     if victim.is_affected("faerie fog"):
         buf += "(Purple Aura) "
     buf += terminal.as_typed(api.hooks.marks(victim))
-    if state.is_evil(victim) and ch.is_affected(AffectFlag.DETECT_EVIL):
+    if victim.is_evil() and ch.is_affected(AffectFlag.DETECT_EVIL):
         buf += "(Red Aura) "
-    if state.is_good(victim) and ch.is_affected(AffectFlag.DETECT_GOOD):
+    if victim.is_good() and ch.is_affected(AffectFlag.DETECT_GOOD):
         buf += "(Golden Aura) "
     shroud = victim.is_affected("shroud")
     if victim.is_affected(AffectFlag.SANCTUARY) and not shroud:

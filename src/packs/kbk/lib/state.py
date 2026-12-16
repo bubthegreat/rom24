@@ -369,21 +369,6 @@ def msg_off(name: str) -> str:
     return row.msg_off if row is not None else ""
 
 
-def is_good(ch: Living) -> bool:
-    """KBK merc.h IS_GOOD: any alignment above 0 (stock: 350 and up)."""
-    return ch.alignment >= 1
-
-
-def is_evil(ch: Living) -> bool:
-    """KBK merc.h IS_EVIL: any alignment below 0 (stock: -350 and down)."""
-    return ch.alignment <= -1
-
-
-def is_neutral(ch: Living) -> bool:
-    """KBK merc.h IS_NEUTRAL: neither good nor evil (alignment 0)."""
-    return not is_good(ch) and not is_evil(ch)
-
-
 def is_newbie(ch: Living) -> bool:
     """KBK act_info.c isNewbie 4442-4451."""
     return ch.is_pc and bool(char(ch).newbie)

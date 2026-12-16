@@ -32,8 +32,7 @@ def _bracelet(ctx: Ctx, side: str, spell: str, room: str, you: str) -> None:
     victim = ch.fighting
     if not _kbk().is_worn(obj) or ch.is_npc() or victim is None:
         return
-    state = api.pack_module("kbk/lib/state.py")
-    if not (state.is_good(victim) if side == "good" else state.is_evil(victim)):
+    if not (victim.is_good() if side == "good" else victim.is_evil()):
         return
     if game_utils.number_percent() < 10:
         act(room, ch, None, None, merc.TO_ROOM)
