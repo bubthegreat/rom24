@@ -23,6 +23,8 @@ It must never name another pack (`tests/test_engine_pack_line.py` checks).
   `@api.section`. It is saved under the pack's name.
 - Put code that several files share in `lib/`. Reach it with
   `api.pack_module("<pack>/lib/<file>.py")` inside the function that uses it.
+  Before you write a helper, search `lib/` for the C function's name: the rule
+  may be there already. Never write one rule twice.
 
 ## You may not
 

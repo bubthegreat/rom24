@@ -86,8 +86,3 @@ def say(ch: Living, text: str) -> None:
 
 
 # --- moves ------------------------------------------------------------------------------------
-
-
-def mob(ch: Living) -> Npc:
-    """``ch`` as a mob, for a special procedure's own mob."""
-    return cast("Npc", ch)

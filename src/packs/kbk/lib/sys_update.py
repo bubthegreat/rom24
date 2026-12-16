@@ -845,11 +845,6 @@ def _lies_in(obj: Items) -> Room | None:
     return cast("Room", env) if env is not None and env.is_room else None
 
 
-def _in_obj(obj: Items) -> Items | None:
-    env = obj.environment
-    return cast("Items", env) if env is not None and env.is_item else None
-
-
 def _first(room: Room) -> Living | None:
     return next((instance.characters[number] for number in room.people if number in instance.characters), None)
 

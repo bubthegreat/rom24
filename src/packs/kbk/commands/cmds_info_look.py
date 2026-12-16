@@ -91,10 +91,6 @@ def _loc_name(location: int) -> str:
     return cast("str", api.pack_module("kbk/lib/state.py").APPLY_NAMES.get(location, "(unknown)"))
 
 
-def _kbk(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (sections.py)
-    return cast("Pc", ch).packs["kbk"]
-
-
 def _room(ch: Living) -> Room:
     """The room one is in. KBK reads it without asking (a NULL crashes)."""
     return cast("Room", ch.in_room)
