@@ -49,10 +49,11 @@ def _guide_code(pack: Path) -> None:
 
 def _guide_portal(pack: Path) -> None:
     """The guide's portal into the glade from stock's temple: a row of the
-    glade's objects.json and one of its resets.json ("Getting into a new area")."""
-    portal, reset = (json.loads(block) for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S))
+    glade's objects.json and one of its resets.json ("Getting into a new
+    area"); and its long sword in the place of stock's."""
+    portal, reset, sword = (json.loads(block) for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S))
     glade = pack / "areas" / "glade"
-    for name, row in (("objects.json", portal), ("resets.json", reset)):
+    for name, row in (("objects.json", portal), ("resets.json", reset), ("objects.json", sword)):
         rows = json.loads((glade / name).read_text(encoding="utf-8"))
         (glade / name).write_text(json.dumps([*rows, row], indent=4), encoding="utf-8")
 
@@ -104,6 +105,8 @@ def test_a_new_pack_is_played_over_telnet(tmp_path: Path, world: bool) -> None:
             p.cmd("east", expect=r"A Quiet Glade")
         else:  # stock's has none: the guide's portal ("Getting into a new area")
             p.cmd("enter ripple", expect=r"A Quiet Glade")
+            p.cmd("load obj 3022")
+            p.cmd("inventory", expect=r"a glass sword")  # the guide's row over stock's
         p.cmd("get acorn", expect=r"You get a silver acorn\.")  # the area's object and its reset
         p.cmd("north", expect=r"A glade sprite says 'Welcome to the glade, Zorbo\.'")  # the prog
         p.cmd("look", expect=r"\(Sprite\) A glade sprite hovers here")  # the hook answer, and the mob's reset
