@@ -263,10 +263,34 @@ def test_a_guardian_reports_its_items_and_where_they_are(players, said, mobs):
     assert "The Guardian of Light says 'I hold the Code of Honor.'" in said(ch)
     run(ch, "say where is it?")
     assert "The Guardian of Light says 'The Code of Honor is carried by the Guardian of Light.'" in said(ch)
+    # ch->carrying and object_list have the newest first (extra.c 3973, 4024).
+    sword = spawn_item(5701, guardian)  # the ragers' item, newer
+    copy = spawn_item(CODE_OF_HONOR, ch)
+    run(ch, "say which items?")
+    assert "says 'I hold %s, and the Code of Honor.'" % sword.short_descr in said(ch)
+    run(ch, "say where is it?")
+    assert "says 'The Code of Honor is carried by Askknight.'" in said(ch)
     outsider = players("Askother")
     run(outsider, "say which items?")
     assert "I hold" not in said(outsider)
-    item.extract()
+    for one in (item, sword, copy):
+        one.extract()
+
+
+def test_a_member_in_a_cloak_counts_once(players, tmp_path, monkeypatch):
+    """KBK cabal_members counts a player once, whatever name a cloak shows."""
+    import json
+
+    from rom24 import settings
+
+    monkeypatch.setattr(settings, "PLAYER_DIR", str(tmp_path))
+    ch = member(players("Countcloak"), "sylvan")
+    folder = tmp_path / "c" / "countcloak"
+    folder.mkdir(parents=True)
+    (folder / "player.json").write_text(json.dumps({"name": "Countcloak", "packs": {"kbk": {"cabal": "sylvan"}}}))
+    assert cabals().members("sylvan") == 1
+    api.pack_module("kbk/lib/state.py").cloak(ch)
+    assert ch.name == "cloaked figure" and cabals().members("sylvan") == 1
 
 
 def test_saying_the_bloodoath_finishes_it(players, said):

@@ -271,7 +271,7 @@ def members(cabal: str) -> int:
     they are now and the others as saved."""
     found = _saved_cabals()
     for ch in instance.players.values():
-        found[ch.name.lower()] = of(ch)
+        found[ch.true_name.lower()] = of(ch)  # its own name: a cloak or a disguise shows another
     return sum(1 for theirs in found.values() if cabal and theirs == cabal)
 
 
@@ -384,7 +384,7 @@ def report_cabal_items(ch: Living, argument: str) -> None:
                 continue
             text = "I hold "
             total = 0
-            carrying = _state().carrying(gch)[::-1]
+            carrying = _state().carrying(gch)
             for at, obj in enumerate(carrying):
                 if obj.vnum and is_cabal_item(obj):
                     total += 1
@@ -411,7 +411,7 @@ def report_cabal_items(ch: Living, argument: str) -> None:
                 speaker = gch
         if speaker is None:
             return
-        for obj in instance.items.values():
+        for obj in reversed(list(instance.items.values())):  # KBK object_list: the newest first
             carrier = _state().holder(obj)
             if obj.vnum and of(obj) and of(obj) == of(speaker) and carrier is not None:
                 who = cast("Npc", carrier).short_descr if carrier.is_npc() else carrier.name
