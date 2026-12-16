@@ -26,9 +26,6 @@ if TYPE_CHECKING:
 SECT_ROAD = 11  # KBK merc.h 1865
 OBJ_VNUM_EMPERORTHRONE = 8102  # KBK merc.h 1451
 GRAELIK_CHAIR = 27  # KBK act_move.c 1782: only Graelik may sit on it
-# KBK tables.c 136-146 hometown_table: each hometown's recall room.
-HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)
-HOMETOWN_MIDGAARD = 1
 CAMOUFLAGE = api.flag(api.AffectFlag, "camouflage", 1 << 30)  # flags/flags.py, KBK merc.h
 DIR_LETTERS = "neswud"  # dir_name[door][0], KBK act_move.c 36
 
@@ -42,14 +39,6 @@ def _kbk_field(ch: Living, name: str, default: int | str | bool) -> int | str | 
     if ch.is_npc():
         return default
     return cast("int | str | bool", getattr(cast("Pc", ch).packs["kbk"], name, default))  # Pc: is_npc() above
-
-
-def _room_affected(room: Room | None, name: str) -> bool:
-    """KBK's IS_ROOM_AFFECTED of the room's bit of ice slick or a wall of
-    thorns (KBK merc.h 1224-1226, 3292)."""
-    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
-    bits = {"ice slick": raffects.AFF_ROOM_ICE_SLICK, "wall of thorns": raffects.AFF_ROOM_WALL_THORNS}
-    return bool(raffects.room_affected(room, bits[name]))
 
 
 def _on(ch: Living) -> Items | None:
@@ -97,8 +86,9 @@ def _rejected_by_throne(ch: Living, obj: Items) -> bool:
 
 def _check_ice_slick(ch: Living) -> bool:
     """KBK act_move.c check_ice_slick 581."""
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    if not _room_affected(ch.in_room, "ice slick"):
+    if not raffects.room_affected(ch.in_room, raffects.AFF_ROOM_ICE_SLICK):
         return False
     chance = game_utils.number_range(80, 100)
     chance = int(chance - ch.stat(merc.STAT_DEX) * 3.25)
@@ -122,10 +112,11 @@ def _check_ice_slick(ch: Living) -> bool:
 def check_wall_thorns(ch: Living) -> bool:
     """KBK act_move.c check_wall_thorns 609. KBK also lets the cabal Sylvan and
     its own short ghosts through (ch->ghost); neither is here."""
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     if ch.is_immortal() or api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "sylvan":
         return False
-    if not _room_affected(ch.in_room, "wall of thorns"):
+    if not raffects.room_affected(ch.in_room, raffects.AFF_ROOM_WALL_THORNS):
         return False
     if game_utils.number_percent() < 40:
         return False
@@ -194,27 +185,6 @@ for _name, _func in (
 # --- doors ----------------------------------------------------------------------------
 
 
-def _find_door(ch: Living, arg: str) -> int:
-    """KBK act_move.c find_door 759: the door, or -1 (no such keyword), -2 (no
-    exit that way) or -3 (no door that way). It says nothing itself."""
-    room = cast("Room", ch.in_room)
-    word = arg.lower()
-    names = ("n", "north"), ("e", "east"), ("s", "south"), ("w", "west"), ("u", "up"), ("d", "down")
-    door = next((number for number, pair in enumerate(names) if word in pair), None)
-    if door is None:
-        for number in range(6):
-            pexit = room.exit[number]
-            if pexit and pexit.exit_info & ExitFlag.ISDOOR and pexit.keyword and game_utils.is_name(arg, pexit.keyword):
-                return number
-        return -1
-    pexit = room.exit[door]
-    if pexit is None:
-        return -2
-    if not pexit.exit_info & ExitFlag.ISDOOR:
-        return -3
-    return door
-
-
 def _no_door(ch: Living, door: int, arg: str) -> None:
     """KBK act_move.c 902-916 and 1027-1041."""
     if door == -1:
@@ -250,12 +220,13 @@ def _swing_door(ch: Living, door: int, closed: bool) -> None:
 
 def do_open(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_open 799: a door comes before an object."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
     arg = game_utils.read_word(ctx.arg)[1]
     if not arg:
         ch.send("Open what?\n")
         return
-    door = _find_door(ch, arg)
+    door = world.find_door(ch, arg)
     if door >= 0:
         pexit = cast("Room", ch.in_room).exit[door]
         assert pexit is not None
@@ -298,12 +269,13 @@ def do_open(ctx: api.CommandCtx) -> None:
 
 def do_close(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_close 924: a door comes before an object."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
     arg = game_utils.read_word(ctx.arg)[1]
     if not arg:
         ch.send("Close what?\n")
         return
-    door = _find_door(ch, arg)
+    door = world.find_door(ch, arg)
     if door >= 0:
         pexit = cast("Room", ch.in_room).exit[door]
         assert pexit is not None
@@ -712,13 +684,11 @@ def _rager_recall(ch: Living) -> None:
         ch.send("The gods have forsaken you.\n")
         return
     handler_game.act("$n calls to $s Immortal leader and vanishes!", ch, None, None, merc.TO_ROOM)
-    hometown = cast("int", _kbk_field(ch, "hometown", HOMETOWN_MIDGAARD))
-    rooms = instance.instances_by_room.get(HOMETOWN_RECALL[hometown] if 0 <= hometown < len(HOMETOWN_RECALL) else 0)
-    if not rooms:
+    recall = state.recall_room(ch)
+    if recall is None:
         ch.send("Your temple has been destroyed...pray to the Gods for help!\n")
         return
-    cast("Room", ch.in_room).get(ch)
-    instance.rooms[rooms[0]].put(ch)
+    state.move(ch, recall)
     ch.do_look("auto")
     af = api.pack_module("kbk/lib/sys_handler.py").init_affect(
         "recall", ch.level, 24, aftype=state.AFT_POWER, msg="unable to call upon your immortal to recall"
@@ -743,9 +713,7 @@ def do_recall(ctx: api.CommandCtx) -> None:
         _rager_recall(ch)
         return
     handler_game.act("$n prays for transportation!", ch, None, None, merc.TO_ROOM)
-    hometown = cast("int", _kbk_field(ch, "hometown", HOMETOWN_MIDGAARD))
-    rooms = instance.instances_by_room.get(HOMETOWN_RECALL[hometown] if 0 <= hometown < len(HOMETOWN_RECALL) else 0)
-    location = instance.rooms[rooms[0]] if rooms else None
+    location = cast("Room | None", state.recall_room(ch))
     if location is None:
         ch.send("Your temple has been destroyed...pray to the Gods for help!\n")
         return

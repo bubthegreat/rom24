@@ -474,7 +474,7 @@ def test_a_mob_remembers_its_foe(lib, players, said, monkeypatch):
     mob = spawn_mob(CITYGUARD, ch.in_room)
     kbk(mob).last_fought = ch.instance_id
     yells = []
-    monkeypatch.setattr(api.pack_module("kbk/lib/skills_fight_helpers.py"), "myell", lambda who, text: yells.append(text))
+    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda who, text: yells.append(text))
     lib.track_update()
     assert yells == ["Updfoe, now you die!"] and mob.fighting is ch
     mob.fighting = None

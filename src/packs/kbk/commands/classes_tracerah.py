@@ -41,19 +41,8 @@ MOB_VNUM_NIGHTWALKER = 1200  # KBK tracerah.c do_darkshout 1563
 AC_PER_ONE_PERCENT_DECREASE_DAMAGE = -75.0  # KBK merc.h 1244
 
 
-def _victim_here(ch: Living, arg: str) -> Living | None:
-    """KBK get_char_room: no word finds no one."""
-    return ch.get_char_room(arg) if arg else None
-
-
 def _beats(name: str) -> int:
     return const.skill_table[name].beats
-
-
-def _strangers(ch: Living, victim: Living) -> bool:
-    """KBK's test before a victim yells: two players, one of them not yet
-    fighting."""
-    return ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None)
 
 
 # --- cranial ---------------------------------------------------------------------------------
@@ -62,6 +51,7 @@ def _strangers(ch: Living, victim: Living) -> bool:
 def do_cranial(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_cranial 49-176: a blow of a mace to the head knocks
     one out. As KBK, no word finds no one."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -72,7 +62,7 @@ def do_cranial(ctx: api.CommandCtx) -> None:
     if chance == 0:
         ch.send("You don't know how to do that.\n")
         return
-    victim = _victim_here(ch, arg)
+    victim = helpers.victim_here(ch, arg)
     if victim is None:
         ch.send("They aren't here.\n")
         return
@@ -139,7 +129,7 @@ def do_cranial(ctx: api.CommandCtx) -> None:
     if wtime < 0:
         state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
     if victim.is_pc and victim.fighting is not ch:
-        helpers.myell(victim, "Help! %s hit me over the head!" % ch.name)
+        extra.myell(victim, "Help! %s hit me over the head!" % ch.name)
         fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
 
 
@@ -209,6 +199,7 @@ api.register("entwine", do_entwine, pos=merc.POS_FIGHTING, show=1)
 def do_legsweep(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_legsweep 280-384: a staff, a spear or a polearm
     sweeps the legs."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -249,8 +240,8 @@ def do_legsweep(ctx: api.CommandCtx) -> None:
         handler_game.act("You legsweep $N and $E hits the ground hard!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n legsweeps $N and $E hits the ground hard!", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "legsweep", True, 1)
-        if _strangers(ch, victim):
-            helpers.myell(victim, "Help! %s is legsweeping me!" % state_checks.PERS(ch, victim))
+        if helpers.strangers(ch, victim):
+            extra.myell(victim, "Help! %s is legsweeping me!" % state_checks.PERS(ch, victim))
         if victim.is_affected(AffectFlag.FLYING) and not victim.is_affected("earthbind"):
             state.wait_state(victim, merc.PULSE_VIOLENCE)
         else:
@@ -261,8 +252,8 @@ def do_legsweep(ctx: api.CommandCtx) -> None:
         helpers.check_downstrike(ch, victim)
         helpers.check_cheap_shot(ch, victim)
     else:
-        if _strangers(ch, victim):
-            helpers.myell(victim, "Help! %s is trying to legsweep me!" % state_checks.PERS(ch, victim))
+        if helpers.strangers(ch, victim):
+            extra.myell(victim, "Help! %s is trying to legsweep me!" % state_checks.PERS(ch, victim))
         fight_lib.damage(ch, victim, 0, "legsweep", merc.DAM_BASH, True)
         state.wait_state(ch, merc.PULSE_VIOLENCE)
         state.improve(ch, "legsweep", False, 1)
@@ -400,6 +391,7 @@ def do_charge(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_charge 519-593: a charge with a lowered polearm, a
     blow of 250%. KBK's message to one who fights ends in "n" (its typo of
     "\\n\\r")."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -434,8 +426,8 @@ def do_charge(ctx: api.CommandCtx) -> None:
     handler_game.act("You lower your weapon and charge $N!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n lowers $s weapon and charges $N!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n lowers $s weapon and charges you!", ch, None, victim, merc.TO_VICT)
-    if _strangers(ch, victim):
-        helpers.myell(victim, "Help! %s is charging into me!" % state_checks.PERS(ch, victim))
+    if helpers.strangers(ch, victim):
+        extra.myell(victim, "Help! %s is charging into me!" % state_checks.PERS(ch, victim))
     if game_utils.number_percent() > state.skill(ch, "charge"):
         fight_lib.damage(ch, victim, 0, "charge", merc.DAM_NONE, True)
         state.improve(ch, "charge", False, 2)
@@ -503,6 +495,7 @@ api.register("kotegaeshi", do_kotegaeshi, pos=merc.POS_FIGHTING, show=1)
 def do_impale(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_impale 740-887: a spear driven through; a master's
     may pierce the heart. KBK's ``skill *= .75`` and the rest cut to ints."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -555,7 +548,7 @@ def do_impale(ctx: api.CommandCtx) -> None:
             "Help! %s is spiking my heart!",
             "Help! %s is impaling me!",
         )[game_utils.number_range(0, 2)]
-        helpers.myell(victim, text % seen)
+        extra.myell(victim, text % seen)
     skill = int(skill * 0.75)
     if ch.is_affected(AffectFlag.HASTE):
         skill += 10
@@ -706,7 +699,7 @@ def do_trip_wire(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     skill = state.skill(ch, "tripwire")
     arg = ctx.word()
-    if raffects.is_affected_room(ch.in_room, "tripwire"):
+    if raffects.room_affected(ch.in_room, "tripwire"):
         ch.send("There is already a tripwire here.\n")
         return
     if ch.is_affected("tripwire"):
@@ -762,6 +755,7 @@ api.register("tripwire", do_trip_wire, pos=merc.POS_STANDING, show=1)
 def do_weapontrip(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_weapontrip 1055-1188: a low swing of the weapon
     knocks the legs out; a prepared assassin breaks one's leg instead."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -819,8 +813,8 @@ def do_weapontrip(ctx: api.CommandCtx) -> None:
         handler_game.act("You swing $p low and deliver a punishing blow to $N's legs!", ch, weapon, victim, merc.TO_CHAR)
         handler_game.act("$n swings $p low and delivers a punishing blow to $N's legs!", ch, weapon, victim, merc.TO_NOTVICT)
         state.improve(ch, "weapon trip", True, 1)
-        if _strangers(ch, victim):
-            helpers.myell(victim, "Help! %s just tripped me with %s weapon!" % (state_checks.PERS(ch, victim), whose))
+        if helpers.strangers(ch, victim):
+            extra.myell(victim, "Help! %s just tripped me with %s weapon!" % (state_checks.PERS(ch, victim), whose))
         state.wait_state(victim, merc.PULSE_VIOLENCE)
         state.wait_state(ch, _beats("weapon trip"))
         victim.position = merc.POS_RESTING
@@ -831,8 +825,8 @@ def do_weapontrip(ctx: api.CommandCtx) -> None:
         helpers.check_downstrike(ch, victim)
         helpers.check_cheap_shot(ch, victim)
     else:
-        if _strangers(ch, victim):
-            helpers.myell(victim, "Help! %s just tried to trip me with %s weapon!" % (state_checks.PERS(ch, victim), whose))
+        if helpers.strangers(ch, victim):
+            extra.myell(victim, "Help! %s just tried to trip me with %s weapon!" % (state_checks.PERS(ch, victim), whose))
         fight_lib.damage(ch, victim, 0, "weapon trip", merc.DAM_BASH, True)
         state.wait_state(ch, game_utils.c_div(_beats("weapon trip") * 2, 3))
         state.improve(ch, "weapon trip", False, 1)
@@ -1177,6 +1171,7 @@ def do_blackjack(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_blackjack 1865-2019: a heavy sack to the head puts
     one to sleep. Each try leaves the victim on guard (black guard) for 6
     hours."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -1271,7 +1266,7 @@ def do_blackjack(ctx: api.CommandCtx) -> None:
     )
     state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     if victim.is_pc:
-        helpers.myell(victim, "Help! %s tried to blackjack me!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s tried to blackjack me!" % state_checks.PERS(ch, victim))
         fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
 
 
@@ -1284,6 +1279,7 @@ api.register("blackjack", do_blackjack, pos=merc.POS_STANDING, show=0)
 def do_garrotte(ctx: api.CommandCtx) -> None:
     """KBK tracerah.c do_garrotte 2258-2398: a cord around the neck chokes
     one to sleep; a failure leaves the victim weaker and on guard."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -1294,7 +1290,7 @@ def do_garrotte(ctx: api.CommandCtx) -> None:
     if chance == 0:
         ch.send("You have no clue how to use a garrotte.\n")
         return
-    victim = _victim_here(ch, arg)
+    victim = helpers.victim_here(ch, arg)
     if victim is None:
         ch.send("They aren't here.\n")
         return
@@ -1352,7 +1348,7 @@ def do_garrotte(ctx: api.CommandCtx) -> None:
         state.improve(ch, "garrotte", False, 2)
         state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         if ch.is_pc and victim.is_pc:
-            helpers.myell(victim, "Help! %s is trying to choke me with a cord!" % state_checks.PERS(ch, victim))
+            extra.myell(victim, "Help! %s is trying to choke me with a cord!" % state_checks.PERS(ch, victim))
         if victim.in_room is not None:  # the cord may have killed
             fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
         return

@@ -25,7 +25,6 @@ MOB_VNUM_PRACTICE_DUMMY = 3059  # KBK fight.c 3994
 MOB_VNUM_DECOY = 2916  # KBK merc.h 851
 DARKSHOUT_NECRUVIAN = 6  # KBK merc.h 1980
 QUEST_CREDITS_PER_PK = 5  # KBK merc.h 206
-HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)  # KBK tables.c hometown_table
 
 
 @api.hook(api.hooks.death_stopped)
@@ -120,12 +119,8 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     held.starving = 0
     pc.act &= ~state.flag(api.PlrFlag, "criminal")
     pc.send("You have died and turned into an invincible ghost for a few minutes.\n")
-    town = held.hometown
-    vnum = HOMETOWN_RECALL[town] if 0 < town < len(HOMETOWN_RECALL) else merc.ROOM_VNUM_TEMPLE
-    ids = instance.instances_by_room.get(vnum)
-    if ids and pc.in_room is not None:
-        pc.in_room.get(pc)
-        instance.rooms[ids[0]].put(pc)
+    if pc.in_room is not None:
+        state.move(pc, state.recall_room(pc) or state.room(merc.ROOM_VNUM_TEMPLE))
     spirit = handler_game.AFFECT_DATA(
         where=merc.TO_AFFECTS, type="infravision", duration=20, location=0, modifier=0, level=pc.level,
         bitvector=AffectFlag.INFRARED | AffectFlag.PASS_DOOR | AffectFlag.FLYING,

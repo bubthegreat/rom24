@@ -144,6 +144,7 @@ def do_stab(ctx: api.CommandCtx) -> None:
 @api.command("knife", pos=merc.POS_FIGHTING)
 def do_knife(ctx: api.CommandCtx) -> None:
     """KBK extra.c 2068-2150."""
+    skills = api.pack_module("kbk/lib/skills_fight_helpers.py")
     state, kfight, helpers = _kbk()
     ch = ctx.ch
     arg = ctx.word()
@@ -163,12 +164,12 @@ def do_knife(ctx: api.CommandCtx) -> None:
     if victim is ch:
         ch.send("Bah, you can't knife yourself.\n")
         return
-    if not helpers.is_wielded(ch, "dagger", helpers.WIELD_ONE):
+    if not skills.is_wielded(ch, "dagger", skills.WIELD_ONE):
         ch.send("You need to be wielding a dagger to knife.\n")
         return
     if fight.is_safe(ch, victim):
         return
-    if helpers.check_chargeset(ch, victim):
+    if skills.check_chargeset(ch, victim):
         return
     state.wait_state(ch, merc.PULSE_VIOLENCE)
     if not ch.is_npc() and not victim.is_npc():
@@ -397,6 +398,7 @@ def do_drum(ctx: api.CommandCtx) -> None:
 def do_decapitate(ctx: api.CommandCtx) -> None:
     """KBK extra.c 2212-2336. A miss by little is a blow; by much, the
     second axe flies (KBK's switch falls through to it whatever it draws)."""
+    skills = api.pack_module("kbk/lib/skills_fight_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state, kfight, helpers = _kbk()
     ch = ctx.ch
@@ -414,7 +416,7 @@ def do_decapitate(ctx: api.CommandCtx) -> None:
         if victim is None:
             ch.send("They aren't here.\n")
             return
-    if not helpers.is_wielded(ch, "axe", helpers.WIELD_TWO):
+    if not skills.is_wielded(ch, "axe", skills.WIELD_TWO):
         ch.send("You must be wielding two axes to attempt a decapitation.\n")
         return
     if victim is ch:
@@ -484,13 +486,14 @@ def do_decapitate(ctx: api.CommandCtx) -> None:
 @api.command("weaponbreaker", pos=merc.POS_FIGHTING)
 def do_weaponbreak(ctx: api.CommandCtx) -> None:
     """KBK extra.c 616-687."""
+    skills = api.pack_module("kbk/lib/skills_fight_helpers.py")
     state, kfight, helpers = _kbk()
     ch = ctx.ch
     chance = state.skill(ch, "weaponbreaker")
     if chance == 0 or (ch.level < state.skill_level(ch, "weaponbreaker") and not ch.is_npc()):
         ch.send("Huh?\n")
         return
-    if not helpers.is_wielded(ch, "axe", helpers.WIELD_ONE):
+    if not skills.is_wielded(ch, "axe", skills.WIELD_ONE):
         ch.send("You must be wielding an axe to do that.\n")
         return
     victim = ch.fighting
@@ -803,15 +806,14 @@ def do_siton(ctx: api.CommandCtx) -> None:
 def _bash_lands(ch: Living, victim: Living, waits: tuple[int, int, int, int]) -> None:
     """KBK 3053-3092, 3222-3247: the bash lands; ``victim`` rests for one of
     ``waits`` rounds (by number_bits(2))."""
-    kbk_state = api.pack_module("kbk/lib/state.py")
     state = _kbk()[0]
     handler_game.act("$n sends you sprawling with a powerful shield bash!", ch, None, victim, merc.TO_VICT)
     handler_game.act("You slam into $N with your shield, and send $M flying!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n sends $N sprawling with a powerful bash with his shield.", ch, None, victim, merc.TO_NOTVICT)
     state.improve(ch, "shieldbash", True, 1)
     wait = waits[game_utils.number_bits(2)]
-    kbk_state.wait_state(victim, wait * merc.PULSE_VIOLENCE)
-    kbk_state.wait_state(ch, _beats("shieldbash") + merc.PULSE_VIOLENCE)
+    state.wait_state(victim, wait * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, _beats("shieldbash") + merc.PULSE_VIOLENCE)
     victim.position = merc.POS_RESTING
 
 

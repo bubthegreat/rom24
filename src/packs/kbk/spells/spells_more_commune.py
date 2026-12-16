@@ -36,14 +36,13 @@ def spell_healing_sleep(ctx: api.SpellCtx) -> None:
     fighting) sleeps 3 hours. What the sleep heals is KBK's update.c, not
     here yet: the sleep only lasts."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target) if ctx.target is not None else ch  # Living: a TAR_CHAR spell's target
     if victim.is_npc():
         ch.send("You may only commune this supplication on real people.\n")
         return
-    if not more.is_same_group(victim, ch):
+    if not victim.is_same_group(ch):
         ch.send("You may only commune this supplication on group members.\n")
         return
     if victim.position == merc.POS_FIGHTING:

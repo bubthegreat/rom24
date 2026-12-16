@@ -49,11 +49,6 @@ def _helpers() -> types.ModuleType:
     return api.pack_module("kbk/lib/notes_helpers.py")
 
 
-def _prefix(abbrev: str, full: str) -> bool:
-    """C's !str_prefix(abbrev, full)."""
-    return full.startswith(abbrev.lower())
-
-
 def _show(ch: Living, note: notes.Note, index: int) -> None:
     """KBK note.c 298-300 and 335-337: row[1] sender, row[4] subject, row[2]
     date, row[3] to_list, row[5] text (data/init_sqlite.sql 27-35: each the
@@ -71,10 +66,11 @@ def _to(ch: Living, note: notes.Note) -> bool:
 
 def _read(ch: Living, kind: str, name: str, rest: str) -> None:
     """KBK note.c 276-348."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     helpers = _helpers()
     if rest.lower() == "all":
         anum = 0  # 279-283: fAll is commented out
-    elif rest == "" or _prefix(rest, "next"):
+    elif rest == "" or extra.prefix(rest, "next"):
         vnum = 0
         for note in notes.boards[kind]:
             if not helpers.hide_note(ch, note):
@@ -204,6 +200,7 @@ def _post(ch: Pc, kind: str) -> None:
 
 def parse_note(ch: Living, argument: str, kind: str) -> None:
     """KBK note.c parse_note 238-616."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     if ch.is_npc():
         return
     pc = cast("Pc", ch)  # Pc: the is_npc() test above returned for a mob
@@ -211,13 +208,13 @@ def parse_note(ch: Living, argument: str, kind: str) -> None:
     rest, arg = game_utils.read_word(argument)
     rest = game_utils.smash_tilde(rest)
 
-    if _prefix(arg, "read"):  # 276: "" too
+    if extra.prefix(arg, "read"):  # 276: "" too
         _read(pc, kind, name, rest)
-    elif _prefix(arg, "list"):
+    elif extra.prefix(arg, "list"):
         _list(pc, kind)
-    elif _prefix(arg, "remove"):
+    elif extra.prefix(arg, "remove"):
         _remove(pc, kind, rest)
-    elif _prefix(arg, "delete") and pc.trust >= MAX_LEVEL - 2:
+    elif extra.prefix(arg, "delete") and pc.trust >= MAX_LEVEL - 2:
         _delete(pc, kind, name, rest)
     elif (kind == notes.NOTE_NEWS and pc.trust < ANGEL) or (kind == notes.NOTE_CHANGES and pc.trust < CREATOR):
         pc.send("You aren't high enough level to write %s." % name)  # 456-462: no line end
@@ -225,11 +222,11 @@ def parse_note(ch: Living, argument: str, kind: str) -> None:
         _add_line(pc, kind, rest)
     elif arg == "-":
         _drop_line(pc, kind)
-    elif _prefix(arg, "subject"):
+    elif extra.prefix(arg, "subject"):
         if (note := _in_progress(pc, kind)) is not None:
             note.subject = rest
             pc.send("Ok.\n")
-    elif _prefix(arg, "to"):
+    elif extra.prefix(arg, "to"):
         if (note := _in_progress(pc, kind)) is None:
             return
         if game_utils.is_name("all", rest) and not _helpers().may_write_to_all(pc):
@@ -237,10 +234,10 @@ def parse_note(ch: Living, argument: str, kind: str) -> None:
             return
         note.to_list = rest
         pc.send("Ok.\n")
-    elif _prefix(arg, "clear"):
+    elif extra.prefix(arg, "clear"):
         pc.pnote = None
         pc.send("Ok.\n")
-    elif _prefix(arg, "show"):
+    elif extra.prefix(arg, "show"):
         if pc.pnote is None:
             pc.send("You have no note in progress.\n")
         elif pc.pnote.type != kind:
@@ -251,7 +248,7 @@ def parse_note(ch: Living, argument: str, kind: str) -> None:
                 % (pc.pnote.sender, terminal.as_typed(pc.pnote.subject), terminal.as_typed(pc.pnote.to_list))
             )
             pc.send(terminal.as_typed(pc.pnote.text))
-    elif _prefix(arg, "post") or _prefix(arg, "send"):
+    elif extra.prefix(arg, "post") or extra.prefix(arg, "send"):
         _post(pc, kind)
     else:
         pc.send("You can't do that.\n")

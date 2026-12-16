@@ -451,7 +451,8 @@ def do_finger(ctx: api.CommandCtx) -> None:
     ))
     state = _state()
     plr = "".join(" " + word for word in ("heroimm", "empowered", "betrayer", "moron") if file.act & state.flag(PlrFlag, word))
-    town = state.HOMETOWNS[held.hometown] if 0 < held.hometown < len(state.HOMETOWNS) else "(none)"
+    towns = api.pack_module("kbk/lib/creation_helpers.py").HOMETOWNS
+    town = towns[held.hometown].name if 0 < held.hometown < len(towns) else "(none)"
     ch.send("Town: %s, Plr:%s, Objs: %d (%d L)\n" % (town, plr, aobj, lobj))
     ch.send("Security: %d.\n" % 0)
     kills, killed = held.kills, held.killed

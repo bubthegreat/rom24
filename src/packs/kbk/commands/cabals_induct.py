@@ -21,6 +21,7 @@ if TYPE_CHECKING:
 @api.command("induct", pos=merc.POS_DEAD, log=merc.LOG_ALWAYS)
 def do_induct(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_induct 485-717."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
@@ -40,10 +41,10 @@ def do_induct(ctx: api.CommandCtx) -> None:
     if victim.is_npc():
         ch.send("Mobs can't be inducted into Cabals.\n")
         return
-    if _prefix(arg2, "empire"):
+    if extra.prefix(arg2, "empire"):
         ch.send("Use the EMPIRE command.\n")
         return
-    if _prefix(arg2, "none"):
+    if extra.prefix(arg2, "none"):
         _uninduct(ch, cast("Pc", victim))
         return
     if cabals.of(victim):
@@ -139,8 +140,3 @@ def _induct(ch: Living, victim: Pc, cabal: str) -> None:
         cabals.set_extitle(victim, ", Knight of Thera")
     if cabal == "bounty":
         cabals.set_extitle(victim, ", Neophyte Hunter")
-
-
-def _prefix(word: str, whole: str) -> bool:
-    """KBK ``!str_prefix(word, whole)``."""
-    return whole.lower().startswith(word.lower())

@@ -5,14 +5,12 @@ another form. A plain module: a prog file imports it
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
-from rom24 import api, const, fight, game_utils, handler_game, instance, interp, merc
+from rom24 import api, fight, handler_game, interp
 
 if TYPE_CHECKING:
-    from rom24.const import SpellFun
     from rom24.handler_item import Items
-    from rom24.handler_room import Room
     from rom24.living import Living
 
 logger = logging.getLogger(__name__)
@@ -51,17 +49,6 @@ def damage_new(
     return fight.damage(ch, victim, dam, noun, dam_type, True)
 
 
-def spell(name: str, level: int, ch: Living, victim: Living | None, target: int = merc.TARGET_CHAR) -> None:
-    """KBK (*skill_table[sn].spell_fun)(sn, level, ch, victim, target): call a
-    spell's code by its name. A spell with no code yet (KBK's that wait for
-    their port) does nothing."""
-    skill = const.skill_table.get(name)
-    if skill is None or not skill.spell_fun:
-        logger.info("A prog casts %r, which has no code yet", name)
-        return
-    cast("SpellFun", skill.spell_fun)(name, level, ch, victim, target)
-
-
 def command(ch: Living, name: str, argument: str) -> None:
     """KBK do_<name>(ch, argument): run a command's code by its name, as the
     game has it (KBK's, once ported). A command that is not here does nothing."""
@@ -72,33 +59,7 @@ def command(ch: Living, name: str, argument: str) -> None:
     found.do_fun(ch, argument)
 
 
-def random_room(ch: Living) -> Room:
-    """KBK act_enter.c 37 get_random_room: stock's, and not a no_gate room."""
-    while True:
-        ids = instance.instances_by_room.get(game_utils.number_range(0, 65535))
-        if not ids:
-            continue
-        found = instance.rooms[ids[0]]
-        if (
-            ch.can_see_room(found.instance_id)
-            and not found.is_private()
-            and not found.room_flags & (api.RoomFlag.PRIVATE | api.RoomFlag.SOLITARY | api.RoomFlag.SAFE | NO_GATE)
-            and (ch.is_npc() or ch.act & api.ActFlag.AGGRESSIVE or not found.room_flags & api.RoomFlag.LAW)
-        ):
-            return found
-
-
 def weapon_class(obj: Items) -> int:
     """A weapon's class as KBK's number (WEAPON_CLASSES)."""
     value = obj.value[0]
     return WEAPON_CLASSES.index(value) if value in WEAPON_CLASSES else 0
-
-
-def saves_dispel(dis_level: int, spell_level: int, duration: int) -> bool:
-    """KBK magic.c saves_dispel 304-314: lib/sys_handler.py's, the one copy."""
-    return cast("bool", api.pack_module("kbk/lib/sys_handler.py").saves_dispel(dis_level, spell_level, duration))
-
-
-def check_dispel(dis_level: int, victim: Living, sn: str) -> bool:
-    """KBK magic.c check_dispel 10479-10503: lib/sys_handler.py's, the one copy."""
-    return cast("bool", api.pack_module("kbk/lib/sys_handler.py").check_dispel(dis_level, victim, sn))

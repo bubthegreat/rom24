@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import (
     api,
-    const,
     game_utils,
     handler_ch,
     handler_game,
@@ -38,13 +37,6 @@ ROOM_VNUM_VENUEPORT = 9302
 LIBRARY_GUARDIAN = 4406  # an object that bites back (magic.c 6672)
 
 
-def _guild_room(room: Room) -> bool:
-    """KBK room->guild != 0: a class's guild room. The area converter keeps
-    no room's guild, so a room counts when a class lists it among its
-    guild_rooms (KBK's class_table rooms)."""
-    return any(room.vnum in guild.guild_rooms for guild in const.guild_table.values())
-
-
 @api.spell(
     "curse weapon",
     skill_level={},
@@ -64,7 +56,6 @@ def spell_curse_weapon(ctx: api.SpellCtx) -> None:
     whether it has this spell's hitroll and damroll is kept."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type != merc.ITEM_WEAPON:
         ch.send("That isn't a weapon.\n")
@@ -72,7 +63,7 @@ def spell_curse_weapon(ctx: api.SpellCtx) -> None:
     if obj.equipped_to is not None:
         ch.send("You must be carrying the weapon to curse it.\n")
         return
-    if magic.is_affected_obj(obj, "unholy bless"):
+    if handler.is_affected_obj(obj, "unholy bless"):
         ch.send("The unholy aura surrounding that prevents you.\n")
         return
     affected = list(obj.affected)
@@ -256,10 +247,10 @@ def spell_brew(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6656-7016. A spell slot of the made item holds the spell's
     name, "" where KBK holds -1 (none); a wand's or staff's charges stay
     numbers."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if ch.is_affected(sn):
@@ -275,7 +266,7 @@ def spell_brew(ctx: api.SpellCtx) -> None:
         mob.max_hit = mob.hit = 400
         mob.damroll, mob.hitroll, mob.level = 14, 10, 20
         cast("Room", ch.in_room).put(mob)
-        magic.myell(ch, "Help! I'm being attacked by the library guardian!")
+        extra.myell(ch, "Help! I'm being attacked by the library guardian!")
         fight.multi_hit(mob, ch, merc.TYPE_UNDEFINED)
         return
     result = game_utils.number_percent()
@@ -508,13 +499,14 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
 def _may_venue(ch: Living, victim: Living | None, level: int) -> bool:
     """KBK magic.c 1946: the tests of venueport, in KBK's order (a saving
     throw is rolled only when the tests before it pass)."""
+    state = api.pack_module("kbk/lib/state.py")
     here = cast("Room", ch.in_room)
     if victim is None or victim is ch or victim.in_room is None:
         return False
     room = victim.in_room
     if here.room_flags & RoomFlag.NO_RECALL or not ch.can_see_room(room):
         return False
-    if room.packs["kbk"].cabal not in ("", "arcana") or _guild_room(here) or _guild_room(room):
+    if room.packs["kbk"].cabal not in ("", "arcana") or state.guild_room(here) or state.guild_room(room):
         return False
     if victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON:
         return False

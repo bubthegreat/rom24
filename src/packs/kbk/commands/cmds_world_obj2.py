@@ -771,23 +771,11 @@ def do_wear(ctx: api.CommandCtx) -> None:
 api.register("hold", do_wear, pos=merc.POS_RESTING, override=True)
 
 
-def _remove_obj(ch: Living, item: Items) -> bool:
-    """KBK act_obj.c remove_obj 1595-1628: an immortal is told, and takes it
-    off all the same."""
-    if item.extra_flags & ExtraFlag.NO_REMOVE:
-        handler_game.act("You can't remove $p.", ch, item, None, merc.TO_CHAR)
-        if not ch.is_immortal():
-            return False
-    ch.raw_unequip(item)
-    handler_game.act("$n stops using $p.", ch, item, None, merc.TO_ROOM)
-    handler_game.act("You stop using $p.", ch, item, None, merc.TO_CHAR)
-    return True
-
-
 @api.command("remove", pos=merc.POS_RESTING, override=True)
 def do_remove(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_remove 2029-2072: ``remove all``; nobody lets go of
     an unholy-blessed weapon under unholy affinity; a tattoo stays."""
+    wearing = api.pack_module("kbk/lib/remainder_helpers.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if not arg:
@@ -797,7 +785,7 @@ def do_remove(ctx: api.CommandCtx) -> None:
         for item_id in list(ch.items):
             item = instance.items.get(item_id)
             if item is not None and item.equipped_to and ch.can_see_item(item) and item.equipped_to != WEAR_BRAND:
-                _remove_obj(ch, item)
+                wearing.remove_obj(ch, item.equipped_to, True)
         return
     item = ch.get_item_wear(arg)
     if item is None:
@@ -809,4 +797,4 @@ def do_remove(ctx: api.CommandCtx) -> None:
     if item.equipped_to == WEAR_BRAND and not ch.is_immortal():
         ch.send("You can't remove a tattoo!\n")
         return
-    _remove_obj(ch, item)
+    wearing.remove_obj(ch, item.equipped_to, True)

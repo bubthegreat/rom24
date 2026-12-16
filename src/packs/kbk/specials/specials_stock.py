@@ -42,6 +42,7 @@ def special_may_run(mob: Npc) -> bool:
 def dragon(ch: Npc, spell_name: str) -> bool:
     """KBK special.c dragon 526-555: stock's, and the victim's absorb may
     take the breath."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -50,7 +51,7 @@ def dragon(ch: Npc, spell_name: str) -> bool:
         return False
     if h.absorbed(ch, victim, spell_name):
         return False
-    h.cast_spell(spell_name, ch.level, ch, victim)
+    magic.cast_spell(spell_name, ch.level, ch, victim)
     return True
 
 
@@ -104,6 +105,7 @@ ADEPT = ("armor", "bless", "cure blindness", "cure light", "cure poison", "refre
 def spec_cast_adept(ch: Npc) -> bool:
     """KBK special.c 615-672: the adept nods at a young player and casts
     (stock's utters a word of each spell)."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     if not ch.is_awake():
         return False
@@ -118,7 +120,7 @@ def spec_cast_adept(ch: Npc) -> bool:
     handler_game.act("$n closes his eyes for a moment and nods at you", ch, None, victim, merc.TO_VICT)
     number = game_utils.number_bits(4)
     if number < len(ADEPT):
-        _h().cast_spell(ADEPT[number], ch.level, ch, victim)
+        magic.cast_spell(ADEPT[number], ch.level, ch, victim)
         return number != 6  # KBK: cure disease falls out of the switch
     return False
 
@@ -127,6 +129,7 @@ def _caster(ch: Npc, pick: list[tuple[int, str]]) -> bool:
     """KBK special.c's spec_cast_cleric, mage and undead: one who fights the
     mob, then a spell of its level by number_bits(4) (the last row for 11 and
     up of a list of 11, ...), then the victim's absorb."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -139,7 +142,7 @@ def _caster(ch: Npc, pick: list[tuple[int, str]]) -> bool:
             break
     if not h.known(spell) or h.absorbed(ch, victim, spell):
         return False
-    h.cast_spell(spell, ch.level, ch, victim)
+    magic.cast_spell(spell, ch.level, ch, victim)
     return True
 
 
@@ -193,13 +196,14 @@ def _criminal_here(ch: Npc) -> Living | None:
 def spec_executioner(ch: Npc) -> bool:
     """KBK special.c 959-996: a criminal (not a killer or a thief), and a
     yell that is not typed."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     if not ch.is_awake() or ch.fighting is not None:
         return False
     victim = _criminal_here(ch)
     if victim is None:
         return False
     ch.comm &= ~CommFlag.NOSHOUT
-    _h().myell(ch, "%s is a criminal!  PROTECT THE INNOCENT!  MORE BLOOOOD!!!" % victim.name)
+    extra.myell(ch, "%s is a criminal!  PROTECT THE INNOCENT!  MORE BLOOOOD!!!" % victim.name)
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
     return True
 
@@ -208,15 +212,16 @@ def spec_executioner(ch: Npc) -> bool:
 def spec_guard(ch: Npc) -> bool:
     """KBK special.c 1028-1055: a criminal, a yell, and a word to the
     enforcers on their cabal's channel (ccb, which waits for the cabals)."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     if not ch.is_awake() or ch.fighting is not None:
         return False
     victim = _criminal_here(ch)
     if victim is None:
         return False
-    h = _h()
     ch.comm &= ~CommFlag.NOSHOUT
-    h.myell(ch, "%s is a criminal!  PROTECT THE INNOCENT!!" % victim.name)
-    h.do(ch, "ccb", "enforcer I just spotted %s at %s!" % (victim.name, cast("Room", victim.in_room).name))  # Room: one seen here is in a room
+    extra.myell(ch, "%s is a criminal!  PROTECT THE INNOCENT!!" % victim.name)
+    state.do(ch, "ccb", "enforcer I just spotted %s at %s!" % (victim.name, cast("Room", victim.in_room).name))  # Room: one seen here is in a room
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
     return True
 
@@ -225,13 +230,14 @@ def spec_guard(ch: Npc) -> bool:
 def spec_poison(ch: Npc) -> bool:
     """KBK special.c 1182-1194: it bites as often as number_range(60, 80)
     (stock: twice its level)."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     victim = ch.fighting
     if ch.position != merc.POS_FIGHTING or victim is None or game_utils.number_percent() > game_utils.number_range(60, 80):
         return False
     handler_game.act("You bite $N!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n bites $N!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n bites you!", ch, None, victim, merc.TO_VICT)
-    _h().cast_spell("poison", ch.level, ch, victim)
+    magic.cast_spell("poison", ch.level, ch, victim)
     return True
 
 

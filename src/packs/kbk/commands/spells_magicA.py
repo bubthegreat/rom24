@@ -30,8 +30,6 @@ logger = logging.getLogger(__name__)
 OBJ_VNUM_WIZARDRY_1, OBJ_VNUM_WIZARDRY_2 = 23236, 23238  # KBK merc.h 1431-1432
 OBJ_VNUM_RUNE_DAGGER = 27500  # magic.c 836
 OBJ_VNUM_BEHOLDER_EYE = 14003  # magic.c 136
-# KBK magic.c do_cast 544-567: intelligence cuts the mana, as numerator and denominator.
-INT_CUT = {25: (43, 50), 24: (22, 25), 23: (45, 50), 22: (23, 25), 21: (47, 50), 20: (24, 25), 19: (49, 50)}
 
 
 def _say_spell(ch: Living, sn: skill_type) -> None:
@@ -89,9 +87,7 @@ def _mana(ch: Living, sn: skill_type) -> int:
         mana = 50
     else:
         mana = max(sn.min_mana, game_utils.c_div(100, 2 + ch.level - level))
-    cut = INT_CUT.get(ch.stat(merc.STAT_INT))
-    if cut:
-        mana = game_utils.c_div(cut[0] * mana, cut[1])
+    mana = cast("int", api.pack_module("kbk/lib/spells_magicA_helpers.py").int_cut(ch, mana))
     for hand in ("right_finger", "left_finger"):
         ring = ch.get_eq(hand)
         if ring is not None and ring.vnum == OBJ_VNUM_WIZARDRY_1:

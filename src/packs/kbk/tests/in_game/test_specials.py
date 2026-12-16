@@ -77,7 +77,7 @@ def casts(monkeypatch):
 def yells(monkeypatch):
     """The yells that the game makes (do_myell), as (who, text)."""
     heard = []
-    monkeypatch.setattr(helpers(), "myell", lambda ch, text: heard.append((ch, text)))
+    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda ch, text: heard.append((ch, text)))
     return heard
 
 
@@ -106,9 +106,9 @@ def specs(monkeypatch):
 def done(monkeypatch):
     """What the specials have mobs do (do_x), say and yell, as (kind, who, text)."""
     seen = []
-    monkeypatch.setattr(helpers(), "do", lambda ch, command, argument="": seen.append((command, ch, argument)))
+    monkeypatch.setattr(api.pack_module("kbk/lib/state.py"), "do", lambda ch, command, argument="": seen.append((command, ch, argument)))
     monkeypatch.setattr(helpers(), "say", lambda ch, text: seen.append(("say", ch, text)))
-    monkeypatch.setattr(helpers(), "myell", lambda ch, text: seen.append(("myell", ch, text)))
+    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda ch, text: seen.append(("myell", ch, text)))
     return seen
 
 

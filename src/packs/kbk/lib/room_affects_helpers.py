@@ -91,14 +91,10 @@ def affect_join_room(room: Room, raf: handler_game.AFFECT_DATA) -> None:
     room.affect_join(raf)
 
 
-def is_affected_room(room: Room | None, sn: str) -> bool:
-    """KBK handler.c is_affected_room 4153: an affect of ``sn`` on the room."""
-    return room is not None and room.is_affected(sn)
-
-
-def room_affected(room: Room | None, bit: int) -> bool:
-    """KBK merc.h 3292 IS_ROOM_AFFECTED: one of the room's bits."""
-    return room is not None and room.is_affected(bit)
+def room_affected(room: Room | None, aff: str | int) -> bool:
+    """KBK handler.c is_affected_room 4153 (``aff`` the name of an affect on
+    the room) and merc.h 3292 IS_ROOM_AFFECTED (one of the room's bits)."""
+    return room is not None and room.is_affected(aff)
 
 
 def room_affect_find(room: Room | None, sn: str) -> handler_game.AFFECT_DATA | None:

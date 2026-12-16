@@ -55,35 +55,11 @@ def _do(ch: Living, command: str, argument: str) -> None:
     cast("Callable[[str], None]", getattr(ch, command))(argument)
 
 
-def is_in_wilderness(ch: Living) -> bool:
-    """KBK act_move.c 3463 isInWilderness."""
-    return _room(ch).sector_type in WILDERNESS
-
-
 def _revealed(ch: Living) -> bool:
     """KBK's faerie fog, faerie fire or incandescense. KBK's const.c never
     sets gsn_incandescense, so that test there is of skill 0 and never true;
     here it is of a skill nothing gives yet."""
     return any(ch.is_affected(sn) for sn in ("faerie fog", "faerie fire", "incandescense"))
-
-
-def find_door(ch: Living, arg: str) -> int:
-    """KBK act_move.c 759: as stock's, but it says nothing when it finds no door."""
-    names = {"n": 0, "north": 0, "e": 1, "east": 1, "s": 2, "south": 2, "w": 3, "west": 3, "u": 4, "up": 4, "d": 5, "down": 5}
-    room = _room(ch)
-    door = names.get(arg.lower())
-    if door is None:
-        for door in range(6):
-            pexit = room.exit[door]
-            if pexit and pexit.exit_info & ExitFlag.ISDOOR and pexit.keyword and game_utils.is_name(arg, pexit.keyword):
-                return door
-        return -1
-    pexit = room.exit[door]
-    if pexit is None:
-        return -2
-    if not pexit.exit_info & ExitFlag.ISDOOR:
-        return -3
-    return door
 
 
 def cabal_down(ch: Living, cabal: str = "ancient") -> bool:
@@ -158,6 +134,7 @@ ANIMALS = {"falcon": MOB_VNUM_FALCON, "wolf": MOB_VNUM_WOLF, "bear": MOB_VNUM_BE
 @api.command("animalcall", pos=merc.POS_STANDING)
 def do_animal_call(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 3168."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
@@ -185,7 +162,7 @@ def do_animal_call(ctx: api.CommandCtx) -> None:
     ):
         ch.send("You already have an animal you should care for.\n")
         return
-    if not is_in_wilderness(ch):
+    if not world.in_wilderness(ch):
         ch.send("You are not within the right environment to call an animal.\n")
         return
     template = instance.npc_templates.get(kind)
@@ -230,6 +207,7 @@ def do_animal_call(ctx: api.CommandCtx) -> None:
 @api.command("door", pos=merc.POS_FIGHTING)
 def do_door_bash(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2836."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
@@ -244,7 +222,7 @@ def do_door_bash(ctx: api.CommandCtx) -> None:
     if ch.move < 5:
         ch.send("You are too exhausted.\n")
         return
-    door = find_door(ch, arg)
+    door = world.find_door(ch, arg)
     if door < 0:
         return
     pexit = _room(ch).exit[door]
@@ -411,12 +389,13 @@ def _may_gate_to(ch: Living, victim: Living | None, level: int) -> bool:
 @api.command("camouflage", pos=merc.POS_STANDING)
 def do_camouflage(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2149."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if _revealed(ch) or ch.affected_by & AffectFlag.FAERIE_FIRE:
         ch.send("You can't camouflage while revealed.\n")
         return
-    if not is_in_wilderness(ch):
+    if not world.in_wilderness(ch):
         ch.send("There is no cover here.\n")
         handler_game.act("$n tries to cover $mself on the single leaf on the ground.", ch, None, None, merc.TO_ROOM)
         return
@@ -433,6 +412,7 @@ def do_camouflage(ctx: api.CommandCtx) -> None:
 @api.command("camp", pos=merc.POS_RESTING)
 def do_camp(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2108."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
@@ -445,7 +425,7 @@ def do_camp(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_SLEEPING:
         ch.send("You are already asleep.")  # KBK sends no new line
         return
-    if not is_in_wilderness(ch):
+    if not world.in_wilderness(ch):
         ch.send("This land is not wild enough for you to camp out in.\n")
         return
     ch.affect_add(handler.init_affect("camp", ch.level, -1, aftype=state.AFT_SKILL, msg="increased regeneration"))

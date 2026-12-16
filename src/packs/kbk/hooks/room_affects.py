@@ -87,7 +87,7 @@ def leaving_room(ch: Living, room: Room) -> None:
     """KBK char_from_room: a player who leaves the room of its own tripwire
     loses it."""
     raffects = _raffects()
-    if ch.is_npc() or not raffects.is_affected_room(room, "tripwire"):
+    if ch.is_npc() or not raffects.room_affected(room, "tripwire"):
         return
     for raf in room.affected[:]:
         if raf in room.affected and raf.type == "tripwire" and raffects.owner(raf) is ch:
@@ -118,7 +118,7 @@ def entered_room(ch: Living, room: Room) -> None:
     wire: a low one if it does not fly, a high one if it flies, an advanced
     one always (and falls hard). The wire and its maker's affect go."""
     raffects, state = _raffects(), _state()
-    if not raffects.is_affected_room(room, "tripwire") or ch.is_immortal():
+    if not raffects.room_affected(room, "tripwire") or ch.is_immortal():
         return
     if state.is_ghost(ch):
         return

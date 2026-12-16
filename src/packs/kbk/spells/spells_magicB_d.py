@@ -37,24 +37,6 @@ DAM_REDUX_SANC, DAM_REDUX_BLACK_SANC = 50, 65  # KBK magic.h 425-426
 
 
 
-def _random_room(ch: Living) -> Room:
-    """KBK act_enter.c get_random_room 37-50: stock's, and never a room
-    without gates."""
-    no_gate = api.pack_module("kbk/lib/state.py").flag(RoomFlag, "no_gate")
-    while True:
-        ids = instance.instances_by_room.get(game_utils.number_range(0, 65535))
-        if not ids:
-            continue
-        room = instance.rooms[ids[0]]
-        if (
-            ch.can_see_room(room.instance_id)
-            and not room.is_private()
-            and not room.room_flags & (RoomFlag.PRIVATE | RoomFlag.SOLITARY | RoomFlag.SAFE | no_gate)
-            and (ch.is_npc() or ch.act & ActFlag.AGGRESSIVE or not room.room_flags & RoomFlag.LAW)
-        ):
-            return room
-
-
 # --- protection -------------------------------------------------------------------------
 
 
@@ -194,13 +176,13 @@ def spell_ray_of_truth(ctx: api.SpellCtx) -> None:
 )
 def spell_remove_curse(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_remove_curse 4784-4835."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     cursed = ExtraFlag.NO_DROP | ExtraFlag.NO_REMOVE
     if ctx.target_type == merc.TARGET_ITEM:
         obj = cast("Items", ctx.target)  # Items: TARGET_ITEM's target is an object
         if obj.extra_flags & cursed:
-            if not helpers.saves_dispel(level + 2, obj.level, 0):
+            if not handler.saves_dispel(level + 2, obj.level, 0):
                 obj.extra_flags &= ~cursed
                 handler_game.act("$p glows blue.", ch, obj, None, merc.TO_ALL)
                 return
@@ -209,13 +191,13 @@ def spell_remove_curse(ctx: api.SpellCtx) -> None:
         handler_game.act("There doesn't seem to be a curse on $p.", ch, obj, None, merc.TO_CHAR)
         return
     victim = cast("Living", ctx.target)  # Living: the object case returned
-    if helpers.check_dispel(level, victim, "curse"):
+    if handler.check_dispel(level, victim, "curse"):
         victim.send("You feel better.\n")
         handler_game.act("$n looks more relaxed.", victim, None, None, merc.TO_ROOM)
     # KBK walks ch->carrying, worn things too: the port's victim.items (core's remove curse).
     for item_id in victim.items:
         obj = instance.items[item_id]
-        if obj.extra_flags & cursed and not helpers.saves_dispel(level, obj.level, 0):
+        if obj.extra_flags & cursed and not handler.saves_dispel(level, obj.level, 0):
             obj.extra_flags &= ~cursed
             handler_game.act("Your $p glows blue.", victim, obj, None, merc.TO_CHAR)
             handler_game.act("$n's $p glows blue.", victim, obj, None, merc.TO_ROOM)
@@ -437,23 +419,23 @@ def spell_sleep(ctx: api.SpellCtx) -> None:
 )
 def spell_slow(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_slow 4990-5064."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
-    if not helpers.trusts(ch, victim) and state.is_ghost(ch):
+    if not magic.trusts(ch, victim) and state.is_ghost(ch):
         ch.send("You cannot cast that aggressively as a ghost!")
         return
-    if not helpers.trusts(ch, victim) and state.is_ghost(victim):
+    if not magic.trusts(ch, victim) and state.is_ghost(victim):
         ch.send("You cannot cast that aggressively at a ghost!")
         return
     if ch.fighting is not None:
         victim = ch.fighting
     # KBK: victim != ch && (victim != ch->fighting || !trusts(ch, victim)); trusts is false for another.
     if victim is not ch:
-        api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(victim, "Die, %s, you sorcerous dog!" % ch.name)
+        api.pack_module("kbk/lib/extra_helpers.py").myell(victim, "Die, %s, you sorcerous dog!" % ch.name)
         kbk_fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
     if victim.is_affected(ctx.sn) or victim.is_affected(AffectFlag.SLOW):
         if victim is ch:
@@ -481,7 +463,7 @@ def spell_slow(ctx: api.SpellCtx) -> None:
     handler_game.act("$n is moving more slowly.", victim, None, None, merc.TO_ROOM)
     # KBK: if (!trusts(ch, victim)) multi_hit(victim, ch). A mob slowing itself
     # would strike itself there; it is left out (victim is ch).
-    if not helpers.trusts(ch, victim) and victim is not ch:
+    if not magic.trusts(ch, victim) and victim is not ch:
         kbk_fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 
 
@@ -557,8 +539,8 @@ def spell_summon(ctx: api.SpellCtx) -> None:
         or victim.level >= level + 5
         or (not victim.is_npc() and victim.level >= merc.LEVEL_IMMORTAL)
         or victim.fighting is not None
-        or api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(here)
-        or api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(there)
+        or state.is_explore(here)
+        or state.is_explore(there)
         or (victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON)
         or (victim.is_npc() and cast("Npc", victim).pShop is not None)  # Npc: is_npc() on the line
         or (victim.is_npc() and cast("Npc", victim).spec_fun is not None)  # Npc: as above
@@ -593,6 +575,7 @@ def spell_summon(ctx: api.SpellCtx) -> None:
 )
 def spell_teleport(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_teleport 5114-5139."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character
     room = victim.in_room
@@ -606,8 +589,8 @@ def spell_teleport(ctx: api.SpellCtx) -> None:
         ch.send("You failed.\n")
         return
     while True:
-        destination = _random_room(victim)
-        if not destination.room_flags & RoomFlag.NO_RECALL and not api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(destination) and not api.pack_module("kbk/lib/cabals_helpers.py").of(destination):
+        destination = world.random_room(victim)
+        if not destination.room_flags & RoomFlag.NO_RECALL and not api.pack_module("kbk/lib/state.py").is_explore(destination) and not api.pack_module("kbk/lib/cabals_helpers.py").of(destination):
             break
     if victim is not ch:
         victim.send("You have been teleported!\n")
@@ -647,13 +630,10 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
             "You attempt to transport yourself to safety but loose your concentration as you are bitten by yet another insect.\n"
         )
         return
-    hometown = cast("int", state.char(victim).hometown)
-    location = state.room(api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL[hometown]) if 0 <= hometown < len(api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL) else None
+    location = state.recall_room(victim) or state.room(merc.ROOM_VNUM_TEMPLE)
     if location is None:
-        location = state.room(api.pack_module("kbk/lib/spells_magicB_helpers.py").ROOM_VNUM_TEMPLE)
-        if location is None:
-            victim.send("You are completely lost.\n")
-            return
+        victim.send("You are completely lost.\n")
+        return
     room = cast("Room", victim.in_room)  # Room: the target stands somewhere
     consecrated = state.flag(RoomFlag, "consecrated")
     if (

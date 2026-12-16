@@ -58,7 +58,7 @@ def spell_ice_slick(ctx: api.SpellCtx) -> None:
     if ch.is_affected(sn):
         ch.send("You cannot make another ice slick so soon.\n")
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("The ground is already frozen.\n")
         return
     if game_utils.number_percent() > state.learned(ch, sn):
@@ -95,7 +95,7 @@ def spell_create_vacume(ctx: api.SpellCtx) -> None:
     if ch.is_affected(sn):
         ch.send("You cannot create another vacume yet.\n")
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("There already is a vacume here.\n")
         return
     if game_utils.number_percent() > state.learned(ch, sn):
@@ -136,10 +136,10 @@ def spell_wall_of_thorns(ctx: api.SpellCtx) -> None:
     if ch.is_affected(sn):
         ch.send("It's too soon to make another wall of thorns.\n")
         return
-    if not api.pack_module("kbk/lib/fight.py").in_wilderness(ch):
+    if not api.pack_module("kbk/lib/sys_world.py").in_wilderness(ch):
         ch.send("There isn't enough foliage here to call a wall of thorns.\n")
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("There is already a wall of thorns constructed here.\n")
         return
     if game_utils.number_percent() > state.learned(ch, sn):
@@ -178,7 +178,7 @@ def spell_hallow_cry(ctx: api.SpellCtx) -> None:
     raffects, state = _raffects(), _state()
     if cabals.cabal_down(ch, "rager", True):
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("This ground is already halllowed.\n")
         return
     if ch.is_affected(sn):
@@ -234,7 +234,7 @@ def spell_hurricane(ctx: api.SpellCtx) -> None:
         ch.send("You aren't ready to summon another hurricane.\n")
         return
     room = _room(ch)
-    if raffects.is_affected_room(room, "hurricane"):
+    if raffects.room_affected(room, "hurricane"):
         ch.send("There is already a hurricane here.\n")
         return
     if not any(ex is not None and not ex.exit_info & ExitFlag.CLOSED for ex in room.exit):

@@ -36,11 +36,6 @@ def _name(ch: Living) -> str:
     return ch.short_descr if ch.is_npc() else ch.name
 
 
-def _prefix(arg: str, word: str) -> bool:
-    """KBK !str_prefix(arg, word): ``arg`` starts ``word``, case aside."""
-    return word.lower().startswith(arg.lower())
-
-
 # --- drive ------------------------------------------------------------------------------
 
 
@@ -50,8 +45,8 @@ def do_drive(ctx: api.CommandCtx) -> None:
     affect on the victim so that its followers stay behind (act_move.c 515);
     KBK's affect_remove is then given a copy that is not on the list, so the
     affect stays until the next tick, as here."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     victim = ch.fighting
     arg = ctx.word()
@@ -69,14 +64,14 @@ def do_drive(ctx: api.CommandCtx) -> None:
         return
     order = (("east", merc.DIR_EAST), ("west", merc.DIR_WEST), ("north", merc.DIR_NORTH),
              ("south", merc.DIR_SOUTH), ("up", merc.DIR_UP), ("down", merc.DIR_DOWN))
-    direction = next((door for word, door in order if _prefix(arg, word)), -1)
+    direction = next((door for word, door in order if extra.prefix(arg, word)), -1)
     if direction == -1:
         ch.send("That is not a valid direction.")
         return
     him = HIM_HER[max(0, min(victim.sex, 2))]
     where = "%swards" % merc.dir_name[direction] if direction in (merc.DIR_UP, merc.DIR_DOWN) else "to the %s" % merc.dir_name[direction]
     if game_utils.number_percent() < state.skill(ch, "drive") * 0.75:
-        helpers.myell(victim, "Help! %s is driving me away!" % ch.name)
+        extra.myell(victim, "Help! %s is driving me away!" % ch.name)
         handler_game.act("You charge at %s and drive %s %s!" % (_name(victim), him, where), ch, None, victim, merc.TO_CHAR)
         handler_game.act(
             "%s charges at %s, driving %s %s!" % (_name(ch), _name(victim), him, where), ch, None, victim, merc.TO_NOTVICT
@@ -84,7 +79,7 @@ def do_drive(ctx: api.CommandCtx) -> None:
         handler_game.act("%s charges at you, driving you %s!" % (_name(ch), where), ch, None, victim, merc.TO_VICT)
         state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
     else:
-        helpers.myell(victim, "Help! %s is trying to drive me away!" % ch.name)
+        extra.myell(victim, "Help! %s is trying to drive me away!" % ch.name)
         handler_game.act("You charge at %s, but fail to drive %s %s!" % (_name(victim), him, where), ch, None, victim, merc.TO_CHAR)
         handler_game.act(
             "%s charges at %s, but fails to drive %s %s!" % (_name(ch), _name(victim), him, where),
@@ -183,6 +178,7 @@ def do_unbind(ctx: api.CommandCtx) -> None:
 def do_blitz(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_blitz 9783-9982: the rager's charge. It pummels the
     victim to the ground, and one time in ten it may strip a protection."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -233,7 +229,7 @@ def do_blitz(ctx: api.CommandCtx) -> None:
         chance -= 5
     chance += ch.level - victim.level
     if ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None):
-        helpers.myell(victim, "Help! %s is blitzing me!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s is blitzing me!" % state_checks.PERS(ch, victim))
     if victim.is_pc and chance < state.skill(victim, "dodge"):
         chance -= 3 * (state.skill(victim, "dodge") - chance)
     imod = 25
@@ -280,8 +276,8 @@ def do_ambush(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_ambush 10260-10336: from camouflage, a round of blows
     that the victim does not see coming (lib/fight.py multiplies its damage).
     A victim in a fight takes the moving ambush skill."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch = ctx.ch
     arg = ctx.word()
@@ -314,7 +310,7 @@ def do_ambush(ctx: api.CommandCtx) -> None:
         ch.send("You can't quite pin them down for your ambush.\n")
         return
     if ch.is_pc and victim.is_pc and victim.fighting is None:
-        helpers.myell(victim, "Help! I've been ambushed by %s!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! I've been ambushed by %s!" % state_checks.PERS(ch, victim))
     state.wait_state(ch, const.skill_table["ambush"].beats)
     if game_utils.number_percent() < state.skill(ch, "ambush") or (
         state.skill(ch, "ambush") >= 2 and not state_checks.IS_AWAKE(victim)
@@ -460,9 +456,9 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_swordplay 10608-10880: the paladin's techniques with a
     two-handed sword. Each strikes and gains combo points (an invisible
     affect, "paladin combo counter PC"); check_paladin_combo spends them."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch = ctx.ch
     wield = ch.get_eq("main_hand")
@@ -504,7 +500,7 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
         check_paladin_combo(ch, victim)
         state.wait_state(ch, wait)
 
-    if _prefix(argument, "slash"):
+    if extra.prefix(argument, "slash"):
         handler_game.act("Bringing $p around, $n slashes you across the stomach!", ch, wield, victim, merc.TO_VICT)
         handler_game.act("Bringing $p sword around, $n slashes $N across the stomach!", ch, wield, victim, merc.TO_NOTVICT)
         handler_game.act("Bringing $p around, you slash $N across the stomach!", ch, wield, victim, merc.TO_CHAR)
@@ -518,7 +514,7 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
             victim.affect_add(wound)
         strike(150, "slash")
         gain(3, merc.PULSE_VIOLENCE)
-    elif _prefix(argument, "charge"):
+    elif extra.prefix(argument, "charge"):
         handler_game.act(
             "Yelling a cry, $n charges towards you and uses $s momentum to deliver a powerful slice!", ch, None, victim, merc.TO_VICT
         )
@@ -535,7 +531,7 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
             state.wait_state(victim, int(merc.PULSE_VIOLENCE * 1.5))
         strike(170, "charge")
         gain(6, merc.PULSE_VIOLENCE * 2)
-    elif _prefix(argument, "thrust"):
+    elif extra.prefix(argument, "thrust"):
         handler_game.act("$n thrusts $p past your defenses and into your flesh!", ch, wield, victim, merc.TO_VICT)
         handler_game.act("$n thrusts $p past $N's defenses and into $S flesh!", ch, wield, victim, merc.TO_NOTVICT)
         handler_game.act("You thrust $p past $N's defenses and into $S flesh!", ch, wield, victim, merc.TO_CHAR)
@@ -544,7 +540,7 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
                 victim_wield.extra_flags & state.flag(ExtraFlag, "no_disarm")
                 or victim_wield.extra_flags & ExtraFlag.NO_REMOVE
                 or victim.is_affected("spiderhands")
-                or (victim.is_affected("unholy affinity") and helpers.affected_obj(victim_wield, "unholy bless"))
+                or (victim.is_affected("unholy affinity") and handler.is_affected_obj(victim_wield, "unholy bless"))
             ):
                 handler_game.act("$n twists $p gracefully, but cannot disarm you! ", ch, wield, victim, merc.TO_VICT)
                 handler_game.act("$n twists $p gracefully, but cannot disarm $N!", ch, wield, victim, merc.TO_NOTVICT)
@@ -556,7 +552,7 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
                 _knock_away(victim, victim_wield)
         strike(160, "thrust")
         gain(5, merc.PULSE_VIOLENCE * 2)
-    elif _prefix(argument, "downslash"):
+    elif extra.prefix(argument, "downslash"):
         handler_game.act("$n swings $p diagonally across your legs!", ch, wield, victim, merc.TO_VICT)
         handler_game.act("$n swings $p diagonally across $N's legs!", ch, wield, victim, merc.TO_NOTVICT)
         handler_game.act("You swing $p diagonally across $N's legs!", ch, wield, victim, merc.TO_CHAR)
@@ -572,13 +568,13 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
             victim.affect_add(hobble)
         strike(130, "downslash")
         gain(4, int(merc.PULSE_VIOLENCE * 1.75))
-    elif _prefix(argument, "jab"):
+    elif extra.prefix(argument, "jab"):
         handler_game.act("$n quickly jabs you with $p!", ch, wield, victim, merc.TO_VICT)
         handler_game.act("$n quickly jabs $N with $p!", ch, wield, victim, merc.TO_NOTVICT)
         handler_game.act("You quickly jab $N with $p!", ch, wield, victim, merc.TO_CHAR)
         strike(110, "jab")
         gain(2, merc.PULSE_VIOLENCE)
-    elif _prefix(argument, "doubleslash"):
+    elif extra.prefix(argument, "doubleslash"):
         handler_game.act("$n brings $p around and slashes you across the chest!", ch, wield, victim, merc.TO_VICT)
         handler_game.act("$n brings $p around and slashes $N across the chest!", ch, wield, victim, merc.TO_NOTVICT)
         handler_game.act("You bring $p around and slash $N across the chest!", ch, wield, victim, merc.TO_CHAR)
@@ -591,7 +587,7 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
         handler_game.act("You quickly spin and bring $p around a second time, slamming its flat into $N's head!", ch, wield, victim, merc.TO_CHAR)
         strike(150, "smash")
         gain(7, merc.PULSE_VIOLENCE * 2)
-    elif _prefix(argument, "whirl"):
+    elif extra.prefix(argument, "whirl"):
         lines = (
             "$n slashes you across the chest!",
             "$n's slash catches you in the arm!",
@@ -623,6 +619,7 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
 def do_lash(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_lash 10882-10992: a whip or a flail at the legs brings
     the victim down."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
@@ -670,7 +667,7 @@ def do_lash(ctx: api.CommandCtx) -> None:
         chance -= 10
     chance += (ch.level - victim.level) * 3
     if ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None):
-        helpers.myell(victim, "Help! %s is lashing me!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s is lashing me!" % state_checks.PERS(ch, victim))
     if game_utils.number_percent() > chance:
         handler_game.act("$n lashes at $N's legs but misses.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n lashes at your legs but misses.", ch, None, victim, merc.TO_VICT)

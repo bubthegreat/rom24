@@ -9,7 +9,6 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import (
     api,
-    const,
     fight,
     game_utils,
     handler_game,
@@ -85,15 +84,6 @@ def spell_resistance(ctx: api.SpellCtx) -> None:
 # --- charge weapon --------------------------------------------------------------------------------
 
 
-def attack_lookup(name: str) -> int:
-    """KBK lookup.c attack_lookup: the first attack whose name begins with
-    ``name``; 0 for none."""
-    for number, row in const.attack_table.items():
-        if row.name.lower().startswith(name.lower()):
-            return number
-    return 0
-
-
 @api.spell(
     "charge weapon", skill_level={}, rating={}, target=merc.TAR_OBJ_INV, min_pos=merc.POS_STANDING, slot=0,
     min_mana=85, beats=12, msg_obj="The electricity around $p fades.",
@@ -124,7 +114,7 @@ def spell_charge_weapon(ctx: api.SpellCtx) -> None:
         ch.send("You can't charge that weapon.\n")
         return
     af = handler.init_affect(
-        sn, ch.level, game_utils.number_range(8, 16), modifier=attack_lookup("shockingbite") or attack_lookup("shbite"),
+        sn, ch.level, game_utils.number_range(8, 16), modifier=handler.attack_lookup("shockingbite") or handler.attack_lookup("shbite"),
         bitvector=WeaponFlag.SHOCKING, where=helpers.TO_WPN_V3, owner=state.original_name(ch),
         msg="electrically charges your weapon",
     )
@@ -235,7 +225,7 @@ def spell_blizzard(ctx: api.SpellCtx) -> None:
     if ch.is_affected(sn):
         ch.send("You can't cast this spell again so soon.\n")
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("This room is already affected by a blizzard.\n")
         return
     owner = state.original_name(ch)

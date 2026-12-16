@@ -36,20 +36,6 @@ OBJ_VNUM_ANCIENT_WHIP, OBJ_VNUM_ANCIENT_SWORD, OBJ_VNUM_ANCIENT_DAGGER = 3810, 3
 OBJ_VNUM_DRAGON_WEAPON, OBJ_VNUM_SHIELD_ORDER = 9, 4523  # KBK merc.h 1449, 1453
 
 
-def _run(ch: Living, name: str, argument: str) -> None:
-    """KBK do_<name>(ch, argument): the command as the game has it."""
-    api.pack_module("kbk/lib/progs_helpers.py").command(ch, name, argument)
-
-
-def _attack_lookup(word: str) -> int:
-    """KBK lookup.c attack_lookup: the first attack whose name ``word`` starts
-    (with the same first letter); 0 for none."""
-    for number, attack in const.attack_table.items():
-        if attack.name and attack.name[0].lower() == word[0].lower() and attack.name.lower().startswith(word.lower()):
-            return number
-    return 0
-
-
 def _capitalize(text: str) -> str:
     """KBK db.c capitalize 4304-4314: all lowercase, the first letter upper."""
     lowered = "".join(c.lower() if "A" <= c <= "Z" else c for c in text)
@@ -139,6 +125,7 @@ def spell_stalker(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_stalker 537-618 (enforcer's): a stalker as strong
     as a criminal hunts it down. It shackles the criminal (do_shackles, the
     command of this pack's cabal commands) and attacks."""
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -181,8 +168,8 @@ def spell_stalker(ctx: api.SpellCtx) -> None:
     victim.send("An invisible stalker arrives to stalk you!\n")
     handler_game.act("An invisible stalker arrives to stalk $n!\n", victim, None, None, merc.TO_ROOM)
     ch.send("An invisible stalker has been sent to destroy the criminal!\n")
-    _run(stalker, "shackles", victim.name)
-    _run(stalker, "murder", victim.name)
+    progs.command(stalker, "shackles", victim.name)
+    progs.command(stalker, "murder", victim.name)
 
 
 @api.spell(
@@ -397,7 +384,7 @@ def spell_pandemonium(ctx: api.SpellCtx) -> None:
             vch.affect_add(handler.init_affect("change sex", level, level // 2, merc.APPLY_SEX, -1, aftype=spell))
         vch.send("The world spins around ou and you find yourself somewhere else!\n")
         handler_game.act("$n disappears!", vch, None, None, merc.TO_ROOM)
-        there = api.pack_module("kbk/lib/progs_helpers.py").random_room(vch)
+        there = api.pack_module("kbk/lib/sys_world.py").random_room(vch)
         cast("Room", vch.in_room).get(vch)
         there.put(vch)
         handler_game.act("$n appears!", vch, None, None, merc.TO_ROOM)
@@ -463,7 +450,7 @@ def spell_dragonweapon(ctx: api.SpellCtx) -> None:
     described = name + " is here."
     obj.description = _capitalize(described) if arg == "dagger" else described[0].upper() + described[1:]
     obj.value[0] = kind
-    obj.value[3] = _attack_lookup(attack)
+    obj.value[3] = handler.attack_lookup(attack)
     if two_hands:
         obj.weapon_flags = obj.weapon_flags ^ WeaponFlag.TWO_HANDED
     obj.weight = weight
@@ -579,6 +566,7 @@ def spell_guard_call(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_guard_call 2711-2787 (enforcer's): three guards
     in a lawful place. Each guard's armor against magic is set from its
     own level before it takes the caster's, as in KBK."""
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
@@ -600,7 +588,7 @@ def spell_guard_call(ctx: api.SpellCtx) -> None:
         ch.send("You cannot call guards outside of protected areas!\n")
         return
     ch.affect_add(handler.init_affect(sn, level, 6, aftype=state.AFT_POWER, msg="prohibits summoning of guards"))
-    _run(ch, "yell", "Guards! Guards!")
+    progs.command(ch, "yell", "Guards! Guards!")
     ch.send("You shout out for guards!\n")
     ch.send("A guard contingent arrives to aid you.\n")
     for _ in range(3):

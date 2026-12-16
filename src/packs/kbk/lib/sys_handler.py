@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     import types
 
     from rom24.handler_game import AFFECT_DATA
+    from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.living import Living
 
@@ -324,6 +325,15 @@ def can_pk(ch: Living, victim: Living | None) -> bool:
     return not state.is_newbie(victim) and not state.is_newbie(ch)
 
 
+def attack_lookup(word: str) -> int:
+    """KBK handler.c attack_lookup 217-228: the first attack whose name
+    ``word`` starts; 0 for none."""
+    for number, attack in const.attack_table.items():
+        if attack.name and attack.name.lower().startswith(word.lower()):
+            return number
+    return 0
+
+
 # --- affects (handler.c init_affect, affect_join, affect_to_char) -------------------------
 
 
@@ -353,6 +363,11 @@ def init_affect(
     held.aftype, held.affect_list_msg, held.owner_name = aftype, msg, owner
     held.name, held.strippable = name, strippable
     return af
+
+
+def is_affected_obj(obj: Items, sn: str) -> bool:
+    """KBK handler.c is_affected_obj 1730-1741."""
+    return any(paf.type == sn for paf in obj.affected)
 
 
 def joined_duration(old: AFFECT_DATA, new: AFFECT_DATA) -> int:

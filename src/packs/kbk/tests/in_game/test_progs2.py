@@ -114,10 +114,10 @@ def text(ch):
 
 
 def spells(monkeypatch):
-    """What the progs cast by a spell's code (progs_helpers.spell): (name, level, victim)."""
+    """What the progs cast by a spell's code (spells_magicA_helpers.cast_spell): (name, level, victim)."""
     cast = []
-    helpers = api.pack_module("kbk/lib/progs_helpers.py")
-    monkeypatch.setattr(helpers, "spell", lambda name, level, ch, victim, target=0: cast.append((name, level, victim)))
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    monkeypatch.setattr(magic, "cast_spell", lambda name, level, ch, victim, target=0: cast.append((name, level, victim)))
     return cast
 
 

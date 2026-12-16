@@ -419,10 +419,11 @@ def default_choice(self: TelnetClient) -> None:
 def tell_login(ch: Pc, d: TelnetClient) -> bool:
     """KBK comm.c 1749-1765: the time, the room one comes back to, and
     whether another of its site plays (auto_check_multi)."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     tables = _tables()
     room = ch.in_room.vnum if ch.in_room is not None else 0  # the saved room; KBK's has one, at least Limbo
     log_buf = "(%s) %s@%s has connected. Room: %d %s" % (
-        tables.timestamp(), ch.true_name, d.host, room, tables.multi_char(d),
+        extra.timestamp(), ch.true_name, d.host, room, tables.multi_char(d),
     )
     logger.info(log_buf)
     handler_game.wiznet(log_buf, None, None, api.WizFlag.SITES, 0, ch.trust)
@@ -434,10 +435,10 @@ def tell_reconnect(ch: Pc, d: TelnetClient) -> bool:
     """KBK comm.c check_reconnect 2779-2786: the log, the immortals of its
     trust, and four rounds of wait. (KBK then frees its static log_buf,
     which C may not do: left out.)"""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    tables = _tables()
-    logger.info("(%s) %s@%s reconnected.", tables.timestamp(), ch.name, d.host)
-    handler_game.wiznet("(%s) $N recovers from link death." % tables.timestamp(), ch, None, api.WizFlag.LINKS, 0, ch.trust)
+    logger.info("(%s) %s@%s reconnected.", extra.timestamp(), ch.name, d.host)
+    handler_game.wiznet("(%s) $N recovers from link death." % extra.timestamp(), ch, None, api.WizFlag.LINKS, 0, ch.trust)
     state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
     ch.comm |= api.CommFlag.TELNET_GA  # 2788-2789
     return True
@@ -453,10 +454,11 @@ def tell_link_lost(ch: Living, d: TelnetClient) -> bool:
     immortal (d.original), and save_char_obj saves no mob. A player under
     age death is not saved (save.c save_char_obj 97-98; the line it
     would tell goes to the closing connection)."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     held = api.pack_module("kbk/lib/state.py").char(ch)
     seconds = int(merc.current_time - held.last_fight_time) if held.last_fight_time else -1
     text = "(%s) $N has lost $S link: (Last fought %s %d seconds ago)." % (
-        _tables().timestamp(), held.last_fight_name or "nobody", seconds,
+        extra.timestamp(), held.last_fight_name or "nobody", seconds,
     )
     if ch.is_pc and not state_checks.is_affected(ch, "age death"):
         cast("Pc", ch).save()

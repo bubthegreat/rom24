@@ -227,6 +227,7 @@ def do_lightwalk(ctx: api.CommandCtx) -> None:
 def do_snare(ctx: api.CommandCtx) -> None:
     """KBK extra.c 430-489: a snare on the room, which holds the next player
     who walks in (hooks/room_affects.py arrived)."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
@@ -238,11 +239,10 @@ def do_snare(ctx: api.CommandCtx) -> None:
         ch.send("You do not feel ready to lay a new snare yet.\n")
         return
     room = _room(ch)
-    if raffects.is_affected_room(room, "snare"):
+    if raffects.room_affected(room, "snare"):
         ch.send("There is already a snare here.\n")
         return
-    move2 = api.pack_module("kbk/commands/cmds_world_move2.py")
-    if (not move2.is_in_wilderness(ch) and not state_checks.IS_IMMORTAL(ch)) or room.vnum == 5700 or room.packs["kbk"].cabal:
+    if (not world.in_wilderness(ch) and not state_checks.IS_IMMORTAL(ch)) or room.vnum == 5700 or room.packs["kbk"].cabal:
         ch.send("You cannot create a snare in this environment.\n")
         return
     raffects.affect_to_room(

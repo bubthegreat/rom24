@@ -43,7 +43,7 @@ def spell_randomizer(ctx: api.SpellCtx) -> None:
     if cast("Room", ch.in_room).room_flags & RoomFlag.LAW:  # Room: a caster stands somewhere
         ch.send("This room is far too orderly for your powers to work on it.\n")
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("This room has already been randomized.\n")
         return
     if game_utils.number_bits(1) == 0:

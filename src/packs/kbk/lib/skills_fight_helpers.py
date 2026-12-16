@@ -19,9 +19,7 @@ from rom24.flags import AffectFlag, ExtraFlag, OffFlag
 if TYPE_CHECKING:
     import types
 
-    from rom24.handler_item import Items
     from rom24.handler_npc import Npc
-    from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
 
@@ -65,28 +63,6 @@ def get_ac(ch: Living, kind: int) -> int:
     return state_checks.GET_AC(ch, kind)
 
 
-def garble(ch: Living, text: str) -> str:
-    """KBK act_comm.c garble 799-823: one under garble says random letters."""
-    if not ch.is_affected("garble"):
-        return text
-    out = []
-    for letter in text:
-        if "A" <= letter <= "Z":
-            out.append(chr(game_utils.number_range(65, 90)))
-        elif "a" <= letter <= "z":
-            out.append(chr(game_utils.number_range(97, 122)))
-        else:
-            out.append(letter)
-    return "".join(out)
-
-
-def myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
-    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
-    one port of it)."""
-    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, argument)
-
-
 def is_wielded(ch: Living, weapon: str, kind: int) -> bool:
     """KBK morefight.c is_wielded 38-100: whether ``ch`` fights with that kind
     of weapon (state.WEAPON_NAMES; "hand to hand" is a bare hand), in its main
@@ -120,22 +96,6 @@ def spike_toed_boots(ch: Living) -> bool:
     """KBK fight.c spike_toed_boots 10338-10348."""
     boots = ch.get_eq("feet")
     return boots is not None and boots.vnum == OBJ_VNUM_SPIKE_TOED_BOOTS
-
-
-def hitroll_multiplier(ch: Living, victim: Living, most: float) -> float:
-    """KBK fight.c hitroll_multiplier 2512-2529: the victim's hitroll over
-    ``ch``'s (ints), at most ``most``; 1 when ``ch``'s is the higher."""
-    state = _state()
-    mine, theirs = state.hitroll(ch), state.hitroll(victim)
-    if theirs < mine:
-        return 1
-    if mine == 0:
-        ratio = 1
-    elif mine > 0:
-        ratio = c_div(theirs, mine)
-    else:
-        ratio = c_div(mine, theirs)
-    return min(float(ratio), most)
 
 
 def check_cheap_shot(ch: Living, victim: Living) -> None:
@@ -278,14 +238,10 @@ def check_parting_blow(ch: Living, victim: Living) -> None:
     state.improve(victim, "parting blow", True, 1)  # as KBK: a success either way
 
 
-def affected_obj(obj: Items, name: str) -> bool:
-    """KBK is_affected_obj."""
-    return state_checks.affect_find(obj.affected, name) is not None
-
-
 def disarm(ch: Living, victim: Living) -> None:
     """KBK fight.c disarm 4990-5052: ``ch`` disarms ``victim``. A weapon
     that knows its owner (obj->owner) returns to it."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     obj = victim.get_eq("main_hand") or state.second_weapon(victim)
     if obj is None:
@@ -299,7 +255,7 @@ def disarm(ch: Living, victim: Living) -> None:
         handler_game.act("$n tries to disarm $N, but fails.", ch, None, victim, merc.TO_NOTVICT)
         return
     mine = ch.get_eq("main_hand")
-    if ch.is_affected("unholy affinity") and mine is not None and affected_obj(mine, "unholy bless"):
+    if ch.is_affected("unholy affinity") and mine is not None and handler.is_affected_obj(mine, "unholy bless"):
         handler_game.act("$n tries to disarm you, but you refuse to let go!", victim, None, ch, merc.TO_CHAR)
         handler_game.act("You try to disarm $n, but he won't let go of $s weapon!", victim, None, ch, merc.TO_VICT)
         handler_game.act("$N tries to disarm $n, but $n holds onto $s weapon!", victim, None, ch, merc.TO_NOTVICT)
@@ -323,6 +279,19 @@ def disarm(ch: Living, victim: Living) -> None:
             victim.put(obj)
 
 
+def victim_here(ch: Living, arg: str) -> Living | None:
+    """KBK get_char_room: no word finds no one."""
+    return ch.get_char_room(arg) if arg else None
+
+
+
+def strangers(ch: Living, victim: Living) -> bool:
+    """KBK's test before a victim yells: two players, one of them not yet
+    fighting."""
+    return ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None)
+
+
+
 def victim_of(ch: Living, arg: str) -> Living | None:
     """The common start of a KBK fight skill: no word, whom ``ch`` fights
     ("But you aren't fighting anyone!"); else the one of that name here
@@ -335,11 +304,6 @@ def victim_of(ch: Living, arg: str) -> Living | None:
     if victim is None:
         ch.send("They aren't here.\n")
     return victim
-
-
-def pc(ch: Living) -> Pc:
-    """``ch`` as a player (the caller has tested ch.is_pc)."""
-    return cast("Pc", ch)
 
 
 def check_fam(ch: Living, attack: str) -> bool:
@@ -392,7 +356,7 @@ def check_fam(ch: Living, attack: str) -> bool:
         handler_game.act("You dodge $N's %s and disappear into the trees momentarily." % attack, ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n dodges your %s and disappears into the trees." % attack, ch, None, victim, merc.TO_VICT)
         rom_fight.stop_fighting(ch, True)
-        fight._do(ch, "camouflage")
+        state.do(ch, "camouflage")
         if not victim.can_see(ch):
             weapon = ch.get_eq("main_hand")
             damroll = state.damroll(ch)

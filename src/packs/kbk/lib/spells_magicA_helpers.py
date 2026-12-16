@@ -11,6 +11,7 @@ that uses it. It registers nothing and keeps no state.
 
 from __future__ import annotations
 
+import functools
 import json
 import os
 from typing import TYPE_CHECKING, cast
@@ -33,22 +34,59 @@ def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
 
 
-def skill_kind(sn: str) -> str:
-    """KBK skill_table[sn].ctype: "none", "spell", "commune", "power" or
-    "both" (kbk_skills.json, which the converter makes); "none" for a name
-    KBK has not."""
+@functools.cache
+def skill_kinds() -> dict[str, str]:
+    """KBK skill_table[sn].ctype of each skill of KBK's: "none", "spell",
+    "commune", "power" or "both" (kbk_skills.json, made by the converter)."""
     with open(os.path.join(_PACK, "kbk_skills.json"), encoding="utf-8") as fp:
         rows = cast("dict[str, dict[str, str]]", json.load(fp))  # the converter writes it so
-    return rows[sn]["ctype"] if sn in rows else "none"
+    return {name: row["ctype"] for name, row in rows.items()}
 
 
-def cast_spell(name: str, level: int, ch: Living, vo: Living | Items | None, target: int = merc.TARGET_CHAR) -> None:
-    """KBK's call of another spell's function (spell_curse(sn, level, ch,
-    victim, TARGET_CHAR)): the spell of that name in the game, when it has
-    code here."""
+# KBK do_cast, do_commune, do_spells, do_skills...: intelligence cuts the mana, as numerator and denominator.
+INT_CUT = {25: (43, 50), 24: (22, 25), 23: (45, 50), 22: (23, 25), 21: (47, 50), 20: (24, 25), 19: (49, 50)}
+
+
+def int_cut(ch: Living, mana: int) -> int:
+    """KBK's cut of the mana by intelligence (magic.c 548-570, commune.c
+    129-151 and 249-298, skills.c 214-236 and 1036-1058)."""
+    cut = INT_CUT.get(ch.stat(merc.STAT_INT))
+    return game_utils.c_div(cut[0] * mana, cut[1]) if cut else mana
+
+
+def trusts(ch: Living, victim: Living) -> bool:
+    """KBK extra.c trusts 1329-1336: only a player trusts, and only itself."""
+    if ch.is_npc() or victim.is_npc():
+        return False
+    return ch is victim
+
+
+
+# KBK merc.h IS_METAL 3301-3309: the materials a ward of magnetism minds.
+METALS = ("iron", "metal", "tin", "titanium", "mithril", "copper", "silver", "steel", "bronze")
+
+
+def is_metal(obj: Items) -> bool:
+    """KBK merc.h IS_METAL 3301-3309, by the object's material."""
+    return str(obj.material or "").lower() in METALS
+
+
+
+def cast_spell(
+    name: str,
+    level: int,
+    ch: Living,
+    vo: Living | Items | None,
+    target: int = merc.TARGET_CHAR,
+    as_sn: str | None = None,
+) -> None:
+    """KBK's call of a spell's function, ``(*skill_table[sn].spell_fun)(sn,
+    level, ch, vo, target)`` or ``spell_curse(...)``: the spell of that name
+    in the game. One with no code does nothing. ``as_sn`` is the sn the spell
+    is told, where KBK's C passes another spell's (spec_beholder, spec_hydra)."""
     skill = const.skill_table.get(name)
     if skill is not None and skill.spell_fun:
-        cast("SpellFun", skill.spell_fun)(name, level, ch, vo, target)  # SpellFun: a truthy spell_fun is a spell
+        cast("SpellFun", skill.spell_fun)(as_sn or name, level, ch, vo, target)  # SpellFun: a truthy spell_fun is a spell
 
 
 def check_spellcraft(ch: Living, sn: str) -> bool:
@@ -116,20 +154,11 @@ def cleansed(ch: Living, victim: Living, diffmodifier: int, sn: str) -> bool:
     return game_utils.number_percent() <= chance
 
 
-def saves_dispel(dis_level: int, spell_level: int, duration: int) -> bool:
-    """KBK magic.c saves_dispel 304-314: lib/sys_handler.py's, the one copy."""
-    return cast("bool", api.pack_module("kbk/lib/sys_handler.py").saves_dispel(dis_level, spell_level, duration))
-
-
-def check_dispel(dis_level: int, victim: Living, sn: str) -> bool:
-    """KBK magic.c check_dispel 10479-10503: lib/sys_handler.py's, the one copy."""
-    return cast("bool", api.pack_module("kbk/lib/sys_handler.py").check_dispel(dis_level, victim, sn))
-
-
 def check_dispel_cancellation(dis_level: int, victim: Living, ch: Living, sn: str, commune: bool) -> bool:
     """KBK magic.c check_dispel_cancellation 10505-10560: only a spell's
     affect (and a supplication's, with ``commune``) unravels, and the room
     hears of it."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     if not victim.is_affected(sn):
         return False
@@ -143,7 +172,7 @@ def check_dispel_cancellation(dis_level: int, victim: Living, ch: Living, sn: st
             what, kind = "power", "supplication"
         else:
             continue
-        if not saves_dispel(dis_level, af.level, af.duration):
+        if not handler.saves_dispel(dis_level, af.level, af.duration):
             victim.affect_strip(sn)
             victim.send("The %s of your %s %s unravels.\n" % (what, sn, kind))
             handler_game.act("The %s of $n's %s %s unravels." % (what, sn, kind), victim, None, None, merc.TO_ROOM)
@@ -154,37 +183,11 @@ def check_dispel_cancellation(dis_level: int, victim: Living, ch: Living, sn: st
     return False
 
 
-def is_affected_obj(obj: Items, sn: str) -> bool:
-    """KBK handler.c is_affected_obj 1730-1741."""
-    return any(paf.type == sn for paf in obj.affected)
-
-
-def garble(ch: Living, text: str) -> str:
-    """KBK act_comm.c garble 799-823: one under garble says random letters."""
-    if not ch.is_affected("garble"):
-        return text
-    out = []
-    for letter in text:
-        if "A" <= letter <= "Z":
-            out.append(chr(game_utils.number_range(65, 90)))
-        elif "a" <= letter <= "z":
-            out.append(chr(game_utils.number_range(97, 122)))
-        else:
-            out.append(letter)
-    return "".join(out)
-
-
-def myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
-    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
-    one port of it)."""
-    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, argument)
-
-
 def yell_at(ch: Living, victim: Living) -> None:
     """The cry of a player whom another player's spell strikes out of a fight
     (KBK magic.c, in do_cast 735-751 and each spell of a room):
     number_range(0, 2) picks the words."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     if ch.is_npc() or victim.is_npc() or (ch.fighting is not None and victim.fighting is not None):
         return
     if game_utils.number_range(0, 2) < 2:
@@ -192,7 +195,7 @@ def yell_at(ch: Living, victim: Living) -> None:
     else:
         buf = "Help! %s is casting a spell on me!" % state_checks.PERS(ch, victim)
     if victim is not ch:
-        myell(victim, buf)
+        extra.myell(victim, buf)
 
 
 def still_here(vch: Living, room: Room | None) -> bool:

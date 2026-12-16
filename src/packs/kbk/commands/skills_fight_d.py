@@ -39,6 +39,7 @@ _BURNS = {
 def do_shield_cleave(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_shield_cleave 8203-8358: cleave the shield of one's foe
     in two with an axe or a sword."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_kbk = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -75,7 +76,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
     if not using_primary:
         chance -= 15
     if victim.is_pc and ch.fighting is not victim:
-        helpers.myell(victim, "Help! %s is trying to cleave my shield!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s is trying to cleave my shield!" % state_checks.PERS(ch, victim))
 
     if victim.is_affected("shield of purity"):
         handler_game.act("$n attempts to strike a mighty blow to $N's shield!", ch, None, victim, merc.TO_NOTVICT)

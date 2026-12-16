@@ -133,6 +133,7 @@ def do_palm(ctx: api.CommandCtx) -> None:
 def do_nerve(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_nerve 7579-7662: pressure points weaken the victim's
     strength."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -178,7 +179,7 @@ def do_nerve(ctx: api.CommandCtx) -> None:
     victim.affect_add(af)
     state.wait_state(ch, merc.PULSE_VIOLENCE)
     if ch.is_pc and victim.is_pc and (ch.fighting is None or victim.fighting is None):
-        helpers.myell(victim, "Help, %s is attacking me!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help, %s is attacking me!" % state_checks.PERS(ch, victim))
     if victim.fighting is None:
         fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 
@@ -192,6 +193,7 @@ def _dust(ctx: api.CommandCtx, sn: str, kind: str) -> None:
     """KBK fight.c do_blindness_dust 7695-7764 and do_poison_dust 7766-7834,
     written alike: dust thrown into the room blinds (or poisons) all but
     ``ch``'s group, and each one it reaches fights back."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -246,7 +248,7 @@ def _dust(ctx: api.CommandCtx, sn: str, kind: str) -> None:
                 vch.send("You suddenly feel very sick.\n")
             vch.affect_add(af)
         if vch.is_pc and ch.is_pc and (vch.fighting is None or not fighting):
-            helpers.myell(vch, "Help! %s just threw dust in my eyes!" % state_checks.PERS(ch, vch))
+            extra.myell(vch, "Help! %s just threw dust in my eyes!" % state_checks.PERS(ch, vch))
         if vch.fighting is None:
             fight.multi_hit(vch, ch, merc.TYPE_UNDEFINED)
 
@@ -303,6 +305,7 @@ def do_warcry(ctx: api.CommandCtx) -> None:
 def do_enlist(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_enlist 7953-8055: ``ch`` enlists a warrior mob, which
     follows it, charmed; or the mob scorns it and attacks."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -349,7 +352,7 @@ def do_enlist(ctx: api.CommandCtx) -> None:
             _say(victim, "I don't follow scum such as you!")
         else:
             _say(victim, "You couldn't recruit a mangy dog to your company!")
-        helpers.myell(ch, "Help! I'm being attacked by %s!" % state_checks.PERS(victim, ch))
+        extra.myell(ch, "Help! I'm being attacked by %s!" % state_checks.PERS(victim, ch))
         fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
         return
     victim.leader = ch.instance_id

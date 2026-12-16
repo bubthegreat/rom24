@@ -46,14 +46,9 @@ def _held(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (section
     return cast("Pc", ch).packs["kbk"]
 
 
-def _played(ch: Living) -> int:
-    """Seconds played, in all."""
-    player = cast("Pc", ch)
-    return player.played + int(merc.current_time - player.logon)
-
-
 def _hours_left(ch: Living) -> int:
-    return HOURS - (_played(ch) - cast("int", _held(ch).ghost_since)) // 3600
+    state = api.pack_module("kbk/lib/state.py")
+    return HOURS - cast("int", state.played(ch) - _held(ch).ghost_since) // 3600
 
 
 # --- how one becomes a ghost ---------------------------------------------------------
@@ -63,6 +58,7 @@ def _hours_left(ch: Living) -> int:
 def con_death(victim: Living, killer: Living) -> None:
     """KBK raw_kill_new 4283-4296: each fourth death, and each by a lich,
     takes a point of constitution. Under 3, KBK deletes the character."""
+    state = api.pack_module("kbk/lib/state.py")
     if victim.is_npc() or state_checks.IS_IMMORTAL(victim):
         return
     held = _held(victim)
@@ -76,7 +72,7 @@ def con_death(victim: Living, killer: Living) -> None:
         victim.send("With this death you feel your vitality draining away from you.\n")
     if victim.perm_stat[merc.STAT_CON] < 3:
         victim.send("You gasp your final breaths. Your vitality has faded.\n")
-        held.die_for_good("CON-DIE", _played(victim))
+        held.die_for_good("CON-DIE", state.played(victim))
     elif victim.perm_stat[merc.STAT_CON] < 5:
         victim.send("The banshee wails as you feel closer to a permanent death.\n")
 
@@ -256,7 +252,8 @@ def do_go(ctx: api.CommandCtx) -> None:
 
 def into_the_light(ch: Living) -> None:
     """The end, as a death by constitution is in KBK (fight.c 4297-4310)."""
-    name, hours = ch.name, _played(ch) // 3600
+    state = api.pack_module("kbk/lib/state.py")
+    name, hours = ch.name, state.played(ch) // 3600
     ch.send("You walk into the light, and it is warm.\n")
     handler_game.act("$n walks into a light that nobody else can see.", ch, None, None, merc.TO_ROOM)
     handler_game.wiznet("$N has gone to the light.", ch, None, 0, 0, 0)
@@ -309,7 +306,7 @@ def do_delete(ctx: api.CommandCtx) -> None:
         ch.send("You are dead already. Type 'go to the light'.\n")
         return
     player = cast("Pc", ch)
-    hours = _played(ch) // 3600
+    hours = state.played(ch) // 3600
     if player.confirm_delete:
         if ctx.arg:
             ch.send("Delete status removed.\n")
@@ -386,7 +383,7 @@ def do_ghost(ctx: api.CommandCtx) -> None:
         ch.send("They are one already.\n" if answer == "yes" else "They are no ghost.\n")
     elif answer == "yes":
         fight.stop_fighting(victim, True)
-        _held(victim).die_for_good("BY-WORD", _played(victim))
+        _held(victim).die_for_good("BY-WORD", state.played(victim))
         for number in victim.inventory:
             hooks.carried(victim, instance.items[number])  # limits.py: what a ghost has is ghostly
         _leave_the_group(victim)

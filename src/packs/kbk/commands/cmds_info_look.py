@@ -547,7 +547,7 @@ def _dark_by_globe(ch: Living) -> bool:
     room from a player who is no dark-elf, unless what one wears gives a
     light of 8 (a glowing thing 1, a light 3)."""
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
-    if ch.is_npc() or ch.race.name == "dark-elf" or not raffects.is_affected_room(ch.in_room, "globe of darkness"):
+    if ch.is_npc() or ch.race.name == "dark-elf" or not raffects.room_affected(ch.in_room, "globe of darkness"):
         return False
     worn = [instance.items[i] for i in ch.equipped.values() if i is not None and i in instance.items]
     second = api.pack_module("kbk/lib/state.py").second_weapon(ch)
@@ -575,9 +575,9 @@ def _room_affect_lines(ch: Living) -> None:
         api.pack_module("kbk/commands/wiz_world.py").raffects(ch)
     if raffects.room_affected(room, raffects.AFF_ROOM_ICE_SLICK):
         ch.send("\nThe ground here is covered in a sheet of ice.\n")
-    if raffects.is_affected_room(room, "hurricane"):
+    if raffects.room_affected(room, "hurricane"):
         ch.send("\nThe billowing winds of a hurricane rage in this room.\n")
-    if raffects.is_affected_room(room, "blizzard room affect"):
+    if raffects.room_affected(room, "blizzard room affect"):
         ch.send("Biting winds blow furiously from a mighty blizzard here!\n")
 
 

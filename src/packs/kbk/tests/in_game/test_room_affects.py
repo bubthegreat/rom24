@@ -103,7 +103,7 @@ def test_room_affects_count_down_at_the_area_pulse(booted_world):
     assert held is not raf and raffects().owner_name(held) == "Nobody" and raffects().aftype(held) == 0
     assert raffects().room_affected(room, raffects().AFF_ROOM_ICE_SLICK)
     raffects().room_update()
-    assert held.duration == 0 and raffects().is_affected_room(room, "ice slick")
+    assert held.duration == 0 and raffects().room_affected(room, "ice slick")
     raffects().room_update()
     assert not room.affected and not room.affected_by and room not in handler_room.affected_rooms
 
@@ -352,13 +352,13 @@ def test_snare(pc, said, unsafe, monkeypatch):
     assert run(ranger, "snare") == "There is already a snare here.\n"
     way = walk_from(walker, room)
     run(walker, way)  # of one cabal with its maker (KBK's no cabal is one): it holds not
-    assert walker.in_room is room and raffects().is_affected_room(room, "snare") and not walker.is_affected("snare")
+    assert walker.in_room is room and raffects().room_affected(room, "snare") and not walker.is_affected("snare")
     move_to(walker, instance.rooms[room.exit[merc.rev_dir[DIRS.index(way)]].to_room])
     kstate().char(walker).cabal = "outlaw"
     said(ranger)
     out = run(walker, way)
     assert "A tangled mass of vines descends upon you, entangling you and rendering you immobile!\n" in out
-    assert walker.is_affected("snare") and not raffects().is_affected_room(room, "snare")
+    assert walker.is_affected("snare") and not raffects().room_affected(room, "snare")
     assert said(ranger).endswith("You hear a loud cracking noise as Rasnwalk stumbles into your snares.\n")
 
 
@@ -373,7 +373,7 @@ def test_dragsnare(pc, said, monkeypatch):
     door, beyond = next((door, other) for door, other in ways(room) if door < 4)
     out = run(ranger, "dragsnare " + DIRS[door])
     assert out.startswith("You carefully lay down a snare to catch the foot of the next passerby and step back to catch them.\n")
-    assert ranger.in_room is beyond and ranger.is_affected("drag snare") and raffects().is_affected_room(room, "drag snare")
+    assert ranger.in_room is beyond and ranger.is_affected("drag snare") and raffects().room_affected(room, "drag snare")
     move_to(walker, beyond)
     said(ranger)
     out = run(walker, DIRS[merc.rev_dir[door]])
@@ -383,7 +383,7 @@ def test_dragsnare(pc, said, monkeypatch):
         "Radrwalk is dragged into the room on the end of your rope!\n"
     )
     assert not ranger.is_affected("drag snare") and walker.wait == merc.PULSE_VIOLENCE
-    assert raffects().is_affected_room(room, "drag snare")  # KBK strips the room one came from
+    assert raffects().room_affected(room, "drag snare")  # KBK strips the room one came from
 
 
 def test_alarm_on_a_walk(pc, said):
@@ -437,14 +437,14 @@ def test_tripwire(pc, said, monkeypatch):
     assert run(ch, "tripwire low") == "There is already a tripwire here.\n"
     way = walk_from(walker, room)
     run(walker, way)  # of one cabal with its maker (KBK's no cabal is one): no trip
-    assert raffects().is_affected_room(room, "tripwire")
+    assert raffects().room_affected(room, "tripwire")
     move_to(walker, instance.rooms[room.exit[merc.rev_dir[DIRS.index(way)]].to_room])
     kstate().char(walker).cabal = "outlaw"
     said(ch)
     out = run(walker, way)
     assert "As you walk into the room, you stumble and fall over a concealed tripwire!\n" in out
     assert "Ratrwalk wanders into your tripwire!\n" in said(ch) and walker.wait == 2 * merc.PULSE_VIOLENCE
-    assert not raffects().is_affected_room(room, "tripwire") and not ch.is_affected("tripwire")
+    assert not raffects().room_affected(room, "tripwire") and not ch.is_affected("tripwire")
     ch.affect_strip("wire delay")
     assert run(ch, "tripwire high") == "You carefully conceal a tripwire high in the room.\n"
     door, other = ways(room)[0]

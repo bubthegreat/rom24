@@ -623,7 +623,7 @@ def test_ne_charge_weapon_and_its_end(players, said, monkeypatch):
     sword.value[3] = 3  # slash
     pin_range(monkeypatch, lambda low, high: low)
     ne_cast("charge weapon", ch, sword, kind=merc.TARGET_ITEM)
-    shock = registry.module_of("kbk/spells/classes_tracerah.py").attack_lookup("shbite")
+    shock = registry.module_of("kbk/lib/sys_handler.py").attack_lookup("shbite")
     assert shock and const.attack_table[shock].damage == merc.DAM_LIGHTNING
     assert "becomes electrified." in said(ch) and sword.value[3] == shock
     paf = state_checks.affect_find(sword.affected, "charge weapon")

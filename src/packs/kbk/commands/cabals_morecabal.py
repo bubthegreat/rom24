@@ -66,10 +66,6 @@ def _fight() -> types.ModuleType:
     return api.pack_module("kbk/lib/fight.py")
 
 
-def _helpers() -> types.ModuleType:
-    return api.pack_module("kbk/lib/skills_fight_helpers.py")
-
-
 def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: one who types a command is somewhere
 
@@ -225,6 +221,7 @@ def do_hacksaw(ctx: api.CommandCtx) -> None:
 def do_disperse(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_disperse 237-322: each player in the room goes to a
     random room. KBK's check_improve after each failure's return never runs."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
@@ -250,12 +247,11 @@ def do_disperse(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() > chance:
         ch.send("You failed.\n")
         return
-    progs = api.pack_module("kbk/lib/progs_helpers.py")
     for vch in state.people(room):
         if vch.is_npc():
             continue
         while True:
-            to = progs.random_room(vch)
+            to = world.random_room(vch)
             if not to.room_flags & RoomFlag.NO_RECALL:
                 break
         vch.send("The world spins around you and you find yourself somewhere else!\n")
@@ -303,6 +299,7 @@ def do_chameleon(ctx: api.CommandCtx) -> None:
 def do_insectswarm(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_insectswarm 2329-2416: a swarm of insects on a foe,
     in the wilds. KBK sums a chance it never reads; the roll is the skill's."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
@@ -331,11 +328,11 @@ def do_insectswarm(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    if not api.pack_module("kbk/commands/cmds_world_move2.py").is_in_wilderness(ch):
+    if not api.pack_module("kbk/lib/sys_world.py").in_wilderness(ch):
         ch.send("You must be in more of a wilderness area to call insects.\n")
         return
     if game_utils.number_percent() < state.skill(ch, "insectswarm") - 15:
-        _helpers().myell(victim, "Help! %s is calling down insects on me!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s is calling down insects on me!" % state_checks.PERS(ch, victim))
         state.wait_state(ch, PULSE)
         ch.mana -= 50
         victim.affect_add(
@@ -463,6 +460,7 @@ def do_dragonarmor(ctx: api.CommandCtx) -> None:
 def do_honorable_combat(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_honorable_combat 418-535: the Light takes both to
     the dueling room (4510), with up to three of the victim's zombies."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
@@ -507,7 +505,7 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
         cry = "Help! %s is calling me away to duel %s!" % (state_checks.PERS(ch, victim), pronoun)
     else:
         cry = "Help! %s is forcing me to duel %s!" % (state_checks.PERS(ch, victim), pronoun)
-    _helpers().myell(victim, cry)
+    extra.myell(victim, cry)
     handler_game.act("$n calls upon the Light to take $N away to duel to the death!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n calls upon the Light to take you away to duel to the death!", ch, None, victim, merc.TO_VICT)
     handler_game.act("You call upon the Light to take $N away to duel to the death!", ch, None, victim, merc.TO_CHAR)

@@ -14,10 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import api, const, game_utils, instance, merc, special
+from rom24 import api, const, game_utils, instance, special
 
 if TYPE_CHECKING:
-    from rom24.const import SpellFun
     from rom24.handler_npc import Npc
     from rom24.living import Living
 
@@ -78,23 +77,6 @@ def known(name: str) -> bool:
     return name in const.skill_table
 
 
-def cast_spell(name: str, level: int, ch: Living, victim: Living | None, as_sn: str | None = None) -> None:
-    """KBK ``(*skill_table[sn].spell_fun)(sn, level, ch, victim, target)``:
-    the spell of that name, through the skill table, so that it works as
-    soon as a part of the port gives it its code. One with no code yet does
-    nothing (KBK's spell_null only tells the caster "That's not a spell!").
-
-    ``as_sn`` is the sn the spell is told, where KBK's C passes another
-    spell's (spec_beholder, spec_hydra). The target is always TARGET_CHAR:
-    where KBK passes TAR_CHAR_OFFENSIVE (1, which is TARGET_OBJ) or the
-    skill's target, its spells read the character as a character, but a
-    spell that tests TARGET_OBJ (poison, curse) would read it as an object."""
-    row = const.skill_table.get(name)
-    if row is None or not row.spell_fun:
-        return
-    cast("SpellFun", row.spell_fun)(as_sn or name, level, ch, victim, merc.TARGET_CHAR)
-
-
 def absorbed(ch: Living, victim: Living, name: str) -> bool:
     """KBK magic.c check_absorb: the victim's absorb takes the spell."""
     return cast("bool", api.pack_module("kbk/lib/fight.py").check_absorb(ch, victim, name))
@@ -103,24 +85,9 @@ def absorbed(ch: Living, victim: Living, name: str) -> bool:
 # --- words ------------------------------------------------------------------------------------
 
 
-def do(ch: Living, command: str, argument: str = "") -> None:
-    """KBK ``do_<command>(ch, argument)``: the command, if the game has it yet
-    (the skills of other parts of the port: palm, throw, tail, shove...)."""
-    run = getattr(ch, "do_" + command, None)
-    if run is not None:
-        run(argument)
-
-
 def say(ch: Living, text: str) -> None:
     """KBK do_say(ch, text)."""
-    do(ch, "say", text)
-
-
-def myell(ch: Living, text: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
-    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
-    one port of it)."""
-    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, text)
+    _state().do(ch, "say", text)
 
 
 # --- moves ------------------------------------------------------------------------------------

@@ -77,15 +77,6 @@ def _is_leader_weapon(item: Items) -> bool:
     return item.item_type == merc.ITEM_WEAPON and bool(cast("int", item.value[4]) & LEADER)
 
 
-def _imm_in_room(fmt: str, ch: Living) -> None:
-    """KBK comm.c 3092, act(..., TO_IMMINROOM): to each immortal in the room
-    but ch who sees ch."""
-    state = api.pack_module("kbk/lib/state.py")
-    for to in state.people(ch.in_room):
-        if to is not ch and state_checks.IS_IMMORTAL(to) and to.can_see(ch):
-            handler_game.act(fmt, ch, None, to, merc.TO_VICT)
-
-
 def _can_loot(ch: Living, item: Items) -> bool:
     """KBK act_obj.c 64-95 can_loot: a try at a player's corpse is logged
     and adds 5 to one's pause (the adrenaline). Anyone may loot it but a
@@ -114,13 +105,6 @@ def _is_owner(ch: Living, corpse: Items) -> bool:
     """KBK act_obj.c 4203 is_owner. KBK's cloak form keeps the original name;
     a name does not change here, so both are ch.name."""
     return ch.name.lower() == (corpse.owner or "").lower()
-
-
-def _myell(ch: Living, text: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
-    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
-    one port of it)."""
-    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, text)
 
 
 # --- get and take ------------------------------------------------------------------------
@@ -306,6 +290,7 @@ def _dropped(ch: Living, item: Items) -> None:
 @api.command("drop", pos=merc.POS_RESTING, override=True)
 def do_drop(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 572-720. Coins are only gold."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
@@ -341,7 +326,7 @@ def do_drop(ctx: api.CommandCtx) -> None:
         if not _sneaking(ch):
             handler_game.act("$n drops some gold.", ch, None, None, merc.TO_ROOM)
         else:
-            _imm_in_room("IMM: $n drops some gold.", ch)
+            world.imm_in_room("IMM: $n drops some gold.", ch)
         ch.send("OK.\n")
         return
     if not _is_all_form(arg):
@@ -705,6 +690,7 @@ def _intercepted(ch: Living, victim: Living, item: Items) -> bool:
 @api.command("steal", pos=merc.POS_STANDING, override=True)
 def do_steal(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 4229-4430."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.get_skill("steal") == 0 or ch.level < state.skill_level(ch, "steal"):
@@ -753,7 +739,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
             "Keep your hands out of there, %s!" % name,
         )[game_utils.number_range(0, 3)]
         if state_checks.IS_AWAKE(victim):
-            _myell(victim, buf)
+            extra.myell(victim, buf)
         if not ch.is_npc():
             if victim.is_npc() and state_checks.IS_AWAKE(victim):
                 fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)

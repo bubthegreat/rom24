@@ -152,7 +152,7 @@ def test_pandemonium(players, said, no_save, monkeypatch):
     victim = players("Cbvictim")
     friend = member(players, "Cboutlaw", "outlaw")
     there = room_where(lambda room: room.vnum == 3001)
-    monkeypatch.setattr(api.pack_module("kbk/lib/progs_helpers.py"), "random_room", lambda vch: there)
+    monkeypatch.setattr(api.pack_module("kbk/lib/sys_world.py"), "random_room", lambda vch: there)
     cast_on("pandemonium", ch)
     out = said(victim)
     assert "Pandemonium has been perpetrated.\n" in out and "The world spins around ou" in out

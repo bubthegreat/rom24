@@ -157,11 +157,6 @@ def bounty_credit(ch: Living, credit: int) -> None:
                 ch.send("The bounty guildmaster teaches you %s.\n" % skill.name)
 
 
-def urange(low: int, value: int, high: int) -> int:
-    """KBK merc.h URANGE."""
-    return low if value < low else high if value > high else value
-
-
 def pay_bounty(ch: Living, victim: Living) -> None:
     """KBK bounty.c pay_bounty 264-303: a hunter of the bounty cabal who kills
     one with a bounty on his life claims it. ``ch`` is the killer."""
@@ -174,7 +169,7 @@ def pay_bounty(ch: Living, victim: Living) -> None:
     bounty = cast("int", theirs.bounty)
     ch.send("You claim the bounty on %s's life, receiving %d gold!\n" % (victim.name, bounty))
     ch.gold += bounty
-    credit = urange(3, bounty // 5000, 10)
+    credit = state.urange(3, bounty // 5000, 10)
     if cabals.number(cabals.of(victim)) > 0:
         credit = int(credit * 1.6)
     if theirs.induct or theirs.empire > cabals.EMPIRE_SLEADER:
@@ -182,7 +177,7 @@ def pay_bounty(ch: Living, victim: Living) -> None:
     if bounty > 9999:
         ch.send("Wow, what a kill you bagged!\n")
         credit = min(credit, 25)
-    credit = urange(3, credit, 30)
+    credit = state.urange(3, credit, 30)
     news = "%s collects the %d gold bounty on %s." % (ch.name, bounty, victim.name)
     handler_game.wiznet(news, None, None, WIZ_CABAL, 0, 0)
     bounty_cb("%s has collected the %d gold bounty on the life of %s." % (ch.name, bounty, state.original_name(victim)))
@@ -190,9 +185,9 @@ def pay_bounty(ch: Living, victim: Living) -> None:
     bounty_log(news)
     theirs.bounty = 0
     if cabals.of(victim) == "bounty" and theirs.bounty_credits:
-        lost = urange(2, credit, 5)
+        lost = state.urange(2, credit, 5)
         victim.send("The guild takes %i of your credits to pay %s.\n" % (lost, ch.name))
-        theirs.bounty_credits -= urange(0, lost, 5)
+        theirs.bounty_credits -= state.urange(0, lost, 5)
     forget(state.original_name(victim))
 
 

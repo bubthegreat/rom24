@@ -103,7 +103,7 @@ def spell_hire_mercenary(ctx: api.SpellCtx) -> None:
     if merc_vnum != MOB_VNUM_SHAMAN_MERCENARY:
         hired.leader = ch.instance_id
     hired.affected_by |= AffectFlag.CHARM
-    api.pack_module("kbk/lib/specials_helpers.py").do(hired, "gtell", "Reporting for duty.")
+    state.do(hired, "gtell", "Reporting for duty.")
     ch.affect_add(
         handler.init_affect(
             ctx.sn, level, 50, aftype=state.AFT_POWER, msg="unable to hire another mercenary"

@@ -26,7 +26,6 @@ from rom24 import (
     game_utils,
     handler_game,
     instance,
-    interp,
     merc,
     object_creator,
     settings,
@@ -79,13 +78,6 @@ def _state() -> types.ModuleType:
 
 def _wiz() -> types.ModuleType:
     return api.pack_module("kbk/lib/wiz_helpers.py")
-
-
-def _run(ch: Living, name: str, argument: str) -> None:
-    """KBK do_<name>(ch, argument): the game's command of that name."""
-    found = interp.cmd_table.get(name)
-    if found is not None:
-        found.do_fun(ch, argument)
 
 
 def _areas() -> list[Area]:
@@ -312,6 +304,7 @@ def do_vmstat(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_vmstat 6522-6550: a mob of that vnum is made here,
     shown by ``mstat <its name>`` (the first of that name in the world, as
     in KBK), and taken away."""
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     if not arg or not game_utils.is_number(arg):
@@ -324,7 +317,7 @@ def do_vmstat(ctx: api.CommandCtx) -> None:
         return
     victim = object_creator.create_mobile(template)
     cast("Room", ch.in_room).put(victim)  # Room: an immortal stands somewhere
-    _run(ch, "mstat", victim.name)
+    progs.command(ch, "mstat", victim.name)
     victim.extract(True)
 
 
@@ -333,6 +326,7 @@ def do_vostat(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_vostat 6552-6606: an object of that vnum (or the
     first by vnum whose names hold the whole argument) is made here, shown
     by ``ostat <its names>``, and taken away."""
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
     ch = ctx.ch
     argument = ctx.arg
     arg1 = ctx.word()
@@ -357,7 +351,7 @@ def do_vostat(ctx: api.CommandCtx) -> None:
         return
     obj = object_creator.create_item(template, 0)
     cast("Room", ch.in_room).put(obj)  # Room: an immortal stands somewhere
-    _run(ch, "ostat", obj.name)
+    progs.command(ch, "ostat", obj.name)
     obj.extract()
 
 

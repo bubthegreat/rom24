@@ -56,7 +56,7 @@ def invoke_prog_tattoo_detlef(ctx: Ctx) -> None:
         ("plague", "$n's sores vanish."),
         ("windwall", "$n's is no longer blinded by dust and dirt."),
     ):
-        if _kbk().check_dispel(ch.level + 3, ch, sn):
+        if handler.check_dispel(ch.level + 3, ch, sn):
             act(text, ch, None, None, merc.TO_ROOM)
     ch.send("Your pulse races fiercely as you burn with raging fury!\n")
     act("$n gets a furious look in $s eyes as $e burns with raging fury!", ch, None, None, merc.TO_ROOM)

@@ -724,9 +724,9 @@ def test_mana_shield(players, said):
 
 def test_doublecast_casts_twice(players, monkeypatch, said):
     ch = players("Smdouble", guild="channeler")
-    helpers = registry.module_of("kbk/lib/specials_helpers.py")
+    state = registry.module_of("kbk/lib/state.py")
     calls = []
-    monkeypatch.setattr(helpers, "do", lambda who, command, argument="": calls.append((command, argument)))
+    monkeypatch.setattr(state, "do", lambda who, command, argument="": calls.append((command, argument)))
     handler_magic.target_name = "'magic missile' bob armor self"
     cast_on("doublecast", ch, None, kind=merc.TARGET_NONE)
     assert calls == [("cast", "'magic missile' bob"), ("cast", "'armor' self")]

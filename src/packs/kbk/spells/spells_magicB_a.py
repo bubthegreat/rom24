@@ -65,7 +65,7 @@ def _dice_f(level: int, factor: float, size: int) -> int:
 def spell_fire_and_ice(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_fire_and_ice 9565-9621: a blast of frost or fire,
     then one of the other."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, sn, level, victim = ctx.ch, ctx.sn, ctx.level, _victim(ctx)
     if "fire breath" not in const.skill_table or "frost breath" not in const.skill_table:
@@ -75,8 +75,8 @@ def spell_fire_and_ice(ctx: api.SpellCtx) -> None:
         sn_type, d_type = "frost breath", merc.DAM_COLD
     else:
         sn_type, d_type = "fire breath", merc.DAM_FIRE
-    if helpers.check_spellcraft(ch, sn):
-        dam = helpers.spellcraft_dam(level * 3, 4)
+    if magic.check_spellcraft(ch, sn):
+        dam = magic.spellcraft_dam(level * 3, 4)
     else:
         dam = _dice_f(level, 1.75, 4)
     handler_game.act("$n unleashes a blast of fire and ice!", ch, None, None, merc.TO_ROOM)
@@ -84,8 +84,8 @@ def spell_fire_and_ice(ctx: api.SpellCtx) -> None:
     if not ch.is_npc():
         dam //= 2
     kbk_fight.damage(ch, victim, dam, sn_type, d_type, True)
-    if helpers.check_spellcraft(ch, sn):
-        dam = helpers.spellcraft_dam(level * 3, 4)
+    if magic.check_spellcraft(ch, sn):
+        dam = magic.spellcraft_dam(level * 3, 4)
     else:
         dam = _dice_f(level, 1.75, 4)
     if d_type == merc.DAM_COLD:
@@ -364,7 +364,7 @@ def spell_regeneration(ctx: api.SpellCtx) -> None:
 def spell_restoration(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_restoration 9466-9524: it ends forget, wither,
     prevent healing and atrophy, and may dispel undead drain and rot."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
     success = False
     for sn, told, seen in (
@@ -381,11 +381,11 @@ def spell_restoration(ctx: api.SpellCtx) -> None:
         handler_game.act("$n's body stops wasting away.", victim, None, None, merc.TO_ROOM)
         victim.send("Your body stops wasting away.\n")
         victim.affect_strip("atrophy")
-    if victim.is_affected("undead drain") and helpers.check_dispel(level + 15, victim, "undead drain"):
+    if victim.is_affected("undead drain") and handler.check_dispel(level + 15, victim, "undead drain"):
         handler_game.act("$n looks much better.", victim, None, None, merc.TO_ROOM)
         victim.affect_strip("undead drain")
         success = True
-    if victim.is_affected("rot") and helpers.check_dispel(level, victim, "rot"):
+    if victim.is_affected("rot") and handler.check_dispel(level, victim, "rot"):
         handler_game.act("$n stops decomposing.", victim, None, None, merc.TO_ROOM)
         victim.affect_strip("rot")
         success = True
@@ -476,9 +476,7 @@ def spell_safety(ctx: api.SpellCtx) -> None:
     (the second pass does not look at it), and the group's mobs go too."""
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    town = cast("int", state.char(ch).hometown)
-    recall = api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL[town] if 0 <= town < len(api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL) else 0
-    destination = ctx.room_at(recall) or ctx.room_at(api.pack_module("kbk/lib/spells_magicB_helpers.py").ROOM_VNUM_TEMPLE)
+    destination = cast("Room | None", state.recall_room(ch) or state.room(merc.ROOM_VNUM_TEMPLE))
     room = _room(ch)
     present = [instance.characters[number] for number in room.people]
     cabal = api.pack_module("kbk/lib/cabals_helpers.py").of(room)

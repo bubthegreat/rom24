@@ -30,19 +30,6 @@ def _beats(name: str) -> int:
     return const.skill_table[name].beats
 
 
-def _strangers(ch: Living, victim: Living) -> bool:
-    """KBK's test before a victim yells: two players, one of them not yet
-    fighting."""
-    return ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None)
-
-
-def _room_affected(room: Room | None, name: str) -> bool:
-    """KBK IS_ROOM_AFFECTED(room, AFF_ROOM_WALL_THORNS) (merc.h 1226, 3292)."""
-    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
-    bits = {"wall of thorns": raffects.AFF_ROOM_WALL_THORNS}
-    return bool(raffects.room_affected(room, bits[name]))
-
-
 def check_cutoff(ch: Living, victim: Living) -> bool:
     """KBK extra.c check_cutoff 3899-3942: ``victim``'s long weapon cuts off
     ``ch``'s flight. (KBK's WAIT_STATE after its return never runs.)"""
@@ -140,6 +127,7 @@ def do_bash(ctx: api.CommandCtx) -> None:
     when smaller, haste on the victim takes 40, drained levels count, a
     player yells for help, a victim waits 2 rounds (not dazed), and a
     failure may give the victim a cheap shot."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     fight_k = api.pack_module("kbk/lib/fight.py")
@@ -205,8 +193,8 @@ def do_bash(ctx: api.CommandCtx) -> None:
     if helpers.off(victim, OffFlag.FAST) or victim.is_affected(AffectFlag.HASTE):
         chance -= 40
     chance += helpers.drain(ch) + ch.level - victim.level - helpers.drain(victim)
-    if _strangers(ch, victim):
-        helpers.myell(victim, "Help! %s is bashing me!" % state_checks.PERS(ch, victim))
+    if helpers.strangers(ch, victim):
+        extra.myell(victim, "Help! %s is bashing me!" % state_checks.PERS(ch, victim))
     if victim.is_pc and chance < state.skill(victim, "dodge"):
         chance -= 3 * (state.skill(victim, "dodge") - chance)
 
@@ -247,6 +235,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     on the victim takes 30, drained levels count, it strikes true (DAM_
     TRUESTRIKE), a player yells, and the blindness is a malady of no hours
     (it ends at the next tick)."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word()
@@ -312,8 +301,8 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() < chance:
         handler_game.act("$n is blinded by the dirt in $s eyes!", victim, None, None, merc.TO_ROOM)
         handler_game.act("$n kicks dirt in your eyes!", ch, None, victim, merc.TO_VICT)
-        if _strangers(ch, victim):
-            helpers.myell(victim, "Help! Someone just kicked dirt in my eyes!")
+        if helpers.strangers(ch, victim):
+            extra.myell(victim, "Help! Someone just kicked dirt in my eyes!")
         fight_k.damage(ch, victim, game_utils.number_range(2, 5), "dirt kicking", fight_k.DAM_TRUESTRIKE, True)
         victim.send("You can't see a thing!\n")
         state.improve(ch, "dirt kicking", True, 2)
@@ -325,12 +314,12 @@ def do_dirt(ctx: api.CommandCtx) -> None:
             )
         )
     else:
-        if _strangers(ch, victim):
+        if helpers.strangers(ch, victim):
             if game_utils.number_range(0, 1) == 0:
                 text = "Help! %s just tried to kick dirt in my eyes!" % state_checks.PERS(ch, victim)
             else:
                 text = "Die, %s you dirty fool!" % state_checks.PERS(ch, victim)
-            helpers.myell(victim, text)
+            extra.myell(victim, text)
         fight_k.damage(ch, victim, 0, "dirt kicking", merc.DAM_NONE, True)
         state.improve(ch, "dirt kicking", False, 2)
         state.wait_state(ch, _beats("dirt kicking"))
@@ -346,6 +335,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
     breaks the tripper's leg, haste on the victim takes 40, drained levels
     count, a player yells, the victim waits 2 rounds, and a downstrike and a
     cheap shot may follow."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word()
@@ -410,8 +400,8 @@ def do_trip(ctx: api.CommandCtx) -> None:
         handler_game.act("You trip $N and $N goes down!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n trips $N, sending $M to the ground.", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "trip", True, 1)
-        if _strangers(ch, victim):
-            helpers.myell(victim, "Help! %s just tripped me!" % state_checks.PERS(ch, victim))
+        if helpers.strangers(ch, victim):
+            extra.myell(victim, "Help! %s just tripped me!" % state_checks.PERS(ch, victim))
         state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
         state.wait_state(ch, _beats("trip"))
         victim.position = merc.POS_RESTING
@@ -419,8 +409,8 @@ def do_trip(ctx: api.CommandCtx) -> None:
         helpers.check_downstrike(ch, victim)
         helpers.check_cheap_shot(ch, victim)
     else:
-        if _strangers(ch, victim):
-            helpers.myell(victim, "Help! %s just tried to trip me!" % state_checks.PERS(ch, victim))
+        if helpers.strangers(ch, victim):
+            extra.myell(victim, "Help! %s just tried to trip me!" % state_checks.PERS(ch, victim))
         fight_k.damage(ch, victim, 0, "trip", merc.DAM_BASH, True)
         state.wait_state(ch, game_utils.c_div(_beats("trip") * 2, 3))
         state.improve(ch, "trip", False, 1)
@@ -471,10 +461,10 @@ def do_murder(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_murder 5694-5779: a charmed one or a pet does not
     murder (a centurion does), a set polearm may halt the charge, and the
     victim yells one of KBK's cries."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     arg = ctx.word()
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     if not arg:
         ch.send("Murder whom?\n")
         return
@@ -509,7 +499,7 @@ def do_murder(ctx: api.CommandCtx) -> None:
             5: "How dare you attack me %s!",
             6: "Help!  %s is hurting me!",
         }.get(game_utils.number_range(1, 6), "Help!  I am being attacked by %s!") % seen
-    helpers.myell(victim, text)
+    extra.myell(victim, text)
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
 
 
@@ -605,12 +595,12 @@ def do_backstab(ctx: api.CommandCtx) -> None:
 
 
 def _backstab_yell(ch: Living, victim: Living) -> None:
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     seen = state_checks.PERS(ch, victim)
     if game_utils.number_range(0, 1) == 0:
-        helpers.myell(victim, "Die, %s you backstabbing fool!" % seen)
+        extra.myell(victim, "Die, %s you backstabbing fool!" % seen)
     else:
-        helpers.myell(victim, "Help! I'm being backstabbed by %s!" % seen)
+        extra.myell(victim, "Help! I'm being backstabbed by %s!" % seen)
 
 
 # --- rescue, kick, disarm -------------------------------------------------------------------
@@ -753,7 +743,7 @@ def do_disarm(ctx: api.CommandCtx) -> None:
         handler_game.act("$n tries to disarm $N, but their hands stick to their weapon.", ch, None, victim, merc.TO_NOTVICT)
         return
     held = victim.get_eq("main_hand")
-    if victim.is_affected("unholy affinity") and held is not None and helpers.affected_obj(held, "unholy bless"):
+    if victim.is_affected("unholy affinity") and held is not None and handler.is_affected_obj(held, "unholy bless"):
         handler_game.act("$N tries to disarm you, but you refuse to let go!", victim, None, ch, merc.TO_CHAR)
         handler_game.act("You try to disarm $n, but he won't let go of $s weapon!", victim, None, ch, merc.TO_VICT)
         handler_game.act("$N tries to disarm $n, but $n holds onto $s weapon!", victim, None, ch, merc.TO_NOTVICT)
@@ -829,6 +819,7 @@ def do_flee(ctx: api.CommandCtx) -> None:
     cuts off the way, a parting blow, a way of one's choosing (with the
     escape skill), a closed door is no bar to one who passes doors, and no
     experience is lost."""
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -838,7 +829,7 @@ def do_flee(ctx: api.CommandCtx) -> None:
             ch.position = merc.POS_STANDING
         ch.send("You aren't fighting anyone.\n")
         return
-    if _room_affected(ch.in_room, "wall of thorns") and api.pack_module(
+    if raffects.room_affected(ch.in_room, raffects.AFF_ROOM_WALL_THORNS) and api.pack_module(
         "kbk/commands/cmds_world_move1.py"
     ).check_wall_thorns(ch):
         return

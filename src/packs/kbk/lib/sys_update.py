@@ -92,11 +92,6 @@ def gone(ch: Living) -> bool:
     return ch.instance_id not in instance.characters or ch.in_room is None
 
 
-def urange(low: int, value: int, high: int) -> int:
-    """C's URANGE."""
-    return low if value < low else high if value > high else value
-
-
 def _furniture(ch: Living) -> bool:
     on = instance.items.get(ch.on) if ch.on else None
     return on is not None and on.item_type == merc.ITEM_FURNITURE
@@ -292,11 +287,6 @@ def update_race_aff(ch: Living) -> None:
         ch.affected_by |= _state().flag(api.AffectFlag, "waterbreathing")
 
 
-def _msg_off(name: str) -> str:
-    spell = const.skill_table.get(name)
-    return spell.msg_off if spell is not None else ""
-
-
 def healing_sleep_wakeup(ch: Living) -> None:
     """KBK update.c healing_sleep_wakeup 2252-2358: one who wakes from a
     healing sleep is rid of its maladies and whole. KBK sends each
@@ -306,14 +296,14 @@ def healing_sleep_wakeup(ch: Living) -> None:
         return
     for name in HEALING_SLEEP_CURES:
         if ch.is_affected(name):
-            ch.send(_msg_off(name))
+            ch.send(_state().msg_off(name))
             ch.affect_strip(name)
     if ch.is_affected("hellfire"):
-        ch.send(_msg_off("hellfire"))
+        ch.send(_state().msg_off("hellfire"))
     ch.affect_strip("hellfire")
     for name in ("confuse", "crossslice"):
         if ch.is_affected(name):
-            ch.send(_msg_off(name))
+            ch.send(_state().msg_off(name))
             ch.affect_strip(name)
     ch.hit, ch.mana, ch.move = ch.max_hit, ch.max_mana, ch.max_move
     ch.position = merc.POS_STANDING
@@ -571,10 +561,10 @@ def tick_harms(ch: Living) -> str:
         _bloodthirst_ends(ch)
     rot = state_checks.affect_find(ch.affected, "rot")
     if rot is not None:
-        if not handler_magic.saves_spell(urange(52, rot.level + 2, 56), ch, merc.DAM_DISEASE):
+        if not handler_magic.saves_spell(state.urange(52, rot.level + 2, 56), ch, merc.DAM_DISEASE):
             rot.modifier -= 1
             ch.mod_stat[merc.STAT_CON] -= 1
-        dam = urange(1, -rot.modifier * 10, 110)
+        dam = state.urange(1, -rot.modifier * 10, 110)
         _hurt(ch, rot, dam, "rot", merc.DAM_DISEASE, "decomposition", plural, mine)
         if gone(ch):
             return "next"
@@ -730,7 +720,7 @@ def _affects_pass(ch: Living) -> None:
             and ch.in_room is master.in_room
         ):
             name = ch.short_descr if ch.is_npc() else ch.name
-            api.pack_module("kbk/lib/skills_fight_helpers.py").myell(master, "Help! I'm being attacked by %s!" % name)
+            api.pack_module("kbk/lib/extra_helpers.py").myell(master, "Help! I'm being attacked by %s!" % name)
             fight.multi_hit(ch, master, merc.TYPE_UNDEFINED)
 
 
@@ -1199,7 +1189,7 @@ def aggr_update() -> None:
     """KBK update.c aggr_update 1758-1903: stock's, and before it, one in a
     bloodthirst, or one whom Baal's darkshout holds, murders those near it.
     An aggressive mob's charge may be stopped (check_chargeset)."""
-    chargeset = api.pack_module("kbk/lib/extra_helpers.py").check_chargeset
+    chargeset = api.pack_module("kbk/lib/skills_fight_helpers.py").check_chargeset
     for wch in reversed(list(instance.characters.values())):
         with boundary.guard("kbk aggr_update", entity=wch, trips=False):
             _aggression(wch, chargeset)
@@ -1294,7 +1284,7 @@ def track_update() -> None:
     The stalker goes to its prey's area by half a chance."""
     specials = api.pack_module("kbk/lib/specials_helpers.py")
     progs = api.pack_module("kbk/lib/progs_helpers.py")
-    yell = api.pack_module("kbk/lib/skills_fight_helpers.py").myell
+    yell = api.pack_module("kbk/lib/extra_helpers.py").myell
     for tch in reversed(list(instance.characters.values())):
         with boundary.guard("kbk track_update", entity=tch, trips=False):
             _tracks(tch, specials, progs, yell)

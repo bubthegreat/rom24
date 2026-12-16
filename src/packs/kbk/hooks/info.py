@@ -61,7 +61,8 @@ def do_score(ctx: api.CommandCtx) -> None:
     ethos = "Lawful" if held.ethos >= 350 else "Chaotic" if held.ethos <= -350 else "Neutral"
     sex = {merc.SEX_MALE: "male", merc.SEX_FEMALE: "female"}.get(ch.sex, "sexless")
     guild = ch.guild.name if ch.guild else ""
-    town = state.HOMETOWNS[held.hometown] if 0 <= held.hometown < len(state.HOMETOWNS) else ""
+    towns = api.pack_module("kbk/lib/creation_helpers.py").HOMETOWNS
+    town = towns[held.hometown].name if 0 <= held.hometown < len(towns) else ""
     send("Level    : %-13d Sex      : %-13s Race     : %-13s\n" % (ch.level, sex, ch.race.name))
     send("Ethos    : %-13s Align    : %-13s Class    : %-13s\n" % (ethos, align, guild))
     send("Practices: %-13d Trains   : %-13d Hometown : %s\n" % (ch.practice, ch.train, town))

@@ -533,7 +533,7 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2989-3220. KBK differs from stock: an unholy blessed weapon
     cannot be enchanted, it fails as KBK's enchant armor does, and an
     exceptional enchant adds no glow."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type != merc.ITEM_WEAPON:
@@ -542,7 +542,7 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
     if obj.equipped_to is not None:
         ch.send("The item must be carried to be enchanted.\n")
         return
-    if magic.is_affected_obj(obj, "unholy bless"):
+    if handler.is_affected_obj(obj, "unholy bless"):
         ch.send("The unholy aura surrounding that prevents you.\n")
         return
     hit_found = dam_found = False

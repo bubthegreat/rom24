@@ -60,12 +60,6 @@ def _wiz() -> types.ModuleType:
     return api.pack_module("kbk/lib/wiz_helpers.py")
 
 
-def _starts(word: str, text: str) -> bool:
-    """KBK ``!str_prefix(word, text)``: ``word`` starts ``text``, case aside.
-    An empty word starts every text."""
-    return text.lower().startswith(word.lower())
-
-
 # --- leader, leaderpeek ---------------------------------------------------------------------
 
 
@@ -366,6 +360,7 @@ def do_clearreply(ctx: api.CommandCtx) -> None:
 @api.command("empower", pos=merc.POS_DEAD, level=merc.L5, log=merc.LOG_ALWAYS)
 def do_empower(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 7177-7243: set or take away a player's PLR_EMPOWERED."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch = ctx.ch
     arg, arg2 = ctx.word(), ctx.word()
     if not arg or not arg2:
@@ -376,7 +371,7 @@ def do_empower(ctx: api.CommandCtx) -> None:
         ch.send("They aren't here.\n")
         return
     empowered = _state().flag(PlrFlag, "empowered")
-    if _starts(arg2, "no"):
+    if extra.prefix(arg2, "no"):
         if not victim.act & empowered:
             ch.send("They are not empowered in the first place.\n")
             return
@@ -385,7 +380,7 @@ def do_empower(ctx: api.CommandCtx) -> None:
         ch.send("OK.\n")
         handler_game.wiznet("$N revokes %s's empowerment." % victim.name, ch, None, WizFlag.PENALTIES, 0, 0)
         _wiz().add_history(None, victim, "AUTO: Unempowered by %s.\n" % ch.name)
-    elif _starts(arg2, "yes"):
+    elif extra.prefix(arg2, "yes"):
         if victim.act & empowered:
             ch.send("They are already empowered.\n")
             return
@@ -487,6 +482,7 @@ def _worn(victim: Living, slot: str) -> Items | None:
 def do_smite(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 263-439: an immortal's wrath takes a share of one's
     life, mana and moves, may knock one down and blow away a thing worn."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch = ctx.ch
     arg1, arg2, arg3, arg4, arg5, arg6 = (ctx.word() for _ in range(6))
     if ch.is_npc():
@@ -531,7 +527,7 @@ def do_smite(ctx: api.CommandCtx) -> None:
     if hp_percent > 75 and victim.hit > victim.max_hit // 4:
         victim.send("That really did HURT!\n")
     for word, slot in EQ_WORDS:
-        if _starts(word, arg6):
+        if extra.prefix(word, arg6):
             item = _worn(victim, slot)
             if item is not None:
                 handler_game.act("$n's %s is blown away!" % item.short_descr, victim, None, None, merc.TO_ROOM)
@@ -540,7 +536,7 @@ def do_smite(ctx: api.CommandCtx) -> None:
                 cast("Room", victim.in_room).put(item)
             break
     for pos, word in enumerate(POS_WORDS):
-        if _starts(word, arg5):
+        if extra.prefix(word, arg5):
             victim.position = pos
             if victim.position == merc.POS_FIGHTING:
                 victim.position = merc.POS_STANDING

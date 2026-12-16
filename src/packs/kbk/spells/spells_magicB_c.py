@@ -57,22 +57,6 @@ def spell_fly(ctx: api.SpellCtx) -> None:
     handler_game.act("$n's feet rise off the ground.", victim, None, None, merc.TO_ROOM)
 
 
-def _is_same_group(ach: Living | None, bch: Living | None) -> bool:
-    """KBK act_comm.c is_same_group 2448-2469: a mob's leader's leader is the
-    head of its group (stock looks one step up only)."""
-    if ach is None or bch is None:
-        return False
-
-    def head(ch: Living) -> Living:
-        leader = instance.characters.get(ch.leader) if ch.leader is not None else None
-        if leader is None:
-            return ch
-        top = instance.characters.get(leader.leader) if leader.leader is not None else None
-        return top if ch.is_npc() and top is not None else leader
-
-    return head(ach) is head(bch)
-
-
 @api.spell(
     "frenzy",
     skill_level={},
@@ -582,13 +566,13 @@ _MISSILE_DAM = (
 def _bolt(ctx: api.SpellCtx, table: tuple[int, ...], dam_type: int) -> None:
     """KBK's table spells (lightning bolt, magic missile): a draw from the
     level's row, the caster's level more with spellcraft, half on a save."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
     level = max(0, min(ctx.level, len(table) - 1))
     dam = game_utils.number_range(table[level] // 2, table[level] * 2)
-    if helpers.check_spellcraft(ch, ctx.sn):
+    if magic.check_spellcraft(ch, ctx.sn):
         dam += level
     if handler_magic.saves_spell(level, victim, dam_type):
         dam //= 2
@@ -736,7 +720,7 @@ def spell_mass_healing(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     for gch_id in list(cast("Room", ch.in_room).people):  # Room: a caster stands somewhere
         gch = instance.characters[gch_id]
-        if ch.is_npc() == gch.is_npc() and _is_same_group(ch, gch):
+        if ch.is_npc() == gch.is_npc() and ch.is_same_group(gch):
             _heal(ctx.level, ch, gch)
             _refresh(ctx.level, ch, gch)
 
@@ -762,7 +746,7 @@ def spell_mass_invis(ctx: api.SpellCtx) -> None:
     ch, level = ctx.ch, ctx.level
     for gch_id in list(cast("Room", ch.in_room).people):  # Room: a caster stands somewhere
         gch = instance.characters[gch_id]
-        if not _is_same_group(gch, ch) or gch.is_affected(AffectFlag.INVISIBLE):
+        if not gch.is_same_group(ch) or gch.is_affected(AffectFlag.INVISIBLE):
             continue
         if ch.is_affected("faerie fog") or ch.is_affected("faerie fire"):
             gch.send("You can't turn invisible while revealed.\n")

@@ -74,7 +74,7 @@ def _kick_damage(ch: Living, base: int) -> int:
 
 def _look(ch: Living) -> None:
     """KBK do_look(ch, "auto")."""
-    api.pack_module("kbk/lib/fight.py")._do(ch, "look", "auto")
+    api.pack_module("kbk/lib/state.py").do(ch, "look", "auto")
 
 
 # --- crescent kick --------------------------------------------------------------------------
@@ -131,7 +131,7 @@ def do_crescent_kick(ctx: api.CommandCtx) -> None:
                 if victim.is_npc() and victim.wait == 0 and victim.can_see_item(obj):
                     state.wait_state(victim, merc.PULSE_VIOLENCE * 3)
                     handler_item.get_item(victim, obj, None)
-                    fight._do(victim, "wear", obj.name)
+                    state.do(victim, "wear", obj.name)
         state.improve(ch, "crescent kick", True, 1)
         helpers.check_follow_through(ch, victim, dam)
     else:
@@ -252,6 +252,7 @@ def do_tigerclaw(ctx: api.CommandCtx) -> None:
     """KBK assassin.c do_tigerclaw 362-461: a knuckle to the throat, which
     closes it for a few hours (myell and spells check the affect).
     hands_full (act_obj.c 3169) is two hands or more in use."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -298,7 +299,7 @@ def do_tigerclaw(ctx: api.CommandCtx) -> None:
         victim.affect_add(af)
         state.improve(ch, "tigerclaw", True, 1)
     else:
-        helpers.myell(victim, "Help! %s is jabbing at my throat!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s is jabbing at my throat!" % state_checks.PERS(ch, victim))
         fight.damage(ch, victim, 0, "tigerclaw", merc.DAM_BASH, True)
         state.improve(ch, "tigerclaw", False, 1)
     state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
@@ -366,10 +367,10 @@ def _no_vanish_area(ch: Living) -> bool:
     """KBK tracerah.c no_vanish_area 703-738: a mob, a room of an area that
     counts for exploration, or one of the areas named, keeps one from
     vanishing."""
-    magic_b = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     if ch.is_npc():
         return True
-    if magic_b.is_explore(ch.in_room):
+    if state.is_explore(ch.in_room):
         return True
     area = _here(ch).in_area
     return area is not None and area.file_name.lower() in NO_VANISH_AREAS
@@ -675,10 +676,10 @@ def prelag_skills(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
 def do_assassinate(ctx: api.CommandCtx) -> None:
     """KBK assassin.c do_assassinate 941-1116: a kill at a stroke, by a
     small chance; else a wound that bleeds (constitution lost) and a fight."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     if ch.is_npc():
@@ -708,7 +709,7 @@ def do_assassinate(ctx: api.CommandCtx) -> None:
     if state.cabal_outer_guard(victim) or state.cabal_guard(victim):
         chance = 0
     if game_utils.number_percent() > chance:
-        helpers.myell(victim, "Help! %s just tried to assassinate me!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s just tried to assassinate me!" % state_checks.PERS(ch, victim))
         fight.damage(ch, victim, 0, "assassinate", merc.DAM_OTHER, True)
         state.improve(ch, "assassinate", True, 1)
         state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
@@ -773,7 +774,7 @@ def do_assassinate(ctx: api.CommandCtx) -> None:
     fight.damage(ch, victim, dam, "assassinate", merc.DAM_ENERGY, True)
     state.improve(ch, "assassinate", False, 1)
     if not victim.is_npc() and not ch.is_npc() and not state.is_ghost(victim):
-        helpers.myell(victim, "Help! %s just tried to assassinate me!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s just tried to assassinate me!" % state_checks.PERS(ch, victim))
     fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 
 

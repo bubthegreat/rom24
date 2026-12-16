@@ -37,17 +37,13 @@ def _held(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (section
     return cast("Pc", ch).packs["kbk"]
 
 
-def _played(ch: Living) -> int:
-    player = cast("Pc", ch)
-    return player.played + int(merc.current_time - player.logon)
-
-
 @api.hook(api.hooks.age_of)
 def age_of(ch: Living) -> int | None:
+    state = api.pack_module("kbk/lib/state.py")
     if ch.is_npc():
         return None
     per_year, start, _most, _con = LIVES.get(ch.race.name, OTHERS)
-    return int(_played(ch) // 3600 / per_year) + start
+    return int(state.played(ch) // 3600 / per_year) + start
 
 
 def last_year(ch: Living) -> int:
@@ -66,6 +62,7 @@ def logged_in(ch: Pc) -> None:
 
 @api.hook(api.hooks.pulse)
 def years_pass(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
+    state = api.pack_module("kbk/lib/state.py")
     if kind != "tick":
         return
     for ch in list(instance.players.values()):
@@ -75,5 +72,5 @@ def years_pass(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
             continue  # it idles in limbo, where nobody could reach its corpse
         if hooks.age_of(ch) >= last_year(ch):
             ch.send("Your years are over. Your heart slows, and stops.\n")
-            _held(ch).die_for_good("OLD-AGE", _played(ch))
+            _held(ch).die_for_good("OLD-AGE", state.played(ch))
             fight.raw_kill(ch)

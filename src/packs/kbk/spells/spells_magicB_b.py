@@ -81,14 +81,14 @@ def spell_iceball(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_iceball 6302-6338. It strikes all in the room but
     one's group and cabal. KBK draws a cry for each victim and never uses it;
     the draw is kept."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
     dam = game_utils.number_range(125, 135)
-    if helpers.check_spellcraft(ch, ctx.sn):
-        dam += helpers.spellcraft_dam(level, 3)
+    if magic.check_spellcraft(ch, ctx.sn):
+        dam += magic.spellcraft_dam(level, 3)
     else:
         dam += game_utils.dice(level, 3)
     handler_game.act("$n conjures an shattering iceball into the room!", ch, None, None, merc.TO_ROOM)
@@ -156,7 +156,7 @@ def spell_familiar(ctx: api.SpellCtx) -> None:
         chance = state.learned(ch, ctx.sn) * 9 // 10
         if game_utils.number_percent() > chance:
             handler_game.act("$n says, 'I do not follow such weak willed mortals!'", familiar, None, None, merc.TO_ROOM)
-            api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(ch, "Help! I'm being attacked by %s!" % familiar.short_descr)
+            api.pack_module("kbk/lib/extra_helpers.py").myell(ch, "Help! I'm being attacked by %s!" % familiar.short_descr)
             kbk_fight.multi_hit(familiar, ch, merc.TYPE_UNDEFINED)
             return
     handler_ch.add_follower(familiar, ch)

@@ -5,8 +5,6 @@ list of them. A supplication is a skill whose ctype is "commune" or "both"
 
 from __future__ import annotations
 
-import functools
-import json
 import logging
 import os
 from typing import TYPE_CHECKING, cast
@@ -22,34 +20,18 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 _PACK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# KBK do_commune and do_supps: intelligence cuts the mana, as numerator and denominator.
-INT_CUT = {25: (43, 50), 24: (22, 25), 23: (45, 50), 22: (23, 25), 21: (47, 50), 20: (24, 25), 19: (49, 50)}
-
-
-@functools.cache
-def _skill_kinds() -> dict[str, str]:
-    """Each KBK skill's ctype: "none", "spell", "commune", "power" or "both"
-    (kbk_skills.json, made by the converter)."""
-    with open(os.path.join(_PACK, "kbk_skills.json"), encoding="utf-8") as fp:
-        rows = cast("dict[str, dict[str, str]]", json.load(fp))  # the converter writes it so
-    return {name: row["ctype"] for name, row in rows.items()}
-
-
-def _int_cut(ch: Living, mana: int) -> int:
-    """KBK commune.c 129-151 and 249-298: the cut of the mana by intelligence."""
-    cut = INT_CUT.get(ch.stat(merc.STAT_INT))
-    return game_utils.c_div(cut[0] * mana, cut[1]) if cut else mana
 
 
 def _mana(ch: Living, sn: skill_type) -> int:
     """KBK commune.c do_commune 241-300: the price by level; under garble
     twice the least; then less by intelligence (not at 2 levels below)."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     level = state.skill_level(ch, sn.name)
     if ch.level + 2 == level:
         return 50
     least = sn.min_mana * 2 if ch.is_affected("garble") else sn.min_mana
-    return _int_cut(ch, max(least, game_utils.c_div(100, 2 + ch.level - level)))
+    return cast("int", magic.int_cut(ch, max(least, game_utils.c_div(100, 2 + ch.level - level))))
 
 
 def _target(ch: Living, sn: skill_type, arg2: str) -> tuple[Living | None, Living | Items | None, int] | None:
@@ -171,6 +153,7 @@ def do_commune(ctx: api.CommandCtx) -> None:
     commune a spell or a power too. A row with no code (KBK's NULL
     spell_fun) is refused: KBK would call through the NULL and crash. Before the mana is taken, the engine's
     refusals ("cast") are asked, as KBK's cast does here."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -197,7 +180,7 @@ def do_commune(ctx: api.CommandCtx) -> None:
     if ch.position < sn.minimum_position:
         ch.send("You can't concentrate enough.\n")
         return
-    if _skill_kinds().get(sn.name) in ("spell", "power") and not ch.is_immortal():
+    if magic.skill_kinds().get(sn.name) in ("spell", "power") and not ch.is_immortal():
         ch.send("You can't commune that.\n")
         return
     if sn.spell_fun is const.SPELL_FUN_NULL:
@@ -230,7 +213,7 @@ def do_commune(ctx: api.CommandCtx) -> None:
                 else:
                     buf = "Help! %s is communing a supplication on me!" % state_checks.PERS(ch, hurt)
                 if hurt is not ch and not ch.is_npc():
-                    magic.myell(hurt, buf)
+                    extra.myell(hurt, buf)
         _seen(ch, sn, victim)
         level = ch.level + game_utils.c_div(state.hitroll(ch), 20)
         cast("SpellFun", sn.spell_fun)(sn.name, level, ch, vo, target)  # SpellFun: neither None nor SPELL_FUN_NULL (above)
@@ -282,6 +265,7 @@ def _level_range(ch: Living, argument: str) -> tuple[int, int] | None:
 def do_supps(ctx: api.CommandCtx) -> None:
     """KBK commune.c do_supps 38-181: a priest's supplications, with their
     mana, of every level (or of the levels asked for)."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc():
@@ -294,7 +278,7 @@ def do_supps(ctx: api.CommandCtx) -> None:
     if found is None:
         return
     min_lev, max_lev = found
-    kinds = _skill_kinds()
+    kinds = magic.skill_kinds()
     lists: dict[int, str] = {}
     columns: dict[int, int] = {}
     for sn, skill in const.skill_table.items():
@@ -310,7 +294,7 @@ def do_supps(ctx: api.CommandCtx) -> None:
         if pc.level < level:
             buf = "%-18s n/a      " % skill.name
         else:
-            mana = _int_cut(ch, max(skill.min_mana, game_utils.c_div(100, 2 + pc.level - level)))
+            mana = magic.int_cut(ch, max(skill.min_mana, game_utils.c_div(100, 2 + pc.level - level)))
             buf = "%-18s  %3d mana  " % (skill.name, mana)
         if level not in lists:
             lists[level], columns[level] = "\nLevel %2d: %s" % (level, buf), 0

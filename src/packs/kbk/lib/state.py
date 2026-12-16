@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import const, flags, instance, merc, nanny
+from rom24 import api, const, flags, game_utils, instance, merc, nanny
 
 if TYPE_CHECKING:
     import enum
@@ -26,8 +26,6 @@ if TYPE_CHECKING:
 
 # KBK merc.h AFT_*: what kind of thing an affect is (affect.aftype).
 AFT_SPELL, AFT_SKILL, AFT_POWER, AFT_MALADY, AFT_COMMUNE, AFT_INVIS = range(6)
-# KBK tables.c hometown_table: a character's hometown is its number here.
-HOMETOWNS = ("", "Midgaard", "New Thalos", "Arkham", "Naiadia", "Asgard")
 # KBK merc.h WEAPON_*: a weapon's value[0] as KBK numbers it (warrior_specs).
 WEAPON_NAMES = ("weapon", "sword", "dagger", "spear", "mace", "axe", "flail", "whip", "polearm", "staff", "hand to hand")
 DED_TWOHAND, DED_SHIELD = 1, 2  # pc_data dedication
@@ -94,8 +92,6 @@ def cloak(ch: Living) -> None:
 def do_cloak(ch: Living, arg: str) -> None:
     """KBK act_move.c do_cloak 3394-3460: uncovers one who is cloaked (with
     no word when ``arg`` is "auto"), else tries to cloak."""
-    from rom24 import game_utils
-
     if ch.is_affected("cloak"):
         ch.affect_strip("cloak")
         ch.name = ch.true_name
@@ -175,6 +171,40 @@ def holder(obj: Items) -> Living | None:
     """KBK obj->carried_by: the one who holds it itself, not in a bag."""
     env = obj.environment
     return cast("Living", env) if env is not None and env.is_living else None
+
+
+def recall_room(ch: Living) -> Room | None:
+    """KBK hometown_table[ch->hometown].recall: where ``ch`` recalls to."""
+    towns = api.pack_module("kbk/lib/creation_helpers.py").HOMETOWNS
+    town = cast("int", char(ch).hometown)
+    return room(towns[town].recall) if 0 <= town < len(towns) else None
+
+
+def guild_room(where: Room) -> bool:
+    """KBK room->guild != 0: a class's guild room. The area converter keeps
+    no room's guild, so a room counts when a class lists it among its
+    guild_rooms (KBK's class_table rooms)."""
+    return any(where.vnum in guild.guild_rooms for guild in const.guild_table.values())
+
+
+def is_explore(where: Room | None) -> bool:
+    """KBK merc.h IS_EXPLORE 3245: the room's area counts for exploration."""
+    area = where.in_area if where is not None else None
+    return bool(area is not None and area.packs["kbk"].explore)
+
+
+def played(ch: Living) -> int:
+    """KBK ch->played + current_time - ch->logon: the seconds a player has
+    played, this session too."""
+    pc = cast("Pc", ch)  # Pc: only a player has played and logon
+    return pc.played + int(merc.current_time - pc.logon)
+
+
+def do(ch: Living, command: str, argument: str = "") -> None:
+    """KBK ``do_<command>(ch, argument)``: the command's function, if the game has it."""
+    run = getattr(ch, "do_" + command, None)
+    if run is not None:
+        run(argument)
 
 
 def wait_state(ch: Living, npulse: int) -> None:
@@ -304,6 +334,22 @@ def count_hands(ch: Living) -> int:
             count += 1
     count += bool(ch.get_eq("held")) + bool(ch.get_eq("off_hand")) + bool(second_weapon(ch))
     return count
+
+
+def percent(now: int, most: int) -> int:
+    """KBK merc.h PERCENT: 0 of nothing."""
+    return 0 if most == 0 else game_utils.c_div(now * 100, most)
+
+
+def urange(low: int, value: int, high: int) -> int:
+    """KBK merc.h URANGE."""
+    return low if value < low else high if value > high else value
+
+
+def msg_off(name: str) -> str:
+    """KBK skill_table[sn].msg_off; "" for a name the game has not."""
+    row = const.skill_table.get(name)
+    return row.msg_off if row is not None else ""
 
 
 def is_good(ch: Living) -> bool:

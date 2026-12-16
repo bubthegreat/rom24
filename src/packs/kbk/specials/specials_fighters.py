@@ -161,7 +161,7 @@ def spec_cire(ch: Npc) -> bool:
 def spec_tara(ch: Npc) -> bool:
     """KBK special.c 5298-5303: now and then a yell, and a flurry."""
     if game_utils.number_percent() == 1:
-        _h().do(ch, "yell", "With the power of Infinity I will destroy you, Obsidian Prince!")
+        _state().do(ch, "yell", "With the power of Infinity I will destroy you, Obsidian Prince!")
     return bool(_h().spec("spec_flurry", ch))
 
 
@@ -185,9 +185,9 @@ def spec_templar(ch: Npc) -> bool:
         return False
     number = game_utils.number_range(0, 8)
     if number == 0:
-        _h().do(ch, "trip")
+        _state().do(ch, "trip")
     elif number == 1:
-        _h().do(ch, "bash")
+        _state().do(ch, "bash")
     return True
 
 
@@ -201,11 +201,11 @@ def spec_omegus(ch: Npc) -> bool:
         return False
     number = game_utils.number_range(0, 4)
     if number == 0:
-        _h().do(ch, "trip")
+        _state().do(ch, "trip")
     elif number == 1:
-        _h().do(ch, "shove", victim.name)
+        _state().do(ch, "shove", victim.name)
     elif number == 2:
-        _h().do(ch, "dirt")
+        _state().do(ch, "dirt")
     elif number == 3:
         _h().spec("spec_flurry", ch)
     else:
@@ -444,7 +444,7 @@ def spec_agamemnon(ch: Npc) -> bool:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     h = _h()
     if game_utils.number_percent() == 1:
-        h.do(ch, "zecho", "You hear a horrible scuttling sound of something crawling.")
+        _state().do(ch, "zecho", "You hear a horrible scuttling sound of something crawling.")
     victim = h.first_attacker(ch)
     if ch.position != merc.POS_FIGHTING or victim is None:
         return False
@@ -478,6 +478,7 @@ def spec_meph(ch: Npc) -> bool:
     """KBK special.c 4453-4511: no shield of fire lasts near it; then fire
     of a spell, or a pillar of flame that burns (incinerate's affect, -5
     strength, 3 hours), after which it does more at this turn."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     h = _h()
     victim = ch.fighting
@@ -510,7 +511,7 @@ def spec_meph(ch: Npc) -> bool:
         return False
     if not h.known(spell):
         return False
-    h.cast_spell(spell, ch.level, ch, victim)
+    magic.cast_spell(spell, ch.level, ch, victim)
     return True
 
 
@@ -597,6 +598,7 @@ def spec_obsidian_prince(ch: Npc) -> bool:
 def spec_golden_knight(ch: Npc) -> bool:
     """KBK special.c 4694-4801: a flurry (then not again while the trophy
     affect lasts), a jab, a doublethrust, or a spell of light."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
@@ -644,7 +646,7 @@ def spec_golden_knight(ch: Npc) -> bool:
     spell = ("crushing hand", "crushing hand", "ray of truth", "wrath")[number]
     if not h.known(spell):
         return False
-    h.cast_spell(spell, ch.level, ch, victim)
+    magic.cast_spell(spell, ch.level, ch, victim)
     return True
 
 
@@ -760,6 +762,7 @@ def spec_marshall(ch: Npc) -> bool:
     """KBK special.c 5656-5700: words of the law, the hand of vengeance on a
     criminal, else a drum. KBK draws until it picks one who fights it, and
     hangs when no one here does; here it does nothing then."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     h = _h()
     if ch.fighting is None:
         return False
@@ -774,11 +777,11 @@ def spec_marshall(ch: Npc) -> bool:
         return True
     if number < 10 and game_utils.number_bits(2) == 0:
         h.say(ch, "%s, you must pay for your crimes!" % _state().original_name(vch))
-        h.do(ch, "wanted", vch.name)
+        _state().do(ch, "wanted", vch.name)
     if vch.act & _state().flag(api.PlrFlag, "criminal"):
         handler_game.act("$n points at $N and says, 'Defend the Protectorate!'", ch, None, vch, merc.TO_NOTVICT)
         handler_game.act("$n points at you and says, 'Defend the Protectorate!", ch, None, vch, merc.TO_VICT)
-        h.cast_spell("hand of vengeance", ch.level, ch, vch)
+        magic.cast_spell("hand of vengeance", ch.level, ch, vch)
         return True
     return bool(h.spec("spec_drum", ch))
 
@@ -792,7 +795,7 @@ def spec_monk(ch: Npc) -> bool:
     action = game_utils.number_range(0, 2)
     if ch.is_affected("palm"):
         action += 1
-    _h().do(ch, ("palm", "throw", "kick", "kick")[action])
+    _state().do(ch, ("palm", "throw", "kick", "kick")[action])
     return True
 
 
@@ -800,18 +803,19 @@ def spec_monk(ch: Npc) -> bool:
 def spec_chimera(ch: Npc) -> bool:
     """KBK special.c 1553-1588: its goat head rams, its dragon head breathes
     fire, or its tail lashes."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     h = _h()
     if ch.fighting is None:
         return False
     action = game_utils.number_range(0, 3)
     vch = h.attacker(ch) or ch.fighting
     if action == 0:
-        h.do(ch, "ram", vch.name)
+        _state().do(ch, "ram", vch.name)
     elif action == 1:
         handler_game.act("$n's dragon head opens it's giant maw.", ch, None, None, merc.TO_ROOM)
-        h.cast_spell("fire breath", ch.level, ch, vch)
+        magic.cast_spell("fire breath", ch.level, ch, vch)
     elif action == 2:
-        h.do(ch, "tail", vch.name)
+        _state().do(ch, "tail", vch.name)
     return True
 
 
@@ -826,26 +830,28 @@ def spec_titan(ch: Npc) -> bool:
     """KBK special.c 3340-3466: out of a fight, now and then words (then not
     again while its trophy affect lasts); in one, a crush, a wind or a bolt
     of acid."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     h = _h()
     if ch.fighting is None:
         if h.last_fought(ch) is not None:
             if game_utils.number_percent() > 5 or ch.is_affected("trophy"):
                 return False
             if game_utils.number_percent() > 50:
-                h.myell(ch, "Come back puny mortals and feed my hungry stomach!")
+                extra.myell(ch, "Come back puny mortals and feed my hungry stomach!")
             else:
-                h.myell(ch, "You fight like mortals and flee like children!")
+                extra.myell(ch, "You fight like mortals and flee like children!")
             _trophy(ch)
             return True
         if game_utils.number_percent() > 5 or ch.is_affected("trophy"):
             return False
         number = game_utils.number_range(0, 5)
         if number in (0, 1):
-            h.do(ch, "yell", "Release me mortals or suffer my wrath!")
+            _state().do(ch, "yell", "Release me mortals or suffer my wrath!")
         elif number == 3:
-            h.do(ch, "yell", "I shall crush you like twigs and feast on your corpses mortal fools!")
+            _state().do(ch, "yell", "I shall crush you like twigs and feast on your corpses mortal fools!")
         else:
-            h.do(ch, "yell", "Ni Sothoth Den Cael Yog Nar Sethan!")
+            _state().do(ch, "yell", "Ni Sothoth Den Cael Yog Nar Sethan!")
         _trophy(ch)
         return True
     victim = h.attacker(ch)
@@ -875,7 +881,7 @@ def spec_titan(ch: Npc) -> bool:
         _state().wait_state(ch, 24)
         _state().wait_state(victim, 12)
         return True
-    h.cast_spell(spell, ch.level, ch, victim)
+    magic.cast_spell(spell, ch.level, ch, victim)
     return True
 
 
@@ -909,6 +915,7 @@ def spec_healer_mercenary(ch: Npc) -> bool:
     blindness, bless or cure critical (KBK's switch falls through), a heal
     only below 60% of the master's life. An immortal master sees the
     spell's name."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     h = _h()
     master = _state().by_id(ch.master)
     if master is None or master.in_room != ch.in_room:
@@ -936,7 +943,7 @@ def spec_healer_mercenary(ch: Npc) -> bool:
         master.send(") ")
     handler_game.act("$n closes $s eyes for a moment and nods at $N.", ch, None, master, merc.TO_NOTVICT)
     handler_game.act("$n closes $s eyes for a moment and nods at you.", ch, None, master, merc.TO_VICT)
-    h.cast_spell(spell, ch.level, ch, master)
+    magic.cast_spell(spell, ch.level, ch, master)
     return True
 
 
@@ -949,6 +956,7 @@ def spec_elemental(ch: Npc) -> bool:
     spell, and waits its beats; it does more at this turn. (KBK tests the
     spell's number against 0 where skill_lookup gives -1; a spell not in the
     table is cast by none here.)"""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     h = _h()
     victim = ch.fighting
     if victim is None or game_utils.number_percent() > 65:
@@ -956,6 +964,6 @@ def spec_elemental(ch: Npc) -> bool:
     spell = ELEMENTALS.get(ch.vnum)
     if spell is None or not h.known(spell):
         return False
-    h.cast_spell(spell, ch.level, ch, victim)
+    magic.cast_spell(spell, ch.level, ch, victim)
     _state().wait_state(ch, const.skill_table[spell].beats)
     return False

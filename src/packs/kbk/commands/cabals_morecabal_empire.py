@@ -46,10 +46,6 @@ def _cabals() -> types.ModuleType:
     return api.pack_module("kbk/lib/cabals_helpers.py")
 
 
-def _helpers() -> types.ModuleType:
-    return api.pack_module("kbk/lib/skills_fight_helpers.py")
-
-
 def empire_of(ch: Living) -> int:
     """KBK ch->pcdata->empire; a mob has none (KBK's C would read no pcdata)."""
     return 0 if ch.is_npc() else cast("int", _state().char(ch).empire)
@@ -264,14 +260,10 @@ def do_nightfist(ctx: api.CommandCtx) -> None:
     state.wait_state(ch, PULSE)
 
 
-def is_centurion(ch: Living) -> bool:
-    """KBK morecabal.c is_centurion 1033-1039."""
-    return bool(ch.is_npc() and _state().mob_vnum(ch) == MOB_VNUM_CENTURION)
-
-
 def room_centurions(ch: Living) -> int:
     """KBK morecabal.c room_centurions 1041-1057."""
-    return sum(1 for gch in _state().people(ch.in_room) if is_centurion(gch))
+    rules = api.pack_module("kbk/lib/sys_fight.py")
+    return sum(1 for gch in _state().people(ch.in_room) if rules.is_centurion(gch))
 
 
 @api.command("pay", pos=merc.POS_FIGHTING)
@@ -357,7 +349,7 @@ def do_centurion_call(ctx: api.CommandCtx) -> None:
     room = cast("Room", ch.in_room)  # Room: one who calls stands somewhere
     here = _cabals().of(room)
     if (
-        api.pack_module("kbk/commands/cmds_world_move2.py").is_in_wilderness(ch)
+        api.pack_module("kbk/lib/sys_world.py").in_wilderness(ch)
         or room.sector_type == merc.SECT_INSIDE
         or room.room_flags & RoomFlag.LAW
         or (here and here != "empire")
@@ -453,6 +445,7 @@ def do_devour(ctx: api.CommandCtx) -> None:
 def do_shove(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_shove 1347-1427: one's foes turn on another,
     shoved in front. The Empire's mob and its centurions shove at 100%."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch = ctx.ch
     state = _state()
     arg = ctx.word()
@@ -485,7 +478,7 @@ def do_shove(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    _helpers().myell(victim, "Help! %s is shoving me into battle!" % state_checks.PERS(ch, victim))
+    extra.myell(victim, "Help! %s is shoving me into battle!" % state_checks.PERS(ch, victim))
     if game_utils.number_percent() > skill:
         ch.send("You failed.\n")
         state.improve(ch, "shove", False, 1)
@@ -507,12 +500,6 @@ def do_shove(ctx: api.CommandCtx) -> None:
     state.wait_state(ch, PULSE)
 
 
-def check_imperial_training(ch: Living) -> int:
-    """KBK morecabal.c check_imperial_training 1429-1444: the focus of the
-    first affect of imperial training (IMPERIAL_NONE without one)."""
-    return next((paf.modifier for paf in ch.affected if paf.type == "imperial training"), IMPERIAL_NONE)
-
-
 SYNTAX = "Syntax: imperial none\n        imperial offense\n        imperial defense\n"
 
 
@@ -521,6 +508,7 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_imperial_training 1446-1543: a focus on offense or
     on defense. What the focus does in a fight is read by fight.c, which
     asks check_imperial_training."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
@@ -534,7 +522,7 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
     argument = ctx.arg
     if not argument:
         ch.send(SYNTAX)
-        focus = check_imperial_training(ch)
+        focus = kbk_fight.imperial_training(ch)
         if focus == IMPERIAL_OFFENSE:
             ch.send("Your training is currently focused on offense.\n")
         elif focus == IMPERIAL_DEFENSE:

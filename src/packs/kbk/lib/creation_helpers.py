@@ -71,16 +71,12 @@ WEAPONS = (
 TEMPLE_NEWBIE = 3058  # KBK merc.h 1775: where a new character starts
 
 
-def prefix(word: str, whole: str) -> bool:
-    """KBK ``!str_prefix(word, whole)``: ``word`` starts ``whole``, case aside."""
-    return whole.lower().startswith(word.lower())
-
-
 def lookup(table: tuple[str, ...], name: str) -> int:
     """KBK race_lookup, class_lookup, hometown_lookup and cabal_lookup: the
     first row whose name the word starts, first letters alike; -1 for none."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     for number, row in enumerate(table):
-        if name[:1].lower() == row[:1].lower() and prefix(name, row):
+        if name[:1].lower() == row[:1].lower() and extra.prefix(name, row):
             return number
     return -1
 
@@ -236,13 +232,6 @@ def update_sitetrack(ch: Living, site: str) -> None:
     else:
         sites = [*sites[1:], site]
     held.sitetrack = " ".join(sites + [""] * (5 - len(sites)))
-
-
-def timestamp() -> str:
-    """KBK act_wiz.c timestamp 8118-8123: strftime's "%l:%M%P" of the
-    game's time, as " 3:05pm"."""
-    now = time.localtime(merc.current_time)
-    return "%2d:%02d%s" % (now.tm_hour % 12 or 12, now.tm_min, "am" if now.tm_hour < 12 else "pm")
 
 
 def multi_char(d: Any) -> str:  # noqa: ANN401 the connection (TelnetClient)

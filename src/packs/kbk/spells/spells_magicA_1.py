@@ -126,7 +126,7 @@ def spell_electric_storm(ctx: api.SpellCtx) -> None:
     if ch.is_affected(sn):
         ch.send("Your unable to call upon the storm again so soon.\n")
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("The storm already obeys your will here.\n")
         return
     if game_utils.number_percent() > state.learned(ch, sn):

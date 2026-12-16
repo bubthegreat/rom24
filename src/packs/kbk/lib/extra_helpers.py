@@ -1,11 +1,12 @@
-"""Small helpers of KBK's C that the port of extra.c needs and that other
-parts may use too. Shared code of the pack (README, "Shared code"): get it
-with ``api.pack_module("kbk/lib/extra_helpers.py")`` inside the function that
-uses it.
+"""KBK's words: the yell that the game makes one give (act_comm.c do_myell),
+garble, and the small text functions of KBK's C (str_prefix, upstring,
+timestamp). Shared code of the pack (README, "Shared code"): get it with
+``api.pack_module("kbk/lib/extra_helpers.py")`` inside the function that uses
+it.
 
-    helpers = api.pack_module("kbk/lib/extra_helpers.py")
-    helpers.myell(victim, "Help! %s is hurting me!" % state_checks.PERS(ch, victim))
-    if not helpers.is_wielded(ch, "axe", helpers.WIELD_ONE): ...
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    extra.myell(victim, "Help! %s is hurting me!" % state_checks.PERS(ch, victim))
+    if extra.prefix(arg, "equipment"): ...
 """
 
 from __future__ import annotations
@@ -13,21 +14,13 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, merc, nanny, state_checks
+from rom24 import api, game_utils, handler_game, merc
 from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
-    import types
 
     from rom24.handler_room import Room
     from rom24.living import Living
-
-WIELD_ONE, WIELD_TWO, WIELD_PRIMARY = 1, 2, 3  # KBK merc.h 1732-1734
-
-
-def _state() -> types.ModuleType:
-    return api.pack_module("kbk/lib/state.py")
-
 
 def prefix(word: str, whole: str) -> bool:
     """KBK ``!str_prefix(word, whole)``: ``word`` starts ``whole``, case
@@ -39,6 +32,11 @@ def timestamp() -> str:
     """KBK act_wiz.c timestamp 8118-8123: strftime "%l:%M%P" of the game's time."""
     moment = time.localtime(merc.current_time)
     return "%2d:%02d%s" % ((moment.tm_hour % 12) or 12, moment.tm_min, "am" if moment.tm_hour < 12 else "pm")
+
+
+def upstring(text: str) -> str:
+    """KBK act_comm.c upstring 845-857: C's UPPER on each letter."""
+    return "".join(letter.upper() if "a" <= letter <= "z" else letter for letter in text)
 
 
 def garble(ch: Living, text: str) -> str:
@@ -77,68 +75,19 @@ def myell(ch: Living, text: str) -> None:
         return
     text = garble(ch, text)
     if ch.is_affected("deafen"):
-        text = text.upper()
+        text = upstring(text)
     handler_game.act("You yell '$t'", ch, text, None, merc.TO_CHAR)
     area = cast("Room", ch.in_room).area  # Room: one who yells stands somewhere
-    for d in merc.descriptor_list:
-        other = cast("Living", d.character)  # Living: a playing descriptor holds its character
+    state = api.pack_module("kbk/lib/state.py")
+    for other in cast("list[Living]", state.playing()):
         if (
-            d.is_connected(nanny.con_playing)
-            and other is not ch
+            other is not ch
             and other.in_room is not None
             and other.in_room.area == area
             and not other.comm & CommFlag.QUIET
         ):
-            if _state().char(other).cabal != "enforcer":
+            if state.char(other).cabal != "enforcer":
                 text = garble(ch, text)
                 handler_game.act("$n yells '$t'", ch, text, other, merc.TO_VICT)
             else:
                 handler_game.act("$n yells in panic '$t'", ch, text, other, merc.TO_VICT)
-
-
-def is_wielded(ch: Living, kind: str, how: int) -> bool:
-    """KBK morefight.c is_wielded 38-99: whether ``ch`` wields a weapon of
-    ``kind`` ("axe", "dagger", "hand to hand"): WIELD_ONE in either hand,
-    WIELD_PRIMARY in the main hand. WIELD_TWO is meant as both hands, but
-    KBK's code asks only the second hand. A mob wields anything."""
-    if ch.is_npc():
-        return True
-    wield = ch.get_eq("main_hand")
-    second = _state().second_weapon(ch)
-    if wield is None:
-        return kind == "hand to hand" and second is None
-    if wield.value[0] == kind:
-        if how in (WIELD_ONE, WIELD_PRIMARY):
-            return True
-    elif how == WIELD_PRIMARY:
-        return False
-    # KBK 83-98: a second weapon of the kind is enough, for WIELD_TWO too,
-    # whatever the main hand holds: KBK's own rule.
-    return bool(second is not None and second.value[0] == kind)
-
-
-def check_chargeset(ch: Living, victim: Living) -> bool:
-    """KBK extra.c check_chargeset 3628-3667: ``victim``, standing awake out
-    of a fight with a polearm, may stop ``ch``'s charge on its tip (a blow of
-    350%). KBK reads the skill's level of ``ch``'s class, not ``victim``'s."""
-    state = _state()
-    chance = state.skill(victim, "charge set")
-    if chance == 0 or victim.level < state.skill_level(ch, "charge set"):
-        return False
-    weapon = victim.get_eq("main_hand")
-    if weapon is None or weapon.value[0] != "polearm":
-        return False
-    if not victim.can_see(ch):
-        chance -= 30
-    if victim.position != merc.POS_FIGHTING and state_checks.IS_AWAKE(victim):
-        if game_utils.number_percent() < chance:
-            handler_game.act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_VICT)
-            handler_game.act("Your attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_CHAR)
-            handler_game.act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_NOTVICT)
-            state.improve(victim, "charge set", True, 1)
-            fight = api.pack_module("kbk/lib/fight.py")
-            fight.one_hit_new(victim, ch, "charge set", fight.HIT_NOSPECIALS, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, 350, None)
-            return True
-        handler_game.act("Your $p fails to stop $n.", ch, weapon, victim, merc.TO_VICT)
-        state.improve(victim, "charge set", False, 2)
-    return False

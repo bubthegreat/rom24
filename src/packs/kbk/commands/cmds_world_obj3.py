@@ -42,13 +42,6 @@ def _after_three_words(text: str) -> str:
     return text
 
 
-def _myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
-    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
-    one port of it)."""
-    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, argument)
-
-
 def _hands_over(ch: Living, victim: Living, obj: Items) -> None:
     """The end of request and demand: KBK act_obj.c 3165-3174, 3584-3593."""
     if obj.equipped_to:
@@ -169,7 +162,8 @@ def do_request(ctx: api.CommandCtx) -> None:
 
 
 def _attacked(ch: Living, victim: Living) -> None:
-    _myell(ch, "Help! I'm being attacked by %s!" % victim.short_descr)
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    extra.myell(ch, "Help! I'm being attacked by %s!" % victim.short_descr)
     fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 
 

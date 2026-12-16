@@ -62,12 +62,12 @@ def _same_cabal(ch: Living, other: Living) -> bool:
 def _bolt(ctx: api.SpellCtx, dam_type: int) -> None:
     """KBK magic.c spell_mental_knife 9943-9958 and spell_light_of_heaven
     10444-10459: the same blow, of the mind or of heaven."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
     dam = ch.level * 4 + game_utils.number_percent() + 75
-    if helpers.check_spellcraft(ch, ctx.sn):
+    if magic.check_spellcraft(ch, ctx.sn):
         dam += ch.level
     if handler_magic.saves_spell(ctx.level, victim, dam_type):
         dam = int(dam / 1.25)
@@ -259,7 +259,7 @@ def spell_eyes_of_intrigue(ctx: api.SpellCtx) -> None:
     if victim is None:
         ch.send("Your spy network reveals no such player.\n")
         return
-    if (victim.level > ch.level + 7 and handler_magic.saves_spell(level, victim, merc.DAM_NONE)) or api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(victim.in_room):
+    if (victim.level > ch.level + 7 and handler_magic.saves_spell(level, victim, merc.DAM_NONE)) or state.is_explore(victim.in_room):
         ch.send("Your spy network cannot find that player.\n")
         state.wait_state(ch, merc.PULSE_VIOLENCE * 5)
         return
@@ -336,13 +336,13 @@ def spell_confuse(ctx: api.SpellCtx) -> None:
 )
 def spell_crushing_hand(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_crushing_hand 10279-10309."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
     dam = 160
-    if helpers.check_spellcraft(ch, ctx.sn):
+    if magic.check_spellcraft(ch, ctx.sn):
         dam = 200
         level += 2
     dam += game_utils.number_percent() // 2
@@ -429,7 +429,7 @@ def spell_scrying(ctx: api.SpellCtx) -> None:
     if cast("Room", ch.in_room).vnum != ROOM_ORB_OF_MAGIC:  # Room: a caster stands somewhere
         ch.send("You must be with the Seneschal and the Orb of Magic to peer into it!\n")
         return
-    if (victim.level > ch.level + 7 and handler_magic.saves_spell(ctx.level, victim, merc.DAM_NONE)) or api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(
+    if (victim.level > ch.level + 7 and handler_magic.saves_spell(ctx.level, victim, merc.DAM_NONE)) or state.is_explore(
         victim.in_room
     ):
         ch.send("You peer intently into the Orb of Magic, but cannot see who you search for.\n")
@@ -460,12 +460,12 @@ def spell_scrying(ctx: api.SpellCtx) -> None:
 def spell_nova(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_nova 10000-10049: heat sears all in the room but
     one's group, the safe and one's cabal."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     dambase = 220
-    if not ch.is_npc() and helpers.check_spellcraft(ch, ctx.sn):
+    if not ch.is_npc() and magic.check_spellcraft(ch, ctx.sn):
         dambase = 350
         level += 2
     handler_game.act(
@@ -482,7 +482,7 @@ def spell_nova(ctx: api.SpellCtx) -> None:
         if _same_cabal(ch, vch):
             continue
         if not vch.is_npc() and (ch.fighting is None or vch.fighting is None):
-            api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(vch, "Die, %s, you sorcerous dog!" % state_checks.PERS(ch, vch))
+            api.pack_module("kbk/lib/extra_helpers.py").myell(vch, "Die, %s, you sorcerous dog!" % state_checks.PERS(ch, vch))
         dam = dambase + game_utils.number_percent()
         dam = int(dam + game_utils.number_percent() * 1.3)
         if handler_magic.saves_spell(level + 1, vch, merc.DAM_FIRE):
@@ -552,7 +552,7 @@ def spell_incinerate(ctx: api.SpellCtx) -> None:
     if victim is ch or victim is None:
         return
     if not victim.is_npc():
-        api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(victim, "Help! I'm being incinerated!")
+        api.pack_module("kbk/lib/extra_helpers.py").myell(victim, "Help! I'm being incinerated!")
     handler_game.act("Chanting incantations, you step up to $N and trace an arcane rune in the air.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("Chanting incantations, $n steps up to $N and traces an arcane rune in the air.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("Chanting incantations, $n steps up to you and traces an arcane rune in the air.", ch, None, victim, merc.TO_VICT)
@@ -645,7 +645,7 @@ def spell_beast_call(ctx: api.SpellCtx) -> None:
     handler_game.act("You call out to nature and $N responds.", ch, None, mob, merc.TO_CHAR)
     handler_game.act("$N responds to $n's call!", ch, None, mob, merc.TO_ROOM)
     if not victim.is_npc():
-        api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(victim, "%s is calling the beasts of the wilds on me!" % ch.name)
+        api.pack_module("kbk/lib/extra_helpers.py").myell(victim, "%s is calling the beasts of the wilds on me!" % ch.name)
     kbk_fight.multi_hit(mob, victim, merc.TYPE_UNDEFINED)
     ch.affect_add(
         handler.init_affect("beast call", ch.level, 12, aftype=state.AFT_POWER, msg="prevents usage of beast call")

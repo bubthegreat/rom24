@@ -46,12 +46,6 @@ def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
 
 
-def _run(ch: Living, name: str, argument: str) -> None:
-    """KBK ``do_<name>(ch, argument)``: the command of that name as the game
-    has it now (KBK's where ported)."""
-    api.pack_module("kbk/lib/progs_helpers.py").command(ch, name, argument)
-
-
 # --- sockets ---------------------------------------------------------------------------------
 
 # KBK act_wiz.c 5327-5342: what each state of a connection is called. KBK's
@@ -238,12 +232,13 @@ def do_afk(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_afk 6608-6625 (interp.c 439: immortals of level 52,
     any position; stock: everyone, asleep or more): its own words, a line
     on wiznet's links, and the tells waiting are shown when it ends."""
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
     ch = ctx.ch
     if ch.comm & CommFlag.AFK:
         ch.comm &= ~CommFlag.AFK
         ch.send("AFK removed.\n")
         handler_game.wiznet("$N is no longer AFK.", ch, None, WizFlag.LINKS, 0, 0)
-        _run(ch, "replay", "")
+        progs.command(ch, "replay", "")
         return
     ch.comm |= CommFlag.AFK
     ch.send("AFK set.\n")
@@ -519,13 +514,14 @@ def do_reboot(ctx: api.CommandCtx) -> None:
     always speaks; so does this. KBK's do_asave("world") saves the areas
     that OLC changed: the engine has no OLC, and its area files are not
     written by the game (src/packs/kbk/areas)."""
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
     ch = ctx.ch
     ch.do_echo("Rebooting now!")
     comm.done = True
     comm.shutdown_reason = "reboot by %s" % ch.name
-    _run(ch, "restore", "all")
-    _run(ch, "force", "all save")
-    _run(ch, "save", "")
+    progs.command(ch, "restore", "all")
+    progs.command(ch, "force", "all save")
+    progs.command(ch, "save", "")
     _close_all(("channel", "defiance"))
 
 

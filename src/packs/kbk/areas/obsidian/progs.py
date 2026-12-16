@@ -125,6 +125,7 @@ def speech(ctx: Ctx) -> None:
 @api.on_fight(obj=INFINITY)
 def fight_prog_sword_infinity(ctx: Ctx) -> None:
     """KBK iprog.c 1418-1462. KBK's wrath and dispel magic answer by name."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, sword, _room_ = _who(ctx)
     victim = ch.fighting
     if not _kbk().is_worn(sword):
@@ -142,7 +143,7 @@ def fight_prog_sword_infinity(ctx: Ctx) -> None:
             act("The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_NOTVICT)
             act("The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_CHAR)
             act("The holy sword Infinity glows a blinding white as it bites into you!", ch, None, victim, merc.TO_VICT)
-            _kbk().spell("wrath", 58, ch, victim)
+            magic.cast_spell("wrath", 58, ch, victim)
         if infchance < 10:
             act("The holy sword Infinity glows with a blinding light!", ch, None, victim, merc.TO_ALL)
             act("$n looks healthier as $s righteous wrath is strengthened!", ch, None, None, merc.TO_ROOM)
@@ -153,7 +154,7 @@ def fight_prog_sword_infinity(ctx: Ctx) -> None:
             act(text, ch, None, victim, merc.TO_CHAR)
             act(text, ch, None, victim, merc.TO_NOTVICT)
             act("The holy sword Infinity blazes brightly as it lays you open to righteous vengeance!", ch, None, victim, merc.TO_VICT)
-            _kbk().spell("dispel magic", 53, ch, victim)
+            magic.cast_spell("dispel magic", 53, ch, victim)
 
 
 @api.on_pulse(obj=INFINITY)
@@ -229,13 +230,14 @@ def _bearer(ctx: Ctx) -> tuple[Living, Items, Living | None]:
 @api.on_fight(obj=28018)
 def fight_prog_sword_baalzebub(ctx: Ctx) -> None:
     """KBK iprog.c 1160-1169."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, obj, victim = _bearer(ctx)
     if _kbk().is_worn(obj) and game_utils.number_percent() < 16 and victim is not None:
         text = "The unholy sword of Baalzebub pulses with dark energy as it siphons the life from $N!"
         act(text, ch, None, victim, merc.TO_NOTVICT)
         act(text, ch, None, victim, merc.TO_CHAR)
         act("The unholy sword of Baalzebub pulses with dark energy as it siphons the life from you!", ch, None, victim, merc.TO_VICT)
-        _kbk().spell("vampiric touch", 56, ch, victim)
+        magic.cast_spell("vampiric touch", 56, ch, victim)
 
 
 @api.on_fight(obj=28010)
@@ -252,12 +254,13 @@ def fight_prog_sword_belal(ctx: Ctx) -> None:
 @api.on_fight(obj=28026)
 def fight_prog_sword_prince(ctx: Ctx) -> None:
     """KBK iprog.c 1183-1193."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, obj, victim = _bearer(ctx)
     if _kbk().is_worn(obj) and game_utils.number_percent() < 9 and victim is not None:
         act("$p glows with a crimson light and engulfs $N in a blaze of hellfire!", ch, obj, victim, merc.TO_NOTVICT)
         act("$p glows with a crimson light and engulfs $N in a blaze of hellfire!", ch, obj, victim, merc.TO_CHAR)
         act("$p glows with a crimson light and engulfs you in a blaze of hellfire!", ch, obj, victim, merc.TO_VICT)
-        _kbk().spell("incinerate", 50, ch, victim)
+        magic.cast_spell("incinerate", 50, ch, victim)
 
 
 # KBK's name of each weapon class, as the prince's blade takes its form.

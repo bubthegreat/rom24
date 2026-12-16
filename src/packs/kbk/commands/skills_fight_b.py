@@ -23,11 +23,6 @@ def _imp(ch: Living) -> bool:
     return ch.trust == merc.MAX_LEVEL
 
 
-def _victim_here(ch: Living, arg: str) -> Living | None:
-    """KBK get_char_room: no word finds no one."""
-    return ch.get_char_room(arg) if arg else None
-
-
 # --- circle ---------------------------------------------------------------------------------
 
 
@@ -293,6 +288,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_cleave 6774-6907: a brutal swing that may cut an
     unhurt foe in half. KBK compares (ch's levels - victim's drain + victim's
     level) with 0: as KBK."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -306,7 +302,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
     if weapon is None or weapon.value[0] not in ("sword", "axe"):
         ch.send("You need to wield a sword or axe to cleave.\n")
         return
-    victim = _victim_here(ch, arg)
+    victim = helpers.victim_here(ch, arg)
     if victim is None:
         ch.send("They aren't here.\n")
         return
@@ -378,7 +374,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
         dam *= game_utils.number_range(helpers.c_div(mine, 10), helpers.c_div(mine, 7))
         fight_lib.damage(ch, victim, dam, "cleave", dam_type, True)
         if victim.is_pc and ch.is_pc and victim.hit > 1:
-            helpers.myell(victim, buf)
+            extra.myell(victim, buf)
         state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
         state.wait_state(victim, merc.PULSE_VIOLENCE * 2)
         return
@@ -395,6 +391,7 @@ api.register("cleave", do_cleave, pos=merc.POS_STANDING, show=1)
 def do_deathstrike(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_deathstrike 6910-7008: a strike at an unhurt foe's
     skull that may kill it outright."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -456,7 +453,7 @@ def do_deathstrike(ctx: api.CommandCtx) -> None:
     fight_lib.damage(ch, victim, dam, "deathstrike", merc.DAM_PIERCE, True)
     state.improve(ch, "deathstrike", False, 3)
     if victim.is_pc and victim.hit > 1:
-        helpers.myell(victim, "Help! %s just tried to kill me!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s just tried to kill me!" % state_checks.PERS(ch, victim))
     fight_lib.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 
 

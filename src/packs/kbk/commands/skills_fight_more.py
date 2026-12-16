@@ -57,6 +57,7 @@ def _room(ch: Living) -> Room:
 def do_pincer(ctx: api.CommandCtx) -> None:
     """KBK morefight.c do_pincer 102-198: two blows of two axes, the second
     at 150%."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_k = _fight()
     state = _state()
     helpers = _helpers()
@@ -84,7 +85,7 @@ def do_pincer(ctx: api.CommandCtx) -> None:
     if api.pack_module("kbk/lib/skills_fight_helpers.py").check_chargeset(ch, victim):
         return
     if ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None):
-        helpers.myell(victim, "Help! %s is hacking me to pieces!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s is hacking me to pieces!" % state_checks.PERS(ch, victim))
     chance = state.skill(ch, "pincer") - 20
     chance += ch.stat(merc.STAT_DEX) - victim.stat(merc.STAT_DEX)
     if ch.is_affected(AffectFlag.HASTE):
@@ -152,6 +153,7 @@ def strip(ch: Living, victim: Living) -> None:
 def do_strip(ctx: api.CommandCtx) -> None:
     """KBK morefight.c do_strip 263-374: a whip or a flail tears the
     victim's weapon away."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_k = _fight()
     state = _state()
     helpers = _helpers()
@@ -202,11 +204,11 @@ def do_strip(ctx: api.CommandCtx) -> None:
         _act("$n tries to strip $N of $s weapon, but fails.", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "strip", False, 1)
     if state_checks.IS_AWAKE(victim) and victim.is_pc and victim.fighting is not ch:
-        helpers.myell(victim, "%s is trying to strip me of my weapon!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "%s is trying to strip me of my weapon!" % state_checks.PERS(ch, victim))
         fight_k.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
     elif not state_checks.IS_AWAKE(victim) and victim.is_pc:
         victim.position = merc.POS_STANDING
-        helpers.myell(victim, "%s is trying to strip me of my weapon!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "%s is trying to strip me of my weapon!" % state_checks.PERS(ch, victim))
         fight_k.one_hit(victim, ch, merc.TYPE_UNDEFINED)
     elif ch.is_pc and victim.is_npc() and state_checks.IS_AWAKE(victim):
         fight_k.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
@@ -311,6 +313,7 @@ def do_overhead(ctx: api.CommandCtx) -> None:
 def do_bearcharge(ctx: api.CommandCtx) -> None:
     """KBK morefight.c do_bearcharge 534-678: a ranger's bash. A warrior who
     lands it may gain a point of sp."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_k = _fight()
     state = _state()
     helpers = _helpers()
@@ -366,7 +369,7 @@ def do_bearcharge(ctx: api.CommandCtx) -> None:
         chance -= 40
     chance += helpers.drain(ch) + ch.level - victim.level - helpers.drain(victim)
     if ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None):
-        helpers.myell(victim, "Help! %s is charging me like a bear!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s is charging me like a bear!" % state_checks.PERS(ch, victim))
     if victim.is_pc and chance < state.skill(victim, "dodge"):
         chance -= 3 * (state.skill(victim, "dodge") - chance)
     if game_utils.number_percent() < chance:

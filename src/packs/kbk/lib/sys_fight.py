@@ -94,7 +94,7 @@ def _charmed(ch: Living) -> bool:
     return bool(ch.is_affected(AffectFlag.CHARM))
 
 
-def _centurion(ch: Living) -> bool:
+def is_centurion(ch: Living) -> bool:
     """KBK morecabal.c is_centurion 1033-1039."""
     return bool(_state().mob_vnum(ch) == MOB_VNUM_CENTURION)
 
@@ -178,7 +178,7 @@ def is_safe(ch: Living, victim: Living) -> bool:
         return False
     if victim.is_npc():
         if ch.is_pc:
-            if _charmed(victim) and not handler.can_pk(ch, _state().by_id(victim.master)) and not _centurion(victim):
+            if _charmed(victim) and not handler.can_pk(ch, _state().by_id(victim.master)) and not is_centurion(victim):
                 _protected(ch, victim)
                 return True
         elif _charmed(ch) and _charmed(victim) and not _pk_of_masters(ch, victim):
@@ -186,7 +186,7 @@ def is_safe(ch: Living, victim: Living) -> bool:
         return False
     if ch.is_npc():
         master = _state().by_id(ch.master)
-        if _charmed(ch) and master is not None and master.fighting is not victim and not _centurion(ch):
+        if _charmed(ch) and master is not None and master.fighting is not victim and not is_centurion(ch):
             ch.send("Players are your friends!\n")
             return True
         return False
@@ -350,7 +350,7 @@ def set_fighting(ch: Living, victim: Living) -> None:
             one.affect_strip("trip wire")
     for one in (ch, victim):
         _held(one).pause = max(_held(one).pause, 10)
-    if _centurion(victim):
+    if is_centurion(victim):
         call = getattr(victim, "do_ccb", None)
         if call is not None:
             room = victim.in_room.name if victim.in_room else ""
@@ -536,7 +536,7 @@ def make_corpse(ch: Living, killer: Living) -> None:
         corpse = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_CORPSE_PC], 0)
         corpse.packs["kbk"].corpse_of = ch.name
         corpse.timer = game_utils.number_range(20, 35)
-        if api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(room):
+        if state.is_explore(room):
             corpse.timer = game_utils.number_range(6, 9)
         corpse.value[4] = _held(ch).hometown
         ch.act &= ~PlrFlag.CAN_LOOT

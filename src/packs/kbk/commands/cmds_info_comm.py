@@ -14,7 +14,6 @@ engine has none).
 
 from __future__ import annotations
 
-import time
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api, game_utils, handler_game, instance, merc, state_checks
@@ -55,33 +54,6 @@ def stopped(ch: Living, *checks: tuple[str, str]) -> bool:
     return False
 
 
-def garble(ch: Living, text: str) -> str:
-    """KBK act_comm.c 799-826: under garble, each letter becomes a random one
-    of its case (a draw for each letter)."""
-    if not state_checks.is_affected(ch, "garble"):
-        return text
-    out = []
-    for letter in text:
-        if "A" <= letter <= "Z":
-            out.append(chr(game_utils.number_range(65, 90)))
-        elif "a" <= letter <= "z":
-            out.append(chr(game_utils.number_range(97, 122)))
-        else:
-            out.append(letter)
-    return "".join(out)
-
-
-def upstring(text: str) -> str:
-    """KBK act_comm.c 845-857: C's UPPER on each letter."""
-    return "".join(letter.upper() if "a" <= letter <= "z" else letter for letter in text)
-
-
-def timestamp() -> str:
-    """KBK act_wiz.c 8118-8123: strftime "%l:%M%P", as " 1:05pm"."""
-    now = time.localtime(merc.current_time)
-    return "%2d:%02d%s" % ((now.tm_hour + 11) % 12 + 1, now.tm_min, "pm" if now.tm_hour >= 12 else "am")
-
-
 def own_name(ch: Living) -> str:
     """KBK's original_name: one's own name, as typed."""
     return terminal.as_typed(ch.true_name)
@@ -103,36 +75,20 @@ def in_room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: one who talks is somewhere (KBK reads ch->in_room)
 
 
-def is_same_group(ach: Living | None, bch: Living | None) -> bool:
-    """KBK act_comm.c 2448-2469: a mob that follows one who follows a leader
-    counts in the leader's group."""
-    if ach is None or bch is None:
-        return False
-    return _head(ach) is _head(bch)
-
-
-def _head(ch: Living) -> Living:
-    if ch.leader is None:
-        return ch
-    leader = instance.characters.get(ch.leader, ch)
-    if ch.is_npc() and leader.leader is not None:
-        return instance.characters.get(leader.leader, leader)
-    return leader
-
-
 # --- the room ----------------------------------------------------------------------------
 
 
 @api.command("say", pos=merc.POS_RESTING, aliases=("'",), override=True)
 def do_say(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 859-953."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch, argument = ctx.ch, ctx.arg
     if not argument:
         ch.send("Say what?\n")
         return
     if stopped(ch, SILENCE, TIGERCLAW, GAG):
         return
-    argument = garble(ch, argument)
+    argument = cast("str", extra.garble(ch, argument))
     if state_checks.is_affected(ch, "deafen"):
         do_yell(api.CommandCtx(ch, argument))
         return
@@ -169,13 +125,14 @@ def do_say(ctx: api.CommandCtx) -> None:
 def do_whisper(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 955-1022. Only a player needs words; all in the room
     who are awake hear it."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch, argument = ctx.ch, ctx.arg
     if not ch.is_npc() and not argument:
         ch.send("Whisper what?\n")
         return
     if stopped(ch, SILENCE, TIGERCLAW, GAG):
         return
-    argument = garble(ch, argument)
+    argument = cast("str", extra.garble(ch, argument))
     if state_checks.is_affected(ch, "deafen"):
         do_yell(api.CommandCtx(ch, argument))
         return
@@ -197,6 +154,7 @@ def do_whisper(ctx: api.CommandCtx) -> None:
 def do_emote(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 1416-1453. KBK converts an immortal's colour codes
     here; the engine's colour pass does that for all."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch, argument = ctx.ch, ctx.arg
     if not ch.is_npc() and ch.comm & CommFlag.NOEMOTE:
         ch.send("You can't show your emotions.\n")
@@ -206,7 +164,7 @@ def do_emote(ctx: api.CommandCtx) -> None:
     if not argument:
         ch.send("Emote what?\n")
         return
-    argument = garble(ch, argument)
+    argument = cast("str", extra.garble(ch, argument))
     handler_game.act("$n $T", ch, None, argument, merc.TO_ROOM)
     handler_game.act("$n $T", ch, None, argument, merc.TO_CHAR)
 
@@ -248,6 +206,7 @@ def _pmote_splice(argument: str, name: str, matches: int) -> tuple[str | None, i
 def do_pmote(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 1455-1549. KBK garbles the text again for each
     listener, before and after it is spliced."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch, argument = ctx.ch, ctx.arg
     if not ch.is_npc() and ch.comm & CommFlag.NOEMOTE:
         ch.send("You can't show your emotions.\n")
@@ -257,18 +216,18 @@ def do_pmote(ctx: api.CommandCtx) -> None:
     if not argument:
         ch.send("Emote what?\n")
         return
-    argument = garble(ch, argument)
+    argument = cast("str", extra.garble(ch, argument))
     handler_game.act("$n $t", ch, argument, None, merc.TO_CHAR)
     matches = 0
     for vch in [instance.characters[number] for number in in_room(ch).people]:
         if vch.desc is None or vch is ch:
             continue
-        argument = garble(ch, argument)
+        argument = cast("str", extra.garble(ch, argument))
         temp, matches = _pmote_splice(argument, vch.name, matches)
         if temp is None:
             handler_game.act("$N $t", vch, argument, ch, merc.TO_CHAR)
             continue
-        argument = garble(ch, argument)
+        argument = cast("str", extra.garble(ch, argument))
         handler_game.act("$N $t", vch, temp, ch, merc.TO_CHAR)
 
 
@@ -283,9 +242,10 @@ def _store(ch: Living, victim: Living, argument: str) -> None:
 
 def _told(ch: Living, victim: Living, argument: str) -> None:
     """The end of KBK's do_tell and do_reply (act_comm.c 1182-1192, 1282-1292)."""
-    argument = garble(ch, argument)
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    argument = cast("str", extra.garble(ch, argument))
     if state_checks.is_affected(ch, "deafen"):
-        argument = upstring(argument)
+        argument = cast("str", extra.upstring(argument))
     if state_checks.IS_IMMORTAL(ch):
         handler_game.act(names("You tell $F '$t'", ch, victim), ch, argument, victim, merc.TO_CHAR)
     else:
@@ -403,6 +363,7 @@ def do_reply(ctx: api.CommandCtx) -> None:
 @api.command("yell", pos=merc.POS_RESTING, override=True)
 def do_yell(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 1296-1356: all in the area who are not quiet hear it."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     if stopped(ch, TIGERCLAW, SILENCE, GAG):
@@ -413,9 +374,9 @@ def do_yell(ctx: api.CommandCtx) -> None:
     if not argument:
         ch.send("Yell what?\n")
         return
-    argument = garble(ch, argument)
+    argument = cast("str", extra.garble(ch, argument))
     if state_checks.is_affected(ch, "deafen"):
-        argument = upstring(argument)
+        argument = cast("str", extra.upstring(argument))
     handler_game.act("You yell '$t'", ch, argument, None, merc.TO_CHAR)
     area = in_room(ch).area
     for victim in state.playing():
@@ -434,6 +395,7 @@ def _area_channel(ch: Living, argument: str, verb: str, mute: tuple[str, str], o
     and have the channel on and are not quiet. Auction reads where the one
     who plays is (a switched immortal's own body); the others, where its
     character is."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     if ch.comm & CommFlag.QUIET:
         ch.send("You must turn off quiet mode first.\n")
@@ -443,7 +405,7 @@ def _area_channel(ch: Living, argument: str, verb: str, mute: tuple[str, str], o
         return
     if stopped(ch, mute, GAG):
         return
-    argument = garble(ch, argument)
+    argument = cast("str", extra.garble(ch, argument))
     ch.comm &= ~off
     ch.send("You %s '%s'\n" % (verb, terminal.as_typed(argument)))
     area = in_room(ch).area
@@ -500,6 +462,7 @@ def do_answer(ctx: api.CommandCtx) -> None:
 @api.command("globaltalk", pos=merc.POS_SLEEPING, aliases=("gl",))
 def do_globaltalk(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 183-247."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     if not argument:
@@ -515,7 +478,7 @@ def do_globaltalk(ctx: api.CommandCtx) -> None:
         return
     if stopped(ch, SILENCE, TIGERCLAW, ("gag", "That won't work with a gag in your mouth.")):
         return
-    argument = garble(ch, argument)
+    argument = cast("str", extra.garble(ch, argument))
     ch.comm &= ~NOGLOBAL
     handler_game.act("(GLOBAL) $n: $t", ch, argument, None, merc.TO_CHAR, merc.POS_DEAD)
     for victim in state.playing():
@@ -531,6 +494,7 @@ def do_globaltalk(ctx: api.CommandCtx) -> None:
 @api.command("pray", pos=merc.POS_SLEEPING, log=merc.LOG_ALWAYS)
 def do_pray(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 1024-1063: to the gods of level 53 and up."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     if not argument:
@@ -547,7 +511,7 @@ def do_pray(ctx: api.CommandCtx) -> None:
             continue
         victim.send(
             "%s : %s [[%d]] is PRAYing for: %s\n"
-            % (timestamp(), own_name(ch), in_room(ch).vnum, terminal.as_typed(argument))
+            % (extra.timestamp(), own_name(ch), in_room(ch).vnum, terminal.as_typed(argument))
         )
 
 
@@ -556,6 +520,7 @@ def do_immtalk(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 620-716. Heroes with KBK's heroimm and those given
     COMM_IMMORTAL hear it too. A first word that is a level from 51 to one's
     trust keeps the line from those below it."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     trust = ch.trust
@@ -587,9 +552,9 @@ def do_immtalk(ctx: api.CommandCtx) -> None:
         return
     said = terminal.as_typed(said)
     if level > merc.LEVEL_HERO:
-        tail = " (%s) [[%d]]: %s" % (timestamp(), level, said)
+        tail = " (%s) [[%d]]: %s" % (extra.timestamp(), level, said)
     else:
-        tail = " (%s): %s" % (timestamp(), said)
+        tail = " (%s): %s" % (extra.timestamp(), said)
     ch.comm &= ~CommFlag.NOWIZ
     line = "[[IMM]] %s%s\n" % (own_name(ch), tail)
     ch.send(line)
@@ -636,6 +601,7 @@ def do_cb(ctx: api.CommandCtx) -> None:
     member hears it, those with all_cabals, and one who eavesdrops on the
     speaker's cabal (KBK keeps the cabal's number in ``eavesdrop``). A
     ghost has no part in cabals."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
@@ -661,9 +627,9 @@ def do_cb(ctx: api.CommandCtx) -> None:
     if ch.comm & CommFlag.NOCHANNELS and not ch.is_npc():
         ch.send("The gods have revoked your channel priviliges.\n")
         return
-    argument = garble(ch, argument)
+    argument = cast("str", extra.garble(ch, argument))
     if state_checks.is_affected(ch, "deafen"):
-        argument = upstring(argument)
+        argument = cast("str", extra.upstring(argument))
     ch.comm &= ~nocabal
     who = terminal.as_typed(cabals.row(cabal).who_name)
     speaker = terminal.as_typed(cast("Npc", ch).short_descr) if ch.is_npc() else own_name(ch)
@@ -671,7 +637,7 @@ def do_cb(ctx: api.CommandCtx) -> None:
     if not state_checks.IS_IMMORTAL(ch):
         ch.send("%s%s: %s\n" % (who, speaker, said))
     else:
-        ch.send("%s%s (%s): %s\n" % (who, speaker, timestamp(), said))
+        ch.send("%s%s (%s): %s\n" % (who, speaker, extra.timestamp(), said))
     for other in state.playing():
         if other is ch:
             continue
@@ -685,7 +651,7 @@ def do_cb(ctx: api.CommandCtx) -> None:
         if not state_checks.IS_IMMORTAL(other):
             other.send("%s%s: %s\n" % (who, name, said))
         else:
-            other.send("%s%s (%s): %s\n" % (who, name, timestamp(), said))
+            other.send("%s%s (%s): %s\n" % (who, name, extra.timestamp(), said))
 
 
 @api.command("allcabals", pos=merc.POS_DEAD, level=53)
@@ -737,6 +703,7 @@ def do_channels(ctx: api.CommandCtx) -> None:
 @api.command("gtell", pos=merc.POS_DEAD, aliases=(";",), override=True)
 def do_gtell(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 2393-2440."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     if stopped(ch, SILENCE, GAG):
@@ -747,11 +714,11 @@ def do_gtell(ctx: api.CommandCtx) -> None:
     if ch.comm & CommFlag.NOTELL:
         ch.send("Your message didn't get through!\n")
         return
-    argument = garble(ch, argument)
+    argument = cast("str", extra.garble(ch, argument))
     if state_checks.is_affected(ch, "deafen"):
-        argument = upstring(argument)
+        argument = cast("str", extra.upstring(argument))
     for gch in state.characters():
-        if is_same_group(gch, ch):
+        if gch.is_same_group(ch):
             handler_game.act("$n tells the group '$t'", ch, argument, gch, merc.TO_VICT, merc.POS_SLEEPING)
     handler_game.act("You tell the group '$t'", ch, argument, None, merc.TO_CHAR, merc.POS_SLEEPING)
 
@@ -767,7 +734,7 @@ def do_group(ctx: api.CommandCtx) -> None:
         leader = instance.characters.get(ch.leader, ch) if ch.leader is not None else ch
         ch.send("%s's group:\n" % terminal.as_typed(state_checks.PERS(leader, ch)))
         for gch in state.characters():
-            if not is_same_group(gch, ch):
+            if not gch.is_same_group(ch):
                 continue
             ch.send(
                 "[[%2d %s]] %s %3d%%hp %3d%%mana %3d%%mv %5d xp\n"
@@ -775,9 +742,9 @@ def do_group(ctx: api.CommandCtx) -> None:
                     gch.level,
                     "Mob" if gch.is_npc() else cast("Guild", gch.guild).who_name,  # Guild: a player has a class
                     terminal.as_typed("%-16s" % state_checks.PERS(gch, ch).capitalize()),
-                    _share(gch.hit, gch.max_hit),
-                    _share(gch.mana, gch.max_mana),
-                    _share(gch.move, gch.max_move),
+                    state.percent(gch.hit, gch.max_hit),
+                    state.percent(gch.mana, gch.max_mana),
+                    state.percent(gch.move, gch.max_move),
                     gch.exp,
                 )
             )
@@ -800,7 +767,7 @@ def do_group(ctx: api.CommandCtx) -> None:
     if ch.affected_by & AffectFlag.CHARM:
         handler_game.act("You like your master too much to leave $m!", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING)
         return
-    if is_same_group(victim, ch) and ch is not victim:
+    if victim.is_same_group(ch) and ch is not victim:
         victim.leader = None
         handler_game.act("$n removes $N from $s group.", ch, None, victim, merc.TO_NOTVICT, merc.POS_RESTING)
         handler_game.act("$n removes you from $s group.", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING)
@@ -822,11 +789,6 @@ def do_group(ctx: api.CommandCtx) -> None:
     handler_game.act("$N joins $n's group.", ch, None, victim, merc.TO_NOTVICT, merc.POS_RESTING)
     handler_game.act("You join $n's group.", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING)
     handler_game.act("$N joins your group.", ch, None, victim, merc.TO_CHAR, merc.POS_SLEEPING)
-
-
-def _share(now: int, most: int) -> int:
-    """``(now * 100) / most``, C's division; 0 when ``most`` is 0."""
-    return 0 if most == 0 else game_utils.c_div(now * 100, most)
 
 
 @api.command("split", pos=merc.POS_RESTING, override=True)
@@ -853,7 +815,7 @@ def do_split(ctx: api.CommandCtx) -> None:
     group = [
         gch
         for gch in (instance.characters[number] for number in room.people)
-        if is_same_group(gch, ch) and not gch.affected_by & AffectFlag.CHARM
+        if gch.is_same_group(ch) and not gch.affected_by & AffectFlag.CHARM
     ]
     if len(group) < 2:
         ch.send("Just keep it all.\n")
@@ -865,7 +827,7 @@ def do_split(ctx: api.CommandCtx) -> None:
     ch.gold += share + extra - amount
     ch.send("You split %d gold coins. Your share is %d gold.\n" % (amount, share + extra))
     for gch in [instance.characters[number] for number in room.people]:
-        if gch is not ch and is_same_group(gch, ch) and not gch.affected_by & AffectFlag.CHARM:
+        if gch is not ch and gch.is_same_group(ch) and not gch.affected_by & AffectFlag.CHARM:
             handler_game.act("$n splits %d gold coins. Your share is %d gold." % (amount, share), ch, None, gch, merc.TO_VICT)
             gch.gold += share
 

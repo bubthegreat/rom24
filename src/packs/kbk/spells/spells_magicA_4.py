@@ -719,6 +719,7 @@ def spell_lightshield(ctx: api.SpellCtx) -> None:
 def spell_wrath_of_purity(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8838-8874: holy damage to each evil one not of one's group.
     KBK draws number_range(0, 2) for the yell, whose two words are the same."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -732,7 +733,7 @@ def spell_wrath_of_purity(ctx: api.SpellCtx) -> None:
             game_utils.number_range(0, 2)
             buf = "Help! %s has called the wrath of purity upon me!" % state_checks.PERS(ch, vch)
             if vch is not ch:
-                magic.myell(vch, buf)
+                extra.myell(vch, buf)
         saved = handler_magic.saves_spell(level, vch, merc.DAM_HOLY)
         fight.damage(ch, vch, dam // 2 if saved else dam, ctx.sn, merc.DAM_HOLY, True)
         state.wait_state(ch, merc.PULSE_VIOLENCE * 3)

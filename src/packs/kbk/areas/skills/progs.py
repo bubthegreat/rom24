@@ -663,12 +663,13 @@ def invoke_prog_tauroidal_beryl(ch: Living, obj: Items, argument: str) -> bool |
 @phylactery(2991)
 def invoke_prog_something_oily(ch: Living, obj: Items, argument: str) -> None:
     """KBK iprog.c 3024-3055: a black mist takes the lich somewhere else."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     state = api.pack_module("kbk/lib/state.py")
     _raise(ch, obj)
     ch.send("Your dark magic surrounds you, blocking out all light.\n")
     act("A swirling black mist consumes $n and when it fades, $e is gone!", ch, None, None, merc.TO_ROOM)
     ch.send("As it fades, you find yourself somewhere else!\n")
-    state.move(ch, _kbk().random_room(ch))
+    state.move(ch, world.random_room(ch))
     ch.do_look("auto")
     act("A swirling black mist blasts into the room and disappears, leaving $n in its wake.", ch, None, None, merc.TO_ROOM)
 

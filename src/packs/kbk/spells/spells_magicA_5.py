@@ -630,11 +630,11 @@ def spell_chill_touch(ctx: api.SpellCtx) -> None:
 def spell_cure_disease(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2263-2289. KBK's check_dispel (a permanent affect holds), and a monk (a class KBK does not
     have) cures only itself."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if _is_monk(ch) and victim is not ch:
         ch.send("You are only able to purge your own diseases.\n")
         return
@@ -644,7 +644,7 @@ def spell_cure_disease(ctx: api.SpellCtx) -> None:
         else:
             handler_game.act("$N doesn't appear to be diseased.", ch, None, victim, merc.TO_CHAR)
         return
-    if magic.check_dispel(ctx.level, victim, "plague"):
+    if handler.check_dispel(ctx.level, victim, "plague"):
         victim.send("Your sores vanish.\n")
         handler_game.act("$n looks relieved as $s sores vanish.", victim, None, None, merc.TO_ROOM)
     else:
@@ -668,11 +668,11 @@ def spell_cure_disease(ctx: api.SpellCtx) -> None:
 def spell_cure_poison(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2305-2340. KBK's check_dispel, poison dust, and a monk (a class KBK does not have) cures only
     itself."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if _is_monk(ch) and victim is not ch:
         ch.send("You are only able to purge toxins from your own body.\n")
         return
@@ -683,12 +683,12 @@ def spell_cure_poison(ctx: api.SpellCtx) -> None:
             handler_game.act("$N doesn't appear to be poisoned.", ch, None, victim, merc.TO_CHAR)
         return
     if victim.is_affected(POISON_DUST):
-        if magic.check_dispel(level, victim, POISON_DUST):
+        if handler.check_dispel(level, victim, POISON_DUST):
             victim.send("A warm feelings runs through you as the poison dust vanishes.\n")
         handler_game.act("$n looks much better.", victim, None, None, merc.TO_ROOM)
         if not victim.is_affected("poison"):
             return
-    if magic.check_dispel(level, victim, "poison"):
+    if handler.check_dispel(level, victim, "poison"):
         victim.send("A warm feeling runs through your body.\n")
         handler_game.act("$n looks much better.", victim, None, None, merc.TO_ROOM)
     else:
@@ -716,7 +716,6 @@ def spell_curse(ctx: api.SpellCtx) -> None:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level, sn = ctx.ch, ctx.level, ctx.sn
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if ctx.target_type == merc.TARGET_ITEM:  # an object: from obj_cast_spell or another spell
         obj = cast("Items", ctx.target)  # Items: target is TARGET_ITEM (see SpellCtx.target)
         if obj.extra_flags & ExtraFlag.EVIL:
@@ -724,7 +723,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
             return
         if obj.extra_flags & ExtraFlag.BLESS:
             paf = state_checks.affect_find(obj.affected, "bless")
-            if not magic.saves_dispel(level, paf.level if paf is not None else obj.level, 0):
+            if not handler.saves_dispel(level, paf.level if paf is not None else obj.level, 0):
                 if paf is not None:
                     obj.affect_remove(paf)
                 handler_game.act("$p glows with a red aura.", ch, obj, None, merc.TO_ALL)

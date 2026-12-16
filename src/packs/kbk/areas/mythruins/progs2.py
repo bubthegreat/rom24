@@ -27,6 +27,7 @@ def _who(ctx: Ctx) -> tuple[Living, Items]:
 
 def _bracelet(ctx: Ctx, side: str, spell: str, room: str, you: str) -> None:
     """KBK iprog.c 745-797: a player's bracelet dispels a foe of one side."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, obj = _who(ctx)
     victim = ch.fighting
     if not _kbk().is_worn(obj) or ch.is_npc() or victim is None:
@@ -37,7 +38,7 @@ def _bracelet(ctx: Ctx, side: str, spell: str, room: str, you: str) -> None:
     if game_utils.number_percent() < 10:
         act(room, ch, None, None, merc.TO_ROOM)
         act(you, ch, None, None, merc.TO_CHAR)
-        _kbk().spell(spell, 60, ch, victim, merc.TARGET_CHAR)
+        magic.cast_spell(spell, 60, ch, victim, merc.TARGET_CHAR)
 
 
 @api.on_fight(obj=BLOOD_BRACELET)

@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import (
     api,
-    const,
     fight,
     game_utils,
     handler_game,
@@ -45,12 +44,6 @@ def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)
 
 
-def _msg_off(sn: str) -> str:
-    """KBK skill_table[sn].msg_off; "" for a name the game has not."""
-    skill = const.skill_table.get(sn)
-    return skill.msg_off if skill is not None else ""
-
-
 # --- the cures ---------------------------------------------------------------------------
 
 
@@ -82,7 +75,7 @@ def spell_cleanse(ctx: api.SpellCtx) -> None:
             if victim.is_affected(sn) and magic.cleansed(ch, victim, hard, sn):
                 if victim is not ch:
                     handler_game.act(seen, victim, None, ch, merc.TO_ROOM)
-                victim.send(_msg_off(sn))
+                victim.send(state.msg_off(sn))
                 victim.send("\n")
                 victim.affect_strip(sn)
     state.improve(ch, "cleanse", True, 1)
@@ -111,7 +104,7 @@ CLEANSED = (
 def _dispel_cure(ctx: api.SpellCtx, sn: str, none_self: str, none_other: str, back: str, seen: str) -> None:
     """KBK moremagic.c spell_cure_deafness 1007-1030 and
     spell_remove_paralysis 1032-1055: a dispel of one malady."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, victim = ctx.ch, _victim(ctx)
     if not victim.is_affected(sn):
         if victim is ch:
@@ -119,7 +112,7 @@ def _dispel_cure(ctx: api.SpellCtx, sn: str, none_self: str, none_other: str, ba
         else:
             handler_game.act(none_other, ch, None, victim, merc.TO_CHAR)
         return
-    if helpers.check_dispel(ctx.level, victim, sn):
+    if handler.check_dispel(ctx.level, victim, sn):
         victim.send(back)
         handler_game.act(seen, victim, None, None, merc.TO_ROOM)
     else:
@@ -197,7 +190,7 @@ DEEP_SLEEPS = ("sleep", "garrotte", "blackjack", "choke", "stun")
 def spell_awaken(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_awaken 1057-1157: the first deep sleep may be
     dispelled, and the sleeper stands."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, victim = ctx.ch, _victim(ctx)
     if state_checks.IS_AWAKE(victim):
         handler_game.act("$N is already awake.", ch, None, victim, merc.TO_CHAR)
@@ -205,7 +198,7 @@ def spell_awaken(ctx: api.SpellCtx) -> None:
     for sn in DEEP_SLEEPS:
         if not victim.is_affected(sn):
             continue
-        if helpers.check_dispel(ctx.level, victim, sn):
+        if handler.check_dispel(ctx.level, victim, sn):
             victim.send("You suddenly awaken.\n")
             handler_game.act("$n suddenly awakens.", victim, None, None, merc.TO_ROOM)
             victim.do_stand("")
@@ -451,7 +444,6 @@ def spell_group_teleport(ctx: api.SpellCtx) -> None:
     (KBK's teleport), and those of its group not fighting follow."""
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
     ch = ctx.ch
     old_room = _room(ch)
     magic.cast_spell("teleport", ctx.level, ch, ch, merc.TARGET_CHAR)
@@ -460,7 +452,7 @@ def spell_group_teleport(ctx: api.SpellCtx) -> None:
     for group in state.people(old_room):
         if not magic.still_here(group, old_room):
             continue
-        if not more.is_same_group(group, ch) or group.fighting is not None or group is ch:
+        if not group.is_same_group(ch) or group.fighting is not None or group is ch:
             continue
         group.send("You have been teleported!\n")
         handler_game.act("$n vanishes!", group, None, None, merc.TO_ROOM)
@@ -949,7 +941,6 @@ def _resize(ctx: api.SpellCtx, grow: bool) -> None:
     a groupmate a size bigger and 20% frailer, or a size smaller and 20%
     sturdier; the other spell is undone instead."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
     this, other = ("enlarge", "reduce") if grow else ("reduce", "enlarge")
@@ -960,7 +951,7 @@ def _resize(ctx: api.SpellCtx, grow: bool) -> None:
         if victim is ch:
             ch.send("You are already %s.\n" % word)
         return
-    if not more.is_same_group(ch, victim):
+    if not ch.is_same_group(victim):
         ch.send("You can only use this spell on groupmates.\n")
         return
     if victim.is_affected(other):

@@ -326,14 +326,13 @@ def spell_shockwave(ctx: api.SpellCtx) -> None:
     damage."""
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
     ch = ctx.ch
     state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     handler_game.act("$n stomps $s foot and the ground begins to shake!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You stomp your foot and the ground begins to shake!", ch, None, None, merc.TO_CHAR)
     room = ch.in_room
     for vch in state.people(room):
-        if not magic.still_here(vch, room) or more.is_same_group(vch, ch):
+        if not magic.still_here(vch, room) or vch.is_same_group(ch):
             continue
         magic.yell_at(ch, vch)
         if vch.position != merc.POS_FIGHTING:
@@ -402,7 +401,6 @@ def spell_flicker(ctx: api.SpellCtx) -> None:
     area. KBK draws a vnum from 0 to 30000 until one fits, 30000 times at
     most."""
     state = api.pack_module("kbk/lib/state.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, ctx.sn) - 10
     if ch.position == merc.POS_FIGHTING:
@@ -427,7 +425,7 @@ def spell_flicker(ctx: api.SpellCtx) -> None:
             and room.area == here.area
             and not room.room_flags & RoomFlag.PRIVATE
             and not room.room_flags & RoomFlag.NO_RECALL
-            and not more.guild_room(room)
+            and not state.guild_room(room)
             and ch.can_see_room(room)
             and not room.room_flags & RoomFlag.SOLITARY
             and here.vnum != ROOM_VNUM_1212
@@ -634,9 +632,9 @@ def spell_pyrotechnics(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_pyrotechnics 708-743: fire at all in the room
     but one's group and cabal. As in KBK, every player struck out of a
     fight yells, whoever casts."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     dambase = 150
@@ -650,12 +648,12 @@ def spell_pyrotechnics(ctx: api.SpellCtx) -> None:
     for vch in state.people(room):
         if not magic.still_here(vch, room):
             continue
-        if more.is_same_group(vch, ch) or fight.is_safe(ch, vch):
+        if vch.is_same_group(ch) or fight.is_safe(ch, vch):
             continue
         if cabal and cabal == state.char(vch).cabal:
             continue
         if not vch.is_npc() and (ch.fighting is None or vch.fighting is None):
-            magic.myell(vch, "Die, %s, you sorcerous dog!" % state_checks.PERS(ch, vch))
+            extra.myell(vch, "Die, %s, you sorcerous dog!" % state_checks.PERS(ch, vch))
         dam = dambase + game_utils.number_percent()
         dam = int(dam + game_utils.number_percent() * 1.3)
         if handler_magic.saves_spell(level + 1, vch, merc.DAM_FIRE):
@@ -682,7 +680,6 @@ def spell_ball_lightning(ctx: api.SpellCtx) -> None:
     each of its group the rest."""
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
     target_dam = 225 + game_utils.number_range(10, 20)
     offtarget_dam = 185 + game_utils.number_range(5, 15)
@@ -699,7 +696,7 @@ def spell_ball_lightning(ctx: api.SpellCtx) -> None:
     for rch in state.people(room):
         if not magic.still_here(rch, room):
             continue
-        if more.is_same_group(rch, victim) and rch is not victim:
+        if rch.is_same_group(victim) and rch is not victim:
             handler_game.act("The ball of lightning explodes into a dazzling array of light near you!", ch, None, rch, merc.TO_VICT)
             handler_game.act("Your ball of lightning explodes into a dazzling array of light near $N!", ch, None, rch, merc.TO_CHAR)
             handler_game.act("$n's ball of lightning explodes into a dazzling array of light near $N!", ch, None, rch, merc.TO_NOTVICT)

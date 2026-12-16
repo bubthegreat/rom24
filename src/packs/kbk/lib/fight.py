@@ -549,7 +549,7 @@ def _hit_ratio(chance: float, ch: Living, victim: Living, most: float) -> float:
     return chance
 
 
-def _imperial(ch: Living) -> int:
+def imperial_training(ch: Living) -> int:
     """KBK morecabal.c check_imperial_training 1429-1444."""
     return affect_modifier(ch, "imperial training", IMPERIAL_NONE)
 
@@ -634,13 +634,13 @@ def check_parry(ch: Living, victim: Living, dt: int | str) -> bool:
     if state.skill(victim, "flourintine") > 0 and flourintine == 1:
         state.improve(victim, "flourintine", True, 1)
         chance += c_div(state.skill(victim, "flourintine"), 7)
-    if _imperial(ch) == IMPERIAL_OFFENSE:
+    if imperial_training(ch) == IMPERIAL_OFFENSE:
         chance -= 20
-    if _imperial(victim) == IMPERIAL_DEFENSE:
+    if imperial_training(victim) == IMPERIAL_DEFENSE:
         chance += 20
-    if _imperial(victim) == IMPERIAL_OFFENSE:
+    if imperial_training(victim) == IMPERIAL_OFFENSE:
         chance -= 20
-    if _imperial(ch) == IMPERIAL_DEFENSE:
+    if imperial_training(ch) == IMPERIAL_DEFENSE:
         chance += 20
     if _moron(victim):
         chance = f32(chance / 2)
@@ -674,13 +674,13 @@ def check_shield_block(ch: Living, victim: Living, dt: int | str) -> bool:
         return False
     chance = float(c_div(state.skill(victim, "shield block"), 4) + 15)
     chance = _hit_ratio(chance, ch, victim, 1.35)
-    if _imperial(ch) == IMPERIAL_OFFENSE:
+    if imperial_training(ch) == IMPERIAL_OFFENSE:
         chance -= 10
-    if _imperial(victim) == IMPERIAL_DEFENSE:
+    if imperial_training(victim) == IMPERIAL_DEFENSE:
         chance += 10
-    if _imperial(victim) == IMPERIAL_OFFENSE:
+    if imperial_training(victim) == IMPERIAL_OFFENSE:
         chance -= 20
-    if _imperial(ch) == IMPERIAL_DEFENSE:
+    if imperial_training(ch) == IMPERIAL_DEFENSE:
         chance += 20
     shield = victim.get_eq("off_hand")
     purity = bool(victim.is_affected("shield of purity"))
@@ -732,14 +732,6 @@ def _dex_bonus(dex: int, mid: int, high: tuple[int, int]) -> int:
     return c_div(high[0] * dex, high[1])
 
 
-def in_wilderness(ch: Living) -> bool:
-    """KBK act_move.c isInWilderness 3463-3470."""
-    room = ch.in_room
-    return room is not None and room.sector_type in (
-        merc.SECT_FIELD, merc.SECT_FOREST, merc.SECT_HILLS, merc.SECT_MOUNTAIN, merc.SECT_DESERT,
-    )
-
-
 def check_dodge(ch: Living, victim: Living, dt: int | str) -> bool:
     """KBK fight.c check_dodge 3073-3194: ``victim`` dodges, by dexterity,
     hitroll (only one with more than the attacker gains), size, wilderness
@@ -757,15 +749,15 @@ def check_dodge(ch: Living, victim: Living, dt: int | str) -> bool:
     chance += dex - dexa
     chance += (ch.size - victim.size) * 5
     fam = state.skill(victim, "wilderness familiarity")
-    if fam > 0 and in_wilderness(victim):
+    if fam > 0 and api.pack_module("kbk/lib/sys_world.py").in_wilderness(victim):
         chance += c_div(fam, 2)
-    if _imperial(ch) == IMPERIAL_OFFENSE:
+    if imperial_training(ch) == IMPERIAL_OFFENSE:
         chance -= 20
-    if _imperial(ch) == IMPERIAL_DEFENSE:
+    if imperial_training(ch) == IMPERIAL_DEFENSE:
         chance += 20
-    if _imperial(victim) == IMPERIAL_OFFENSE:
+    if imperial_training(victim) == IMPERIAL_OFFENSE:
         chance -= 20
-    if _imperial(victim) == IMPERIAL_DEFENSE:
+    if imperial_training(victim) == IMPERIAL_DEFENSE:
         chance += 20
     chance = f32(chance)
     if not victim.can_see(ch):
@@ -792,7 +784,7 @@ def check_dodge(ch: Living, victim: Living, dt: int | str) -> bool:
         ("You manage to avoid $n's %s." % attack, "$N manages to avoid your %s." % attack),
         ("You barely escape $n's %s." % attack, "$N barely escapes your %s." % attack),
     ))
-    if in_wilderness(victim) and api.pack_module("kbk/lib/skills_fight_helpers.py").check_fam(victim, attack):
+    if api.pack_module("kbk/lib/sys_world.py").in_wilderness(victim) and api.pack_module("kbk/lib/skills_fight_helpers.py").check_fam(victim, attack):
         return True
     _blocked(ch, victim, lines)
     state.improve(victim, "dodge", True, 5)
@@ -882,13 +874,13 @@ def check_distance(ch: Living, victim: Living, dt: int | str) -> bool:
         return False
     chance = float(c_div(state.skill(victim, "distance"), 4) + 15)
     chance = _hit_ratio(chance, ch, victim, 1.35)
-    if _imperial(ch) == IMPERIAL_OFFENSE:
+    if imperial_training(ch) == IMPERIAL_OFFENSE:
         chance -= 10
-    if _imperial(victim) == IMPERIAL_DEFENSE:
+    if imperial_training(victim) == IMPERIAL_DEFENSE:
         chance += 10
-    if _imperial(victim) == IMPERIAL_OFFENSE:
+    if imperial_training(victim) == IMPERIAL_OFFENSE:
         chance -= 20
-    if _imperial(ch) == IMPERIAL_DEFENSE:
+    if imperial_training(ch) == IMPERIAL_DEFENSE:
         chance += 20
     chance += 20 * (victim.size - ch.size)
     chance += 10 * (victim.stat(merc.STAT_STR) - ch.stat(merc.STAT_STR))
@@ -1104,7 +1096,7 @@ def check_absorb(ch: Living, victim: Living, dt: int | str) -> bool:
     spell = const.skill_table[dt]
     if spell.target != merc.TAR_CHAR_OFFENSIVE or not victim.is_affected("absorb"):
         return False
-    kind = magic.skill_kind(dt)
+    kind = magic.skill_kinds().get(dt, "none")
     if kind == "commune" or (kind == "both" and _state().class_kind(ch) == "communer"):
         return False
     if ch is victim:
@@ -1716,35 +1708,25 @@ def affect_modifier(ch: Living, name: str, none: int) -> int:
     return paf.modifier if paf else none
 
 
-def wields(ch: Living, kind: str) -> bool:
-    """KBK morefight.c is_wielded(ch, kind, WIELD_PRIMARY): a mob wields
-    anything; "hand to hand" is a bare main hand with no second weapon."""
-    if ch.is_npc():
-        return True
-    wield = ch.get_eq("main_hand")
-    if not wield:
-        return kind == "hand to hand" and not _state().second_weapon(ch)
-    return wield.value[0] == kind
-
-
 def check_critical_strike(ch: Living, victim: Living, dt: int | str) -> None:
     """KBK fight.c check_critical_strike 11045-11126: a sixth of the skill's
     chance at a strike of 115%, which makes the victim bleed (an edge) or
     breaks its bones (a blunt weapon)."""
+    skills = api.pack_module("kbk/lib/skills_fight_helpers.py")
     state = _state()
     learned = cast("Pc", ch).learned.get("critical strike", 0) if ch.is_pc else 0
     if game_utils.number_percent() >= c_div(learned, 6):
         return
     edged = ("sword", "axe", "dagger", "spear", "polearm", "exotic")
     blunt = ("flail", "mace", "staff", "whip")
-    if not any(wields(ch, kind) for kind in edged + blunt):
+    if not any(skills.is_wielded(ch, kind, skills.WIELD_PRIMARY) for kind in edged + blunt):
         return
     handler_game.act("You deliver a critical strike!", ch, None, None, merc.TO_CHAR)
     handler_game.act("$n delivers a critical strike!", ch, None, None, merc.TO_ROOM)
     one_hit_new(ch, victim, dt, HIT_NOSPECIALS, HIT_UNBLOCKABLE, HIT_NOADD, 115, "critical strike")
     if victim.is_affected("critical strike"):
         return
-    if any(wields(ch, kind) for kind in edged):
+    if any(skills.is_wielded(ch, kind, skills.WIELD_PRIMARY) for kind in edged):
         handler_game.act(
             "$n's critical strike tears open an immense gash in your body!", ch, None, victim, merc.TO_VICT
         )
@@ -1758,7 +1740,7 @@ def check_critical_strike(ch: Living, victim: Living, dt: int | str) -> None:
             (
                 lv
                 for kind, lv in (("sword", 3), ("axe", 4), ("dagger", 2), ("polearm", 5), ("spear", 6))
-                if wields(ch, kind)
+                if skills.is_wielded(ch, kind, skills.WIELD_PRIMARY)
             ),
             10,
         )
@@ -1773,9 +1755,8 @@ def check_critical_strike(ch: Living, victim: Living, dt: int | str) -> None:
     )
     handler_game.act("$n's critical strike shatters $N's bones!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("Your critical strike shatters $N's bones!", ch, None, victim, merc.TO_CHAR)
-    modifier = next(
-        (mod for kind, mod in (("flail", -3), ("mace", -4), ("staff", -3), ("whip", -2)) if wields(ch, kind)), -1
-    )
+    loss = (("flail", -3), ("mace", -4), ("staff", -3), ("whip", -2))
+    modifier = next((mod for kind, mod in loss if skills.is_wielded(ch, kind, skills.WIELD_PRIMARY)), -1)
     for location in (merc.APPLY_STR, merc.APPLY_DEX):
         shatter = handler_game.AFFECT_DATA(
             type="critical strike", duration=3, level=1, location=location, modifier=modifier
@@ -1822,7 +1803,7 @@ def multi_hit(ch: Living, victim: Living, dt: int | str) -> None:
     if guard_throws_out(ch, victim):
         return
     if state.cabal_guard(victim) and state.char(ch).cabal == state.char(victim).cabal:
-        _do(victim, "cb", "How DARE you attack me, %s!" % ch.name)
+        state.do(victim, "cb", "How DARE you attack me, %s!" % ch.name)
 
     one_hit(ch, victim, dt)
     if ch.fighting != victim or dt in ("backstab", "ambush"):
@@ -1941,13 +1922,6 @@ def guard_throws_out(ch: Living, victim: Living) -> bool:
     return False
 
 
-def _do(ch: Living, command: str, argument: str = "") -> None:
-    """Run ``ch``'s command, if the game has it yet."""
-    run = getattr(ch, "do_" + command, None)
-    if run is not None:
-        run(argument)
-
-
 def mob_hit(ch: Living, victim: Living, dt: int | str) -> None:
     """KBK fight.c mob_hit 628-797: a mob's round. Its blow, an area attack,
     haste, the second and third attacks (and blows of a second weapon), the
@@ -2014,37 +1988,37 @@ def mob_skill(mob: Npc) -> None:
     number = game_utils.number_range(0, 9)
     if number == 0:
         if off & OffFlag.BASH:
-            _do(mob, "bash")
+            state.do(mob, "bash")
         elif off & OffFlag.TAIL:
-            _do(mob, "tail")
+            state.do(mob, "tail")
     elif number == 1:
         if off & OffFlag.BERSERK and not mob.is_affected(AffectFlag.BERSERK):
-            _do(mob, "berserk")
+            state.do(mob, "berserk")
     elif number == 2:
         if off & OffFlag.DISARM or (
             mob.get_weapon_sn() != "hand to hand" and mob.act & (ActFlag.WARRIOR | ActFlag.THIEF)
         ):
-            _do(mob, "disarm")
+            state.do(mob, "disarm")
     elif number == 3:
         if off & OffFlag.KICK:
-            _do(mob, "kick")
+            state.do(mob, "kick")
     elif number == 4:
         if off & OffFlag.DIRT_KICK:
-            _do(mob, "dirt")
+            state.do(mob, "dirt")
     elif number == 5:
         if off & OffFlag.TAIL:
-            _do(mob, "tail")
+            state.do(mob, "tail")
     elif number == 6:
         if off & OffFlag.TRIP:
-            _do(mob, "trip")
+            state.do(mob, "trip")
     elif number == 7:
         if off & OffFlag.CRUSH:
-            _do(mob, "crush")
+            state.do(mob, "crush")
     elif number == 8:
         if off & OffFlag.BACKSTAB:
-            _do(mob, "backstab")
+            state.do(mob, "backstab")
         elif off & undead_drain:
-            _do(mob, "undead_drain")
+            state.do(mob, "undead_drain")
     elif number == 9:
         if off & undead_drain:
-            _do(mob, "undead_drain")
+            state.do(mob, "undead_drain")

@@ -156,7 +156,7 @@ def do_teleport(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("They aren't here.\n")
         return
-    room = cast("Room", api.pack_module("kbk/lib/progs_helpers.py").random_room(victim))
+    room = cast("Room", api.pack_module("kbk/lib/sys_world.py").random_room(victim))
     if victim is not ch:
         victim.send("Whoosh, The world spins around you and you are somewhere else!\n")
     handler_game.act("$n vanishes!", victim, None, None, merc.TO_ROOM)
