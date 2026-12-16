@@ -468,3 +468,18 @@ def test_rename(players, said, online, monkeypatch, tmp_path):
     assert said(god) == "Character renamed.\n" and victim.name == "Newname"
     assert said(victim) == "Renamer has renamed you to Newname!\n"
     assert os.path.isdir(handler_pc.pfile_dir("Newname")) and not os.path.isdir(handler_pc.pfile_dir("Oldname"))
+
+
+def test_an_immortals_tell_finds_one_by_its_own_name(players, said):
+    """KBK act_comm.c do_tell 1121: by original_name for an immortal, by the
+    name it shows for a mortal."""
+    from rom24 import api
+
+    god, mortal, other = players("Tellgod", level=60), players("Tellmort"), players("Tellcloak")
+    api.pack_module("kbk/lib/state.py").cloak(other)
+    run(god, "tell tellcloak hello")
+    assert said(god) == "You tell Tellcloak 'hello'\n"
+    run(mortal, "tell tellcloak hello")
+    assert said(mortal) == "They aren't here.\n"
+    run(god, "tell cloaked hello")
+    assert said(god) == "They aren't here.\n"

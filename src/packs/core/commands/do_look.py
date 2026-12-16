@@ -9,6 +9,7 @@ from rom24 import merc
 from rom24 import game_utils
 from rom24 import handler_ch
 from rom24 import handler_game
+from rom24 import hooks
 from rom24 import interp
 from rom24 import api
 from rom24 import const
@@ -83,13 +84,9 @@ def do_look(ctx: api.CommandCtx) -> None:
     if not ch.check_blind():
         return
     room = ch.in_room
-    if (
-        not ch.is_npc()
-        and not ch.act & PlrFlag.HOLYLIGHT
-        and ch.in_room.is_dark()  # ty: ignore[missing-union-attribute] a looker in no room raises AttributeError here, as before: stock do_look (act_info.c 1013) hands room_is_dark the NULL in_room, which it dereferences (handler.c 2356)
-    ):
+    if hooks.too_dark(ch, cast("Room", room)):  # Room: a looker in no room raises AttributeError there, as before: stock do_look (act_info.c 1013) hands room_is_dark the NULL in_room, which it dereferences (handler.c 2356)
         ch.send("It is pitch black ... \n")
-        handler_ch.show_char_to_char(cast("Room", room).people, ch)  # Room: room is ch.in_room, whose is_dark() the test above called (it raises AttributeError for None)
+        handler_ch.show_char_to_char(cast("Room", room).people, ch)  # Room: as above
         return
     argument, arg1 = game_utils.read_word(argument)
     argument, arg2 = game_utils.read_word(argument)
@@ -98,19 +95,14 @@ def do_look(ctx: api.CommandCtx) -> None:
     if not arg1 or arg1 == "auto":
         # 'look' or 'look auto'
         ch.send(room.name)  # ty: ignore[missing-union-attribute] a looker in no room raises AttributeError here, as before: stock do_look (act_info.c 1028) reads the NULL in_room's name
-        # Stock 1030-1034: " [Room %d]" for an immortal NPC or holylight.
-        if ch.is_immortal() and (ch.is_npc() or ch.act & PlrFlag.HOLYLIGHT):
-            ch.send(" [[Room %d]]" % cast("Room", room).vnum)  # Room: room is ch.in_room, whose name the send above read (it raises AttributeError for None)
-        # Port-only immortal omni mode: the room's instance id. PLR_OMNI
-        # is ACT_GAIN's bit, so read it only on a player, as stock reads
-        # every PLR_ bit (`!IS_NPC(ch) && IS_SET(ch->act, ...)`).
-        if not ch.is_npc() and ch.act & PlrFlag.OMNI:
-            ch.send(" Room[[{room.instance_id}]]".format(room=room))
-        ch.send("\n")
+        ch.send(hooks.room_mark(cast("Room", room), ch) + "\n")  # Room: room is ch.in_room, whose name the send above read (it raises AttributeError for None)
         # Stock 1038-1043: "  " and the description, which ends in its own
         # newline (db.c fread_string keeps it).
         if not arg1 or (not ch.is_npc() and not ch.comm & CommFlag.BRIEF):
             ch.send("  " + cast("Room", room).description)  # Room: room is ch.in_room, whose name the send above read (it raises AttributeError for None)
+        lines = hooks.room_lines(cast("Room", room), ch)  # Room: as above
+        if lines:
+            ch.send(lines)
         if not ch.is_npc() and ch.act & PlrFlag.AUTOEXIT:
             ch.send("\n")
             ch.do_exits("auto")

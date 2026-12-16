@@ -180,3 +180,10 @@ def test_a_type_checking_stub_is_not_a_definition():
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip().splitlines()[-1] == '["real", "runtime_only"]'
+
+
+def test_a_channels_row_is_its_command():
+    """rom24.api.channel makes do_gossip and the rest from one row each."""
+    rows = _rows(run_tool("--module", "act_comm.c"))
+    for name in ("gossip", "music", "quote", "grats"):
+        assert rows["do_" + name][3].startswith("src/packs/core/commands/channels.py:"), rows["do_" + name]

@@ -5,7 +5,9 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import channels
 from rom24 import handler_game
+from rom24 import hooks
 from rom24 import merc
 from rom24 import interp
 from rom24 import instance
@@ -81,18 +83,19 @@ def do_pmote(ctx: api.CommandCtx) -> None:
     if not argument:
         ch.send("Emote what?\n")
         return
-    handler_game.act("$n $t", ch, argument, None, merc.TO_CHAR)
+    said = channels.words(ch, argument, "pmote")
+    if said is None:
+        return
+    handler_game.act("$n $t", ch, said, None, merc.TO_CHAR)
     matches = 0
     for vch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] an emoter in no room raises AttributeError here, as before: stock do_pmote (act_comm.c 1048) walks the NULL in_room's people (act above returns for a NULL room)
         vch = instance.characters[vch_id]
         if vch.desc is None or vch == ch:
             continue
-        temp, matches = _pmote_splice(argument, vch.name, matches)
-        if temp is None:
-            handler_game.act("$N $t", vch, argument, ch, merc.TO_CHAR)
-            continue
-        handler_game.act("$N $t", vch, temp, ch, merc.TO_CHAR)
-    return
+        heard = hooks.speech(ch, said, "pmote")
+        temp, matches = _pmote_splice(heard, vch.name, matches)
+        channels.hear(ch, vch, heard if temp is None else temp, "$n $t", "pmote")
+    hooks.spoke(ch, said, "pmote")
 
 
 api.register("pmote", do_pmote, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

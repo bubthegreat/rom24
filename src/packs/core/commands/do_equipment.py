@@ -6,7 +6,7 @@ logger = logging.getLogger(__name__)
 
 from rom24 import merc
 from rom24 import interp
-from rom24 import handler_item
+from rom24 import hooks
 from rom24 import api
 
 
@@ -23,7 +23,7 @@ def do_equipment(ctx: api.CommandCtx) -> None:
             continue
         ch.send(merc.eq_slot_strings[slot])
         if ch.can_see_item(item):
-            ch.send(handler_item.format_item_to_char(item, ch, True) + "\n")
+            ch.send(hooks.item_line(item, ch, True) + "\n")
         else:
             ch.send("something.\n")
         found = True

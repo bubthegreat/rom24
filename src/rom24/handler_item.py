@@ -847,8 +847,8 @@ def set_stock_value(item: Items, index: int, value: int) -> None:
 
 
 def format_item_to_char(item: Items, ch: Living, fShort: bool) -> str:
-    if type(item) == int:
-        item = instance.items[item]
+    """Stock act_info.c format_obj_to_char. The lists ask hooks.item_line,
+    whose stock answer this is."""
     buf: str = ""
     if (fShort and not item.short_descr) or not item.description:
         return buf

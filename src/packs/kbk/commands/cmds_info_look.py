@@ -1,14 +1,8 @@
-"""KBK's commands that look at the world (KBK act_info.c): look, read,
-examine, glance, exits, scan, where, consider, compare, count, inventory,
-equipment, lore, eye (of the predator) and xlook.
-
-KBK draws a thing and a character its own way (format_obj_to_char,
-show_list_to_char, show_char_to_char_0/1/2), so this file has its own
-copies of them, and every command here uses those. KBK's colour codes are
+"""KBK's commands that look at the world (KBK act_info.c): examine, glance,
+exits, scan, where, consider, compare, count, lore, eye (of the predator) and
+xlook. `look`, `read`, `inventory` and `equipment` are stock's: how KBK shows
+a thing, a character and a room is in hooks/looks.py. KBK's colour codes are
 left out, as the area converter leaves them out.
-
-Not here yet, because nothing in the pack has it:
-- OLC's security: one is a builder of an area by its builders list only.
 """
 
 from __future__ import annotations
@@ -21,66 +15,29 @@ from rom24 import (
     fight,
     flags,
     game_utils,
+    handler_ch,
     handler_game,
     instance,
     merc,
     state_checks,
 )
-from rom24.flags import AffectFlag, CommFlag, ContainerFlag, ExitFlag, ExtraFlag, PlrFlag, RoomFlag
+from rom24.flags import AffectFlag, ContainerFlag, ExitFlag, PlrFlag, RoomFlag
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from rom24.handler_item import Items
-    from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
-    from rom24.world_classes import Area
 
 # KBK's own flags, as flags/flags.py has them (the same name and bit is no change).
-HIDDEN = api.flag(api.ExtraFlag, "hidden", 1 << 28)
-CAMOUFLAGE = api.flag(api.AffectFlag, "camouflage", 1 << 30)
 NOBASH = api.flag(api.ExitFlag, "nobash", 1 << 12)
 NONOBVIOUS = api.flag(api.ExitFlag, "nonobvious", 1 << 13)
 EVALUATION = api.flag(api.PlrFlag, "evaluation", 1 << 9)
 
 HIGHEST = 60  # KBK's MAX_LEVEL: `ch->level == 60`
-
-# KBK act_info.c 36-58 where_name, by the engine's places in KBK's order
-# (WEAR_LIGHT 0 to WEAR_HOLD 17), then the brand and the strap (19, 20). KBK's
-# dual wield has no place in the engine. Stock's "float" is not KBK's: it
-# comes last, with stock's words.
-WHERE = {
-    "light": "<used as light>     ",
-    "left_finger": "<worn on finger>    ",
-    "right_finger": "<worn on finger>    ",
-    "neck": "<worn around neck>  ",
-    "collar": "<worn around neck>  ",
-    "body": "<worn on torso>     ",
-    "head": "<worn on head>      ",
-    "legs": "<worn on legs>      ",
-    "feet": "<worn on feet>      ",
-    "hands": "<worn on hands>     ",
-    "arms": "<worn on arms>      ",
-    "off_hand": "<worn as shield>    ",
-    "about_body": "<worn on body>      ",
-    "waist": "<worn on waist>     ",
-    "left_wrist": "<worn around wrist> ",
-    "right_wrist": "<worn around wrist> ",
-    "main_hand": "<wielded>           ",
-    "held": "<held>              ",
-    "dual_wield": "<dual wielded>      ",  # WEAR_DUAL_WIELD 18 (flags/progs2_wear_slots.py)
-    "brand": "<branded>           ",  # WEAR_BRAND 19 (flags/progs2_wear_slots.py)
-    "strapped": "<strapped on back>  ",  # WEAR_STRAPPED 20
-    "float": "<floating nearby>   ",
-}
-
-# KBK tables.c 1109-1123 sector_table names, by sector.
-SECTORS = (
-    "inside city field forest hills mountains water water unused air desert road underwater".split()
-)
 
 DIRECTIONS = {"n": 0, "north": 0, "e": 1, "east": 1, "s": 2, "south": 2, "w": 3, "west": 3, "u": 4, "up": 4, "d": 5, "down": 5}
 
@@ -103,223 +60,9 @@ def _to_room(exit_: Any) -> Room | None:  # noqa: ANN401 the engine's exit (worl
     return instance.rooms[exit_.to_room]
 
 
-def true_name(ch: Living) -> str:
-    """KBK char_data original_name: one's own name under a disguise."""
-    return ch.true_name
+# --- examine and glance ------------------------------------------------------------------
 
 
-def pers(ch: Living, looker: Living) -> str:
-    """KBK act_info.c 5001-5021 pers (PERS)."""
-    if looker.can_see(ch):
-        if ch.is_npc():
-            return ch.short_descr
-        return "a cloaked figure" if ch.is_affected("cloak form") else ch.name
-    return "An Immortal" if ch.is_immortal() and not ch.is_npc() else "someone"
-
-
-def check_blind(ch: Living) -> bool:
-    """KBK act_info.c 731-745 check_blind."""
-    if not ch.is_npc() and ch.act & PlrFlag.HOLYLIGHT:
-        return True
-    if ch.is_affected(AffectFlag.BLIND):
-        ch.send("You can't see a thing!\n")
-        return False
-    return True
-
-
-def _upper_first(text: str) -> str:
-    return text[:1].upper() + text[1:]
-
-
-# --- how a thing and a character look (KBK act_info.c 119-729) ---------------------------
-
-
-def format_obj(item: Items, ch: Living, short: bool) -> str:
-    """KBK act_info.c 119-163 format_obj_to_char."""
-    if (short and not item.short_descr) or not item.description:
-        return ""
-    buf = ""
-    if state_checks.affect_find(item.affected, "unholy bless") is not None:
-        buf += "(Unholy Blessing) "
-    if item.extra_flags & ExtraFlag.INVIS:
-        buf += "(Invis) "
-    if ch.is_affected(AffectFlag.DETECT_EVIL) and item.extra_flags & ExtraFlag.EVIL:
-        buf += "(Red Aura) "
-    if ch.is_affected(AffectFlag.DETECT_GOOD) and item.extra_flags & ExtraFlag.BLESS:
-        buf += "(Blue Aura) "
-    if ch.is_affected(AffectFlag.DETECT_MAGIC) and item.extra_flags & ExtraFlag.MAGIC:
-        buf += "(Magical) "
-    if item.extra_flags & ExtraFlag.GLOW:
-        buf += "(Glowing) "
-    if item.extra_flags & ExtraFlag.HUM:
-        buf += "(Humming) "
-    if item.extra_flags & HIDDEN and ch.is_immortal():
-        buf += "(Hidden) "
-    return buf + terminal.as_typed(item.short_descr if short else item.description)
-
-
-def show_list(ids: Iterable[int], ch: Living, short: bool, nothing: bool) -> None:
-    """KBK act_info.c 170-300 show_list_to_char. An NPC or one with holy
-    light sees each thing's vnum."""
-    if not ch.desc:
-        return
-    combine = ch.is_npc() or ch.comm & CommFlag.COMBINE
-    shown: list[list[Any]] = []  # [text, count]
-    for number in ids:
-        item = instance.items[number]
-        if item.extra_flags & HIDDEN and not ch.is_immortal() and not short:
-            continue
-        if item.equipped_to or not ch.can_see_item(item):
-            continue
-        text = format_obj(item, ch, short)
-        if ch.is_npc() or ch.act & PlrFlag.HOLYLIGHT:
-            text += "  [[%5d]]" % item.vnum
-        for entry in shown if combine else ():
-            if entry[0] == text:
-                entry[1] += 1
-                break
-        else:
-            shown.append([text, 1])
-    from rom24 import comm  # it imports the handlers, so not at load time
-
-    output = game_utils.Buffer()
-    for text, count in shown:
-        if not text:
-            continue
-        if combine:
-            output.add("(%2d) " % count if count != 1 else "     ")
-        output.add(text + "\n")
-    if nothing and not shown:
-        if combine:
-            ch.send("     ")
-        ch.send("Nothing.\n")
-    comm.page_to_char(output.string, ch)
-
-
-_ON = (  # KBK act_info.c 402-500: the word and the furniture bits of each position
-    (merc.POS_SLEEPING, "sleeping", api.FurnitureFlag.SLEEP_AT, api.FurnitureFlag.SLEEP_ON),
-    (merc.POS_RESTING, "resting", api.FurnitureFlag.REST_AT, api.FurnitureFlag.REST_ON),
-    (merc.POS_SITTING, "sitting", api.FurnitureFlag.SIT_AT, api.FurnitureFlag.SIT_ON),
-    (merc.POS_STANDING, "standing", api.FurnitureFlag.STAND_AT, api.FurnitureFlag.STAND_ON),
-)
-
-
-def show_char_0(victim: Living, ch: Living) -> None:
-    """KBK act_info.c 302-541 show_char_to_char_0: one line for one who is
-    in the room. KBK's "(Ghost)" (char_data ghost) is the engine's marks:
-    this pack's ghosts (hooks/ghosts.py). KBK's "(GHOST)" for one who has
-    just died (pc_data death_status) is not here: the pack has no such
-    state."""
-    state = api.pack_module("kbk/lib/state.py")
-    buf = ""
-    if ch.is_immortal() and victim.is_npc():
-        buf += "[[Mob: %d]] " % cast("Npc", victim).vnum
-    if state.is_newbie(victim):
-        buf += "(NEWBIE) "
-    if victim.is_affected(AffectFlag.INVISIBLE):
-        buf += "(Invis) "
-    if victim.invis_level > merc.LEVEL_HERO:
-        buf += "(Wizi) "
-    if victim.is_affected("earthfade"):
-        buf += "(Earthfade) "
-    if victim.is_affected(AffectFlag.HIDE):
-        buf += "(Hide) "
-    if victim.get_skill("veil of the opaque") == 100:
-        buf += "(Veiled) "
-    if victim.is_affected("aura"):
-        buf += "(Aura) "
-    if victim.is_affected(CAMOUFLAGE):
-        buf += "(Camouflage) "
-    if victim.is_affected(AffectFlag.CHARM):
-        buf += "(Charmed) "
-    if victim.is_affected(AffectFlag.PASS_DOOR):
-        buf += "(Translucent) "
-    if victim.is_affected(AffectFlag.FAERIE_FIRE):
-        buf += "(Pink Aura) "
-    if victim.is_affected("incandescense"):
-        buf += "(Glowing) "
-    if victim.is_affected("faerie fog"):
-        buf += "(Purple Aura) "
-    buf += terminal.as_typed(api.hooks.marks(victim))
-    if victim.is_evil() and ch.is_affected(AffectFlag.DETECT_EVIL):
-        buf += "(Red Aura) "
-    if victim.is_good() and ch.is_affected(AffectFlag.DETECT_GOOD):
-        buf += "(Golden Aura) "
-    shroud = victim.is_affected("shroud")
-    if victim.is_affected(AffectFlag.SANCTUARY) and not shroud:
-        buf += "(White Aura) "
-    if shroud:
-        buf += "(Black Aura) "
-    if victim.is_affected("snare"):
-        buf += "(Ensnared) "
-    cloaked = victim.is_affected("cloak form")
-    if not victim.is_npc() and cloaked and (ch.level > merc.LEVEL_HERO or api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "ancient"):
-        buf += "[[%s]] " % true_name(victim)
-    if victim.is_npc():
-        ch.send(buf + terminal.as_typed(victim.long_descr))
-        return
-    disguised = victim.is_affected("disguise")
-    # KBK capitalize: the first letter up, the rest down.
-    buf += terminal.as_typed(game_utils.capitalize(pers(victim, ch)))
-    if not ch.comm & CommFlag.BRIEF and victim.position == merc.POS_STANDING and not ch.on and not cloaked and not disguised:
-        buf += terminal.as_typed(cast("Pc", victim).title)
-    if ch.is_immortal() and disguised:
-        buf += " (%s in disguise)" % true_name(victim)
-    on = instance.items.get(victim.on) if victim.on else None
-    if victim.position == merc.POS_DEAD:
-        buf += " is DEAD!!"
-    elif victim.position == merc.POS_MORTAL:
-        buf += " is mortally wounded."
-    elif victim.position == merc.POS_INCAP:
-        buf += " is incapacitated."
-    elif victim.position == merc.POS_STUNNED:
-        buf += " is lying here stunned."
-    elif victim.position == merc.POS_FIGHTING:
-        buf += " is here, fighting "
-        foe = victim.fighting
-        if foe is None:
-            buf += "thin air??"
-        elif foe is ch:
-            buf += "YOU!"
-        elif victim.in_room is foe.in_room:
-            buf += "%s." % terminal.as_typed(pers(foe, ch))
-        else:
-            buf += "someone who left??"
-    for position, word, at, upon in _ON:
-        if victim.position != position:
-            continue
-        if on is None:
-            buf += " is here." if position == merc.POS_STANDING else " is %s here." % word
-        else:
-            bits = cast("int", on.value[2])  # furniture: value[2] is its position bits
-            place = "at" if bits & at else "on" if bits & upon else "in"
-            buf += " is %s %s %s." % (word, place, terminal.as_typed(on.short_descr))
-    ch.send(_upper_first(buf) + "\n")
-
-
-def _show_desc(victim: Living, ch: Living) -> None:
-    """KBK act_info.c 4303-4317 showDesc."""
-    if victim.is_affected("cloak form"):
-        ch.send("The figure is buried deep within a dark colored cloak.\n")
-    elif victim.description:
-        ch.send(terminal.as_typed(victim.description))
-    else:
-        handler_game.act("You see nothing special about $M.", ch, None, victim, merc.TO_CHAR)
-
-
-def _percent(victim: Living) -> int:
-    return game_utils.c_div(100 * victim.hit, victim.max_hit) if victim.max_hit > 0 else -1
-
-
-_HEALTH = (  # KBK act_info.c 4319-4350 showHealth
-    (100, " is in excellent condition."),
-    (90, " has a few scratches."),
-    (75, " has some small wounds and bruises."),
-    (50, " has quite a few wounds."),
-    (30, " is bleeding profusely."),
-    (15, " is writhing in agony."),
-    (0, " is convulsing on the ground."),
-)
 _GLANCE = (  # KBK act_info.c 593-617, without evaluation
     (100, " is in perfect condition."),
     (90, " has a few scratches."),
@@ -345,302 +88,12 @@ _EVALUATION = (  # KBK act_info.c 567-591, with evaluation
 )
 
 
-def _condition(victim: Living, ch: Living, table: tuple[tuple[int, str], ...], last: str) -> None:
-    percent = _percent(victim)
-    words = next((said for least, said in table if percent >= least), last)
-    ch.send(_upper_first(terminal.as_typed(pers(victim, ch)) + words + "\n"))
+def _glanced(victim: Living, percent: int) -> str:
+    return next((words for least, words in _GLANCE if percent >= least), " is nearly dead.")
 
 
-def _show_worn(victim: Living, ch: Living, vnum_form: str) -> bool:
-    """What one wears, as showEq and show_char_to_char_2 list it."""
-    found = False
-    for place, words in WHERE.items():
-        item = victim.get_eq(place)
-        if item is None or not ch.can_see_item(item):
-            continue
-        if not found:
-            ch.send("\n")
-            handler_game.act("$N is using:", ch, None, victim, merc.TO_CHAR)
-            found = True
-        ch.send(words + format_obj(item, ch, True))
-        if ch.is_immortal() and ch.act & PlrFlag.HOLYLIGHT:
-            ch.send(vnum_form % item.vnum)
-        ch.send("\n")
-    return found
-
-
-def _peek(victim: Living, ch: Living) -> None:
-    """KBK act_info.c 4386-4397 showInventory (and 663-668)."""
-    if victim is not ch and not ch.is_npc() and game_utils.number_percent() < ch.get_skill("peek"):
-        ch.send("\nYou peek at the inventory:\n")
-        cast("Pc", ch).check_improve("peek", True, 4)
-        show_list(victim.inventory, ch, True, True)
-
-
-def show_char_1(victim: Living, ch: Living) -> None:
-    """KBK act_info.c 543-565 show_char_to_char_1: a look at one."""
-    if victim.can_see(ch):
-        if ch is victim:
-            handler_game.act("$n looks at $mself.", ch, None, None, merc.TO_ROOM)
-        else:
-            handler_game.act("$n looks at you.", ch, None, victim, merc.TO_VICT)
-            handler_game.act("$n looks at $N.", ch, None, victim, merc.TO_NOTVICT)
-    _show_desc(victim, ch)
-    _condition(victim, ch, _HEALTH, " is bleeding to death.")
-    cloaked = victim.is_affected("cloak form")
-    if not cloaked:
-        _show_worn(victim, ch, "  [[%5d]]")
-        _peek(victim, ch)
-
-
-def show_char_2(victim: Living, ch: Living) -> None:
-    """KBK act_info.c 567-676 show_char_to_char_2: a glance at one."""
-    if victim.can_see(ch):
-        if ch is victim:
-            handler_game.act("$n glances at $mself.", ch, None, None, merc.TO_ROOM)
-        else:
-            handler_game.act("$n glances at you.", ch, None, victim, merc.TO_VICT)
-            handler_game.act("$n glances at $N.", ch, None, victim, merc.TO_NOTVICT)
-    if ch.act & EVALUATION:
-        _condition(victim, ch, _EVALUATION, " is nearly dead.")
-    else:
-        _condition(victim, ch, _GLANCE, " is nearly dead.")
-    _show_worn(victim, ch, "  [[%5d]]")
-    if victim is not ch and not ch.is_npc() and (ch.is_immortal() or not victim.is_immortal()):
-        if game_utils.number_percent() < ch.get_skill("peek"):
-            ch.send("\nYou peek at the inventory:\n")
-            cast("Pc", ch).check_improve("peek", True, 4)
-            show_list(victim.inventory, ch, True, True)
-
-
-def show_chars(room: Room, ch: Living) -> None:
-    """KBK act_info.c 678-729 show_char_to_char. In a globe of darkness one
-    sees only the eyes of those who see in the dark (KBK reads the infrared
-    of the one seen)."""
-    state = api.pack_module("kbk/lib/state.py")
-    cant_see = _dark_by_globe(ch)
-    for rch in state.people(room):
-        if rch is ch or ch.trust < rch.invis_level:
-            continue
-        if cant_see and rch.is_affected(AffectFlag.INFRARED):
-            ch.send("You see glowing red eyes watching YOU!\n")
-        elif cant_see:
-            continue
-        elif ch.can_see(rch):
-            show_char_0(rch, ch)
-        elif _room(ch).is_dark() and rch.is_affected(AffectFlag.INFRARED):
-            ch.send("You see glowing red eyes watching YOU!\n")
-
-
-# --- look --------------------------------------------------------------------------------
-
-
-def _area(room: Room) -> Area | None:
-    """A room's area (its name is the key)."""
-    return instance.area_templates.get(room.area)
-
-
-def _is_builder(ch: Living, room: Room) -> bool:
-    """KBK olc.h 257 IS_BUILDER, by the area's builders only (OLC's
-    security is not here)."""
-    area = _area(room)
-    if ch.is_npc() or area is None:
-        return False
-    builders = cast("str", area.packs["kbk"].builders)
-    return ch.name in builders or "All" in builders
-
-
-def _look_in(ch: Living, what: str) -> None:
-    """KBK act_info.c 1567-1622: 'look in'."""
-    if not what:
-        ch.send("Look in what?\n")
-        return
-    item = ch.get_item_here(what)
-    if item is None:
-        ch.send("You do not see that here.\n")
-        return
-    if item.item_type == merc.ITEM_DRINK_CON:
-        amount, capacity = cast("int", item.value[1]), cast("int", item.value[0])
-        if amount <= 0:
-            ch.send("It is empty.\n")
-            return
-        if amount < game_utils.c_div(capacity, 4):
-            share = "less than half-"
-        elif amount < game_utils.c_div(3 * capacity, 4):
-            share = "about half-"
-        else:
-            share = "more than half-"
-        ch.send("It's %sfilled with  a %s liquid.\n" % (share, const.liq_table[cast("str", item.value[2])].color))
-    elif item.item_type in (merc.ITEM_CONTAINER, merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC):
-        if cast("int", item.value[1]) & ContainerFlag.CLOSED:
-            ch.send("It is closed.\n")
-            return
-        handler_game.act("$p holds:", ch, item, None, merc.TO_CHAR)
-        show_list(item.inventory, ch, True, True)
-    else:
-        ch.send("That is not a container.\n")
-
-
-def _look_room(ch: Living, arg1: str) -> None:
-    """KBK act_info.c 1517-1565: 'look' and 'look auto'."""
-    room = _room(ch)
-    ch.send(room.name)
-    if ch.is_immortal() and (ch.is_npc() or ch.act & PlrFlag.HOLYLIGHT or _is_builder(ch, room)):
-        sector = SECTORS[room.sector_type] if 0 <= room.sector_type < len(SECTORS) else "undefined"
-        ch.send(" [[Room: %d]] [[Area: %s]] [[Sector: %s]]" % (room.vnum, room.area, sector))
-    ch.send("\n")
-    if not arg1 or (not ch.is_npc() and not ch.comm & CommFlag.BRIEF):
-        ch.send("  " + room.description)
-    _room_affect_lines(ch)
-    if not ch.is_npc() and ch.act & PlrFlag.AUTOEXIT:
-        ch.send("\n")
-        ch.do_exits("auto")
-    show_list(room.items, ch, False, False)
-    show_chars(room, ch)
-
-
-def _look_extra(ch: Living, arg3: str, number: int) -> int | None:
-    """KBK act_info.c 1630-1705: an extra description, or a thing by its
-    name. None when found; else how many matched."""
-    count = 0
-    room = _room(ch)
-    for ids, carried in ((ch.inventory, True), (room.items, False)):
-        for number_ in ids:
-            item = instance.items[number_]
-            if not ch.can_see_item(item):
-                continue
-            index = instance.item_templates.get(item.vnum)
-            passed = False
-            for texts in (item.extra_descr, index.extra_descr if index is not None else []):
-                pdesc = game_utils.get_extra_descr(arg3, texts)
-                if pdesc is None:
-                    continue
-                count += 1
-                if count == number:
-                    ch.send(terminal.as_typed(pdesc))
-                    return None
-                if carried:
-                    passed = True
-                    break
-            if passed:
-                continue
-            if game_utils.is_name(arg3, item.name.lower()):
-                count += 1
-                if count == number:
-                    ch.send("%s\n" % terminal.as_typed(item.description))
-                    return None
-    pdesc = game_utils.get_extra_descr(arg3, room.extra_descr)
-    if pdesc is not None:
-        count += 1
-        if count == number:
-            ch.send(pdesc)
-            return None
-    return count
-
-
-def _dark_by_globe(ch: Living) -> bool:
-    """KBK act_info.c 685-702 and 1488-1508: a globe of darkness hides the
-    room from a player who is no dark-elf, unless what one wears gives a
-    light of 8 (a glowing thing 1, a light 3)."""
-    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
-    if ch.is_npc() or ch.race.name == "dark-elf" or not raffects.room_affected(ch.in_room, "globe of darkness"):
-        return False
-    worn = [instance.items[i] for i in ch.equipped.values() if i is not None and i in instance.items]
-    second = api.pack_module("kbk/lib/state.py").second_weapon(ch)
-    if second is not None and second not in worn:
-        worn.append(second)  # KBK's WEAR_DUAL_WIELD is one of its MAX_WEAR
-    light = 0
-    for obj in worn:
-        if obj.extra_flags & ExtraFlag.GLOW:
-            light += 1
-        if obj.item_type == merc.ITEM_LIGHT:
-            light += 3
-    return light < 8
-
-
-def _room_affect_lines(ch: Living) -> None:
-    """KBK act_info.c 1541-1554: what `look` shows of the room's affects:
-    their list to an immortal who has holylight or builds the area (KBK's
-    do_raffects, commands/wiz_world.py), the ice, the hurricane, and
-    the blizzard. KBK asks for gsn_blizzard, which is "blizzard room
-    affect" (const.c 7777), not the spell's own: that line never shows."""
-    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
-    room = _room(ch)
-    if ch.is_immortal() and (ch.act & PlrFlag.HOLYLIGHT or _is_builder(ch, room)):
-        ch.send("\n")
-        api.pack_module("kbk/commands/wiz_world.py").raffects(ch)
-    if raffects.room_affected(room, raffects.AFF_ROOM_ICE_SLICK):
-        ch.send("\nThe ground here is covered in a sheet of ice.\n")
-    if raffects.room_affected(room, "hurricane"):
-        ch.send("\nThe billowing winds of a hurricane rage in this room.\n")
-    if raffects.room_affected(room, "blizzard room affect"):
-        ch.send("Biting winds blow furiously from a mighty blizzard here!\n")
-
-
-@api.command("look", pos=merc.POS_RESTING, override=True)
-def do_look(ctx: api.CommandCtx) -> None:
-    """KBK act_info.c 1449-1758 do_look. Unlike stock, one with infrared
-    sees in the dark, and an immortal sees the room's area and sector by
-    its vnum. A bare `look <container>` shows the container, not what it
-    holds (KBK has no such default)."""
-    ch = ctx.ch
-    if not ch.desc:
-        return
-    if ch.position < merc.POS_SLEEPING:
-        ch.send("You can't see anything but stars!\n")
-        return
-    if ch.position == merc.POS_SLEEPING:
-        ch.send("You can't see anything, you're sleeping!\n")
-        return
-    if not check_blind(ch):
-        return
-    room = _room(ch)
-    pitch_black = not ch.is_npc() and not ch.act & PlrFlag.HOLYLIGHT and room.is_dark() and not ch.is_affected(AffectFlag.INFRARED)
-    if pitch_black or (not ch.is_npc() and not ch.is_immortal() and _dark_by_globe(ch)):
-        ch.send("It is pitch black ... \n")
-        show_chars(room, ch)
-        return
-    arg1 = ctx.word()
-    arg2 = ctx.word()
-    number, arg3 = game_utils.number_argument(arg1)
-    if not arg1 or arg1 == "auto":
-        _look_room(ch, arg1)
-        return
-    if arg1 in ("i", "in", "on"):
-        _look_in(ch, arg2)
-        return
-    victim = ch.get_char_room(arg1)
-    if victim is not None:
-        show_char_1(victim, ch)
-        return
-    count = _look_extra(ch, arg3, number)
-    if count is None:
-        return
-    if count > 0 and count != number:
-        if count == 1:
-            ch.send("You only see one %s here.\n" % terminal.as_typed(arg3))
-        else:
-            ch.send("You only see %d of those here.\n" % count)
-        return
-    door = DIRECTIONS.get(arg1)
-    if door is None:
-        ch.send("You do not see that here.\n")
-        return
-    pexit = room.exit[door]
-    if pexit is None:
-        ch.send("Nothing special there.\n")
-        return
-    ch.send(pexit.description if pexit.description else "Nothing special there.\n")
-    if pexit.keyword and pexit.keyword[0] != " ":
-        if pexit.exit_info & ExitFlag.CLOSED:
-            handler_game.act("The $d is closed.", ch, None, pexit.keyword, merc.TO_CHAR)
-        elif pexit.exit_info & ExitFlag.ISDOOR:
-            handler_game.act("The $d is open.", ch, None, pexit.keyword, merc.TO_CHAR)
-
-
-api.register("l", do_look, pos=merc.POS_RESTING, override=None)
-api.register("lo", do_look, pos=merc.POS_RESTING, override=None)
-api.register("read", do_look, pos=merc.POS_RESTING, override=True)
+def _evaluated(victim: Living, percent: int) -> str:
+    return next((words for least, words in _EVALUATION if percent >= least), " is nearly dead.")
 
 
 @api.command("examine", pos=merc.POS_RESTING, override=True)
@@ -661,7 +114,7 @@ def do_examine(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_SLEEPING:
         ch.send("You can't see anything, you're sleeping!\n")
         return
-    if not check_blind(ch):
+    if not ch.check_blind():
         return
     ch.do_look(arg)
     item = ch.get_item_here(arg)
@@ -684,16 +137,26 @@ def do_glance(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_SLEEPING:
         ch.send("You can't see anything, you're sleeping!\n")
         return
-    if not check_blind(ch):
+    if not ch.check_blind():
         return
     victim = ch.get_char_room(ctx.arg)
     if victim is None:
         ch.send("That person isn't here.\n")
         return
-    if victim.is_affected("cloak form"):
-        ch.send("The figure is buried deep within a dark colored cloak.\n")
+    if victim.is_affected("cloak"):
+        ch.send(api.hooks.description_seen(victim, ch))
         return
-    show_char_2(victim, ch)
+    # KBK act_info.c 567-676 show_char_to_char_2.
+    if victim.can_see(ch):
+        if ch is victim:
+            handler_game.act("$n glances at $mself.", ch, None, None, merc.TO_ROOM)
+        else:
+            handler_game.act("$n glances at you.", ch, None, victim, merc.TO_VICT)
+            handler_game.act("$n glances at $N.", ch, None, victim, merc.TO_NOTVICT)
+    handler_ch.show_condition(victim, ch, _evaluated if ch.act & EVALUATION else _glanced)
+    handler_ch.show_worn(victim, ch)
+    if ch.is_immortal() or not victim.is_immortal():
+        handler_ch.peek(victim, ch)
 
 
 # --- exits and scan ---------------------------------------------------------------------
@@ -729,7 +192,7 @@ def do_exits(ctx: api.CommandCtx) -> None:
     a mortal's list of `exits` only by its "found"."""
     ch = ctx.ch
     auto = ctx.arg.lower() == "auto"
-    if not check_blind(ch):
+    if not ch.check_blind():
         return
     imm = ch.is_immortal()
     room = _room(ch)
@@ -783,7 +246,7 @@ def _scan_list(room: Room, ch: Living, depth: int, door: int) -> None:
         if rch is ch or (not rch.is_npc() and rch.invis_level > ch.trust):
             continue
         if ch.can_see(rch):
-            show_char_0(rch, ch)
+            ch.send(api.hooks.char_line(rch, ch))
 
 
 @api.command("scan", pos=merc.POS_RESTING, override=True)
@@ -877,7 +340,7 @@ def do_where(ctx: api.CommandCtx) -> None:
                 and ch.can_see(victim)
                 and game_utils.is_name(arg, victim.name)
             ):
-                ch.send(_where_line(ch, victim, pers(victim, ch)))
+                ch.send(_where_line(ch, victim, state_checks.PERS(victim, ch)))
                 return
         handler_game.act("You didn't find any $T.", ch, None, arg, merc.TO_CHAR)
 
@@ -992,44 +455,6 @@ def do_count(ctx: api.CommandCtx) -> None:
         ch.send("There are %d characters on, the most so far today.\n" % count)
     else:
         ch.send("There are %d characters on, the most on today was %d.\n" % (count, merc.max_on))
-
-
-# --- inventory and equipment ---------------------------------------------------------------
-
-
-@api.command("inventory", pos=merc.POS_DEAD, override=True)
-def do_inventory(ctx: api.CommandCtx) -> None:
-    """KBK act_info.c 3237-3242 do_inventory."""
-    ctx.ch.send("You are carrying:\n")
-    show_list(ctx.ch.inventory, ctx.ch, True, True)
-
-
-api.register("i", do_inventory, pos=merc.POS_DEAD, override=None, before="inventory")
-api.register("in", do_inventory, pos=merc.POS_DEAD, override=None, before="inventory")
-
-
-@api.command("equipment", pos=merc.POS_DEAD, override=True)
-def do_equipment(ctx: api.CommandCtx) -> None:
-    """KBK act_info.c 3244-3280 do_equipment, with KBK's names of places
-    and, for an immortal with holy light, each thing's vnum."""
-    ch = ctx.ch
-    ch.send("You are using:\n")
-    found = False
-    for place, words in WHERE.items():
-        item = ch.get_eq(place)
-        if item is None:
-            continue
-        ch.send(words)
-        if ch.can_see_item(item):
-            ch.send(format_obj(item, ch, True))
-            if ch.is_immortal() and ch.act & PlrFlag.HOLYLIGHT:
-                ch.send("  [[%5d]]" % item.vnum)
-            ch.send("\n")
-        else:
-            ch.send("something.\n")
-        found = True
-    if not found:
-        ch.send("Nothing.\n")
 
 
 # --- lore, eye of the predator, xlook ------------------------------------------------------
@@ -1188,12 +613,13 @@ def do_xlook(ctx: api.CommandCtx) -> None:
         ch.send("\nFighting: none.")
     ch.send("\nDescription: \n%s" % terminal.as_typed(victim.description))
     ch.send("\nEquipment:\n")
-    for place, words in WHERE.items():
+    thing = api.pack_module("kbk/hooks/looks.py").thing
+    for place, words in merc.eq_slot_strings.items():
         item = victim.get_eq(place)
         if item is not None and ch.can_see_item(item):
-            ch.send(words + format_obj(item, ch, True))
+            ch.send(words + thing(item, ch, True))
             if ch.is_immortal() and ch.act & PlrFlag.HOLYLIGHT:
                 ch.send("  [[%d]]" % item.vnum)
             ch.send("\n")
     ch.send("\nInventory:\n")
-    show_list(victim.inventory, ch, True, False)
+    handler_ch.show_list_to_char(victim.inventory, ch, True, False)

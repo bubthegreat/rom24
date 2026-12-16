@@ -37,7 +37,6 @@ if TYPE_CHECKING:
 
     from rom24.handler_item import Items
     from rom24.handler_room import Room
-    from rom24.living import Living
     from rom24.world_classes import Area
 
 MAX_KEY_HASH = 1024  # KBK merc.h: room_index_hash's buckets
@@ -127,23 +126,21 @@ AFTYPE_WORDS = {0: "Spell", 1: "Skill", 2: "Power", 4: "Commune"}
 AFT_MALADY = 3
 
 
-def raffects(ch: Living) -> None:
-    """KBK act_wiz.c do_raffects 6472-6520: the room's affects. KBK's line of
+def raffects(room: Room) -> str:
+    """KBK act_wiz.c do_raffects 6472-6520: a room's affects. KBK's line of
     a malady's affect is what its buffer held before (the last line, or
     nothing): so here too."""
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
-    room = cast("Room", ch.in_room)  # Room: one who types a command stands somewhere
     if not room.affected:
-        ch.send("The room is not affected by anything.\n")
-        return
-    ch.send("The room is affected by:\n")
+        return "The room is not affected by anything.\n"
+    text = "The room is affected by:\n"
     buf = ""
     for paf in room.affected:
         owner = _state().owner(paf)
         kind = raffects.aftype(paf)
         if kind != AFT_MALADY:
             buf = "%s: '%s' " % (AFTYPE_WORDS.get(kind, "Spell"), paf.type)
-        ch.send(buf)
+        text += buf
         where = "flag" if paf.where == merc.TO_ROOM_FLAGS else "const" if paf.where == merc.TO_ROOM_CONST else "aff"
         buf = "modifies %s by %d for %d hours with %s-bits %s, owner %s, level %d.\n" % (
             raffects.raffect_loc_name(paf.location),
@@ -154,14 +151,15 @@ def raffects(ch: Living) -> None:
             api.pack_module("kbk/lib/state.py").original_name(owner) if owner is not None else "none",
             paf.level,
         )
-        ch.send(buf)
+        text += buf
+    return text
 
 
 @api.command("raffects", pos=merc.POS_DEAD, level=merc.L6)
 def do_raffects(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_raffects 6472-6520; `look` shows it too
-    (commands/cmds_info_look.py)."""
-    raffects(ctx.ch)
+    (hooks/looks.py)."""
+    ctx.ch.send(raffects(cast("Room", ctx.room)))  # Room: one who types a command stands somewhere
 
 
 # --- qcrumble, gget ------------------------------------------------------------------------

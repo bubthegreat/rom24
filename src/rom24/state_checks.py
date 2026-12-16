@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 from rom24 import merc
 from rom24 import game_utils
+from rom24 import hooks
 from rom24.flags import ActFlag, AffectFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -47,6 +48,12 @@ def material_lookup(name: str) -> int:
 
 
 def PERS(ch: Living, looker: Living) -> str:
+    """What ``looker`` calls ``ch`` (hooks.name_seen)."""
+    return hooks.name_seen(ch, looker)
+
+
+def stock_pers(ch: Living, looker: Living) -> str:
+    """Stock merc.h PERS."""
     if not looker.can_see(ch):
         return "someone"
     if ch.is_npc():

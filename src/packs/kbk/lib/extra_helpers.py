@@ -1,4 +1,4 @@
-"""KBK's words: the yell that the game makes one give (act_comm.c do_myell),
+"""KBK's words: what stops one's mouth, the yell that the game makes one give (act_comm.c do_myell),
 garble, and the small text functions of KBK's C (str_prefix, upstring,
 timestamp). Shared code of the pack (README, "Shared code"): get it with
 ``api.pack_module("kbk/lib/extra_helpers.py")`` inside the function that uses
@@ -21,6 +21,34 @@ if TYPE_CHECKING:
 
     from rom24.handler_room import Room
     from rom24.living import Living
+
+
+# What stops one's mouth, and what one is told then (KBK act_comm.c), in the
+# order of each command. ``channel`` is as in the engine's hooks of talk.
+SILENCE = ("silence", "You cannot find the words within you.")
+TIGERCLAW = ("tigerclaw", "Your throat constricts too painfully.")
+GAG = ("gag", "You find difficultly talking.")
+STOPS = {
+    "reply": (TIGERCLAW, GAG),
+    "yell": (TIGERCLAW, SILENCE, GAG),
+    "emote": (GAG,),
+    "pmote": (GAG,),
+    "gtell": (SILENCE, GAG),
+    "auction": (SILENCE, GAG),
+    "question": (TIGERCLAW, GAG),
+    "answer": (TIGERCLAW, GAG),
+    "order": (TIGERCLAW, GAG),
+    "globaltalk": (SILENCE, TIGERCLAW, ("gag", "That won't work with a gag in your mouth.")),
+}
+
+
+def mouth_stopped(ch: Living, channel: str) -> str:
+    """Why ``ch`` may not talk that way; "": it may. Say, whisper, tell, cb
+    and what KBK has not (shout, gossip) have all three."""
+    for name, told in STOPS.get(channel, (SILENCE, TIGERCLAW, GAG)):
+        if ch.is_affected(name):
+            return told
+    return ""
 
 
 def prefix(word: str, whole: str) -> bool:
