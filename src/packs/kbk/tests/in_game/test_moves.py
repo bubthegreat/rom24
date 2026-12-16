@@ -378,3 +378,28 @@ def test_the_ways_into_the_areas_kbk_left_out(players, near, way, far, back):
         run(ch, "open %s" % go)
         run(ch, go)
         assert ch.in_room.vnum == end
+
+
+def test_a_pathfinder_walks_in_the_wild(players):
+    """KBK act_move.c 271-275, 299-303: pathfinding makes the wild cost fewer
+    moves, and the step itself is as any other."""
+    ch = players("Pathwalk")
+    start = next(
+        room
+        for room in sorted(instance.rooms.values(), key=lambda room: room.vnum)
+        if room.sector_type == merc.SECT_FOREST
+        and (way := room.exit[merc.DIR_NORTH]) and way.to_room and not way.exit_info
+        and instance.rooms[way.to_room].sector_type == merc.SECT_FOREST
+        and not room.room_flags and not instance.rooms[way.to_room].room_flags
+        and not kbk(room.in_area).explore
+    )
+    there = instance.rooms[start.exit[merc.DIR_NORTH].to_room]
+    cost = {}
+    for skill in (0, 100):
+        ch.learned["pathfinding"] = skill
+        move_to(ch, start)
+        ch.move = 500
+        run(ch, "north")
+        assert ch.in_room is there
+        cost[skill] = 500 - ch.move
+    assert cost[100] < cost[0]

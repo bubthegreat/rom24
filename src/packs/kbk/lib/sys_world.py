@@ -236,7 +236,6 @@ def random_room(ch: Living) -> Room:
 def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR0911, PLR0912, PLR0915 KBK's one long function, in its order
     """KBK act_move.c move_char 61-578."""
     state = _state()
-    fight_lib = api.pack_module("kbk/lib/fight.py")
     if door < 0 or door > 5:
         logger.error("BUG: Do_move: bad door %d.", door)
         return
@@ -291,7 +290,7 @@ def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR09
         return
     if not ch.is_npc() and state.char(ch).ghost_timer > 0 and state.is_explore(to_room):
         state.char(ch).ghost_timer = 0  # KBK 248-249: a short ghost that explores takes its form
-    if not ch.is_npc() and not _pays_the_way(ch, door, in_room, to_room, state, fight_lib):
+    if not ch.is_npc() and not _pays_the_way(ch, door, in_room, to_room, state):
         return
     if ch.is_affected("forest blending"):
         un_forest_blend(ch)
@@ -439,7 +438,7 @@ def _centurions_block(ch: Living, door: int) -> bool:
     return False
 
 
-def _pays_the_way(ch: Living, door: int, in_room: Room, to_room: Room, state: Any, fight_lib: Any) -> bool:  # noqa: ANN401 the modules lib/state.py and lib/fight.py
+def _pays_the_way(ch: Living, door: int, in_room: Room, to_room: Room, state: Any) -> bool:  # noqa: ANN401 the module lib/state.py
     """KBK act_move.c 252-322: a player's flight, boat, move progs, and the
     cost in moves and in waiting. False: the player stays."""
     if in_room.sector_type == merc.SECT_AIR or to_room.sector_type == merc.SECT_AIR:
@@ -456,8 +455,9 @@ def _pays_the_way(ch: Living, door: int, in_room: Room, to_room: Room, state: An
     if prog_triggers.move_stopped(ch, in_room, door):
         return False
     move = MOVEMENT_LOSS[min(SECT_MAX - 1, max(0, in_room.sector_type))] + MOVEMENT_LOSS[min(SECT_MAX - 1, max(0, to_room.sector_type))]
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     pathfinding = state.skill(ch, "pathfinding")
-    if pathfinding > 0 and fight_lib.in_wilderness(ch) and not state.cabal_down(ch, "rager", False):
+    if pathfinding > 0 and in_wilderness(ch) and not cabals.cabal_down(ch, "rager", False):
         move *= game_utils.c_div(100 - pathfinding, 100)
         state.improve(ch, "pathfinding", True, 1)
     move = game_utils.c_div(move, 2)
@@ -473,7 +473,7 @@ def _pays_the_way(ch: Living, door: int, in_room: Room, to_room: Room, state: An
         ch.send("You are too exhausted.\n")
         return False
     wait = 1
-    if pathfinding > 0 and fight_lib.in_wilderness(ch) and not state.cabal_down(ch, "sylvan", False):
+    if pathfinding > 0 and in_wilderness(ch) and not cabals.cabal_down(ch, "sylvan", False):
         wait = game_utils.c_div(100 - pathfinding, 100)
         state.improve(ch, "pathfinding", True, 1)
     if ch.is_affected("hobble"):
