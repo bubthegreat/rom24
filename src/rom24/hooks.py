@@ -1032,7 +1032,7 @@ def text_out(ch: Living, text: str) -> str:
 # What one may do to another, to an object, or where it may go.
 type Deed = Literal[
     "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "sacrifice",
-    "sell", "buy", "buy many", "use", "steal", "enter", "invoke",
+    "sell", "buy", "buy many", "use", "steal", "enter", "invoke", "transfer", "zap", "brandish",
 ]
 
 
@@ -1044,7 +1044,9 @@ def refusal(ch: Living, deed: Deed, target: Living | Items | Room | None) -> str
     at one; "use" to drink of, fill from or go through what lies in the room;
     "buy" of what the keeper shows; "steal" by a thief among the mobs, at its
     victim; "enter" wherever the engine asks if one can see a room; "invoke" of the room
-    where a spell from an object or a prog is cast (obj_cast_spell)."""
+    where a spell from an object or a prog is cast (obj_cast_spell); "transfer"
+    of each whom an immortal is about to transfer; "zap" and
+    "brandish" of what one holds in hand, before a target is looked for."""
     return ""
 
 
@@ -1057,13 +1059,13 @@ def refused(ch: Living, deed: Deed, target: Living | Items | Room | None) -> boo
 
 
 @_point(str, "first")
-def command_refusal(ch: Living, command: str, position: int) -> str:
+def command_refusal(ch: Living, command: str, position: int, argument: str) -> str:
     """Why ``ch`` may not run the command it typed now; "": it may. Asked by
     interpret after the log and the snoop, before the socials and the
     position check. ``command`` is the command's full name, "" when the
     word is no command; ``position`` is the least position it needs
-    (merc.POS_*), POS_DEAD when it is no command. Stock refuses nothing
-    there."""
+    (merc.POS_*), POS_DEAD when it is no command; ``argument`` is the text
+    typed after it. Stock refuses nothing there."""
     return ""
 
 

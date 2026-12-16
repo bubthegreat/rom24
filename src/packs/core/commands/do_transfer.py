@@ -12,6 +12,7 @@ from rom24 import interp
 from rom24 import nanny
 from rom24 import game_utils
 from rom24 import api
+from rom24 import hooks
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -62,6 +63,8 @@ def do_transfer(ctx: api.CommandCtx) -> None:
         return
     if victim.in_room is None:
         ch.send("They are in limbo.\n")
+        return
+    if hooks.refused(ch, "transfer", victim):
         return
 
     if victim.fighting:

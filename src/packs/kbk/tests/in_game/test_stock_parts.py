@@ -4,9 +4,9 @@ it, or with an answer of KBK's to a hook (hooks/commands.py)."""
 import os
 
 import pytest
-from helpers import _room, run, spawn_mob
+from helpers import _room, run, spawn_item, spawn_mob
 
-from rom24 import api, handler_game, instance, settings
+from rom24 import api, handler_game, instance, merc, nanny, settings
 from rom24.flags import PlrFlag, RoomFlag
 
 SWORD, CITYGUARD = 3022, 3060
@@ -88,3 +88,44 @@ def test_peace_makes_a_mob_forget(imm):
 def test_wiznet_s_is_status(imm):
     assert run(imm, "wiznet s").startswith("Wiznet status:\n")
     assert run(imm, "wiznet sh").startswith("Wiznet options available to you are:\n\n[[52]] on ")
+
+
+def test_a_rager_uses_no_magic_items(players):
+    ch = players("Ragepart")
+    kstate().char(ch).cabal = "rager"
+    for command, what in (("zap", "wands"), ("quaff", "potions"), ("recite", "scrolls")):
+        assert run(ch, command) == "You are a Rager, you don't use such things as %s!\n" % what
+    ch.raw_equip(spawn_item(SWORD, ch), "held")
+    assert run(ch, "brandish") == "You are a Rager, you don't use such things as staves!\n"
+    ch.position = merc.POS_SLEEPING  # what one asleep is told comes first
+    assert run(ch, "zap") == "In your dreams, or what?\n"
+    ch.position = merc.POS_STANDING
+    ch.affect_add(api.pack_module("kbk/lib/sys_handler.py").init_affect("timestop", 50, 1))
+    assert run(ch, "zap").startswith("Time has frozen for you")  # the affects' refusals come before
+
+
+def test_transfer_all_tells_of_each_too_high(imm, players, monkeypatch):
+    class Playing:
+        def __init__(self, ch):
+            self.character = ch
+
+        def is_connected(self, state):
+            return state is nanny.con_playing
+
+    low, high = players("Trlow"), players("Trhigh", level=60)
+    low.in_room.get(low)
+    _room(3005).put(low)
+    monkeypatch.setattr(merc, "descriptor_list", [Playing(ch) for ch in (imm, high, low)])
+    assert run(imm, "transfer all") == (
+        "They are too high for you to mess with.\nTrlow arrives from a puff of smoke.\nOk.\n"
+    )
+    assert low.in_room is imm.in_room
+    assert run(imm, "transfer partimm") == "They are too high for you to mess with.\n"
+
+
+def test_what_is_not_ordered(players):
+    ch = players("Orderer")
+    assert run(ch, "order all remove sword") == "Don't do that!\n"
+    assert run(ch, "order all mob kill") == "That will NOT be done.\n" == run(ch, "order all delete me")
+    assert run(ch, "order all bash") == "" and run(ch, "order all") == "Order whom to do what?\n"
+    assert run(ch, "order all smile") == "You have no followers here.\n"

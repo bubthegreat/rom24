@@ -133,7 +133,7 @@ _STUNNED_MAY = ("score", "look", "who", "affects", "group", "gt", "gtell", ":", 
 
 
 @api.hook(api.hooks.command_refusal)
-def command_refusal(ch: Living, command: str, position: int) -> str | None:
+def command_refusal(ch: Living, command: str, position: int, argument: str) -> str | None:
     """KBK interp.c interpret 668-710: timestop leaves only immtalk; the
     power word's stun a few looks and talk; hold person, resurrect and a
     snare only immtalk and astrip; forget refuses a command of a fight, but

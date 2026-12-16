@@ -674,8 +674,9 @@ def test_the_changed_b_commands_are_kbks(booted_world):
                         ("mwhere", merc.IM), ("stat", merc.IM), ("vnum", merc.L5), ("string", merc.L5),
                         ("wiznet", merc.IM)):
         assert interp.cmd_table[name].level == level, name
-        here = "stock_rows.py" if name in ("gecho", "vnum") else "wiz_changed_b.py"
-        assert interp.COMMANDS.source(name) == "kbk/commands/" + here, name
+        # gecho and vnum are core's under KBK's row; transfer is core's, with hooks/commands.py's refusal
+        here = {"gecho": "kbk/commands/stock_rows.py", "vnum": "kbk/commands/stock_rows.py", "transfer": "core/commands/do_transfer.py"}
+        assert interp.COMMANDS.source(name) == here.get(name, "kbk/commands/wiz_changed_b.py"), name
 
 
 def test_purge_spares_a_charmed_mob(make_imm, mobs, said):

@@ -446,7 +446,7 @@ def test_command(pack, two):
     """hooks.command_refusal: asked by interpret for each line, with the
     command's name and position ("" and POS_DEAD for no command)."""
     ch, _other = two
-    assert run(ch, "score") != "" and hooks.command_refusal(ch, "score", merc.POS_DEAD) == ""
+    assert run(ch, "score") != "" and hooks.command_refusal(ch, "score", merc.POS_DEAD, "") == ""
     told = pack(
         "@api.hook(api.hooks.command_refusal)\n"
         "def no(ch, command, position):\n"

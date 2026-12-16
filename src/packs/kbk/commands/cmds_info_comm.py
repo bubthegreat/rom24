@@ -834,58 +834,22 @@ def do_split(ctx: api.CommandCtx) -> None:
 
 @api.command("order", pos=merc.POS_RESTING, override=True)
 def do_order(ctx: api.CommandCtx) -> None:
-    """KBK act_comm.c 2100-2201. A charmed one will not remove, delete, nor
-    use the skills KBK names."""
-    ch = ctx.ch
+    """KBK act_comm.c 2100-2201: stock's, but a hurt throat or a gag gives no
+    order, and some orders are not given: to remove or to run a mob's
+    command, and (with no word) the skills KBK names."""
     argument, arg = game_utils.read_word(ctx.arg)
     _rest, arg2 = game_utils.read_word(argument)
     if arg2 == "remove" or arg == "rem":
-        ch.send("Don't do that!\n")
+        ctx.ch.send("Don't do that!\n")
         return
-    if stopped(ch, TIGERCLAW, GAG):
+    if stopped(ctx.ch, TIGERCLAW, GAG):
         return
-    if arg2 in ("delete", "mob"):
-        ch.send("That will NOT be done.\n")
+    if arg2 == "mob":
+        ctx.ch.send("That will NOT be done.\n")
         return
-    if not arg or not argument:
-        ch.send("Order whom to do what?\n")
+    if arg2 in ("trip", "bash", "palm", "disarm", "crush", "throw") and not ctx.ch.affected_by & AffectFlag.CHARM:
         return
-    if ch.affected_by & AffectFlag.CHARM:
-        ch.send("You feel like taking, not giving, orders.\n")
-        return
-    if arg2 in ("trip", "bash", "palm", "disarm", "crush", "throw"):
-        return
-    victim = None
-    every = arg == "all"
-    if not every:
-        victim = ch.get_char_room(arg)
-        if victim is None:
-            ch.send("They aren't here.\n")
-            return
-        if victim is ch:
-            ch.send("Aye aye, right away!\n")
-            return
-        if (
-            not victim.affected_by & AffectFlag.CHARM
-            or victim.master != ch.instance_id
-            or (state_checks.IS_IMMORTAL(victim) and victim._trust >= ch._trust)
-        ):
-            ch.send("Do it yourself!\n")
-            return
-    found = False
-    for number in in_room(ch).people[:]:
-        och = instance.characters.get(number)
-        if och is None:
-            continue  # an earlier order's command took it away
-        if och.affected_by & AffectFlag.CHARM and och.master == ch.instance_id and (every or och is victim):
-            found = True
-            handler_game.act("$n orders you to '%s'." % terminal.as_typed(argument), ch, None, och, merc.TO_VICT)
-            och.interpret(argument)
-    if found:
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
-        ch.send("Ok.\n")
-    else:
-        ch.send("You have no followers here.\n")
+    api.pack_module("core/commands/do_order.py").do_order(ctx)
 
 
 @api.command("release", pos=merc.POS_FIGHTING)

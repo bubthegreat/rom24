@@ -13,6 +13,7 @@ from rom24 import state_checks
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import hooks
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -31,6 +32,8 @@ def do_zap(ctx: api.CommandCtx) -> None:
         return
     if wand.item_type != merc.ITEM_WAND:
         ch.send("You can zap only with a wand.\n")
+        return
+    if hooks.refused(ch, "zap", wand):
         return
     obj = None
     victim = None

@@ -48,16 +48,6 @@ APPLY_ENHANCED_MOD = 30  # KBK's own affect location; the engine logs it as unkn
 WEAR_BRAND = "brand"  # KBK's tattoo slot; the engine has none yet
 
 
-def _rager_refuses(ch: Living, what: str) -> bool:
-    """KBK act_obj.c do_brandish, do_zap, do_quaff, do_recite: a Rager uses
-    no magic items."""
-    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
-    if cabals.of(ch) == "rager" and not ch.is_immortal():
-        ch.send("You are a Rager, you don't use such things as %s!\n" % what)
-        return True
-    return False
-
-
 def _spell(sn: object) -> str:
     """An object's spell value as the engine keeps it: a skill's name."""
     return sn if isinstance(sn, str) else ""
@@ -212,7 +202,7 @@ def do_brandish(ctx: api.CommandCtx) -> None:
     if staff.vnum == OBJ_VNUM_HORN_VALERE:
         _brandish_horn_valere(ch, staff)
         return
-    if _rager_refuses(ch, "staves"):
+    if hooks.refused(ch, "brandish", staff):  # a Rager (hooks/commands.py)
         return
     if staff.item_type != merc.ITEM_STAFF:
         ch.send("You can brandish only with a staff.\n")
@@ -368,60 +358,6 @@ def is_restricted(ch: Living, obj: Items) -> bool:
     return status
 
 
-@api.command("zap", pos=merc.POS_RESTING, override=True)
-def do_zap(ctx: api.CommandCtx) -> None:
-    """KBK act_obj.c do_zap 2463-2563."""
-    state = api.pack_module("kbk/lib/state.py")
-    ch = ctx.ch
-    _rest, arg = game_utils.read_word(ctx.arg)
-    if _rager_refuses(ch, "wands"):
-        return
-    if not arg and ch.fighting is None:
-        ch.send("Zap whom or what?\n")
-        return
-    wand = ch.get_eq("held")
-    if wand is None:
-        ch.send("You hold nothing in your hand.\n")
-        return
-    if wand.item_type != merc.ITEM_WAND:
-        ch.send("You can zap only with a wand.\n")
-        return
-    if is_restricted(ch, wand):
-        ch.send("This wand was not meant for your use.\n")
-        return
-    obj = None
-    if not arg:
-        victim = ch.fighting
-    else:
-        victim = ch.get_char_room(arg)
-        if victim is None:
-            obj = ch.get_item_here(arg)
-        if victim is None and obj is None:
-            ch.send("You can't find it.\n")
-            return
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
-    if cast("int", wand.value[2]) > 0:  # a wand: value[2] is its charges
-        if victim is not None:
-            handler_game.act("$n zaps $N with $p.", ch, wand, victim, merc.TO_NOTVICT)
-            handler_game.act("You zap $N with $p.", ch, wand, victim, merc.TO_CHAR)
-            handler_game.act("$n zaps you with $p.", ch, wand, victim, merc.TO_VICT)
-        else:
-            handler_game.act("$n zaps $P with $p.", ch, wand, obj, merc.TO_ROOM)
-            handler_game.act("You zap $P with $p.", ch, wand, obj, merc.TO_CHAR)
-        if ch.level < wand.level or game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("wands") * 4, 5):
-            handler_game.act("Your efforts with $p produce only smoke and sparks.", ch, wand, None, merc.TO_CHAR)
-            handler_game.act("$n's efforts with $p produce only smoke and sparks.", ch, wand, None, merc.TO_ROOM)
-            state.improve(ch, "wands", False, 2)
-        else:
-            handler_magic.obj_cast_spell(_spell(wand.value[3]), cast("int", wand.value[0]), ch, victim, obj)
-            state.improve(ch, "wands", True, 2)
-    wand.value[2] = cast("int", wand.value[2]) - 1
-    if wand.value[2] <= 0:
-        handler_game.act("$n's $p explodes into fragments.", ch, wand, None, merc.TO_ROOM)
-        handler_game.act("Your $p explodes into fragments.", ch, wand, None, merc.TO_CHAR)
-        wand.extract()
-
-
 @api.command("quaff", pos=merc.POS_RESTING, override=True)
 def do_quaff(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_quaff 2167-2267. No level test; not while fighting; the lich
@@ -430,8 +366,6 @@ def do_quaff(ctx: api.CommandCtx) -> None:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
-    if _rager_refuses(ch, "potions"):
-        return
     if not arg:
         ch.send("Quaff what?\n")
         return
@@ -480,8 +414,6 @@ def do_recite(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     rest, arg1 = game_utils.read_word(ctx.arg)
     _rest, arg2 = game_utils.read_word(rest)
-    if _rager_refuses(ch, "scrolls"):
-        return
     scroll = ch.get_item_carry(arg1, ch)
     if scroll is None:
         ch.send("You do not have that scroll.\n")

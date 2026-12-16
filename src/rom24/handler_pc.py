@@ -1188,7 +1188,9 @@ class Pc(living.Living):
             self.desc.snoop_by.send("% ")
             self.desc.snoop_by.send(terminal.as_typed(logline))
             self.desc.snoop_by.send("\n")
-        reason = hooks.command_refusal(self, cmd.name if cmd else "", cmd.position if cmd else merc.POS_DEAD)
+        reason = hooks.command_refusal(
+            self, cmd.name if cmd else "", cmd.position if cmd else merc.POS_DEAD, argument.lstrip()
+        )
         if reason:
             self.send(reason + "\n")
             return

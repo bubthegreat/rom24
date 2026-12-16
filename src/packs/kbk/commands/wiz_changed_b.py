@@ -147,55 +147,6 @@ def do_restore(ctx: api.CommandCtx) -> None:
     ch.send("Ok.\n")
 
 
-@api.command("transfer", pos=merc.POS_DEAD, level=merc.L5, log=merc.LOG_ALWAYS, override=True)
-def do_transfer(ctx: api.CommandCtx) -> None:
-    """KBK act_wiz.c 1557-1638. KBK: a player of one's level or higher is
-    "too high for you to mess with" (one's own self too)."""
-    ch = ctx.ch
-    arg1, arg2 = ctx.word(), ctx.word()
-    if not arg1:
-        ch.send("Transfer whom (and where)?\n")
-        return
-    if arg1 == "all":
-        for d in list(merc.descriptor_list):
-            if d.is_connected(nanny.con_playing) and d.character is not ch:
-                other = cast("Living", d.character)  # Living: a playing descriptor holds its character
-                if other.in_room is not None and ch.can_see(other):
-                    do_transfer(api.CommandCtx(ch, "%s %s" % (other.name, arg2)))
-        return
-    if not arg2:
-        location = cast("Room", ch.in_room)  # Room: an immortal stands somewhere
-    else:
-        found = game_utils.find_location(ch, arg2)
-        if not found:
-            ch.send("No such location.\n")
-            return
-        location = found
-        if not ch.is_room_owner(location) and location.is_private() and ch.trust < merc.MAX_LEVEL:
-            ch.send("That room is private right now.\n")
-            return
-    victim = ch.get_char_world(arg1)
-    if victim is None:
-        ch.send("They aren't here.\n")
-        return
-    if victim.in_room is None:
-        ch.send("They are in limbo.\n")
-        return
-    if victim.level >= ch.level and not victim.is_npc():
-        ch.send("They are too high for you to mess with.\n")
-        return
-    if victim.fighting:
-        fight.stop_fighting(victim, True)
-    handler_game.act("$n disappears in a mushroom cloud.", victim, None, None, merc.TO_ROOM)
-    victim.in_room.get(victim)
-    location.put(victim)
-    handler_game.act("$n arrives from a puff of smoke.", victim, None, None, merc.TO_ROOM)
-    if ch is not victim:
-        handler_game.act("$n has transferred you.", ch, None, victim, merc.TO_VICT)
-    victim.do_look("auto")
-    ch.send("Ok.\n")
-
-
 @api.command("peace", pos=merc.POS_DEAD, level=merc.L6, log=merc.LOG_NORMAL, override=True)
 def do_peace(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 4177-4193. KBK: the command is L6 (stock L5), and a mob
