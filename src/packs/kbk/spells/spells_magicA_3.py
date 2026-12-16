@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
 
-# KBK merc.h 838-855, 1297, 1422-1425, 1766, 2015.
+# KBK merc.h 838-855, 1297, 1422-1425, 1766.
 MOB_VNUM_FIRE_ELEMENTAL, MOB_VNUM_WATER_ELEMENTAL, MOB_VNUM_AIR_ELEMENTAL, MOB_VNUM_EARTH_ELEMENTAL = (
     2902,
     2903,
@@ -36,21 +36,7 @@ MOB_VNUM_DRAGON = 2913
 OBJ_VNUM_AVENGER = 2906
 OBJ_VNUM_ARCPOTION, OBJ_VNUM_ARCSCROLL, OBJ_VNUM_ARCWAND, OBJ_VNUM_ARCSTAFF = 2920, 2921, 2922, 2923
 ROOM_VNUM_VENUEPORT = 9302
-MIN_LEVEL_TO_PK = 10
 LIBRARY_GUARDIAN = 4406  # an object that bites back (magic.c 6672)
-
-
-def _can_pk(ch: Living, victim: Living) -> bool:
-    """KBK handler.c can_pk 1089-1108 (as commands/cmds_info_who.py can_pk,
-    which a spell file cannot import). KBK's ghost is this pack's ghost."""
-    if ch is victim:
-        return True
-    state = api.pack_module("kbk/lib/state.py")
-    if ch.is_npc() or victim.is_npc() or state.char(ch).ghost or state.char(victim).ghost:
-        return False
-    if ch.level < MIN_LEVEL_TO_PK or victim.level < MIN_LEVEL_TO_PK:
-        return False
-    return not state.char(victim).newbie and not state.char(ch).newbie
 
 
 def _guild_room(room: Room) -> bool:
@@ -549,7 +535,9 @@ def _may_venue(ch: Living, victim: Living | None, level: int) -> bool:
         return False
     if victim.level >= level + 9 or handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
         return False
-    return bool(victim.is_npc()) or _can_pk(ch, victim) or not bool(victim.act & PlrFlag.NOSUMMON)
+    if victim.is_npc() or not victim.act & PlrFlag.NOSUMMON:
+        return True
+    return cast("bool", api.pack_module("kbk/lib/spells_magicB_helpers.py").can_pk(ch, victim))
 
 
 @api.spell(

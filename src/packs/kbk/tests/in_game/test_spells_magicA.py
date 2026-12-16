@@ -16,7 +16,7 @@ from rom24 import (
     object_creator,
     state_checks,
 )
-from rom24.flags import ActFlag, AffectFlag, ExtraFlag, ImmFlag, RoomFlag
+from rom24.flags import ActFlag, AffectFlag, ExtraFlag, ImmFlag, PlrFlag, RoomFlag
 
 CITYGUARD = 3060
 MOB_VNUM_DECOY = 2916
@@ -549,6 +549,26 @@ def test_venueport(mage_with_spells, players, said, monkeypatch):
     cast_at("venueport", mage_with_spells, None, kind=merc.TARGET_NONE)
     assert said(mage_with_spells) == "You failed.\n"
     guard.extract(True)
+
+
+def test_venueport_to_one_who_is_not_to_be_summoned(mage_with_spells, players, said, monkeypatch):
+    """KBK magic.c 1946: one who set nosummon is reached only by those who
+    can_pk (handler.c 1089), and no one can_pk a short ghost (ch->ghost)."""
+    ch, target = mage_with_spells, players("Venuefar")
+    for one in (ch, target):
+        one.packs["kbk"].newbie = False
+    target.act |= PlrFlag.NOSUMMON
+    home, there = ch.in_room, _room(NEAR)
+    target.in_room.get(target)
+    there.put(target)
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a: False)
+    monkeypatch.setattr(handler_magic, "target_name", "venuefar")
+    target.packs["kbk"].ghost_timer = 5
+    cast_at("venueport", ch, None, kind=merc.TARGET_NONE)
+    assert said(ch) == "You failed.\n" and ch.in_room is home
+    target.packs["kbk"].ghost_timer = 0
+    cast_at("venueport", ch, None, kind=merc.TARGET_NONE)
+    assert ch.in_room is there
 
 
 def test_summon_fire_elemental(mage_with_spells, said, monkeypatch):
