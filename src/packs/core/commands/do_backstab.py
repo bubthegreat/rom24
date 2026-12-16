@@ -12,6 +12,7 @@ from rom24 import const
 from rom24 import state_checks
 from rom24 import interp
 from rom24 import api
+from rom24 import hooks
 from rom24 import handler_game
 
 if TYPE_CHECKING:
@@ -40,11 +41,7 @@ def do_backstab(ctx: api.CommandCtx) -> None:
             return
         if fight.is_safe(ch, victim):
             return
-        if (
-            victim.is_npc()
-            and victim.fighting
-            and not ch.is_same_group(victim.fighting)
-        ):
+        if victim.is_npc() and not hooks.may_join_fight(ch, victim, victim.fighting):
             ch.send("Kill stealing is not permitted.\n")
             return
         item = ch.get_eq("main_hand")
@@ -62,9 +59,8 @@ def do_backstab(ctx: api.CommandCtx) -> None:
             return
         fight.check_killer(ch, victim)
         state_checks.WAIT_STATE(ch, const.skill_table["backstab"].beats, "backstab")
-        if game_utils.number_percent() < ch.get_skill("backstab") or (
-            ch.get_skill("backstab") >= 2 and not state_checks.IS_AWAKE(victim)
-        ):
+        chance = hooks.skill_chance(ch, victim, "backstab", ch.get_skill("backstab"))
+        if game_utils.number_percent() < chance or (chance >= 2 and not state_checks.IS_AWAKE(victim)):
             if ch.is_pc:
                 cast("Pc", ch).check_improve("backstab", True, 1)  # Pc: is_pc above (see Living.is_npc)
             fight.multi_hit(ch, victim, "backstab")

@@ -13,6 +13,7 @@ from rom24 import fight
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import api
+from rom24 import hooks
 from rom24.flags import AffectFlag, OffFlag
 
 if TYPE_CHECKING:
@@ -47,7 +48,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
             return
     if fight.is_safe(ch, victim):
         return
-    if victim.is_npc() and victim.fighting and not ch.is_same_group(victim.fighting):
+    if victim.is_npc() and not hooks.may_join_fight(ch, victim, victim.fighting):
         ch.send("Kill stealing is not permitted.\n\r")
         return
     if victim.is_affected(AffectFlag.FLYING):
@@ -87,6 +88,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
         chance -= 20
     # level */
     chance += (ch.level - victim.level) * 2
+    chance = hooks.skill_chance(ch, victim, "trip", chance)
     # now the attack */
     if game_utils.number_percent() < chance:
         handler_game.act(

@@ -55,6 +55,8 @@ def refusal(ch: Living, deed: hooks.Deed, target: Living | Items | Room | None) 
         return "They are too high for you to mess with." if victim.is_pc and victim.level >= ch.level else None
     if deed in ("rest", "sit", "sleep"):  # KBK act_move.c 1574, 1725, 1906
         return "No way! You are still bloodthirsty!" if target is None and ch.is_affected("bloodthirst") else None
+    if deed == "kill":  # KBK fight.c do_kill 5655: before "You hit yourself."
+        return "You must MURDER a player." if cast("Living", target).is_pc else None
     if deed == "wake":
         return _wake_refusal(ch, cast("Living", target))
     return None
@@ -83,6 +85,12 @@ def _wake_refusal(ch: Living, sleeper: Living) -> str | None:
         held = any(ch.is_affected(name) for name in ("blackjack", "pummel", "healing sleep"))
         return "You can't wake up!" if held else None
     return "You can't wake %s!" % ("it", "him", "her")[sleeper.sex] if ch.is_affected("blackjack") else None
+
+
+@api.hook(api.hooks.may_join_fight)
+def may_join_fight(ch: Living, victim: Living, foe: Living | None) -> bool:
+    """KBK fight.c do_kill 5637-5686: no rule against stealing a kill."""
+    return True
 
 
 @api.hook(api.hooks.recall_room)

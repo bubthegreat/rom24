@@ -204,3 +204,20 @@ def test_recall_is_to_ones_hometown(players):
     assert hooks.recall_room(ch) == towns[1].recall and kstate().recall_room(ch).vnum == towns[1].recall
     kstate().char(ch).hometown = len(towns)
     assert hooks.recall_room(ch) == merc.ROOM_VNUM_TEMPLE
+
+
+def test_kill_is_of_mobs_and_steals_a_kill(players):
+    """KBK fight.c do_kill 5637-5686: a player must be murdered (oneself
+    too), and any mob may be killed, whoever fights it."""
+    ch, other = players("Killer"), players("Firstone")
+    assert run(ch, "kill firstone") == "You must MURDER a player.\n" == run(ch, "kill killer")
+    assert run(ch, "murde firstone") == "If you want to MURDER, spell it out.\n"
+    guard = spawn_mob(CITYGUARD, ch.in_room)
+    guard.hit = guard.max_hit = 30000
+    try:
+        guard.fighting = other
+        run(ch, "kill cityguard")
+        assert ch.fighting is guard
+    finally:
+        ch.fighting = guard.fighting = other.fighting = None
+        guard.extract(True)

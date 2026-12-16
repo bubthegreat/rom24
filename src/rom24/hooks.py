@@ -1033,7 +1033,7 @@ def text_out(ch: Living, text: str) -> str:
 type Deed = Literal[
     "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "sacrifice",
     "sell", "buy", "buy many", "use", "steal", "enter", "invoke", "transfer", "zap", "brandish",
-    "drop", "put", "remove", "stand", "rest", "sit", "sleep", "wake",
+    "drop", "put", "remove", "stand", "rest", "sit", "sleep", "wake", "kill",
 ]
 
 
@@ -1052,7 +1052,8 @@ def refusal(ch: Living, deed: Deed, target: Living | Items | Room | None) -> str
     out, and nothing is told); "remove" of what one wears. "stand", "rest",
     "sit" and "sleep" are asked twice: first of nothing (None), once one's
     position allows it, then of the furniture. "wake" is asked of oneself, as
-    one stands, rests or sits up out of sleep, and of another one would wake."""
+    one stands, rests or sits up out of sleep, and of another one would wake.
+    "kill" is of the one that the command kill has found (oneself too)."""
     return ""
 
 
@@ -1186,6 +1187,26 @@ def mana_cost(ch: Living, skill: skill_type) -> int:
     from rom24 import handler_magic
 
     return handler_magic.stock_mana_cost(ch, skill)
+
+
+@_point(bool)
+def may_join_fight(ch: Living, victim: Living, foe: Living | None) -> bool:
+    """May ``ch`` attack ``victim``, who fights ``foe`` (None: nobody)? Asked
+    by kill, murder, backstab, bash, dirt, trip and rescue (there ``foe`` is
+    whom it rescues); all but kill ask it of a mob only. No: "Kill stealing is
+    not permitted." Stock fight.c do_kill 2627, do_bash 2256...: yes, when
+    ``foe`` is of its group. (steal has a rule of its own: no mob that
+    fights.)"""
+    return foe is None or ch.is_same_group(foe)
+
+
+@_point(int)
+def skill_chance(ch: Living, victim: Living, sn: str, chance: int) -> int:
+    """The chance in percent that ``ch``'s skill ``sn`` works on ``victim``,
+    just before the roll: of backstab, bash, dirt kicking, disarm, kick,
+    rescue, steal and trip. ``chance`` is stock's, all of its own counted
+    (size, speed, level). Stock fight.c, act_obj.c do_steal: that."""
+    return chance
 
 
 # --- handlers ----------------------------------------------------------------------

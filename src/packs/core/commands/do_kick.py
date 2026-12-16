@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api
+from rom24 import hooks
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
@@ -25,7 +26,7 @@ def do_kick(ctx: api.CommandCtx) -> None:
 
     ctx.wait(ctx.skill_beats("kick"), "kick")
     # Stock fight.c 2958: `if ( get_skill(ch,gsn_kick) > number_percent())`.
-    if ctx.skill("kick") > ctx.percent():
+    if hooks.skill_chance(ch, victim, "kick", ctx.skill("kick")) > ctx.percent():
         ctx.damage(victim, ctx.rand(1, ch.level), "kick", api.DAM_BASH, True)
         ctx.improve("kick", True, 1)
     else:

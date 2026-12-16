@@ -258,3 +258,84 @@ def test_mana_cost(pack, make):
     ch.mana = 100
     run(ch, "cast armor")
     assert ch.mana in (100 - 33, 100 - 16)
+
+
+def test_who_may_join_a_fight(pack, make):
+    """The one rule against stealing a kill, in each command that has it."""
+    ch, other = make("Cmdjoin", guild="thief"), make("Cmdfirst")
+    ch.learned.update({"backstab": 100, "bash": 100, "dirt kicking": 100, "trip": 100, "rescue": 100})
+    guard = spawn_mob(CITYGUARD, ch.in_room)
+    guard.hit = guard.max_hit = 30000
+    words = "Kill stealing is not permitted.\n"
+    commands = ["kill", "murder", "backstab", "dirt", "trip", "rescue"]
+    try:
+        guard.fighting, other.fighting = other, guard
+        assert not hooks.may_join_fight(ch, guard, other) and hooks.may_join_fight(ch, guard, None)
+        for command in commands:
+            assert run(ch, command + (" cmdfirst" if command == "rescue" else " cityguard")).startswith(words.rstrip("\n")), command
+        ch.leader = other.instance_id
+        assert hooks.may_join_fight(ch, guard, other)
+        ch.leader = None
+        told = pack(
+            "@api.hook(api.hooks.may_join_fight)\n"
+            "def anyone(ch, victim, foe):\n"
+            "    told.append((ch, victim, foe))\n"
+            "    return True\n"
+        )
+        for command in commands:
+            for one in (ch, guard):
+                one.position, one.wait = merc.POS_STANDING, 0
+            ch.fighting, guard.fighting, other.fighting = None, other, guard
+            guard.affected_by &= ~AffectFlag.BLIND
+            text = run(ch, command + (" cmdfirst" if command == "rescue" else " cityguard"))
+            assert words.rstrip("\n") not in text and told.pop() == (ch, guard, other) and not told, command
+    finally:
+        for one in (ch, other):
+            one.fighting = None
+        guard.fighting = None
+        guard.extract(True)
+
+
+def test_kill_asks_of_whom_it_found(no, make):
+    ch, other = make("Cmdkiller"), make("Cmdkilled")
+    told = no("kill")
+    assert run(ch, "kill nobody") == "They aren't here.\n" and told == []
+    assert run(ch, "kill cmdkilled") == "No kill.\n" == run(ch, "kill cmdkiller")
+    assert told == [("kill", other), ("kill", ch)] and ch.fighting is None
+
+
+def test_the_chance_of_a_skill(pack, make):
+    """Asked just before the roll; 0 always fails, and stock's is its own."""
+    ch = make("Cmdchance")
+    assert hooks.skill_chance(ch, ch, "bash", 37) == 37
+    names = ("bash", "dirt kicking", "trip", "disarm", "kick", "rescue", "backstab")
+    ch.learned.update(dict.fromkeys((*names, "sword"), 100))
+    ch.raw_equip(spawn_item(SWORD, ch), "main_hand")
+    told = pack(
+        "@api.hook(api.hooks.skill_chance)\n"
+        "def never(ch, victim, sn, chance):\n"
+        "    if ch.name == 'Cmdchance':\n"
+        "        told.append((victim.name, sn))\n"
+        "        return 0\n"
+    )
+    guard = spawn_mob(CITYGUARD, ch.in_room)
+    guard.hit = guard.max_hit = 30000
+    guard.raw_equip(spawn_item(SWORD, guard), "main_hand")
+    friend = make("Cmdfriend")
+    words = {"bash": "fall flat", "disarm": "fail to disarm", "rescue": "fail the rescue"}
+    try:
+        for sn in names:
+            for one in (ch, guard, friend):
+                one.position, one.wait, one.fighting, one.hit = merc.POS_STANDING, 0, None, one.max_hit
+            if sn in ("disarm", "kick"):
+                ch.fighting, ch.position = guard, merc.POS_FIGHTING
+            if sn == "rescue":
+                friend.leader, guard.fighting, friend.fighting = ch.instance_id, friend, guard
+            target = {"rescue": " cmdfriend", "disarm": "", "kick": ""}.get(sn, " cityguard")
+            text = run(ch, sn.split()[0] + target)
+            assert told.pop() == (friend.name if sn == "rescue" else guard.name, sn) and not told, (sn, text)
+            assert words.get(sn, "") in text, (sn, text)
+    finally:
+        for one in (ch, guard, friend):
+            one.fighting = None
+        guard.extract(True)
