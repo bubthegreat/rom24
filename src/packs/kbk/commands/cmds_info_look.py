@@ -113,7 +113,7 @@ def pers(ch: Living, looker: Living) -> str:
     if looker.can_see(ch):
         if ch.is_npc():
             return ch.short_descr
-        return "a cloaked figure" if ch.is_affected("cloak form") else ch.name
+        return "a cloaked figure" if ch.is_affected("cloak") else ch.name
     return "An Immortal" if ch.is_immortal() and not ch.is_npc() else "someone"
 
 
@@ -252,7 +252,7 @@ def show_char_0(victim: Living, ch: Living) -> None:
         buf += "(Black Aura) "
     if victim.is_affected("snare"):
         buf += "(Ensnared) "
-    cloaked = victim.is_affected("cloak form")
+    cloaked = victim.is_affected("cloak")
     if not victim.is_npc() and cloaked and (ch.level > merc.LEVEL_HERO or api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "ancient"):
         buf += "[[%s]] " % true_name(victim)
     if victim.is_npc():
@@ -299,7 +299,7 @@ def show_char_0(victim: Living, ch: Living) -> None:
 
 def _show_desc(victim: Living, ch: Living) -> None:
     """KBK act_info.c 4303-4317 showDesc."""
-    if victim.is_affected("cloak form"):
+    if victim.is_affected("cloak"):
         ch.send("The figure is buried deep within a dark colored cloak.\n")
     elif victim.description:
         ch.send(terminal.as_typed(victim.description))
@@ -387,7 +387,7 @@ def show_char_1(victim: Living, ch: Living) -> None:
             handler_game.act("$n looks at $N.", ch, None, victim, merc.TO_NOTVICT)
     _show_desc(victim, ch)
     _condition(victim, ch, _HEALTH, " is bleeding to death.")
-    cloaked = victim.is_affected("cloak form")
+    cloaked = victim.is_affected("cloak")
     if not cloaked:
         _show_worn(victim, ch, "  [[%5d]]")
         _peek(victim, ch)
@@ -690,7 +690,7 @@ def do_glance(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("That person isn't here.\n")
         return
-    if victim.is_affected("cloak form"):
+    if victim.is_affected("cloak"):
         ch.send("The figure is buried deep within a dark colored cloak.\n")
         return
     show_char_2(victim, ch)

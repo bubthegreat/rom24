@@ -264,7 +264,8 @@ def _tell_target(ch: Living, word: str) -> Living | None:
     for victim in cast("list[Living]", state.characters()):
         if game_utils.is_name(victim.name, arg) and victim.is_npc() and cast("Npc", victim).vnum == MOB_VNUM_DECOY:  # Npc: is_npc() first
             continue
-        if victim.in_room is None or not game_utils.is_name(arg, victim.name) or not ch.can_see(victim):
+        shown = victim.true_name if state_checks.IS_IMMORTAL(ch) else victim.name
+        if victim.in_room is None or not game_utils.is_name(arg, shown) or not ch.can_see(victim):
             continue
         count += 1
         if count == number:

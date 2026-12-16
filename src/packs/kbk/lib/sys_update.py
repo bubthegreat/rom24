@@ -947,7 +947,7 @@ def _pc_corpse(obj: Items) -> bool:
                 continue
             if not (
                 owner.name.lower() == (obj.owner or "").lower()
-                or (owner.is_affected("cloak form") and _state().original_name(owner).lower() == (obj.owner or "").lower())
+                or (owner.is_affected("cloak") and _state().original_name(owner).lower() == (obj.owner or "").lower())
             ):
                 continue
             if obj.inventory:
