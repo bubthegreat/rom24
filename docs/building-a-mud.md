@@ -131,10 +131,14 @@ rooms an exit to your area, as the temple has to the glade.
 A vnum belongs to one area, and a second row with the same vnum is a mistake:
 the area with it is left out, and the report says why. To change stock's on
 purpose, copy its whole row into the same file of an area of yours, change
-what you want, and add `"__override__": true`. A table's row does the same.
+what you want, and add `"__override__": true`. (A table's row does the same.)
+Stock's long sword, now of glass, in the glade's `objects.json`:
 
 ```json
-{"vnum": 3022, "__override__": true, "name": "sword long", "short_descr": "a glass sword", "...": "..."}
+{"vnum": 3022, "__override__": true, "name": "sword long",
+ "short_descr": "a glass sword", "description": "A long sword has been left here.",
+ "material": "steel", "item_type": "weapon", "wear_flags": ["take", "wield"],
+ "value": ["sword", 2, 5, 3, 0], "level": 7, "weight": 50, "cost": 610, "condition": 90}
 ```
 
 - Your row wins. It stands where stock's stood: in stock's area, and stock's
@@ -151,8 +155,19 @@ what you want, and add `"__override__": true`. A table's row does the same.
 The name says what for. A pack may change the lag of any command, stock's too:
 
 ```python
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from rom24 import api
+
+if TYPE_CHECKING:
+    from rom24.living import Living
+
+
 @api.hook(api.hooks.wait_pulses)
-def lag(ch, pulses, what):
+def lag(ch: Living, pulses: int, what: str) -> int | None:
+    """Half the wait after a shout."""
     return pulses // 2 if what == "shout" else None  # None: stock's
 ```
 
