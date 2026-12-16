@@ -44,7 +44,7 @@ STOPS = {
 
 def mouth_stopped(ch: Living, channel: str) -> str:
     """Why ``ch`` may not talk that way; "": it may. Say, whisper, tell, cb
-    and what KBK has not (shout, gossip) have all three."""
+    and what KBK has not (shout, clan) have all three."""
     for name, told in STOPS.get(channel, (SILENCE, TIGERCLAW, GAG)):
         if ch.is_affected(name):
             return told

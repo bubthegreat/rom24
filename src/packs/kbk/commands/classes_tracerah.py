@@ -1267,6 +1267,7 @@ def do_blackjack(ctx: api.CommandCtx) -> None:
 
 
 api.register("blackjack", do_blackjack, pos=merc.POS_STANDING, show=0)
+api.register("bj", do_blackjack, pos=merc.POS_STANDING, show=0)
 
 
 # --- garrotte --------------------------------------------------------------------------------

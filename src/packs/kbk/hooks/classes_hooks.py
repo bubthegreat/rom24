@@ -16,12 +16,13 @@ if TYPE_CHECKING:
 # KBK interp.c 362: "throwdown" comes after "throw" (290), so "throw" finds throw. The pack has
 # no command order of its own; commands it lacks come in load order, and this folder loads
 # after commands/ (pack.json code_dirs), where commands/skills_fight_c.py registers throw.
-api.register(
-    "throwdown",
-    api.pack_module("kbk/commands/classes_tracerah.py").do_throwdown,
-    pos=merc.POS_FIGHTING,
-    show=1,
-)
+for _name in ("throwdown", "td"):
+    api.register(
+        _name,
+        api.pack_module("kbk/commands/classes_tracerah.py").do_throwdown,
+        pos=merc.POS_FIGHTING,
+        show=1,
+    )
 
 
 @api.hook(api.hooks.object_affect_ended)

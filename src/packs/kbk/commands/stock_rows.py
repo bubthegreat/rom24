@@ -1,7 +1,8 @@
 """Core's commands that KBK has as stock does (each checked against KBK's C),
 under KBK's own rows of interp.c cmd_table where those differ from stock's:
 the level, the position, a short name or whether the command list shows it.
-Core's function answers, found again at each call (a reload of core is seen)."""
+Core's function answers, found again at each call (a reload of core is seen).
+And stock's channels that KBK has not: they go."""
 
 from __future__ import annotations
 
@@ -36,3 +37,7 @@ for _name, _func, _pos, _level, _log, _before in (
     ("in", "do_inventory", merc.POS_DEAD, 0, merc.LOG_NORMAL, "inventory"),
 ):
     api.register(_name, _core("core/commands/%s.py" % _func, _func), pos=_pos, level=_level, log=_log, before=_before, override=None)
+
+# KBK interp.c has none of these channels ("." is gossip's short name).
+for _name in ("gossip", ".", "music", "quote", "grats"):
+    api.drop_command(_name)
