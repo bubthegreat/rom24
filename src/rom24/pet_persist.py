@@ -11,12 +11,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-from rom24 import object_creator
-
-# object_creator comes first: the engine's modules import each other in a ring, and
-# only this way in finds each base class made.
-# isort: split
-from rom24 import game_utils, handler_item, instance, merc, player_files, sections
+from rom24 import game_utils, handler_item, instance, merc, object_creator, player_files, sections
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:

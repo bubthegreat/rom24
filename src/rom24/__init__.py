@@ -114,3 +114,8 @@ if LOG_ALL_THE_THINGS:
     )
 LOGGER.info("Loaded %s library with %s log level.", LIBRARY_NAME, LOGGING_LEVEL)
 LOGGER.info("Using %s log formatter.", LOGGING_FORMATTER)
+
+# The engine's modules import each other in a ring, and only some ways in find
+# each base class made. This is one, taken before any other module can be
+# imported, so that no file needs its imports in a special order.
+from rom24 import handler_game as _ring  # noqa: E402, F401 after the logging above

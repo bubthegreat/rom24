@@ -1,15 +1,12 @@
+"""A room: its exits, text, flags, affects and the people and objects in it."""
+
 from __future__ import annotations
 
 import copy
 import logging
 from typing import TYPE_CHECKING, Any, cast, overload, override
 
-from rom24 import handler_game
-
-# handler_game comes first: the engine's modules import each other in a ring, and
-# only this way in finds each base class made.
-# isort: split
-from rom24 import environment, game_utils, hooks, instance, inventory, merc, sections, type_bypass
+from rom24 import environment, game_utils, handler_game, hooks, instance, inventory, merc, sections, type_bypass
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -27,6 +24,7 @@ class Room(
     inventory.Inventory,
     type_bypass.ObjectType,
 ):
+    """A room, either a template or a live copy. It holds exits, text, flags, rates, owner, clan and affects."""
     template_count = 0
     instance_count = 0
     vnum: int
@@ -289,6 +287,7 @@ class Room(
         self.affect_add(paf)
 
     def instance_setup(self) -> None:
+        """Record this room in the instance tables, by id and by vnum. Only __init__ calls it."""
         # Only __init__ calls this, and only once the room has an id.
         instance.global_instances[cast(int, self.instance_id)] = self
         instance.rooms[cast(int, self.instance_id)] = self
@@ -298,6 +297,7 @@ class Room(
             instance.instances_by_room[self.vnum] += [cast(int, self.instance_id)]
 
     def instance_destructor(self) -> None:
+        """Take this room out of the instance tables, and out of the list of rooms with affects."""
         instance.instances_by_room[self.vnum].remove(self.instance_id)  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError here, as before
         del instance.rooms[self.instance_id]  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError above, as before
         del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] a registered room has an id; an unregistered one raises ValueError above, as before
@@ -305,6 +305,10 @@ class Room(
             affected_rooms.remove(self)  # a room reloaded away counts down no more
 
     def is_dark(room_instance) -> bool:
+        """Stock handler.c room_is_dark: is the room too dark to see in?
+        Not when a light is there. Always dark with the DARK flag. Inside and city rooms are lit.
+        Otherwise it is dark at sunset and at night.
+        """
         if room_instance.available_light > 0:
             return False
         if room_instance.room_flags & RoomFlag.DARK:
@@ -367,11 +371,15 @@ def affect_update() -> None:
 
 
 def get_room_by_vnum(vnum: int) -> Room:
+    """The first live room made from this vnum. Raises KeyError when there is none."""
     room_id = instance.instances_by_room[vnum][0]
     return instance.rooms[room_id]
 
 
 def get_random_room(ch: Living) -> Room:
+    """Stock act_enter.c get_random_room: draw random vnums until one is a room the character can see
+    and that is not private, solitary or safe. Law rooms are skipped for a player who is not aggressive.
+    """
     # Stock act_enter.c get_random_room: pick a random vnum in 0..65535 and
     # retry until one exists and passes the filters below. random.choice
     # can't operate on instance.rooms.values() (a dict_values, not a
@@ -403,6 +411,9 @@ def get_random_room(ch: Living) -> Room:
 
 
 def find_door(ch: Living, arg: str) -> int:
+    """Stock act_move.c find_door: the door number for a direction word, or for a door's keyword in the room.
+    Gives -1, and tells the character why, when there is no such door.
+    """
     if arg == "n" or arg == "north":
         door = 0
     elif arg == "e" or arg == "east":
