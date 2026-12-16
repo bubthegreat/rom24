@@ -5,7 +5,7 @@ import os
 import pytest
 from helpers import _room, pin_range, run, spawn_item, spawn_mob
 
-from rom24 import const, flags, handler_game, handler_pc, instance, merc, nanny, notes
+from rom24 import api, const, flags, handler_game, handler_pc, instance, merc, nanny, notes
 from rom24.flags import AffectFlag, CommFlag, PlrFlag, RoomFlag
 
 TEMPLE, SCHOOL = 3001, merc.ROOM_VNUM_SCHOOL
@@ -347,6 +347,48 @@ def test_quit_in_a_lawful_room(players, said, monkeypatch):
     assert "Alas, all good things must come to an end.\n" in "".join(ch.captured)
     assert saved == ["Quitlaw"] and ch.instance_id not in instance.characters
     assert limited.instance_id not in instance.items  # under level 10
+
+
+@pytest.fixture
+def quitter(players):
+    ch = players("Quitauto", level=5)
+    ch.in_room.get(ch)
+    _room(TEMPLE).put(ch)
+    return ch
+
+
+def test_no_quit_while_the_adrenaline_runs(quitter, said, monkeypatch):
+    """KBK act_comm.c 1782-1805: the arena, and the rounds after a blow
+    (ch->pause). An immortal is told, and quits."""
+    quitter.packs["kbk"].pause = 1
+    run(quitter, "quit")
+    assert said(quitter) == "Your adrenaline is gushing too much to quit!\n" and quitter.instance_id in instance.characters
+    monkeypatch.setattr(api.pack_module("kbk/lib/sys_fight.py"), "arena_on", lambda: True)
+    run(quitter, "quit")
+    assert said(quitter) == "You can't quit now, the Arena is running!\n" and quitter.instance_id in instance.characters
+    monkeypatch.undo()
+    quitter.level = quitter.trust = merc.MAX_LEVEL
+    run(quitter, "quit")
+    told = "".join(quitter.captured)
+    assert told.startswith("Your adrenaline is gushing") and "Alas, all good things" in told
+    assert quitter.instance_id not in instance.characters
+
+
+def test_an_automatic_quit_is_kbks_too(quitter, players, said):
+    """KBK do_quit_new with autoq (an idler, a denied one): nothing stops it,
+    a cabal's item and, under level 10, the limited things stay behind."""
+    other = players("Quitseen")
+    other.in_room.get(other)
+    _room(TEMPLE).put(other)
+    cabal = spawn_item(api.pack_module("kbk/lib/cabals_helpers.py").row("ancient").item_vnum, quitter)
+    limited = spawn_item(next(vnum for vnum, item in instance.item_templates.items() if item.packs["kbk"].limit), quitter)
+    quitter.packs["kbk"].pause = 5
+    quitter.position = merc.POS_FIGHTING
+    said(other)
+    quitter.do_quit("")
+    assert quitter.instance_id not in instance.characters
+    assert "Quitauto has left the realm.\n" in said(other)
+    assert cabal.instance_id not in instance.items and limited.instance_id not in instance.items
 
 
 def test_save(players, said, monkeypatch):

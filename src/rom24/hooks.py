@@ -1203,6 +1203,15 @@ def wakes(ch: Living, position: int, furniture: Items | None) -> None:
 
 
 @_point(bool)
+def quits(ch: Pc) -> bool:
+    """``ch`` quits: by its own command, or because the game makes it (idle too
+    long, denied, deleted). True: the pack did it all, the save and the end of
+    the connection too (tell logged_out), or kept it in the game. Stock
+    act_comm.c do_quit 1394: False, the command goes on."""
+    return False
+
+
+@_point(bool)
 def looks_on_waking(ch: Living) -> bool:
     """Whether one who wakes and stands up looks about. Stock act_move.c
     do_stand: it does."""

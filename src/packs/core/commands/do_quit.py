@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 def do_quit(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
-    if ch.is_npc():
+    if ch.is_npc() or hooks.quits(cast("Pc", ch)):  # Pc: is_npc() is tested first (see Living.is_npc)
         return
     if ch.position == merc.POS_FIGHTING:
         ch.send("No way! You are fighting.\n")

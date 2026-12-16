@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from rom24.const import skill_type
     from rom24.handler_item import Items
     from rom24.handler_room import Room
+    from rom24.handler_pc import Pc
     from rom24.living import Living
 
 
@@ -130,3 +131,11 @@ def break_camp(ch: Living, position: int, furniture: Items | None) -> None:
 def looks_on_waking(ch: Living) -> bool:
     """KBK act_move.c do_stand 1489-1524: it does not."""
     return False
+
+
+@api.hook(api.hooks.quits)
+def quits(ch: Pc) -> bool:
+    """KBK act_comm.c do_quit_new with autoq: every quit that the game makes.
+    (One's own is KBK's command, which asks more: cmds_info_comm_misc.py.)"""
+    api.pack_module("kbk/commands/cmds_info_comm_misc.py").quit_new(ch, autoq=True)
+    return True

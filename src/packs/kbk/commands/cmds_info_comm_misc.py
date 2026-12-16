@@ -1,10 +1,8 @@
 """KBK's quit, save, the healer, unread, rename and two switches (KBK
 act_comm.c, healer.c, note.c, comm.c).
 
-Left out, as no part of KBK has them here yet:
-
-- the arena, the adrenaline of a fight (``pause``), saveCharmed and the
-  save timer (``save_timer``): `save` saves each time.
+Left out, as no part of KBK has them here yet: saveCharmed and the save timer
+(``save_timer``): `save` saves each time.
 """
 
 from __future__ import annotations
@@ -85,68 +83,99 @@ def do_evaluation(ctx: api.CommandCtx) -> None:
 
 @api.command("quit", pos=merc.POS_DEAD, override=True)
 def do_quit_new(ctx: api.CommandCtx) -> None:
-    """KBK act_comm.c 1758-1941 (do_quit_new, not an automatic one): only
-    where the law holds; a player under level 10 leaves the limited objects
-    behind. Its name is not do_quit: the game's own quits (delete, a ghost's
-    light) call ``ch.do_quit``, which stays the engine's, as KBK's call
-    do_quit_new with autoq, which asks nothing."""
-    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
-    ch = ctx.ch
-    if ch.is_npc():
+    """KBK act_comm.c do_quit 1758-1762: one's own quit. The game's own
+    (an idler, a denied or deleted one, a ghost's light) call ``ch.do_quit``,
+    which asks hooks.quits: hooks/commands.py gives them quit_new with autoq."""
+    if not ctx.ch.is_npc():
+        quit_new(cast("Pc", ctx.ch), autoq=False)  # Pc: is_npc() above
+
+
+def quit_new(ch: Pc, autoq: bool) -> None:
+    """KBK act_comm.c do_quit_new 1764-1941: one's own quit is only where the
+    law holds, and not in a fight or soon after; an automatic one asks
+    nothing. Under level 10 the limited objects stay behind."""
+    if not autoq and not _may_quit(ch):
         return
+    _quit(ch, autoq)
+
+
+def _may_quit(ch: Pc) -> bool:
+    """1776-1849: False: ``ch`` was told why not."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     room = cast("Room", ch.in_room)  # Room: one who quits is somewhere (KBK reads ch->in_room)
     if ch.affected_by & AffectFlag.CHARM:
         ch.send("Now why would you want to leave your master?\n")
-        return
+        return False
+    if api.pack_module("kbk/lib/sys_fight.py").arena_on():
+        ch.send("You can't quit now, the Arena is running!\n")
+        return False
     if ch.position == merc.POS_FIGHTING:
         ch.send("No way! You are fighting.\n")
-        return
+        return False
     if ch.position < merc.POS_STUNNED:
         ch.send("You're not DEAD yet.\n")
-        return
+        return False
+    if ch.packs["kbk"].pause > 0:
+        ch.send("Your adrenaline is gushing too much to quit!\n")
+        if not state_checks.IS_IMMORTAL(ch):
+            return False
     if state_checks.is_affected(ch, "blackjack") or ch.affected_by & AffectFlag.SLEEP:
         ch.send("You can't quit!\n")
-        return
+        return False
     for name in ("channel", "fortitude"):
         if state_checks.is_affected(ch, name):
             ch.affect_strip(name)
     cabal = cabals.of(room)
     if not room.room_flags & RoomFlag.LAW and not cabal and not state_checks.IS_IMMORTAL(ch):
         ch.send("You don't feel safe enough to quit here.\n")
-        return
+        return False
     if cabal and not state_checks.IS_IMMORTAL(ch) and cabal != cabals.of(ch):
         ch.send("You can't quit out in an enemy Cabal!\n")
-        return
+        return False
     if any(cabals.is_cabal_item(item) for item in (instance.items[number] for number in ch.inventory)):
         handler_game.act("You cannot quit with cabal items in your inventory!", ch, None, None, merc.TO_CHAR)
-        return
+        return False
+    return True
+
+
+def _quit(ch: Pc, autoq: bool) -> None:
+    """1813-1821 (for an automatic quit; _may_quit did it for one's own) and
+    1851-1941."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    for name in ("channel", "fortitude"):
+        if state_checks.is_affected(ch, name):
+            ch.affect_strip(name)
     cabals.announce(ch, True)
     ch.send("Alas, all good things must come to an end.\n")
     handler_game.act("$n has left the realm.", ch, None, None, merc.TO_ROOM)
     carried = [instance.items[number] for number in ch.inventory]
-    line = "%s has quit. [[%d minutes played, %d objects %d limited objects, Room %d]]" % (
-        ch.name,
-        int(merc.current_time - cast("Pc", ch).logon) // 60,
+    line = "%s has %squit. [[%d minutes played, %d objects %d limited objects, Room %d]]" % (
+        ch.true_name,
+        "auto" if autoq else "",
+        int(merc.current_time - ch.logon) // 60,
         len(carried),
         sum(1 for item in carried if cast("int", item.packs["kbk"].limit) > 0),
-        room.vnum,
+        ch.in_room.vnum if ch.in_room is not None else 0,
     )
     logger.info(line.replace("[[", "[").replace("]]", "]"))
     handler_game.wiznet(line, ch, None, WizFlag.LOGINS, 0, ch.trust)
     for item in carried:
         if item.vnum == QUIT_TAKES:
             item.extract()
+        elif cabals.is_cabal_item(item):
+            item.extract()
+            logger.info("Extracting (cabal item) object %d from %s.", item.vnum, ch.true_name)
         elif cast("int", item.packs["kbk"].limit) != 0 and ch.level < 10:
             item.extract()
-            logger.info("Extracting limited object %d from %s, player level under 10.", item.vnum, ch.name)
+            logger.info("Extracting limited object %d from %s, player level under 10.", item.vnum, ch.true_name)
     for wch in list(reversed(list(instance.characters.values()))):
         if wch.instance_id not in instance.characters or not wch.is_npc():
             continue
         if cast("Npc", wch).vnum in (MOB_VNUM_DECOY, MOB_VNUM_SHADOW) and game_utils.is_name(ch.name, wch.name):  # Npc: is_npc() above
             handler_game.act("$n crumbles to dust.", wch, None, None, merc.TO_ROOM)
             wch.extract(True)
-    cast("Pc", ch).packs["kbk"].quit_by_hand = True  # Pc: is_npc() above. The log of logins: LTYPE_OUT
-    _leave(cast("Pc", ch))  # Pc: is_npc() above
+    ch.packs["kbk"].quit_by_hand = not autoq  # the log of logins: LTYPE_OUT or LTYPE_AUTO
+    _leave(ch)
 
 
 def _leave(ch: Pc) -> None:

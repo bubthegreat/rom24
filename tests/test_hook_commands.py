@@ -404,3 +404,15 @@ def test_quaff_and_recite_ask(pack, no, make):
     registry.change([], gone=["a/one.py"])
     run(ch, "quaff potion")
     assert potion.instance_id not in instance.items and ch.wait == 12
+
+
+def test_a_pack_takes_over_a_quit(pack, booted_world):
+    """hooks.quits: one's own quit, and one that the game makes."""
+    ch = make_pc(name="Hookquits")
+    told = pack("@api.hook(api.hooks.quits)\ndef stay(ch):\n    told.append(ch.name)\n    ch.send('You stay.\\n')\n    return True\n")
+    ch.captured.clear()
+    run(ch, "quit")
+    ch.do_quit("")
+    assert "".join(ch.captured) == "You stay.\nYou stay.\n" and told == ["Hookquits"] * 2
+    assert ch.instance_id in instance.characters
+    ch.extract(True)
