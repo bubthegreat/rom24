@@ -102,6 +102,7 @@ def _syntax(ch: Living) -> None:
 
 def _uninduct(ch: Living, victim: Pc) -> None:
     """KBK act_wiz.c 553-603: out of a cabal, by its leader or an immortal."""
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     if cabals.of(ch) != cabals.of(victim) and ch.level < 56:
@@ -117,12 +118,13 @@ def _uninduct(ch: Living, victim: Pc) -> None:
     cabals.easy_uninduct(victim)
     line = "AUTO: Uninducted from %s by %s.\n" % (cabal.capitalize(), state.original_name(ch))
     if not state_checks.IS_IMMORTAL(victim):
-        cabals.add_history(None, victim, line)
+        wiz.add_history(None, victim, line)
 
 
 def _induct(ch: Living, victim: Pc, cabal: str) -> None:
     """KBK act_wiz.c 686-716: the news, the cabal's skills, the knights' and
     the hunters' titles."""
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     row = cabals.row(cabal)
@@ -134,9 +136,9 @@ def _induct(ch: Living, victim: Pc, cabal: str) -> None:
     cabals.set_cabal(victim, cabal)
     line = "AUTO: Inducted into %s by %s.\n" % (cabal.capitalize(), state.original_name(ch))
     if not state_checks.IS_IMMORTAL(victim):
-        cabals.add_history(None, victim, line)
+        wiz.add_history(None, victim, line)
     cabals.give_powers(victim, cabal)
     if cabal == "knight":
-        cabals.set_extitle(victim, ", Knight of Thera")
+        state.set_extitle(victim, ", Knight of Thera")
     if cabal == "bounty":
-        cabals.set_extitle(victim, ", Neophyte Hunter")
+        state.set_extitle(victim, ", Neophyte Hunter")

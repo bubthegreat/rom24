@@ -444,7 +444,7 @@ def do_extitle(ctx: api.CommandCtx) -> None:
         ch.send("Extitle cleared.\n")
         return
     title = game_utils.smash_tilde(argument[:45])
-    kbk(victim).extitle = title if title[:1] in (".", ",", "!", "?") else " " + title
+    api.pack_module("kbk/lib/state.py").set_extitle(victim, title)
     ch.send("Ok.\n")
 
 

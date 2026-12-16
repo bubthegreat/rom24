@@ -119,11 +119,6 @@ def do_ritual_of_abominations(ctx: api.CommandCtx) -> None:
 
 api.register("ritual", do_ritual_of_abominations, pos=merc.POS_STANDING, show=1)
 
-# KBK necro.c 399-407: what a lich learns.
-LICH_SKILLS = (
-    "minion tactics", "minion sanc", "minion flight", "minion sneak", "minion recall", "minion haste",
-    "minion trans", "ritual of abominations", "vampiric touch",
-)
 
 
 def do_lich(ctx: api.CommandCtx) -> None:
@@ -153,7 +148,7 @@ def do_lich(ctx: api.CommandCtx) -> None:
     ch.send("%s is now a Lich.\n" % victim.name)
     victim.send("Your mortal body begins to decompose as you gain unholy power!\n")
     player = cast("Pc", victim)
-    for name in LICH_SKILLS:
+    for name in api.pack_module("kbk/lib/sys_fight.py").LICH_SKILLS:
         player.learned[name] = 1
     player.race = "lich"
     maker = const.pc_race_table.get(ch.race.name)

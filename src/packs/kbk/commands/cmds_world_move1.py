@@ -611,18 +611,13 @@ api.register("sleep", do_sleep, pos=merc.POS_SLEEPING, show=1, override=True)
 # --- hiding ------------------------------------------------------------------------------
 
 
-def _revealed(ch: Living) -> bool:
-    """Faerie fog, faerie fire or incandescense. KBK's gsn_incandescense is never
-    set (db.c 444), so it is KBK's skill 0; no affect here has that name."""
-    return bool(ch.is_affected("faerie fog") or ch.is_affected("faerie fire") or ch.is_affected("incandescense"))
-
-
 def do_sneak(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_sneak 2020."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if _revealed(ch):
+    if world.revealed(ch):
         ch.send("You can't hide while glowing.\n")
         return
     ch.send("You attempt to move silently.\n")
@@ -640,9 +635,10 @@ def do_sneak(ctx: api.CommandCtx) -> None:
 
 def do_hide(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_hide 2260."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if _revealed(ch):
+    if world.revealed(ch):
         ch.send("You can't hide while revealed.\n")
         return
     if cast("Room", ch.in_room).sector_type not in (merc.SECT_CITY, merc.SECT_INSIDE, SECT_ROAD):
@@ -774,6 +770,7 @@ def _area_begin(area: Area) -> Room | None:
 def do_path(ctx: api.CommandCtx) -> None:
     """KBK act_enter.c do_path 197: the shortest way to an area (an immortal:
     or to a character), through every exit, open or not."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
@@ -810,7 +807,7 @@ def do_path(ctx: api.CommandCtx) -> None:
                 continue
             distance[_id(there)] = distance[_id(here)] + 1
             if (area is not None and there.area == destination.area) or there is destination:
-                name = area.name if area is not None else _get_name(cast("Living", victim))
+                name = area.name if area is not None else state.get_name(cast("Living", victim))
                 ch.send("Shortest path to %s is %d steps: %s.\n" % (name, distance[_id(there)], _steps(here, door, came_from)))
                 return
             came_from[_id(there)] = here
@@ -820,11 +817,6 @@ def do_path(ctx: api.CommandCtx) -> None:
 
 def _id(room: Room) -> int:
     return cast("int", room.instance_id)  # a room of the world has its id
-
-
-def _get_name(ch: Living) -> str:
-    """KBK merc.h GetName 3288."""
-    return ch.short_descr if ch.is_npc() else ch.name
 
 
 def _steps(last: Room, door: int, came_from: dict[int, Room]) -> str:

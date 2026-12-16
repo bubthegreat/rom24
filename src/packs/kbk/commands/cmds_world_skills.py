@@ -50,37 +50,6 @@ api.register("groups", do_groups, pos=merc.POS_SLEEPING, override=True)
 api.register("ginfo", do_groups, pos=merc.POS_SLEEPING)
 
 
-def _level_range(ch: Living, argument: str, filtering: bool) -> tuple[int, int, str] | None:
-    """The levels (and, for skills, the name filter) of `skills` and
-    `spells` (KBK skills.c 139-182, 283-333). None: the caller is told why."""
-    min_lev, max_lev, name = 1, merc.LEVEL_HERO, ""
-    if not argument or "all".startswith(argument.lower()):  # str_prefix(argument, "all") is false
-        return min_lev, max_lev, name
-    argument, arg = game_utils.read_word(argument)
-    if not game_utils.is_number(arg):
-        if filtering:
-            return min_lev, max_lev, arg
-        ch.send("Arguments must be numerical or all.\n")
-        return None
-    max_lev = game_utils.atoi(arg)
-    if max_lev < 1 or max_lev > merc.LEVEL_HERO:
-        ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
-        return None
-    if argument:
-        argument, arg = game_utils.read_word(argument)
-        if not game_utils.is_number(arg):
-            ch.send("Arguments must be numerical or all.\n")
-            return None
-        min_lev, max_lev = max_lev, game_utils.atoi(arg)
-        if max_lev < 1 or max_lev > merc.LEVEL_HERO:
-            ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
-            return None
-        if min_lev > max_lev:
-            ch.send("That would be silly.\n")
-            return None
-    return min_lev, max_lev, name
-
-
 def _page_columns(ch: Living, rows: list[tuple[int, str]]) -> None:
     """Each level's line, two to a row (KBK skills.c 248-260, 376-390)."""
     lists: dict[int, str] = {}
@@ -104,11 +73,12 @@ def do_skills(ctx: api.CommandCtx) -> None:
     """KBK skills.c 263-390. Unlike stock it shows the skills of every
     level, not only those one has, and `skills <word>` shows those whose
     name holds the word."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch = ctx.ch
     if ch.is_npc():
         return
     pc = cast("Pc", ch)  # Pc: the is_npc() test above
-    found = _level_range(ch, ctx.arg, filtering=True)
+    found = magic.level_range(ch, ctx.arg, filtering=True)
     if found is None:
         return
     min_lev, max_lev, name = found
@@ -143,7 +113,7 @@ def do_spells(ctx: api.CommandCtx) -> None:
     if getattr(pc.guild, "ctype", None) != "caster":  # KbkGuild.ctype (races.py)
         ch.send("Your class knows no spells.\n")
         return
-    found = _level_range(ch, ctx.arg, filtering=False)
+    found = magic.level_range(ch, ctx.arg, filtering=False)
     if found is None:
         return
     min_lev, max_lev, _name = found

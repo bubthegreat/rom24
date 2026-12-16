@@ -28,16 +28,6 @@ CONE_OF_COLD = (
 )
 
 
-def _wind_immune(vch: Living) -> int:
-    """KBK handler.c check_immune 262-293 for DAM_WIND: maelstrom makes one
-    vulnerable, a shield of wind immune, and else wind is bash."""
-    if vch.is_affected("maelstrom"):
-        return merc.IS_VULNERABLE
-    if vch.is_affected("shield of wind"):
-        return merc.IS_IMMUNE
-    return vch.check_immune(merc.DAM_BASH)
-
-
 def _disenchant(ctx: api.SpellCtx, kind: str, wrong: str, armor: bool) -> None:
     """KBK magic.c spell_disenchant_weapon 6141-6191 and _armor 6193-6246."""
     state = api.pack_module("kbk/lib/state.py")
@@ -172,7 +162,7 @@ def spell_windwall(ctx: api.SpellCtx) -> None:
     """KBK magic.c 5643-5706. KBK spares one of the caster's cabal
     (is_same_cabal): cabal 0, none, is not independent in KBK's
     cabal_table, so a caster in no cabal spares all others in none, as in
-    KBK. DAM_WIND is KBK's damage type 22 (see _wind_immune)."""
+    KBK. DAM_WIND is KBK's damage type 22 (check_immune: hooks/spells_more_immune.py)."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -192,7 +182,7 @@ def spell_windwall(ctx: api.SpellCtx) -> None:
             continue
         if state.char(ch).cabal == state.char(vch).cabal:  # KBK handler.c is_same_cabal 393-399
             continue
-        if _wind_immune(vch) == merc.IS_IMMUNE:
+        if vch.check_immune(fight.DAM_WIND) == merc.IS_IMMUNE:
             continue
         magic.yell_at(ch, vch)
         if (

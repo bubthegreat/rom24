@@ -41,10 +41,6 @@ MOB_VNUM_NIGHTWALKER = 1200  # KBK tracerah.c do_darkshout 1563
 AC_PER_ONE_PERCENT_DECREASE_DAMAGE = -75.0  # KBK merc.h 1244
 
 
-def _beats(name: str) -> int:
-    return const.skill_table[name].beats
-
-
 # --- cranial ---------------------------------------------------------------------------------
 
 
@@ -816,7 +812,7 @@ def do_weapontrip(ctx: api.CommandCtx) -> None:
         if helpers.strangers(ch, victim):
             extra.myell(victim, "Help! %s just tripped me with %s weapon!" % (state_checks.PERS(ch, victim), whose))
         state.wait_state(victim, merc.PULSE_VIOLENCE)
-        state.wait_state(ch, _beats("weapon trip"))
+        state.wait_state(ch, state.beats("weapon trip"))
         victim.position = merc.POS_RESTING
         fight_lib.damage_new(
             ch, victim, dam, merc.TYPE_UNDEFINED, fight_lib.DAM_TRUESTRIKE, True, fight_lib.HIT_UNBLOCKABLE,
@@ -828,7 +824,7 @@ def do_weapontrip(ctx: api.CommandCtx) -> None:
         if helpers.strangers(ch, victim):
             extra.myell(victim, "Help! %s just tried to trip me with %s weapon!" % (state_checks.PERS(ch, victim), whose))
         fight_lib.damage(ch, victim, 0, "weapon trip", merc.DAM_BASH, True)
-        state.wait_state(ch, game_utils.c_div(_beats("weapon trip") * 2, 3))
+        state.wait_state(ch, game_utils.c_div(state.beats("weapon trip") * 2, 3))
         state.improve(ch, "weapon trip", False, 1)
     fight.check_killer(ch, victim)
 

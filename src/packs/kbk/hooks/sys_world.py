@@ -86,11 +86,6 @@ def _area_of(vnum: int) -> Area | None:
     return room.in_area if room is not None else None
 
 
-# KBK comm.c check_parse_name 2688: words no name may start (is_name).
-RESERVED = (
-    "all auto immortal self zzz someone something the you demise balance circle loner honor outlaw rager arcana "
-    "knight life enforcer ancient empire sylvan builder"
-)
 
 
 @api.hook(api.hooks.name_refused)
@@ -99,4 +94,4 @@ def kbk_names(name: str) -> Literal[True] | None:
     letters, and none that starts one of KBK's reserved words. (Stock's
     other refusals stay: KBK has no clan names and no test of capitals or
     of "Alan", but the engine asks for refusals only.)"""
-    return True if len(name) < 3 or game_utils.is_name(name, RESERVED) else None  # None: the other answers count
+    return True if len(name) < 3 or game_utils.is_name(name, api.pack_module("kbk/lib/creation_helpers.py").RESERVED) else None  # None: the other answers count

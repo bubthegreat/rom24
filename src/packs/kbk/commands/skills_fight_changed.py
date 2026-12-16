@@ -12,7 +12,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, fight, game_utils, handler_ch, handler_game, instance, merc, state_checks
+from rom24 import api, fight, game_utils, handler_ch, handler_game, instance, merc, state_checks
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, OffFlag, RoomFlag
 
 if TYPE_CHECKING:
@@ -24,10 +24,6 @@ logger = logging.getLogger(__name__)
 MOB_VNUM_ENFORCER = 4524  # KBK merc.h 864
 MOB_VNUM_CENTURION = 8102  # KBK merc.h 884
 NO_DIR = 10  # KBK do_flee: no direction asked
-
-
-def _beats(name: str) -> int:
-    return const.skill_table[name].beats
 
 
 def check_cutoff(ch: Living, victim: Living) -> bool:
@@ -187,7 +183,7 @@ def do_bash(ctx: api.CommandCtx) -> None:
         chance += (ch.size - victim.size) * 10
     chance += ch.stat(merc.STAT_STR)
     chance -= game_utils.c_div(victim.stat(merc.STAT_DEX) * 4, 3)
-    chance -= game_utils.c_div(helpers.get_ac(victim, merc.AC_BASH), 25)
+    chance -= game_utils.c_div(state_checks.GET_AC(victim, merc.AC_BASH), 25)
     if helpers.off(ch, OffFlag.FAST) or ch.is_affected(AffectFlag.HASTE):
         chance += 10
     if helpers.off(victim, OffFlag.FAST) or victim.is_affected(AffectFlag.HASTE):
@@ -206,7 +202,7 @@ def do_bash(ctx: api.CommandCtx) -> None:
         state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
         dam = game_utils.number_range(2, 2 + 2 * ch.size + game_utils.c_div(chance, 20))
         fight_k.damage(ch, victim, dam, "bash", merc.DAM_BASH, True)
-        state.wait_state(ch, _beats("bash"))
+        state.wait_state(ch, state.beats("bash"))
         victim.position = merc.POS_RESTING
     else:
         fight_k.damage(ch, victim, 0, "bash", merc.DAM_BASH, False)
@@ -216,7 +212,7 @@ def do_bash(ctx: api.CommandCtx) -> None:
         helpers.check_cheap_shot(victim, ch)
         state.improve(ch, "bash", False, 1)
         ch.position = merc.POS_RESTING
-        state.wait_state(ch, _beats("bash"))
+        state.wait_state(ch, state.beats("bash"))
     fight.check_killer(ch, victim)
 
 
@@ -306,7 +302,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         fight_k.damage(ch, victim, game_utils.number_range(2, 5), "dirt kicking", fight_k.DAM_TRUESTRIKE, True)
         victim.send("You can't see a thing!\n")
         state.improve(ch, "dirt kicking", True, 2)
-        state.wait_state(ch, _beats("dirt kicking"))
+        state.wait_state(ch, state.beats("dirt kicking"))
         victim.affect_add(
             handler.init_affect(
                 "dirt kicking", ch.level + helpers.drain(ch), 0, location=merc.APPLY_HITROLL, modifier=-4,
@@ -322,7 +318,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
             extra.myell(victim, text)
         fight_k.damage(ch, victim, 0, "dirt kicking", merc.DAM_NONE, True)
         state.improve(ch, "dirt kicking", False, 2)
-        state.wait_state(ch, _beats("dirt kicking"))
+        state.wait_state(ch, state.beats("dirt kicking"))
     fight.check_killer(ch, victim)
 
 
@@ -363,7 +359,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
         return
     if victim == ch:
         ch.send("You fall flat on your face!\n")
-        state.wait_state(ch, 2 * _beats("trip"))
+        state.wait_state(ch, 2 * state.beats("trip"))
         handler_game.act("$n trips over $s own feet!", ch, None, None, merc.TO_ROOM)
         return
     if victim.is_affected("preparation"):  # KBK's gsn_asscounter
@@ -403,7 +399,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
         if helpers.strangers(ch, victim):
             extra.myell(victim, "Help! %s just tripped me!" % state_checks.PERS(ch, victim))
         state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
-        state.wait_state(ch, _beats("trip"))
+        state.wait_state(ch, state.beats("trip"))
         victim.position = merc.POS_RESTING
         fight_k.damage(ch, victim, game_utils.number_range(2, 2 + 2 * victim.size), "trip", merc.DAM_BASH, True)
         helpers.check_downstrike(ch, victim)
@@ -412,7 +408,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
         if helpers.strangers(ch, victim):
             extra.myell(victim, "Help! %s just tried to trip me!" % state_checks.PERS(ch, victim))
         fight_k.damage(ch, victim, 0, "trip", merc.DAM_BASH, True)
-        state.wait_state(ch, game_utils.c_div(_beats("trip") * 2, 3))
+        state.wait_state(ch, game_utils.c_div(state.beats("trip") * 2, 3))
         state.improve(ch, "trip", False, 1)
     fight.check_killer(ch, victim)
 
@@ -556,7 +552,7 @@ def do_backstab(ctx: api.CommandCtx) -> None:
         handler_game.act("$N is hurt and suspicious ... you can't sneak up.", ch, None, victim, merc.TO_CHAR)
         return
 
-    state.wait_state(ch, _beats("backstab"))
+    state.wait_state(ch, state.beats("backstab"))
     skill = state.skill(ch, "backstab")
     yell = ch.is_pc and victim.is_pc and victim.fighting is None
     if game_utils.number_percent() < skill or (skill >= 2 and not state_checks.IS_AWAKE(victim)):
@@ -639,7 +635,7 @@ def do_rescue(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, fch):
         return
-    state.wait_state(ch, _beats("rescue"))
+    state.wait_state(ch, state.beats("rescue"))
     if game_utils.number_percent() > state.skill(ch, "rescue"):
         ch.send("You fail the rescue.\n")
         state.improve(ch, "rescue", False, 1)
@@ -673,7 +669,7 @@ def do_kick(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("You aren't fighting anyone.\n")
         return
-    state.wait_state(ch, _beats("kick"))
+    state.wait_state(ch, state.beats("kick"))
     if state.skill(ch, "kick") > game_utils.number_percent():
         levels = helpers.drain(ch) + ch.level
         dam = game_utils.c_div(levels, 2)
@@ -762,7 +758,7 @@ def do_disarm(ctx: api.CommandCtx) -> None:
     chance = int(chance - 1.25 * victim.stat(merc.STAT_STR))
     chance += (helpers.drain(ch) + ch.level - helpers.drain(victim) - victim.level) * 2
 
-    state.wait_state(ch, _beats("disarm"))
+    state.wait_state(ch, state.beats("disarm"))
     if game_utils.number_percent() < chance:
         helpers.disarm(ch, victim)
         state.improve(ch, "disarm", True, 1)

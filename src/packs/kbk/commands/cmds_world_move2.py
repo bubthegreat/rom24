@@ -55,19 +55,6 @@ def _do(ch: Living, command: str, argument: str) -> None:
     cast("Callable[[str], None]", getattr(ch, command))(argument)
 
 
-def _revealed(ch: Living) -> bool:
-    """KBK's faerie fog, faerie fire or incandescense. KBK's const.c never
-    sets gsn_incandescense, so that test there is of skill 0 and never true;
-    here it is of a skill nothing gives yet."""
-    return any(ch.is_affected(sn) for sn in ("faerie fog", "faerie fire", "incandescense"))
-
-
-def cabal_down(ch: Living, cabal: str = "ancient") -> bool:
-    """KBK act_obj.c cabal_down 3276: cabal_down_new with its word
-    (lib/cabals_helpers.py)."""
-    return cast("bool", api.pack_module("kbk/lib/cabals_helpers.py").cabal_down(ch, cabal, True))
-
-
 # --- the commands -----------------------------------------------------------------------
 
 
@@ -323,6 +310,7 @@ def do_acute_vision(ctx: api.CommandCtx) -> None:
 @api.command("shadowgate", pos=merc.POS_STANDING)
 def do_shadowgate(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2662."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
@@ -330,7 +318,7 @@ def do_shadowgate(ctx: api.CommandCtx) -> None:
     if ch.get_skill("shadowgate") == 0:
         ch.send("Huh?\n")
         return
-    if cabal_down(ch):
+    if cabals.cabal_down(ch, "ancient", True):
         return
     if ch.is_affected("insectswarm"):
         ch.send("You attempt to transport yourself to safety but loose your concentration as you are bitten by yet another insect.\n")
@@ -392,7 +380,7 @@ def do_camouflage(ctx: api.CommandCtx) -> None:
     world = api.pack_module("kbk/lib/sys_world.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if _revealed(ch) or ch.affected_by & AffectFlag.FAERIE_FIRE:
+    if world.revealed(ch) or ch.affected_by & AffectFlag.FAERIE_FIRE:
         ch.send("You can't camouflage while revealed.\n")
         return
     if not world.in_wilderness(ch):

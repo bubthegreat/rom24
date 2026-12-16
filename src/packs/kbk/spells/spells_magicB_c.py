@@ -304,32 +304,11 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
     return
 
 
-# KBK handler.c restrict_bit_name 3358-3410: each flag's word, in KBK's
-# order (this pack keeps the flags by name, Object.restrict). Assassin's has
-# no space before it, as in KBK.
-_RESTRICT_WORDS = (
-    ("human", " human_only"), ("dwarf", " dwarf_only"), ("elf", " elf_only"), ("drow", " drow_only"),
-    ("giant", " giant_only"), ("centaur", " centaur_only"), ("troll", " troll_only"),
-    ("draconian", " draconian_only"), ("gnome", " gnome_only"), ("warrior", " warrior_only"),
-    ("thief", " thief_only"), ("zealot", " zealot_only"), ("paladin", " paladin_only"),
-    ("anti_paladin", " AP_only"), ("bard", " bard_only"), ("ranger", " ranger_only"),
-    ("channeler", " channeler_only"), ("assassin", "assassin_only"), ("necromancer", " necromancer_only"),
-    ("elementalist", " elementalist_only"), ("healer", " healer_only"), ("rager", " rager_only"),
-    ("ancient", " ancient_only"), ("mage", " mage_only"), ("arcana", " arcana_only"),
-    ("knight", " knight_only"), ("outlaw", " outlaw_only"), ("bounty", " bounty_only"),
-    ("newbie", " newbie_only"),
-)
 # KBK magic.c spell_identify 3878-3912: each weapon class's words.
 _WEAPON_TYPES = {
     "exotic": "exotic", "sword": "sword", "dagger": "dagger", "spear": "spear/staff", "mace": "mace/club",
     "axe": "axe", "flail": "flail", "whip": "whip", "polearm": "polearm", "staff": "staff",
 }
-
-
-def _restrict_bit_name(names: list[str]) -> str:
-    """KBK handler.c restrict_bit_name 3358-3410."""
-    text = "".join(word for name, word in _RESTRICT_WORDS if name in names)
-    return text[1:] if text else "none"
 
 
 def _spell_name(value: int | str) -> str | None:
@@ -368,7 +347,7 @@ def spell_identify(ctx: api.SpellCtx) -> None:
         item.weight, item.cost, item.level, item.material,
     )
     ch.send(buf)
-    buf = "restrict flags %s.\n" % _restrict_bit_name(index.packs["kbk"].restrict)
+    buf = "restrict flags %s.\n" % api.pack_module("kbk/lib/remainder_helpers.py").restrict_bit_name(index.packs["kbk"].restrict)
     ch.send(buf)
     if item.item_type in (merc.ITEM_SCROLL, merc.ITEM_POTION, merc.ITEM_PILL):
         buf = "Level %d spells of:" % item.value[0]

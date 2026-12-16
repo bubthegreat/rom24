@@ -22,7 +22,6 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
 
-DIRECTIONS = ("north", "east", "south", "west", "up", "down")  # KBK's do_north to do_down
 
 
 def _raffects() -> types.ModuleType:
@@ -258,7 +257,7 @@ def spell_hurricane(ctx: api.SpellCtx) -> None:
                 ex = _room(ch).exit[exits]
                 if ex is not None and not ex.exit_info & ExitFlag.CLOSED:
                     was_in = _room(rch).vnum
-                    getattr(rch, "do_" + DIRECTIONS[exits])("")
+                    getattr(rch, "do_" + merc.dir_name[exits])("")
                     if _room(rch).vnum != was_in:
                         thrown_out = True
                         handler_game.act("$N is violently blown out of the room by the billowing winds!", ch, None, rch, merc.TO_ROOM)

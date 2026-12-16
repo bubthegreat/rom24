@@ -49,11 +49,6 @@ def _half(saved: bool, dam: int) -> int:
     return game_utils.c_div(dam, 2) if saved else dam
 
 
-def _hurt(ch: Living, victim: Living, dam: int, dt: str | int, dam_type: int) -> None:
-    """KBK damage_old(ch, victim, dam, dt, dam_type, TRUE)."""
-    _fight().damage(ch, victim, dam, dt, dam_type, True)
-
-
 def _known(name: str) -> str | None:
     """KBK ``sn = skill_lookup(name)``: the name, or None for -1."""
     return name if _h().known(name) else None
@@ -161,7 +156,7 @@ def spec_godfather(ch: Npc) -> bool:
             break
     if victim is None:
         return False
-    if _h().absorbed(ch, victim, "reserved"):
+    if _fight().check_absorb(ch, victim, "reserved"):
         return False
     magic.cast_spell("reserved", 52, ch, victim)
     return True
@@ -183,7 +178,7 @@ def spec_preserver(ch: Npc) -> bool:
     if victim is None:
         return False
     level, spell = PRESERVER[game_utils.number_range(0, 6)]
-    if not h.known(spell) or h.absorbed(ch, victim, spell):
+    if not h.known(spell) or _fight().check_absorb(ch, victim, spell):
         return False
     magic.cast_spell(spell, level, ch, victim)
     return True
@@ -637,7 +632,7 @@ def spec_bone_demon(ch: Npc) -> bool:
             if size != 6 and ch.in_room is not vch.in_room:
                 continue
             dam = game_utils.dice(ch.level, size)
-            _hurt(ch, vch, _half(handler_magic.saves_spell(ch.level, vch, merc.DAM_SLASH), dam), "flail arms", merc.DAM_SLASH)
+            _fight().damage(ch, vch, _half(handler_magic.saves_spell(ch.level, vch, merc.DAM_SLASH), dam), "flail arms", merc.DAM_SLASH)
         return True
     if number in (3, 4):
         state.do(ch, "kick")
@@ -648,7 +643,7 @@ def spec_bone_demon(ch: Npc) -> bool:
         dam = game_utils.dice(ch.level, 7)
         if handler_magic.saves_spell(ch.level, vch, merc.DAM_NEGATIVE):
             dam = game_utils.c_div(dam, 2)
-        _hurt(ch, vch, dam, "demonfire", merc.DAM_NEGATIVE)
+        _fight().damage(ch, vch, dam, "demonfire", merc.DAM_NEGATIVE)
     elif ch.hit > 250:
         h.say(ch, "Come share your bones mortal!")
         handler_game.act("$n raises it's bone arms and the bloody waters surge up around you!", ch, None, None, merc.TO_ROOM)
@@ -658,7 +653,7 @@ def spec_bone_demon(ch: Npc) -> bool:
                 continue
             if fight.is_safe(other, ch):
                 continue
-            _hurt(ch, other, _half(handler_magic.saves_spell(ch.level, other, merc.DAM_OTHER), dam), "blood tide", merc.DAM_COLD)
+            _fight().damage(ch, other, _half(handler_magic.saves_spell(ch.level, other, merc.DAM_OTHER), dam), "blood tide", merc.DAM_COLD)
     else:
         handler_game.act("$n's body suddenly shudders and explodes into shards of shattered bone!", ch, None, None, merc.TO_ROOM)
         dam = game_utils.dice(ch.level, 12)
@@ -667,7 +662,7 @@ def spec_bone_demon(ch: Npc) -> bool:
                 continue
             if other.in_room is room:
                 saved = handler_magic.saves_spell(ch.level, other, merc.DAM_PIERCE)
-                _hurt(ch, other, _half(saved, dam), "shattered bone", merc.DAM_PIERCE)
+                _fight().damage(ch, other, _half(saved, dam), "shattered bone", merc.DAM_PIERCE)
             else:
                 other.send("You hear an explosive detonation and shattered bits of bone fall around you.\n")
         ch.extract(True)
@@ -826,7 +821,7 @@ def spec_legionlord(ch: Npc) -> bool:
         dam = 400 + game_utils.dice(ch.level, 5)
         if handler_magic.saves_spell(ch.level, victim, merc.DAM_NEGATIVE):
             dam = game_utils.c_div(dam, 2)
-        _hurt(ch, victim, dam, "demonfire", merc.DAM_NEGATIVE)
+        _fight().damage(ch, victim, dam, "demonfire", merc.DAM_NEGATIVE)
         return True
     number = game_utils.number_range(0, 4)
     if number == 0:
@@ -853,7 +848,7 @@ def _wings(ch: Npc) -> bool:
             continue
         if fight.is_safe(victim, ch) or victim is ch or victim.is_same_group(ch):
             continue
-        _hurt(ch, victim, _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER), dam), "windwall", merc.DAM_BASH)
+        _fight().damage(ch, victim, _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER), dam), "windwall", merc.DAM_BASH)
     return True
 
 
@@ -896,7 +891,7 @@ def _chain(ch: Npc, victim: Living, sn: str, level: int) -> None:
                 dam = game_utils.dice(level, 6)
                 if handler_magic.saves_spell(level, other, merc.DAM_LIGHTNING):
                     dam = game_utils.c_div(dam, 2)
-                _hurt(ch, other, dam, sn, merc.DAM_LIGHTNING)
+                _fight().damage(ch, other, dam, sn, merc.DAM_LIGHTNING)
                 level -= 3
         if not found:
             if last is ch:
@@ -930,7 +925,7 @@ def spec_red_dragon(ch: Npc) -> bool:
         dam = game_utils.dice(level, 6)
         if handler_magic.saves_spell(level, victim, merc.DAM_LIGHTNING):
             dam = game_utils.c_div(dam, 2)
-        _hurt(ch, victim, dam, sn, merc.DAM_LIGHTNING)
+        _fight().damage(ch, victim, dam, sn, merc.DAM_LIGHTNING)
         _chain(ch, victim, sn, level - 3)
         return True
     if num in (1, 2, 3):
@@ -961,7 +956,7 @@ def spec_black_dragon(ch: Npc) -> bool:
                 continue
             if fight.is_safe(victim, ch) or victim is ch:
                 continue
-            _hurt(ch, victim, _half(handler_magic.saves_spell(level, victim, merc.DAM_ACID), dam), "acid breath", merc.DAM_ACID)
+            _fight().damage(ch, victim, _half(handler_magic.saves_spell(level, victim, merc.DAM_ACID), dam), "acid breath", merc.DAM_ACID)
             if h.present(victim):
                 magic.cast_spell("poison", level, ch, victim)
                 magic.cast_spell("blindness", level, ch, victim)
@@ -991,7 +986,7 @@ def spec_gold_dragon(ch: Npc) -> bool:
         handler_game.act("You point a talon at $N and unleash a blast of light!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n points a talon at you and unleashes a blast of light!", ch, None, victim, merc.TO_VICT)
         dam = game_utils.dice(ch.level, 13)
-        _hurt(ch, victim, _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_LIGHT), dam), "concatenate", merc.DAM_LIGHT)
+        _fight().damage(ch, victim, _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_LIGHT), dam), "concatenate", merc.DAM_LIGHT)
         return True
     if num in (1, 2, 3):
         return bool(h.spec("spec_breath_fire", ch))

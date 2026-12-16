@@ -139,7 +139,7 @@ def bounty_credit(ch: Living, credit: int) -> None:
     for rank in BOUNTY_TABLE[1:]:
         if mine.bounty_credits >= rank.credits_required and old_credit < rank.credits_required:
             ch.send("You gain a title within the Bounty Guild, advancing to %s!\n" % rank.rank_extitle)
-            _cabals().set_extitle(ch, ", %s" % rank.rank_extitle)
+            _state().set_extitle(ch, ", %s" % rank.rank_extitle)
             pc.group_add(rank.rank_name, False)
             bounty_cb("%s has advanced to the position of %s." % (ch.name, rank.rank_extitle))
             bounty_log("%s advances to %s." % (ch.name, rank.rank_extitle))

@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import api, fight, game_utils, handler_game, instance, merc
 from rom24.flags import AffectFlag
+from rom24.game_utils import c_div
 
 if TYPE_CHECKING:
     from rom24.handler_game import AFFECT_DATA
@@ -144,7 +145,3 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     api.pack_module("kbk/lib/sys_fight.py").duel_won(killer, pc)
     held.last_fight_time = 0
     pc.do_look("auto")
-
-
-def c_div(a: int, b: int) -> int:
-    return game_utils.c_div(a, b)

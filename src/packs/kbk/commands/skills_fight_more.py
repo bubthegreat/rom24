@@ -186,8 +186,8 @@ def do_strip(ctx: api.CommandCtx) -> None:
     ch_weapon = ch.get_weapon_skill(ch.get_weapon_sn())
     vict_weapon = victim.get_weapon_skill(victim.get_weapon_sn())
     ch_vict_weapon = ch.get_weapon_skill(victim.get_weapon_sn())
-    chance = helpers.c_div(chance * ch_weapon, 100)
-    chance += helpers.c_div(helpers.c_div(ch_vict_weapon, 2) - vict_weapon, 2)
+    chance = game_utils.c_div(chance * ch_weapon, 100)
+    chance += game_utils.c_div(game_utils.c_div(ch_vict_weapon, 2) - vict_weapon, 2)
     chance += ch.stat(merc.STAT_DEX)
     chance = int(chance - 1.6 * victim.stat(merc.STAT_STR))
     chance += (helpers.drain(ch) + ch.level - helpers.drain(victim) - victim.level) * 2
@@ -354,15 +354,15 @@ def do_bearcharge(ctx: api.CommandCtx) -> None:
         _act("$N's tries to bash, but is restrained by shadowy arms!", ch, None, None, merc.TO_ROOM)
         state.wait_state(ch, 20)
         return
-    chance += helpers.c_div(ch.carry_weight, 250)
-    chance -= helpers.c_div(victim.carry_weight, 200)
+    chance += game_utils.c_div(ch.carry_weight, 250)
+    chance -= game_utils.c_div(victim.carry_weight, 200)
     if ch.size < victim.size:
         chance += (ch.size - victim.size) * 20
     else:
         chance += (ch.size - victim.size) * 10
     chance += ch.stat(merc.STAT_STR)
-    chance -= helpers.c_div(victim.stat(merc.STAT_DEX) * 4, 3)
-    chance -= helpers.c_div(helpers.get_ac(victim, merc.AC_BASH), 25)
+    chance -= game_utils.c_div(victim.stat(merc.STAT_DEX) * 4, 3)
+    chance -= game_utils.c_div(state_checks.GET_AC(victim, merc.AC_BASH), 25)
     if helpers.off(ch, OffFlag.FAST) or ch.is_affected("haste"):
         chance += 10
     if helpers.off(victim, OffFlag.FAST) or victim.is_affected("haste"):
@@ -378,7 +378,7 @@ def do_bearcharge(ctx: api.CommandCtx) -> None:
         _act("$n sends $N sprawling with a powerful bear charge.", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "bearcharge", True, 1)
         state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
-        dam = game_utils.number_range(2, 2 + 2 * ch.size + helpers.c_div(chance, 20))
+        dam = game_utils.number_range(2, 2 + 2 * ch.size + game_utils.c_div(chance, 20))
         fight_k.damage(ch, victim, dam, "bearcharge", merc.DAM_BASH, True)
         state.wait_state(ch, ctx.skill_beats("bearcharge"))
         victim.position = merc.POS_RESTING
@@ -417,12 +417,12 @@ def do_whirl(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    chance += helpers.c_div(ch.carry_weight, 25)
-    chance -= helpers.c_div(victim.carry_weight, 20)
+    chance += game_utils.c_div(ch.carry_weight, 25)
+    chance -= game_utils.c_div(victim.carry_weight, 20)
     chance += (ch.size - victim.size) * 20
     chance -= victim.stat(merc.STAT_DEX)
-    chance += helpers.c_div(ch.stat(merc.STAT_STR), 3)
-    chance += helpers.c_div(ch.stat(merc.STAT_DEX), 2)
+    chance += game_utils.c_div(ch.stat(merc.STAT_STR), 3)
+    chance += game_utils.c_div(ch.stat(merc.STAT_DEX), 2)
     if ch.is_affected(AffectFlag.HASTE):
         chance += 10
     if victim.is_affected(AffectFlag.HASTE):
@@ -435,7 +435,7 @@ def do_whirl(ctx: api.CommandCtx) -> None:
         fight_k.damage(ch, victim, dam, "whirl", merc.DAM_SLASH, True)
         for location in (merc.APPLY_DEX, merc.APPLY_STR):
             af = handler_game.AFFECT_DATA(
-                type="whirl", level=ch.level, modifier=-helpers.c_div(ch.level, 10), duration=5, location=location,
+                type="whirl", level=ch.level, modifier=-game_utils.c_div(ch.level, 10), duration=5, location=location,
             )
             state.affect(af).aftype = state.AFT_SKILL
             victim.affect_add(af)
@@ -627,7 +627,6 @@ def do_crossslice(ctx: api.CommandCtx) -> None:
     and maybe a gaping wound (-3 strength)."""
     fight_k = _fight()
     state = _state()
-    helpers = _helpers()
     ch = ctx.ch
     chance = state.skill(ch, "crossslice")
     if chance == 0:
@@ -641,9 +640,9 @@ def do_crossslice(ctx: api.CommandCtx) -> None:
     if wield is None or dwield is None or wield.value[0] != "sword" or dwield.value[0] != "sword":
         ch.send("You must be dual wielding swords to cross-slice.\n")
         return
-    chance = helpers.c_div(chance, 2)
-    chance += helpers.c_div(ch.stat(merc.STAT_STR), 2)
-    chance += helpers.c_div(ch.stat(merc.STAT_DEX), 3)
+    chance = game_utils.c_div(chance, 2)
+    chance += game_utils.c_div(ch.stat(merc.STAT_STR), 2)
+    chance += game_utils.c_div(ch.stat(merc.STAT_DEX), 3)
     if ch.is_affected(AffectFlag.HASTE):
         chance += 5
     if wield.vnum == 5704:
@@ -666,7 +665,7 @@ def do_crossslice(ctx: api.CommandCtx) -> None:
             ch, victim, "crossslice", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, fight_k.HIT_NOADD,
             fight_k.HIT_NOMULT, None,
         )
-    if not victim.is_affected("crossslice") and game_utils.number_percent() < helpers.c_div(chance, 2):
+    if not victim.is_affected("crossslice") and game_utils.number_percent() < game_utils.c_div(chance, 2):
         _act("A gaping wound is torn across $n's body!", victim, None, None, merc.TO_ROOM)
         _act("A gaping wound is torn across your body!", victim, None, None, merc.TO_CHAR)
         af = handler_game.AFFECT_DATA(

@@ -144,6 +144,13 @@ def un_duo(ch: Living) -> None:
         _state().wait_state(ch, 2)
 
 
+def revealed(ch: Living) -> bool:
+    """Faerie fog, faerie fire or incandescense. KBK's gsn_incandescense is never
+    set (db.c 444), so it is KBK's skill 0; no affect here has that name."""
+    return bool(ch.is_affected("faerie fog") or ch.is_affected("faerie fire") or ch.is_affected("incandescense"))
+
+
+
 def visible(ch: Living) -> None:
     """KBK act_move.c do_visible 2378-2387: out of every way of hiding."""
     un_earthfade(ch)

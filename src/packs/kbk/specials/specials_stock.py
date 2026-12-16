@@ -42,6 +42,7 @@ def special_may_run(mob: Npc) -> bool:
 def dragon(ch: Npc, spell_name: str) -> bool:
     """KBK special.c dragon 526-555: stock's, and the victim's absorb may
     take the breath."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
@@ -49,7 +50,7 @@ def dragon(ch: Npc, spell_name: str) -> bool:
     victim = h.attacker(ch, 3)
     if victim is None or not h.known(spell_name):
         return False
-    if h.absorbed(ch, victim, spell_name):
+    if kbk_fight.check_absorb(ch, victim, spell_name):
         return False
     magic.cast_spell(spell_name, ch.level, ch, victim)
     return True
@@ -129,6 +130,7 @@ def _caster(ch: Npc, pick: list[tuple[int, str]]) -> bool:
     """KBK special.c's spec_cast_cleric, mage and undead: one who fights the
     mob, then a spell of its level by number_bits(4) (the last row for 11 and
     up of a list of 11, ...), then the victim's absorb."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
@@ -140,7 +142,7 @@ def _caster(ch: Npc, pick: list[tuple[int, str]]) -> bool:
         min_level, spell = pick[min(game_utils.number_bits(4), len(pick) - 1)]
         if ch.level >= min_level:
             break
-    if not h.known(spell) or h.absorbed(ch, victim, spell):
+    if not h.known(spell) or kbk_fight.check_absorb(ch, victim, spell):
         return False
     magic.cast_spell(spell, ch.level, ch, victim)
     return True

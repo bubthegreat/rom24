@@ -18,13 +18,6 @@ if TYPE_CHECKING:
 THROW_DAMAGE = ((18, 30), (22, 35), (25, 40), (28, 45), (32, 48), (35, 52), (38, 56), (40, 60), (43, 64), (45, 68), (48, 70))
 
 
-def _say(ch: Living, text: str) -> None:
-    """``ch`` says ``text`` by its say command (KBK do_say)."""
-    run = getattr(ch, "do_say", None)
-    if run is not None:
-        run(text)
-
-
 def _neutral(ch: Living) -> bool:
     """KBK merc.h IS_NEUTRAL: neither good nor evil."""
     state = api.pack_module("kbk/lib/state.py")
@@ -349,9 +342,9 @@ def do_enlist(ctx: api.CommandCtx) -> None:
         level = 0
     if handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or level == 0:
         if game_utils.number_percent() < 50:
-            _say(victim, "I don't follow scum such as you!")
+            victim.do_say("I don't follow scum such as you!")
         else:
-            _say(victim, "You couldn't recruit a mangy dog to your company!")
+            victim.do_say("You couldn't recruit a mangy dog to your company!")
         extra.myell(ch, "Help! I'm being attacked by %s!" % state_checks.PERS(victim, ch))
         fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
         return

@@ -42,7 +42,6 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_kbk = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     victim = ch.fighting if not arg else ch.get_char_room(arg)
@@ -68,7 +67,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
     if shield is None:
         ch.send("But they aren't using a shield.\n")
         return
-    chance = helpers.c_div(chance * 9, 10)
+    chance = game_utils.c_div(chance * 9, 10)
     chance += (ch.level - victim.level) * 3
     chance -= shield.level
     if ch.is_affected(AffectFlag.BLIND):
@@ -229,9 +228,9 @@ def do_breath_fire(ctx: api.CommandCtx) -> None:
             handler_game.act(msg, victim, obj, None, merc.TO_CHAR)
             obj.extract()
     hpch = max(10, ch.hit)
-    dam = game_utils.number_range(helpers.c_div(hpch, 7) + 1, helpers.c_div(hpch, 3))
+    dam = game_utils.number_range(game_utils.c_div(hpch, 7) + 1, game_utils.c_div(hpch, 3))
     if handler_magic.saves_spell(level - 2, victim, merc.DAM_FIRE):
-        dam = helpers.c_div(dam, 2)
+        dam = game_utils.c_div(dam, 2)
     fight_kbk.damage(ch, victim, dam, "breath fire", merc.DAM_FIRE, True)
     state.improve(ch, "breath fire", True, 1)
 
@@ -259,10 +258,10 @@ def do_rear_kick(ctx: api.CommandCtx) -> None:
     handler_game.act("You whip about and kick out with your hind legs!", ch, None, None, merc.TO_CHAR)
     if ch.is_npc() or game_utils.number_percent() < state.learned(ch, "rear kick"):
         levels = helpers.drain(ch) + ch.level
-        dam = game_utils.number_range(helpers.c_div(ch.level, 2), ch.level)
+        dam = game_utils.number_range(game_utils.c_div(ch.level, 2), ch.level)
         dam += ch.stat(merc.STAT_STR)
         dam += game_utils.number_range(1, levels)
-        dam += game_utils.number_range(helpers.c_div(levels, 4), helpers.c_div(levels, 2))
+        dam += game_utils.number_range(game_utils.c_div(levels, 4), game_utils.c_div(levels, 2))
         dam = max(1, min(dam, 140))
         fight_kbk.damage(ch, victim, dam, "rear kick", merc.DAM_BASH, True)
         state.improve(ch, "rear kick", True, 1)
@@ -381,10 +380,10 @@ def do_pugil(ctx: api.CommandCtx) -> None:
         handler_game.act("$n pugils $N with a bone crushing pugil!", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "pugil", True, 1)
         dam = game_utils.dice(cast("int", obj.value[1]), cast("int", obj.value[2]))
-        dam += helpers.c_div(state.skill(ch, "enhanced damage") * dam, 100)
+        dam += game_utils.c_div(state.skill(ch, "enhanced damage") * dam, 100)
         low, high = next(((lo, hi) for most, lo, hi in _PUGIL if ch.level <= most), (14, 20))
         dam *= game_utils.number_range(low, high)
-        dam = helpers.c_div(dam, 10)
+        dam = game_utils.c_div(dam, 10)
         fight_kbk.damage(ch, victim, dam, "pugil", helpers.attack_damage(cast("int", obj.value[3])), True)
     else:
         state.improve(ch, "pugil", False, 1)
@@ -424,7 +423,6 @@ def do_executioners_grace(ctx: api.CommandCtx) -> None:
     night, and berserk; its strikes and ripostes are lib/fight.py's
     ripostes. KBK takes the 300 mana however much one has."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "executioners grace")
     if chance == 0:
@@ -442,7 +440,7 @@ def do_executioners_grace(ctx: api.CommandCtx) -> None:
     night = handler_game.weather_info.sunlight == merc.SUN_DARK
     af = handler_game.AFFECT_DATA(
         where=merc.TO_AFFECTS, type="executioners grace", level=ch.level, location=merc.APPLY_DAMROLL,
-        modifier=25 if night else 15, duration=helpers.c_div(ch.level, 2 if night else 4), bitvector=AffectFlag.BERSERK,
+        modifier=25 if night else 15, duration=game_utils.c_div(ch.level, 2 if night else 4), bitvector=AffectFlag.BERSERK,
     )
     state.affect(af).aftype = state.AFT_SKILL
     ch.mana -= 300
@@ -454,7 +452,6 @@ def do_spike(ctx: api.CommandCtx) -> None:
     fighting; it kills, or it hurts."""
     fight_kbk = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     if ch.is_npc():
@@ -480,9 +477,9 @@ def do_spike(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    chance = helpers.c_div(state.skill(ch, "spike"), 2)
+    chance = game_utils.c_div(state.skill(ch, "spike"), 2)
     chance += ch.level
-    chance -= helpers.c_div(victim.level * 3, 2)
+    chance -= game_utils.c_div(victim.level * 3, 2)
     chance -= game_utils.number_range(0, 15)
     if not victim.can_see(ch):
         chance += 10
@@ -492,7 +489,7 @@ def do_spike(ctx: api.CommandCtx) -> None:
         chance += 10
     else:
         chance -= 10
-    chance = helpers.c_div(chance, 2)
+    chance = game_utils.c_div(chance, 2)
     chance = max(2, min(chance, 90))
     handler_game.act("$n strikes out at $N with deadly intensity.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("You strike out at $N with deadly intensity.", ch, None, victim, merc.TO_CHAR)

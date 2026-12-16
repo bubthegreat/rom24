@@ -31,11 +31,6 @@ HIM_HER = ("it", "him", "her")
 COMBO = "paladin combo counter PC"  # KBK gsn_paladin_tech_counter_pc (const.c 9326)
 
 
-def _name(ch: Living) -> str:
-    """KBK IS_NPC(ch) ? ch->short_descr : ch->name."""
-    return ch.short_descr if ch.is_npc() else ch.name
-
-
 # --- drive ------------------------------------------------------------------------------
 
 
@@ -72,20 +67,20 @@ def do_drive(ctx: api.CommandCtx) -> None:
     where = "%swards" % merc.dir_name[direction] if direction in (merc.DIR_UP, merc.DIR_DOWN) else "to the %s" % merc.dir_name[direction]
     if game_utils.number_percent() < state.skill(ch, "drive") * 0.75:
         extra.myell(victim, "Help! %s is driving me away!" % ch.name)
-        handler_game.act("You charge at %s and drive %s %s!" % (_name(victim), him, where), ch, None, victim, merc.TO_CHAR)
+        handler_game.act("You charge at %s and drive %s %s!" % (state.get_name(victim), him, where), ch, None, victim, merc.TO_CHAR)
         handler_game.act(
-            "%s charges at %s, driving %s %s!" % (_name(ch), _name(victim), him, where), ch, None, victim, merc.TO_NOTVICT
+            "%s charges at %s, driving %s %s!" % (state.get_name(ch), state.get_name(victim), him, where), ch, None, victim, merc.TO_NOTVICT
         )
-        handler_game.act("%s charges at you, driving you %s!" % (_name(ch), where), ch, None, victim, merc.TO_VICT)
+        handler_game.act("%s charges at you, driving you %s!" % (state.get_name(ch), where), ch, None, victim, merc.TO_VICT)
         state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
     else:
         extra.myell(victim, "Help! %s is trying to drive me away!" % ch.name)
-        handler_game.act("You charge at %s, but fail to drive %s %s!" % (_name(victim), him, where), ch, None, victim, merc.TO_CHAR)
+        handler_game.act("You charge at %s, but fail to drive %s %s!" % (state.get_name(victim), him, where), ch, None, victim, merc.TO_CHAR)
         handler_game.act(
-            "%s charges at %s, but fails to drive %s %s!" % (_name(ch), _name(victim), him, where),
+            "%s charges at %s, but fails to drive %s %s!" % (state.get_name(ch), state.get_name(victim), him, where),
             ch, None, victim, merc.TO_NOTVICT,
         )
-        handler_game.act("%s charges at you, but fails to drive you %s!" % (_name(ch), where), ch, None, victim, merc.TO_VICT)
+        handler_game.act("%s charges at you, but fails to drive you %s!" % (state.get_name(ch), where), ch, None, victim, merc.TO_VICT)
         state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         return
     fight.stop_fighting(ch, True)
@@ -210,15 +205,15 @@ def do_blitz(ctx: api.CommandCtx) -> None:
     if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
         handler_game.act("But $N is your friend!", ch, None, victim, merc.TO_CHAR)
         return
-    chance += helpers.c_div(ch.carry_weight, 200)
-    chance -= helpers.c_div(victim.carry_weight, 200)
+    chance += game_utils.c_div(ch.carry_weight, 200)
+    chance -= game_utils.c_div(victim.carry_weight, 200)
     chance += (ch.size - victim.size) * 5
     for name in ("protective shield", "wraithform", "fireshield"):
         if victim.is_affected(name):
             chance -= 5
     chance += ch.stat(merc.STAT_STR) + 5
     chance -= victim.stat(merc.STAT_DEX)
-    chance -= helpers.c_div(helpers.get_ac(victim, merc.AC_BASH), 20)
+    chance -= game_utils.c_div(state_checks.GET_AC(victim, merc.AC_BASH), 20)
     if helpers.off(ch, OffFlag.FAST) or ch.is_affected(AffectFlag.HASTE):
         chance += 10
     if ch.is_affected("bloodthirst"):
@@ -659,8 +654,8 @@ def do_lash(ctx: api.CommandCtx) -> None:
         chance += 5
     if helpers.off(victim, OffFlag.FAST) or victim.is_affected(AffectFlag.HASTE):
         chance -= 15
-    chance += helpers.c_div(ch.stat(merc.STAT_DEX), 2)
-    chance -= helpers.c_div(victim.stat(merc.STAT_DEX), 2)
+    chance += game_utils.c_div(ch.stat(merc.STAT_DEX), 2)
+    chance -= game_utils.c_div(victim.stat(merc.STAT_DEX), 2)
     if victim.is_affected(AffectFlag.FLYING):
         chance -= game_utils.dice(2, 5)
     if ch.is_pc and ch.guild is not None and ch.guild.name in ("channeler", "necromancer", "elementalist"):

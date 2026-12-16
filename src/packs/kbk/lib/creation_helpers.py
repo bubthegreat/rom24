@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import logging
 import os
-import time
 from typing import TYPE_CHECKING, Any, NamedTuple, cast
 
 from rom24 import api, merc, settings
@@ -69,6 +68,13 @@ WEAPONS = (
     ("staff", 3718, "staff"), ("hand to hand", 3702, "sword"),
 )
 TEMPLE_NEWBIE = 3058  # KBK merc.h 1775: where a new character starts
+
+
+# KBK comm.c 2682 check_parse_name: names a player may not take (is_name).
+RESERVED = (
+    "all auto immortal self zzz someone something the you demise balance circle loner honor outlaw rager arcana "
+    "knight life enforcer ancient empire sylvan builder"
+)
 
 
 def lookup(table: tuple[str, ...], name: str) -> int:
@@ -144,20 +150,6 @@ def can_join_cabal(ch: Pc, cabal: int) -> bool:
     if guild < 0 or race < 0 or not takes.classes[guild] or not takes.races[race]:
         return False
     return bool(row.induct and cabals.members(row.name) < row.max_members)
-
-
-def add_history(ch: Pc, text: str) -> None:
-    """KBK act_wiz.c 6376 add_history, by no immortal ("AUTO")."""
-    hours = (ch.played + merc.current_time - ch.logon) // 3600
-    held = _player(ch)
-    held.history += "Added by AUTO (%s at %d hours)\n%s\n" % (
-        time.ctime(merc.current_time), hours, text,
-    )
-
-
-def set_extitle(ch: Pc, title: str) -> None:
-    """KBK act_info.c 3603 set_extitle."""
-    _player(ch).extitle = title if title[:1] in (".", ",", "!", "?") else " " + title
 
 
 def flag_color() -> api.PlrFlag:

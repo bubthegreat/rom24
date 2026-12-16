@@ -27,10 +27,6 @@ def _kbk() -> ModuleType:
     return api.pack_module("kbk/lib/progs_helpers.py")
 
 
-def _say(mob: Npc, text: str) -> None:
-    _kbk().command(mob, "say", text)
-
-
 @api.on_fight(obj=CLOCK)
 @api.on_fight(obj=TWINNED_CLOCK)
 def fight_prog_clock_tattoo(ctx: Ctx) -> None:
@@ -57,21 +53,20 @@ def speech_prog_toller(ctx: Ctx) -> None:
         return
     if "hello" in speech or "toller" in speech or "who" in speech:
         act("$n startles, as though waking from a deep study, and stares at you.", mob, None, ch, merc.TO_VICT)
-        _say(mob, "You -- you can see me?  Speak to me?  He cannot, not for years now.")
-        _say(mob, "I am Toller.  Once I was Midian's dearest friend.  Ask me of him, if you have the time.")
+        mob.do_say("You -- you can see me?  Speak to me?  He cannot, not for years now.")
+        mob.do_say("I am Toller.  Once I was Midian's dearest friend.  Ask me of him, if you have the time.")
         return
     if "midian" in speech or "friend" in speech:
-        _say(mob, "Thirty years we were close, he and I, two timekeepers who loved the shape of an hour.")
-        _say(
-            mob,
+        mob.do_say("Thirty years we were close, he and I, two timekeepers who loved the shape of an hour.")
+        mob.do_say(
             "Then Elia died, and something in him died with her, and he ran -- sideways, into the years themselves."
             "  I have chased him ever since.",
         )
-        _say(mob, "And he no longer knows my face.  Say 'help', if you would aid me before it is too late.")
+        mob.do_say("And he no longer knows my face.  Say 'help', if you would aid me before it is too late.")
         return
     if "help" in speech or "elia" in speech or "journal" in speech:
-        _say(mob, "Then bring me Elia's journal.  He kept it, in the cottage by the pond, in the early years.")
-        _say(mob, "I need to look upon her hand once more, and remember why I follow.  Bring it to me, and I will tell you the rest.")
+        mob.do_say("Then bring me Elia's journal.  He kept it, in the cottage by the pond, in the early years.")
+        mob.do_say("I need to look upon her hand once more, and remember why I follow.  Bring it to me, and I will tell you the rest.")
 
 
 def give_prog_toller(ctx: Ctx) -> None:
@@ -81,22 +76,19 @@ def give_prog_toller(ctx: Ctx) -> None:
     if ch.is_npc():
         return
     if obj.vnum != JOURNAL:
-        _say(mob, "No -- this is not what I asked of you.")
+        mob.do_say("No -- this is not what I asked of you.")
     else:
         act("$n takes the journal in both hands and opens it as though it might break.", mob, None, ch, merc.TO_VICT)
-        _say(mob, "Her hand.  Yes.  I had begun to forget the shape of it.")
-        _say(
-            mob,
+        mob.do_say("Her hand.  Yes.  I had begun to forget the shape of it.")
+        mob.do_say(
             "Listen, then, since you can hear me.  I am the friend Midian does not know he is running from, and I will"
             " not reach him in time -- I feel it.",
         )
-        _say(
-            mob,
+        mob.do_say(
             "When it ends, an outside hand must close the wound, and pay for it from outside.  I mean to be that hand."
             "  He will never know it was me.",
         )
-        _say(
-            mob,
+        mob.do_say(
             "Carry the truth for me: tell it, when it matters, that it was Toller who followed.  Now take her journal"
             " back -- it is yours to keep safe, not mine.",
         )
@@ -131,12 +123,11 @@ def give_prog_midian_end(ctx: Ctx) -> None:
         return
     if obj.vnum != BOX:
         act("$n turns $p aside with a distracted hand.", mob, obj, ch, merc.TO_VICT)
-        _say(mob, "This is not the vessel.  Bring me Elia's box, and everything that belongs inside it.")
+        mob.do_say("This is not the vessel.  Bring me Elia's box, and everything that belongs inside it.")
         return
     inside = {instance.items[number].vnum for number in obj.inventory if number in instance.items}
     if not all(piece in inside for piece in PIECES):
-        _say(
-            mob,
+        mob.do_say(
             "The work is not whole.  Seven pieces the box was made to carry, and I feel gaps in it still.  Go back."
             "  Finish it, and return to me.",
         )
@@ -151,8 +142,8 @@ def give_prog_midian_end(ctx: Ctx) -> None:
             " and then, past you, someone you cannot.",
             mob, None, ch, merc.TO_VICT,
         )
-        _say(mob, "Toller.  It was Toller, all along.  Oh, my friend -- and you carried what he gave.")
-        _say(mob, "Then it can be mended without unmaking me.  Elia lives.  I live.  All of it holds -- all but the one who paid.")
+        mob.do_say("Toller.  It was Toller, all along.  Oh, my friend -- and you carried what he gave.")
+        mob.do_say("Then it can be mended without unmaking me.  Elia lives.  I live.  All of it holds -- all but the one who paid.")
         act("A vast, gentle unwinding passes through the dark, and the trap comes undone around you both.", mob, None, ch, merc.TO_VICT)
         watch = next(item for item in state.carrying(ch) if item.vnum == WATCH)
         watch.extract()
@@ -170,8 +161,8 @@ def give_prog_midian_end(ctx: Ctx) -> None:
         "$n takes the assembled work in trembling hands, and something in his ancient face eases at last.",
         mob, None, ch, merc.TO_VICT,
     )
-    _say(mob, "It is whole.  I can close the wound the only way left to me -- by taking the hand that made it out of time entirely.")
-    _say(mob, "It is a fair price, and mine to pay.  Go now, and be a little less old for the carrying of it.")
+    mob.do_say("It is whole.  I can close the wound the only way left to me -- by taking the hand that made it out of time entirely.")
+    mob.do_say("It is a fair price, and mine to pay.  Go now, and be a little less old for the carrying of it.")
     act("A vast, gentle unwinding passes through the dark, and Midian is simply, mercifully gone.", mob, None, ch, merc.TO_VICT)
     _younger(ch, 50)
     ch.perm_stat[merc.STAT_CON] = min(ch.perm_stat[merc.STAT_CON] + 2, ch.get_max_train(merc.STAT_CON))

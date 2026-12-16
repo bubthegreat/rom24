@@ -97,79 +97,6 @@ def _mana(ch: Living, sn: skill_type) -> int:
     return mana
 
 
-def _target(ch: Living, sn: skill_type, arg2: str) -> tuple[Living | None, Living | Items | None, int] | None:
-    """KBK magic.c do_cast 583-711: the victim, what the spell is cast at and
-    its kind; None when ``ch`` has been told why there is none."""
-    name = handler_magic.target_name
-    victim: Living | None = None
-    if sn.target == merc.TAR_IGNORE:
-        return None, None, merc.TARGET_NONE
-    if sn.target == merc.TAR_CHAR_OFFENSIVE:
-        victim = ch.fighting if not arg2 else ch.get_char_room(name)
-        if victim is None:
-            ch.send("Cast the spell on whom?\n" if not arg2 else "They aren't here.\n")
-            return None
-        if not ch.is_npc():
-            fight.check_killer(ch, victim)
-        if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
-            ch.send("You can't do that on your own master.\n")
-            return None
-        return victim, victim, merc.TARGET_CHAR
-    if sn.target == merc.TAR_CHAR_DEFENSIVE:
-        victim = ch if not arg2 else ch.get_char_room(name)
-        if victim is None:
-            ch.send("They aren't here.\n")
-            return None
-        return victim, victim, merc.TARGET_CHAR
-    if sn.target == merc.TAR_CHAR_SELF:
-        if arg2 and not game_utils.is_name(name, ch.name):
-            ch.send("You cannot cast this spell on another.\n")
-            return None
-        return None, ch, merc.TARGET_CHAR
-    if sn.target == merc.TAR_OBJ_INV:
-        if not arg2:
-            ch.send("What should the spell be cast upon?\n")
-            return None
-        obj = ch.get_item_carry(name, ch)
-        if obj is None:
-            ch.send("You are not carrying that.\n")
-            return None
-        return None, obj, merc.TARGET_ITEM
-    if sn.target == merc.TAR_OBJ_CHAR_OFF:
-        if not arg2:
-            victim = ch.fighting
-            if victim is None:
-                ch.send("Cast the spell on whom or what?\n")
-                return None
-        else:
-            victim = ch.get_char_room(name)
-        if victim is not None:
-            if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
-                ch.send("You can't do that on your own follower.\n")
-                return None
-            if not ch.is_npc():
-                fight.check_killer(ch, victim)
-            return victim, victim, merc.TARGET_CHAR
-        obj = ch.get_item_here(name)
-        if obj is None:
-            ch.send("You don't see that here.\n")
-            return None
-        return None, obj, merc.TARGET_ITEM
-    if sn.target == merc.TAR_OBJ_CHAR_DEF:
-        if not arg2:
-            return None, ch, merc.TARGET_CHAR
-        victim = ch.get_char_room(name)
-        if victim is not None:
-            return victim, victim, merc.TARGET_CHAR
-        obj = ch.get_item_carry(name, ch)
-        if obj is None:
-            ch.send("You don't see that here.\n")
-            return None
-        return None, obj, merc.TARGET_ITEM
-    logger.error("BUG: Do_cast: bad target for sn %s.", sn.name)
-    return None
-
-
 def _kept_from_casting(ch: Living) -> bool:
     """KBK magic.c do_cast 452-500: what stops a cast before its words."""
     state = api.pack_module("kbk/lib/state.py")
@@ -281,6 +208,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
     one's own and a twentieth of one's hitroll (stock: a non-caster casts at
     3/4). Before the mana is taken, the engine's refusals ("cast") are asked,
     as stock's cast does here."""
+    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
     if _kept_from_casting(ch):
@@ -310,7 +238,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
         state.wait_state(ch, 12)
         return
     mana = _mana(ch, sn)
-    found = _target(ch, sn, arg2)
+    found = magic.spell_target(ch, sn, arg2, magic.CAST_WORDS)
     if found is None:
         return
     victim, vo, target = found

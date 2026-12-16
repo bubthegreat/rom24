@@ -40,8 +40,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.world_classes import Area
 
-# KBK act_wiz.c 7722: arealinks names the first five ways (it never looks down).
-DIR_NAME = ("north", "east", "south", "west", "up", "down")
 MAX_KEY_HASH = 1024  # KBK merc.h: room_index_hash's buckets
 OBJ_VNUM_ARENA_TROPHY = 26010  # KBK merc.h 1394
 # KBK act_wiz.c do_arena: where the arena starts and ends.
@@ -63,8 +61,6 @@ WEAR_FLAGS = {
     "feet": "feet", "hands": "hands", "arms": "arms", "shield": "shield", "about": "about", "waist": "waist",
     "wrist": "wrist", "wield": "wield", "hold": "hold", "nosac": "no_sac", "brand": "brand", "strap": "strap",
 }
-# KBK tables.c weapon_class: a weapon's value[0].
-WEAPON_CLASS = ("exotic", "sword", "dagger", "spear", "mace", "axe", "flail", "whip", "polearm", "staff")
 WEAR_BRAND = "brand"  # KBK's slot; the engine has none yet
 
 # KBK's global `arena` (act_wiz.c do_arena). Nothing else reads it yet; a
@@ -78,11 +74,6 @@ def _state() -> types.ModuleType:
 
 def _wiz() -> types.ModuleType:
     return api.pack_module("kbk/lib/wiz_helpers.py")
-
-
-def _areas() -> list[Area]:
-    """KBK area_first's list: the areas in the order they load."""
-    return sorted(instance.areas.values(), key=lambda area: area.index)
 
 
 def _room_hash() -> list[Room]:
@@ -355,12 +346,6 @@ def do_vostat(ctx: api.CommandCtx) -> None:
     obj.extract()
 
 
-def _item_type(obj: Items) -> str:
-    """The object's type as KBK names it: KBK's own (instrument, skeleton)
-    is kept in its kbk section, where the engine has none."""
-    return cast("str", obj.packs["kbk"].item_type or obj.item_type)  # str: item_type is a name (merc ITEM_*)
-
-
 @api.command("otype", pos=merc.POS_DEAD, level=0)
 def do_otype(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_otype 6785-6877: every object of a type; of armor,
@@ -384,7 +369,7 @@ def do_otype(ctx: api.CommandCtx) -> None:
             return
         wear = int(flag)
     elif word == "weapon":
-        if arg2.lower() not in WEAPON_CLASS:
+        if arg2.lower() not in api.pack_module("kbk/lib/progs_helpers.py").WEAPON_CLASSES:
             ch.send("No such weapon type.\n")
             return
         weapon = arg2.lower()
@@ -396,7 +381,7 @@ def do_otype(ctx: api.CommandCtx) -> None:
     rows = []
     for vnum in sorted(instance.item_templates):
         obj = instance.item_templates[vnum]
-        if _item_type(obj) != kind:
+        if _wiz().item_type(obj) != kind:
             continue
         if word == "armor":
             if not int(obj.wear_flags) & wear:
@@ -432,7 +417,7 @@ def do_areset(ctx: api.CommandCtx) -> None:
         ch.send("Syntax: areset <filename>.\n")
         ch.send("Syntax: areset <vnum>.\n")
         return
-    for number, area in enumerate(_areas()):
+    for number, area in enumerate(_wiz().areas()):
         if number == choice or arg.lower() == area.file_name.lower():
             db.reset_area(area)
             area.age = game_utils.number_range(0, 3)
@@ -455,7 +440,7 @@ def _links(area: Area) -> list[str]:
                 continue
             to_room = instance.room_templates.get(cast("int", pexit.to_room_vnum))
             if to_room is not None and not area.min_vnum <= to_room.vnum <= area.max_vnum:
-                found.append((room.vnum, DIR_NAME[door], to_room.area, to_room.vnum))
+                found.append((room.vnum, merc.dir_name[door], to_room.area, to_room.vnum))
     return [" (%d) links %s to %s (%d)" % link for link in found]
 
 
@@ -476,7 +461,7 @@ def do_arealinks(ctx: api.CommandCtx) -> None:
     arg1, arg2 = ctx.word(), ctx.word()
     if arg1.lower() == "all":
         text = ""
-        for area in _areas():
+        for area in _wiz().areas():
             text += "*** %s (%d to %d) ***\n" % (area.name, area.min_vnum, area.max_vnum)
             links = _links(area)
             text += "".join("   %s\n" % line for line in links)
@@ -498,12 +483,12 @@ def do_arealinks(ctx: api.CommandCtx) -> None:
         if vnum <= 0 or vnum > 65536:
             ch.send("The vnum must be between 1 and 65536.\n")
             return
-        area = next((one for one in _areas() if one.min_vnum <= vnum <= one.max_vnum), None)
+        area = next((one for one in _wiz().areas() if one.min_vnum <= vnum <= one.max_vnum), None)
         if area is None:
             ch.send("There is no area containing that vnum.\n")
             return
     else:
-        area = next((one for one in _areas() if one.name.lower().startswith(arg1.lower())), None)
+        area = next((one for one in _wiz().areas() if one.name.lower().startswith(arg1.lower())), None)
         if area is None:
             ch.send("There is no such area.\n")
             return

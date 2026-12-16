@@ -113,6 +113,7 @@ def _restored(old: int, now: int) -> int:
 def do_empire(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_empire 746-914: a leader or the Emperor sets one's
     rank in the Empire."""
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -174,20 +175,20 @@ def do_empire(ctx: api.CommandCtx) -> None:
         _cabals().easy_uninduct(victim)
         victim.alignment = _restored(held.oalign, victim.alignment)
         held.ethos = _restored(held.oethos, held.ethos)
-        _cabals().set_extitle(victim, ", Anathema to the Empire")
-        _cabals().add_history(None, victim, "AUTO: Anathamaed by %s.\n" % ch.name)
+        _state().set_extitle(victim, ", Anathema to the Empire")
+        wiz.add_history(None, victim, "AUTO: Anathamaed by %s.\n" % ch.name)
     if empire == _cabals().EMPIRE_CITIZEN:
         victim.send("You have become a citizen of the Empire.\n")
         easy_induct(victim, "empire")
-        _cabals().add_history(None, victim, "AUTO: Inducted into %s by %s.\n" % (_cabals().of(victim).capitalize(), ch.name))
-        _cabals().set_extitle(victim, ", Citizen of the Empire")
+        wiz.add_history(None, victim, "AUTO: Inducted into %s by %s.\n" % (_cabals().of(victim).capitalize(), ch.name))
+        _state().set_extitle(victim, ", Citizen of the Empire")
     if empire == _cabals().EMPIRE_PBLOOD:
         victim.send("Speak the words, and you shall be bloodoathed.\n")
     if empire == _cabals().EMPIRE_SLEADER:
         victim.send("You have become a Leader of the Empire.\n")
     if empire == _cabals().EMPIRE_EMPEROR:
         victim.send("You have become the Emperor of the Empire.\n")
-        _cabals().set_extitle(victim, ", Emperor of Thera")
+        _state().set_extitle(victim, ", Emperor of Thera")
     held.empire = empire
     ch.send("Ok.\n")
 

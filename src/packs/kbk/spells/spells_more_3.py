@@ -14,7 +14,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 ROOM_VNUM_VENUEPORT = 9302  # KBK merc.h 1766
-DIRECTIONS = ("north", "east", "south", "west", "up", "down")  # KBK merc.h DIR_*
 HURRICANE_TRIES = 1000  # see spell_hurricane
 
 
@@ -824,7 +823,6 @@ def spell_shatter_armor(ctx: api.SpellCtx) -> None:
     damage."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    fighting = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch, victim = ctx.ch, _victim(ctx)
     saved = False
     if victim.is_affected("shatter armor"):
@@ -835,7 +833,7 @@ def spell_shatter_armor(ctx: api.SpellCtx) -> None:
         handler_game.act("$N partially resists your shatter armor spell!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$N partially resists $n's shatter armor spell!", ch, None, victim, merc.TO_NOTVICT)
         saved = True
-    modifier = abs(game_utils.c_div(-9 * fighting.get_ac(victim, merc.AC_EXOTIC), 10))
+    modifier = abs(game_utils.c_div(-9 * state_checks.GET_AC(victim, merc.AC_EXOTIC), 10))
     if not saved:
         victim.affect_add(handler.init_affect("shatter armor", 0, 5, merc.APPLY_AC, modifier))
     handler_game.act("You clench your hand into a fist and will $N's armor to shatter around $M!", ch, None, victim, merc.TO_CHAR)

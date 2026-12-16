@@ -118,12 +118,12 @@ def do_lunge(ctx: api.CommandCtx) -> None:
         return
     if api.pack_module("kbk/lib/skills_fight_helpers.py").check_chargeset(ch, victim):
         return
-    chance += helpers.c_div(ch.carry_weight, 25)
-    chance -= helpers.c_div(victim.carry_weight, 20)
+    chance += game_utils.c_div(ch.carry_weight, 25)
+    chance -= game_utils.c_div(victim.carry_weight, 20)
     chance += (ch.size - victim.size) * 20
     chance -= victim.stat(merc.STAT_DEX)
-    chance += helpers.c_div(ch.stat(merc.STAT_STR), 3)
-    chance += helpers.c_div(ch.stat(merc.STAT_DEX), 2)
+    chance += game_utils.c_div(ch.stat(merc.STAT_STR), 3)
+    chance += game_utils.c_div(ch.stat(merc.STAT_DEX), 2)
     if ch.is_affected(AffectFlag.HASTE):
         chance += 10
     if victim.is_affected(AffectFlag.HASTE):
@@ -140,13 +140,13 @@ def do_lunge(ctx: api.CommandCtx) -> None:
         dam = game_utils.dice(low, high) if wield.new_format else game_utils.number_range(low, high)
         if state.skill(ch, "enhanced damage") > 0 and game_utils.number_percent() <= state.skill(ch, "enhanced damage"):
             state.improve(ch, "enhanced damage", True, 1)
-            share = helpers.c_div(game_utils.number_range(60, 100), 100)
-            dam += helpers.c_div(dam * share * state.learned(ch, "enhanced damage"), 100)
+            share = game_utils.c_div(game_utils.number_range(60, 100), 100)
+            dam += game_utils.c_div(dam * share * state.learned(ch, "enhanced damage"), 100)
         dam += state.damroll(ch)
         dam *= state.learned(ch, "lunge")
-        dam = helpers.c_div(dam, 100)
-        multiplier = game_utils.number_range(helpers.c_div(levels, 8), helpers.c_div(levels, 4))
-        multiplier = helpers.c_div(multiplier, 10) + 1  # KBK: += 6 / 4
+        dam = game_utils.c_div(dam, 100)
+        multiplier = game_utils.number_range(game_utils.c_div(levels, 8), game_utils.c_div(levels, 4))
+        multiplier = game_utils.c_div(multiplier, 10) + 1  # KBK: += 6 / 4
         dam *= multiplier
         dam = max(dam, 1)
         fight_lib.damage(ch, victim, dam, "lunge", merc.DAM_PIERCE, True)
@@ -312,7 +312,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
     if victim.fighting is not None:
         ch.send("They are moving too much to cleave.\n")
         return
-    if victim.hit < helpers.c_div(victim.max_hit * 9, 10):
+    if victim.hit < game_utils.c_div(victim.max_hit * 9, 10):
         ch.send("They are too hurt and watchful to cleave right now...\n")
         return
     if fight.is_safe(ch, victim):
@@ -320,15 +320,15 @@ def do_cleave(ctx: api.CommandCtx) -> None:
     if api.pack_module("kbk/lib/skills_fight_helpers.py").check_chargeset(ch, victim):
         return
     mine, theirs = helpers.drain(ch) + ch.level, helpers.drain(victim)
-    chance = helpers.c_div(chance, 5)
+    chance = game_utils.c_div(chance, 5)
     if mine - theirs + victim.level < 0:
         chance -= (mine - theirs - victim.level) * 3
     else:
         chance += mine - victim.level - theirs
-    chance += helpers.c_div(ch.stat(merc.STAT_STR), 2)
-    chance -= helpers.c_div(victim.stat(merc.STAT_DEX), 3)
-    chance -= helpers.c_div(victim.stat(merc.STAT_STR), 4)
-    chance -= helpers.c_div(victim.stat(merc.STAT_CON), 4)
+    chance += game_utils.c_div(ch.stat(merc.STAT_STR), 2)
+    chance -= game_utils.c_div(victim.stat(merc.STAT_DEX), 3)
+    chance -= game_utils.c_div(victim.stat(merc.STAT_STR), 4)
+    chance -= game_utils.c_div(victim.stat(merc.STAT_CON), 4)
     dam_type = helpers.attack_damage(cast("int", weapon.value[3]))
     if not victim.can_see(ch):
         chance += 5
@@ -342,7 +342,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
         buf = "Help! %s just tried to cleave me in half!" % state_checks.PERS(ch, victim)
     sn = ch.get_weapon_sn()
     skill = ch.get_weapon_skill(sn) + state.learned(ch, "cleave") + 10
-    skill = max(0, min(helpers.c_div(skill, 2), 100))
+    skill = max(0, min(game_utils.c_div(skill, 2), 100))
     if _imp(ch):
         chance += 100
     handler_game.act("You make a brutal swing at $N in an attempt to cleave them in half.", ch, None, victim, merc.TO_CHAR)
@@ -368,10 +368,10 @@ def do_cleave(ctx: api.CommandCtx) -> None:
         state.improve(ch, "cleave", False, 5)
         low, high = cast("int", weapon.value[1]), cast("int", weapon.value[2])
         if weapon.new_format:
-            dam = helpers.c_div(game_utils.dice(low, high) * skill, 100)
+            dam = game_utils.c_div(game_utils.dice(low, high) * skill, 100)
         else:
-            dam = game_utils.number_range(helpers.c_div(low * skill, 100), helpers.c_div(high * skill, 100))
-        dam *= game_utils.number_range(helpers.c_div(mine, 10), helpers.c_div(mine, 7))
+            dam = game_utils.number_range(game_utils.c_div(low * skill, 100), game_utils.c_div(high * skill, 100))
+        dam *= game_utils.number_range(game_utils.c_div(mine, 10), game_utils.c_div(mine, 7))
         fight_lib.damage(ch, victim, dam, "cleave", dam_type, True)
         if victim.is_pc and ch.is_pc and victim.hit > 1:
             extra.myell(victim, buf)
@@ -394,7 +394,6 @@ def do_deathstrike(ctx: api.CommandCtx) -> None:
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     if ch.is_npc():
@@ -423,9 +422,9 @@ def do_deathstrike(ctx: api.CommandCtx) -> None:
     if victim.hit < victim.max_hit:
         ch.send("They have too much blood on them right now to locate their strike point.\n")
         return
-    chance = helpers.c_div(state.skill(ch, "deathstrike"), 2)
+    chance = game_utils.c_div(state.skill(ch, "deathstrike"), 2)
     chance += ch.level
-    chance -= helpers.c_div(victim.level * 3, 2)
+    chance -= game_utils.c_div(victim.level * 3, 2)
     chance -= game_utils.number_range(0, 15)
     if not victim.can_see(ch):
         chance += 10
@@ -435,7 +434,7 @@ def do_deathstrike(ctx: api.CommandCtx) -> None:
         chance += 10
     else:
         chance -= 10
-    chance = helpers.c_div(chance, 2)
+    chance = game_utils.c_div(chance, 2)
     chance = max(2, min(chance, 90))
     handler_game.act("$n strikes out at $N with deadly intensity.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("You strike out at $N with deadly intensity.", ch, None, victim, merc.TO_CHAR)
@@ -486,12 +485,12 @@ def do_crush(ctx: api.CommandCtx) -> None:
         handler_game.act("Your crush attempt seems to slide around $n.", victim, None, ch, merc.TO_VICT)
         state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         return
-    chance -= helpers.c_div(chance, 4)
+    chance -= game_utils.c_div(chance, 4)
     levels = helpers.drain(ch) + ch.level
     chance += (levels - helpers.drain(victim) - victim.level) * 2
     chance += ch.stat(merc.STAT_STR)
-    chance -= helpers.c_div(victim.stat(merc.STAT_DEX), 3)
-    chance -= helpers.c_div(victim.stat(merc.STAT_STR), 2)
+    chance -= game_utils.c_div(victim.stat(merc.STAT_DEX), 3)
+    chance -= game_utils.c_div(victim.stat(merc.STAT_STR), 2)
     if ch.size < victim.size:
         chance += (ch.size - victim.size) * 25
     else:
@@ -549,8 +548,8 @@ def do_tail(ctx: api.CommandCtx) -> None:
     chance = max(5, min(chance, 90))
     chance += ch.level - victim.level
     chance -= victim.stat(merc.STAT_DEX)
-    chance += helpers.c_div(ch.stat(merc.STAT_DEX), 3)
-    chance += helpers.c_div(ch.stat(merc.STAT_STR), 3)
+    chance += game_utils.c_div(ch.stat(merc.STAT_DEX), 3)
+    chance += game_utils.c_div(ch.stat(merc.STAT_STR), 3)
     handler_game.act("$n violently lashes out with $s tail.", ch, None, None, merc.TO_ROOM)
     ch.send("You violently lash out with your tail!\n")
     if game_utils.number_percent() > chance:
@@ -562,7 +561,7 @@ def do_tail(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() < knock:
         handler_game.act("$n is sent crashing to the ground by the force of the blow!", victim, None, None, merc.TO_ROOM)
         victim.send("The tail strike sends you crashing to the ground!\n")
-        state.wait_state(victim, helpers.c_div(3 * merc.PULSE_VIOLENCE, 2))
+        state.wait_state(victim, game_utils.c_div(3 * merc.PULSE_VIOLENCE, 2))
     state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
 
 
@@ -596,8 +595,8 @@ def do_spellbane(ctx: api.CommandCtx) -> None:
         return
     levels = ch.level + helpers.drain(ch)
     af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="spellbane", level=levels, duration=5 + helpers.c_div(levels, 5),
-        location=merc.APPLY_SAVES, modifier=-5 - helpers.c_div(ch.level, 4),
+        where=merc.TO_AFFECTS, type="spellbane", level=levels, duration=5 + game_utils.c_div(levels, 5),
+        location=merc.APPLY_SAVES, modifier=-5 - game_utils.c_div(ch.level, 4),
     )
     state.affect(af).aftype = state.AFT_POWER
     ch.affect_add(af)

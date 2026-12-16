@@ -13,20 +13,23 @@ from __future__ import annotations
 
 import functools
 import json
+import logging
 import os
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, game_utils, handler_game, instance, merc, state_checks
+from rom24 import api, const, fight, game_utils, handler_game, handler_magic, instance, merc, state_checks
+from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
     import types
 
-    from rom24.const import SpellFun
+    from rom24.const import SpellFun, skill_type
     from rom24.handler_item import Items
     from rom24.handler_room import Room
     from rom24.living import Living
 
 
+logger = logging.getLogger(__name__)
 _PACK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -52,6 +55,124 @@ def int_cut(ch: Living, mana: int) -> int:
     129-151 and 249-298, skills.c 214-236 and 1036-1058)."""
     cut = INT_CUT.get(ch.stat(merc.STAT_INT))
     return game_utils.c_div(cut[0] * mana, cut[1]) if cut else mana
+
+
+# What do_cast and do_commune say: who is missing, one's own only, what is missing.
+CAST_WORDS = ("Cast the spell on whom", "You cannot cast this spell on another.", "What should the spell be cast upon?")
+COMMUNE_WORDS = (
+    "Commune the prayer on whom", "You cannot commune this prayer on another.", "What should the prayer be communed upon?",
+)
+
+
+def spell_target(
+    ch: Living, sn: skill_type, arg2: str, words: tuple[str, str, str]
+) -> tuple[Living | None, Living | Items | None, int] | None:
+    """KBK magic.c do_cast 583-711 and commune.c do_commune 301-424, the same
+    but for their words (CAST_WORDS, COMMUNE_WORDS): the victim, what the
+    spell is cast at and its kind; None when ``ch`` has been told why there
+    is none."""
+    on_whom, not_another, upon_what = words
+    name = handler_magic.target_name
+    victim: Living | None = None
+    if sn.target == merc.TAR_IGNORE:
+        return None, None, merc.TARGET_NONE
+    if sn.target == merc.TAR_CHAR_OFFENSIVE:
+        victim = ch.fighting if not arg2 else ch.get_char_room(name)
+        if victim is None:
+            ch.send(on_whom + "?\n" if not arg2 else "They aren't here.\n")
+            return None
+        if not ch.is_npc():
+            fight.check_killer(ch, victim)
+        if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
+            ch.send("You can't do that on your own master.\n")
+            return None
+        return victim, victim, merc.TARGET_CHAR
+    if sn.target == merc.TAR_CHAR_DEFENSIVE:
+        victim = ch if not arg2 else ch.get_char_room(name)
+        if victim is None:
+            ch.send("They aren't here.\n")
+            return None
+        return victim, victim, merc.TARGET_CHAR
+    if sn.target == merc.TAR_CHAR_SELF:
+        if arg2 and not game_utils.is_name(name, ch.name):
+            ch.send(not_another + "\n")
+            return None
+        return None, ch, merc.TARGET_CHAR
+    if sn.target == merc.TAR_OBJ_INV:
+        if not arg2:
+            ch.send(upon_what + "\n")
+            return None
+        obj = ch.get_item_carry(name, ch)
+        if obj is None:
+            ch.send("You are not carrying that.\n")
+            return None
+        return None, obj, merc.TARGET_ITEM
+    if sn.target == merc.TAR_OBJ_CHAR_OFF:
+        if not arg2:
+            victim = ch.fighting
+            if victim is None:
+                ch.send(on_whom + " or what?\n")
+                return None
+        else:
+            victim = ch.get_char_room(name)
+        if victim is not None:
+            if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
+                ch.send("You can't do that on your own follower.\n")
+                return None
+            if not ch.is_npc():
+                fight.check_killer(ch, victim)
+            return victim, victim, merc.TARGET_CHAR
+        obj = ch.get_item_here(name)
+        if obj is None:
+            ch.send("You don't see that here.\n")
+            return None
+        return None, obj, merc.TARGET_ITEM
+    if sn.target == merc.TAR_OBJ_CHAR_DEF:
+        if not arg2:
+            return None, ch, merc.TARGET_CHAR
+        victim = ch.get_char_room(name)
+        if victim is not None:
+            return victim, victim, merc.TARGET_CHAR
+        obj = ch.get_item_carry(name, ch)
+        if obj is None:
+            ch.send("You don't see that here.\n")
+            return None
+        return None, obj, merc.TARGET_ITEM
+    logger.error("BUG: Do_cast: bad target for sn %s.", sn.name)
+    return None
+
+
+
+def level_range(ch: Living, argument: str, filtering: bool) -> tuple[int, int, str] | None:
+    """The levels (and, for skills, the name filter) of `skills` and
+    `spells` (KBK skills.c 139-182, 283-333). None: the caller is told why."""
+    min_lev, max_lev, name = 1, merc.LEVEL_HERO, ""
+    if not argument or "all".startswith(argument.lower()):  # str_prefix(argument, "all") is false
+        return min_lev, max_lev, name
+    argument, arg = game_utils.read_word(argument)
+    if not game_utils.is_number(arg):
+        if filtering:
+            return min_lev, max_lev, arg
+        ch.send("Arguments must be numerical or all.\n")
+        return None
+    max_lev = game_utils.atoi(arg)
+    if max_lev < 1 or max_lev > merc.LEVEL_HERO:
+        ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
+        return None
+    if argument:
+        argument, arg = game_utils.read_word(argument)
+        if not game_utils.is_number(arg):
+            ch.send("Arguments must be numerical or all.\n")
+            return None
+        min_lev, max_lev = max_lev, game_utils.atoi(arg)
+        if max_lev < 1 or max_lev > merc.LEVEL_HERO:
+            ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
+            return None
+        if min_lev > max_lev:
+            ch.send("That would be silly.\n")
+            return None
+    return min_lev, max_lev, name
+
 
 
 def trusts(ch: Living, victim: Living) -> bool:

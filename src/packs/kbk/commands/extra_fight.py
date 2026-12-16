@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, fight, game_utils, handler_game, merc, state_checks
+from rom24 import api, fight, game_utils, handler_game, merc, state_checks
 from rom24.flags import AffectFlag, ExtraFlag, OffFlag
 
 if TYPE_CHECKING:
@@ -33,10 +33,6 @@ def _kbk() -> tuple[types.ModuleType, types.ModuleType, types.ModuleType]:
         api.pack_module("kbk/lib/fight.py"),
         api.pack_module("kbk/lib/extra_helpers.py"),
     )
-
-
-def _beats(sn: str) -> int:
-    return const.skill_table[sn].beats
 
 
 def _fast(ch: Living) -> bool:
@@ -77,7 +73,7 @@ def do_gouge(ctx: api.CommandCtx) -> None:
     if obj is None or obj.value[0] != "dagger":
         ch.send("You must be wielding a dagger in your main hand to gouge with.\n")
         return
-    state.wait_state(ch, _beats("gouge"))
+    state.wait_state(ch, state.beats("gouge"))
     chance += (ch.stat(merc.STAT_DEX) - victim.stat(merc.STAT_DEX)) * 2
     chance += game_utils.c_div(state.hitroll(ch) - state.hitroll(victim), 2)
     if game_utils.number_percent() < chance - 30:
@@ -128,7 +124,7 @@ def do_stab(ctx: api.CommandCtx) -> None:
     if victim.is_affected(AffectFlag.BLIND):
         chance += 20
     chance = max(15, min(chance, 90))
-    state.wait_state(ch, _beats("stab"))
+    state.wait_state(ch, state.beats("stab"))
     if game_utils.number_percent() < chance:
         handler_game.act("You unleash with a viscious stab on $N.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n unleashes with a viscious stab.", ch, None, victim, merc.TO_VICT)
@@ -806,6 +802,7 @@ def do_siton(ctx: api.CommandCtx) -> None:
 def _bash_lands(ch: Living, victim: Living, waits: tuple[int, int, int, int]) -> None:
     """KBK 3053-3092, 3222-3247: the bash lands; ``victim`` rests for one of
     ``waits`` rounds (by number_bits(2))."""
+    kbk_state = api.pack_module("kbk/lib/state.py")
     state = _kbk()[0]
     handler_game.act("$n sends you sprawling with a powerful shield bash!", ch, None, victim, merc.TO_VICT)
     handler_game.act("You slam into $N with your shield, and send $M flying!", ch, None, victim, merc.TO_CHAR)
@@ -813,7 +810,7 @@ def _bash_lands(ch: Living, victim: Living, waits: tuple[int, int, int, int]) ->
     state.improve(ch, "shieldbash", True, 1)
     wait = waits[game_utils.number_bits(2)]
     state.wait_state(victim, wait * merc.PULSE_VIOLENCE)
-    state.wait_state(ch, _beats("shieldbash") + merc.PULSE_VIOLENCE)
+    state.wait_state(ch, kbk_state.beats("shieldbash") + merc.PULSE_VIOLENCE)
     victim.position = merc.POS_RESTING
 
 
@@ -826,7 +823,7 @@ def _bash_misses(ch: Living, victim: Living) -> None:
     handler_game.act("You evade $n's shield bash, causing $m to fall flat on $s face.", ch, None, victim, merc.TO_VICT)
     state.improve(ch, "shieldbash", False, 1)
     ch.position = merc.POS_RESTING
-    state.wait_state(ch, game_utils.c_div(_beats("shieldbash") * 3, 2))
+    state.wait_state(ch, game_utils.c_div(state.beats("shieldbash") * 3, 2))
 
 
 def _bash_yell(ch: Living, victim: Living, was_fighting: bool) -> None:

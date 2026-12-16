@@ -16,10 +16,9 @@ from __future__ import annotations
 
 import json
 import os
-import time
 from typing import TYPE_CHECKING, NamedTuple, cast
 
-from rom24 import api, const, instance, merc, settings
+from rom24 import api, const, instance, settings
 
 if TYPE_CHECKING:
     import types
@@ -318,26 +317,6 @@ def easy_uninduct(ch: Living) -> None:
         return
     take_powers(cast("Pc", ch), cabal)
     set_cabal(ch, "")
-
-
-def add_history(ch: Living | None, victim: Living, text: str) -> None:
-    """KBK act_wiz.c add_history 6376-6402: a line of a player's history,
-    by ``ch`` (None: "AUTO"), with the time and the hours played."""
-    if victim.is_npc():
-        return
-    player = cast("Pc", victim)
-    hours = int((player.played + merc.current_time - player.logon) // 3600)
-    stamp = "Added by %s (%s at %d hours)\n" % (ch.name if ch is not None else "AUTO", time.ctime(merc.current_time), hours)
-    held = _state().char(victim)
-    held.history = held.history + stamp + text + "\n"
-
-
-def set_extitle(ch: Living, title: str) -> None:
-    """KBK act_info.c set_extitle 3603-3625: a space before it, unless it
-    starts with a mark of punctuation."""
-    if ch.is_npc():
-        return
-    _state().char(ch).extitle = title if title[:1] in (".", ",", "!", "?") else " " + title
 
 
 def guardian(cabal: str) -> Living | None:

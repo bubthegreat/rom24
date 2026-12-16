@@ -59,6 +59,18 @@ def original_name(ch: Living) -> str:
     return ch.true_name
 
 
+def get_name(ch: Living) -> str:
+    """KBK merc.h GetName 3288: a mob's short description, a player's name."""
+    return ch.short_descr if ch.is_npc() else ch.name
+
+
+def set_extitle(ch: Living, title: str) -> None:
+    """KBK act_info.c set_extitle 3603-3625: a space before it, unless it
+    starts with a mark of punctuation."""
+    if ch.is_pc:
+        char(ch).extitle = title if title[:1] in (".", ",", "!", "?") else " " + title
+
+
 CLOAKED_NAME = "cloaked figure"  # KBK act_move.c 3448, comm.c 2532
 
 
@@ -353,6 +365,11 @@ def percent(now: int, most: int) -> int:
 def urange(low: int, value: int, high: int) -> int:
     """KBK merc.h URANGE."""
     return low if value < low else high if value > high else value
+
+
+def beats(name: str) -> int:
+    """KBK skill_table[sn].beats."""
+    return const.skill_table[name].beats
 
 
 def msg_off(name: str) -> str:

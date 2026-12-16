@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, cast
 from rom24 import api, const, game_utils, handler_game, handler_item, merc, state_checks
 from rom24 import fight as rom_fight
 from rom24.flags import AffectFlag, ExtraFlag, OffFlag
+from rom24.game_utils import c_div
 
 if TYPE_CHECKING:
     import types
@@ -38,11 +39,6 @@ def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
 
 
-def c_div(a: int, b: int) -> int:
-    """C's ``/`` of two ints."""
-    return game_utils.c_div(a, b)
-
-
 def off(ch: Living, flag: OffFlag) -> bool:
     """KBK IS_SET(ch->off_flags, flag): a player's off_flags are 0."""
     return bool(ch.is_npc() and cast("Npc", ch).off_flags & flag)
@@ -51,16 +47,6 @@ def off(ch: Living, flag: OffFlag) -> bool:
 def drain(ch: Living) -> int:
     """KBK ch->drain_level: levels drained, counted in many checks."""
     return cast("int", _state().char(ch).drain_level)
-
-
-def trust(ch: Living) -> int:
-    """KBK get_trust."""
-    return ch.trust
-
-
-def get_ac(ch: Living, kind: int) -> int:
-    """KBK merc.h GET_AC: the armor and, awake, dexterity's part."""
-    return state_checks.GET_AC(ch, kind)
 
 
 def is_wielded(ch: Living, weapon: str, kind: int) -> bool:

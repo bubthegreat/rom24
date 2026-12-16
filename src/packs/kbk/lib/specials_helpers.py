@@ -77,11 +77,6 @@ def known(name: str) -> bool:
     return name in const.skill_table
 
 
-def absorbed(ch: Living, victim: Living, name: str) -> bool:
-    """KBK magic.c check_absorb: the victim's absorb takes the spell."""
-    return cast("bool", api.pack_module("kbk/lib/fight.py").check_absorb(ch, victim, name))
-
-
 # --- words ------------------------------------------------------------------------------------
 
 

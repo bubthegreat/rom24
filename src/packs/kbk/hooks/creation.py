@@ -50,11 +50,6 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-# KBK comm.c 2682 check_parse_name: names a player may not take (is_name).
-RESERVED = (
-    "all auto immortal self zzz someone something the you demise balance circle loner honor outlaw rager arcana "
-    "knight life enforcer ancient empire sylvan builder"
-)
 _WORDS = {"g": "good", "n": "neutral", "e": "evil"}
 # KBK comm.c 2259-2270: the classes that are not asked their ethos (3, 4, 6).
 _NO_ETHOS_ASKED = ("paladin", "anti-paladin", "druid")
@@ -90,7 +85,7 @@ def legal_name(name: str) -> str:
     second connection that makes a new character of that name, before the
     first is in the game, closes the first and is refused ("Double newbie
     alert")."""
-    if game_utils.is_name(name, RESERVED):
+    if game_utils.is_name(name, _tables().RESERVED):
         return ""
     if len(name) < 3 or len(name) > 12:
         return ""
@@ -360,6 +355,8 @@ def get_ethos(self: TelnetClient) -> None:
 def get_cabal(self: TelnetClient) -> None:
     """KBK comm.c 2310-2372 CON_GET_CABAL. A word that names no cabal is
     "none" (cabal_lookup gives 0)."""
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     argument = _line(self)
     ch = _ch(self)
@@ -378,7 +375,7 @@ def get_cabal(self: TelnetClient) -> None:
     cabal = cabals.CABALS[number]
     _held(ch).cabal = cabal.name
     ch.send("You have been inducted into the %s.\n" % cabal.long_name)
-    tables.add_history(ch, "AUTO: Inducted into %s by Nanny.\n" % cabal.name.capitalize())
+    wiz.add_history(None, ch, "AUTO: Inducted into %s by Nanny.\n" % cabal.name.capitalize())
     if number:
         ch.group_add(cabal.name, False)
         group = const.group_table.get(cabal.name)
@@ -387,12 +384,12 @@ def get_cabal(self: TelnetClient) -> None:
             if found is not None and cast("const.Guild", ch.guild).level_of(const.skill_table[found]) < merc.LEVEL_HERO + 1:
                 ch.learned[const.skill_table[found].name] = 70
     if cabal.name == "knight":
-        tables.set_extitle(ch, ", Knight of Thera")
+        state.set_extitle(ch, ", Knight of Thera")
     if cabal.name == "bounty":
-        tables.set_extitle(ch, ", Neophyte Hunter")
+        state.set_extitle(ch, ", Neophyte Hunter")
     if cabal.name == "empire":
         _held(ch).empire = cabals.EMPIRE_CITIZEN
-        tables.set_extitle(ch, ", Citizen of the Empire")
+        state.set_extitle(ch, ", Citizen of the Empire")
     ch.send("\nYour hometown can be: %s.\nWhich hometown will you begin in? " % tables.hometowns_of(ch))
     self.set_connected(default_choice)
 

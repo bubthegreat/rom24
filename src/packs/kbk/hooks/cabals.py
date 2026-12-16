@@ -19,13 +19,14 @@ if TYPE_CHECKING:
 
 
 def _leave(ch: Living) -> None:
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     if ch.is_npc() or not state.is_permanent_ghost(ch) or not cabals.of(ch):
         return
     cabal = cabals.of(ch)
     cabals.easy_uninduct(ch)
-    cabals.add_history(None, ch, "AUTO: Left %s as a ghost.\n" % cabal.capitalize())
+    wiz.add_history(None, ch, "AUTO: Left %s as a ghost.\n" % cabal.capitalize())
     ch.send("You are now homeless! %s\n" % cabals.GHOST_REFUSAL)
 
 

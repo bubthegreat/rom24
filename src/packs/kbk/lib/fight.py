@@ -41,6 +41,7 @@ from rom24 import (
     state_checks,
 )
 from rom24.flags import ActFlag, AffectFlag, ImmFlag, OffFlag, WeaponFlag
+from rom24.game_utils import c_div
 
 if TYPE_CHECKING:
     import types
@@ -132,11 +133,6 @@ def reduced(dam: int) -> int:
     if dam > 85:
         dam = c_div((dam - 85) * 8, 10) + 85
     return dam
-
-
-def c_div(a: int, b: int) -> int:
-    """C's ``/`` of two ints."""
-    return game_utils.c_div(a, b)
 
 
 def is_blow(dt: int | str) -> bool:

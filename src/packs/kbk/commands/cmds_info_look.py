@@ -1038,21 +1038,6 @@ def do_equipment(ctx: api.CommandCtx) -> None:
 
 # --- lore, eye of the predator, xlook ------------------------------------------------------
 
-# KBK handler.c 3358-3421 restrict_bit_name, in its order: the section's
-# names (convert_areas.py _RESTRICT) and what KBK prints. KBK prints no
-# sylvan, and "assassin_only" without its space.
-_RESTRICT_WORDS = (
-    ("human", " human_only"), ("dwarf", " dwarf_only"), ("elf", " elf_only"), ("drow", " drow_only"),
-    ("giant", " giant_only"), ("centaur", " centaur_only"), ("troll", " troll_only"),
-    ("draconian", " draconian_only"), ("gnome", " gnome_only"), ("warrior", " warrior_only"),
-    ("thief", " thief_only"), ("zealot", " zealot_only"), ("paladin", " paladin_only"),
-    ("anti_paladin", " AP_only"), ("bard", " bard_only"), ("ranger", " ranger_only"),
-    ("channeler", " channeler_only"), ("assassin", "assassin_only"), ("necromancer", " necromancer_only"),
-    ("elementalist", " elementalist_only"), ("healer", " healer_only"), ("rager", " rager_only"),
-    ("ancient", " ancient_only"), ("mage", " mage_only"), ("arcana", " arcana_only"),
-    ("knight", " knight_only"), ("outlaw", " outlaw_only"), ("bounty", " bounty_only"),
-    ("newbie", " newbie_only"),
-)
 
 # KBK act_info.c 4834-4866: the weapon's class, by the engine's name of it.
 _WEAPON_WORDS = {
@@ -1063,9 +1048,8 @@ _WEAPON_WORDS = {
 
 def _restrict_text(item: Items) -> str:
     index = instance.item_templates.get(item.vnum)
-    held = set(cast("list[str]", index.packs["kbk"].restrict)) if index is not None else set()
-    text = "".join(words for name, words in _RESTRICT_WORDS if name in held)
-    return text[1:] if text else "none"
+    held = cast("list[str]", index.packs["kbk"].restrict) if index is not None else []
+    return cast("str", api.pack_module("kbk/lib/remainder_helpers.py").restrict_bit_name(held))
 
 
 def _spell_names(values: Iterable[object]) -> str:

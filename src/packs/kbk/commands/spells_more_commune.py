@@ -10,11 +10,10 @@ import os
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api, comm, const, fight, game_utils, handler_game, handler_magic, merc, state_checks
-from rom24.flags import AffectFlag, PlrFlag
+from rom24.flags import PlrFlag
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun, skill_type
-    from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.living import Living
 
@@ -32,80 +31,6 @@ def _mana(ch: Living, sn: skill_type) -> int:
         return 50
     least = sn.min_mana * 2 if ch.is_affected("garble") else sn.min_mana
     return cast("int", magic.int_cut(ch, max(least, game_utils.c_div(100, 2 + ch.level - level))))
-
-
-def _target(ch: Living, sn: skill_type, arg2: str) -> tuple[Living | None, Living | Items | None, int] | None:
-    """KBK commune.c do_commune 301-424: the victim, what the supplication
-    is called upon and its kind; None when ``ch`` has been told why there
-    is none."""
-    name = handler_magic.target_name
-    victim: Living | None = None
-    if sn.target == merc.TAR_IGNORE:
-        return None, None, merc.TARGET_NONE
-    if sn.target == merc.TAR_CHAR_OFFENSIVE:
-        victim = ch.fighting if not arg2 else ch.get_char_room(name)
-        if victim is None:
-            ch.send("Commune the prayer on whom?\n" if not arg2 else "They aren't here.\n")
-            return None
-        if not ch.is_npc():
-            fight.check_killer(ch, victim)
-        if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
-            ch.send("You can't do that on your own master.\n")
-            return None
-        return victim, victim, merc.TARGET_CHAR
-    if sn.target == merc.TAR_CHAR_DEFENSIVE:
-        victim = ch if not arg2 else ch.get_char_room(name)
-        if victim is None:
-            ch.send("They aren't here.\n")
-            return None
-        return victim, victim, merc.TARGET_CHAR
-    if sn.target == merc.TAR_CHAR_SELF:
-        if arg2 and not game_utils.is_name(name, ch.name):
-            ch.send("You cannot commune this prayer on another.\n")
-            return None
-        return None, ch, merc.TARGET_CHAR
-    if sn.target == merc.TAR_OBJ_INV:
-        if not arg2:
-            ch.send("What should the prayer be communed upon?\n")
-            return None
-        obj = ch.get_item_carry(name, ch)
-        if obj is None:
-            ch.send("You are not carrying that.\n")
-            return None
-        return None, obj, merc.TARGET_ITEM
-    if sn.target == merc.TAR_OBJ_CHAR_OFF:
-        if not arg2:
-            victim = ch.fighting
-            if victim is None:
-                ch.send("Commune the prayer on whom or what?\n")
-                return None
-        else:
-            victim = ch.get_char_room(name)
-        if victim is not None:
-            if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
-                ch.send("You can't do that on your own follower.\n")
-                return None
-            if not ch.is_npc():
-                fight.check_killer(ch, victim)
-            return victim, victim, merc.TARGET_CHAR
-        obj = ch.get_item_here(name)
-        if obj is None:
-            ch.send("You don't see that here.\n")
-            return None
-        return None, obj, merc.TARGET_ITEM
-    if sn.target == merc.TAR_OBJ_CHAR_DEF:
-        if not arg2:
-            return None, ch, merc.TARGET_CHAR
-        victim = ch.get_char_room(name)
-        if victim is not None:
-            return victim, victim, merc.TARGET_CHAR
-        obj = ch.get_item_carry(name, ch)
-        if obj is None:
-            ch.send("You don't see that here.\n")
-            return None
-        return None, obj, merc.TARGET_ITEM
-    logger.error("BUG: Do_cast: bad target for sn %s.", sn.name)
-    return None
 
 
 def _forsaken(ch: Living) -> bool:
@@ -187,7 +112,7 @@ def do_commune(ctx: api.CommandCtx) -> None:
         ch.send("That prayer does not work here yet.\n")  # KBK: a NULL spell_fun, which crashes
         return
     mana = _mana(ch, sn)
-    found = _target(ch, sn, arg2)
+    found = magic.spell_target(ch, sn, arg2, magic.COMMUNE_WORDS)
     if found is None:
         return
     victim, vo, target = found
@@ -233,35 +158,6 @@ def do_commune(ctx: api.CommandCtx) -> None:
 api.register("commune", do_commune, pos=merc.POS_FIGHTING)
 
 
-def _level_range(ch: Living, argument: str) -> tuple[int, int] | None:
-    """KBK commune.c do_supps 55-102: the levels asked for; None when ``ch``
-    has been told why not."""
-    min_lev, max_lev = 1, merc.LEVEL_HERO
-    if not argument or "all".startswith(argument.lower()):  # str_prefix(argument, "all") is false
-        return min_lev, max_lev
-    argument, arg = game_utils.read_word(argument)
-    if not game_utils.is_number(arg):
-        ch.send("Arguments must be numerical or all.\n")
-        return None
-    max_lev = game_utils.atoi(arg)
-    if max_lev < 1 or max_lev > merc.LEVEL_HERO:
-        ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
-        return None
-    if argument:
-        argument, arg = game_utils.read_word(argument)
-        if not game_utils.is_number(arg):
-            ch.send("Arguments must be numerical or all.\n")
-            return None
-        min_lev, max_lev = max_lev, game_utils.atoi(arg)
-        if max_lev < 1 or max_lev > merc.LEVEL_HERO:
-            ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
-            return None
-        if min_lev > max_lev:
-            ch.send("That would be silly.\n")
-            return None
-    return min_lev, max_lev
-
-
 def do_supps(ctx: api.CommandCtx) -> None:
     """KBK commune.c do_supps 38-181: a priest's supplications, with their
     mana, of every level (or of the levels asked for)."""
@@ -274,10 +170,10 @@ def do_supps(ctx: api.CommandCtx) -> None:
     if state.class_kind(ch) != "communer" and not ch.is_immortal():
         ch.send("Your class knows no prayers.\n")
         return
-    found = _level_range(ch, ctx.arg)
+    found = magic.level_range(ch, ctx.arg, filtering=False)
     if found is None:
         return
-    min_lev, max_lev = found
+    min_lev, max_lev, _name = found
     kinds = magic.skill_kinds()
     lists: dict[int, str] = {}
     columns: dict[int, int] = {}

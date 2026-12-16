@@ -71,11 +71,6 @@ COLOUR_SPRAY = (
 )  # fmt: skip
 
 
-def _damage(ch: Living, victim: Living, dam: int, sn: str, dam_type: int) -> None:
-    """KBK damage_old(ch, victim, dam, sn, dam_type, TRUE)."""
-    api.pack_module("kbk/lib/fight.py").damage(ch, victim, dam, sn, dam_type, True)
-
-
 def _is_monk(ch: Living) -> bool:
     """KBK's ``!str_cmp(class_table[ch->class].name, "monk")``. KBK has no
     such class, so it is never true; a mob's class is 0, the warrior."""
@@ -106,6 +101,7 @@ def _from_table(table: tuple[int, ...], level: int) -> tuple[int, int]:
 def spell_acid_blast(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1158-1172. Stock: dice(level, 12); KBK: spellcraft, else dice(level, 8.5), which C rolls as
     d8s."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
@@ -117,7 +113,7 @@ def spell_acid_blast(ctx: api.SpellCtx) -> None:
         dam = game_utils.dice(level, 8)  # KBK's dice(level, 8.5): C makes the 8.5 an int
     if handler_magic.saves_spell(level, victim, merc.DAM_ACID):
         dam = game_utils.c_div(dam, 2)
-    _damage(ch, victim, dam, ctx.sn, merc.DAM_ACID)
+    kbk_fight.damage(ch, victim, dam, ctx.sn, merc.DAM_ACID)
 
 
 @api.spell(
@@ -251,6 +247,7 @@ def spell_blindness(ctx: api.SpellCtx) -> None:
 )
 def spell_call_lightning(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1310-1351. KBK's own words (stock names Mota)."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     if not state_checks.IS_OUTSIDE(ch):
         ch.send("You must be out of doors.\n")
@@ -269,7 +266,7 @@ def spell_call_lightning(ctx: api.SpellCtx) -> None:
         if vch.in_room is room:
             if vch is not ch and (not vch.is_npc() if ch.is_npc() else vch.is_npc()):
                 hit = game_utils.c_div(dam, 2) if handler_magic.saves_spell(level, vch, merc.DAM_LIGHTNING) else dam
-                _damage(ch, vch, hit, ctx.sn, merc.DAM_LIGHTNING)
+                kbk_fight.damage(ch, vch, hit, ctx.sn, merc.DAM_LIGHTNING)
             continue
         if vch.in_room.area == room.area and state_checks.IS_OUTSIDE(vch) and vch.is_awake():
             vch.send("Lightning flashes in the sky.\n")
@@ -392,6 +389,7 @@ def spell_cancellation(ctx: api.SpellCtx) -> None:
 def spell_chain_lightning(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1571-1663. KBK: grounding stops it, a wait of two rounds, and the bolt that arcs back to the
     caster does no harm (stock's hurts)."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level, sn = ctx.ch, ctx.level, ctx.sn
     victim = cast(
@@ -411,7 +409,7 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
     dam = game_utils.dice(level, 6)
     if handler_magic.saves_spell(level, victim, merc.DAM_LIGHTNING):
         dam = game_utils.c_div(dam, 3)
-    _damage(ch, victim, dam, sn, merc.DAM_LIGHTNING)
+    kbk_fight.damage(ch, victim, dam, sn, merc.DAM_LIGHTNING)
     last_vict = victim
     level -= 4  # decrement damage
     while level > 0:
@@ -441,7 +439,7 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
                 dam = game_utils.dice(level, 6)
                 if handler_magic.saves_spell(level, tmp_vict, merc.DAM_LIGHTNING):
                     dam = game_utils.c_div(dam, 3)
-                _damage(ch, tmp_vict, dam, sn, merc.DAM_LIGHTNING)
+                kbk_fight.damage(ch, tmp_vict, dam, sn, merc.DAM_LIGHTNING)
                 level -= 4  # decrement damage
         if not found:  # no target found, hit the caster
             if ch.instance_id not in instance.characters:
@@ -594,6 +592,7 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
 )
 def spell_chill_touch(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1788-1830. KBK's table differs, the damage is doubled, and spellcraft doubles it again."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     victim = cast(
@@ -610,7 +609,7 @@ def spell_chill_touch(ctx: api.SpellCtx) -> None:
         victim.affect_join(handler.init_affect(ctx.sn, level, 6, merc.APPLY_STR, -1, aftype=state.AFT_SPELL))
     else:
         dam = game_utils.c_div(dam, 2)
-    _damage(ch, victim, dam, ctx.sn, merc.DAM_COLD)
+    kbk_fight.damage(ch, victim, dam, ctx.sn, merc.DAM_COLD)
 
 
 @api.spell(
