@@ -773,10 +773,10 @@ def do_group(ctx: api.CommandCtx) -> None:
         handler_game.act("$n removes you from $s group.", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING)
         handler_game.act("You remove $N from your group.", ch, None, victim, merc.TO_CHAR, merc.POS_SLEEPING)
         return
-    if state_checks.IS_GOOD(victim) and state_checks.IS_EVIL(ch):
+    if state.is_good(victim) and state.is_evil(ch):
         ch.send("That person is too pure to group with you.\n")
         return
-    if state_checks.IS_EVIL(victim) and state_checks.IS_GOOD(ch):
+    if state.is_evil(victim) and state.is_good(ch):
         ch.send("That person is too evil to group with you.\n")
         return
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")

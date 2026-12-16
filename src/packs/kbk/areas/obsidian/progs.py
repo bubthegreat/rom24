@@ -51,7 +51,8 @@ def remove(ctx: Ctx) -> None:
 @api.on_get(INFINITY)
 def get(ctx: Ctx) -> None:
     ch, sword, room = _who(ctx)
-    if state_checks.IS_GOOD(ch):
+    state = api.pack_module("kbk/lib/state.py")
+    if state.is_good(ch):
         return
     handler_game.act(
         "Sensing your impurity, a holy sword named 'Infinity' rejects you!", ch, None, None, merc.TO_CHAR
@@ -134,12 +135,13 @@ def fight_prog_sword_infinity(ctx: Ctx) -> None:
         ch.send("A disdainful voice in your mind whispers 'Paralyse my wielder? I think not.'\n")
         ch.affect_strip("hold person")
         ch.send("The stiffness in your body wears off.\n")
-    if game_utils.number_percent() < 5 and not state_checks.IS_EVIL(cast("Living", victim)):
+    state = api.pack_module("kbk/lib/state.py")
+    if game_utils.number_percent() < 5 and not state.is_evil(victim):
         ch.send("A voice in your mind whispers 'Wouldn't you rather be fighting evil? That is what I was made for.'\n")
         return
     if game_utils.number_percent() < 40 and victim is not None:
         infchance = game_utils.number_percent()
-        if state_checks.IS_EVIL(victim) and infchance > 50:
+        if state.is_evil(victim) and infchance > 50:
             act("The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_NOTVICT)
             act("The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_CHAR)
             act("The holy sword Infinity glows a blinding white as it bites into you!", ch, None, victim, merc.TO_VICT)
@@ -175,7 +177,7 @@ def entry_prog_sword_infinity(ctx: Ctx) -> None:
     if not _kbk().is_worn(sword):
         return
     for rch in state.people(room):
-        if state_checks.IS_EVIL(rch) and game_utils.number_percent() > 60 and not fight.is_safe(ch, rch):
+        if state.is_evil(rch) and game_utils.number_percent() > 60 and not fight.is_safe(ch, rch):
             act("As you see $N, $p calls out to you to strike a blow against evil!", ch, sword, rch, merc.TO_CHAR)
             act("As $n arrives, $p seems to strike out of its own accord against $N!", ch, sword, rch, merc.TO_NOTVICT)
             act("As $n arrives, $p seems to strike out of its own accord against you!", ch, sword, rch, merc.TO_VICT)
@@ -354,7 +356,7 @@ def fight_prog_gloves_fortitude(ctx: Ctx) -> None:
     if _kbk().is_worn(obj) and game_utils.number_percent() > 90:
         act("$n's $p glows a faint violet.", ch, obj, None, merc.TO_ROOM)
         act("Your $p glows a faint violet, and you feel a surge of mental strength!", ch, obj, None, merc.TO_CHAR)
-        ch.mana = min(ch.mana + game_utils.number_range(50, 80), ch.max_mana)
+        ch.mana = game_utils.c_umin(lambda: ch.mana + game_utils.number_range(50, 80), ch.max_mana)
 
 
 @api.on_fight(obj=28009)

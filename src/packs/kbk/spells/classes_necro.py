@@ -580,7 +580,7 @@ def spell_mummify(ctx: api.SpellCtx) -> None:
     handler_game.act("$p shudders and slowly stumbles to it's feet!", ch, corpse, None, merc.TO_ROOM)
     handler_game.act("You invoke the powers of death and $p slowly rises to it's feet.", ch, corpse, None, merc.TO_CHAR)
     mummy = object_creator.create_mobile(instance.npc_templates[helpers.MOB_VNUM_MUMMY])
-    z_level = max(1, corpse.level - game_utils.number_range(0, 2))
+    z_level = game_utils.c_umax(1, lambda: corpse.level - game_utils.number_range(0, 2))
     mummy.level = z_level
     mummy.max_hit = game_utils.dice(z_level, 25) + z_level * 25
     mummy.hit = mummy.max_hit
@@ -643,7 +643,7 @@ def spell_animate_skeleton(ctx: api.SpellCtx) -> None:
     handler_game.act("$p shudders and slowly stumbles to it's feet!", ch, corpse, None, merc.TO_ROOM)
     handler_game.act("You invoke the powers of death and $p slowly rises to it's feet.", ch, corpse, None, merc.TO_CHAR)
     skeleton = object_creator.create_mobile(instance.npc_templates[helpers.MOB_VNUM_SKELETON])
-    z_level = max(1, corpse.level - game_utils.number_range(6, 11))
+    z_level = game_utils.c_umax(1, lambda: corpse.level - game_utils.number_range(6, 11))
     skeleton.level = z_level
     skeleton.max_hit = game_utils.dice(z_level, 12) + z_level * 15
     skeleton.hit = skeleton.max_hit

@@ -90,7 +90,7 @@ def spell_animate_dead(ctx: api.SpellCtx) -> None:
     handler_game.act("You call upon the powers of the dark to give life to $p.", ch, corpse, None, merc.TO_CHAR)
 
     zombie = object_creator.create_mobile(instance.npc_templates[ZOMBIE])
-    zombie.level = max(1, corpse.level - game_utils.number_range(3, 6))
+    zombie.level = game_utils.c_umax(1, lambda: corpse.level - game_utils.number_range(3, 6))
     zombie.hit = zombie.max_hit = game_utils.dice(zombie.level, 15) + zombie.level * 20
     zombie.damroll += zombie.level * 7 // 10
     zombie.alignment = -1000

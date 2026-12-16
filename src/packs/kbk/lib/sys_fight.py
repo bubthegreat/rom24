@@ -317,6 +317,7 @@ def check_assist(ch: Living, victim: Living) -> None:
 
 def _assists(rch: Npc, ch: Npc) -> bool:
     """KBK fight.c check_assist 325: does the mob ``rch`` take the side of the mob ``ch``?"""
+    state = _state()
     return bool(
         rch.off_flags & OffFlag.ASSIST_ALL
         or (rch.group and rch.group == ch.group)
@@ -324,9 +325,9 @@ def _assists(rch: Npc, ch: Npc) -> bool:
         or (
             rch.off_flags & OffFlag.ASSIST_ALIGN
             and (
-                (rch.is_good() and ch.is_good())
-                or (rch.is_evil() and ch.is_evil())
-                or (rch.is_neutral() and ch.is_neutral())
+                (state.is_good(rch) and state.is_good(ch))
+                or (state.is_evil(rch) and state.is_evil(ch))
+                or (state.is_neutral(rch) and state.is_neutral(ch))
             )
         )
         or (rch.vnum == ch.vnum and rch.off_flags & OffFlag.ASSIST_VNUM)

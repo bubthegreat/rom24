@@ -256,7 +256,7 @@ def spec_thief(ch: Npc) -> bool:
             handler_game.act("You discover $n's hands in your wallet!", ch, None, victim, merc.TO_VICT)
             handler_game.act("$N discovers $n's hands in $S wallet!", ch, None, victim, merc.TO_NOTVICT)
             return True
-        gold = game_utils.c_div(victim.gold * min(game_utils.number_range(1, 20), game_utils.c_div(ch.level, 2)), 100)
+        gold = game_utils.c_div(victim.gold * game_utils.c_umin(lambda: game_utils.number_range(1, 20), game_utils.c_div(ch.level, 2)), 100)
         gold = min(gold, ch.level * ch.level * 10)
         ch.gold += gold
         victim.gold -= gold

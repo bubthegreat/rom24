@@ -331,7 +331,7 @@ def spell_dispel_evil(ctx: api.SpellCtx) -> None:
     if victim.hit > ch.level * 4:
         dam = game_utils.dice(level, 4)
     else:
-        dam = max(victim.hit, game_utils.dice(level, 4))
+        dam = game_utils.c_umax(victim.hit, lambda: game_utils.dice(level, 4))
     if handler_magic.saves_spell(level, victim, merc.DAM_HOLY):
         dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, ctx.sn, merc.DAM_HOLY, True)
@@ -371,7 +371,7 @@ def spell_dispel_good(ctx: api.SpellCtx) -> None:
     if victim.hit > ch.level * 4:
         dam = game_utils.dice(level, 4)
     else:
-        dam = max(victim.hit, game_utils.dice(level, 4))
+        dam = game_utils.c_umax(victim.hit, lambda: game_utils.dice(level, 4))
     if handler_magic.saves_spell(level, victim, merc.DAM_NEGATIVE):
         dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, ctx.sn, merc.DAM_NEGATIVE, True)

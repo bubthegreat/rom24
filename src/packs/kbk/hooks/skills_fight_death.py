@@ -69,7 +69,7 @@ def siphon(victim: Living, killer: Living) -> None:
         killer.send(
             "You invoke your bond with The Lich Necruvian and siphon life from the lifeless body of %s.\n" % victim.name
         )
-        killer.hit = min(killer.hit + game_utils.number_fuzzy(victim.level), killer.max_hit)
+        killer.hit = game_utils.c_umin(lambda: killer.hit + game_utils.number_fuzzy(victim.level), killer.max_hit)
     if victim.is_affected("cloak"):
         state.do_cloak(victim, "auto")
 

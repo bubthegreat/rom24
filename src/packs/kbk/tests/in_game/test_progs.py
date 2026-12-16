@@ -283,7 +283,7 @@ def test_the_princes_crown(ch, foe, item, monkeypatch):
 def test_the_gloves_the_talon_and_the_bracer(ch, foe, item, monkeypatch):
     item(28014, "hands")
     ch.mana = 10
-    rolls(monkeypatch, 91, 60)
+    rolls(monkeypatch, 91, 80, 60)  # UMIN rolls again when the sum is under the maximum (iprog.c 1334)
     fight_round(ch, foe)
     assert "a surge of mental strength!" in text(ch) and ch.mana == 70
 

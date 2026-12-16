@@ -225,7 +225,7 @@ def spell_harm(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_harm 3584-3595."""
     fight = api.pack_module("kbk/lib/fight.py")
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
-    dam = max(20, victim.hit - game_utils.dice(1, 4))
+    dam = game_utils.c_umax(20, lambda: victim.hit - game_utils.dice(1, 4))
     if handler_magic.saves_spell(ctx.level, victim, merc.DAM_HARM):
         dam = min(50, game_utils.c_div(dam, 2))
     dam = min(100, dam)
