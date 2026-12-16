@@ -60,7 +60,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
             and not victim.is_npc()
             and not ch.is_npc()
         )
-        or (not ch.is_npc() and percent > ch.get_skill("steal"))
+        or (not ch.is_npc() and percent > hooks.skill_chance(ch, victim, "steal", ch.get_skill("steal")))
         or (not ch.is_npc() and not ch.is_clan())
     ):
         # Failure.

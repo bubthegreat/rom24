@@ -1,6 +1,7 @@
 """KBK's versions of stock's fight commands (KBK fight.c): berserk, bash, dirt,
-trip, kill, murder, backstab, rescue, kick, disarm, slay and flee. Each takes
-the place of core's command of that name: KBK's C differs from stock's in its
+trip, murder, backstab, rescue, kick, disarm, slay and flee. Each takes the
+place of core's command of that name (kill, murde and sla are core's, with what
+KBK changes of kill in hooks/commands.py): KBK's C differs from stock's in its
 numbers, its messages, its yells for help and its counters (the assassin's
 preparation, the shields, the cheap shot, the parting blow).
 
@@ -413,43 +414,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
     fight.check_killer(ch, victim)
 
 
-# --- kill, murder -------------------------------------------------------------------------
-
-
-def do_kill(ctx: api.CommandCtx) -> None:
-    """KBK fight.c do_kill 5637-5686: a player must be murdered; no rule
-    against stealing a kill."""
-    ch = ctx.ch
-    arg = ctx.word()
-    if not arg:
-        ch.send("Kill whom?\n")
-        return
-    victim = ch.get_char_room(arg)
-    if victim is None:
-        ch.send("They aren't here.\n")
-        return
-    if victim.is_pc:
-        ch.send("You must MURDER a player.\n")
-        return
-    if victim == ch:
-        ch.send("You hit yourself.  Ouch!\n")
-        fight.multi_hit(ch, ch, merc.TYPE_UNDEFINED)
-        return
-    if fight.is_safe(ch, victim):
-        return
-    if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
-        handler_game.act("$N is your beloved master.", ch, None, victim, merc.TO_CHAR)
-        return
-    if ch.position == merc.POS_FIGHTING:
-        ch.send("You do the best you can!\n")
-        return
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
-    fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
-
-
-def do_murde(ctx: api.CommandCtx) -> None:
-    """KBK fight.c do_murde 5688-5692."""
-    ctx.ch.send("If you want to MURDER, spell it out.\n")
+# --- murder -------------------------------------------------------------------------------
 
 
 def do_murder(ctx: api.CommandCtx) -> None:
@@ -772,11 +737,6 @@ def do_disarm(ctx: api.CommandCtx) -> None:
 # --- slay -----------------------------------------------------------------------------------
 
 
-def do_sla(ctx: api.CommandCtx) -> None:
-    """KBK fight.c do_sla 6345-6349."""
-    ctx.ch.send("If you want to SLAY, spell it out.\n")
-
-
 def do_slay(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_slay 6351-6387: the heart stops (KBK's raw_kill,
     lib/fight.py)."""
@@ -912,7 +872,6 @@ def do_flee(ctx: api.CommandCtx) -> None:
 
 # KBK interp.c: name, position, level, log, show. Each takes core's place.
 for _name, _func, _pos, _level, _show in (
-    ("kill", do_kill, merc.POS_FIGHTING, 0, 1),
     ("backstab", do_backstab, merc.POS_FIGHTING, 0, 1),
     ("bash", do_bash, merc.POS_FIGHTING, 0, 1),
     ("bs", do_backstab, merc.POS_FIGHTING, 0, 0),
@@ -921,11 +880,9 @@ for _name, _func, _pos, _level, _show in (
     ("disarm", do_disarm, merc.POS_FIGHTING, 0, 1),
     ("flee", do_flee, merc.POS_FIGHTING, 0, 1),
     ("kick", do_kick, merc.POS_FIGHTING, 0, 1),
-    ("murde", do_murde, merc.POS_FIGHTING, 0, 0),
     ("murder", do_murder, merc.POS_FIGHTING, 0, 1),
     ("rescue", do_rescue, merc.POS_FIGHTING, 0, 0),
     ("trip", do_trip, merc.POS_FIGHTING, 0, 1),
-    ("sla", do_sla, merc.POS_DEAD, merc.L3, 0),
 ):
     api.register(_name, _func, pos=_pos, level=_level, show=_show, override=True)
 api.register("slay", do_slay, pos=merc.POS_DEAD, level=merc.L3, log=merc.LOG_ALWAYS, show=1, override=True)

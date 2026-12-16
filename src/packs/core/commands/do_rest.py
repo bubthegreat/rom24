@@ -9,6 +9,8 @@ from rom24 import handler_game
 from rom24 import instance
 from rom24 import interp
 from rom24 import api
+from rom24 import hooks
+from rom24 import prog_triggers
 from rom24 import merc
 from rom24.flags import AffectFlag, FurnitureFlag
 
@@ -21,7 +23,9 @@ def do_rest(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_FIGHTING:
         ch.send("You are already fighting!\n")
         return
-        # okay, now that we know we can rest, find an object to rest on
+    if hooks.refused(ch, "rest", None):
+        return
+    # okay, now that we know we can rest, find an object to rest on
     if argument:
         obj = ch.get_item_list(argument, ch.in_room.items)  # ty: ignore[missing-union-attribute] a rester in no room raises AttributeError here, as before: stock do_rest (act_move.c 988) reads the NULL in_room's contents
         if not obj:
@@ -48,12 +52,17 @@ def do_rest(ctx: api.CommandCtx) -> None:
                 merc.POS_DEAD,
             )
             return
+        if hooks.refused(ch, "rest", obj) or prog_triggers.fire_object("sit", obj, ch, "rest"):
+            return
         ch.on = obj.instance_id
 
     if ch.position == merc.POS_SLEEPING:
         if ch.is_affected(AffectFlag.SLEEP):
             ch.send("You can't wake up!\n")
             return
+        if hooks.refused(ch, "wake", ch):
+            return
+        hooks.wakes(ch, merc.POS_RESTING, obj)
         if not obj:
             ch.send("You wake up and start resting.\n")
             handler_game.act(

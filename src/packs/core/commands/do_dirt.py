@@ -13,6 +13,7 @@ from rom24 import const
 from rom24 import interp
 from rom24 import fight
 from rom24 import api
+from rom24 import hooks
 from rom24.flags import AffectFlag, OffFlag
 
 if TYPE_CHECKING:
@@ -54,11 +55,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    if (
-        victim.is_npc()
-        and victim.fighting is not None
-        and not ch.is_same_group(victim.fighting)
-    ):
+    if victim.is_npc() and not hooks.may_join_fight(ch, victim, victim.fighting):
         ch.send("Kill stealing is not permitted.\n")
         return
     if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
@@ -104,6 +101,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     if chance == 0:
         ch.send("There isn't any dirt to kick.\n")
         return
+    chance = hooks.skill_chance(ch, victim, "dirt kicking", chance)
     # now the attack
     if game_utils.number_percent() < chance:
         handler_game.act(

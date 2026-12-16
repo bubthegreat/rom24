@@ -2,10 +2,9 @@
 
 KBK's train (act_move.c 2502) and enter (act_enter.c 53) do what stock's do,
 line for line, so core's answer for them. KBK's get_max_train is in
-races/races.py.
-
-The newbie flag, the hometown, the cabal and the empire of a player are
-its KBK section's (``_kbk_field``).
+races/races.py. KBK's stand, rest, sleep and wake are core's too, with what
+KBK changes in hooks/commands.py and the progs of two thrones (areas/empire,
+areas/limbo).
 """
 
 from __future__ import annotations
@@ -13,32 +12,18 @@ from __future__ import annotations
 import sys
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, fight, game_utils, handler_ch, handler_game, instance, merc, state_checks
+from rom24 import api, fight, game_utils, handler_ch, handler_game, hooks, instance, merc, prog_triggers, state_checks
 from rom24.flags import ActFlag, AffectFlag, ContainerFlag, ExitFlag, FurnitureFlag, RoomFlag
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
-    from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
     from rom24.world_classes import Area
 
 SECT_ROAD = 11  # KBK merc.h 1865
-OBJ_VNUM_EMPERORTHRONE = 8102  # KBK merc.h 1451
-GRAELIK_CHAIR = 27  # KBK act_move.c 1782: only Graelik may sit on it
 CAMOUFLAGE = api.flag(api.AffectFlag, "camouflage", 1 << 30)  # flags/flags.py, KBK merc.h
 DIR_LETTERS = "neswud"  # dir_name[door][0], KBK act_move.c 36
-
-
-# --- what KBK keeps on a player ------------------------------------------------------------
-
-
-def _kbk_field(ch: Living, name: str, default: int | str | bool) -> int | str | bool:
-    """A field of KBK's pc_data (newbie, hometown, empire, cabal); a mob's is
-    KBK's default."""
-    if ch.is_npc():
-        return default
-    return cast("int | str | bool", getattr(cast("Pc", ch).packs["kbk"], name, default))  # Pc: is_npc() above
 
 
 def _on(ch: Living) -> Items | None:
@@ -53,32 +38,6 @@ def _is_furniture(obj: Items, *bits: FurnitureFlag) -> bool:
     """KBK's rest and sit test IS_SET(obj->item_type, ITEM_FURNITURE), a bit test
     of the item type's number. Its intent is the item type; this tests that."""
     return obj.item_type == merc.ITEM_FURNITURE and any(_flags(obj, 2) & bit for bit in bits)
-
-
-def _cannot_wake(ch: Living) -> bool:
-    """KBK act_move.c 1491, 1617, 1771."""
-    return bool(
-        ch.is_affected(AffectFlag.SLEEP)
-        or ch.is_affected("blackjack")
-        or ch.is_affected("pummel")
-        or ch.is_affected("healing sleep")
-    )
-
-
-def _break_camp(ch: Living) -> None:
-    if ch.is_affected("camp"):
-        ch.send("You break camp feeling more refreshed.\n")
-        ch.affect_strip("camp")
-
-
-def _rejected_by_throne(ch: Living, obj: Items) -> bool:
-    """The emperor's throne (KBK act_move.c 1604-1612): it burns any other."""
-    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
-    if ch.is_npc() or obj.vnum != OBJ_VNUM_EMPERORTHRONE or _kbk_field(ch, "empire", 0) == cabals.EMPIRE_EMPEROR:
-        return False
-    handler_game.act("$n is rejected by $p!", ch, obj, None, merc.TO_ROOM)
-    fight.damage(ch, ch, ch.level * 200, merc.TYPE_HIT, merc.DAM_OTHER, True)
-    return True
 
 
 # --- the directions ------------------------------------------------------------------
@@ -315,139 +274,8 @@ api.register("close", do_close, pos=merc.POS_RESTING, show=1, override=True)
 # --- positions --------------------------------------------------------------------------
 
 
-def do_stand(ctx: api.CommandCtx) -> None:
-    """KBK act_move.c do_stand 1456. Unlike stock, one who wakes does not look."""
-    ch = ctx.ch
-    argument = ctx.arg
-    obj = None
-    if argument:
-        if ch.position == merc.POS_FIGHTING:
-            ch.send("Maybe you should finish fighting first?\n")
-            return
-        obj = ch.get_item_list(argument, cast("Room", ch.in_room).items)
-        if obj is None:
-            ch.send("You don't see that here.\n")
-            return
-        if obj.item_type != merc.ITEM_FURNITURE or not _flags(obj, 2) & (
-            FurnitureFlag.STAND_AT | FurnitureFlag.STAND_ON | FurnitureFlag.STAND_IN
-        ):
-            ch.send("You can't seem to find a place to stand.\n")
-            return
-        if ch.on != obj.instance_id and obj.count_users() >= cast("int", obj.value[0]):
-            handler_game.act("There's no room to stand on $p.", ch, obj, None, merc.TO_CHAR, merc.POS_DEAD)
-            return
-        ch.on = obj.instance_id
-    if ch.position == merc.POS_SLEEPING:
-        if _cannot_wake(ch):
-            ch.send("You can't wake up!\n")
-            return
-        if obj is None:
-            _break_camp(ch)
-            ch.send("You wake and stand up.\n")
-            handler_game.act("$n wakes and stands up.", ch, None, None, merc.TO_ROOM)
-            ch.on = None
-        else:
-            where = _where(obj, FurnitureFlag.STAND_AT, FurnitureFlag.STAND_ON)
-            handler_game.act("You wake and stand %s $p." % where, ch, obj, None, merc.TO_CHAR, merc.POS_DEAD)
-            handler_game.act("$n wakes and stands %s $p." % where, ch, obj, None, merc.TO_ROOM)
-        ch.position = merc.POS_STANDING
-    elif ch.position in (merc.POS_RESTING, merc.POS_SITTING):
-        if obj is None:
-            ch.send("You stand up.\n")
-            handler_game.act("$n stands up.", ch, None, None, merc.TO_ROOM)
-            ch.on = None
-        else:
-            where = _where(obj, FurnitureFlag.STAND_AT, FurnitureFlag.STAND_ON)
-            handler_game.act("You stand %s $p." % where, ch, obj, None, merc.TO_CHAR)
-            # KBK act_move.c 1546: "stands on" for one who stands in it too.
-            handler_game.act("$n stands %s $p." % ("on" if where == "in" else where), ch, obj, None, merc.TO_ROOM)
-        ch.position = merc.POS_STANDING
-    elif ch.position == merc.POS_STANDING:
-        ch.send("You are already standing.\n")
-    elif ch.position == merc.POS_FIGHTING:
-        ch.send("You are already fighting!\n")
-
-
 def _where(obj: Items, at: FurnitureFlag, on: FurnitureFlag) -> str:
     return "at" if _flags(obj, 2) & at else "on" if _flags(obj, 2) & on else "in"
-
-
-def do_rest(ctx: api.CommandCtx) -> None:
-    """KBK act_move.c do_rest 1564."""
-    ch = ctx.ch
-    argument = ctx.arg
-    if ch.position == merc.POS_FIGHTING:
-        ch.send("You are already fighting!\n")
-        return
-    if ch.is_affected("bloodthirst"):
-        ch.send("No way! You are still bloodthirsty!\n")
-        return
-    if argument:
-        obj = ch.get_item_list(argument, cast("Room", ch.in_room).items)
-        if obj is None:
-            ch.send("You don't see that here.\n")
-            return
-    else:
-        obj = _on(ch)
-    if obj is not None:
-        if not _is_furniture(obj, FurnitureFlag.REST_ON, FurnitureFlag.REST_IN, FurnitureFlag.REST_AT):
-            ch.send("You can't rest on that.\n")
-            return
-        if ch.on != obj.instance_id and obj.count_users() >= cast("int", obj.value[0]):
-            handler_game.act("There's no more room on $p.", ch, obj, None, merc.TO_CHAR, merc.POS_DEAD)
-            return
-        if _rejected_by_throne(ch, obj):
-            return
-        ch.on = obj.instance_id
-    where = _where(obj, FurnitureFlag.REST_AT, FurnitureFlag.REST_ON) if obj else ""
-    if ch.position == merc.POS_SLEEPING:
-        if _cannot_wake(ch):
-            ch.send("You can't wake up!\n")
-            return
-        if obj is None:
-            _break_camp(ch)
-            ch.send("You wake up and start resting.\n")
-            handler_game.act("$n wakes up and starts resting.", ch, None, None, merc.TO_ROOM)
-        else:
-            handler_game.act("You wake up and rest %s $p." % where, ch, obj, None, merc.TO_CHAR, merc.POS_SLEEPING)
-            handler_game.act("$n wakes up and rests %s $p." % where, ch, obj, None, merc.TO_ROOM)
-        ch.position = merc.POS_RESTING
-    elif ch.position == merc.POS_RESTING:
-        ch.send("You are already resting.\n")
-    elif ch.position == merc.POS_STANDING:
-        if obj is None:
-            ch.send("You rest.\n")
-            handler_game.act("$n sits down and rests.", ch, None, None, merc.TO_ROOM)
-        elif where == "at":
-            handler_game.act("You sit down at $p and rest.", ch, obj, None, merc.TO_CHAR)
-            handler_game.act("$n sits down at $p and rests.", ch, obj, None, merc.TO_ROOM)
-        elif where == "on":
-            handler_game.act("You sit on $p and rest.", ch, obj, None, merc.TO_CHAR)
-            handler_game.act("$n sits on $p and rests.", ch, obj, None, merc.TO_ROOM)
-        else:
-            handler_game.act("You rest in $p.", ch, obj, None, merc.TO_CHAR)
-            handler_game.act("$n rests in $p.", ch, obj, None, merc.TO_ROOM)
-        ch.position = merc.POS_RESTING
-    elif ch.position == merc.POS_SITTING:
-        if obj is None:
-            ch.send("You rest.\n")
-            handler_game.act("$n rests.", ch, None, None, merc.TO_ROOM)
-        else:
-            handler_game.act("You rest %s $p." % where, ch, obj, None, merc.TO_CHAR)
-            handler_game.act("$n rests %s $p." % where, ch, obj, None, merc.TO_ROOM)
-        ch.position = merc.POS_RESTING
-
-
-def _graelik_chair(ch: Living, obj: Items, you: str, them: str, burnt: str) -> None:
-    """KBK act_move.c 1782-1795: the chair of vnum 27 is Graelik's, by the
-    name he shows or his own."""
-    if game_utils.is_name("Graelik", ch.name) or game_utils.is_name("Graelik", ch.true_name):
-        handler_game.act(you, ch, obj, None, merc.TO_CHAR)
-        handler_game.act(them, ch, obj, None, merc.TO_ROOM)
-    else:
-        handler_game.act("The mere touch of $p burns you to a crisp.", ch, obj, None, merc.TO_CHAR)
-        handler_game.act(burnt, ch, obj, None, merc.TO_ROOM)
-        api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
 
 
 def do_sit(ctx: api.CommandCtx) -> None:
@@ -457,8 +285,7 @@ def do_sit(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_FIGHTING:
         ch.send("Maybe you should finish this fight first?\n")
         return
-    if ch.is_affected("bloodthirst"):
-        ch.send("No way! You are still bloodthirsty!\n")
+    if hooks.refused(ch, "sit", None):
         return
     if argument:
         obj = ch.get_item_list(argument, cast("Room", ch.in_room).items)
@@ -474,14 +301,14 @@ def do_sit(ctx: api.CommandCtx) -> None:
         if ch.on != obj.instance_id and obj.count_users() >= cast("int", obj.value[0]):
             handler_game.act("There's no more room on $p.", ch, obj, None, merc.TO_CHAR, merc.POS_DEAD)
             return
-        if _rejected_by_throne(ch, obj):
+        if hooks.refused(ch, "sit", obj) or prog_triggers.fire_object("sit", obj, ch, "sit"):
             return
         ch.on = obj.instance_id
     where = _where(obj, FurnitureFlag.SIT_AT, FurnitureFlag.SIT_ON) if obj else ""
     if ch.position == merc.POS_SLEEPING:
-        if _cannot_wake(ch):
-            ch.send("You can't wake up!\n")
+        if hooks.refused(ch, "wake", ch):
             return
+        hooks.wakes(ch, merc.POS_SITTING, obj)
         if obj is None:
             ch.send("You wake and sit up.\n")
             handler_game.act("$n wakes and sits up.", ch, None, None, merc.TO_ROOM)
@@ -489,14 +316,8 @@ def do_sit(ctx: api.CommandCtx) -> None:
             handler_game.act("You wake and sit at $p.", ch, obj, None, merc.TO_CHAR, merc.POS_DEAD)
             handler_game.act("$n wakes and sits at $p.", ch, obj, None, merc.TO_ROOM)
         elif where == "on":
-            if obj.vnum == GRAELIK_CHAIR:
-                _graelik_chair(
-                    ch, obj, "You sit on $p and rest.", "$n wakes and sits on $p and rests.",
-                    "$n wakes and tries to sit on $p, but merely touching it burns them to a crisp.",
-                )
-            else:
-                handler_game.act("You wake and sit in $p.", ch, obj, None, merc.TO_CHAR, merc.POS_DEAD)
-                handler_game.act("$n wakes and sits in $p.", ch, obj, None, merc.TO_ROOM)
+            handler_game.act("You wake and sit in $p.", ch, obj, None, merc.TO_CHAR, merc.POS_DEAD)
+            handler_game.act("$n wakes and sits in $p.", ch, obj, None, merc.TO_ROOM)
         # KBK act_move.c 1798: one who wakes in a SIT_IN thing is told nothing.
         ch.position = merc.POS_SITTING
     elif ch.position == merc.POS_RESTING:
@@ -506,7 +327,8 @@ def do_sit(ctx: api.CommandCtx) -> None:
             handler_game.act("You sit at $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n sits at $p.", ch, obj, None, merc.TO_ROOM)
         elif where == "on":
-            _sit_on(ch, obj)
+            handler_game.act("You sit on $p and rest.", ch, obj, None, merc.TO_CHAR)
+            handler_game.act("$n sits on $p and rests.", ch, obj, None, merc.TO_ROOM)
         ch.position = merc.POS_SITTING
     elif ch.position == merc.POS_SITTING:
         ch.send("You are already sitting down.\n")
@@ -518,92 +340,15 @@ def do_sit(ctx: api.CommandCtx) -> None:
             handler_game.act("You sit down at $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n sits down at $p.", ch, obj, None, merc.TO_ROOM)
         elif where == "on":
-            _sit_on(ch, obj)
+            handler_game.act("You sit on $p and rest.", ch, obj, None, merc.TO_CHAR)
+            handler_game.act("$n sits on $p and rests.", ch, obj, None, merc.TO_ROOM)
         else:
             handler_game.act("You sit down in $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n sits down in $p.", ch, obj, None, merc.TO_ROOM)
         ch.position = merc.POS_SITTING
 
 
-def _sit_on(ch: Living, obj: Items) -> None:
-    if obj.vnum == GRAELIK_CHAIR:
-        _graelik_chair(
-            ch, obj, "You sit on $p and rest.", "$n sits on $p and rests.",
-            "$n tries to sit on $p, but merely touching it burns them to a crisp.",
-        )
-    else:
-        handler_game.act("You sit on $p and rest.", ch, obj, None, merc.TO_CHAR)
-        handler_game.act("$n sits on $p and rests.", ch, obj, None, merc.TO_ROOM)
-
-
-def do_sleep(ctx: api.CommandCtx) -> None:
-    """KBK act_move.c do_sleep 1892."""
-    ch = ctx.ch
-    argument = ctx.arg
-    if ch.position == merc.POS_SLEEPING:
-        ch.send("You are already sleeping.\n")
-    elif ch.position in (merc.POS_RESTING, merc.POS_SITTING, merc.POS_STANDING):
-        if ch.is_affected("bloodthirst"):
-            ch.send("No way! You are still bloodthirsty!\n")
-            return
-        if not argument and not ch.on:
-            ch.send("You go to sleep.\n")
-            handler_game.act("$n goes to sleep.", ch, None, None, merc.TO_ROOM)
-            ch.position = merc.POS_SLEEPING
-            return
-        obj = _on(ch) if not argument else ch.get_item_list(argument, cast("Room", ch.in_room).items)
-        if obj is None:
-            ch.send("You don't see that here.\n")
-            return
-        if _rejected_by_throne(ch, obj):
-            return
-        if obj.item_type != merc.ITEM_FURNITURE or not _flags(obj, 2) & (
-            FurnitureFlag.SLEEP_ON | FurnitureFlag.SLEEP_IN | FurnitureFlag.SLEEP_AT
-        ):
-            ch.send("You can't sleep on that!\n")
-            return
-        if ch.on != obj.instance_id and obj.count_users() >= cast("int", obj.value[0]):
-            handler_game.act("There is no room on $p for you.", ch, obj, None, merc.TO_CHAR, merc.POS_DEAD)
-            return
-        ch.on = obj.instance_id
-        where = _where(obj, FurnitureFlag.SLEEP_AT, FurnitureFlag.SLEEP_ON)
-        handler_game.act("You go to sleep %s $p." % where, ch, obj, None, merc.TO_CHAR)
-        handler_game.act("$n goes to sleep %s $p." % where, ch, obj, None, merc.TO_ROOM)
-        ch.position = merc.POS_SLEEPING
-    elif ch.position == merc.POS_FIGHTING:
-        ch.send("You are already fighting!\n")
-
-
-def do_wake(ctx: api.CommandCtx) -> None:
-    """KBK act_move.c do_wake 1979. KBK asks whether the waker, not the
-    sleeper, is blackjacked (1999); so does this."""
-    ch = ctx.ch
-    arg = game_utils.read_word(ctx.arg)[1]
-    if not arg:
-        ch.do_stand(ctx.arg)
-        return
-    if not ch.is_awake():
-        ch.send("You are asleep yourself!\n")
-        return
-    victim = ch.get_char_room(arg)
-    if victim is None:
-        ch.send("They aren't here.\n")
-        return
-    if state_checks.IS_AWAKE(victim):
-        handler_game.act("$N is already awake.", ch, None, victim, merc.TO_CHAR)
-        return
-    if victim.is_affected(AffectFlag.SLEEP) or ch.is_affected("blackjack"):
-        handler_game.act("You can't wake $M!", ch, None, victim, merc.TO_CHAR)
-        return
-    handler_game.act("$n wakes you.", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING)
-    victim.do_stand("")
-
-
-api.register("wake", do_wake, pos=merc.POS_SLEEPING, show=1, override=True)
-api.register("rest", do_rest, pos=merc.POS_SLEEPING, show=1, override=True)
 api.register("sit", do_sit, pos=merc.POS_SLEEPING, show=1, override=True)
-api.register("stand", do_stand, pos=merc.POS_SLEEPING, show=1, override=True)
-api.register("sleep", do_sleep, pos=merc.POS_SLEEPING, show=1, override=True)
 
 
 # --- hiding ------------------------------------------------------------------------------

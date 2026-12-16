@@ -12,6 +12,7 @@ from rom24 import const
 from rom24 import interp
 from rom24 import fight
 from rom24 import api
+from rom24 import hooks
 from rom24 import game_utils
 from rom24.flags import OffFlag
 
@@ -72,6 +73,7 @@ def do_disarm(ctx: api.CommandCtx) -> None:
     # level
     chance += (ch.level - victim.level) * 2
 
+    chance = hooks.skill_chance(ch, victim, "disarm", chance)
     # and now the attack
     if game_utils.number_percent() < chance:
         state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats, "disarm")

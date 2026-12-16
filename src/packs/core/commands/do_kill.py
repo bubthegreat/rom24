@@ -8,6 +8,7 @@ from rom24 import merc
 from rom24 import fight
 from rom24 import interp
 from rom24 import api
+from rom24 import hooks
 from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import handler_game
@@ -26,6 +27,8 @@ def do_kill(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("They aren't here.\n")
         return
+    if hooks.refused(ch, "kill", victim):
+        return
     # Allow player killing
     # if not IS_NPC(victim) and not IS_SET(victim.act, PLR_KILLER) and not IS_SET(victim.act, PLR_THIEF):
     #     ch.send("You must MURDER a player.\n")
@@ -37,7 +40,7 @@ def do_kill(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    if victim.fighting and not ch.is_same_group(victim.fighting):
+    if not hooks.may_join_fight(ch, victim, victim.fighting):
         ch.send("Kill stealing is not permitted.\n")
         return
     if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:

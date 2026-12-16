@@ -26,8 +26,8 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
 
-    # A prog takes its Ctx. True stops what was about to happen, where that
-    # can be (on_sacrifice, on_death of an object).
+    # A prog takes its Ctx. True stops what was about to happen, where the
+    # decorator says so (on_sacrifice, on_quaff, on_sit...).
     type ProgFunc = Callable[[Ctx], object]
     # The on_* decorators give back the function they were handed.
     _ProgF = TypeVar("_ProgF", bound=ProgFunc)
@@ -81,8 +81,9 @@ def on_entry(room: int | None = None, override: bool = False, obj: int | None = 
 
 def on_give(mob: int | None = None, override: bool = False, obj: int | None = None) -> Callable[[_ProgF], _ProgF]:
     """Fire when a character gives the mob an object. For an object
-    (``obj=``): when a pack's command fires it as it is given (ctx.victim:
-    to whom); the engine's own give has no such prog."""
+    (``obj=``): when it is about to change hands (ctx.victim: to whom), and
+    nothing is told yet. True: the prog has seen to it all, and the object is
+    where the prog put it."""
     return _on(*_vnum_of("give", mob, obj), override)
 
 
@@ -144,6 +145,40 @@ def on_move(mob: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
 def on_sacrifice(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
     """Fire when a character sacrifices the object. True: it stays."""
     return _on("object sacrifice", obj, override)
+
+
+def on_quaff(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire when a character has quaffed the potion, before its spells. True:
+    the prog has seen to it all; it takes the potion away, or it stays."""
+    return _on("object quaff", obj, override)
+
+
+def on_recite(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire when a character recites the scroll, before the roll of its skill.
+    ctx.victim is at whom (the reciter itself when it named nobody), or None
+    when ctx.arg, the word it typed, names an object. True: the prog has seen
+    to it all; it takes the scroll away, or it stays."""
+    return _on("object recite", obj, override)
+
+
+def on_brandish(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire when a character brandishes the thing in its hand: any thing, not
+    only a staff. Nothing is told yet. True: the prog has seen to it all."""
+    return _on("object brandish", obj, override)
+
+
+def on_drop(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire when a character has dropped the object: it lies in the room. True:
+    the prog has seen to the rest (it may have taken the object away, and the
+    object does not melt)."""
+    return _on("object drop", obj, override)
+
+
+def on_sit(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire when a character is about to take its place on the furniture:
+    ctx.arg is "stand", "rest", "sit" or "sleep". True: the prog has seen to
+    it all, and the command ends (it tells what happens, and moves nobody)."""
+    return _on("object sit", obj, override)
 
 
 def on_random(mob: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:

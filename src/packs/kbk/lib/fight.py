@@ -1120,12 +1120,7 @@ def check_absorb(ch: Living, victim: Living, dt: int | str) -> bool:
         return False
     if ch is victim:
         return False
-    if ch.is_npc():
-        mana = spell.min_mana
-    elif ch.level + 2 == _state().skill_level(ch, dt):
-        mana = 50
-    else:
-        mana = max(spell.min_mana, c_div(100, 2 + ch.level - _state().skill_level(ch, dt)))
+    mana = spell.min_mana if ch.is_npc() else handler_magic.stock_mana_cost(ch, spell)  # no cut by intelligence
     learned = 0 if victim.is_npc() else cast("Pc", victim).learned.get("absorb", 0)
     if game_utils.number_percent() < victim.level * 2 + c_div(learned, 2) and game_utils.number_percent() > 40:
         handler_game.act("The air about $N shimmers as it absorbs $n's spell.", ch, None, victim, merc.TO_NOTVICT)

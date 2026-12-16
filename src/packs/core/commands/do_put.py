@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import hooks
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
@@ -53,6 +54,8 @@ def do_put(ctx: api.CommandCtx) -> None:
         if not ch.can_drop_item(item):
             ch.send("You can't let go of it.\n")
             return
+        if hooks.refused(ch, "put", item):
+            return
         if state_checks.WEIGHT_MULT(item) != 100:
             ch.send("You have a feeling that would be a bad idea.\n")
             return
@@ -90,6 +93,7 @@ def do_put(ctx: api.CommandCtx) -> None:
                 and item.get_weight() + container.true_weight()
                 <= (cast("int", container.value[0]) * 10)  # a container (item type tested above): value[0] is its capacity, a number
                 and item.get_weight() < (cast("int", container.value[3]) * 10)  # a container (item type tested above): value[3] is its largest item's weight, a number
+                and not hooks.refusal(ch, "put", item)
             ):
                 if container.vnum == merc.OBJ_VNUM_PIT and not item.wear_flags & WearFlag.TAKE:
                     if item.timer:

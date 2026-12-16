@@ -1,11 +1,13 @@
-"""The immortals' tattoos (KBK iprog.c). Each does its thing only while worn."""
+"""The immortals' tattoos (KBK iprog.c), each of which does its thing only
+while worn, and Graelik's throne."""
 
 from __future__ import annotations
 
 from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, fight, game_utils, handler_game, handler_magic, merc, state_checks
+from rom24 import api, fight, game_utils, handler_game, handler_magic, hooks, merc, state_checks
+from rom24.flags import AffectFlag
 
 
 def _kbk() -> ModuleType:
@@ -19,6 +21,7 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.prog_context import Ctx
 
+GRAELIKS_THRONE = 27
 ORMTHRAK, ZORNATH, KAT, DETLEF, TRACERAH, DAED = 41, 42, 52, 57, 59, 60
 
 act = handler_game.act
@@ -332,3 +335,26 @@ def fight_prog_tattoo_tracerah(ctx: Ctx) -> None:
             handler_magic.obj_cast_spell("deafen", 60, ch, victim, obj)
     elif game_utils.number_percent() > 94:
         handler_magic.obj_cast_spell("chain lightning", 60, ch, victim, obj)
+
+
+@api.on_sit(GRAELIKS_THRONE)
+def graeliks_throne(ctx: Ctx) -> bool:
+    """KBK act_move.c do_sit 1790-1803, 1823-1836 and 1861-1874: only Graelik
+    sits on it. The touch of it kills any other."""
+    ch, throne = _who(ctx)
+    asleep = ch.position == merc.POS_SLEEPING
+    if ctx.arg != "sit" or ch.position == merc.POS_SITTING:
+        return False
+    if asleep and (ch.is_affected(AffectFlag.SLEEP) or hooks.refusal(ch, "wake", ch)):
+        return False
+    ch.on = throne.instance_id
+    wakes = "wakes and " if asleep else ""
+    if game_utils.is_name("Graelik", ch.name) or game_utils.is_name("Graelik", ch.true_name):
+        act("You sit on $p and rest.", ch, throne, None, merc.TO_CHAR)
+        act("$n %ssits on $p and rests." % wakes, ch, throne, None, merc.TO_ROOM)
+    else:
+        act("The mere touch of $p burns you to a crisp.", ch, throne, None, merc.TO_CHAR)
+        act("$n %stries to sit on $p, but merely touching it burns them to a crisp." % wakes, ch, throne, None, merc.TO_ROOM)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
+    ch.position = merc.POS_SITTING
+    return True

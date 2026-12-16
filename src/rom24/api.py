@@ -123,7 +123,9 @@ from rom24.hooks import hook as hook  # noqa: E402 as above
 # What a mob or a room does when something happens near it.
 from rom24.prog_triggers import (  # noqa: E402 as above
     on_attack as on_attack,
+    on_brandish as on_brandish,
     on_death as on_death,
+    on_drop as on_drop,
     on_entry as on_entry,
     on_fight as on_fight,
     on_get as on_get,
@@ -132,9 +134,12 @@ from rom24.prog_triggers import (  # noqa: E402 as above
     on_invoke as on_invoke,
     on_move as on_move,
     on_pulse as on_pulse,
+    on_quaff as on_quaff,
     on_random as on_random,
+    on_recite as on_recite,
     on_remove as on_remove,
     on_sacrifice as on_sacrifice,
+    on_sit as on_sit,
     on_speech as on_speech,
     on_wear as on_wear,
 )

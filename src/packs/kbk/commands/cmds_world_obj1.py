@@ -1,6 +1,7 @@
-"""KBK's get, take, drop, put, give, sacrifice, junk, value and steal (KBK act_obj.c).
+"""KBK's get, take, drop, give, sacrifice, junk, value and steal (KBK act_obj.c).
 
-Each takes the place of stock's command of the same name. Each keeps the
+Each takes the place of stock's command of the same name (put is stock's, with
+KBK's refusal in hooks/commands.py). Each keeps the
 refusals (hooks.refused) that stock's makes, at the same place: ghosts.py and
 limits.py answer them.
 
@@ -39,7 +40,6 @@ from rom24.flags import AffectFlag, ContainerFlag, ExtraFlag, PlrFlag, WearFlag,
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
-    from rom24.handler_npc import Npc
     from rom24.handler_room import Room
     from rom24.living import Living
 
@@ -65,12 +65,6 @@ def _sneaking(ch: Living) -> bool:
 
 def _held(item: Items) -> object:
     return item.packs["kbk"]
-
-
-def _limtotal(item: Items) -> int:
-    """KBK's obj->pIndexData->limtotal: the template's limit (sections.py)."""
-    index = instance.item_templates.get(item.vnum)
-    return cast("int", getattr(_held(index), "limit", 0)) if index else 0
 
 
 def _is_leader_weapon(item: Items) -> bool:
@@ -291,7 +285,6 @@ def _dropped(ch: Living, item: Items) -> None:
 def do_drop(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 572-720. Coins are only gold."""
     world = api.pack_module("kbk/lib/sys_world.py")
-    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     if not arg:
@@ -337,8 +330,7 @@ def do_drop(ctx: api.CommandCtx) -> None:
         if not ch.can_drop_item(item):
             ch.send("You can't let go of it.\n")
             return
-        if cabals.is_cabal_item(item):
-            ch.send("You cannot drop a cabal item.\n")
+        if hooks.refused(ch, "drop", item):  # a cabal item (hooks/commands.py)
             return
         _dropped(ch, item)
         return
@@ -352,9 +344,8 @@ def do_drop(ctx: api.CommandCtx) -> None:
             and ch.can_drop_item(item)
         ):
             found = True
-            if cabals.is_cabal_item(item):
-                ch.send("You cannot drop a cabal item.\n")
-                return
+            if hooks.refused(ch, "drop", item):
+                return  # KBK 687: it ends there
             _dropped(ch, item)
     if not found:
         if len(arg) == 3:
@@ -363,172 +354,47 @@ def do_drop(ctx: api.CommandCtx) -> None:
             handler_game.act("You are not carrying any $T.", ch, None, arg[4:], merc.TO_CHAR)
 
 
-# --- put ---------------------------------------------------------------------------------
-
-
-def _put_in(ch: Living, item: Items, container: Items, pit_flags: Items) -> None:
-    """KBK act_obj.c 498-519 (and 529-548 for all). The pit's timer: KBK tests
-    the container's TAKE for one, and the object's for all (pit_flags)."""
-    if container.vnum == merc.OBJ_VNUM_PIT and not pit_flags.wear_flags & WearFlag.TAKE:
-        if item.timer:
-            item.extra_flags |= ExtraFlag.HAD_TIMER
-        else:
-            item.timer = game_utils.number_range(100, 200)
-    ch.get(item)
-    container.put(item)
-    if cast("int", container.value[1]) & ContainerFlag.PUT_ON:  # a container: value[1] is its flags
-        handler_game.act("$n puts $p on $P.", ch, item, container, merc.TO_ROOM)
-        handler_game.act("You put $p on $P.", ch, item, container, merc.TO_CHAR)
-    else:
-        handler_game.act("$n puts $p in $P.", ch, item, container, merc.TO_ROOM)
-        handler_game.act("You put $p in $P.", ch, item, container, merc.TO_CHAR)
-
-
-def _fits(item: Items, container: Items) -> bool:
-    """The weight of the one and of all in it (value[0]), and of the one (value[3])."""
-    return item.get_weight() + container.true_weight() <= cast("int", container.value[0]) * 10
-
-
-@api.command("put", pos=merc.POS_RESTING, override=True)
-def do_put(ctx: api.CommandCtx) -> None:
-    """KBK act_obj.c 426-570."""
-    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
-    ch = ctx.ch
-    arg1, arg2 = ctx.word(), ctx.word()
-    if arg2 in ("in", "on"):
-        arg2 = ctx.word()
-    if not arg1 or not arg2:
-        ch.send("Put what in what?\n")
-        return
-    if _is_all_form(arg2):
-        ch.send("You can't do that.\n")
-        return
-    container = ch.get_item_here(arg2)
-    if container is None:
-        handler_game.act("I see no $T here.", ch, None, arg2, merc.TO_CHAR)
-        return
-    if container.item_type != merc.ITEM_CONTAINER:
-        ch.send("That's not a container.\n")
-        return
-    if cast("int", container.value[1]) & ContainerFlag.CLOSED:  # a container: value[1] is its flags
-        handler_game.act("The $d is closed.", ch, None, container.name, merc.TO_CHAR)
-        return
-    largest = cast("int", container.value[3]) * 10  # a container: value[3] is its largest item's weight
-    if not _is_all_form(arg1):
-        item = ch.get_item_carry(arg1, ch)
-        if item is None:
-            ch.send("You do not have that item.\n")
-            return
-        if item is container:
-            ch.send("You can't fold it into itself.\n")
-            return
-        if not ch.can_drop_item(item):
-            ch.send("You can't let go of it.\n")
-            return
-        if _limtotal(item) > 0 or cabals.is_cabal_item(item):
-            ch.send("That item is too powerful to be contained.\n\t")  # sic, KBK 482 and 488
-            return
-        if state_checks.WEIGHT_MULT(item) != 100:
-            ch.send("You have a feeling that would be a bad idea.\n")
-            return
-        if not _fits(item, container) or item.get_weight() > largest:
-            ch.send("It won't fit.\n")
-            return
-        _put_in(ch, item, container, container)
-        return
-    for number in ch.inventory[:]:
-        item = instance.items[number]
-        if (
-            (len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name))
-            and ch.can_see_item(item)
-            and state_checks.WEIGHT_MULT(item) == 100
-            and not item.equipped_to
-            and item is not container
-            and _limtotal(item) <= 0
-            and ch.can_drop_item(item)
-            and _fits(item, container)
-            and item.get_weight() < largest
-            and not cabals.is_cabal_item(item)
-        ):
-            _put_in(ch, item, container, item)
-
-
 # --- give --------------------------------------------------------------------------------
 
 
 @api.command("give", pos=merc.POS_RESTING, override=True)
 def do_give(ctx: api.CommandCtx) -> None:
-    """KBK act_obj.c 722-863. Coins are only gold; no changer. KBK's bribe
-    prog and its bounty log (the bounty cabal) are not here."""
+    """KBK act_obj.c 722-869: a thing is given as in stock (one with a give
+    prog gives itself, or not); coins are only gold, no mob changes them, and
+    a thousand by one of the bounty cabal goes in its log."""
     ch = ctx.ch
+    if not game_utils.is_number(game_utils.read_word(ctx.arg)[1]):
+        api.pack_module("core/commands/do_give.py").do_give(ctx)
+        return
     arg1, arg2 = ctx.word(), ctx.word()
-    if not arg1 or not arg2:
+    if not arg2:
         ch.send("Give what to whom?\n")
         return
-    if game_utils.is_number(arg1):
-        amount = game_utils.atoi(arg1)
-        if amount <= 0 or arg2 not in ("coins", "coin", "gold"):
-            ch.send("Sorry, you can't do that.\n")
-            return
-        arg2 = ctx.word()
-        if not arg2:
-            ch.send("Give what to whom?\n")
-            return
-        victim = ch.get_char_room(arg2)
-        if victim is None:
-            ch.send("They aren't here.\n")
-            return
-        if ch.gold < amount:
-            ch.send("You haven't got that much.\n")
-            return
-        if hooks.refused(ch, "give coins", victim):
-            return
-        ch.gold -= amount
-        victim.gold += amount
-        handler_game.act("$n gives you %d gold." % amount, ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n gives $N some coins.", ch, None, victim, merc.TO_NOTVICT)
-        handler_game.act("You give $N %d gold." % amount, ch, None, victim, merc.TO_CHAR)
+    amount = game_utils.atoi(arg1)
+    if amount <= 0 or arg2 not in ("coins", "coin", "gold"):
+        ch.send("Sorry, you can't do that.\n")
         return
-    item = ch.get_item_carry(arg1, ch)
-    if item is None:
-        ch.send("You do not have that item.\n")
-        return
-    if item.equipped_to:
-        ch.send("You must remove it first.\n")
+    arg2 = ctx.word()
+    if not arg2:
+        ch.send("Give what to whom?\n")
         return
     victim = ch.get_char_room(arg2)
     if victim is None:
         ch.send("They aren't here.\n")
         return
-    if victim.is_npc() and cast("Npc", victim).pShop is not None:  # Npc: is_npc() on the line
-        handler_game.act("$N tells you 'Sorry, you'll have to sell that.'", ch, None, victim, merc.TO_CHAR)
-        ch.reply = victim
+    if ch.gold < amount:
+        ch.send("You haven't got that much.\n")
         return
-    if hooks.refused(ch, "give", victim):
+    if hooks.refused(ch, "give coins", victim):
         return
-    if not ch.can_drop_item(item):
-        ch.send("You can't let go of it.\n")
-        return
-    if victim.carry_number + item.get_number() > victim.can_carry_n():
-        handler_game.act("$N has $S hands full.", ch, None, victim, merc.TO_CHAR)
-        return
-    if state_checks.get_carry_weight(victim) + item.get_weight() > victim.can_carry_w():
-        handler_game.act("$N can't carry that much weight.", ch, None, victim, merc.TO_CHAR)
-        return
-    if not victim.can_see_item(item):
-        handler_game.act("$N can't see it.", ch, None, victim, merc.TO_CHAR)
-        return
-    if prog_triggers.PROGS.table.get(("object give", item.vnum)):
-        # KBK 841-846: an object with a give prog gives itself, or not.
-        prog_triggers.fire_object("give", item, ch, victim=victim)
-        return
-    ch.get(item)
-    victim.put(item)
-    handler_game.act("$n gives $p to $N.", ch, item, victim, merc.TO_NOTVICT)
-    handler_game.act("$n gives you $p.", ch, item, victim, merc.TO_VICT)
-    handler_game.act("You give $p to $N.", ch, item, victim, merc.TO_CHAR)
-    if victim.is_npc():
-        prog_triggers.fire_give(cast("Npc", victim), ch, item, victim.in_room)  # Npc: is_npc() above
+    ch.gold -= amount
+    victim.gold += amount
+    handler_game.act("$n gives you %d gold." % amount, ch, None, victim, merc.TO_VICT)
+    handler_game.act("$n gives $N some coins.", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act("You give $N %d gold." % amount, ch, None, victim, merc.TO_CHAR)
+    if amount > 999 and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "bounty":
+        true_name = api.pack_module("kbk/lib/state.py").original_name(victim)
+        api.pack_module("kbk/hooks/cabals_bounty.py").bounty_log("%s gives %d gold to %s." % (ch.name, amount, true_name))
 
 
 # --- sacrifice and junk ------------------------------------------------------------------

@@ -450,38 +450,10 @@ def do_extitle(ctx: api.CommandCtx) -> None:
 
 @api.command("description", pos=merc.POS_DEAD, override=True)
 def do_description(ctx: api.CommandCtx) -> None:
-    """KBK act_info.c do_description 3702-3778: stock's, for players only."""
-    ch = ctx.ch
-    if ch.is_npc():
-        return
-    argument = ctx.arg
-    desc = ch.description
-    if argument:
-        argument = game_utils.smash_tilde(argument)
-        if argument[0] == "-":
-            if not desc:
-                ch.send("No lines left to remove.\n")
-                return
-            last = desc.rfind("\n")
-            cut = desc.rfind("\n", 0, last) if last >= 0 else -1
-            if cut >= 0:
-                ch.description = desc[: cut + 1]
-                ch.send("Your description is:\n")
-                ch.send(terminal.as_typed(ch.description))
-                return
-            ch.description = ""
-            ch.send("Description cleared.\n")
-            return
-        buf = ""
-        if argument[0] == "+":
-            buf = desc
-            argument = argument[1:].lstrip()
-        if len(buf) + buf.count("\n") >= 1024:
-            ch.send("Description too long.\n")
-            return
-        ch.description = desc = buf + argument + "\n"
-    ch.send("Your description is:\n")
-    ch.send(terminal.as_typed(desc))
+    """KBK act_info.c do_description 3702-3778: stock's, for players only
+    (a mob is told nothing)."""
+    if not ctx.ch.is_npc():
+        api.pack_module("core/commands/do_description.py").do_description(ctx)
 
 
 @api.command("wimpy", pos=merc.POS_DEAD, override=True)
@@ -691,13 +663,8 @@ MOONS = (
 
 @api.command("weather", pos=merc.POS_RESTING, override=True)
 def do_weather(ctx: api.CommandCtx) -> None:
-    """KBK act_info.c do_weather 2510-2555: the sky, and the moon of the day."""
-    ch = ctx.ch
-    if not state_checks.IS_OUTSIDE(ch):
-        ch.send("You can't see the weather indoors.\n")
-        return
-    sky = ("cloudless", "cloudy", "rainy", "lit by flashes of lightning")[handler_game.weather_info.sky]
-    breeze = "a warm southerly breeze blows" if handler_game.weather_info.change >= 0 else "a cold northern gust blows"
-    ch.send("The sky is %s and %s.\n" % (sky, breeze))
-    day = handler_game.time_info.day + 1
-    ch.send(next((moon for low, high, moon in MOONS if low <= day <= high), ""))
+    """KBK act_info.c do_weather 2510-2555: stock's, and the moon of the day."""
+    api.pack_module("core/commands/do_weather.py").do_weather(ctx)
+    if state_checks.IS_OUTSIDE(ctx.ch):
+        day = handler_game.time_info.day + 1
+        ctx.ch.send(next((moon for low, high, moon in MOONS if low <= day <= high), ""))

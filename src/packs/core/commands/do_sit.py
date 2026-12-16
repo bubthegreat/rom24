@@ -6,6 +6,8 @@ from typing import cast
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import hooks
+from rom24 import prog_triggers
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import interp
@@ -19,6 +21,8 @@ def do_sit(ctx: api.CommandCtx) -> None:
     obj = None
     if ch.position == merc.POS_FIGHTING:
         ch.send("Maybe you should finish this fight first?\n")
+        return
+    if hooks.refused(ch, "sit", None):
         return
     # okay, now that we know we can sit, find an object to sit on
     if argument:
@@ -47,12 +51,17 @@ def do_sit(ctx: api.CommandCtx) -> None:
                 merc.POS_DEAD,
             )
             return
+        if hooks.refused(ch, "sit", obj) or prog_triggers.fire_object("sit", obj, ch, "sit"):
+            return
         ch.on = obj.instance_id
 
     if ch.position == merc.POS_SLEEPING:
         if ch.is_affected(AffectFlag.SLEEP):
             ch.send("You can't wake up!\n")
             return
+        if hooks.refused(ch, "wake", ch):
+            return
+        hooks.wakes(ch, merc.POS_SITTING, obj)
 
         if obj is None:
             ch.send("You wake and sit up.\n")

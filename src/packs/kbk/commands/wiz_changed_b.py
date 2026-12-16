@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING, cast
 from rom24 import (
     api,
     comm,
+    const,
     fight,
     game_utils,
     handler_game,
@@ -28,7 +29,7 @@ from rom24 import (
     state_checks,
     world_classes,
 )
-from rom24.flags import ActFlag, AffectFlag, ExtraFlag, WizFlag, lookup
+from rom24.flags import ActFlag, AffectFlag, ExtraFlag, WizFlag
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
@@ -40,25 +41,9 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.miniboa.telnet import TelnetClient
 
-# KBK merc.h 2119-2123: the wiznet flags stock lacks.
-for _bit, _name in enumerate(("cabal", "looting", "debug", "mysql", "percent"), start=20):
-    api.flag(WizFlag, _name, 1 << _bit)
-
-# KBK const.c 90-117 wiznet_table: each option and the trust it needs, in KBK's order.
-WIZNET_TABLE = (
-    ("on", 52), ("cabal", 53), ("deaths", 53), ("levels", 53), ("newbies", 55), ("prefix", 52), ("ticks", 52),
-    ("logins", 58), ("links", 60), ("flags", 58), ("penalties", 60), ("saccing", 54), ("spam", 56),
-    ("mobdeaths", 54), ("resets", 54), ("sites", 60), ("load", 60), ("restore", 57), ("snoops", 60),
-    ("switches", 59), ("secure", 60), ("looting", 55), ("debug", 60), ("mysql", 60), ("percent", 52),
-)
-
 
 def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
-
-
-def _wizflag(name: str) -> WizFlag:
-    return lookup(WizFlag, name) or WizFlag(0)
 
 
 def _cure(vch: Living) -> None:
@@ -162,69 +147,14 @@ def do_restore(ctx: api.CommandCtx) -> None:
     ch.send("Ok.\n")
 
 
-@api.command("transfer", pos=merc.POS_DEAD, level=merc.L5, log=merc.LOG_ALWAYS, override=True)
-def do_transfer(ctx: api.CommandCtx) -> None:
-    """KBK act_wiz.c 1557-1638. KBK: a player of one's level or higher is
-    "too high for you to mess with" (one's own self too)."""
-    ch = ctx.ch
-    arg1, arg2 = ctx.word(), ctx.word()
-    if not arg1:
-        ch.send("Transfer whom (and where)?\n")
-        return
-    if arg1 == "all":
-        for d in list(merc.descriptor_list):
-            if d.is_connected(nanny.con_playing) and d.character is not ch:
-                other = cast("Living", d.character)  # Living: a playing descriptor holds its character
-                if other.in_room is not None and ch.can_see(other):
-                    do_transfer(api.CommandCtx(ch, "%s %s" % (other.name, arg2)))
-        return
-    if not arg2:
-        location = cast("Room", ch.in_room)  # Room: an immortal stands somewhere
-    else:
-        found = game_utils.find_location(ch, arg2)
-        if not found:
-            ch.send("No such location.\n")
-            return
-        location = found
-        if not ch.is_room_owner(location) and location.is_private() and ch.trust < merc.MAX_LEVEL:
-            ch.send("That room is private right now.\n")
-            return
-    victim = ch.get_char_world(arg1)
-    if victim is None:
-        ch.send("They aren't here.\n")
-        return
-    if victim.in_room is None:
-        ch.send("They are in limbo.\n")
-        return
-    if victim.level >= ch.level and not victim.is_npc():
-        ch.send("They are too high for you to mess with.\n")
-        return
-    if victim.fighting:
-        fight.stop_fighting(victim, True)
-    handler_game.act("$n disappears in a mushroom cloud.", victim, None, None, merc.TO_ROOM)
-    victim.in_room.get(victim)
-    location.put(victim)
-    handler_game.act("$n arrives from a puff of smoke.", victim, None, None, merc.TO_ROOM)
-    if ch is not victim:
-        handler_game.act("$n has transferred you.", ch, None, victim, merc.TO_VICT)
-    victim.do_look("auto")
-    ch.send("Ok.\n")
-
-
 @api.command("peace", pos=merc.POS_DEAD, level=merc.L6, log=merc.LOG_NORMAL, override=True)
 def do_peace(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 4177-4193. KBK: the command is L6 (stock L5), and a mob
     forgets whom it last fought."""
-    ch = ctx.ch
-    for rch_id in cast("Room", ch.in_room).people[:]:  # Room: an immortal stands somewhere
-        rch = instance.characters[rch_id]
-        if rch.fighting:
-            fight.stop_fighting(rch, True)
-        if rch.is_npc() and rch.act & ActFlag.AGGRESSIVE:
-            rch.act &= ~ActFlag.AGGRESSIVE
-        if rch.is_npc():
-            _state().char(rch).last_fought = 0
-    ch.send("Ok.\n")
+    api.pack_module("core/commands/do_peace.py").do_peace(ctx)
+    for number in cast("Room", ctx.ch.in_room).people:  # Room: an immortal stands somewhere
+        if instance.characters[number].is_npc():
+            _state().char(instance.characters[number]).last_fought = 0
 
 
 # --- poofin, poofout -------------------------------------------------------------------------
@@ -261,21 +191,6 @@ def do_bamfout(ctx: api.CommandCtx) -> None:
 
 
 # --- gecho, zecho ----------------------------------------------------------------------------
-
-
-@api.command("gecho", pos=merc.POS_DEAD, level=merc.L8, log=merc.LOG_ALWAYS, override=True)
-def do_echo(ctx: api.CommandCtx) -> None:
-    """KBK act_wiz.c 1430-1458. KBK: the command is L8 (stock L4); its arena
-    echo is commented out in KBK's C."""
-    ch = ctx.ch
-    if not ctx.arg:
-        ch.send("Global echo what?\n")
-        return
-    for d in list(merc.descriptor_list):
-        if d.is_connected(nanny.con_playing):
-            if cast("Living", d.character).trust >= ch.trust:  # Living: a playing descriptor holds its character
-                d.send("global> ")
-            d.send(terminal.as_typed(ctx.arg) + "\n")
 
 
 @api.command("zecho", pos=merc.POS_DEAD, level=merc.L4, log=merc.LOG_ALWAYS, override=True)
@@ -385,31 +300,6 @@ def do_stat(ctx: api.CommandCtx) -> None:
     ch.send("Nothing by that name found anywhere.\n")
 
 
-@api.command("vnum", pos=merc.POS_DEAD, level=merc.L5, log=merc.LOG_NORMAL, override=True)
-def do_vnum(ctx: api.CommandCtx) -> None:
-    """KBK act_wiz.c 2833-2868. KBK: the command is L5 (stock L4)."""
-    ch = ctx.ch
-    argument = ctx.arg
-    string, arg = game_utils.read_word(argument)
-    if not arg:
-        ch.send("Syntax:\n")
-        ch.send("  vnum obj <name>\n")
-        ch.send("  vnum mob <name>\n")
-        ch.send("  vnum skill <skill or spell>\n")
-        return
-    if arg == "obj":
-        ch.do_ofind(string)
-        return
-    if arg in ("mob", "char"):
-        ch.do_mfind(string)
-        return
-    if arg in ("skill", "spell"):
-        ch.do_slookup(string)
-        return
-    ch.do_mfind(argument)
-    ch.do_ofind(argument)
-
-
 # --- string ----------------------------------------------------------------------------------
 
 
@@ -496,54 +386,17 @@ def do_string(ctx: api.CommandCtx) -> None:
 
 @api.command("wiznet", pos=merc.POS_DEAD, level=merc.IM, log=merc.LOG_NORMAL, override=True)
 def do_wiznet(ctx: api.CommandCtx) -> None:
-    """KBK act_wiz.c 56-191. KBK: its own table (const.c 90-117: its order,
-    its levels, and cabal, looting, debug, mysql and percent), and `wiznet
-    show` gives each option's level, five to a line. KBK shows the options
-    one has in red; colour aside, it is alike."""
-    ch = ctx.ch
-    argument = ctx.arg
-    if not argument:
-        if ch.wiznet & WizFlag.ON:
-            ch.send("Signing off of Wiznet.\n")
-            ch.wiznet &= ~WizFlag.ON
-        else:
-            ch.send("Welcome to Wiznet!\n")
-            ch.wiznet |= WizFlag.ON
+    """KBK act_wiz.c 56-191: stock's, on KBK's options (wiznet_table.json),
+    but `wiznet show` gives each option's level, five to a line. KBK shows
+    the options one has in red; colour aside, it is alike."""
+    word = ctx.arg.lower()
+    if not word.startswith("sh") or not "show".startswith(word):  # "s" is status
+        api.pack_module("core/commands/do_wiznet.py").do_wiznet(ctx)
         return
-    word = argument.lower()
-    if "on".startswith(word):
-        ch.send("Welcome to Wiznet!\n")
-        ch.wiznet |= WizFlag.ON
-        return
-    if "off".startswith(word):
-        ch.send("Signing off of Wiznet.\n")
-        ch.wiznet &= ~WizFlag.ON
-        return
-    if "status".startswith(word):
-        buf = "" if ch.wiznet & WizFlag.ON else "off "
-        for name, _level in WIZNET_TABLE:
-            if ch.wiznet & _wizflag(name):
-                buf += name + " "
-        ch.send("Wiznet status:\n%s\n" % buf)
-        return
-    if "show".startswith(word):
-        buf = ""
-        for index, (name, level) in enumerate(WIZNET_TABLE):
-            if level <= ch.trust:
-                if index % 5 == 0:
-                    buf += "\n"
-                buf += "[[%-2d]] %-10s " % (level, name)
-        ch.send("Wiznet options available to you are:\n%s\n" % buf)
-        return
-    # KBK handler.c wiznet_lookup 231-242: the first option the word starts.
-    row = next(((name, level) for name, level in WIZNET_TABLE if name.startswith(word)), None)
-    if row is None or ch.trust < row[1]:
-        ch.send("No such option.\n")
-        return
-    name, flag = row[0], _wizflag(row[0])
-    if ch.wiznet & flag:
-        ch.send("You will no longer see %s on wiznet.\n" % name)
-        ch.wiznet &= ~flag
-    else:
-        ch.send("You will now see %s on wiznet.\n" % name)
-        ch.wiznet |= flag
+    buf = ""
+    for index, option in enumerate(const.wiznet_table.values()):
+        if option.level <= ctx.ch.trust:
+            if index % 5 == 0:
+                buf += "\n"
+            buf += "[[%-2d]] %-10s " % (option.level, option.name)
+    ctx.ch.send("Wiznet options available to you are:\n%s\n" % buf)

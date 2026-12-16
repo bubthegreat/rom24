@@ -8,6 +8,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api
+from rom24 import hooks
 from rom24 import game_utils
 
 if TYPE_CHECKING:
@@ -46,7 +47,7 @@ def do_bash(ctx: api.CommandCtx) -> None:
         return
     if ctx.is_safe(victim):
         return
-    if victim.is_npc() and victim.fighting and not ch.is_same_group(victim.fighting):
+    if victim.is_npc() and not hooks.may_join_fight(ch, victim, victim.fighting):
         ctx.send("Kill stealing is not permitted.")
         return
     if ch.is_affected(api.AffectFlag.CHARM) and ch.master == victim.instance_id:
@@ -75,6 +76,7 @@ def do_bash(ctx: api.CommandCtx) -> None:
     if not victim.is_npc() and chance < victim.get_skill("dodge"):
         chance -= 3 * (victim.get_skill("dodge") - chance)
 
+    chance = hooks.skill_chance(ch, victim, "bash", chance)
     # the attack
     if game_utils.number_percent() < chance:
         ctx.act("$n sends you sprawling with a powerful bash!", None, victim, to=api.TO_VICT)

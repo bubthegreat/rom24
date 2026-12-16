@@ -5,6 +5,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import hooks
 from rom24 import merc
 from rom24 import interp
 from rom24 import fight
@@ -34,7 +35,7 @@ def do_murder(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    if victim.is_npc() and victim.fighting and not ch.is_same_group(victim.fighting):
+    if victim.is_npc() and not hooks.may_join_fight(ch, victim, victim.fighting):
         ch.send("Kill stealing is not permitted.\n")
         return
     if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:

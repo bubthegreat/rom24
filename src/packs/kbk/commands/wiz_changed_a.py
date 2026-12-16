@@ -15,7 +15,6 @@ from rom24 import (
     api,
     comm,
     const,
-    fight,
     flags,
     game_utils,
     handler_ch,
@@ -29,7 +28,7 @@ from rom24 import (
     state_checks,
     update,
 )
-from rom24.flags import AffectFlag, CommFlag, PlrFlag, WeaponFlag, WizFlag
+from rom24.flags import AffectFlag, CommFlag, WeaponFlag, WizFlag
 
 if TYPE_CHECKING:
     import enum
@@ -257,33 +256,17 @@ def do_deny(ctx: api.CommandCtx) -> None:
     good keeps it), so the name cannot be used again until `undeny`. KBK's
     rows of the name in its database (bounties, charmed mobs, pk logs) are
     not kept here."""
-    ch = ctx.ch
-    _rest, arg = game_utils.read_word(ctx.arg)
-    if not arg:
-        ch.send("Deny whom?\n")
-        return
-    victim = ch.get_char_world(arg)
-    if victim is None:
-        ch.send("They aren't here.\n")
-        return
-    if victim.is_npc():
-        ch.send("Not on NPC's.\n")
-        return
-    if victim.trust >= ch.trust:
-        ch.send("You failed.\n")
-        return
-    victim.act |= PlrFlag.DENY
-    victim.send("You are denied access!\n")
-    handler_game.wiznet("$N denies access to %s" % victim.name, ch, None, WizFlag.PENALTIES, WizFlag.SECURE, 0)
-    ch.send("OK.\n")
-    cast("Pc", victim).save(force=True)  # Pc: is_npc() above
-    fight.stop_fighting(victim, True)
     state = _state()
-    state.char(victim).pause = 0
-    api.pack_module("kbk/lib/wiz_helpers.py").add_history(None, victim, "AUTO: Denied by %s.\n" % state.original_name(ch))
-    name = state.original_name(victim)
-    victim.do_quit("")
-    handler_pc.retire_pfile(name, dead=True)
+    _rest, arg = game_utils.read_word(ctx.arg)
+    victim = ctx.ch.get_char_world(arg) if arg else None
+    denied = victim if victim is not None and victim.is_pc and victim.trust < ctx.ch.trust else None
+    name = state.original_name(denied) if denied else ""
+    if denied:
+        state.char(denied).pause = 0
+        api.pack_module("kbk/lib/wiz_helpers.py").add_history(None, denied, "AUTO: Denied by %s.\n" % state.original_name(ctx.ch))
+    api.pack_module("core/commands/do_deny.py").do_deny(ctx)
+    if denied:
+        handler_pc.retire_pfile(name, dead=True)
 
 
 # --- flag ------------------------------------------------------------------------------------
@@ -484,7 +467,7 @@ def do_flag(ctx: api.CommandCtx) -> None:
 def do_reboo(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_reboo 3093-3098 (interp.c 460: L3, stock's L1): a
     second line."""
-    ctx.ch.send("If you want to REBOOT, spell it out.\n")
+    api.pack_module("core/commands/do_reboot.py").do_reboo(ctx)
     ctx.ch.send("Use: 'reboot nosave',if you don't want players saved at reboot.\n")
 
 
@@ -547,30 +530,19 @@ def do_shutdown(ctx: api.CommandCtx) -> None:
 @api.command("set", pos=merc.POS_DEAD, level=60, log=merc.LOG_ALWAYS, override=True)
 def do_set(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_set 4277-4319 (interp.c 463: level 60, stock's L2):
-    the gods' log gets each use (log_naughty), and the syntax says
-    "mob/char". The fields are the set commands' (mset, sset, oset, rset)."""
+    stock's, but the gods' log gets each use (log_naughty), and the syntax
+    says "mob/char". Core asks `set` again with no word when the first one is
+    none it knows: so the log gets a second line, as in KBK."""
     ch = ctx.ch
     api.pack_module("kbk/lib/wiz_helpers.py").log_naughty(ch, ctx.arg, 2)
-    arg = ctx.word()
-    argument = ctx.arg.lstrip()
-    if not arg:
-        ch.send("Syntax:\n")
-        ch.send("  set mob/char   <name> <field> <value>\n")
-        ch.send("  set obj   <name> <field> <value>\n")
-        ch.send("  set room  <room> <field> <value>\n")
-        ch.send("  set skill <name> <spell or skill> <value>\n")
+    if game_utils.read_word(ctx.arg)[1]:
+        api.pack_module("core/commands/do_set.py").do_set(ctx)
         return
-    if "mobile".startswith(arg) or "character".startswith(arg):
-        ch.do_mset(argument)
-    elif "skill".startswith(arg) or "spell".startswith(arg):
-        ch.do_sset(argument)
-    elif "object".startswith(arg):
-        ch.do_oset(argument)
-    elif "room".startswith(arg):
-        # Stock and KBK have no "rset" word: only set reaches it (core's).
-        api.pack_module("core/commands/do_set.py").do_rset(api.CommandCtx(ch, argument))
-    else:
-        do_set(api.CommandCtx(ch, ""))
+    ch.send("Syntax:\n")
+    ch.send("  set mob/char   <name> <field> <value>\n")
+    ch.send("  set obj   <name> <field> <value>\n")
+    ch.send("  set room  <room> <field> <value>\n")
+    ch.send("  set skill <name> <spell or skill> <value>\n")
 
 
 @api.command("force", pos=merc.POS_DEAD, level=56, log=merc.LOG_ALWAYS, override=True)
@@ -591,19 +563,5 @@ def do_force(ctx: api.CommandCtx) -> None:
 def do_load(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_load 3533-3560 (interp.c 470: level 58, stock's L4):
     stock's, and the gods' log gets each use (log_naughty)."""
-    ch = ctx.ch
-    api.pack_module("kbk/lib/wiz_helpers.py").log_naughty(ch, ctx.arg, 1)
-    arg = ctx.word()
-    argument = ctx.arg.lstrip()
-    if not arg:
-        ch.send("Syntax:\n")
-        ch.send("  load mob <vnum>\n")
-        ch.send("  load obj <vnum> <level>\n")
-        return
-    if arg in ("mob", "char"):
-        ch.do_mload(argument)
-        return
-    if arg == "obj":
-        ch.do_oload(argument)
-        return
-    do_load(api.CommandCtx(ch, ""))
+    api.pack_module("kbk/lib/wiz_helpers.py").log_naughty(ctx.ch, ctx.arg, 1)
+    api.pack_module("core/commands/do_load.py").do_load(ctx)

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, cast
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import hooks
 from rom24 import comm
 from rom24 import merc
 from rom24 import const
@@ -77,7 +78,7 @@ def do_spells(ctx: api.CommandCtx) -> None:
             if ch.level < level:
                 buf = "%-18s n/a      " % skill.name  # stock skills.c 330
             else:
-                mana = max(skill.min_mana, game_utils.c_div(100, 2 + ch.level - level))
+                mana = hooks.mana_cost(ch, skill)
                 buf = "%-18s  %3d mana  " % (skill.name, mana)
 
             if level not in spell_list:

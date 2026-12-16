@@ -175,11 +175,17 @@ def stock_check_dispel(dis_level: int, victim: Living, sn: str) -> bool:
 target_name: str = ""
 fLogAll = False
 
-# for finding mana costs -- temporary version */
-def mana_cost(ch: Living, min_mana: int, level: int) -> int:
+def stock_mana_cost(ch: Living, skill: const.skill_type) -> int:
+    """Stock magic.c do_cast 333-339 and skills.c do_spells 296 (the default
+    of hooks.mana_cost). Stock's own mana_cost (magic.c, "temporary version")
+    is used nowhere. A mob's class is new_char's 0, the mage (create_mobile
+    never sets it); the port's mob has no guild at all."""
+    from rom24 import const
+
+    level = (const.first_guild() if ch.is_npc() else ch.guild).level_of(skill)  # ty: ignore[missing-union-attribute] a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     if ch.level + 2 == level:
-        return 1000
-    return max(min_mana, game_utils.c_div(100, 2 + ch.level - level))
+        return 50
+    return max(skill.min_mana, game_utils.c_div(100, 2 + ch.level - level))
 
 
 def skill_lookup(name: str | None) -> str | None:

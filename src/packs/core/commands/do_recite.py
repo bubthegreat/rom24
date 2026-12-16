@@ -8,6 +8,8 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import hooks
+from rom24 import prog_triggers
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
@@ -28,8 +30,10 @@ def do_recite(ctx: api.CommandCtx) -> None:
     if scroll.item_type != merc.ITEM_SCROLL:
         ch.send("You can recite only scrolls.\n")
         return
-    if ch.level < scroll.level:
+    if ch.level < hooks.level_to_use(scroll):
         ch.send("This scroll is too complex for you to comprehend.\n")
+        return
+    if hooks.refused(ch, "recite", scroll):
         return
     obj = None
     victim = None
@@ -48,6 +52,8 @@ def do_recite(ctx: api.CommandCtx) -> None:
 
     handler_game.act("$n recites $p.", ch, scroll, None, merc.TO_ROOM)
     handler_game.act("You recite $p.", ch, scroll, None, merc.TO_CHAR)
+    if prog_triggers.fire_object("recite", scroll, ch, arg2, victim):
+        return
 
     if game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("scrolls") * 4, 5):
         ch.send("You mispronounce a syllable.\n")

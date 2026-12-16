@@ -1,5 +1,5 @@
 """The quest rewards, the charms and the sequestered demons (KBK iprog.c
-3695-4160, mprog.c 968-1054)."""
+3695-4160, mprog.c 968-1054), and the lich quest's elixirs (act_obj.c)."""
 
 from __future__ import annotations
 
@@ -42,6 +42,8 @@ TEACHERS = (
 ANKH, THIEF_ROBE, STATUE = 211, 215, 249
 IVORY, EARTHEN, DRAGONBONE = 258, 259, 260
 REVENANT, APPARITION, DEVIL = 200, 201, 202
+RIGHT_ELIXIR, WRONG_ELIXIR = 200, 201  # KBK OBJ_VNUM_CORRECT_LICH_ELIXIR, OBJ_VNUM_INCORRECT_LICH_ELIXIR
+APPLY_ENHANCED_MOD = 30  # KBK's own affect location
 
 
 def _kbk() -> ModuleType:
@@ -297,3 +299,18 @@ def fight_prog_sequestered(ctx: Ctx) -> None:
 for _vnum in (REVENANT, APPARITION, DEVIL):
     api.on_pulse(mob=_vnum)(pulse_prog_sequestered)
     api.on_fight(mob=_vnum)(fight_prog_sequestered)
+
+
+@api.on_quaff(RIGHT_ELIXIR)
+@api.on_quaff(WRONG_ELIXIR)
+def quaff_lich_elixir(ctx: Ctx) -> bool:
+    """KBK act_obj.c do_quaff 2207-2236. The lich quest reads the level of the
+    affect: 59 is the right elixir, 60 the wrong."""
+    state = api.pack_module("kbk/lib/state.py")
+    obj = cast("Items", ctx.obj)
+    cast("Living", ctx.actor).affect_add(api.pack_module("kbk/lib/sys_handler.py").init_affect(
+        "lich elixir affect", 59 if obj.vnum == RIGHT_ELIXIR else 60, -1, location=APPLY_ENHANCED_MOD, modifier=8,
+        aftype=state.AFT_INVIS,
+    ))
+    obj.extract()
+    return True

@@ -216,6 +216,64 @@ def lag(ch: Living, pulses: int, what: str) -> int | None:
 
 `daze_pulses` is the same for a daze, after a trip or a bash.
 
+### One detail of a stock command
+
+Do not copy a stock command to change one line of it. Answer the question that
+it asks at that line. Each of these is in `src/rom24/hooks.py`; stock's rule is
+the answer when yours is `None`.
+
+| To change | Answer | Asked |
+| --- | --- | --- |
+| Who may type a command at all | `command_refusal(ch, command, position, argument)`: your words, or `None` | before the command runs; `argument` is the text typed after it |
+| Who may do it to this one | `refusal(ch, deed, target)`: your words, or `None` | in the command, once the thing or the person is found |
+| Where one recalls to | `recall_room(ch)`: a room's vnum | `recall`, `/`, word of recall |
+| What a spell costs | `mana_cost(ch, skill)` | `cast`, `spells` |
+| The level a potion or a scroll needs | `level_to_use(item)` | `quaff`, `recite` |
+| Who may join a fight | `may_join_fight(ch, victim, foe)` | `kill`, `murder`, `backstab`, `bash`, `dirt`, `trip`, `rescue` |
+| How often a skill works | `skill_chance(ch, victim, sn, chance)` | just before the roll of `backstab`, `bash`, `dirt`, `disarm`, `kick`, `rescue`, `steal`, `trip` |
+| What happens as one wakes | the event `wakes(ch, position, furniture)`, and `looks_on_waking(ch)` | `stand`, `rest`, `sit` |
+
+A deed is a word: "drop", "put", "remove", "give", "take", "quaff", "recite",
+"zap", "brandish", "rest", "sit", "sleep", "stand", "wake", "kill",
+"transfer" and more (`hooks.Deed` has them all).
+
+```python
+from rom24 import api
+
+
+@api.hook(api.hooks.refusal)
+def refusal(ch, deed, target):
+    return "It is stuck to your hand." if deed == "drop" and target.vnum == 60011 else None
+```
+
+What one thing does when it is used is a prog of that thing, in the `progs.py`
+of its area: `api.on_quaff(vnum)`, `on_recite`, `on_brandish`, `on_drop`,
+`on_give(obj=vnum)`, `on_sit` (a chair, a bed) and `on_sacrifice`. When the
+prog returns `True` it has seen to it all, and the command ends there:
+
+```python
+from rom24 import api
+
+
+@api.on_quaff(60012)
+def the_bitter_vial(ctx):
+    ctx.send("It tastes of ash, and nothing happens.")
+    ctx.obj.extract()
+    return True
+```
+
+When your command does more before or after stock's, run stock's from yours:
+
+```python
+from rom24 import api
+
+
+@api.command("weather", pos=api.POS_RESTING, override=True)
+def do_weather(ctx):
+    api.pack_module("core/commands/do_weather.py").do_weather(ctx)
+    ctx.send("Somewhere a heron calls.")
+```
+
 ### A skill, a special, and data of your own
 
 Each example below is a whole file. Put it in a folder that `code_dirs` names.

@@ -34,7 +34,7 @@ from rom24 import boundary, registry
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from rom24.const import Guild, PcRace
+    from rom24.const import Guild, PcRace, skill_type
     from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
     from rom24.handler_npc import Npc
@@ -649,8 +649,8 @@ def wait_pulses(ch: Living, pulses: int, what: str) -> int:
     """How many pulses ``ch`` waits before its next command. ``what`` made it
     wait: a skill's or a spell's name (a skill_table key), else a command's
     ("shout"), "healer" for a healer (heal is a spell), "walk" for a step, "" when a pack's code did not say. One who
-    already waits longer still does. Stock merc.h WAIT_STATE 1841: as many as
-    the command asks."""
+    already waits longer still does. quaff asks too, with 0: stock's makes no
+    wait. Stock merc.h WAIT_STATE 1841: as many as the command asks."""
     return pulses
 
 
@@ -1071,7 +1071,9 @@ def text_out(ch: Living, text: str) -> str:
 # What one may do to another, to an object, or where it may go.
 type Deed = Literal[
     "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "sacrifice",
-    "sell", "buy", "buy many", "use", "steal", "enter", "invoke",
+    "sell", "buy", "buy many", "use", "steal", "enter", "invoke", "transfer", "zap", "brandish",
+    "drop", "put", "remove", "stand", "rest", "sit", "sleep", "wake", "kill",
+    "quaff", "recite",
 ]
 
 
@@ -1083,7 +1085,16 @@ def refusal(ch: Living, deed: Deed, target: Living | Items | Room | None) -> str
     at one; "use" to drink of, fill from or go through what lies in the room;
     "buy" of what the keeper shows; "steal" by a thief among the mobs, at its
     victim; "enter" wherever the engine asks if one can see a room; "invoke" of the room
-    where a spell from an object or a prog is cast (obj_cast_spell)."""
+    where a spell from an object or a prog is cast (obj_cast_spell); "transfer"
+    of each whom an immortal is about to transfer; "zap" and
+    "brandish" of what one holds in hand, before a target is looked for;
+    "quaff" and "recite" of the potion and the scroll, once one's level allows.
+    "put" is of the object that goes into a container (put all: it is left
+    out, and nothing is told); "remove" of what one wears. "stand", "rest",
+    "sit" and "sleep" are asked twice: first of nothing (None), once one's
+    position allows it, then of the furniture. "wake" is asked of oneself, as
+    one stands, rests or sits up out of sleep, and of another one would wake.
+    "kill" is of the one that the command kill has found (oneself too)."""
     return ""
 
 
@@ -1096,13 +1107,13 @@ def refused(ch: Living, deed: Deed, target: Living | Items | Room | None) -> boo
 
 
 @_point(str, "first")
-def command_refusal(ch: Living, command: str, position: int) -> str:
+def command_refusal(ch: Living, command: str, position: int, argument: str) -> str:
     """Why ``ch`` may not run the command it typed now; "": it may. Asked by
     interpret after the log and the snoop, before the socials and the
     position check. ``command`` is the command's full name, "" when the
     word is no command; ``position`` is the least position it needs
-    (merc.POS_*), POS_DEAD when it is no command. Stock refuses nothing
-    there."""
+    (merc.POS_*), POS_DEAD when it is no command; ``argument`` is the text
+    typed after it. Stock refuses nothing there."""
     return ""
 
 
@@ -1176,6 +1187,74 @@ def name_denied(name: str) -> bool:
 def name_refused(name: str) -> bool:
     """A new character asks for a name that the stock rules allow."""
     return False
+
+
+# --- the commands ---------------------------------------------------------------------
+# What a command of stock's lets a pack change, so that the pack needs no copy
+# of the command. (The deeds of `refusal` and `command_refusal` are above; the
+# progs of one object are prog_triggers.py's.)
+
+
+@_point(None)
+def wakes(ch: Living, position: int, furniture: Items | None) -> None:
+    """``ch`` slept, and now wakes to stand, rest or sit (``position``,
+    merc.POS_*), on ``furniture`` if any. Nothing is told yet (stock
+    act_move.c do_stand, do_rest, do_sit)."""
+
+
+@_point(bool)
+def looks_on_waking(ch: Living) -> bool:
+    """Whether one who wakes and stands up looks about. Stock act_move.c
+    do_stand: it does."""
+    return True
+
+
+@_point(int)
+def recall_room(ch: Living) -> int:
+    """The vnum of the room that ``ch`` recalls to, by the command or by the
+    spell word of recall. Stock act_move.c do_recall, magic.c
+    spell_word_of_recall: the temple."""
+    from rom24 import merc
+
+    return merc.ROOM_VNUM_TEMPLE
+
+
+@_point(int)
+def mana_cost(ch: Living, skill: skill_type) -> int:
+    """How much mana ``ch`` pays for the spell ``skill`` (its row of
+    skill_table); half when it loses its concentration. `spells` shows it.
+    Stock magic.c do_cast 333-339: by the level, at least the spell's own, and
+    50 two levels below it."""
+    from rom24 import handler_magic
+
+    return handler_magic.stock_mana_cost(ch, skill)
+
+
+@_point(int)
+def level_to_use(item: Items) -> int:
+    """The level one needs to quaff or recite ``item``. (To wear it:
+    may_wear.) Stock act_obj.c do_quaff 1863, do_recite 1907: its own."""
+    return item.level
+
+
+@_point(bool)
+def may_join_fight(ch: Living, victim: Living, foe: Living | None) -> bool:
+    """May ``ch`` attack ``victim``, who fights ``foe`` (None: nobody)? Asked
+    by kill, murder, backstab, bash, dirt, trip and rescue (there ``foe`` is
+    whom it rescues); all but kill ask it of a mob only. No: "Kill stealing is
+    not permitted." Stock fight.c do_kill 2627, do_bash 2256...: yes, when
+    ``foe`` is of its group. (steal has a rule of its own: no mob that
+    fights.)"""
+    return foe is None or ch.is_same_group(foe)
+
+
+@_point(int)
+def skill_chance(ch: Living, victim: Living, sn: str, chance: int) -> int:
+    """The chance in percent that ``ch``'s skill ``sn`` works on ``victim``,
+    just before the roll: of backstab, bash, dirt kicking, disarm, kick,
+    rescue, steal and trip. ``chance`` is stock's, all of its own counted
+    (size, speed, level). Stock fight.c, act_obj.c do_steal: that."""
+    return chance
 
 
 # --- handlers ----------------------------------------------------------------------

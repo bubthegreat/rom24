@@ -44,13 +44,13 @@ def do_rescue(ctx: api.CommandCtx) -> None:
     if not fch:
         ch.send("That person is not fighting right now.\n")
         return
-    if state_checks.IS_NPC(fch) and not ch.is_same_group(victim):
+    if state_checks.IS_NPC(fch) and not hooks.may_join_fight(ch, fch, victim):
         ch.send("Kill stealing is not permitted.\n")
         return
     if hooks.refused(ch, "rescue", victim):
         return
     state_checks.WAIT_STATE(ch, const.skill_table["rescue"].beats, "rescue")
-    if game_utils.number_percent() > ch.get_skill("rescue"):
+    if game_utils.number_percent() > hooks.skill_chance(ch, victim, "rescue", ch.get_skill("rescue")):
         ch.send("You fail the rescue.\n")
         if ch.is_pc:
             cast("Pc", ch).check_improve("rescue", False, 1)  # Pc: is_pc above (see Living.is_npc)

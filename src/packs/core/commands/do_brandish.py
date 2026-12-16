@@ -10,6 +10,8 @@ from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import interp
 from rom24 import api
+from rom24 import hooks
+from rom24 import prog_triggers
 from rom24 import const
 from rom24 import state_checks
 from rom24 import instance
@@ -25,6 +27,8 @@ def do_brandish(ctx: api.CommandCtx) -> None:
     staff = ch.get_eq("held")
     if not staff:
         ch.send("You hold nothing in your hand.\n")
+        return
+    if hooks.refused(ch, "brandish", staff) or prog_triggers.fire_object("brandish", staff, ch):
         return
     if staff.item_type != merc.ITEM_STAFF:
         ch.send("You can brandish only with a staff.\n")

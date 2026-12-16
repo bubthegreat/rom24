@@ -357,3 +357,19 @@ def test_a_mob_wears_a_set_without_learning(booted_world):
         mob.raw_equip(piece, slot)
     assert mob.packs["kbk"].set_items_worn[1] == 3 and mob.max_hit == hit + 200
     mob.extract(True)
+
+
+def test_a_hunters_big_gifts_are_in_the_log(players, monkeypatch, tmp_path):
+    """KBK act_obj.c do_give 787-791: 1000 gold or more, by one of the bounty
+    cabal, goes in the bounty log."""
+    monkeypatch.setattr(settings, "SYSTEM_DIR", str(tmp_path))
+    ch, other = players("Bbgiver"), players("Bbtaker")
+    ch.gold = 5000
+    run(ch, "give 1000 gold bbtaker")
+    assert not (tmp_path / "bounties.txt").exists()
+    kbk(ch).cabal = "bounty"
+    run(ch, "give 999 gold bbtaker")
+    run(ch, "give 1000 gold bbtaker")
+    assert other.gold == 2999
+    (line,) = (tmp_path / "bounties.txt").read_text().splitlines()
+    assert line.endswith(" :: Bbgiver gives 1000 gold to Bbtaker.")

@@ -6,6 +6,8 @@ from typing import cast
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import hooks
+from rom24 import prog_triggers
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import interp
@@ -25,6 +27,8 @@ def do_sleep(ctx: api.CommandCtx) -> None:
         or ch.position == merc.POS_SITTING
         or ch.position == merc.POS_STANDING
     ):
+        if hooks.refused(ch, "sleep", None):
+            return
         on_obj = instance.items.get(ch.on) if ch.on else None
         if not argument and not on_obj:
             ch.send("You go to sleep.\n")
@@ -38,6 +42,8 @@ def do_sleep(ctx: api.CommandCtx) -> None:
 
             if obj is None:
                 ch.send("You don't see that here.\n")
+                return
+            if hooks.refused(ch, "sleep", obj) or prog_triggers.fire_object("sit", obj, ch, "sleep"):
                 return
             if obj.item_type != merc.ITEM_FURNITURE or (
                 not cast("int", obj.value[2]) & FurnitureFlag.SLEEP_ON  # furniture (item type tested first on the line above): value[2] is its sleep flags, a number

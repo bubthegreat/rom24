@@ -8,10 +8,10 @@ logger = logging.getLogger(__name__)
 from rom24 import handler_game
 from rom24 import interp
 from rom24 import api
+from rom24 import hooks
 from rom24 import merc
 from rom24 import game_utils
 from rom24 import fight
-from rom24 import handler_room
 from rom24 import state_checks
 from rom24 import update
 from rom24 import instance
@@ -29,7 +29,7 @@ def do_recall(ctx: api.CommandCtx) -> None:
         ch.send("Only players can recall.\n")
         return
     handler_game.act("$n prays for transportation!", ch, None, None, merc.TO_ROOM)
-    location = handler_room.get_room_by_vnum(merc.ROOM_VNUM_TEMPLE)
+    location = ctx.room_at(hooks.recall_room(ch))
     if not location:
         ch.send("You are completely lost.\n")
         return
