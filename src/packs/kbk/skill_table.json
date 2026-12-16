@@ -1317,6 +1317,17 @@
         "msg_off": "!Detect Poison!",
         "msg_obj": ""
     },
+    "dispel evil": {
+        "__override__": true,
+        "target": 1,
+        "minimum_position": 7,
+        "slot": 22,
+        "min_mana": 15,
+        "beats": 12,
+        "noun_damage": "dispel evil",
+        "msg_off": "!Dispel Evil!",
+        "msg_obj": ""
+    },
     "dispel good": {
         "__override__": true,
         "target": 1,

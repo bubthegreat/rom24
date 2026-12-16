@@ -665,14 +665,15 @@ def daze_pulses(ch: Living, pulses: int, what: str) -> int:
 # --- spells: one detail of any spell, stock's too ----------------------------------
 
 
-@_point(str, "first")
-def spell_refusal(ch: Living, sn: str, target: Living | Items | None) -> str:
-    """Why the spell ``sn`` of ``ch`` does nothing; "": it works. Asked as it
+@_point(bool, "first")
+def spell_stopped(ch: Living, sn: str, target: Living | Items | None) -> bool:
+    """Whether the spell ``sn`` of ``ch`` does nothing. True: the handler has
+    told who must know why; None: another file may answer. Asked as the spell
     takes effect, from a cast (the mana is spent by then), a potion or a wand,
     also at oneself and with no target. (The question refusal "cast" is asked
-    before the mana is spent, and only for another.) Stock: "", each spell's
-    own function knows."""
-    return ""
+    before the mana is spent, and only for another.) Stock: False, each
+    spell's own function knows."""
+    return False
 
 
 @_point(list)

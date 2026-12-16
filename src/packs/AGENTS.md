@@ -21,7 +21,7 @@ It must never name another pack (`tests/test_engine_pack_line.py` checks).
   stock room, mob, object or table row with `"__override__": true` in its row,
   or of a whole set with `"replaces"` in `pack.json`.
 - Change one detail of a stock spell with the hooks `spell_affects`,
-  `spell_damage` and `spell_refusal`, or a row of numbers in
+  `spell_damage` and `spell_stopped`, or a row of numbers in
   `skill_table.json` with `"__override__": true`. Copy a spell only when it
   does something else.
 - Change how long any command makes one wait with the hook `wait_pulses`. Do

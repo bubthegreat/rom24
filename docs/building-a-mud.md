@@ -155,7 +155,7 @@ spell, stock's or another pack's:
 | Its mana, lag, target, slot or words | its name in your `skill_table.json`, with `"__override__": true` and only the fields that change |
 | What it puts on: strength, length, more, or nothing | the hook `spell_affects` |
 | Its damage, before the save | the hook `spell_damage` |
-| Who may cast it, at whom or at what | the hook `spell_refusal` |
+| Who may cast it, at whom or at what | the hook `spell_stopped` |
 | What counts as good or evil, in every spell and item | the hook `alignment_side` |
 
 ```json

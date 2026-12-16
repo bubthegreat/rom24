@@ -459,9 +459,7 @@ def spell(
         def shim(sn: str, lvl: int, ch: Living, vo: Living | Items | None, tgt: int) -> None:
             if handler_magic.cast_refused(ch, vo):
                 return None
-            reason = hooks.spell_refusal(ch, sn, vo)
-            if reason:
-                ch.send(reason + "\n")
+            if hooks.spell_stopped(ch, sn, vo):
                 return None
             return func(SpellCtx(sn, lvl, ch, vo, tgt))
 

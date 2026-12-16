@@ -97,7 +97,7 @@ def test_stocks_code_serves_kbks_spells(booted_world):
 
     changed = api.pack_module("kbk/hooks/spells.py").AFFECTS
     for name in (*changed, "magic missile", "lightning bolt", "chill touch", "shocking grasp", "acid blast",
-                 "flamestrike", "acid breath", "lightning breath", "harm", "fireproof", "dispel good", "cure disease"):
+                 "flamestrike", "acid breath", "lightning breath", "harm", "fireproof", "dispel good", "dispel evil", "cure disease"):
         assert const.SPELLS.source(name).startswith("core/spells/"), name
     assert (const.skill_table["acid blast"].beats, const.skill_table["stone skin"].min_mana) == (24, 50)
 

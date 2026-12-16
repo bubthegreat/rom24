@@ -143,14 +143,17 @@ def test_every_spell_of_stock_asks():
 # --- who may cast it ------------------------------------------------------------------
 
 
-def test_a_pack_refuses_a_spell_as_it_takes_effect(pack, two):
+def test_a_pack_stops_a_spell_as_it_takes_effect(pack, two):
     ch, mob = two
-    assert hooks.spell_refusal(ch, "fly", ch) == ""
+    assert hooks.spell_stopped(ch, "fly", ch) is False
     told = pack("a/one.py", """
-@api.hook(api.hooks.spell_refusal)
+@api.hook(api.hooks.spell_stopped)
 def no(ch, sn, target):
     told.append((sn, target))
-    return "Too heavy." if sn == "fly" else None
+    if sn != "fly":
+        return None
+    ch.send("Too heavy.\\n")
+    return True
 """)
     ch.captured.clear()
     cast_at("fly", ch, ch)

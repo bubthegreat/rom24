@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Literal, NamedTuple, cast
 
-from rom24 import api, game_utils, merc
+from rom24 import api, game_utils, handler_game, merc
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
@@ -34,28 +34,38 @@ def alignment_side(ch: Living) -> Literal["good", "neutral", "evil"]:
 # --- who may cast it ------------------------------------------------------------------
 
 
-@api.hook(api.hooks.spell_refusal)
-def spell_refusal(ch: Living, sn: str, target: Living | Items | None) -> str | None:
+@api.hook(api.hooks.spell_stopped)
+def spell_stopped(ch: Living, sn: str, target: Living | Items | None) -> Literal[True] | None:
     """KBK's own tests in stock's spells, with their lines in magic.c. (Its
     cure disease also refuses a monk, a class that KBK has not.)"""
     at = cast("Living", target) if target is not None and not target.is_item else None  # Living: no item
+    listener, text = ch, ""
     if sn == "detect hidden":
-        return "That's not a spell!"  # magic.c spell_null 4358: KBK has it as a skill (the command detect)
-    if sn == "bless" and at is None:
-        return "Uh, what are you thinking?"  # 1208
-    if sn == "invisibility":  # 4078-4087
+        text = "That's not a spell!"  # spell_null 4358: KBK has it as a skill (the command detect)
+    elif sn == "bless" and at is None:
+        text = "Uh, what are you thinking?"  # 1208
+    elif sn == "invisibility":  # 4078-4087
         if ch.is_affected("faerie fog") or ch.is_affected("faerie fire"):
-            return "You can't turn invisible while revealed."
-        return "You must be crazy." if at is None else None
-    if sn == "lightning bolt" and ch.is_affected("grounding"):
-        return "The electricity fizzles at your feet."  # 4187
-    if sn == "fly" and ch.is_affected("bolo toss") and at is not None and not at.is_affected(AffectFlag.FLYING):
-        return "Your magic cannot overcome the weight of the bolo twisted around your torso."  # 3427: after "already airborne"
-    if sn == "protection evil" and at is not None and at.is_evil():
-        return "Your soul rejects the purity."  # 4586
-    if sn == "protection good" and at is not None and at.is_good():
-        return "Your soul rejects the corruption."  # 4626
-    return None
+            text = "You can't turn invisible while revealed."
+        elif at is None:
+            text = "You must be crazy."
+    elif sn == "lightning bolt" and ch.is_affected("grounding"):
+        text = "The electricity fizzles at your feet."  # 4187
+    elif sn == "fly" and ch.is_affected("bolo toss") and at is not None and not at.is_affected(AffectFlag.FLYING):
+        text = "Your magic cannot overcome the weight of the bolo twisted around your torso."  # 3427: after "already airborne"
+    elif sn == "protection evil" and at is not None and at.is_evil():
+        listener, text = at, "Your soul rejects the purity."  # 4586
+    elif sn == "protection good" and at is not None and at.is_good():
+        listener, text = at, "Your soul rejects the corruption."  # 4626
+    elif sn == "dispel evil" and at is not None:  # 2705-2709: stock's "Mota protects $N."
+        struck = ch if not ch.is_npc() and ch.is_evil() else at
+        if struck.is_good():
+            handler_game.act("$N is protected.", ch, None, struck, merc.TO_ROOM)
+            return True
+    if not text:
+        return None
+    listener.send(text + "\n")
+    return True
 
 
 # --- the affects ----------------------------------------------------------------------

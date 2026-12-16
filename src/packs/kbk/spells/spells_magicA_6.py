@@ -138,45 +138,6 @@ def spell_demonfire(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "dispel evil",
-    skill_level={},
-    rating={},
-    target=merc.TAR_CHAR_OFFENSIVE,
-    min_pos=merc.POS_FIGHTING,
-    slot=22,
-    min_mana=15,
-    beats=12,
-    noun_damage="dispel evil",
-    msg_off="!Dispel Evil!",
-    msg_obj="",
-    override=True,
-)
-def spell_dispel_evil(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 2696-2724. KBK's IS_GOOD and IS_EVIL: any alignment past 0;
-    neutral is 0 alone. "$N is protected" goes to the room, as KBK's."""
-    fight = api.pack_module("kbk/lib/fight.py")
-    ch, level = ctx.ch, ctx.level
-    victim = cast(
-        "Living", ctx.target
-    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    if not ch.is_npc() and ch.is_evil():
-        victim = ch
-    if victim.is_good():
-        handler_game.act("$N is protected.", ch, None, victim, merc.TO_ROOM)
-        return
-    if not victim.is_good() and not victim.is_evil():
-        handler_game.act("$N does not seem to be affected.", ch, None, victim, merc.TO_CHAR)
-        return
-    if victim.hit > ch.level * 4:
-        dam = game_utils.dice(level, 4)
-    else:
-        dam = game_utils.c_umax(victim.hit, lambda: game_utils.dice(level, 4))
-    if handler_magic.saves_spell(level, victim, merc.DAM_HOLY):
-        dam = game_utils.c_div(dam, 2)
-    fight.damage(ch, victim, dam, ctx.sn, merc.DAM_HOLY, True)
-
-
-@api.spell(
     "dispel magic",
     skill_level={},
     rating={},
