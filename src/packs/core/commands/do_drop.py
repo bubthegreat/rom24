@@ -87,6 +87,8 @@ def do_drop(ctx: api.CommandCtx) -> None:
         if not ch.can_drop_item(item):
             ch.send("You can't let go of it.\n")
             return
+        if hooks.refused(ch, "drop", item):
+            return
         ch.get(item)
         ch.in_room.put(item)  # ty: ignore[missing-union-attribute] a dropper in no room raises AttributeError here, as before: stock do_drop (act_obj.c 600) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
         handler_game.act("$n drops $p.", ch, item, None, merc.TO_ROOM)
@@ -108,6 +110,8 @@ def do_drop(ctx: api.CommandCtx) -> None:
                 and ch.can_drop_item(item)
             ):
                 found = True
+                if hooks.refused(ch, "drop", item):
+                    continue
                 ch.get(item)
                 ch.in_room.put(item)  # ty: ignore[missing-union-attribute] a dropper in no room raises AttributeError here, as before: stock do_drop (act_obj.c 625) hands obj_to_room the NULL in_room, which it dereferences (handler.c 1775)
                 handler_game.act("$n drops $p.", ch, item, None, merc.TO_ROOM)

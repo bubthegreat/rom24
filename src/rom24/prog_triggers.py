@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
     # A prog takes its Ctx. True stops what was about to happen, where that
-    # can be (on_sacrifice, on_death of an object).
+    # can be (on_sacrifice, on_sit, on_death of an object).
     type ProgFunc = Callable[[Ctx], object]
     # The on_* decorators give back the function they were handed.
     _ProgF = TypeVar("_ProgF", bound=ProgFunc)
@@ -144,6 +144,13 @@ def on_move(mob: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
 def on_sacrifice(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
     """Fire when a character sacrifices the object. True: it stays."""
     return _on("object sacrifice", obj, override)
+
+
+def on_sit(obj: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:
+    """Fire when a character is about to take its place on the furniture:
+    ctx.arg is "stand", "rest", "sit" or "sleep". True: the prog has seen to
+    it all, and the command ends (it tells what happens, and moves nobody)."""
+    return _on("object sit", obj, override)
 
 
 def on_random(mob: int, override: bool = False) -> Callable[[_ProgF], _ProgF]:

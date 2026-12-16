@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, hooks
+from rom24 import api, hooks, instance, merc, state_checks
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -47,7 +47,53 @@ def refusal(ch: Living, deed: hooks.Deed, target: Living | Items | Room | None) 
     if deed == "zap":  # KBK act_obj.c do_zap 2498
         restricted = api.pack_module("kbk/commands/cmds_world_obj2.py").is_restricted(ch, target)
         return "This wand was not meant for your use." if restricted else None
+    if deed in ("drop", "put", "remove"):
+        return _letting_go_refusal(ch, deed, cast("Items", target))
     if deed == "transfer":  # KBK act_wiz.c do_transfer 1622: oneself too
         victim = cast("Living", target)
         return "They are too high for you to mess with." if victim.is_pc and victim.level >= ch.level else None
+    if deed in ("rest", "sit", "sleep"):  # KBK act_move.c 1574, 1725, 1906
+        return "No way! You are still bloodthirsty!" if target is None and ch.is_affected("bloodthirst") else None
+    if deed == "wake":
+        return _wake_refusal(ch, cast("Living", target))
     return None
+
+
+def _letting_go_refusal(ch: Living, deed: str, item: Items) -> str | None:
+    """KBK act_obj.c do_drop 655, do_put 491-501 and do_remove 2060-2067."""
+    if deed == "remove":
+        if ch.is_affected("unholy affinity") and state_checks.affect_find(item.affected, "unholy bless"):
+            return "You can't bear to let it out of your hand!"
+        return "You can't remove a tattoo!" if item.equipped_to == "brand" and not ch.is_immortal() else None
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    if deed == "drop":
+        return "You cannot drop a cabal item." if cabals.is_cabal_item(item) else None
+    index = instance.item_templates.get(item.vnum)  # obj->pIndexData->limtotal
+    limited = index is not None and cast("int", index.packs["kbk"].limit) > 0
+    # KBK ends the line with "\n\t", a slip for "\n\r".
+    return "That item is too powerful to be contained." if limited or cabals.is_cabal_item(item) else None
+
+
+def _wake_refusal(ch: Living, sleeper: Living) -> str | None:
+    """KBK act_move.c do_stand 1490 (and 1622, 1772): more than the spell
+    keeps one asleep. do_wake 2009 asks if the waker, not the sleeper, is
+    blackjacked; so does this."""
+    if ch is sleeper:
+        held = any(ch.is_affected(name) for name in ("blackjack", "pummel", "healing sleep"))
+        return "You can't wake up!" if held else None
+    return "You can't wake %s!" % ("it", "him", "her")[sleeper.sex] if ch.is_affected("blackjack") else None
+
+
+@api.hook(api.hooks.wakes)
+def break_camp(ch: Living, position: int, furniture: Items | None) -> None:
+    """KBK act_move.c do_stand 1499-1503 and do_rest 1630-1634: one who wakes
+    on the ground, and does not just sit up, breaks its camp."""
+    if furniture is None and position != merc.POS_SITTING and ch.is_affected("camp"):
+        ch.send("You break camp feeling more refreshed.\n")
+        ch.affect_strip("camp")
+
+
+@api.hook(api.hooks.looks_on_waking)
+def looks_on_waking(ch: Living) -> bool:
+    """KBK act_move.c do_stand 1489-1524: it does not."""
+    return False

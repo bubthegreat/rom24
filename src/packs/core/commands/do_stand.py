@@ -6,6 +6,8 @@ from typing import cast
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import hooks
+from rom24 import prog_triggers
 from rom24 import handler_game
 from rom24 import interp
 from rom24 import merc
@@ -16,6 +18,8 @@ def do_stand(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     argument = ctx.arg
     obj = None
+    if ch.position in (merc.POS_SLEEPING, merc.POS_RESTING, merc.POS_SITTING) and hooks.refused(ch, "stand", None):
+        return
     if argument:
         if ch.position == merc.POS_FIGHTING:
             ch.send("Maybe you should finish fighting first?\n")
@@ -41,12 +45,17 @@ def do_stand(ctx: api.CommandCtx) -> None:
                 merc.POS_DEAD,
             )
             return
+        if hooks.refused(ch, "stand", obj) or prog_triggers.fire_object("sit", obj, ch, "stand"):
+            return
         ch.on = obj.instance_id
 
     if ch.position == merc.POS_SLEEPING:
         if ch.is_affected(AffectFlag.SLEEP):
             ch.send("You can't wake up!\n")
             return
+        if hooks.refused(ch, "wake", ch):
+            return
+        hooks.wakes(ch, merc.POS_STANDING, obj)
         if not obj:
             ch.send("You wake and stand up.\n")
             handler_game.act("$n wakes and stands up.", ch, None, None, merc.TO_ROOM)
@@ -67,7 +76,8 @@ def do_stand(ctx: api.CommandCtx) -> None:
             )
             handler_game.act("$n wakes and stands in $p.", ch, obj, None, merc.TO_ROOM)
         ch.position = merc.POS_STANDING
-        ch.do_look("auto")
+        if hooks.looks_on_waking(ch):
+            ch.do_look("auto")
         return
     elif ch.position == merc.POS_RESTING or ch.position == merc.POS_SITTING:
         if not obj:

@@ -8,7 +8,9 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import hooks
 from rom24 import game_utils
+from rom24 import instance
 from rom24 import settings
 
 
@@ -25,12 +27,14 @@ def do_remove(ctx: api.CommandCtx) -> None:
     # item literally named "all" and fails.
     if settings.REMOVE_ALL and arg == "all":
         for loc, item_id in ch.equipped.items():
-            if item_id:
+            if item_id and not hooks.refused(ch, "remove", instance.items[item_id]):
                 ch.unequip(loc, True)
         return
     item = ch.get_item_wear(arg)
     if not item:
         ch.send("You do not have that item.\n")  # stock act_obj.c do_remove 1728
+        return
+    if hooks.refused(ch, "remove", item):
         return
     ch.unequip(cast("str", item.equipped_to), True)  # str: get_item_wear gives only a worn item (its id is in ch.equipped), so equipped_to names its slot
     return

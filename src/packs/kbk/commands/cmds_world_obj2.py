@@ -704,8 +704,8 @@ api.register("hold", do_wear, pos=merc.POS_RESTING, override=True)
 
 @api.command("remove", pos=merc.POS_RESTING, override=True)
 def do_remove(ctx: api.CommandCtx) -> None:
-    """KBK act_obj.c do_remove 2029-2072: ``remove all``; nobody lets go of
-    an unholy-blessed weapon under unholy affinity; a tattoo stays."""
+    """KBK act_obj.c do_remove 2029-2072: ``remove all``, which leaves a
+    tattoo, and KBK's remove_obj."""
     wearing = api.pack_module("kbk/lib/remainder_helpers.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
@@ -722,10 +722,6 @@ def do_remove(ctx: api.CommandCtx) -> None:
     if item is None:
         ch.send("You do not have that item.\n")
         return
-    if ch.is_affected("unholy affinity") and state_checks.affect_find(item.affected, "unholy bless"):
-        ch.send("You can't bear to let it out of your hand!\n")
-        return
-    if item.equipped_to == WEAR_BRAND and not ch.is_immortal():
-        ch.send("You can't remove a tattoo!\n")
+    if hooks.refused(ch, "remove", item):  # hooks/commands.py
         return
     wearing.remove_obj(ch, item.equipped_to, True)

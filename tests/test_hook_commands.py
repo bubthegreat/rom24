@@ -5,9 +5,10 @@ import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
 from rom24 import hooks, instance, merc, nanny, registry
-from rom24.flags import AffectFlag
+from rom24.flags import AffectFlag, FurnitureFlag
 
-CITYGUARD, SWORD, WAND = 3060, 3022, 3044
+CITYGUARD, SWORD, BAG, WAND, FURNITURE = 3060, 3022, 3032, 3044, 3134
+FLAGS = int(FurnitureFlag.STAND_ON | FurnitureFlag.SIT_ON | FurnitureFlag.REST_ON | FurnitureFlag.SLEEP_ON)
 HEAD = "from rom24 import api\ntold = []\n"
 
 
@@ -128,3 +129,92 @@ def test_zap_and_brandish_ask_of_what_is_held(no, make):
     assert run(ch, "zap nobody") == "No zap.\n"  # before it looks for the target
     assert run(ch, "brandish") == "No brandish.\n"  # before it looks what the thing is
     assert told == [("zap", wand), ("brandish", wand)] and wand.value[2] == charges and ch.wait == 0
+
+
+@pytest.fixture
+def couch(make):
+    """One who is by a couch that takes two, to sit, rest, sleep or stand on."""
+    ch = make("Cmdcouch")
+    one = spawn_item(FURNITURE, ch.in_room)
+    one.name, one.value = "couch", [2, 0, FLAGS, 0, 0]
+    yield ch, one
+    one.extract()
+
+
+def test_drop_put_and_remove_ask(no, make):
+    ch = make("Cmddrop")
+    sword, bag = spawn_item(SWORD, ch), spawn_item(BAG, ch)
+    bag.value[0] = bag.value[3] = 1000
+    told = no("drop", "put", "remove")
+    assert run(ch, "drop sword") == "No drop.\n" and sword.in_living is ch
+    assert run(ch, "drop all") == "No drop.\n" * 2 and len(ch.inventory) == 2
+    assert run(ch, "put sword bag") == "No put.\n" and sword.in_living is ch
+    assert run(ch, "put all bag") == "" and sword.in_living is ch  # left out, as what will not fit is
+    ch.raw_equip(sword, "main_hand")
+    assert run(ch, "remove sword") == "No remove.\n" and sword.equipped_to == "main_hand"
+    assert told[0] == ("drop", sword) and told[3:] == [("put", sword), ("put", sword), ("remove", sword)]
+
+
+def test_taking_a_place_asks_first_of_nothing_then_of_the_furniture(pack, couch):
+    ch, one = couch
+    told = pack(
+        "@api.hook(api.hooks.refusal)\n"
+        "def no(ch, deed, target):\n"
+        "    told.append((deed, target))\n"
+        "    return 'Not there.' if target is not None else None\n"
+    )
+    for command in ("rest", "sit", "sleep"):
+        assert run(ch, command + " couch") == "Not there.\n", command
+        assert told == [(command, None), (command, one)] and not ch.on and ch.position == merc.POS_STANDING
+        told.clear()
+    ch.position = merc.POS_RESTING
+    assert run(ch, "stand couch") == "Not there.\n" and told == [("stand", None), ("stand", one)]
+    ch.position = merc.POS_FIGHTING
+    told.clear()
+    run(ch, "rest"), run(ch, "sit"), run(ch, "sleep"), run(ch, "stand")
+    assert told == []  # one who fights is told so, and nothing is asked
+
+
+def test_waking_asks_tells_and_looks(pack, no, make):
+    ch, other = make("Cmdsleeper"), make("Cmdwaker")
+    told = pack(
+        "@api.hook(api.hooks.wakes)\n"
+        "def wakes(ch, position, furniture):\n"
+        "    told.append((position, furniture, len(ch.captured)))\n"
+    )
+    for command, position in (("stand", merc.POS_STANDING), ("rest", merc.POS_RESTING), ("sit", merc.POS_SITTING)):
+        ch.position = merc.POS_SLEEPING
+        ch.captured.clear()
+        text = run(ch, command)
+        assert ch.position == position and text.startswith("You wake")
+        assert (ch.in_room.name in text) is (command == "stand")  # stock looks about
+        assert told.pop() == (position, None, 0) and told == []
+    pack("@api.hook(api.hooks.looks_on_waking)\ndef no_look(ch):\n    return False\n", "b/look.py")
+    ch.position = merc.POS_SLEEPING
+    assert run(ch, "stand") == "You wake and stand up.\n"
+    ch.position, told[:] = merc.POS_SLEEPING, []
+    asked = no("wake")
+    for command in ("stand", "rest", "sit"):
+        assert run(ch, command) == "No wake.\n" and ch.position == merc.POS_SLEEPING
+    assert run(other, "wake cmdsleeper") == "No wake.\n"
+    assert asked == [("wake", ch)] * 4 and told == []
+    ch.position = merc.POS_STANDING
+
+
+# --- progs of one object -----------------------------------------------------------
+
+
+def test_a_sit_prog_sees_to_it_all(pack, couch):
+    ch, one = couch
+    told = pack(
+        "@api.on_sit(%d)\n"
+        "def seat(ctx):\n"
+        "    told.append((ctx.actor, ctx.obj, ctx.arg))\n"
+        "    ctx.send('It is wet.')\n"
+        "    return ctx.arg != 'sit'\n" % FURNITURE
+    )
+    for command in ("rest", "sleep"):
+        assert run(ch, command + " couch") == "It is wet.\n"
+        assert told.pop() == (ch, one, command) and not ch.on and ch.position == merc.POS_STANDING
+    assert run(ch, "sit couch").startswith("It is wet.\nYou sit") and ch.on == one.instance_id
+    assert run(ch, "stand couch") == "It is wet.\n" and told[-1] == (ch, one, "stand") and ch.position == merc.POS_SITTING

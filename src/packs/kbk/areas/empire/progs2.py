@@ -1,17 +1,19 @@
-"""The Empire's Centurion (KBK mprog.c 388-418)."""
+"""The Empire's Centurion (KBK mprog.c 388-418), and the emperor's throne."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, handler_game, instance, merc
+from rom24 import api, fight, handler_game, instance, merc
 
 if TYPE_CHECKING:
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
+    from rom24.living import Living
     from rom24.prog_context import Ctx
 
 CENTURION = 8102
+THRONE = 8102  # KBK merc.h 1451 OBJ_VNUM_EMPERORTHRONE
 
 
 @api.on_greet(CENTURION)
@@ -33,3 +35,15 @@ def greet_prog_centurion(ctx: Ctx) -> None:
         helpers.command(mob, "ccb", "empire The anathema %s is here!" % victim.name)
         helpers.command(mob, "murder", victim.name)
         return
+
+
+@api.on_sit(THRONE)
+def the_emperors_throne(ctx: Ctx) -> bool:
+    """KBK act_move.c do_rest 1607-1615, do_sit 1758-1766 and do_sleep
+    1931-1936: it burns any player but the emperor."""
+    ch = cast("Living", ctx.actor)
+    if ch.is_npc() or cast("Pc", ch).packs["kbk"].empire == api.pack_module("kbk/lib/cabals_helpers.py").EMPIRE_EMPEROR:
+        return False
+    handler_game.act("$n is rejected by $p!", ch, ctx.obj, None, merc.TO_ROOM)
+    fight.damage(ch, ch, ch.level * 200, merc.TYPE_HIT, merc.DAM_OTHER, True)
+    return True

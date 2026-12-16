@@ -134,6 +134,7 @@ from rom24.prog_triggers import (  # noqa: E402 as above
     on_random as on_random,
     on_remove as on_remove,
     on_sacrifice as on_sacrifice,
+    on_sit as on_sit,
     on_speech as on_speech,
     on_wear as on_wear,
 )

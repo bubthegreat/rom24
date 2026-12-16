@@ -23,6 +23,7 @@ def imm(players):
 
 def test_weather_tells_the_moon(players, monkeypatch):
     ch = players("Skyward")
+    monkeypatch.setattr(ch.in_room, "room_flags", ch.in_room.room_flags | RoomFlag.INDOORS)
     assert run(ch, "weather") == "You can't see the weather indoors.\n"
     monkeypatch.setattr(ch.in_room, "room_flags", ch.in_room.room_flags & ~RoomFlag.INDOORS)
     monkeypatch.setattr(handler_game.time_info, "day", 14)
@@ -129,3 +130,51 @@ def test_what_is_not_ordered(players):
     assert run(ch, "order all mob kill") == "That will NOT be done.\n" == run(ch, "order all delete me")
     assert run(ch, "order all bash") == "" and run(ch, "order all") == "Order whom to do what?\n"
     assert run(ch, "order all smile") == "You have no followers here.\n"
+
+
+def _affect(ch, name):
+    ch.affect_add(api.pack_module("kbk/lib/sys_handler.py").init_affect(name, 50, 5))
+
+
+def test_who_cannot_wake(players):
+    ch, other = players("Sleeper"), players("Wakerone")
+    _affect(ch, "pummel")
+    ch.position = merc.POS_SLEEPING
+    for command in ("stand", "rest", "sit"):
+        assert run(ch, command) == "You can't wake up!\n" and ch.position == merc.POS_SLEEPING
+    _affect(other, "blackjack")  # KBK asks of the waker
+    ch.sex = merc.SEX_MALE
+    assert run(other, "wake sleeper") == "You can't wake him!\n"
+    other.affect_strip("blackjack")
+    ch.captured.clear()
+    run(other, "wake sleeper")
+    assert "".join(ch.captured) == "Wakerone wakes you.\nYou can't wake up!\n"
+
+
+def test_the_emperors_throne_burns_another(players, monkeypatch):
+    hurt = []
+    monkeypatch.setattr("rom24.fight.damage", lambda ch, victim, dam, *rest: hurt.append((ch, victim, dam)))
+    ch = players("Pretender", level=50)
+    throne = spawn_item(8102, ch.in_room)
+    try:
+        for command in ("rest", "sit", "sleep"):
+            run(ch, command + " throne")
+            assert hurt.pop() == (ch, ch, 10000) and not ch.on and ch.position == merc.POS_STANDING
+        kstate().char(ch).empire = api.pack_module("kbk/lib/cabals_helpers.py").EMPIRE_EMPEROR
+        run(ch, "rest throne")
+        assert hurt == [] and ch.on == throne.instance_id
+    finally:
+        throne.extract()
+
+
+def test_graeliks_throne_is_his(players):
+    ch = players("Graelik")
+    throne = spawn_item(27, ch.in_room)
+    try:
+        assert run(ch, "sit throne") == "You sit on %s and rest.\n" % throne.short_descr
+        ch.position = merc.POS_SLEEPING
+        assert run(ch, "sit throne") == ""  # KBK's act does not reach one asleep
+        assert ch.position == merc.POS_SITTING and ch.on == throne.instance_id
+        assert run(ch, "sit") == "You are already sitting down.\n"
+    finally:
+        throne.extract()

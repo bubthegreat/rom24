@@ -1033,6 +1033,7 @@ def text_out(ch: Living, text: str) -> str:
 type Deed = Literal[
     "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "sacrifice",
     "sell", "buy", "buy many", "use", "steal", "enter", "invoke", "transfer", "zap", "brandish",
+    "drop", "put", "remove", "stand", "rest", "sit", "sleep", "wake",
 ]
 
 
@@ -1046,7 +1047,12 @@ def refusal(ch: Living, deed: Deed, target: Living | Items | Room | None) -> str
     victim; "enter" wherever the engine asks if one can see a room; "invoke" of the room
     where a spell from an object or a prog is cast (obj_cast_spell); "transfer"
     of each whom an immortal is about to transfer; "zap" and
-    "brandish" of what one holds in hand, before a target is looked for."""
+    "brandish" of what one holds in hand, before a target is looked for.
+    "put" is of the object that goes into a container (put all: it is left
+    out, and nothing is told); "remove" of what one wears. "stand", "rest",
+    "sit" and "sleep" are asked twice: first of nothing (None), once one's
+    position allows it, then of the furniture. "wake" is asked of oneself, as
+    one stands, rests or sits up out of sleep, and of another one would wake."""
     return ""
 
 
@@ -1139,6 +1145,26 @@ def name_denied(name: str) -> bool:
 def name_refused(name: str) -> bool:
     """A new character asks for a name that the stock rules allow."""
     return False
+
+
+# --- the commands ---------------------------------------------------------------------
+# What a command of stock's lets a pack change, so that the pack needs no copy
+# of the command. (The deeds of `refusal` and `command_refusal` are above; the
+# progs of one object are prog_triggers.py's.)
+
+
+@_point(None)
+def wakes(ch: Living, position: int, furniture: Items | None) -> None:
+    """``ch`` slept, and now wakes to stand, rest or sit (``position``,
+    merc.POS_*), on ``furniture`` if any. Nothing is told yet (stock
+    act_move.c do_stand, do_rest, do_sit)."""
+
+
+@_point(bool)
+def looks_on_waking(ch: Living) -> bool:
+    """Whether one who wakes and stands up looks about. Stock act_move.c
+    do_stand: it does."""
+    return True
 
 
 # --- handlers ----------------------------------------------------------------------
