@@ -4,7 +4,8 @@ src/areas/<name>/ holds area.json (one object) and rooms.json, mobiles.json,
 objects.json, resets.json and shops.json (a list of rows each). A row has the
 fields below. One with a default may be left out, and `dump` leaves it out.
 Flags are lists of names (rom24.flags). An area, a room, a mob and an object
-may have a "packs" part: each pack's own data (rom24.sections).
+may have a "packs" part: each pack's own data (rom24.sections). A room, a mob
+or an object with "__override__": true takes an earlier pack's place.
 """
 
 from __future__ import annotations
@@ -70,6 +71,15 @@ class Thing(Row):
         return self
 
 
+class Numbered(Thing):
+    """A room, a mob or an object. With "__override__": true it takes the place
+    of the one an earlier pack has with that vnum, as a table's row does: it
+    stands in that area, and that area's resets make it."""
+
+    vnum: int
+    override: bool = Field(default=False, alias="__override__")
+
+
 class AreaRow(Thing):
     KIND = "area"
     name: str
@@ -97,9 +107,8 @@ class ExitRows(Row):
     down: ExitRow | None = None
 
 
-class RoomRow(Thing):
+class RoomRow(Numbered):
     KIND = "room"
-    vnum: int
     name: str
     description: str
     sector_type: int
@@ -112,9 +121,8 @@ class RoomRow(Thing):
     extra_descr: list[ExtraDescrRow] = []
 
 
-class MobRow(Thing):
+class MobRow(Numbered):
     KIND = "mob"
-    vnum: int
     name: str
     short_descr: str
     long_descr: str
@@ -146,9 +154,8 @@ class MobRow(Thing):
     spec_fun: str | None = None
 
 
-class ObjectRow(Thing):
+class ObjectRow(Numbered):
     KIND = "object"
-    vnum: int
     name: str
     short_descr: str
     description: str
@@ -213,7 +220,7 @@ class SocialRow(Row):
 
 def dump(row: Row) -> dict[str, Any]:
     """A row as its file holds it."""
-    return row.model_dump(mode="json", exclude_defaults=True)
+    return row.model_dump(mode="json", exclude_defaults=True, by_alias=True)
 
 
 # A list of numbers and short names, as json.dumps breaks it over lines.

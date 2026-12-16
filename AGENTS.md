@@ -85,6 +85,7 @@ change: check `src/rom24/hooks.py`.
 | A lost link (`a6f1b28b`) | `tell_link_lost`. Stock's words moved into `comm.stock_tell_link_lost`, which the default calls. | `src/packs/kbk/hooks/creation.py`: only immortals are told |
 | Commands an affect blocks (`70c7fff5`) | `command_refusal`, a question. Default: `""`, stock refuses nothing. | `src/packs/kbk/hooks/sys_handler.py`: timestop, stun, snare |
 | Dual wield (`d637d7b3`, `4c74f158`) | `api.wear_slot`, a registry of places to wear things; a reset row may name such a place. | `src/packs/kbk/flags/progs2_wear_slots.py` adds `dual_wield`; the `dual` command is KBK's |
+| Lag | `wait_pulses` and `daze_pulses`, asked by `state_checks.WAIT_STATE` and `DAZE_STATE` with the name of the skill or command. Default: stock's number. | `src/packs/kbk/hooks/sys_handler.py`: the highest trust waits for nothing |
 | Permanent ghosts (`49691405`, `8ca2a268`) | Generic points: a pack may refuse a deed, stop a death, say one's age, and add `marks` before a name. None of them says "ghost". | `src/packs/kbk/hooks/ghosts.py`, `aging.py`: who is a ghost, what a ghost may do, and "(Ghost) " |
 
 The pack template (`tools/pack_template`) uses `marks` too, for "(Sprite)".

@@ -17,8 +17,11 @@ It must never name another pack (`tests/test_engine_pack_line.py` checks).
   specials, progs, areas, tables, flags and sections.
 - Answer a hook with `@api.hook(api.hooks.<name>)`. Return `None` from a
   decision to keep stock's rule for that case.
-- Take the place of a stock command or spell with `override=True`, or of a
-  whole set with `"replaces"` in `pack.json`.
+- Take the place of a stock command or spell with `override=True`, of one
+  stock room, mob, object or table row with `"__override__": true` in its row,
+  or of a whole set with `"replaces"` in `pack.json`.
+- Change how long any command makes one wait with the hook `wait_pulses`. Do
+  not replace a stock command only to change its lag.
 - Keep data of your own on a player, mob, object, room or area with
   `@api.section`. It is saved under the pack's name.
 - Put code that several files share in `lib/`. Reach it with

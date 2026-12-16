@@ -46,9 +46,11 @@ class Report:
 
     def text(self) -> str:
         """A line for each pack and each area with code, then what is special."""
+        from rom24 import area_loader_json
+
         lines = ["Loaded:", *("  " + self.line(owner) for owner in self._counts())]
         for title, told in (
-            ("Overrides:", registry.overrides() + self.overrides),
+            ("Overrides:", registry.overrides() + self.overrides + area_loader_json.overrides()),
             ("Missing:", [line for lines in self.missing.values() for line in lines]),
             ("Failed:", ["%s: %s" % (source, error) for source, (_path, error) in self.failed.items()]),
         ):

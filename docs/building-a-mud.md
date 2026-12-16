@@ -86,6 +86,7 @@ The pack's `README.md` says how to add each kind of thing. In short:
 | A prog | `areas/<name>/progs.py`, `@api.on_greet` and the rest | `areas/obsidian/progs.py` |
 | Data of your own on a thing | `@api.section` | `sections/` |
 | Flags of your own | `api.flag` | `flags/` |
+| One room, mob or object in place of stock's | its row, with `"__override__": true`, in an area of yours (below) | |
 | A whole set in place of stock's | `"replaces"` in `pack.json` | `"replaces": ["areas"]` |
 
 Code imports `rom24.api`. That is the stable surface; `ctx.engine` reaches
@@ -97,11 +98,12 @@ as `specials` or `sections`, needs its name added there.
 
 ### Getting into a new area
 
-A pack that adds to stock cannot change stock's rooms, so no stock room has an
-exit to its area. The example glade has an exit out to the temple, but none
-in. Players can still reach a new area in two ways:
+No stock room has an exit to a new area. The example glade has an exit out to
+the temple, but none in. Players can reach a new area in three ways:
 
 - An immortal types `goto <vnum>`.
+- Your pack takes the place of one stock room, with an exit to your area (see
+  "One of stock's rooms, mobs or objects", below).
 - The area's `resets.json` puts a portal in a stock room. A reset may name a
   room of any area. A portal is an object with `"item_type": "portal"` and the
   vnum of the room it leads to as its fourth value. Players then type
@@ -124,6 +126,38 @@ A row to add to its `resets.json`:
 A pack made with `--world` owns all of its rooms. Give one of the town's
 rooms an exit to your area, as the temple has to the glade.
 
+### One of stock's rooms, mobs or objects
+
+A vnum belongs to one area, and a second row with the same vnum is a mistake:
+the area with it is left out, and the report says why. To change stock's on
+purpose, copy its whole row into the same file of an area of yours, change
+what you want, and add `"__override__": true`. A table's row does the same.
+
+```json
+{"vnum": 3022, "__override__": true, "name": "sword long", "short_descr": "a glass sword", "...": "..."}
+```
+
+- Your row wins. It stands where stock's stood: in stock's area, and stock's
+  resets put it in the world. A keeper keeps its shop, unless your area's
+  `shops.json` has a row for it.
+- With several packs, the last one in load order wins.
+- The row is whole: what you leave out gets its default, not stock's value.
+- `reload` shows each one under "Overrides:". Take your row out and reload your
+  area, and stock's is back.
+
+### How long a command makes one wait
+
+`ctx.wait(pulses, "fishing")` makes the player wait (4 pulses are a second).
+The name says what for. A pack may change the lag of any command, stock's too:
+
+```python
+@api.hook(api.hooks.wait_pulses)
+def lag(ch, pulses, what):
+    return pulses // 2 if what == "shout" else None  # None: stock's
+```
+
+`daze_pulses` is the same for a daze, after a trip or a bash.
+
 ### A skill, a special, and data of your own
 
 Each example below is a whole file. Put it in a folder that `code_dirs` names.
@@ -144,7 +178,7 @@ def do_fish(ctx: api.CommandCtx) -> None:
     if ctx.skill("fishing") <= 0:
         ctx.send("You do not know how to fish.")
         return
-    ctx.wait(ctx.skill_beats("fishing"))
+    ctx.wait(ctx.skill_beats("fishing"), "fishing")
     success = ctx.percent() <= ctx.skill("fishing")
     ctx.send("You catch a trout!" if success else "Nothing bites.")
     ctx.improve("fishing", success)

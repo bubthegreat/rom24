@@ -409,18 +409,19 @@ def hunt_the_enforcer(a: Player, deadline: float, start: int) -> int:
     the Temple of Mota (3001), where no mob may walk in, and wanders the
     city once he leaves; so walk Midgaard's streets from ``start``, where
     the player is, until he is in sight. The iceball hits all in the room,
-    him too, and he fights back. Gives back the room they meet in."""
+    him too, and he fights back. Gives back the room they meet in. One of
+    the rooms is dark (3129), and the player has no light by now."""
     rooms = json.loads((ROOT / "src/packs/kbk/areas/midgaard/rooms.json").read_text(encoding="utf-8"))
     names = {room["vnum"]: room["name"] for room in rooms}
     ways = streets(rooms)
     ways[3001] = {"south": 3005}  # the temple: the tour starts here, and he may still be in it
     ways.setdefault(3005, {})["north"] = 3001
     steps = tour(ways, start)
-    a.cmd("look", expect=re.escape(names[start]))
+    a.cmd("look", expect=re.escape(names[start]) + "|It is pitch black")
     while time.monotonic() < deadline:
         for direction, vnum in [("", start), *steps]:
             if direction:
-                a.cmd(direction, expect=re.escape(names[vnum]))
+                a.cmd(direction, expect=re.escape(names[vnum]) + "|It is pitch black")
             if not ENFORCER.search(a.reply):
                 continue
             for _ in range(5):

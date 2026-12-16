@@ -12,12 +12,12 @@ import copy
 import logging
 import os
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal, NamedTuple, cast
 
 from rom24 import area_files, const, instance, loading, merc, object_creator, packs, registry, sections, settings, special
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Mapping, Sequence
 
     from rom24.handler_item import Items
     from rom24.handler_npc import Npc
@@ -108,7 +108,7 @@ def _room(row: area_files.RoomRow, area: str) -> Room:
         for door in (getattr(row.exits, name) for name in merc.dir_name)
     ]
     return handler_room.Room(
-        **row.model_dump(exclude={"exits", "extra_descr", "packs", "room_flags"}),
+        **row.model_dump(exclude={"exits", "extra_descr", "packs", "room_flags", "override"}),
         area=area,
         room_flags=int(row.room_flags),
         exit=exits,
@@ -120,7 +120,7 @@ def _room(row: area_files.RoomRow, area: str) -> Room:
 def _mob(row: area_files.MobRow, area: str) -> Npc:
     from rom24 import handler_npc
 
-    fields = {name: getattr(row, name) for name in type(row).model_fields if name not in ("race", "packs")}
+    fields = {name: getattr(row, name) for name in type(row).model_fields if name not in ("race", "packs", "override")}
     return handler_npc.Npc(**fields, _race=row.race, area=area, packs=sections.read("mob", row.packs))
 
 
@@ -128,7 +128,7 @@ def _object(row: area_files.ObjectRow, area: str) -> Items:
     from rom24 import handler_game, handler_item
 
     fields = {
-        name: getattr(row, name) for name in type(row).model_fields if name not in ("affects", "extra_descr", "packs")
+        name: getattr(row, name) for name in type(row).model_fields if name not in ("affects", "extra_descr", "packs", "override")
     }
     # Type -1 and duration -1: the object's own, which no spell made and
     # which never ends (stock db2.c load_objects).
@@ -161,6 +161,37 @@ class AreaRows:
 loaded: dict[str, str] = {}  # the owner of each area in the game to its name
 roots: list[str] = []  # what the owners start with, for each pack with areas in the game
 
+type Kind = Literal["room", "mob", "object"]
+
+
+class Layer(NamedTuple):
+    """One area's row of a vnum, and for a mob the shop that area gives it."""
+
+    owner: str
+    row: area_files.Numbered
+    shop: area_files.ShopRow | None = None
+
+
+# Each vnum's rows: the area that has it, then each pack that overrides it, in
+# load order. The last one is in the game, and stands in the first one's area.
+layers: dict[Kind, dict[int, list[Layer]]] = {"room": {}, "mob": {}, "object": {}}
+
+
+def _rank(owner: str) -> int:
+    """The place of an area's pack among those with areas, in load order."""
+    root = owner.rpartition("/")[0]
+    return roots.index(root) if root in roots else len(roots)
+
+
+def overrides() -> list[str]:
+    """Each vnum that a pack overrides: whose row counts, and over whose."""
+    return [
+        "%s %d: %s" % (kind, vnum, " over ".join(layer.owner for layer in reversed(held)))
+        for kind, vnums in layers.items()
+        for vnum, held in vnums.items()
+        if len(held) > 1
+    ]
+
 
 def read_area(folder: str, owner: str) -> AreaRows:
     """Read and check an area's rows. Its code is loaded before: a section it
@@ -185,21 +216,26 @@ def read_area(folder: str, owner: str) -> AreaRows:
 
 def _check_vnums(found: AreaRows) -> None:
     """Stock db.c stops at "vnum %d duplicated" (load_rooms, load_mobiles,
-    load_objects)."""
+    load_objects). A row that says so may take the place of an earlier pack's."""
     told: list[str] = []
     own = loaded.get(found.owner)  # its old version may be in the game
     if found.area.name in instance.area_templates and found.area.name != own:
         told.append("another area has the name %r" % found.area.name)
-    for file, rows, templates in (
-        ("rooms", found.rooms, instance.room_templates),
-        ("mobiles", found.mobs, instance.npc_templates),
-        ("objects", found.objects, instance.item_templates),
-    ):
+    kinds: tuple[tuple[str, Kind, Sequence[area_files.Numbered], Mapping[int, Room | Npc | Items]], ...] = (
+        ("rooms", "room", found.rooms, instance.room_templates),
+        ("mobiles", "mob", found.mobs, instance.npc_templates),
+        ("objects", "object", found.objects, instance.item_templates),
+    )
+    for file, kind, rows, templates in kinds:
         seen: set[int] = set()
         for row in rows:
-            if row.vnum in templates and templates[row.vnum].area != own:
+            if row.override:
+                held = layers[kind].get(row.vnum)
+                if not held or row.vnum not in templates or _rank(held[0].owner) >= _rank(found.owner):
+                    told.append("%s.json: vnum %d has __override__, and no earlier pack has it" % (file, row.vnum))
+            elif row.vnum in templates and templates[row.vnum].area != own:
                 told.append("%s.json: vnum %d is in area %r already" % (file, row.vnum, templates[row.vnum].area))
-            elif row.vnum in seen:
+            if row.vnum in seen:
                 told.append("%s.json: vnum %d twice" % (file, row.vnum))
             seen.add(row.vnum)
     mobs = {row.vnum for row in found.mobs}
@@ -226,6 +262,64 @@ def _missing(area: str, found: AreaRows) -> list[str]:
     return ["area %s: %s" % (area, text % ", ".join(str(vnum) for vnum in vnums)) for text, vnums in wants.items()]
 
 
+def dropped(found: AreaRows) -> dict[Kind, list[int]]:
+    """What the area's old version overrides and this one does not."""
+    kept: dict[Kind, set[int]] = {
+        "room": {row.vnum for row in found.rooms},
+        "mob": {row.vnum for row in found.mobs},
+        "object": {row.vnum for row in found.objects},
+    }
+    return {
+        kind: [vnum for vnum, held in layers[kind].items() if vnum not in kept[kind] and found.owner in [one.owner for one in held[1:]]]
+        for kind in layers
+    }
+
+
+def _lay(kind: Kind, found: AreaRows, rows: Sequence[area_files.Numbered]) -> list[int]:
+    """Put the area's rows among the layers, and take out those it overrides no
+    more. Returns the vnums whose template must be made again."""
+    gone = dropped(found)[kind]
+    for vnum in gone:
+        layers[kind][vnum] = [layer for layer in layers[kind][vnum] if layer.owner != found.owner]
+    shops = {shop.keeper: shop for shop in found.shops} if kind == "mob" else {}
+    for row in rows:
+        new = Layer(found.owner, row, shops.get(row.vnum))
+        held = layers[kind].get(row.vnum, [])
+        above = [layer for layer in held[1:] if layer.owner != found.owner]
+        if row.override:
+            layers[kind][row.vnum] = [held[0], *sorted([*above, new], key=lambda layer: _rank(layer.owner))]
+        else:
+            layers[kind][row.vnum] = [new, *above]
+    return [*gone, *(row.vnum for row in rows)]
+
+
+def _put_room(vnum: int, live: Area) -> None:
+    """The room as its last layer says it, live in its first one's area."""
+    held = layers["room"][vnum]
+    room = _room(cast("area_files.RoomRow", held[-1].row), loaded[held[0].owner])
+    old = instance.room_templates.get(vnum)
+    instance.room_templates[vnum] = room
+    if old is None:
+        object_creator.create_room(room).environment = live.instance_id
+        return
+    for number in instance.instances_by_room[vnum]:
+        _renew(instance.rooms[number], old, room, set(area_files.RoomRow.model_fields) - {"packs", "exits", "override"})
+
+
+def _put_mob(vnum: int) -> None:
+    """The mob as its last layer says it, with the last shop a layer gives it."""
+    from rom24 import world_classes
+
+    held = layers["mob"][vnum]
+    mob = _mob(cast("area_files.MobRow", held[-1].row), loaded[held[0].owner])
+    if vnum in instance.npc_templates:
+        mob.killed = instance.npc_templates[vnum].killed
+    shops = [layer.shop for layer in held if layer.shop]
+    if shops:
+        mob.pShop = world_classes.Shop(**shops[-1].model_dump(exclude={"buy_type"}), buy_type=dict(enumerate(shops[-1].buy_type)))
+    instance.npc_templates[vnum] = mob
+
+
 def make_area(found: AreaRows) -> Area:
     """Put an area in the game, or its new version in the place of the old one
     (rom24.reload does the rest of that). Returns the live area."""
@@ -249,27 +343,15 @@ def make_area(found: AreaRows) -> Area:
         live = instance.areas[instance.instances_by_area[name][0]]
         _renew(live, old_area, template, set(area_files.AreaRow.model_fields) - {"packs"})
 
-    for room_row in found.rooms:
-        room = _room(room_row, name)
-        old_room = instance.room_templates.get(room.vnum)
-        instance.room_templates[room.vnum] = room
-        if old_room is None:
-            object_creator.create_room(room).environment = live.instance_id
-            continue
-        for number in instance.instances_by_room[room.vnum]:
-            _renew(instance.rooms[number], old_room, room, set(area_files.RoomRow.model_fields) - {"packs", "exits"})
-    for mob_row in found.mobs:
-        mob = _mob(mob_row, name)
-        if mob.vnum in instance.npc_templates:
-            mob.killed = instance.npc_templates[mob.vnum].killed
-        instance.npc_templates[mob.vnum] = mob
+    for vnum in _lay("room", found, found.rooms):
+        _put_room(vnum, live)
+    for vnum in _lay("mob", found, found.mobs):
+        _put_mob(vnum)
     loading.missing(found.owner, _missing(name, found))
-    for object_row in found.objects:
-        instance.item_templates[object_row.vnum] = _object(object_row, name)
+    for vnum in _lay("object", found, found.objects):
+        held = layers["object"][vnum]
+        instance.item_templates[vnum] = _object(cast("area_files.ObjectRow", held[-1].row), loaded[held[0].owner])
     live.reset_list = [world_classes.Reset(area=name, **dict(reset)) for reset in found.resets]
-    for shop_row in found.shops:
-        shop = world_classes.Shop(**shop_row.model_dump(exclude={"buy_type"}), buy_type=dict(enumerate(shop_row.buy_type)))
-        instance.npc_templates[shop_row.keeper].pShop = shop
     return live
 
 
@@ -292,7 +374,12 @@ def load_area(folder: str, owner: str | None = None) -> Area:
     except area_files.AreaFileError:
         registry.change([], gone=registry.files_of(owner))
         raise
-    return make_area(found)
+    live = make_area(found)
+    for row in found.rooms:
+        if row.override:  # its room was made from the earlier row; db.boot_db joins the exits
+            for number in instance.instances_by_room[row.vnum]:
+                instance.rooms[number].exit = copy.deepcopy(instance.room_templates[row.vnum].exit)
+    return live
 
 
 def area_roots() -> dict[str, str]:
@@ -331,6 +418,8 @@ def load_areas_json() -> None:
     for owner in loaded:
         registry.change([], gone=registry.files_of(owner))  # an area that is gone must leave nothing
     loaded.clear()
+    for held in layers.values():
+        held.clear()
     roots[:] = area_roots().values()
     for folder, owner in area_folders().items():
         try:

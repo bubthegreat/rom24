@@ -168,24 +168,28 @@ def _area(folder: str, owner: str) -> Callable[[], str]:
     with _new_code(packs.folder_files(folder, owner), owner):
         found = area_loader_json.read_area(folder, owner)
         gone = _gone(found, name) if name else _Gone([], [], [])
+        rooms = {row.vnum for row in found.rooms} | set(area_loader_json.dropped(found)["room"])
         renewed = _renewed_sections(classes)
 
     def swap() -> str:
         for thing, held in renewed:
             thing.packs = held
         loading.report.failed.pop(owner, None)
-        exits = {vnum: room.exit for vnum, room in instance.room_templates.items() if room.area == name}
+        exits = {vnum: room.exit for vnum, room in instance.room_templates.items() if vnum in rooms}
         live = area_loader_json.make_area(found)
         lost = sum(_drop_room(vnum) for vnum in gone.rooms)
         for vnum in gone.mobs:
             del instance.npc_templates[vnum]
         for vnum in gone.objects:
             del instance.item_templates[vnum]
-        _join_exits({row.vnum for row in found.rooms}, exits)
+        for kind, vnums in (("room", gone.rooms), ("mob", gone.mobs), ("object", gone.objects)):
+            for vnum in vnums:
+                del area_loader_json.layers[kind][vnum]
+        _join_exits(rooms, exits)
         for mob in instance.npcs.values():
             if mob.vnum in instance.npc_templates:
                 mob.pShop = instance.npc_templates[mob.vnum].pShop  # stock reads its index's
-        db.flag_closed_rooms({row.vnum for row in found.rooms})
+        db.flag_closed_rooms(rooms)
         area_loader_json.count_resets()
         if name is None:
             with boundary.guard("reset_area %s" % owner):
@@ -222,6 +226,12 @@ def _gone(found: area_loader_json.AreaRows, name: str) -> _Gone:
             )
         )
     )
+    for kind, vnums in (("room", gone.rooms), ("mob", gone.mobs), ("object", gone.objects)):
+        told += [
+            "%s %d is gone, and %s overrides it" % (kind, vnum, area_loader_json.layers[kind][vnum][-1].owner)
+            for vnum in vnums
+            if len(area_loader_json.layers[kind][vnum]) > 1
+        ]
     waiting = {ch.was_in_room.vnum: ch for ch in instance.players.values() if ch.was_in_room}  # idle players
     for vnum in gone.rooms:
         rooms = [instance.rooms[number] for number in instance.instances_by_room[vnum]]
