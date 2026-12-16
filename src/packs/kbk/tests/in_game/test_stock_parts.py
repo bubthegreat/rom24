@@ -6,7 +6,7 @@ import os
 import pytest
 from helpers import _room, run, spawn_item, spawn_mob
 
-from rom24 import api, handler_game, instance, merc, nanny, settings
+from rom24 import api, const, handler_game, hooks, instance, merc, nanny, settings
 from rom24.flags import PlrFlag, RoomFlag
 
 SWORD, CITYGUARD = 3022, 3060
@@ -178,3 +178,29 @@ def test_graeliks_throne_is_his(players):
         assert run(ch, "sit") == "You are already sitting down.\n"
     finally:
         throne.extract()
+
+
+def test_the_price_of_a_spell(players, monkeypatch):
+    """KBK magic.c do_cast 532-575, commune.c 225-298: the one price, and what
+    the rings and a garbled prayer change."""
+    ch = players("Pricer", guild="channeler")
+    armor = const.skill_table["armor"]
+    monkeypatch.setattr(ch, "stat", lambda which: 25)
+    least = armor.min_mana
+    assert hooks.mana_cost(ch, armor) == 43 * least // 50
+    cast = api.pack_module("kbk/commands/spells_magicA.py")._mana
+    commune = api.pack_module("kbk/commands/spells_more_commune.py")._mana
+    assert cast(ch, armor) == commune(ch, armor) == hooks.mana_cost(ch, armor)
+    _affect(ch, "garble")
+    assert commune(ch, armor) == 43 * 2 * least // 50 and cast(ch, armor) == 43 * least // 50
+    monkeypatch.setattr(ch, "level", ch.guild.level_of(armor) - 2)
+    assert hooks.mana_cost(ch, armor) == 43 and commune(ch, armor) == 50  # KBK cuts no prayer's 50
+
+
+def test_recall_is_to_ones_hometown(players):
+    towns = api.pack_module("kbk/lib/creation_helpers.py").HOMETOWNS
+    ch = players("Townie")
+    kstate().char(ch).hometown = 1
+    assert hooks.recall_room(ch) == towns[1].recall and kstate().recall_room(ch).vnum == towns[1].recall
+    kstate().char(ch).hometown = len(towns)
+    assert hooks.recall_room(ch) == merc.ROOM_VNUM_TEMPLE

@@ -16,6 +16,7 @@ from rom24 import (
     game_utils,
     handler_game,
     handler_magic,
+    hooks,
     instance,
     merc,
     object_creator,
@@ -132,7 +133,7 @@ def do_spells(ctx: api.CommandCtx) -> None:
         if pc.level < level:
             rows.append((level, "%-18s n/a      " % skill.name))
         else:
-            mana = magic.int_cut(ch, max(skill.min_mana, game_utils.c_div(100, 2 + pc.level - level)))
+            mana = hooks.mana_cost(ch, skill)
             rows.append((level, "%-18s  %3d mana  " % (skill.name, mana)))
     if not rows:
         ch.send("No spells found.\n")
@@ -296,9 +297,7 @@ def do_call(ctx: api.CommandCtx) -> None:
     if sn.spell_fun is const.SPELL_FUN_NULL:
         ch.send("That power does not work here yet.\n")  # KBK: a NULL spell_fun, which crashes
         return
-    skill_level = (const.first_guild() if ch.is_npc() else ch.guild).level_of(sn)  # ty: ignore[missing-union-attribute] a Pc has a guild; a mob's class is KBK's 0, the first
-    mana = 50 if ch.level + 2 == skill_level else max(sn.min_mana, game_utils.c_div(100, 2 + ch.level - skill_level))
-    mana = magic.int_cut(ch, mana)
+    mana = hooks.mana_cost(ch, sn)
     found = _call_target(ch, sn, target_name, arg2)
     if found is None:
         return

@@ -11,7 +11,7 @@ from rom24 import state_checks
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
-from rom24 import const
+from rom24 import hooks
 from rom24 import fight
 from rom24 import instance
 from rom24.flags import AffectFlag
@@ -59,14 +59,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
     if ch.position < sn.minimum_position:
         ch.send("You can't concentrate enough.\n")
         return
-    # Stock prices the spell from ch->level and skill_level[ch->class]. An
-    # NPC's class is new_char's 0, the mage (create_mobile never sets it);
-    # the port's NPC has no guild at all.
-    skill_level = (const.first_guild() if ch.is_npc() else ch.guild).level_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-    if ch.level + 2 == skill_level:
-        mana = 50
-    else:
-        mana = max(sn.min_mana, game_utils.c_div(100, 2 + ch.level - skill_level))
+    mana = hooks.mana_cost(ch, sn)
     # Locate targets.
     victim = None
     obj = None

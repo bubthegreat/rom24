@@ -59,6 +59,13 @@ def int_cut(ch: Living, mana: int) -> int:
     return game_utils.c_div(cut[0] * mana, cut[1]) if cut else mana
 
 
+def mana_cost(ch: Living, sn: skill_type) -> int:
+    """KBK's price of a spell, the pack's answer to the engine's mana_cost
+    (magic.c do_cast 532-563, skills.c do_call 1024-1051, and the lists):
+    stock's by the level, cut by intelligence."""
+    return int_cut(ch, handler_magic.stock_mana_cost(ch, sn))
+
+
 # What do_cast and do_commune say: who is missing, one's own only, what is missing.
 CAST_WORDS = ("Cast the spell on whom", "You cannot cast this spell on another.", "What should the spell be cast upon?")
 COMMUNE_WORDS = (

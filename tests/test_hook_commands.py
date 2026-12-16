@@ -4,7 +4,7 @@ command: each hook and prog at its place, and stock's way when none answers."""
 import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
-from rom24 import hooks, instance, merc, nanny, registry
+from rom24 import const, hooks, instance, merc, nanny, registry
 from rom24.flags import AffectFlag, FurnitureFlag
 
 CITYGUARD, SWORD, BAG, WAND, FURNITURE = 3060, 3022, 3032, 3044, 3134
@@ -218,3 +218,43 @@ def test_a_sit_prog_sees_to_it_all(pack, couch):
         assert told.pop() == (ch, one, command) and not ch.on and ch.position == merc.POS_STANDING
     assert run(ch, "sit couch").startswith("It is wet.\nYou sit") and ch.on == one.instance_id
     assert run(ch, "stand couch") == "It is wet.\n" and told[-1] == (ch, one, "stand") and ch.position == merc.POS_SITTING
+
+
+# --- one rule of a command ---------------------------------------------------------
+
+
+def test_recall_goes_where_the_hook_says(pack, make):
+    ch, mage = make("Cmdrecall"), make("Cmdmage", guild="mage")
+    ch.in_room.get(ch)
+    _room(3005).put(ch)
+    assert hooks.recall_room(ch) == merc.ROOM_VNUM_TEMPLE
+    run(ch, "recall")
+    assert ch.in_room.vnum == merc.ROOM_VNUM_TEMPLE
+    told = pack("@api.hook(api.hooks.recall_room)\ndef home(ch):\n    told.append(ch)\n    return 3054 if ch.level else 99999\n")
+    run(ch, "/")
+    assert ch.in_room.vnum == 3054 and told == [ch]
+    const.skill_table["word of recall"].spell_fun("word of recall", 50, mage, mage, merc.TARGET_CHAR)
+    assert mage.in_room.vnum == 3054 and told == [ch, mage]
+    mage.level = 0  # a room that the world has not
+    mage.captured.clear()
+    assert "You are completely lost.\n" in run(mage, "recall") and mage.in_room.vnum == 3054
+
+
+def test_mana_cost(pack, make):
+    """Stock's price: by level, 50 two levels below; cast and spells use it."""
+    ch = make("Cmdmana", guild="mage", level=50)
+    ch.learned["armor"] = 100
+    armor = const.skill_table["armor"]
+    learned_at = ch.guild.level_of(armor)
+    assert hooks.mana_cost(ch, armor) == 5
+    for level, cost in ((learned_at - 2, 50), (learned_at, 50), (learned_at + 2, 25), (learned_at + 40, 5)):
+        ch.level = level
+        assert hooks.mana_cost(ch, armor) == cost, level
+    ch.level = 50
+    pack("@api.hook(api.hooks.mana_cost)\ndef dear(ch, skill):\n    return 33 if skill.name == 'armor' else None\n")
+    assert "armor                33 mana" in run(ch, "spells all")
+    ch.mana = 32
+    assert run(ch, "cast armor") == "You don't have enough mana.\n"
+    ch.mana = 100
+    run(ch, "cast armor")
+    assert ch.mana in (100 - 33, 100 - 16)

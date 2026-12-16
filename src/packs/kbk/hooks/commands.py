@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, cast
 from rom24 import api, hooks, instance, merc, state_checks
 
 if TYPE_CHECKING:
+    from rom24.const import skill_type
     from rom24.handler_item import Items
     from rom24.handler_room import Room
     from rom24.living import Living
@@ -82,6 +83,21 @@ def _wake_refusal(ch: Living, sleeper: Living) -> str | None:
         held = any(ch.is_affected(name) for name in ("blackjack", "pummel", "healing sleep"))
         return "You can't wake up!" if held else None
     return "You can't wake %s!" % ("it", "him", "her")[sleeper.sex] if ch.is_affected("blackjack") else None
+
+
+@api.hook(api.hooks.recall_room)
+def recall_room(ch: Living) -> int | None:
+    """KBK hometown_table[ch->hometown].recall (stock's temple for no town)."""
+    towns = api.pack_module("kbk/lib/creation_helpers.py").HOMETOWNS
+    town = cast("int", api.pack_module("kbk/lib/state.py").char(ch).hometown)
+    return cast("int", towns[town].recall) if 0 <= town < len(towns) else None
+
+
+@api.hook(api.hooks.mana_cost)
+def mana_cost(ch: Living, skill: skill_type) -> int:
+    """KBK magic.c do_cast 532-563 (lib/magic.py). What a ring of wizardry
+    takes off, and what a garbled prayer adds, is do_cast's and do_commune's."""
+    return cast("int", api.pack_module("kbk/lib/magic.py").mana_cost(ch, skill))
 
 
 @api.hook(api.hooks.wakes)

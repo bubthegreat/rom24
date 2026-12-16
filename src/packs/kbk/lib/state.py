@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import api, const, flags, game_utils, instance, merc, nanny, state_checks
+from rom24 import const, flags, game_utils, hooks, instance, merc, nanny, state_checks
 
 if TYPE_CHECKING:
     import enum
@@ -186,10 +186,9 @@ def holder(obj: Items) -> Living | None:
 
 
 def recall_room(ch: Living) -> Room | None:
-    """KBK hometown_table[ch->hometown].recall: where ``ch`` recalls to."""
-    towns = api.pack_module("kbk/lib/creation_helpers.py").HOMETOWNS
-    town = cast("int", char(ch).hometown)
-    return room(towns[town].recall) if 0 <= town < len(towns) else None
+    """KBK get_room_index(hometown_table[ch->hometown].recall): where ``ch``
+    recalls to (hooks/commands.py), if the world has it."""
+    return room(hooks.recall_room(ch))
 
 
 def guild_room(where: Room) -> bool:

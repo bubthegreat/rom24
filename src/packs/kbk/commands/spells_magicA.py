@@ -13,6 +13,7 @@ from rom24 import (
     game_utils,
     handler_game,
     handler_magic,
+    hooks,
     instance,
     merc,
     state_checks,
@@ -81,13 +82,7 @@ def _counterspell(ch: Living, victim: Living) -> bool:
 def _mana(ch: Living, sn: skill_type) -> int:
     """KBK magic.c do_cast 536-582: the price by level, less by intelligence
     and by a ring of wizardry on each hand."""
-    state = api.pack_module("kbk/lib/state.py")
-    level = state.skill_level(ch, sn.name)
-    if ch.level + 2 == level:
-        mana = 50
-    else:
-        mana = max(sn.min_mana, game_utils.c_div(100, 2 + ch.level - level))
-    mana = cast("int", api.pack_module("kbk/lib/magic.py").int_cut(ch, mana))
+    mana = hooks.mana_cost(ch, sn)
     for hand in ("right_finger", "left_finger"):
         ring = ch.get_eq(hand)
         if ring is not None and ring.vnum == OBJ_VNUM_WIZARDRY_1:

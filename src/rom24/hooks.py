@@ -34,7 +34,7 @@ from rom24 import boundary, registry
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from rom24.const import Guild, PcRace
+    from rom24.const import Guild, PcRace, skill_type
     from rom24.handler_game import AFFECT_DATA
     from rom24.handler_item import Items
     from rom24.handler_npc import Npc
@@ -1165,6 +1165,27 @@ def looks_on_waking(ch: Living) -> bool:
     """Whether one who wakes and stands up looks about. Stock act_move.c
     do_stand: it does."""
     return True
+
+
+@_point(int)
+def recall_room(ch: Living) -> int:
+    """The vnum of the room that ``ch`` recalls to, by the command or by the
+    spell word of recall. Stock act_move.c do_recall, magic.c
+    spell_word_of_recall: the temple."""
+    from rom24 import merc
+
+    return merc.ROOM_VNUM_TEMPLE
+
+
+@_point(int)
+def mana_cost(ch: Living, skill: skill_type) -> int:
+    """How much mana ``ch`` pays for the spell ``skill`` (its row of
+    skill_table); half when it loses its concentration. `spells` shows it.
+    Stock magic.c do_cast 333-339: by the level, at least the spell's own, and
+    50 two levels below it."""
+    from rom24 import handler_magic
+
+    return handler_magic.stock_mana_cost(ch, skill)
 
 
 # --- handlers ----------------------------------------------------------------------

@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api
+from rom24 import hooks
 from rom24 import const
 from rom24 import fight
 from rom24 import game_utils
 from rom24 import handler_game
-from rom24 import handler_room
 from rom24 import merc
 from rom24.flags import AffectFlag, RoomFlag
 
@@ -39,7 +39,7 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
     if victim.is_npc():
         return
 
-    location = handler_room.get_room_by_vnum(merc.ROOM_VNUM_TEMPLE)
+    location = ctx.room_at(hooks.recall_room(victim))
     if not location:
         victim.send("You are completely lost.\n")
         return

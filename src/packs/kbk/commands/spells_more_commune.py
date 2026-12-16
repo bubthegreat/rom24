@@ -9,7 +9,7 @@ import logging
 import os
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, comm, const, fight, game_utils, handler_game, handler_magic, merc, state_checks
+from rom24 import api, comm, const, fight, game_utils, handler_game, handler_magic, hooks, merc, state_checks
 from rom24.flags import PlrFlag
 
 if TYPE_CHECKING:
@@ -24,13 +24,12 @@ _PACK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def _mana(ch: Living, sn: skill_type) -> int:
     """KBK commune.c do_commune 241-300: the price by level; under garble
     twice the least; then less by intelligence (not at 2 levels below)."""
-    magic = api.pack_module("kbk/lib/magic.py")
-    state = api.pack_module("kbk/lib/state.py")
-    level = state.skill_level(ch, sn.name)
-    if ch.level + 2 == level:
-        return 50
-    least = sn.min_mana * 2 if ch.is_affected("garble") else sn.min_mana
-    return cast("int", magic.int_cut(ch, max(least, game_utils.c_div(100, 2 + ch.level - level))))
+    mana = handler_magic.stock_mana_cost(ch, sn)
+    if ch.level + 2 == api.pack_module("kbk/lib/state.py").skill_level(ch, sn.name):
+        return mana
+    if ch.is_affected("garble"):
+        mana = max(mana, sn.min_mana * 2)
+    return cast("int", api.pack_module("kbk/lib/magic.py").int_cut(ch, mana))
 
 
 def _forsaken(ch: Living) -> bool:
@@ -190,7 +189,7 @@ def do_supps(ctx: api.CommandCtx) -> None:
         if pc.level < level:
             buf = "%-18s n/a      " % skill.name
         else:
-            mana = magic.int_cut(ch, max(skill.min_mana, game_utils.c_div(100, 2 + pc.level - level)))
+            mana = hooks.mana_cost(ch, skill)
             buf = "%-18s  %3d mana  " % (skill.name, mana)
         if level not in lists:
             lists[level], columns[level] = "\nLevel %2d: %s" % (level, buf), 0
