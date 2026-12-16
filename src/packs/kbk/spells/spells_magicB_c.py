@@ -379,7 +379,7 @@ def spell_locate_object(ctx: api.SpellCtx) -> None:
         while in_item.in_item:
             in_item = in_item.in_item
         carrier = in_item.in_living
-        if carrier is None or not carrier.is_affected("cloak form"):
+        if carrier is None or not carrier.is_affected("cloak"):
             holder = in_item.environment
             room = cast("Room | None", holder if holder is not None and holder.is_room else None)  # Room: only a Room sets is_room
             if carrier is not None and ch.can_see(carrier):

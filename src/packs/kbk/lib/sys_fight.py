@@ -345,9 +345,9 @@ def set_fighting(ch: Living, victim: Living) -> None:
             one.send("You lose your focus and the resurrection fails!\n")
             one.affect_strip("resurrect")
     for one in (victim, ch):
-        if one.is_affected("trip wire"):
+        if one.is_affected("tripwire"):
             one.send("You lost your trip wire in the frey.\n")
-            one.affect_strip("trip wire")
+            one.affect_strip("tripwire")
     for one in (ch, victim):
         _held(one).pause = max(_held(one).pause, 10)
     if is_centurion(victim):

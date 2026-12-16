@@ -442,7 +442,7 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
     if not ch.is_same_group(victim):
         ch.send("You can only recall those in your own group.\n")
         return
-    if ch.is_affected("insect swarm"):
+    if ch.is_affected("insectswarm"):
         ch.send(
             "You attempt to transport yourself to safety but loose your concentration as you are bitten by yet another insect.\n"
         )

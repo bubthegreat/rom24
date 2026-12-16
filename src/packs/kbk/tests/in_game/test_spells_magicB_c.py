@@ -243,7 +243,7 @@ def test_locate_object_names_the_thing_and_its_carrier(players, said, monkeypatc
     cast_on("locate object", ch, None, kind=merc.TARGET_NONE)
     out = said(ch)
     assert out == "A polished steel longsword is carried by %s\n" % guard.short_descr
-    guard.affect_add(handler_game.AFFECT_DATA(type="cloak form", duration=2))
+    guard.affect_add(handler_game.AFFECT_DATA(type="cloak", duration=2))
     cast_on("locate object", ch, None, kind=merc.TARGET_NONE)
     assert "Nothing like that in heaven or earth." in said(ch)
     gone(guard)

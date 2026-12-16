@@ -102,7 +102,7 @@ def logged_and_reaped(victim: Living, killer: Living) -> None:
         unholy = (
             lib.check_unholy_new(ch, victim, ch.get_eq("main_hand"))
             or lib.check_unholy_new(ch, victim, state.second_weapon(ch))
-            or victim.is_affected("unholy timer")
+            or victim.is_affected("unholy guard")
         )
         if unholy:
             lib.unholy_guard(victim)

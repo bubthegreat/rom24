@@ -134,10 +134,10 @@ def test_a_short_ghost_joins_no_fight(two, mobs, monkeypatch):
 
 def test_a_fight_loses_a_trip_wire_and_makes_both_pause(two, said):
     a, b = two
-    affect(b, "trip wire")
+    affect(b, "tripwire")
     affect(a, "resurrect")
     fight.set_fighting(a, b)
-    assert "You lost your trip wire in the frey.\n" in said(b) and not b.is_affected("trip wire")
+    assert "You lost your trip wire in the frey.\n" in said(b) and not b.is_affected("tripwire")
     assert "You lose your focus and the resurrection fails!\n" in said(a) and not a.is_affected("resurrect")
     assert kbk(a).pause == kbk(b).pause == 10
     a.fighting = None

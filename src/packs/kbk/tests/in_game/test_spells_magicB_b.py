@@ -125,7 +125,7 @@ def test_slave_of_purgatory_needs_cloak_form(players, said, monkeypatch):
     ch = players("Mbslave", guild="anti-paladin")
     cast_on("slave of purgatory", ch, None, kind=merc.TARGET_NONE)
     assert "You may only invoke that power while concealed." in said(ch)
-    ch.affect_add(handler_game.AFFECT_DATA(type="cloak form", duration=5))
+    ch.affect_add(handler_game.AFFECT_DATA(type="cloak", duration=5))
     pin_range(monkeypatch, lambda low, high: high)
     cast_on("slave of purgatory", ch, None, kind=merc.TARGET_NONE)
     assert "A Slave of Purgatory rises from the shadows!" in said(ch)

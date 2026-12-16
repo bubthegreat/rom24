@@ -184,7 +184,7 @@ def spell_slave_of_purgatory(ctx: api.SpellCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
-    if not ch.is_affected("cloak form"):
+    if not ch.is_affected("cloak"):
         ch.send("You may only invoke that power while concealed.\n")
         return
     if ch.is_affected(ctx.sn):

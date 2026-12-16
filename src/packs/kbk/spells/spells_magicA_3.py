@@ -437,12 +437,12 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
     one. The group waits in the venueport room (9302) on the way, so the room
     it leaves and the room it comes to see it go and arrive. A room's guild is
     not kept by the area converter: a class's guild room (guild_rooms) counts
-    as one. KBK's cabals are not here, so no cabal is down."""
+    as one."""
     state = api.pack_module("kbk/lib/state.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     world = api.pack_module("kbk/lib/sys_world.py")
     ch, level = ctx.ch, ctx.level
-    if ch.is_affected("insect swarm"):
+    if ch.is_affected("insectswarm"):
         ch.send(
             "You attempt to transport yourself to safety but loose your concentration as you are bitten by yet "
             "another insect.\n"
