@@ -41,7 +41,7 @@ def spell_faerie_fire(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_AC
     af.modifier = 2 * level
     af.bitvector = AffectFlag.FAERIE_FIRE
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("You are surrounded by a pink outline.\n")
     handler_game.act(
         "$n is surrounded by a pink outline.", victim, None, None, merc.TO_ROOM

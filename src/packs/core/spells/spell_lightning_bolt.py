@@ -88,7 +88,9 @@ def spell_lightning_bolt(ctx: api.SpellCtx) -> None:
 
     level = min(level, len(dam_each) - 1)
     level = max(0, level)
-    dam = game_utils.number_range(game_utils.c_div(dam_each[level], 2), dam_each[level] * 2)
+    dam = ctx.roll_damage(
+        victim, level, lambda: game_utils.number_range(game_utils.c_div(dam_each[level], 2), dam_each[level] * 2)
+    )
     if handler_magic.saves_spell(level, victim, merc.DAM_LIGHTNING):
         dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_LIGHTNING, True)

@@ -47,7 +47,7 @@ def spell_giant_strength(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_STR
     af.modifier = 1 + (level >= 18) + (level >= 25) + (level >= 32)
     af.bitvector = 0
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("Your muscles surge with heightened power!\n")
     handler_game.act(
         "$n's muscles surge with heightened power.", victim, None, None, merc.TO_ROOM

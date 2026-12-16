@@ -46,6 +46,6 @@ def spell_weaken(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_STR
     af.modifier = -1 * game_utils.c_div(level, 5)
     af.bitvector = AffectFlag.WEAKEN
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("You feel your strength slip away.\n")
     handler_game.act("$n looks tired and weak.", victim, None, None, merc.TO_ROOM)

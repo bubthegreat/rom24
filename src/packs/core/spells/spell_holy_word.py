@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import functools
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api
@@ -63,7 +64,7 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
                     "curse", level, ch, vch, merc.TARGET_CHAR
                 )
                 vch.send("You are struck down!\n")
-                dam = game_utils.dice(level, 6)
+                dam = ctx.roll_damage(vch, level, functools.partial(game_utils.dice, level, 6))
                 fight.damage(ch, vch, dam, sn, merc.DAM_ENERGY, True)
         elif state_checks.IS_NEUTRAL(ch):
             if not fight.is_safe_spell(ch, vch, True):
@@ -71,7 +72,7 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
                     "curse", game_utils.c_div(level, 2), ch, vch, merc.TARGET_CHAR
                 )
                 vch.send("You are struck down!\n")
-                dam = game_utils.dice(level, 4)
+                dam = ctx.roll_damage(vch, level, functools.partial(game_utils.dice, level, 4))
                 fight.damage(ch, vch, dam, sn, merc.DAM_ENERGY, True)
     ch.send("You feel drained.\n")
     ch.move = 0

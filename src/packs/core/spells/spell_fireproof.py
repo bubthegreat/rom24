@@ -48,7 +48,7 @@ def spell_fireproof(ctx: api.SpellCtx) -> None:
     af.modifier = 0
     af.bitvector = ExtraFlag.BURN_PROOF
 
-    obj.affect_add(af)
+    ctx.put_affect(obj, af)
 
     handler_game.act("You protect $p from fire.", ch, obj, None, merc.TO_CHAR)
     handler_game.act(

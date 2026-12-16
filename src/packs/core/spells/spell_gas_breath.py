@@ -62,9 +62,10 @@ def spell_gas_breath(ctx: api.SpellCtx) -> None:
         ):
             continue
 
+        breathed = ctx.roll_damage(vch, level, lambda: dam)  # one roll for all; a pack may change each
         if handler_magic.saves_spell(level, vch, merc.DAM_POISON):
-            effects.poison_effect(vch, game_utils.c_div(level, 2), game_utils.c_div(dam, 4), merc.TARGET_CHAR)
-            fight.damage(ch, vch, game_utils.c_div(dam, 2), sn, merc.DAM_POISON, True)
+            effects.poison_effect(vch, game_utils.c_div(level, 2), game_utils.c_div(breathed, 4), merc.TARGET_CHAR)
+            fight.damage(ch, vch, game_utils.c_div(breathed, 2), sn, merc.DAM_POISON, True)
         else:
-            effects.poison_effect(vch, level, dam, merc.TARGET_CHAR)
-            fight.damage(ch, vch, dam, sn, merc.DAM_POISON, True)
+            effects.poison_effect(vch, level, breathed, merc.TARGET_CHAR)
+            fight.damage(ch, vch, breathed, sn, merc.DAM_POISON, True)

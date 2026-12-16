@@ -662,6 +662,44 @@ def daze_pulses(ch: Living, pulses: int, what: str) -> int:
     return pulses
 
 
+# --- spells: one detail of any spell, stock's too ----------------------------------
+
+
+@_point(str, "first")
+def spell_refusal(ch: Living, sn: str, target: Living | Items | None) -> str:
+    """Why the spell ``sn`` of ``ch`` does nothing; "": it works. Asked as it
+    takes effect, from a cast (the mana is spent by then), a potion or a wand,
+    also at oneself and with no target. (The question refusal "cast" is asked
+    before the mana is spent, and only for another.) Stock: "", each spell's
+    own function knows."""
+    return ""
+
+
+@_point(list)
+def spell_affects(ch: Living, sn: str, target: Living | Items, paf: AFFECT_DATA) -> list[AFFECT_DATA]:
+    """What to put on ``target`` in the place of ``paf``, which the spell
+    ``sn`` of ``ch`` made: ``paf`` with another strength or duration, more than
+    one, or none ([]). A spell that puts on several asks for each. Stock: each
+    spell's own (magic.c, affect_to_char and affect_to_obj)."""
+    return [paf]
+
+
+@_point(int)
+def spell_damage(ch: Living, victim: Living, sn: str, level: int, roll: Callable[[], int]) -> int:
+    """The damage of the spell ``sn`` at ``victim``, before its save halves it.
+    ``roll()`` throws stock's dice and gives their sum: a pack that does not
+    call it draws no random number. Stock: each spell's own (magic.c)."""
+    return roll()
+
+
+@_point(str)
+def alignment_side(ch: Living) -> Literal["good", "neutral", "evil"]:
+    """What ``ch`` counts as, wherever good and evil matter: spells, wearing,
+    grouping, protection, auras. Stock merc.h IS_GOOD and IS_EVIL 1824-1825:
+    from 350, and down from -350."""
+    return "good" if ch.alignment >= 350 else "evil" if ch.alignment <= -350 else "neutral"
+
+
 @_point(int)
 def mob_trust(mob: Living) -> int:
     """The trust of a mob that has none of its own (Living.trust). Stock

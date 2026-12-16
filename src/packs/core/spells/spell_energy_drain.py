@@ -47,7 +47,7 @@ def spell_energy_drain(ctx: api.SpellCtx) -> None:
         update.gain_exp(victim, 0 - game_utils.number_range(game_utils.c_div(level, 2), game_utils.c_div(3 * level, 2)))
         victim.mana = game_utils.c_div(victim.mana, 2)
         victim.move = game_utils.c_div(victim.move, 2)
-        dam = game_utils.dice(1, level)
+        dam = ctx.roll_damage(victim, level, lambda: game_utils.dice(1, level))
         ch.hit += dam
 
     victim.send("You feel your life slipping away!\n")

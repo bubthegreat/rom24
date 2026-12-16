@@ -80,7 +80,7 @@ def spell_poison(ctx: api.SpellCtx) -> None:
             af.location = 0
             af.modifier = 0
             af.bitvector = WeaponFlag.POISON
-            obj.affect_add(af)
+            ctx.put_affect(obj, af)
             handler_game.act(
                 "$p is coated with deadly venom.", ch, obj, None, merc.TO_ALL
             )
@@ -105,6 +105,6 @@ def spell_poison(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_STR
     af.modifier = -2
     af.bitvector = AffectFlag.POISON
-    cast("Living", victim).affect_join(af)  # Living: as above
+    ctx.put_affect(cast("Living", victim), af, join=True)  # Living: as above
     cast("Living", victim).send("You feel very sick.\n")  # Living: as above
     handler_game.act("$n looks very ill.", cast("Living", victim), None, None, merc.TO_ROOM)  # Living: as above

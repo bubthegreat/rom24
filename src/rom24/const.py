@@ -176,7 +176,36 @@ class skill_type(Row):
 skill_table: OrderedDict[str, skill_type] = OrderedDict()
 
 
-SPELLS = registry.Kind("spell", skill_table, lambda _name, _spell: sort_skill_table())
+class SpellData(Row):
+    """A row of skill_table.json with "__override__" for a spell that an
+    earlier pack's code registers: the numbers and words it changes. The
+    spell's function stays."""
+
+    skill_level: dict[str, int] | None = None
+    rating: dict[str, int] | None = None
+    target: int | None = None
+    minimum_position: int | None = None
+    slot: int | None = None
+    min_mana: int | None = None
+    beats: int | None = None
+    noun_damage: str | None = None
+    msg_off: str | None = None
+    msg_obj: str | None = None
+
+
+# What the packs' rows change of spells that code registers: of each spell, the
+# field and its value. A spell whose code is loaded again keeps them.
+spell_data: dict[str, dict[str, object]] = {}
+
+
+def spell_shown(name: str, spell: skill_type | None) -> None:
+    """A file registered (or took away) a spell: apply what the tables change."""
+    if spell is not None and name in spell_data:
+        skill_table[name] = spell.model_copy(update=spell_data[name])
+    sort_skill_table()
+
+
+SPELLS = registry.Kind("spell", skill_table, spell_shown)
 
 
 # The skills in the order that a prefix finds them: stock skill_lookup and

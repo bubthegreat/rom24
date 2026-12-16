@@ -55,7 +55,7 @@ def spell_ray_of_truth(ctx: api.SpellCtx) -> None:
         victim.send("The light seems powerless to affect you.\n")
         return
 
-    dam = game_utils.dice(level, 10)
+    dam = ctx.roll_damage(victim, level, lambda: game_utils.dice(level, 10))
     if handler_magic.saves_spell(level, victim, merc.DAM_HOLY):
         dam = game_utils.c_div(dam, 2)
 

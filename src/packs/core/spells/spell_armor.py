@@ -37,7 +37,7 @@ def spell_armor(ctx: api.SpellCtx) -> None:
     af.modifier = -20
     af.location = api.APPLY_AC
     af.bitvector = 0
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("You feel someone protecting you.\n")
     if ctx.ch is not victim:
         ctx.act("$N is protected by your magic.", None, victim, to=api.TO_CHAR)

@@ -55,7 +55,7 @@ def spell_change_sex(ctx: api.SpellCtx) -> None:
         af.modifier = game_utils.number_range(0, 2) - victim.sex
 
     af.bitvector = 0
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("You feel different.\n")
     handler_game.act(
         "$n doesn't look like $mself anymore...", victim, None, None, merc.TO_ROOM

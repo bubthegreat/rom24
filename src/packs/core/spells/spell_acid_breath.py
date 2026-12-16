@@ -42,10 +42,12 @@ def spell_acid_breath(ctx: api.SpellCtx) -> None:
     handler_game.act("You spit acid at $N.", ch, None, victim, merc.TO_CHAR)
 
     hpch = max(12, ch.hit)
-    hp_dam = game_utils.number_range(game_utils.c_div(hpch, 11) + 1, game_utils.c_div(hpch, 6))
-    dice_dam = game_utils.dice(level, 16)
+    def breath() -> int:
+        hp_dam = game_utils.number_range(game_utils.c_div(hpch, 11) + 1, game_utils.c_div(hpch, 6))
+        dice_dam = game_utils.dice(level, 16)
+        return max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
 
-    dam = max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
+    dam = ctx.roll_damage(victim, level, breath)
 
     if handler_magic.saves_spell(level, victim, merc.DAM_ACID):
         effects.acid_effect(victim, game_utils.c_div(level, 2), game_utils.c_div(dam, 4), merc.TARGET_CHAR)

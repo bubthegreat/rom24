@@ -47,7 +47,7 @@ def spell_detect_hidden(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_NONE
     af.modifier = 0
     af.bitvector = AffectFlag.DETECT_HIDDEN
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("Your awareness improves.\n")
     if ch != victim:
         ch.send("Ok.\n")

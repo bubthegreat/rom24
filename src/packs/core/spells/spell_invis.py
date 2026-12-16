@@ -48,7 +48,7 @@ def spell_invis(ctx: api.SpellCtx) -> None:
         af.location = merc.APPLY_NONE
         af.modifier = 0
         af.bitvector = ExtraFlag.INVIS
-        obj.affect_add(af)
+        ctx.put_affect(obj, af)
         handler_game.act("$p fades out of sight.", ch, obj, None, merc.TO_ALL)
         return
     # character invisibility */
@@ -64,6 +64,6 @@ def spell_invis(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_NONE
     af.modifier = 0
     af.bitvector = AffectFlag.INVISIBLE
-    cast("Living", victim).affect_add(af)  # Living: as above
+    ctx.put_affect(cast("Living", victim), af)  # Living: as above
     cast("Living", victim).send("You fade out of existence.\n")  # Living: as above
     return

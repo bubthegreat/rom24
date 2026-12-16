@@ -47,6 +47,6 @@ def spell_stone_skin(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_AC
     af.modifier = -40
     af.bitvector = 0
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     handler_game.act("$n's skin turns to stone.", victim, None, None, merc.TO_ROOM)
     victim.send("Your skin turns to stone.\n")

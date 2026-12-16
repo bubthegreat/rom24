@@ -18,6 +18,7 @@ against — engine internals can change behind it.
 from __future__ import annotations
 
 # typing.cast, not a bare cast: BaseCtx.cast (a spell) is a ctx method.
+import copy
 import types
 import typing
 from typing import TYPE_CHECKING
@@ -357,6 +358,21 @@ class SpellCtx(BaseCtx):
         self.target = victim
         self.target_type = target
 
+    def put_affect(self, target: Living | Items, paf: handler_game.AFFECT_DATA, join: bool = False) -> None:
+        """Put the spell's affect on ``target`` (``join``: to what it has of
+        it already). A pack may change it (hooks.spell_affects). ``paf`` itself
+        stays as it is, so a spell may use it again."""
+        for one in hooks.spell_affects(self.ch, self.sn, target, copy.deepcopy(paf)):
+            if join and not target.is_item:
+                typing.cast("Living", target).affect_join(one)  # Living: no item (is_item above)
+            else:
+                target.affect_add(one)
+
+    def roll_damage(self, victim: Living, level: int, roll: Callable[[], int]) -> int:
+        """The spell's damage before the save: ``roll()``, or what a pack
+        makes of it (hooks.spell_damage)."""
+        return hooks.spell_damage(self.ch, victim, self.sn, level, roll)
+
 
 def _command_shim(func: CommandFunc) -> DoFun:
     """One ctx shim per command func (shared across all its registered names)."""
@@ -442,6 +458,10 @@ def spell(
     def deco(func: _SpellF) -> _SpellF:
         def shim(sn: str, lvl: int, ch: Living, vo: Living | Items | None, tgt: int) -> None:
             if handler_magic.cast_refused(ch, vo):
+                return None
+            reason = hooks.spell_refusal(ch, sn, vo)
+            if reason:
+                ch.send(reason + "\n")
                 return None
             return func(SpellCtx(sn, lvl, ch, vo, tgt))
 

@@ -49,7 +49,7 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_NONE
     af.modifier = 0
     af.bitvector = AffectFlag.SANCTUARY
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     handler_game.act(
         "$n is surrounded by a white aura.", victim, None, None, merc.TO_ROOM
     )

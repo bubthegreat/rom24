@@ -48,7 +48,7 @@ def spell_sleep(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_NONE
     af.modifier = 0
     af.bitvector = AffectFlag.SLEEP
-    victim.affect_join(af)
+    ctx.put_affect(victim, af, join=True)
 
     if state_checks.IS_AWAKE(victim):
         victim.send("You feel very sleepy ..... zzzzzz.\n")

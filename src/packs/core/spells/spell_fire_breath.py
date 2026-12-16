@@ -45,10 +45,12 @@ def spell_fire_breath(ctx: api.SpellCtx) -> None:
     handler_game.act("You breath forth a cone of fire.", ch, None, None, merc.TO_CHAR)
 
     hpch = max(10, ch.hit)
-    hp_dam = game_utils.number_range(game_utils.c_div(hpch, 9) + 1, game_utils.c_div(hpch, 5))
-    dice_dam = game_utils.dice(level, 20)
+    def breath() -> int:
+        hp_dam = game_utils.number_range(game_utils.c_div(hpch, 9) + 1, game_utils.c_div(hpch, 5))
+        dice_dam = game_utils.dice(level, 20)
+        return max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
 
-    dam = max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
+    dam = ctx.roll_damage(victim, level, breath)
     effects.fire_effect(victim.in_room, level, game_utils.c_div(dam, 2), merc.TARGET_ROOM)  # ty: ignore[invalid-argument-type] a victim in no room: fire_effect raises AttributeError on the None room, as before: stock spell_fire_breath (magic.c 4511) passes the NULL in_room to fire_effect, which reads it
 
     for vch_id in cast("Room", victim.in_room).people[:]:  # Room: fire_effect above read victim.in_room's items, which raises AttributeError for None

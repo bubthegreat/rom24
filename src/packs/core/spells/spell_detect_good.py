@@ -47,7 +47,7 @@ def spell_detect_good(ctx: api.SpellCtx) -> None:
     af.modifier = 0
     af.location = merc.APPLY_NONE
     af.bitvector = AffectFlag.DETECT_GOOD
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("Your eyes tingle.\n")
     if ch != victim:
         ch.send("Ok.\n")

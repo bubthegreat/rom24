@@ -30,7 +30,8 @@ DAM_EACH = [
 )
 def spell_fireball(ctx: api.SpellCtx) -> None:
     level = max(0, min(ctx.level, len(DAM_EACH) - 1))
-    dam = ctx.rand(ctx.engine.game_utils.c_div(DAM_EACH[level], 2), DAM_EACH[level] * 2)
-    if ctx.engine.handler_magic.saves_spell(level, cast("Living", ctx.target), api.DAM_FIRE):  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    dam = ctx.roll_damage(victim, level, lambda: ctx.rand(ctx.engine.game_utils.c_div(DAM_EACH[level], 2), DAM_EACH[level] * 2))
+    if ctx.engine.handler_magic.saves_spell(level, victim, api.DAM_FIRE):
         dam = ctx.engine.game_utils.c_div(dam, 2)
-    ctx.damage(cast("Living", ctx.target), dam, ctx.sn, api.DAM_FIRE, True)  # Living: as above
+    ctx.damage(victim, dam, ctx.sn, api.DAM_FIRE, True)

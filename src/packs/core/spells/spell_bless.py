@@ -69,7 +69,7 @@ def spell_bless(ctx: api.SpellCtx) -> None:
         af.location = merc.APPLY_SAVES
         af.modifier = -1
         af.bitvector = ExtraFlag.BLESS
-        obj.affect_add(af)
+        ctx.put_affect(obj, af)
         handler_game.act("$p glows with a holy aura.", ch, obj, send_to=merc.TO_ALL)
         if obj.equipped_to is not None:
             ch.saving_throw = ch.saving_throw - 1
@@ -93,11 +93,11 @@ def spell_bless(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_HITROLL
     af.modifier = game_utils.c_div(level, 8)
     af.bitvector = 0
-    cast("Living", victim).affect_add(af)  # Living: as above
+    ctx.put_affect(cast("Living", victim), af)  # Living: as above
 
     af.location = merc.APPLY_SAVING_SPELL
     af.modifier = 0 - game_utils.c_div(level, 8)
-    cast("Living", victim).affect_add(af)  # Living: as above
+    ctx.put_affect(cast("Living", victim), af)  # Living: as above
     cast("Living", victim).send("You feel righteous.\n")  # Living: as above
     if ch is not victim:
         handler_game.act(

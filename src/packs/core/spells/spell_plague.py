@@ -53,7 +53,7 @@ def spell_plague(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_STR
     af.modifier = -5
     af.bitvector = AffectFlag.PLAGUE
-    victim.affect_join(af)
+    ctx.put_affect(victim, af, join=True)
 
     victim.send("You scream in agony as plague sores erupt from your skin.\n")
     handler_game.act(

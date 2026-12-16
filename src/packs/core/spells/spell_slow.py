@@ -66,7 +66,7 @@ def spell_slow(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_DEX
     af.modifier = -1 - (level >= 18) - (level >= 25) - (level >= 32)
     af.bitvector = AffectFlag.SLOW
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("You feel yourself slowing d o w n...\n")
     handler_game.act(
         "$n starts to move in slow motion.", victim, None, None, merc.TO_ROOM

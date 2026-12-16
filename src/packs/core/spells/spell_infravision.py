@@ -49,6 +49,6 @@ def spell_infravision(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_NONE
     af.modifier = 0
     af.bitvector = AffectFlag.INFRARED
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("Your eyes glow red.\n")
     return

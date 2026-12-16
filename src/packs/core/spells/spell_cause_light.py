@@ -32,7 +32,8 @@ def spell_cause_light(ctx: api.SpellCtx) -> None:
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
     fight.damage(
-        ch, victim, game_utils.dice(1, 8) + game_utils.c_div(level, 3), sn, merc.DAM_HARM, True
+        ch, victim, ctx.roll_damage(victim, level, lambda: game_utils.dice(1, 8) + game_utils.c_div(level, 3)), sn,
+        merc.DAM_HARM, True,
     )
     fight.check_killer
     return

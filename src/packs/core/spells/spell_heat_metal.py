@@ -185,6 +185,8 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
         ch.send("Your spell had no effect.\n")
         victim.send("You feel momentarily warmer.\n")
     else:  # damage!  */
+        heat = dam
+        dam = ctx.roll_damage(victim, level, lambda: heat)
         if handler_magic.saves_spell(level, victim, merc.DAM_FIRE):
             dam = game_utils.c_div(2 * dam, 3)
         fight.damage(ch, victim, dam, sn, merc.DAM_FIRE, True)

@@ -57,7 +57,7 @@ def spell_demonfire(ctx: api.SpellCtx) -> None:
             merc.TO_VICT,
         )
         ch.send("You conjure forth the demons of hell!\n")
-    dam = game_utils.dice(level, 10)
+    dam = ctx.roll_damage(victim, level, lambda: game_utils.dice(level, 10))
     if handler_magic.saves_spell(level, victim, merc.DAM_NEGATIVE):
         dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_NEGATIVE, True)

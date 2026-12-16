@@ -31,5 +31,7 @@ def spell_cause_critical(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     target = ctx.target_type
-    fight.damage(ch, victim, game_utils.dice(3, 8) + level - 6, sn, merc.DAM_HARM, True)
+    fight.damage(
+        ch, victim, ctx.roll_damage(victim, level, lambda: game_utils.dice(3, 8) + level - 6), sn, merc.DAM_HARM, True
+    )
     return

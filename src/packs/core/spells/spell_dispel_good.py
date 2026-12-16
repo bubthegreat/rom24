@@ -48,11 +48,13 @@ def spell_dispel_good(ctx: api.SpellCtx) -> None:
         return
 
     if victim.hit > (ch.level * 4):
-        dam = game_utils.dice(level, 4)
+        dam = ctx.roll_damage(victim, level, lambda: game_utils.dice(level, 4))
     else:
         # Stock magic.c 2004: UMAX(victim->hit, dice(level,4)) is a macro,
         # so dice rolls again when its first roll is the larger.
-        dam = game_utils.c_umax(victim.hit, lambda: game_utils.dice(level, 4))
+        dam = ctx.roll_damage(
+            victim, level, lambda: game_utils.c_umax(victim.hit, lambda: game_utils.dice(level, 4))
+        )
     if handler_magic.saves_spell(level, victim, merc.DAM_NEGATIVE):
         dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_NEGATIVE, True)

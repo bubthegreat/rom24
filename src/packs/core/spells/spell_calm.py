@@ -97,7 +97,7 @@ def spell_calm(ctx: api.SpellCtx) -> None:
             else:
                 af.modifier = -2
             af.bitvector = AffectFlag.CALM
-            vch.affect_add(af)
+            ctx.put_affect(vch, af)
 
             af.location = merc.APPLY_DAMROLL
-            vch.affect_add(af)
+            ctx.put_affect(vch, af)

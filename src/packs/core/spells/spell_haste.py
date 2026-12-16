@@ -71,7 +71,7 @@ def spell_haste(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_DEX
     af.modifier = 1 + (level >= 18) + (level >= 25) + (level >= 32)
     af.bitvector = AffectFlag.HASTE
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("You feel yourself moving more quickly.\n")
     handler_game.act("$n is moving more quickly.", victim, None, None, merc.TO_ROOM)
     if ch != victim:

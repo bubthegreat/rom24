@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import functools
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api
@@ -57,7 +58,7 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
         merc.TO_VICT,
     )
 
-    dam = game_utils.dice(level, 6)
+    dam = ctx.roll_damage(victim, level, lambda: game_utils.dice(level, 6))
     if handler_magic.saves_spell(level, victim, merc.DAM_LIGHTNING):
         dam = game_utils.c_div(dam, 3)
     fight.damage(ch, victim, dam, sn, merc.DAM_LIGHTNING, True)
@@ -83,7 +84,7 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
                 handler_game.act(
                     "The bolt hits you!", tmp_vict, None, None, merc.TO_CHAR
                 )
-                dam = game_utils.dice(level, 6)
+                dam = ctx.roll_damage(tmp_vict, level, functools.partial(game_utils.dice, level, 6))
                 if handler_magic.saves_spell(level, tmp_vict, merc.DAM_LIGHTNING):
                     dam = game_utils.c_div(dam, 3)
                 fight.damage(ch, tmp_vict, dam, sn, merc.DAM_LIGHTNING, True)
@@ -111,7 +112,7 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
                 "The bolt arcs to $n...whoops!", ch, None, None, merc.TO_ROOM
             )
             ch.send("You are struck by your own lightning!\n")
-            dam = game_utils.dice(level, 6)
+            dam = ctx.roll_damage(ch, level, functools.partial(game_utils.dice, level, 6))
             if handler_magic.saves_spell(level, ch, merc.DAM_LIGHTNING):
                 dam = game_utils.c_div(dam, 3)
             fight.damage(ch, ch, dam, sn, merc.DAM_LIGHTNING, True)

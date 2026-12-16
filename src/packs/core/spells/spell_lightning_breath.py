@@ -45,10 +45,12 @@ def spell_lightning_breath(ctx: api.SpellCtx) -> None:
     )
 
     hpch = max(10, ch.hit)
-    hp_dam = game_utils.number_range(game_utils.c_div(hpch, 9) + 1, game_utils.c_div(hpch, 5))
-    dice_dam = game_utils.dice(level, 20)
+    def breath() -> int:
+        hp_dam = game_utils.number_range(game_utils.c_div(hpch, 9) + 1, game_utils.c_div(hpch, 5))
+        dice_dam = game_utils.dice(level, 20)
+        return max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
 
-    dam = max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
+    dam = ctx.roll_damage(victim, level, breath)
 
     if handler_magic.saves_spell(level, victim, merc.DAM_LIGHTNING):
         effects.shock_effect(victim, game_utils.c_div(level, 2), game_utils.c_div(dam, 4), merc.TARGET_CHAR)

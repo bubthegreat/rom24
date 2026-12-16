@@ -590,13 +590,13 @@ class Living(
             )
 
     def is_good(self) -> bool:
-        return self.alignment >= 350
+        return hooks.alignment_side(self) == "good"
 
     def is_evil(self) -> bool:
-        return self.alignment <= -350
+        return hooks.alignment_side(self) == "evil"
 
     def is_neutral(self) -> bool:
-        return not self.is_good() and not self.is_evil()
+        return hooks.alignment_side(self) == "neutral"
 
     def is_awake(self) -> bool:
         return self.position > merc.POS_SLEEPING

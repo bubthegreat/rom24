@@ -47,7 +47,7 @@ def spell_protection_evil(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_SAVING_SPELL
     af.modifier = -1
     af.bitvector = AffectFlag.PROTECT_EVIL
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("You feel holy and pure.\n")
     if ch != victim:
         handler_game.act("$N is protected from evil.", ch, None, victim, merc.TO_CHAR)

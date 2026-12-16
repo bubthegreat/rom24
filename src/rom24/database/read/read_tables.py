@@ -4,7 +4,7 @@ import json
 import logging
 import os
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from pydantic import ValidationError
 
@@ -49,10 +49,13 @@ def stage(chosen: list[packs.Pack]) -> Staged:
                 before[word] = {earlier.name for earlier in chosen[: chosen.index(pack)]}
 
     staged: list[tuple[SaveToken, _Rows]] = []
+    spell_data: dict[str, dict[str, object]] = {}
     told: list[str] = []  # for the load report
     counts: dict[str, int] = {}
     for tok in tables:
         rows, owners = _merge(tok, chosen, told)
+        if tok.name == "skill_table":
+            spell_data = _spell_data(tok, rows, owners)
         if tok.name == "skill_table" and "skills" in kept:
             for name in [n for n, pack in owners.items() if pack.name in before["skills"] and n not in kept["skills"]]:
                 del rows[name], owners[name]
@@ -77,7 +80,11 @@ def stage(chosen: list[packs.Pack]) -> Staged:
                 order.clear()
                 order.update(orders[word][-1][1])
         interp.hidden.clear()
-        const.SPELLS.restore()  # an earlier read may have left some out
+        const.spell_data.clear()
+        const.spell_data.update(spell_data)
+        const.SPELLS.restore()  # an earlier read may have left some out, or changed some
+        for name in spell_data:
+            const.spell_shown(name, const.SPELLS.layers(name)[-1].thing)
         for kind, word in ((interp.COMMANDS, "commands"), (const.SPELLS, "skills")):
             gone = {
                 name for name in kind.table
@@ -152,6 +159,10 @@ def _merge(tok: SaveToken, chosen: list[packs.Pack], told: list[str]) -> tuple[d
             override = isinstance(value, dict) and value.pop("__override__", False)
             if not isinstance(override, bool):
                 wrong.append("row %r: __override__ must be true or false, not %r" % (key, override))
+            elif override and _spells_of_code(tok, key, pack, chosen):
+                # An earlier pack's code has the spell: the row changes its numbers (_spell_data).
+                lines.append("%s %r: %s over %s" % (tok.name, key, pack.name, const.SPELLS.source(str(key))))
+                value = {**cast("dict[str, object]", rows.get(key, {})), **value, "__override__": True}
             elif override and key not in rows:
                 wrong.append("row %r: __override__ is true, but no earlier pack has this row" % key)
             elif key in rows and not override:
@@ -165,6 +176,30 @@ def _merge(tok: SaveToken, chosen: list[packs.Pack], told: list[str]) -> tuple[d
             raise ValueError("bad table file %s: %s" % (path, "\n".join(wrong)))
     told += lines
     return rows, owners
+
+
+def _spells_of_code(tok: SaveToken, key: str | int, pack: packs.Pack, chosen: list[packs.Pack]) -> bool:
+    """Whether the live spell of that name is from the code of a pack before
+    ``pack``."""
+    if tok.name != "skill_table" or not isinstance(key, str) or key not in const.SPELLS.registered():
+        return False
+    return (const.SPELLS.source(key) or registry.ENGINE).split("/")[0] in {one.name for one in chosen[: chosen.index(pack)]}
+
+
+def _spell_data(tok: SaveToken, rows: dict[str | int, object], owners: dict[str | int, packs.Pack]) -> dict[str, dict[str, object]]:
+    """Take the rows that change a spell of code out of ``rows``, checked."""
+    found: dict[str, dict[str, object]] = {}
+    mistakes: list[str] = []
+    for key in [key for key, row in rows.items() if isinstance(row, dict) and row.get("__override__")]:
+        row = {name: value for name, value in cast("dict[str, object]", rows.pop(key)).items() if name != "__override__"}
+        path = _path(tok, owners.pop(key))
+        try:
+            found[str(key)] = const.SpellData.model_validate(row).model_dump(exclude_none=True)
+        except ValidationError as exc:
+            mistakes += ["bad table file %s: row %r%s" % (path, key, sections.mistake(error)) for error in exc.errors()]
+    if mistakes:
+        raise ValueError("\n".join(mistakes))
+    return found
 
 
 def _check(tok: SaveToken, rows: dict[str | int, object], owners: dict[str | int, packs.Pack]) -> None:

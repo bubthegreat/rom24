@@ -47,7 +47,7 @@ def spell_shield(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_AC
     af.modifier = -20
     af.bitvector = 0
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     handler_game.act(
         "$n is surrounded by a force shield.", victim, None, None, merc.TO_ROOM
     )

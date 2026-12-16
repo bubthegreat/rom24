@@ -49,6 +49,6 @@ def spell_pass_door(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_NONE
     af.modifier = 0
     af.bitvector = AffectFlag.PASS_DOOR
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     handler_game.act("$n turns translucent.", victim, None, None, merc.TO_ROOM)
     victim.send("You turn translucent.\n")

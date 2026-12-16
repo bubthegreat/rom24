@@ -73,7 +73,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
         af.location = merc.APPLY_SAVES
         af.modifier = +1
         af.bitvector = ExtraFlag.EVIL
-        obj.affect_add(af)
+        ctx.put_affect(obj, af)
 
         handler_game.act("$p glows with a malevolent aura.", ch, obj, None, merc.TO_ALL)
 
@@ -94,11 +94,11 @@ def spell_curse(ctx: api.SpellCtx) -> None:
     af.location = merc.APPLY_HITROLL
     af.modifier = -1 * game_utils.c_div(level, 8)
     af.bitvector = AffectFlag.CURSE
-    cast("Living", victim).affect_add(af)  # Living: as above
+    ctx.put_affect(cast("Living", victim), af)  # Living: as above
 
     af.location = merc.APPLY_SAVING_SPELL
     af.modifier = game_utils.c_div(level, 8)
-    cast("Living", victim).affect_add(af)  # Living: as above
+    ctx.put_affect(cast("Living", victim), af)  # Living: as above
 
     cast("Living", victim).send("You feel unclean.\n")  # Living: as above
     if ch != victim:

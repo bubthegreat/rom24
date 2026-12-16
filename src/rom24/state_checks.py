@@ -89,15 +89,15 @@ def GET_AGE(ch: Pc) -> int:
 
 
 def IS_GOOD(ch: Living) -> bool:
-    return ch.alignment >= 350
+    return ch.is_good()
 
 
 def IS_EVIL(ch: Living) -> bool:
-    return ch.alignment <= -350
+    return ch.is_evil()
 
 
 def IS_NEUTRAL(ch: Living) -> bool:
-    return not IS_GOOD(ch) and not IS_EVIL(ch)
+    return ch.is_neutral()
 
 
 def IS_AWAKE(ch: Living) -> bool:

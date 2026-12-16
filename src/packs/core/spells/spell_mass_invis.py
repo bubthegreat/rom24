@@ -45,5 +45,5 @@ def spell_mass_invis(ctx: api.SpellCtx) -> None:
         af.location = merc.APPLY_NONE
         af.modifier = 0
         af.bitvector = AffectFlag.INVISIBLE
-        gch.affect_add(af)
+        ctx.put_affect(gch, af)
     ch.send("Ok.\n")

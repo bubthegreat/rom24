@@ -67,7 +67,7 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
     af.location = 0
     af.modifier = 0
     af.bitvector = AffectFlag.CHARM
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     handler_game.act("Isn't $n just so nice?", ch, None, victim, merc.TO_VICT)
     if ch is not victim:
         handler_game.act(

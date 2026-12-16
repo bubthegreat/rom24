@@ -89,7 +89,9 @@ def spell_chill_touch(ctx: api.SpellCtx) -> None:
 
     level = min(level, len(dam_each) - 1)
     level = max(0, level)
-    dam = game_utils.number_range(game_utils.c_div(dam_each[level], 2), dam_each[level] * 2)
+    dam = ctx.roll_damage(
+        victim, level, lambda: game_utils.number_range(game_utils.c_div(dam_each[level], 2), dam_each[level] * 2)
+    )
     if not handler_magic.saves_spell(level, victim, merc.DAM_COLD):
         handler_game.act("$n turns blue and shivers.", victim, None, None, merc.TO_ROOM)
         af = handler_game.AFFECT_DATA()
@@ -100,7 +102,7 @@ def spell_chill_touch(ctx: api.SpellCtx) -> None:
         af.location = merc.APPLY_STR
         af.modifier = -1
         af.bitvector = 0
-        victim.affect_join(af)
+        ctx.put_affect(victim, af, join=True)
     else:
         dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_COLD, True)

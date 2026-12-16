@@ -49,7 +49,7 @@ def spell_earthquake(ctx: api.SpellCtx) -> None:
                     fight.damage(ch, vch, 0, sn, merc.DAM_BASH, True)
                 else:
                     fight.damage(
-                        ch, vch, level + game_utils.dice(2, 8), sn, merc.DAM_BASH, True
+                        ch, vch, ctx.roll_damage(vch, level, lambda: level + game_utils.dice(2, 8)), sn, merc.DAM_BASH, True
                     )
             continue
 

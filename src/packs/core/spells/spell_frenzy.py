@@ -74,14 +74,14 @@ def spell_frenzy(ctx: api.SpellCtx) -> None:
     af.bitvector = 0
 
     af.location = merc.APPLY_HITROLL
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
 
     af.location = merc.APPLY_DAMROLL
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
 
     af.modifier = 10 * game_utils.c_div(level, 12)
     af.location = merc.APPLY_AC
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
 
     victim.send("You are filled with holy wrath!\n")
     handler_game.act(

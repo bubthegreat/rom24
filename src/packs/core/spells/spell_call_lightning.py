@@ -61,12 +61,13 @@ def spell_call_lightning(ctx: api.SpellCtx) -> None:
             continue
         if vch.in_room == ch.in_room:
             if vch is not ch and (not vch.is_npc() if ch.is_npc() else vch.is_npc()):
+                struck = ctx.roll_damage(vch, level, lambda: dam)  # one roll for all; a pack may change each
                 fight.damage(
                     ch,
                     vch,
-                    game_utils.c_div(dam, 2)
+                    game_utils.c_div(struck, 2)
                     if handler_magic.saves_spell(level, vch, merc.DAM_LIGHTNING)
-                    else dam,
+                    else struck,
                     sn,
                     merc.DAM_LIGHTNING,
                     True,

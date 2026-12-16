@@ -47,7 +47,7 @@ def spell_fly(ctx: api.SpellCtx) -> None:
     af.location = 0
     af.modifier = 0
     af.bitvector = AffectFlag.FLYING
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("Your feet rise off the ground.\n")
     handler_game.act("$n's feet rise off the ground.", victim, None, None, merc.TO_ROOM)
     return
