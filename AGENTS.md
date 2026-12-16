@@ -18,7 +18,7 @@ happens. There are three kinds:
   pack answers it with `@api.hook(...)`. That file is the full list and the
   source of truth; read its top docstring for the kinds of hook.
 - A **registry**: a named list a pack adds to, such as `@api.command`,
-  `@api.spell`, `api.wear_slot`, `api.flag` or `@api.section`
+  `@api.spell`, `api.channel`, `api.wear_slot`, `api.flag` or `@api.section`
   (`src/rom24/api.py` has them all).
 - A **table**: a JSON file of rows, such as `race_table.json`. A pack adds rows
   or, with `"replaces"` in its `pack.json`, takes the place of stock's table.

@@ -50,7 +50,8 @@ def _guide_code(pack: Path) -> None:
 def _guide_portal(pack: Path) -> None:
     """The guide's portal into the glade from stock's temple: a row of the
     glade's objects.json and one of its resets.json ("Getting into a new area")."""
-    portal, reset = (json.loads(block) for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S))
+    blocks = re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S)
+    portal, reset = (json.loads(block) for block in blocks[:2])
     glade = pack / "areas" / "glade"
     for name, row in (("objects.json", portal), ("resets.json", reset)):
         rows = json.loads((glade / name).read_text(encoding="utf-8"))
@@ -99,6 +100,8 @@ def test_a_new_pack_is_played_over_telnet(tmp_path: Path, world: bool) -> None:
         p.cmd("cast glimmer", expect=r"A soft glimmer surrounds you\.")  # the spell
         p.cmd("sset Zorbo fishing 100")
         p.cmd("fish", expect=r"You catch a trout!")  # the guide's skill
+        p.cmd("newbie hi", expect=r"You newbie 'hi'")  # the guide's channel
+        p.cmd("channels", expect=r"newbie         ON")
         p.cmd("recall", expect=r"The Temple")
         if world:  # the world's temple has an exit to the glade
             p.cmd("east", expect=r"A Quiet Glade")

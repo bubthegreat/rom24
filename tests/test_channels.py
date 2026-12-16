@@ -208,8 +208,7 @@ def test_who_hears_a_stock_channel(two):
 
 
 NEWBIE = (
-    "OFF = api.flag(api.CommFlag, 'zznonewbie', 1 << 30)\n"
-    "api.channel('newbie', off=OFF, to_others=\"[[NEWBIE]] $n: $t\", scope=%s)\n"
+    "api.channel('newbie', off=api.CommFlag.NOCLAN, to_others=\"[[NEWBIE]] $n: $t\", scope=%s)\n"
 )
 
 

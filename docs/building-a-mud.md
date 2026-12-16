@@ -154,6 +154,9 @@ what you want, and add `"__override__": true`. A table's row does the same.
 The name says what for. A pack may change the lag of any command, stock's too:
 
 ```python
+from rom24 import api
+
+
 @api.hook(api.hooks.wait_pulses)
 def lag(ch, pulses, what):
     return pulses // 2 if what == "shout" else None  # None: stock's
@@ -176,10 +179,11 @@ stock's text.
 - `api.wear_label("waist", "<girt about waist>  ")`: the words of a stock place.
 
 ```python
+from rom24 import api, handler_item
+
+
 @api.hook(api.hooks.item_line)
 def item_line(item, viewer, short):
-    from rom24 import handler_item
-
     line = handler_item.format_item_to_char(item, viewer, short)  # stock's
     return "(Cursed) " + line if line and item.extra_flags & api.ExtraFlag.NO_DROP else None
 ```
