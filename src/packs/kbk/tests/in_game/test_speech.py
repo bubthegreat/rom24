@@ -28,6 +28,21 @@ def test_the_channels_are_kbks(players, said):
     assert not {"gossip", "music", "quote", "grats"} & set(said(ch).split())
 
 
+def test_stock_commands_that_kbk_has_not(players, said):
+    """KBK's interp.c has no shout, clan, noloot, tap or play: it has yell, its
+    cabals' cb, and sacrifice and junk."""
+    ch = players("Spnoshout", level=merc.MAX_LEVEL)
+    for line in ("shout hi", "clan hi", "noloot", "play list"):
+        run(ch, line)
+        assert said(ch) == "Huh?\n", line
+    run(ch, "tap")  # KBK's social "taps"
+    assert said(ch) == "You tap your foot impatiently.\n"
+    run(ch, "commands")
+    shown = set(said(ch).split())
+    assert not {"shout", "clan", "noloot", "tap", "play"} & shown
+    assert {"yell", "cb", "sacrifice", "junk"} <= set(interp.cmd_table)
+
+
 def test_the_short_names_of_kbk(booted_world):
     """KBK interp.c 309, 363: bj is blackjack, td throwdown."""
     table = interp.cmd_table
@@ -42,7 +57,7 @@ def test_what_stops_each_way_to_talk(players, said, online):  # noqa: F811
     ch.reply = other
     lines = {
         "tigerclaw": {"say x": THROAT, "reply x": THROAT, "yell x": THROAT, "whisper x": THROAT, "question x": THROAT,
-                      "globaltalk x": THROAT, "shout x": THROAT},
+                      "globaltalk x": THROAT},
         "silence": {"say x": NO_WORDS, "yell x": NO_WORDS, "gtell x": NO_WORDS, "auction x": NO_WORDS, "tell spother x": NO_WORDS},
         "gag": {"say x": MUFFLED, "reply x": MUFFLED, "yell": MUFFLED, "emote": MUFFLED, ", x": MUFFLED, "pmote x": MUFFLED, "gtell": MUFFLED,
                 "answer x": MUFFLED, "globaltalk x": "That won't work with a gag in your mouth.\n", "say": "Say what?\n"},

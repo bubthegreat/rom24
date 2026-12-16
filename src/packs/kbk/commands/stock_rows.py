@@ -2,7 +2,7 @@
 under KBK's own rows of interp.c cmd_table where those differ from stock's:
 the level, the position, a short name or whether the command list shows it.
 Core's function answers, found again at each call (a reload of core is seen).
-And stock's channels that KBK has not: they go."""
+And stock's commands that KBK has not: they go."""
 
 from __future__ import annotations
 
@@ -38,6 +38,8 @@ for _name, _func, _pos, _level, _log, _before in (
 ):
     api.register(_name, _core("core/commands/%s.py" % _func, _func), pos=_pos, level=_level, log=_log, before=_before, override=None)
 
-# KBK interp.c has none of these channels ("." is gossip's short name).
-for _name in ("gossip", ".", "music", "quote", "grats"):
+# KBK interp.c has none of these. Channels ("." is gossip's short name; KBK has
+# yell, and cb for a cabal), then the jukebox's play, noloot, and sacrifice's
+# other name tap (KBK has junk).
+for _name in ("gossip", ".", "music", "quote", "grats", "shout", "clan", "play", "noloot", "tap"):
     api.drop_command(_name)
