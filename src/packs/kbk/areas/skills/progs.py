@@ -888,7 +888,8 @@ def fight_prog_animate_weapon(ctx: Ctx) -> None:
     dr = ch.damroll  # KBK's GET_DAMROLL (merc.h 3278)
 
     def hit(times: int, dam_type: int, noun: str) -> None:
-        _kbk().damage_new(ch, victim, game_utils.dice(dr, times), dam_type, noun)
+        kbk_fight = api.pack_module("kbk/lib/fight.py")
+        kbk_fight.named_blow(ch, victim, game_utils.dice(dr, times), dam_type, noun)
 
     spin = ("$n begins spinning wildly and soars into you!", "$n begins spinning wildly and soars into $N!")
     arcing = ("$n cleaves you with a wide arcing slash!", "$n cleaves $N with a wide arcing slash!")

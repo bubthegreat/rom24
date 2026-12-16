@@ -7,7 +7,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING
 
-from rom24 import api, fight, handler_game, interp
+from rom24 import api, handler_game, interp
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -34,19 +34,6 @@ def is_worn(obj: Items) -> bool:
 def find_affect(ch: Living, sn: str) -> handler_game.AFFECT_DATA | None:
     """KBK affect_find: the newest affect of that type."""
     return next((af for af in ch.affected if af.type == sn), None)
-
-
-def damage_new(
-    ch: Living, victim: Living, dam: int, dam_type: int, noun: str, multiplier: int = HIT_NOMULT, addition: int = 0
-) -> bool:
-    """KBK fight.c 1929 damage_new(..., HIT_UNBLOCKABLE, addition, multiplier,
-    noun): the addition, then the multiplier (in hundredths, /100.1), as
-    damage_newer 1502-1506 has them. The rest of KBK's damage is not here:
-    it goes through the engine's damage, with the noun as its word."""
-    dam += addition
-    if multiplier != HIT_NOMULT:
-        dam = int(dam * (multiplier / 100.1))
-    return fight.damage(ch, victim, dam, noun, dam_type, True)
 
 
 def command(ch: Living, name: str, argument: str) -> None:

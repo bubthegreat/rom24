@@ -128,6 +128,18 @@ def test_kats_tattoo_calls_the_banshee(ch, foe, item, monkeypatch):
     assert foe.is_affected("plague") and foe.is_affected("poison") and foe.is_affected("haunting")
 
 
+def test_a_named_blow_asks_no_safety(ch, players, item, monkeypatch):
+    """KBK fight.c damage_newer 1486: is_safe only when the blow has no noun.
+    The banshee's three "death coil" (iprog.c 984-986) hurt even a newbie."""
+    newbie = players("Kbkcoiled")
+    newbie.packs["kbk"].newbie, newbie.hit, newbie.max_hit = True, 30000, 30000
+    assert fight.is_safe(ch, newbie)
+    item(52, "float")
+    rolls(monkeypatch, 95, 100, 100, 100, 50)
+    fight_round(ch, newbie)
+    assert newbie.hit < 30000 and "death coil" in text(ch)
+
+
 def test_daedelexs_tattoo_hastes_and_blinds(ch, foe, item, monkeypatch):
     item(60, "float")
     said = run(ch, "invoke tattoo")

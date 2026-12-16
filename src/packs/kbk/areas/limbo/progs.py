@@ -72,6 +72,7 @@ def invoke_prog_tattoo_detlef(ctx: Ctx) -> None:
 @api.on_fight(obj=KAT)
 def fight_prog_tattoo_kat(ctx: Ctx) -> None:
     """KBK iprog.c 967-1038."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, obj = _who(ctx)
     victim = ch.fighting
@@ -84,7 +85,7 @@ def fight_prog_tattoo_kat(ctx: Ctx) -> None:
         act("A pale banshee fades into existence and enters the body of $n.", ch, None, victim, merc.TO_VICT)
         act("A pale banshee fades into existence and enters your body.", ch, None, victim, merc.TO_CHAR)
         for _coil in range(3):
-            _kbk().damage_new(ch, victim, game_utils.number_range(100, 150), merc.DAM_NEGATIVE, "death coil")
+            kbk_fight.named_blow(ch, victim, game_utils.number_range(100, 150), merc.DAM_NEGATIVE, "death coil")
         act("$n's body seems more frail as the banshee leaves him.", ch, None, victim, merc.TO_NOTVICT)
         act("$n's body seems more frail as the banshee leaves him.", ch, None, victim, merc.TO_VICT)
         act("Your body feels more frail as the banshee leaves you.", ch, None, victim, merc.TO_CHAR)
@@ -93,7 +94,7 @@ def fight_prog_tattoo_kat(ctx: Ctx) -> None:
         act("A wicked grin plays across $n's features as a knife appears in $s hand.", ch, None, None, merc.TO_ROOM)
         act("You feel a sinister force taking you over.", ch, None, None, merc.TO_CHAR)
         dam = game_utils.dice(game_utils.number_range(ch.level, 60), 6)
-        _kbk().damage_new(ch, victim, dam, merc.DAM_PIERCE, "savage knifing")
+        kbk_fight.named_blow(ch, victim, dam, merc.DAM_PIERCE, "savage knifing")
         if not victim.is_affected("plague"):
             victim.affect_add(
                 handler.init_affect(
@@ -242,6 +243,7 @@ def _channel(ch: Living, level: int, damroll: int) -> None:
 @api.on_fight(obj=ZORNATH)
 def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
     """KBK iprog.c 1914-2038. KBK's gsn_zornath is the skill "omnipotent wrath"."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, obj = _who(ctx)
     victim = ch.fighting
     chance = game_utils.number_percent()
@@ -258,7 +260,7 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
         act("A bolt of energy explodes from within $n towards $N!", ch, None, victim, merc.TO_NOTVICT)
         act("A bolt of energy explodes from within $n towards you!", ch, None, victim, merc.TO_VICT)
         act("A bolt of energy explodes towards $N from within you!", ch, None, victim, merc.TO_CHAR)
-        _kbk().damage_new(ch, victim, 60, merc.DAM_SLASH, "crackling bolt", 100 + counter * 15)
+        kbk_fight.named_blow(ch, victim, 60, merc.DAM_SLASH, "crackling bolt", 100 + counter * 15)
     if counter >= 7:
         act("Zornath's energy heals $n!", ch, None, victim, merc.TO_NOTVICT)
         act("Zornath's energy heals $n!", ch, None, victim, merc.TO_VICT)
@@ -279,7 +281,7 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
         if not victim.is_npc():
             api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         else:
-            _kbk().damage_new(ch, victim, game_utils.number_range(100, 150), merc.DAM_SLASH, "wrath of Zornath", 1500)
+            kbk_fight.named_blow(ch, victim, game_utils.number_range(100, 150), merc.DAM_SLASH, "wrath of Zornath", 1500)
         ch.affect_strip("omnipotent wrath")
         return
     if chance <= 100 - counter * 5:
@@ -302,7 +304,7 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
     act("The energy stored within $n unleashes itself suddenly and rips through $N!", ch, None, victim, merc.TO_NOTVICT)
     act("The energy stored within $n unleashes itself suddenly and rips through you!", ch, None, victim, merc.TO_VICT)
     act("The energy stored within you unleashes itself suddenly and rips through $N!", ch, None, victim, merc.TO_CHAR)
-    _kbk().damage_new(ch, victim, 100, merc.DAM_SLASH, "omnipotent wrath", counter * 40)
+    kbk_fight.named_blow(ch, victim, 100, merc.DAM_SLASH, "omnipotent wrath", counter * 40)
     ch.affect_strip("omnipotent wrath")
 
 

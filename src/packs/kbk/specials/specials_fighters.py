@@ -56,13 +56,6 @@ def _off(ch: Living) -> int:
     return int(getattr(ch, "off_flags", 0))
 
 
-def _damage_new(ch: Living, victim: Living, dam: int, dam_type: int, noun: str) -> None:
-    """KBK ``damage_new(ch, victim, dam, TYPE_UNDEFINED, dam_type, TRUE,
-    HIT_UNBLOCKABLE, HIT_NOADD, HIT_NOMULT, noun)``."""
-    f = _fight()
-    f.damage_new(ch, victim, dam, merc.TYPE_UNDEFINED, dam_type, True, f.HIT_UNBLOCKABLE, f.HIT_NOADD, f.HIT_NOMULT, noun)
-
-
 def _blows(ch: Npc, victim: Living, hits: int, miss_over: int, dt: str) -> None:
     """The blows of a flurry, a pincer or a drum: each misses when
     number_percent() is past ``miss_over`` (a damage of 0), else hits."""
@@ -269,13 +262,13 @@ def spec_destructorrage(ch: Npc) -> bool:
             continue
         handler_game.act("$n lets out a wild warcry and begins attacking you in a berserker rage!", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n lets out a wild warcry and begins attacking $N in a berserker rage!", ch, None, victim, merc.TO_NOTVICT)
-        _damage_new(ch, victim, game_utils.number_range(60, 70), merc.DAM_BASH, "berserker fury")
+        _fight().named_blow(ch, victim, game_utils.number_range(60, 70), merc.DAM_BASH, "berserker fury")
         if victim.in_room == ch.in_room:
-            _damage_new(ch, victim, game_utils.number_range(60, 70), merc.DAM_BASH, "berserker fury")
+            _fight().named_blow(ch, victim, game_utils.number_range(60, 70), merc.DAM_BASH, "berserker fury")
         if game_utils.number_percent() < 60 and h.present(victim):
             handler_game.act("You find a moment of weakness in $n's furious assault!", ch, None, victim, merc.TO_VICT)
             handler_game.act("$N finds a moment of weakness in $n's furious assault!", ch, None, victim, merc.TO_NOTVICT)
-            _damage_new(victim, ch, game_utils.number_range(100, 120), merc.DAM_BASH, "reprisal")
+            _fight().named_blow(victim, ch, game_utils.number_range(100, 120), merc.DAM_BASH, "reprisal")
     return True
 
 
@@ -410,7 +403,7 @@ def spec_destructorcombo(ch: Npc) -> bool:
         return True
     handler_game.act("$n yells and charges towards you, barreling into you with his body!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n yells and charges towards $N, barreling into him with his body!", ch, None, victim, merc.TO_NOTVICT)
-    _damage_new(ch, victim, game_utils.number_range(40, 60), merc.DAM_BASH, "charge")
+    _fight().named_blow(ch, victim, game_utils.number_range(40, 60), merc.DAM_BASH, "charge")
     chance = game_utils.number_percent()
     for below, end_vict, end_room, beats, next_vict, next_room, blow in COMBO:
         if chance < below:
@@ -424,12 +417,12 @@ def spec_destructorcombo(ch: Npc) -> bool:
         if blow is None:
             handler_game.act(next_room, ch, None, victim, merc.TO_VICT)
             for _blow in range(3):
-                _damage_new(ch, victim, game_utils.number_range(70, 95), merc.DAM_BASH, "pummeling blow")
+                _fight().named_blow(ch, victim, game_utils.number_range(70, 95), merc.DAM_BASH, "pummeling blow")
             _state().wait_state(victim, 6)
             return True
         handler_game.act(next_room, ch, None, victim, merc.TO_NOTVICT)
         low, high, noun = blow
-        _damage_new(ch, victim, game_utils.number_range(low, high), merc.DAM_BASH, noun)
+        _fight().named_blow(ch, victim, game_utils.number_range(low, high), merc.DAM_BASH, noun)
     return True
 
 
@@ -454,18 +447,18 @@ def spec_agamemnon(ch: Npc) -> bool:
     if game_utils.number_percent() < 60:
         handler_game.act("$n brings its appendages around in a deadly assault, pincering $N between its claws!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n brings its appendages around in a deadly assault, pincering you between its claws!", ch, None, victim, merc.TO_VICT)
-        _damage_new(ch, victim, game_utils.number_range(120, 170), truestrike, "left pincer")
-        _damage_new(ch, victim, game_utils.number_range(190, 210), truestrike, "right pincer")
+        _fight().named_blow(ch, victim, game_utils.number_range(120, 170), truestrike, "left pincer")
+        _fight().named_blow(ch, victim, game_utils.number_range(190, 210), truestrike, "right pincer")
         _state().wait_state(victim, merc.PULSE_VIOLENCE * 2)
         return True
     if game_utils.number_percent() > 85:
         handler_game.act("$n attempts to disembowel $N with a slashing pincer, but $E evades it!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n attempts to disembowel you with a slashing pincer, but you evade it!", ch, None, victim, merc.TO_VICT)
-        _damage_new(ch, victim, 0, merc.DAM_SLASH, "disembowelment")
+        _fight().named_blow(ch, victim, 0, merc.DAM_SLASH, "disembowelment")
         return True
     handler_game.act("$n disembowels $N with a sharp pincer, as blood begins to gush from $S wound!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n disembowels you with a sharp pincer, as blood begins to gush from your wound!", ch, None, victim, merc.TO_VICT)
-    _damage_new(ch, victim, game_utils.number_range(150, 240), truestrike, "disembowelment")
+    _fight().named_blow(ch, victim, game_utils.number_range(150, 240), truestrike, "disembowelment")
     if h.present(victim):
         skill = _state().AFT_SKILL
         for location in (merc.APPLY_DEX, merc.APPLY_STR):
@@ -501,7 +494,7 @@ def spec_meph(ch: Npc) -> bool:
     elif number in (3, 4, 5):
         handler_game.act("$N throws back his head and cackles as a pillar of flame consumes $n!", victim, None, ch, merc.TO_ROOM)
         handler_game.act("$n throws back his head and cackles as a pillar of flame consumes you!", ch, None, victim, merc.TO_VICT)
-        _damage_new(ch, victim, game_utils.number_range(200, 300), merc.DAM_FIRE, "flames of the apocalypse")
+        _fight().named_blow(ch, victim, game_utils.number_range(200, 300), merc.DAM_FIRE, "flames of the apocalypse")
         if h.present(victim):
             victim.affect_add(
                 handler.init_affect(
@@ -694,10 +687,10 @@ def spec_ranger(ch: Npc) -> bool:
         if wield.value[0] == "staff":
             f.one_hit_new(ch, victim, "pugil", f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 120, "pugil")
         else:
-            _damage_new(ch, victim, game_utils.number_range(40, 80), merc.DAM_BASH, "bearcharge")
+            f.named_blow(ch, victim, game_utils.number_range(40, 80), merc.DAM_BASH, "bearcharge")
             _state().add_wait_state(victim, merc.PULSE_VIOLENCE * 2)
     elif action == 1:
-        _damage_new(ch, victim, game_utils.number_range(80, 100), merc.DAM_BASH, "serpent strike")
+        f.named_blow(ch, victim, game_utils.number_range(80, 100), merc.DAM_BASH, "serpent strike")
     else:
         ch.hit = min(ch.hit + 300, ch.max_hit)
         handler_game.act("$n applies herbs to $mself.", ch, None, None, merc.TO_ROOM)

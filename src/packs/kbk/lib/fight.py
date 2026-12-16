@@ -171,6 +171,16 @@ def damage_new(
     )
 
 
+def named_blow(ch: Living, victim: Living, dam: int, dam_type: int, noun: str, multiplier: int = HIT_NOMULT) -> bool:
+    """KBK damage_new(ch, victim, dam, TYPE_UNDEFINED, dam_type, TRUE,
+    HIT_UNBLOCKABLE, HIT_NOADD, multiplier, noun), as its progs and special
+    procedures call it. No defense stops it, and as it has a noun, is_safe is
+    not asked."""
+    return damage_new(
+        ch, victim, dam, merc.TYPE_UNDEFINED, dam_type, True, HIT_UNBLOCKABLE, HIT_NOADD, multiplier, noun
+    )
+
+
 def damage_newer(
     ch: Living,
     victim: Living,

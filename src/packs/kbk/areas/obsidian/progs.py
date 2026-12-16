@@ -243,12 +243,13 @@ def fight_prog_sword_baalzebub(ctx: Ctx) -> None:
 @api.on_fight(obj=28010)
 def fight_prog_sword_belal(ctx: Ctx) -> None:
     """KBK iprog.c 1171-1181."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, obj, victim = _bearer(ctx)
     if _kbk().is_worn(obj) and game_utils.number_percent() < 11 and victim is not None:
         act("$n plunges $p deep into your side!", ch, obj, victim, merc.TO_VICT)
         act("$n plunges $p deep into $N's side!", ch, obj, victim, merc.TO_NOTVICT)
         act("You plunge $p deep into $N's side!", ch, obj, victim, merc.TO_CHAR)
-        _kbk().damage_new(ch, victim, game_utils.number_range(80, 140), merc.DAM_PIERCE, "jab")
+        kbk_fight.named_blow(ch, victim, game_utils.number_range(80, 140), merc.DAM_PIERCE, "jab")
 
 
 @api.on_fight(obj=28026)
