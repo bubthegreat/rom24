@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_advance(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_advance: set a player to a level (1 to MAX_LEVEL, at most your trust). Lowering
+    resets to level 1 and climbs back.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

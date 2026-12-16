@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_cause_light(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cause_light: 1d8 + level/3 harm damage to one target."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

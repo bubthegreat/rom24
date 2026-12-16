@@ -34,6 +34,8 @@ def _extra() -> types.ModuleType:
 # snare) are asked first: KBK's interpret makes them before the command runs.
 @api.hook(api.hooks.command_refusal)
 def command_refusal(ch: Living, command: str, position: int, argument: str) -> str | None:
+    """Stop reply, yell, emote, pmote and gtell before they read their words, when the mouth is stopped.
+    Returns the reason text, or None. Reply and emote under NOTELL or NOEMOTE are left to the command itself."""
     channel = _STOPPED_FIRST.get(command)
     if channel is None or ch.position < position:
         return None

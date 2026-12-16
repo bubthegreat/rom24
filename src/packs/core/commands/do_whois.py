@@ -15,6 +15,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_whois(ctx: api.CommandCtx) -> None:
+    """List visible players whose name starts with the argument, in the format of the who list.
+    Immortal levels show as a rank name such as IMP or GOD."""
     ch = ctx.ch
     argument = ctx.arg
     found = False

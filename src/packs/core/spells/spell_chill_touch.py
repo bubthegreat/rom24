@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_chill_touch(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_chill_touch: cold damage from a table by level. A failed save also costs the
+    target 1 strength for 6 hours; a save halves the damage.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

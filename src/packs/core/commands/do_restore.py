@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_restore(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_restore: give a character, the room, or (top trust) everyone full hp, mana and
+    move, and cure plague, poison, blindness, sleep and curse.
+    """
     ch = ctx.ch
     argument = ctx.arg
     junky, arg = game_utils.read_word(argument)

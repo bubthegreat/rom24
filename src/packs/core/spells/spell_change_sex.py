@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_change_sex(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_change_sex: give the target a different sex for 2 x level hours. A save, or an
+    earlier change still running, stops it.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

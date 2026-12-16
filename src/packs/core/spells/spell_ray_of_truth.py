@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_ray_of_truth(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_ray_of_truth: holy damage of level d10 (save halves), scaled by how evil the
+    target is, then casts blindness. Good targets are unharmed. An evil caster hits himself.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

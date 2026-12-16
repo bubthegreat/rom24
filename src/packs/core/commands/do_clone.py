@@ -26,6 +26,9 @@ logger = logging.getLogger(__name__)
 
 # command that is similar to load
 def do_clone(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_clone: make a copy of an object or mob in the room, with its contents. Refused
+    for things above your power.
+    """
     ch = ctx.ch
     argument = ctx.arg
     rest, arg = game_utils.read_word(argument)

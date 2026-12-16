@@ -15,6 +15,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_dirt(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_dirt: kick dirt to blind the victim.
+    The chance depends on dexterity, speed, level and the terrain. It is 0 on water or air.
+    Needs the 'dirt kicking' skill. A victim already blind is left alone."""
     ch = ctx.ch
     argument = ctx.arg
     arghold, arg = game_utils.read_word(argument)

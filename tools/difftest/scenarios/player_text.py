@@ -101,6 +101,7 @@ def _section(s: Session, n: int) -> None:
 
 
 def section_titles(s: Session) -> None:
+    """Titles with brackets, as seen in who, whois, look and score."""
     _section(s, 1)
     for text in TEXTS:
         s.cmd(TYPER, "title " + text)
@@ -112,6 +113,7 @@ def section_titles(s: Session) -> None:
 
 
 def section_prompt(s: Session) -> None:
+    """The prompt and the prefix with brackets."""
     _section(s, 2)
     for text in TEXTS:
         s.cmd(TYPER, "prompt %s%%c<<%%h>>" % text)
@@ -128,6 +130,7 @@ def section_prompt(s: Session) -> None:
 
 
 def section_notes(s: Session) -> None:
+    """Notes: recipient, subject and body lines with brackets."""
     _section(s, 3)
     s.cmd(TYPER, "note to all " + DOUBLED)
     s.cmd(TYPER, "note subject " + DOUBLED)
@@ -149,6 +152,7 @@ def section_notes(s: Session) -> None:
 
 
 def section_descriptions(s: Session) -> None:
+    """Descriptions with brackets, added and removed."""
     _section(s, 4)
     s.cmd(TYPER, "description " + DOUBLED)
     s.cmd(TYPER, "description +" + SINGLE)
@@ -161,6 +165,7 @@ def section_descriptions(s: Session) -> None:
 
 
 def section_smote(s: Session) -> None:
+    """smote with brackets."""
     _section(s, 5)
     for text in TEXTS:
         s.cmd(IMP, "smote Harnessimp waves %s" % text)
@@ -169,6 +174,7 @@ def section_smote(s: Session) -> None:
 
 
 def section_log_and_snoop(s: Session) -> None:
+    """log and snoop of a player who speaks with brackets."""
     _section(s, 6)
     s.cmd(IMP, "log typer")
     for text in TEXTS:
@@ -182,6 +188,7 @@ def section_log_and_snoop(s: Session) -> None:
 
 
 def section_force_and_order(s: Session) -> None:
+    """force and order a player to say text with brackets."""
     _section(s, 7)
     for text in TEXTS:
         s.cmd(IMP, "force typer say " + text)
@@ -196,6 +203,7 @@ def section_force_and_order(s: Session) -> None:
 
 
 def section_aliases(s: Session) -> None:
+    """Aliases whose names and text hold brackets."""
     _section(s, 8)
     s.cmd(TYPER, "alias foo say " + DOUBLED)
     s.cmd(TYPER, "alias foo say " + SINGLE)
@@ -212,6 +220,7 @@ def section_aliases(s: Session) -> None:
 
 
 def section_echoes(s: Session) -> None:
+    """echo, gecho, zecho and pecho with brackets."""
     _section(s, 9)
     for text in TEXTS:
         s.cmd(IMP, "echo " + text)
@@ -222,6 +231,7 @@ def section_echoes(s: Session) -> None:
 
 
 def section_poofs(s: Session) -> None:
+    """poofin and poofout with brackets, seen on goto."""
     _section(s, 10)
     s.cmd(IMP, "poofin Harnessimp arrives " + DOUBLED)
     s.cmd(IMP, "poofin")
@@ -235,6 +245,7 @@ def section_poofs(s: Session) -> None:
 
 
 def section_string_mob(s: Session) -> None:
+    """string on a mob: long, short and description with brackets."""
     _section(s, 11)
     s.cmd(IMP, "load mob %d" % MONSTER)
     s.cmd(IMP, "string mob monster long " + DOUBLED)
@@ -255,6 +266,7 @@ def section_string_mob(s: Session) -> None:
 
 
 def section_string_obj(s: Session) -> None:
+    """string on an object: name, short, long and extra description with brackets."""
     _section(s, 12)
     s.cmd(IMP, "load obj %d" % SWORD)
     s.cmd(IMP, "string obj sword name sword wiresword")
@@ -295,6 +307,7 @@ def section_string_obj(s: Session) -> None:
 
 
 def section_group(s: Session) -> None:
+    """A watcher follows a mob that the imp forces to group him, then stops."""
     _section(s, 13)
     s.cmd(WATCHER, "follow monster")
     s.cmd(IMP, "force monster group observa")
@@ -305,6 +318,8 @@ def section_group(s: Session) -> None:
 
 
 def section_wiznet(s: Session) -> None:
+    """Wiznet lines of switch, restore and clone, then tells and replies through a switched body, an AFK player and
+    a player with no link."""
     _section(s, 14)
     # These wiznet lines skip a listener with WIZ_SECURE (the flag_skip
     # argument: act_wiz.c 2231-2232, 2271-2272, 2423-2424, 2835-2837,
@@ -347,6 +362,7 @@ def section_wiznet(s: Session) -> None:
 
 
 def section_death(s: Session) -> None:
+    """The imp kills the monster; the watcher looks before and after."""
     _section(s, 15)
     s.cmd(IMP, "kill monster")
     s.cmd(WATCHER, "look")  # "is here, fighting" (show_char_to_char_0 391-392)
@@ -357,6 +373,7 @@ def section_death(s: Session) -> None:
 
 
 def section_shops(s: Session) -> None:
+    """Shops: a shopkeeper's list and buy with an object named with brackets."""
     _section(s, 16)
     s.cmd(IMP, "load mob %d" % ESME)
     s.cmd(IMP, "load obj %d" % SWORD)
@@ -377,6 +394,7 @@ def section_shops(s: Session) -> None:
 
 
 def section_spells(s: Session) -> None:
+    """Spells that name an object or mob with brackets: identify and others."""
     _section(s, 17)
     s.cmd(IMP, "set skill self all 100")
     s.cmd(IMP, "load obj %d" % SWORD)
@@ -396,6 +414,7 @@ def section_spells(s: Session) -> None:
 
 
 def section_bans(s: Session) -> None:
+    """ban and allow with brackets in the site."""
     _section(s, 18)
     s.cmd(IMP, "ban x]]y[[z all")
     s.cmd(IMP, "ban [a]b newbies")
@@ -407,6 +426,7 @@ def section_bans(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """Make the imp, the seer and the players, then run each section."""
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     msg_obj="$p fades into view.",
 )
 def spell_invis(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_invis: make an object or a character invisible for level + 12 ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

@@ -53,16 +53,19 @@ PULSE_TICK = 240
 
 
 def keepalive(s: Session) -> None:
+    """Wait out each player's lag, so no one is dragged off by a timer or a mob."""
     for who in (OWNER, VICTIM):
         s.wait_out(who)
 
 
 def timed(s: Session, vnum: int, keyword: str, timer: int = 2) -> None:
+    """Load an object and set its timer, so it decays at the second tick."""
     s.cmd(IMP, "load obj %d" % vnum)
     s.cmd(IMP, "set obj %s timer %d" % (keyword, timer))
 
 
 def section_decay(s: Session) -> None:
+    """Objects that decay by item type and place: floor, carried, in a bag, in a box and in the donation pit."""
     s.seed(SEED + 1)
     s.cmd(IMP, "goto %d" % LIMBO)
     # Carried by Owner (first: do_put finds a bag on the floor before the
@@ -155,6 +158,7 @@ def section_decay(s: Session) -> None:
 
 
 def section_janitor(s: Session) -> None:
+    """A janitor mob works over four steps on floor items, among them a fountain that cannot be taken."""
     s.seed(SEED + 2)
     s.cmd(IMP, "transfer %s 3001" % OWNER)  # out of the way of the mobs
     s.cmd(IMP, "load obj 3135")  # a fountain: not takeable
@@ -172,6 +176,7 @@ def section_janitor(s: Session) -> None:
 
 
 def section_fido(s: Session) -> None:
+    """A beggar is slain with bread given, then a fido mob acts for three steps in the room."""
     s.seed(SEED + 3)
     s.cmd(IMP, "load mob 3065")  # the beggar
     s.cmd(IMP, "load obj 3011")
@@ -188,6 +193,7 @@ def section_fido(s: Session) -> None:
 
 
 def section_thief(s: Session) -> None:
+    """A thief mob works on a victim with coins, awake and then asleep, with an rngcheck at each step."""
     s.seed(SEED + 4)
     s.cmd(IMP, "set char %s gold 1000" % VICTIM)
     s.cmd(IMP, "set char %s silver 1000" % VICTIM)
@@ -213,6 +219,7 @@ def section_thief(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """Make the imp and two players, then run the decay, janitor, fido and thief sections."""
     s.make_imp(IMP)
     s.login(OWNER)
     s.login(VICTIM)

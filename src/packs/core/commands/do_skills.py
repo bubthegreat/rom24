@@ -12,6 +12,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_skills(ctx: api.CommandCtx) -> None:
+    """Stock skills.c do_skills: list the non-spell skills the player knows, by level.
+    'all' or a level range narrows or widens the list. Players only."""
     ch = ctx.ch
     argument = ctx.arg
     fAll = False

@@ -111,6 +111,7 @@ KEEPALIVE_EVERY = 25  # tries between keepalives (stock resets the idle timer on
 
 
 def run(s: Session, who: str, line: str) -> StepRecord:
+    """Run the command as the player, and wait out the lag if it lags. Gives the step."""
     step = s.cmd(who, line)
     if line.split(" ", 1)[0] in LAGS:
         s.wait_out(who)
@@ -118,10 +119,12 @@ def run(s: Session, who: str, line: str) -> StepRecord:
 
 
 def put(s: Session, who: str, room: int) -> None:
+    """Have the imp transfer the player to the room."""
     s.cmd(IMP, "transfer %s %d" % (who, room))
 
 
 def gate(s: Session, v0: int = 0, v1: int = 0, v2: int = 0, v3: int = ALTAR) -> None:
+    """Set the gate object's values v0 to v3 (v3 is the room it leads to)."""
     for n, value in enumerate((v0, v1, v2, v3)):
         s.cmd(IMP, "set obj gate v%d %d" % (n, value))
 
@@ -142,6 +145,7 @@ def stock_said(step: StepRecord, who: str) -> str:
 
 
 def section_pass_door(s: Session) -> None:
+    """Pass door: a closed door stops a walker, a potion of pass door lets it through, and its follower stays."""
     s.seed(SEED + 1)
     put(s, WALKER, HQ)
     put(s, SNEAKER, HQ)
@@ -167,6 +171,7 @@ def section_pass_door(s: Session) -> None:
 
 
 def section_sneak(s: Session) -> None:
+    """Sneak: a leader sneaks and a follower does not. Check what the watcher sees of each move."""
     s.seed(SEED + 2)
     for who in (WALKER, SNEAKER):
         put(s, who, TEMPLE)
@@ -203,6 +208,9 @@ def section_sneak(s: Session) -> None:
 
 
 def section_law(s: Session) -> None:
+    """Law rooms: a mob follower cannot enter the city with its leader, and what is seen when the imp switches into
+    the mob.
+    """
     s.seed(SEED + 3)
     for who in (WALKER, SNEAKER):
         put(s, who, LIMBO)
@@ -284,6 +292,7 @@ def section_buggy(s: Session) -> None:
 
 
 def section_private(s: Session) -> None:
+    """Private rooms: a gate into a private room with one occupant, with two, and as the imp, and a solitary room."""
     s.seed(SEED + 5)
     s.cmd(IMP, "goto %d" % LIMBO)
     gate(s, v3=PRIVATE)
@@ -357,6 +366,7 @@ def section_curse(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """The scenario's steps: make the imp and players, then run each section."""
     s.make_imp(IMP)
     s.login(WALKER)
     s.login(SNEAKER, answers=SNEAKER_ANSWERS)

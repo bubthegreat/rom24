@@ -52,6 +52,9 @@ NPC_SOCIALS = 20
 
 
 def steps(s: Session) -> None:
+    """Run every social three ways (no argument, self, and the victim) in sections, then the prefix forms, a
+    sleeping victim and a social aimed at nobody.
+    """
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

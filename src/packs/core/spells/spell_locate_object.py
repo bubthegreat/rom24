@@ -24,6 +24,10 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_locate_object(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_locate_object: list objects whose name matches, each with its holder or room.
+    Each object shows only on a roll of 2 x level percent, up to 2 x level lines (200 for immortals).
+    Skips no-locate items.
+    """
     level = ctx.level
     ch = ctx.ch
     found = False

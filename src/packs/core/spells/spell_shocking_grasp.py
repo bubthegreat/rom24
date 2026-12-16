@@ -22,6 +22,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_shocking_grasp(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_shocking_grasp: lightning damage from a table by level, rolled between half and double.
+    A save halves it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

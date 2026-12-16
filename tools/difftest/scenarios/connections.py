@@ -114,6 +114,9 @@ def _stock(step: StepRecord, who: str) -> str:
 
 
 def sockets(s: Session) -> None:
+    """Run `sockets` while connections sit at nanny prompts, and check which ones it lists and what the imp can
+    see of each (invisible, sneaking, dark room, holylight).
+    """
     s.seed(SOCKETS_SEED)
     s.cmd(IMP, "set skill %s all 100" % IMP)
 
@@ -202,6 +205,7 @@ def sockets(s: Session) -> None:
 
 
 def at_quit(s: Session) -> None:
+    """Have the imp quit with `at <room> quit`, and check what the mortal sees and where the imp logs in next."""
     s.seed(AT_SEED)
     s.login("Atwatch")  # a new character starts in the school's entrance
     s.cmd(IMP, "at %d look" % SCHOOL)  # at moves the imp back afterwards
@@ -217,6 +221,7 @@ def at_quit(s: Session) -> None:
 
 
 def pager(s: Session) -> None:
+    """Page through help with the `scroll` setting, with empty lines and with `c` at the pager prompt."""
     s.seed(PAGER_SEED)
     s.login(PAGER)
     s.cmd(PAGER, "scroll")
@@ -244,6 +249,7 @@ def pager(s: Session) -> None:
 
 
 def nanny_pager(s: Session) -> None:
+    """Use help and the pager at the race prompt of character creation, then drop the connection."""
     s.seed(NANNY_PAGER_SEED)
     s.login(NEWBIE, until=r"What is your race")
     s.send(NEWBIE, "help prompt", passes=2)
@@ -273,6 +279,7 @@ def _idle_until(s: Session, wanted: Sequence[str], tries: int, what: str) -> Non
 
 
 def autoquit(s: Session) -> None:
+    """Let idle players, one of them linkdead, reach the void and then autoquit, and check the messages."""
     s.seed(IDLE_SEED)
     s.cmd(IMP, "goto %d" % PARK)
     for name in IDLERS:
@@ -293,6 +300,7 @@ def autoquit(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """The scenario's steps: make the imp, then run each of the five sections."""
     s.make_imp(IMP)
     s.cmd(IMP, "goto %d" % TEMPLE)
     sockets(s)

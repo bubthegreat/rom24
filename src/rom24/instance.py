@@ -93,6 +93,8 @@ not_to_instance: list[str] = []
 
 
 def save() -> None:
+    """Save every player. Mobs, objects and rooms are not saved. A player that fails to save is logged and the others
+    still save."""
     # Only persist players - areas, rooms, NPCs, and items are ephemeral
     # This significantly speeds up save times and we're okay with losing
     # intermediate mob state on crashes/reboots
@@ -109,6 +111,7 @@ def save() -> None:
 
 
 class Instancer:
+    """The mixin that gives an object a world-wide instance id."""
     instance_id: int | None
 
     def __init__(self) -> None:
@@ -133,6 +136,8 @@ class Instancer:
         self.instance_id = None
 
     def instancer(self) -> None:
+        """Hand this object the next free instance id. Raises InstanceIdCeilingError at the id ceiling and ValueError
+        if the id is already in use."""
         global max_instance_id, global_instances
         # Never hand out an id above MAX_PFILE_ID: the next boot's walk
         # would ignore it, and count on from below it. The counter does

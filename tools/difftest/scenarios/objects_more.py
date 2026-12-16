@@ -62,6 +62,7 @@ BREADS = 27  # more than Holder can carry at all (26), whatever he holds already
 
 
 def state(s: Session, *players: str) -> None:
+    """Check the random numbers, then show each player's stats and inventory."""
     s.rngcheck()
     for who in players:
         s.cmd(IMP, "stat char %s" % who)
@@ -69,12 +70,14 @@ def state(s: Session, *players: str) -> None:
 
 
 def clean(s: Session) -> None:
+    """Drop everything the players carry and purge the room."""
     for who in (HOLDER, TAKER):
         s.cmd(who, "drop all")
     s.cmd(IMP, "purge")
 
 
 def section_give_weight(s: Session) -> None:
+    """give and weight: rafts until one is too heavy, and a bread and a bag for a pet."""
     s.seed(SEED + 1)
     # Taker (level 20, strength 16: 165 * 10 + 20 * 25 = 2150) takes two
     # rafts; the imp's third is too heavy for him. Holder (level 1: 1675)
@@ -102,6 +105,7 @@ def section_give_weight(s: Session) -> None:
 
 
 def section_carry_number(s: Session) -> None:
+    """The carry-number limit: a holder with dexterity 3 picks up loaves, and the taker gives him more."""
     s.seed(SEED + 2)
     s.cmd(IMP, "set char %s dex 3" % HOLDER)
     s.cmd(IMP, "stat char %s" % HOLDER)
@@ -119,6 +123,7 @@ def section_carry_number(s: Session) -> None:
 
 
 def section_furniture(s: Session) -> None:
+    """Furniture: sit, rest and sleep on a saddle, its users, and who may take or sacrifice it."""
     s.seed(SEED + 3)
     s.cmd(IMP, "load obj %d" % SADDLE)
     s.cmd(IMP, "drop saddle")
@@ -138,6 +143,7 @@ def section_furniture(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """Make the imp and two players in Limbo, then run each object section."""
     s.make_imp(IMP)
     s.login(HOLDER)
     s.login(TAKER)

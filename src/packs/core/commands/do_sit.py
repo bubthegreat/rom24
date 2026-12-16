@@ -10,6 +10,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_sit(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_sit: sit on the floor or on furniture. Refused when fighting, when the furniture
+    has no room, or when it cannot be sat on.
+    """
     ch = ctx.ch
     argument = ctx.arg
     obj = None

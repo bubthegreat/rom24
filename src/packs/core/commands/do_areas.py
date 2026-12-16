@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_areas(ctx: api.CommandCtx) -> None:
+    """Stock db.c do_areas: list every area's credits in two columns. Takes no argument."""
     ch = ctx.ch
     argument = ctx.arg
     if argument:

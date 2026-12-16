@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_noshout(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_noshout: toggle a player's ban from shouting. Not on mobs or an equal or higher trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

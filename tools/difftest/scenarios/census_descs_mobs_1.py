@@ -17,5 +17,6 @@ AREAS = ['immort.are', 'ofcol2.are', 'shire.are', 'midgaard.are', 'plains.are', 
 
 
 def steps(s: Session) -> None:
+    """Load each mob of AREAS in the scratch room and look at it (part 1 of 2)."""
     _census.setup(s, 303)
     _census.mob_descs(s, AREAS)

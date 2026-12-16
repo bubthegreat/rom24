@@ -8,6 +8,9 @@ logger = logging.getLogger(__name__)
 
 # 'Wimpy' originally by Dionysos.
 def do_wimpy(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_wimpy: set the hp below which you flee on your own. Default is one fifth of max
+    hp, and at most half.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

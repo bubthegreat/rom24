@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_score(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_score: show the character's age, race, class, stats, gold, exp, armor and conditions."""
     ch = ctx.ch
     # Stock act_info.c 1407-1412 on the game clock (current_time).
     played = getattr(ch, "played", 0)

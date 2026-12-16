@@ -9,6 +9,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_description(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_description: show your description. "+text" adds a line, "-" removes the last
+    line, other text replaces it.
+    """
     ch = ctx.ch
     argument = ctx.arg
     # Stock act_info.c do_description (2412-2486). Stock ends each line

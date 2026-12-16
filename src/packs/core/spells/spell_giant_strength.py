@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_giant_strength(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_giant_strength: raise the target's strength for level hours, by 1 (2 at level
+    18, 3 at 25, 4 at 32). Refused if already on.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

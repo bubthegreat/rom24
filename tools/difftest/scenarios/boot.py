@@ -15,5 +15,6 @@ if TYPE_CHECKING:
 
 
 def steps(s: Session) -> None:
+    """Make the imp and compare the random-number draw count since boot, with no reseed."""
     s.make_imp("Harnessimp")
     s.rngcheck()

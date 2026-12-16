@@ -16,4 +16,5 @@ logger = logging.getLogger(__name__)
 
 @api.hook(api.hooks.character_died)
 def character_died(victim: Living, killer: Living) -> None:
+    """Runs after any character dies. Here it only writes who died and who killed them to the log."""
     logger.info("__PACK__: %s was killed by %s", victim.name, killer.name)

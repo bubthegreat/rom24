@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_guild(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_guild: put a player in a named clan, or take them out with "none"."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

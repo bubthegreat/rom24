@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_refresh(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_refresh: restore move points equal to the caster's level, up to the maximum."""
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)

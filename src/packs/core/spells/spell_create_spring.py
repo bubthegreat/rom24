@@ -17,6 +17,7 @@ from rom24 import api, const, handler_game, hooks, instance, merc, object_creato
     msg_obj="",
 )
 def spell_create_spring(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_create_spring: make a spring in the room that lasts level ticks."""
     level = ctx.level
     ch = ctx.ch
     spring = object_creator.create_item(

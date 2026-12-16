@@ -63,17 +63,20 @@ JANITOR_ROOM = 3014  # midgaard "Market Square": the janitor (3061) is reset at 
 
 
 def run(s: Session, who: str, line: str) -> None:
+    """Send one line from a player, and wait out the lag if its command word causes one."""
     s.cmd(who, line)
     if line.split(" ", 1)[0] in LAGS:
         s.wait_out(who)
 
 
 def everyone_waits(s: Session) -> None:
+    """Wait out the lag of the leader, the friend and the third player."""
     for who in (LEADER, FRIEND, THIRD):
         s.wait_out(who)
 
 
 def section_follow(s: Session) -> None:
+    """follow and nofollow: the refusals, a second follow, and followers that walk after the leader."""
     s.seed(SEED + 1)
     for line in ("follow", "follow nobody", "follow self", "follow %s" % LEADER):
         run(s, LEADER, line)
@@ -98,6 +101,7 @@ def section_follow(s: Session) -> None:
 
 
 def section_group(s: Session) -> None:
+    """group: the list, adding, removing, and the refusals."""
     s.seed(SEED + 2)
     for line in (
         "group",
@@ -118,6 +122,7 @@ def section_group(s: Session) -> None:
 
 
 def section_split(s: Session) -> None:
+    """split: each refusal, then silver, gold and both, the remainders, and a charmed member left out."""
     s.seed(SEED + 3)
     s.cmd(IMP, "set char %s gold 100" % LEADER)
     s.cmd(IMP, "set char %s silver 100" % LEADER)
@@ -149,6 +154,7 @@ def section_split(s: Session) -> None:
 
 
 def section_pets(s: Session) -> None:
+    """Pet shops: list, buy with a name, haggle, too poor, too low a level, a second pet and the neck tag."""
     s.seed(SEED + 4)
     for who in (LEADER, FRIEND, THIRD):
         s.cmd(IMP, "transfer %s %d" % (who, PET_SHOP))
@@ -267,6 +273,7 @@ def section_persist(s: Session) -> None:
 
 
 def section_charm_skip(s: Session) -> None:
+    """A charmed janitor, with trash and a bottle on the floor, runs for steps; then it is not charmed and runs again."""
     s.seed(SEED + 9)
     s.cmd(IMP, "goto %d" % JANITOR_ROOM)
     s.cmd(IMP, "purge")
@@ -294,6 +301,7 @@ def section_charm_skip(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """Make the imp and three players at different levels, then run each followers section."""
     s.make_imp(IMP)
     for who in (LEADER, FRIEND, THIRD):
         s.login(who)

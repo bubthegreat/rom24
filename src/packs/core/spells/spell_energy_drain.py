@@ -22,6 +22,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_energy_drain(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_energy_drain: unless the target saves, drain its exp, half its mana and moves,
+    and deal 1d(level) damage that heals the caster. The caster's alignment drops 50."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

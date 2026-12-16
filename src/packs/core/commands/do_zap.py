@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_zap(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_zap: use the held wand's spell on a character, or an object, in the room.
+    With no argument it zaps the current opponent. Costs two violence pulses and a charge.
+    A failed skill roll wastes the charge. A wand left with no charges explodes."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

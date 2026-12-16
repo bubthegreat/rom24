@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_gtell(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_gtell: tell everyone in the player's group. A player with notell set cannot send it."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

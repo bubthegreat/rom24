@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_fly(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_fly: let the target fly for level + 3 ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

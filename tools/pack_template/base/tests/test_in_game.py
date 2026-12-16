@@ -17,6 +17,7 @@ PACK = pathlib.Path(__file__).parents[1]
 
 @pytest.mark.skipif("__PACK__" in settings.PACKS, reason="this is that process")
 def test_the_pack_in_the_game() -> None:
+    """Run this pack's own tests in a second process with the pack on, and fail if they fail or the last line shows a skip."""
     env = {**os.environ, "PYROM_PACKS": "core,__PACK__"}
     if os.path.abspath(PACK.parent) != os.path.abspath(settings.PACKS_DIR):
         env["PYROM_EXTRA_PACKS_DIRS"] = os.pathsep.join([str(PACK.parent), *settings.EXTRA_PACKS_DIRS])

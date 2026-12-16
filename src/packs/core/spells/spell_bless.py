@@ -24,6 +24,8 @@ if TYPE_CHECKING:
     msg_obj="$p's holy aura fades.",
 )
 def spell_bless(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_bless: on an object, remove evil or add a bless flag (-1 saves). On a character, add
+    hitroll and a better saving throw for 6 + level ticks. A character in a fight cannot be blessed."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

@@ -15,6 +15,8 @@ if TYPE_CHECKING:
 
 @api.command("say", pos=api.POS_RESTING, level=0, aliases=("'",))
 def do_say(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_say: say text to the room.
+    It also fires speech progs on mobs in the room and on objects in the room or the speaker's inventory."""
     if not ctx.arg:
         ctx.send("Say what?")
         return

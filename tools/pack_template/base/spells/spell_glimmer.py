@@ -24,6 +24,9 @@ if TYPE_CHECKING:
     msg_off="Your glimmer fades.",
 )
 def spell_glimmer(ctx: api.SpellCtx) -> None:
+    """The glimmer spell: a character already under it is told so. Otherwise it gets -10 armor class for 4 turns
+    plus a quarter of the caster's level. Change this body to make your own spell.
+    """
     victim = cast("Living", ctx.target)  # a TAR_CHAR_DEFENSIVE spell's target is a character
     if ctx.engine.state_checks.is_affected(victim, ctx.sn):
         ctx.send("That one already glimmers.")

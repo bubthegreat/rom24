@@ -89,6 +89,9 @@ def copy_stock_globals(folder: pathlib.Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Command line: make a new pack from tools/pack_template, and print how to turn it on. Gives 2 if the name is
+    not allowed.
+    """
     parser = argparse.ArgumentParser(description="Make a new pack from tools/pack_template.")
     parser.add_argument("name", help="the pack's name, also its folder's: letters, digits and _")
     parser.add_argument("--world", action="store_true", help="replace stock's areas with a barebones world")

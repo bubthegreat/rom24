@@ -8,6 +8,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_at(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_at: run a command as if you stood in another room, then move back. Refused for a
+    private room unless top trust.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

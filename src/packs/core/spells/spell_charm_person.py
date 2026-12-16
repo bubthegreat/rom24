@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_charm_person(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_charm_person: make the target your follower for about level / 4 hours. Not
+    yourself, not a higher level, not in a law room, and a save or charm immunity stops it.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

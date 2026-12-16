@@ -59,6 +59,8 @@ class AffectFile(Thing):
 
 
 class LoginFile(File):
+    """The part of a player's file that login needs: name, password hash, authenticator secret, immortal,
+    denied (PLR_DENY) and permit (PLR_PERMIT) marks, the instance id and the last login and logout times."""
     name: str
     pwd: str
     auth: str | None = None  # the authenticator's secret
@@ -236,6 +238,8 @@ def is_old(data: object) -> bool:
 
 
 def read[F: File](path: str, cls: type[F]) -> F:
+    """Read the file at ``path`` as a ``cls``. Raises PlayerFileError if it is no JSON or does not fit
+    the form, and OldFileError if it is in the old form (the message says how to convert it)."""
     with open(path, encoding="utf-8") as fp:
         try:
             data = json.load(fp)

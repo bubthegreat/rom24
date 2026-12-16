@@ -70,6 +70,7 @@ class PlayError(Exception):
 
 
 def free_port() -> int:
+    """A TCP port on 127.0.0.1 that was free a moment ago: the socket is closed before it returns."""
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         return int(sock.getsockname()[1])
@@ -125,9 +126,11 @@ class Server:
         raise PlayError("%s: the server did not boot in 180 s:\n%s" % (self.name, self.log_tail()))
 
     def log(self) -> str:
+        """The whole server log as text."""
         return self.log_path.read_text(encoding="utf-8", errors="replace")
 
     def log_tail(self, lines: int = 40) -> str:
+        """The last `lines` lines of the log."""
         return "\n".join(self.log().splitlines()[-lines:])
 
     def log_problems(self) -> list[str]:
@@ -140,6 +143,7 @@ class Server:
         return problems
 
     def check_log(self) -> None:
+        """Fail with PlayError if the log has a problem line or the server process has died."""
         problems = self.log_problems()
         if problems:
             raise PlayError("%s: the server log has %d problem(s):\n%s" % (self.name, len(problems), "\n".join(problems[:5])))
@@ -147,6 +151,7 @@ class Server:
             raise PlayError("%s: the server died (code %s):\n%s" % (self.name, self.proc.returncode, self.log_tail()))
 
     def stop(self) -> None:
+        """Stop the server: terminate it, and kill it if it has not ended in 30 seconds."""
         if self.proc.poll() is None:
             self.proc.terminate()
             try:
@@ -205,6 +210,7 @@ class Player:
         return self.text[self.mark :]
 
     def fail(self, why: str) -> PlayError:
+        """Make a PlayError that names the server and player and shows the last 2500 characters this player saw."""
         tail = self.text[-2500:]
         return PlayError("%s/%s: %s\n--- what %s saw last ---\n%s" % (self.server.name, self.label, why, self.label, tail))
 
@@ -248,6 +254,7 @@ class Player:
             self.sock.setblocking(False)
 
     def send(self, line: str) -> None:
+        """Send one line to the game and mark where its reply starts."""
         self.transcript.write("\n>>> %s\n" % line)
         self.mark = len(self.text)
         self._send_raw(line)
@@ -290,6 +297,7 @@ class Player:
         return self.reply
 
     def close(self) -> None:
+        """Close the transcript and the socket."""
         self.transcript.close()
         try:
             self.sock.close()
@@ -465,6 +473,8 @@ def walk(p: Player, steps: str) -> None:
 
 
 def play_stock(server: Server, idle_ticks: int, verbose: bool) -> None:
+    """Play stock ROM as a new mortal named Zorbo: make the character, run a list of commands and check each answer,
+    then stay idle for `idle_ticks` ticks."""
     p = Player(server, "Zorbo", verbose)
     try:
         create_stock(p, "Zorbo", "secret1")
@@ -569,6 +579,8 @@ def create_kbk(p: Player, name: str, password: str, race: str, klass: str, align
 
 
 def play_kbk(server: Server, idle_ticks: int, verbose: bool) -> None:
+    """Play KBK as a new mortal named Zorbo, with the same plan as play_stock: create a character, run KBK commands
+    and fights and check each answer, then idle."""
     a = Player(server, "Zorbo", verbose)
     b: Player | None = None
     try:
@@ -772,6 +784,8 @@ PACKS = {"stock": "core", "kbk": "kbk", "newpack": "core,mygame"}
 
 
 def run_game(name: str, idle_ticks: int, keep: bool, verbose: bool) -> tuple[bool, str]:
+    """Boot one game in a temporary folder, play it, and check the log and the exit code.
+    Gives (passed, message). The folder is removed on a pass unless `keep`."""
     work = Path(tempfile.mkdtemp(prefix="play_check-%s-" % name))
     extra = ""
     if name == "newpack":
@@ -814,6 +828,7 @@ def run_game(name: str, idle_ticks: int, keep: bool, verbose: bool) -> tuple[boo
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Play the games named (all by default) side by side, print each result, and give 0 only if all passed."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("games", nargs="*", help="the games: %s (default: all)" % ", ".join(PACKS))
     parser.add_argument("--idle-ticks", type=int, default=3, help="ticks to stay idle in each game (a minute each)")

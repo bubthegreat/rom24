@@ -26,6 +26,9 @@ def _char_list() -> Iterator[Living]:
 
 # Thanks to Grodyn for pointing out bugs in this function.
 def do_force(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_force: make another character, or all, players or gods, run a command. Never
+    "delete". Needs trust above the target.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

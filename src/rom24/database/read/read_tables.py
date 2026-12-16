@@ -1,3 +1,4 @@
+"""Reads each pack's table JSON files at boot and fills the engine's tables from them."""
 from __future__ import annotations
 
 import json

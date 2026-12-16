@@ -10,6 +10,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_rest(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_rest: sit down to rest, on the named furniture if given, and heal faster. Not
+    while fighting."""
     self = ctx.ch
     argument = ctx.arg
     ch = self

@@ -17,5 +17,6 @@ AREAS = ["canyon.are", "catacomb.are", "chapel.are", "daycare.are", "draconia.ar
 
 
 def steps(s: Session) -> None:
+    """Visit each room of AREAS with goto, look, exits and stat room (part 3 of 10)."""
     _census.setup(s, 103)
     _census.rooms(s, AREAS)

@@ -69,6 +69,9 @@ def _pmote_splice(argument: str, name: str, matches: int = 0) -> tuple[str | Non
 
 
 def do_pmote(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_pmote: show an action to the room; each listener's own name in the text reads as
+    "you".
+    """
     ch = ctx.ch
     argument = ctx.arg
     if not ch.is_npc() and ch.comm & CommFlag.NOEMOTE:

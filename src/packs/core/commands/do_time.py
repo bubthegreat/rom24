@@ -38,6 +38,7 @@ month_name = [
 ]
 
 def do_time(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_time: show the game hour, day and month, the server start time and the system time."""
     ch = ctx.ch
     day = handler_game.time_info.day + 1
     suf = ""

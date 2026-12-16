@@ -156,6 +156,7 @@ def section(s: Session, n: int) -> None:
 
 
 def beggar(s: Session, level: int) -> None:
+    """Load the beggar at a level with the hit points the sweep needs, and heal it."""
     s.cmd(IMP, "load mob %d" % BEGGAR)
     s.cmd(IMP, "set char beggar hp %d" % MOB_HP)
     s.cmd(IMP, "set char beggar level %d" % level)
@@ -169,6 +170,7 @@ def fight_over(s: Session, who: str) -> None:
 
 
 def section_outfit(s: Session) -> None:
+    """outfit: remove and drop the gear, then outfit again."""
     section(s, 1)
     s.cmd(PILGRIM, "equipment")
     for item in ("banner", "vest", "dagger", "shield"):
@@ -211,6 +213,7 @@ def section_outfit(s: Session) -> None:
 
 
 def section_murder(s: Session) -> None:
+    """murder: refused below level 5, then the forms and refusals at level 5 and over."""
     section(s, 2)
     beggar(s, 5)
     # murder is a level-5 entry: at level 1 interpret finds no command.
@@ -248,6 +251,7 @@ def section_murder(s: Session) -> None:
 
 
 def section_consider(s: Session) -> None:
+    """consider: the refusals, then the beggar at each level gap from the player."""
     section(s, 3)
     beggar(s, PILGRIM_LEVEL)
     s.cmd(PILGRIM, "consider")
@@ -274,6 +278,7 @@ def section_consider(s: Session) -> None:
 
 
 def section_gain(s: Session) -> None:
+    """gain: the list, with and without a trainer, convert, and the refusals."""
     section(s, 4)
     s.cmd(PILGRIM, "gain list")
     s.cmd(IMP, "load mob %d" % TRAINER)
@@ -312,6 +317,7 @@ def section_gain(s: Session) -> None:
 
 
 def section_combine(s: Session) -> None:
+    """combine: the inventory and look with five breads, before and after."""
     section(s, 5)
     for _ in range(5):
         s.cmd(IMP, "load obj %d" % BREAD)
@@ -329,6 +335,7 @@ def section_combine(s: Session) -> None:
 
 
 def section_summon_loot(s: Session) -> None:
+    """nosummon with a summon cast on the player, then a corpse with noloot set and cleared."""
     section(s, 6)
     s.cmd(IMP, "guild %s none" % PILGRIM)
     s.cmd(IMP, "set skill %s summon 100" % RIVAL)
@@ -369,6 +376,7 @@ def section_summon_loot(s: Session) -> None:
 
 
 def section_guards(s: Session) -> None:
+    """Short and odd forms of commands in Limbo: rent, alia, alias, delet, qui, go north and a bare '."""
     section(s, 7)
     for line in ("rent", "alia", "alia lk look", "alias", "delet", "qui", "qui", "go north", "'Hello from Limbo.", "'"):
         s.cmd(PILGRIM, line)
@@ -376,6 +384,7 @@ def section_guards(s: Session) -> None:
 
 
 def section_backstab_hit(s: Session) -> None:
+    """backstab on the beggar: the refusals, a hurt target and a hit."""
     section(s, 8)
     beggar(s, 5)
     s.cmd(IMP, "set skill %s backstab 100" % PILGRIM)
@@ -406,6 +415,7 @@ def section_backstab_hit(s: Session) -> None:
 
 
 def section_information(s: Session) -> None:
+    """areas, socials, show, brief, info, read and compare, with a cap, swords and bread given to the player."""
     section(s, 9)
     for line in ("areas", "areas all", "socials", "show", "score", "show", "brief", "look", "brief", "look"):
         s.cmd(PILGRIM, line)
@@ -455,6 +465,7 @@ def section_information(s: Session) -> None:
 
 
 def section_heal(s: Session) -> None:
+    """heal at a healer: with no healer, no money, a bad word, then the paid light, mana and refresh."""
     section(s, 10)
     s.cmd(PILGRIM, "heal")
     s.cmd(IMP, "load mob %d" % HEALER)
@@ -474,6 +485,7 @@ def section_heal(s: Session) -> None:
 
 
 def section_count(s: Session) -> None:
+    """count: how many players it shows, with an imp hidden by wizinvis and a player who quits."""
     section(s, 11)
     s.cmd(PILGRIM, "count")
     s.cmd(IMP, "wizinvis")
@@ -485,6 +497,7 @@ def section_count(s: Session) -> None:
 
 
 def section_bug_typo(s: Session) -> None:
+    """bug and typo: with and without text, from two players in different rooms."""
     section(s, 12)
     s.cmd(PILGRIM, "bug The beggar in Limbo never begs.")
     s.cmd(PILGRIM, "typo Teh beggar.")
@@ -520,6 +533,7 @@ def section_bug_typo(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """Make the imp and four players, then run each of the mortal sections."""
     s.make_imp(IMP)
     s.login(PILGRIM, answers=PILGRIM_ANSWERS)
     s.login(RIVAL, answers=RIVAL_ANSWERS)

@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_autosac(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_autosac: toggle sacrificing the corpse of each kill for you. Players only."""
     ch = ctx.ch
     if ch.is_npc():
         return

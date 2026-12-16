@@ -9,6 +9,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_wiznet(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_wiznet: turn wiznet on or off, show your status or the options you may use ('show'),
+    or toggle one wiznet option by name. An option needs the right trust."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

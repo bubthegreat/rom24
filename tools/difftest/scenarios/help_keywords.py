@@ -51,6 +51,8 @@ def _distinct(words: Iterable[str]) -> Iterator[str]:
 
 
 def steps(s: Session) -> None:
+    """The imp types help for each distinct stock help keyword and a level-1 mortal types the first keyword of each,
+    with paging off. Then the odd cases: port-only helps, an unknown word and no argument."""
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

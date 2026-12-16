@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_sleep(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_sleep: put the target to sleep for 4 + level hours. Fails on undead mobs,
+    targets more than 2 levels above you, and a charm save at level - 4.
+    """
     sn = ctx.sn
     level = ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)

@@ -50,6 +50,7 @@ RABBIT = 3709  # school.are "the rabbit"
 
 
 def steps(s: Session) -> None:
+    """Run the immortal information and self commands in each argument form, with an rngcheck after each group."""
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

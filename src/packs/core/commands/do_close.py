@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_close(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_close: close a container, a portal item or a door. Refused if it is not
+    closeable or is already closed.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

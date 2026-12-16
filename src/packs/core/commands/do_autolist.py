@@ -10,6 +10,9 @@ logger = logging.getLogger(__name__)
 
 # RT this following section holds all the auto commands from ROM, as well as replacements for config
 def do_autolist(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_autolist: show ON or OFF for each auto setting, compact, prompt and combine, and
+    whether your corpse may be looted. Players only.
+    """
     ch = ctx.ch
     # lists most player flags */
     if ch.is_npc():

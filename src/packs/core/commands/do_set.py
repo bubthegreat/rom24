@@ -52,6 +52,9 @@ def do_rset(ctx: api.CommandCtx) -> None:
 
 # RT set replaces sset, mset, oset, and rset
 def do_set(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_set: send "set mob", "set skill", "set obj" or "set room" to its own command. Any
+    other word shows the syntax.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

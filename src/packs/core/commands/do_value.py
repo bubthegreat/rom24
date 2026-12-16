@@ -8,6 +8,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_value(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_value: ask a shopkeeper in the room what he would pay for an item you carry,
+    without selling it.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

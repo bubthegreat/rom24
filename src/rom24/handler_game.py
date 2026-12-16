@@ -1,3 +1,5 @@
+"""Game data records (socials, affects, help entries, time and weather) and the act, wiznet and alias routines that
+send messages."""
 from __future__ import annotations
 
 import copy
@@ -23,6 +25,7 @@ __author__ = "syn"
 logger = logging.getLogger(__name__)
 
 class SOCIAL_DATA:
+    """One social command's messages. A message a social leaves out is None."""
     name: str
     # A loaded social leaves out a message it does not have: None (stock's
     # NULL string). check_social hands it to act, which skips it.
@@ -49,6 +52,7 @@ class SOCIAL_DATA:
 
 # An affect.
 class AFFECT_DATA:
+    """One affect on a character or object: what it changes, how strongly, for how long, and any pack data."""
     load_count = 0
     valid: bool
     where: int
@@ -103,6 +107,7 @@ def bit_line(paf: AFFECT_DATA, weapon_case: bool = True) -> str:
 
 
 class HELP_DATA:
+    """One help entry: the lowest level that may read it, its keywords and its text."""
     level: int
     keyword: str
     text: str
@@ -118,6 +123,7 @@ class HELP_DATA:
 
 
 class time_info_data:
+    """The game clock: hour, day, month and year."""
     hour: int
     day: int
     month: int
@@ -131,6 +137,7 @@ class time_info_data:
 
 
 class weather_data:
+    """The weather: pressure, its change, the sky and the sunlight."""
     mmhg: int
     change: int
     sky: int
@@ -234,6 +241,9 @@ def act(
     send_to: int = merc.TO_ROOM,
     min_pos: int = merc.POS_RESTING,
 ) -> None:
+    """Stock comm.c act_new: send a formatted message to the people in a room. send_to says who gets it (the actor, the
+    victim, the room without the actor, the room without actor and victim), and min_pos is the lowest position that
+    still hears it. Does nothing for an empty format or an actor with no room."""
     # Discard null and zero-length messages.
     if not format:
         return
@@ -283,6 +293,9 @@ def wiznet(
     flag_skip: int,
     min_level: int,
 ) -> None:
+    """Stock act_wiz.c wiznet: send the string to each playing immortal who has wiznet on, has the given option (any,
+    if flag is 0), lacks flag_skip and has at least min_level trust. The sender is skipped. The line goes through
+    act, after a "--> " prefix for those who asked for one."""
     from rom24.nanny import con_playing
 
     # Stock act_wiz.c wiznet 158-171 walks descriptor_list. A line that
@@ -315,6 +328,8 @@ def wiznet(
 
 # does aliasing and other fun stuff */
 def substitute_alias(d: Descriptor, argument: str) -> None:
+    """Stock alias.c substitute_alias: apply the player's prefix and alias to a typed line, then run the result as a
+    command. Lines for alias, unalias and prefix, and mobs, run untouched."""
     # nanny's con_playing is the only caller. A playing descriptor's CH is
     # its player: d.original while switched, else d.character (only a Pc
     # logs in; a mob gets a descriptor only through switch, which sets

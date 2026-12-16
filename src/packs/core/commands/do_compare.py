@@ -18,6 +18,9 @@ def _share_wear_flag(obj1: Items, obj2: Items) -> bool:
 
 
 def do_compare(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_compare: compare two carried items of the same type.
+    Armor is compared by the sum of its three AC values, weapons by average damage.
+    With one argument it picks the first worn item of the same type."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

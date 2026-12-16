@@ -23,6 +23,10 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_slow(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_slow: slow the target, with dexterity -1 (-2 at level 18, -3 at 25, -4 at 32)
+    for level / 2 hours. A save or magic immunity stops it. On a hasted target it tries to dispel haste
+    instead.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

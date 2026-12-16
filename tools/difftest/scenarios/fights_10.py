@@ -17,4 +17,5 @@ SEED = 140000 + LEVEL * 100
 
 
 def steps(s: Session) -> None:
+    """Level sweep of fights for a level-10 warrior."""
     _fights.level_sweep(s, LEVEL, SEED)

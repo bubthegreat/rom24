@@ -10,6 +10,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_stand(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_stand: get up from sleeping, resting or sitting, or stand on named furniture.
+    Furniture with no room left refuses."""
     ch = ctx.ch
     argument = ctx.arg
     obj = None

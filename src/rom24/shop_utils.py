@@ -1,3 +1,4 @@
+"""Shop helpers (stock act_obj.c): find the shopkeeper, price what is bought and sold, and the keeper's stock."""
 from __future__ import annotations
 
 import logging
@@ -25,6 +26,9 @@ def is_twin(a: Items, b: Items) -> bool:
 
 # get an object from a shopkeeper's list */
 def get_obj_keeper(ch: Living, keeper: Living, argument: str) -> Items | None:
+    """Stock act_obj.c get_obj_keeper: the item in the keeper's stock that ``argument`` names ("2.sword" is
+    the second), or None. Only items that are not worn and both ``ch`` and the keeper can see count, and a run
+    of twins counts once."""
     # Stock act_obj.c get_obj_keeper (2420-2448): count visible, unworn
     # name matches in the keeper's list; after each match, skip the twins
     # that follow it, so "2.x" is the next different x.
@@ -54,6 +58,8 @@ def get_obj_keeper(ch: Living, keeper: Living, argument: str) -> Items | None:
 
 # insert an object at the right spot for the keeper */
 def obj_to_keeper(item: Items, ch: Living) -> None:
+    """Stock act_obj.c obj_to_keeper: put ``item``, just sold, in the keeper ``ch``'s stock after its first twin,
+    at the cost that twin has. If that twin is an unlimited (inventory) item, the sold one is destroyed."""
     # Stock act_obj.c obj_to_keeper (2378-2417): ``item`` has already left
     # the seller. The first twin the keeper carries sets its cost, and the
     # item is linked in right after that twin (at the head of the list if
@@ -76,6 +82,10 @@ def obj_to_keeper(item: Items, ch: Living) -> None:
 
 
 def get_cost(keeper: Npc, item: Items | None, fBuy: bool) -> int:
+    """Stock act_obj.c get_cost: the price of ``item`` at ``keeper``'s shop, or 0 if it has no shop. ``fBuy``:
+    what the player pays (the cost times the buy profit). Otherwise what the keeper pays, which is 0 for a type
+    he
+    does not buy, less for each twin he has, and by charges left for a staff or wand."""
     if not item or not instance.npc_templates[keeper.vnum].pShop:
         return 0
     pShop = cast("Shop", instance.npc_templates[keeper.vnum].pShop)  # the test above returned 0 for None
@@ -114,6 +124,8 @@ def get_cost(keeper: Npc, item: Items | None, fBuy: bool) -> int:
 
 # * Shopping commands.
 def find_keeper(ch: Living) -> Npc | None:
+    """Stock act_obj.c find_keeper: the shopkeeper in the room of ``ch``, or None. Tells ``ch`` if there is
+    none ("You can't do that here."), and the keeper speaks if the shop is closed or he cannot see ``ch``."""
     pShop = None
     for keeper_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a shopper in no room raises AttributeError here, as before: stock find_keeper (act_obj.c 2319) walks the NULL in_room's people
         keeper = instance.characters[keeper_id]

@@ -63,6 +63,8 @@ def _section(s: Session, n: int) -> None:
 
 
 def steps(s: Session) -> None:
+    """Run the commands that make, change and remove things (load, clone, purge, set) and the echoes,
+    at the imp's and a lower trust."""
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

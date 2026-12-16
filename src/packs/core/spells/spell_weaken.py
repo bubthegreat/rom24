@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_weaken(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_weaken: -level / 5 strength on the target for level / 2 hours. A save, or being
+    weakened already, stops it.
+    """
     sn = ctx.sn
     level = ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)

@@ -1,3 +1,5 @@
+"""The Living class: a character, a player or a mob, built from mixins for fights, groups, carrying, affects and
+equipment, with the helpers to find and equip things."""
 from __future__ import annotations
 
 import logging
@@ -64,10 +66,14 @@ if TYPE_CHECKING:
         # char_update's autosave turn reads it (stock d->descriptor).
         fileno: int
 
-        def send(self, text: str) -> None: ...
+        def send(self, text: str) -> None:
+            """Send text to the connection."""
+            ...
         # comm.init_descriptor binds it: is the descriptor in this nanny
         # state (nanny.con_playing and the other con_* functions)?
-        def is_connected(self, state: NannyState, /) -> bool: ...
+        def is_connected(self, state: NannyState, /) -> bool:
+            """True when the connection is in the given nanny state. comm.init_descriptor sets it."""
+            ...
 
 logger = logging.getLogger(__name__)
 
@@ -84,6 +90,7 @@ def index_affects(item: Items) -> list[handler_game.AFFECT_DATA]:
 
 
 class Grouping:
+    """The mixin for who follows and leads a character: its master, leader, pet, group number and clan."""
     # Each an instance id.
     master: int | None
     leader: int | None
@@ -104,12 +111,15 @@ class Grouping:
     # * (2) if A ~ B then B ~ A
     # * (3) if A ~ B  and B ~ C, then A ~ C
     def is_same_group(self: Living, bch: Living | None) -> bool:
+        """Stock act_comm.c is_same_group: True when the two are in the same group. A missing character is in none. The
+        same_group hook decides."""
         if self is None or bch is None:
             return False
         return hooks.same_group(self, bch)  # stock: each stands for its leader
 
     @property
     def clan(self) -> tables.clan_type:
+        """The character's clan row. A clan name not in the table gives the no-clan row."""
         try:
             return tables.clan_table[self._clan]
         except KeyError:
@@ -154,15 +164,21 @@ class Grouping:
         return False
 
     def is_clan(ch) -> bool:
+        """Stock handler.c is_clan: True when the character is in a clan."""
         return ch.clan.name != ""
 
     def is_same_clan(ch, victim: Living) -> bool:
+        """Stock handler.c is_same_clan: True when both are in the same clan. Members of an independent clan never
+        match."""
         if ch.clan.independent:
             return False
         else:
             return ch.clan == victim.clan
 
     def can_loot(ch: Living, item: Items) -> bool:
+        """Stock act_obj.c can_loot: True when ch may take the object. An immortal may, and so may anyone for an object
+        with no owner. A named owner who is logged in blocks others, unless ch is that owner, the owner allows
+        looting, or they share a group."""
         if ch.is_immortal():
             return True
         if not item.owner or item.owner is None:
@@ -186,6 +202,8 @@ class Grouping:
 
 
 class Fight:
+    """The mixin for fighting stats: hit points, hitroll, damroll, armor, saves, wait and daze timers, immunities, and
+    who the character fights."""
     _fighting: int | None  # the victim's instance id
     hitroll: int
     damroll: int
@@ -222,6 +240,7 @@ class Fight:
 
     @property
     def fighting(self) -> Living | None:
+        """The character this one is fighting, or None."""
         return instance.characters.get(self._fighting, None)
 
     # Callers pass a character or None.
@@ -316,6 +335,7 @@ class Fight:
 
 
 class Communication:
+    """The mixin for talk settings: the comm flags and who a character last got a tell from."""
     # 0 at first; then a character (do_tell, do_give, do_buy) or None
     # (do_invis, extract_char).
     reply: Living | int | None
@@ -340,6 +360,8 @@ class Living(
     type_bypass.ObjectType,
     equipment.Equipment,
 ):
+    """A character in the world, player or mob: stats, position, carried and worn things, affects, group and fight
+    state. Pc and Npc extend it."""
     id: int
     version: int
     level: int
@@ -376,8 +398,12 @@ class Living(
 
     if TYPE_CHECKING:
         # Pc and Npc each define these.
-        def instance_destructor(self) -> None: ...
-        def interpret(self, argument: str) -> None: ...
+        def instance_destructor(self) -> None:
+            """Remove the character from the world's instance tables."""
+            ...
+        def interpret(self, argument: str) -> None:
+            """Run a typed line as this character's command."""
+            ...
 
         # Lines per page (page_to_char): a Pc's own (scroll), an Npc's
         # PAGELEN (handler_npc's class attribute, for a switched mob).
@@ -385,57 +411,161 @@ class Living(
 
         # Commands: interp.cmd_type puts each one on Living when its pack
         # registers it (the core pack's do_*.py).
-        def do_affects(self, argument: str) -> None: ...
-        def do_backstab(self, argument: str) -> None: ...
-        def do_bash(self, argument: str) -> None: ...
-        def do_berserk(self, argument: str) -> None: ...
-        def do_close(self, argument: str) -> None: ...
-        def do_dirt(self, argument: str) -> None: ...
-        def do_disarm(self, argument: str) -> None: ...
-        def do_echo(self, argument: str) -> None: ...
-        def do_emote(self, argument: str) -> None: ...
-        def do_delete(self, argument: str) -> None: ...
-        def do_enter(self, argument: str) -> None: ...
-        def do_exits(self, argument: str) -> None: ...
-        def do_flee(self, argument: str) -> None: ...
-        def do_get(self, argument: str) -> None: ...
-        def do_give(self, argument: str) -> None: ...
-        def do_groups(self, argument: str) -> None: ...
-        def do_help(self, argument: str) -> None: ...
-        def do_kick(self, argument: str) -> None: ...
-        def do_load(self, argument: str) -> None: ...
-        def do_look(self, argument: str) -> None: ...
-        def do_mfind(self, argument: str) -> None: ...
-        def do_mload(self, argument: str) -> None: ...
-        def do_mset(self, argument: str) -> None: ...
-        def do_mstat(self, argument: str) -> None: ...
-        def do_murder(self, argument: str) -> None: ...
-        def do_ofind(self, argument: str) -> None: ...
-        def do_oload(self, argument: str) -> None: ...
-        def do_open(self, argument: str) -> None: ...
-        def do_oset(self, argument: str) -> None: ...
-        def do_ostat(self, argument: str) -> None: ...
-        def do_outfit(self, argument: str) -> None: ...
-        def do_play(self, argument: str) -> None: ...
-        def do_quit(self, argument: str) -> None: ...
-        def do_recall(self, argument: str) -> None: ...
-        def do_return(self, argument: str) -> None: ...
-        def do_rstat(self, argument: str) -> None: ...
-        def do_sacrifice(self, argument: str) -> None: ...
-        def do_say(self, argument: str) -> None: ...
-        def do_scan(self, argument: str) -> None: ...
-        def do_set(self, argument: str) -> None: ...
-        def do_skills(self, argument: str) -> None: ...
-        def do_slookup(self, argument: str) -> None: ...
-        def do_split(self, argument: str) -> None: ...
-        def do_sset(self, argument: str) -> None: ...
-        def do_stand(self, argument: str) -> None: ...
-        def do_string(self, argument: str) -> None: ...
-        def do_transfer(self, argument: str) -> None: ...
-        def do_trip(self, argument: str) -> None: ...
-        def do_unread(self, argument: str) -> None: ...
-        def do_wake(self, argument: str) -> None: ...
-        def do_yell(self, argument: str) -> None: ...
+        def do_affects(self, argument: str) -> None:
+            """Stock act_info.c do_affects: show the spells and effects on you, with how long each lasts."""
+            ...
+        def do_backstab(self, argument: str) -> None:
+            """Stock fight.c do_backstab: stab a target that is not fighting for heavy damage, with a dagger-class
+            weapon."""
+            ...
+        def do_bash(self, argument: str) -> None:
+            """Stock fight.c do_bash: slam into your opponent to knock it down and stun it for a moment."""
+            ...
+        def do_berserk(self, argument: str) -> None:
+            """Stock fight.c do_berserk: work yourself into a rage: heal a little and gain hit and damage bonuses for a
+            time."""
+            ...
+        def do_close(self, argument: str) -> None:
+            """Stock act_move.c do_close: close a door or a container."""
+            ...
+        def do_dirt(self, argument: str) -> None:
+            """Stock fight.c do_dirt: kick dirt in your opponent's eyes to blind it."""
+            ...
+        def do_disarm(self, argument: str) -> None:
+            """Stock fight.c do_disarm: knock your opponent's wielded weapon out of its hands."""
+            ...
+        def do_echo(self, argument: str) -> None:
+            """Stock act_wiz.c do_echo: immortal: show a message to everyone in the game, without a name on it."""
+            ...
+        def do_emote(self, argument: str) -> None:
+            """Stock act_comm.c do_emote: show an action of yours to everyone in the room."""
+            ...
+        def do_delete(self, argument: str) -> None:
+            """Stock act_comm.c do_delete: delete your own character for good, after a second confirming command."""
+            ...
+        def do_enter(self, argument: str) -> None:
+            """Stock act_enter.c do_enter: step into a portal or an enterable object."""
+            ...
+        def do_exits(self, argument: str) -> None:
+            """Stock act_info.c do_exits: list the exits of the room you are in."""
+            ...
+        def do_flee(self, argument: str) -> None:
+            """Stock fight.c do_flee: try to run out of a fight through a random exit, losing some experience."""
+            ...
+        def do_get(self, argument: str) -> None:
+            """Stock act_obj.c do_get: pick up an object from the floor or take it out of a container."""
+            ...
+        def do_give(self, argument: str) -> None:
+            """Stock act_obj.c do_give: hand an object or coins to another character."""
+            ...
+        def do_groups(self, argument: str) -> None:
+            """Stock skills.c do_groups: show the skill groups you have or may buy."""
+            ...
+        def do_help(self, argument: str) -> None:
+            """Stock act_info.c do_help: show the help entry for a keyword."""
+            ...
+        def do_kick(self, argument: str) -> None:
+            """Stock fight.c do_kick: kick your opponent for damage."""
+            ...
+        def do_load(self, argument: str) -> None:
+            """Stock act_wiz.c do_load: immortal: create a mob or an object, by its vnum."""
+            ...
+        def do_look(self, argument: str) -> None:
+            """Stock act_info.c do_look: look at the room, a character, an object or in a container."""
+            ...
+        def do_mfind(self, argument: str) -> None:
+            """Stock act_wiz.c do_mfind: immortal: list the mob templates whose name matches."""
+            ...
+        def do_mload(self, argument: str) -> None:
+            """Stock act_wiz.c do_mload: immortal: create a mob in your room from a template vnum."""
+            ...
+        def do_mset(self, argument: str) -> None:
+            """Stock act_wiz.c do_mset: immortal: change a stat or field of a character."""
+            ...
+        def do_mstat(self, argument: str) -> None:
+            """Stock act_wiz.c do_mstat: immortal: show every stat of a character."""
+            ...
+        def do_murder(self, argument: str) -> None:
+            """Stock fight.c do_murder: attack a character on purpose, even a player."""
+            ...
+        def do_ofind(self, argument: str) -> None:
+            """Stock act_wiz.c do_ofind: immortal: list the object templates whose name matches."""
+            ...
+        def do_oload(self, argument: str) -> None:
+            """Stock act_wiz.c do_oload: immortal: create an object from a template vnum, at a level."""
+            ...
+        def do_open(self, argument: str) -> None:
+            """Stock act_move.c do_open: open a door or a container."""
+            ...
+        def do_oset(self, argument: str) -> None:
+            """Stock act_wiz.c do_oset: immortal: change a field of an object."""
+            ...
+        def do_ostat(self, argument: str) -> None:
+            """Stock act_wiz.c do_ostat: immortal: show every stat of an object."""
+            ...
+        def do_outfit(self, argument: str) -> None:
+            """Stock act_wiz.c do_outfit: give a new character its basic starting gear."""
+            ...
+        def do_play(self, argument: str) -> None:
+            """Stock music.c do_play: put a song in a jukebox in the room, or list its songs."""
+            ...
+        def do_quit(self, argument: str) -> None:
+            """Stock act_comm.c do_quit: save and leave the game; not allowed in a fight."""
+            ...
+        def do_recall(self, argument: str) -> None:
+            """Stock act_move.c do_recall: pray to go back to the recall room, which can fail or cost movement."""
+            ...
+        def do_return(self, argument: str) -> None:
+            """Stock act_wiz.c do_return: give up the mob you switched into and go back to your own body."""
+            ...
+        def do_rstat(self, argument: str) -> None:
+            """Stock act_wiz.c do_rstat: immortal: show every stat of a room."""
+            ...
+        def do_sacrifice(self, argument: str) -> None:
+            """Stock act_obj.c do_sacrifice: offer an object on the floor to the gods for a little silver."""
+            ...
+        def do_say(self, argument: str) -> None:
+            """Stock act_comm.c do_say: speak to everyone in the room."""
+            ...
+        def do_scan(self, argument: str) -> None:
+            """Stock scan.c do_scan: look at the characters in the rooms around you."""
+            ...
+        def do_set(self, argument: str) -> None:
+            """Stock act_wiz.c do_set: immortal: set a field of a character, skill, object or room."""
+            ...
+        def do_skills(self, argument: str) -> None:
+            """Stock skills.c do_skills: list the skills and spells you have, by level."""
+            ...
+        def do_slookup(self, argument: str) -> None:
+            """Stock act_wiz.c do_slookup: immortal: show a skill or spell's table data."""
+            ...
+        def do_split(self, argument: str) -> None:
+            """Stock act_comm.c do_split: share gold and silver with the others in your group."""
+            ...
+        def do_sset(self, argument: str) -> None:
+            """Stock act_wiz.c do_sset: immortal: set a character's skill percentage."""
+            ...
+        def do_stand(self, argument: str) -> None:
+            """Stock act_move.c do_stand: stand up from sleeping, resting or sitting."""
+            ...
+        def do_string(self, argument: str) -> None:
+            """Stock act_wiz.c do_string: immortal: change a text field of a character or object."""
+            ...
+        def do_transfer(self, argument: str) -> None:
+            """Stock act_wiz.c do_transfer: immortal: move a character or everyone to a room."""
+            ...
+        def do_trip(self, argument: str) -> None:
+            """Stock fight.c do_trip: trip your opponent so it falls and loses a round."""
+            ...
+        def do_unread(self, argument: str) -> None:
+            """Stock note.c do_unread: list the note boards that hold notes you have not read."""
+            ...
+        def do_wake(self, argument: str) -> None:
+            """Stock act_move.c do_wake: wake yourself, or another sleeping character."""
+            ...
+        def do_yell(self, argument: str) -> None:
+            """Stock act_comm.c do_yell: shout to everyone in the area."""
+            ...
 
     def __init__(self) -> None:
         super().__init__()
@@ -465,10 +595,12 @@ class Living(
 
     @property
     def equipped(self) -> collections.OrderedDict[str, int | None]:
+        """The worn slots, each mapped to the id of the object in it, or None when it is empty."""
         return self.slots._equipped
 
     @property
     def race(self) -> const.Race:
+        """The character's race row. An unknown race name gives human."""
         try:
             return const.race_table[self._race]
         except KeyError:
@@ -541,6 +673,7 @@ class Living(
             )
 
     def send(self, pstr: str) -> None:
+        """Send text to the character. This base version does nothing; a character with a connection gets its own."""
         pass
 
     @override
@@ -578,6 +711,7 @@ class Living(
 
     @property
     def is_pc(self) -> bool:
+        """True for a player, False for a mob."""
         return not self.act & ActFlag.NPC
 
     @is_pc.setter
@@ -592,18 +726,24 @@ class Living(
             )
 
     def is_good(self) -> bool:
+        """Stock IS_GOOD: True when the alignment_side hook says "good"."""
         return hooks.alignment_side(self) == "good"
 
     def is_evil(self) -> bool:
+        """Stock IS_EVIL: True when the alignment_side hook says "evil"."""
         return hooks.alignment_side(self) == "evil"
 
     def is_neutral(self) -> bool:
+        """Stock IS_NEUTRAL: True when the alignment_side hook says "neutral"."""
         return hooks.alignment_side(self) == "neutral"
 
     def is_awake(self) -> bool:
+        """Stock IS_AWAKE: True when the position is above sleeping."""
         return self.position > merc.POS_SLEEPING
 
     def check_blind(self) -> bool:
+        """Stock act_info.c check_blind: True when the character can see. A blind one is told "You can't see a thing!"
+        and gets False. A holylight player always sees."""
         if not self.is_npc() and self.act & PlrFlag.HOLYLIGHT:
             return True
 
@@ -614,6 +754,8 @@ class Living(
 
     # /* command for retrieving stats */
     def stat(self, stat: int) -> int:
+        """Stock handler.c get_curr_stat: the stat's permanent value plus its modifier, held between 3 and the cap. The
+        cap is 25 for a mob or an immortal, else the race's cap for the stat."""
         stat_max = 0
         if self.is_npc() or self.level > merc.LEVEL_IMMORTAL:
             stat_max = 25
@@ -624,6 +766,8 @@ class Living(
 
     # command for returning max training score
     def get_max_train(self, stat: int) -> int:
+        """Stock handler.c get_max_train: the highest value training can raise this stat to. 25 for a mob or an
+        immortal, else the race's cap, at most 25."""
         # Stock handler.c get_max_train 753-771 takes any character: a mob
         # (or an immortal) gets 25 (757-758).
         if self.is_npc() or self.level > merc.LEVEL_IMMORTAL:
@@ -638,6 +782,8 @@ class Living(
             self.sex = 0 if self.is_npc() else self.true_sex
 
     def exp_per_level(self, points: int) -> int:
+        """Stock skills.c exp_per_level: experience needed per level, from the creation points taken and the race and
+        class multiplier. A mob gets 1000."""
         if self.is_npc():
             return 1000
         guild = cast("const.Guild", self.guild)  # a Pc has one once creation chose it (nanny CON_GET_NEW_CLASS)
@@ -667,6 +813,8 @@ class Living(
         )
 
     def reset(self) -> None:
+        """Stock handler.c reset_char: for a player, rebuild the stats from the base values. Strip the worn gear's
+        effects the first time, then add back each worn item's and each spell's affect. A mob is left alone."""
         if self.is_npc():
             return
 
@@ -938,6 +1086,9 @@ class Living(
 
     # Extract a char from the world.
     def extract(self, fPull: bool) -> None:
+        """Stock handler.c extract_char: take the character out of play. It stops fights, extracts the carried objects
+        (a hook may keep some), leaves the room and forgets replies to it. With fPull False the character is only
+        moved to its clan hall room; with True it is destroyed."""
         if not self.in_room:
             logger.warning("Character being extracted is not in a room.")
 
@@ -1000,6 +1151,8 @@ class Living(
 
     # * Find a char in the room.
     def get_char_room(ch, argument: str) -> Living | None:
+        """Stock handler.c get_char_room: the Nth visible character in the room whose name matches the argument
+        ("2.bob"). "self" means this character."""
         # Stock handler.c get_char_room: count only can_see() matches, in
         # room order, returning on the Nth one (`if (++count == number)
         # return rch;`). The port built the full name-match list first and
@@ -1023,6 +1176,8 @@ class Living(
 
     # * Find a char in the world.
     def get_char_world(ch, argument: str) -> Living | None:
+        """Stock handler.c get_char_world: a character in the room if one matches, else the Nth visible character in
+        the world, newest first."""
         # Stock handler.c get_char_world 2040-2062: same count-only-visible-
         # matches rule as get_char_room, over char_list, which is newest
         # first: create_mobile and the nanny prepend, and
@@ -1048,6 +1203,7 @@ class Living(
 
     # * Find an obj in a list.
     def get_item_list(ch, argument: str, contents: Iterable[int]) -> Items | None:
+        """Stock handler.c get_obj_list: the Nth visible object in the given ids whose name matches."""
         # Stock handler.c get_obj_list: `if (can_see_obj(ch,obj) &&
         # is_name(arg,obj->name)) { if (++count==number) return obj; }` --
         # count only visible matches, in list order. The port built the
@@ -1070,6 +1226,8 @@ class Living(
 
     # * Find an obj in player's inventory.
     def get_item_carry(ch, argument: str, viewer: Living) -> Items | None:
+        """Stock handler.c get_obj_carry: the Nth object this character carries (not worn) that the viewer can see and
+        whose name matches."""
         number, arg = game_utils.number_argument(argument)
         count = 0
         for item_id in ch.items:
@@ -1086,6 +1244,7 @@ class Living(
 
     # * Find an obj in player's equipment.
     def get_item_wear(ch, argument: str) -> Items | None:
+        """Stock handler.c get_obj_wear: the Nth worn object that this character can see and whose name matches."""
         # Stock handler.c get_obj_wear walks ch->carrying (newest first) and
         # counts only worn (wear_loc != WEAR_NONE), visible, name-matching
         # items: `if (++count == number) return obj;`. The port walked the
@@ -1108,6 +1267,8 @@ class Living(
 
     # * Find an obj in the room or in inventory.
     def get_item_here(ch, argument: str) -> Items | None:
+        """Stock handler.c get_obj_here: an object in the room, then one carried, then one worn, whose name matches.
+        None when there is none."""
         item = ch.get_item_list(argument, ch.in_room.items)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock get_obj_here (handler.c 2173) dereferences the NULL in_room
         if item:
             return item
@@ -1121,6 +1282,8 @@ class Living(
 
     # * Find an obj in the world.
     def get_item_world(ch, argument: str) -> Items | None:
+        """Stock handler.c get_obj_world: an object here if one matches, else the Nth visible object in the world,
+        newest first."""
         # Stock handler.c get_obj_world 2191-2213: same count-only-visible-
         # matches rule as get_obj_list, over object_list, which is newest
         # first (create_object prepends); instance.items keeps insertion
@@ -1141,6 +1304,7 @@ class Living(
 
     # * True if char can drop obj.
     def can_drop_item(self, item: Items) -> bool:
+        """Stock handler.c can_drop_obj: True unless the object is no-drop. An immortal may drop anything."""
         if not item.extra_flags & ExtraFlag.NO_DROP:
             return True
         if not self.is_npc() and self.level >= merc.LEVEL_IMMORTAL:
@@ -1323,6 +1487,8 @@ class Living(
                 self.affect_modify(paf, True)
 
     def raw_equip(self, item: Items, to_location: str) -> None:
+        """Stock handler.c equip_char: put the object in the slot, apply its armor and affects, add light, and fire the
+        wear trigger. A slot already filled is logged and left alone."""
         # Stock handler.c equip_char 1580-1584: a full slot is a bug, and
         # the object is not worn.
         if self.get_eq(to_location) is not None:
@@ -1341,6 +1507,9 @@ class Living(
         prog_triggers.fire_object("wear", item, self)
 
     def can_equip(self, item: Items, loc: str) -> bool:
+        """True when the object may go in the slot. Below large size, a shield and a two-handed weapon do not go
+        together. A player may not wield a weapon over the wield_weight hook's limit. Last, an object of the wrong
+        alignment zaps. Each refusal tells the character why."""
         # if item.environment:
         #     logger.debug("item.environment: %s", item.environment)
         #     try:
@@ -1603,6 +1772,8 @@ class Living(
         return True
 
     def raw_unequip(self, item: Items | None) -> None:
+        """Stock handler.c unequip_char: take a worn object off its slot, remove its armor and affects, and dim the
+        room's light. Logs a bug if it is not worn."""
         if not item or not item.is_item:
             return None
         # Stock handler.c unequip_char 1634-1638: an object not worn is a

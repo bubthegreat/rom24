@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_holylight(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_holylight: toggle seeing everything in any room. Players only."""
     ch = ctx.ch
     if ch.is_npc():
         return

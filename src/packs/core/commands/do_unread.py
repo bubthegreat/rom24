@@ -9,6 +9,7 @@ from rom24 import api, merc, notes
 
 
 def do_unread(ctx: api.CommandCtx) -> None:
+    """Stock note.c do_unread: tell you how many new news, changes, notes and ideas wait. Players only."""
     ch = ctx.ch
     if ch.is_npc():
         return

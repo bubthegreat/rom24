@@ -23,6 +23,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_brandish(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_brandish: use the held staff's spell on every fitting character in the room.
+    Costs two violence pulses. Each use takes one charge, and an empty staff is destroyed.
+    A failed skill roll uses a charge without casting."""
     ch = ctx.ch
     staff = ch.get_eq("held")
     if not staff:

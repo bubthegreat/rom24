@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_cure_poison(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cure_poison: try to dispel poison on the target. Says so if the target is not
+    poisoned; "Spell failed." if the dispel check fails.
+    """
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)

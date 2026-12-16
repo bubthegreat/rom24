@@ -28,6 +28,7 @@ GODS = {60: "IMP", 59: "CRE", 58: "SUP", 57: "DEI", 56: "GOD", 55: "IMM", 54: "D
 
 
 def kbk(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (sections.py)
+    """KBK's section of a player, which holds what the who list shows."""
     return cast("Pc", ch).packs["kbk"]
 
 
@@ -43,6 +44,7 @@ def own_name(ch: Living) -> str:
 
 
 def cloaked(ch: Living) -> bool:
+    """True if the player is under the cloak affect, so the who list hides them."""
     return bool(ch.is_affected("cloak"))
 
 
@@ -52,6 +54,7 @@ def who_class(wch: Living) -> str:
 
 
 def race_name(wch: Living) -> str:
+    """The short race name for the who list. Five spaces if the race has no row in the table."""
     return const.pc_race_table[wch.race.name].who_name if wch.race.name in const.pc_race_table else "     "
 
 

@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_pass_door(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_pass_door: the target can walk through closed doors for about level / 4 hours.
+    Refused if already on.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

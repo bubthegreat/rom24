@@ -15,6 +15,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_pick(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_pick: try to pick a lock on a portal, a container or a door.
+    Costs lag. An awake mob in the room more than 5 levels above the picker stops it."""
     self = ctx.ch
     argument = ctx.arg
     ch = self

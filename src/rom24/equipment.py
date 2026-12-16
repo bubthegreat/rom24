@@ -1,3 +1,5 @@
+"""The places a character wears things, and a pack's own places (api.wear_slot)."""
+
 from __future__ import annotations
 
 import collections
@@ -68,6 +70,7 @@ def wear_label(name: str, where: str) -> None:
 
 
 class Equipment:
+    """A stub base for a character. Its fields are always None, because Living uses Equipped."""
     # Always None: Living keeps its worn items in slots (Equipped), and an
     # Items finds its slot through equipped_to. They are still saved.
     _equipped: None
@@ -88,14 +91,17 @@ class Equipment:
         verbose_all: bool = True,
         to_loc: str | None = None,
     ) -> None:
+        """Does nothing here. Living.equip is the real one."""
         pass
 
     # Living.unequip is the real one; the stub keeps its parameter name.
     def unequip(self, unequip_from: int | str | Items, forced: bool = True) -> bool | None:
+        """Does nothing here. Living.unequip is the real one."""
         pass
 
 
 class Equipped:
+    """The worn items of one character: a slot name to an object id, or None when the slot is empty."""
     # Slot name to the worn item's id, or None for an empty slot.
     _equipped: collections.OrderedDict[str, int | None]
 
@@ -131,99 +137,119 @@ class Equipped:
 
     @property
     def available(self) -> set[str]:
+        """The names of the slots that hold nothing."""
         return {slot for slot in self._equipped.keys() if not self._equipped[slot]}
 
     @property
     def light(self) -> Items | None:
+        """The object worn as a light (slot `light`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def head(self) -> Items | None:
+        """The object worn on the head (slot `head`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def neck(self) -> Items | None:
+        """The object worn on the neck (slot `neck`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def collar(self) -> Items | None:
+        """The object worn on the collar (slot `collar`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def left_finger(self) -> Items | None:
+        """The object worn on the left finger (slot `left_finger`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def right_finger(self) -> Items | None:
+        """The object worn on the right finger (slot `right_finger`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def body(self) -> Items | None:
+        """The object worn on the body (slot `body`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def waist(self) -> Items | None:
+        """The object worn on the waist (slot `waist`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def arms(self) -> Items | None:
+        """The object worn on the arms (slot `arms`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def legs(self) -> Items | None:
+        """The object worn on the legs (slot `legs`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def left_wrist(self) -> Items | None:
+        """The object worn on the left wrist (slot `left_wrist`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def right_wrist(self) -> Items | None:
+        """The object worn on the right wrist (slot `right_wrist`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def hands(self) -> Items | None:
+        """The object worn on the hands (slot `hands`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def feet(self) -> Items | None:
+        """The object worn on the feet (slot `feet`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def about(self) -> Items | None:
+        """The object worn about the body (slot `about`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def main_hand(self) -> Items | None:
+        """The object worn in the main hand (slot `main_hand`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def off_hand(self) -> Items | None:
+        """The object worn in the off hand (slot `off_hand`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def held(self) -> Items | None:
+        """The object worn held in the hand (slot `held`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))
 
     @property
     def float(self) -> Items | None:
+        """The object worn floating near the character (slot `float`), or None."""
         func_name = sys._getframe().f_code.co_name
         return cast("Items | None", instance.global_instances.get(self._equipped[func_name], None))

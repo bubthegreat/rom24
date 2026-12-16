@@ -25,6 +25,7 @@ from tools.difftest.servers import HarnessError
 
 
 class Client:
+    """One telnet connection to a server (stock or port). It collects what the server sends in `raw` and `text`."""
     server: str
     sock: socket.socket
     filter: normalize.IacFilter
@@ -111,6 +112,7 @@ class Client:
         return self.filter.sequences
 
     def close(self) -> None:
+        """Close the socket. An error on close is ignored."""
         try:
             self.sock.close()
         except OSError:

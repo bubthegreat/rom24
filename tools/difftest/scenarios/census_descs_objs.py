@@ -18,5 +18,6 @@ AREAS = ['immort.are', 'ofcol2.are', 'shire.are', 'midgaard.are', 'plains.are', 
 
 
 def steps(s: Session) -> None:
+    """Load each object of AREAS that has extra descriptions and look at each keyword."""
     _census.setup(s, 302)
     _census.obj_descs(s, AREAS)

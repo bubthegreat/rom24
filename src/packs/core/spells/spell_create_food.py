@@ -17,6 +17,9 @@ from rom24 import api, const, game_utils, handler_game, hooks, instance, merc, o
     msg_obj="",
 )
 def spell_create_food(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_create_food: make a magic mushroom in the room. Its fullness is level / 2 and
+    its hunger level.
+    """
     level = ctx.level
     ch = ctx.ch
     mushroom = object_creator.create_item(

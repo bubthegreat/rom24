@@ -9,6 +9,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_murder(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_murder: start a fight with a character in the room, even a player.
+    Refuses safe victims, kill stealing, and a charmed or pet attacker. Costs one violence pulse of lag."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -50,6 +52,7 @@ def do_murder(ctx: api.CommandCtx) -> None:
 
 
 def do_murde(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_murde: tell the player to spell out 'murder'."""
     ch = ctx.ch
     ch.send("If you want to MURDER, spell it out.\n")
     return

@@ -37,6 +37,9 @@ def _stock_sn(spell: int | str) -> int:
     msg_obj="",
 )
 def spell_recharge(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_recharge: try to refill a wand or staff once. It can refill, partly refill, do
+    nothing and lose a max charge, or explode. It fails at once for a spell above 3/2 of your level.
+    """
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target

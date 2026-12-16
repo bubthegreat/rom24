@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 
 # afk command
 def do_afk(ctx: api.CommandCtx) -> None:
+    """Toggle AFK mode. Turning it off reminds the player to type 'replay' for missed tells."""
     ch = ctx.ch
     if ch.comm & CommFlag.AFK:
         ch.send("AFK mode removed. Type 'replay' to see tells.\n")

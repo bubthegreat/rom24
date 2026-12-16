@@ -24,6 +24,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_word_of_recall(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_word_of_recall: send a player to the recall room and end its fight.
+    Fails in a no-recall room or when cursed. Halves the caster's moves. Mobs are not moved."""
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
     # RT recall spell is back */

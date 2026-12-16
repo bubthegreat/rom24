@@ -47,6 +47,7 @@ def original(ch: Living) -> Living:
 
 
 def in_room(ch: Living) -> Room:
+    """The room one talks in. A talker is always in one."""
     return cast("Room", ch.in_room)  # Room: one who talks is somewhere (KBK reads ch->in_room)
 
 

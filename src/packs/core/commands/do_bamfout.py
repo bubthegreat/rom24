@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_bamfout(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_bamfout: show or set the text others see when you poof out. The text must contain
+    your name.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if not ch.is_npc():

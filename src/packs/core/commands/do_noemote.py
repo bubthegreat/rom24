@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_noemote(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_noemote: toggle a character's ban from emotes. It cannot hit an equal or higher trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

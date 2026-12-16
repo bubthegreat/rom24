@@ -9,6 +9,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_oload(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_oload: make an object from its vnum, at an optional level up to the caller's trust.
+    It goes to the caller's inventory if it can be taken, else to the room."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

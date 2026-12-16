@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 # RT code to display channel status
 def do_channels(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_channels: show which channels are ON or OFF, plus AFK, snoop-proof and line settings."""
     ch = ctx.ch
     # lists all channels and their status
     ch.send("   channel     status\n")

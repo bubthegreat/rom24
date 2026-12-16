@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_yell(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_yell: yell to everyone in your area who is not quiet. Refused with noshout."""
     ch = ctx.ch
     argument = ctx.arg
     if ch.comm & CommFlag.NOSHOUT:

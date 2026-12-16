@@ -5,6 +5,7 @@ from rom24 import api, ban, merc
 
 
 def do_allow(ctx: api.CommandCtx) -> None:
+    """Stock ban.c do_allow: lift a site ban (immortal L2)."""
     ban.allow(ctx.ch, ctx.arg)
 
 

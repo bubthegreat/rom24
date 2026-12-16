@@ -11,6 +11,8 @@ if TYPE_CHECKING:
 
 @api.command("kick", pos=api.POS_FIGHTING, level=0)
 def do_kick(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_kick: kick the current victim for 1 to the character's level bash damage.
+    A miss does 0 damage. A mob needs the kick off-flag. A player needs the skill level."""
     ch = ctx.ch
     if not ch.is_npc() and ch.level < ctx.skill_level("kick"):
         ctx.send("You better leave the martial arts to fighters.")

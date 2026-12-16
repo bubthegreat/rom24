@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_flamestrike(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_flamestrike: fire damage of (6 + level / 2)d8 to the target; a save halves it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

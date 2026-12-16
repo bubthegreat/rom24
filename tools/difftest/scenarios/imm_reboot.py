@@ -31,6 +31,7 @@ MONSTER = 3702  # school.are "the monster": AB (npc, sentinel)
 
 
 def steps(s: Session) -> None:
+    """A rebooter and a mortal try reboot, the imp switches into a mob, and the rebooter's reboot is the last step."""
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_protection_evil(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_protection_evil: protect against evil, and better saves, for 24 ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

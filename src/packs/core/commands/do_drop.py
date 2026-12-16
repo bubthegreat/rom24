@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_drop(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_drop: drop a number of coins, one item, or "all" or "all.name". A no-drop
+    item is refused.
+    """
     ch = ctx.ch
     argument = ctx.arg
     found = False

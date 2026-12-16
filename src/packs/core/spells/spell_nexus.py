@@ -23,6 +23,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_nexus(ctx: api.SpellCtx) -> None:
+    """Stock magic2.c spell_nexus: make two linked portals, one here and one in the target's room.
+    Needs a warp stone and a target below level + 3 who is not in a safe, private, solitary or no-recall room."""
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target

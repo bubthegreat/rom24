@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_wake(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_wake: with no argument, stand up. With a name, wake a sleeping character in the room."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

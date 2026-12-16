@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_detect_poison(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_detect_poison: tell whether a food or drink container is poisoned."""
     ch = ctx.ch
     victim = ctx.target
     obj = cast("Items", victim)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)

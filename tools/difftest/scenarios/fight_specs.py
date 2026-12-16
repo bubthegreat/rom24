@@ -304,6 +304,8 @@ def elsewhere_section(s: Session, arena: fx.Arena) -> None:
 
 
 def guard_section(s: Session, arena: fx.Arena) -> None:
+    """Brawlo carries a killer or thief flag against a cityguard and Hassan, and the imp pardons it; then a guard
+    that sees a fight picks the most evil fighter."""
     for crime, (vnum, keyword) in (("killer", GUARD), ("thief", GUARD), ("killer", HASSAN), ("thief", HASSAN)):
         # do_flag toggles a flag named with no sign (flags.c 43-245).
         s.cmd(IMP, "flag char %s plr %s" % (BRAWLO, crime))
@@ -362,6 +364,7 @@ def nasty_section(s: Session, arena: fx.Arena) -> None:
 
 
 def steps(s: Session) -> None:
+    """Make the imp, a warrior and a mage, then run each fight against a mob whose spec_fun casts or breathes."""
     s.make_imp(IMP)
     s.login(BRAWLO)
     s.login(MAGE, answers=MAGE_ANSWERS)

@@ -64,20 +64,27 @@ if TYPE_CHECKING:
 
         __name__: str
 
-        def __call__(self, ctx: CommandCtx, /) -> None: ...
+        def __call__(self, ctx: CommandCtx, /) -> None:
+            """Run the command with its context ``ctx`` (the caller, and the rest of the typed line)."""
+            ...
 
     class SpecialFunc(Protocol):
         """A mob's special procedure: True when it did something, so the mob
         does nothing more at this turn."""
 
-        def __call__(self, mob: Npc, /) -> bool | None: ...
+        def __call__(self, mob: Npc, /) -> bool | None:
+            """Run the special procedure for ``mob``. Return True if it did something, so the mob does nothing
+            more."""
+            ...
 
     class SpellFunc(Protocol):
         """A ctx-style spell: ``def spell_x(ctx: api.SpellCtx) -> None``."""
 
         __name__: str
 
-        def __call__(self, ctx: SpellCtx, /) -> None: ...
+        def __call__(self, ctx: SpellCtx, /) -> None:
+            """Cast the spell with its context ``ctx`` (the caster, the level and the target)."""
+            ...
 
     # register, command and spell give back the function they were handed,
     # so its own signature (and name) stays visible to the type checker.
@@ -210,14 +217,17 @@ class BaseCtx:
 
     @property
     def room(self) -> Room | None:
+        """The room that ``ch`` is in, or None."""
         return self.ch.in_room
 
     @property
     def fighting(self) -> Living | None:
+        """Whom ``ch`` is fighting, or None."""
         return self.ch.fighting
 
     # --- output ---
     def send(self, text: str) -> None:
+        """Send ``text`` to ``ch``, with a newline added at the end if it has none."""
         self.ch.send(text if text.endswith("\n") else text + "\n")
 
     # act()'s arguments, as in stock act_new (comm.c): arg1 fills $t (text)
@@ -229,28 +239,39 @@ class BaseCtx:
         arg2: Living | Items | str | None = None,
         to: int = merc.TO_ROOM,
     ) -> None:
+        """Show a message with stock's act (comm.c act_new): ``fmt`` has $-codes ($n the actor, $t, $T, $N, $p...),
+        and ``arg1`` and ``arg2`` fill them.
+        ``to`` is who gets it: TO_ROOM (the default: the room, not ``ch``), TO_CHAR, TO_VICT or TO_NOTVICT."""
         handler_game.act(fmt, self.ch, arg1, arg2, to)
 
     def to_char(self, fmt: str, arg1: Items | str | None = None, arg2: Living | Items | str | None = None) -> None:
+        """Show ``fmt`` to ``ch`` only (act() with TO_CHAR)."""
         handler_game.act(fmt, self.ch, arg1, arg2, merc.TO_CHAR)
 
     def to_room(self, fmt: str, arg1: Items | str | None = None, arg2: Living | Items | str | None = None) -> None:
+        """Show ``fmt`` to the others in the room, not ``ch`` (act() with TO_ROOM)."""
         handler_game.act(fmt, self.ch, arg1, arg2, merc.TO_ROOM)
 
     # --- lookup ---
     def char_in_room(self, name: str) -> Living | None:
+        """Find a character in the room of ``ch`` by name ("2.orc" is the second) that ``ch`` can see. None if
+        there is none."""
         return self.ch.get_char_room(name)
 
     def char_world(self, name: str) -> Living | None:
+        """Find a character anywhere in the world by name that ``ch`` can see. None if there is none."""
         return self.ch.get_char_world(name)
 
     def mob_proto(self, vnum: int) -> Npc | None:
+        """The mob template for ``vnum`` (not a live mob), or None."""
         return instance.npc_templates.get(vnum)
 
     def obj_proto(self, vnum: int) -> Items | None:
+        """The item template for ``vnum`` (not a live item), or None."""
         return instance.item_templates.get(vnum)
 
     def room_at(self, vnum: int) -> Room | None:
+        """The first room that has ``vnum``, or None if none is loaded."""
         ids = instance.instances_by_room.get(vnum)
         return instance.rooms[ids[0]] if ids else None
 
@@ -264,35 +285,54 @@ class BaseCtx:
         dam_type: int = merc.DAM_NONE,
         show: bool = True,
     ) -> bool:
+        """``ch`` hurts ``victim`` for ``amount`` (stock fight.c damage; a pack may change it). ``dt`` is a skill's
+        name or a TYPE_* number, ``dam_type`` a DAM_* number, and ``show`` says whether to show the blow.
+        Returns True if the blow did harm, and False if it did not (victim dead or safe, parried or dodged, or 0
+        damage)."""
         return fight.damage(self.ch, victim, amount, dt, dam_type, show)
 
     def multi_hit(self, victim: Living, dt: str | int = merc.TYPE_UNDEFINED) -> None:
+        """``ch`` hits ``victim`` with a full round of blows (stock fight.c multi_hit). ``dt`` is a skill's name or
+        a TYPE_* number."""
         return fight.multi_hit(self.ch, victim, dt)
 
     def kill(self, victim: Living) -> None:
+        """``ch`` starts a normal attack on ``victim``. It does the same as multi_hit with no skill named."""
         return fight.multi_hit(self.ch, victim, merc.TYPE_UNDEFINED)
 
     def is_safe(self, victim: Living) -> bool:
+        """May ``ch`` not attack ``victim`` (stock fight.c is_safe)? True tells ``ch`` why. A pack may add rules
+        (hooks.is_safe)."""
         return fight.is_safe(self.ch, victim)
 
     def check_killer(self, victim: Living) -> None:
+        """Make ``ch`` a killer if it attacked a victim that it should not have (stock fight.c check_killer)."""
         return fight.check_killer(self.ch, victim)
 
     # --- skills ---
     def skill(self, name: str) -> int:
+        """``ch``'s skill in percent for the skill ``name`` (0 if it is unknown or not learned)."""
         return self.ch.get_skill(name)
 
     def improve(self, name: str, success: bool, mult: int = 1) -> None:
+        """Let a player have a chance to learn ``name`` from use. ``success``: it worked. ``mult``: how many times
+        harder to learn. Mobs do not learn."""
         if self.ch.is_pc:
             typing.cast("Pc", self.ch).check_improve(name, success, mult)  # Pc: is_pc above (see Living.is_npc)
 
     def skill_beats(self, name: str) -> int:
+        """The lag in beats that skill ``name`` costs, from skill_table."""
         return const.skill_table[name].beats
 
     def skill_level(self, name: str) -> int:
+        """The level at which ``ch``'s class gets skill ``name``. Only for a player: a mob has no class and raises
+        AttributeError."""
         return self.ch.guild.level_of(const.skill_table[name])  # ty: ignore[missing-union-attribute] the callers (do_bash, do_kick) test is_npc() first, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); an Npc has none, and its None raises AttributeError, as before
 
     def cast(self, spell_name: str, target: Living | None = None) -> None:
+        """``ch`` casts the spell ``spell_name`` at ``target`` (``ch`` if None), at ``ch``'s own level, with no
+        mana or skill check.
+        Does nothing for a name that is no spell."""
         sk = const.skill_table.get(spell_name)
         if sk and getattr(sk, "spell_fun", None):
             # A truthy spell_fun is a spell: None is spell_null, SPELL_FUN_NULL
@@ -306,10 +346,13 @@ class BaseCtx:
         state_checks.WAIT_STATE(self.ch, beats, what)
 
     def daze(self, victim: Living, beats: int, what: str = "") -> None:
+        """``victim`` is dazed for ``beats`` pulses (stock merc.h DAZE_STATE). ``what`` names the skill, so a pack
+        may change it (hooks.daze_pulses)."""
         state_checks.DAZE_STATE(victim, beats, what)
 
     # --- rng ---
     def rand(self, low: int, high: int) -> int:
+        """A random whole number from ``low`` to ``high``, both included (stock db.c number_range)."""
         return game_utils.number_range(low, high)
 
     def percent(self) -> int:
@@ -317,10 +360,13 @@ class BaseCtx:
         return game_utils.number_percent()
 
     def dice(self, number: int, size: int) -> int:
+        """The sum of ``number`` dice of ``size`` sides (stock db.c dice)."""
         return game_utils.dice(number, size)
 
 
 class CommandCtx(BaseCtx):
+    """The ctx of a command: ``ch`` is who types it, and ``arg`` is what they typed after the command's name.
+    Read it with ``word()`` or ``rest``."""
     arg: str  # the argument not read yet
 
     def __init__(self, ch: Living, argument: str | None) -> None:
@@ -335,10 +381,13 @@ class CommandCtx(BaseCtx):
 
     @property
     def rest(self) -> str:
+        """What is left of the argument, after the words already read with ``word()``."""
         return self.arg
 
 
 class SpellCtx(BaseCtx):
+    """The ctx of a spell: ``sn`` the spell, ``level`` the casting level, ``ch`` the caster, and ``target`` what it
+    was cast at (see ``target_type``)."""
     sn: str  # the spell's name (a skill_table key)
     level: int  # the casting level
     # What do_cast / obj_cast_spell found (stock's vo): a character for

@@ -22,6 +22,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_call_lightning(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_call_lightning: outdoors in rainy weather only. Hits every enemy in the room
+    for level/2 d8 lightning damage (a save halves it). Awake outdoor characters in the area see the flashes."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

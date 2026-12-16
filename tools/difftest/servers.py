@@ -64,12 +64,14 @@ class HarnessError(Exception):
 
 
 def free_port() -> int:
+    """A TCP port on 127.0.0.1 that was free a moment ago: the socket is closed before it returns."""
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         return cast("int", sock.getsockname()[1])  # an AF_INET name is (host, port)
 
 
 class Server:
+    """One game server run by the harness, stock C or the port. A subclass says how to start it and how to set a level."""
     name = ""
     log_name = ""
     workdir: pathlib.Path
@@ -126,21 +128,25 @@ class Server:
         raise NotImplementedError
 
     def pfile_set_level(self, name: str, level: int) -> None:
+        """Set the level in a player's saved file, so the player is an immortal. Each server kind has its own file format."""
         raise NotImplementedError
 
     # logs
 
     @property
     def log_path(self) -> pathlib.Path:
+        """Where the server writes its log."""
         return self.workdir / self.log_name
 
     def log_text(self) -> str:
+        """The whole log, or "" when there is no log file yet."""
         try:
             return self.log_path.read_text(errors="replace")
         except OSError:
             return ""
 
     def log_tail(self) -> str:
+        """The last LOG_TAIL characters of the log, or "(no log)"."""
         return self.log_text()[-LOG_TAIL:] or "(no log)"
 
     # start
@@ -377,6 +383,7 @@ class StockServer(Server):
         return found
 
     def pfile_path(self, name: str) -> pathlib.Path:
+        """Where stock keeps a player's file: the player folder, then the name with a capital."""
         return self.workdir / "player" / name.capitalize()
 
     @override

@@ -14,6 +14,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_snoop(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_snoop: watch another character's connection.
+    Snooping yourself cancels all your snoops. It refuses loops, snoop-proof targets and equal or higher trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

@@ -22,6 +22,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_gas_breath(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_gas_breath: poison gas that hits every enemy in the room.
+    A save halves the damage. It can poison things in the room."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 
 # Contributed by Alander.
 def do_visible(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_visible: drop invisibility, mass invisibility, sneak and hide."""
     ch = ctx.ch
     ch.affect_strip("invisibility")
     ch.affect_strip("mass invis")

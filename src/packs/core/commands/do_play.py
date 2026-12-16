@@ -54,6 +54,9 @@ def _do_list(ch: Living, juke: Items, remainder: str) -> None:
 
 
 def do_play(ctx: api.CommandCtx) -> None:
+    """Stock music.c do_play: play a song on a jukebox in the room. "list" shows its songs; "loud"
+    before the song (immortals only) plays it to the whole realm.
+    """
     ch = ctx.ch
     raw = ctx.arg
 

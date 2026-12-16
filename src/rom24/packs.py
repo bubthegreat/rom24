@@ -43,6 +43,7 @@ class Pack(BaseModel):
 
     @property
     def data_dir(self) -> str:
+        """The pack's table folder: its data setting joined onto the pack's path."""
         return os.path.normpath(os.path.join(self.path, self.data))
 
     @property

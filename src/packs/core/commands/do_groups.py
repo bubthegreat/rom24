@@ -12,6 +12,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_groups(ctx: api.CommandCtx) -> None:
+    """Stock skills.c do_groups (also 'info'): list the groups the player knows, all groups, or one group's members.
+    Players only."""
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():

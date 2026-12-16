@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_equipment(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_equipment: list worn items by slot, or 'Nothing.'."""
     ch = ctx.ch
     ch.send("You are using:\n")
     found = False

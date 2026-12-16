@@ -209,6 +209,9 @@ def check(pyproject: Path = REPO / "pyproject.toml") -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Command line. `dirty` prints the given files that fail the strict profile. `check` prints each problem with the
+    legacy list and gives 1 if there are any.
+    """
     parser = argparse.ArgumentParser(
         prog="python -m tools.typing_ratchet", description="The strict typing gate."
     )

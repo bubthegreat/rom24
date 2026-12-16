@@ -139,6 +139,7 @@ def here(names: dict[str, list[str]]) -> dict[str, dict[str, str]]:
 
 
 def markdown(status: dict[str, dict[str, str]]) -> str:
+    """Turn the status of each kind into a markdown table, then a list of the missing names of each kind."""
     lines = [
         "# What of KBK is here",
         "",
@@ -162,6 +163,7 @@ def markdown(status: dict[str, dict[str, str]]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Command line: print the table of what of KBK is here, and with --write also save it to a file. Gives 0."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("src", help="KBK's src folder")
     parser.add_argument("--write", help="write the markdown table to this file")

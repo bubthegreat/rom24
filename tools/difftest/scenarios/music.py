@@ -63,6 +63,7 @@ def _idle(s: Session, juke: str = "juke") -> None:
 
 
 def section_none(s: Session) -> None:
+    """play with no jukebox in the room."""
     s.seed(SEED + 1)
     for line in ("play", "play list", "play bullet", "play loud bullet"):
         s.cmd(BOPPER, line)
@@ -70,6 +71,7 @@ def section_none(s: Session) -> None:
 
 
 def section_new_jukebox(s: Session) -> None:
+    """A new jukebox: play list and its filters, then the first play."""
     s.seed(SEED + 2)
     s.cmd(IMP, "load obj %d" % JUKEBOX)
     s.cmd(IMP, "stat obj juke")
@@ -89,6 +91,7 @@ def section_new_jukebox(s: Session) -> None:
 
 
 def section_queue(s: Session) -> None:
+    """The jukebox queue: unknown and known songs, a full queue, and the queue moving on when a song ends."""
     s.seed(SEED + 3)
     _idle(s)
     s.step(MUSIC * 2)
@@ -107,6 +110,7 @@ def section_queue(s: Session) -> None:
 
 
 def section_carried(s: Session) -> None:
+    """A jukebox that a player carries, moves, and puts in a bag."""
     s.seed(SEED + 4)
     s.cmd(IMP, "set obj juke wear 1")  # ITEM_TAKE
     s.cmd(BOPPER, "get juke")
@@ -127,6 +131,7 @@ def section_carried(s: Session) -> None:
 
 
 def section_two(s: Session) -> None:
+    """Two jukeboxes in a room: play finds the newest first, and each queue runs on its own."""
     s.seed(SEED + 5)
     s.cmd(IMP, "load obj %d" % JUKEBOX)  # the second one, idle; do_play finds it first (room contents, newest first)
     s.cmd(BOPPER, "play camarillo")
@@ -139,6 +144,7 @@ def section_two(s: Session) -> None:
 
 
 def section_global(s: Session) -> None:
+    """The global channel: play loud, with a player who has music off and one who has quiet on, until the queue is full."""
     s.seed(SEED + 6)
     s.cmd(MUTED, "music")
     s.cmd(HUSHED, "quiet")
@@ -161,6 +167,7 @@ def section_global(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """Make the imp and the players, then run each music section."""
     s.make_imp(IMP)
     for who in (BOPPER, LISTENER, MUTED, HUSHED):
         s.login(who)

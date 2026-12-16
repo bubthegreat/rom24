@@ -100,6 +100,7 @@ def _leave_the_group(ch: Living) -> None:
 
 @api.hook(api.hooks.logged_in)
 def tell_the_hours(ch: Pc) -> None:
+    """Tell a permanent ghost at login how many hours are left before the light takes it."""
     state = api.pack_module("kbk/lib/state.py")
     if state.is_permanent_ghost(ch):
         ch.send("You are a ghost. The light will take you in %d hours.\n" % max(0, _hours_left(ch)))
@@ -345,6 +346,8 @@ def name_of_the_dead(name: str) -> Literal[True] | None:
 
 @api.hook(api.hooks.pulse)
 def the_light_comes(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
+    """On each tick, send a permanent ghost into the light when its hours run out.
+    Before that, warn it once at each of the WARNINGS (1, 10 and 100 hours left)."""
     state = api.pack_module("kbk/lib/state.py")
     if kind != "tick":
         return

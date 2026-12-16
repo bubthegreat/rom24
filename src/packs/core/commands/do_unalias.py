@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_unalias(ctx: api.CommandCtx) -> None:
+    """Stock alias.c do_unalias: remove one of your aliases. Players only."""
     ch = ctx.ch
     argument = ctx.arg
     if not ch.desc:

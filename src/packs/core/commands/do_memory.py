@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_memory(ctx: api.CommandCtx) -> None:
+    """Stock db.c do_memory: show a memory report, one line per count. The report text is the port's own."""
     ch = ctx.ch
     for line in mem_report.memory_lines():
         ch.send(line + "\n")

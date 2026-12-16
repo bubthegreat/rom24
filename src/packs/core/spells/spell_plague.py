@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_plague(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_plague: give the target the plague for level hours, with -5 strength. A disease
+    save, or an undead mob, stops it.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

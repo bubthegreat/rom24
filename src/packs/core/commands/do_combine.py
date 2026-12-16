@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_combine(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_combine: toggle combined or long inventory lists."""
     ch = ctx.ch
     if ch.comm & CommFlag.COMBINE:
         ch.send("Long inventory selected.\n")

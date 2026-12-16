@@ -270,22 +270,27 @@ def _parse_note(ch: Living, argument: str, type: str) -> None:
 
 
 def do_note(ctx: api.CommandCtx) -> None:
+    """Stock note.c do_note: read, write or manage notes on the personal note board."""
     _parse_note(ctx.ch, ctx.arg, notes.NOTE_NOTE)
 
 
 def do_idea(ctx: api.CommandCtx) -> None:
+    """Stock note.c do_idea: read, write or manage notes on the idea board."""
     _parse_note(ctx.ch, ctx.arg, notes.NOTE_IDEA)
 
 
 def do_penalty(ctx: api.CommandCtx) -> None:
+    """Stock note.c do_penalty: read, write or manage notes on the penalty board."""
     _parse_note(ctx.ch, ctx.arg, notes.NOTE_PENALTY)
 
 
 def do_news(ctx: api.CommandCtx) -> None:
+    """Stock note.c do_news: read, write or manage notes on the news board."""
     _parse_note(ctx.ch, ctx.arg, notes.NOTE_NEWS)
 
 
 def do_changes(ctx: api.CommandCtx) -> None:
+    """Stock note.c do_changes: read, write or manage notes on the changes board."""
     _parse_note(ctx.ch, ctx.arg, notes.NOTE_CHANGES)
 
 

@@ -24,6 +24,8 @@ if TYPE_CHECKING:
     msg_obj="The poison on $p dries up.",
 )
 def spell_poison(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_poison: poison food or a drink container, or coat an edged weapon.
+    On a character (save negates), take 2 strength and add poison for level ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

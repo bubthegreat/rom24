@@ -69,6 +69,9 @@ class IacFilter:
         self.sequences.append((self.passed, name))
 
     def feed(self, data: bytes) -> bytes:
+        """Take bytes from the server and give back the data bytes without telnet sequences. The state carries over to
+        the next call, so a split sequence is still removed.
+        """
         out = bytearray()
         for byte in data:
             state = self.state
@@ -106,10 +109,12 @@ class IacFilter:
 
 
 def strip_iac(data: bytes) -> bytes:
+    """The bytes without telnet IAC sequences."""
     return IacFilter().feed(data)
 
 
 def strip_ansi(text: str) -> str:
+    """The text without ANSI escape sequences."""
     return ANSI_RE.sub("", text)
 
 
@@ -125,6 +130,7 @@ def fix_newlines(text: str) -> str:
 
 
 def strip_greeting(text: str) -> str:
+    """The text from the end of the connection greeting. If there is no greeting end, the text unchanged."""
     at = text.find(GREETING_END)
     return text[at:] if at >= 0 else text
 
@@ -150,6 +156,7 @@ class Hunk:
 
 @dataclass
 class Comparison:
+    """The two sides' lines, and the hunks where they differ."""
     port_lines: list[str]
     stock_lines: list[str]
     hunks: list[Hunk]

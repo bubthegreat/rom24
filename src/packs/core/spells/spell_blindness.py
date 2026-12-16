@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_blindness(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_blindness: blind the target for 1 + level hours with -4 hitroll. A save, a race
+    that shrugs it off, or being blind already stops it.
+    """
     sn = ctx.sn
     level = ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)

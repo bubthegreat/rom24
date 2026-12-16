@@ -73,12 +73,14 @@ class KbkError(ValueError):
 
 
 class Reader:
+    """Reads tokens in order from the text of one KBK .are file, as db.c's fread_* do. It keeps its place in `at`."""
     def __init__(self, name: str, text: str) -> None:
         self.name = name
         self.text = text.replace("\r", "")
         self.at = 0
 
     def error(self, what: str) -> KbkError:
+        """A KbkError that names the file and the line the reader is at."""
         return KbkError("%s line %d: %s" % (self.name, self.text.count("\n", 0, self.at) + 1, what))
 
     def _skip_space(self) -> None:
@@ -86,6 +88,7 @@ class Reader:
             self.at += 1
 
     def letter(self) -> str:
+        """Skip blanks and give the next character, or "" at the end."""
         self._skip_space()
         self.at += 1
         return self.text[self.at - 1 : self.at]
@@ -102,6 +105,7 @@ class Reader:
         return found[0]
 
     def number(self) -> int:
+        """Read an integer. Parts joined with | are added up."""
         return sum(int(part) for part in self._match(r"[+-]?\d+(\|[+-]?\d+)*", "a number").split("|"))
 
     def flag(self) -> int:
@@ -119,6 +123,7 @@ class Reader:
         return total
 
     def word(self) -> str:
+        """Read a word: one in quotes (single or double) without the quotes, or else up to the next blank."""
         self._skip_space()
         quote = self.text[self.at : self.at + 1]
         if quote in ("'", '"'):
@@ -254,6 +259,9 @@ def _bits(names: Sequence[str], value: int) -> list[str]:
 
 @dataclasses.dataclass
 class Area:
+    """Everything read from one .are file: its area, rooms, mobiles, objects, resets, shops, helps, socials,
+    special functions and progs.
+    """
     name: str
     area: AreaRow | None = None
     rooms: list[RoomRow] = dataclasses.field(default_factory=list)
@@ -659,6 +667,7 @@ FIXES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "area_fixes.jso
 
 
 def read_fixes(path: str = FIXES) -> dict[str, Any]:
+    """Load the pack's fixes file (area_fixes.json) as a dict."""
     with open(path, encoding="utf-8") as fp:
         found: dict[str, Any] = json.load(fp)
     return found
@@ -698,6 +707,7 @@ def read_materials(folder: str) -> dict[str, list[int]]:
 
 
 def area_names(folder: str) -> list[str]:
+    """The area names listed in the folder's area.lst, in order, without .are."""
     with open(os.path.join(folder, "area.lst"), encoding="latin-1", newline="") as fp:
         return [line.strip().removesuffix(".are") for line in fp if line.strip().endswith(".are")]
 
@@ -722,6 +732,7 @@ def with_login_screen(helps: list[HelpRow], screen: str | None) -> list[HelpRow]
 
 
 def read_file(folder: str, name: str, index: int, materials: dict[str, list[int]]) -> Area:
+    """Read and parse one .are file of the folder. `index` is its place in area.lst."""
     with open(os.path.join(folder, name + ".are"), encoding="latin-1", newline="") as fp:
         return parse(name, fp.read(), index, materials)
 
@@ -757,6 +768,9 @@ def _counts(found: Area) -> dict[str, int]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Command line: convert KBK's .are files into area folders, or with --check only compare counts. Gives 1 if
+    any area was not converted or a count differs, else 0.
+    """
     parser = argparse.ArgumentParser(description="Turn KBK's .are files into area folders.")
     parser.add_argument("--check", action="store_true", help="convert all in memory and compare counts with the source")
     parser.add_argument("source", help="KBK's area folder; only read")

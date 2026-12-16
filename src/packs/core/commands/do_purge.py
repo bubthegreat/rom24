@@ -15,6 +15,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_purge(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_purge: with no argument, remove every mob and object in the room that is not marked no-purge.
+    With a name, remove that mob. A player of lower trust is saved and disconnected."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

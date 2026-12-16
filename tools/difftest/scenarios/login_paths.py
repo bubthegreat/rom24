@@ -57,6 +57,9 @@ ILLEGAL = [
 
 
 def steps(s: Session) -> None:
+    """Walk the nanny's login paths: refused names, a wrong password, wizlock and newlock, a second connection,
+    and the rest listed in the module docstring.
+    """
     s.make_imp(IMP)
     s.cmd(IMP, "goto %d" % SCHOOL)
 

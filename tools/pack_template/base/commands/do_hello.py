@@ -8,6 +8,7 @@ from rom24 import api
 
 @api.command("hello", pos=api.POS_RESTING)
 def do_hello(ctx: api.CommandCtx) -> None:
+    """Greet the one who typed it (or "everyone" when there is no name), and wave to the room."""
     who = ctx.rest.strip() or "everyone"
     ctx.send("Hello, %s! This is the __PACK__ pack." % who)
     ctx.to_room("$n waves hello.")

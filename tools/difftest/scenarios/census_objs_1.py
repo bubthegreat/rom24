@@ -43,5 +43,6 @@ AREAS = [
 
 
 def steps(s: Session) -> None:
+    """Load each object index of AREAS, one at a time in the scratch room (part 1 of 2)."""
     _census.setup(s, 211)
     _census.objs(s, AREAS)

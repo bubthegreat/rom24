@@ -224,6 +224,9 @@ def convert_object(old: Old, path: str, oldest_first: bool, notes: list[str]) ->
 
 
 def convert_pet(old: Old, repair: bool, path: str) -> player_files.PetFile:
+    """Convert an old pet record. With `repair`, give back the template's armor if it was loaded as a tenth, and
+    take off a cleric flag the template lacks.
+    """
     fields = {key: value for key, value in old.items() if key != "affected"}
     if "act" in fields:
         fields["act"] = F.ActFlag(fields["act"])
@@ -270,6 +273,9 @@ def _room(old: Old) -> int | None:
 
 
 def convert_player(old: Old, path: str) -> player_files.PlayerFile:
+    """Convert an old player.json to a PlayerFile. Raises CannotConvert for unknown fields or a version other than 5.
+    With `repair`, it also does the wave 4 repairs of trust, condition and played time.
+    """
     unknown = set(old) - _PLAYER_USED - _PLAYER_UNUSED
     if unknown:
         raise CannotConvert("unknown fields: %s" % ", ".join(sorted(unknown)))
@@ -337,6 +343,7 @@ def convert_player(old: Old, path: str) -> player_files.PlayerFile:
 
 
 def convert_login(old: Old, player: player_files.PlayerFile, path: str) -> player_files.LoginFile:
+    """Make the LoginFile (password, auth, flags, login times) from an old login record and the converted player."""
     return player_files.make(
         player_files.LoginFile,
         path,
@@ -460,6 +467,7 @@ def load_world() -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Command line: convert the players folder `old` into the empty folder `new`. Gives 1 if any character failed."""
     parser = argparse.ArgumentParser(description="Convert player files to the form the game reads now.")
     parser.add_argument("old", help="a copy of the players folder; only read")
     parser.add_argument("new", help="the folder to write; empty or missing")

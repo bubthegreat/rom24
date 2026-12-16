@@ -22,6 +22,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_lightning_breath(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_lightning_breath: a bolt of lightning breathed at one target.
+    A save cuts the damage. It can shock the target's gear."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

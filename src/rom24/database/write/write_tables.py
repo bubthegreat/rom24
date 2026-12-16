@@ -1,3 +1,4 @@
+"""Write the game's tables to JSON files."""
 from __future__ import annotations
 
 import json
@@ -17,6 +18,8 @@ logger = logging.getLogger(__name__)
 
 
 def write_tables(listener: Living | None = None, loc: str | None = None, extn: str = DATA_EXTN) -> None:
+    """Write every table of tracker.tables to its own file in ``loc`` (settings.DATA_DIR if None), with ``extn`` as the
+    file's ending. Makes the folder, and tells ``listener`` each table's name as it goes."""
     # settings.DATA_DIR is read when called, not bound at import, so a
     # test can point tabledump at a temporary folder.
     if loc is None:

@@ -9,6 +9,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_tell(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_tell: send a private message to a player anywhere or a mob in the room. If the
+    target has no link the tell is kept. Refused when you have notell, quiet or deaf.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if ch.comm & CommFlag.NOTELL or ch.comm & CommFlag.DEAF:

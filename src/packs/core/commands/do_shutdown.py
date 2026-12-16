@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_shutdown(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_shutdown: log it, tell everyone, save all players and stop the game."""
     ch = ctx.ch
     # Stock act_wiz.c 2044-2051: the line goes to SHUTDOWN_FILE, then
     # "\n\r" is added and it is echoed, so do_echo's own newline leaves a
@@ -24,6 +25,7 @@ def do_shutdown(ctx: api.CommandCtx) -> None:
 
 
 def do_shutdow(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_shutdow: tell the player to spell out 'shutdown'."""
     ch = ctx.ch
     ch.send("If you want to SHUTDOWN, spell it out.\n")
     return

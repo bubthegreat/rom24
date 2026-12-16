@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_bamfin(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_bamfin: show or set the poofin line. The text must contain the player's name."""
     ch = ctx.ch
     argument = ctx.arg
     if not ch.is_npc():

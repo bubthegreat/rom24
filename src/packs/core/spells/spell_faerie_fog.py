@@ -20,6 +20,8 @@ from rom24.flags import AffectFlag
     msg_obj="",
 )
 def spell_faerie_fog(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_faerie_fog: reveal everyone in the room who is hidden, invisible or sneaking.
+    A save, or the caster, is skipped."""
     level = ctx.level
     ch = ctx.ch
     handler_game.act(

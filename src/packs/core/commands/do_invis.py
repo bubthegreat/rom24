@@ -8,6 +8,9 @@ logger = logging.getLogger(__name__)
 
 # New routines by Dionysos.
 def do_invis(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_invis: toggle wizinvis, or set it to a level from 2 up to your trust. Others see
+    "fades" messages.
+    """
     ch = ctx.ch
     argument = ctx.arg
     # RT code for taking a level argument

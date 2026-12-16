@@ -29,6 +29,9 @@ _FIELDS: tuple[tuple[str, str, type[enum.IntFlag], bool | None, str], ...] = (
 
 
 def do_flags(ctx: api.CommandCtx) -> None:
+    """Stock flags.c do_flag: add (+), remove (-), set (=) or toggle flags on a mob or a player. The flag
+    word names which field.
+    """
     ch = ctx.ch
     argument = ctx.arg
 

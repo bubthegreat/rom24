@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_tabledump(ctx: api.CommandCtx) -> None:
+    """Port-only: with no argument, write every table out to files."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

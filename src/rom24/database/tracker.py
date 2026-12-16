@@ -1,3 +1,4 @@
+"""The list of tables that are read from and written to JSON files, each with its row class (``tables``)."""
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -47,10 +48,13 @@ if TYPE_CHECKING:
 
 
 def skill_filter(table: dict[str, skill_type]) -> dict[str, skill_type]:
+    """Keep the skills with no spell function. A file holds only these; a spell's function comes from pack code."""
     return {k: v for k, v in table.items() if not v.spell_fun}
 
 
 class SaveToken:
+    """One table in the JSON codec: its file name, the table, its row class, and how to filter it or pick a class
+    per row."""
     name: str
     # The JSON table codec: one token holds any of the tables below (a dict
     # by name or by number, or size_table's list), and read_tables and

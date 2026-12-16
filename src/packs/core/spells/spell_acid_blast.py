@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_acid_blast(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_acid_blast: acid damage of level d12 to one target. A save halves it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

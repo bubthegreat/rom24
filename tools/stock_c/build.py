@@ -111,6 +111,9 @@ def build(out: str | os.PathLike[str] = OUT, ref: str | os.PathLike[str] = REF) 
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """Command line: build the stock C game with the harness patches, and print the path of the binary. Gives 1 on a
+    build error.
+    """
     parser = argparse.ArgumentParser(description="Build stock ROM 2.4b6 C with the harness patches.")
     parser.add_argument("--out", default=str(OUT), help="output dir (default: %(default)s)")
     parser.add_argument("--ref", default=str(REF), help="stock reference tree (default: %(default)s)")

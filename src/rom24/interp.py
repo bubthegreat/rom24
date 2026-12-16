@@ -1,3 +1,4 @@
+"""The command table (stock interp.c): the commands a character may type, and how they are registered and found."""
 from __future__ import annotations
 
 import logging
@@ -21,12 +22,17 @@ if TYPE_CHECKING:
 
         __name__: str
 
-        def __call__(self, ch: Living, argument: str, /) -> None: ...
+        def __call__(self, ch: Living, argument: str, /) -> None:
+            """Run the command for ``ch``, with the rest of the typed line as ``argument``."""
+            ...
 
 logger = logging.getLogger(__name__)
 
 
 class cmd_type:
+    """One row of cmd_table: the command's name and function, the lowest position and level that may run it,
+    how it is logged, whether `commands` lists it, an argument it always gets, and which command it stands
+    before."""
     name: str
     do_fun: DoFun
     position: int  # the lowest position that may run it (POS_*)
@@ -75,6 +81,8 @@ FUNCTIONS: registry.Kind[str, DoFun] = registry.Kind("command function", {}, _bi
 
 
 def register_command(entry: cmd_type, override: bool | None = False) -> None:
+    """Add ``entry`` to the commands, and its function to the functions bound on Living by name. Raises
+    CollisionError if that name is a Living method already. A command of the same name needs ``override``."""
     from rom24 import living
 
     if entry.do_fun.__name__ not in FUNCTIONS.table and hasattr(living.Living, entry.do_fun.__name__):

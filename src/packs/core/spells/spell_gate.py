@@ -23,6 +23,10 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_gate(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_gate: step through to a named character anywhere, and take your pet along if it
+    is in the room. Fails on safe, private, solitary or no-recall rooms, on targets 3 or more levels
+    above you, and on other clans or heroes.
+    """
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target

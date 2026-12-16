@@ -145,6 +145,8 @@ def _lines_match(regexes: Sequence[str], lines: Sequence[str]) -> bool:
 
 @dataclass(frozen=True)
 class Allow:
+    """A hunk that may differ for a stated reason: it names the scenario, the lines of each side as regexes, and a reason
+    that quotes a ruling. The kind and step may be globs."""
     scenario_glob: str
     port_lines: list[str] | tuple[str, ...]  # __post_init__ makes it a tuple
     stock_lines: list[str] | tuple[str, ...]  # __post_init__ makes it a tuple
@@ -223,6 +225,7 @@ class LineEndAllow:
             )
 
     def covers(self, scenario: str, hunk: Hunk, step: str | None = None) -> bool:
+        """True for a "changed" hunk in a matching scenario where each stock line is the port's line plus a bare LF."""
         if not fnmatch.fnmatchcase(scenario, self.scenario_glob) or hunk.kind != self.kind:
             return False
         if not hunk.port or len(hunk.port) != len(hunk.stock):
@@ -286,6 +289,8 @@ class SocketsAllow:
                 )
 
     def covers(self, scenario: str, hunk: Hunk, step: str | None = None) -> bool:
+        """True for a "changed" hunk in a matching step where each pair of lines has the same state and name,
+        and only the descriptor number and the host differ (the port's 127.0.0.1, stock's localhost)."""
         if step is None or not fnmatch.fnmatchcase(step, self.step):
             return False
         if not fnmatch.fnmatchcase(scenario, self.scenario_glob) or hunk.kind != self.kind:
@@ -329,6 +334,8 @@ class DumpSizesAllow:
             )
 
     def covers(self, scenario: str, hunk: Hunk, step: str | None = None) -> bool:
+        """True for a "changed" hunk in a matching step where each stock line is the port's line plus the byte sizes
+        and free counts."""
         if step is None or not fnmatch.fnmatchcase(step, self.step):
             return False
         if not fnmatch.fnmatchcase(scenario, self.scenario_glob) or hunk.kind != self.kind:

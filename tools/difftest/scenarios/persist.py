@@ -64,17 +64,20 @@ LAGS = ("save", "north", "south", "east", "west", "up", "down", "recall", "cast"
 
 
 def run(s: Session, who: str, line: str) -> None:
+    """Run the command as the keeper, and wait out the lag if it lags."""
     s.cmd(who, line)
     if line.split(" ", 1)[0] in LAGS:
         s.wait_out(who)
 
 
 def give(s: Session, vnum: int, keyword: str) -> None:
+    """Have the imp load the object and give it to the keeper."""
     s.cmd(IMP, "load obj %d" % vnum)
     s.cmd(IMP, "give %s %s" % (keyword, KEEPER))
 
 
 def snapshot(s: Session) -> None:
+    """Show the keeper's state with the information commands, and the imp's stat of the keeper and the pet."""
     for line in (
         "score",
         "inventory",
@@ -97,6 +100,7 @@ def snapshot(s: Session) -> None:
 
 
 def build(s: Session) -> None:
+    """Build the keeper: level, gold, title, aliases, description, wimpy, affects and carried objects."""
     s.seed(SEED + 1)
     s.cmd(IMP, "advance %s 30" % KEEPER)
     s.cmd(IMP, "set char %s gold 60" % KEEPER)
@@ -143,6 +147,7 @@ def build(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """The scenario's steps: build the keeper, snapshot it, then save, quit, reload and reboot, and snapshot again."""
     s.make_imp(IMP)
     s.login(KEEPER)
     s.seed(SEED)

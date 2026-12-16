@@ -17,4 +17,5 @@ if TYPE_CHECKING:
 
 @api.hook(api.hooks.marks)
 def marks(ch: Living) -> str:
+    """Answer the marks hook: the text shown before a name. A sprite gets "(Sprite) " and anyone else nothing."""
     return "(Sprite) " if ch.race.name == "sprite" else ""

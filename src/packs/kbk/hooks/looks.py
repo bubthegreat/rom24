@@ -194,6 +194,7 @@ _HEALTH = (  # KBK act_info.c 4319-4350 showHealth
 
 @api.hook(api.hooks.condition_words)
 def condition_words(victim: Living, percent: int) -> str:
+    """Answer condition_words: the words for a health percent, from the table. Under 0 is bleeding to death."""
     return next((words for least, words in _HEALTH if percent >= least), " is bleeding to death.")
 
 

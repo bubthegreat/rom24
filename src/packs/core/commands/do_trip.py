@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_trip(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_trip: try to trip your opponent, or a named one in the room. The roll uses size,
+    dex, speed and level. Success dazes the victim and does a little damage; failure lags you.
+    """
     ch = ctx.ch
     argument = ctx.arg
     arghold, arg = game_utils.read_word(argument)

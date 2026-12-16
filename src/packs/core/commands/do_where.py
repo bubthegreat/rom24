@@ -15,6 +15,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_where(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_where: with no name, list the players in your area you can see. With a name,
+    show where that character is in the area.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

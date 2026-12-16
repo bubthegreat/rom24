@@ -18,5 +18,6 @@ AREAS = ['immort.are', 'ofcol2.are', 'shire.are', 'midgaard.are', 'plains.are', 
 
 
 def steps(s: Session) -> None:
+    """The census scenario: set up the imp with seed 301, then look at the extra descriptions of each room."""
     _census.setup(s, 301)
     _census.room_descs(s, AREAS)

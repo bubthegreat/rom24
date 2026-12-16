@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_cause_critical(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cause_critical: 3d8 + level - 6 harm damage to one target."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

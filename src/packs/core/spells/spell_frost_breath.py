@@ -23,6 +23,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_frost_breath(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_frost_breath: a cone of cold. Hits the target and everyone in the room who is not
+    an ally of the caster. A save cuts the damage. It can freeze potions in the room."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

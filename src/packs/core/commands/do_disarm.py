@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_disarm(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_disarm: try to knock your opponent's weapon away. Needs the skill, a fight, and a
+    weapon on them.
+    """
     ch = ctx.ch
     hth = 0
     chance = ch.get_skill("disarm")

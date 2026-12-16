@@ -25,6 +25,9 @@ def _outfit_equip(ch: Living, item: Items, slot: str) -> None:
 
 
 def do_outfit(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_outfit: a player of level 5 or less gets a free banner, vest, weapon and shield
+    for each empty slot (no shield beside a two-handed weapon).
+    """
     ch = ctx.ch
     if ch.level > 5 or ch.is_npc():
         ch.send("Find it yourself!\n")

@@ -8,6 +8,8 @@ logger = logging.getLogger(__name__)
 
 # RT to replace the 3 stat commands
 def do_stat(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_stat: show the stats of a room, object or mob. Without a keyword it tries
+    object, mob, room."""
     ch = ctx.ch
     argument = ctx.arg
     string, arg = game_utils.read_word(argument)

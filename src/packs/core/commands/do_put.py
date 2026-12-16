@@ -10,6 +10,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_put(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_put: put one or more carried items into a container, or "all" of them. The
+    container cannot be "all" or closed.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

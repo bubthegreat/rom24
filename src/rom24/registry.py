@@ -81,6 +81,10 @@ class Kind[K: Hashable, V]:
         return layers[-1].source if layers else None
 
     def layers(self, key: K) -> list[Layer[V]]:
+        """The layers behind one key: what each file put there, oldest first.
+        When no file added to the key, the engine's own entry in the table is the only layer (none if the key is
+        absent).
+        """
         if key in self._layers:
             return self._layers[key]
         return [Layer(ENGINE, self.table[key], False)] if key in self.table else []

@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_prefix(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_prefix: set the text put before each command you type, or clear it with no text."""
     ch = ctx.ch
     argument = ctx.arg
     # Stock new_char (recycle.c 320) gives every character, a mob too, an
@@ -31,6 +32,7 @@ def do_prefix(ctx: api.CommandCtx) -> None:
 
 
 def do_prefi(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_prefi: refuse the short form, so prefix must be typed in full."""
     ch = ctx.ch
     ch.send("You cannot abbreviate the prefix command.\n")
     return

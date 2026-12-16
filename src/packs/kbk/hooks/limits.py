@@ -68,6 +68,10 @@ def _now_of_the_living(thing: Items) -> None:
 
 @api.hook(api.hooks.carried)
 def carried(ch: Living, obj: Items) -> None:
+    """Answer carried: mark the object by who now holds it. A permanent ghost makes it ghostly. A living player
+    makes it held, and a non-immortal's ghostly object gets a timer of 1. A mob's limited object that a reset
+    made beyond its limit becomes ghostly.
+    """
     state = api.pack_module("kbk/lib/state.py")
     if state.is_permanent_ghost(ch):
         _make_ghostly(obj)
@@ -233,6 +237,7 @@ def _away(player_dir: str) -> dict[str, Counter[int]]:
 
 @api.hook(api.hooks.logged_out)
 def leaves(ch: Pc) -> None:
+    """On logout, record how many of each limited object the player takes away, not counting ghostly ones."""
     _away(settings.PLAYER_DIR)[ch.name.capitalize()] = Counter(
         one.vnum
         for number in ch.inventory

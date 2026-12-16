@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_cure_critical(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cure_critical: heal 3d8 + level - 6 hit points, up to the target's maximum."""
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)

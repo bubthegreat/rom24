@@ -23,6 +23,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_frenzy(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_frenzy: add hitroll and damroll (level/6) and worsen armor class for level/3 ticks.
+    Refused if the target is calm or its alignment is not on the caster's side."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

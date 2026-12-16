@@ -22,6 +22,9 @@ distance = [
 
 # Thanks to Zrin for auto-exit part.
 def do_scan(ctx: api.CommandCtx) -> None:
+    """Stock scan.c do_scan: with no direction list who is in the room and in each neighbor room. With a
+    direction, look that way (see scan_list).
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -77,6 +80,9 @@ def do_scan(ctx: api.CommandCtx) -> None:
 
 
 def scan_list(scan_room: Room | None, ch: Living, depth: int, door: int) -> None:
+    """Stock scan.c scan_list: tell ch of each other character in scan_room that ch can see. Skips ch, and
+    wizinvis players above ch's trust.
+    """
     if not scan_room:
         return
 
@@ -92,6 +98,9 @@ def scan_list(scan_room: Room | None, ch: Living, depth: int, door: int) -> None
 
 
 def scan_ch(victim: Living, ch: Living, depth: int, door: int) -> None:
+    """Stock scan.c scan_char: tell ch one line for victim, with how far away it is (depth) and the
+    direction (door, -1 for here).
+    """
     buf = terminal.as_typed(state_checks.PERS(victim, ch))
     buf = buf + ", "
     if door != -1:

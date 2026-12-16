@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 # RT quiet blocks out all communication
 def do_quiet(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_quiet: toggle quiet mode, which blocks all channels except says and emotes."""
     ch = ctx.ch
     if ch.comm & CommFlag.QUIET:
         ch.send("Quiet mode removed.\n")

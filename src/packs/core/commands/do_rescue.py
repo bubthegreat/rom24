@@ -12,6 +12,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_rescue(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_rescue: step in front of an ally so the ally's attacker fights the rescuer instead.
+    Costs lag. A player cannot rescue a mob. A failed skill roll does nothing."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_violate(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_violate: go to a private room, which goto will not enter. Others see your poofout
+    and poofin.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

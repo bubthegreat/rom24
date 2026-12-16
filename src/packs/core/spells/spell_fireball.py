@@ -29,6 +29,7 @@ DAM_EACH = [
     msg_off="!Fireball!",
 )
 def spell_fireball(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_fireball: fire damage to one target from a table by level; a save halves it."""
     level = max(0, min(ctx.level, len(DAM_EACH) - 1))
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     dam = ctx.roll_damage(victim, level, lambda: ctx.rand(ctx.engine.game_utils.c_div(DAM_EACH[level], 2), DAM_EACH[level] * 2))

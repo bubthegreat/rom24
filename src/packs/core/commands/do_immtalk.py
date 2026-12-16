@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_immtalk(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_immtalk: speak on the immortal channel, or toggle it with no text."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

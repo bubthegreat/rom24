@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_know_alignment(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_know_alignment: tell the caster how good or evil the target is, in words."""
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     ap = victim.alignment

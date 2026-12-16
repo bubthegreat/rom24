@@ -26,6 +26,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_cancellation(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cancellation: strip many spells (armor, bless, haste, sanctuary, and more) from
+    the target with no save. A player cannot cast it on a mob (but one charmed by that mob can), nor a mob
+    on a player."""
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)

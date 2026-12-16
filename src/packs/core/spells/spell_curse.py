@@ -24,6 +24,8 @@ if TYPE_CHECKING:
     msg_obj="$p is no longer impure.",
 )
 def spell_curse(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_curse: on an object, add the evil flag. On a character (save negates), lower hitroll
+    and saving throw for 2 x level ticks. It can undo a bless on an object."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_heal(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_heal: heal the target 100 hp, up to max hp."""
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     victim.hit = min(victim.hit + 100, victim.max_hit)

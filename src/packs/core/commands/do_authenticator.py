@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_authenticator(ctx: api.CommandCtx) -> None:
+    """Turn two-factor login on or off for a player.
+    `authenticator on <password>` makes a secret and tells the player to add it to an authenticator app.
+    `off <password> <token>` needs the password and a current token. Mobs do nothing. Not in stock ROM."""
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():

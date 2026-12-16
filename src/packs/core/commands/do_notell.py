@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_notell(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_notell: toggle a character's ability to tell. Needs more trust than the target."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 def usage(ch: Living) -> None:
+    """Tell the player the syntax of the term command and the terminal types it knows."""
     ch.send("Usage: term [[ttype]] [[cols N]] [[rows N]]\n")
     ch.send(
         "       valid ttypes are %s.\n\n" % ", ".join(colors.TERMINAL_TYPES)
@@ -21,6 +22,8 @@ def usage(ch: Living) -> None:
 
 
 def do_term(ctx: api.CommandCtx) -> None:
+    """Show or set the terminal type and its size in columns and rows. Needs a connection. Not in stock ROM.
+    'term help' shows the usage."""
     ch = ctx.ch
     argument = ctx.arg
     # A character with no connection (a mob ordered or forced to type

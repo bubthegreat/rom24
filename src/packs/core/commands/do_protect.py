@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_protect(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_protect: toggle a character's immunity to snoop."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

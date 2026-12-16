@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_nofollow(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_nofollow: toggle refusing followers. Turning it on drops current followers. Players only."""
     ch = ctx.ch
     if ch.is_npc():
         return

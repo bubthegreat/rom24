@@ -72,6 +72,9 @@ SPELLS = ["sanctuary", "bless", "haste", "'giant strength'", "armor"]
 
 
 def steps(s: Session) -> None:
+    """Set up a mortal and the imp as the module says, then let the mortal idle with no input while the imp checks
+    the RNG count.
+    """
     s.make_imp(IMP)
     s.login(MORTAL)
     s.seed(SETUP_SEED)

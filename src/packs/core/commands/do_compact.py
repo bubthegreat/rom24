@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_compact(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_compact: toggle compact mode (no blank line before the prompt)."""
     ch = ctx.ch
     if ch.comm & CommFlag.COMPACT:
         ch.send("Compact mode removed.\n")

@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_stone_skin(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_stone_skin: improve the target's armor class by 40 for level ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

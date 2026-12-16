@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_hide(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_hide: try to hide. The skill roll decides, and the hide flag is cleared first on
+    a miss.
+    """
     ch = ctx.ch
     ch.send("You attempt to hide.\n")
 

@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_title(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_title: set the player's title, cut to 45 characters. Players only."""
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():

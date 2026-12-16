@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_heal(ctx: api.CommandCtx) -> None:
+    """Stock healer.c do_heal: buy a spell from the first healer mob in the room.
+    With no argument it lists the prices. Costs are in silver. The healer casts the spell on the buyer."""
     ch = ctx.ch
     argument = ctx.arg
     # check for healer. Stock healer.c do_heal: `for (mob = ch->in_room->

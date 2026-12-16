@@ -198,6 +198,9 @@ OBJ_SPELLS_TOO = ("locate object", "identify", "brew", "drain", "animate object"
 
 @dataclass
 class Problem:
+    """One thing that went wrong: its kind (log, drop, prompt or repo), the worker, the command, the detail, and the
+    end of what the player saw.
+    """
     kind: str  # log, drop, prompt, repo
     worker: str
     command: str
@@ -207,6 +210,9 @@ class Problem:
 
 @dataclass
 class Tally:
+    """Counts of what was exercised (commands, runs, spells, casts, rooms, mobs, objects), the commands skipped
+    with the reason, the ones that answered Huh?, and the spells nobody could cast.
+    """
     commands: int = 0
     command_runs: int = 0
     spells: int = 0
@@ -220,10 +226,12 @@ class Tally:
 
 
 class DroppedError(Exception):
+    """The connection closed while a command ran."""
     pass
 
 
 class NoPromptError(Exception):
+    """No prompt came back in time after a command."""
     pass
 
 
@@ -265,6 +273,9 @@ class ExPlayer(Player):
     wait for the quiet after it, and keeps only the end of what it saw."""
 
     def run(self, line: str, timeout: float = 40.0) -> str:
+        """Send a line and read until a prompt shows, paging through output on the way. Gives the reply.
+        Raises DroppedError if the connection closes and NoPromptError after `timeout` seconds.
+        """
         self.send(line)
         deadline = time.monotonic() + timeout
         while not PROMPT_ANY_RE.search(self.reply):
@@ -279,11 +290,13 @@ class ExPlayer(Player):
         return reply
 
     def drain(self) -> None:
+        """Read whatever is waiting, then trim."""
         while self.pump(0):
             pass
         self.trim()
 
     def trim(self) -> None:
+        """Keep only the last 60,000 characters of what was seen once it is over 300,000."""
         if len(self.text) > 300_000:
             cut = len(self.text) - 60_000
             self.text = self.text[cut:]
@@ -305,6 +318,9 @@ def letters(n: int) -> str:
 
 
 class Game:
+    """A run of one game (stock or kbk): its server, the catalog of what to exercise, the problems found and the
+    counts.
+    """
     def __init__(self, name: str, work: Path, workers: int, parts: set[str], limit: int, verbose: bool) -> None:
         self.name = name
         self.work = work
@@ -325,6 +341,9 @@ class Game:
     # -- setup ------------------------------------------------------------------
 
     def env(self, base: Path) -> dict[str, str]:
+        """The environment for a child process: PYROM_* and ROM24_* of the caller are removed. Packs, player, system,
+        world and doc folders and HOME point into `base`.
+        """
         env = {k: v for k, v in os.environ.items() if not k.startswith(("PYROM_", "ROM24_"))}
         for key in ("players", "system", "world", "docs", "home"):
             (base / key).mkdir(parents=True, exist_ok=True)
@@ -339,6 +358,9 @@ class Game:
         return env
 
     def catalog(self) -> subprocess.Popen[bytes]:
+        """Start a child process that boots the game's packs and writes the catalog of commands, spells, rooms, mobs
+        and objects to catalog.json. Gives the process.
+        """
         base = self.work / "catalog"
         base.mkdir(parents=True, exist_ok=True)
         self.cat_path = base / "catalog.json"
@@ -351,6 +373,7 @@ class Game:
         )
 
     def create(self, label: str, name: str, mortal_only: bool = False) -> ExPlayer:
+        """Make a new character on the server (a dwarf warrior in kbk) and log it in."""
         assert self.server is not None
         p = ExPlayer(self.server, label, self.verbose)
         if self.name == "kbk":
@@ -361,6 +384,7 @@ class Game:
         return p
 
     def login(self, label: str, name: str) -> ExPlayer:
+        """Log an existing character in. It answers yes if asked to take over an old connection."""
         assert self.server is not None
         p = ExPlayer(self.server, label, self.verbose)
         p.wait_for(r"By what name do you wish to be known\?", what="the name question")
@@ -399,11 +423,13 @@ class Game:
     # -- the record of a problem ----------------------------------------------
 
     def note(self, kind: str, p: ExPlayer, command: str, detail: str) -> None:
+        """Record a problem, and print its first line."""
         with self.lock:
             self.problems.append(Problem(kind, p.label, command, detail, p.text[-1500:]))
         print("  %s: %s %s: %r: %s" % (self.name, kind, p.label, command, detail.splitlines()[0] if detail else ""), flush=True)
 
     def check(self, p: ExPlayer, command: str) -> None:
+        """Record each new bad line of the server log as a problem of the command that was just run."""
         assert self.server is not None
         for problem in self.server.new_problems():
             with self.lock:
@@ -467,6 +493,7 @@ class Worker:
                 time.sleep(2)
 
     def need_victim(self) -> str:
+        """The name of this worker's mortal victim. It makes a new one if there is none or its connection closed."""
         if self.victim is not None and not self.victim.closed:
             return self.vname
         with self.game.lock:
@@ -505,6 +532,7 @@ class Worker:
         self.game.check(self.p, "pecho self %s" % word)
 
     def reset(self, mob: int, obj: int | None) -> None:
+        """Put the worker in its sandbox room with nothing in it but a loaded mob and, if given, an object."""
         self.sync()
         for line in ("stand", "goto %d" % self.sandbox, "drop all", "purge", "mload %d" % mob):
             self.do(line)
@@ -513,6 +541,9 @@ class Worker:
 
 
 class Exercise:
+    """The jobs to run: picks a mob and objects from the catalog, and gives each worker its own sandbox room. Raises
+    PlayError if there are fewer empty rooms than workers.
+    """
     def __init__(self, game: Game, players: list[ExPlayer]) -> None:
         self.game = game
         cat = game.cat
@@ -536,12 +567,14 @@ class Exercise:
         self.verb = {name: {"commune": "commune", "power": "call"}.get(kinds.get(name, ""), "cast") for name, _ in cat["spells"]}
 
     def obj_for(self, what: str) -> list[Any]:
+        """The objects to use for a command or spell: those of the kind it needs, else the weapons."""
         kind = OBJ_FOR.get(what)
         return self.objs.get(kind, self.weapon) if kind else self.weapon
 
     # -- the jobs ---------------------------------------------------------------
 
     def command_job(self, name: str) -> Callable[[Worker], None]:
+        """A job that runs the command with each of its typical arguments, in a fresh sandbox."""
         def job(w: Worker) -> None:
             obj = self.obj_for(name)
             w.reset(self.mob[0], obj[0])
@@ -562,6 +595,7 @@ class Exercise:
         return job
 
     def spell_job(self, name: str, target: int) -> Callable[[Worker], None]:
+        """A job that casts the spell at a mob, at self, with no target, and at an object if it takes one."""
         def job(w: Worker) -> None:
             obj = self.obj_for(name)
             w.reset(self.mob[0], obj[0])
@@ -585,6 +619,7 @@ class Exercise:
         return job
 
     def rooms_job(self, vnums: list[int]) -> Callable[[Worker], None]:
+        """A job that goes to each room and looks, then goes back to the sandbox."""
         def job(w: Worker) -> None:
             for i, vnum in enumerate(vnums):
                 if i % 20 == 0:
@@ -596,6 +631,7 @@ class Exercise:
         return job
 
     def mobs_job(self, rows: list[Any]) -> Callable[[Worker], None]:
+        """A job that loads each mob in the sandbox, looks at it, and purges it."""
         def job(w: Worker) -> None:
             for i, (vnum, word, *_) in enumerate(rows):
                 if i % 10 == 0:
@@ -609,6 +645,7 @@ class Exercise:
         return job
 
     def objs_job(self, rows: list[Any]) -> Callable[[Worker], None]:
+        """A job that loads each object in the sandbox, looks at it, drops it and purges it."""
         def job(w: Worker) -> None:
             for i, (vnum, word, *_) in enumerate(rows):
                 if i % 10 == 0:
@@ -624,6 +661,9 @@ class Exercise:
         return job
 
     def jobs(self) -> list[Callable[[Worker], None]]:
+        """All jobs for the parts chosen: commands (not skipped or final), spells, and rooms, mobs and objects in
+        chunks.
+        """
         game, cat, tally = self.game, self.game.cat, self.game.tally
         lim = game.limit or None
         jobs: list[Callable[[Worker], None]] = []
@@ -656,6 +696,9 @@ class Exercise:
         return jobs
 
     def run(self) -> None:
+        """Run all jobs on one thread per worker, until none are left. A worker that drops is logged in again, and
+        stops if that fails too.
+        """
         work: queue.Queue[Callable[[Worker], None]] = queue.Queue()
         for job in self.jobs():
             work.put(job)
@@ -759,6 +802,7 @@ class Exercise:
 
 
 def git_status() -> str:
+    """The output of `git status --porcelain` in the repo, to see if the run changed it."""
     return subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
 
 
@@ -782,6 +826,9 @@ def end_server(game: Game, p: ExPlayer, line: str) -> None:
 
 
 def run_game(name: str, args: argparse.Namespace) -> Game:
+    """Boot and exercise one game: the jobs, then the final phase, reboot and shutdown. Gives the Game. A repo change
+    is a problem.
+    """
     work = Path(tempfile.mkdtemp(prefix="exercise-%s-" % name))
     game = Game(name, work, args.workers, set(args.only.split(",")), args.limit, args.verbose)
     before = git_status()
@@ -834,6 +881,7 @@ def run_game(name: str, args: argparse.Namespace) -> Game:
 
 
 def report(game: Game) -> str:
+    """The text report of a game: pass or fail, the counts, the skipped and the problems."""
     t = game.tally
     out = [
         "== %s: %s in %.0f s" % (game.name, "PASS" if not game.problems else "FAIL (%d problems)" % len(game.problems), game.seconds),
@@ -859,6 +907,9 @@ def report(game: Game) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Command line: exercise the games named (all by default) and print a report of each. Gives 0 if no game had a
+    problem, else 1.
+    """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("games", nargs="*", help="the games: %s (default: both)" % ", ".join(GAMES))
     parser.add_argument("--workers", type=int, default=8, help="immortals that share the work")

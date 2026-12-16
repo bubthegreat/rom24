@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_zecho(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_zecho: send a line to every player in your area. Immortals of your trust or
+    higher see a "zone>" tag first.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

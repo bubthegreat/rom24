@@ -24,6 +24,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_harm(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_harm: harm damage that takes nearly all of the target's hp (at least 20, at most
+    100). A save cuts it to at most 50.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

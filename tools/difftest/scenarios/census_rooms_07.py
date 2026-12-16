@@ -17,5 +17,6 @@ AREAS = ["mirror.are", "mobfact.are", "moria.are"]
 
 
 def steps(s: Session) -> None:
+    """The census scenario: set up the imp with seed 107, then visit every room of these areas."""
     _census.setup(s, 107)
     _census.rooms(s, AREAS)

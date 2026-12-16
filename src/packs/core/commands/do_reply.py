@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_reply(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_reply: tell the last character who told you. Refused when quiet, deaf, asleep or
+    without a link, with the tell kept where stock keeps it.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if ch.comm & CommFlag.NOTELL:

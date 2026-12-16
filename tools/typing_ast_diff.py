@@ -252,6 +252,9 @@ def changed_files(base: str, head: str | None) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    """Command line: print each changed .py file whose runtime code changed between BASE and HEAD (or the working tree).
+    Gives 2 on bad usage.
+    """
     if not 1 <= len(argv) <= 2:
         print("usage: python -m tools.typing_ast_diff BASE [HEAD]", file=sys.stderr)
         return 2

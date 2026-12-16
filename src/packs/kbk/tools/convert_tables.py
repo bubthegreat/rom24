@@ -133,9 +133,11 @@ class Expression:
         self.defines = defines
 
     def peek(self) -> str:
+        """The text of the next token, without taking it."""
         return self.next[1]
 
     def take(self, want: str | None = None) -> tuple[str, str]:
+        """Take the next token and return it. With `want`, it must be that text, or CError is raised."""
         token = self.next
         if not token[0]:
             raise CError("the text ends early")
@@ -177,6 +179,7 @@ class Expression:
 
     # C's order: | below & below << >> below + - below * / below unary
     def number(self) -> int:
+        """One number of a C expression: |, &, shifts, + and - and * and / in C's order."""
         value = self._and()
         while self.peek() == "|":
             self.take()
@@ -247,6 +250,7 @@ def initializer(text: str, name: str, defines: Defines) -> list[Value]:
 
 @dataclasses.dataclass
 class Kbk:
+    """What was read of KBK's C source: its defines and the raw rows of each table."""
     defines: Defines
     races: list[list[Value]]  # race_table, to its NULL row
     pc_races: list[list[Value]]  # pc_race_table, its "null race" row 0 too
@@ -360,6 +364,7 @@ def stock_skills(packs: str = _PACKS) -> set[str]:
 
 
 def class_names(kbk: Kbk) -> list[str]:
+    """The class names of KBK, in table order."""
     return [_str(row[0]) for row in kbk.classes]
 
 
@@ -442,6 +447,7 @@ def guilds(kbk: Kbk, skills_of_code: dict[str, list[list[int]]]) -> dict[str, Ro
 
 @dataclasses.dataclass
 class Skills:
+    """The converted skills: the engine rows, their order, what a registered code gives each class, and KBK's own row."""
     table: dict[str, Row]  # skill_table.json
     order: list[str]  # skill_order.json
     of_code: dict[str, list[list[int]]]  # a name code registers: [level, rating] of each class
@@ -449,6 +455,8 @@ class Skills:
 
 
 def skills(kbk: Kbk, registered: dict[str, str], stock: set[str]) -> Skills:
+    """Convert KBK's skill_table rows. A second row of one name is dropped, as skill_lookup finds the first.
+    A skill with code registered keeps its levels in of_code, and a core one gets only KBK's numbers."""
     classes = class_names(kbk)
     found = Skills({}, [], {}, {})
     for row in kbk.skills:
@@ -518,11 +526,13 @@ def groups(kbk: Kbk) -> dict[str, Row]:
 
 @dataclasses.dataclass
 class Tables:
+    """The converted tables: the files of the pack to what each holds, and the hometown count."""
     files: dict[str, object]  # each file of the pack to what it holds
     hometowns: int  # KBK's; the engine has no hometowns
 
 
 def convert(kbk: Kbk, registered: dict[str, str], stock: set[str]) -> Tables:
+    """Convert all of KBK's tables at once."""
     found = skills(kbk, registered, stock)
     return Tables(
         {
@@ -563,6 +573,7 @@ def count_source(folder: str) -> dict[str, int]:
 
 
 def counts(tables: Tables) -> dict[str, int]:
+    """How many rows of each kind the converted tables hold."""
     files = tables.files
     race_rows = files["race_table.json"]
     guild_rows = files["guild_table.json"]
@@ -582,12 +593,14 @@ def counts(tables: Tables) -> dict[str, int]:
 
 
 def write(tables: Tables, pack: str) -> None:
+    """Write each converted table as a JSON file in the pack folder."""
     for name, value in tables.files.items():
         with open(os.path.join(pack, name), "w", encoding="utf-8") as fp:
             fp.write(json.dumps(value, indent=4, ensure_ascii=False) + "\n")
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Convert KBK's tables. With --check, convert in memory and compare the counts with the source. Exit 1 if they differ."""
     parser = argparse.ArgumentParser(description="Turn KBK's C tables into this pack's tables.")
     parser.add_argument("--check", action="store_true", help="convert in memory and compare counts with the source")
     parser.add_argument("source", help="KBK's src folder; only read")

@@ -9,6 +9,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_fill(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_fill: fill a carried drink container from a fountain in the room.
+    Fails if the liquids differ or the container is full."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

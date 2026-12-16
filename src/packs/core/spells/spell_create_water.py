@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_create_water(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_create_water: fill a drink container with water, up to level x 2 units (x 4 if
+    it is raining). Not into a container that holds another liquid.
+    """
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target

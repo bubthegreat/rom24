@@ -1,3 +1,5 @@
+"""Special functions (stock special.c): the code a mob runs on its own, and the spec_table that names them."""
+
 from __future__ import annotations
 
 import logging
@@ -14,6 +16,9 @@ logger = logging.getLogger(__name__)
 
 
 def spec_troll_member(ch: Npc) -> bool:
+    """Stock special.c spec_troll_member: a calm, free troll picks a random ogre in the room and attacks it,
+    with a shout. Does nothing if a patrolman is in the room.
+    """
     if (
         not ch.is_awake()
         or ch.affected_by & AffectFlag.CALM
@@ -67,6 +72,9 @@ def spec_troll_member(ch: Npc) -> bool:
 
 
 def spec_ogre_member(ch: Npc) -> bool:
+    """Stock special.c spec_ogre_member: a calm, free ogre picks a random troll in the room and attacks it,
+    with a shout. Does nothing if a patrolman is in the room.
+    """
     if (
         not ch.is_awake()
         or ch.affected_by & AffectFlag.CALM
@@ -115,6 +123,9 @@ def spec_ogre_member(ch: Npc) -> bool:
 
 
 def spec_patrolman(ch: Npc) -> bool:
+    """Stock special.c spec_patrolman: look for a fight in the room, blow the whistle if worn
+    (the area hears it), and join in against a random fighter. Does nothing against its own kind.
+    """
     if (
         not ch.is_awake()
         or ch.affected_by & AffectFlag.CALM
@@ -177,6 +188,9 @@ def spec_patrolman(ch: Npc) -> bool:
 
 
 def spec_nasty(ch: Npc) -> bool:
+    """Stock special.c spec_nasty: when not fighting, backstab (or murder) a player a little above its level.
+    When fighting, a quarter of the time it rips the victim's purse for 10% of the gold, a quarter it flees.
+    """
     if not ch.is_awake():
         return False
 
@@ -244,6 +258,10 @@ def spec_nasty(ch: Npc) -> bool:
 #
 # Core procedure for dragons.
 def dragon(ch: Npc, spell_name: str) -> bool:
+    """Stock special.c dragon: when fighting, in 1 case in 8 per fighter, cast the named breath spell at one that
+    fights it.
+    Gives back True when it cast.
+    """
     if ch.position != merc.POS_FIGHTING:
         return False
     victim = None
@@ -269,6 +287,9 @@ def dragon(ch: Npc, spell_name: str) -> bool:
 
 
 def spec_breath_any(ch: Npc) -> bool:
+    """Stock special.c spec_breath_any: when fighting, pick a breath at random (fire, lightning, gas, acid or frost,
+    weighted as stock is) and use it.
+    """
     if ch.position != merc.POS_FIGHTING:
         return False
 
@@ -289,18 +310,22 @@ def spec_breath_any(ch: Npc) -> bool:
 
 
 def spec_breath_acid(ch: Npc) -> bool:
+    """Stock special.c spec_breath_acid: breathe acid (see `dragon`)."""
     return dragon(ch, "acid breath")
 
 
 def spec_breath_fire(ch: Npc) -> bool:
+    """Stock special.c spec_breath_fire: breathe fire (see `dragon`)."""
     return dragon(ch, "fire breath")
 
 
 def spec_breath_frost(ch: Npc) -> bool:
+    """Stock special.c spec_breath_frost: breathe frost (see `dragon`)."""
     return dragon(ch, "frost breath")
 
 
 def spec_breath_gas(ch: Npc) -> bool:
+    """Stock special.c spec_breath_gas: when fighting, breathe gas at the room (no single victim)."""
     if ch.position != merc.POS_FIGHTING:
         return False
 
@@ -311,10 +336,14 @@ def spec_breath_gas(ch: Npc) -> bool:
 
 
 def spec_breath_lightning(ch: Npc) -> bool:
+    """Stock special.c spec_breath_lightning: breathe lightning (see `dragon`)."""
     return dragon(ch, "lightning breath")
 
 
 def spec_cast_adept(ch: Npc) -> bool | None:
+    """Stock special.c spec_cast_adept: cast a helpful spell on a player under level 11 that it can see
+    (armor, bless, a cure, or refresh), with a chant. Only half the time a player is found.
+    """
     if not ch.is_awake():
         return False
     victim = None
@@ -389,6 +418,9 @@ def spec_cast_adept(ch: Npc) -> bool | None:
 
 
 def spec_cast_cleric(ch: Npc) -> bool:
+    """Stock special.c spec_cast_cleric: when fighting, cast a harmful cleric spell at one who fights it.
+    It rolls a spell and tries again until its level is high enough.
+    """
     if ch.position != merc.POS_FIGHTING:
         return False
     victim = None
@@ -449,6 +481,7 @@ def spec_cast_cleric(ch: Npc) -> bool:
 
 
 def spec_cast_judge(ch: Npc) -> bool:
+    """Stock special.c spec_cast_judge: when fighting, cast high explosive at one who fights it."""
     if ch.position != merc.POS_FIGHTING:
         return False
 
@@ -471,6 +504,9 @@ def spec_cast_judge(ch: Npc) -> bool:
 
 
 def spec_cast_mage(ch: Npc) -> bool:
+    """Stock special.c spec_cast_mage: when fighting, cast a mage spell at one who fights it.
+    It rolls a spell and tries again until its level is high enough.
+    """
     if ch.position != merc.POS_FIGHTING:
         return False
     victim = None
@@ -528,6 +564,10 @@ def spec_cast_mage(ch: Npc) -> bool:
 
 
 def spec_cast_undead(ch: Npc) -> bool:
+    """Stock special.c spec_cast_undead: when fighting, cast an undead spell (curse, weaken, chill touch, ...) at one
+    who fights it.
+    It rolls a spell and tries again until its level is high enough.
+    """
     if ch.position != merc.POS_FIGHTING:
         return False
 
@@ -587,6 +627,7 @@ def spec_cast_undead(ch: Npc) -> bool:
 
 
 def spec_executioner(ch: Npc) -> bool:
+    """Stock special.c spec_executioner: yell and attack a visible player flagged KILLER or THIEF in the room."""
     if not ch.is_awake() or ch.fighting is not None:
         return False
 
@@ -620,6 +661,7 @@ def spec_executioner(ch: Npc) -> bool:
 
 
 def spec_fido(ch: Npc) -> bool:
+    """Stock special.c spec_fido: devour the first NPC corpse in the room, and drop its contents on the floor."""
     if not ch.is_awake():
         return False
 
@@ -639,6 +681,9 @@ def spec_fido(ch: Npc) -> bool:
 
 
 def spec_guard(ch: Npc) -> bool:
+    """Stock special.c spec_guard: attack a visible KILLER or THIEF in the room with a yell.
+    Failing that, attack the most evil fighter in the room who is not fighting the guard.
+    """
     if not ch.is_awake() or ch.fighting is not None:
         return False
 
@@ -679,6 +724,8 @@ def spec_guard(ch: Npc) -> bool:
 
 
 def spec_janitor(ch: Npc) -> bool:
+    """Stock special.c spec_janitor: pick up the first thing it may take that is a drink container, trash, or costs
+    under 10."""
     if not ch.is_awake():
         return False
 
@@ -704,6 +751,10 @@ path = ""
 
 
 def spec_mayor(ch: Npc) -> bool:
+    """Stock special.c spec_mayor: walk the mayor's route from the module's path string. It opens the gate at 6 and
+    closes it at 20.
+    When fighting it casts like a mage. It always gives back False.
+    """
     open_path = "W3a3003b33000c111d0d111Oe333333Oe22c222112212111a1S."
 
     close_path = "W3a3003b33000c111d0d111CE333333CE22c222112212111a1S."
@@ -783,6 +834,8 @@ def spec_mayor(ch: Npc) -> bool:
 
 
 def spec_poison(ch: Npc) -> bool:
+    """Stock special.c spec_poison: when fighting, with a chance of twice its level in percent, bite the victim and
+    cast poison."""
     if (
         ch.position != merc.POS_FIGHTING
         or not ch.fighting
@@ -810,6 +863,10 @@ def _umin_roll(cap: int) -> int:
 
 
 def spec_thief(ch: Npc) -> bool:
+    """Stock special.c spec_thief: when standing, take gold and silver from a player in the room (1 time in 32 per
+    player).
+    It may be caught, awake and 1 in level+1, and then steals nothing.
+    """
     if ch.position != merc.POS_STANDING:
         return False
 

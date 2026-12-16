@@ -84,6 +84,7 @@ def _our_dirs() -> tuple[str, ...]:
 
 
 def package_version() -> str:
+    """The version of the installed rom24 package, or "unknown" if it is not installed."""
     try:
         return importlib.metadata.version("rom24")
     except importlib.metadata.PackageNotFoundError:
@@ -145,6 +146,8 @@ def _clip(text: object, limit: int) -> str:
 
 
 class Notifier:
+    """Sends reports to a Discord webhook. Reports are queued and posted by a daemon thread, the same
+    failure is not posted twice within DEDUP_WINDOW, and a full queue drops reports and counts them."""
     webhook: str
     env: str
     version: str
@@ -192,6 +195,8 @@ class Notifier:
         subsystem: str | None = None,
         entity: str | None = None,
     ) -> None:
+        """Queue a report of ``exc``, with where it happened (the player, command, room, subsystem, entity).
+        A failure already reported lately is only counted, and the count goes in the next report."""
         fp = fingerprint(exc)
         now = self._clock()
         seen = self._seen.get(fp)
@@ -210,6 +215,7 @@ class Notifier:
         self._enqueue(content)
 
     def report_lifecycle(self, event: str, detail: str = "") -> None:
+        """Queue a one-line report of a server event (``event`` is a key of LIFECYCLE), with ``detail`` after it."""
         icon, words = LIFECYCLE[event]
         text = "%s pyrom %s (%s) %s" % (icon, self.version, self.env, words)
         if detail:
@@ -227,6 +233,8 @@ class Notifier:
         subsystem: str | None = None,
         entity: str | None = None,
     ) -> str:
+        """The text of an exception report: a title, one line of what is known, and the traceback in a code fence.
+        ``repeats`` is how many like it were held back. It is cut to fit the Discord size limit."""
         title = "🔴 **%s: %s**" % (type(exc).__name__, _clip(exc, 200))
         if repeats:
             title += " (×%d since last report)" % repeats
@@ -343,17 +351,20 @@ def _get() -> Notifier | None:
 
 
 def report_exception(exc: BaseException, **context: Unpack[ReportContext]) -> None:
+    """Report ``exc`` through the module notifier. Does nothing if no webhook is set."""
     notifier = _get()
     if notifier:
         notifier.report_exception(exc, **context)
 
 
 def report_lifecycle(event: str, detail: str = "") -> None:
+    """Report a server event through the module notifier. Does nothing if no webhook is set."""
     notifier = _get()
     if notifier:
         notifier.report_lifecycle(event, detail)
 
 
 def flush(timeout: float) -> bool:
+    """Wait up to ``timeout`` seconds for the queued reports to be posted. True if sent or no webhook is set."""
     notifier = _get()
     return notifier.flush(timeout) if notifier else True

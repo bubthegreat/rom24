@@ -8,6 +8,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_slay(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_slay: kill a character in the room outright. Not yourself, and not a player whose
+    level is at or above your trust. It stops if fight.is_saved says the victim is saved.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -36,6 +39,7 @@ def do_slay(ctx: api.CommandCtx) -> None:
 
 
 def do_sla(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_sla: refuse the short form, so slay must be typed in full."""
     ch = ctx.ch
     ch.send("If you want to SLAY, spell it out.\n")
     return

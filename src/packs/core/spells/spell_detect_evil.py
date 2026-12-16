@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_detect_evil(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_detect_evil: the target senses evil for level hours. Refused if already on."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

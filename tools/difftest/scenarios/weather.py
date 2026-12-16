@@ -95,6 +95,8 @@ def _tick(s: Session, n: int) -> tuple[str, str]:
 
 
 def wet_boot(s: Session) -> None:
+    """Boot at a wet hour with a seed that gives low pressure, then run ticks until both the rain and the lightning
+    messages are seen. Cast call lightning in bad weather."""
     s.restart(epoch=WET_EPOCH, seed=WET_SEED)
     _arrive(s)
     s.seed(SEED + 1)
@@ -123,6 +125,7 @@ def wet_boot(s: Session) -> None:
 
 
 def dry_boot(s: Session) -> None:
+    """Boot with a dry sky: call lightning is refused. Run ticks until "The sky is getting cloudy." shows."""
     s.restart(epoch=DRY_EPOCH, seed=DRY_SEED)
     _arrive(s)
     s.seed(SEED + 2)
@@ -138,6 +141,7 @@ def dry_boot(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """Make the players, then reboot twice: first into the wet boot, then into the dry boot."""
     s.make_imp(IMP)
     s.login(STORMY)
     s.final(IMP, "reboot")

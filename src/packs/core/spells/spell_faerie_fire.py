@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_faerie_fire(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_faerie_fire: worsen the target's armor class by 2 x level for level ticks."""
     sn = ctx.sn
     level = ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)

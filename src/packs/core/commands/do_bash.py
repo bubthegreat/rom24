@@ -15,6 +15,10 @@ if TYPE_CHECKING:
 
 @api.command("bash", pos=api.POS_FIGHTING, level=0)
 def do_bash(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_bash: bash the named or current victim to the ground.
+    The chance depends on size, weight, strength, dexterity, armor, speed and level.
+    A hit does a little damage, dazes the victim and sets its position to resting.
+    A miss makes the basher fall and rest."""
     ch = ctx.ch
     arg = ctx.word()
     chance = ctx.skill("bash")

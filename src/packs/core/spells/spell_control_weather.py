@@ -17,6 +17,9 @@ from rom24 import api, const, game_utils, handler_game, handler_magic, merc
     msg_obj="",
 )
 def spell_control_weather(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_control_weather: with the word "better" or "worse", push the weather change up
+    or down by (level / 3)d4.
+    """
     level = ctx.level
     ch = ctx.ch
     # Stock: !str_cmp(target_name, "better") -- the TAR_IGNORE vo is NULL;

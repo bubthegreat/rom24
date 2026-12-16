@@ -9,6 +9,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_log(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_log: "all" toggles logging of every command; a player name toggles logging of
+    that player. Not on mobs.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

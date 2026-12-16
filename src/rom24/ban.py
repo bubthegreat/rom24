@@ -78,10 +78,12 @@ class Ban:
         self.flags = set(flags) if flags else set()
 
     def to_dict(self) -> dict[str, str | int | list[str]]:
+        """The ban as a dict, with its flags sorted, for the save file."""
         return {"name": self.name, "level": self.level, "flags": sorted(self.flags)}
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Self:
+        """Make a ban from a dict. A missing field is "", 0 or no flags."""
         return cls(data.get("name", ""), data.get("level", 0), data.get("flags", []))
 
     def matches(self, site: str | None) -> bool:

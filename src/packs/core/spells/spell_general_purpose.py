@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_general_purpose(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_general_purpose: 25 to 100 piercing damage to one target. A save halves it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

@@ -22,6 +22,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_mass_healing(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_mass_healing: cast heal and refresh on everyone in the room on the caster's side.
+    Players help players. Mobs help mobs."""
     level = ctx.level
     ch = ctx.ch
     for gch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_mass_healing (magic.c 3678) reads the NULL in_room's people

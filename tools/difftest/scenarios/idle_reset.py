@@ -49,6 +49,7 @@ WIZNET = ["on", "resets", "logins", "newbies", "links", "sites"]
 
 
 def midgaard_rooms(area_dir: pathlib.Path = _census.AREA_DIR) -> list[int]:
+    """The room vnums of midgaard.are, or an empty list if the area is not found."""
     for area in _census.load_areas(area_dir):
         if area.file == "midgaard.are":
             return list(area.rooms)
@@ -56,6 +57,9 @@ def midgaard_rooms(area_dir: pathlib.Path = _census.AREA_DIR) -> list[int]:
 
 
 def steps(s: Session) -> None:
+    """The imp and a mortal idle in Midgaard while the imp checks the RNG count, to see area resets with a player
+    present and autoquit.
+    """
     s.make_imp(IMP)
     s.cmd(IMP, "holylight")
     for flag in WIZNET:

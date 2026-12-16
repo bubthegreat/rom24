@@ -1,3 +1,6 @@
+"""The timed updates of the game (stock update.c): level gain, regeneration, mobs, weather, characters, objects,
+aggression."""
+
 from __future__ import annotations
 
 import logging
@@ -40,6 +43,10 @@ def advance_level(ch: Pc, hide: bool) -> None:
 
 
 def stock_advance_level(ch: Pc, hide: bool) -> None:
+    """Stock update.c advance_level: a level is gained. Set the title, roll hit points, mana and moves from the guild
+    and stats,
+    add practices and a train, and tell the player unless `hide`.
+    """
     ch.last_level = game_utils.c_div(ch.played + (int)(merc.current_time - ch.logon), 3600)
 
     buf = "the %s" % (
@@ -99,6 +106,10 @@ def stock_advance_level(ch: Pc, hide: bool) -> None:
 
 
 def gain_exp(ch: Living, gain: int) -> None:
+    """Stock update.c gain_exp: add experience (it cannot fall below hooks.lowest_exp) and raise the levels it pays
+    for, up to hero.
+    NPCs and heroes get nothing. Each level is logged, announced on wiznet and saved.
+    """
     if ch.is_npc() or ch.level >= merc.LEVEL_HERO:
         return
 
@@ -118,6 +129,9 @@ def gain_exp(ch: Living, gain: int) -> None:
 
 # * Regeneration stuff.
 def hit_gain(ch: Living) -> int:
+    """Stock update.c hit_gain: the hit points a character regains in one tick, from position, hunger, thirst,
+    fast healing, affects and the room's heal rate. 0 when the character is in no room.
+    """
     if not ch.in_room:
         return 0
 
@@ -178,6 +192,9 @@ def hit_gain(ch: Living) -> int:
 
 
 def mana_gain(ch: Living) -> int:
+    """Stock update.c mana_gain: the mana a character regains in one tick, from position, meditation, hunger, thirst,
+    affects and the room's mana rate. 0 when the character is in no room.
+    """
     if ch.in_room is None:
         return 0
 
@@ -236,6 +253,9 @@ def mana_gain(ch: Living) -> int:
 
 
 def move_gain(ch: Living) -> int:
+    """Stock update.c move_gain: the moves a character regains in one tick, from position, dexterity, hunger, thirst,
+    affects and the room's heal rate. 0 when the character is in no room.
+    """
     if not ch.in_room:
         return 0
 
@@ -274,6 +294,9 @@ def move_gain(ch: Living) -> int:
 
 
 def gain_condition(ch: Living, iCond: int, value: int) -> None:
+    """Stock update.c gain_condition: change a player's drunk, full, thirst or hunger by `value`, between 0 and 48.
+    Tells the player when it hits 0. A condition of -1, an NPC and an immortal are left alone.
+    """
     if value == 0 or ch.is_npc() or ch.level >= merc.LEVEL_IMMORTAL:
         return
 
@@ -301,6 +324,10 @@ def npc_update() -> None:
 
 
 def stock_npc_update() -> None:
+    """Stock update.c mobile_update: each tick every mob that is not charmed fires its random progs,
+    then (in an area with players) runs its special function, and may gain shop gold, scavenge, and wander through
+    an exit.
+    """
     from rom24 import prog_triggers
 
     # Examine all mobs. */
@@ -396,6 +423,9 @@ def weather_update() -> None:
 
 
 def stock_weather_update() -> None:
+    """Stock update.c weather_update: advance the hour, day, month and year, tell everyone the sunrise or sunset,
+    and move the air pressure and the sky.
+    """
     buf = ""
     handler_game.time_info.hour += 1
     if handler_game.time_info.hour == 5:
@@ -513,6 +543,9 @@ def char_update() -> None:
 
 
 def stock_char_update() -> None:
+    """Stock update.c char_update: the per tick work for every character: regenerate, tick down affects and lights,
+    count the idle timer (the void, quit), plague and poison damage, and hunger and thirst.
+    """
     # update save counter */
     global save_number
     save_number += 1
@@ -729,6 +762,9 @@ def item_update() -> None:
 
 
 def stock_item_update() -> None:
+    """Stock update.c obj_update: the per tick work for every object: tick down its affects,
+    and when its timer ends, say it rots away and extract it (a floating container spills its contents).
+    """
     # Stock update.c 855-860: object_list, newest first (instance.items
     # reversed). extract_obj takes an object's contents out of object_list
     # with it, so the walk never reaches them: skip anything extracted
@@ -895,6 +931,9 @@ def aggr_update() -> None:
 
 
 def stock_aggr_update() -> None:
+    """Stock update.c aggr_update: each aggressive mob in a room with a player may attack a random player there
+    that it can see (half the time, not an immortal, not a calm or wimpy mob).
+    """
     # A kill below can extract characters (a dead owner's pet), so walk a copy.
     # Stock update.c 1013: char_list, newest first (instance.characters
     # reversed).
@@ -951,6 +990,7 @@ def stock_aggr_update() -> None:
 
 
 def instance_number_save() -> None:
+    """Write the highest instance id to its file when it has grown since the last write."""
     if instance.max_instance_id > instance.previous_max_instance_id:
         instance.previous_max_instance_id = instance.max_instance_id
         fp = open(settings.INSTANCE_NUM_FILE, "w")

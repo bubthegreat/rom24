@@ -184,6 +184,7 @@ class SoakServer(Server):
 
 @dataclass
 class Counts:
+    """What one bot did: its actions, deaths and relogs, and how often each command word was answered "Huh?"."""
     actions: int = 0
     deaths: int = 0
     relogs: int = 0
@@ -330,6 +331,7 @@ class Bot:
     # -- doing things -------------------------------------------------------------
 
     def cmd(self, line: str) -> str:
+        """Send one command, count a "Huh?" reply and any deaths seen, and learn the room if it shows exits. Gives the reply."""
         out = self.p.cmd(line, timeout=45, huh_ok=True)
         if re.search(r"^Huh\?", out, re.M):
             word = line.split()[0]
@@ -340,9 +342,11 @@ class Bot:
         return out
 
     def pick(self, words: list[str], fallback: str = "") -> str:
+        """A random word of `words`, or `fallback` when there are none."""
         return self.rng.choice(words) if words else fallback
 
     def target(self) -> str:
+        """A random word of a thing in the room, or "self"."""
         return self.pick(self.things, "self")
 
     def foes(self) -> list[str]:
@@ -356,9 +360,12 @@ class Bot:
         return words or ["monster"]
 
     def foe(self) -> str:
+        """One word to name a thing in the room to fight."""
         return self.foes()[0]
 
     def act(self) -> None:
+        """Do one random action, picked by weight from a list: walk, look, fight, flee, cast, use skills, gear, shop,
+        eat, rest, talk and more."""
         rng = self.rng
         actions: list[tuple[int, str]] = [
             (25, "walk"), (6, "look"), (12, "kill"), (3, "flee"), (6, "cast"), (4, "skill"), (3, "get"),
@@ -461,6 +468,7 @@ class Bot:
         self.spells = [name.strip() for name in re.findall(r"([a-z][a-z' -]*?)\s+(?:\d+ mana|n/a)", out)]
 
     def play(self, until: float) -> None:
+        """Make the character, then act at random with short pauses until time `until` or the stop event. Then close."""
         self.create()
         if "Exits will no longer be displayed" in self.cmd("autoexit"):
             self.cmd("autoexit")
@@ -475,11 +483,14 @@ class Bot:
 
 @dataclass
 class Result:
+    """What a soak of one game gave: whether it passed, and the summary or error text."""
     ok: bool
     message: str
 
 
 def run_game(game: str, minutes: float, bots: int, seed: int, speed: int, keep: bool, verbose: bool) -> Result:
+    """Soak one game: boot it, set the bots to play for `minutes`, watch the log, and stop at the first fault.
+    Gives a Result with a summary line."""
     work = Path(tempfile.mkdtemp(prefix="soak-%s-" % game))
     extra = work / "packs"
     extra.mkdir()
@@ -570,6 +581,8 @@ def run_game(game: str, minutes: float, bots: int, seed: int, speed: int, keep: 
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Soak the games named (all by default) side by side. Prints the seed, so a run can be replayed with --seed.
+    Gives 0 only if every game passed."""
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     parser.add_argument("games", nargs="*", help="the games: %s (default: all)" % ", ".join(PACKS))
     parser.add_argument("--minutes", type=float, default=20.0, help="how long each game runs (default 20)")

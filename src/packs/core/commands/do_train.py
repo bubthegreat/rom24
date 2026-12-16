@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_train(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_train: spend a training session at a trainer mob in the room.
+    Raises a stat, or hit, mana or move points. With no argument it shows the sessions left. Players only."""
     ch = ctx.ch
     argument = ctx.arg
     stat = -1

@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_debug(ctx: api.CommandCtx) -> None:
+    """Run another command through the interpreter. Refuses a command that starts with 'debug'."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

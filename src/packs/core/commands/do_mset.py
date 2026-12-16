@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_mset(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_mset: set a field (stat, sex, class, level, race, gold, hp, ...) on a character."""
     ch = ctx.ch
     argument = ctx.arg
     # Stock act_wiz.c 3333-3336: smash_tilde, two words, and arg3 is the

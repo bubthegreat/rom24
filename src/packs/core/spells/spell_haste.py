@@ -24,6 +24,10 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_haste(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_haste: speed up the target, with dexterity +1 (+2 at level 18, +3 at 25, +4 at
+    32). It lasts level / 2 hours on yourself and level / 4 on others. On a slowed target it tries to
+    dispel slow instead.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_autoassist(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_autoassist: toggle helping group members who are fighting. Players only."""
     ch = ctx.ch
     if ch.is_npc():
         return

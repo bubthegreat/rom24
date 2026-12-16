@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_rngstat(ctx: api.CommandCtx) -> None:
+    """Show how many random numbers the stock-compatible generator has made. Used to compare against stock C."""
     ctx.ch.send("RNG calls: %d\n" % stock_rng.calls)
 
 

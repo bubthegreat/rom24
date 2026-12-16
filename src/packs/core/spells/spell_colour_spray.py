@@ -23,6 +23,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_colour_spray(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_colour_spray: light damage from a table by level, rolled between half and double.
+    A save halves the damage. A failed save also blinds the target."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

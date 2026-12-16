@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_deny(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_deny: set the deny flag on a player of lower trust, then save and quit them. Not
+    on mobs.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

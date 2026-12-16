@@ -17,5 +17,6 @@ AREAS = ["nirvana.are", "ofcol.are", "olympus.are", "pyramid.are", "quifael.are"
 
 
 def steps(s: Session) -> None:
+    """The census scenario: set up the imp with seed 109, then visit every room of these areas."""
     _census.setup(s, 109)
     _census.rooms(s, AREAS)

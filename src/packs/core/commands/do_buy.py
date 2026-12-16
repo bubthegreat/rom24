@@ -27,6 +27,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_buy(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_buy: in a pet shop buy the named pet (cost 10 x level squared, one pet only). In
+    a shop buy up to 99 of an item, with a haggle discount.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

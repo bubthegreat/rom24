@@ -9,6 +9,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_follow(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_follow: follow someone in the room, or stop following when the name is yourself.
+    A charmed follower cannot change leader.
+    """
     ch = ctx.ch
     argument = ctx.arg
     # RT changed to allow unlimited following and follow the NOFOLLOW rules

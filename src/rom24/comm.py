@@ -1,3 +1,5 @@
+"""The game's main loop and its connections: accepts players, reads and writes their sockets, runs the prompt, and
+ports stock comm.c."""
 from __future__ import annotations
 
 import contextlib
@@ -630,14 +632,18 @@ def check_breaker() -> None:
 
 
 def set_connected(self: TelnetClient, state: NannyState) -> None:
+    """Put the descriptor in a nanny state: its next input line goes to that state's function."""
     self.connected = MethodType(state, self)
 
 
 def is_connected(self: TelnetClient, state: NannyState) -> bool:
+    """True when the descriptor is in the given nanny state."""
     return self.connected == MethodType(state, self)
 
 
 def process_output(self: TelnetClient) -> None:
+    """Stock comm.c process_output: send the paging prompt or, for a playing descriptor, the battle prompt, the blank
+    line and the player's prompt, then write out the queued text. No prompt is sent once the mud is shutting down."""
     # Stock uses TWO different characters here: ch = d->character for the
     # battle prompt and bust_a_prompt (the body actually fighting, with the
     # live desc); ch = d->original ? d->original : d->character only for
@@ -756,6 +762,8 @@ def _flush(d: TelnetClient) -> None:
 
 
 def init_descriptor(d: TelnetClient) -> None:
+    """Stock comm.c init_descriptor: set up a new connection (non-blocking socket, empty fields), refuse banned sites,
+    and start it at the name prompt."""
     # Stock comm.c init_descriptor 879: fcntl(desc, F_SETFL, FNDELAY).
     # A write to a client that stopped reading fails at once (miniboa's
     # socket_send then deactivates the client, as stock closes it)
@@ -835,6 +843,8 @@ def init_descriptor(d: TelnetClient) -> None:
 
 # Check if already playing.
 def check_playing(d: TelnetClient, name: str) -> bool:
+    """Stock comm.c check_playing: if another descriptor already plays this name, ask the new one whether to break that
+    connection and return True. Return False when the name is free."""
     for dold in merc.descriptor_list:
         if (
             dold != d
@@ -856,6 +866,9 @@ def check_playing(d: TelnetClient, name: str) -> bool:
 
 # Look for link-dead player to reconnect.
 def check_reconnect(d: TelnetClient, name: str, fConn: bool) -> bool:
+    """Stock comm.c check_reconnect: find a link-dead character with this name. With fConn False it only copies the
+    password and authenticator check; with fConn True it also reattaches the descriptor, announces the return and
+    puts it in play. Returns True when it found one."""
     # Stock comm.c check_reconnect walks char_list, which is built
     # newest-first: a new character links at the head, in CON_READ_MOTD
     # (comm.c:2074-2075: `ch->next = char_list; char_list = ch;`) or in
@@ -1498,6 +1511,8 @@ def boot_game(server: TelnetServer) -> None:
 
 
 def game_loop(server: TelnetServer) -> None:
+    """Stock comm.c game_loop_unix: poll the sockets and run one game pulse each time a pulse is due, until the game is
+    told to stop. Then run the shutdown steps."""
     from rom24 import update
 
     global done, shutdown_reason

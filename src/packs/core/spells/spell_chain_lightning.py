@@ -23,6 +23,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_chain_lightning(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_chain_lightning: level d6 lightning damage to the target (a save cuts it to a third).
+    The bolt then arcs to other people in the room, each time 4 levels weaker, and may hit the caster."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

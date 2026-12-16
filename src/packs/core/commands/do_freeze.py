@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_freeze(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_freeze: toggle the freeze flag on a player. It cannot hit a mob or an equal or
+    higher trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

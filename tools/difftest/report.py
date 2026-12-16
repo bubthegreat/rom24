@@ -85,6 +85,7 @@ TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
 
 @dataclass
 class StepRecord:
+    """What one step did on both servers: its label, kind, who ran it, each side's output, and pass counts."""
     index: int
     label: str
     kind: str  # login, cmd, seed, rng, wait, step, send, drop, drain, final, files
@@ -107,6 +108,7 @@ class StepRecord:
 
 @dataclass
 class Failure:
+    """Why a run stopped early: the step, which server (stock, port or runner), and the message."""
     step_index: int
     step_label: str
     server: str  # "stock", "port" or "runner"
@@ -114,11 +116,13 @@ class Failure:
     log_tail: str = ""
 
     def line(self) -> str:
+        """The failure on one line: step number, label, server and message."""
         return "step %d (%s): %s: %s" % (self.step_index, self.step_label, self.server, self.message)
 
 
 @dataclass
 class RunRecord:
+    """The record of one scenario run: its name, seed, epoch, the steps, any failure, and extra info."""
     scenario: str
     seed: int
     epoch: int
@@ -129,6 +133,9 @@ class RunRecord:
 
 @dataclass
 class HunkResult:
+    """One differing hunk of one step and player, with an id like 3.1, and the allowlist rule that covers it (None
+    if none does).
+    """
     id: str
     step: StepRecord
     player: str | None  # None: a hunk of a step that has no player (an RNG TRACE in a drain or a restart)
@@ -138,6 +145,7 @@ class HunkResult:
 
 @dataclass
 class StepAnalysis:
+    """One step after comparison: the comparison per player, its hunks, and the drift, lag and telnet flags."""
     step: StepRecord
     comparisons: dict[str, normalize.Comparison]
     hunks: list[HunkResult]
@@ -149,41 +157,50 @@ class StepAnalysis:
 
 @dataclass
 class Analysis:
+    """The comparison of a whole run: each step's analysis and the failure, if any."""
     steps: list[StepAnalysis]
     failure: Failure | None = None
 
     @property
     def hunks(self) -> list[HunkResult]:
+        """Every hunk of every step."""
         return [h for s in self.steps for h in s.hunks]
 
     @property
     def unallowed(self) -> list[HunkResult]:
+        """The hunks that no allowlist rule covers."""
         return [h for h in self.hunks if h.allow is None]
 
     @property
     def allowed(self) -> list[HunkResult]:
+        """The hunks that an allowlist rule covers."""
         return [h for h in self.hunks if h.allow is not None]
 
     @property
     def drift_starts(self) -> list[int]:
+        """The indexes of steps where drift starts."""
         return [s.step.index for s in self.steps if s.drift_start]
 
     @property
     def lagged(self) -> list[int]:
+        """The indexes of steps that lagged."""
         return [s.step.index for s in self.steps if s.lagged]
 
     @property
     def telnet(self) -> list[int]:
+        """The indexes of steps where the two sides' telnet sequences differ."""
         return [s.step.index for s in self.steps if s.telnet]
 
     @property
     def exit_code(self) -> int:
+        """The exit code of the run: 2 if it failed, 1 if a hunk is not allowed, else 0."""
         if self.failure is not None:
             return 2
         return 1 if self.unallowed else 0
 
 
 def analyze(run: RunRecord, allows: Sequence[Rule] | None = None) -> Analysis:
+    """Compare both sides of every step in the run. Each differing hunk is matched against the allowlist rules."""
     steps: list[StepAnalysis] = []
     in_drift = False
     for step in run.steps:
@@ -565,6 +582,7 @@ def _triage(analysis: Analysis) -> list[str]:
 
 
 def render(run: RunRecord, analysis: Analysis) -> str:
+    """The whole report of a run as markdown text, without trailing spaces."""
     out = _header(run, analysis) + _summary(analysis) + ["## Steps", ""]
     for item in analysis.steps:
         out += _step_section(item)

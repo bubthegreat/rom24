@@ -1,3 +1,5 @@
+"""Moving, following and looking (stock act_move.c, act_comm.c and act_info.c): move_char, followers,
+the item and character lists a look shows."""
 from __future__ import annotations
 
 import logging
@@ -21,6 +23,8 @@ depth = 0
 
 
 def CH(d: Descriptor) -> Living | CharDummy | None:
+    """The character a descriptor plays: the body it left (``original``) when it is switched into a mob, else its
+    own."""
     return d.original if d.original else d.character
 
 
@@ -184,6 +188,8 @@ def stock_move_char(ch: Living, door: int, follow: bool) -> None:
 
 
 def add_follower(ch: Living, master: Living) -> None:
+    """Stock act_comm.c add_follower: ``ch`` follows ``master``. Logs a bug and does nothing if it already
+    follows someone. Tells the master only if the master can see it."""
     if ch.master:
         logger.error("BUG: Add_follower: non-null master.")
         return
@@ -203,6 +209,8 @@ def answers_for(ch: Living) -> Living:
 
 # nukes charmed monsters and pets */
 def nuke_pets(ch: Living) -> None:
+    """Stock act_comm.c nuke_pets: ``ch``'s pet stops following and leaves the game ("slowly fades away").
+    It forgets the pet."""
     # ch.pet is an instance id; stop_follower clears it, so resolve it first.
     pet = instance.characters.get(ch.pet) if ch.pet else None
     if pet:
@@ -215,6 +223,8 @@ def nuke_pets(ch: Living) -> None:
 
 
 def die_follower(ch: Living) -> None:
+    """Stock act_comm.c die_follower: ``ch`` is gone, so it stops following its master, and all who followed
+    it, or had it as leader, are freed (a leader's group becomes its own leaders)."""
     if ch.master:
         if instance.characters[ch.master].pet == ch.instance_id:
             instance.characters[ch.master].pet = None
@@ -232,6 +242,8 @@ def die_follower(ch: Living) -> None:
 
 
 def stop_follower(ch: Living) -> None:
+    """Stock act_comm.c stop_follower: ``ch`` stops following its master. A charm ends. The master sees it
+    stop if the master can see it. Logs a bug and does nothing if it has no master."""
     if not ch.master:
         logger.error("BUG: Stop_follower: null master.")
         return
@@ -266,6 +278,10 @@ def stop_follower(ch: Living) -> None:
 
 # * Can coalesce duplicated items.
 def show_list_to_char(clist: Iterable[int], ch: Living, fShort: bool, fShowNothing: bool) -> None:
+    """Stock act_info.c show_list_to_char: send ``ch`` the list of item ids ``clist``, one line each, from
+    hooks.item_line (``fShort``: the short form). Those it cannot see, or that are worn, are left out.
+    A player who combines (or a mob) gets a count for each text shown more than once.
+    ``fShowNothing``: say "Nothing." if no line was shown."""
     # Stock act_info.c show_list_to_char (127-239).
     if not ch.desc:
         return
@@ -447,6 +463,9 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
 
 
 def show_char_to_char_1(victim: Living, ch: Living) -> None:
+    """Stock act_info.c show_char_to_char_1: ``ch`` looks at ``victim``. The victim is told if it can see
+    ``ch``. Shows its description (or "nothing special"), its health, and, if hooks.gear_seen allows,
+    what it wears and what ``ch`` can peek in its pack."""
     if victim.can_see(ch):
         if ch == victim:
             handler_game.act("$n looks at $mself.", ch, None, None, merc.TO_ROOM)

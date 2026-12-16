@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_practice(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_practice: with no argument, list the skills the player knows and the practice sessions left.
+    With a skill name, spend a session at a practice mob in the room to raise it."""
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():

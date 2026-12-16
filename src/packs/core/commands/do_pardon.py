@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_pardon(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_pardon: remove a player's killer or thief flag. Not on mobs."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

@@ -53,6 +53,9 @@ def mob_rooms(area_dir: pathlib.Path = _census.AREA_DIR) -> list[tuple[int, _cen
 
 
 def steps(s: Session) -> None:
+    """The imp waits in the quiet room for many passes with an rngcheck every few passes, then visits each room
+    that an M reset fills.
+    """
     s.make_imp(IMP)
     s.cmd(IMP, "goto %d" % QUIET_ROOM)
     s.seed(IDLE_SEED)

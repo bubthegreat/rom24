@@ -1,3 +1,5 @@
+"""The world's plain data classes: an area, an extra description, an exit, a shop, and a character's creation menu
+state (Gen)."""
 from __future__ import annotations
 
 import copy
@@ -17,6 +19,8 @@ __author__ = "syn"
 
 
 class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
+    """A loaded area: its name, file, credits, age and vnum range, its resets, and the players in it.
+    It is an instance that is registered by id (instance.areas)."""
     template_count = 0
     instance_count = 0
     index: int
@@ -97,9 +101,13 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
 
     @property
     def player_count(self) -> int:
+        """How many players are in the area."""
         return len(self.player_chars)
 
     def add_pc(self, player_char: Living) -> None:
+        """Note player ``player_char`` as in the area. The first one wakes an empty area (it is no longer empty and
+        its age is 0).
+        Raises ValueError if it is there already, and KeyError if it is not a player."""
         if player_char.is_living and not player_char.is_npc():
             if player_char.instance_id not in self.player_chars:
                 # Transition an empty area, to an occupied one, for Resets
@@ -119,6 +127,8 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
             )
 
     def remove_pc(self, player_char: Living) -> None:
+        """Note that player ``player_char`` left the area. Raises ValueError if it was not there, and KeyError if
+        it is not a player."""
         if player_char.is_living and not player_char.is_npc():
             if player_char.instance_id in self.player_chars:
                 self.player_chars.remove(player_char.instance_id)
@@ -134,6 +144,8 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
             )
 
     def instance_setup(self) -> None:
+        """Register the area by its id in instance.global_instances, instance.areas and instances_by_area (by
+        name)."""
         # Only __init__ calls this, and only once the area has an id.
         instance.global_instances[cast(int, self.instance_id)] = self
         instance.areas[cast(int, self.instance_id)] = self
@@ -143,12 +155,14 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
             instance.instances_by_area[self.name] += [cast(int, self.instance_id)]
 
     def instance_destructor(self) -> None:
+        """Take the area out of instance.instances_by_area, instance.areas and instance.global_instances."""
         instance.instances_by_area[self.name].remove(self.instance_id)  # ty: ignore[invalid-argument-type] a registered area has an id; an unregistered one raises ValueError here, as before
         del instance.areas[self.instance_id]  # ty: ignore[invalid-argument-type] a registered area has an id; an unregistered one raises ValueError above, as before
         del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] a registered area has an id; an unregistered one raises ValueError above, as before
 
 
 class ExtraDescrData:
+    """An extra description of a room or item: the keywords that show it, and its text."""
     keyword: str
     description: str
 
@@ -162,6 +176,9 @@ class ExtraDescrData:
 
 
 class Exit:
+    """An exit of a room: its door flags, key, keywords and description, and the room it leads to (vnum and
+    instance id).
+    Made from a template, it finds its room by vnum, and is marked broken if there is none."""
     to_room_vnum: int | None
     to_room: int | None  # the room's instance id
     exit_info: ExitFlag
@@ -229,6 +246,8 @@ class Reset:
 
 
 class Shop:
+    """A shop's row: its keeper's vnum, the item types it buys, its buy and sell profit, and its opening and
+    closing hours."""
     keeper: int  # the keeper's vnum
     buy_type: dict[int, int]  # the item-type codes it buys (merc.py)
     profit_buy: int
@@ -251,6 +270,7 @@ class Shop:
 
 
 class Gen:
+    """A new character's skill and group choices while customizing at creation: those chosen and the points spent."""
     valid: bool
     skill_chosen: dict[str, bool]  # by skill name
     group_chosen: dict[str, bool]  # by group name

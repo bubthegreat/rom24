@@ -72,6 +72,7 @@ def _section(s: Session, n: int) -> None:
 
 
 def steps(s: Session) -> None:
+    """Snoop an immortal before a switch, during one and after a return, and check which name heads each snooped line."""
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

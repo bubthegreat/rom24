@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_owhere(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_owhere: list up to 200 objects you can see whose name matches, with who or what
+    holds each.
+    """
     ch = ctx.ch
     argument = ctx.arg
     found = False

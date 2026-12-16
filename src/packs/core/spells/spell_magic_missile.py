@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_magic_missile(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_magic_missile: energy damage from a table by level; a save halves it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

@@ -15,6 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_quit(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_quit: save and leave the game. Not while fighting or below stunned."""
     ch = ctx.ch
     if ch.is_npc() or hooks.quits(cast("Pc", ch)):  # Pc: is_npc() is tested first (see Living.is_npc)
         return
@@ -55,6 +56,7 @@ def do_quit(ctx: api.CommandCtx) -> None:
 
 
 def do_qui(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_qui: refuse the short form, so quit must be typed in full."""
     ch = ctx.ch
     ch.send("If you want to QUIT, you have to spell it out.\n")
     return

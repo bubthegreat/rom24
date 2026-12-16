@@ -17,5 +17,6 @@ AREAS = ["plains.are", "haon.are", "air.are", "arachnos.are", "astral.are"]
 
 
 def steps(s: Session) -> None:
+    """Visit each room of AREAS with goto, look, exits and stat room (part 2 of 10)."""
     _census.setup(s, 102)
     _census.rooms(s, AREAS)

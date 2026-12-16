@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_teleport(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_teleport: send the target to a random room. Fails in no-recall rooms, on a
+    fighting target (for players), or when another target saves.
+    """
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)

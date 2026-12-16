@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_brief(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_brief: toggle short room descriptions."""
     ch = ctx.ch
     if ch.comm & CommFlag.BRIEF:
         ch.send("Full descriptions activated.\n")

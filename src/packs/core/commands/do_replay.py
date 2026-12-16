@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_replay(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_replay: show the tells kept for you while you were away, then clear them.
+    Players only.
+    """
     ch = ctx.ch
     if ch.is_npc():
         ch.send("You can't replay.\n")

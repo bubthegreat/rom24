@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_password(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_password: change the player's password.
+    Needs the old one, and the new one must be at least five characters.
+    A wrong old password costs 10 seconds of lag."""
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():

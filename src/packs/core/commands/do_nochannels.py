@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 
 # RT nochannels command, for those spammers
 def do_nochannels(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_nochannels: toggle a character's ban from the channels. Not on equal or higher trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

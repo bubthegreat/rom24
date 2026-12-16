@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_ofind(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_ofind: list every object template whose name matches the argument, with its vnum."""
     ch = ctx.ch
     argument = ctx.arg
     # Stock keeps `argument` as the whole original text (one_argument's

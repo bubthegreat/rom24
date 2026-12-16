@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_cure_light(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cure_light: heal the target 1d8 + level / 3 hp, up to max hp."""
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)

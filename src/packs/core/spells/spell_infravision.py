@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_infravision(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_infravision: the target sees in the dark for 2 x level hours. Refused if already
+    on.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

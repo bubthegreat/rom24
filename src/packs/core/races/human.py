@@ -1,3 +1,5 @@
+"""The human race: its rules for the core pack."""
+
 from __future__ import annotations
 
 from typing import override

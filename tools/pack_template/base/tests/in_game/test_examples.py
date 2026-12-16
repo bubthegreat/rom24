@@ -28,11 +28,13 @@ def _room(vnum: int) -> Room:
 
 
 def test_the_pack_is_on_and_loaded_whole(player: Player) -> None:
+    """The pack is switched on and every file of it loaded."""
     assert "__PACK__" in packs.running
     assert not [source for source in loading.report.failed if source.startswith("__PACK__/")]
 
 
 def test_the_command(player: Player, run: Run) -> None:
+    """The hello command greets the room, or a named player, and the others in the room see it."""
     ch = player("Greeter", room_vnum=GLADE)
     other = player("Watcher", room_vnum=GLADE)
     assert "Hello, everyone! This is the __PACK__ pack." in run(ch, "hello")
@@ -41,6 +43,7 @@ def test_the_command(player: Player, run: Run) -> None:
 
 
 def test_the_hook_marks_a_sprite_only(player: Player, run: Run) -> None:
+    """The marks hook shows (Sprite) before a sprite's name, and nothing before anyone else's."""
     viewer = player("Viewer", room_vnum=GLADE)
     player("Pixie", race="sprite", room_vnum=GLADE)
     assert "(Sprite) " in run(viewer, "look")
@@ -48,6 +51,7 @@ def test_the_hook_marks_a_sprite_only(player: Player, run: Run) -> None:
 
 
 def test_the_listener_logs_a_death(player: Player, run: Run, caplog: pytest.LogCaptureFixture) -> None:
+    """The death listener writes a log line when a mob is slain."""
     caplog.set_level(logging.INFO)
     imm = player("Slayer", level=60, room_vnum=GLADE)
     _room(GLADE).put(object_creator.create_mobile(instance.npc_templates[SPRITE]))
@@ -56,6 +60,7 @@ def test_the_listener_logs_a_death(player: Player, run: Run, caplog: pytest.LogC
 
 
 def test_the_race(player: Player) -> None:
+    """The sprite race can be picked, and it shrugs off sleep but not blindness."""
     assert "sprite" in const.races_to_pick()
     ch = player("Pixie", race="sprite")
     assert ch.race.shrugs_off(ch, "sleep")
@@ -63,6 +68,7 @@ def test_the_race(player: Player) -> None:
 
 
 def test_the_class(player: Player) -> None:
+    """The druid class has the glimmer spell and the mace skill at level 1, and the druid groups have the costs set."""
     druid = const.guild_table["druid"]
     assert druid.level_of(const.skill_table["glimmer"]) == 1
     assert druid.level_of(const.skill_table["mace"]) == 1
@@ -71,6 +77,7 @@ def test_the_class(player: Player) -> None:
 
 
 def test_the_spell(player: Player, run: Run) -> None:
+    """A druid can cast glimmer on itself, and is then affected by it."""
     ch = player("Caster", guild="druid", level=10)
     ch.learned["glimmer"] = 100
     ch.mana = ch.max_mana = 100
@@ -79,6 +86,7 @@ def test_the_spell(player: Player, run: Run) -> None:
 
 
 def test_the_area_and_its_resets(player: Player) -> None:
+    """The pack's area is loaded, with its rooms, the sprite in the pool and the acorn in the glade."""
     assert {GLADE, POOL} <= instance.room_templates.keys()
     pool = _room(POOL)
     assert any(isinstance(mob := instance.characters[who], Npc) and mob.vnum == SPRITE for who in pool.people)
@@ -86,5 +94,6 @@ def test_the_area_and_its_resets(player: Player) -> None:
 
 
 def test_the_prog(player: Player, run: Run) -> None:
+    """The room program greets the player who walks north."""
     ch = player("Walker", room_vnum=GLADE)
     assert "Welcome to the glade, Walker." in run(ch, "north")

@@ -66,6 +66,8 @@ def _section(s: Session, number: int) -> None:
 
 
 def steps(s: Session) -> None:
+    """Log in the talker, hearer, nearby and far players, then run each channel and communication section
+    with an rngcheck after each."""
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

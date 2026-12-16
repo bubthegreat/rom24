@@ -15,5 +15,6 @@ SEED = 133000
 
 
 def steps(s: Session) -> None:
+    """Run the spell sweep for level 30, then the tick section."""
     sweep = _spells.spell_sweep(s, LEVEL, SEED)
     _spells.tick_section(sweep)

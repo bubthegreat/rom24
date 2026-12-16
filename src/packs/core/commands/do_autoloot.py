@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_autoloot(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_autoloot: toggle taking items from corpses on a kill. Players only."""
     ch = ctx.ch
     if ch.is_npc():
         return

@@ -11,6 +11,9 @@ logger = logging.getLogger(__name__)
 
 # clan channels
 def do_clantalk(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_clantalk: talk on the clan channel, or toggle it with no text. Only for clan
+    members.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if not ch.is_clan() or ch.clan.independent:

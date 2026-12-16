@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_cure_blindness(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cure_blindness: try to dispel blindness on the target. Fails if the target is not blind."""
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)

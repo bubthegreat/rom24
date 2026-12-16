@@ -1,3 +1,8 @@
+"""Boot the world: load the areas, the notes, bans and songs, and reset every area.
+
+Also holds the area reset commands (stock db.c reset_area) and the game clock's start.
+"""
+
 from __future__ import annotations
 
 import json
@@ -41,6 +46,9 @@ logger = logging.getLogger(__name__)
 
 
 def boot_db() -> None:
+    """Stock db.c boot_db: seed the random numbers, set the clock, load the tables and areas,
+    reset every area once, then load the notes, bans and songs and log the counts.
+    """
     from rom24 import handler_npc, handler_room, world_classes
 
     # Stock boot_db 249-254: init_mm seeds the generator before the first
@@ -100,6 +108,9 @@ def boot_db() -> None:
 
 
 def init_instance() -> None:
+    """Read the instance id counter from its file and raise it past any id a player file holds.
+    Warns when the counter is near its ceiling.
+    """
     # First lets add the bad terms we dont want to pass during instancing, while copying attributes
     instance.not_to_instance.append("instance_id")
     instance.not_to_instance.append("act")
@@ -268,6 +279,9 @@ def fix_exits() -> None:
 
 # * Repopulate areas periodically.
 def area_update() -> None:
+    """Stock db.c area_update: age each area and reset it when due.
+    An area that raises an error does not stop the others.
+    """
     for area in instance.areas.values():
         # One area that is wrong must not keep the others from their resets.
         with boundary.guard("area_update %s" % area.name):
@@ -300,14 +314,19 @@ def _update_area(area: Area) -> None:
 # away. The port already tracks every live instance by vnum (instance_setup /
 # instance_destructor), so the reset limits count those lists.
 def npc_count(vnum: int) -> int:
+    """How many live mobs there are of this vnum, in the whole world."""
     return len(instance.instances_by_npc.get(vnum, ()))
 
 
 def item_count(vnum: int) -> int:
+    """How many live objects there are of this vnum, in the whole world."""
     return len(instance.instances_by_item.get(vnum, ()))
 
 
 def m_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
+    """Reset command M: make a mob in a room unless the world or the room already holds its limit.
+    Gives back the new `last`, `level` and `npc` that the next G or E uses.
+    """
     if pReset.arg1 not in instance.npc_templates.keys():
         logger.error("Reset_area: 'M': bad vnum %d.", pReset.arg1)
         return last, level, npc
@@ -363,6 +382,9 @@ def m_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[boo
 
 
 def o_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
+    """Reset command O: put an object in a room unless a player is in the area or one already lies there.
+    Gives back the new `last`, `level` and `npc`.
+    """
     item = None
     if pReset.arg1 not in instance.item_templates.keys():
         logger.error("Reset_area: 'O': bad vnum %d.", pReset.arg1)
@@ -399,6 +421,9 @@ def o_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None)
 
 
 def p_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
+    """Reset command P: put objects into a container, up to the reset's count and limit.
+    Gives back the new `last`, `level` and `npc`.
+    """
     item = None
     if pReset.arg1 not in instance.item_templates.keys():
         logger.error("Reset_area: 'P': bad vnum %d.", pReset.arg1)
@@ -455,6 +480,9 @@ def p_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None)
 
 
 def g_e_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
+    """Reset command G or E: give the last mob an object, and for E have it wear it.
+    A shop keeper's object is made an inventory item. Gives back the new `last`, `level` and `npc`.
+    """
     item = None
     if pReset.arg1 not in instance.item_templates.keys():
         logger.error("Reset_area: 'E' or 'G': bad vnum %d.", pReset.arg1)
@@ -529,6 +557,9 @@ def g_e_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[b
 
 
 def d_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
+    """Reset command D: set a door's state (open, closed, or closed and locked).
+    Gives back the new `last`, `level` and `npc`.
+    """
     if pReset.arg1 not in instance.room_templates.keys():
         logger.error("Reset_area: 'D': bad vnum %d.", pReset.arg1)
         return last, level, npc
@@ -553,6 +584,9 @@ def d_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[boo
 
 
 def r_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[bool, int, Npc | None]:
+    """Reset command R: shuffle the first exits of a room at random.
+    Gives back the new `last`, `level` and `npc`.
+    """
     if pReset.arg1 not in instance.room_templates.keys():
         logger.error("Reset_area: 'R': bad vnum %d.", pReset.arg1)
         return last, level, npc
@@ -568,6 +602,7 @@ def r_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[boo
 
 
 def reset_area(pArea: Area) -> None:
+    """Stock db.c reset_area: run every reset row of the area in order, with each row's `last`, `level` and `npc`."""
     npc = None
     last = True
     level = 0
@@ -638,6 +673,7 @@ def init_mm() -> None:
 
 
 def init_time() -> None:
+    """Set the game clock and the weather's sun from the boot time."""
     # Stock boot_db 262-263 reads current_time, the clock main() stamped
     # before boot (the virtual epoch under the harness clock), not a
     # fresh wall-clock read.

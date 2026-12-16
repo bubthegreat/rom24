@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_unlock(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_unlock: unlock a container, a portal item or a door. Needs the key, and the
+    target must be closed.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

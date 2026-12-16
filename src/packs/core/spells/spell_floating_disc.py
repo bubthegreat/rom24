@@ -18,6 +18,10 @@ from rom24.flags import ExtraFlag
     msg_obj="",
 )
 def spell_floating_disc(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_floating_disc: make a floating disc you wear in the float slot. It holds 10
+    pounds per caster level and lasts about 2 x level ticks. Refused if the float item cannot be
+    removed.
+    """
     level = ctx.level
     ch = ctx.ch
     floating = ch.slots.float

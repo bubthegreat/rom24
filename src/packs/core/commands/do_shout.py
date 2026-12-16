@@ -9,6 +9,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_shout(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_shout: shout to everyone in the game, but for those in quiet mode or with shouts
+    off. Costs 12 pulses of lag. No text toggles hearing shouts. Refused with noshout.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

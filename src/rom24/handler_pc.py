@@ -1,3 +1,5 @@
+"""A player character: its saved fields, skills and groups, titles, the skill generator and social handling."""
+
 from __future__ import annotations
 
 import logging
@@ -104,6 +106,9 @@ def _old_contents(path: str) -> list[int]:
 
 
 class Pc(living.Living):
+    """A player. It adds to Living the password, title, skills learned, groups known, creation points,
+    aliases and the creation (gen_data) state.
+    """
     template_count = 0
     instance_count = 0
 
@@ -671,10 +676,12 @@ class Pc(living.Living):
         del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] a registered Pc has an id (instancer gave one, or its pfile held one); a None id would use the None key, as before
 
     def absorb(self, *args: object) -> None:
+        """Does nothing. It takes any arguments and ignores them."""
         pass
 
     @property
     def title(self) -> str:
+        """The player's title, the text shown after the name."""
         return self._title
 
     @title.setter
@@ -690,10 +697,12 @@ class Pc(living.Living):
             self._title = " " + title
 
     def get_age(self) -> int:
+        """The player's age in years, as the hooks.age_of hook says."""
         return hooks.age_of(self)
 
     # recursively adds a group given its number -- uses group_add */
     def gn_add(self, gn: const.group_type) -> None:
+        """Stock skills.c gn_add: mark a group known and add each skill and group it lists, without cost."""
         self.group_known[gn.name] = True
         for i in gn.spells:
             if not i:
@@ -702,6 +711,7 @@ class Pc(living.Living):
 
     # recursively removes a group given its number -- uses group_remove */
     def gn_remove(self, gn: const.group_type) -> None:
+        """Stock skills.c gn_remove: forget a group and everything it lists. No points come back."""
         if gn.name in self.group_known:
             del self.group_known[gn.name]
 
@@ -712,6 +722,9 @@ class Pc(living.Living):
 
     # use for processing a skill or group for addition  */
     def group_add(self, name: str, deduct: bool) -> None:
+        """Stock skills.c group_add: learn a skill (at 1%) or a group by name. NPCs do nothing.
+        With `deduct` the creation points go up by the guild's cost.
+        """
         if self.is_npc():  # NPCs do not have skills */
             return
 
@@ -739,6 +752,7 @@ class Pc(living.Living):
 
     # used for processing a skill or group for deletion -- no points back! */
     def group_remove(self, name: str) -> None:
+        """Stock skills.c group_remove: forget a skill, or a group and its skills, by name. No points come back."""
         # Stock returns once skill_lookup finds the skill, learned or not:
         # "heal" must never fall through to the prefix group "healing".
         sn = handler_magic.skill_lookup(name)
@@ -781,6 +795,9 @@ class Pc(living.Living):
 
     # shows skills, groups and costs (only if not bought) */
     def list_group_costs(self) -> None:
+        """Stock skills.c list_group_costs: show in three columns the groups and skills the player may still buy,
+        with their cost and the creation points so far.
+        """
         if self.is_npc():
             return
         col = 0
@@ -836,6 +853,9 @@ class Pc(living.Living):
         return
 
     def list_group_chosen(self) -> None:
+        """Stock skills.c list_group_chosen: show the groups and skills picked in this creation
+        with their cost, then the totals.
+        """
         if self.is_npc():
             return
         col = 0
@@ -882,6 +902,9 @@ class Pc(living.Living):
 
     # this procedure handles the input parsing for the skill generator */
     def parse_gen_groups(self, argument: str) -> bool:
+        """Stock skills.c parse_gen_groups: one line of the creation menu: help, add, drop, premise, list or learned.
+        Gives back True when it handled the line, False for `learned` and an empty line.
+        """
         from rom24.game_utils import read_word
 
         if not argument.strip():
@@ -1058,6 +1081,10 @@ class Pc(living.Living):
 
     # Npc.interpret runs Pc.interpret, which calls this, for a mob too.
     def check_social(ch: Living, command: str, argument: str) -> bool:
+        """Stock interp.c check_social: run the first social whose name starts with the command.
+        Gives back False when there is none. A dead, hurt, stunned or sleeping character is refused first (snore is
+        allowed asleep).
+        """
         # Stock interp.c check_social (536-543): the FIRST social, in table
         # order, whose name starts with the command (str_prefix). The port
         # kept the last one ("sm" was smirk, not smile).

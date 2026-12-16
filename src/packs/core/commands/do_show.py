@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_show(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_show: toggle showing your affects in score."""
     ch = ctx.ch
     if ch.comm & CommFlag.SHOW_AFFECTS:
         ch.send("Affects will no longer be shown in score.\n")

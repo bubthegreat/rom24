@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_detect_hidden(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_detect_hidden: let the caster see hidden characters for level ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

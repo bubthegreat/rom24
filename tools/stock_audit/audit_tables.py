@@ -61,6 +61,7 @@ CLASSES = ("mage", "cleric", "thief", "warrior")  # const.c class_table order
 
 
 def strip_comments(src: str) -> str:
+    """The C source with /* */ and // comments replaced by a space."""
     src = re.sub(r"/\*.*?\*/", " ", src, flags=re.S)
     return re.sub(r"//[^\n]*", " ", src)
 
@@ -69,6 +70,9 @@ TOKEN = re.compile(r'\s*(?:(?P<str>"(?:[^"\\]|\\.)*")|(?P<num>-?\d+)|(?P<id>[A-Z
 
 
 def tokenize(text: str) -> list[Tok]:
+    """Split C initializer text into (kind, value) tokens. Strings are unescaped and numbers become ints. Raises
+    ValueError at text it cannot read.
+    """
     pos = 0
     out: list[Tok] = []
     while pos < len(text):
@@ -127,6 +131,9 @@ def parse_init(tokens: list[Tok], i: int = 0) -> tuple[Init, int]:
 
 
 def table_body(src: str, header_regex: str) -> str:
+    """The text of the table's braces in the C source, from the opening { to its matching }. Comments and strings
+    are skipped. Raises AttributeError if the header is not found.
+    """
     src = strip_comments(src)
     m = re.search(header_regex + r"\s*=\s*", src)
     start = m.end()  # ty: ignore[missing-union-attribute] a missing header raises AttributeError, as before (backlog)
@@ -147,6 +154,7 @@ def table_body(src: str, header_regex: str) -> str:
 
 
 def read_c(name: str) -> str:
+    """The text of a stock C file, by name, from the stock source folder."""
     with open(os.path.join(STOCK, name), encoding="latin-1") as fp:
         return fp.read()
 
@@ -182,6 +190,9 @@ def _eval_define(node: ast.AST, raw: Mapping[str, str], done: dict[str, int], se
 
 
 def define_value(name: str, raw: Mapping[str, str], done: dict[str, int], seen: tuple[str, ...] = ()) -> int:
+    """The int value of a stock #define, working out the names it uses. Results are kept in `done`. Raises
+    ValueError for an unknown or circular name.
+    """
     if name in done:
         return done[name]
     if name not in raw or name in seen:
@@ -236,6 +247,9 @@ def ev(expr: Init) -> Init:
 
 
 def stock_skills() -> list[Rec]:
+    """The rows of stock's skill_table: name, levels, ratings, spell function, target, position, slot, mana, beats
+    and messages.
+    """
     toks = tokenize(table_body(read_c("const.c"), r"skill_table\s*\[MAX_SKILL\]"))
     rows, _ = parse_init(toks)
     out = []
@@ -268,12 +282,14 @@ def stock_skills() -> list[Rec]:
 
 
 def stock_groups() -> list[Rec]:
+    """The rows of stock's group_table: name, rating per class, and spells."""
     toks = tokenize(table_body(read_c("const.c"), r"group_table\s*\[MAX_GROUP\]"))
     rows, _ = parse_init(toks)
     return [dict(name=r[0], rating=dict(zip(CLASSES, [ev(x) for x in r[1]])), spells=list(r[2])) for r in rows]
 
 
 def stock_cmds() -> list[Rec]:
+    """The rows of stock's cmd_table, without the end-of-list row."""
     toks = tokenize(table_body(read_c("interp.c"), r"cmd_table\s*\[\]"))
     rows, _ = parse_init(toks)
     return [
@@ -284,6 +300,7 @@ def stock_cmds() -> list[Rec]:
 
 
 def stock_specs() -> list[Rec]:
+    """The rows of stock's spec_table: name and function."""
     toks = tokenize(table_body(read_c("special.c"), r"spec_table\s*\[\]"))
     rows, _ = parse_init(toks)
     return [dict(name=r[0], function=ev(r[1])) for r in rows if isinstance(r[0], str)]
@@ -310,6 +327,7 @@ def stock_wrappers() -> dict[str, tuple[str, str | None]]:
 
 
 def load_port() -> tuple[ModuleType, ModuleType, ModuleType]:
+    """Load the port's tables as the game boots them. Gives the const, interp and special modules."""
     from rom24.database.read import read_tables
     from rom24.packs import load_pack_code
 
@@ -342,6 +360,7 @@ def _names(prefix: str) -> dict[int, str]:
 
 
 def fmt(field: str, v: object) -> object:
+    """Show a field's value for the report: constants by name, a per-class dict by its class letters, else repr."""
     if field == "target":
         return _names("TAR_").get(v, v)
     if field in ("minimum_position", "position"):
@@ -354,10 +373,14 @@ def fmt(field: str, v: object) -> object:
 
 
 def port_fun_name(f: object) -> str | None:
+    """The name of a port function, or None when there is none."""
     return None if f is None else cast("str", getattr(f, "__name__", repr(f)))
 
 
 def diff_skills(const: ModuleType) -> Diff:
+    """Compare stock's skill_table with the port's. Gives the stock rows, the rows that differ, and the skills only the
+    port has.
+    """
     rows: list[Row] = []
     stock = stock_skills()
     for s in stock:
@@ -415,6 +438,9 @@ class _PcShim:
 
 
 def diff_groups(const: ModuleType) -> Diff:
+    """Compare stock's group_table with the port's, and what a character learns from each group. Gives the stock rows,
+    the rows that differ, and the groups only the port has.
+    """
     rows: list[Row] = []
     stock = stock_groups()
     for g in stock:
@@ -480,6 +506,9 @@ def diff_groups(const: ModuleType) -> Diff:
 
 
 def diff_cmds(interp: ModuleType) -> Diff:
+    """Compare stock's cmd_table with the port's, including position, level, log, show, function, default argument and
+    order. Gives the stock rows, the rows that differ, and the commands only the port has.
+    """
     rows: list[Row] = []
     stock, wrappers, seen = stock_cmds(), stock_wrappers(), set()
     for c in stock:
@@ -516,6 +545,9 @@ def diff_cmds(interp: ModuleType) -> Diff:
 
 
 def diff_specs(special: ModuleType) -> Diff:
+    """Compare stock's spec_table with the port's, by function and order. Gives the stock rows, the rows that differ,
+    and the specs only the port has.
+    """
     rows: list[Row] = []
     stock = stock_specs()
     for s in stock:
@@ -532,6 +564,7 @@ def diff_specs(special: ModuleType) -> Diff:
 
 
 def table(title: str, stock: Sized, rows: list[Row], extra: list[str], md: bool) -> None:
+    """Print one table's report: a heading, then the divergence rows (markdown with `md`) and the port-only names."""
     print()
     print("### %s: %d stock entries, %d divergence rows" % (title, len(stock), len(rows)))
     print()
@@ -551,6 +584,7 @@ def table(title: str, stock: Sized, rows: list[Row], extra: list[str], md: bool)
 
 
 def main() -> None:
+    """Command line: print the divergence of each table. `--md` makes markdown."""
     md = "--md" in sys.argv
     const, interp, special = load_port()
     table("const.c skill_table", *diff_skills(const), md)

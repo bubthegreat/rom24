@@ -23,6 +23,10 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_enchant_weapon: try to give a carried weapon +1 hitroll and damroll (+2 and a
+    glow on a great roll). The chance of failure rises with its existing bonuses; a bad roll destroys it
+    or strips its enchants.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

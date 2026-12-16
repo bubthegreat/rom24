@@ -41,5 +41,6 @@ AREAS = [
 
 
 def steps(s: Session) -> None:
+    """The census scenario: set up the imp with seed 202, then load and stat every mob index of these areas."""
     _census.setup(s, 202)
     _census.mobs(s, AREAS)

@@ -164,6 +164,8 @@ LTYPE_IN, LTYPE_OUT, LTYPE_NEW, LTYPE_AUTO = 0, 1, 2, 3  # KBK sqlite.h 45-48
 
 
 def traffic_db() -> Any:  # noqa: ANN401 an open sqlite3 connection, closed by its with
+    """Open the traffic sqlite file in the system folder, make its table if needed.
+    Gives a context manager that closes the connection."""
     import contextlib
     import sqlite3
 

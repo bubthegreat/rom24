@@ -8,6 +8,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_incognito(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_incognito: hide from lower-trust characters.
+    With no argument it toggles. With a level (2 up to the player's trust) it sets that level."""
     ch = ctx.ch
     argument = ctx.arg
     # RT code for taking a level argument

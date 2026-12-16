@@ -39,6 +39,7 @@ def _held(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (section
 
 @api.hook(api.hooks.age_of)
 def age_of(ch: Living) -> int | None:
+    """Answer age_of: a player's age in years, from hours played and the race's years per hour. None for a mob."""
     state = api.pack_module("kbk/lib/state.py")
     if ch.is_npc():
         return None
@@ -54,6 +55,7 @@ def last_year(ch: Living) -> int:
 
 @api.hook(api.hooks.logged_in)
 def logged_in(ch: Pc) -> None:
+    """On login, roll the player's age modifier once if it has none. Warn those with two years or less left."""
     if not _held(ch).age_mod:
         _held(ch).age_mod = sum(game_utils.dice(*dice) for dice in LESS.get(ch.race.name, LESS_FOR_OTHERS))
     if not _held(ch).ghost and not state_checks.IS_IMMORTAL(ch) and last_year(ch) - hooks.age_of(ch) <= 2:
@@ -62,6 +64,9 @@ def logged_in(ch: Pc) -> None:
 
 @api.hook(api.hooks.pulse)
 def years_pass(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
+    """On each tick, kill a living player whose age has reached the year they die at.
+    Idle players in limbo, ghosts and immortals are skipped.
+    """
     state = api.pack_module("kbk/lib/state.py")
     if kind != "tick":
         return

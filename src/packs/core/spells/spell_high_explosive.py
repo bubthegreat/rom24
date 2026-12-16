@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_high_explosive(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_high_explosive: pierce damage of 30 to 120 to the target; a save halves it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

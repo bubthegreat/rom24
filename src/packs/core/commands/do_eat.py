@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_eat(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_eat: eat a food or pill you carry. Raises fullness and hunger, and may poison
+    you. Immortals may eat anything.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

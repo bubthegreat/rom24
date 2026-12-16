@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_string(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_string: change a text of a character (name, short, long, desc, title, spec) or of an object.
+    A PC's name cannot be changed."""
     ch = ctx.ch
     # Stock act_wiz.c 3709: smash_tilde(argument) first.
     argument = game_utils.smash_tilde(ctx.arg)

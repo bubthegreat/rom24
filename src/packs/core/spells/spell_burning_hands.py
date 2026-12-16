@@ -22,6 +22,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_burning_hands(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_burning_hands: fire damage taken from a table by level,
+    rolled between half and double that number. A save halves it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

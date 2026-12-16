@@ -1,3 +1,5 @@
+"""Small checks on a character, an item or a table, most of them stock's merc.h macros (IS_NPC, GET_AC,
+WAIT_STATE...)."""
 from __future__ import annotations
 
 import logging
@@ -24,12 +26,15 @@ _V = TypeVar("_V")
 
 # utility functions
 def name_lookup(pdict: Mapping[_K, object], arg: str, key: str = "name") -> _K | None:
+    """The key of the first row in ``pdict`` whose attribute ``key`` (``name``) equals ``arg`` exactly, or None."""
     for i, n in pdict.items():
         if getattr(n, key) == arg:
             return i
 
 
 def prefix_lookup(pdict: Mapping[str, _V], arg: str) -> _V | None:
+    """The first value in ``pdict`` whose key starts with ``arg``, ignoring case, as stock's str_prefix lookups do.
+    None for no match or an empty ``arg``."""
     # Stock lookups use str_prefix, which ignores case.
     if not arg:
         return None
@@ -62,32 +67,40 @@ def stock_pers(ch: Living, looker: Living) -> str:
 
 
 def OPERS(looker: Living, item: Items) -> str:
+    """What ``looker`` calls ``item``: its short description, or "something" if ``looker`` cannot see it."""
     if not looker.can_see_item(item.instance_id):
         return "something"
     return item.short_descr
 
 
 def IS_NPC(ch: Living) -> int:
+    """Stock merc.h IS_NPC: the NPC bit of ``ch``'s act flags (non-zero for a mob)."""
     return ch.act & ActFlag.NPC
 
 
 def IS_IMMORTAL(ch: Living) -> bool:
+    """Stock merc.h IS_IMMORTAL: is ``ch``'s trust at least LEVEL_IMMORTAL?"""
     return ch.trust >= merc.LEVEL_IMMORTAL
 
 
 def IS_HERO(ch: Living) -> bool:
+    """Stock merc.h IS_HERO: is ``ch``'s trust at least LEVEL_HERO?"""
     return ch.trust >= merc.LEVEL_HERO
 
 
 def IS_TRUSTED(ch: Living, level: int) -> bool:
+    """Stock merc.h IS_TRUSTED: is ``ch``'s trust at least ``level``?"""
     return ch.trust >= level
 
 
 def is_affected(ch: Living, sn: str) -> bool:
+    """Stock merc.h IS_AFFECTED by skill: is an affect of the skill named ``sn`` on ``ch``?"""
     return True if [paf for paf in ch.affected if paf.type == sn][:1] else False
 
 
 def GET_AGE(ch: Pc) -> int:
+    """Stock merc.h GET_AGE: the age of ``ch`` in years, 17 plus one for each 72000 seconds played
+    (time played and this session on the game clock)."""
     # Stock merc.h: (int) (17 + (ch->played + current_time - ch->logon) / 72000).
     # Read merc.current_time live (not time.time()): age tracks played time on
     # the game clock, not the wall clock. c_div matches C's truncating `/`.
@@ -95,22 +108,27 @@ def GET_AGE(ch: Pc) -> int:
 
 
 def IS_GOOD(ch: Living) -> bool:
+    """Stock merc.h IS_GOOD: is ``ch`` good in alignment?"""
     return ch.is_good()
 
 
 def IS_EVIL(ch: Living) -> bool:
+    """Stock merc.h IS_EVIL: is ``ch`` evil in alignment?"""
     return ch.is_evil()
 
 
 def IS_NEUTRAL(ch: Living) -> bool:
+    """Stock merc.h IS_NEUTRAL: is ``ch`` neither good nor evil?"""
     return ch.is_neutral()
 
 
 def IS_AWAKE(ch: Living) -> bool:
+    """Stock merc.h IS_AWAKE: is ``ch``'s position above sleeping?"""
     return ch.position > merc.POS_SLEEPING
 
 
 def GET_AC(ch: Living, ptype: int) -> int:
+    """Stock merc.h GET_AC: ``ch``'s armor class of type ``ptype``, plus the dexterity bonus if awake."""
     from rom24.const import dex_app
 
     return ch.armor[ptype] + (
@@ -119,18 +137,21 @@ def GET_AC(ch: Living, ptype: int) -> int:
 
 
 def GET_HITROLL(ch: Living) -> int:
+    """Stock merc.h GET_HITROLL: ``ch``'s hitroll plus the strength bonus to hit."""
     from rom24.const import str_app
 
     return ch.hitroll + str_app[ch.stat(merc.STAT_STR)].tohit
 
 
 def GET_DAMROLL(ch: Living) -> int:
+    """Stock merc.h GET_DAMROLL: ``ch``'s damroll plus the strength bonus to damage."""
     from rom24.const import str_app
 
     return ch.damroll + str_app[ch.stat(merc.STAT_STR)].todam
 
 
 def IS_OUTSIDE(ch: Living) -> bool:
+    """Stock merc.h IS_OUTSIDE: is ``ch``'s room not indoors?"""
     return not ch.in_room.room_flags & RoomFlag.INDOORS  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock IS_OUTSIDE (merc.h 1837) reads the NULL in_room's room_flags
 
 
@@ -160,6 +181,8 @@ def get_carry_weight(ch: Living) -> int:
 
 
 def WEIGHT_MULT(item: Items) -> int:
+    """Stock merc.h WEIGHT_MULT: percent of its contents' weight that a container counts (its value 4), 100 for any
+    other item."""
     # merc.h WEIGHT_MULT: a container's value[4], else 100. Compare the type
     # with ==: a type string read from an area file is not the same object
     # as merc.ITEM_CONTAINER, so `is` made every container 100.
@@ -169,6 +192,8 @@ def WEIGHT_MULT(item: Items) -> int:
 
 
 def check_blind(ch: Living) -> bool:
+    """Stock act_info.c check_blind: can ``ch`` see? True for a player with holylight. A blind ``ch``
+    is told "You can't see a thing!" and gets False."""
     if not IS_NPC(ch) and ch.act & PlrFlag.HOLYLIGHT:
         return True
 
@@ -180,6 +205,7 @@ def check_blind(ch: Living) -> bool:
 
 # find an effect in an affect list */
 def affect_find(paf: list[AFFECT_DATA], sn: str) -> AFFECT_DATA | None:
+    """Stock handler.c affect_find: the first affect in the list ``paf`` of the skill named ``sn``, or None."""
     found = [paf_find for paf_find in paf if paf_find.type == sn][:1]
     if found:
         return found[0]

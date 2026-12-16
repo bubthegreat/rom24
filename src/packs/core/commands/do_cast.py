@@ -15,6 +15,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_cast(ctx: api.CommandCtx) -> None:
+    """Stock magic.c do_cast: cast a known spell at a target, paying mana. Needs the level and a position
+    the spell allows, and the cast may fail or lose mana.
+    """
     ch = ctx.ch
     argument = ctx.arg
     # Switched NPC's can cast spells, but others can't.

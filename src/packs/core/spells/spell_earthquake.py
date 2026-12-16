@@ -18,6 +18,8 @@ from rom24.flags import AffectFlag
     msg_obj="",
 )
 def spell_earthquake(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_earthquake: level + 2d8 bash damage to every non-safe character in the room.
+    Flying characters take 0. People elsewhere in the area feel it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

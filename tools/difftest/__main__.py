@@ -177,6 +177,8 @@ def _failure(run: report.RunRecord, server: str, message: str) -> report.Failure
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """The command line of the differential test: `run <scenario>` plays one scenario on stock C and on the port.
+    Gives the scenario run's exit code."""
     parser = argparse.ArgumentParser(prog="python -m tools.difftest", description="Run a differential scenario.")
     sub = parser.add_subparsers(dest="command", required=True)
     run_p = sub.add_parser("run", help="run one scenario on stock C and the port")

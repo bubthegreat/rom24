@@ -1,3 +1,4 @@
+"""KBK's animate dead spell: a necromancer turns a corpse into a zombie that follows them."""
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast

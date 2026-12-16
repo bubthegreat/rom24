@@ -151,6 +151,8 @@ def settle(s: Session, room: int = fx.ARENA) -> None:
 
 
 def aggr_section(s: Session, arena: fx.Arena) -> None:
+    """An aggressive mob picks a victim among two grouped players, with autoassist; then the wimpy aggressive mob
+    that attacks only a sleeper."""
     s.cmd(PARDNER, "follow %s" % BRAWLO)
     s.cmd(BRAWLO, "group %s" % PARDNER)
     for who in BOTH:
@@ -179,6 +181,8 @@ def aggr_section(s: Session, arena: fx.Arena) -> None:
 
 
 def group_section(s: Session, arena: fx.Arena) -> None:
+    """Group xp and auto commands: Brawlo kills a vagabond at level 10 (autogold, autosplit), then with
+    Pardner at level 20 (autoloot, autosac)."""
     for who in BOTH:
         s.cmd(IMP, "advance %s 10" % who)
         s.cmd(IMP, "set skill %s all 75" % who)
@@ -254,6 +258,7 @@ def assist_section(s: Session, arena: fx.Arena) -> None:
 
 
 def flee_section(s: Session, arena: fx.Arena) -> None:
+    """Brawlo flees a cityguard on his own, by wimpy, and the fight runs until it ends."""
     # Brawlo flees the cityguard on his own (wimpy is a fifth of his hit points).
     s.cmd(BRAWLO, "wimpy")
     s.seed(arena.next_seed())
@@ -316,6 +321,7 @@ def flee_section(s: Session, arena: fx.Arena) -> None:
 
 
 def linkdead_section(s: Session, arena: fx.Arena) -> None:
+    """Pardner loses his link while a knight attacks him, then logs in again."""
     # The knight, so that its blows land on the level-40 thief: the
     # recall roll comes only with damage (fight.c damage 803-804, 953-960).
     s.seed(arena.next_seed())
@@ -375,6 +381,7 @@ def positions_section(s: Session, arena: fx.Arena) -> None:
 
 
 def death_section(s: Session, arena: fx.Arena) -> None:
+    """Brawlo fights Hassan until one dies, and the result is compared."""
     s.cmd(IMP, "advance %s 5" % BRAWLO)
     s.cmd(IMP, "restore %s" % BRAWLO)
     s.cmd(IMP, "stat char %s" % BRAWLO)
@@ -428,6 +435,7 @@ def death_section(s: Session, arena: fx.Arena) -> None:
 
 
 def wander_section(s: Session, arena: fx.Arena) -> None:
+    """Home-bound mobs are moved to the void, and the room is watched through eight idle ticks."""
     s.seed(arena.next_seed())
     s.cmd(IMP, "goto %d" % VOID)
     for keyword in HOMEBODIES:
@@ -440,6 +448,7 @@ def wander_section(s: Session, arena: fx.Arena) -> None:
 
 
 def steps(s: Session) -> None:
+    """Make the imp and two players, then run each combat-event section."""
     s.make_imp(IMP)
     s.login(BRAWLO)
     s.login(PARDNER, answers=fx.THIEF_ANSWERS)

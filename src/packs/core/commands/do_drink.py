@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_drink(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_drink: drink from a drink container or fountain you can reach, or a fountain in
+    the room if no name. Fails when you are very drunk, not thirsty or the container is empty.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

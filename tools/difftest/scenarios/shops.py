@@ -94,11 +94,13 @@ TIME_RE = re.compile(r"It is (\d+) o'clock (am|pm)")
 
 
 def give(s: Session, vnum: int, keyword: str, to: str) -> None:
+    """Load an object and give it to a player."""
     s.cmd(IMP, "load obj %d" % vnum)
     s.cmd(IMP, "give %s %s" % (keyword, to))
 
 
 def keepalive(s: Session, players: Iterable[str]) -> None:
+    """Wait out the lag of each of the players."""
     for who in players:
         s.wait_out(who)
 
@@ -125,6 +127,8 @@ def shopper_gold(shop: _shops.Shop) -> int:
 
 
 def shop_block(s: Session, shop: _shops.Shop, obj_names: dict[int, str], seed: int) -> None:
+    """Test one shop: list, buy the first and second ware, value, sell, then one of each type the keeper buys.
+    The keeper has money and the random numbers are reseeded first."""
     s.cmd(IMP, "set char %s gold %d" % (SHOPPER, shopper_gold(shop)))
     s.cmd(IMP, "set char %s silver 0" % SHOPPER)
     s.cmd(IMP, "transfer %s %d" % (SHOPPER, shop.room))
@@ -310,6 +314,7 @@ def refusals(s: Session) -> None:
 
 
 def hour_of(step: StepRecord) -> int | None:
+    """The game hour a step's time output shows, in 24 hours, or None if it shows none."""
     text = step.outputs.get(SHOPPER, {}).get("stock", "")
     found = TIME_RE.search(text)
     if not found:
@@ -319,6 +324,7 @@ def hour_of(step: StepRecord) -> int | None:
 
 
 def steps(s: Session) -> None:
+    """Make the imp and two players, then test each shop in area.lst order, then the refusals."""
     s.make_imp(IMP)
     s.login(SHOPPER)
     s.login(PAUPER)

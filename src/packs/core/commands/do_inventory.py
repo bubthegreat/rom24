@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_inventory(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_inventory: list what the character carries."""
     ch = ctx.ch
     ch.send("You are carrying:\n")
     handler_ch.show_list_to_char(ch.inventory, ch, True, True)

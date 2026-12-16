@@ -87,6 +87,7 @@ STOCK = at.STOCK
 
 
 def strip_comments_keep_lines(text: str) -> str:
+    """The C text with comments blanked out to spaces, so line numbers and offsets stay the same."""
     out: list[str] = []
     i, n = 0, len(text)
     while i < n:
@@ -171,10 +172,12 @@ def find_definitions(text: str) -> list[tuple[str, int]]:
 
 
 def stock_files() -> list[str]:
+    """The stock .c files, sorted."""
     return sorted(f for f in os.listdir(STOCK) if f.endswith(".c"))
 
 
 def stock_definitions(fname: str) -> list[tuple[str, int]]:
+    """The functions defined in a stock .c file, as (name, line)."""
     with open(os.path.join(STOCK, fname), encoding="latin-1") as fp:
         text = fp.read()
     return find_definitions(strip_comments_keep_lines(text))
@@ -241,6 +244,7 @@ def _collect_defs(
 
 
 def build_ast_index() -> Index:
+    """Walk the port's source roots and index each function defined, by name, with its file and line."""
     index: Index = {}
     for root in PORT_ROOTS:
         abs_root = os.path.join(REPO, root)
@@ -280,6 +284,9 @@ def resolve_in_index(index: Index, name: str) -> tuple[str, bool]:
 
 
 def build_stock_maps() -> StockMaps:
+    """For each of stock's commands, skills and special functions, the names that use each C function. Gives three
+    dicts, in that order.
+    """
     cmd_by_fun: dict[str, list[str]] = {}
     skill_by_fun: dict[str, list[str]] = {}
     spec_by_fun: dict[str, list[str]] = {}
@@ -317,6 +324,9 @@ def registered_name(
 
 
 def classify_and_resolve(name: str, stock_maps: StockMaps, ast_index: Index, port: Port) -> tuple[str, str]:
+    """Tell what kind of thing a stock function is (command, spell, spec or engine) and where the port has it. Gives
+    the kind and the place, MISSING or AMBIGUOUS where they apply.
+    """
     cmd_by_fun, skill_by_fun, spec_by_fun = stock_maps
     const, interp, special = port
     if name.startswith("do_") and name in cmd_by_fun:
@@ -340,6 +350,7 @@ def classify_and_resolve(name: str, stock_maps: StockMaps, ast_index: Index, por
 def all_rows(
     stock_maps: StockMaps, ast_index: Index, port: Port, only_module: str | None = None
 ) -> list[Row]:
+    """One row for each stock function: file, line, name, port place and kind. `only_module` limits it to one file."""
     rows: list[Row] = []
     for fname in stock_files():
         if only_module and fname != only_module:
@@ -351,6 +362,7 @@ def all_rows(
 
 
 def print_plain(rows: Iterable[Row]) -> None:
+    """Print each row, tab separated."""
     for r in rows:
         print("\t".join(str(x) for x in r))
 
@@ -394,6 +406,9 @@ def print_md(rows: Iterable[Row], files: Sequence[str]) -> None:
 
 
 def main() -> None:
+    """Command line: print the inventory as tab separated rows, or markdown with `--md`. `--module` limits it to one
+    stock file, and an unknown one exits with 1.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--md", action="store_true", help="emit Markdown instead of tab-separated rows")
     parser.add_argument("--module", default=None, help="limit output to one stock file, e.g. act_obj.c")

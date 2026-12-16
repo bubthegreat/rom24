@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_demonfire(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_demonfire: negative damage of level d10 (save halves), costs the caster 50
+    alignment, then casts curse at 3/4 level. A caster who is not evil hits himself.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

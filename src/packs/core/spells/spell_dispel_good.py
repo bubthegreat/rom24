@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_dispel_good(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_dispel_good: negative damage to a good target (save halves). Evil targets are
+    protected and neutral ones unaffected. A good player caster hits himself.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

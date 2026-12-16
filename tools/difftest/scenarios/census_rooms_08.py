@@ -17,5 +17,6 @@ AREAS = ["newthalos.are"]
 
 
 def steps(s: Session) -> None:
+    """The census scenario: set up the imp with seed 108, then visit every room of these areas."""
     _census.setup(s, 108)
     _census.rooms(s, AREAS)

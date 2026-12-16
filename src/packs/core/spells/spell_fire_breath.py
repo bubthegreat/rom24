@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_fire_breath(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_fire_breath: fire breath that burns the room's items and hits the target fully
+    and everyone else in the room less. Damage grows with the caster's hp and level; saves reduce it.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

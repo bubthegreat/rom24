@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_save(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_save: write the player file now. Costs lag. Players only."""
     ch = ctx.ch
     if ch.is_npc():
         return

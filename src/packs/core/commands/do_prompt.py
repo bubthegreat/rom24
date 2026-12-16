@@ -15,6 +15,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_prompt(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_prompt: with no argument, toggle prompts. 'all' sets the default prompt.
+    Any other text becomes the prompt, cut to 50 characters, with a space added unless it ends in %c."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

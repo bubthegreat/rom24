@@ -9,6 +9,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_pecho(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_pecho: send text to one character anywhere in the world.
+    The target sees a 'personal> ' tag when its trust is at least the sender's."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

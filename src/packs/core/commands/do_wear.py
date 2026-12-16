@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_wear(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_wear: wear, wield or hold a carried item. 'wear all' tries every visible item not yet worn."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

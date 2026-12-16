@@ -78,6 +78,7 @@ MONTH_NAME = (
 
 
 def kbk(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (sections.py)
+    """KBK's section of a player, where its config switches are kept."""
     return cast("Pc", ch).packs["kbk"]
 
 
@@ -216,6 +217,7 @@ for _name, _level in (("motd", 0), ("imotd", merc.IM), ("rules", 0), ("story", 0
 
 
 def on_off(flag: bool) -> str:
+    """The word a config line shows for a switch: ON or OFF, with a newline."""
     return "ON\n" if flag else "OFF\n"
 
 

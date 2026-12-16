@@ -1,3 +1,5 @@
+"""What a character has for immortals: trust, invisibility levels and the wiznet flags."""
+
 from __future__ import annotations
 
 import logging
@@ -13,6 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 class Immortal:
+    """The immortal part of a character, mixed into Living: trust, wizinvis and incognito levels and wiznet."""
     _trust: int
     invis_level: int
     incog_level: int
@@ -24,7 +27,9 @@ class Immortal:
         level: int
         desc: Descriptor | None
 
-        def is_npc(self) -> int: ...
+        def is_npc(self) -> int:
+            """Declared for the type checker only."""
+            ...
 
     def __init__(self) -> None:
         super().__init__()
@@ -35,10 +40,14 @@ class Immortal:
         self.wiznet = WizFlag(0)
 
     def is_immortal(self) -> bool:
+        """Is the trust at least LEVEL_IMMORTAL?"""
         return self.trust >= merc.LEVEL_IMMORTAL
 
     @property
     def trust(self) -> int:
+        """Stock handler.c get_trust: the trust level. A switched body uses the immortal's own.
+        The set trust wins, then a mob's trust (hooks.mob_trust), then the level.
+        """
         # Stock get_trust: redirect to desc->original FIRST, before the
         # IS_NPC check. The old order checked is_npc() first and returned
         # early for any NPC, so a switched mob's trust never looked past

@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_mload(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_mload: create the mob with a vnum in your room. Logs to wiznet."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

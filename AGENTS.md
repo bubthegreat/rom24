@@ -113,9 +113,13 @@ That is the test of a good extension point: a second, unrelated game uses it.
 - Tests: `uv run --no-sync pytest <path> --no-cov -p no:cacheprovider`.
   A pack's game tests: `PYROM_PACKS=kbk uv run --no-sync pytest
   src/packs/kbk/tests/in_game --no-cov -p no:cacheprovider`.
-- Types: `uv run --no-sync ty check src tools` and
-  `uv run --no-sync ruff check src tools --select ANN`. Both must be clean.
-  New code is strictly typed from its first commit.
+- The build's gate is `make check`: `ruff check .` (lint, sorted imports,
+  annotations, docstrings) and `ty check src tools` (types). CI, `make build`
+  and the package all stop when it fails. New code is strictly typed, and has
+  its docstrings, from its first commit. Only tests go without.
+- A docstring says what a reader cannot see from the name: the rule, the edge
+  case, what None means. A port of a C function names its file and function
+  ("Stock act_comm.c do_shout: ..."). Never only repeat the name.
 - Never use `git stash`, in any form. Commit work in progress instead.
 - Never push, deploy or build images unless the owner asks.
 

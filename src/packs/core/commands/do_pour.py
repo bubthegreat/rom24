@@ -9,6 +9,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_pour(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_pour: pour a drink container you carry out, or into another container or a
+    character's. The target is the rest of the line.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

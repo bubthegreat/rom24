@@ -15,6 +15,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_mwhere(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_mwhere: with no argument, list every visible playing character and its room.
+    With a name, list every mob and character in the world that matches it."""
     ch = ctx.ch
     argument = ctx.arg
     count = 0

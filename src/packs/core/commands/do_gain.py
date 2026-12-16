@@ -12,6 +12,10 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 def do_gain(ctx: api.CommandCtx) -> None:
+    """Stock skills.c do_gain: with a trainer in the room, "list" shows what you can buy; "convert" turns
+    10 practices into 1 train; "points" trades 2 trains for 1 less creation point; a name buys that
+    group or skill. Players only.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():

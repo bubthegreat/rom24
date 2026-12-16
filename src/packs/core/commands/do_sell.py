@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_sell(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_sell: sell a carried item to the shopkeeper in the room, who must be willing to buy it."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

@@ -60,6 +60,9 @@ _DIRECTIONS = {
 
 
 def do_look(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_look: look at the room, an object, a character, a direction, or inside a
+    container. Fails when asleep, blind, or in the dark.
+    """
     ch = ctx.ch
     argument = ctx.arg
     # Stock 993 returns only when there is no descriptor; a switched

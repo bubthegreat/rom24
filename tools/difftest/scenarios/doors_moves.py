@@ -165,16 +165,21 @@ AIR = (3005, "up")  # city -> air (3057)
 
 
 def run(s: Session, who: str, line: str) -> None:
+    """Run the command as the player, and wait out the lag if it is one of the commands that lag."""
     s.cmd(who, line)
     if line.split(" ", 1)[0] in LAGS:
         s.wait_out(who)
 
 
 def put(s: Session, who: str, room: int) -> None:
+    """Have the imp transfer the player to the room."""
     s.cmd(IMP, "transfer %s %d" % (who, room))
 
 
 def section_doors(s: Session) -> None:
+    """Doors: open, close, lock, unlock and pick in each state of a door, from both sides, and walking into a
+    closed door.
+    """
     s.seed(SEED + 1)
     put(s, WALKER, HQ)
     put(s, DOORMAN, HQ)
@@ -289,6 +294,7 @@ def section_doors(s: Session) -> None:
 
 
 def move_check(s: Session, room: int, direction: str, sector_minus_one: bool = False) -> None:
+    """Put the walker in a room, restore it, and move one step. A sector -1 move gets its own `report` label."""
     put(s, WALKER, room)
     s.cmd(IMP, "restore %s" % WALKER)
     run(s, WALKER, direction)
@@ -298,6 +304,7 @@ def move_check(s: Session, room: int, direction: str, sector_minus_one: bool = F
 
 
 def section_moves(s: Session) -> None:
+    """Movement costs: one move for each pair of sector types that stock links, and then the sector -1 rooms."""
     s.seed(SEED + 5)
     s.cmd(IMP, "set char %s move 200" % WALKER)
     for n, (room, direction) in enumerate(SECTOR_MOVES):
@@ -365,6 +372,7 @@ def section_moves(s: Session) -> None:
 
 
 def section_recall(s: Session) -> None:
+    """Recall: from the city, from a no-recall room, with `/`, and by a mob."""
     s.seed(SEED + 8)
     s.cmd(IMP, "set char %s move 200" % WALKER)
     put(s, WALKER, 3120)
@@ -488,6 +496,9 @@ def section_portals(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """The scenario's steps: make the imp and players, then run each section of doors, movement, recall and
+    portals.
+    """
     s.make_imp(IMP)
     s.login(WALKER)
     s.login(DOORMAN, answers=DOORMAN_ANSWERS)

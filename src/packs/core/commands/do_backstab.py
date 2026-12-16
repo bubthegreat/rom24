@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_backstab(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_backstab: open a fight with a backstab on a victim who is not fighting.
+    Needs a wielded weapon, and the victim must be at or above a third of its max hit points.
+    A hit starts multi_hit with the backstab skill. A miss does 0 damage."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

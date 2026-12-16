@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_wizlock(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_wizlock: toggle the lock that keeps mortals out of the game. Logs to wiznet."""
     ch = ctx.ch
     if not settings.WIZLOCK:
         handler_game.wiznet("$N has wizlocked the game.", ch, None, 0, 0, 0)

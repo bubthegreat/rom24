@@ -18,6 +18,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_rngseed(ctx: api.CommandCtx) -> None:
+    """Stock db.c do_rngseed: seed the random number generator with a number and reset its call count. A
+    test aid.
+    """
     _, arg = game_utils.read_word(ctx.arg)
     stock_rng.srandom(game_utils.atoi(arg))
     stock_rng.calls = 0

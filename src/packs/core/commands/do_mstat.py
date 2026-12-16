@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_mstat(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_mstat: show an immortal everything about a character, found anywhere in the world."""
     ch = ctx.ch
     argument = ctx.arg
     _, arg = game_utils.read_word(argument)

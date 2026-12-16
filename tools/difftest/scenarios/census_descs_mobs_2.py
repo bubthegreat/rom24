@@ -17,5 +17,6 @@ AREAS = ['hood.are', 'limbo.are', 'mahntor.are', 'marsh.are', 'mega1.are', 'mide
 
 
 def steps(s: Session) -> None:
+    """The census scenario: set up the imp with seed 304, then look at every mob in these areas."""
     _census.setup(s, 304)
     _census.mob_descs(s, AREAS)

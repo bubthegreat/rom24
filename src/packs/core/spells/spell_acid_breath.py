@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_acid_breath(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_acid_breath: acid breath at one target. Damage grows with the caster's hp and
+    level; a save halves it, and acid may corrode the target's gear.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

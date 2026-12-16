@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     msg_obj="$p's protective aura fades.",
 )
 def spell_fireproof(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_fireproof: make an object burn proof for about level/4 ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

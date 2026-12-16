@@ -17,6 +17,9 @@ logger = logging.getLogger(__name__)
 
 # New 'who' command originally by Alander of Rivers of Mud.
 def do_who(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_who: list players you can see. Words filter by level range, class, race, clan or
+    "imm".
+    """
     ch = ctx.ch
     argument = ctx.arg
     fClassRestrict = False

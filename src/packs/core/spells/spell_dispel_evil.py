@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_dispel_evil(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_dispel_evil: holy damage to an evil target (save halves). Good targets are
+    protected and neutral ones unaffected. An evil player caster hits himself.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

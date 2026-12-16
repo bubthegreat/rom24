@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 # RT spells and skills show the players spells (or skills)
 def do_spells(ctx: api.CommandCtx) -> None:
+    """Stock skills.c do_spells: list the spells you know with their mana cost, by level. A level range, or
+    "all", widens it. Players only.
+    """
     ch = ctx.ch
     argument = ctx.arg
     fAll = False

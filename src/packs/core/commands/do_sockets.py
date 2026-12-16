@@ -41,6 +41,9 @@ def _connected_number(d: TelnetClient) -> int:
 
 
 def do_sockets(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_sockets: list connections you can see, with number, state, name and host. An
+    optional name filters them.
+    """
     ch = ctx.ch
     argument = ctx.arg
     _, arg = game_utils.read_word(argument)

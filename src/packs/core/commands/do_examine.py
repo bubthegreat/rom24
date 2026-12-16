@@ -8,6 +8,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_examine(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_examine: look at something, then add detail: a jukebox's song list, a coin
+    pile's count, or a container's contents.
+    """
     ch = ctx.ch
     argument = ctx.arg
     _rest, arg = game_utils.read_word(argument)

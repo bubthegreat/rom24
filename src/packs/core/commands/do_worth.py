@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_worth(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_worth: show your gold and silver. A player also sees experience and how much is
+    left to the next level.
+    """
     ch = ctx.ch
     if ch.is_npc():
         ch.send("You have %ld gold and %ld silver.\n" % (ch.gold, ch.silver))

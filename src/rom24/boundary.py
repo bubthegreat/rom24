@@ -67,6 +67,7 @@ class CircuitBreaker:
         self._times = collections.deque()
 
     def record(self) -> bool:
+        """Count one error now. Gives back True once the circuit has tripped (it stays tripped)."""
         now = self._clock()
         self._times.append(now)
         while self._times and now - self._times[0] > self.window:

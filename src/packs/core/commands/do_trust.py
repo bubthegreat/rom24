@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_trust(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_trust: set a character's trust level, 0 to reset it. Not above your own trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

@@ -205,6 +205,7 @@ def mortal_entries(src: pathlib.Path = STOCK_SRC) -> list[str]:
 
 
 def typed_words(scenarios: str | os.PathLike[str] = SCENARIOS) -> set[str]:
+    """The command words that the scenarios in the folder type, as a set."""
     return StepLines(sorted(pathlib.Path(scenarios).glob("*.py"))).typed_words()
 
 

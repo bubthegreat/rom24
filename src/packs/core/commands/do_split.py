@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 # 'Split' originally by Gnort, God of Chaos.
 def do_split(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_split: share silver and gold with the group in the room.
+    The leftover coins stay with the splitter."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

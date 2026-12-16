@@ -1,3 +1,5 @@
+"""Game settings: the port, locks, folders and files, and the packs that are on. Most read a PYROM_* environment
+variable."""
 from __future__ import annotations
 
 import logging

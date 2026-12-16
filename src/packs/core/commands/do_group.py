@@ -10,6 +10,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_group(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_group: with no name, show your group and their hp, mana, move and xp. With a
+    name, add or remove that follower from your group.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

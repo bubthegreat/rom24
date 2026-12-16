@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_list(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_list: in a pet shop list the pets with their price (10 x level squared). In a
+    shop list its goods, with optional name filter.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if ch.in_room.room_flags & RoomFlag.PET_SHOP:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_list (act_obj.c 2746) reads the NULL in_room's room_flags

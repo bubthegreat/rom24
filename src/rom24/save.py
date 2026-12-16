@@ -1,3 +1,5 @@
+"""Making a brand new player character when no player file exists."""
+
 from __future__ import annotations
 
 import logging
@@ -12,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def legacy_load_char_obj(d: Descriptor, name: str) -> tuple[bool, handler_pc.Pc]:
+    """The new-character branch of stock save.c load_char_obj: make a Pc of the first guild, tie it to the connection.
+    Gives back (False, the character). The False says the character is new.
+    """
     # New-character branch of stock save.c load_char_obj. nanny.con_get_name
     # only reaches this when handler_pc.Pc.load_stub found no modern pfile,
     # so stock's fread_char path (and the once-mirrored LEGACY_PLAYER_DIR

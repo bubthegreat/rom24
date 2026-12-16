@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_delete(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_delete: delete your character. The first use asks to confirm; a second use with
+    no text quits and removes the pfile; any text cancels.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if ch.is_npc():
@@ -56,6 +59,7 @@ def do_delete(ctx: api.CommandCtx) -> None:
 
 
 def do_delet(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_delet: refuse the short form, so delete must be typed in full."""
     ch = ctx.ch
     ch.send("You must type the full command to delete yourself.\n")
 

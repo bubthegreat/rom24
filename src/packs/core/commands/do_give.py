@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_give(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_give: give coins ('give 10 gold bob') or an item to a character in the room.
+    A money-changer mob answers coin gifts with change, less 5 percent."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

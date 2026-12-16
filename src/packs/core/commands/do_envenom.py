@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 # for poisoning weapons and food/drink
 def do_envenom(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_envenom: poison a food, a drink container or an edged weapon.
+    Works by skill percent. Blessed or fireproof items, and weapons with other special flags, resist.
+    Costs lag either way."""
     ch = ctx.ch
     argument = ctx.arg
     # find out what

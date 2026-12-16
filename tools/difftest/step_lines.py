@@ -178,6 +178,7 @@ class StepLines:
             yield node
 
     def module_name(self, node: ast.AST) -> str:
+        """The name of the scenario module that holds the node. Raises AuditError if it is in none."""
         for up in (node, *self._ancestors(node)):
             if isinstance(up, ast.Module):
                 return self._module_names[id(up)]

@@ -215,20 +215,24 @@ def fire_object(
 
 
 def fire_speech(mob: Npc, actor: Living, argument: str | None, room: Room) -> None:
+    """Fire the speech progs of a mob when someone speaks in its room. The progs see the words in lower case."""
     _fire(
         "speech", mob.vnum, lambda: Ctx(mob=mob, actor=actor, arg=argument, room=room), (argument or "").lower()
     )
 
 
 def fire_greet(mob: Npc, actor: Living, room: Room) -> None:
+    """Fire the greet progs of a mob when someone comes into its room."""
     _fire("greet", mob.vnum, lambda: Ctx(mob=mob, actor=actor, arg="", room=room))
 
 
 def fire_entry(room: Room, actor: Living) -> None:
+    """Fire the entry progs of a room when someone comes in."""
     _fire("entry", room.vnum, lambda: Ctx(mob=None, actor=actor, arg="", room=room))
 
 
 def fire_give(mob: Npc, actor: Living, obj: Items, room: Room | None) -> None:
+    """Fire the give progs of a mob when someone gives it an object."""
     _fire("give", mob.vnum, lambda: Ctx(mob=mob, actor=actor, obj=obj, room=room))
 
 
@@ -238,10 +242,12 @@ def fire_death(mob: Npc, killer: Living, room: Room | None) -> bool:
 
 
 def fire_fight(mob: Npc, victim: Living) -> None:
+    """Fire the fight progs of a mob, each time it fights its victim."""
     _fire("fight", mob.vnum, lambda: Ctx(mob=mob, actor=victim, victim=victim, room=mob.in_room))
 
 
 def fire_attack(mob: Npc, attacker: Living) -> None:
+    """Fire the attack progs of a mob when someone attacks it."""
     _fire("attack", mob.vnum, lambda: Ctx(mob=mob, actor=attacker, victim=attacker, room=mob.in_room))
 
 
@@ -265,6 +271,7 @@ def move_stopped(ch: Living, room: Room, door: int) -> bool:
 
 
 def fire_mob_pulse(mob: Npc) -> None:
+    """Fire the pulse progs of a mob, at its regular pulse."""
     _fire("pulse", mob.vnum, lambda: Ctx(mob=mob, room=mob.in_room))
 
 
@@ -308,6 +315,7 @@ def fire_pulses(tick: bool) -> None:
 
 
 def fire_random(mob: Npc) -> None:
+    """Fire the random progs of a mob. A mob with no random prog draws no random number."""
     # Owner ruling 2026-10-12 (wave-4 backlog item 4): a mob with no
     # registered @on_random handler draws no random number at all.
     _fire("random", mob.vnum, lambda: Ctx(mob=mob, room=mob.in_room))

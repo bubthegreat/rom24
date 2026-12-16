@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_cure_disease(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cure_disease: try to dispel plague on the target. Fails if the target has none."""
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)

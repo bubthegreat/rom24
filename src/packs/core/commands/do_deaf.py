@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 
 # RT deaf blocks out all shouts
 def do_deaf(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_deaf: toggle hearing tells."""
     ch = ctx.ch
     if ch.comm & CommFlag.DEAF:
         ch.send("You can now hear tells again.\n")

@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_omni(ctx: api.CommandCtx) -> None:
+    """Toggle omni mode, a flag on the player. Players only."""
     ch = ctx.ch
     # PLR_OMNI is ACT_GAIN's bit. Like stock do_holylight (act_wiz.c:
     # `if (IS_NPC(ch)) return;`), a mob (a switched immortal) does nothing.

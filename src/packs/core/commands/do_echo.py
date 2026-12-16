@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_echo(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_echo: send the text to every playing character. Those of equal or higher trust
+    see 'global> '."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_flee(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_flee: try up to six random exits to run from a fight.
+    Costs 10 exp when the guild does not let the character slip away unseen."""
     ch = ctx.ch
     victim = ch.fighting
     if not victim:

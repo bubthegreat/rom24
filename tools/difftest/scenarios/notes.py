@@ -96,6 +96,7 @@ def _login_all(s: Session, players: Iterable[str]) -> None:
 
 
 def section_empty(s: Session) -> None:
+    """Empty boards: list, read, show and remove on every board, and penalty for a mortal and a hero."""
     s.seed(SEED + 1)
     for board in BOARDS:
         for line in ("", " list", " read", " show", " remove 0"):
@@ -108,6 +109,7 @@ def section_empty(s: Session) -> None:
 
 
 def section_compose(s: Session) -> None:
+    """Compose a note: the refusals, to, subject, +, -, show and post, and a second note in progress."""
     s.seed(SEED + 2)
     for line in (
         "note show",
@@ -154,6 +156,7 @@ def section_compose(s: Session) -> None:
 
 
 def section_read(s: Session) -> None:
+    """unread, list and read in each player's turn, with number forms such as a bad word, - + ~ and a trailing space."""
     s.seed(SEED + 3)
     for line in (
         "unread",
@@ -186,6 +189,7 @@ def section_read(s: Session) -> None:
 
 
 def section_remove(s: Session) -> None:
+    """Delete the notes as the imp, a mortal and the recipients, with bad and good numbers."""
     s.seed(SEED + 4)
     s.cmd(IMP, "note remove -")  # note 0, For everyone: "all" stays, as the imp is not named
     s.cmd(IMP, "note delete")
@@ -206,6 +210,7 @@ def section_remove(s: Session) -> None:
 
 
 def section_boards(s: Session) -> None:
+    """The idea, news, changes and penalty boards: who may write, what each reader sees, and catchup."""
     s.seed(SEED + 5)
     # idea: anyone writes
     _write(s, SCRIBE, "idea", "all", "An idea", ["Let us build a tower."])
@@ -259,6 +264,7 @@ def section_boards(s: Session) -> None:
 
 
 def section_long(s: Session) -> None:
+    """A note with more lines than the limit, then clear."""
     s.seed(SEED + 6)
     s.cmd(SCRIBE, "note to %s" % READER)
     s.cmd(SCRIBE, "note subject A long note")
@@ -269,6 +275,7 @@ def section_long(s: Session) -> None:
 
 
 def section_relogin(s: Session) -> None:
+    """Quit and log in again: the nanny's unread count and the notes written meanwhile."""
     s.seed(SEED + 7)
     s.cmd(READER, "quit")
     _write(s, SCRIBE, "note", READER, "While you were away", ["Welcome back."])
@@ -280,6 +287,7 @@ def section_relogin(s: Session) -> None:
 
 
 def section_after_reboot(s: Session) -> None:
+    """After a reboot: each board listed again for each player, to see what the files kept."""
     s.login(IMP, imp=True)
     s.seed(SEED + 8)
     _login_all(s, PLAYERS)
@@ -329,6 +337,7 @@ def section_day_29(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """Make the imp and the players, then run each section in order."""
     s.make_imp(IMP)
     _login_all(s, PLAYERS)
     s.seed(SEED)

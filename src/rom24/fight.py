@@ -1,3 +1,4 @@
+"""Combat (stock fight.c): the fight round, hits, damage, death, corpses, experience and disarm."""
 from __future__ import annotations
 
 import logging
@@ -69,6 +70,9 @@ def _char_list_from_room_head(room: Room) -> list[int]:
 # Control the fights going on.
 # Called periodically by update_handler.
 def violence_update() -> None:
+    """Stock fight.c violence_update: one round of every fight, run each combat pulse.
+    Each fighter who is awake and in the victim's room hits (multi_hit); the others stop fighting.
+    Fighters are walked newest first, as stock's char_list is, so the newer of two swings first."""
     # Stock fight.c violence_update walks char_list, which is newest first
     # (create_mobile and the nanny prepend). instance.characters is in
     # insertion order (oldest first), so walk it backward: in each round the
@@ -268,6 +272,9 @@ def stock_multi_hit(ch: Living, victim: Living, dt: int | str) -> None:
 
 # procedure for all mobile attacks */
 def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
+    """Stock fight.c mob_hit: a mob's round against ``victim``: one hit, a hit for each foe in the room
+    when it has area attack, a hit more if it is hasted or fast, then second and third attack by
+    skill. A mob that is not waiting may then use a skill (bash, berserk, disarm...) by its off flags."""
     one_hit(ch, victim, dt)
     if ch.fighting != victim:
         return
@@ -433,6 +440,10 @@ def swing_missed(ch: Living, victim: Living, dt: int | str, dam_type: int, skill
 # * Hit one guy once.
 # */
 def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
+    """Stock fight.c one_hit: one swing of ``ch`` at ``victim``; ``dt`` is a TYPE_* number or a skill's name.
+    Finds the damage type, may miss (hooks.swing_missed), else rolls damage from the weapon (or the mob's
+    dice or bare hands), adds bonuses, and calls damage(). Then a poison, vampiric, flaming, frost or
+    shocking weapon has its extra effect."""
     sn = -1
     # just in case */
     if victim.instance_id == ch.instance_id or ch is None or victim is None:
@@ -1102,6 +1113,10 @@ def stock_check_killer(ch: Living, victim: Living) -> None:
 
 # Check for parry.
 def check_parry(ch: Living, victim: Living) -> bool:
+    """Stock fight.c check_parry: does ``victim`` parry the blow of ``ch``? A player needs a wielded
+    weapon (a mob with none parries at half). The chance is halved when the attacker cannot see the victim. Says
+    so and gives
+    the parry skill a try to improve."""
     if not state_checks.IS_AWAKE(victim):
         return False
     chance = game_utils.c_div(victim.get_skill("parry"), 2)
@@ -1126,6 +1141,8 @@ def check_parry(ch: Living, victim: Living) -> bool:
 
 # Check for shield block.
 def check_shield_block(ch: Living, victim: Living) -> bool:
+    """Stock fight.c check_shield_block: does ``victim`` block the blow of ``ch`` with a shield?
+    False if nothing is held in the off hand. Says so and gives the shield block skill a try to improve."""
     if not state_checks.IS_AWAKE(victim):
         return False
     chance = game_utils.c_div(victim.get_skill("shield block"), 5) + 3
@@ -1144,6 +1161,8 @@ def check_shield_block(ch: Living, victim: Living) -> bool:
 
 # Check for dodge.
 def check_dodge(ch: Living, victim: Living) -> bool:
+    """Stock fight.c check_dodge: does ``victim`` dodge the blow of ``ch``? The chance is halved when
+    the victim cannot see the attacker. Says so and gives the dodge skill a try to improve."""
     if not state_checks.IS_AWAKE(victim):
         return False
     chance = game_utils.c_div(victim.get_skill("dodge"), 2)
@@ -1160,6 +1179,9 @@ def check_dodge(ch: Living, victim: Living) -> bool:
 
 # Set position of a victim.
 def update_pos(victim: Living) -> None:
+    """Stock fight.c update_pos: set the position from the hit points. Above 0 a stunned or worse
+    victim stands. A mob at 0 or less, or anyone at -11 or less, is dead; then mortal at -6, incapacitated
+    at -3 and stunned above that."""
     if victim.hit > 0:
         if victim.position <= merc.POS_STUNNED:
             victim.position = merc.POS_STANDING
@@ -1181,6 +1203,8 @@ def update_pos(victim: Living) -> None:
 
 # Start fights.
 def set_fighting(ch: Living, victim: Living) -> None:
+    """Stock fight.c set_fighting: start ``ch`` fighting ``victim`` (a bug is logged if it already is).
+    Strips sleep, sets the fighting position, tells hooks.fight_started and fires the victim's attack prog."""
     if ch.fighting:
         logger.warning("BUG: Set_fighting: already fighting")
         return
@@ -1215,6 +1239,8 @@ def is_saved(victim: Living, killer: Living) -> bool:
 
 
 def stop_fighting(ch: Living, fBoth: bool) -> None:
+    """Stock fight.c stop_fighting: ``ch`` stops fighting, and with ``fBoth`` so does everyone fighting
+    ``ch``. Each one stands (a mob goes to its default position) and its position is worked out again."""
     for fch in instance.characters.values():
         if fch.instance_id == ch.instance_id or (fBoth and fch.fighting == ch):
             fch.fighting = None
@@ -1313,6 +1339,9 @@ def stock_make_corpse(ch: Living) -> None:
 #
 # Improved Death_cry contributed by Diavolo.
 def death_cry(ch: Living) -> None:
+    """Stock fight.c death_cry: tell the room of the death of ``ch``. Sometimes (a roll of 0 to 7)
+    a part falls as an object (guts, head, heart, arm, leg, brains) if the body has it. A pack may change
+    the part (hooks.death_cry_part). The parts of a mob's death are also told to nearby rooms."""
     vnum = 0
     msg = "You hear $n's death cry."
     # Stock: switch (number_bits(4)), 0..15. Values 8..15 match no case and
@@ -1482,6 +1511,9 @@ def stock_group_gain(ch: Living, victim: Living) -> None:
 # Also adjust alignment of killer.
 # Edit this function to change xp computations.
 def xp_compute(gch: Pc, victim: Living, total_levels: int) -> int:
+    """Stock fight.c xp_compute: the experience ``gch`` gets for killing ``victim``.
+    It is set by the level gap, then changed by both alignments, low or high level, time played
+    per level, a random 3/4 to 5/4, and the share of the group (``total_levels``)."""
     level_range = victim.level - gch.level
     # compute the base exp */
     if level_range == -9:
@@ -1624,6 +1656,9 @@ def xp_compute(gch: Pc, victim: Living, total_levels: int) -> int:
 
 
 def dam_message(ch: Living, victim: Living, dam: int, dt: int | str, immune: bool) -> None:
+    """Stock fight.c dam_message: tell the fight what a blow did, as words chosen by the size of ``dam``
+    ("scratches" up to "does UNSPEAKABLE things to"). ``dt`` names the attack. ``immune``: the blow
+    had no effect. Shows the number too if settings.SHOW_DAMAGE_NUMBERS is on."""
     if ch is None or victim is None:
         return
 
@@ -1728,6 +1763,10 @@ def dam_message(ch: Living, victim: Living, dam: int, dt: int | str, immune: boo
 # * Disarm a creature.
 # * Caller must check for successful attack.
 def disarm(ch: Living, victim: Living) -> None:
+    """Stock fight.c disarm: knock the weapon out of ``victim``'s main hand. A cursed weapon (no remove)
+    will not budge. The weapon drops in the room, or goes to the victim's pack if it is no-drop or
+    inventory-flagged.
+    A mob may pick up what drops."""
     # Stock: `if ((obj = get_eq_char(victim, WEAR_WIELD)) == NULL) return;`
     # - silently.
     item = victim.slots.main_hand

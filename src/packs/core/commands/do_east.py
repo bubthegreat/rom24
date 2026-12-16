@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_east(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_east: move east."""
     ch = ctx.ch
     handler_ch.move_char(ch, merc.DIR_EAST, False)
     return

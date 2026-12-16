@@ -8,6 +8,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_mfind(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_mfind: list every mob template whose name matches the words, with vnum and short
+    description.
+    """
     ch = ctx.ch
     argument = ctx.arg
     _, arg = game_utils.read_word(argument)

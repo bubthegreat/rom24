@@ -559,6 +559,9 @@ class Names:
         self.saved = saved
 
     def read(self, value: object) -> enum.IntFlag:
+        """Turn a field's value into the flag. Takes names (or `bit_<n>` for an unnamed bit), or a flag already.
+        With `one` it takes a single name. An unknown name raises ValueError.
+        """
         if isinstance(value, self.family):
             return value
         found = [value] if self.one else value
@@ -577,6 +580,9 @@ class Names:
         return flag_value
 
     def write(self, value: enum.IntFlag) -> str | list[str]:
+        """Turn a flag into its names (one name with `one`), with `bit_<n>` for a bit no name covers.
+        With `saved` only core's names are used. With `one` it raises ValueError unless exactly one is set.
+        """
         known = _CORE[self.family] if self.saved else names(self.family)
         found = [name for name, flag_value in known.items() if value & flag_value]
         rest = int(value) & ~sum(int(known[name]) for name in found)

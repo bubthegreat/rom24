@@ -64,6 +64,10 @@ def _act_item_effect(msg: str, item: Items) -> None:
 
 
 def acid_effect(vo: Target, level: int, dam: int, target: int) -> None:
+    """Stock effects.c acid_effect: acid hits ``vo``, a room, a character or an object (``target``).
+    A room or character passes it on to the objects there. An object may resist (burn-proof, no-purge,
+    one in five, or its level) or else: armor is etched (1 worse armor class), others dissolve or
+    corrode, spilling what they hold, which is hit at half strength."""
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
         for item_id in vo.items:
             item = instance.items[item_id]
@@ -159,6 +163,9 @@ def acid_effect(vo: Target, level: int, dam: int, target: int) -> None:
 
 
 def cold_effect(vo: Target, level: int, dam: int, target: int) -> None:
+    """Stock effects.c cold_effect: cold hits a room, a character or an object (``target``).
+    A character who fails the save is chilled (-1 strength for 6 ticks) and a player loses hunger.
+    Their objects are hit in turn. A potion or drink container may shatter."""
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
         room = cast("Room", vo)  # TARGET_ROOM: a room, as stock casts it
         for item_id in room.items:
@@ -228,6 +235,9 @@ def cold_effect(vo: Target, level: int, dam: int, target: int) -> None:
 
 
 def fire_effect(vo: Target, level: int, dam: int, target: int) -> None:
+    """Stock effects.c fire_effect: fire hits a room, a character or an object (``target``).
+    A character who fails the save may be blinded, and a player gains thirst. Their objects are hit
+    in turn. A container, potion, scroll, staff, wand, food or pill may burn, and spill what it held."""
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
         room = cast("Room", vo)  # TARGET_ROOM: a room, as stock casts it
         for item_id in room.items:
@@ -330,6 +340,9 @@ def fire_effect(vo: Target, level: int, dam: int, target: int) -> None:
 
 
 def poison_effect(vo: Target, level: int, dam: int, target: int) -> None:
+    """Stock effects.c poison_effect: poison hits a room, a character or an object (``target``).
+    A character who fails the save is poisoned (-1 strength) and their objects are hit in turn.
+    Food or a drink container that is not empty may be poisoned (value 3 set); nothing else is."""
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
         room = cast("Room", vo)  # TARGET_ROOM: a room, as stock casts it
         for item_id in room.items:
@@ -391,6 +404,9 @@ def poison_effect(vo: Target, level: int, dam: int, target: int) -> None:
 
 
 def shock_effect(vo: Target, level: int, dam: int, target: int) -> None:
+    """Stock effects.c shock_effect: lightning hits a room, a character or an object (``target``).
+    A character who fails the save is dazed ("Your muscles stop responding.") and their objects are
+    hit in turn. A wand, staff or piece of jewelry may be destroyed."""
     if target == merc.TARGET_ROOM:
         room = cast("Room", vo)  # TARGET_ROOM: a room, as stock casts it
         for item_id in room.items:

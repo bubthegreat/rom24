@@ -1,3 +1,5 @@
+"""Where a thing is and what it holds: the holder chain, the room, area and carrier it is in, and weight and count of
+what it carries."""
 from __future__ import annotations
 
 import logging
@@ -17,6 +19,8 @@ logger = logging.getLogger(__name__)
 
 
 class Environment:
+    """The mixin that gives a game object a holder. It stores the holder's instance id and walks up the chain to find
+    the room, area, character or container the object is in."""
     _environment: int | None  # the holder's instance id
     was_in_room: Room | None
     _room_vnum: int | None
@@ -42,6 +46,7 @@ class Environment:
 
     @property
     def environment(self) -> GameObject | None:
+        """The object that holds this one (a room, character or container), or None."""
         return instance.global_instances.get(self._environment, None)
 
     @environment.setter
@@ -58,6 +63,7 @@ class Environment:
 
     @property
     def in_area(self) -> Area | None:
+        """The area this object is in, found by walking up its holders. None when there is none."""
         current_step = self.environment
         while current_step:
             if current_step.is_area:
@@ -68,6 +74,7 @@ class Environment:
 
     @property
     def in_living(self) -> Living | None:
+        """The character that carries this object, found by walking up its holders. None when no character does."""
         current_step = self.environment
         while current_step:
             if current_step.is_living:
@@ -78,6 +85,7 @@ class Environment:
 
     @property
     def in_room(self) -> Room | None:
+        """The room this object is in, found by walking up its holders. None when it is in no room."""
         current_step = self.environment
         while current_step:
             if current_step.is_room:
@@ -88,6 +96,7 @@ class Environment:
 
     @property
     def in_item(self) -> Items | None:
+        """The container this object is in, found by walking up its holders. None when no container holds it."""
         current_step = self.environment
         while current_step:
             if current_step.is_item:
@@ -98,6 +107,9 @@ class Environment:
 
     # Room.put calls it (stock char_to_room).
     def spread_plague(self: Room, plague_carrier: Living) -> None:
+        """Stock handler.c char_to_room, plague part: when plague_carrier walks in, each other character in this room
+        may catch a weaker plague (1 in 64 chance each, after a save). The carrier loses the flag if it has no
+        plague affect, and a level 1 plague spreads no more."""
         af = [af for af in plague_carrier.affected if af.type == "plague"]
         if not af:
             plague_carrier.affected_by &= ~AffectFlag.PLAGUE
@@ -129,19 +141,25 @@ class Environment:
                 vch.affect_join(plague)
 
     def is_room_owner(self: Living, room: Room) -> bool:
+        """Stock handler.c is_room_owner: True when this character's name is in the room's owner list. A room with no
+        owner has none."""
         if not room.owner:
             return False
         return True if game_utils.is_name(self.name, room.owner) else False
 
     # * Move an instance from a location
     def get(self, instance_object: Items) -> Items | None:
+        """Take an object out of this holder. This base version does nothing; a room or container overrides it."""
         pass
 
     # * Give an obj to a char.
     def put(self, instance_object: Items) -> Items | None:
+        """Put an object into this holder. This base version does nothing; a room or container overrides it."""
         pass
 
     def has_key(self: Living, key: int) -> bool:
+        """Stock act_move.c has_key: True when this character carries an object with the given vnum (the key an exit,
+        container or portal asks for)."""
         # Stock act_move.c has_key(ch, int key): key is an object VNUM (an
         # exit's key, a container's value[2], a portal's value[4]), matched
         # against each carried object's pIndexData->vnum.
@@ -208,6 +226,8 @@ class Environment:
         return weight
 
     def true_weight(item: Items) -> int:
+        """Stock handler.c get_true_weight: the object's own weight plus the full weight of everything inside it, with
+        no reduction for the container."""
         weight = item.weight
         for content_id in item.inventory[:]:
             content = instance.items[content_id]

@@ -8,6 +8,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_slookup(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_slookup: show the number, slot and name of a skill or spell by prefix, or of
+    every one with "all".
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

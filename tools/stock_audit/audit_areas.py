@@ -61,6 +61,7 @@ class StockReader:
         self.i = 0
 
     def getc(self) -> str:
+        """The next character, or "" at the end. It moves on even at the end, as C getc does."""
         if self.i >= len(self.s):
             self.i += 1
             return ""
@@ -69,15 +70,18 @@ class StockReader:
         return c
 
     def ungetc(self) -> None:
+        """Step back one character."""
         self.i -= 1
 
     def letter(self) -> str:
+        """Stock db.c fread_letter: the next character that is not white space."""
         c = self.getc()
         while c and c.isspace():
             c = self.getc()
         return c
 
     def number(self) -> int:
+        """Stock db.c fread_number: an integer with an optional sign. Raises ValueError if no digit follows."""
         c = self.letter()
         sign = False
         if c == "+":
@@ -101,6 +105,7 @@ class StockReader:
 
     @staticmethod
     def flag_convert(c: str) -> int:
+        """Stock db.c flag_convert: the bit for a flag letter (A to Z are bits 0 to 25, a to z are 26 to 51), else 0."""
         if "A" <= c <= "Z":
             return 1 << (ord(c) - ord("A"))
         if "a" <= c <= "z":
@@ -108,6 +113,7 @@ class StockReader:
         return 0
 
     def flag(self) -> int:
+        """Stock db.c fread_flag: a flag word of letters, or a plain number, with an optional minus sign."""
         c = self.letter()
         negative = False
         if c == "-":
@@ -128,6 +134,7 @@ class StockReader:
         return -n if negative else n
 
     def string(self) -> str:
+        """Stock db.c fread_string: text up to the next ~, with each newline written as newline and carriage return."""
         c = self.letter()
         if c == "~":
             return ""
@@ -146,6 +153,7 @@ class StockReader:
                 out.append(c)
 
     def string_eol(self) -> str:
+        """Stock db.c fread_string_eol: the rest of the line, or "" if the line is empty."""
         c = self.letter()
         if c == "\n":
             return ""
@@ -157,6 +165,7 @@ class StockReader:
             out.append(c)
 
     def to_eol(self) -> None:
+        """Stock db.c fread_to_eol: skip the rest of the line and the line breaks after it."""
         c = self.getc()
         while c and c not in "\n\r":
             c = self.getc()
@@ -167,6 +176,7 @@ class StockReader:
             self.ungetc()
 
     def word(self) -> str:
+        """Stock db.c fread_word: a word that ends at white space, or a quoted word that ends at its quote."""
         c = self.letter()
         if c in ("'", '"'):
             end = c
@@ -205,6 +215,8 @@ ROOM_NO_MOB, ROOM_LAW = 1 << 2, 1 << 18
 
 
 class StockWorld:
+    """The stock world as the C game reads it from the stock area files: areas, rooms, mobs, objects, resets,
+    shops, helps and socials, as plain records."""
     t: Tables
     areas: list[Rec]  # one #AREA header each: file, file_name, name, credits, min_vnum, max_vnum
     rooms: dict[int, Rec]
@@ -229,6 +241,7 @@ class StockWorld:
         self.area_of = {}
 
     def load_all(self) -> None:
+        """Read every file named in area.lst, then fix the exits."""
         with open(os.path.join(STOCK_AREA, "area.lst")) as fp:
             files = [w for w in fp.read().split() if w != "$"]
         for name in files:
@@ -239,6 +252,7 @@ class StockWorld:
         self.fix_exits()
 
     def load_file(self, fname: str, r: StockReader) -> None:
+        """Stock db.c boot_db: read the #SECTIONs of one area file until the #$ end."""
         current = None
         while True:
             if r.letter() != "#":
@@ -277,6 +291,7 @@ class StockWorld:
                 raise ValueError("bad section %s in %s" % (word, fname))
 
     def load_helps(self, r: StockReader) -> None:
+        """Stock db.c load_helps: help entries (level, keyword, text) until a keyword that starts with $."""
         while True:
             level = r.number()
             keyword = r.string()
@@ -285,6 +300,7 @@ class StockWorld:
             self.helps.append({"level": level, "keyword": keyword, "text": r.string()})
 
     def load_mobiles(self, r: StockReader, fname: str) -> None:
+        """Stock db2.c load_mobiles: read the mob records of a #MOBILES section into self.mobs."""
         t = self.t
         while True:
             if r.letter() != "#":
@@ -354,6 +370,7 @@ class StockWorld:
             self.mobs[vnum] = m
 
     def load_objects(self, r: StockReader, fname: str) -> None:
+        """Stock db2.c load_objects: read the object records of an #OBJECTS section into self.objs."""
         t = self.t
         while True:
             if r.letter() != "#":
@@ -425,6 +442,7 @@ class StockWorld:
             self.objs[vnum] = o
 
     def load_resets(self, r: StockReader, fname: str) -> None:
+        """Stock db.c load_resets: read the reset lines of a #RESETS section until S."""
         while True:
             letter = r.letter()
             if letter == "S":
@@ -441,6 +459,7 @@ class StockWorld:
             self.resets[fname].append((letter, arg1, arg2, arg3, arg4))
 
     def load_rooms(self, r: StockReader, fname: str) -> None:
+        """Stock db.c load_rooms: read the room records of a #ROOMS section into self.rooms."""
         t = self.t
         while True:
             if r.letter() != "#":
@@ -491,6 +510,7 @@ class StockWorld:
             self.rooms[vnum] = rm
 
     def load_shops(self, r: StockReader) -> None:
+        """Stock db.c load_shops: read the shop rows of a #SHOPS section and tie each to its keeper mob."""
         while True:
             keeper = r.number()
             if keeper == 0:
@@ -505,6 +525,7 @@ class StockWorld:
             self.mobs[keeper]["pShop"] = s
 
     def load_socials(self, r: StockReader) -> None:
+        """Stock db2.c load_socials: read the social entries of a #SOCIALS section until #0."""
         fields = ("char_no_arg", "others_no_arg", "char_found", "others_found",
                   "vict_found", "char_not_found", "char_auto", "others_auto")
         while True:
@@ -525,6 +546,7 @@ class StockWorld:
             self.socials.append(s)
 
     def load_specials(self, r: StockReader) -> None:
+        """Stock db.c load_specials: read a #SPECIALS section, giving each M row's mob its spec function."""
         while True:
             letter = r.letter()
             if letter == "S":
@@ -556,6 +578,8 @@ class StockWorld:
 
 
 class Tables:
+    """The port's own tables (races, attacks, positions, skills and so on) as lists of names, for turning
+    the number or prefix in a stock file into a name."""
     races: dict[str, Any]
     race_names: list[str]
     attack_names: list[str]
@@ -593,11 +617,13 @@ class Tables:
         self.weapon_rows = [(w.name, w.type) for w in const.weapon_table.values()]
 
     def weapon_type(self, word: str) -> int:
+        """The weapon type number for a stock weapon word, or 0 (exotic) if no name starts with it."""
         names = [n for n, _ in self.weapon_rows]
         idx = stock_prefix_lookup(names, word, -1)
         return self.weapon_rows[idx][1] if idx >= 0 else 0  # WEAPON_EXOTIC
 
     def clan_lookup(self, word: str) -> int:
+        """The clan number for a stock clan word, taking a prefix; 0 when none matches."""
         idx = stock_prefix_lookup(self.clan_names, word, 0)
         return idx
 
@@ -606,6 +632,7 @@ class Tables:
 
 
 def load_port_tables() -> None:
+    """Boot the port's tables and pack code, as the game does, but load no areas."""
     from rom24.database.read import read_tables
     from rom24.packs import load_pack_code
 
@@ -614,6 +641,7 @@ def load_port_tables() -> None:
 
 
 def load_port() -> None:
+    """Boot the port's tables and load its areas, then fix its exits as boot_db does."""
     load_port_tables()
     from rom24 import area_loader_json, db
 
@@ -622,16 +650,19 @@ def load_port() -> None:
 
 
 def bits(v: int | None) -> int:
+    """An optional flag value as an int; None is 0."""
     return int(v or 0)
 
 
 class Report:
+    """The differences found: a list of (where, stock, port) for each class of difference."""
     classes: collections.OrderedDict[str, list[tuple[object, object, object]]]
 
     def __init__(self) -> None:
         self.classes = collections.OrderedDict()
 
     def add(self, cls: str, where: object, stock: object, port: object) -> None:
+        """Record one difference under its class."""
         self.classes.setdefault(cls, []).append((where, stock, port))
 
     def text(self, stock_text: str | None, port_text: str | None, cls: str, where: str) -> None:
@@ -654,6 +685,7 @@ def _ws_norm(t: str) -> str:
 
 
 def compare(stock: StockWorld, rep: Report) -> None:
+    """Compare the stock world with the port's loaded world, record each difference in `rep`."""
     from rom24 import handler_item, instance, merc
 
     # Areas: file order and headers.
@@ -859,6 +891,8 @@ def compare(stock: StockWorld, rep: Report) -> None:
 
 
 def main(argv: Sequence[str] | None = None) -> Report:
+    """Compare stock's area files with the port's and print a count for each class of difference, with examples.
+    Gives the Report."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--examples", type=int, default=3)
     ap.add_argument("--class", dest="cls", default=None)

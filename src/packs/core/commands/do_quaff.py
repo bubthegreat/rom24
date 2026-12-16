@@ -9,6 +9,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_quaff(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_quaff: drink a potion you carry, which casts its three spells on you and is used
+    up. Needs the potion's level.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

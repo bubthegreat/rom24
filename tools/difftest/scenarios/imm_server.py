@@ -54,6 +54,7 @@ def _section(s: Session, n: int) -> None:
 
 
 def steps(s: Session) -> None:
+    """Run wizlock, newlock, the site bans, allow and log all, and end with shutdown."""
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

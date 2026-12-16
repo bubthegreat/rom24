@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_remove(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_remove: take off a worn item. 'remove all' works only when the REMOVE_ALL setting is on."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

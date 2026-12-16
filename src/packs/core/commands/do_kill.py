@@ -9,6 +9,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_kill(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_kill (also 'hit'): start a fight with a character in the room.
+    Refuses safe victims and kill stealing. Costs one violence pulse of lag."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

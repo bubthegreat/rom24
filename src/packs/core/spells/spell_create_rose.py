@@ -21,6 +21,9 @@ logger = logging.getLogger(__name__)
     msg_obj="",
 )
 def spell_create_rose(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_create_rose: put a red rose in your inventory. If this world has no rose object,
+    nothing happens.
+    """
     ch = ctx.ch
     template = instance.item_templates.get(merc.OBJ_VNUM_ROSE)
     if template is None:

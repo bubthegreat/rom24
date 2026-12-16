@@ -10,6 +10,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_sleep(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_sleep: go to sleep on the floor or on named furniture. Refused when fighting or
+    already asleep.
+    """
     ch = ctx.ch
     argument = ctx.arg
     obj = None

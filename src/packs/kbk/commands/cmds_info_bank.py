@@ -17,6 +17,7 @@ BANKER = api.flag(api.ActFlag, "banker", 1 << 30)  # merc.h ACT_BANKER (flags/fl
 
 
 def account(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (sections.py)
+    """KBK's section of a player, where the bank account is kept."""
     return cast("Pc", ch).packs["kbk"]
 
 

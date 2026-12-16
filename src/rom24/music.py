@@ -33,6 +33,7 @@ MAX_GLOBAL = 10
 
 
 class Song:
+    """One song of the jukebox: its group, name and lyric lines."""
     group: str
     name: str
     lyrics: list[str]
@@ -44,6 +45,7 @@ class Song:
 
     @property
     def lines(self) -> int:
+        """How many lyric lines the song has."""
         return len(self.lyrics)
 
 
@@ -217,5 +219,6 @@ def _jukebox_song_update() -> None:
 
 
 def song_update() -> None:
+    """Stock music.c song_update: advance the global channel songs and every playing jukebox by one line."""
     _global_song_update()
     _jukebox_song_update()

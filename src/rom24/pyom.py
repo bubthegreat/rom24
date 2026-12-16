@@ -1,3 +1,5 @@
+"""The entry point: boot the game on its port and run the game loop until it halts."""
+
 from __future__ import annotations
 
 import logging
@@ -84,6 +86,9 @@ def on_disconnect(d: TelnetClient) -> None:
 
 
 def pyom() -> None:
+    """Open the telnet server, load the pack code, set the signal handlers, boot the game and run the loop.
+    A failure while booting is reported to lifecycle.on_boot_failure and then raised again.
+    """
     sys.path.append(os.getcwd())
     logger.info("Logging system initialized.")
     # Every step before the game loop's first pulse runs under this one

@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_count(ctx: api.CommandCtx) -> None:
+    """Show how many characters the player can see online, and the record for today."""
     ch = ctx.ch
     # Stock act_info.c 2091: can_see(ch, d->character), the body in use
     # (a switched immortal's mob), not the original.

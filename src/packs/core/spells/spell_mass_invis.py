@@ -18,6 +18,9 @@ from rom24.flags import AffectFlag
     msg_obj="",
 )
 def spell_mass_invis(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_mass_invis: make everyone in your group in the room invisible for 24 hours, at
+    half your level.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

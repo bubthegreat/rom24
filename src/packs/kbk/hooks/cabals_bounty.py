@@ -91,6 +91,7 @@ def book() -> list[list[int | str]]:
 
 
 def write_book(rows: list[list[int | str]]) -> None:
+    """Save the bounty rows to the bounties file, in the order given."""
     atomic_file.write_json(_book_path(), rows)
 
 

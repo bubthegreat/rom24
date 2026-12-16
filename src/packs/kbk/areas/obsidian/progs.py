@@ -35,6 +35,7 @@ def _who(ctx: Ctx) -> tuple[Living, Items, Room]:
 
 @api.on_wear(INFINITY)
 def wear(ctx: Ctx) -> None:
+    """Wear prog of Infinity: the wearer and the room see the sword glow white."""
     ch, sword, _room = _who(ctx)
     handler_game.act(
         "$p glows blazing white as the memories of those who have fought evil for centuries surge through you!",
@@ -45,11 +46,15 @@ def wear(ctx: Ctx) -> None:
 
 @api.on_remove(INFINITY)
 def remove(ctx: Ctx) -> None:
+    """Remove prog of Infinity: strip the divine intervention affect from the one who took it off."""
     _who(ctx)[0].affect_strip("divine intervention")
 
 
 @api.on_get(INFINITY)
 def get(ctx: Ctx) -> None:
+    """Get prog of Infinity: a good picker is left alone.
+    Anyone else takes 1000 damage, and the sword goes back to the room.
+    """
     ch, sword, room = _who(ctx)
     if ch.is_good():
         return
@@ -65,6 +70,7 @@ def get(ctx: Ctx) -> None:
 
 @api.on_sacrifice(INFINITY)
 def sacrifice(ctx: Ctx) -> bool:
+    """Sacrifice prog of Infinity: the sacrificer takes 1000 damage. Gives True."""
     ch, sword, _room = _who(ctx)
     ch.send("YOU DARE?!?!?!\n")
     handler_game.act(
@@ -79,6 +85,9 @@ def sacrifice(ctx: Ctx) -> bool:
 
 @api.on_death(obj=INFINITY)
 def death(ctx: Ctx) -> bool:
+    """Death prog of Infinity: a player who dies wielding it fights no more and wakes in the temple with a third
+    of the hit points. The sword is destroyed. Gives False for a mob or when the sword is not worn.
+    """
     state = api.pack_module("kbk/lib/state.py")
     ch, sword, room = _who(ctx)
     if not sword.equipped_to or ch.is_npc():
@@ -100,6 +109,9 @@ def death(ctx: Ctx) -> bool:
 
 @api.on_speech(obj=INFINITY)
 def speech(ctx: Ctx) -> None:
+    """Speech prog of Infinity: the wielder who says the ancestors phrase goes to the ancestral home, loses half
+    the hit points and nine tenths of the mana, and waits 8 violence pulses.
+    """
     state = api.pack_module("kbk/lib/state.py")
     ch, sword, room = _who(ctx)
     if not sword.equipped_to or ctx.arg.lower() != "take me to the home of my ancestors!":

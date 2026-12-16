@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_nosummon(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_nosummon: toggle immunity to summoning (a mob's immunity flag, or a player's setting)."""
     ch = ctx.ch
     if ch.is_npc():
         if ch.imm_flags & ImmFlag.SUMMON:

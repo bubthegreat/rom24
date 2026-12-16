@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_steal(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_steal: steal coins or an item from a character in the room.
+    Costs lag. The roll gets easier against a sleeping victim. A player outside a clan always fails.
+    A failure shouts about the thief and may start a fight."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

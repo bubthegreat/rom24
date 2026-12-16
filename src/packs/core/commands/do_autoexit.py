@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_autoexit(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_autoexit: toggle showing the exits when you look at a room. Players only."""
     ch = ctx.ch
     if ch.is_npc():
         return

@@ -1,3 +1,4 @@
+"""Makes live rooms, mobs and objects from their templates, as stock db.c and handler.c do."""
 from __future__ import annotations
 
 import copy
@@ -46,6 +47,7 @@ __author__ = "syn"
 logger = logging.getLogger(__name__)
 
 def create_room(room_template: Room) -> Room:
+    """Make a room instance from its template. Stops the program when given None."""
     if room_template is None:
         logger.critical("Create_room: No roomTemplate given.")
         sys.exit(1)
@@ -55,6 +57,7 @@ def create_room(room_template: Room) -> Room:
 
 
 def setup_exits() -> None:
+    """Turn each room's exit templates into live Exit objects."""
     for room in instance.rooms.values():
         if room.exit:
             for door, pexit in enumerate(room.exit):
@@ -64,6 +67,8 @@ def setup_exits() -> None:
 
 
 def create_mobile(npc_template: Npc) -> Npc:
+    """Stock db.c create_mobile: make a mob from its template, with its wealth, dice-rolled stats and flags. Stops the
+    program when given None."""
     if npc_template is None:
         logger.critical("Create_mobile: None pMobIndex.")
         sys.exit(1)
@@ -248,6 +253,8 @@ def create_mobile(npc_template: Npc) -> Npc:
 
 # duplicate a mobile exactly -- except inventory */
 def clone_mobile(parent: Npc, clone: Npc) -> None:
+    """Stock db.c clone_mobile: copy a mob's stats, flags, pack data and affects onto another mob. Its inventory is not
+    copied. Does nothing if either is missing or the parent is not a mob."""
     if not parent or not clone or not state_checks.IS_NPC(parent):
         return
 
@@ -349,6 +356,8 @@ def index_fields(item_template: Items) -> IndexFields:
 
 
 def create_item(item_template: Items, level: int, prev_instance_id: int | None = None) -> Items:
+    """Stock db.c create_object: make an object from its template at the given level, with its type's usual changes.
+    Stops the program when given None."""
     if not item_template:
         logger.critical("Create_object: No objTemplate.")
         sys.exit(1)
@@ -510,6 +519,8 @@ def clone_item(parent: Items, clone: Items) -> None:
 
 # * Create a 'money' obj.
 def create_money(gold: int, silver: int) -> Items:
+    """Stock handler.c create_money: make the coin pile for the given gold and silver. A zero or negative amount is
+    logged and raised to 1."""
     if gold < 0 or silver < 0 or (gold == 0 and silver == 0):
         logger.warning("BUG: Create_money: zero or negative money. %d ", min(gold, silver))
         gold = max(1, gold)

@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_berserk(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_berserk: spend 50 mana for a chance to go berserk, healing a little and gaining
+    hitroll, damroll and AC. Needs the skill, and fails when calm or already berserk.
+    """
     ch = ctx.ch
     chance = ch.get_skill("berserk")
     if (

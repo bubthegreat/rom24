@@ -24,6 +24,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_remove_curse(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_remove_curse: on an object, clear no-drop and no-remove. On a character, dispel
+    the curse spell and try to uncurse one carried item. A dispel save or a no-uncurse item stops it.
+    """
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target

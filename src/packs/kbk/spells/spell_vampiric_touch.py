@@ -1,3 +1,5 @@
+"""Vampiric touch: a negative-damage hit that feeds the caster with what it deals."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast

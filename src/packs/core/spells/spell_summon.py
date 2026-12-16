@@ -24,6 +24,10 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_summon(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_summon: pull a named character to your room. Fails on safe, private, solitary or
+    no-recall rooms, fighting or aggressive targets, shopkeepers, nosummon players, immortals, and
+    targets 3 or more levels above you.
+    """
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target

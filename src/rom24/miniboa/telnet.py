@@ -52,7 +52,9 @@ if TYPE_CHECKING:
     class SendFn(Protocol):
         """TelnetClient.send's parameters (raw_send keeps that method)."""
 
-        def __call__(self, text: str, wrap: int | None = None, terminal: str = "ansi") -> None: ...
+        def __call__(self, text: str, wrap: int | None = None, terminal: str = "ansi") -> None:
+            """Send text to a client, wrapped to the given width and in the given terminal type."""
+            ...
 
 logger = logging.getLogger(__name__)
 

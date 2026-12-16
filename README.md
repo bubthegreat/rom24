@@ -39,13 +39,13 @@ shows the whole way, step by step.
 
 The more up-to-date home of the project that this was not forked from is [here](https://bitbucket.org/mudbytes/pyom).
 
-## Type checks ##
+## Checks ##
 
 ```
-uv run ty check src tools
-uv run ruff check src tools --select ANN
+make check                  # ruff (lint, imports, annotations, docstrings) and ty (types)
+uv run pre-commit install   # run it before each commit
 ```
-Every file under `src` and `tools` is strict (per-area tests are exempt). New code must be strict from its first commit.
+CI runs it, and `make build` builds no image unless it passes. Every file under `src` and `tools` is strictly typed and has its docstrings; only tests are exempt. New code passes from its first commit.
 
 ## TO DO ##
 
@@ -54,7 +54,6 @@ Every file under `src` and `tools` is strict (per-area tests are exempt). New co
 * Add docker and compose for simple local build and testing
 * start adding some unit testing
 * Move to a more functional paradigm for as much as possible to improve iteration speed (less stateful class shenanigans is better imho)
-* Add docstrings to everything as I figure out what the hell it's doing
 * Make sure licensing and credits are all still there
 * Fix lots and lots of bugs
 * Investigate sqllite or another alternative instead of straight json files for performance and sanity

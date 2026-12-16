@@ -233,6 +233,7 @@ class ScenarioError(Exception):
 
 
 def scenario_name(spec: str) -> str:
+    """The scenario's name from a module name or a .py path (the file name without .py)."""
     return pathlib.Path(spec).stem if spec.endswith(".py") else spec
 
 
@@ -274,15 +275,18 @@ def last_line(text: str) -> str:
 
 
 def at_sentinel(text: str) -> bool:
+    """True if the last line of the text is the sentinel line."""
     return SENTINEL_RE.match(last_line(text)) is not None
 
 
 def at_game_prompt(text: str) -> bool:
+    """True if the last line is the game prompt (hit, mana and move) or the sentinel."""
     line = last_line(text)
     return GAME_PROMPT_RE.match(line) is not None or SENTINEL_RE.match(line) is not None
 
 
 def at_pager(text: str) -> bool:
+    """True if the last line is the pager prompt [Hit Return to continue]."""
     return PAGER_RE.match(last_line(text)) is not None
 
 
@@ -421,6 +425,9 @@ def _place(text: str, at: int, name: str) -> str:
 
 
 class Session:
+    """A run of a scenario against both servers: the players' connections, the current step and the marks of what
+    was already read. Scenario code calls its methods.
+    """
     servers: dict[str, StockServer | PortServer]
     run: RunRecord
     timeout: float
@@ -638,6 +645,7 @@ class Session:
                 pass
 
     def close(self) -> None:
+        """Close every player's connections and forget the players."""
         for client in self._clients():
             client.close()
         self.players.clear()
@@ -662,6 +670,10 @@ class Session:
         until: str | None = None,
         rcvbuf: int | None = None,
     ) -> None:
+        """Log a player in on both servers and wait until each reaches the game. `closes` expects the server to close
+        the connection. `until` stops at the nanny prompt it matches. `imp` makes this player the immortal. `source`
+        and `rcvbuf` go to the Client.
+        """
         player = player or name
         if player in self.players:
             raise ScenarioError("%s is already logged in" % player)
@@ -745,6 +757,9 @@ class Session:
             self.cmd(player, SENTINEL_COMMAND)
 
     def make_imp(self, name: str, password: str = DEFAULT_PASSWORD, answers: Answers = ()) -> None:
+        """Create the immortal: log in `name`, quit, set the pfile level on both servers, log in again and keep it as
+        the session's immortal.
+        """
         self.login(name, password, answers)
         self.cmd(name, "quit")
         if name in self.players:
@@ -790,6 +805,7 @@ class Session:
         return step
 
     def step(self, n: int = 1) -> StepRecord:
+        """Run `n` game passes on both servers."""
         step = self._begin("step %d" % n, "step")
         for _ in range(n):
             self._pass(step)
@@ -892,6 +908,7 @@ class Session:
         return self.imp
 
     def seed(self, n: int) -> StepRecord:
+        """Seed both servers' random number generators with rngseed. Fails if they ran it at different passes."""
         step = self._command(self._imp(), "rngseed %d" % int(n), "seed")
         step.seed = int(n)
         if step.passes["stock"] != step.passes["port"]:
@@ -943,6 +960,9 @@ class Session:
         return sum(_size(client) for client in self._clients())
 
     def rngcheck(self) -> StepRecord:
+        """Read the RNG call count of each server (the rngstat command), and compare the draw traces. Fails if a
+        server prints no count.
+        """
         imp = self._imp()
         step = self._command(imp, "rngstat", "rng")
         counts: dict[str, int] = {}

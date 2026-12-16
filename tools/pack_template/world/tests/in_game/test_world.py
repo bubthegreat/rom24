@@ -39,12 +39,14 @@ MOBS = {merc.MOB_VNUM_FIDO: "a saved pet whose mob is gone"}
 
 
 def test_the_world_is_this_packs(booted_world: object) -> None:
+    """The world holds this pack's areas and no stock ones."""
     names = sorted(area.file_name for area in instance.area_templates.values())
     assert names == ["chat.are", "glade.are", "limbo.are", "school.are", "town.are"]
 
 
 @pytest.mark.parametrize(("vnum", "kind"), [*((v, "room") for v in ROOMS), *((v, "object") for v in OBJECTS), *((v, "mob") for v in MOBS)])
 def test_what_the_engine_needs_is_there(booted_world: object, vnum: int, kind: str) -> None:
+    """Each room, object and mob that the engine needs is in the world."""
     templates = {"room": instance.room_templates, "object": instance.item_templates, "mob": instance.npc_templates}[kind]
     assert vnum in templates
 
@@ -79,6 +81,9 @@ def _type(d: TelnetClient, other_end: socket.socket, line: str) -> str:
 
 
 def test_a_new_player_starts_in_the_school(connection: tuple[TelnetClient, socket.socket]) -> None:
+    """A new player goes through creation and starts in the school, can use the pack's hello command, and can walk
+    to the temple.
+    """
     d, other_end = connection
     for line in ("Newbie", "y", "secret1", "secret1", "sprite", "f", "druid", "n", "n", "mace", ""):
         _type(d, other_end, line)
@@ -91,6 +96,7 @@ def test_a_new_player_starts_in_the_school(connection: tuple[TelnetClient, socke
 
 
 def test_a_dead_player_wakes_by_the_altar(player: Player) -> None:
+    """A player who dies wakes by the altar."""
     ch = player("Mortal", level=5)
     fight.raw_kill(ch)
     assert ch.in_room is not None and ch.in_room.vnum == 3054

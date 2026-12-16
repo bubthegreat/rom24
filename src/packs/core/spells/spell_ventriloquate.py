@@ -17,6 +17,8 @@ from rom24 import api, const, game_utils, handler_magic, instance, merc, state_c
     msg_obj="",
 )
 def spell_ventriloquate(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_ventriloquate: make the room hear a named person say the text.
+    Those who save are told that someone made the person say it."""
     level = ctx.level
     ch = ctx.ch
     # Stock reads the extern target_name global (the whole remainder do_cast

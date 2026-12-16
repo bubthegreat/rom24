@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_emote(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_emote: show an action to the room as "$n text". Refused with the noemote flag."""
     ch = ctx.ch
     argument = ctx.arg
     if not ch.is_npc() and ch.comm & CommFlag.NOEMOTE:

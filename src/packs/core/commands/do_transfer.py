@@ -12,6 +12,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_transfer(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_transfer: send a character, or 'all', to a room. The default is the caller's room.
+    A private room refuses unless the caller owns it or has top trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

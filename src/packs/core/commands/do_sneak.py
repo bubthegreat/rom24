@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_sneak(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_sneak: try to start moving silently for the character's level in ticks."""
     ch = ctx.ch
     ch.send("You attempt to move silently.\n")
     ch.affect_strip("sneak")

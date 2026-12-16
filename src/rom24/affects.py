@@ -1,3 +1,4 @@
+"""Affects on a character: add, join, remove, check, modify and strip (stock handler.c)."""
 from __future__ import annotations
 
 import copy
@@ -20,6 +21,7 @@ depth = 0
 
 
 class Affects:
+    """The part of a character that holds its affects (``affected``) and the bits they set (``affected_by``)."""
     affected: list[handler_game.AFFECT_DATA]
     affected_by: AffectFlag
 
@@ -33,6 +35,8 @@ class Affects:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 
     def is_affected(self, aff: const.skill_type | str | int) -> bool | int:
+        """Is it on the character? A skill (its row or its name) gives True when an affect of that skill is on.
+        A number is an AffectFlag bit, and gives the bit when set (0 when not)."""
         if isinstance(aff, const.skill_type):
             aff = aff.name
         if isinstance(aff, str):
@@ -42,6 +46,8 @@ class Affects:
         return self.affected_by & aff
 
     def affect_add(self: Living, paf: handler_game.AFFECT_DATA) -> None:
+        """Stock handler.c affect_to_char: put a copy of ``paf`` first in ``affected`` and apply it.
+        A pack may refuse it first (hooks.affect_refused), and nothing is added."""
         if hooks.affect_refused(self, paf):
             return
         paf_new = handler_game.AFFECT_DATA()
@@ -55,6 +61,9 @@ class Affects:
 
     # * Add or enhance an affect.
     def affect_join(self: Living, paf: handler_game.AFFECT_DATA) -> None:
+        """Stock handler.c affect_join: add ``paf``, and fold in an affect of the same skill already on.
+        The level is the mean of both, the modifier is the sum, and the duration comes from
+        hooks.joined_duration. The old affect is removed first."""
         for paf_old in self.affected:
             if paf_old.type == paf.type:
                 paf.level = game_utils.c_div(paf.level + paf_old.level, 2)
@@ -68,6 +77,8 @@ class Affects:
 
     # * Remove an affect from a char.
     def affect_remove(self: Living, paf: handler_game.AFFECT_DATA) -> None:
+        """Stock handler.c affect_remove: undo ``paf``, take it off ``affected`` and set its bit again if
+        something else still gives it. Logs an error and stops if the character has no such affect."""
         if not self.affected:
             logger.error("BUG: Affect_remove: no affect.")
             return
@@ -85,6 +96,9 @@ class Affects:
         return
 
     def affect_check(self: Living, where: int, vector: int) -> None:
+        """Stock handler.c affect_check: after an affect goes, set the bit ``vector`` of ``where`` again if
+        another affect gives it. It looks at the character's affects, then at worn items (and, for an
+        item not enchanted, at its template). Object and weapon bits are not kept on the character."""
         if where in [merc.TO_OBJECT, merc.TO_WEAPON] or not vector:
             return
 
@@ -131,6 +145,10 @@ class Affects:
 
     # * Apply or remove an affect to a character.
     def affect_modify(self: Living, paf: handler_game.AFFECT_DATA, fAdd: bool) -> None:
+        """Stock handler.c affect_modify: apply (``fAdd``) or undo one affect: its bit, then its change
+        to a stat, mana, hit points, moves, armor, hitroll, damroll or saves. An APPLY_ type that a pack
+        adds goes to hooks.affect_location. Then a main-hand weapon too heavy for the character is
+        dropped (hooks.weapon_too_heavy), once, not again from inside that drop."""
         mod = paf.modifier
         if fAdd:
             if paf.where == merc.TO_AFFECTS:
@@ -233,6 +251,7 @@ class Affects:
 
     # * Strip all affects of a given sn.
     def affect_strip(self: Living, sn: str) -> None:
+        """Stock handler.c affect_strip: remove every affect of the skill named ``sn``."""
         for paf in self.affected[:]:
             if paf.type == sn:
                 self.affect_remove(paf)

@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_sset(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_sset: set one skill or spell, or all of them, of a player to a value from 0 to 100.
+    Not on mobs."""
     ch = ctx.ch
     argument = ctx.arg
     """Set a skill to a specific level.

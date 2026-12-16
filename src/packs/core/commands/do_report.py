@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_report(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_report: say your hp, mana, move and xp to the room."""
     ch = ctx.ch
     ch.send(
         "You say 'I have %d/%d hp %d/%d mana %d/%d mv %d xp.'\n"

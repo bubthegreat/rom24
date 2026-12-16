@@ -220,6 +220,7 @@ def _say(s: Session, who: str) -> None:
 
 
 def setup(s: Session) -> None:
+    """Make the imp and three players, one with a stuck connection, and put the three in the room north."""
     s.make_imp(IMP)
     s.seed(SEED)
     for who in (WATCHER, AFKER, STUCK):
@@ -233,6 +234,7 @@ def setup(s: Session) -> None:
 
 
 def mwhere(s: Session) -> None:
+    """mwhere past the 16384-character cut: the list is cut and the overflow is logged."""
     s.seed(SEED + 1)
     for _ in range(CONANS):
         s.cmd(IMP, "load mob %d" % CONAN)
@@ -243,6 +245,7 @@ def mwhere(s: Session) -> None:
 
 
 def look_in(s: Session) -> None:
+    """look in a bag whose list passes the cut."""
     s.seed(SEED + 2)
     _fill(s, IMP, CUT_NAME, CUT_SHORT, CUT_OBJECTS, BAG, "bag")
     s.cmd(IMP, "combine")  # "Long inventory selected.": one line an object
@@ -262,6 +265,7 @@ def _tells(s: Session) -> None:
 
 
 def replay(s: Session) -> None:
+    """replay of tells that pass the cut, then replay again after the tells are cleared."""
     s.seed(SEED + 3)
     s.cmd(AFKER, "scroll 0")
     _tells(s)
@@ -273,6 +277,7 @@ def replay(s: Session) -> None:
 
 
 def replay_paged(s: Session) -> None:
+    """replay with paging on: page 1, then the pager's next pages."""
     s.seed(SEED + 4)
     s.cmd(AFKER, "scroll %d" % SCROLL_NORMAL)
     _tells(s)
@@ -285,6 +290,7 @@ def replay_paged(s: Session) -> None:
 
 
 def stuck_box(s: Session) -> None:
+    """A stuck player's box: the texts must be the sizes that cross 32000 characters on stock."""
     s.seed(SEED + 5)
     s.cmd(STUCK, "scroll 0")
     s.cmd(STUCK, "combine")  # "Long inventory selected.": one line an object
@@ -302,6 +308,7 @@ def stuck_box(s: Session) -> None:
 
 
 def stuck_reader(s: Session) -> None:
+    """A player that reads nothing is sent text until stock closes the link; the room then hears of it."""
     s.seed(SEED + 6)
     s.login(STUCK, rcvbuf=STALL_RCVBUF)
     s.stall(STUCK)
@@ -321,6 +328,7 @@ def stuck_reader(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """Run each section of the output caps."""
     setup(s)
     mwhere(s)
     look_in(s)

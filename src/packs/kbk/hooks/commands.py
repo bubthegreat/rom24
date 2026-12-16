@@ -44,6 +44,8 @@ def command_refusal(ch: Living, command: str, position: int, argument: str) -> s
 
 @api.hook(api.hooks.refusal)
 def refusal(ch: Living, deed: hooks.Deed, target: Living | Items | Room | None) -> str | None:
+    """KBK's refusals of a deed: the words that stop it, or None to let it go on.
+    Covers brandish, quaff, recite, zap, drop, put, remove, transfer, rest, sit, sleep, kill and wake."""
     if deed == "brandish":  # KBK act_obj.c do_brandish 2368-2388: a thing with a prog of its own comes first
         own = ("object brandish", cast("Items", target).vnum) in prog_triggers.PROGS.table
         return None if own else _rager_refusal(ch, "staves")

@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_disconnect(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_disconnect: close a connection by descriptor number or by character name."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

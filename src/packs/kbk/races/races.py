@@ -18,6 +18,8 @@ _PACK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class KbkPcRace(api.PcRace):
+    """A KBK player race. Its race_table.json row adds an alignment rule, an experience cost and the classes it may take.
+    The attribute caps are the race's own max_stats."""
     align: str  # merc.h ALIGN_*: "any", "gn", "ne", "ge", "g", "n" or "e"
     xpadd: int  # what each level costs more (skills.c exp_per_level)
     classes: list[str]  # the classes one of this race may take
@@ -67,6 +69,7 @@ class Lich(KbkPcRace):
 
 
 class KbkGuild(api.Guild):
+    """A KBK class. Its guild_table.json row adds an alignment rule, an experience cost and a kind (caster, communer, sing or fighter)."""
     align: str  # as a race's
     xpadd: int
     ctype: str  # merc.h CLASS_*: "caster", "communer", "sing" or "fighter"

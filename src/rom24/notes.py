@@ -102,6 +102,7 @@ class Note:
         self.text = text
 
     def to_dict(self) -> dict[str, str | int]:
+        """The note as a dict, for the board's JSON file."""
         return {
             "sender": self.sender,
             "date": self.date,
@@ -113,6 +114,7 @@ class Note:
 
     @classmethod
     def from_dict(cls, type: str, data: dict[str, Any]) -> Self:
+        """Make a note of the given board type from a saved dict. A missing field is "" or 0."""
         return cls(
             type,
             sender=data.get("sender", ""),
@@ -125,6 +127,7 @@ class Note:
 
 
 def list_name(type: str) -> str:
+    """The name of the note's board's recipient list, as the board spec has it."""
     return _BOARD_SPECS[type][2]
 
 
@@ -165,10 +168,12 @@ def load_notes() -> None:
 
 
 def save_board(type: str) -> None:
+    """Write one board to its JSON file."""
     atomic_file.write_json(_board_path(type), [n.to_dict() for n in boards[type]])
 
 
 def append_note(note: Note) -> None:
+    """Add a note to the end of its board and save the board."""
     boards[note.type].append(note)
     save_board(note.type)
 

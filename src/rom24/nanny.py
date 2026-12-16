@@ -1,3 +1,5 @@
+"""Login and character creation (stock comm.c nanny): one function for each connection state,
+from the name prompt to the motd and play."""
 from __future__ import annotations
 
 import logging
@@ -65,6 +67,8 @@ class CharDummy:
         return self.name
 
     def send(self, pstr: str) -> None:
+        """Do nothing. A login in progress has no output yet; con_get_name replaces this with the connection's
+        send."""
         pass
 
     def pfile_view(self) -> PfileView | None:
@@ -230,6 +234,9 @@ def _old_port_name_ok(name: str) -> bool:
 
 
 def con_get_name(self: TelnetClient) -> None:
+    """State CON_GET_NAME (stock comm.c nanny): the name was typed. An empty line closes the connection.
+    A name a pack or the rules refuse, a denied or banned site, a wizlock or a newlock end it too. A saved
+    character goes to the password, and a new name asks "Did I get that right?"."""
     argument = (self.get_command() or "").strip()
     # Stock: an empty line ends the connection.
     if not argument:
@@ -336,6 +343,8 @@ def con_get_name(self: TelnetClient) -> None:
 
 
 def con_confirm_new_name(self: TelnetClient) -> None:
+    """State CON_CONFIRM_NEW_NAME (stock comm.c nanny): Y asks for a password for the new name,
+    N goes back to the name prompt."""
     argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
     ch_dummy = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     if argument == "y":
@@ -355,6 +364,8 @@ def con_confirm_new_name(self: TelnetClient) -> None:
 
 
 def con_get_new_password(self: TelnetClient) -> None:
+    """State CON_GET_NEW_PASSWORD (stock comm.c nanny): the first password of a new character.
+    Refuses one that hooks.password_too_short does, and asks it again."""
     argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
     ch_dummy = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     # Stock comm.c 1751-1753: "\n\r" first. The client echoes nothing
@@ -372,6 +383,8 @@ def con_get_new_password(self: TelnetClient) -> None:
 
 
 def con_confirm_new_password(self: TelnetClient) -> None:
+    """State CON_CONFIRM_NEW_PASSWORD (stock comm.c nanny): the password typed again. A mismatch goes back to the
+    first one. A match starts creation (hooks.creation_begins)."""
     argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
     ch_dummy = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     # Stock comm.c 1782-1784: "\n\r" first, as in CON_GET_NEW_PASSWORD.
@@ -402,6 +415,8 @@ def ask_race(ch: handler_pc.Pc) -> None:
 
 
 def con_get_new_race(self: TelnetClient) -> None:
+    """State CON_GET_NEW_RACE (stock comm.c nanny): the race. "help" shows help, and a name that is not
+    a race lists those to pick from. Then asks for the sex."""
     argument = cast("str", self.get_command()).lower()  # a nanny state runs only with a line waiting
     ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     # Stock comm.c 1810-1821: one_argument, then strcmp(arg, "help"), so
@@ -454,6 +469,7 @@ def con_get_new_race(self: TelnetClient) -> None:
 
 
 def con_get_new_sex(self: TelnetClient) -> None:
+    """State CON_GET_NEW_SEX (stock comm.c nanny): m or f sets the sex, then the class is asked."""
     argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
     ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
 
@@ -494,6 +510,8 @@ def _which_alignment(choices: dict[str, int]) -> str:
 
 
 def con_get_new_class(self: TelnetClient) -> None:
+    """State CON_GET_NEW_CLASS (stock comm.c nanny): the class (guild). Tells wiznet of a new player.
+    Then the alignment is asked, or set at once if the race and class allow one (hooks.alignment_choices)."""
     argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
     ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
 
@@ -527,6 +545,8 @@ def con_get_new_class(self: TelnetClient) -> None:
 
 
 def con_get_alignment(self: TelnetClient) -> None:
+    """State CON_GET_ALIGNMENT (stock comm.c nanny): the alignment letter, from those hooks.alignment_choices
+    gives. Then asks whether to customize."""
     argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
     ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
 
@@ -555,6 +575,8 @@ def _alignment_chosen(ch: handler_pc.Pc) -> None:
 
 
 def con_default_choice(self: TelnetClient) -> None:
+    """State CON_DEFAULT_CHOICE (stock comm.c nanny): Y starts customizing skills and groups.
+    N takes the class's default group and asks for a weapon."""
     argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
     ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
 
@@ -590,6 +612,8 @@ def _weapon_choices(ch: handler_pc.Pc) -> str:
 
 
 def con_pick_weapon(self: TelnetClient) -> None:
+    """State CON_PICK_WEAPON (stock comm.c nanny): the starting weapon, which must be a skill the character
+    knows. It is learned to 40 percent, then the motd is shown."""
     argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
     ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     ch.send("\n")
@@ -607,6 +631,8 @@ def con_pick_weapon(self: TelnetClient) -> None:
 
 
 def con_gen_groups(self: TelnetClient) -> None:
+    """State CON_GEN_GROUPS (stock comm.c nanny): the skill and group menu. Each line is a menu command.
+    "done" needs more than 40 points taken over the race's own. Then the cost is shown and the weapon asked."""
     argument = cast("str", self.get_command()).lower()  # a nanny state runs only with a line waiting
     ch = cast("handler_pc.Pc", self.character)  # the new Pc con_get_name made (no pfile)
     ch.send("\n")
@@ -644,6 +670,8 @@ def con_gen_groups(self: TelnetClient) -> None:
 
 
 def con_get_old_password(self: TelnetClient) -> None:
+    """State CON_GET_OLD_PASSWORD (stock comm.c nanny): the password of a saved character. A wrong one closes
+    the connection. A right one goes on to the authenticator code if the character has one, else in."""
     argument = self.get_command() or ""
     ch_dummy = cast("CharDummy | handler_pc.Pc", self.character)  # con_get_name made it: a CharDummy, or a new Pc (no pfile)
     # Stock comm.c 1648-1650: "\n\r" first (the typed password was not
@@ -757,6 +785,8 @@ def stock_tell_login(ch: handler_pc.Pc, d: TelnetClient) -> None:
 
 # RT code for breaking link */
 def con_break_connect(self: TelnetClient) -> None:
+    """State CON_BREAK_CONNECT (stock comm.c nanny): the name is already playing. Y closes the old
+    connection and reconnects, N goes back to the name prompt."""
     argument = cast("str", self.get_command())[:1].lower()  # a nanny state runs only with a line waiting
     ch = cast("CharDummy | handler_pc.Pc", self.character)  # con_get_name made it: a CharDummy, or a new Pc (no pfile)
 
@@ -789,6 +819,7 @@ def con_break_connect(self: TelnetClient) -> None:
 
 
 def con_read_imotd(self: TelnetClient) -> None:
+    """State CON_READ_IMOTD (stock comm.c nanny): any key after the immortal motd. Shows the motd."""
     self.get_command()  # stock nanny takes the line; this state ignores it
     ch = cast("handler_pc.Pc", self.character)  # the Pc _password_accepted or creation bound
     ch.send("\n")
@@ -797,6 +828,9 @@ def con_read_imotd(self: TelnetClient) -> None:
 
 
 def con_read_motd(self: TelnetClient) -> None:
+    """State CON_READ_MOTD (stock comm.c nanny): any key after the motd. The character joins the game.
+    It is put in a room (a new one in the school, an immortal in the chat room, else where it quit or the
+    temple), the room is told, and it looks. The first player ever to log in becomes the implementor."""
     self.get_command()  # stock nanny takes the line; this state ignores it
     ch = cast("handler_pc.Pc", self.character)  # the Pc _password_accepted or creation bound
     if not ch.pwd:
@@ -911,6 +945,8 @@ def stock_first_login(ch: handler_pc.Pc) -> None:
 
 
 def con_playing(self: TelnetClient) -> None:
+    """State CON_PLAYING (stock comm.c nanny): one line typed by a player in the game. A blank line becomes
+    a single space, and the line goes through the alias check to the command interpreter."""
     command = cast("str", self.get_command())  # a nanny state runs only with a line waiting
     # Stock comm.c read_from_buffer (1137-1139) turns a blank line into " ",
     # and game_loop hands every line to substitute_alias: with a prefix set,

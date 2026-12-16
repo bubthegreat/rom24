@@ -24,12 +24,15 @@ SHUTDOWN_FLUSH_SECONDS = 2
 
 
 def marker_path() -> str:
+    """The path of the run marker file in the system folder."""
     return os.path.join(settings.SYSTEM_DIR, MARKER_NAME)
 
 
 def on_boot(
     path: str, *, port: int, area_count: int, boot_seconds: float, now: Callable[[], float] = time.time
 ) -> None:
+    """Called when boot finishes. Tells the recovered hook when the last run left its marker, writes a new marker
+    (start time, pid, version) and tells the boot_finished hook."""
     previous = _read_marker(path)
     if previous is not None:
         started = previous.get("started") or "at an unknown time"
@@ -66,6 +69,8 @@ def on_boot_failure(exc: BaseException) -> None:
 
 
 def on_shutdown(path: str, reason: str) -> None:
+    """Called when the game stops. Deletes the run marker, tells the shutting_down hook and waits briefly for pending
+    notices to go out."""
     try:
         os.remove(path)
     except FileNotFoundError:

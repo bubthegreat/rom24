@@ -14,6 +14,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_lock(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_lock: lock a portal, a container or a door the player has the key to.
+    The door or item must be closed and lockable."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

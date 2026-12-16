@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class Report:
+    """What boot loaded and what went wrong: failed sources, missing names, overrides and table row counts."""
     failed: dict[str, tuple[str, str]] = field(default_factory=dict)  # each source to its path and what is wrong
     missing: dict[str, list[str]] = field(default_factory=dict)  # who looked, and what is named but not there
     overrides: list[str] = field(default_factory=list)  # in the tables; code's are in the registry

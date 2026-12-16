@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_recite(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_recite: read a scroll you carry, casting its spells on a target (yourself if none
+    named). The scroll is used up. Needs the scroll's level.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)

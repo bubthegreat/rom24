@@ -28,6 +28,8 @@ logger = logging.getLogger(__name__)
 
 
 class Ctx:
+    """The handle a prog gets: the reacting mob, the actor, the victim, the argument text, the room
+    and the object of the event (any may be None), with the helpers that a prog may use."""
     mob: Npc | None
     actor: Living | None
     victim: Living | None
@@ -73,6 +75,7 @@ class Ctx:
 
     # --- helpers ----------------------------------------------------------
     def rand(self, low: int, high: int) -> int:
+        """A random whole number from ``low`` to ``high``, both included."""
         return game_utils.number_range(low, high)
 
     def cast(self, spell_name: str, target: Living | None = None) -> None:

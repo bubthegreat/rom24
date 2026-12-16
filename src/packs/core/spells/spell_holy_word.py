@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_holy_word(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_holy_word: frenzy and bless people of the caster's alignment in the room.
+    Hit those of the opposite side with curse and energy damage.
+    The caster is drained: moves to 0, hit points halved."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

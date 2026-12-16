@@ -567,6 +567,9 @@ MAX_WEAR = 19
 
 # Return ascii name of an affect location.
 def affect_loc_name(location: int) -> str:
+    """Stock handler.c affect_loc_name: the word for an affect's APPLY_* location, such as "hit roll".
+    Logs an error and gives "(unknown)" for a location it does not know.
+    """
     affect_loc = {
         APPLY_NONE: "none",
         APPLY_STR: "strength",

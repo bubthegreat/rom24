@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_consider(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_consider: say how hard a victim in the room would be to kill, by level difference."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

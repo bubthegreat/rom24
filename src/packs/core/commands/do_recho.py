@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_recho(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_recho: send text to everyone in the caller's room. One of equal or higher trust
+    sees 'local> ' first."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

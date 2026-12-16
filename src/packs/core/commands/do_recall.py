@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_recall(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_recall: pray to go to the recall room. Players and pets only.
+    Fails in a no-recall room or when cursed. In a fight it may fail, and it costs exp.
+    Halves the move points."""
     ch = ctx.ch
     if ch.is_npc() and not ch.act & ActFlag.PET:
         ch.send("Only players can recall.\n")

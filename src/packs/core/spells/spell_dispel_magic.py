@@ -23,6 +23,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_dispel_magic(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_dispel_magic: try to strip each of many spells from the target, with a save first.
+    A success needs the spell and the level to beat the target's save. Sanctuary is checked too."""
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)

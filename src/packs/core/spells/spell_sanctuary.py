@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_sanctuary(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_sanctuary: surround the target with a white aura that halves damage, for level/6 ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

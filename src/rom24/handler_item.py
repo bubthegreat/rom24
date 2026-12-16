@@ -73,6 +73,7 @@ def affect_rows(affects: Iterable[handler_game.AFFECT_DATA]) -> list[dict[str, o
 
 
 def affects_from(rows: Iterable[player_files.AffectFile]) -> list[handler_game.AFFECT_DATA]:
+    """Make affect objects from the saved rows, reading each row's pack sections."""
     return [
         handler_game.AFFECT_DATA(**{**dict(row), "packs": sections.read("affect", row.packs)}) for row in rows
     ]
@@ -100,6 +101,7 @@ class Items(
     equipment.Equipment,
     type_bypass.ObjectType,
 ):
+    """An object, either a template or a live copy: its text, type, cost, level, values, flags and affects."""
     template_count = 0
     instance_count = 0
     vnum: int
@@ -297,6 +299,7 @@ class Items(
             )
 
     def instance_setup(self) -> None:
+        """Record this object in the instance tables, by id and by vnum. Only __init__ calls it."""
         # Only __init__ calls this, and only once the object has an id.
         instance.items[cast(int, self.instance_id)] = self
         instance.global_instances[cast(int, self.instance_id)] = self
@@ -306,12 +309,16 @@ class Items(
             instance.instances_by_item[self.vnum] += [cast(int, self.instance_id)]
 
     def instance_destructor(self) -> None:
+        """Take this object out of the instance tables, by id and by vnum."""
         instance.instances_by_item[self.vnum].remove(self.instance_id)  # ty: ignore[invalid-argument-type] a registered object has an id; an unregistered one raises ValueError here, as before
         del instance.items[self.instance_id]  # ty: ignore[invalid-argument-type] a registered object has an id; an unregistered one raises ValueError above, as before
         del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] a registered object has an id; an unregistered one raises ValueError above, as before
         # Remove an object.
 
     def apply_ac(self, ac_position: int) -> int:
+        """The armor class this armor gives at one position, times the slot's count (hooks.armor_times).
+        0 for anything that is not armor or is not worn.
+        """
         if self.item_type != merc.ITEM_ARMOR:
             return 0
         # An armor's value[0..3] are its AC numbers: only a weapon's class, a
@@ -322,6 +329,10 @@ class Items(
 
     # enchanted stuff for eq */
     def affect_enchant(self) -> None:
+        """Stock handler.c affect_enchant: on the first call, copy the template's affects onto this object (newest
+        first)
+        so that it holds its own list.
+        """
         # okay, move all the old flags into new vectors if we have to
         if not self.enchanted:
             self.enchanted = True
@@ -341,6 +352,9 @@ class Items(
     # give an affect to an object */
 
     def affect_add(self, paf: handler_game.AFFECT_DATA) -> None:
+        """Stock handler.c affect_to_obj: add a copy of the affect at the head of the list
+        and set its bit in the object's extra flags or weapon flags.
+        """
         paf_new = handler_game.AFFECT_DATA()
         paf_new.where = paf.where
         paf_new.type = paf.type
@@ -361,6 +375,9 @@ class Items(
                 self.weapon_flags |= paf.bitvector
 
     def affect_remove(self, paf: handler_game.AFFECT_DATA) -> None:
+        """Stock handler.c affect_remove_obj: take an affect off the object and clear its bit.
+        It first undoes the affect on the wearer. It logs a BUG line, and does nothing, when the affect is not there.
+        """
         if not self.affected:
             print("BUG: Affect_remove_object: no affect.")
             return
@@ -393,6 +410,9 @@ class Items(
 
     # Extract an obj from the world.
     def extract(self) -> None:
+        """Stock handler.c extract_obj: take the object out of where it is (a wearer unequips it)
+        and extract everything it holds.
+        """
         # Stock extract_obj: leave wherever it is (a wearer unequips it on
         # the way out), then extract the contents whether or not it was
         # anywhere.
@@ -412,6 +432,7 @@ class Items(
 
     # Return the number of players "on" an object.
     def count_users(self) -> int:
+        """Stock handler.c count_users: how many characters in the room use this object (sit or lie on it)."""
         total = 0
         if self.in_room:
             for person_id in self.in_room.people[:]:
@@ -650,6 +671,10 @@ def holder_name(item: Items) -> str:
 
 
 def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
+    """Stock act_obj.c get_obj: a character takes an object, from the floor or from a container.
+    It refuses on the take flag, too many items, too much weight, looting rules, a pack's refusal and an object in use.
+    Money is added to the purse (and split for autosplit) and the object is extracted.
+    """
     # variables for AUTOSPLIT
     if not item.wear_flags & WearFlag.TAKE:
         ch.send("You can't take that.\n")
@@ -745,6 +770,9 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
 
 # trust levels for load and clone
 def item_check(ch: Living, obj: Items) -> bool:
+    """Stock act_wiz.c obj_check: may this immortal load or clone this object?
+    Trust 4 levels from the top may do any. Lower trusts are limited by the object's level and cost.
+    """
     # Stock act_wiz.c obj_check (2281-2291): GOD, IMMORTAL, DEMI, ANGEL and
     # AVATAR are merc.h MAX_LEVEL - 4 .. MAX_LEVEL - 8 (L4 .. L8).
     if (
@@ -887,6 +915,7 @@ def format_item_to_char(item: Items, ch: Living, fShort: bool) -> str:
 
 # Count occurrences of an obj in a list.
 def count_obj_list(itemInstance: Items, contents: Iterable[int]) -> int:
+    """Stock handler.c count_obj_list: how many objects in the list are of the same vnum as this one."""
     # Stock handler.c count_obj_list 1704-1717: `obj->pIndexData ==
     # pObjIndex`, the index (vnum), not the name.
     count = 0
@@ -899,6 +928,9 @@ def count_obj_list(itemInstance: Items, contents: Iterable[int]) -> int:
 
 # for clone, to insure that cloning goes many levels deep
 def recursive_clone(ch: Living, item: Items, clone: Items) -> None:
+    """Stock act_wiz.c recursive_clone: copy what an object holds into its clone, level after level,
+    skipping what the character may not load (item_check).
+    """
     for c_item_id in item.inventory[:]:
         c_item = instance.items[c_item_id]
         if item_check(ch, c_item):

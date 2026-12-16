@@ -24,6 +24,10 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_calm(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_calm: end the fights in the room and give everyone there a calm. A big fight is
+    harder to stop. Hitroll and damroll fall by 5 (2 on mobs) for level / 4 hours. Skips undead and
+    magic-proof mobs.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

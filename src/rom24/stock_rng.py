@@ -23,6 +23,7 @@ def _int32(x: int) -> int:
 
 
 def srandom(seed: int) -> None:
+    """glibc srandom: seed the generator. A seed of 0 is 1, as in glibc."""
     global _f, _r
     seed &= 0xFFFFFFFF
     if seed == 0:
@@ -52,6 +53,7 @@ def _next() -> int:
 
 
 def random() -> int:
+    """glibc random(): the next 31-bit number."""
     return _next()
 
 

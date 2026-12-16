@@ -87,6 +87,9 @@ SKILLS = [
 
 
 def user_for(skill: str, level: int) -> str | None:
+    """The player who knows the skill at that level: the thief if its level is reached, else the warrior, else
+    None.
+    """
     thief, warrior = next((t, w) for name, t, w in SKILLS if name == skill)
     if thief <= level:
         return THIEF
@@ -96,6 +99,7 @@ def user_for(skill: str, level: int) -> str | None:
 
 
 class Skills(_spells.Sweep):
+    """The sweep of skills: each skill command is a block run by a player, the imp or the other player."""
     @override
     def block(  # ty: ignore[incompatible-method-override] both the parameters (user, line, ...) and the return (None, where _spells.Sweep.block returns a StepRecord) differ; the two are never called through one name (Skills never calls Sweep.cast or Sweep.spell)
         self,
@@ -141,6 +145,9 @@ class Skills(_spells.Sweep):
         s.cmd(IMP, "restore room")
 
     def run_as(self, who: str, text: str, user: str) -> None:
+        """Run the text as `who`: "imp", "user" (the skill's user) or "other". Players settle afterwards.
+        Raises ValueError for any other value.
+        """
         s = self.s
         text = text.format(user=user)
         if who == "imp":
@@ -252,6 +259,7 @@ def skill_blocks(sk: Skills, level: int) -> list[tuple[str, str, BlockKw]]:
 
 
 def haggle(sk: Skills, level: int) -> None:
+    """Haggle: the user lists, buys, sells and values at the grocer. Skipped if nobody knows haggle at that level."""
     s = sk.s
     user = user_for("haggle", level)
     if user is None:
@@ -268,6 +276,7 @@ def haggle(sk: Skills, level: int) -> None:
 
 
 def steps(s: Session) -> None:
+    """The scenario's steps: make the imp and players, then sweep the skills at levels 10, 30 and 51."""
     s.make_imp(IMP)
     s.login(THIEF, answers=THIEF_ANSWERS)
     s.login(WARRIOR, answers=WARRIOR_ANSWERS)

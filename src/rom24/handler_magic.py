@@ -1,3 +1,4 @@
+"""Spell helpers (stock magic.c): the words a caster utters, saving throws, finding a spell, casting from objects."""
 from __future__ import annotations
 
 import logging
@@ -73,6 +74,8 @@ def _incantation(name: str) -> str:
 
 # Magic functions
 def say_spell(ch: Living, spell: const.skill_type) -> None:
+    """Stock magic.c say_spell: ``ch`` utters the words of ``spell``. A listener of the caster's own class
+    hears the spell's name, and the others hear the disguised words."""
     incantation = _incantation(spell.name)
 
     buf = "$n utters the words, '%s'." % incantation
@@ -183,6 +186,8 @@ def stock_mana_cost(ch: Living, skill: const.skill_type) -> int:
 
 
 def skill_lookup(name: str | None) -> str | None:
+    """Stock magic.c skill_lookup: the name of the first skill in skill_table that starts with ``name``
+    (ignoring case), or None for no name or no match."""
     # * Prefix-match a skill/spell name against const.skill_table (stock
     # * skill_lookup); returns the canonical name, or None if nothing matches.
     from rom24.const import skill_table
@@ -197,6 +202,8 @@ def skill_lookup(name: str | None) -> str | None:
 
 
 def find_spell(ch: Living, name: str) -> const.skill_type | None:
+    """Stock magic.c find_spell: the skill that ``name`` starts, for ``ch`` to cast. A mob takes any.
+    A player gets the first one it has the level for and has learned, else the first match, else None."""
     # * finds a spell the character can cast if possible */
     from rom24.const import skill_table
 
@@ -228,6 +235,10 @@ def cast_refused(ch: Living, vo: Living | Items | None) -> bool:
 
 
 def obj_cast_spell(sn: str, level: int, ch: Living, victim: Living | None, obj: Items | None) -> None:
+    """Stock magic.c obj_cast_spell: cast the spell ``sn`` at ``level`` for ``ch`` from an object (a scroll,
+    wand, staff or potion). The target comes from the spell's kind, ``victim`` and ``obj``, and when
+    none fits ``ch`` is told "You can't do that." Nothing happens for an unknown spell or when a pack
+    refuses ("invoke"). An offensive spell makes a victim that is not the caster's follower hit back."""
     from rom24 import const, fight
 
     target = merc.TARGET_NONE

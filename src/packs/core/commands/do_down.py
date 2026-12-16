@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_down(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_down: walk down."""
     ch = ctx.ch
     handler_ch.move_char(ch, merc.DIR_DOWN, False)
     return

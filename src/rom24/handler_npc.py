@@ -1,3 +1,4 @@
+"""The Npc class: a mob, made from a template, with its stats, special procedure and pack data."""
 from __future__ import annotations
 
 import copy
@@ -21,6 +22,8 @@ logger = logging.getLogger(__name__)
 
 
 class Npc(living.Living):
+    """A mob. It is built from an area template (stock new_char and create_mobile); the template itself is an Npc with
+    no instance id."""
     vnum: int
     packs: dict[str, Any]  # each pack's section (rom24.sections)
     spec_fun: str | None  # its special procedure's name (special.spec_table)
@@ -106,6 +109,7 @@ class Npc(living.Living):
             return "<NPC Template: %s:%s>" % (self.short_descr, self.vnum)
 
     def instance_setup(self) -> None:
+        """Register this mob in the world's instance tables (all instances, NPCs, characters, and the list by vnum)."""
         instance.global_instances[self.instance_id] = self  # ty: ignore[invalid-assignment] only a registered NPC gets here, with an id (__init__ calls this only with one); a None id would use the None key, as before
         instance.npcs[self.instance_id] = self  # ty: ignore[invalid-assignment] only a registered NPC gets here, with an id (__init__ calls this only with one); a None id would use the None key, as before
         instance.characters[self.instance_id] = self  # ty: ignore[invalid-assignment] only a registered NPC gets here, with an id (__init__ calls this only with one); a None id would use the None key, as before

@@ -23,6 +23,8 @@ if TYPE_CHECKING:
     msg_obj="",
 )
 def spell_heat_metal(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_heat_metal: heat the target's metal armor and weapons. The target may drop the item
+    or be burned. If nothing happens, the target only feels warm. A save cuts the burn to two thirds."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch

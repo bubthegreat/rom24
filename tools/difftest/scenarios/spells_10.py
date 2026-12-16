@@ -15,4 +15,5 @@ SEED = 131000
 
 
 def steps(s: Session) -> None:
+    """Run the spell sweep for level 10."""
     _spells.spell_sweep(s, LEVEL, SEED)

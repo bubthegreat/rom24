@@ -22,6 +22,7 @@ SEED = 1001
 
 
 def steps(s: Session) -> None:
+    """Log in an imp and a mortal, run the basic information commands on both, and have the mortal save."""
     s.make_imp("Harnessimp")
     s.seed(SEED)
     s.rngcheck()

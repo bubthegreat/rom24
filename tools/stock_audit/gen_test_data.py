@@ -36,6 +36,7 @@ def raw(expr: audit.Init) -> object:
 
 
 def constants() -> None:
+    """Print STOCK_CONSTANTS: the stock values of the position, target, log and level constants."""
     print("STOCK_CONSTANTS = {")
     for name, value in sorted(audit.STOCK_DEFINES.items(), key=lambda kv: (kv[0].split("_")[0], kv[1], kv[0])):
         if CONSTANT_NAMES.match(name):
@@ -44,6 +45,7 @@ def constants() -> None:
 
 
 def skills() -> None:
+    """Print STOCK_SKILLS: a tuple for each skill row of stock's const.c skill_table."""
     rows, _ = audit.parse_init(
         audit.tokenize(audit.table_body(audit.read_c("const.c"), r"skill_table\s*\[MAX_SKILL\]"))
     )
@@ -76,6 +78,7 @@ def skills() -> None:
 
 
 def groups() -> None:
+    """Print STOCK_GROUPS: each stock skill group with its rating for each class and its spells."""
     print("STOCK_GROUPS = (")
     for g in audit.stock_groups():
         print("    (%r, %r, %r)," % (g["name"], tuple(g["rating"][c] for c in audit.CLASSES), tuple(g["spells"])))
@@ -83,6 +86,7 @@ def groups() -> None:
 
 
 def cmds() -> None:
+    """Print STOCK_COMMANDS: each stock cmd_table row of interp.c."""
     rows, _ = audit.parse_init(audit.tokenize(audit.table_body(audit.read_c("interp.c"), r"cmd_table\s*\[\]")))
     print("STOCK_COMMANDS = (")
     for r in rows:
@@ -92,6 +96,7 @@ def cmds() -> None:
 
 
 def specs() -> None:
+    """Print STOCK_SPECS: the names of stock's spec functions."""
     print("STOCK_SPECS = (")
     for s in audit.stock_specs():
         print("    %r," % s["name"])
@@ -99,6 +104,7 @@ def specs() -> None:
 
 
 def wrappers() -> None:
+    """Print STOCK_WRAPPERS: for each stock command function in use, the function it wraps and its argument."""
     used = {c["do_fun"] for c in audit.stock_cmds()}
     print("STOCK_WRAPPERS = {")
     for fun, (target, arg) in sorted(audit.stock_wrappers().items()):

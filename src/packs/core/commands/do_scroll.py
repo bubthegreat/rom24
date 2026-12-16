@@ -10,6 +10,9 @@ logger = logging.getLogger(__name__)
 # Stock keeps the setting minus 2 in ch.lines (room for the "[Hit Return to
 # continue]" line and the prompt); comm.page_to_char pages by ch.lines.
 def do_scroll(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_scroll: show or set how many lines a page holds (10 to 100, or 0 for no paging).
+    The setting is stored minus 2.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

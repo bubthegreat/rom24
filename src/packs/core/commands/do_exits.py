@@ -11,6 +11,9 @@ logger = logging.getLogger(__name__)
 
 # Thanks to Zrin for auto-exit part.
 def do_exits(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_exits: list the exits you can see. "auto" gives the one-line form used on room
+    entry; immortals also see room vnums.
+    """
     ch = ctx.ch
     argument = ctx.arg
     fAuto = argument.lower() == "auto"

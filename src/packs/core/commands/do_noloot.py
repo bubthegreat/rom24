@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_noloot(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_noloot: toggle whether others may loot your corpse. Players only."""
     ch = ctx.ch
     if ch.is_npc():
         return

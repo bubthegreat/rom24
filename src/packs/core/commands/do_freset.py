@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_freset(ctx: api.CommandCtx) -> None:
+    """Port-only freset command: reset the area you stand in."""
     ch = ctx.ch
     if not ch.in_area:
         ch.send("You are not in an area. And that's really weird.\n")

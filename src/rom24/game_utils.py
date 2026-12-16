@@ -1,3 +1,5 @@
+"""Small helpers shared across the game: argument reading, the stock random-number calls, name matching, C-style
+integer maths and ids."""
 from __future__ import annotations
 
 import functools
@@ -77,6 +79,8 @@ def read_word(pstr: str | None, to_lower: bool = True) -> tuple[str, str]:
 
 
 def read_int(pstr: str | None) -> tuple[str, int] | tuple[None, None]:
+    """Read a signed number from the front of the text. Returns the text after it and the number, or (None, None) for
+    empty input. Text with no digits raises ValueError."""
     if not pstr:
         return None, None
     pstr = pstr.lstrip()
@@ -101,6 +105,8 @@ def read_int(pstr: str | None) -> tuple[str, int] | tuple[None, None]:
 
 
 def find_location(ch: Living, arg: str) -> Room | None:
+    """Stock act_wiz.c find_location: the room an immortal means by a vnum, a character's name or an object's name.
+    None when nothing matches. For an object it is the room it lies in, not the room of its carrier."""
     # Stock act_wiz.c find_location 761-776. is_number allows a leading
     # sign, and atoi reads it: "+3001" is room 3001, "-1" is no room.
     if is_number(arg):
@@ -507,6 +513,8 @@ def mult_argument(argument: str | None) -> tuple[int, str]:
 
 # * Simple linear interpolation.
 def interpolate(level: int, value_00: int, value_32: int) -> int:
+    """Stock db.c interpolate: the value at the given level on a straight line from value_00 (level 0) to value_32
+    (level 32), cut toward zero like C."""
     # value_32 - value_00 is negative at nearly every call site (e.g. thac0
     # improves toward 0 and below as level rises, AC improves toward
     # negative), so level * (value_32 - value_00) is usually negative.
@@ -516,6 +524,8 @@ def interpolate(level: int, value_00: int, value_32: int) -> int:
 
 
 def set_title(ch: Pc, title: str) -> None:
+    """Stock act_info.c set_title: set a player's title. A mob has none, so it does nothing. The Pc title setter adds
+    the leading space."""
     if ch.is_npc():
         return
     # Stock set_title() does the leading-space logic below. The port moved
@@ -550,6 +560,8 @@ def get_mob_id() -> int:
 
 # * Get an extra description from a list.
 def get_extra_descr(name: str, edlist: list[ExtraDescrData] | None) -> str | None:
+    """Stock db.c get_extra_descr: the text of the extra description whose keywords match the name, or None when the
+    list is empty or nothing matches."""
     # Stock db.c get_extra_descr (2052-2060) matches with is_name: each word
     # of `name` must prefix a keyword. A substring test matched "laq" to
     # "plaque", and an empty name matched every keyword.
@@ -599,6 +611,7 @@ def capitalize(text: str) -> str:
 
 
 def to_integer(s: str) -> int:
+    """Turn text into an int. A decimal like "3.7" is cut to 3; text that is no number raises ValueError."""
     try:
         return int(s)
     except ValueError:

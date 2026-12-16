@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_goto(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_goto: move an immortal to a room, mob or object.
+    Shows the bamfout and bamfin lines to those whose trust allows. A private room can refuse."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

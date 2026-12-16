@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_pose(ctx: api.CommandCtx) -> None:
+    """A player's class pose: pick one at random up to the player's level and show it to the player and the room."""
     ch = ctx.ch
     if ch.is_npc():
         return

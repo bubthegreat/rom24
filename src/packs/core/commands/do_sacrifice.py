@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_sacrifice(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_sacrifice: offer an object from the room to Mota for silver.
+    The reward is 3 silver a level (at least 1), capped at the object's cost unless it is a corpse."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

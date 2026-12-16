@@ -252,6 +252,9 @@ def info_commands(s: Session, who: str) -> None:
 
 
 def character(s: Session, index: int, spec: Spec) -> None:
+    """Create one character from the spec on both servers, run the information commands on it, save it, quit and
+    log it back in.
+    """
     name, race, guild, sex, align, weapon, custom, extra = spec
     s.seed(SEED_BASE + index)
     s.login(name, answers=creation_answers(race, guild, sex, align, weapon, custom, extra))
@@ -278,6 +281,7 @@ def character(s: Session, index: int, spec: Spec) -> None:
 
 
 def steps(s: Session, characters: list[Spec] | None = None) -> None:
+    """The scenario's steps: make the imp, then create each character (all of them unless a list is given)."""
     s.make_imp(IMP)
     s.cmd(IMP, "goto %d" % IMP_ROOM)
     for index, spec in enumerate(CHARACTERS if characters is None else characters):

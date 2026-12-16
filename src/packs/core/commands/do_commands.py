@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_commands(ctx: api.CommandCtx) -> None:
+    """Stock interp.c do_commands: list the commands you may use below hero level, six to a row."""
     ch = ctx.ch
     col = 0
     # Stock interp.c do_commands (747-769) walks cmd_table in stock order.

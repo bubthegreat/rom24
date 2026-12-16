@@ -8,6 +8,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_affects(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_affects: list the spells on you. From level 20 it also shows each modifier and
+    its hours left.
+    """
     ch = ctx.ch
     paf_last = None
     if ch.affected:

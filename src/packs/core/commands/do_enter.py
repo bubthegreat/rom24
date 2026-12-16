@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 # RT Enter portals
 def do_enter(ctx: api.CommandCtx) -> None:
+    """Stock act_enter.c do_enter: step through a portal in the room.
+    Checks curse, no-recall, charges and the target room. Followers who stand follow the leader.
+    A portal with no charges left fades out."""
     ch = ctx.ch
     argument = ctx.arg
     if ch.fighting:

@@ -24,6 +24,7 @@ def _kbk_skills() -> dict[str, dict[str, object]]:
 
 
 def unwritten() -> list[str]:
+    """Each spell of KBK's table that has a C function there and no code registered here."""
     found = []
     for name, kbk in _kbk_skills().items():
         skill = const.skill_table.get(name)
@@ -36,9 +37,11 @@ def unwritten() -> list[str]:
 
 @api.hook(api.hooks.boot_finished)
 def tell(port: int, areas: int, seconds: float) -> None:
+    """After boot, report KBK's spells that are not written yet."""
     api.missing("kbk skills", unwritten())
 
 
 @api.hook(api.hooks.reload_finished)
 def tell_again(target: str) -> None:
+    """After a reload, report KBK's spells that are not written yet."""
     api.missing("kbk skills", unwritten())

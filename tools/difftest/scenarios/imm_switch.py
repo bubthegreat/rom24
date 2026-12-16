@@ -58,6 +58,7 @@ def _section(s: Session, n: int) -> None:
 
 
 def steps(s: Session) -> None:
+    """Run switch and return, with the switched body looking, talking and using channels."""
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

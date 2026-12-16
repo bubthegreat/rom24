@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_weather(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_weather: describe the sky and the wind. Only works outdoors."""
     ch = ctx.ch
     sky_look = ["cloudless", "cloudy", "rainy", "lit by flashes of lightning"]
     if not state_checks.IS_OUTSIDE(ch):

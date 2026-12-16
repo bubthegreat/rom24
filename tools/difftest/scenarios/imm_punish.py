@@ -64,6 +64,8 @@ def _section(s: Session, n: int) -> None:
 
 
 def steps(s: Session) -> None:
+    """Run the commands that act on other characters: advance, trust, restore, freeze, log, the no-channel commands,
+    pardon, snoop and deny. Each runs with no argument, a player, the NPC, the imp, a higher trust and no such name."""
     s.make_imp(IMP)
     s.seed(SEED)
     s.rngcheck()

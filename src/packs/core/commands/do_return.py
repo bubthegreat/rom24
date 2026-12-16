@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 def do_return(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_return: leave a mob you switched into and go back to your own body. Tells wiznet."""
     ch = ctx.ch
     if not ch.desc:
         return

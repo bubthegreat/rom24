@@ -58,16 +58,19 @@ type Snapshot = dict[str, Any]
 
 @dataclasses.dataclass(frozen=True)
 class Finding:
+    """One problem or note found in a world: its kind and the text that names the place."""
     kind: str  # "exit to missing room"
     text: str  # "3001 north -> 9999"
 
     @property
     def key(self) -> str:
+        """The finding as one line, `kind: text`. Findings are compared and counted by it."""
         return "%s: %s" % (self.kind, self.text)
 
 
 @dataclasses.dataclass
 class Report:
+    """What one game's audit found: the errors a player would meet, and the notes that are only worth a look."""
     errors: list[Finding] = dataclasses.field(default_factory=list)
     notes: list[Finding] = dataclasses.field(default_factory=list)
 
@@ -125,6 +128,8 @@ def _numbered(rows: dict[Any, Any]) -> dict[int, Any]:
 
 
 def audit(world: Snapshot) -> Report:
+    """Check a snapshot of a booted world: its resets, exits and doors, rooms nobody can reach and areas that overlap.
+    Gives the Report."""
     report = Report()
     rooms = _numbered(world["rooms"])
     mobs = _numbered(world["mobs"])
@@ -352,6 +357,8 @@ def _summary(name: str, report: Report, all_notes: bool) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Audit each game named (all by default) in a child process, and print the report or, with --json, JSON.
+    Gives 1 if any game has an error, else 0."""
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     parser.add_argument("games", nargs="*", help="the games: %s (default: all)" % ", ".join(GAMES))
     parser.add_argument("--packs", action="append", default=[], help="a PYROM_PACKS value to audit as a game")

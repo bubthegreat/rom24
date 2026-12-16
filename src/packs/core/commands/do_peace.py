@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_peace(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_peace: stop every fight in the room and strip aggressive from each mob there."""
     ch = ctx.ch
     for rch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_peace (act_wiz.c 3109) walks the NULL in_room's people
         rch = instance.characters[rch_id]

@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_alias(ctx: api.CommandCtx) -> None:
+    """Stock alias.c do_alias: with no word, list your aliases; with a word and text, set that alias; with
+    only a word, show it.
+    """
     ch = ctx.ch
     # Stock alias.c 111: smash_tilde(argument), arg and substitution alike.
     argument = game_utils.smash_tilde(ctx.arg)
@@ -74,6 +77,7 @@ def do_alias(ctx: api.CommandCtx) -> None:
 
 
 def do_alia(ctx: api.CommandCtx) -> None:
+    """Stock alias.c do_alia: refuse the short form, so alias must be typed in full."""
     ch = ctx.ch
     ch.send("I'm sorry, alias must be entered in full.\n")
     return

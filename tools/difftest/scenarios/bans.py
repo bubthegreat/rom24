@@ -65,6 +65,9 @@ def _visit(s: Session, name: str, source: str = HOST) -> None:
 
 
 def section_setup(s: Session) -> None:
+    """Make the regular and the permitted player, give the permitted one PLR_PERMIT, and show that an unbanned
+    login from 127.0.0.2 works.
+    """
     for who in (REGULAR, PERMITTED):
         s.login(who)
     s.seed(SEED)
@@ -81,6 +84,7 @@ def section_setup(s: Session) -> None:
 
 
 def section_ban_all(s: Session) -> None:
+    """Ban all of 127.0.0.2 in each of three site forms. Old and new characters are refused, then the ban is lifted."""
     s.seed(SEED + 1)
     for site, name in (("127.0.0.2*", "127.0.0.2"), ("*0.0.2", "0.0.2"), ("*0.0.2*", "0.0.2")):
         s.cmd(IMP, "ban %s" % site)
@@ -93,6 +97,7 @@ def section_ban_all(s: Session) -> None:
 
 
 def section_ruled_matches(s: Session) -> None:
+    """Under wizlock, ban the exact host and a middle match (*0.0.2*) and check who is refused."""
     s.seed(SEED + 2)
     s.cmd(IMP, "wizlock")
     s.cmd(IMP, "ban %s" % HOST)
@@ -106,6 +111,7 @@ def section_ruled_matches(s: Session) -> None:
 
 
 def section_newbies(s: Session) -> None:
+    """Ban 127.0.0.2* for newbies: a new character is refused and an old one gets in."""
     s.seed(SEED + 3)
     s.cmd(IMP, "ban 127.0.0.2* newbies")
     s.cmd(IMP, "ban")
@@ -116,6 +122,7 @@ def section_newbies(s: Session) -> None:
 
 
 def section_permit(s: Session) -> None:
+    """Ban *0.0.2 for permit: a character without PLR_PERMIT is refused and the permitted one gets in."""
     s.seed(SEED + 4)
     s.cmd(IMP, "ban *0.0.2 permit")
     s.cmd(IMP, "ban")
@@ -127,6 +134,7 @@ def section_permit(s: Session) -> None:
 
 
 def section_permban(s: Session) -> None:
+    """Make permbans, reboot, and check that the bans still hold after the restart."""
     s.seed(SEED + 5)
     s.cmd(IMP, "permban 127.0.0.2*")
     s.cmd(IMP, "ban *0.0.2 newbies")
@@ -155,6 +163,7 @@ def section_permban(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """The scenario's steps: make the imp, then run each ban section in order."""
     s.make_imp(IMP)
     section_setup(s)
     section_ban_all(s)

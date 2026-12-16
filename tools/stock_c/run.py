@@ -95,6 +95,7 @@ def start(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """Start one stock C server from the command line and wait for it. Ctrl-C kills it. Gives its exit code."""
     parser = argparse.ArgumentParser(description="Run one stock ROM 2.4b6 C server.")
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--workdir", required=True)

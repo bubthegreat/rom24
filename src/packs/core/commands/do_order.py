@@ -10,6 +10,8 @@ logger = logging.getLogger(__name__)
 
 
 def do_order(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_order: tell a charmed follower, or all of them with 'all', to run a command.
+    A charmed character cannot give orders. 'delete' is refused."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

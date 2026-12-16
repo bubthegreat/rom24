@@ -18,6 +18,8 @@ from rom24.flags import ExtraFlag
     msg_obj="",
 )
 def spell_continual_light(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_continual_light: with a name, make a carried item glow for good.
+    With no name, make a ball of light in the room."""
     ch = ctx.ch
     # Stock magic.c spell_continual_light: `if (target_name[0] != '\0')`.
     # The spell is TAR_IGNORE, so vo is always NULL; the argument lives in

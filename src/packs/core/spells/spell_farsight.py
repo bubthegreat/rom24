@@ -18,6 +18,7 @@ from rom24.flags import AffectFlag
     msg_obj="",
 )
 def spell_farsight(ctx: api.SpellCtx) -> None:
+    """Stock magic2.c spell_farsight: scan from afar. The caster cannot be blind."""
     ch = ctx.ch
     if ch.is_affected(AffectFlag.BLIND):
         ch.send("Maybe it would help if you could see?\n")

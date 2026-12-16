@@ -16,6 +16,9 @@ logger = logging.getLogger(__name__)
 
 
 def do_switch(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_switch: take control of a mob nobody else controls. Not into a player or a
+    private room.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

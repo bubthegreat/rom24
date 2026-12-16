@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def do_wizhelp(ctx: api.CommandCtx) -> None:
+    """Stock interp.c do_wizhelp: list the immortal commands (level hero up) the caller's trust allows, six to a row."""
     ch = ctx.ch
     col = 0
     # Stock interp.c do_wizhelp (771-795) walks cmd_table in stock order.

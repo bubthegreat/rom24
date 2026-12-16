@@ -19,6 +19,8 @@ def _is_all_form(word: str) -> bool:
 
 
 def do_get(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_get: pick up an item from the room, or from a container ('get x from y').
+    'all' and 'all.name' take every visible match."""
     ch = ctx.ch
     argument = ctx.arg
     logger.info("%s tried to get %s", ch.name, argument)

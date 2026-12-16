@@ -46,12 +46,14 @@ LAGS = ("north", "south", "east", "west", "up", "down", "pick", "brandish", "zap
 
 
 def run(s: Session, who: str, line: str) -> None:
+    """Run the command as the player, and wait out the lag if it lags."""
     s.cmd(who, line)
     if line.split(" ", 1)[0] in LAGS:
         s.wait_out(who)
 
 
 def give(s: Session, vnum: int, keyword: str, to: str = HOLDER, count: int = 1) -> None:
+    """Have the imp load the object and give it to the player, `count` times."""
     for _ in range(count):
         s.cmd(IMP, "load obj %d" % vnum)
         s.cmd(IMP, "give %s %s" % (keyword, to))
@@ -66,6 +68,7 @@ def room_obj(s: Session, vnum: int, keyword: str | None = None) -> None:
 
 
 def state(s: Session, *players: str) -> None:
+    """Compare the RNG count, then stat each player and show their inventory and equipment."""
     s.rngcheck()
     for who in players:
         s.cmd(IMP, "stat char %s" % who)
@@ -74,12 +77,14 @@ def state(s: Session, *players: str) -> None:
 
 
 def clean(s: Session) -> None:
+    """Have both players drop all, and purge the room."""
     for who in (HOLDER, TAKER):
         s.cmd(who, "drop all")
     s.cmd(IMP, "purge")
 
 
 def section_get_drop(s: Session) -> None:
+    """Get and drop with no argument, a missing object, `all`, `all.<name>` and the other forms."""
     s.seed(SEED + 1)
     for line in (
         "get",
@@ -129,6 +134,7 @@ def section_get_drop(s: Session) -> None:
 
 
 def section_money(s: Session) -> None:
+    """Money: drop, get and give of gold and silver, in each form."""
     s.seed(SEED + 2)
     s.cmd(IMP, "set char %s gold 100" % HOLDER)
     s.cmd(IMP, "set char %s silver 50" % HOLDER)
@@ -189,6 +195,7 @@ def section_money(s: Session) -> None:
 
 
 def section_containers(s: Session) -> None:
+    """Containers: put and get with bags and boxes, by weight, number and content type."""
     s.seed(SEED + 3)
     give(s, 3032, "bag")  # 50 0 0 5 100
     give(s, 3033, "box")  # 10 0 0 5 100
@@ -343,6 +350,7 @@ WEAR_KIT = [
 
 
 def section_wear(s: Session) -> None:
+    """Wear and remove each kind of item, with `all`."""
     s.seed(SEED + 4)
     for vnum, keyword in WEAR_KIT:
         give(s, vnum, keyword)
@@ -398,6 +406,7 @@ def section_wear(s: Session) -> None:
 
 
 def section_give(s: Session) -> None:
+    """Give objects and money to a player and to a mob, including a NODROP object."""
     s.seed(SEED + 5)
     give(s, 3011, "bread", count=3)
     give(s, 7704, "amulet")  # astral "a small demon's amulet": EVIL and NODROP
@@ -429,6 +438,7 @@ def section_give(s: Session) -> None:
 
 
 def section_sacrifice(s: Session) -> None:
+    """Sacrifice objects of different kinds and see the silver paid."""
     s.seed(SEED + 6)
     room_obj(s, 3011, "bread")
     room_obj(s, 3135)
@@ -460,6 +470,7 @@ def section_sacrifice(s: Session) -> None:
 
 
 def section_drink_eat(s: Session) -> None:
+    """Drink, eat, fill and pour with fountains, skins and food, with the player's conditions set to zero."""
     s.seed(SEED + 7)
     for cond in ("full", "thirst", "hunger", "drunk"):
         s.cmd(IMP, "set char %s %s 0" % (HOLDER, cond))
@@ -559,6 +570,7 @@ def section_drink_eat(s: Session) -> None:
 
 
 def section_magic_items(s: Session) -> None:
+    """Quaff, recite, brandish and zap potions, scrolls, wands and staves."""
     s.seed(SEED + 8)
     give(s, 3083, "potion")  # cure light, level 0 (keyword "light" below)
     give(s, 3082, "divine")  # potion of divine protection, level 16
@@ -626,6 +638,7 @@ def section_magic_items(s: Session) -> None:
 
 
 def section_pit(s: Session) -> None:
+    """The donation pit by the altar: put objects in it, get them out, and the other player's view."""
     s.seed(SEED + 9)
     for who in (HOLDER, TAKER):
         s.cmd(IMP, "transfer %s %d" % (who, ALTAR))
@@ -688,6 +701,7 @@ def section_persist(s: Session) -> None:
 
 
 def steps(s: Session) -> None:
+    """The scenario's steps: make the imp and the two players, then run each section."""
     s.make_imp(IMP)
     s.login(HOLDER)
     s.login(TAKER, answers=TAKER_ANSWERS)
